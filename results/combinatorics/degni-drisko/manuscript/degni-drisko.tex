@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ord}{\mathrel{\prec}}
+\newcommand{\hd}{\operatorname{ham}}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Gray-ordered binary necklaces at arbitrary lengths}
+\author{Research manuscript for verification}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Degni and Drisko asked whether successive canonical binary necklaces in reverse reflected Gray order differ in exactly one bit, except at proper powers of odd primitive necklaces. This manuscript develops an all-length proof via a reduction to primitive endpoints, an exact finite sieve by symmetric intervals, and a local reflection argument. The reflection geometry is adapted from the November 2026 odd-prime manuscript; we do not use its prime-length sieve. A new endpoint calculation handles transitions into windows that contain length-$n$ necklaces. We distinguish the mathematical argument, the kernel-checked endpoint statement, and the remaining end-to-end formalization.
+\end{abstract}
+
+\section{Statement and conventions}
+
+For words of a fixed length, let $\ord$ denote reverse binary reflected Gray order. Equivalently, if $r$ is the ordinary binary reflected Gray rank then the corresponding word is $g(r)=r\mathbin{\mathrm{xor}}\lfloor r/2\rfloor$, and $\ord$ runs from largest to smallest $r$. A canonical necklace is the $\ord$-least cyclic rotation of a binary word. We call it primitive if it is not a proper power, and odd if its Hamming weight is odd. We write $\bar w$ for the word obtained by changing the last bit of $w$.
+
+\begin{theorem}[Degni--Drisko, Conjecture 3.12]
+At each positive length $n$, let $a,b$ be consecutive canonical necklaces in reverse reflected Gray order. If $a$ is not a proper power of an odd primitive necklace, then $\hd(a,b)=1$.
+\end{theorem}
+
+A fixed prefix determines an interval in the order. Concatenating on the left by an even prefix preserves comparisons of equal-length suffixes; an odd prefix reverses them. We use the primitive last-bit pairing and odd-power successors in Degni--Drisko \cite[Theorem 3.6 and Corollaries 3.10--3.11]{DD}. Lengths one and two follow by listing the representatives.
+
+\section{Eliminating periodic endpoints}
+
+\begin{lemma}[Even-root lift]\label{lem:even}
+Let $u$ be an even primitive canonical word and let $v$ be its length-$d$ canonical successor, with $\hd(u,v)=1$. For every $j\ge2$, the successor of $u^j$ at length $jd$ is $u^{j-1}v$.
+\end{lemma}
+\begin{proof}
+Each cyclic $d$-window of $u^{j-1}v$ is a rotation of $u$ or $v$. Windows equal to $u$ can start only at aligned $u$ blocks. Among those starts, the given orientation delays $v$ as long as possible, and the shared $u$ blocks are even. Hence the candidate is canonical. Any intervening word has the form $u^{j-1}c$ with $u\ord c\ord v$. Suppose it is canonical. Write $c=xy$ so $yx$ is its minimum rotation; the split is nontrivial and $yx\preceq u$. Write $u=tw$ with $|t|=|x|$. Comparing a rotation starting with the cyclic window $yt$ gives $u\preceq yt$. Thus $u=yz$ and $x\succeq t$. If $x\succ t$, the inequalities after prefix $y$ force $y$ to be odd. If $x=t$, then $u=yt=tw$ and $u\ord wt$ by primitivity, giving $y\ord w$. Now $ty\succ tw$ forces $t$ odd, hence $y$ odd. In either case $t\preceq z\preceq x$.
+
+Let $V$ be the prefix of $v$ of length $|x|$. Then $x\preceq V$. If the bit edit is in $z$, write $v=yz'$. Since $y$ is odd and $u\ord v$, $z'\ord z\preceq V$, contradicting canonicity of $v$ by rotation. If the edit is in $y$, write $v=y'z$, where $y'\succ y$. Its rotation $zy'$ is earlier unless $z=V$. In that case $z=x$ is odd, and $c=zy\ord v=zs$ gives $y\succ s$. The rotation $zy'$ is therefore earlier in this case as well.
+\end{proof}
+
+\begin{lemma}[Odd-root predecessor]\label{lem:odd}
+If $q$ is odd primitive and $j\ge3$ is odd, the predecessor of $q^j$ is $q\bar q\,q^{j-2}$.
+\end{lemma}
+\begin{proof}
+Put $f=\bar q$; it is even, canonical, and the raw successor of $q$. The one-edit candidate is canonical by the cyclic-window argument: after its initial odd block $q$, putting $f$ immediately next gives the earliest aligned rotation. Any intervening canonical word begins with $q$ and has second block $q$ or $f$, since these are raw consecutive. All aligned blocks are at least $q$. A nonconstant word starting $qq$ has an earlier rotation starting $q c$ at its first block $c\succ q$, since $q$ is odd. If the word starts $qf$, every cyclic run of non-$q$ blocks starts with $f$, or rotation to that run preceded by $q$ wins. A run with two such blocks would produce $qf c\cdots$ with $c\succ q$; this precedes the candidate because $qf$ is odd. Otherwise all non-$q$ blocks are isolated $f$'s. If there is just one the candidate is obtained. If there are several, at least one gap of $q$ blocks between successive $f$'s is even, since $j$ is odd. Starting at the $q$ before that gap's initial $f$ produces an earlier rotation, again because the prefix $qf$ is odd and the intervening even number of odd blocks preserves the following comparison.
+\end{proof}
+
+The source's odd-power successor formula handles a periodic successor with even primitive root $q$: its predecessor is the same power of $\bar q$, an odd primitive root. For a successor $q^{2j}$ with odd primitive $q$, the odd primitive word $q\bar q$ is the raw predecessor of $q^2$ by \cite[Proposition 4.1]{DD}; the same successor formula handles its powers. These transitions have distance one or have an allowed exceptional predecessor. Lemmas~\ref{lem:even}--\ref{lem:odd} and the primitive pairing thus reduce a shortest counterexample to an even primitive predecessor $a$ and odd primitive successor $b$.
+
+\section{A sieve valid for every length}
+
+We use the symmetric intervals $S(\lambda,\mu)$ of \cite[Section 7]{DD}, with $\lambda$ odd primitive and $\mu=\bar\lambda$. Within such an interval the map $1\mapsto\lambda$, $0\mapsto\mu$ is a block coding preserving order, Hamming distance, and canonical primitivity. All canonical words in the interval are block words. If the primitive $a$ above lay in a shorter nontrivial interval, it would not be the last length-$n$ canonical word of that interval, a power of $\mu$. Then $b$ would also lie inside it and the block coding would give a shorter counterexample. Hence $a$ is a height-one prime in the terminology of \cite[Theorem 7.5]{DD}.
+
+Put $N=2^n$ and $t=N-\rk$. Every odd $t$ is paired with $t+1$ by the last-bit flip. For an interval of block length $2\le d<n$, write
+\[
+ B=2^d,\quad A=B-\rk(\lambda),\quad R=\frac{A}{B-1},\quad Q=2^{n-d},\quad m=AQ.
+\]
+Here $A$ is odd. The continuous limiting interval in normalized $t$ is
+\[
+ W(A,d)=[R(1-2/B),R].
+\]
+Indeed the even rank block of $\mu$ is $B-1-A$, whose infinite repetition has binary value $1-R$. The rank suffix after $\lambda$ complements that repeated block sequence. The truncated suffix rank is $F=Q-\lceil RQ\rceil$. Thus the left and right endpoint truncations in integer $t$ are $m-\lceil RQ\rceil+1$ and $m+\lceil RQ\rceil$, and the prefix parity rule includes both exactly when $F$ is even. The exact finite interval is therefore $[m-L+1,m+L]$, where $L$ is the largest even integer at most $\lceil RQ\rceil$. In particular an odd point is deleted exactly when
+\[
+ |t-m|<RQ. \tag{1}
+\]
+Membership removes whole odd--even pairs and allows an exact boundary test. An interval with $d>n$ shares an $n$-bit prefix at both ends and excludes that prefix by the prefix order. An interval with $d=n$ has just its two anchor words.
+
+For clarity about the external input, the geometric family initially permits every reduced dyadic $A/B\in(0,1/3)$, even if its center is not generated by a necklace. Tiozzo's real-angle gap theorem \cite[Proposition 8.4 and Theorem 8.7]{Tiozzo}, in coordinate $x=1-2\theta$, and the dummy-containment calculation in \cite[Section 3]{Prime} put each such interval inside a genuine one of no larger denominator. A genuine center has $A$ a signed-doubling leader modulo $B-1$ of ordinary period $d$. The even word of rank $B-1-A$ is therefore canonical: a cyclic rotation rotates or complements its cumulative parity bits, and the smallest positive signed-distance value must be odd, since otherwise halving would give a smaller signed-distance value in the same orbit. Its Gray primitive root is even of length $d$, or odd of length $d/2$ with exponent two, since converting cumulative parity doubles the period exactly for an odd root. The last-bit flip is odd primitive by the cited source pairing and Proposition 4.1. Conversely the even successor of an odd primitive $\lambda$ gives a signed leader and hence $3A<B$. Thus the maximal geometric windows are precisely the maximal canonical symmetric intervals.
+
+There is no need to assume an independent real-window nesting statement. If the continuous intervals of two canonical windows overlap in their interiors, their finite intervals have a common word at every sufficiently large length by the endpoint formulas. Proposition 7.2 of \cite{DD} gives containment of the smaller block semigroup in the larger. The two canonical block words \(\lambda\mu^{j-1}\) and \(\mu^j\) in the smaller semigroup belong to the larger symmetric interval for every \(j\); their normalized ranks tend to the two endpoints of the smaller window. This proves containment of the limiting continuous intervals. The maximal intervals have disjoint interiors. The height-one sieve \cite[Theorem 7.5]{DD} and (1) now imply: in the range $0<t<N/3$, the surviving odd indices are exactly the height-one pairs. A surviving $t$ is below $N/6$ since the $d=2,A=1$ window deletes the rest of that range. This also puts the pairs outside the constant-prefix intervals of Theorem 7.5. In particular there is a surviving odd $\sigma$ with $a$ at $\sigma+1$.
+
+\section{Local reflection and the exceptional endpoint}
+
+We spell out the interface with the earlier manuscript. Let $\sigma<T\le(N+2)/6$ be odd. All odd points of $(\sigma,T)$ are deleted, $\sigma$ is deleted by no admissible window, and one of the following is true:
+\begin{enumerate}
+\item $T$ is deleted by no admissible window;
+\item $T$ is deleted by exactly one window in the \emph{entire} admissible family. That window is maximal, has scale at least $\sqrt N$, is centered strictly beyond $T$, and deletes no odd point in the open gap.
+\end{enumerate}
+The local reflection argument gives $\sigma+T=2m$, where $m$ is the largest dyadic-scale center in the open gap. When the gap contains no odd point this is immediate. Otherwise every active maximal center is strictly inside the gap, since a center outside would delete one endpoint and the exceptional window is inactive. The cap $T\le(N+2)/6$ therefore gives $6c<N$ for all active centers $c$. The activation and separator estimates of \cite[Sections 4--6]{Prime} use this center bound, maximal laminarity, dummy containment, and the signed period of the \emph{central} generator. They show that at the split the central interval is active; that the capped tent-map separator excludes active finer windows of scale at least $B_0=N/Q_0$, where $Q_0$ is the central scale; and that each covered interior odd point reflects to a covered point. More precisely, its covering window after reflection is either the interior central window or a reflected finer window of scale $q'<B_0$ and $q'\le Q_0/2$. These are the local hypotheses being transferred from the prior proof, rather than its prime-only statement about leaders. The latter scale has $(q')^2<N$ and cannot belong to the exception. The central window differs from the exception because it is active. Thus the reflection of an interior odd point cannot land on either endpoint. Reflecting $T$ or $\sigma$ itself would land in the open gap if their sum were respectively below or above $2m$; reflection is an involution, so either inequality contradicts endpoint exclusion.
+
+The ordinary ranks $N-\sigma-1$ and $N-T$ are bitwise complements of $\sigma$ and $T-1$, respectively. They occupy opposite halves of the same dyadic parent interval and have complementary binary suffixes from its split onwards. Their exclusive-or is consequently $2^j-1$ for some $j\ge1$, which the Gray map sends to a single differing bit. This argument applies directly if $b$ is height one. It remains to prove that a non-height-one successor produces exactly the exceptional endpoint described above.
+
+\section{Entry into an occupied interval}
+
+In a shortest counterexample, if $b$ is in a maximal shorter interval while $a$ is outside it, $b$ is that interval's first length-$n$ canonical word. Hence $n=kd$, and $b=\lambda\mu^{k-1}$. Write $q=2^{n-d}$, $B=2^d$, and
+\[
+ K=\frac{A(q-1)}{B-1},\qquad T=Aq-K.
+\]
+Since $q=B^{k-1}$, $K$ is odd, $Rq=K+R$, and $0<R<1$. Equation (1) then shows that $T$ is the first odd point deleted by this window. Its scale $q$ is at least $\sqrt N$, and its center $Aq=T+K$ is strictly beyond $T$.
+
+We claim that no other admissible window deletes $T$. A window of scale at least $q$ would, by laminarity, have its maximal ancestor equal to the occupied window. A properly contained window has strictly smaller scale than its containing window. For a finer scale $w<q$ write $D=N/w$ and $x=T/N=R(1-2/B)+R/N$.
+\begin{itemize}
+\item If $w\ge B$, the signed-leading property and $B R(1-2/B)=A-R$ give distance from $D x$ to the nearest integer at least $R(1-1/w)$. A deleting window at denominator $D$ would instead give distance strictly less than $xD/(D-2)$. The former bound is at least the latter because $2/B\ge1/w+2/D-1/N$, using $w\ge B$ and $D\ge2B$.
+\item If $w<B$, then $w\le B/2$ and $T\equiv-A\pmod B$. A deleting center $T\pm\delta$ would require $\delta<Tw/(N-2w)\le Aw/B$, using $K\ge A$. The reflected shorter-scale center $A\mp\delta$ is an odd multiple of $w$ and has admissible radius exceeding $Aw/B$. It would delete the shorter height-one root index $A$, a contradiction. For $d\ge3$ its admissibility follows from $A\le B/6$ and $\delta<Aw/B$; for $d=2$ no positive integer $\delta$ satisfies the bound.
+\end{itemize}
+
+All interior odd points are deleted, since otherwise a height-one canonical word would intervene. For even $n$ the first length-$n$ canonical member of the $d=2$ interval has index $(N+2)/6$; it is later than $a$, so $T$ cannot exceed it. For odd $n$ that interval is unoccupied. Every nonconstant canonical word begins with $10$ (there is a rotation beginning with $10$, which precedes all words beginning $11$ or $0$). Thus a candidate odd primitive $b$ has $T<N/3$, and in this interval the unoccupied $d=2$ window rules out $T>N/6$. The all-ones word is periodic and has already been dealt with. The local reflection argument now supplies a one-bit transition into the occupied interval, contradicting the choice of counterexample.
+
+\paragraph{Why uniqueness is over all windows.}
+At $N=2^{21}$ the odd interval endpoints $339285$ and $339303$ have midpoint sum $678588$, but their largest-scale interior dyadic center is $339296$, so reflection fails. The right endpoint is the first deleted odd point of a unique maximal window of scale $4096$. It is also deleted by a nested window of scale $8$. This example meets the weaker maximal-window formulation and explains why the proof excludes \emph{all} other windows at $T$.
+
+\section*{Verification status and attribution}
+This draft credits the original Gray-order machinery and the public odd-prime reflection argument separately. The new work is the all-length sieve, periodic boundary analysis, and exceptional-entry transfer. Exact finite replays are supplementary checks, not inputs to the all-length argument. The standalone Lean files verify the exceptional endpoint argument, scale comparison, Gray rank step, and the two initial lengths. Their statements have been checked with the kernel. The companion project additionally kernel-checks the geometric transfer as \texttt{reflection\_gap} and its one-bit consequence as \texttt{gap\_hamming\_one}, with the Tiozzo input, window laminarity, and local deletion hypotheses explicit. The preceding written reductions provide those inputs in the application. The entire necklace-to-window reduction and the original theorem have not been formalized end to end. This is an AI-assisted research draft for review and not a statement of publication or priority.
+
+\begin{thebibliography}{9}
+\bibitem{DD} C. Degni and A. A. Drisko, \emph{Gray-ordered binary necklaces}, Electronic Journal of Combinatorics 14 (2007), R7. \href{https://doi.org/10.37236/926}{doi:10.37236/926}.
+\bibitem{Prime} \emph{The Degni--Drisko conjecture at odd prime lengths}, preliminary manuscript and Lean sources, 25 November 2026. \href{https://github.com/emzeay/degni-drisko-odd-primes/tree/14e31e73e5eefebb114bb4e331f88aba80032698}{Pinned repository revision}.
+\bibitem{Tiozzo} G. Tiozzo, \emph{Topological entropy of quadratic polynomials and dimension of sections of the Mandelbrot set}, Advances in Mathematics 273 (2015), 651--715. \href{https://doi.org/10.1016/j.aim.2014.12.033}{doi:10.1016/j.aim.2014.12.033}.
+\end{thebibliography}
+\end{document}

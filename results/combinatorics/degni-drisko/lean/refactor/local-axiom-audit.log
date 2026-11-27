@@ -1,0 +1,21 @@
+GrayNecklaces.MaxWindowDisjoint : Prop
+GrayNecklaces.OddWindowGap.of_deletions {p σ τ : ℕ} (hp : 1 ≤ p) (hs : Odd σ) (ht : Odd τ) (hst : σ < τ)
+  (hcap : 6 * τ ≤ 2 ^ p + 2)
+  (hcovered : ∀ {s : ℕ}, Odd s → σ < s → s < τ → ∃ b j, GrayNecklaces.IsWin p b j ∧ GrayNecklaces.Del p b j s)
+  (hleft : ∀ {b j : ℕ}, GrayNecklaces.IsWin p b j → ¬GrayNecklaces.Del p b j σ)
+  (hright :
+    ∀ {b j : ℕ},
+      GrayNecklaces.IsWin p b j →
+        GrayNecklaces.Del p b j τ →
+          τ < b * 2 ^ (p - j) ∧ p ≤ 2 * (p - j) ∧ ∀ (s : ℕ), σ < s → s < τ → ¬GrayNecklaces.Del p b j s) :
+  GrayNecklaces.OddWindowGap p σ τ
+GrayNecklaces.reflection_gap (h87 : GrayNecklaces.Tiozzo.Theorem87) (hdisj : GrayNecklaces.MaxWindowDisjoint)
+  {p σ τ : ℕ} (hc : GrayNecklaces.OddWindowGap p σ τ) :
+  ∃ e c, Odd c ∧ σ + τ = 2 * (c * 2 ^ e) ∧ c * 2 ^ e ≤ σ + 2 ^ e ∧ σ < c * 2 ^ e
+GrayNecklaces.gap_hamming_one (h87 : GrayNecklaces.Tiozzo.Theorem87) (hdisj : GrayNecklaces.MaxWindowDisjoint)
+  {p σ τ : ℕ} (hc : GrayNecklaces.OddWindowGap p σ τ) (r t : GrayNecklaces.Rank p) (hr : ↑r = 2 ^ p - (σ + 1))
+  (ht : ↑t = 2 ^ p - τ) : GrayNecklaces.DifferInOneBit (GrayNecklaces.grayWord r) (GrayNecklaces.grayWord t)
+'GrayNecklaces.OddWindowGap.of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrayNecklaces.reflection_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrayNecklaces.gap_hamming_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrayNecklaces.reflectionCore' depends on axioms: [propext, Classical.choice, Quot.sound]

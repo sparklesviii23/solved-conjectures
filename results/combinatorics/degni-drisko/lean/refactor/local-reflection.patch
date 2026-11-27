@@ -1,0 +1,685 @@
+diff -ru a/GrayNecklaces/CentralMaximal.lean b/GrayNecklaces/CentralMaximal.lean
+--- a/GrayNecklaces/CentralMaximal.lean	2026-11-27 17:13:50.703073571 -0500
++++ b/GrayNecklaces/CentralMaximal.lean	2026-11-27 17:23:49.805021312 -0500
+@@ -46,7 +46,7 @@
+   exact prim i hi (Nat.mod_lt _ (by omega)) hd2
+ 
+ /-- A maximal window has no antipodal rotation. -/
+-theorem anti_of_max (h87 : Theorem87) (h9 : TuningNesting) {p a k : ℕ} (hm : IsMaxWin p a k)
++theorem anti_of_max (h87 : Theorem87) (hdisj : MaxWindowDisjoint) {p a k : ℕ} (hm : IsMaxWin p a k)
+     (h6 : 6 * a < 2 ^ k) (hk3 : 3 ≤ k) : ∀ i, ¬ (2 ^ k - 1) ∣ (2 ^ i + 1) * a := by
+   intro i hd
+   have hgood := hm.good h87
+@@ -141,7 +141,7 @@
+     have hwT : wT b' i' = b' * (C - 2) / (C * (C - 1)) := by
+       unfold wT wR; rw [hC']; field_simp
+     have hwR' : wR b' i' = b' / (C - 1) := by unfold wR; rw [hC']
+-    apply hm.not_interior h87 h9 hwin
++    apply hm.not_interior hdisj hwin
+     · rw [hRa, hwT, div_lt_div_iff₀ (by nlinarith) (by positivity)]; nlinarith
+     · rw [hRa, hwR']
+       exact div_lt_div_of_pos_left hb'pos (by linarith) (by linarith)
+diff -ru a/GrayNecklaces/DeletedRun.lean b/GrayNecklaces/DeletedRun.lean
+--- a/GrayNecklaces/DeletedRun.lean	2026-11-27 17:13:50.532111558 -0500
++++ b/GrayNecklaces/DeletedRun.lean	2026-11-27 17:23:49.805660909 -0500
+@@ -172,4 +172,86 @@
+ 
+ end Consec
+ 
++/-- Local data for an odd lattice gap. The right endpoint may be deleted by a
++    window centered strictly beyond it, but never by a fine window. -/
++structure OddWindowGap (p σ τ : ℕ) : Prop where
++  σ_odd : Odd σ
++  τ_odd : Odd τ
++  hlt : σ < τ
++  τ_lt : τ < 2 ^ p
++  center_cap : ∀ m, σ < m → m < τ → 6 * m < 2 ^ p
++  gap_deleted : ∀ {s}, Odd s → σ < s → s < τ →
++    ∃ b j, IsMaxWin p b j ∧ Del p b j s
++  center_between : ∀ {b j s}, IsMaxWin p b j → Del p b j s → σ < s → s < τ →
++    σ < b * 2 ^ (p - j) ∧ b * 2 ^ (p - j) < τ
++  left_safe : ∀ {b j}, IsWin p b j → ¬ Del p b j σ
++  right_safe : ∀ {b j}, IsWin p b j →
++    (b * 2 ^ (p - j) ≤ τ ∨ 2 * (p - j) < p) → ¬ Del p b j τ
++
++theorem Consec.toOddWindowGap {p σ τ : ℕ} (hc : Consec p σ τ) (h87 : Theorem87) :
++    OddWindowGap p σ τ := by
++  have hN := hc.N_ge
++  have hτ6 := hc.τ_le h87
++  refine ⟨hc.σ_odd, hc.τ_odd, hc.hlt, by omega, ?_, ?_, ?_, ?_, ?_⟩
++  · intro m _ hm
++    omega
++  · intro s ho h1 h2
++    exact hc.gap_deleted h87 ho h1 h2
++  · intro b j s hm hd h1 h2
++    exact hc.center_between h87 hm hd h1 h2
++  · intro b j hw hd
++    exact hc.not_leader_of_del h87 hw hd (by have := hc.hlt; omega) hc.hσ
++  · intro b j hw _ hd
++    exact hc.not_leader_of_del h87 hw hd (by omega) hc.hτ
++
++/-- Build the local interface from the height-one deletion sieve, including the
++possible first occupied tuning-window point on the right. No primality is used. -/
++theorem OddWindowGap.of_deletions {p σ τ : ℕ}
++    (hp : 1 ≤ p) (hs : Odd σ) (ht : Odd τ) (hst : σ < τ)
++    (hcap : 6 * τ ≤ 2 ^ p + 2)
++    (hcovered : ∀ {s}, Odd s → σ < s → s < τ →
++      ∃ b j, IsWin p b j ∧ Del p b j s)
++    (hleft : ∀ {b j}, IsWin p b j → ¬ Del p b j σ)
++    (hright : ∀ {b j}, IsWin p b j → Del p b j τ →
++      τ < b * 2 ^ (p - j) ∧ p ≤ 2 * (p - j) ∧
++      ∀ s, σ < s → s < τ → ¬ Del p b j s) : OddWindowGap p σ τ := by
++  have hN : 2 ≤ 2 ^ p := two_le_two_pow hp
++  refine ⟨hs, ht, hst, by omega, ?_, ?_, ?_, hleft, ?_⟩
++  · intro m _ hm
++    omega
++  · intro s ho h1 h2
++    obtain ⟨b, j, hw, hd⟩ := hcovered ho h1 h2
++    exact del_maximal hw hd
++  · intro b j s hm hd h1 h2
++    have hj : 1 ≤ j := by have := hm.1.1; omega
++    have hjp := hm.1.2.1
++    have hdel := (del_iff hj hjp.le).mp hd
++    constructor
++    · by_contra hh
++      push Not at hh
++      apply hleft hm.1
++      apply (del_iff hj hjp.le).mpr
++      refine ⟨hs, ?_⟩
++      have hC : ((b * 2 ^ (p - j) : ℕ) : ℝ) ≤ σ := by exact_mod_cast hh
++      push_cast at hC
++      have hS : (σ : ℝ) < s := by exact_mod_cast h1
++      have hwin := hdel.2
++      rw [abs_lt] at hwin ⊢
++      constructor <;> linarith [hwin.1, hwin.2]
++    · by_contra hh
++      push Not at hh
++      have hDT : Del p b j τ := by
++        apply (del_iff hj hjp.le).mpr
++        refine ⟨ht, ?_⟩
++        have hC : (τ : ℝ) ≤ ((b * 2 ^ (p - j) : ℕ) : ℝ) := by exact_mod_cast hh
++        push_cast at hC
++        have hS : (s : ℝ) < τ := by exact_mod_cast h2
++        have hwin := hdel.2
++        rw [abs_lt] at hwin ⊢
++        constructor <;> linarith [hwin.1, hwin.2]
++      exact (hright hm.1 hDT).2.2 s h1 h2 hd
++  · intro b j hw hc hd
++    obtain ⟨hcen, hscale, _⟩ := hright hw hd
++    rcases hc with h | h <;> omega
++
+ end GrayNecklaces
+diff -ru a/GrayNecklaces/DeletingWindows.lean b/GrayNecklaces/DeletingWindows.lean
+--- a/GrayNecklaces/DeletingWindows.lean	2026-11-27 17:13:50.455038475 -0500
++++ b/GrayNecklaces/DeletingWindows.lean	2026-11-27 17:23:49.805754761 -0500
+@@ -38,14 +38,14 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-include hc hs h87
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c)
++include hc hs
+ 
+ lemma Split.six_m : 6 * (c * 2 ^ e) < 2 ^ p := by
+-  have := hc.τ_le h87; have := hs.h2; omega
++  exact hc.center_cap _ hs.h1 hs.h2
+ 
+ lemma Split.eight_Q : 8 * 2 ^ e ≤ 2 ^ p := by
+-  have h6 := hs.six_m hc h87
++  have h6 := hs.six_m hc
+   have hc1 : 1 ≤ c := hs.hodd.pos
+   have : 2 ^ e ≤ c * 2 ^ e := Nat.le_mul_of_pos_left _ hc1
+   have : 6 * 2 ^ e < 2 ^ p := by omega
+@@ -65,7 +65,7 @@
+     σ < b * 2 ^ (p - j) ∧ b * 2 ^ (p - j) < τ ∧ p - j ≤ e ∧
+       (p - j = e → b = c ∧ j = p - e) ∧
+       (p - j < e → 5 * |(s : ℝ) - b * 2 ^ (p - j)| < 2 ^ (p - j)) := by
+-  obtain ⟨hcen1, hcen2⟩ := hc.center_between h87 hm hd h1 h2
++  obtain ⟨hcen1, hcen2⟩ := hc.center_between hm hd h1 h2
+   have hj : 1 ≤ j := by have := hm.1.1; omega
+   have hjp := hm.1.2.1
+   have hle : p - j ≤ e := hs.hmax (p - j) b hcen1 hcen2
+@@ -83,15 +83,14 @@
+     refine ⟨by omega, by omega⟩
+   · intro hlt
+     have hdel := (del_iff_cen hj hjp).mp hd
+-    have hτ := hc.τ_le h87
+-    have h8 := hs.eight_Q hc h87
++    have h8 := hs.eight_Q hc
+     have hqle : 2 * 2 ^ (p - j) ≤ 2 ^ e := by
+       rw [← pow_succ']; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+     have h16 : (16 : ℝ) * 2 ^ (p - j) ≤ 2 ^ p := by
+       have : 16 * 2 ^ (p - j) ≤ 2 ^ p := by omega
+       exact_mod_cast this
+     have hcen6 : (6 : ℝ) * (b * 2 ^ (p - j)) < 2 ^ p := by
+-      have : 6 * (b * 2 ^ (p - j)) < 2 ^ p := by omega
++      have : 6 * (b * 2 ^ (p - j)) < 2 ^ p := hc.center_cap _ hcen1 hcen2
+       exact_mod_cast this
+     have hq : (0 : ℝ) < 2 ^ (p - j) := by positivity
+     by_contra hh
+@@ -100,7 +99,6 @@
+     have hcen0 : (0 : ℝ) ≤ b * 2 ^ (p - j) := by positivity
+     nlinarith [abs_nonneg ((s : ℝ) - b * 2 ^ (p - j))]
+ 
+-omit h87 in
+ /-- The run is nonempty: `e ≥ 1`. -/
+ lemma Split.e_pos (h4 : σ + 4 ≤ τ) : 1 ≤ e := by
+   have hσ := hc.σ_odd
+@@ -123,8 +121,8 @@
+     · refine ⟨c * 2 ^ e - 1, ⟨r - 1, by omega⟩, ?_, by omega, Or.inr (by push_cast [show 1 ≤ c * 2 ^ e by omega]; ring)⟩
+       obtain ⟨t, ht⟩ := hσ; obtain ⟨t', ht'⟩ := hc.τ_odd
+       omega
+-  obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted h87 hs0o hs01 hs02
+-  obtain ⟨hcen1, hcen2, hle, heq, hfin⟩ := classify hc hs h87 hm hd hs01 hs02
++  obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted hs0o hs01 hs02
++  obtain ⟨hcen1, hcen2, hle, heq, hfin⟩ := classify hc hs hm hd hs01 hs02
+   rcases eq_or_lt_of_le hle with he | he
+   · obtain ⟨rfl, rfl⟩ := heq he; exact hm
+   · exfalso
+diff -ru a/GrayNecklaces/GapSurvivor.lean b/GrayNecklaces/GapSurvivor.lean
+--- a/GrayNecklaces/GapSurvivor.lean	2026-11-27 17:13:50.722725034 -0500
++++ b/GrayNecklaces/GapSurvivor.lean	2026-11-27 17:23:49.806623986 -0500
+@@ -27,9 +27,9 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-  (h9 : TuningNesting) (h4 : σ + 4 ≤ τ)
+-include hc hs h87 h9 h4
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c)
++  (hdisj : MaxWindowDisjoint) (h4 : σ + 4 ≤ τ)
++include hc hs hdisj h4
+ 
+ /-- **Separator.**  An odd mask survivor strictly inside the gap between the central window and
+ the first large window on one side gives a contradiction. -/
+@@ -90,8 +90,8 @@
+       · rw [one_mul]; exact hcwev.sub_odd he'odd
+       · rw [show (cw : ℤ) - -1 * e' = cw + e' by ring]; exact hcwev.add_odd he'odd
+     rw [← hsN] at this; exact (Int.odd_natCast sN).mp this
+-  obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted h87 hsodd h1 h2
+-  obtain ⟨hcen1, hcen2, hle, heq, _⟩ := classify hc hs h87 hm hd h1 h2
++  obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted hsodd h1 h2
++  obtain ⟨hcen1, hcen2, hle, heq, _⟩ := classify hc hs hm hd h1 h2
+   have hj : 1 ≤ j := by have := hm.1.1; omega
+   have hjp := hm.1.2.1
+   have hdelR := hd
+@@ -131,11 +131,11 @@
+         -- disjointness from the central window
+         have hdisj1 : ∀ y : ℝ, ¬ (wT c (p - e) < y ∧ y < wR c (p - e) ∧ wT b j < y ∧ y < wR b j) := by
+           rintro y ⟨y1, y2, y3, y4⟩
+-          obtain ⟨_, hj'⟩ := (central_max hc hs h87 h4).eq_of_overlap h87 h9 hm y1 y2 y3 y4
++          obtain ⟨_, hj'⟩ := hdisj (central_max hc hs h4) hm y1 y2 y3 y4
+           omega
+         have hdisj2 : ∀ y : ℝ, ¬ (wT bw jw < y ∧ y < wR bw jw ∧ wT b j < y ∧ y < wR b j) := by
+           rintro y ⟨y1, y2, y3, y4⟩
+-          obtain ⟨h1'', h2''⟩ := hwm.eq_of_overlap h87 h9 hm y1 y2 y3 y4
++          obtain ⟨h1'', h2''⟩ := hdisj hwm hm y1 y2 y3 y4
+           exact hsame ⟨h1'', h2''⟩
+         rcases hpos with ⟨hη1, h1', h2'⟩ | ⟨hη1, h1', h2'⟩
+         · -- right side: the window lies between `m + RQ` and `cw - Rw q`
+@@ -234,7 +234,7 @@
+       push Not at hlarge
+       have hBQ : 2 * 2 ^ (p - e) ≤ 2 ^ e := by
+         rw [← pow_succ']; exact Nat.pow_le_pow_right (by norm_num) (by omega)
+-      have hfz := frozen hc hs h87 hw3 hmw hmw' hm hd h1 h2 hlarge hBQ
++      have hfz := frozen hc hs hw3 hmw hmw' hm hd h1 h2 hlarge hBQ
+       have hmk := hmask (p - j) (by omega) hlarge
+       -- `oddDist ≤ |s - cen|`
+       obtain ⟨β, hβ⟩ := hm.1.2.2.1
+diff -ru a/GrayNecklaces/MaskSurvivor.lean b/GrayNecklaces/MaskSurvivor.lean
+--- a/GrayNecklaces/MaskSurvivor.lean	2026-11-27 17:13:50.529448293 -0500
++++ b/GrayNecklaces/MaskSurvivor.lean	2026-11-27 17:23:49.806344673 -0500
+@@ -18,22 +18,22 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-  (h9 : TuningNesting) (h4 : σ + 4 ≤ τ)
+-include hc hs h87 h9 h4
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c)
++  (hdisj : MaxWindowDisjoint) (h4 : σ + 4 ≤ τ)
++include hc hs hdisj h4
+ 
+-omit h9 h4 in
++omit hdisj h4 in
+ /-- **Frozen radius.**  A window of scale `t < B` centered near `m` deletes only points within
+ `a t / B` of its center. -/
+ lemma frozen {w b j s : ℕ} (hw3 : 3 * w ≤ 2 ^ e + 1) (hmw : τ ≤ c * 2 ^ e + w)
+     (_hmw' : c * 2 ^ e ≤ σ + w) (hm : IsMaxWin p b j) (hd : Del p b j s) (h1 : σ < s) (h2 : s < τ)
+     (hsmall : p - j < p - e) (hBQ : 2 * 2 ^ (p - e) ≤ 2 ^ e) :
+     2 ^ (p - e) * ((s : ℤ) - (b * 2 ^ (p - j) : ℕ)).natAbs < c * 2 ^ (p - j) := by
+-  obtain ⟨hcen1, hcen2, hle, _, _⟩ := classify hc hs h87 hm hd h1 h2
++  obtain ⟨hcen1, hcen2, hle, _, _⟩ := classify hc hs hm hd h1 h2
+   have hj : 1 ≤ j := by have := hm.1.1; omega
+   have hjp := hm.1.2.1
+   have hep := hs.hep
+-  obtain ⟨hk3, h6⟩ := hs.k_ge hc h87
++  obtain ⟨hk3, h6⟩ := hs.k_ge hc
+   have hdel := (del_iff_nat hj hjp.le).mp hd
+   obtain ⟨t, ht⟩ : ∃ t : ℕ, 2 ^ (p - j) = t := ⟨_, rfl⟩
+   obtain ⟨B, hB⟩ : ∃ B : ℕ, 2 ^ (p - e) = B := ⟨_, rfl⟩
+diff -ru a/GrayNecklaces/Maximal.lean b/GrayNecklaces/Maximal.lean
+--- a/GrayNecklaces/Maximal.lean	2026-11-27 17:13:50.678780142 -0500
++++ b/GrayNecklaces/Maximal.lean	2026-11-27 17:23:49.804957115 -0500
+@@ -46,8 +46,19 @@
+   · obtain ⟨e1, e2⟩ := hm'.2 b j hm.1 h
+     exact ⟨e1.symm, e2.symm⟩
+ 
++/-- Arithmetic input: distinct maximal admissible windows have disjoint interiors. -/
++def MaxWindowDisjoint : Prop :=
++  ∀ {p b j b' j' : ℕ}, IsMaxWin p b j → IsMaxWin p b' j' →
++    ∀ {y : ℝ}, wT b j < y → y < wR b j → wT b' j' < y → y < wR b' j' →
++      b' = b ∧ j' = j
++
++theorem maxWindowDisjoint_of_tuning (h87 : Theorem87) (h9 : TuningNesting) :
++    MaxWindowDisjoint := by
++  intro p b j b' j' hm hm' y h1 h2 h1' h2'
++  exact hm.eq_of_overlap h87 h9 hm' h1 h2 h1' h2'
++
+ /-- The right endpoint of a maximal window is never interior to another admissible window. -/
+-theorem IsMaxWin.not_interior (h87 : Theorem87) (h9 : TuningNesting) {p a k u d : ℕ}
++theorem IsMaxWin.not_interior (hdisj : MaxWindowDisjoint) {p a k u d : ℕ}
+     (hm : IsMaxWin p a k) (hw : IsWin p u d) (h1 : wT u d < wR a k) (h2 : wR a k < wR u d) :
+     False := by
+   obtain ⟨u', d', hm', hle⟩ := exists_maxWin hw
+@@ -64,7 +75,7 @@
+   have hy1' : wT u' d' < y := by
+     have := le_max_right (wT a k) (wT u' d'); simp only [y]; linarith
+   have hy2' : y < wR u' d' := by linarith [hle.2]
+-  obtain ⟨rfl, rfl⟩ := hm.eq_of_overlap h87 h9 hm' hy1 hy2 hy1' hy2'
++  obtain ⟨rfl, rfl⟩ := hdisj hm hm' hy1 hy2 hy1' hy2'
+   linarith [hle.2]
+ 
+ /-- Deletion by any admissible window implies deletion by a maximal one. -/
+diff -ru a/GrayNecklaces/NoLargeWindow.lean b/GrayNecklaces/NoLargeWindow.lean
+--- a/GrayNecklaces/NoLargeWindow.lean	2026-11-27 17:13:50.656029709 -0500
++++ b/GrayNecklaces/NoLargeWindow.lean	2026-11-27 17:23:49.807947918 -0500
+@@ -14,15 +14,15 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-  (h9 : TuningNesting) (h4 : σ + 4 ≤ τ)
+-include hc hs h87 h9 h4
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
++  (hdisj : MaxWindowDisjoint) (h4 : σ + 4 ≤ τ)
++include hc hs h87 hdisj h4
+ 
+ /-- There is no large maximal window between consecutive leaders. -/
+ theorem no_large : ¬ ∃ b j, IsLarge p σ τ e b j := by
+   classical
+   rintro ⟨b0, j0, hl0⟩
+-  obtain ⟨w, hwodd, hw3, hmw', hmw, _⟩ := run_bound hc hs h87 h4
++  obtain ⟨w, hwodd, hw3, hmw', hmw, _⟩ := run_bound hc hs h4
+   set m := c * 2 ^ e with hmdef
+   -- a large center is never `m`
+   have hne : ∀ b j, IsLarge p σ τ e b j → b * 2 ^ (p - j) ≠ m := by
+@@ -50,7 +50,7 @@
+       · have h0' : Nat.find hex = 0 := h0
+         exact absurd (by omega) (hne bw jw hlw)
+       · omega
+-    apply wing_contra hc hs h87 h9 h4 hwodd hw3 hmw' hmw hlw 1 (Or.inl ⟨rfl, hdpos⟩)
++    apply wing_contra hc hs h87 hdisj h4 hwodd hw3 hmw' hmw hlw 1 (Or.inl ⟨rfl, hdpos⟩)
+     intro b j hl hnot ⟨h1, h2⟩
+     rw [min_eq_left hdpos.le] at h1
+     rw [max_eq_right hdpos.le] at h2
+@@ -67,7 +67,7 @@
+     obtain ⟨bw, jw, hlw, hcw⟩ := Nat.find_spec hex
+     have hdpos : bw * 2 ^ (p - jw) < m := by
+       have := hright bw jw hlw; have := hne bw jw hlw; omega
+-    apply wing_contra hc hs h87 h9 h4 hwodd hw3 hmw' hmw hlw (-1) (Or.inr ⟨rfl, hdpos⟩)
++    apply wing_contra hc hs h87 hdisj h4 hwodd hw3 hmw' hmw hlw (-1) (Or.inr ⟨rfl, hdpos⟩)
+     intro b j hl hnot ⟨h1, h2⟩
+     rw [min_eq_right hdpos.le] at h1
+     rw [max_eq_left hdpos.le] at h2
+@@ -77,16 +77,15 @@
+ 
+ end
+ 
+-/-- **The reflection property** at every odd prime length. -/
+-theorem reflectionCore (h87 : Theorem87) (h9 : TuningNesting) {p : ℕ} (hp : p.Prime)
+-    (hodd : Odd p) : ReflectionCore p := by
+-  intro σ τ hσ hτ hlt hnone
+-  have hc : Consec p σ τ := ⟨hp, hodd, hσ, hτ, hlt, hnone⟩
++/-- Reflection from a local window gap at arbitrary length. -/
++theorem reflection_gap (h87 : Theorem87) (hdisj : MaxWindowDisjoint)
++    {p σ τ : ℕ} (hc : OddWindowGap p σ τ) :
++    ∃ e c, Odd c ∧ σ + τ = 2 * (c * 2 ^ e) ∧ c * 2 ^ e ≤ σ + 2 ^ e ∧ σ < c * 2 ^ e := by
++  have hlt := hc.hlt
+   have hσo := hc.σ_odd
+   have hτo := hc.τ_odd
+-  have hτ6 := hc.τ_le h87
+   have h2 : σ + 1 < τ := by obtain ⟨a, ha⟩ := hσo; obtain ⟨b, hb⟩ := hτo; omega
+-  obtain ⟨e, c, hep, h1, h2', h3, h4', hco, hmax⟩ := exists_split h2 (by omega : τ < 2 ^ p)
++  obtain ⟨e, c, hep, h1, h2', h3, h4', hco, hmax⟩ := exists_split h2 hc.τ_lt
+   have hs : Split p σ τ e c := ⟨hep, h1, h2', h3, h4', hco, hmax⟩
+   have hc1 : 1 ≤ c := hco.pos
+   have hlo : c * 2 ^ e ≤ σ + 2 ^ e := by
+@@ -96,13 +95,42 @@
+     omega
+   refine ⟨e, c, hco, ?_, hlo, h1⟩
+   by_cases h4 : σ + 4 ≤ τ
+-  · apply reflection_of_no_large hc hs h87 h4
++  · apply reflection_of_no_large hc hs h4
+     intro b j hm hcen1 hcen2 hfin
+     by_contra hh
+     push Not at hh
+-    exact no_large hc hs h87 h9 h4 ⟨b, j, hm, hcen1, hcen2, hh, hfin⟩
++    exact no_large hc hs h87 hdisj h4 ⟨b, j, hm, hcen1, hcen2, hh, hfin⟩
+   · -- `τ = σ + 2`: the split is `σ + 1`
+     have : τ = σ + 2 := by obtain ⟨a, ha⟩ := hσo; obtain ⟨b, hb⟩ := hτo; omega
+     omega
+ 
++/-- The even word immediately after the left gap index and the odd word at
++    the right gap index differ in exactly one bit. The indices here use the
++    reversed Gray ordering (index = 2^p - rank). -/
++theorem gap_hamming_one (h87 : Theorem87) (hdisj : MaxWindowDisjoint)
++    {p σ τ : ℕ} (hc : OddWindowGap p σ τ) (r t : Rank p)
++    (hr : r.val = 2 ^ p - (σ + 1)) (ht : t.val = 2 ^ p - τ) :
++    DifferInOneBit (grayWord r) (grayWord t) := by
++  obtain ⟨e, c, hco, hsum, hlo, hσlt⟩ := reflection_gap h87 hdisj hc
++  have hτ := hc.τ_lt
++  have hστ := hc.hlt
++  have hτpos := hc.τ_odd.pos
++  have he : e + 1 ≤ p := by
++    by_contra hh
++    have : 2 ^ p ≤ 2 ^ e := Nat.pow_le_pow_right (by norm_num) (by omega)
++    have : 2 ^ e ≤ c * 2 ^ e := Nat.le_mul_of_pos_left _ hco.pos
++    omega
++  apply differInOneBit_of_xor r t (e := e + 1) (by omega) he
++  have hr' : r.val = 2 ^ p - 1 - σ := by omega
++  have ht' : t.val = 2 ^ p - 1 - (τ - 1) := by omega
++  rw [hr', ht', compl_xor p rfl (by omega) (by omega)]
++  exact reflect_xor hco hsum hlo hσlt
++
++/-- The original odd-prime statement is now a wrapper around the local theorem. -/
++theorem reflectionCore (h87 : Theorem87) (h9 : TuningNesting) {p : ℕ} (hp : p.Prime)
++    (hodd : Odd p) : ReflectionCore p := by
++  intro σ τ hσ hτ hlt hnone
++  let hc : Consec p σ τ := ⟨hp, hodd, hσ, hτ, hlt, hnone⟩
++  exact reflection_gap h87 (maxWindowDisjoint_of_tuning h87 h9) (hc.toOddWindowGap h87)
++
+ end GrayNecklaces
+diff -ru a/GrayNecklaces/Reflection.lean b/GrayNecklaces/Reflection.lean
+--- a/GrayNecklaces/Reflection.lean	2026-11-27 17:13:50.714270487 -0500
++++ b/GrayNecklaces/Reflection.lean	2026-11-27 17:23:49.806273386 -0500
+@@ -14,23 +14,23 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-  (h9 : TuningNesting) (h4 : σ + 4 ≤ τ)
+-include hc hs h87 h9 h4
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c)
++  (hdisj : MaxWindowDisjoint) (h4 : σ + 4 ≤ τ)
++include hc hs hdisj h4
+ 
+-omit h9 in
++omit hdisj in
+ /-- The reflection of a deletion by a window of scale below `B` about `m`. -/
+ lemma reflect_del {w b j s : ℕ} (hw3 : 3 * w ≤ 2 ^ e + 1) (hmw : τ ≤ c * 2 ^ e + w)
+     (hmw' : c * 2 ^ e ≤ σ + w) (hm : IsMaxWin p b j) (hd : Del p b j s) (h1 : σ < s) (h2 : s < τ)
+     (hfin : p - j < e) (hsmall : p - j < p - e) :
+     ∃ b', IsWin p b' j ∧ Del p b' j (2 * (c * 2 ^ e) - s) := by
+-  obtain ⟨hcen1, hcen2, hle, _, h5⟩ := classify hc hs h87 hm hd h1 h2
++  obtain ⟨hcen1, hcen2, hle, _, h5⟩ := classify hc hs hm hd h1 h2
+   have h5 := h5 hfin
+   have hj : 1 ≤ j := by have := hm.1.1; omega
+   have hjp := hm.1.2.1
+   have hep := hs.hep
+-  have h6 := hs.six_m hc h87
+-  have h8 := hs.eight_Q hc h87
++  have h6 := hs.six_m hc
++  have h8 := hs.eight_Q hc
+   have hc1 : 1 ≤ c := hs.hodd.pos
+   obtain ⟨β, hβ⟩ := hm.1.2.2.1
+   obtain ⟨γ, hγ⟩ := hs.hodd
+@@ -114,34 +114,36 @@
+     generalize c * Q = m at *
+     rcases le_abs.mp hdistZ with h | h <;> omega
+ 
+-omit h9 in
++omit hdisj in
+ /-- **Reflection.**  If no maximal window centered between the leaders has a scale in
+ `[B, Q)`, the leaders are mirror images about `m`. -/
+ theorem reflection_of_no_large
+     (hnl : ∀ b j, IsMaxWin p b j → σ < b * 2 ^ (p - j) → b * 2 ^ (p - j) < τ → p - j < e →
+       p - j < p - e) :
+     σ + τ = 2 * (c * 2 ^ e) := by
+-  obtain ⟨w, hwodd, hw3, hmw', hmw, hRw⟩ := run_bound hc hs h87 h4
+-  have h6 := hs.six_m hc h87
+-  have h8 := hs.eight_Q hc h87
++  obtain ⟨w, hwodd, hw3, hmw', hmw, hRw⟩ := run_bound hc hs h4
++  have h6 := hs.six_m hc
++  have h8 := hs.eight_Q hc
+   have hc1 : 1 ≤ c := hs.hodd.pos
+   have hmQ : 2 ^ e ≤ c * 2 ^ e := Nat.le_mul_of_pos_left _ hc1
+   have he1 := hs.e_pos hc h4
+   have hmev : Even (c * 2 ^ e) := (Nat.even_pow.mpr ⟨even_two, by omega⟩).mul_left c
+   have hep := hs.hep
+   -- reflections of deleted points are not leaders
+-  have key : ∀ s, Odd s → σ < s → s < τ → ¬ IsLeader (2 ^ p - 1) (2 * (c * 2 ^ e) - s) := by
++  have key : ∀ s, Odd s → σ < s → s < τ →
++      ∃ b j, IsWin p b j ∧ Del p b j (2 * (c * 2 ^ e) - s) ∧
++        (b * 2 ^ (p - j) < τ ∨ 2 * (p - j) < p) := by
+     intro s hso h1 h2
+     have hsm : s ≤ 2 * (c * 2 ^ e) := by omega
+     have hodd' : Odd (2 * (c * 2 ^ e) - s) := by
+       obtain ⟨r, hr⟩ := hso; exact ⟨c * 2 ^ e - r - 1, by omega⟩
+-    have h3 : 3 * (2 * (c * 2 ^ e) - s) < 2 ^ p := by omega
+-    obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted h87 hso h1 h2
+-    obtain ⟨hcen1, hcen2, hle, heq, _⟩ := classify hc hs h87 hm hd h1 h2
++    obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted hso h1 h2
++    obtain ⟨hcen1, hcen2, hle, heq, _⟩ := classify hc hs hm hd h1 h2
+     rcases eq_or_lt_of_le hle with he | he
+     · obtain ⟨hbc, hjk⟩ := heq he
+       rw [hbc, hjk] at hd hm
+-      apply hc.not_leader_of_del h87 hm.1 _ h3
++      have hcen : c * 2 ^ (p - (p - e)) < τ := by simpa [show p - (p - e) = e by omega] using hs.h2
++      refine ⟨c, p - e, hm.1, ?_, Or.inl hcen⟩
+       have hdel := (del_iff (j := p - e) (by omega) (by omega)).mp hd
+       rw [show p - (p - e) = e by omega] at hdel
+       apply (del_iff (j := p - e) (by omega) (by omega)).mpr
+@@ -150,23 +152,25 @@
+       have : ((2 * (c * 2 ^ e) - s : ℕ) : ℝ) - c * 2 ^ e = -((s : ℝ) - c * 2 ^ e) := by
+         push_cast [hsm]; ring
+       rw [this, abs_neg]; exact hdel.2
+-    · obtain ⟨b', hw', hd'⟩ := reflect_del hc hs h87 h4 hw3 hmw hmw' hm hd h1 h2 he
++    · obtain ⟨b', hw', hd'⟩ := reflect_del hc hs h4 hw3 hmw hmw' hm hd h1 h2 he
+         (hnl b j hm hcen1 hcen2 he)
+-      exact hc.not_leader_of_del h87 hw' hd' h3
++      exact ⟨b', j, hw', hd', Or.inr (by have := hnl b j hm hcen1 hcen2 he; omega)⟩
+   rcases lt_trichotomy (σ + τ) (2 * (c * 2 ^ e)) with hlt | heq | hgt
+   · exfalso
+     have := key (2 * (c * 2 ^ e) - τ) (by
+         obtain ⟨r, hr⟩ := hc.τ_odd; exact ⟨c * 2 ^ e - r - 1, by have := hs.h2; omega⟩)
+       (by omega) (by have := hs.h2; omega)
+     rw [show 2 * (c * 2 ^ e) - (2 * (c * 2 ^ e) - τ) = τ by have := hs.h2; omega] at this
+-    exact this hc.hτ
++    obtain ⟨b, j, hw, hd, hg⟩ := this
++    exact hc.right_safe hw (hg.imp Nat.le_of_lt id) hd
+   · exact heq
+   · exfalso
+     have := key (2 * (c * 2 ^ e) - σ) (by
+         obtain ⟨r, hr⟩ := hc.σ_odd; exact ⟨c * 2 ^ e - r - 1, by have := hs.h1; omega⟩)
+       (by have := hs.h1; omega) (by omega)
+     rw [show 2 * (c * 2 ^ e) - (2 * (c * 2 ^ e) - σ) = σ by have := hs.h1; omega] at this
+-    exact this hc.hσ
++    obtain ⟨b, j, hw, hd, _⟩ := this
++    exact hc.left_safe hw hd
+ 
+ end
+ 
+diff -ru a/GrayNecklaces/RunBound.lean b/GrayNecklaces/RunBound.lean
+--- a/GrayNecklaces/RunBound.lean	2026-11-27 17:13:50.553641846 -0500
++++ b/GrayNecklaces/RunBound.lean	2026-11-27 17:23:49.806124530 -0500
+@@ -14,13 +14,13 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-  (h9 : TuningNesting) (h4 : σ + 4 ≤ τ)
+-include hc hs h87 h9 h4
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c)
++  (hdisj : MaxWindowDisjoint) (h4 : σ + 4 ≤ τ)
++include hc hs hdisj h4
+ 
+-omit h9 h4 in
++omit hdisj h4 in
+ lemma Split.k_ge : 3 ≤ p - e ∧ 6 * c < 2 ^ (p - e) := by
+-  have h6 := hs.six_m hc h87
++  have h6 := hs.six_m hc
+   have hpe : 2 ^ p = 2 ^ e * 2 ^ (p - e) := by rw [← pow_add]; congr 1; have := hs.hep; omega
+   rw [hpe] at h6
+   have h6' : 6 * c < 2 ^ (p - e) := by
+@@ -33,28 +33,28 @@
+   omega
+ 
+ /-- The central window satisfies the hypotheses of the covering lemma. -/
+-theorem central_struct : Central c (p - e) := by
+-  have hm := central_max hc hs h87 h4
++theorem central_struct (h87 : Theorem87) : Central c (p - e) := by
++  have hm := central_max hc hs h4
+   have hgood := hm.good h87
+-  obtain ⟨hk3, h6⟩ := hs.k_ge hc h87
++  obtain ⟨hk3, h6⟩ := hs.k_ge hc
+   exact {
+     hk := hk3
+     ha := hs.hodd
+     h6 := h6
+     lead := hgood.2.1
+     prim := hgood.2.2
+-    anti := anti_of_max h87 h9 hm h6 hk3
++    anti := anti_of_max h87 hdisj hm h6 hk3
+     maxi := fun u d hd2 hdk hu hu3 h1 h2 =>
+-      hm.not_interior h87 h9 ⟨hd2, by have := hs.hep; omega, hu, hu3⟩ h1 h2 }
++      hm.not_interior hdisj ⟨hd2, by have := hs.hep; omega, hu, hu3⟩ h1 h2 }
+ 
+-omit h9 h4 in
++omit hdisj h4 in
+ /-- Points `m ± w` near the center cannot be deleted. -/
+ lemma not_del_near {w n0 : ℕ} (hn0 : 1 ≤ n0) (hn0e : n0 ≤ e) (hw : w = wMid (n0 - 1))
+     (hRw : wR c (p - e) * 2 ^ e ≤ w) {s : ℕ} (hsodd : Odd s) (h1 : σ < s) (h2 : s < τ)
+     (hsw : (s : ℤ) = c * 2 ^ e + w ∨ (s : ℤ) = c * 2 ^ e - w) :
+     ¬ ∃ b j, IsMaxWin p b j ∧ Del p b j s := by
+   rintro ⟨b, j, hm, hd⟩
+-  obtain ⟨hcen1, hcen2, hle, heq, hfin⟩ := classify hc hs h87 hm hd h1 h2
++  obtain ⟨hcen1, hcen2, hle, heq, hfin⟩ := classify hc hs hm hd h1 h2
+   have hw3 := (wMid_spec (n0 - 1)).1
+   rw [show n0 - 1 + 1 = n0 by omega] at hw3
+   rw [← hw] at hw3
+@@ -149,13 +149,13 @@
+           linarith
+       omega
+ 
+-omit h9 in
++omit hdisj in
+ /-- **The bound on the run.** -/
+ theorem run_bound : ∃ w : ℕ, Odd w ∧ 3 * w ≤ 2 ^ e + 1 ∧ c * 2 ^ e ≤ σ + w ∧
+     τ ≤ c * 2 ^ e + w ∧ wR c (p - e) * 2 ^ e ≤ w := by
+   classical
+   have he1 := hs.e_pos hc h4
+-  obtain ⟨hk3, h6⟩ := hs.k_ge hc h87
++  obtain ⟨hk3, h6⟩ := hs.k_ge hc
+   set k := p - e
+   set RQ := wR c k * 2 ^ e
+   have hRpos : 0 < RQ := mul_pos (wR_pos hs.hodd.pos (by omega)) (by positivity)
+@@ -207,16 +207,16 @@
+     have hodd' : Odd (c * 2 ^ e - w) := by
+       obtain ⟨r, hr⟩ := hmeven; obtain ⟨t, ht⟩ := hwodd; exact ⟨r - t - 1, by omega⟩
+     have h2 : c * 2 ^ e - w < τ := by have := hs.h2; omega
+-    obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted h87 hodd' h1 h2
+-    exact not_del_near hc hs h87 hn01 hn0e rfl hRw hodd' h1 h2
++    obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted hodd' h1 h2
++    exact not_del_near hc hs hn01 hn0e rfl hRw hodd' h1 h2
+       (Or.inr (by push_cast [show w ≤ c * 2 ^ e by omega]; ring)) ⟨b, j, hm, hd⟩
+   · -- `τ ≤ m + w`
+     by_contra hh
+     push Not at hh
+     have h1 : σ < c * 2 ^ e + w := by have := hs.h1; omega
+     have hodd' : Odd (c * 2 ^ e + w) := hmeven.add_odd hwodd
+-    obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted h87 hodd' h1 hh
+-    exact not_del_near hc hs h87 hn01 hn0e rfl hRw hodd' h1 hh
++    obtain ⟨b, j, hm, hd⟩ := hc.gap_deleted hodd' h1 hh
++    exact not_del_near hc hs hn01 hn0e rfl hRw hodd' h1 hh
+       (Or.inl (by push_cast; ring)) ⟨b, j, hm, hd⟩
+ 
+ end
+diff -ru a/GrayNecklaces/WingArithmetic.lean b/GrayNecklaces/WingArithmetic.lean
+--- a/GrayNecklaces/WingArithmetic.lean	2026-11-27 17:13:50.705535334 -0500
++++ b/GrayNecklaces/WingArithmetic.lean	2026-11-27 17:23:49.805107442 -0500
+@@ -13,7 +13,7 @@
+ open Tiozzo
+ 
+ /-- Distinct maximal windows are ordered by their centers. -/
+-lemma maxwin_order (h87 : Theorem87) (h9 : TuningNesting) {p b1 j1 b2 j2 : ℕ}
++lemma maxwin_order (hdisj : MaxWindowDisjoint) {p b1 j1 b2 j2 : ℕ}
+     (hm1 : IsMaxWin p b1 j1) (hm2 : IsMaxWin p b2 j2) (hne : ¬ (b1 = b2 ∧ j1 = j2))
+     (hlt : (b1 : ℝ) / 2 ^ j1 < b2 / 2 ^ j2) : wR b1 j1 ≤ wT b2 j2 := by
+   by_contra hh
+@@ -27,7 +27,7 @@
+   set y := (max (wT b1 j1) (wT b2 j2) + min (wR b1 j1) (wR b2 j2)) / 2
+   have hmx : max (wT b1 j1) (wT b2 j2) < min (wR b1 j1) (wR b2 j2) := by
+     apply max_lt <;> apply lt_min <;> linarith
+-  obtain ⟨e1, e2⟩ := hm1.eq_of_overlap h87 h9 hm2 (y := y)
++  obtain ⟨e1, e2⟩ := hdisj hm1 hm2 (y := y)
+     (by have := le_max_left (wT b1 j1) (wT b2 j2); simp only [y]; linarith)
+     (by have := min_le_left (wR b1 j1) (wR b2 j2); simp only [y]; linarith)
+     (by have := le_max_right (wT b1 j1) (wT b2 j2); simp only [y]; linarith)
+diff -ru a/GrayNecklaces/WingContradiction.lean b/GrayNecklaces/WingContradiction.lean
+--- a/GrayNecklaces/WingContradiction.lean	2026-11-27 17:13:50.725781405 -0500
++++ b/GrayNecklaces/WingContradiction.lean	2026-11-27 17:23:49.806906172 -0500
+@@ -14,9 +14,9 @@
+ 
+ section
+ 
+-variable {p σ τ e c : ℕ} (hc : Consec p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
+-  (h9 : TuningNesting) (h4 : σ + 4 ≤ τ)
+-include hc hs h87 h9 h4
++variable {p σ τ e c : ℕ} (hc : OddWindowGap p σ τ) (hs : Split p σ τ e c) (h87 : Theorem87)
++  (hdisj : MaxWindowDisjoint) (h4 : σ + 4 ≤ τ)
++include hc hs h87 hdisj h4
+ 
+ set_option maxHeartbeats 2000000 in
+ /-- **No first large wing.**  The arithmetic of a first large window (`v`, `ℓ ≥ 2`, `c ≥ b`)
+@@ -32,9 +32,9 @@
+   have hwing' := hwing
+   obtain ⟨hwm, hwσ, hwτ, hwk, hwe⟩ := hwing
+   have hep := hs.hep
+-  have hcen := central_struct hc hs h87 h9 h4
+-  have hcm := central_max hc hs h87 h4
+-  obtain ⟨hk3, h6⟩ := hs.k_ge hc h87
++  have hcen := central_struct hc hs hdisj h4 h87
++  have hcm := central_max hc hs h4
++  obtain ⟨hk3, h6⟩ := hs.k_ge hc
+   have hc1 : 1 ≤ c := hs.hodd.pos
+   have hjw1 : 1 ≤ jw := by have := hwm.1.1; omega
+   have hjwp := hwm.1.2.1
+@@ -153,7 +153,7 @@
+         rw [← center_real (p := p) (b := c) (j := k) (by omega),
+           ← center_real (p := p) (b := bw) (j := jw) hjwp.le, hpk]
+         apply div_lt_div_of_pos_right _ hN; exact_mod_cast hlt
+-      have := maxwin_order h87 h9 hcm hwm hne hlt'
++      have := maxwin_order hdisj hcm hwm hne hlt'
+       have := mul_le_mul_of_nonneg_left this hN.le
+       rw [hcR, hwT'] at this
+       rw [hmR, hcwR]; push_cast; linarith
+@@ -161,7 +161,7 @@
+         rw [← center_real (p := p) (b := c) (j := k) (by omega),
+           ← center_real (p := p) (b := bw) (j := jw) hjwp.le, hpk]
+         apply div_lt_div_of_pos_right _ hN; exact_mod_cast hlt
+-      have := maxwin_order h87 h9 hwm hcm hne' hlt'
++      have := maxwin_order hdisj hwm hcm hne' hlt'
+       have := mul_le_mul_of_nonneg_left this hN.le
+       rw [hcT, hwR'] at this
+       rw [hmR, hcwR]; push_cast; linarith
+@@ -252,7 +252,7 @@
+   have hsep : ∀ e' : ℤ, Odd e' → wR bw jw * q < e' → (e' : ℝ) < q * ccZ / (B - 1) →
+       (∀ g, 1 ≤ g → g < k → (c : ℤ) * 2 ^ g ≤ B * oddDist (2 ^ g) e') → False := by
+     intro e' ho hL hU' hmask
+-    refine sep_contra hc hs h87 h9 h4 (w := w) (by rw [hQ]; exact hw3) hmw hmw' hwing' η hη hfirst
++    refine sep_contra hc hs hdisj h4 (w := w) (by rw [hQ]; exact hw3) hmw hmw' hwing' η hη hfirst
+       e' ho ?_ ?_ ?_
+     · rw [← hhhdef, hqR]; exact hL
+     · rw [hQR]; rw [← hU] at hU'; exact hU'

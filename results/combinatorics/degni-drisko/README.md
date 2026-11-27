@@ -1,18 +1,22 @@
-# Gray-ordered binary necklaces at arbitrary lengths
+# Degni–Drisko all-length research manuscript and verification package
 
-**Status:** All-length proof candidate (27 November 2026);
+The target is the original 2007 Conjecture 3.12 for reverse binary reflected Gray order, at every length, with the proper odd-primitive-power predecessor exception. This is not a prime-length-only or rotation-invariant approximation.
 
-**Source:** C. Degni and A. A. Drisko, *Gray-ordered binary necklaces*, Electronic Journal of Combinatorics 14 (2007), R7, [Conjecture 3.12](https://doi.org/10.37236/926).
+## What was checked
 
-For every positive length n, consecutive canonical binary necklaces in reverse reflected Gray order have Hamming distance one unless the predecessor is a proper power of an odd primitive necklace.
+- The written argument, including the imported local reflection proof, was independently audited in two nonoverlapping passes. The key necessary quantifier was made explicit: the exceptional endpoint is deleted by exactly one **admissible** window, not merely by a unique maximal one. The weaker reading has a concrete counterexample. The actual first-entry calculation establishes the stronger condition.
+- Three standalone Lean 4.36.0 files passed with `--trust=0`. They give an exact executable statement of the original conjecture with two kernel-proved small lengths, the Gray-rank Hamming step, and the final reflection argument with scale/separation proofs under its explicit coverage hypotheses.
+- The 30-module companion project passed native Lean 4.36.0. Its generalized `reflection_gap` and `gap_hamming_one` do not assume prime length. They do take the stated Tiozzo input, maximal-window disjointness, and local deletion properties as explicit arguments. The written manuscript establishes their applicability. The checked declarations use only the standard Lean axioms, with no sorryAx.
+- Independent finite replays check 1,402,934 ordinary gaps and 1,178 exactly-one-window exceptional gaps through length 25, plus 427,614 direct comparisons with the original finite prefix-order interval definition. These are diagnostic evidence, not mathematical proofs for all sizes.
 
-The proposed argument eliminates periodic endpoints, uses an exact finite sieve of symmetric intervals, and extends the previously developed odd-prime local reflection argument to occupied-interval boundaries. The exceptional endpoint must be deleted by exactly one admissible window, not just one maximal window.
+The paper is in `manuscript/` (PDF and editable LaTeX). The audits are in `audit/`; comparison scripts and exact outputs are in `replay/`. The candidate was not submitted externally. Do not describe the conjecture as fully formalized in Lean: the complete necklace-to-window connection is written mathematics, not a compiled theorem proving the scope-lock declaration.
 
-## Verification reported in the supplied package
+## Standalone replay
 
-- Three standalone Lean 4.36.0 files passed with `--trust=0`, covering the executable conjecture statement, initial lengths, Gray-rank step and conditional endpoint reflection.
-- The 30-module companion project reportedly checks generalized `reflection_gap` and `gap_hamming_one` under explicit geometric hypotheses.
-- Finite replays report 1,402,934 ordinary gaps, 1,178 exceptional gaps through length 25 and 427,614 prefix-order interval comparisons. These are diagnostic, not inputs to the universal proof.
+Use Lean 4.36.0; no Mathlib is needed for these three files:
 
-The full necklace-to-window reduction is written mathematics and is not formalized end to end. The manuscript credits the earlier odd-prime result and is an AI-assisted research draft, not a statement of publication or priority.
+```bash
+bash lean/standalone/check.sh
+```
 
+The pinned companion project is separate. Its patch modifies the previous public odd-prime code, credits that prior work, and moves primality out of the local geometry. See `lean/refactor/README.md` for project-level dependencies and replay.
