@@ -2,20 +2,38 @@
 
 Each result here comes with a paper, the code and data that back it, and a replay script. Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.
 
-**1 result** · **1 field** · **2 open targets**
+**4 results** · **2 fields** · **14 open targets**
 
 ## Papers
+
+<table><tr>
+<td width="46%" valign="top"><a href="results/graph-theory/line-dumbbell/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/line-dumbbell-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/line-dumbbell-light.png"><img src="assets/cards/line-dumbbell-light.png" alt="First page of A small-order counterexample to the line-graph dumbbell conjecture" width="100%"></picture></a></td>
+<td valign="top"><sub>GRAPH THEORY · COUNTEREXAMPLE</sub><br><h3>Line-graph dumbbell conjecture</h3>At order three, every dumbbell under the two-clique construction has line-graph Wiener index 1. The triangle has score 3. This addresses the all-orders statement.<br><br><b>Status</b> Disproved · Not yet independently refereed<br><b>Evidence</b> Written proof + Lean kernel replay + independent finite checks<br><b>Question from</b> Martin Knor, Riste Škrekovski, Aleksandra Tepeh, Conjecture 7.9 (2016); restated as Conjecture 69 (2024)<br><br><a href="results/graph-theory/line-dumbbell/paper.pdf">PDF</a> · <a href="results/graph-theory/line-dumbbell/Proof.lean">Lean</a> · <a href="results/graph-theory/line-dumbbell/verify.py">Python</a> · <a href="results/graph-theory/line-dumbbell/verification.txt">Audit</a> · <a href="results/graph-theory/line-dumbbell/README.md">Entry</a></td>
+</tr></table>
+
+<table><tr>
+<td width="46%" valign="top"><a href="results/graph-theory/forced-path/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/forced-path-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/forced-path-light.png"><img src="assets/cards/forced-path-light.png" alt="First page of Forcing long paths in minimum Wiener index orientations" width="100%"></picture></a></td>
+<td valign="top"><sub>GRAPH THEORY · FULL PROOF</sub><br><h3>Forced paths in minimum Wiener orientations</h3>For every k ≥ 3, a finite 3-colorable graph forces a directed path of length k in every minimum Wiener index orientation.<br><br><b>Status</b> Proved · Not yet independently refereed<br><b>Evidence</b> Written proof + Lean kernel replay + independent finite checks<br><b>Question from</b> Yibin Fang, Yubin Gao, Conjecture 19 in the 2024 survey<br><br><a href="results/graph-theory/forced-path/paper.pdf">PDF</a> · <a href="results/graph-theory/forced-path/Proof.lean">Lean</a> · <a href="results/graph-theory/forced-path/verify.py">Python</a> · <a href="results/graph-theory/forced-path/verification.txt">Audit</a> · <a href="results/graph-theory/forced-path/README.md">Entry</a></td>
+</tr></table>
 
 <table><tr>
 <td width="46%" valign="top"><a href="results/phylogenetics/fischer-k3/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/fischer-k3-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/fischer-k3-light.png"><img src="assets/cards/fischer-k3-light.png" alt="First page of Maximum parsimony recovers every binary tree from its score-three characters at the sharp bound n ≥ 12" width="100%"></picture></a></td>
 <td valign="top"><sub>PHYLOGENETICS · SHARP CASE OF A CONJECTURE</sub><br><h3>Fischer&#x27;s parsimony conjecture at k = 3</h3>For every n ≥ 12, a binary tree is the unique maximum-parsimony tree for the alignment of all its score-three characters. This is the k = 3 case of Fischer&#x27;s Conjecture 2, at exactly the predicted bound.<br><br><b>Status</b> Proved · Not yet independently refereed<br><b>Evidence</b> Hybrid: written proof + exact computation + Lean lemmas<br><b>Question from</b> Mareike Fischer, Conjecture 2<br><br><a href="results/phylogenetics/fischer-k3/paper.pdf">PDF</a> · <a href="results/phylogenetics/fischer-k3/Proof.lean">Lean</a> · <a href="results/phylogenetics/fischer-k3/verify.py">Python</a> · <a href="results/phylogenetics/fischer-k3/verification.txt">Audit</a> · <a href="results/phylogenetics/fischer-k3/README.md">Entry</a></td>
 </tr></table>
 
+<table><tr>
+<td width="46%" valign="top"><a href="results/graph-theory/coloring-gap/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/coloring-gap-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/coloring-gap-light.png"><img src="assets/cards/coloring-gap-light.png" alt="First page of A strict gap between minimum Wiener orientations and coloring-induced orientations" width="100%"></picture></a></td>
+<td valign="top"><sub>GRAPH THEORY · FULL PROOF</sub><br><h3>The coloring gap for minimum Wiener orientations</h3>For every k ≥ 3, a finite 3-colorable graph has smaller minimum Wiener index than every orientation induced by a proper k-coloring.<br><br><b>Status</b> Proved · Not yet independently refereed<br><b>Evidence</b> Written proof + Lean kernel replay + independent finite checks<br><b>Question from</b> Yibin Fang, Yubin Gao, Conjecture 20 in the 2024 survey<br><br><a href="results/graph-theory/coloring-gap/paper.pdf">PDF</a> · <a href="results/graph-theory/coloring-gap/Proof.lean">Lean</a> · <a href="results/graph-theory/coloring-gap/verify.py">Python</a> · <a href="results/graph-theory/coloring-gap/verification.txt">Audit</a> · <a href="results/graph-theory/coloring-gap/README.md">Entry</a></td>
+</tr></table>
+
 ## Evidence ledger
 
 | Problem and source | Result | Written | Computed | Lean 4 axioms | Artifacts |
 |---|---|:---:|:---:|---|---|
+| [Line-graph dumbbell conjecture](results/graph-theory/line-dumbbell/README.md) · Selected topics on Wiener index | Disproved | ○ | ○ | `propext`, `Classical.choice`, `Quot.sound` (finite certificate for all dumbbell parameters at order three) | [PDF](results/graph-theory/line-dumbbell/paper.pdf) · [Lean](results/graph-theory/line-dumbbell/Proof.lean) · [Python](results/graph-theory/line-dumbbell/verify.py) · [Audit](results/graph-theory/line-dumbbell/verification.txt) |
+| [Forced paths in minimum Wiener orientations](results/graph-theory/forced-path/README.md) · [Gao 2017](https://doi.org/10.1016/j.dam.2017.07.007) | Proved | ○ | ○ | `propext`, `Classical.choice`, `Quot.sound` (full existential statement) | [PDF](results/graph-theory/forced-path/paper.pdf) · [Lean](results/graph-theory/forced-path/Proof.lean) · [Python](results/graph-theory/forced-path/verify.py) · [Audit](results/graph-theory/forced-path/verification.txt) |
 | [Fischer's parsimony conjecture at k = 3](results/phylogenetics/fischer-k3/README.md) · [Fischer 2024](https://doi.org/10.1007/s00026-024-00725-y) | Proved | ● | ● | `propext`, `Quot.sound` (supporting lemmas) | [PDF](results/phylogenetics/fischer-k3/paper.pdf) · [Lean](results/phylogenetics/fischer-k3/Proof.lean) · [Python](results/phylogenetics/fischer-k3/verify.py) · [Audit](results/phylogenetics/fischer-k3/verification.txt) |
+| [The coloring gap for minimum Wiener orientations](results/graph-theory/coloring-gap/README.md) · [Gao 2017](https://doi.org/10.1016/j.dam.2017.07.007) | Proved | ○ | ○ | `propext`, `Classical.choice`, `Quot.sound` (full existential statement) | [PDF](results/graph-theory/coloring-gap/paper.pdf) · [Lean](results/graph-theory/coloring-gap/Proof.lean) · [Python](results/graph-theory/coloring-gap/verify.py) · [Audit](results/graph-theory/coloring-gap/verification.txt) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
@@ -33,6 +51,18 @@ Problems under active attack. Status changes only when a full entry lands in `re
 |---|---|---|---|---|
 | Fischer's Conjecture 2 for k ≥ 4 | Phylogenetics | [Fischer, Ann. Comb. 2024](https://doi.org/10.1007/s00026-024-00725-y) | Open | Known for k ≤ 3 at n ≥ 3k + 3. The pendant-flip counting gives every k ≥ 2 at n ≥ max(48(k−1)², 2^k (k−1)). |
 | RNA designability with three helices of length two | RNA structure | [Jogalekar, arXiv 2608.25194](https://arxiv.org/abs/2608.25194) | In progress | Watson–Crick model, no isolated pairs. Up to two short helices is known. The three-helix case is under investigation. |
+| Parsimony States | Phylogenetics | [Problem source](https://arxiv.org/pdf/2506.09888) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Chemical Regularity | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Signed Double Star | Graph theory | [Problem source](https://arxiv.org/abs/2106.11869) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Orchard Containment | Phylogenetics | [Problem source](https://pure.tudelft.nl/ws/portalfiles/portal/101018093/final_version_2610.pdf) | In progress | Lean certificate under the arc-multiset convention. Source correspondence for the contraction convention remains open. |
+| Maximum Diameter | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Minimum Diameter | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Even Budget | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Odd Budget | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Acyclic Minimum | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Chordal Maximum | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Odd Cycle | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
+| Line Barbell | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 
 ## How a result is certified
 

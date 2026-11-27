@@ -1,0 +1,33 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!70!black,urlcolor=teal!70!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A small-order counterexample to the line-graph dumbbell conjecture}
+\author{Pomirleanu Vlad-Andrei}
+\date{November 2026}
+\begin{document}
+\begin{abstract}
+The line graph of the triangle has Wiener index \(3\), whereas each order-three dumbbell built from two disjoint nonempty cliques and a joining path has line-graph Wiener index \(1\). This disproves the all-orders formulation in Conjecture 69 of Knor, \v{S}krekovski and Tepeh.
+\end{abstract}
+\maketitle
+\section{Background}
+Gutman posed the extremal line-graph problem in 1996. Dankelmann, Gutman, Mukwembi and Swart subsequently studied the edge-Wiener index, which is the Wiener index of the line graph under the convention used here. Knor, \v{S}krekovski and Tepeh proposed the dumbbell claim as Conjecture~7.9 in their 2016 survey and restated it as Conjecture~69 in 2024. Both versions are stated without a large-order qualifier.
+
+\begin{theorem}
+At order three no dumbbell attains the maximum Wiener index of the line graph among connected simple graphs.
+\end{theorem}
+\begin{proof}
+Every edge of the path joining the two cliques is a bridge. This applies also when the path is a single edge and when an end clique has one vertex. A connected simple graph on three vertices with a bridge has exactly two edges, since the sole three-edge graph is the triangle and has no bridges. Thus every eligible dumbbell is \(P_3\) and its line graph is \(K_2\), with Wiener index \(1\). The triangle is a competitor and all its edges meet pairwise, so its line graph is \(K_3\), with Wiener index \(3\).
+\end{proof}
+The \href{https://arxiv.org/abs/2303.11405}{survey} states the claim at order \(n\) without a large-order restriction. The counterexample addresses that wording. It leaves any sufficiently-large-order version open here. Counting the triangle as a dumbbell would require dropping the source construction by two disjoint nonempty cliques.
+
+\section*{Verification}
+The Lean certificate checks all positive clique sizes \(a,b\) and nonnegative internal path sizes \(c\) satisfying \(a+b+c=3\). A separate Python enumeration checks the bridge obstruction using shortest distances in the original graph. The written proof gives the correspondence between the parameter model and the source's dumbbell definition.
+\begin{thebibliography}{9}
+\bibitem{gutman} I. Gutman, \emph{Distance of line graphs}, Graph Theory Notes of New York 31 (1996), 49--52.
+\bibitem{dankelmann} P. Dankelmann, I. Gutman, S. Mukwembi and H. C. Swart, \emph{The edge-Wiener index of a graph}, Discrete Mathematics 309 (2009), 3452--3457.
+\bibitem{earlier} M. Knor, R. \v{S}krekovski and A. Tepeh, \emph{Mathematical aspects of Wiener index}, Ars Mathematica Contemporanea 11 (2016), 327--352.
+\bibitem{survey} M. Knor, R. \v{S}krekovski and A. Tepeh, \emph{Selected topics on Wiener index}, Ars Mathematica Contemporanea (2024), \href{https://arxiv.org/abs/2303.11405}{arXiv:2303.11405}.
+\end{thebibliography}
+\end{document}

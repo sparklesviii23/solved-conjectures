@@ -1,0 +1,35 @@
+# Forcing long paths in minimum Wiener index orientations
+
+**Proved** · Full proof · Graph theory · Verified 2026-11-27
+
+For every k ≥ 3, a finite 3-colorable graph forces a directed path of length k in every minimum Wiener index orientation.
+
+[PDF](paper.pdf) · [Lean](Proof.lean) · [Python](verify.py) · [Audit](verification.txt) · [TeX](paper.tex) · [Replay](verify.sh) · [Notes](notes/) · [Code and data](replay/)
+
+Question posed by Yibin Fang, Yubin Gao in [Counterexamples to the conjecture on orientations of graphs with minimum Wiener index](https://doi.org/10.1016/j.dam.2017.07.007), Discrete Applied Mathematics (2017), Conjecture 19 in the 2024 survey.
+
+## Statement
+
+For every k ≥ 3, a finite 3-colorable graph forces a directed path of length k in every minimum Wiener index orientation.
+
+## Verification
+
+Lean 4.34.0-rc1 (Lean core and Std) compiles every module with warnings as errors. Lean scope: full existential statement.
+
+```text
+'ForcedPath.Vertex.forcedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Replayed by Lean and leanchecker. A separate Python program reproduces finite checks.
+
+Review status: Not yet independently refereed.
+
+## Reproduce
+
+From the repository root:
+
+```sh
+bash results/graph-theory/forced-path/verify.sh
+```
+
+[Back to the catalog](../../../README.md)

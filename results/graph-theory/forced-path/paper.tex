@@ -1,0 +1,37 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!70!black,urlcolor=teal!70!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Forcing long paths in minimum Wiener index orientations}
+\author{Pomirleanu Vlad-Andrei}
+\date{November 2026}
+\begin{document}
+\begin{abstract}
+For every \(k\ge3\) we construct a finite three-colorable graph in which every minimum Wiener index orientation contains a directed path of length \(k\). This proves a conjecture posed by Fang and Gao in 2017 and reproduced as Conjecture~19 by Knor, \v{S}krekovski and Tepeh.
+\end{abstract}
+\maketitle
+
+\begin{theorem}
+For every integer \(k\ge3\) there is a finite simple connected three-colorable graph \(G\) such that every minimum Wiener index orientation contains a directed path of length \(k\).
+\end{theorem}
+
+The directed Wiener index sums shortest directed path lengths over ordered vertex pairs, with zero for unreachable pairs. Fang and Gao \cite{fanggao} introduced Wiener increments to compare orientations and used them to exhibit failures of minimization by orientations induced by optimal colorings. Their forced-path conjecture asks whether every minimizer can be made to contain an arbitrarily long directed path, even on a three-colorable graph. Knor, \v{S}krekovski and Tepeh reproduce it as Conjecture~19 \cite{survey}.
+
+\begin{proof}
+Start with a path \(x_0,\ldots,x_k\). Put \(C=k(k+1)^2\) and choose \(M=C+1\). Add disjoint independent sets \(Z,A_1,\ldots,A_k\), each of size \(M\). Join each vertex in \(A_i\) only to its matched vertex of \(Z\) and to precisely the path vertices \(x_i,\ldots,x_k\). The alternating path colors \(1,2\), color \(1\) on \(Z\), and color \(3\) on the \(A_i\) give a proper coloring.
+
+Write \(m=|E(G)|\). In the comparison orientation, direct the path forward and direct all edges incident with an \(A_i\) away from that set. A vertex of \(A_i\) can reach only its neighbors, since its path neighborhood is a suffix and \(Z\) consists of sinks. The only reachable nonadjacent pairs have both endpoints on the path. Each contributes at most \(k\), so the score is at most \(m+C\).
+
+Index each independent set by \(t=1,\ldots,M\). Consider the vertices with index \(t\) and the common path. If the selected \(A_i\) vertices have edges of both directions relative to the selected \(Z\) vertex, two of them are endpoints of a directed two-edge path through that vertex. They are nonadjacent. Otherwise, reversing the directions for the local argument if needed, write \(a_i\to z\) for all selected vertices. If \(x_i\to a_i\) for any \(i\), then \(x_i\to a_i\to z\) gives a reachable nonadjacent pair. If all \(a_i\to x_i\), any backward path edge \(x_i\to x_{i-1}\) gives the nonadjacent pair \(a_i,x_{i-1}\). Consequently, whenever the common path is not directed consistently, every index yields a reachable ordered nonadjacent pair with at least one private endpoint. For a reversed local argument, order the pair by its direction in the original orientation.
+
+Pairs from different indices are distinct, and their distances in the full graph are exactly two. Each edge already contributes one unit in its oriented direction. Hence every orientation with an inconsistently directed path has score at least \(m+2M>m+C\). Thus every minimizer directs the full path consistently. The minimum exists because \(G\) is finite.
+\end{proof}
+
+\section*{Verification}
+The companion module \texttt{ForcedPath.lean} proves \texttt{ForcedPath.Vertex.forcedPath} by verifying the per-copy nonedge witness, its contribution to the score and the comparison orientation. The replay script builds the module and runs a kernel replay. A separate Python program checks finite examples.
+\begin{thebibliography}{9}
+\bibitem{fanggao} Y. Fang and Y. Gao, \emph{Counterexamples to the conjecture on orientations of graphs with minimum Wiener index}, Discrete Applied Mathematics 232 (2017), \href{https://doi.org/10.1016/j.dam.2017.07.007}{doi:10.1016/j.dam.2017.07.007}.
+\bibitem{survey} M. Knor, R. \v{S}krekovski and A. Tepeh, \emph{Selected topics on Wiener index}, Ars Mathematica Contemporanea (2024), \href{https://arxiv.org/abs/2303.11405}{arXiv:2303.11405}.
+\end{thebibliography}
+\end{document}

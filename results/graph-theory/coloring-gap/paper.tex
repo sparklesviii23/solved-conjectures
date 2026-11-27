@@ -1,0 +1,35 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!70!black,urlcolor=teal!70!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A strict gap between minimum Wiener orientations and coloring-induced orientations}
+\author{Pomirleanu Vlad-Andrei}
+\date{November 2026}
+\begin{document}
+\begin{abstract}
+For every integer \(k\ge3\), a finite connected three-colorable graph has minimum directed Wiener index strictly below the index of every orientation induced by a proper \(k\)-coloring. This proves a conjecture of Fang and Gao, listed as Conjecture 20 in the survey of Knor, \v{S}krekovski and Tepeh.
+\end{abstract}
+\maketitle
+\section{Background}
+Fang and Gao \cite{fanggao} showed that a minimum Wiener orientation need not come from a coloring using exactly the chromatic number of the graph. Their conjecture asks for a stronger separation: the graph can be three-colorable while the coloring-induced orientations still miss the minimum when given any prescribed palette of size \(k\). The question is reproduced as Conjecture~20 in \cite{survey}.
+\begin{theorem}
+For every \(k\ge3\) there exists a finite simple connected three-colorable graph \(G\) such that no proper \(k\)-coloring induces an orientation attaining \(W_{\min}(G)\).
+\end{theorem}
+\begin{proof}
+The directed Wiener index sums shortest directed path lengths over ordered pairs, giving zero to unreachable pairs. The orientation induced by a proper coloring directs an edge from higher to lower color.
+
+Use the path \(x_0,\ldots,x_k\). Put \(C=k(k+1)^2\), \(M=C+1\), and add independent sets \(Z,A_1,\ldots,A_k\) of size \(M\). Join \(A_i\) completely to \(Z\) and to the suffix \(x_i,\ldots,x_k\). Alternating colors on the path and assigning a third color to every \(A_i\) gives a proper three-coloring when \(Z\) receives the first color. With \(m\) edges, the orientation that directs the path forward and sends all edges out of the \(A_i\) has score at most \(m+C\). Every reachable nonadjacent pair in this orientation lies on the path and contributes at most \(k\).
+
+Fix a proper \(k\)-coloring and index the vertices of each independent set by \(1,\ldots,M\). For any one index, let \(z\) and \(a_i\) denote the colors of the selected vertices of \(Z\) and \(A_i\), and \(c_i\) the color of \(x_i\). If two \(a_i\) colors straddle \(z\), the selected vertices give a directed two-edge path with nonadjacent endpoints. Otherwise reverse the palette for the local argument if needed so that all \(a_i>z\). If \(c_i>a_i\) for some \(i\), the selected vertices with colors \(c_i,a_i,z\) give such a path. In the remaining case all \(a_i>c_i\). If \(c_i>c_{i-1}\), the vertices of colors \(a_i,c_i,c_{i-1}\) give such a path, since \(A_i\) is not adjacent to \(x_{i-1}\). If none does, then \(c_0>c_1>\cdots>c_k\), which is impossible with \(k\) colors.
+
+Each selected pair has a private endpoint of its own index, so these \(M\) pairs are distinct. Restore the original direction for any pair found under palette reversal. Each pair has directed distance exactly two and is in addition to the \(m\) ordered pairs accounted for by the arcs. The induced score is at least \(m+2M>m+C\). A minimum orientation exists since there are only finitely many orientations.
+\end{proof}
+
+\section*{Verification}
+The Lean theorem \texttt{ColoringGap.conjecture20} checks the existential statement. The module \texttt{SourceAudit.lean} checks attainment of the minimum, the orientation convention, and the equivalence of walk distance and shortest simple-path distance. Independent finite checks accompany the Lean replay.
+\begin{thebibliography}{9}
+\bibitem{fanggao} Y. Fang and Y. Gao, \emph{Counterexamples to the conjecture on orientations of graphs with minimum Wiener index}, Discrete Applied Mathematics 232 (2017), \href{https://doi.org/10.1016/j.dam.2017.07.007}{doi:10.1016/j.dam.2017.07.007}.
+\bibitem{survey} M. Knor, R. \v{S}krekovski and A. Tepeh, \emph{Selected topics on Wiener index}, Ars Mathematica Contemporanea (2024), \href{https://arxiv.org/abs/2303.11405}{arXiv:2303.11405}.
+\end{thebibliography}
+\end{document}
