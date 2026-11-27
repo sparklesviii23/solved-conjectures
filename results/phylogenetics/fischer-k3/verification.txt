@@ -1,0 +1,48 @@
+Biology Proofs — audit transcript for fischer-k3
+Date: 2026-11-27
+Machine: Darwin arm64, Python 3.15.2, Apple clang version 21.0.0 (clang-2100.1.1.101)
+Lean: Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+
+Checked files
+paper.tex SHA256 31856d871a1bcd2bd48e43a702a748add1c8228372db578ca8f41b3f6ac8a243
+verify.sh SHA256 2c8cee0782c963e0a38d782032a715ed11f36df7e55d0b1a7b6671dbca6e5381
+lean/Cumulative.lean SHA256 00e572c672f76cc58186ec69e1da310f72413cec9e8f92559a554694d5edbf45
+lean/Profiles.lean SHA256 34f4154835a9067f7e923b2ce37b53e52c132615c80412980b4de478c20518b9
+lean/Quartet.lean SHA256 f0c6d906657d7c736802624bd58af791200592473918d1d91e8d8b7409051159
+lean/Scoring.lean SHA256 518bd1ecc66bf2ad3a3dc0caf8b44559c18f0051dbb623816e220277a870c9d6
+replay/fischer-parsimony-replay.zip SHA256 743f023e4b56746cbbd3b8371ab886c9ada02cb4fcfb38ae9402f738841c2705
+
+Output of verify.sh
+-------------------
+== Gate 1: Lean kernel (leanprover/lean4:v4.34.0-rc1, warnings as errors)
+-- lean/Cumulative.lean
+'Fischer.prefix_nonnegative' depends on axioms: [propext, Quot.sound]
+'Fischer.prefix_positive_of_crossing' depends on axioms: [propext, Quot.sound]
+-- lean/Scoring.lean
+'Fischer.one_tip_bound' depends on axioms: [propext, Quot.sound]
+'Fischer.no_single_tip_transport' depends on axioms: [propext, Quot.sound]
+-- lean/Profiles.lean
+'Fischer.lowest_weights_bound' depends on axioms: [propext, Quot.sound]
+-- lean/Quartet.lean
+'Fischer.Quartet.root_unchanged' depends on axioms: [propext]
+'Fischer.Quartet.changing_score_has_ambiguous_root' depends on axioms: [propext]
+'Fischer.Quartet.increasing_coefficients_bound' depends on axioms: [propext, Quot.sound]
+== Gate 2: exact certificates
+-- coverage of all reference shapes, n = 12..21
+n=12 archive rows=37
+n=13 archive rows=66
+n=14 archive rows=135
+n=15 unique=0 fractional=58 paired=137 exact=70 missing=0
+n=16 unique=0 fractional=534 paired=16 exact=2 missing=0
+n=17 unique=82 fractional=1050 paired=0 exact=0 missing=0
+n=18 unique=1251 fractional=1159 paired=0 exact=0 missing=0
+n=19 unique=4814 fractional=284 paired=0 exact=0 missing=0
+n=20 unique=11016 fractional=4 paired=0 exact=0 missing=0
+n=21 unique=23846 fractional=0 paired=0 exact=0 missing=0
+-- integer inequalities for n >= 22
+Integer thresholds and cherry-credit inequalities passed.
+-- pruning audit against unpruned loops (n = 8, 9, 10)
+sixteen.cpp n=8 reference_shapes=4 unpruned_combinations=3288 nonpositive_matches=3288
+fifteen.cpp n=9 reference_shapes=6 unpruned_combinations=80774 nonpositive_matches=74596
+sixteen.cpp n=10 reference_shapes=11 unpruned_combinations=1133582 nonpositive_matches=5
+All checks for fischer-k3 passed.

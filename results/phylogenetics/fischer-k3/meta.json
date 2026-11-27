@@ -1,0 +1,52 @@
+{
+  "slug": "fischer-k3",
+  "field": "Phylogenetics",
+  "title": "Maximum parsimony recovers every binary tree from its score-three characters at the sharp bound n ≥ 12",
+  "short_title": "Fischer's parsimony conjecture at k = 3",
+  "status": "Proved",
+  "result_type": "Sharp case of a conjecture",
+  "proof_mode": "Hybrid: written proof + exact computation + Lean lemmas",
+  "source": {
+    "authors": ["Mareike Fischer"],
+    "title": "On the Correctness of Maximum Parsimony for Data with Few Substitutions in the NNI Neighborhood of Phylogenetic Trees",
+    "venue": "Annals of Combinatorics (2024)",
+    "location": "Conjecture 2",
+    "doi": "10.1007/s00026-024-00725-y",
+    "arxiv": "2403.01282"
+  },
+  "summary": "For every n ≥ 12, a binary tree is the unique maximum-parsimony tree for the alignment of all its score-three characters. This is the k = 3 case of Fischer's Conjecture 2, at exactly the predicted bound.",
+  "statement_markdown": "Let $T \\neq U$ be binary phylogenetic trees on the same $n \\ge 12$ labelled leaves, and let $A_3(T)$ be the set of all binary characters with parsimony score exactly $3$ on $T$ (a character and its complement counted separately). Then\n\n$$\n\\Delta_3(T,U) = \\sum_{f \\in A_3(T)} \\bigl(\\ell_U(f) - 3\\bigr) > 0 .\n$$\n\nSo $T$ is the unique maximum-parsimony tree for $A_3(T)$. The bound $n \\ge 12 = 3k+3$ is the one in Fischer's Conjecture 2.",
+  "secondary_results": [
+    "For every k ≥ 1 and n ≥ 3k + 3, the conjecture holds for pairs that differ by re-pairing any number of disjoint pendant balanced quartets, with an exact generating function for the margin."
+  ],
+  "proof_parts": [
+    {"part": "Shared-cherry identity Δ₃(T,U) = Δ₃(T−y,U−y) + 2Δ₂(T−xy,U−xy)", "evidence": "Written proof"},
+    {"part": "Pairs without a common cherry, n ≥ 22", "evidence": "Written proof; integer inequalities rechecked by script"},
+    {"part": "All reference shapes, 12 ≤ n ≤ 21", "evidence": "Exact computation and per-shape counting certificates"},
+    {"part": "One-tip bound, sorted-weight bound, cumulative crossing identity, quartet lemmas", "evidence": "Lean 4 kernel"}
+  ],
+  "lean_version": "4.34.0-rc1",
+  "lean_dependencies": "core and Std, no Mathlib",
+  "lean_scope": "Supporting lemmas",
+  "lean_modules": ["lean/Cumulative.lean", "lean/Scoring.lean", "lean/Profiles.lean", "lean/Quartet.lean"],
+  "axioms": ["propext", "Quot.sound"],
+  "verified_date": "2026-11-27",
+  "check_summary": "The coverage script confirms that the union of certificates covers all 44,561 unlabelled reference shapes on 12–21 leaves, with zero ties and zero losses in every exact record. The large-n integer inequalities and the pruning audit (n = 8, 9, 10) pass.",
+  "coverage": {
+    "tiers": ["Archived exact", "Unique ownership", "Fractional ownership", "Shape pairs", "Fresh exact"],
+    "rows": [
+      [12, 37, 0, 0, 0, 0],
+      [13, 66, 0, 0, 0, 0],
+      [14, 135, 0, 0, 0, 0],
+      [15, 0, 0, 58, 137, 70],
+      [16, 0, 0, 534, 16, 2],
+      [17, 0, 82, 1050, 0, 0],
+      [18, 0, 1251, 1159, 0, 0],
+      [19, 0, 4814, 284, 0, 0],
+      [20, 0, 11016, 4, 0, 0],
+      [21, 0, 23846, 0, 0, 0]
+    ]
+  },
+  "figure_caption": "Every unlabelled reference shape on 12–21 leaves is certified. Each bar shows how the shapes at that size split across certificate tiers. The number on the right is the shape count.",
+  "review_status": "Not yet independently refereed"
+}

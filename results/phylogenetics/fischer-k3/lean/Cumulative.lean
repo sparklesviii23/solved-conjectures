@@ -107,3 +107,6 @@ theorem prefix_positive_of_crossing (k : Nat) (scores : Scores)
   omega
 
 end Fischer
+
+#print axioms Fischer.prefix_nonnegative
+#print axioms Fischer.prefix_positive_of_crossing

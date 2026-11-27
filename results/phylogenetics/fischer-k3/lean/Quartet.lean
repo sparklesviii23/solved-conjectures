@@ -44,3 +44,7 @@ theorem increasing_coefficients_bound (b j : Nat) (h : j ≤ b) (positive : 0 < 
   exact Nat.lt_of_le_of_lt lower upper
 
 end Fischer.Quartet
+
+#print axioms Fischer.Quartet.root_unchanged
+#print axioms Fischer.Quartet.changing_score_has_ambiguous_root
+#print axioms Fischer.Quartet.increasing_coefficients_bound

@@ -57,4 +57,4 @@ To regenerate the analytic tiers, first reproduce the score-two/three profiles u
 
 The Lean 4 companions to this proof verify the cumulative crossing identity, the one-tip score bound, and the sorted-weight inequality used to lower-bound a positive profile. The full finite coverage and the large-\(n\) graph argument currently use executable certificates and written mathematics.
 
-The [complete replay archive](fischer-parsimony-replay.zip) contains the sources and data needed to run the commands above.
+The [complete replay archive](../replay/fischer-parsimony-replay.zip) contains the sources and data needed to run the commands above.

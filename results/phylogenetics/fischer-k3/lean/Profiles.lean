@@ -38,3 +38,5 @@ theorem lowest_weights_bound (all selected : List Nat)
     simpa using Nat.add_le_add_left prior a
 
 end Fischer
+
+#print axioms Fischer.lowest_weights_bound

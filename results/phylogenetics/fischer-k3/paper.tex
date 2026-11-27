@@ -1,0 +1,286 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=teal!70!black,citecolor=teal!70!black,urlcolor=teal!70!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title[Fischer's parsimony conjecture at score three]{Maximum parsimony recovers every binary tree\\ from its score-three characters\\ at the sharp bound $n\ge 12$}
+\author{sparklesviii23}
+\date{November 2026}
+
+
+\begin{document}
+\begin{abstract}
+For a binary phylogenetic tree $T$ on $n$ leaves, let $A_k(T)$ be the alignment of all binary characters whose parsimony score on $T$ is exactly $k$. Fischer conjectured that $T$ is the unique maximum-parsimony tree for $A_k(T)$ whenever $n\ge 3k+3$. The cases $k=1$ (Buneman) and $k=2$ (Fischer) are known. We prove the case $k=3$: for every $n\ge 12$ and every binary tree $U\neq T$ on the same leaves, the total parsimony score of $A_3(T)$ is strictly larger on $U$ than on $T$. The bound $n\ge 12$ is the one predicted by the conjecture. The proof has three parts. An exact identity removes shared cherries and reduces the margin at $n$ leaves to margins at $n-1$ and $n-2$ leaves. A counting argument based on boundary-weight propagation bounds the gain and loss charges per missing split and settles every pair without a shared cherry for $n\ge 22$. For $12\le n\le 21$, exact computation and per-shape counting certificates cover all unlabelled reference shapes. We also prove the conjecture for every $k$ on the family of pairs that differ by re-pairing any number of disjoint pendant balanced quartets, with an exact generating function for the margin. Four supporting lemmas are checked in Lean~4. The main theorem combines written mathematics with exact computation and is not fully formalized.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Maximum parsimony (MP) selects the tree on which a set of characters requires the fewest state changes~\cite{Fitch1971,Hartigan1973}. A natural consistency question asks which alignments determine their generating tree. Buneman's splits theorem~\cite{Buneman1971} implies that $T$ is the unique MP tree for the alignment $A_1(T)$ of its own split characters. Fischer~\cite{Fischer2019} extended this to $A_2(T)$ for $n\ge 9$, and showed that the analogous statement fails for $k$ close to $n/2$. In~\cite{Fischer2024} she proved uniqueness within the NNI neighbourhood of $T$ for $n$ roughly at least $12k$, and stated the following sharper conjecture.
+
+\begin{conjecture}[{Fischer~\cite[Conjecture~2]{Fischer2024}}]\label{conj:fischer}
+Let $T$ be a binary phylogenetic tree on $n$ leaves and let $k\le (n-3)/3$. Then $T$ is the unique maximum parsimony tree for $A_k(T)$.
+\end{conjecture}
+
+Simulations cited in~\cite{Fischer2024} suggest that the conjecture holds globally for $k=3$, $n\ge12$. Related work characterizes the pairs of trees with identical $A_k$-alignments~\cite{WildeFischer2026} and bounds the number of characters needed to define a tree~\cite{Fischer2022,WildeFischer2023}. To our knowledge the global case $k=3$ of Conjecture~\ref{conj:fischer} had not been settled. Our main result does this.
+
+\begin{theorem}\label{thm:main}
+Let $T\neq U$ be binary phylogenetic trees on the same set of $n\ge 12$ labelled leaves. Then
+\[
+\Delta_3(T,U)\;\coloneqq\;\sum_{f\in A_3(T)}\bigl(\ell_U(f)-3\bigr)\;>\;0 .
+\]
+Consequently $T$ is the unique maximum parsimony tree for $A_3(T)$.
+\end{theorem}
+
+The bound is the one in Conjecture~\ref{conj:fischer}. Section~\ref{sec:prelim} fixes notation. Section~\ref{sec:cherry} proves the shared-cherry identity. Section~\ref{sec:tools} develops the boundary-weight calculus behind the counting. Section~\ref{sec:large} treats $n\ge22$, and Section~\ref{sec:finite} the finite range $12\le n\le 21$. Section~\ref{sec:quartets} proves Conjecture~\ref{conj:fischer} for all $k$ on a structured family. Sections~\ref{sec:lean} and~\ref{sec:repro} describe the Lean modules and the replay. Section~\ref{sec:limits} records limitations and open problems.
+
+\paragraph{Scope of the claims.} Theorem~\ref{thm:main} rests on written arguments and on exact, deterministic computations whose programs and data are archived with this paper. The Lean modules verify four supporting lemmas only. Theorem~\ref{thm:quartets} has a complete written proof. No part of this work has yet been independently refereed.
+
+\section{Preliminaries}\label{sec:prelim}
+
+A \emph{binary phylogenetic tree} on a label set $X$ with $|X|=n\ge3$ is an unrooted tree whose leaves are bijectively labelled by $X$ and whose internal vertices have degree three. A tree has $2n-3$ edges, of which $n-3$ are internal. Each edge $e$ induces a \emph{split} of $X$, and $T$ is determined by its set of splits. A \emph{cherry} is a pair of leaves adjacent to a common vertex.
+
+A \emph{binary character} is a map $f\colon X\to\{0,1\}$. An \emph{extension} of $f$ to $T$ assigns states to all vertices, agreeing with $f$ on the leaves. Its \emph{changing edges} are those whose endpoints have different states. The \emph{parsimony score} $\ell_T(f)$ is the minimum number of changing edges over all extensions. It is computed by the Fitch algorithm~\cite{Fitch1971} or by the Sankoff recurrence. For a character and its complement $\bar f$ we have $\ell_T(f)=\ell_T(\bar f)$. Following~\cite{Fischer2024}, $A_k(T)=\{f:\ell_T(f)=k\}$ counts $f$ and $\bar f$ separately. Put
+\[
+\Delta_k(T,U)=\sum_{f\in A_k(T)}\bigl(\ell_U(f)-k\bigr).
+\]
+Then $T$ is the unique MP tree for $A_k(T)$ if and only if $\Delta_k(T,U)>0$ for every $U\neq T$ on $X$. For a leaf $y$ we write $T-y$ for the tree obtained by deleting $y$ and suppressing the resulting degree-two vertex. Deleting several leaves is defined in the same way.
+
+The \emph{split character} of an edge $e$ assigns $1$ to one side of $e$ and $0$ to the other. It has score one on $T$, and on any tree that displays the split. A split of $T$ is \emph{missing} from $U$ if $U$ does not display it. If $T$ and $U$ differ, they have the same number $d\ge1$ of internal splits missing from the other tree.
+
+\section{The shared-cherry identity}\label{sec:cherry}
+
+\begin{lemma}\label{lem:cherry}
+Let $\{x,y\}$ be a cherry of both $T$ and $U$, and $k\ge1$. Then
+\[
+\Delta_k(T,U)=\Delta_k(T-y,\,U-y)\;+\;2\,\Delta_{k-1}\bigl(T-\{x,y\},\,U-\{x,y\}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Partition the characters $f$ on $X$ by whether $f(x)=f(y)$. Let $V$ be $T$ or $U$.
+
+If $f(x)=f(y)$, some optimal extension gives the cherry vertex the common state, so $\ell_V(f)=\ell_V(f|_{X-y})$, computed on $V-y$. Conversely each character on $X-y$ has exactly one extension with $f(y)=f(x)$. These characters therefore contribute exactly $\Delta_k(T-y,U-y)$.
+
+If $f(x)\neq f(y)$, exactly one of the two pendant edges at the cherry vertex changes in every extension, whatever the state of that vertex. The cherry vertex then imposes no constraint on the rest of the tree. Hence $\ell_V(f)=1+\ell_{V-\{x,y\}}(f|_{X-\{x,y\}})$. Each character $g$ on $X-\{x,y\}$ has exactly two such extensions. A character with $\ell_T(f)=k$ thus corresponds to $g$ with $\ell_{T-\{x,y\}}(g)=k-1$, and $\ell_U(f)-k=\ell_{U-\{x,y\}}(g)-(k-1)$. The contribution is $2\Delta_{k-1}(T-\{x,y\},U-\{x,y\})$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8,every node/.style={font=\small}]
+\draw[thick,fill=teal!12] (0,0) ellipse (1.1 and 0.7); \node at (0,0){$T'$};
+\draw[thick] (1.1,0)--(1.8,0); \draw[thick] (1.8,0)--(2.3,0.5) node[right]{$x$}; \draw[thick] (1.8,0)--(2.3,-0.5) node[right]{$y$};
+\node at (0.9,-1.25){$\Delta_k(T,U)$};
+\node at (3.4,0){$=$};
+\draw[thick,fill=teal!12] (5.0,0) ellipse (1.1 and 0.7); \node at (5.0,0){$T'$};
+\draw[thick] (6.1,0)--(6.8,0) node[right]{$x$};
+\node at (5.6,-1.25){$\Delta_k(T-y,U-y)$};
+\node at (8.1,0){$+\;2\,\times$};
+\draw[thick,fill=teal!12] (10.2,0) ellipse (1.1 and 0.7); \node at (10.2,0){$T'$};
+\node at (10.2,-1.25){$\Delta_{k-1}(T-xy,U-xy)$};
+\end{tikzpicture}
+\caption{The shared-cherry identity of Lemma~\ref{lem:cherry}. Equal states at the cherry delete one leaf. Opposite states cost one change on both trees and delete the cherry.}
+\label{fig:cherry}
+\end{figure}
+
+\begin{corollary}\label{cor:induction}
+Suppose that for every $n\ge 12$, $\Delta_3(T,U)>0$ holds for all distinct pairs on $n$ leaves without a common cherry, and that at $n=12$ it holds for all distinct pairs. Then Theorem~\ref{thm:main} holds.
+\end{corollary}
+
+\begin{proof}
+Induct on $n\ge13$. Let $\{x,y\}$ be a common cherry. The pair $(T-y,U-y)$ is distinct, since $y$ can be reattached uniquely next to $x$, so its margin is positive by induction. The trees $T-\{x,y\}$ and $U-\{x,y\}$ have $n-2\ge 11\ge 9$ leaves. By Fischer's $k=2$ theorem~\cite{Fischer2019} their margin is positive if they differ, and zero if they coincide. Lemma~\ref{lem:cherry} gives $\Delta_3(T,U)>0$.
+\end{proof}
+
+\section{Boundary weights and deficit propagation}\label{sec:tools}
+
+Fix a tree $V$, a character $f$, and an optimal extension with score $s$ and set $C$ of changing edges.
+
+\begin{lemma}\label{lem:matching}
+$C$ is a matching. Moreover, if $W$ is another tree with $\ell_W(f)>s$, then some edge of $C$ induces a split that $W$ does not display.
+\end{lemma}
+
+\begin{proof}
+If an internal vertex were incident to two changing edges, flipping its state would remove at least two changes and add at most one. For the second statement, if every edge of $C$ were displayed by $W$, the exclusive-or of the corresponding split characters on $W$ would equal $f$ and use at most $s$ changes.
+\end{proof}
+
+Give weight $-1$ to the edges of $C$ and $+1$ to all other edges. Flipping the states of a set $S$ of internal vertices changes the cost by the sum of the weights of the edges on the boundary of $S$. For an oriented edge $uv$ let $h(u,v)$ be the minimum boundary weight, omitting $uv$, over connected sets of internal vertices that contain $u$ and lie on the $u$-side. Put $h=\infty$ at a leaf. These quantities satisfy the recurrence $h(u,v)=\sum_{x}\min\bigl(w(ux),h(x,u)\bigr)$ over the two other neighbours $x$ of $u$. Optimality gives $h(u,v)+w(uv)\ge 0$. Define the message $b(u,v)=1-\min(w(uv),h(u,v))$. Changing edges send $2$ in both directions. An unmarked internal vertex with inputs summing to at most~3 sends $\max(0,b_1+b_2-1)$ along each edge, from the other two inputs. A direct enumeration of the input triples $000,100,200,110,210,111$ shows that the total output never exceeds the total input. The \emph{loss} at a vertex is the difference.
+
+\begin{lemma}[Deficit bound]\label{lem:deficit}
+The message received by an uncut leaf equals $1$ minus the change in score when that leaf is flipped. If $q$ leaves lie on changing pendant edges, then
+\[
+\#\{\text{neutral flips}\}+2\,\#\{\text{decreasing flips}\}\le 4s,
+\qquad
+\#\{\text{nonincreasing flips}\}\le 4s-q.
+\]
+If $s\ge1$ and $n>4s$, both bounds improve by one. If the weighted count equals $4s-1$, the loss occurs at a single vertex, and all increasing leaves lie in its uncut component.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+The first claim follows by optimizing the connected flipped set containing the leaf; other components have nonnegative cost. Summing the local balance over uncut edges, each changing edge injects $2$ in each direction, giving the displayed bounds. At a lossless vertex an edge with zero messages both ways forces zero messages on all incident edges. The path from an increasing leaf to the nearest changing edge therefore meets a vertex with positive loss, which gives the improvement by one and the equality statement. Full details are in the note \texttt{Counting\_Proof.md}.
+\end{proof}
+
+Lemma~\ref{lem:deficit} and the one-tip bound below control how many single-leaf perturbations of a character can avoid raising its score.
+
+\begin{lemma}[One-tip bound]\label{lem:onetip}
+If characters $f,g$ differ only at one leaf, then $|\ell_V(f)-\ell_V(g)|\le1$.
+\end{lemma}
+
+This bound is checked in Lean as \texttt{Fischer.one\_tip\_bound} for rooted binary trees and the Sankoff recurrence (Section~\ref{sec:lean}).
+
+\begin{lemma}[Unique optimum]\label{lem:unique}
+Let $e$ be an internal edge of $T$ and let $i,j$ be leaves whose parents are distinct, nonadjacent, not endpoints of $e$ or adjacent to them, and such that no vertex is adjacent to both parents and an endpoint of $e$. Let $f$ be the split character of $e$ with the states of $i$ and $j$ flipped. Then $\ell_T(f)=3$, and the extension changing exactly $e$ and the pendant edges of $i,j$ is the unique optimum.
+\end{lemma}
+
+\begin{proof}
+Let $S$ be a nonempty connected set of internal vertices. Its boundary has $|S|+2$ edges. If at most one changing edge lies on the boundary, flipping $S$ strictly increases the cost. With two boundary changes their endpoints in $S$ are distinct and nonadjacent, so $|S|\ge3$ and the cost again increases. With three, the change is nonpositive only if $|S|\le4$. The three endpoints are pairwise nonadjacent, so $S$ is a four-vertex star with those endpoints as leaves. The last hypothesis excludes this star. A disconnected flip is a sum over components.
+\end{proof}
+
+Because the optimum is unique, $e$ is the only internal changing edge, so characters built from distinct missing splits $e$ are distinct. This is what makes the positive charges below additive.
+
+\section{All pairs without a common cherry for $n\ge 22$}\label{sec:large}
+
+Let $T,U$ be distinct with no common cherry and $d\ge1$ missing internal splits in each direction. All charges count a character and its complement once, so the margin is twice the charge difference.
+
+\paragraph{Negative charge.} A character $f\in A_3(T)$ contributes negatively only if $\ell_U(f)\in\{1,2\}$. By Lemma~\ref{lem:matching} an optimal changing set on $U$ contains a missing $U$ split $e$. If $\ell_U(f)=2$, the second changing edge is neither $e$ nor one of its four neighbours, so there are at most $2n-8$ choices. If $\ell_U(f)=1$, then $f$ is the split character of $e$, and it lies in $A_3(T)$ only if that split has $T$-score three. In that case at least $n-11$ pendant flips raise its $T$-score (Lemma~\ref{lem:deficit}), and at most four of them are excluded by adjacency in $U$. This saves at least $n-15\ge 2$ choices from the score-two count. The negative charge is therefore at most $2n-8$ per missing $U$ split, and $36$ at $n=22$.
+
+\paragraph{Positive charge.} For each missing $T$ split $e$, Lemma~\ref{lem:unique} supplies characters of $T$-score three. We count those whose $U$-score exceeds three, weighted by the excess. Let $f\le7$ be the number of leaves excluded near the endpoints of $e$, $t$ the number of excluded directions of value two, and $z=4+t-f$. The four-vertex star conflicts number at most $4z$ unordered pairs. Write $s$ for the $U$-score of the split character of $e$, $w$ for its number of nonincreasing flips, and $q$ for its number of cut leaves, so that $w\le 7-q$ by Lemma~\ref{lem:deficit}. After a gaining flip, the old nonincreases remain nonincreases by Lemma~\ref{lem:onetip}. Applying Lemma~\ref{lem:deficit} at score three shows that each selected gaining tip conflicts with at most $9-q-w$ others. For $s=2$ this gives the positive charge
+\[
+P_2=\tfrac12(n-f-7+q)(n-f-12+q)-4z,
+\]
+with $q=2$ for a broken cherry split and $q=0$ in general. With $B=f+4+2[z>0]\le12$ second-tip exclusions per first tip, the other initial scores give
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+initial $U$-score $s$ & lower bound on positive charge\\
+\midrule
+$3$ & $\lceil (n-f-11)(2(n-B)-13)/2\rceil$\\
+$4$ & $(n-f-8)(n-B-7)$\\
+$5$ & $\lceil (n-f)(2(n-B)-15)/2\rceil$\\
+$\ge6$ & $\lceil (n-f)(n-B)/2\rceil$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:large}
+For $n\ge22$, every distinct pair $T,U$ without a common cherry has $\Delta_3(T,U)>0$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+At $n\ge27$ every bound above exceeds $2n-8$, and each grows by at least two per added leaf. At $22\le n\le 26$ some rows with $s=2$ fall short. They are repaired in two ways. First, equality cases of Lemma~\ref{lem:deficit} force all increasing leaves to share a state, so some excluded $T$ leaves coincide with nonincreasing $U$ leaves, raising the bound. Second, since there is no common cherry, every cherry split of $T$ is missing from $U$, uses $q=2$, and carries a surplus. This surplus is credited to the adjacent non-cherry split, and no credit is spent twice. The resulting table at $n=22$ has every row above $36$. The same argument with charge $40$ covers $n=23$, and the bounds propagate upward. The integer inequalities are rechecked by \texttt{frontier/check\_counting.py}. The case analysis is in the note \texttt{No\_Common\_Cherries.md}.
+\end{proof}
+
+\section{The finite range $12\le n\le 21$}\label{sec:finite}
+
+Simultaneous relabelling preserves $\Delta_3$ and the common-cherry condition. It therefore suffices to fix one representative of each unlabelled reference shape and compare it with all admissible labelled rivals. By Corollary~\ref{cor:induction}, only rivals without a common cherry are needed for $n\ge13$.
+
+\paragraph{Exact search.} For each reference representative the exact checker enumerates rivals by rooted branches at a leaf-balanced centroid vertex, or at the unique balanced edge. Rooted Fitch scores of the branches are unavoidable costs. At a trivalent centre the only extra cost is one, when the rooted branches carry both forced singleton states. At an edge centre the extra cost is the conflict of the two rooted halves. Sorting branches by score makes the early exits valid. The pruned loops were compared with unpruned loops on all reference shapes at $8$, $9$ and $10$ leaves. Independent scalar Sankoff programs replay aggregate scores.
+
+\paragraph{Counting certificates.} For larger $n$ the analysis of Section~\ref{sec:large} is applied per unlabelled reference shape, with three sharpenings. (i) \emph{Fractional ownership:} a perturbation pattern produced from $m(f)$ missing splits receives weight $1/m(f)$, so no positive margin is counted twice. (ii) \emph{Rival profiles:} for every unlabelled rival shape, exhaustive enumeration of pairs and triples of cuts records the worst conflict counts for characters of $U$-score two and three. A bit-parallel Fitch recurrence produces the profiles, and every 257th candidate is rechecked with an independent Sankoff recurrence. (iii) \emph{Shape pairs:} at $n=15,16$ the rival shape is fixed as well. For a fixed number $d$ of missing splits, the certificate adds the lower bounds over the cherry splits of $T$ and the $d-c(T)$ least favourable other splits. A shape passes if this exceeds the negative upper bound for every feasible $d$. The sorted-weights inequality behind this step is checked in Lean (\texttt{Fischer.lowest\_weights\_bound}). Shapes that fail every certificate go to the exact checker.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & shapes & archived exact & unique-owner & fractional & shape-pair & fresh exact\\
+\midrule
+12 & 37 & 37 & -- & -- & -- & --\\
+13 & 66 & 66 & -- & -- & -- & --\\
+14 & 135 & 135 & -- & -- & -- & --\\
+15 & 265 & -- & 0 & 58 & 137 & 70\\
+16 & 552 & -- & 0 & 534 & 16 & 2\\
+17 & 1{,}132 & -- & 82 & 1{,}050 & 0 & 0\\
+18 & 2{,}410 & -- & 1{,}251 & 1{,}159 & 0 & 0\\
+19 & 5{,}098 & -- & 4{,}814 & 284 & 0 & 0\\
+20 & 11{,}020 & -- & 11{,}016 & 4 & 0 & 0\\
+21 & 23{,}846 & -- & 23{,}846 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Coverage of unlabelled reference shapes. Each shape is certified by the first applicable tier. The script \texttt{research/verify\_k3\_coverage.py} confirms that the union covers every shape, that each exact record has the expected rival count, and that it reports zero ties and zero losses. At $n=12$ the exact check covers all distinct rivals, including those with a common cherry.}
+\label{tab:ledger}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Table~\ref{tab:ledger} establishes strict positivity at $n=12$ for all pairs, and for $13\le n\le 21$ for all pairs without a common cherry. Proposition~\ref{prop:large} covers $n\ge22$. Corollary~\ref{cor:induction} completes the proof.
+\end{proof}
+
+\section{Re-paired balanced quartets, for every $k$}\label{sec:quartets}
+
+\begin{theorem}\label{thm:quartets}
+Let $T$ contain $r\ge1$ disjoint pendant rooted quartets, each consisting of two cherries joined at its attachment root. Let $U$ be obtained by changing the pairing of the four leaves inside each of these quartets. Then for every $k\ge1$ and $n\ge3k+3$, $\Delta_k(T,U)>0$. More precisely,
+\[
+\sum_{k\ge0}\Delta_k(T,U)\,x^k=2r\,x(1-x)\,H_{n-4}(x),
+\]
+where $H_m(x)=2S_m(x)+2xS_{m-1}(x)$ is the topology-independent parsimony histogram of a rooted binary tree on $m$ leaves and $[x^j]S_m(x)=2^j\binom{m-j-1}{j}$.
+\end{theorem}
+
+\begin{proof}
+For each assignment of states to the four leaves of a quartet, the Fitch root set is unchanged by re-pairing. Four equal leaves force their state, and three equal leaves force the majority state. With two leaves of each state the root set is ambiguous. In that case the pairing that joins equal states in both cherries scores one, and either other pairing scores two. Hence exactly two local assignments gain one change from $T$ to $U$, with local reference score one. Exactly two lose one change, with local reference score two. All other assignments contribute zero. Both nonzero cases have an ambiguous root, so the connecting edge costs nothing. Since root sets are unchanged, the total change is the sum of the local changes over the $r$ quartets. Summing over the characters on the remaining rooted part, which has $m=n-4$ leaves, gives the generating function.
+
+It remains to show $[x^{k-1}]H_m>[x^{k-2}]H_m$ when $m\ge 3k-1$. For $j\ge1$ and $m\ge3j+2$, put $b=m-2j\ge j+2$. Then
+\[
+\frac{[x^j]S_m}{[x^{j-1}]S_m}=\frac{2(m-2j)(m-2j+1)}{j(m-j)}=\frac{2b(b+1)}{j(b+j)}>1,
+\]
+because $j(b+j)\le 2b^2<2b(b+1)$. The same bound applies to the shifted term $xS_{m-1}$ at index $j-1$ when $j\ge2$. The cases with index zero use the positive constant coefficient and the convention that coefficients of negative index vanish. Taking $j=k-1$ gives the claim for $n\ge 3k+3$.
+\end{proof}
+
+\begin{remark}
+Periodic pairs built from $m$ copies of a fixed rooted block pair along a common spine admit a $9\times9$ transfer matrix. At the boundary $n=3k+3$ the mean margin per character converges to $-(17g'(0)+9g''(0))/(18\sigma^2)$, where $g$ is the $t$-derivative of the logarithm of the Perron eigenvalue and $\sigma^2=2p/27$ for blocks of $p$ leaves. For the repeated quartet swap the limit is $15/32$, matching Theorem~\ref{thm:quartets}. This gives eventual positivity along each such family. It is an asymptotic statement and is not used in the proof of Theorem~\ref{thm:main}. The derivation is in the note \texttt{Spine\_Asymptotic.md}.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+Four Lean~4 modules, using only the core library and \texttt{Std}, check the following lemmas. They compile with Lean~4.34.0-rc1 with warnings treated as errors.
+\begin{itemize}\sloppy
+\item \texttt{Cumulative.lean}: \texttt{prefix\_positive\_of\_crossing}. If two score lists are permutations of each other, the truncated margin at $k$ is nonnegative, and it is positive when some entry crosses $k$.
+\item \texttt{Scoring.lean}: \texttt{one\_tip\_bound}, the one-tip Lipschitz bound of Lemma~\ref{lem:onetip}, for the Sankoff recurrence on rooted binary trees, and the corollary \texttt{no\_single\_tip\_transport}.
+\item \texttt{Profiles.lean}: \texttt{lowest\_weights\_bound}. The sum of the $|S|$ smallest entries of a sorted list is at most the sum of any sublist $S$.
+\item \texttt{Quartet.lean}: \texttt{root\_unchanged} and \texttt{changing\_score\_has\_ambiguous\_root}, the local facts in the proof of Theorem~\ref{thm:quartets}, and the coefficient inequality \texttt{increasing\_coefficients\_bound}.
+\end{itemize}
+\texttt{\#print axioms} reports at most \texttt{propext} and \texttt{Quot.sound} for every listed theorem. Neither Theorem~\ref{thm:main} nor Theorem~\ref{thm:quartets} is stated in Lean.
+
+\section{Computational methodology and replay}\label{sec:repro}
+
+All computations use exact integer arithmetic. Fractional weights are scaled by the least common multiple of the multiplicities on each reference shape. Reference shapes come from a centroid-rooted generator. Rival shapes come from an independent leaf-insertion generator with canonical forms. The archive \texttt{replay/fischer-parsimony-replay.zip} contains the Python and C++ sources, the profile files, the run logs, and the original $12$-, $13$- and $14$-leaf archives. The commands
+\begin{verbatim}
+python3 research/verify_k3_coverage.py
+python3 frontier/check_counting.py
+python3 research/audit_pruning.py
+\end{verbatim}
+were rerun on 27 November 2026 on an Apple Silicon Mac with Python~3.15. They reproduce the counts in Table~\ref{tab:ledger}, confirm the large-$n$ inequalities, and confirm the pruning audit. The coverage script recomputes the unique-ownership tier for $17\le n\le21$. For the fractional and shape-pair tiers at $15\le n\le 20$ it reads the archived run logs, which are regenerated by the commands in \texttt{notes/Replay\_k3.md}. The $15$-leaf residual ledger was regenerated locally.
+
+\section{Limitations and open problems}\label{sec:limits}
+
+\begin{enumerate}
+\item The proof of Theorem~\ref{thm:main} relies on computation for $12\le n\le21$ and on a case analysis at $22\le n\le 26$. Independent review of both is welcome. A full formalization would require formal versions of Lemmas~\ref{lem:deficit} and~\ref{lem:unique} and verified enumeration of tree shapes.
+\item The coverage check for the fractional tiers reads archived logs. A fully fresh replay of those tiers takes several hours.
+\item Conjecture~\ref{conj:fischer} remains open for every $k\ge4$. The pendant-flip construction of Section~\ref{sec:large} yields, in the note \texttt{Counting\_Proof.md}, the conjecture for every $k\ge2$ when $n\ge\max(48(k-1)^2,\,2^{k}(k-1))$. Closing the gap to $3k+3$ for general $k$ is the main open problem.
+\item The method is specific to binary characters. Multistate analogues are not addressed.
+\end{enumerate}
+
+\section*{Acknowledgements}
+Computational exploration, code and drafting were assisted by AI tools. All statements, programs and data are archived for independent checking.
+
+\begin{thebibliography}{99}
+\bibitem{Buneman1971} P.~Buneman, The recovery of trees from measures of dissimilarity, in \emph{Mathematics in the Archaeological and Historical Sciences}, Edinburgh University Press, 1971, 387--395.
+\bibitem{Fischer2019} M.~Fischer, On the uniqueness of the maximum parsimony tree for data with up to two substitutions: an extension of the classic Buneman theorem in phylogenetics, \emph{Mol.\ Phylogenet.\ Evol.} (2019). \href{https://doi.org/10.1016/j.ympev.2019.03.013}{doi:10.1016/j.ympev.2019.03.013}. arXiv:1808.07098.
+\bibitem{Fischer2022} M.~Fischer, Defining binary phylogenetic trees using parsimony, \emph{Ann.\ Comb.} (2022). \href{https://doi.org/10.1007/s00026-022-00627-x}{doi:10.1007/s00026-022-00627-x}.
+\bibitem{Fischer2024} M.~Fischer, On the correctness of maximum parsimony for data with few substitutions in the NNI neighborhood of phylogenetic trees, \emph{Ann.\ Comb.} (2024). \href{https://doi.org/10.1007/s00026-024-00725-y}{doi:10.1007/s00026-024-00725-y}. arXiv:2403.01282.
+\bibitem{Fitch1971} W.~M.~Fitch, Toward defining the course of evolution: minimum change for a specific tree topology, \emph{Syst.\ Zool.} \textbf{20} (1971), 406--416.
+\bibitem{Hartigan1973} J.~A.~Hartigan, Minimum mutation fits to a given tree, \emph{Biometrics} \textbf{29} (1973), 53--65.
+\bibitem{WildeFischer2023} M.~Wilde and M.~Fischer, Defining binary phylogenetic trees using parsimony: new bounds, \emph{Discrete Appl.\ Math.} (2023). \href{https://doi.org/10.1016/j.dam.2023.08.005}{doi:10.1016/j.dam.2023.08.005}.
+\bibitem{WildeFischer2026} M.~Wilde and M.~Fischer, A complete characterization of pairs of binary phylogenetic trees with identical $A_k$-alignments, \emph{Ann.\ Comb.} (2026). \href{https://doi.org/10.1007/s00026-026-00848-4}{doi:10.1007/s00026-026-00848-4}.
+\end{thebibliography}
+\end{document}

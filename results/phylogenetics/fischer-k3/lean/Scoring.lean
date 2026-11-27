@@ -73,3 +73,6 @@ def margin (t u : BinaryTree) (characters : List (Nat → Bool)) (k : Nat) : Int
   ((alignment t characters k).map fun f => (parsimony u f : Int) - k).sum
 
 end Fischer
+
+#print axioms Fischer.one_tip_bound
+#print axioms Fischer.no_single_tip_transport
