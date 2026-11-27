@@ -202,12 +202,17 @@ def root_readme(items, frontier):
     L = ['<p align="center">' + picture("assets/banner", "Solved Conjectures: open problems from the life sciences, settled with written proof, exact computation and Lean.") + "</p>", ""]
     L += ["Each result here comes with a paper, the code and data that back it, and a replay script. "
           "Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.", ""]
-    n_results = len(items)
+    markdown_papers = sorted(path for path in ROOT.glob("results/*/*/paper.md") if not (path.parent / "meta.json").exists())
+    n_results = len(items) + len(markdown_papers)
     fields = sorted({m["field"] for m in items})
     L += [f"**{n_results} result{'s' if n_results != 1 else ''}** · **{len(fields)} field{'s' if len(fields) != 1 else ''}** · "
           f"**{sum(1 for f in frontier if f['status'] != 'Solved')} open targets**", ""]
 
     L += ["## Papers", ""]
+    for paper in markdown_papers:
+        title = paper.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+        folder = paper.parent.relative_to(ROOT).as_posix()
+        L += [f"- [{title}]({folder}/paper.pdf) · [Proof and replay files]({folder}/)", ""]
     for m in items:
         rel = m["_rel"]
         src = m["source"]

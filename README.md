@@ -2,9 +2,13 @@
 
 Each result here comes with a paper, the code and data that back it, and a replay script. Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.
 
-**4 results** · **2 fields** · **14 open targets**
+**6 results** · **2 fields** · **12 open targets**
 
 ## Papers
+
+- [A sharp state bound for maximum parsimony distance](results/phylogenetics/parsimony-states/paper.pdf) · [Proof and replay files](results/phylogenetics/parsimony-states/). A convex optimal character uses at most k+1 states.
+- [A chordal graph whose maximum Wiener orientation cannot be strongly connected](results/graph-theory/chordal-maximum/paper.pdf) · [Proof and replay files](results/graph-theory/chordal-maximum/). An 8,132-vertex counterexample, with a written argument, exact enumeration and supporting Lean lemmas.
+
 
 <table><tr>
 <td width="46%" valign="top"><a href="results/graph-theory/line-dumbbell/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/line-dumbbell-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/line-dumbbell-light.png"><img src="assets/cards/line-dumbbell-light.png" alt="First page of A small-order counterexample to the line-graph dumbbell conjecture" width="100%"></picture></a></td>
@@ -51,7 +55,6 @@ Problems under active attack. Status changes only when a full entry lands in `re
 |---|---|---|---|---|
 | Fischer's Conjecture 2 for k ≥ 4 | Phylogenetics | [Fischer, Ann. Comb. 2024](https://doi.org/10.1007/s00026-024-00725-y) | Open | Known for k ≤ 3 at n ≥ 3k + 3. The pendant-flip counting gives every k ≥ 2 at n ≥ max(48(k−1)², 2^k (k−1)). |
 | RNA designability with three helices of length two | RNA structure | [Jogalekar, arXiv 2608.25194](https://arxiv.org/abs/2608.25194) | In progress | Watson–Crick model, no isolated pairs. Up to two short helices is known. The three-helix case is under investigation. |
-| Parsimony States | Phylogenetics | [Problem source](https://arxiv.org/pdf/2506.09888) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Chemical Regularity | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Signed Double Star | Graph theory | [Problem source](https://arxiv.org/abs/2106.11869) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Orchard Containment | Phylogenetics | [Problem source](https://pure.tudelft.nl/ws/portalfiles/portal/101018093/final_version_2610.pdf) | In progress | Lean certificate under the arc-multiset convention. Source correspondence for the contraction convention remains open. |
@@ -60,7 +63,6 @@ Problems under active attack. Status changes only when a full entry lands in `re
 | Even Budget | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Odd Budget | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Acyclic Minimum | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
-| Chordal Maximum | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Odd Cycle | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Line Barbell | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 
