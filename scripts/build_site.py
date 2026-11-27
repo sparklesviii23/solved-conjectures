@@ -240,6 +240,8 @@ def root_readme(items, frontier):
         r = m["_rel"]
         arts = f"[PDF]({r}/paper.pdf) · [Lean]({r}/Proof.lean) · [Python]({r}/verify.py) · [Audit]({r}/verification.txt)"
         L.append(f'| [{m["short_title"]}]({r}/README.md) · {cite} | {m["status"]} | {written} | {exact} | {ax} ({m["lean_scope"].lower()}) | {arts} |')
+    for paper in markdown_papers:
+        L.append(paper.with_name("ledger.md").read_text(encoding="utf-8").strip())
     L += ["", "Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no", ""]
 
     figs = [m for m in items if (m["_dir"] / "figure-light.svg").exists()]
