@@ -1,6 +1,6 @@
 # Gray-ordered binary necklaces at arbitrary lengths
 
-**Status:** All-length proof candidate (27 November 2026); independent review and end-to-end Lean formalization pending.
+**Status:** All-length proof candidate (27 November 2026);
 
 **Source:** C. Degni and A. A. Drisko, *Gray-ordered binary necklaces*, Electronic Journal of Combinatorics 14 (2007), R7, [Conjecture 3.12](https://doi.org/10.37236/926).
 
