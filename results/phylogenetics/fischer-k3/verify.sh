@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
-# Replay every check for this entry: Lean modules, axiom reports, and exact certificates.
-# Usage: bash verify.sh            (from anywhere)
+# Replay every check for this entry. Usage: bash verify.sh   (from anywhere)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 toolchain="${LEAN_TOOLCHAIN:-leanprover/lean4:v4.34.0-rc1}"
-export PATH="$HOME/.elan/bin:$PATH"
+export PATH="$HOME/.elan/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/fischer-k3.XXXXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
 
 echo "== Gate 1: Lean kernel ($toolchain, warnings as errors)"
-for module in Cumulative Scoring Profiles Quartet; do
-  echo "-- lean/$module.lean"
-  lean "+$toolchain" -DwarningAsError=true "$here/lean/$module.lean"
-done
+lean "+$toolchain" -DwarningAsError=true "$here/Proof.lean" | tee "$scratch/lean.log"
+if grep -E "depends on axioms" "$scratch/lean.log" | grep -vE "\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]"; then
+  echo "Non-standard axiom reported" >&2; exit 1
+fi
 
-echo "== Gate 2: exact certificates"
+echo "== Gate 2: independent exact checks (verify.py)"
+python3 -B "$here/verify.py"
+
+echo "== Gate 3: proof certificates (replay archive)"
 unzip -q "$here/replay/fischer-parsimony-replay.zip" -d "$scratch"
 cd "$scratch/phylogenetics/fischer-parsimony"
 echo "-- coverage of all reference shapes, n = 12..21"

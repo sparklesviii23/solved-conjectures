@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "sparklesviii23"
-REQUIRED_FILES = ("paper.tex", "paper.pdf", "verify.sh", "verification.txt", "meta.json")
+REQUIRED_FILES = ("Proof.lean", "verify.py", "paper.tex", "paper.pdf", "verify.sh", "verification.txt", "meta.json")
 REQUIRED_KEYS = ("slug", "field", "title", "short_title", "status", "result_type", "proof_mode",
                  "source", "summary", "statement_markdown", "lean_version", "lean_scope",
                  "lean_modules", "axioms", "verified_date", "check_summary", "review_status")
@@ -61,7 +61,7 @@ def entries():
             rel = path.relative_to(folder).as_posix()
             if rel in ("verification.txt", "README.md") or rel.startswith("figure"):
                 continue
-            if rel.endswith((".lean", ".sh", ".zip", ".tex")):
+            if rel.endswith((".lean", ".py", ".sh", ".zip", ".tex")):
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
                 if not re.search(rf"^{re.escape(rel)} SHA256 {digest}\s*$", audit, re.M):
                     raise SystemExit(f"{folder}: verification.txt does not attest to current {rel}")
@@ -219,19 +219,23 @@ def root_readme(items, frontier):
               f'<b>Status</b> {html.escape(m["status"])} · {html.escape(m["review_status"])}<br>'
               f'<b>Evidence</b> {html.escape(m["proof_mode"])}<br>'
               f'<b>Question from</b> {html.escape(", ".join(src["authors"]))}, {html.escape(src["location"])}<br><br>'
-              f'<a href="{rel}/paper.pdf">Paper</a> · <a href="{rel}/README.md">Entry</a> · <a href="{rel}/verification.txt">Audit</a> · <a href="{rel}/verify.sh">Replay</a></td>',
+              f'<a href="{rel}/paper.pdf">PDF</a> · <a href="{rel}/Proof.lean">Lean</a> · <a href="{rel}/verify.py">Python</a> · <a href="{rel}/verification.txt">Audit</a> · <a href="{rel}/README.md">Entry</a></td>',
               "</tr></table>", ""]
 
     L += ["## Evidence ledger", "",
-          "| Result | Field | Status | Written proof | Exact computation | Lean 4 | Axioms |",
-          "|---|---|---|:---:|:---:|---|---|"]
+          "| Problem and source | Result | Written | Computed | Lean 4 axioms | Artifacts |",
+          "|---|---|:---:|:---:|---|---|"]
     for m in items:
         kinds = " ".join(p["evidence"] for p in m.get("proof_parts", []))
         written = "●" if "Written" in kinds else "○"
         exact = "●" if "computation" in kinds.lower() else "○"
         ax = ", ".join(f"`{a}`" for a in m["axioms"])
-        L.append(f'| [{m["short_title"]}]({m["_rel"]}/README.md) | {m["field"]} | {m["status"]} | {written} | {exact} | {m["lean_scope"]} · {m["lean_version"]} | {ax} |')
-    L += ["", "● part of the proof · ○ not used", ""]
+        src = m["source"]
+        cite = f'[{src["authors"][-1].split()[-1]} {src["venue"].split("(")[-1].rstrip(")")}](https://doi.org/{src["doi"]})' if src.get("doi") else src["title"]
+        r = m["_rel"]
+        arts = f"[PDF]({r}/paper.pdf) · [Lean]({r}/Proof.lean) · [Python]({r}/verify.py) · [Audit]({r}/verification.txt)"
+        L.append(f'| [{m["short_title"]}]({r}/README.md) · {cite} | {m["status"]} | {written} | {exact} | {ax} ({m["lean_scope"].lower()}) | {arts} |')
+    L += ["", "Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no", ""]
 
     figs = [m for m in items if (m["_dir"] / "figure-light.svg").exists()]
     if figs:
@@ -265,7 +269,7 @@ def entry_readme(m):
     L = [f'# {m["title"]}', "",
          f'**{m["status"]}** · {m["result_type"]} · {m["field"]} · Verified {m["verified_date"]}', "",
          m["summary"], "",
-         "[Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Audit](verification.txt) · [Replay](verify.sh) · [Lean](lean/) · [Working notes](notes/) · [Code and data](replay/)", "",
+         "[PDF](paper.pdf) · [Lean](Proof.lean) · [Python](verify.py) · [Audit](verification.txt) · [TeX](paper.tex) · [Replay](verify.sh) · [Notes](notes/) · [Code and data](replay/)", "",
          f'Question posed by {", ".join(src["authors"])} in {source_link(src)}, {src["venue"]}, {src["location"]}'
          + (f' ([arXiv:{src["arxiv"]}](https://arxiv.org/abs/{src["arxiv"]}))' if src.get("arxiv") else "") + ".", "",
          "## Statement", "", m["statement_markdown"], ""]
@@ -276,6 +280,8 @@ def entry_readme(m):
         L += [f'| {p["part"]} | {p["evidence"]} |' for p in m["proof_parts"]] + [""]
     if (m["_dir"] / "figure-light.svg").exists():
         L += [picture("figure", m["figure_caption"]), "", m["figure_caption"], ""]
+    if m.get("lean_signature"):
+        L += ["Lean declaration in `Fischer` (one of the formalized lemmas)", "", "```lean", m["lean_signature"], "```", ""]
     L += ["## Verification", "",
           f'Lean {m["lean_version"]} ({m.get("lean_dependencies", "")}) compiles every module with warnings as errors. Lean scope: {m["lean_scope"].lower()}.', "",
           "```text"]

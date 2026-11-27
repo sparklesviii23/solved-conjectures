@@ -4,30 +4,32 @@ Machine: Darwin arm64, Python 3.15.2, Apple clang version 21.0.0 (clang-2100.1.1
 Lean: Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
 
 Checked files
-paper.tex SHA256 4b670f7278794c4ede36198c40baa42a4a6d3f275121e1ea50ebbc5663f3e813
-verify.sh SHA256 2c8cee0782c963e0a38d782032a715ed11f36df7e55d0b1a7b6671dbca6e5381
-lean/Cumulative.lean SHA256 00e572c672f76cc58186ec69e1da310f72413cec9e8f92559a554694d5edbf45
-lean/Profiles.lean SHA256 34f4154835a9067f7e923b2ce37b53e52c132615c80412980b4de478c20518b9
-lean/Quartet.lean SHA256 f0c6d906657d7c736802624bd58af791200592473918d1d91e8d8b7409051159
-lean/Scoring.lean SHA256 518bd1ecc66bf2ad3a3dc0caf8b44559c18f0051dbb623816e220277a870c9d6
+Proof.lean SHA256 05dbb0f0e0715cbae6361a84598c65661f7ee26d95cc241caee05b0d23d76402
+verify.py SHA256 9518c339dd0971a6fc5a322aa12d5e067e038a54a01829553ae8de33f9642492
+verify.sh SHA256 f9cbc88bb4b9862da990da8670ea05d806b26a25a039070f4a7857a26e100afe
+paper.tex SHA256 91200cf9251f44171b0ccfe10a2544ea2aa8bdf23fa86b393e67bc0667a9c084
 replay/fischer-parsimony-replay.zip SHA256 743f023e4b56746cbbd3b8371ab886c9ada02cb4fcfb38ae9402f738841c2705
 
 Output of verify.sh
 -------------------
 == Gate 1: Lean kernel (leanprover/lean4:v4.34.0-rc1, warnings as errors)
--- lean/Cumulative.lean
-'Fischer.prefix_nonnegative' depends on axioms: [propext, Quot.sound]
-'Fischer.prefix_positive_of_crossing' depends on axioms: [propext, Quot.sound]
--- lean/Scoring.lean
 'Fischer.one_tip_bound' depends on axioms: [propext, Quot.sound]
 'Fischer.no_single_tip_transport' depends on axioms: [propext, Quot.sound]
--- lean/Profiles.lean
+'Fischer.prefix_nonnegative' depends on axioms: [propext, Quot.sound]
+'Fischer.prefix_positive_of_crossing' depends on axioms: [propext, Quot.sound]
 'Fischer.lowest_weights_bound' depends on axioms: [propext, Quot.sound]
--- lean/Quartet.lean
 'Fischer.Quartet.root_unchanged' depends on axioms: [propext]
 'Fischer.Quartet.changing_score_has_ambiguous_root' depends on axioms: [propext]
 'Fischer.Quartet.increasing_coefficients_bound' depends on axioms: [propext, Quot.sound]
-== Gate 2: exact certificates
+== Gate 2: independent exact checks (verify.py)
+A  shape counts 12-21 match the ledger (37 ... 23,846); formula agrees with brute force for n = 6-9
+B  shared-cherry identity holds in all 900 cases (k = 1, 2, 3; n = 6 exhaustive, 8 and 9 random)
+C  one-tip bound holds on all 112,128 single-leaf flips checked
+D  all 5,139 constructed characters have score 3 with a unique optimal extension
+E  histogram formula (m = 3-10) and quartet margin formula (171 cases) hold; monotonicity checked for k < 60
+F  Delta_3 > 0 on 36 sampled rivals at n = 12, 13 (smallest margin 28); evidence only
+All independent checks passed.
+== Gate 3: proof certificates (replay archive)
 -- coverage of all reference shapes, n = 12..21
 n=12 archive rows=37
 n=13 archive rows=66

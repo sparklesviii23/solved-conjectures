@@ -8,16 +8,16 @@ Each result here comes with a paper, the code and data that back it, and a repla
 
 <table><tr>
 <td width="46%" valign="top"><a href="results/phylogenetics/fischer-k3/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/fischer-k3-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/cards/fischer-k3-light.png"><img src="assets/cards/fischer-k3-light.png" alt="First page of Maximum parsimony recovers every binary tree from its score-three characters at the sharp bound n ≥ 12" width="100%"></picture></a></td>
-<td valign="top"><sub>PHYLOGENETICS · SHARP CASE OF A CONJECTURE</sub><br><h3>Fischer&#x27;s parsimony conjecture at k = 3</h3>For every n ≥ 12, a binary tree is the unique maximum-parsimony tree for the alignment of all its score-three characters. This is the k = 3 case of Fischer&#x27;s Conjecture 2, at exactly the predicted bound.<br><br><b>Status</b> Proved · Not yet independently refereed<br><b>Evidence</b> Hybrid: written proof + exact computation + Lean lemmas<br><b>Question from</b> Mareike Fischer, Conjecture 2<br><br><a href="results/phylogenetics/fischer-k3/paper.pdf">Paper</a> · <a href="results/phylogenetics/fischer-k3/README.md">Entry</a> · <a href="results/phylogenetics/fischer-k3/verification.txt">Audit</a> · <a href="results/phylogenetics/fischer-k3/verify.sh">Replay</a></td>
+<td valign="top"><sub>PHYLOGENETICS · SHARP CASE OF A CONJECTURE</sub><br><h3>Fischer&#x27;s parsimony conjecture at k = 3</h3>For every n ≥ 12, a binary tree is the unique maximum-parsimony tree for the alignment of all its score-three characters. This is the k = 3 case of Fischer&#x27;s Conjecture 2, at exactly the predicted bound.<br><br><b>Status</b> Proved · Not yet independently refereed<br><b>Evidence</b> Hybrid: written proof + exact computation + Lean lemmas<br><b>Question from</b> Mareike Fischer, Conjecture 2<br><br><a href="results/phylogenetics/fischer-k3/paper.pdf">PDF</a> · <a href="results/phylogenetics/fischer-k3/Proof.lean">Lean</a> · <a href="results/phylogenetics/fischer-k3/verify.py">Python</a> · <a href="results/phylogenetics/fischer-k3/verification.txt">Audit</a> · <a href="results/phylogenetics/fischer-k3/README.md">Entry</a></td>
 </tr></table>
 
 ## Evidence ledger
 
-| Result | Field | Status | Written proof | Exact computation | Lean 4 | Axioms |
-|---|---|---|:---:|:---:|---|---|
-| [Fischer's parsimony conjecture at k = 3](results/phylogenetics/fischer-k3/README.md) | Phylogenetics | Proved | ● | ● | Supporting lemmas · 4.34.0-rc1 | `propext`, `Quot.sound` |
+| Problem and source | Result | Written | Computed | Lean 4 axioms | Artifacts |
+|---|---|:---:|:---:|---|---|
+| [Fischer's parsimony conjecture at k = 3](results/phylogenetics/fischer-k3/README.md) · [Fischer 2024](https://doi.org/10.1007/s00026-024-00725-y) | Proved | ● | ● | `propext`, `Quot.sound` (supporting lemmas) | [PDF](results/phylogenetics/fischer-k3/paper.pdf) · [Lean](results/phylogenetics/fischer-k3/Proof.lean) · [Python](results/phylogenetics/fischer-k3/verify.py) · [Audit](results/phylogenetics/fischer-k3/verification.txt) |
 
-● part of the proof · ○ not used
+Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
 ## Figures
 

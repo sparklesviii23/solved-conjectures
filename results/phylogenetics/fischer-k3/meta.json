@@ -7,7 +7,9 @@
   "result_type": "Sharp case of a conjecture",
   "proof_mode": "Hybrid: written proof + exact computation + Lean lemmas",
   "source": {
-    "authors": ["Mareike Fischer"],
+    "authors": [
+      "Mareike Fischer"
+    ],
     "title": "On the Correctness of Maximum Parsimony for Data with Few Substitutions in the NNI Neighborhood of Phylogenetic Trees",
     "venue": "Annals of Combinatorics (2024)",
     "location": "Conjecture 2",
@@ -20,33 +22,137 @@
     "For every k ≥ 1 and n ≥ 3k + 3, the conjecture holds for pairs that differ by re-pairing any number of disjoint pendant balanced quartets, with an exact generating function for the margin."
   ],
   "proof_parts": [
-    {"part": "Shared-cherry identity Δ₃(T,U) = Δ₃(T−y,U−y) + 2Δ₂(T−xy,U−xy)", "evidence": "Written proof"},
-    {"part": "Pairs without a common cherry, n ≥ 22", "evidence": "Written proof; integer inequalities rechecked by script"},
-    {"part": "All reference shapes, 12 ≤ n ≤ 21", "evidence": "Exact computation and per-shape counting certificates"},
-    {"part": "One-tip bound, sorted-weight bound, cumulative crossing identity, quartet lemmas", "evidence": "Lean 4 kernel"}
+    {
+      "part": "Shared-cherry identity Δ₃(T,U) = Δ₃(T−y,U−y) + 2Δ₂(T−xy,U−xy)",
+      "evidence": "Written proof; checked by verify.py on small trees"
+    },
+    {
+      "part": "Pairs without a common cherry, n ≥ 22",
+      "evidence": "Written proof; integer inequalities rechecked by script"
+    },
+    {
+      "part": "All reference shapes, 12 ≤ n ≤ 21",
+      "evidence": "Exact computation and per-shape counting certificates"
+    },
+    {
+      "part": "One-tip bound, sorted-weight bound, cumulative crossing identity, quartet lemmas",
+      "evidence": "Lean 4 kernel"
+    }
   ],
   "lean_version": "4.34.0-rc1",
   "lean_dependencies": "core and Std, no Mathlib",
   "lean_scope": "Supporting lemmas",
-  "lean_modules": ["lean/Cumulative.lean", "lean/Scoring.lean", "lean/Profiles.lean", "lean/Quartet.lean"],
-  "axioms": ["propext", "Quot.sound"],
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
   "verified_date": "2026-11-27",
-  "check_summary": "The coverage script confirms that the union of certificates covers all 44,561 unlabelled reference shapes on 12–21 leaves, with zero ties and zero losses in every exact record. The large-n integer inequalities and the pruning audit (n = 8, 9, 10) pass.",
+  "check_summary": "verify.py, written independently of the certificate programs, checks the shape counts, the shared-cherry identity (900 cases), the one-tip bound (112,128 flips), the unique-optimum construction (5,139 characters) and both quartet formulas. The certificate replay confirms coverage of all 44,561 reference shapes on 12–21 leaves with zero ties and zero losses, the large-n integer inequalities, and the pruning audit.",
   "coverage": {
-    "tiers": ["Archived exact", "Unique ownership", "Fractional ownership", "Shape pairs", "Fresh exact"],
+    "tiers": [
+      "Archived exact",
+      "Unique ownership",
+      "Fractional ownership",
+      "Shape pairs",
+      "Fresh exact"
+    ],
     "rows": [
-      [12, 37, 0, 0, 0, 0],
-      [13, 66, 0, 0, 0, 0],
-      [14, 135, 0, 0, 0, 0],
-      [15, 0, 0, 58, 137, 70],
-      [16, 0, 0, 534, 16, 2],
-      [17, 0, 82, 1050, 0, 0],
-      [18, 0, 1251, 1159, 0, 0],
-      [19, 0, 4814, 284, 0, 0],
-      [20, 0, 11016, 4, 0, 0],
-      [21, 0, 23846, 0, 0, 0]
+      [
+        12,
+        37,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        13,
+        66,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        135,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        15,
+        0,
+        0,
+        58,
+        137,
+        70
+      ],
+      [
+        16,
+        0,
+        0,
+        534,
+        16,
+        2
+      ],
+      [
+        17,
+        0,
+        82,
+        1050,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        1251,
+        1159,
+        0,
+        0
+      ],
+      [
+        19,
+        0,
+        4814,
+        284,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        11016,
+        4,
+        0,
+        0
+      ],
+      [
+        21,
+        0,
+        23846,
+        0,
+        0,
+        0
+      ]
     ]
   },
   "figure_caption": "Every unlabelled reference shape on 12–21 leaves is certified. Each bar shows how the shapes at that size split across certificate tiers. The number on the right is the shape count.",
-  "review_status": "Not yet independently refereed"
+  "review_status": "Not yet independently refereed",
+  "lean_theorems": [
+    "Fischer.one_tip_bound",
+    "Fischer.no_single_tip_transport",
+    "Fischer.prefix_nonnegative",
+    "Fischer.prefix_positive_of_crossing",
+    "Fischer.lowest_weights_bound",
+    "Fischer.Quartet.root_unchanged",
+    "Fischer.Quartet.changing_score_has_ambiguous_root",
+    "Fischer.Quartet.increasing_coefficients_bound"
+  ],
+  "lean_signature": "theorem one_tip_bound (t : BinaryTree) (f g : Nat → Bool) (i : Nat)\n    (same : ∀ j, j ≠ i → f j = g j) :\n    parsimony t f ≤ parsimony t g + copies t i"
 }
