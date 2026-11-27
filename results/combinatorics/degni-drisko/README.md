@@ -16,4 +16,3 @@ The proposed argument eliminates periodic endpoints, uses an exact finite sieve 
 
 The full necklace-to-window reduction is written mathematics and is not formalized end to end. The manuscript credits the earlier odd-prime result and is an AI-assisted research draft, not a statement of publication or priority.
 
-**Upload status:** Research entry created; original PDF, LaTeX, Lean, audit and replay files are pending transfer from the supplied archive. No claim of a complete repository package is made yet.
