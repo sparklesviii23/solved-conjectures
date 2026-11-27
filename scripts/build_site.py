@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the catalog pages, banner, paper cards and figures for Biology Proofs.
+"""Build the catalog pages, banner, paper cards and figures for Solved Conjectures.
 
 Runs offline. Needs Python 3.9+, Pillow, and Poppler's `pdftoppm`.
 Every result lives in results/<field>/<slug>/ with a meta.json beside its paper.
@@ -78,7 +78,7 @@ def entries():
 def banner(theme):
     c = THEME[theme]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">',
-           '<title id="t">Biology Proofs</title>',
+           '<title id="t">Solved Conjectures</title>',
            '<desc id="d">Certified mathematics from the life sciences</desc>',
            f'<rect width="1200" height="300" fill="{c["bg"]}"/>']
     # A rooted cladogram drawn with right-angled branches, grown deterministically.
@@ -110,7 +110,7 @@ def banner(theme):
         out.append(f'<circle cx="{x1}" cy="{y:.1f}" r="3.4" fill="{fill}"/>')
     out.append(f'<rect x="56" y="70" width="10" height="10" fill="{c["warm"]}"/>')
     out.append(f'<text x="76" y="80" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13" letter-spacing="2" fill="{c["soft"]}">PROOFS · CERTIFICATES · LEAN 4</text>')
-    out.append(f'<text x="54" y="158" font-family="Georgia, Liberation Serif, serif" font-size="68" fill="{c["ink"]}" letter-spacing="-1">Biology Proofs</text>')
+    out.append(f'<text x="54" y="158" font-family="Georgia, Liberation Serif, serif" font-size="68" fill="{c["ink"]}" letter-spacing="-1">Solved Conjectures</text>')
     out.append(f'<text x="57" y="204" font-family="Helvetica, Arial, Liberation Sans, sans-serif" font-size="19" fill="{c["soft"]}">Open problems from the life sciences, settled with written proof, exact computation and Lean.</text>')
     out.append(f'<path d="M57,232 H297" stroke="{c["accent"]}" stroke-width="2"/>')
     out.append("</svg>")
@@ -199,7 +199,7 @@ def source_link(src):
 
 
 def root_readme(items, frontier):
-    L = ['<p align="center">' + picture("assets/banner", "Biology Proofs: open problems from the life sciences, settled with written proof, exact computation and Lean.") + "</p>", ""]
+    L = ['<p align="center">' + picture("assets/banner", "Solved Conjectures: open problems from the life sciences, settled with written proof, exact computation and Lean.") + "</p>", ""]
     L += ["Each result here comes with a paper, the code and data that back it, and a replay script. "
           "Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.", ""]
     n_results = len(items)
