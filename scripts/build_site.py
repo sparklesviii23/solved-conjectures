@@ -202,7 +202,11 @@ def root_readme(items, frontier):
     L = ['<p align="center">' + picture("assets/banner", "Solved Conjectures: open problems from the life sciences, settled with written proof, exact computation and Lean.") + "</p>", ""]
     L += ["Each result here comes with a paper, the code and data that back it, and a replay script. "
           "Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.", ""]
-    markdown_papers = sorted(path for path in ROOT.glob("results/*/*/paper.md") if not (path.parent / "meta.json").exists())
+    # Papers registered in the additional evidence ledger do not use a sibling ledger.md.
+    markdown_papers = sorted(
+        path for path in ROOT.glob("results/*/*/paper.md")
+        if not (path.parent / "meta.json").exists() and path.with_name("ledger.md").is_file()
+    )
     additions = ROOT / "results/evidence-ledger-additions.md"
     extra_rows = [row for row in additions.read_text(encoding="utf-8").splitlines() if row.startswith("| [")] if additions.exists() else []
     n_results = len(items) + len(markdown_papers) + len(extra_rows)
