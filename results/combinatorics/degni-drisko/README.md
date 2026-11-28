@@ -9,7 +9,7 @@ The target is the original 2007 Conjecture 3.12 for reverse binary reflected Gra
 - The 30-module companion project passed native Lean 4.36.0. Its generalized `reflection_gap` and `gap_hamming_one` do not assume prime length. They do take the stated Tiozzo input, maximal-window disjointness, and local deletion properties as explicit arguments. The written manuscript establishes their applicability. The checked declarations use only the standard Lean axioms, with no sorryAx.
 - Independent finite replays check 1,402,934 ordinary gaps and 1,178 exactly-one-window exceptional gaps through length 25, plus 427,614 direct comparisons with the original finite prefix-order interval definition. These are diagnostic evidence, not mathematical proofs for all sizes.
 
-The paper is in `manuscript/` (PDF and editable LaTeX). The audits are in `audit/`; comparison scripts and exact outputs are in `replay/`. The candidate was not submitted externally. Do not describe the conjecture as fully formalized in Lean: the complete necklace-to-window connection is written mathematics, not a compiled theorem proving the scope-lock declaration.
+The paper is in `manuscript/` (PDF and editable LaTeX). The audits are in `audit/`; comparison scripts and exact outputs are in `replay/`. This version includes the final in-project written audit; it has not been externally refereed. Do not describe the conjecture as fully formalized in Lean: the complete necklace-to-window connection is written mathematics, not a compiled theorem proving the scope-lock declaration.
 
 ## Standalone replay
 
@@ -20,3 +20,7 @@ bash lean/standalone/check.sh
 ```
 
 The pinned companion project is separate. Its patch modifies the previous public odd-prime code, credits that prior work, and moves primality out of the local geometry. See `lean/refactor/README.md` for project-level dependencies and replay.
+
+## Latest written audit
+
+PASS08-INDEPENDENT-ASSEMBLY.md independently checks the assembled all-length argument. The revised PDF includes the exact unsigned-period and dummy-containment justification. Archived Lean outputs check supporting parts, not the complete written argument; no new Lean kernel run was performed for this revision. No priority is claimed.

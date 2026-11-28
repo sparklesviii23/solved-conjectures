@@ -2,7 +2,20 @@
 
 Each result here comes with a paper, the code and data that back it, and a replay script. Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.
 
-**6 results** · **2 fields** · **12 open targets**
+**Previously indexed results:** 6 · **Frontier entries listed below:** 12
+
+## Additional checked results
+
+- [Francis–Semple Conjecture 1.4](results/phylogenetics/francis-semple/README.md): written proof for the stated no-near-sibling class, with an in-project audit and finite replay. Not formalized in Lean.
+- [Degni–Drisko Conjecture 3.12](results/combinatorics/degni-drisko/README.md): all-length written argument and dependency audit. Lean checks supporting steps, not the theorem end to end.
+- [Stochastic Bulgarian solitaire](results/combinatorics/bulgarian-solitaire/README.md): three counterexamples to the 2018 limit-shape conjectures under the paper’s uniform convergence criterion. The paper’s proved theorem is unaffected.
+
+## Completed results with a narrower scope
+
+- [Axion mass identifiability](results/mathematical-physics/axion-identifiability/README.md): an exact affine-profile nonidentifiability example and positive theorems under stated assumptions. The general two-setting question is not claimed solved.
+- [Colored Yang–Baxter construction](results/mathematical-physics/yang-baxter-2021/README.md): completed derivation and classification in the stated 2021 scope, crediting earlier six-vertex work. Not counted as a new open-problem resolution.
+
+These additions are not externally refereed and make no priority claim.
 
 ## Papers
 

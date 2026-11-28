@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\spanop}{span}
+\title{An affine composition rule for an associative-algebra colored Yang--Baxter system}
+\author{Pomirleanu Vlad-Andrei}
+\date{November 28, 2026}
+\linespread{0.97}
+\begin{document}
+\maketitle
+\begin{abstract}
+Section 2 of Iantovics and Nichita (2021) constructs colored Yang--Baxter operators from associative multiplication and gives five coefficient equations. We give an explicit construction in their notation. For two prescribed coefficient triples, the complete space of compatible third triples is either the span of a triangular matrix product or the kernel of a single linear functional. This division-free statement includes vanishing products. On the affine chart, composition gives parameter-dependent families and a complete normal form for jointly meromorphic coefficients on $\mathbb C^3$, with rational solutions as a special case. We give a polynomial example outside the cited paper's displayed family up to common scalar rescaling. The generic composition mechanism is identified as a specialization of the earlier free-fermionic six-vertex law.
+\end{abstract}
+
+\section{Setup}
+Let $A$ be a unital associative algebra over a field $\mathbb F$, and let $u,v,w$ be colors in a nonempty set $X$. We use exactly the coefficient order in Iantovics--Nichita \cite[Eq.~(4)]{IN}:
+\[
+R(x,u,v)(a\otimes b)=
+\alpha_x(u,v)1\otimes ab+\beta_x(u,v)ab\otimes1-\gamma_x(u,v)b\otimes a .
+\]
+In the spectral equation, the slots $1,2,3$ have arguments $(x,u,v),(y,v,w),(x+y,u,w)$, respectively, so the tensor equation is $R^{12}_1R^{13}_3R^{23}_2=R^{23}_2R^{13}_3R^{12}_1$. We solve the five scalar identities in \cite[Eqs.~(5)--(9)]{IN}; by associativity they imply the tensor equation. We do not assert necessity of these five identities for every fixed algebra, since particular algebras can have extra identities.
+
+\section{Construction, including the zero-product case}
+In each slot change coordinates by
+\[
+(d_i,e_i,k_i)=(\alpha_i-\gamma_i,\,\beta_i-\gamma_i,\,\alpha_i),
+\qquad (\alpha_i,\beta_i,\gamma_i)=(k_i,k_i+e_i-d_i,k_i-d_i).
+\]
+The printed equations are separately homogeneous in each slot. Set
+\[
+P=(P_d,P_e,P_k)=(d_2d_1,\,e_2e_1,\,d_1 k_2+e_2 k_1),\quad
+L(U_3)=d_2(k_1e_3-e_1k_3)+d_3e_1k_2.
+\]
+\begin{theorem}[Exact completion rule]\label{t:completion}
+For any first two triples over $\mathbb F$, the set of third triples $U_3=(d_3,e_3,k_3)$ satisfying all five equations is
+\[
+\begin{cases}
+\spanop_{\mathbb F}(P), & P\ne0,\\
+\ker L, & P=0.
+\end{cases}
+\]
+The kernel is the whole space when $L=0$. The rule requires no pointwise invertibility or regularity.
+\end{theorem}
+\begin{proof}
+Put $F=P_dk_3-P_kd_3$, $G=P_de_3-P_ed_3$, and $H=P_ke_3-P_ek_3$. Expanding the five residuals, in the printed order, gives
+\[
+F+H,\qquad L-G,\qquad -F,\qquad H-G,\qquad L.
+\]
+Their simultaneous vanishing is equivalent to $F=G=H=L=0$. The first three of these equations say that all two-by-two minors of the matrix of columns $P,U_3$ are zero. For $P\ne0$ this is exactly $U_3\in\spanop(P)$, and direct substitution gives $L(P)=0$. For $P=0$ only $L$ remains.
+\end{proof}
+Indeed $P$ is the triple of entries of the product
+\[
+\begin{pmatrix}d_2&0\\k_2&e_2\end{pmatrix}
+\begin{pmatrix}d_1&0\\k_1&e_1\end{pmatrix}.
+\]
+One may always take $U_3=P$ locally. For global functions the same triple must work for every factorization of a parameter arrow; picking arbitrary local completions does not ensure that. The families below enforce consistency.
+
+If $d$ is nowhere zero, normalize to $d=1$ and write $r=e/d$, $K=k/d$. The normalized coefficients are $(K,K+r-1,K-1)$, and Theorem~\ref{t:completion} becomes
+\begin{equation}\label{eq:composition}
+r_3=r_2r_1,\qquad K_3=K_2+r_2K_1.
+\end{equation}
+Thus $F_x(u,v)(z)=r(x,u,v)z+K(x,u,v)$ obeys $F_{x+y}(u,w)=F_y(v,w)\circ F_x(u,v)$.
+
+\section{Global constructions without regularity}\label{s:arbitrary}
+\begin{proposition}\label{p:global}
+On the nowhere-zero $d$ chart, either $r\equiv0$ and $K$ is an arbitrary function of the target color $v$, or $r$ is everywhere nonzero. In the latter case fix a base color $o$ and take
+\[
+F_x(u,v)=A_v\circ H_x\circ A_u^{-1},
+\]
+where $A_v$ are arbitrary invertible affine maps with $A_o=\mathrm{id}$ and $H$ is a homomorphism from $(\mathbb F,+)$ to the affine group over $\mathbb F$. These are all solutions on this chart. Writing $H_x(z)=\chi(x)z+h(x)$, $\chi$ is a character into $\mathbb F^\times$. For $\chi=1$, $h$ is arbitrary additive; otherwise $h=c(\chi-1)$ for a constant $c$.
+\end{proposition}
+\begin{proof}
+If all slopes vanish, the intercept law gives $K(x+y,u,w)=K(y,v,w)$, with the stated consequence. Otherwise a nonzero arrow slope forces both its identity slopes to be one. For any arrow from a color with identity slope one, composing with its reverse at the negative spectral parameter gives slope one, so both slopes are nonzero. Applying this to zero-parameter arrows from that color shows that every color has identity slope one. The identities and reverses now give actual affine inverses. With $A_v=F_0(o,v)$ and $H_x=F_x(o,o)$, factor an arrow into $F_0(u,o)$, $H_x$, $F_0(o,v)$. Conversely this factorization satisfies composition. Finally $h(x+y)=h(y)+\chi(y)h(x)$, and commuting $x,y$ gives $(\chi(y)-1)h(x)=(\chi(x)-1)h(y)$, yielding the two cases.
+\end{proof}
+\begin{proposition}\label{p:boundary}
+On the chart $d\equiv0$ with $\alpha$ nowhere zero, normalize to $(1,1+\eta,1)$. The general solution is obtained by partitioning the colors into classes $C$, choosing an additive subgroup $H_C\leq(\mathbb F,+)$, offsets $t_u\in\mathbb F/H_C$, and constants $c_u\in\mathbb F$. Set $\eta(x,u,v)=c_u$ if $u,v\in C$ and $x\in t_v-t_u+H_C$, and zero otherwise.
+\end{proposition}
+\begin{proof}
+Substitution gives the sole equation
+\[
+\eta(y,v,w)\bigl(\eta(x+y,u,w)-\eta(x,u,v)\bigr)=0.
+\]
+For necessity, set $P_v(x)=(\eta(x,u,v))_{u\in X}$ and group colors by translation equivalence of these profiles. Within a class write $P_v(x)=G_C(x-t_v)$ and take $H_C$ to be the period group of $G_C$. If $\eta(y,v,w)\ne0$, the equation requires $P_w(x+y)=P_v(x)$, hence the indicated class and coset conditions. Within that coset the equality of profiles gives $\eta(y,v,w)=\eta(0,v,v)$ by taking the source coordinate $v$ at $x=0$. Conversely any assigned profiles of the displayed form obey the equation, since nonzero $\eta(y,v,w)$ forces the translation to align all coordinates. The choices need not be unique.
+\end{proof}
+Mixed charts need not reduce to either proposition. On one color choose an additive subgroup $H$ and take $(d,e,k)=(1,1,0)$ for $x\in H$, and $(0,0,1)$ otherwise. Membership of a sum is preserved when exactly one summand is in $H$; if neither is in $H$, both $P$ and $L$ vanish. Hence the rule is consistent, even though the two operator values are the flip and the multiplication-based operator for $(1,1,1)$, both invertible. No unrestricted mixed-chart classification is claimed.
+
+\section{Complete meromorphic normal form}\label{s:meromorphic}
+\begin{theorem}\label{t:class}
+Let $x,u,v$ be independent complex variables. For identities of jointly meromorphic functions on $\mathbb C^5$ in $x,y,u,v,w$, the nonzero triples on $\mathbb C^3$, modulo a common nonzero meromorphic multiplier, are precisely:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item $(K,K+r-1,K-1)$ with
+\[
+r=e^{\lambda x}\frac{a(v)}{a(u)},\qquad
+K=a(v)\bigl(f(v)-e^{\lambda x} f(u)+h(x)\bigr).
+\]
+Here $a$ is nonzero meromorphic, $f$ meromorphic, $\lambda\in\mathbb C$, and $h(x)=\kappa x$ for $\lambda=0$, or $h=0$ for $\lambda\ne0$.
+\item $(K(v),K(v)-1,K(v)-1)$, with $K$ arbitrary meromorphic.
+\item $(1,b(u),1)$, with $b$ arbitrary meromorphic.
+\item $(0,1,0)$.
+\end{enumerate}
+The zero triple is also a solution. For rational triples take $\lambda=0$ and rational one-variable data in this list; this gives exactly the rational classes.
+\end{theorem}
+\begin{proof}
+If $d\not\equiv0$, divide meromorphically and apply \eqref{eq:composition}. For $r\equiv0$ the intercept law gives (ii). Otherwise divide the $x$- and $y$-derivatives of the first equation by the slope identity. The logarithmic derivative $r_x/r$ at $(x+y,u,w)$ then equals its values at $(x,u,v)$ and $(y,v,w)$. The first equality makes it independent of spectral parameter (by varying $y$); the pair of equalities then makes it independent of both colors. Write it as $\lambda$. The remaining $x$-independent factor has $B(u,w)=B(u,v)B(v,w)$ and is $B(u,v)=a(v)/a(u)$ by fixing a generic base color.
+
+Set $J=K/a(v)$ and $\chi(x)=e^{\lambda x}$. The intercept identity is
+\[
+J(x+y,u,w)=J(y,v,w)+\chi(y)J(x,u,v).
+\]
+Differentiating in $x$ shows $J_x(x,u,v)=\chi(x)C(u)$ for meromorphic $C$: initially $e^{-\lambda x}J_x$ at $(x,u,v)$ equals the same expression at $(x+y,u,w)$, so it depends only on $u$. If $\lambda=0$, write $J=xC(u)+D(u,v)$; the $y$ coefficient forces $C(u)=C(v)=\kappa$ and $D(u,w)=D(u,v)+D(v,w)$ gives $D(u,v)=f(v)-f(u)$. If $\lambda\ne0$, write $J=\chi(x)B_0(u)+D(u,v)$. Substitution gives
+\[
+D(u,w)-D(v,w)=\chi(y)\bigl(B_0(v)+D(u,v)\bigr).
+\]
+Since $\chi$ is nonconstant, $D(u,v)=-B_0(v)$, giving the claimed form with $f=-B_0$. Substitution verifies all of (i).
+
+If $d\equiv0$ but $\alpha\not\equiv0$, normalize to $(1,b,1)$. Proposition~\ref{p:boundary}'s scalar equation applies meromorphically with $\eta=b-1$. There are no zero divisors, so either $b\equiv1$, or $b(x+y,u,w)=b(x,u,v)$, which yields (iii). If also $\alpha\equiv0$, all that remains is the freely scalable $\beta$, giving (iv) or zero. Finally a rational function of $x$ has logarithmic derivative tending to zero at infinity, so $\lambda=0$ in the rational nonzero-slope case. The integrations here amount to subtracting the stated spectral terms, and the base-color specializations of rational cocycles can be taken rational. This proves the rational statement.
+\end{proof}
+
+\section{Invertibility, example, and relation to prior work}
+For a finite-dimensional $A$ of dimension at least two, the precise invertibility test at any coefficient triple is $\gamma(\alpha+\beta-\gamma)\ne0$. To see this, compose $R$ with the tensor flip. On $1\otimes1$ it acts by $\alpha+\beta-\gamma$, and the pairs $1\otimes z,z\otimes1$ for basis vectors $z$ complementary to $1$ have blocks
+\[
+\begin{pmatrix}\alpha-\gamma&\alpha\\\beta&\beta-\gamma\end{pmatrix},
+\quad \text{of determinant }-\gamma(\alpha+\beta-\gamma).
+\]
+On the quotient by $1\otimes A+A\otimes1$ it acts by $-\gamma$. This also gives generic invertibility for meromorphic coefficients when the displayed product is not identically zero.
+
+For an explicit polynomial example in Theorem~\ref{t:class}(i), take $a(u)=u$, $f(u)=u$, $\kappa=1$ and restore the common factor $u$. With $Q=uv(x+v-u)$ the triple is
+\[
+(\alpha,\beta,\gamma)=(Q,Q+v-u,Q-u).
+\]
+The invertibility polynomial is $(Q-u)(Q+v)$. The ratio $\beta/\alpha=1+(v-u)/Q$ depends on $x$, unlike the constant ratio in \cite[Eq.~(10)]{IN} whenever $\alpha\not\equiv0$. Thus the example is outside that displayed family up to scalar rescaling, without a claim about other equivalences or priority. The construction is not limited to generic invertibility: for example $(1,b(u),1)$ with $b$ an entire nowhere-zero function is everywhere invertible.
+
+For the relationship to prior work, evaluate the ansatz on the dual numbers $\mathbb C[\epsilon]/(\epsilon^2)$ using the tensor basis $(1\otimes1,1\otimes\epsilon,\epsilon\otimes1,\epsilon\otimes\epsilon)$. In the six-vertex convention of Brubaker--Bump--Friedberg \cite[Eq.~(5)]{BBF} its weights are
+\[
+(a_1,a_2,b_1,b_2,c_1,c_2)
+=(\alpha+\beta-\gamma,-\gamma,\alpha,\beta,\alpha-\gamma,\beta-\gamma).
+\]
+They satisfy $a_1a_2+b_1b_2=c_1c_2$. For $d=1$, their parameter map has middle block
+\[
+M(K,r)=\begin{pmatrix}K+r&K+r-1\\-K&1-K\end{pmatrix}.
+\]
+In the basis $((1,-1),(0,1))$ this is upper triangular with rows $(1,K+r-1)$ and $(0,r)$. In that basis multiplication verifies
+$M(K_1,r_1)M(K_2,r_2)=M(K_2+r_2K_1,r_1r_2)$, so the nonzero-slope law is a specialization of their parametrized free-fermion group law \cite[Eq.~(14), Theorems 2--3]{BBF}; see also the earlier colored six-vertex classification \cite{SWW}. The companion replay checks the five coefficients by expanding the tensor equation in free words and that their images in the dual-number representation have rank five, as well as the exact residual changes of coordinates. This note presents a direct construction and scoped normal forms for the associative-algebra system in \cite[\S2]{IN}, not a new six-vertex group law or a claim about unrelated sections.
+
+\begin{thebibliography}{9}
+\bibitem{IN} L.~B. Iantovics and F.~F. Nichita, On the Colored and the Set-Theoretical Yang--Baxter Equations, \emph{Axioms} \textbf{10} (2021), 146. \href{https://doi.org/10.3390/axioms10030146}{doi:10.3390/axioms10030146}.
+\bibitem{BBF} B. Brubaker, D. Bump and S. Friedberg, Schur Polynomials and the Yang--Baxter Equation, \emph{Commun. Math. Phys.} \textbf{308} (2011), 281--301. \href{https://arxiv.org/abs/0912.0911}{arXiv:0912.0911}, first posted 2009.
+\bibitem{SWW} S.-K. Sun, S.-H. Wang and K. Wu, Classification of six-vertex-type solutions of the colored Yang--Baxter equation, \emph{J. Math. Phys.} \textbf{36} (1995), 6043--6060. \href{https://doi.org/10.1063/1.531234}{doi:10.1063/1.531234}.
+\end{thebibliography}
+\end{document}

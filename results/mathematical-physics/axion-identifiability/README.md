@@ -1,0 +1,9 @@
+# Axion mass identifiability in the weak-mixing observation model
+
+These are mathematical results about exact intensity spectra, not an axion detection or an instrument validation.
+
+- [Affine-profile counterexample and curved-profile theorem](PROOF.md): a spatial translation of an unknown shared field and a mass shift leave all intensity spectra exactly unchanged for a nonconstant affine plasma profile. The same proof note gives a two-setting positive theorem under specific nonresonance, curvature and field-edge assumptions.
+- [Three-setting adaptive identifiability theorem](PASS74-THREE-ADAPTIVE-WIDTHS.md): for a known increasing strictly convex or concave profile, two exact exterior widths and a third adaptively centered width identify both mass and support endpoints for the stated full-support model.
+- [Adaptive width error bounds](PASS74-ADAPTIVE-WIDTH-ERROR.md): stable inversion given calibrated estimates of the three widths, not a uniform finite-photon guarantee.
+
+Replay the exact examples with `python3 verify.py` and `python3 verify_pass74.py`. The written proofs establish the theoretical claims; the replays check examples and identities, not a general Lean theorem. General two-setting identifiability outside the stated hypotheses remains open in this work. No priority claim.
