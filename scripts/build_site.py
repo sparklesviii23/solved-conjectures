@@ -203,10 +203,10 @@ def root_readme(items, frontier):
     L += ["Each result here comes with a paper, the code and data that back it, and a replay script. "
           "Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.", ""]
     markdown_papers = sorted(path for path in ROOT.glob("results/*/*/paper.md") if not (path.parent / "meta.json").exists())
-    n_results = len(items) + len(markdown_papers)
-    fields = sorted({m["field"] for m in items})
-    L += [f"**{n_results} result{'s' if n_results != 1 else ''}** · **{len(fields)} field{'s' if len(fields) != 1 else ''}** · "
-          f"**{sum(1 for f in frontier if f['status'] != 'Solved')} open targets**", ""]
+    additions = ROOT / "results/evidence-ledger-additions.md"
+    extra_rows = [row for row in additions.read_text(encoding="utf-8").splitlines() if row.startswith("| [")] if additions.exists() else []
+    n_results = len(items) + len(markdown_papers) + len(extra_rows)
+    L += [f"**{n_results} numbered evidence entries** · **{len(frontier)} frontier entries**", ""]
 
     L += ["## Papers", ""]
     for paper in markdown_papers:
@@ -228,8 +228,9 @@ def root_readme(items, frontier):
               "</tr></table>", ""]
 
     L += ["## Evidence ledger", "",
-          "| Problem and source | Result | Written | Computed | Lean 4 axioms | Artifacts |",
-          "|---|---|:---:|:---:|---|---|"]
+          "| # | Problem and source | Result | Written | Computed | Lean 4 axioms | Artifacts |",
+          "|---:|---|---|:---:|:---:|---|---|"]
+    ledger_start = len(L)
     for m in items:
         kinds = " ".join(p["evidence"] for p in m.get("proof_parts", []))
         written = "●" if "Written" in kinds else "○"
@@ -242,6 +243,9 @@ def root_readme(items, frontier):
         L.append(f'| [{m["short_title"]}]({r}/README.md) · {cite} | {m["status"]} | {written} | {exact} | {ax} ({m["lean_scope"].lower()}) | {arts} |')
     for paper in markdown_papers:
         L.append(paper.with_name("ledger.md").read_text(encoding="utf-8").strip())
+    L.extend(extra_rows)
+    for number, row in enumerate(L[ledger_start:], start=1):
+        L[ledger_start + number - 1] = f"| {number} |" + row[1:]
     L += ["", "Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no", ""]
 
     figs = [m for m in items if (m["_dir"] / "figure-light.svg").exists()]
