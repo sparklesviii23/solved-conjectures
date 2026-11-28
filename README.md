@@ -2,7 +2,7 @@
 
 Each result here comes with a paper, the code and data that back it, and a replay script. Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.
 
-**13 numbered evidence entries** · **12 frontier entries**
+**14 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -25,6 +25,7 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 11 | [Stochastic Bulgarian solitaire, Conjecture 3 (critical regime)](results/combinatorics/bulgarian-solitaire/README.md#conjecture-3-critical-regime) · [Eriksson–Jonsson–Sjöstrand 2018](https://math.colgate.edu/~integers/s58/s58.pdf) | Disproved under the paper’s uniform convergence criterion | ● | ○ | Not formalized | [Counterexample](results/combinatorics/bulgarian-solitaire/README.md#conjecture-3-critical-regime) |
 | 12 | [Axion mass identifiability](results/mathematical-physics/axion-identifiability/README.md) | Disproved for affine plasma with unknown field; recovery proved under separate assumptions | ● | ○ | Not formalized | [Counterexample](results/mathematical-physics/axion-identifiability/PROOF.md#structural-counterexample-affine-profiles) · [Three-setting theorem](results/mathematical-physics/axion-identifiability/PASS74-THREE-ADAPTIVE-WIDTHS.md) · [Python](results/mathematical-physics/axion-identifiability/verify_pass74.py) |
 | 13 | [Colored Yang–Baxter construction](results/mathematical-physics/yang-baxter-2021/README.md) · Iantovics–Nichita 2021, §2 | Scoped derivation and classification; prior six-vertex work credited | ● | ○ | Not formalized | [PDF](results/mathematical-physics/yang-baxter-2021/paper.pdf) · [Python](results/mathematical-physics/yang-baxter-2021/construction.py) · [Audit](results/mathematical-physics/yang-baxter-2021/verification.txt) |
+| 14 | [Power-of-two cycles in 3-connected cubic expanders](results/graph-theory/erdos-64-cubic-expanders/README.md) · [Erdős Problem 64](https://www.erdosproblems.com/64) | Fixed positive expansion case (written proof draft); full conjecture open | ● | ○ | 11 supporting arithmetic lemmas; graph theorems not formalized | [PDF](results/graph-theory/erdos-64-cubic-expanders/paper.pdf) · [Lean](results/graph-theory/erdos-64-cubic-expanders/Lean/) · [Replay](results/graph-theory/erdos-64-cubic-expanders/Replay/) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
