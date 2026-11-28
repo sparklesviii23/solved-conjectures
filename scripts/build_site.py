@@ -208,25 +208,7 @@ def root_readme(items, frontier):
     n_results = len(items) + len(markdown_papers) + len(extra_rows)
     L += [f"**{n_results} numbered evidence entries** · **{len(frontier)} frontier entries**", ""]
 
-    L += ["## Papers", ""]
-    for paper in markdown_papers:
-        title = paper.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
-        folder = paper.parent.relative_to(ROOT).as_posix()
-        L += [f"- [{title}]({folder}/paper.pdf) · [Proof and replay files]({folder}/)", ""]
-    for m in items:
-        rel = m["_rel"]
-        src = m["source"]
-        L += ['<table><tr>',
-              f'<td width="46%" valign="top"><a href="{rel}/paper.pdf">' + picture(f"assets/cards/{m['slug']}", f"First page of {m['title']}", "png") + "</a></td>",
-              f'<td valign="top"><sub>{html.escape(m["field"].upper())} · {html.escape(m["result_type"].upper())}</sub><br>'
-              f'<h3>{html.escape(m["short_title"])}</h3>'
-              f'{html.escape(m["summary"])}<br><br>'
-              f'<b>Status</b> {html.escape(m["status"])} · {html.escape(m["review_status"])}<br>'
-              f'<b>Evidence</b> {html.escape(m["proof_mode"])}<br>'
-              f'<b>Question from</b> {html.escape(", ".join(src["authors"]))}, {html.escape(src["location"])}<br><br>'
-              f'<a href="{rel}/paper.pdf">PDF</a> · <a href="{rel}/Proof.lean">Lean</a> · <a href="{rel}/verify.py">Python</a> · <a href="{rel}/verification.txt">Audit</a> · <a href="{rel}/README.md">Entry</a></td>',
-              "</tr></table>", ""]
-
+    L += ["Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.", "", '<a id="additional-checked-results"></a>', ""]
     L += ["## Evidence ledger", "",
           "| # | Problem and source | Result | Written | Computed | Lean 4 axioms | Artifacts |",
           "|---:|---|---|:---:|:---:|---|---|"]
@@ -247,6 +229,25 @@ def root_readme(items, frontier):
     for number, row in enumerate(L[ledger_start:], start=1):
         L[ledger_start + number - 1] = f"| {number} |" + row[1:]
     L += ["", "Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no", ""]
+
+    L += ["## Featured papers", ""]
+    for paper in markdown_papers:
+        title = paper.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+        folder = paper.parent.relative_to(ROOT).as_posix()
+        L += [f"- [{title}]({folder}/paper.pdf) · [Proof and replay files]({folder}/)", ""]
+    for m in items:
+        rel = m["_rel"]
+        src = m["source"]
+        L += ['<table><tr>',
+              f'<td width="46%" valign="top"><a href="{rel}/paper.pdf">' + picture(f"assets/cards/{m['slug']}", f"First page of {m['title']}", "png") + "</a></td>",
+              f'<td valign="top"><sub>{html.escape(m["field"].upper())} · {html.escape(m["result_type"].upper())}</sub><br>'
+              f'<h3>{html.escape(m["short_title"])}</h3>'
+              f'{html.escape(m["summary"])}<br><br>'
+              f'<b>Status</b> {html.escape(m["status"])} · {html.escape(m["review_status"])}<br>'
+              f'<b>Evidence</b> {html.escape(m["proof_mode"])}<br>'
+              f'<b>Question from</b> {html.escape(", ".join(src["authors"]))}, {html.escape(src["location"])}<br><br>'
+              f'<a href="{rel}/paper.pdf">PDF</a> · <a href="{rel}/Proof.lean">Lean</a> · <a href="{rel}/verify.py">Python</a> · <a href="{rel}/verification.txt">Audit</a> · <a href="{rel}/README.md">Entry</a></td>',
+              "</tr></table>", ""]
 
     figs = [m for m in items if (m["_dir"] / "figure-light.svg").exists()]
     if figs:
