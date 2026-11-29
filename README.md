@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**27 numbered evidence entries** · **12 frontier entries**
+**28 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -39,6 +39,7 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 25 | [Finite-clock off-grid work obstruction](results/mathematical-physics/physics-12-finite-clock-work/README.md) · Physics list #12 | Disproved for the bare-clock principal-log readout | ● | ○ | Not formalized | [Proofs and replay](results/mathematical-physics/physics-12-finite-clock-work/README.md) |
 | 26 | [Two-detector bosonic nonclassicality](results/mathematical-physics/physics-13-two-detector-nonclassicality/README.md) · Physics list #13 | Proved in the stated detector model | ● | ○ | Not formalized | [Proofs and replay](results/mathematical-physics/physics-13-two-detector-nonclassicality/README.md) |
 | 27 | [Optimal fixed-window axion profile calibration](results/mathematical-physics/axion-fixed-window-calibration/README.md) · Axion queue #2 follow-up | Proved in the calibrated ideal model; optimal certification rate | ● | ○ | Not formalized | [Proof](results/mathematical-physics/axion-fixed-window-calibration/PROOF.md) · [Python](results/mathematical-physics/axion-fixed-window-calibration/verify.py) · [Audit](results/mathematical-physics/axion-fixed-window-calibration/verification.txt) |
+| 28 | [Palindrome multiplication by 11](results/number-theory/oeis-a071272/README.md) · [OEIS A071272](https://oeis.org/A071272) | Middle-pair conjecture disproved; complete adjacent-digit criterion proved | ● | ● (replay) | Lean source, not kernel-checked | [PDF](results/number-theory/oeis-a071272/paper.pdf) · [Lean](results/number-theory/oeis-a071272/lean/A071272.lean) · [Python](results/number-theory/oeis-a071272/verify.py) · [Replay result](results/number-theory/oeis-a071272/python-verification.txt) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
