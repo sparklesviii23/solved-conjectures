@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**33 numbered evidence entries** · **12 frontier entries**
+**35 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -45,6 +45,8 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 31 | [Ghost-Fringe Identifiability](results/engineering/ghost-fringe-identifiability/README.md) | Exact separation and sharp clock-lattice sample counts | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/ghost-fringe-identifiability/paper.pdf) · [Lean](results/engineering/ghost-fringe-identifiability/lean/GhostFringe.lean) · [Replay](results/engineering/ghost-fringe-identifiability/verify_clock_lattice.py) |
 | 32 | [Dark-Row FROG](results/engineering/dark-row-frog/README.md) | Exactly 2N readings for generic recovery among fixed layouts | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/dark-row-frog/paper.pdf) · [Lean](results/engineering/dark-row-frog/lean/DarkRowFROG.lean) · [Replay](results/engineering/dark-row-frog/replay_two_delays.py) |
 | 33 | [Sagnac Mirror Ambiguity](results/engineering/sagnac-mirror/README.md) | One-switch identification and finite-grid noise stability in the scalar model | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/sagnac-mirror/paper.pdf) · [Lean](results/engineering/sagnac-mirror/lean/SagnacMirror.lean) · [Replay](results/engineering/sagnac-mirror/replay.py) |
+| 34 | [Zombie Damage on Cographs](results/graph-theory/cograph-zombie-damage/README.md) · [Davila 2026](https://arxiv.org/html/2607.16382v1#S7) | Proved: alternating bound is exact | ● | ○ | Not formalized | [Proof](results/graph-theory/cograph-zombie-damage/proof.md) · [Replay](results/graph-theory/cograph-zombie-damage/replay.py) · [Audit](results/graph-theory/cograph-zombie-damage/verification.txt) |
+| 35 | [Chordal Zombie Damage](results/graph-theory/chordal-zombie-gap/README.md) · [Davila 2026](https://arxiv.org/html/2607.16382v1#S7) | Half-domination bound disproved; equality and sharp replacement proved | ● | ○ | Not formalized | [Proof](results/graph-theory/chordal-zombie-gap/proof.md) · [Replay](results/graph-theory/chordal-zombie-gap/replay.py) · [Audit](results/graph-theory/chordal-zombie-gap/verification.txt) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
