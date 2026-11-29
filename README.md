@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**35 numbered evidence entries** · **12 frontier entries**
+**38 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -47,6 +47,9 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 33 | [Sagnac Mirror Ambiguity](results/engineering/sagnac-mirror/README.md) | One-switch identification and finite-grid noise stability in the scalar model | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/sagnac-mirror/paper.pdf) · [Lean](results/engineering/sagnac-mirror/lean/SagnacMirror.lean) · [Replay](results/engineering/sagnac-mirror/replay.py) |
 | 34 | [Zombie Damage on Cographs](results/graph-theory/cograph-zombie-damage/README.md) · [Davila 2026](https://arxiv.org/html/2607.16382v1#S7) | Proved: alternating bound is exact | ● | ○ | Not formalized | [Proof](results/graph-theory/cograph-zombie-damage/proof.md) · [Replay](results/graph-theory/cograph-zombie-damage/replay.py) · [Audit](results/graph-theory/cograph-zombie-damage/verification.txt) |
 | 35 | [Chordal Zombie Damage](results/graph-theory/chordal-zombie-gap/README.md) · [Davila 2026](https://arxiv.org/html/2607.16382v1#S7) | Half-domination bound disproved; equality and sharp replacement proved | ● | ○ | Not formalized | [Proof](results/graph-theory/chordal-zombie-gap/proof.md) · [Replay](results/graph-theory/chordal-zombie-gap/replay.py) · [Audit](results/graph-theory/chordal-zombie-gap/verification.txt) |
+| 36 | [Nested Cycle Partitions](results/combinatorics/riedel-cycle-asymptotics/README.md) · [Riedel 2026](https://combinatorialsums.risc.jku.at/papers/ncp-comp2.pdf) | Proved: mean components asymptotic to e^(−γ/2)√n | ● | ○ | Supporting Lean source, not kernel-checked | [Paper](results/combinatorics/riedel-cycle-asymptotics/paper.pdf) · [Replay](results/combinatorics/riedel-cycle-asymptotics/replay.py) · [Lean](results/combinatorics/riedel-cycle-asymptotics/lean/RiedelCycles.lean) |
+| 37 | [Initial-Interval Cycle Lengths](results/combinatorics/riedel-cycle-asymptotics/README.md) · [Riedel 2026](https://combinatorialsums.risc.jku.at/papers/dcs-statA.pdf) | Proved: mean distinct lengths asymptotic to √(2n); separate log-count prediction disproved | ● | ○ | Supporting Lean source, not kernel-checked | [Paper](results/combinatorics/riedel-cycle-asymptotics/paper.pdf) · [Replay](results/combinatorics/riedel-cycle-asymptotics/replay.py) · [Lean](results/combinatorics/riedel-cycle-asymptotics/lean/RiedelCycles.lean) |
+| 38 | [Initial-Interval Total Cycles](results/combinatorics/riedel-cycle-asymptotics/README.md) · [Riedel 2026](https://combinatorialsums.risc.jku.at/papers/dcs-statB.pdf) | Proved: mean total cycles asymptotic to √(2n) | ● | ○ | Supporting Lean source, not kernel-checked | [Paper](results/combinatorics/riedel-cycle-asymptotics/paper.pdf) · [Replay](results/combinatorics/riedel-cycle-asymptotics/replay.py) · [Lean](results/combinatorics/riedel-cycle-asymptotics/lean/RiedelCycles.lean) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
