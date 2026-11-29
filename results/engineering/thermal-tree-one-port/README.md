@@ -1,0 +1,9 @@
+# Generic one-port identification of insulated thermal trees
+
+**Proved in the exact insulated-tree model.** Given independently known pairwise-distinct labeled heat capacities, temperature at the heater determines the entire unknown tree and all conductances for almost every positive conductance vector. For an n-vertex catalog, 2n−3 distinct positive-time readings of a single ideal unit-step response suffice when n≥2. An explicit four-node star and path both have all modes visible and nevertheless agree exactly, so the generic qualifier cannot be removed.
+
+- [Paper (PDF)](paper.pdf) · [Editable proof](paper.md)
+- [Exact replay](replay.py) · [Verification notes](verification.txt)
+- [Lean 4 source](lean/ThermalTree.lean) · [Lean scope and setup](lean/README.md)
+
+Lean covers rational response algebra and the exact alias, not the generic recovery proof or sample-count argument. The source was **not kernel-checked** here. No claims are made about experimental noise, external heat losses, or publication priority.

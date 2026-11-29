@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**28 numbered evidence entries** · **12 frontier entries**
+**30 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -40,6 +40,8 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 26 | [Two-detector bosonic nonclassicality](results/mathematical-physics/physics-13-two-detector-nonclassicality/README.md) · Physics list #13 | Proved in the stated detector model | ● | ○ | Not formalized | [Proofs and replay](results/mathematical-physics/physics-13-two-detector-nonclassicality/README.md) |
 | 27 | [Optimal fixed-window axion profile calibration](results/mathematical-physics/axion-fixed-window-calibration/README.md) · Axion queue #2 follow-up | Proved in the calibrated ideal model; optimal certification rate | ● | ○ | Not formalized | [Proof](results/mathematical-physics/axion-fixed-window-calibration/PROOF.md) · [Python](results/mathematical-physics/axion-fixed-window-calibration/verify.py) · [Audit](results/mathematical-physics/axion-fixed-window-calibration/verification.txt) |
 | 28 | [Palindrome multiplication by 11](results/number-theory/oeis-a071272/README.md) · [OEIS A071272](https://oeis.org/A071272) | Middle-pair conjecture disproved; complete adjacent-digit criterion proved | ● | ● (replay) | Lean source, not kernel-checked | [PDF](results/number-theory/oeis-a071272/paper.pdf) · [Lean](results/number-theory/oeis-a071272/lean/A071272.lean) · [Python](results/number-theory/oeis-a071272/verify.py) · [Replay result](results/number-theory/oeis-a071272/python-verification.txt) |
+| 29 | [Tetrahedral local state discrimination](results/mathematical-physics/tetrahedral-locc-pe5/README.md) · [PE5](https://openquantumproblems.com/np/PE5) | Proved; two classical messages attain the separable optimum | ● | ○ | Lean geometry source, not kernel-checked | [PDF](results/mathematical-physics/tetrahedral-locc-pe5/paper.pdf) · [Lean](results/mathematical-physics/tetrahedral-locc-pe5/lean/TetrahedralLOCC.lean) · [Exact replay](results/mathematical-physics/tetrahedral-locc-pe5/replay.py) |
+| 30 | [One-port identification of insulated thermal trees](results/engineering/thermal-tree-one-port/README.md) | Generic uniqueness proved; exact exceptional alias | ● | ○ | Lean response identities source, not kernel-checked | [PDF](results/engineering/thermal-tree-one-port/paper.pdf) · [Lean](results/engineering/thermal-tree-one-port/lean/ThermalTree.lean) · [Exact replay](results/engineering/thermal-tree-one-port/replay.py) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
