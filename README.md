@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**30 numbered evidence entries** · **12 frontier entries**
+**33 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -42,6 +42,9 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 28 | [Palindrome multiplication by 11](results/number-theory/oeis-a071272/README.md) · [OEIS A071272](https://oeis.org/A071272) | Middle-pair conjecture disproved; complete adjacent-digit criterion proved | ● | ● (replay) | Lean source, not kernel-checked | [PDF](results/number-theory/oeis-a071272/paper.pdf) · [Lean](results/number-theory/oeis-a071272/lean/A071272.lean) · [Python](results/number-theory/oeis-a071272/verify.py) · [Replay result](results/number-theory/oeis-a071272/python-verification.txt) |
 | 29 | [Tetrahedral local state discrimination](results/mathematical-physics/tetrahedral-locc-pe5/README.md) · [PE5](https://openquantumproblems.com/np/PE5) | Proved; two classical messages attain the separable optimum | ● | ○ | Lean geometry source, not kernel-checked | [PDF](results/mathematical-physics/tetrahedral-locc-pe5/paper.pdf) · [Lean](results/mathematical-physics/tetrahedral-locc-pe5/lean/TetrahedralLOCC.lean) · [Exact replay](results/mathematical-physics/tetrahedral-locc-pe5/replay.py) |
 | 30 | [One-port identification of insulated thermal trees](results/engineering/thermal-tree-one-port/README.md) | Generic uniqueness proved; exact exceptional alias | ● | ○ | Lean response identities source, not kernel-checked | [PDF](results/engineering/thermal-tree-one-port/paper.pdf) · [Lean](results/engineering/thermal-tree-one-port/lean/ThermalTree.lean) · [Exact replay](results/engineering/thermal-tree-one-port/replay.py) |
+| 31 | [Ghost-Fringe Identifiability](results/engineering/ghost-fringe-identifiability/README.md) | Exact separation and sharp clock-lattice sample counts | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/ghost-fringe-identifiability/paper.pdf) · [Lean](results/engineering/ghost-fringe-identifiability/lean/GhostFringe.lean) · [Replay](results/engineering/ghost-fringe-identifiability/verify_clock_lattice.py) |
+| 32 | [Dark-Row FROG](results/engineering/dark-row-frog/README.md) | Exactly 2N readings for generic recovery among fixed layouts | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/dark-row-frog/paper.pdf) · [Lean](results/engineering/dark-row-frog/lean/DarkRowFROG.lean) · [Replay](results/engineering/dark-row-frog/replay_two_delays.py) |
+| 33 | [Sagnac Mirror Ambiguity](results/engineering/sagnac-mirror/README.md) | One-switch identification and finite-grid noise stability in the scalar model | ● | ○ | Supporting Lean source, not kernel-checked | [PDF](results/engineering/sagnac-mirror/paper.pdf) · [Lean](results/engineering/sagnac-mirror/lean/SagnacMirror.lean) · [Replay](results/engineering/sagnac-mirror/replay.py) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
