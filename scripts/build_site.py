@@ -200,8 +200,9 @@ def source_link(src):
 
 def root_readme(items, frontier):
     L = ['<p align="center">' + picture("assets/banner", "Solved Conjectures: open problems from the life sciences, settled with written proof, exact computation and Lean.") + "</p>", ""]
-    L += ["Each result here comes with a paper, the code and data that back it, and a replay script. "
-          "Every entry states exactly which parts are written mathematics, which are exact computation, and which are checked by the Lean kernel.", ""]
+    L += ["Each result links to its written proof, manuscript, or counterexample. "
+          "Code, data and replay instructions accompany the results where available. "
+          "The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.", ""]
     # Papers registered in the additional evidence ledger do not use a sibling ledger.md.
     markdown_papers = sorted(
         path for path in ROOT.glob("results/*/*/paper.md")

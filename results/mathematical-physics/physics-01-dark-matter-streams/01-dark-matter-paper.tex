@@ -1,0 +1,711 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Dark-matter mass recovery by differential spectroscopy: identifiability, solar focusing, and calibration limits},
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Dark-matter mass recovery by differential spectroscopy:
+identifiability, solar focusing, and calibration limits}
+\author{Pomirleanu Vlad-Andrei}
+\date{29 November 2026 \textbar{} Research draft}
+
+\begin{document}
+\maketitle
+
+\subsection{Abstract}\label{abstract}
+
+We study when frequencies and spatial coherences of putative dark-matter
+signals determine their physical parameters despite unknown instrumental
+offsets. For a static spatial phase network and two resolved cold
+streams, the velocity separation is determined up to an explicit modular
+wrap subgroup, but arbitrary common translation of the velocities is a
+gauge. We give sharp counts for added calibrated phase projections and
+controlled frequency measurements. In three dimensions, with trusted
+momentum separation and reference line gap, degree-\(k\) additive
+calibration drift and \(s\) arbitrary bad readings require exactly
+\(k+4+2s\) first-line samples in the stated nonadaptive class. We then
+introduce a different observable: simultaneous differences of line
+centres between two terrestrial sites. It requires only one common
+resolved line, no inter-site phase, and cancels arbitrary common
+additive drift. With geocentric Newtonian point-Sun focusing and a
+Kepler orbit, mass is globally identifiable for a consistently tracked
+off-ecliptic cold branch in ideal continuous data. For a broad spectrum,
+reflection symmetry suffices to identify mass from paired centroids
+without specifying the velocity law or the solar focusing profile.
+Neither result guarantees good conditioning at finite cadence. We give
+exact differential-drift and receiver-pilot confounds and test them in
+reproducible synthetic data. No astrophysical detection or hardware
+validation is claimed.
+
+\subsection{1. Introduction and scope}\label{introduction-and-scope}
+
+A positive-frequency feature in a dark-matter detector can carry both
+rest energy and kinetic energy. An uncertain frequency offset, uncertain
+stream momentum, or imperfect registration across observing sites can
+therefore change which parameters are inferable, even assuming the
+feature is real. We separate three questions: which states have exactly
+identical data; how far apart competing states are at a specified
+cadence; and whether a receiver calibration channel independently
+excludes a systematic that imitates the expected waveform.
+
+The forward ingredients are established. Dark-matter interferometry
+exploits spatial phase coherence {[}1,2{]}. Annual and diurnal Doppler
+shifts of cold flows, including solar gravitational focusing, were
+derived in {[}3{]}; see {[}4,5{]} for Earth motion and phase-space
+focusing. Annual sidebands on a sidereal carrier have also been studied
+for a different axion observable {[}6{]}. The present inverse results
+use those ingredients rather than introducing a new interaction. In
+particular, our paired observable is a \emph{difference of independently
+fitted line frequencies or normalized centroids}, not the
+interferometric phase between laboratories. The two modes of observation
+solve different inverse problems.
+
+We consistently distinguish exact model theorems from numerical checks.
+In the terrestrial sections, \(F\) is rest frequency, so the particle
+mass is \(h_{\mathrm{P}}F/c^2\) with Planck constant \(h_{\mathrm{P}}\).
+In Section 3 use units in which this rest-frequency to mass conversion
+and \(c\) are one.
+
+\subsection{2. Static phase data and absolute-velocity
+calibration}\label{static-phase-data-and-absolute-velocity-calibration}
+
+For two labelled, individually resolved streams with velocities
+\(v_1,v_2\in D\subset\mathbb R^d\), model the normalized nonzero edge
+coherences by \[
+c_{ij,\ell}=\exp i\{\theta_j-\theta_i+(q_j-q_i)\cdot v_\ell\}.
+\] The vectors \(q_i\) include the known conversion from velocity to
+wave vector; the node phases \(\theta_i\) are unknown but shared by both
+lines. The model excludes unknown line-dependent offsets. Let \(B\) have
+rows \(q_j-q_i\) and define
+\(\Lambda_B=\{h:Bh\in 2\pi\mathbb Z^{|E|}\}\).
+
+\textbf{Proposition 1 (exact gauge and wraps).} If \(\Delta=v_2-v_1\) is
+one feasible separation, all feasible pairs producing the same
+observations are \((w,w+\Delta+h)\) with \(h\in\Lambda_B\) and both
+entries in \(D\).
+
+\textbf{Proof.} The ratio of the line coherences on each edge equals
+\(\exp(iB_{ij}\Delta)\), giving necessity. For any proposed \(v'_1=w\),
+replace \(\theta_i\) by \(\theta_i+q_i\cdot(v_1-v'_1)\). This keeps the
+first line fixed. The ratio condition then keeps the second line fixed.
+The argument applies even with disconnected sensors. Consequently there
+is no static uncalibrated baseline design that removes a common shift on
+an open velocity domain. The sharp no-wrap condition for every feasible
+separation is \(\Lambda_B\cap[(D-D)-(D-D)]=\{0\}\). If \(B\) has full
+column rank and \(D\) is bounded, only finitely many nonzero wraps meet
+this difference domain. A generic additional baseline measured on both
+lines removes those competitors, but not the common shift. ∎
+
+At repeat epochs with invariant node offsets one can also ratio the same
+line across epochs. If \(C\) stacks \(B_t-B_0\), the exact remaining
+aliases satisfy
+\(C(v'_\ell-v_\ell)\in 2\pi\mathbb Z^{\operatorname{rows}(C)}\) for each
+line, together with the original separation condition at \(B_0\). This
+is sufficient by the same reference-epoch gauge. Rotation about just one
+fixed axis leaves the common axial shift untouched.
+
+\textbf{Proposition 2 (number of free calibrated phase samples).} More
+generally let \(y=Ax+C\vartheta\) modulo \(2\pi\) with \(x\in D\)
+compact with nonempty interior and \(C\) integral. If \(K\) is an
+integral basis of the left kernel of \(C\), the observational quotient
+is exactly \(KA(x'-x)\in2\pi\mathbb Z^{\operatorname{rows}(K)}\). Put
+\(B_*=KA\) and \(s_*= \dim\ker B_*\). If \(s_*=0\), no extra scalar is
+needed when there are no wraps in \(D-D\), and one generic extra
+calibrated linear phase is necessary and sufficient otherwise. If
+\(s_*>0\), precisely \(s_*\) freely designed calibrated scalar phases
+suffice, even in the presence of wraps.
+
+\textbf{Proof.} In Smith normal form the nonzero integer diagonal
+entries of \(C\) act surjectively on each circle. Its image is therefore
+cut out exactly by the integer left-kernel characters. With full column
+rank the wrap set in \(D-D\) is finite, so eliminate it by a generic
+row. With positive nullity, fewer than \(s_*\) rows leave a local
+nullspace. For sufficiency, decompose \(x=w+n\) with \(n\in N=\ker B_*\)
+and \(w\in N^\perp\). Projecting wraps in \(D-D\) onto \(N^\perp\) gives
+a finite set. Choose a functional \(\ell\) nonzero on its nonzero
+members and an isomorphism \(T:N\to\mathbb R^{s_*}\). The extra map
+\(Tn+L\ell(w)e_1\) does not vanish on any nonzero wrap for large enough
+finite \(L\), by boundedness of \(Tn\); shorten all rows by a common
+factor so no new wrapping occurs. ∎
+
+With the added physical restriction that each new baseline sees only one
+stream, \(d\) calibrated scalars are still sufficient in \(d\ge 2\) for
+a full-rank static two-stream network. Measure a row \(\ell\) nonzero on
+all nonzero relative wraps and \(d-2\) independent rows on line 1, and
+\(\ell+\varepsilon\rho\) on line 2 with \(\rho\) completing a basis and
+\(\varepsilon>0\) small. Two tying data sets have changes \(h_1,h_2\)
+with \(|\ell(h_2-h_1)|\le\varepsilon\sup_{D-D}|\rho|\), too small for a
+nonzero wrap. Their common shift then vanishes under the \(d\)
+independent rows. Short individual rows prevent new wraps. The lower
+bound follows from the \(d\)-dimensional common gauge. In one dimension
+a single line suffices only when the other line has no wrap difference
+in its own feasible domain; otherwise calibrate both. On a fixed compact
+injective design there is a positive inverse Lipschitz factor: use the
+smallest singular value near zero and compactness away from zero.
+Minimum measurement count is not a condition-number guarantee.
+
+If known rest mass and absolutely calibrated line positions instead give
+the two relative speeds, let \(w\) be first-stream velocity relative to
+the reference observer. The equations are \(|w|^2=s_1^2\) and
+\(2w\cdot\Delta=s_2^2-s_1^2-|\Delta|^2\). On an interior, non-tangent
+branch in three dimensions they leave a circle. A further independent
+boost intersects with another hyperplane, generically leaving two mirror
+partners. A third independent direction (or an unwrapped calibrated
+transverse phase) resolves them, subject to testing all feasible modular
+separation branches.
+
+\subsection{3. Unknown mass from controlled
+boosts}\label{unknown-mass-from-controlled-boosts}
+
+Assume a known unwrapped momentum difference \(d\ne0\) between two
+resolved streams. Write \(p\) for the first reference momentum, \(m>0\)
+for their common unknown rest frequency, and \(b\) for a known relative
+observer boost. For common additive calibration \(a(t)\) the first line
+is \[
+Y_1(t)=a(t)+m+\frac{|p-mb(t)|^2}{2m}.
+\] The trusted line gap \(D=Y_2(t_0)-Y_1(t_0)\) at zero boost gives
+\(d\cdot p-Dm=-|d|^2/2\). All later line gaps equal \(D-b(t)\cdot d\)
+and add no new physical direction. If calibration is constant,
+subtracting the reference first line yields exactly
+\(-b\cdot p+(|b|^2/2)m\) for each later epoch. The affine equations are
+both necessary and sufficient: the residual reference constant then
+fixes \(a\). Null vectors yield nearby exact aliases at interior
+solutions. Three extra controlled boost epochs are minimal in three
+dimensions after the reference pair; three suitable orthogonal boosts
+chosen after the trusted gap suffice. Four extra boosts of the form
+\(\pm h e_1,h e_2,h e_3\) span all physical columns independently of the
+gap. These are mathematical scheduling results, not proposals to
+accelerate Earth.
+
+When \(a(t)\) is a polynomial of degree \(k\), absorb the first line's
+constant rest and kinetic terms into its intercept and project all
+first-line observations off the Vandermonde columns
+\((1,t,\ldots,t^k)\). Append the reference gap row. Full physical column
+rank of this projected matrix is necessary and sufficient at interior
+points. Hence in three dimensions \(k+3\) added epochs are necessary
+after the reference and sufficient: first take \(k+1\) zero-boost
+readings including the reference, and then apply \(+h e_2,-h e_2,h e_3\)
+in transverse directions to \(d\). The signed pair gives mass and one
+transverse momentum component, the third observation the other, and the
+trusted gap the longitudinal component. Planar circular boosts can
+remain exactly deficient for arbitrarily many epochs: their differences
+satisfy \(|b|^2/2=c_*\cdot b\) with a common circle centre \(c_*\) in
+the reference coordinates, and the temporal rows span at most two
+directions. The Kepler velocity hodograph remains a circle after
+including orbital eccentricity, unlike the position ellipse.
+
+\textbf{Theorem 3 (bad readings).} With trusted \(d,D\), a nonadaptive
+schedule chosen using those trusted data, degree-\(k\) common additive
+drift, and up to \(s\) arbitrary replacements among the first-line
+readings, the sharp total number of first-line scalars is \(N=k+4+2s\)
+for uniform recovery on the interior of a three-dimensional momentum
+plus positive-mass prior. The trusted gap and phase data are not counted
+in \(N\).
+
+\textbf{Proof.} At distinct times \(t\in[0,1]\) choose
+\(b(t)=h(t^{k+1}e_2+t^{k+2}e_3)\) in the plane transverse to \(d\). The
+line belongs to the span of \(1,t,\dots,t^{k+2}\) and
+\(g=t^{2k+2}+t^{2k+4}\). Its \(g\) coefficient fixes the mass, and the
+two added polynomial degrees fix both transverse momentum components.
+Any nonzero difference in this span has at most \(k+3\) distinct zeros
+by Rolle's theorem: if its \(g\) coefficient is nonzero, its derivative
+of order \(k+3\) has a strict sign on \((0,1)\); otherwise it is a
+polynomial of degree at most \(k+2\). Two models consistent with \(s\)
+bad readings must agree at at least \(N-2s\) indices, proving
+sufficiency.
+
+Conversely, pick \(\max(0,N-2s)\) indices. If fewer than \(k+1\) were
+picked, polynomial interpolation can hide any small physical change
+there. Otherwise distinct time samples determine drift coefficients
+uniquely, but the full \(k+4\) parameter set (three physical degrees of
+freedom after imposing the gap) has a nonzero null direction at fewer
+than \(k+4\) indices, which necessarily changes a physical parameter.
+Choose two states within the prior along this null direction and split
+their disagreeing positions between two size-\(s\) corruption masks. The
+same observations are now consistent with both masses and/or momenta. ∎
+
+For good-reading errors bounded by \(\varepsilon\), compare two feasible
+fits on \(k+4\) common good rows: the difference in their coefficients
+is bounded by \(2\sqrt{k+4}\varepsilon\) divided by the minimum singular
+value among all retained \((k+4)\)-row matrices. This bound is
+design-dependent. It does not account for errors in \(d,D\) or allow
+arbitrary corruption of those reference data.
+
+\subsection{4. Two terrestrial sites and only one spectral
+line}\label{two-terrestrial-sites-and-only-one-spectral-line}
+
+At site \(i\), write known observer velocity \(b_i=o+r_i\), where \(o\)
+is the shared orbital velocity and \(r_i\) is the site rotational
+velocity. Consider simultaneous measurements of the same line within a
+geocentric model. Let \(v(t)\) denote its local solar-frame stream
+velocity, \(g(t)\) the arbitrary additive common drift, and \(a_i(t)\)
+the differential instrument contribution. The nonrelativistic frequency
+is \(f_i=F[1+|v-b_i|^2/(2c^2)]+g+a_i\). Direct subtraction gives \[
+c^2(f_A-f_B)=F(o-v)\cdot(r_A-r_B)+\tfrac{F}{2}(|r_A|^2-|r_B|^2)+c^2(a_A-a_B).
+\] The squared-speed difference is constant for rigid rotation and fixed
+sites. Neither a first-to-second line gap nor a calibrated phase
+appears. With nonzero relative rotation speed, the known difference of
+site velocities spans the spin plane as sidereal phase changes. Model
+comparability still requires simultaneous readings, a common velocity
+population, and an independently reliable frequency scale.
+
+For constant \(v\), the physical nuisance term proportional to \(v\) has
+only pure sidereal frequency; the mass-bearing part is the annual
+velocity dotted into a daily vector. For a circular orbit and opposite
+sites at equal latitude, the sideband amplitudes are proportional to
+\(1+\cos\epsilon\) and \(1-\cos\epsilon\) for obliquity \(\epsilon\), at
+sidereal minus and plus annual frequency. Their ratio in magnitude is
+\(\tan^2(\epsilon/2)\), about \(4.30\%\). The lower sideband is
+approximately the solar-day frequency and is vulnerable to ordinary
+daily calibration. Adding both quadratures of that frequency to a
+nuisance fit preserves the weaker harmonic in a suitable cadence, but
+fitting both primary sidebands gives an exact circular-orbit alias. A
+Kepler eccentricity leaves higher, much weaker harmonics.
+
+For a sampled model \(y=Fz+X\gamma+e\), let \(q\) be \(z\) projected
+orthogonally off \(X\). Identifiability is exactly \(q\ne0\) within the
+model, and \(\hat F=q^\top y/\|q\|^2\). Two hypotheses with projected
+separation \(D\) in sample RMS and each allowed additional residual
+drift of sample RMS \(B\) give overlapping mean sets if and only if
+\(D\le2B\): the midpoint proves sufficiency, and the triangle inequality
+necessity. For one-template estimation the worst bias is
+\(B/\operatorname{RMS}(q)\), attained by template-aligned drift; two
+suitably chosen masses and opposite drifts give the same local minimax
+lower bound. Independent receiver noise \(\sigma\) per site gives mass
+standard deviation \(\sqrt{2}\sigma/\|q\|\). For known competing means
+and Gaussian noise the equal-prior error is
+\(\Phi(-\sqrt{N}D/(2\sqrt{2}\sigma))\), where \(\Phi\) is the standard
+normal cumulative distribution function. Conditional identifiability
+does not remove a persistent aligned systematic by averaging.
+
+The constant-velocity premise matters. For arbitrary evolving momentum
+\(p(t)=Fv(t)\), replacing \(F\) by \(F+\delta\) and \(p(t)\) by
+\(p(t)+\delta o(t)\) preserves the relevant vector \(Fo-p\). The
+residual rotational squared-speed changes are static site offsets. Hence
+any number of fixed terrestrial sites cannot distinguish those worlds in
+differential line-centre data. The common change to absolute time series
+can also be absorbed if the shared additive drift is arbitrary. This is
+an exact obstruction under free stream evolution; the next section shows
+how a specific physical model changes the conclusion.
+
+\subsection{5. Global mass identification with point-Sun
+focusing}\label{global-mass-identification-with-point-sun-focusing}
+
+We track a single branch in the ideal collisionless point-mass Solar
+potential of {[}3{]}. Let \(V>0\) be asymptotic speed, \(h\) its unit
+direction, \(e_\theta=(\cos\theta,\sin\theta,0)\) the terrestrial radial
+position at true anomaly \(\theta\), and
+\(q(\theta)=1-h\cdot e_\theta\). The known forward solution is \[
+v(\theta)=Vh+\frac{V}{2}\left(1-\tau\sqrt{1+\frac{A(\theta)}{q(\theta)}}\right)(e_\theta-h),\qquad
+A(\theta)=\frac{4GM_\odot}{r(\theta)V^2}.
+\] Here \(\tau=1\) is the direct branch and \(\tau=-1\) the secondary
+point-Sun branch. The numerical implementation checks
+\(|v|^2=V^2+2GM_\odot/r\). The theorem does not cover exactly ecliptic
+incidence through the point caustic or an incorrectly matched branch.
+Real passage through the Sun, Earth gravity and site-scale gradients do
+not appear in the model.
+
+Let \(P\) project onto the spin plane. Since the spin axis is not in the
+ecliptic, \(P\) is injective on the latter plane. The rotational
+velocity difference has two independent signed quadratures in the spin
+plane. Consequently dense joint coverage in orbital and sidereal phase
+identifies the two-component envelope \(P[F(o-v)]\) modulo the
+differential first-sidereal-harmonic nuisance envelope. For
+incommensurate rates, equality of analytic time series on a real
+interval extends to all real times and implies equality on the phase
+torus. Differential polynomial baselines can only differ by a constant
+in such an equality, because the remaining terms are bounded. These are
+ideal exact-data statements; fixed sidereal cadence or finite data do
+not imply the same extraction. In the broad-spectrum theorem below we
+assume dense phase coverage and continuity directly, since no analytic
+velocity law is imposed.
+
+\textbf{Theorem 4.} Under this continuous two-phase model with tracked
+branch, point-Sun gravity and an eccentric Kepler orbit, \(F\) is
+globally identifiable for all incoming directions off the ecliptic. A
+fixed finite set of arbitrary Fourier quadratures of the mean orbital
+anomaly modulating the first sidereal carrier may be included as
+differential nuisances. For a circular orbit and pure-sidereal nuisance,
+mass remains identifiable off the ecliptic. A circular polar stream can
+lose all mass information if both primary mixed sidebands are allowed as
+nuisance.
+
+\textbf{Proof.} Write \(x\) for the perihelion direction, \(J\) for
+rotation by \(90^\circ\) in the ecliptic, \(p_{\mathrm{orb}}\) for
+semilatus rectum, \(\epsilon_o\) for orbital eccentricity and
+\(O=\sqrt{GM_\odot/p_{\mathrm{orb}}}\). Then
+\(o=OJ(e_\theta+\epsilon_o x)\) and \(A=A_0g(\theta)\) with
+\(g(\theta)=1+\epsilon_o\cos\theta\) and
+\(A_0=4GM_\odot/(p_{\mathrm{orb}}V^2)\). First demodulate in real
+orbital mean anomaly \(M\); then use ordinary real reparameterization to
+true anomaly. The mixed-frequency nuisance extends analytically in
+complex \(\theta\) away from \(g=0\): its building blocks are
+\(e^{ikM}=(\cos E+i\sin E)^k e^{-ik\epsilon_o\sin E}\), where \(E\) is
+eccentric anomaly, \(\cos E=(\epsilon_o+\cos\theta)/g\), and
+\(\sin E=\sqrt{1-\epsilon_o^2}\sin\theta/g\). No complex inverse Kepler
+map is required.
+
+If the ecliptic projection of \(h\) has magnitude \(0<H<1\) and azimuth
+\(\phi\), the simple zeros of \(q\) are
+\(\phi\pm i\operatorname{arcosh}(1/H)\) modulo \(2\pi\). Unless this
+pair coincides with the zeros of \(g\), these points are genuine
+inverse-square-root singularities of the focused envelope. Projection
+does not annul their coefficient: the imaginary part of \(e_\theta-h\)
+at the complex root is a nonzero vector in the ecliptic, where \(P\) is
+injective. No analytic nuisance, nor a numerator square-root zero of
+another model, can hide an inverse-square-root term. Equality of real
+envelopes implies equality of analytic continuation on any common slit
+domain. Their inverse singularities therefore determine \(H,\phi\). The
+coefficient at a common \(q\)-zero is proportional to
+\(F V\sqrt{A_0g(\theta)}P(e_\theta-h)\). Since \(V\sqrt{A_0}\) is fixed
+by the Solar potential irrespective of the unknown speed, normalize by
+the common nonzero complex scale and compare the imaginary parts to
+recover \(F\) (positive mass fixes the modulus irrespective of
+continuation sign). This argument also works for generic nonpolar
+circular-orbit solutions with finite Fourier nuisances.
+
+For polar incidence \(q=1\). With \(\epsilon_o>0\) the only focused
+branch points occur at \(\cos\theta=-(1+A_0)/(\epsilon_o A_0)\), with a
+genuine square-root coefficient, away from \(g=0\). They distinguish
+this case from the inverse-square-root case and determine \(A_0\), hence
+\(V\); comparison of the normalized coefficients gives \(F\). The
+exceptional nonpolar direction is \(h_{xy}=-\epsilon_o x\), where
+\(q=g\) and the astronomical envelope has only a constant and first
+true-anomaly harmonics. Two such envelopes can differ by no nonconstant
+finite Fourier polynomial in real \(M\): at a simple complex zero of
+\(g\), \(\sin E\) has a simple pole, and a nonconstant Laurent
+polynomial of \(e^{iM}\) grows exponentially on an approaching ray,
+dominated by its largest positive exponent or most negative exponent
+along opposite rays. The physical difference is entire there. With only
+constant difference remaining, the mass is determined by the tangential
+coefficient of \(OJ e_\theta-B e_\theta\), where \(B\) is a constant
+depending on the focused branch. For circular polar incidence this same
+tangential argument works if only pure-sidereal calibration is free, but
+it does not survive arbitrary first-harmonic orbital nuisances. ∎
+
+The theorem is not a numerical stability bound. Analytic continuation
+can separate two noiseless functions that are too close to distinguish
+statistically. In particular, as eccentricity approaches zero the
+nuisance-robust polar distinction need not remain stably measurable.
+
+\subsection{6. Broad spectra and a distribution-free reflection
+theorem}\label{broad-spectra-and-a-distribution-free-reflection-theorem}
+
+Let \(v\) now be a random local heliocentric velocity with finite second
+moment and let each site measure the full response-corrected centroid of
+the same normalized, density-weighted velocity population. Expand the
+square before averaging: \[
+C_A-C_B=\frac{F}{c^2}\left[(b_B-b_A)\cdot u+\frac{|b_A|^2-|b_B|^2}{2}\right],
+\qquad u=\mathbb E[v].
+\] The common rest term, the kinetic second moment, and common additive
+drift cancel. A frequency-flat multiplicative gain cancels in each
+normalized centroid; an uncorrected bandpass shape does not.
+
+\textbf{Theorem 5.} Suppose that the upstream phase-space distribution
+is invariant under the reflection \((x,y,z)\mapsto(x,-y,z)\) in orbital
+coordinates with \(x\) along perihelion and \(z\) normal to the
+ecliptic. Assume stationary collisionless transport by a central Solar
+potential; if a component is isolated or weighted, its selection
+respects the same reflection. Then mass is globally identifiable from
+continuous simultaneous centroids with dense joint orbital and sidereal
+phases and pure-sidereal differential nuisance. For nonzero eccentricity
+it also remains identifiable with an arbitrary fixed finite Fourier
+nuisance on the daily carrier in mean orbital anomaly. An axisymmetric
+upstream velocity law about \(z\) is sufficient but not necessary.
+
+\textbf{Proof.} Reflection of position and velocity maps trajectories to
+reflected trajectories with the same statistical weight, even in the
+presence of multiple branches. The Earth's positions at anomalies
+\(\theta\) and \(-\theta\) are reflected. Thus \(u_x,u_z\) are even and
+\(u_y\) is odd. Demodulate the two-site centroid into \(P[F(o-u)]\) up
+to nuisance as before. Take the odd part, which removes constant
+envelope nuisance and stays in \(P(\text{ecliptic})\). The linear
+functional \(\ell\) determined by \(\ell(Px)=1\) and \(\ell(Py)=0\)
+isolates exactly \(-FO\sin\theta\), independent of the unknown velocity
+law. With the extra finite Fourier nuisance, take odd parts in eccentric
+anomaly \(E\) and write this term as \[
+-FO\,\frac{\sqrt{1-\epsilon_o^2}\sin E}{1-\epsilon_o\cos E}.
+\] For \(\epsilon_o>0\) it has genuine simple complex poles. The finite
+Fourier nuisance is entire in \(E\), since \(M=E-\epsilon_o\sin E\).
+Equality on real phases between unequal masses is impossible by analytic
+continuation. This step needs no analyticity assumption on the
+unspecified distribution: reflection eliminated its contribution first.
+∎
+
+An unrestricted odd component \(a\sin\theta\) in \(u_x\) would shift
+inferred mass fractionally by \(a/O\) in magnitude. Around \(30\) km/s
+orbital speed, a \(0.30\) km/s symmetry violation aligned in this way
+can imitate a \(1\%\) mass change. More generally the error is the
+projection of odd \(u_x\) onto \(\sin\theta\), divided by \(O\) with the
+matching least-squares normalization. We have not established the
+required reflection symmetry for an actual Galactic population.
+
+Another limitation is spectral response. For ideal centroid \(C\),
+frequency standard deviation \(\sigma_f\) and residual fractional gain
+error \(|\delta(f)|\le\varepsilon<1\), the normalized centroid changes
+by \(\mathbb E[(f-C)\delta(f)]/(1+\mathbb E[\delta(f)])\), bounded in
+magnitude by \(\varepsilon\sigma_f/(1-\varepsilon)\). Site bounds add. A
+simulated \(14.4\) Hz-wide spectrum therefore permits a conservative
+\(14\) mHz error per site at \(0.1\%\) gain ripple, comparable to the
+example differential waveform. This bound does not say smooth
+calibration residuals usually attain that worst case.
+
+\subsection{7. Numerical audits and calibration
+tests}\label{numerical-audits-and-calibration-tests}
+
+The following studies use different generated data, nuisance models and
+test statistics; do not combine their numbers into a detector forecast.
+All frequencies, noise levels, receiver response shapes and velocities
+in these studies are stipulated synthetic inputs.
+
+\subsubsection{7.1 Terrestrial cadence, solar focusing and exact
+aliases}\label{terrestrial-cadence-solar-focusing-and-exact-aliases}
+
+In a noise-only first-line experiment with 360 simultaneous 100 MHz
+pairs, varying sidereal sampling, and two sites opposite in longitude at
+\(45^\circ\) latitude, \(1\) mHz independent line-centre noise per site
+gave \(0.52\%\) mass RMS error with pure-sidereal nuisance and fitted
+differential linear drift. A template-aligned \(0.15\) mHz differential
+residual alone shifted the estimate by \(1.04\%\). Simulated orbit-only
+and same-sidereal-time designs recover the circular-hodograph rank
+obstruction for the stated stream geometry; no uniform statement about
+an arbitrary design follows.
+
+On four direct cold-branch examples on an eccentric orbit, ignoring
+solar focusing biased the fitted mass by \(1.13\%\) to \(5.41\%\) in
+magnitude. Joint local fits of mass and three input velocity components
+gave roughly \(0.51\%\) to \(0.58\%\) RMS error over 300 noise trials
+per geometry at the same noise and 360-pair cadence. Those optimizer
+runs start at the true basin; they do not demonstrate stable global
+recovery.
+
+A separate adversarial sweep compared each of 128 incoming streams with
+rivals constrained to a mass \(1\%\) above or below the true mass. It
+optimized the rival's three velocity parameters from both hemispheres on
+five schedules, then used off-grid searches to seek harder examples. For
+a representative full-year variable-sidereal schedule, the hardest found
+rival left only \(0.104\) mHz RMS differential separation with the
+ordinary solar-day frequency retained. That is \(24.3\%\) optimistic
+misclassification for the specific known-mean pair at \(1\) mHz per
+site, and a residual aligned bias as small as \(0.052\) mHz per
+hypothesis can make the two means overlap exactly. When the solar-day
+quadratures are allowed to float, an off-grid near-polar rival left
+about \(0.069\) microhertz RMS. All these witnesses give numerical upper
+bounds on worst-case model separation, not certified lower bounds for
+all velocities.
+
+\subsubsection{7.2 What a solar-day notch does and does not
+fix}\label{what-a-solar-day-notch-does-and-does-not-fix}
+
+In 4,000 synthetic repetitions of a separate constant-momentum setup
+with 360 pairs, mass RMS error rose from \(0.50\%\) to \(10.93\%\) when
+the strongest solar-day quadratures were projected away. This eliminated
+the bias caused by a pure injected solar-day sinusoid. Removing both
+fundamental mixed sidebands gave \(30.08\%\) RMS with terrestrial
+orbital eccentricity and erased all mass information in the circular
+control. Seasonal amplitude variation is a distinct confound:
+multiplying the lower sideband by a semiannual term introduces a
+contaminant at the upper sideband. A specified phase of \(10\%\)
+semiannual modulation on a \(20\) mHz peak daily systematic generated
+roughly \(91\%\) absolute mass bias despite the lower notch. A good fit
+at the weak sideband alone is not an independent drift veto.
+
+\subsubsection{7.3 Blind calibration trials, a fixed candidate and
+synthetic ADC
+waveforms}\label{blind-calibration-trials-a-fixed-candidate-and-synthetic-adc-waveforms}
+
+Write shared and differential drift as \(u_A=c+d/2\) and \(u_B=c-d/2\).
+If nominal unit-gain pilot subtraction uses actual gains \(1+g_A\) and
+\(1+g_B\), the systematic residual is \(-\bar g\,d-2\delta g\,c\) with
+\(\bar g=(g_A+g_B)/2\) and \(\delta g=(g_A-g_B)/2\). Thus mismatched
+pilot gain can \emph{introduce} a common disturbance that raw
+subtraction canceled. For a \(14.4\) mHz RMS fractional-mass template at
+100 MHz, a \(1\%\) aligned systematic budget is \(0.144\) mHz. With a
+fully aligned \(100\) mHz common drift and no other budget consumption,
+the full gain separation must be below \(0.144\) percentage points.
+
+A frozen-estimator, protocol-blinded line-centre experiment hid the
+injected mass between 60 and 140 MHz and the condition IDs. In the zero
+transfer error condition with 20 mHz deliberately aligned differential
+drift and 1 mHz pilot noise per site, raw fitting gave \(136.8\%\) mass
+RMSE; pilot subtraction yielded \(0.862\%\), with \(79.3\%\) of trials
+within \(1\%\). A \(0.2\) percentage point inter-site gain separation
+gave \(1.692\%\) RMSE in its declared condition. Thus a below-1\% RMS
+result is not a 95\% precision guarantee, even when the experiment is
+otherwise matched. A separate 11,000-trial experiment froze a known
+solar-focused candidate waveform and tested amplitude, matched signal
+significance and residual goodness of fit, rather than scanning unknown
+masses and flows. Pilot correction accepted \(99.5\%\) of clean
+candidates and \(99.8\%\) with the specified daily plus semiannual
+drift; it accepted \(0/1000\) of the pilot-visible template-shaped nulls
+but \(998/1000\) of the exact pilot-blind mimics. Absent pilot
+correction, a pilot-visible template-shaped null passed \(993/1000\). A
+real signal at the same mass but different incoming flow did not pass a
+fixed-waveform verification. None of these are population-wide
+false-alarm rates or multiple-candidate trial corrections.
+
+A software receiver then digitized narrow science and pilot tones
+embedded in the same simulated complex baseband waveform: \(16\) s
+captures at \(16\) samples/s, simulated 12-bit ADC, digital filtering
+and phase-slope frequency recovery. In 60 held-out trials per condition,
+nominal correction passed \(59/60\) genuine candidates with seasonal
+daily drift and rejected \(60/60\) pilot-visible fakes, but passed
+\(59/60\) pilot-blind fakes and \(60/60\) deliberately constructed
+constant gain-leakage fakes. Independent transfer-gain training on known
+offsets rejected \(60/60\) fresh gain-leakage fakes and passed \(60/60\)
+held-out pilot-visible candidates. That exploratory calibration does not
+remove errors absent from the pilot path.
+
+The fundamental obstruction is distributional. A genuine waveform with
+no unmonitored drift and a null whose science-only drift imprints
+exactly that waveform have identical science and pilot measurements
+under the same noise law. If the underlying tones, amplitudes and noise
+distribution are identical, any receiver processing preserves this
+equality in distribution. No decoder, additional fixed trials, or
+improved ADC resolution distinguishes these worlds inside this class.
+Only a bound, independent witness, separate intervention or other change
+in observables can rule out the alias.
+
+\subsubsection{7.4 Broad spectra}\label{broad-spectra}
+
+The broad-spectrum study transports 432 incoming components into 864
+density-weighted branches using point-Sun focusing, then bins expected
+powers at 1 Hz with symmetric 2 Hz Gaussian smoothing. The full
+simulated spectrum has about \(14.36\) Hz frequency standard deviation
+at site A and approximately \(14.07\) mHz RMS differential scale. A
+separate memoryless noise and response model compares two independent
+spectra per epoch at one site with one spectrum per epoch at each of two
+sites, at equal total spectra. Two-site mass verification here is a
+\emph{fixed-template} acceptance experiment, not an empirical test of
+nonparametric inversion for an unknown distribution.
+
+With the specified common drift, both methods returned \(12/1200\)
+held-out ordinary-null false alarms. Single-site acceptance of genuine
+candidates was \(149/1200\); the paired method accepted \(1200/1200\).
+With the common drift removed, both accepted all \(1200\) candidates at
+similar nominal false-alarm rates. Under an engineered two-site spectral
+mimic, the paired method also accepted \(1200/1200\) impostors. The
+improvement is rejection of the specified common drift, not a universal
+monitoring or detection guarantee.
+
+\subsection{8. Falsifiable experimental steps and
+limits}\label{falsifiable-experimental-steps-and-limits}
+
+End-to-end synthetic axion injections have experimental precedent
+{[}7{]}. The natural first physical test here is a two-site receiver
+injection designed to challenge differential drift calibration, not a
+dark-matter detection claim. Feed science and pilot waveforms through
+two actual receiver chains. Use an independent out-of-loop counter and
+timestamped reference. Separately excite common and differential drifts,
+including science-only disturbances explicitly not visible to the pilot.
+Measure pilot transfer versus temperature, frequency, channel and time
+using training injections. Freeze the fitting and decision rules before
+generating held-back challenges, including seasonally modulated
+solar-day signals and mass-aligned perturbations. Report transfer
+mismatch, timing skew, line stability, differential template projection,
+and all failed holdouts. A scalar noise estimate by itself does not
+certify the aligned systematic bound.
+
+For astrophysical use, both receivers must truly sample the same feature
+or corrected velocity population, with comparable frequency scales and
+known geometry. Effects not modeled here include finite-Sun propagation,
+detailed terrestrial gravity and local gradients, uncertainty in the
+orbit and timing information, instrument bandpass error, nonsymmetric
+Galactic velocity components, time-varying stream populations, unknown
+backgrounds and line association. Absolute frequency estimation from a
+sufficiently well-calibrated known feature is a different, simpler
+comparison baseline; the present results address the case with additive
+nuisance where that anchor is unavailable or an independently calibrated
+Doppler consistency check is desired.
+
+Exact modular and finite-dimensional design proofs, verification
+scripts, source tables and simulation replay instructions are supplied
+in the accompanying archive. They support the stated claims within their
+models and preserve the distinction between constructive guarantees,
+finite numerical witnesses and assumptions not yet tested in hardware.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  J. W. Foster, Y. Kahn, R. Nguyen, N. L. Rodd, and B. R. Safdi.
+  \emph{Dark Matter Interferometry}. Phys. Rev.~D \textbf{103}, 076018
+  (2021). \href{https://arxiv.org/abs/2009.14201}{arXiv:2009.14201}.
+\item
+  M. A. Soto Alcaraz, D. Kim, K. Kong, and M. Park. \emph{Dark Matter
+  Velocimetry with Quantum Networks} (2026).
+  \href{https://arxiv.org/abs/2611.15878}{arXiv:2611.15878}.
+\item
+  F.-S. Ling, P. Sikivie, and S. Wick. \emph{Diurnal and Annual
+  Modulation of Cold Dark Matter Signals}. Phys. Rev.~D \textbf{70},
+  123503 (2004).
+  \href{https://arxiv.org/abs/astro-ph/0405231}{arXiv:astro-ph/0405231}.
+\item
+  C. McCabe. \emph{The Earth's velocity for direct detection
+  experiments}. JCAP \textbf{02}, 027 (2014).
+  \href{https://arxiv.org/abs/1312.1355}{arXiv:1312.1355}.
+\item
+  S. K. Lee, M. Lisanti, A. H. G. Peter, and B. R. Safdi. \emph{Effect
+  of Gravitational Focusing on Annual Modulation in Dark-Matter
+  Direct-Detection Experiments}. Phys. Rev.~Lett. \textbf{112}, 011301
+  (2014). \href{https://arxiv.org/abs/1308.1953}{arXiv:1308.1953}.
+\item
+  X. Tan and Z. Wang. \emph{Annual-modulation fingerprint of the axion
+  wind induced sideband triplet in quantum dot spin qubit sensors}
+  (2025). \href{https://arxiv.org/abs/2511.03630}{arXiv:2511.03630}.
+\item
+  Y. Zhu et al.~\emph{An improved synthetic signal injection routine for
+  the Haloscope At Yale Sensitive To Axion Cold dark matter (HAYSTAC)}.
+  \href{https://arxiv.org/abs/2212.00732}{arXiv:2212.00732}.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,29 @@
+# When calibration drifts: exact extensions of Physics #1 and #5
+
+Both results use finite-dimensional ideal calibration models. They do not imply robustness to arbitrary or unmeasured drift.
+
+## #1: Unknown polynomial frequency drift in dark-matter stream recovery
+
+Retain the two resolved nonrelativistic streams with known unwrapped momentum difference d≠0. At reference boost b_0=0 measure both line centers and denote their difference by D. At other times t_j only the first line is needed. Suppose the two lines share an unknown additive frequency bias that is a polynomial of degree at most k in time. Observed first-line centers have the form
+    Y_j = B(t_j) − b_j·p + (|b_j|²/2)m,
+where B is an arbitrary degree-k polynomial (its constant term absorbs the rest and reference kinetic energies). The reference line gap gives
+    d·p − Dm = −|d|²/2.
+As before, at time j the other line merely has gap D−b_j·d.
+
+For any specified finite schedule, project the first-line equations onto the orthogonal complement of the columns (1,t,…,t^k), and append the gap row. Full column rank of the resulting four-column system is exactly the condition for unique (p,m) in 3D at an interior admissible point. A null vector lifts to a drift perturbation because it gives zero projected equations; the original line model is then reproduced by readjusting the polynomial. With distinct times and at least k+1 readings, recovery of the polynomial itself follows by interpolation after (p,m) is recovered. This is a global affine alias classification before physical prior intersections.
+
+After counting the reference epoch, **k+3 additional epochs are necessary and sufficient** in the ideal class of controlled boost schedules. Necessity: at most T−(k+1) independent drift-free readings from T epochs (none if T≤k+1), plus the single line-gap constraint, must identify four unknowns. Sufficiency: use k+1 distinct times with zero boost, including reference, to learn B. Choose orthonormal e_1 along d and e_2,e_3 transverse to it, and take further boosts +h e_2, −h e_2, h e_3 (h>0) at any later distinct times. The signed pair recovers m and p·e_2; the third recovers p·e_3. The line gap gives p·e_1. Unlike the earlier three orthogonal boosts, this design does not depend on the measured gap D and has no forbidden D value. It may choose directions from d but not from the unknown mass or absolute momentum. For linear drift, the count is four extra epochs: one extra zero-boost reading and three nonzero boosts. No new hardware feasibility is assumed. Stability requires a well-conditioned interpolation design and a non-negligible boost magnitude (the mass signal in the symmetric boosts scales as h²).
+
+## #5: Unknown smooth-in-index detector gain across poles
+
+Fix two detectors and a list of matched visible shared simple poles, with nonzero entries. Let x be a physically specified real calibration coordinate attached to the poles (for example an index, if the instrument model justifies using it). Assume that the relative *complex* detector gain is exp(P(x)), where P is an unknown complex polynomial of degree at most k. Unknown excitation per pole still cancels in the ratio of the two detector residues. Candidate models can fit different polynomial gains. No phase unwrapping of individual readings is assumed.
+
+For k+2 equally spaced values of x, define w_j=(−1)^(k+1−j) binomial(k+1,j) for j=0,…,k+1. Let R_j denote the complex detector ratio predicted with unit gains, and let q_j=R_j^(first candidate)/R_j^(second candidate). The two candidates have **identical achievable exact readings if and only if**
+    product_j q_j^w_j = 1.
+Necessity follows since the polynomial has zero (k+1)th forward difference. For sufficiency choose arbitrary complex logarithms at the first k+1 nodes and interpolate a degree-k polynomial. The last entry matches upon exponentiation because its coefficient in the contrast is +1, and the contrast is one. More consecutive equally spaced nodes can be checked using every consecutive window of k+2; the same interpolating polynomial matches successively. On k+1 or fewer poles *any* candidate ratios can be matched by interpolation, so k+2 is the minimum number of poles that can possibly separate. It is sufficient exactly when the displayed invariant differs from one for the candidate pair; this is not a claim that all Darboux pairs have a nontrivial invariant at arbitrary poles. For k=1 the test uses three poles and the invariant is q_0 q_2 / q_1².
+
+There is a **sharp deterministic noise threshold** for exactly k+2 poles. For z≠0 take ||z||_log=max(|log|z||, circular phase distance from zero), as in the earlier proof. Let L be this norm of the product above. If each raw nonzero detector–pole entry can incur log-metric error up to ε (independently), the two observation sets are disjoint iff
+    L > 2^(k+3) ε.
+Proof: the detector ratio uses two entries; a contrast has sum |w_j|=2^(k+1); comparing the two noise-balls contributes another factor two. For sharpness, choose a shortest complex log z for the product, with norm L. Divide z among residuals in all raw entries with signs of their contrast coefficients: each entry receives ±z/[2 Σ|w_j|]. Their contrast is exactly z, so removing them leaves unit contrast and therefore exact gain/excitation equivalence. Midpoints between the two predictions then construct overlapping observations at and above the stated radius. For k=0 this reduces to the previous four-entry threshold L>8ε. For k=1 the sharp factor is 16. With unequal pole spacing or other detector gain models the particular finite-difference invariant is not a valid substitute for calibrating the nuisance.
+
+These results give an exact sampling count for both forms of drift, and an explicit ambiguity when not enough independent calibration information is available. They do not validate either drift model on real equipment.

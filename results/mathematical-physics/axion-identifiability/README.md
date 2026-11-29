@@ -6,4 +6,6 @@ These are mathematical results about exact intensity spectra, not an axion detec
 - [Three-setting adaptive identifiability theorem](PASS74-THREE-ADAPTIVE-WIDTHS.md): for a known increasing strictly convex or concave profile, two exact exterior widths and a third adaptively centered width identify both mass and support endpoints for the stated full-support model.
 - [Adaptive width error bounds](PASS74-ADAPTIVE-WIDTH-ERROR.md): stable inversion given calibrated estimates of the three widths, not a uniform finite-photon guarantee.
 
+- [Optimal fixed-window profile calibration](../axion-fixed-window-calibration/README.md): matching statistical upper and adaptive lower bounds for a separate spatial-profile certification question, using two calibrated phase controls.
+
 Replay the exact examples with `python3 verify.py` and `python3 verify_pass74.py`. The written proofs establish the theoretical claims; the replays check examples and identities, not a general Lean theorem. General two-setting identifiability outside the stated hypotheses remains open in this work. No priority claim.
