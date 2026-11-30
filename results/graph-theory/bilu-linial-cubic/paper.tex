@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An Exact Arithmetic Replay of Xu's Cubic Counterexample to the Bilu--Linial Signing Conjecture}
+\author{}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Xu constructed a finite connected simple cubic graph all of whose edge signings have spectral radius greater than $2\sqrt2$. We give a reproducible rational calculation for the seed in his construction and replay the amplification constants. The accompanying Lean file checks those finite arithmetic certificates. The graph construction and spectral argument are proved in the text.
+\end{abstract}
+
+\section{Statement and construction}
+Bilu and Linial's Conjecture 3.1 asks whether every $d$-regular graph admits an edge signing of spectral radius at most $2\sqrt{d-1}$ \cite{BL}. An edge signing assigns an element of $\{-1,1\}$ to each edge; its signed adjacency matrix has that entry in both orientations and zero at nonedges and on the diagonal.
+
+\begin{theorem}[Xu, Theorem 1.1 \cite{Xu}]
+There is a finite connected simple $3$-regular graph $F$ such that for every edge signing $\sigma$ of $F$, the signed adjacency matrix $A_\sigma$ satisfies $\rho(A_\sigma)>2\sqrt2$.
+\end{theorem}
+
+Start with the triangle $bcd$ and a root $a$ joined to $b$. Attach to each of $a,c,d$ the root of a separate perfect binary tree of height $62$ by one edge. A tree of height zero has one vertex. Call this rooted seed $Q_0$. Form $Q_j$ for $1\le j\le 61$ by joining a fresh root to the roots of two disjoint copies of $Q_{j-1}$. Join a central vertex to three copies of $Q_{61}$ to obtain $J$.
+
+In each seed, group the leaves in triples by their common binary address in the three trees. For each triple, add two new vertices and join both to all three leaves. Every former leaf now has degree three, and so does each new vertex. Each seed and join root has one upper and two lower neighbors. The remaining vertices already have degree three. The resulting $F$ is finite, simple and connected, and $J$ is induced in $F$.
+
+\section{Seed calculation}
+Let $r=2\sqrt2$. If $\rho(A_\sigma)\le r$, then both $rI-A$ and $rI+A$ are positive semidefinite for the restriction $A$ to $J$. On either side, eliminating a positive definite branch subtracts its inverse root diagonal entry from the parent's pivot. The joining edge has squared weight one. We call that inverse entry the branch response.
+
+For a perfect binary tree the response $g_h$ obeys $g_0=1/r$ and $g_{h+1}=1/(r-2g_h)$. On dividing by $\sqrt2$, this gives $g_h/\sqrt2=(h+1)/(2(h+2))$. The pivots are positive and the tree signs do not affect them.
+
+After eliminating the three trees in the seed, switch vertex signs to make $ab,bc,bd$ positive. The remaining sign $t$ on $cd$ is arbitrary. In order $a,b,c,d$, let $B_t$ be the resulting signed adjacency matrix, and let
+\[
+ D=\operatorname{diag}(193/128,\,2,\,193/128,\,193/128),
+ \qquad M_t=2D-B_tD^{-1}B_t .
+\]
+The reduced blocks are $\sqrt2 D\mp B_t$. For $C=D^{-1/2}B_tD^{-1/2}$, we have $M_t=D^{1/2}(2I-C^2)D^{1/2}$. The certified positive elimination pivots of $M_t$ imply $M_t$ is positive definite. Therefore $C$ has every eigenvalue strictly between $-\sqrt2$ and $\sqrt2$, and both reduced blocks are positive definite.
+
+Adding the two inverses of $\sqrt2 I\mp C$ and conjugating by $D^{-1/2}$ gives the sum of reduced inverses $2\sqrt2 M_t^{-1}$. Consequently the seed response sum $s$ satisfies
+\[
+ \frac{s}{\sqrt2}=2(M_t^{-1})_{aa}
+   =\frac{140300416}{138131009}>\frac{65}{64}
+\]
+for both signs. The strict comparison has cross-product difference $711039$.
+
+\section{Amplification and contradiction}
+At a binary join on either spectral side, eliminate both child branches with responses $g_1,g_2$. The join root and its exterior parent have a positive semidefinite principal block with diagonals $p=r-g_1-g_2$ and $r$ and off-diagonal entry of absolute value one. Hence $pr\ge1$ and $p>0$. Induction gives positive definite branch blocks and responses $1/p$ all the way to the three branches meeting the center. This argument also applies at equality in the assumed spectral bound.
+
+Write $p_+,p_-$ for the two pivots at a join. Their reciprocal sum is at least $4/(p_++p_-)$. If each child's response sum exceeds $L\sqrt2$ for $L<2$, then $p_++p_-<2\sqrt2(2-L)$, so the parent's response sum exceeds $\sqrt2/(2-L)$. Starting at $L_0=65/64$, the sequence $L_{j+1}=1/(2-L_j)$ gives $L_j=1+1/(64-j)$ up to $j=61$. Each of the three final branch sums strictly exceeds $4\sqrt2/3$. On each spectral side the central pivot must be nonnegative. Adding the two central inequalities bounds the total response sum by $2r=4\sqrt2$, a contradiction.
+
+\section{Reproduction and scope}
+Run \texttt{bash verify.sh} with Elan and Python~3. Lean checks the tree normalization and pivot tests, both rational seed certificates, and the amplification constants using kernel reduction. The independent Python program checks the seed by Gauss--Jordan elimination and replays the scalar recurrence. The connection between those certificates and all signed adjacency matrices is the written argument above. The repository records an arithmetic replay of Xu's result. The counterexample concerns the unrestricted regular-graph assertion.
+
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, \emph{Lifts, discrepancy and nearly optimal spectral gap}, Combinatorica 26 (2006), 495--519, Conjecture 3.1.
+\href{https://doi.org/10.1007/s00493-006-0029-7}{doi:10.1007/s00493-006-0029-7}.
+\bibitem{Xu} Z. Xu, \emph{A 3-regular counterexample to the Bilu--Linial signing conjecture}, Theorem 1.1.
+\href{https://arxiv.org/abs/2609.15591v1}{arXiv:2609.15591v1}.
+\end{thebibliography}
+\end{document}
