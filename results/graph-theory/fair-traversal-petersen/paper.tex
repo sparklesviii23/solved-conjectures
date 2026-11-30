@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An Optimal Fair Traversal of the\protect\\ Triangle Expansion of the Petersen Graph}
+\author{Pomirleanu Vlad-Andrei}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fair traversal is a nonempty multiset of Hamiltonian paths in which every edge occurs equally often. For the triangle expansion of the Petersen graph we prove that the minimum size of a fair traversal is \(45\), even when repetitions are allowed. The lower bound is a divisibility argument; a short symmetry-based certificate attains it. We also give a criterion for the existence of fair traversals of clique expansions. These are scoped results concerning Gillibert's Fair Traversal conjecture, not a resolution of the general conjecture.
+\end{abstract}
+
+\section{Graph and exact minimum}
+Label the vertices of the Petersen graph by the two-element subsets of \(\{0,1,2,3,4\}\), in lexicographic order, numbered \(0,\ldots,9\). Two subsets are adjacent when disjoint. The expanded graph \(T\) has one vertex \(uv\) for each oriented edge \(u\to v\) of the Petersen graph. Its edges join distinct ports with a common first label, and join each port \(uv\) to \(vu\). The first rule gives ten triangles; the second gives a matching of fifteen edges. Thus \(T\) has 30 vertices and 45 edges.
+
+\begin{theorem}
+The minimum size of a fair traversal of \(T\) is \(45\). The minimum is attained by distinct paths, even up to reversal.
+\end{theorem}
+\begin{proof}
+If a fair traversal has \(m\) paths and uses each edge \(c\) times, counting edge occurrences gives \(29m=45c\). Since \(\gcd(29,45)=1\), every nonempty fair traversal has at least 45 paths.
+
+For the upper bound, use the following two Hamiltonian paths, split into lines for display:
+\begin{verbatim}
+P9   07 08 09 90 91 94 49 42 43 34 35 37 73 70 76
+     67 61 62 26 24 28 82 80 85 58 53 51 15 16 19
+P10  07 08 09 90 91 94 49 42 43 34 35 37 73 70 76
+     67 61 16 19 15 51 53 58 85 80 82 28 24 26 62
+\end{verbatim}
+A permutation of \(\{0,1,2,3,4\}\) acts on the two-element subsets and thence on the ports. A five-digit string records its images of \(0,1,2,3,4\). Apply each listed permutation to the given template, then apply all five powers of \((0\;1\;2\;3\;4)\) to each resulting path:
+\[
+\begin{array}{c|l}
+P9 & 41230,\ 42130,\ 43102\\
+P10 & 40123,\ 43201,\ 40213,\ 40231,\ 40321,\ 42013
+\end{array}
+\]
+The cyclic group has nine edge orbits of size five. Counting edges over the nine seed paths, prior to rotation, gives 29 occurrences in each edge orbit. The supplied verifier also expands all 45 paths, checks each against the port-graph definition, checks distinctness up to reversal, and counts exactly 29 occurrences of each of the 45 edges. This proves the upper bound.
+\end{proof}
+
+\section{What the construction generalizes to}
+For a finite simple \(d\)-regular base graph \(G\) on \(n\) vertices, let \(T_d(G)\) be the clique expansion with a \(K_d\) at each vertex and matching edges joining reversed ports. Suppose \(d\ge2\) and the induced action of some subgroup of \(\operatorname{Aut}(G)\) is transitive on the matching edges and, separately, on the internal clique edges. In particular, these conditions hold for a cubic arc-transitive base, since a stabilizer transitive on its three neighbors is also transitive on unordered pairs of neighbors.
+
+\begin{theorem}
+Under those two edge transitivity conditions, \(T_d(G)\) admits a fair traversal if and only if \(G\) has a Hamiltonian path.
+\end{theorem}
+\begin{proof}
+There are \(nd\) ports, and the matching contributes a fraction \(1/d\) of the edges of the \(d\)-regular expansion. Uniform edge use forces the average number of matching edges used by a path to be \((nd-1)/d=n-1/d\). Every spanning path uses at least \(n-1\) matching edges to visit all cliques, so some path uses exactly \(n-1\). Its sequence of clique visits projects to a Hamiltonian path of \(G\).
+
+Conversely, lift a Hamiltonian path of \(G\) by traversing all ports in each clique between its designated entrance and exit ports. This gives \(n-1\) matching edges. For a second lift, after reaching the last base vertex \(u\), take one additional matching edge to an earlier base neighbor \(v\) other than the predecessor of \(u\). Reserve the port toward \(u\) on the first visit to \(v\); its other prescribed ports are distinct, and a clique path can visit all the other ports from the prescribed entry to the prescribed exit. If \(v\) is the first vertex, only its exit is prescribed. The extra matching edge ends the second lifted path at the reserved port, giving \(n\) matching edges. Use weights \(1/d\) and \(1-1/d\) on the two lifts and average each over the automorphism subgroup. Both edge classes then have the same per-edge use probability. Clearing denominators gives a nonempty fair multiset.
+\end{proof}
+
+\paragraph{Reproducibility and scope.}
+The companion certificate stores the two paths and nine permutations. The standalone Python replay requires only the standard library. The Lean file and audit specify exactly which finite and lower-bound statements are checked. The general \href{https://lefttosolve.com/programs/Conjectures\%20of\%20Luc\%20Gillibert}{Fair Traversal conjecture of Luc Gillibert} is not claimed here. The optimization certificate was developed using AI-assisted search and checked directly; no priority claim is made.
+\end{document}

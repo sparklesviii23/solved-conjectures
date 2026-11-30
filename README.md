@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**40 numbered evidence entries** · **12 frontier entries**
+**41 numbered evidence entries** · **12 frontier entries**
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -52,6 +52,7 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 38 | [Initial-Interval Total Cycles](results/combinatorics/riedel-cycle-asymptotics/README.md) · [Riedel 2026](https://combinatorialsums.risc.jku.at/papers/dcs-statB.pdf) | Proved: mean total cycles asymptotic to √(2n) | ● | ○ | Supporting Lean source, not kernel-checked | [Paper](results/combinatorics/riedel-cycle-asymptotics/paper.pdf) · [Replay](results/combinatorics/riedel-cycle-asymptotics/replay.py) · [Lean](results/combinatorics/riedel-cycle-asymptotics/lean/RiedelCycles.lean) |
 | 39 | [Euler’s sum of powers — exponent reduction](https://lefttosolve.com/p/EulerSumOfPowers.eulers_sum_of_powers_conjecture) | Proved: any counterexample reduces to the least divisor of its exponent exceeding both 5 and the number of summands. The full conjecture remains open. | ○ | ○ | `propext`, `Classical.choice`, `Quot.sound` (local Lean 4.34.0-rc1) | [Proof commit](https://github.com/sparklesviii23/open-math-agents/commit/3ab97f1e9cff08b902602aabbeef302f77e8a0d6) · [Upstream PR #158382](https://github.com/lefttosolve2/open-math-agents/pull/158382) |
 | 40 | [Five sixth powers — reconstruction of two missing bases](https://lefttosolve.com/p/opg-a-sextic-counterexample-to-eulers-sum-of-powers-conjecture) | Proved: a divisor-pair search and two square tests reconstruct the missing positive bases. A modulo-13 test excludes candidate sums. Existence of a counterexample remains open. | ○ | ○ | `propext`, `Classical.choice`, `Quot.sound` (local Lean 4.34.0-rc1) | [Proof commit](https://github.com/sparklesviii23/open-math-agents/commit/e53d184d4f04282ba8d046057f96233b2bb069a2) · [Upstream PR #158389](https://github.com/lefttosolve2/open-math-agents/pull/158389) |
+| 41 | [Optimal fair traversal of expanded Petersen](results/graph-theory/fair-traversal-petersen/README.md) · [Gillibert’s Fair Traversal](https://lefttosolve.com/programs/Conjectures%20of%20Luc%20Gillibert) | Exact minimum 45 paths for this graph; the general conjecture remains open | ● | ● (certificate) | `propext`, `Quot.sound` (full finite result) | [PDF](results/graph-theory/fair-traversal-petersen/paper.pdf) · [Lean](results/graph-theory/fair-traversal-petersen/Proof.lean) · [Python](results/graph-theory/fair-traversal-petersen/verify.py) · [Audit](results/graph-theory/fair-traversal-petersen/verification.txt) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
