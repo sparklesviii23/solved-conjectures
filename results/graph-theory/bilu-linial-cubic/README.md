@@ -6,11 +6,18 @@ Xu's connected simple cubic graph has signed adjacency spectral radius greater t
 
 [PDF](paper.pdf) · [Lean](Proof.lean) · [Python](verify.py) · [Audit](verification.txt) · [TeX](paper.tex) · [Replay](verify.sh) · [Notes](notes/) · [Code and data](replay/)
 
-Question posed by Yonatan Bilu, Nathan Linial in [Lifts, discrepancy and nearly optimal spectral gap](https://doi.org/10.1007/s00493-006-0029-7), Combinatorica 26 (2006), 495–519, Conjecture 3.1.
+Question posed by Yonatan Bilu, Nathan Linial in [Lifts, discrepancy and nearly optimal spectral gap](https://doi.org/10.1007/s00493-006-0029-7), Combinatorica 26, 495–519 (2006), Conjecture 3.1.
 
 ## Statement
 
 There exists a finite connected simple 3-regular graph such that for every assignment of ±1 to its edges the spectral radius of its signed adjacency matrix is strictly greater than $2\sqrt{2}$.
+
+## What each part rests on
+
+| Part of the proof | Evidence |
+|---|---|
+| Cubic graph construction and spectral contradiction for every signing | Written proof following Xu’s construction and amplification argument |
+| Tree response, both seed signs, and the 61-step amplification | Exact rational computation checked by the Lean kernel and independently replayed in Python |
 
 ## Verification
 
