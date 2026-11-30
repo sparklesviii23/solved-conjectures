@@ -99,7 +99,7 @@ Problems under active attack. Status changes only when a full entry lands in `re
 
 | Problem | Field | Source | Status | Notes |
 |---|---|---|---|---|
-| Winter’s strong polytope rigidity conjecture | Graph theory | [Winter, Conjecture 1.2](https://arxiv.org/abs/2302.14194) | In progress | Any counterexample must have two vertex-disjoint expanding nonedges, by a written argument. [Research log and exact replays](research/winter-polytope-rigidity/README.md). |
+| Winter’s strong polytope rigidity conjecture | Graph theory | [Winter, Conjecture 1.2](https://arxiv.org/abs/2302.14194) | In progress | Any counterexample must have two vertex-disjoint expanding nonedges, by a written argument. [Supporting notes and exact replays](research/winter-polytope-rigidity/). |
 | Bilu–Linial signing conjecture | Graph theory | [Bilu and Linial, Conjecture 3.1](https://doi.org/10.1007/s00493-006-0029-7) | Disproved | Xu's cubic counterexample (arXiv:2609.15591v1, Theorem 1.1). This catalog includes a Lean replay of its finite arithmetic. |
 | Fischer's Conjecture 2 for k ≥ 4 | Phylogenetics | [Fischer, Ann. Comb. 2024](https://doi.org/10.1007/s00026-024-00725-y) | Open | Known for k ≤ 3 at n ≥ 3k + 3. The pendant-flip counting gives every k ≥ 2 at n ≥ max(48(k−1)², 2^k (k−1)). |
 | RNA designability with three helices of length two | RNA structure | [Jogalekar, arXiv 2608.25194](https://arxiv.org/abs/2608.25194) | In progress | Watson–Crick model, no isolated pairs. Up to two short helices is known. The three-helix case is under investigation. |
