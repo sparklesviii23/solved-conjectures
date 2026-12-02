@@ -53,3 +53,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Neutral 2-adic cylinders](neutral-two-adic-cylinders.md) · [Exact replay](verify_neutral_two_adic_cylinders.js). Every infinite neutral word has a unique formal odd 2-adic slope; no rational seed or least-factor realization follows.
 
 [Thin 2-adic slope sets](neutral-2adic-dimension.md) · [exact replay](verify_neutral_2adic_dimension.js). Formal dimension and rational-height bounds apply in two neutral sectors; no actual escaping rational orbit is established.
+
+[Complete divisor products and seed-height bounds](neutral-divisor-product-height.md) · [exact replay](verify_neutral_divisor_product.js). Odd divisors sharpen the count of eligible primitive seeds in both sectors; the E/B formal 2-adic dimension is exact. This does not exclude every actual escaping seed.

@@ -123,3 +123,11 @@ These are ideal receiver results. None establishes lab performance, a physical m
 - [Sharp support threshold for Fourier-domain backgrounds](pass485-support-threshold.md) · [Separated edge-pilot aperture recovery](pass485-separated-edge-profile.md) · [Exact band and alias replay](verify_pass485_support.py). With aperture radius normalized to one, an unknown signed compact-transform background of radius below one permits exact continuum identification. At the endpoint the only aperture ambiguity is weighted central-atom exchange; above it smooth central ambiguities are possible. The separate edge-pilot subclass has a sharp logarithmic whole-aperture rate.
 
 These ideal model conclusions are not statements about a physical detector's actual background, experimental performance or mass error.
+
+### Scalar calibration, scan bandwidth and common detuning
+
+- [Fixed-band edge-pilot calibration upper](pass486-edge-scalar-upper.md) and [adaptive lower](pass486-edge-scalar-lower.md) · [exact scalar replay](verify_pass486_scalar.py). With nontrivial compact signed nuisance, gain and pilot weight have sharp exponent-scale RMS rather than an exposure power law at fixed band.
+- [Log-band shot noise](pass487-log-band-shot-noise.md) and [sub-log bandwidth transition](pass487-bandwidth-transition.md) · [exact design replay](verify_pass487_design.py). A sufficiently large logarithmic bandwidth achieves ordinary shot noise, while sub-log bandwidth cannot achieve even a fixed exposure power on the stated hard class.
+- [Signed readings with a common detuning](pass488-signed-detuning.md) and [averaging alias](pass488-averaged-detuning-alias.md) · [exact detuning replay](verify_pass488_detuning.py). Keeping both readings restores ordinary shot noise in the stated signed design; keeping only their sum can leave a quadratic calibration floor.
+
+The bandwidth threshold and detuning conclusions are for the separated edge-pilot receiver model, not an instrument or mass-estimation claim.
