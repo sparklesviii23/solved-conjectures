@@ -85,3 +85,10 @@ The independently calibrated noisy response, the blind three-jet model and the a
 - [Fourth-jet uniqueness guard](pass469-fourth-jet-discriminator.md) · [Replay](verify_pass469_fourth.py). [Exact four-jet gain aliases](pass469-fourth-jet-alias.md) · [Replay](verify_pass469_alias.py). Without an anchor, a fourth jet still permits two gains, but uniqueness holds at measured moment contrast ratio at least 5/4. The threshold is sufficient; sharpness is not claimed.
 
 All three updates concern the specified ideal receiver and monitor models, not measured apparatus performance.
+
+### Exact self-calibration from five coefficients and moments
+
+- [Sharp fourth-coefficient contrast](pass470-sharp-fourth-jet-contrast.md) · [Exact replay](verify_pass470_sharp_contrast.py) · [Fourth-coefficient noise margin](pass470-fourth-jet-noise-margin.md) · [Exact replay](verify_pass470_fourth_margin.py).
+- [Five coefficients and moments always identify the gain](pass471-five-jet-identifiability.md) · [Two-coefficient noise margin](pass471-five-jet-noise-margin.md) · [Exact replay](verify_pass471_five_jets.py). This is sharp among matched prefixes in the ideal affine monitor model.
+- [Joint noisy-data stability on guarded classes](pass472-joint-jet-stability.md) · [Six-frequency upper rate](pass472-six-frequency-rate.md) · [Exact replay](verify_pass472_joint_calibration.py).
+- [Exact finite-menu ambiguity](pass473-fixed-ratio-exact-alias.md) · [Matching minimax lower rate](pass473-fixed-ratio-minimax.md) · [Exact replay](verify_pass473_minimax.py). The optimized RMS order is N^(-1/12) for the stated shrinking fixed-ratio Poisson design, not arbitrary menus or laboratory apparatus.

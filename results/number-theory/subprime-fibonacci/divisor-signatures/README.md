@@ -45,3 +45,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [One-sided neutral switching](one-sided-neutral-switching.md) · [Exact replay](verify_one_sided_neutral.py). A positive integer drops across successive runs when the nontrivial divisor always stays on the same side.
 
 [Three-phase invariant polygon](three-neutral-phases.md) · [Exact replay](verify_three_neutral_phases.py). Arbitrary switching among three of the four neutral matrices stays bounded; any escaping neutral tail needs the fourth matrix in even runs.
+
+[Neutral run predecessor frequency](neutral-run-predecessors.md) · [Exact replay](verify_neutral_run_predecessors.js). An escaping all-neutral coprime tail must have a positive limiting lower frequency of particular predecessors; a separate modular filter forbids two spacer patterns.

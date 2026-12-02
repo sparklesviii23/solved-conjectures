@@ -82,6 +82,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Proof and exact local replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/independent-coupled-pairs.md). Three coupled pairs need rank at least six. A reflection handles distinct packets under the stated guards. For pairs in one packet, the exceptional group splits two displacement orbits; an exact quadratic test detects certain distinctions, but recovery of that statistic from actual decks is open.
 
+### Update 18 · Partner actions and six independent character directions
+
+[Partner reflection proofs and exact replays](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/partner-reflection-lifting.md) · [Rank-seven coupling reduction](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/coupling-rank-seven.md). The last two-pair affine case closes under the stated guards. The partner method includes synchronized diagonal quotients. Through rank seven, a remaining coupling has at most three pairs, with independent directions if there are three.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.
