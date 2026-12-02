@@ -63,3 +63,9 @@ The bias-versus-settings bounds concern positive reference averages, not arbitra
 - [Exact identical-rate gain aliases on separated menus](pass460-exact-gain-aliases.md) · [Replay](verify_pass460_gain_aliases.py) · [Extension to all positive smoothness orders](pass460-positive-density-signs.md) · [Replay](verify_pass460_sign_grid.py).
 
 The exact aliases limit any estimator on the stated deterministic separated menu, even with unlimited dose, if there is no extra monitor. The signed clustered results concern affine estimators. None of these claims is a hardware validation or an unrestricted count-adaptive lower bound.
+
+### Fixed menus and calibrated moments
+
+- [Arbitrarily tight frequency clusters](pass461-confluent-gain-aliases.md) · [Replay](verify_pass461_newton.py) · [Any fixed-size high-band menu](pass461-any-fixed-menu.md) · [Replay](verify_pass461_clusters.py).
+- [Fixed-size menus across frequency scales](pass462-any-bounded-menu.md) · [Replay](verify_pass462_low_newton.py) · [Aliases matching aperture moments away from zero](pass462-moment-matched-gain.md) · [Replay](verify_pass462_moment_match.py).
+- [Estimator with exact moments](pass463-calibrated-moment-gain-upper.md) · [Replay](verify_pass463_stencil.py) · [Matching lower bound](pass463-calibrated-moment-gain-lower.md) · [Replay](verify_pass463_lower_scaling.py). For the stated shrinking ratios, q exact spatial even moments and m nonzero measurements give sharp RMS order N^(-(q+m-1)/(2(q+m))). Exact moment calibration is assumed, not acquired with this budget.

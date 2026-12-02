@@ -39,3 +39,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Complete halving-phase bound](phase-halving-budget.md) · [Exact replay](verify_phase_halving_budget.py). The long-gap argument applies to two successive nonhalving steps after each gap; a periodic nominal block cannot have neutral growth.
 
 [Two-phase long-gap contraction](two-phase-long-gap-contraction.md) · [Exact replay](verify_long_gap_contraction.py). Outside the five small-divisor types, two consecutive phases contract if each begins with at least three halvings.
+
+[Neutral phase matrices](neutral-phase-matrices.md) · [Exact replay](verify_neutral_phase_matrices.py). Four individual phase matrices have eigenvalue one; their fixed points do not respect true prime division and repeat counts are arithmetically bounded.
