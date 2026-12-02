@@ -77,3 +77,11 @@ The exact aliases limit any estimator on the stated deterministic separated menu
 - [Endpoint or exterior standards in the two-jet design](pass466-safe-affine-anchor.md) · [Replay](verify_pass466_anchors.py) · [Interior standards can alias](pass466-interior-anchor-alias.md) · [Replay](verify_pass466_interior_anchors.py).
 
 The independently calibrated noisy response, the blind three-jet model and the anchored two-jet design are different acquisition models. No hardware validation is claimed.
+
+### Minimal calibration, approximate dark standards, and a fourth jet
+
+- [Two-jet and two-moment minimality with one standard](pass467-anchor-minimality.md) · [Replay](verify_pass467_minimum.py). [High-moment substitute for the dark standard](pass467-high-moment-dark-anchor.md) · [Replay](verify_pass467_dark_anchor.py).
+- [Sharp aperture norm dependence](pass468-dark-anchor-lp.md) · [Replay](verify_pass468_lp_scale.py). [Bounded-variance signed affine references do not improve the order](pass468-signed-dark-anchor-limit.md) · [Replay](verify_pass468_dark_limit.py).
+- [Fourth-jet uniqueness guard](pass469-fourth-jet-discriminator.md) · [Replay](verify_pass469_fourth.py). [Exact four-jet gain aliases](pass469-fourth-jet-alias.md) · [Replay](verify_pass469_alias.py). Without an anchor, a fourth jet still permits two gains, but uniqueness holds at measured moment contrast ratio at least 5/4. The threshold is sufficient; sharpness is not claimed.
+
+All three updates concern the specified ideal receiver and monitor models, not measured apparatus performance.

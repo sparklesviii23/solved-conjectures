@@ -43,3 +43,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Neutral phase matrices](neutral-phase-matrices.md) · [Exact replay](verify_neutral_phase_matrices.py). Four individual phase matrices have eigenvalue one; their fixed points do not respect true prime division and repeat counts are arithmetically bounded.
 
 [One-sided neutral switching](one-sided-neutral-switching.md) · [Exact replay](verify_one_sided_neutral.py). A positive integer drops across successive runs when the nontrivial divisor always stays on the same side.
+
+[Three-phase invariant polygon](three-neutral-phases.md) · [Exact replay](verify_three_neutral_phases.py). Arbitrary switching among three of the four neutral matrices stays bounded; any escaping neutral tail needs the fourth matrix in even runs.
