@@ -92,3 +92,7 @@ All three updates concern the specified ideal receiver and monitor models, not m
 - [Five coefficients and moments always identify the gain](pass471-five-jet-identifiability.md) · [Two-coefficient noise margin](pass471-five-jet-noise-margin.md) · [Exact replay](verify_pass471_five_jets.py). This is sharp among matched prefixes in the ideal affine monitor model.
 - [Joint noisy-data stability on guarded classes](pass472-joint-jet-stability.md) · [Six-frequency upper rate](pass472-six-frequency-rate.md) · [Exact replay](verify_pass472_joint_calibration.py).
 - [Exact finite-menu ambiguity](pass473-fixed-ratio-exact-alias.md) · [Matching minimax lower rate](pass473-fixed-ratio-minimax.md) · [Exact replay](verify_pass473_minimax.py). The optimized RMS order is N^(-1/12) for the stated shrinking fixed-ratio Poisson design, not arbitrary menus or laboratory apparatus.
+
+### Sharp rates for any fixed tone count
+
+[Exact finite-tone ambiguity](pass474-many-tone-alias.md) · [Sharp Poisson minimax rate](pass474-many-tone-minimax.md) · [Exact replay](verify_pass474_many_tones.py). With zero plus m≥5 fixed-ratio frequencies and five shared-affine monitor levels, the optimized worst-case RMS order is N^(-(m−4)/(2(m+1))) on the stated guarded class. Constants are not uniform in m or the ratios. This is not an apparatus claim.

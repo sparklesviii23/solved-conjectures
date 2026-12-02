@@ -1,0 +1,8 @@
+# Sharp Poisson rate for m positive fixed-ratio frequencies
+
+Under the modeled counted measurements, five affine moment readings, fixed distinct positive ratios, and m≥5 fixed, the optimal worst-case inverse-gain RMS over small shrinking scales K is Θ(N^(-(m−4)/(2(m+1)))) on a guarded class that contains the [finite-tone alias families](pass474-many-tone-alias.md). This states a scaling order for that fixed design family only.
+
+For the upper bound use polynomial interpolation through degree m on the scaled squared-frequency nodes. Extract only the first five nonconstant Taylor coefficients. A uniform O(K^(2(m+1))) Taylor remainder becomes O(K^(2(m+1−j))) at coefficient j; independent counts with uniformly bounded rates and fixed positive dose fractions have RMS O(N^(-1/2)K^(-2j)) at that coefficient. The five affine monitor readings also have O(N^(-1/2)) RMS. The [joint guarded Lipschitz theorem](pass472-joint-jet-stability.md) and model projection transfer the ten-input error to inverse gain. Thus the upper rate at scale K is O(K^(2(m−4))+N^(-1/2)K^(-10)).
+
+The exact alias gives a deterministic Ω(K^(2(m−4))) lower error, even with exact monitor levels. The smooth fourth-jet-matching family in the [six-frequency minimax proof](pass473-fixed-ratio-minimax.md) matches all five monitor levels and has rate difference O(δ K^10) throughout the entire small band. Its KL test therefore gives Ω(min(1,N^(-1/2)K^(-10))) for every fixed m and any allocation with exposure at most N. Balance the two terms by K∼N^(-1/(4(m+1))). No conclusion about a growing m, uniform stencil constants, optimized multi-scale menus or actual apparatus is drawn.
+

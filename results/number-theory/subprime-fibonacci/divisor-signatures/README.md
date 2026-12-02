@@ -47,3 +47,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Three-phase invariant polygon](three-neutral-phases.md) · [Exact replay](verify_three_neutral_phases.py). Arbitrary switching among three of the four neutral matrices stays bounded; any escaping neutral tail needs the fourth matrix in even runs.
 
 [Neutral run predecessor frequency](neutral-run-predecessors.md) · [Exact replay](verify_neutral_run_predecessors.js). An escaping all-neutral coprime tail must have a positive limiting lower frequency of particular predecessors; a separate modular filter forbids two spacer patterns.
+
+[Forced growth in two neutral sectors](two-neutral-growth-sectors.md) · [Exact replay](verify_two_neutral_growth_sectors.js). Infinite coprime neutral tails of either stated type would grow at least stretched-exponentially; existence is not established.
