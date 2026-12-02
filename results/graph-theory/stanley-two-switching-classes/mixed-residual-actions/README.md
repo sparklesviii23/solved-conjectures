@@ -31,3 +31,7 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 ## Follow-up · Larger coupled triples
 
 [Support and stabilizer bounds](coupled-triples.md) · [Exact algebra checks](verify_triples.py). Matching components couple the cell permutations, while disjoint matched low cells force larger signed supports.
+
+## Follow-up · Exact orientation factorization
+
+[Two restricted theorems](orientation-factorization.md) · [Exact local replay](verify_orientation.py). A sign flip at fixed labels excludes larger triple matching components and handles a further sibling-only mixed class.

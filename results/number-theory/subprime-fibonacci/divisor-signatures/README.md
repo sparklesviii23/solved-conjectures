@@ -27,3 +27,7 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 ## Genuine finite words
 
 [Finite realization theorem](finite-realization.md) · [Exact local replay](verify_realization.py). For finite words with at least two prime labels, the finite local test characterizes primitive genuine realizations at arbitrarily large scale.
+
+## Infinite formal directions
+
+[Written proof](padic-directions.md) · [Exact residue-line replay](verify_padic_lines.py). Every recurrent prime gives a unique local direction; a common rational seed is an additional condition. Formal integrality is not the least-factor or primality test.

@@ -34,3 +34,9 @@ From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boun
 - [Uncertain variance ratio](variance-ratio.md) · [Exact replay](verify_variance_ratio.py): identified interval and sharp systematic floor in the ideal two-pressure model.
 - [Separate sensor dose](calibration-dose.md) · [Exact replay](verify_calibration_dose.py): matching science and calibration error bounds under independent exposure limits.
 - [Minimal mask monitor](moment-monitor.md) · [Exact replay](verify_moment_monitor.py): three or four preset masks under a certified aperture transfer, not a demonstrated apparatus.
+
+## 2026-12-02 · Spatial monitor blur and gain
+
+- [Independent and common blur](monitor-blur.md) · [Exact replay](verify_monitor_blur.py): a joint alias if independently uncertain blur is allowed, and a cancellation formula with shared blur and calibrated absolute science gains.
+- [Relative gains and finite jets](relative-gain-shared-blur.md) · [Exact replay](verify_relative_gain.py): an explicit guarded single-root branch and a finite candidate equation.
+- [Two-mass jet ambiguity and a three-root ceiling](shared-blur-multiroot.md) · [Exact replay](verify_shared_blur_multiroot.py): finite data can admit distinct masses despite shared blur; no full-spectrum alias is claimed here.

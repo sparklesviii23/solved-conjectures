@@ -14,3 +14,7 @@
 ## 2026-12-02 — Exact finite realization test
 
 [Theorem and replay](divisor-signatures/finite-realization.md). An admissible finite word with at least two prime labels has arbitrarily large genuine primitive realizations by a linear-forms-in-primes theorem. No infinite-seed inference.
+
+## 2026-12-02 — Inverse limits at recurrent divisor primes
+
+[Proof and exact replay](divisor-signatures/padic-directions.md). The formal bounded-alphabet problem now has a rational-direction criterion; Conway's conjecture remains open.
