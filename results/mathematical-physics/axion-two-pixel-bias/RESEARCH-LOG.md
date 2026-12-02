@@ -1,5 +1,11 @@
 # Research log: two-pixel coherent axion receiver
 
+## 2026-12-02 | Exact polynomial calibration penalty in a fixed band
+
+With one fixed science setting per pixel, calibrated tunable reference quadratures and the stated signal guards, the optimal slope RMS scales as inverse square root exposure times a logarithmic factor. The exponent is the higher of the two polynomial calibration degrees when the common phase is unknown and the flattening tilt is admissible. It is the lower degree with calibrated phase and a guarded lower-degree anchor. This is a minimax result in the stated coherent receiver model, not hardware validation or a claim about multiple science settings.
+
+[Written proof and assumptions](polynomial-calibration-proof.md) · [Exact finite Python checks](verify_polynomial_calibration.py). The original manuscript and Lean audit are unchanged.
+
 ## 2026-12-02 | Wideband reference calibration and aperture edges
 
 This update extends the calibration model, not the original bounded-control theorem. Rather than reconstructing the unknown spatial phase screen or certifying its reflection symmetry everywhere, the receiver estimates the specific aperture transform the science channel needs.

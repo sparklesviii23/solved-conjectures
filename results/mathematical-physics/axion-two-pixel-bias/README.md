@@ -18,7 +18,7 @@ Also proved in the paper:
 
 ## Research log
 
-The [December 2 update](RESEARCH-LOG.md) covers a wideband reference-calibration design and how aperture edges affect precision. It is an extension under separate assumptions; it does not change the original result, the Lean audit, or the absence of hardware validation.
+The [research log](RESEARCH-LOG.md) covers the wideband aperture-edge result and the [sharp fixed-band polynomial calibration penalty](polynomial-calibration-proof.md). These extensions have separate assumptions and do not change the original result, the Lean audit, or the absence of hardware validation.
 
 ## What each part rests on
 

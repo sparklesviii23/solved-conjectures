@@ -1,0 +1,44 @@
+# Sharp polynomial calibration penalty for a two-pixel coherent receiver
+
+## Setting and conclusion
+
+This supplement concerns a static coherent-quadrature model with one fixed science setting per pixel. It is separate from the wideband aperture-edge result and from the bounded bias-response model in the main paper.
+
+Let \(U,V\) be compact, ordered spatial windows. The calibrated reference weight \(a_J\) is nonnegative, bounded, and bounded below on some inner interval in each window. The unknown screen is phase-only, \(H_J=a_J e^{i\phi_J}\). A known positive polynomial \(q_J\) gives the science/reference weighting ratio, with degree \(d_J\). The reference and science transforms are
+\[
+ F_J(s)=\int_J H_J(x)e^{isx}\,dx,\qquad
+ G_J(s)=\int_J q_J(x)H_J(x)e^{isx}\,dx
+       =q_J(i^{-1}\partial_s)F_J(s).
+\]
+The two science amplitudes are \(e^{i\eta}G_J(b)\); \(b\) is the unknown slope and \(\eta\) is a common phase, either calibrated or unknown. Each pixel has just one science slope, with independently tunable reference slopes in a fixed band \(B=[-\Omega,\Omega]\). The compact prior for \(b\) is inside \(B\) with a fixed positive margin. The count model is calibrated guarded Poisson quadrature data: per unit exposure the relevant means are bounded above and away from zero, amplitude differences control rate differences, and bounded quadrature estimates have inverse-exposure variance and the usual Poisson concentration. Risk is RMS slope error at total exposure \(T\).
+
+For unknown \(\eta\), assume uniform positive science amplitudes and a no-wrap cross-phase guard: for \(C(s)=G_V(s)\overline{G_U(s)}\) and \(Y(s)=\operatorname{Im}[C(s)\overline{C(b)}]\), \(|Y(s)|\ge c|s-b|\) throughout the prior and \(Y'(s)\ge c\) uniformly near \(b\). These are the ordered-centroid guards, not properties of arbitrary phase screens. For the lower bound assume an admissible interior hard point: the higher-degree screen can be flat and accept arbitrarily small smooth, compactly supported perturbations in a fixed \(C^r\) budget; the other screen can carry an admissible affine tilt flattening its science phase at that point. All these hard points satisfy strict signal guards. Then the optimal RMS rate is
+\[
+ \Theta\!\left(T^{-1/2}
+    \left(\frac{\log T}{\log\log T}\right)^{\max(d_U,d_V)}\right).
+\]
+For calibrated \(\eta\), suppose a lower-degree window lies entirely on one side of the origin, bounded away from it, with uniform positive amplitude, ordered-phase-spread and absolute no-wrap guards. Equivalently for the argument below its calibrated single-window objective has the same uniform sign margin and positive derivative as above. With flat admissible hard points and small phase perturbations on both pixels, the sharp exponent instead is \(\min(d_U,d_V)\). In particular degree zero in that guarded calibrated window allows the inverse-square-root exposure rate. If the exponent is zero, the ordinary finite-rate two-point Poisson bound gives the lower rate. A fixed known science offset can be absorbed in the aperture phase when the phase class permits it.
+
+## Upper bound: dose-weighted interior differentiation
+
+Choose \(n=\lceil C_0\log T/\log\log T\rceil\) with \(C_0\) large. An angular grid of \(O(n)\) Chebyshev points on the fixed band is norming with constant at most two for degree-\(n\) polynomials: for \(p(\cos\theta)\) the trigonometric Bernstein inequality bounds the derivative by \(n\|p\|_\infty\), and the mesh can be chosen at most \(1/(2n)\). On the interior prior, fixed-order Bernstein derivative estimates give \(\|p^{(j)}\|\le C_j n^j\|p\|_{\infty,B}\). Extending the derivative functional from polynomial values on the grid to all sampled vectors by finite-dimensional Hahn–Banach yields weights of \(\ell^1\) norm \(O(n^j)\). The compact aperture gives a Taylor truncation error \(\exp(-n\log n+O(n))\), also for each fixed derivative on the band. With dose proportional to absolute quadrature weights, the variance of the weighted estimate is \(O(n^{2j}/T)\); its deterministic error is smaller than the target rate.
+
+To choose the target \(s_0\), use an independent pilot of dose \(T^{2/3}\), split across the grid and preliminary science reads. Uniform Poisson concentration, clipping and the norming inequality bound the polynomial interpolation error by \(O(T^{-1/3}\sqrt{n\log T})\) except with probability \(O(T^{-2})\); Bernstein raises this by at most \(O(n^d)\) for \(G\). Minimizing the absolute pilot objective localizes \(b\) to \(O(T^{-1/4})\). Reallocate fresh doses on the same grid to estimate \(G_J(s_0),G'_J(s_0)\), and take independent science data. The product of science readings cancels \(\eta\); clipped products estimate \(Y(s_0)\) at RMS \(O(n^d/\sqrt T)\) and \(Y'(s_0)\) at \(O(n^{d+1}/\sqrt T)\), where \(d=\max d_J\). A Newton correction with denominator bounded below and final projection to the prior has error bounded by a constant times the sum of the objective error, \(|s_0-b|^2\), and \(|s_0-b|\) times derivative error. Thus the claimed upper bound follows and bandwidth does not grow. When \(\eta\) is calibrated, run the same argument with only the anchored low-degree pixel and its absolute science phase. The no-wrap and slope guards make its objective sufficient.
+
+## Lower bound: smooth phase-only tangents
+
+Set \(\delta=cT^{-1/2}\) and \(n=\lfloor c_1\log T/\log\log T\rfloor\) with \(c_1\) small. For a Chebyshev polynomial of degree \(\ell=n+O(1)\), use \(P(s)=T_\ell(s/\Omega)\) if \(\ell\) is even and \(iT_\ell(s/\Omega)\) otherwise. Choose a real, smooth perturbation \(v\) on the flat pixel with moments
+\[
+ \int a_J v x^j\,dx=\delta j!i^{-j}[s^j]P(s)
+ \quad(0\le j\le 4n),
+\]
+with zero right-hand side above degree \(\ell\). Such \(v\) is a smooth bump times a degree-\(4n\) polynomial. The moment Gram inverse has norm at most \(\exp(O(n))\): the weight is bounded below on an inner interval, where expansion in shifted Legendre polynomials bounds the monomial coefficient norm of a polynomial by \(\exp(O(n))\) times its \(L^2\) norm. The Chebyshev coefficients obey the same exponential growth bound. Hence \(\|v\|_{C^r}\le\delta\exp(n\log n+O_r(n))=O(T^{-3/8})\) for sufficiently small \(c_1\). Taylor's remainder after \(4n\) terms gives \(\int a_Jv e^{isx}=\delta P(s)+o(\delta)\) throughout the pilot band, including each fixed derivative needed below.
+
+For an interior \(b_0\ne0\), the leading derivative \(T_\ell^{(d)}(b_0/\Omega)\) is a constant times \(\ell^d\cos(\ell\arccos(b_0/\Omega)+\gamma_d)+O(n^{d-1})\). For each parity, choosing between two indices differing by two keeps the absolute cosine bounded below, since \(2\arccos(b_0/\Omega)\) is not a multiple of \(\pi\). For fixed polynomial \(q_J\) of positive degree \(d\), its top term then dominates the lower terms. The two real directions after applying \(i q_J(i^{-1}\partial)\) are asymptotically perpendicular and each has order \(\delta n^d\), permitting an arbitrary complex first-order science displacement of that size. At \(b_0=0\) the flat-screen slope derivative (including the phase compensation below) is purely imaginary; the degree-index parity matching \(d\) yields that direction, with magnitude of the same order. Degree-zero windows used only for the usual \(T^{-1/2}\) lower rate need no such tangent.
+
+For the unequal-degree unknown-phase lower bound, take the higher-degree screen flat and hold the other screen fixed at the admissible flattening tilt. Write \(b=b_0+\beta\) and choose \(\eta=-\mu\beta\), with \(\mu\) the known weighted science centroid of the flattened window. Its normalized response is then the integral of \(\exp(i\beta(x-\mu))\) against its normalized science weight; the linear term vanishes. It has unchanged pilot response. On the flat higher-degree window, cancel the first-order science shift, including \(-\mu\beta\), with a tangent above. Take \(\beta=\pm h\), \(h=\delta n^{d_{\rm high}}\), and opposite tangent perturbations. Pilot differences remain \(O(\delta)\) at every tunable setting and science differences are \(O(h^2+\|v\|_\infty^2)=o(\delta)\). The Poisson likelihood chain rule bounds KL by \(O(T\delta^2)\), even for adaptively allocated and tuned pilots. Taking \(c\) small gives the RMS lower bound by a two-point test. If phase is calibrated, hold \(\eta\) fixed, take both backgrounds flat, and use tangents on both pixels to hide \(h=\delta n^{d_{\rm low}}\); scale the higher-degree perturbation by \(n^{d_{\rm low}-d_{\rm high}}\). This proves the matching smaller-degree lower bound.
+
+## Verification and limitations
+
+Run `python3 verify_polynomial_calibration.py` from this folder. The replay verifies finite algebraic ingredients, not the analytic minimax proof. The result does not cover several distinct science slopes per pixel, a missing flattening tilt or anchor guard, or uncalibrated hardware. It is not a new Lean formalization.
+
