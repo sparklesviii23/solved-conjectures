@@ -74,6 +74,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/rank-two-odd-fiber-lifting.md) · [Exact local replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_rank_two_fiber_lifting.py). Affine group order bounds the number of coupled triples; a reflection lifts through larger odd quotient fibers under explicit cross-block and partner conditions.
 
+### Update 16 · Joint nine-point packets and coupled character directions
+
+[Proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/joint-odd-quotients.md) · [Exact local replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_joint_odd_quotients.js). Both odd packets of order nine are covered in the mixed residual-triple case. Projective stabilizers and matroid components further limit larger couplings.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

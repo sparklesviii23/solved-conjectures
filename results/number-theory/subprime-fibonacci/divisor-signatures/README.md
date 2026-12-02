@@ -41,3 +41,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Two-phase long-gap contraction](two-phase-long-gap-contraction.md) · [Exact replay](verify_long_gap_contraction.py). Outside the five small-divisor types, two consecutive phases contract if each begins with at least three halvings.
 
 [Neutral phase matrices](neutral-phase-matrices.md) · [Exact replay](verify_neutral_phase_matrices.py). Four individual phase matrices have eigenvalue one; their fixed points do not respect true prime division and repeat counts are arithmetically bounded.
+
+[One-sided neutral switching](one-sided-neutral-switching.md) · [Exact replay](verify_one_sided_neutral.py). A positive integer drops across successive runs when the nontrivial divisor always stays on the same side.

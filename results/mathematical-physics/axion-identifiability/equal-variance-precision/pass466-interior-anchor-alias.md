@@ -1,0 +1,9 @@
+# Pass466: every strictly interior affine anchor has gain aliases
+
+In the two-jet, two-moment, one-anchor experiment in the companion note, the universal good set of standard levels is exactly R minus (0,1). For each c∈(0,1) there are two distinct positive gains giving the same stated measurements, even with smooth even compact apertures. This does not claim that adding a third jet and moment to this anchored design necessarily preserves the alias.
+
+Set the first gain to 1 so that d=m1. If c<m1, besides t=1 the quadratic's second root is
+     t_2=c(m1−m2)/(3 m1²(m1−c))>0.
+Choose the interior value m1=c+c(1−c)/12, and put m2*=m1−3m1²(m1−c)/c. This satisfies m1²<m2*<m1 because the subtracted term is m1²(1−c)/4 and 1−m1=(1−c)(1−c/12). At this tuple the roots coalesce. Perturb m2 slightly but not trivially; then the second positive root differs from 1, its inferred moments m1'=d t_2,m2'=12 e t_2−3d²t_2² stay in the strict interior, and m1'>c stays true. The same R ratio means a'=a(c−m1)/(c−m1')>0 and b'=b+ac−a'c match the full monitor triplet. All offsets are positive by choosing suitable base zero rates or retaining small perturbations.
+
+For strict moment realization, W moments with m1²<m2<m1 are produced by atoms at 0 and u=m2/m1∈(m1,1), using weight m1/u at u. The first two moments have invertible Jacobian with respect to the weight and u (determinant weight times u²). Pass to symmetric Z atoms and smooth with compact even bumps of sufficiently small support. The implicit function theorem preserves the prescribed moment tuple by adjusting the two variables under smoothing; strict positivity of the weights and strict support stay valid. Both candidate pairs thus come from smooth even apertures. In the ideal two-moment anchored model an endpoint standard breaks ambiguity that a strictly interior standard cannot remove uniformly.
