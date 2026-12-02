@@ -1,5 +1,9 @@
 # Three-state hidden dissipation
 
+**Original question.** What is the minimum entropy production compatible with the specified three-state hidden dwell law, and when can it be zero?
+
+**Research thread:** [Research thread #23](https://github.com/sparklesviii23/solved-conjectures/issues/23).
+
 **Original physics list:** #7.
 **Status:** Proved in the positive three-state model.
 

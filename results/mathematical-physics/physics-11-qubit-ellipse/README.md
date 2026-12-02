@@ -1,5 +1,9 @@
 # Rank-three binary processes on a qubit
 
+**Original question.** Which normalized rank-three binary processes admit a single-qubit realization?
+
+**Research thread:** [Research thread #26](https://github.com/sparklesviii23/solved-conjectures/issues/26).
+
 **Original physics list:** #11.
 **Status:** Proved for the stated realization problem.
 

@@ -1,4 +1,17 @@
 # Three counterexamples in stochastic Bulgarian solitaire
+
+**Original question.** Do the stated limiting shapes hold uniformly in probability for stochastic Bulgarian solitaire in the exponential, sparse and critical regimes of the 2018 paper?
+
+**Source:** [Eriksson–Jonsson–Sjöstrand 2018](https://math.colgate.edu/~integers/s58/s58.pdf)
+
+**Research thread:** [Research thread #11](https://github.com/sparklesviii23/solved-conjectures/issues/11).
+
+**Individual problem pages**
+
+- [Stochastic Bulgarian solitaire, Conjecture 1 (exponential regime)](exponential-regime/README.md)
+- [Stochastic Bulgarian solitaire, Conjecture 2 (sparse regime)](sparse-regime/README.md)
+- [Stochastic Bulgarian solitaire, Conjecture 3 (critical regime)](critical-regime/README.md)
+
 Claim scope: Eriksson, Jonsson and Sjöstrand, *Integers* 18 (2018), A58, §7 and the uniform-in-probability criterion (2) in §2. Source: https://math.colgate.edu/~integers/s58/s58.pdf. This is not the separate 2020 deterministic paper. No priority claim. The authors' proved Theorem 1 is not contradicted.
  
 ## A common exact stationary representation

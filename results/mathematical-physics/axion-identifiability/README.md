@@ -1,5 +1,9 @@
 # Axion mass identifiability in the weak-mixing observation model
 
+**Original question.** Can an exact intensity spectrum distinguish the squared axion mass when the plasma profile is prescribed but the spatial field is unknown? Which additional assumptions restore identifiability?
+
+**Research thread:** [Research thread #13](https://github.com/sparklesviii23/solved-conjectures/issues/13).
+
 These are mathematical results about exact intensity spectra, not an axion detection or an instrument validation.
 
 - [Affine-profile counterexample and curved-profile theorem](PROOF.md): a spatial translation of an unknown shared field and a mass shift leave all intensity spectra exactly unchanged for a nonconstant affine plasma profile. The same proof note gives a two-setting positive theorem under specific nonresonance, curvature and field-edge assumptions.

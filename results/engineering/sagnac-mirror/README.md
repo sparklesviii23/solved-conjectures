@@ -1,5 +1,9 @@
 # Sagnac Mirror Ambiguity
 
+**Original question.** Can a known bias reversal recover signed rotation and calibration in the scalar Sagnac model, and is recovery noise stable?
+
+**Research thread:** [Research thread #33](https://github.com/sparklesviii23/solved-conjectures/issues/33).
+
 A known bias reversal identifies signed rotation, backscatter and calibration in the scalar Adler phase model with unknown gain and offset. Under compact priors with a strict reversal margin and positive visibility, a fixed finite time grid gives an inverse whose error is linear in bounded readout noise.
 
 [Paper (PDF)](paper.pdf) · [Editable manuscript](paper.md) · [Exact replay](replay.py) · [Noise illustration](replay_stability.py) · [Lean source](lean/SagnacMirror.lean)

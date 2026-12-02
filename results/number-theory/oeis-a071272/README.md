@@ -1,5 +1,11 @@
 # OEIS A071272: the adjacent-digit criterion
 
+**Original question.** Which odd-length palindromes remain palindromes after multiplication by 11, and is checking just the middle pair enough?
+
+**Source:** [OEIS A071272](https://oeis.org/A071272)
+
+**Research thread:** [Research thread #31](https://github.com/sparklesviii23/solved-conjectures/issues/31).
+
 An odd-length decimal palindrome belongs to [A071272](https://oeis.org/A071272) exactly when **every** adjacent pair of digits sums to at most 9. The middle-pair test fails at 19091: its central pair sums to 9, but 19091 × 11 = 210001 is not a palindrome.
 
 The [paper](paper.pdf) proves the complete integer result and its base-b, shift-s generalization. The no-overflow carry lemma overlaps the [Carry-Free Palindrome theorem](https://github.com/nkc-daiki/196-carry-asymmetry/blob/main/paper.tex) for reverse-and-add; no priority is claimed.

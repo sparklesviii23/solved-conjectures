@@ -1,5 +1,11 @@
 # Subprime Fibonacci: no two-run cycles
 
+**Original question.** Does every positive Subprime Fibonacci starting pair eventually cycle? The cataloged result addresses the separate question of nonconstant cycles with exactly two even terms.
+
+**Source:** [Guy–Khovanova–Salazar, Conjecture 13](https://arxiv.org/html/1207.5099v2#S7) · [Guy–Khovanova–Salazar, Conway’s subprime Fibonacci sequences](https://arxiv.org/abs/1207.5099v2)
+
+**Research thread:** [Research thread #41](https://github.com/sparklesviii23/solved-conjectures/issues/41).
+
 **Result.** No nonconstant positive cycle has exactly two even terms in its least period. This resolves [Conjecture 13 of Guy, Khovanova and Salazar](https://arxiv.org/html/1207.5099v2#S7), not Conway's broader question of whether every positive starting pair eventually cycles.
 
 - [Paper](PAPER.md) · [LaTeX source](paper.tex)

@@ -1,5 +1,11 @@
 # Power-of-Two Cycles in 3-Connected Cubic Expanders
 
+**Original question.** Does every graph of minimum degree at least three contain a cycle of power-of-two length? The available manuscript tackles sufficiently large 3-connected cubic graphs with fixed positive expansion.
+
+**Source:** [Erdős Problem 64](https://www.erdosproblems.com/64)
+
+**Research thread:** [Research thread #16](https://github.com/sparklesviii23/solved-conjectures/issues/16).
+
 **Author:** Pomirleanu Vlad-Andrei  
 **Status:** Written proof draft for independent review. The full [Erdős–Gyárfás conjecture (Erdős Problem 64)](https://www.erdosproblems.com/64) is not resolved here.
 

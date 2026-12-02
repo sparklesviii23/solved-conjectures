@@ -1,5 +1,9 @@
 # Two-detector bosonic nonclassicality
 
+**Original question.** Under the specified attenuated two-mode detector model, which photocount correlations separate a classical field from the nonclassical source?
+
+**Research thread:** [Research thread #30](https://github.com/sparklesviii23/solved-conjectures/issues/30).
+
 **Original physics list:** #13.
 **Status:** Proved in the stated detector model.
 

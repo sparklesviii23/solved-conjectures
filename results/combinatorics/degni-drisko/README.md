@@ -1,5 +1,11 @@
 # Degni–Drisko all-length research manuscript and verification package
 
+**Original question.** Does the original reverse binary reflected Gray-order predecessor rule in Conjecture 3.12 hold at every length, with its proper odd-primitive-power exception?
+
+**Source:** [Degni–Drisko 2007](https://doi.org/10.37236/926)
+
+**Research thread:** [Research thread #15](https://github.com/sparklesviii23/solved-conjectures/issues/15).
+
 The target is the original 2007 Conjecture 3.12 for reverse binary reflected Gray order, at every length, with the proper odd-primitive-power predecessor exception. This is not a prime-length-only or rotation-invariant approximation.
 
 ## What was checked

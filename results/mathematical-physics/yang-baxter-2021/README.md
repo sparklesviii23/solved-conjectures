@@ -1,5 +1,9 @@
 # Affine composition for the Iantovics–Nichita colored Yang–Baxter system
 
+**Original question.** How can the colored Yang–Baxter solutions in Iantovics–Nichita §2 be constructed and classified within the stated rational and meromorphic branches?
+
+**Research thread:** [Research thread #6](https://github.com/sparklesviii23/solved-conjectures/issues/6).
+
 **Author: Pomirleanu Vlad-Andrei**  
 **Status: finished expository construction for §2 of Iantovics–Nichita (2021).** This is a direct derivation in the paper's notation with code, not a priority claim or a classification of unrestricted discontinuous mixed-chart solutions.
 

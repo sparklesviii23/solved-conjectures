@@ -1,5 +1,9 @@
 # Darboux-isospectral ringdown
 
+**Original question.** Can paired complex ringdown residues distinguish potentials with shared Darboux poles under the specified detector and calibration conditions?
+
+**Research thread:** [Research thread #22](https://github.com/sparklesviii23/solved-conjectures/issues/22).
+
 **Original physics list:** #5.
 **Status:** Proved for the stated residue model.
 

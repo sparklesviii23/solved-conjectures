@@ -1,5 +1,9 @@
 # Optimal fixed-window calibration of axion conversion profiles
 
+**Original question.** What is the optimal calibration accuracy for a broad Lipschitz taper class using a fixed open detuning and quadrature window in the stated weak-mixing model?
+
+**Research thread:** [Research thread #29](https://github.com/sparklesviii23/solved-conjectures/issues/29).
+
 **Axion research queue #2:** finite sampling and unknown fields/calibration. This is a follow-up to the [axion mass-identifiability results](../axion-identifiability/README.md), not physics-list item #2.
 
 **Result:** Proved in the declared, calibrated weak-mixing observation model. For a broad bounded Lipschitz taper class and any fixed open rectangle of detuning and quadratic phase controls, the optimal worst-case scale for certifying that two profiles agree up to an overall phase is **log log T / log T** at fixed confidence, where T is total Poisson exposure. Both a constructive upper bound and an adaptive lower bound are proved.

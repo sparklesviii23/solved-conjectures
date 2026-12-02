@@ -1,5 +1,9 @@
 # Sharp preset-bias complexity for a two-pixel coherent receiver
 
+**Original question.** For a guarded two-pixel coherent receiver, how many preset biases are necessary and sufficient to achieve inverse-square-root exposure precision?
+
+**Research thread:** [Research thread #40](https://github.com/sparklesviii23/solved-conjectures/issues/40).
+
 **Proved in the stated receiver model** · Sharp measurement-design theorem · Mathematical Physics · Verified 2026-12-02
 
 For guarded two-window quadrature data with stable unknown within-pixel brightness, a finite fixed menu admits exact aliases; order log(T)/log log(T) distinct preset biases is necessary and sufficient for inverse-root exposure RMS. A written supplement treats bounded bias-induced shape changes. No detector or detection is validated.

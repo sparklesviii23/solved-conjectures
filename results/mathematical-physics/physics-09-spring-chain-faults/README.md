@@ -1,5 +1,9 @@
 # Mass versus spring faults in an SSH chain
 
+**Original question.** Can the specified calibrations and edge-mode measurements distinguish a single mass fault from a single spring fault in an SSH chain?
+
+**Research thread:** [Research thread #28](https://github.com/sparklesviii23/solved-conjectures/issues/28).
+
 **Original physics list:** #9.
 **Status:** Proved in the calibrated single-fault model.
 

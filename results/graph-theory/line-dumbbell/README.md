@@ -1,5 +1,9 @@
 # A small-order counterexample to the line-graph dumbbell conjecture
 
+**Original question.** Must the extremal line-graph Wiener index at every order be attained by the proposed dumbbell construction?
+
+**Research thread:** [Research thread #3](https://github.com/sparklesviii23/solved-conjectures/issues/3).
+
 **Disproved** · Counterexample · Graph theory · Verified 2026-11-27
 
 At order three, every dumbbell under the two-clique construction has line-graph Wiener index 1. The triangle has score 3. This addresses the all-orders statement.

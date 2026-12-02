@@ -1,5 +1,11 @@
 # Forcing long paths in minimum Wiener index orientations
 
+**Original question.** For every k ≥ 3, is there a 3-colorable graph in which every minimum-Wiener orientation contains a directed path of length at least k?
+
+**Source:** [Gao 2017](https://doi.org/10.1016/j.dam.2017.07.007)
+
+**Research thread:** [Research thread #4](https://github.com/sparklesviii23/solved-conjectures/issues/4).
+
 **Proved** · Full proof · Graph theory · Verified 2026-11-27
 
 For every k ≥ 3, a finite 3-colorable graph forces a directed path of length k in every minimum Wiener index orientation.

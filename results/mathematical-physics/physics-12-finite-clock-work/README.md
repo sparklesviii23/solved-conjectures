@@ -1,5 +1,9 @@
 # Finite-clock off-grid work obstruction
 
+**Original question.** Does the stipulated bare-clock, principal-log work readout converge uniformly off-grid for smooth drives?
+
+**Research thread:** [Research thread #25](https://github.com/sparklesviii23/solved-conjectures/issues/25).
+
 **Original physics list:** #12.
 **Status:** Disproved for the bare-clock principal-log readout.
 

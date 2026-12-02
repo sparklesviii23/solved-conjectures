@@ -1,5 +1,11 @@
 # Maximum parsimony recovers every binary tree from its score-three characters at the sharp bound n ≥ 12
 
+**Original question.** Is the reference tree the unique maximum-parsimony tree for its full alignment of characters of prescribed score k, once n ≥ 3k+3? The cataloged case is k=3.
+
+**Source:** [Fischer 2024](https://doi.org/10.1007/s00026-024-00725-y)
+
+**Research thread:** [Research thread #5](https://github.com/sparklesviii23/solved-conjectures/issues/5).
+
 **Proved** · Sharp case of a conjecture · Phylogenetics · Verified 2026-11-27
 
 For every n ≥ 12, a binary tree is the unique maximum-parsimony tree for the alignment of all its score-three characters. This is the k = 3 case of Fischer's Conjecture 2, at exactly the predicted bound.

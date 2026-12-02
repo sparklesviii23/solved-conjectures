@@ -1,5 +1,9 @@
 # Generic one-port identification of insulated thermal trees
 
+**Original question.** Can the heater response at one port identify the topology and conductances of an insulated thermal tree when the labeled capacities are known?
+
+**Research thread:** [Research thread #38](https://github.com/sparklesviii23/solved-conjectures/issues/38).
+
 **Proved in the exact insulated-tree model.** Given independently known pairwise-distinct labeled heat capacities, temperature at the heater determines the entire unknown tree and all conductances for almost every positive conductance vector. For an n-vertex catalog, 2n−3 distinct positive-time readings of a single ideal unit-step response suffice when n≥2. An explicit four-node star and path both have all modes visible and nevertheless agree exactly, so the generic qualifier cannot be removed.
 
 - [Paper (PDF)](paper.pdf) · [Editable proof](paper.md)

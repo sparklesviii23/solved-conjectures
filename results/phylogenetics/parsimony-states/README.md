@@ -1,5 +1,11 @@
 # A sharp state bound for maximum parsimony distance
 
+**Original question.** At maximum parsimony distance k, must there be a maximizing character, convex on one tree, that uses at most k+1 states?
+
+**Source:** [Source](https://arxiv.org/abs/2506.09888)
+
+**Research thread:** [Research thread #9](https://github.com/sparklesviii23/solved-conjectures/issues/9).
+
 **Claim.** Let T and U be finite unrooted binary phylogenetic trees on the same labeled leaf set. If their maximum parsimony distance is k, there is a character convex on one tree, attaining that distance, with at most k+1 used states. In particular four suffice at distance three, independently of the number of leaves.
 
 The score is the minimum number of changed edges over all extensions of the leaf states. The proof uses unordered states and unit cost per change. Proposition 1 of the source supplies examples requiring k+1 states for every positive k. [Source paper](https://arxiv.org/pdf/2506.09888)

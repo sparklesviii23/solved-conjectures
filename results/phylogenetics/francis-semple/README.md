@@ -1,4 +1,11 @@
 # Francis–Semple Conjecture 1.4: reviewed proof packet
+
+**Original question.** Do displayed rooted triples determine binary normal phylogenetic networks without near-sibling reticulations, while allowing near-stack reticulations?
+
+**Source:** [Francis–Semple 2026](https://doi.org/10.1007/s00285-026-02483-2)
+
+**Research thread:** [Research thread #10](https://github.com/sparklesviii23/solved-conjectures/issues/10).
+
 **Statement.** Binary normal phylogenetic networks on the same leaf set, with no near-sibling reticulations but allowing near-stack reticulations, are determined up to label-preserving isomorphism by their sets of displayed rooted triples. Source: Francis–Semple, J. Math. Biol. 93 (2026), 69, [Conjecture 1.4](https://doi.org/10.1007/s00285-026-02483-2).
 
 **Read first:** PASS05-LEGAL-REATTACHMENT.md assembles the final induction argument. A genuine ordered reticulated cherry with source leaf a, reticulation leaf b and other-parent visibility W has the extra observable condition bx|c ⇒ ax|b for exterior x and c∈W. The strengthened detector localizes false records to a specified near-stack. If its upper parent u does not dominate the lower attachment q, the displayed triples contradict the new implication. If u dominates q, the false record yields a smaller admissible binary realization, using triple-preserving compression. In a minimum counterexample that reduced network must be the same as the genuine reduction. However a genuine reattachment there would create forbidden near-siblings. For two genuine records, reattachment is unique by visibility and the fixed branch witnesses of eligible heads.

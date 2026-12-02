@@ -1,5 +1,11 @@
 # An exact arithmetic replay of Xu’s cubic counterexample to the Bilu–Linial signing conjecture
 
+**Original question.** Does every finite connected simple cubic graph admit an edge signing whose signed adjacency spectrum lies in the interval from −2√2 to 2√2?
+
+**Source:** [Linial 2006](https://doi.org/10.1007/s00493-006-0029-7)
+
+**Research thread:** [Research thread #2](https://github.com/sparklesviii23/solved-conjectures/issues/2).
+
 **Disproved** · Literature disproof with exact arithmetic replay · Graph theory · Verified 2026-11-30
 
 Xu's connected simple cubic graph has signed adjacency spectral radius greater than 2√2 for every edge signing. This entry replays the seed and amplification arithmetic.

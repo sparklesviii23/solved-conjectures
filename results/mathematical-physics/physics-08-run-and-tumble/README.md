@@ -1,5 +1,9 @@
 # Two-layer run-and-tumble exit inverse problem
 
+**Original question.** Are two prescribed starting points enough to determine a two-layer run-and-tumble model from exit laws? What changes if the starts bracket the interface?
+
+**Research thread:** [Research thread #18](https://github.com/sparklesviii23/solved-conjectures/issues/18).
+
 **Original physics list:** #8.
 **Status:** Disproved for arbitrary fixed starts; proved under bracketing.
 

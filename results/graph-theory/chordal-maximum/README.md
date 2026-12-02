@@ -1,5 +1,11 @@
 # A chordal graph whose maximum Wiener orientation cannot be strongly connected
 
+**Original question.** Does every 2-connected chordal graph have a strongly connected orientation that maximizes directed Wiener index?
+
+**Source:** [Source](https://arxiv.org/abs/2303.11405)
+
+**Research thread:** [Research thread #8](https://github.com/sparklesviii23/solved-conjectures/issues/8).
+
 **The 8,132-vertex graph in counterexample.md is an admissible counterexample.** Its exhibited orientation has directed Wiener index 1,269,286,885. Every strongly connected orientation of the same graph scores at most 1,269,141,220. The strict margin is at least 145,665.
 
 ## Claim and admissibility

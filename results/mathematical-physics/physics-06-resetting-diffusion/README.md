@@ -1,5 +1,9 @@
 # Resetting diffusion from joint exit data
 
+**Original question.** Can one exact joint exit-label and exit-time law identify drift, diffusivity, a positive Poisson reset rate and the interior reset point?
+
+**Research thread:** [Research thread #19](https://github.com/sparklesviii23/solved-conjectures/issues/19).
+
 **Original physics list:** #6.
 **Status:** Proved in the ideal diffusion model.
 

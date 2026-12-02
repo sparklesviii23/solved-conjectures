@@ -1,5 +1,9 @@
 # V-qutrit Lindblad feasibility
 
+**Original question.** At leading order, which fixed-rate V-qutrit targets admit the stipulated completely positive Lindblad realization?
+
+**Research thread:** [Research thread #24](https://github.com/sparklesviii23/solved-conjectures/issues/24).
+
 **Original physics list:** #10.
 **Status:** Proved at leading order in the stated model.
 

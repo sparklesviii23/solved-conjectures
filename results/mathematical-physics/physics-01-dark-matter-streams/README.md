@@ -1,5 +1,9 @@
 # Dark-matter mass recovery by differential spectroscopy
 
+**Original question.** When does differential spectroscopy identify mass in the stated dark-matter stream models, and which uncalibrated measurements leave an exact ambiguity?
+
+**Research thread:** [Research thread #17](https://github.com/sparklesviii23/solved-conjectures/issues/17).
+
 **Original physics list:** #1.
 **Status:** Proved and disproved for separate ideal models.
 

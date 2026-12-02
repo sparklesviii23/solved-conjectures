@@ -1,5 +1,9 @@
 # Two-layer neutrino inverse problem
 
+**Original question.** Do exact survival data on an open energy interval recover the parameters of the specified two-layer neutrino model, and what ambiguities remain?
+
+**Research thread:** [Research thread #20](https://github.com/sparklesviii23/solved-conjectures/issues/20).
+
 **Original physics list:** #2.
 **Status:** Proved up to layer reversal in the stated models.
 

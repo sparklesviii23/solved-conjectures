@@ -1,5 +1,11 @@
 # A strict gap between minimum Wiener orientations and coloring-induced orientations
 
+**Original question.** For every k ≥ 3, is there a 3-colorable graph whose proper k-colorings never induce a minimum-Wiener orientation?
+
+**Source:** [Gao 2017](https://doi.org/10.1016/j.dam.2017.07.007)
+
+**Research thread:** [Research thread #7](https://github.com/sparklesviii23/solved-conjectures/issues/7).
+
 **Proved** · Full proof · Graph theory · Verified 2026-11-27
 
 For every k ≥ 3, a finite 3-colorable graph has smaller minimum Wiener index than every orientation induced by a proper k-coloring.

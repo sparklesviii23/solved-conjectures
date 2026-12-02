@@ -1,5 +1,9 @@
 # Lattice scattering with one switched reference
 
+**Original question.** Can two reflectance scans, with one known compact reference switched off and on, identify a real compact defect on the specified half-lattice?
+
+**Research thread:** [Research thread #21](https://github.com/sparklesviii23/solved-conjectures/issues/21).
+
 **Original physics list:** #4.
 **Status:** Proved in the compact on-site model.
 

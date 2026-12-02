@@ -1,5 +1,9 @@
 # Ghost-Fringe Identifiability
 
+**Original question.** When do calibrated complex dual-comb samples uniquely separate molecular absorption lines from parasitic echoes, and how many samples are needed?
+
+**Research thread:** [Research thread #32](https://github.com/sparklesviii23/solved-conjectures/issues/32).
+
 Exact identification of molecular Lorentzian lines and parasitic echoes in a calibrated additive **complex** dual-comb model. The paper gives a general finite sample guarantee, a sharp threshold for multiple unbounded-delay grids, and optimal fixed-design sample counts for clock-lattice echoes. The clock-lattice design can require wider bandwidth.
 
 [Paper (PDF)](paper.pdf) · [Editable manuscript](paper.md) · [General replay](verify.py) · [Clock-lattice replay](verify_clock_lattice.py) · [Lean source](lean/GhostFringe.lean)
