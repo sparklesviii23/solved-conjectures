@@ -139,3 +139,11 @@ The bandwidth threshold and detuning conclusions are for the separated edge-pilo
 - [Resolved block drift](pass491-block-drift.md) and [unresolved jitter](pass491-unresolved-jitter.md) · [exact replay](verify_pass491_jackknife.py). The pooled upper bound can remove bias to arbitrarily fixed order across time blocks, while unresolved jitter admits exact aliases.
 
 These are ideal receiver-model results, not experimental or axion-mass conclusions.
+
+### Pooling many resolved detuning blocks
+
+- [Phase-invariant block products](pass492-block-invariants.md) and [unknown separated atom locations](pass492-unknown-atom-grid.md) · [replay](verify_pass492_invariants.py). Shot-noise calibration even for linearly many known blocks in the separated atomic class.
+- [General inner aperture upper bound](pass493-continuous-sideband.md) and [positive density improvement](pass493-density-improvement.md) · [replay](verify_pass493_cells.py). Widening bandwidth gives polynomial precision without locating each shift; no matching lower bound is claimed.
+- [Finite detuning menu](pass494-finite-shift-menu.md) and [learning the unknown menu](pass494-learn-shift-menu.md) · [replay](verify_pass494_menu.py). A guarded fixed number of shift levels gives shot-noise calibration for arbitrary inner profiles, without knowing assignments.
+
+All conclusions concern the specified ideal receiver and do not claim instrument performance or axion-mass inference.

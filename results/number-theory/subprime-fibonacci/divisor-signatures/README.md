@@ -57,3 +57,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Complete divisor products and seed-height bounds](neutral-divisor-product-height.md) · [exact replay](verify_neutral_divisor_product.js). Odd divisors sharpen the count of eligible primitive seeds in both sectors; the E/B formal 2-adic dimension is exact. This does not exclude every actual escaping seed.
 
 [Full four-phase neutral seed sparsity](full-neutral-seed-sparsity.md) · [exact replay](verify_full_neutral_seed_sparsity.js). The complete neutral alphabet gives an upper count of order \(X^{83/100}\) in the stated central sector; it does not exclude a single persistent escaping seed.
+
+[Factor complexity of an escaping neutral itinerary](neutral-factor-complexity.md) · [exact replay](verify_neutral_factor_complexity.js). A genuine escaping word needs more than eight distinct length-L contexts per L asymptotically in the full neutral sector, and more than 27 in the specified two-phase sector. The conjecture remains open.
