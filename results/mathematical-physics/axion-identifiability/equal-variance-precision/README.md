@@ -54,3 +54,12 @@ From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boun
 - [Bandwidth–settings tradeoff](pass457-gain-pareto.md) · [Replay](verify_pass457_tradeoff.py) · [Independent randomized presets](pass457-randomized-reference.md) · [Replay](verify_pass457_randomized.py).
 
 The bias-versus-settings bounds concern positive reference averages, not arbitrary gain estimators or demonstrated hardware.
+
+### Fractional smoothness, signed weights, and exact gain aliases
+
+- [Fractional aperture smoothness](pass458-fractional-sampling.md) · [Replay](verify_pass458_fractional_sampling.py).
+- [Separated signed estimates](pass458-separated-signed-lower.md) · [Replay](verify_pass458_signed_bias.py).
+- [Clustered signed estimates](pass459-clustered-signed-reference.md) · [Replay](verify_pass459_signed_union.py) · [Independent randomized signed estimates](pass459-random-signed-reference.md) · [Replay](verify_pass459_random_signed.py).
+- [Exact identical-rate gain aliases on separated menus](pass460-exact-gain-aliases.md) · [Replay](verify_pass460_gain_aliases.py) · [Extension to all positive smoothness orders](pass460-positive-density-signs.md) · [Replay](verify_pass460_sign_grid.py).
+
+The exact aliases limit any estimator on the stated deterministic separated menu, even with unlimited dose, if there is no extra monitor. The signed clustered results concern affine estimators. None of these claims is a hardware validation or an unrestricted count-adaptive lower bound.

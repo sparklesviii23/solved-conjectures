@@ -1,0 +1,9 @@
+# Pass458: fractional Sobolev apertures and separated frequency sampling
+
+Let f have fixed compact support [-A,A] and squared H^r norm <=J for any real r>=0. For every set of real frequencies t_i with separation at least h0>0,
+     sum_i (1+t_i²)^r |phi(t_i)|² <= C(A,r,h0) J.
+In particular the fixed-spaced physical gain grid of Pass456 works for fractional r as well, uniformly for guarded unknown detuning because t_i=2d k_i and d>=d0. Its construction and deterministic positive-average lower bound from Pass457 therefore match for the same range of settings and every real r>=0.
+
+Proof. Choose a smooth compact cutoff chi equal to 1 on [-A,A]. Then phi=(hat{chi}*phi)/(2 pi). Put W(u)=(1+u²)^(r/2)|hat{chi}(u)|, which decays faster than any power. Since 1+t²<=2(1+(t-u)²)(1+u²), weighted Cauchy–Schwarz bounds (1+t²)^r |phi(t)|² by C ||W||_1 integral W(t-u)(1+u²)^r |phi(u)|² du. Summing over the sample points is harmless: by separation, any interval of length h0 contains at most two points, so sup_u sum_i W(t_i-u) is bounded by the summable quadratic tail bound on W, independently of the size and position of the sampled band. This gives the stated weighted sampling estimate. Unlike the earlier exact Fourier-series identity its constant depends on separation through the choice of h0; no out-of-aperture samples are required.
+
+For the matching lower, take the normalized modulation of a smooth autocorrelation baseline as in Pass456. Frequency translation obeys ||f0 exp(i omega x)||_(H^r) <= C_r (1+omega²)^(r/2) ||f0||_(H^r) by the same weight inequality. Amplitude eta(1+omega)^(-r) and sufficiently small eta thus preserve a strict H^r norm margin uniformly. Every remaining step of the positive-average modulation bound, including the independent randomized-preset bound, is unchanged. The claimed bias threshold is for this estimator family, not a general measurement lower bound.

@@ -66,6 +66,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/odd-packet-transfer.md) · [Exact local replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_odd_packet_transfer.py). The case with physical pairs and residual triples now works under the stated odd-packet quotient guard. When the guard fails, only isolated sibling pairs can carry the remaining coupling. Stanley’s full conjecture remains open.
 
+### Update 14 · Distinct cyclic quotients and the nine-point odd packet
+
+[Proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/size-nine-odd-packets.md) · [Exact local replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_size_nine_odd_packets.py). No odd quotient can couple to two different residual triples. The first size-nine case also closes when its partner is not divisible by nine. General Stanley remains open.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

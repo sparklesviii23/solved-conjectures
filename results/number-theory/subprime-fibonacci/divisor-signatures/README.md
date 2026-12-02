@@ -37,3 +37,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Written proof](halving-budget.md) · [Exact replay](verify_halving_budget.py). A fixed coprime seed cannot realize a schedule whose long halving gaps outpace its accumulated growth.
 
 [Complete halving-phase bound](phase-halving-budget.md) · [Exact replay](verify_phase_halving_budget.py). The long-gap argument applies to two successive nonhalving steps after each gap; a periodic nominal block cannot have neutral growth.
+
+[Two-phase long-gap contraction](two-phase-long-gap-contraction.md) · [Exact replay](verify_long_gap_contraction.py). Outside the five small-divisor types, two consecutive phases contract if each begins with at least three halvings.
