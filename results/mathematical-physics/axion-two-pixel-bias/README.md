@@ -16,6 +16,10 @@ Also proved in the paper:
 
 - With L¹-bounded bias response η, the continuum nonadaptive rate and sharp setting budget are proved in [the bounded-response supplement](bounded-response.md).
 
+## Research log
+
+The [December 2 update](RESEARCH-LOG.md) covers a wideband reference-calibration design and how aperture edges affect precision. It is an extension under separate assumptions; it does not change the original result, the Lean audit, or the absence of hardware validation.
+
 ## What each part rests on
 
 | Part of the proof | Evidence |
