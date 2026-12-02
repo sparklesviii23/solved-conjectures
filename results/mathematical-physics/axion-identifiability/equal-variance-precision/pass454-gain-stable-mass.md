@@ -1,0 +1,10 @@
+# Pass454: calibrated-gain mass inversion does not divide by the variance contrast
+
+Take two fixed pressures c_-<c_+ bracketing the compact squared-mass interval S=[s0,s1], with a strict detuning margin delta>0. Let d_j=G v_j(s-c_j)^2 be the normalized first science derivatives, and Delta=v_--v_+ the monitor variance contrast under shared blur. Write
+  H(s;d)=d_-/(s-c_-)² - d_+/(c_+-s)².
+The physical identity is H(s;d)=G Delta. For d_-+d_+>0 the left side is strictly decreasing. On S each denominator distance is at most D=c_+-c_-, so the derivative magnitude is at least 2(d_-+d_+)/D³. In particular this is a well-conditioned inverse even at Delta=0 as long as there is a known positive lower bound dsum on the two derivative strengths. There is no need to estimate fourth jets, separate multiple roots, or divide by Delta once an absolute gain reference is available.
+
+For noisy estimates clip the nonnegative derivative estimates individually; additionally project their vector onto a known convex bounded range with d_-+d_+>=dsum (if not already satisfied). Clip G to a known positive compact gain interval. Let shat be the inverse point on S for H(s;dhat)=Ghat Deltahat, clipping the right-hand side to the range if necessary. The mean-value bound and nonexpansiveness of range clipping give
+  |shat-s| <= D³/(2 dsum) [ (|dhat_--d_-|+|dhat_+-d_+|)/delta²
+                               + |Delta| |Ghat-G| + Gmax |Deltahat-Delta| ].
+In particular gain error disappears at true Delta=0 and is attenuated for small true contrast. The variance data can have arbitrary noise correlations with other observables; taking L2 norms needs no independence. Combining a shot-noise ideal gain reference and contrast monitor with the boundary-access derivative upper bound in Pass450 gives uniform RMS O(r(Sscience)+|Delta|/sqrt(Sgain)+1/sqrt(C)), where r is the existing first-derivative error bound, Sscience and Sgain are their separate doses, and C is monitor dose. Compact priors, availability of x=0 and gain-bound assumptions for Pass454 gain-band reference still apply. This is not a minimax lower bound or validation of a detector.

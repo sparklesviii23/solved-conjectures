@@ -31,3 +31,7 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 ## Infinite formal directions
 
 [Written proof](padic-directions.md) · [Exact residue-line replay](verify_padic_lines.py). Every recurrent prime gives a unique local direction; a common rational seed is an additional condition. Formal integrality is not the least-factor or primality test.
+
+## Long halving gaps
+
+[Written proof](halving-budget.md) · [Exact replay](verify_halving_budget.py). A fixed coprime seed cannot realize a schedule whose long halving gaps outpace its accumulated growth.

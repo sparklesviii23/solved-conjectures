@@ -1,0 +1,29 @@
+# Cross-packet reconstruction in the residual-triple case
+
+**Pomirleanu Vlad-Andrei · 2 December 2026**
+
+## Scope
+
+Continue in the collision gauge and notation of [orientation factorization](orientation-factorization.md). Suppose the two odd coordinate orbits are singletons and all the even packets have residual three-element cells with invariant sibling pairs. Assume the effective residual-cell action on each packet is a 2-group and the total selected rank exceeds two. Then there is no collision, even with nonconstant cross blocks between different original packets. The unrestricted Stanley conjecture is not resolved.
+
+## Matching links between pairs
+
+Fix a nonzero collision fiber. Encode each triple by its selected label in occupancy one or omitted label in occupancy two. The preceding factorization says that reversing any sibling orientation at fixed labels changes the sign, and that the factor depending on labels has zero sums in every individual label. An invariant quadratic function of the selected coordinates has equal value on the two signed orbits: its difference of averages is zero by the lower-degree moments.
+
+The normal odd-generated subgroup acts transitively on each triple and fixes all triples as sets. A Seidel cross block between triples therefore has constant row sum and constant column sum, even for triples in different original packets. For a nonconstant block, the minority sign is a permutation matrix. Let J join precisely these nonconstant blocks. Count selected edges of the graph made only of these minority matchings; this is an invariant quadratic function. At any supported label tuple its mixed difference in two sibling orientation bits is zero. For any one of the four possible blocks between those pairs, the contribution is its checkerboard sign times (4P_ij−1), since the orientation changes the selected vector by ±(1−2e_i). Thus the signed number of present blocks is divisible by four; being between −2 and two, it is zero. Besides the empty and complete blocks, this leaves only two neighboring edges, a star.
+
+For a star the mixed difference imposes P_ij=Q_ik on all supported tuples, with i the center label. If j and k have different matched center labels, at most one i satisfies the equality. The zero sum in i rules out that entire fiber. Thus j and k have the same matched center label on all support. Fixing j, i and the exterior then determines k, contradicting the zero sum in k. Consequently links between distinct sibling pairs occur only as complete K2,2 blocks.
+
+## Projected orbit count
+
+Call a pair linked if it has such a neighbor and isolated otherwise. Let m be the number of sibling pairs, a the number linked, r the number of original packets and c the number of components on linked triples. Then a≥2c. Choose the two disjoint opposite edges of one complete block per component, giving a matching of h=2c edges between nonsiblings.
+
+An isolated pair has constant Seidel blocks between each of its children and each child of every other pair. A mixed orientation difference of the quadratic positive-edge count makes each 2×2 matrix of child signs have zero checkerboard contrast. A ±1 matrix with this property is constant, row-only or column-only. Each isolated pair must have a witness block varying with its own coordinate. Otherwise an automorphism supported on that pair swaps the two triple children at fixed encoded labels. Their internal graphs are homogeneous and agree; for a nonconstant sibling block use the minority matching to identify labels and choose the involution sending one stopped label to the other. Odd singleton incidences are constant by original orbit transitivity. The swap contradicts the prescribed sign change. A witness block that varies only in the isolated pair's coordinate prevents any element fixing all sibling-pair sets from reversing that pair's orientation, even if the other pair is swapped.
+
+Project a signed orbit onto all m orientation bits and the labels of only the 2a linked triples. The group acts on this projection. Its orbit has size at most 2^(m−r)·2^a·6^c: the first factor bounds the 2-group image on sibling pairs, the next bounds linked orientation swaps in the kernel, and the last bounds linked label actions fixing the cells, because a permutation on one triple determines it along each component by matching propagation. Isolated orientations cannot flip in that kernel.
+
+For comparison, branch over the linked labels, with the isolated labels fixed at a nonzero completion. A single coordinate contributes at least two by its zero sum. On a matched pair of nonsibling coordinates, orient both endpoints low and fix all others. The invariant positive selected-edge count in the corresponding original packet pair (or in the one packet) is an additive function of the two labels plus a nonzero signed permutation entry. No two-by-two rectangle has zero checkerboard contrast: any two rows and columns of a three-by-three permutation meet in one matching entry or two of the same checkerboard sign. A nonzero fiber has zero row and column sums and therefore support of at least six entries: its support graph has minimum positive degree two and has no four-cycle. Successive branching gives at least 6^h·2^(2a−2h) distinct linked label tuples; each has at least 2^(m−1) orientations of the chosen sign. Comparing the two bounds forces
+`2^(a+r−1) (3/2)^h ≤ 6^c`.
+If c≥1, the left side is at least 9^c, a contradiction. If c=0 and r≥2 it also fails. With c=0 and r=1 every projected orientation has both signs, by varying a forgotten label with zero marginal. The upper bound 2^(m−1) again fails.
+
+The argument leaves mixed cases with physical pairs, larger residual cells, and nonsingleton odd packets outside its scope. The [exact local replay](verify_cross_packet_triples.py) checks the finite permutation identities; the orbit-size proof is analytic, not Lean-formalized.

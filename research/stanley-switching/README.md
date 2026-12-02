@@ -58,6 +58,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Written proof and local checks](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/orientation-factorization.md). Holding the labels fixed while reversing one sibling orientation negates the signed trade. This excludes every larger triple matching component, and closes a further sibling-only mixed class under explicitly stated cross-packet assumptions. The unrestricted conjecture remains open.
 
+### Update 12 · Cross-packet links between residual triples
+
+[Proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/cross-packet-triples.md) · [Exact supporting replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_cross_packet_triples.py). If the two odd coordinate orbits are singletons and all even packets have the residual-triple structure, the proof now handles nonconstant links between different packets. The general conjecture remains open.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

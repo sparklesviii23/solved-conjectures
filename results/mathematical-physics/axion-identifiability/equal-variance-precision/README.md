@@ -40,3 +40,9 @@ From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boun
 - [Independent and common blur](monitor-blur.md) · [Exact replay](verify_monitor_blur.py): a joint alias if independently uncertain blur is allowed, and a cancellation formula with shared blur and calibrated absolute science gains.
 - [Relative gains and finite jets](relative-gain-shared-blur.md) · [Exact replay](verify_relative_gain.py): an explicit guarded single-root branch and a finite candidate equation.
 - [Two-mass jet ambiguity and a three-root ceiling](shared-blur-multiroot.md) · [Exact replay](verify_shared_blur_multiroot.py): finite data can admit distinct masses despite shared blur; no full-spectrum alias is claimed here.
+
+### Three data-equivalent masses and a gain reference
+
+- [Three exact finite-data aliases](pass452-three-shared-blur-roots.md) · [Replay](verify_pass452_three_roots.py). The previous algebraic ceiling is attained by admissible moments, not by identical whole spectra.
+- [Integrated gain reference](pass453-high-frequency-gain-tiebreaker.md) · [Replay](verify_pass453_gain_tiebreaker.py) · [Fixed-band synthesis](pass453-fixed-band-gain-tiebreaker.md) · [Replay](verify_pass453_band_weights.py). One extra scalar separates the candidates under the stated aperture bound; fixed-band extrapolation may be ill-conditioned.
+- [Sharp ideal gain dose rate](pass454-gain-band-dose.md) · [Replay](verify_pass454_gain_band.py) · [Stable mass inversion with gain](pass454-gain-stable-mass.md) · [Replay](verify_pass454_gain_mass.py). The inverse remains stable through zero variance contrast. The bandwidth scaling is sufficient, not known necessary; no detector validation is claimed.
