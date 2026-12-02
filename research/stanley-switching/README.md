@@ -110,6 +110,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Centered ternary rank-three proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/centered-rank-three.md) · [exact orbit replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_centered_rank_three.js): excludes every odd fiber size. The singleton replay checks every 13-subset of the 26 nonzero labels for each of the only two candidate quotient groups. The [rank-two classification](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/centered-rank-two-obstruction.md) isolates a real abstract antipodal parity trade for singleton fibers; this is not known to arise from a graph. For larger odd fibers the projected action must be transitive on all sixteen antipodal transversals. Noncentered cases and unrestricted Stanley remain open.
 
+### Update 25 · Affine quotient exclusions without a fixed center
+
+[Center-free proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/center-free-affine-quotients.md): every ternary affine quotient of rank at least four is excluded in the stated odd-packet reduction. At rank three, [the partial translation argument](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/rank-three-proper-translations.md) leaves only the full translation subgroup. The remaining graph tests are [offset balancing](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/affine-translation-offset-balancing.md) and [rank-two packet restrictions](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/rank-two-packet-multiplicity.md). These do not resolve the full conjecture.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

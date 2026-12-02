@@ -131,3 +131,11 @@ These ideal model conclusions are not statements about a physical detector's act
 - [Signed readings with a common detuning](pass488-signed-detuning.md) and [averaging alias](pass488-averaged-detuning-alias.md) · [exact detuning replay](verify_pass488_detuning.py). Keeping both readings restores ordinary shot noise in the stated signed design; keeping only their sum can leave a quadratic calibration floor.
 
 The bandwidth threshold and detuning conclusions are for the separated edge-pilot receiver model, not an instrument or mass-estimation claim.
+
+### One-sided scans, phase wraps, and time-dependent detuning
+
+- [One-sided scan](pass489-one-sided-detuning.md) and [wide signed phase guard](pass489-wide-phase-guard.md) · [exact replay](verify_pass489_phase.py). A two-stage nonnegative-only scan also calibrates a fixed detuning at shot noise.
+- [Exact wrap classification](pass490-unbounded-wraps.md) and [diffuse unwrapping](pass490-diffuse-unwrapping.md) · [exact replay](verify_pass490_wraps.py). Gain and pilot weight stay identifiable even when the absolute detuning wraps; a diffuse guard separates the possible shifts.
+- [Resolved block drift](pass491-block-drift.md) and [unresolved jitter](pass491-unresolved-jitter.md) · [exact replay](verify_pass491_jackknife.py). The pooled upper bound can remove bias to arbitrarily fixed order across time blocks, while unresolved jitter admits exact aliases.
+
+These are ideal receiver-model results, not experimental or axion-mass conclusions.
