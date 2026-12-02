@@ -94,6 +94,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Proof and exact replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/coupled-character-independence.md). Closing the noncoloops under sibling pairing excludes dependent characters in every rank under the prior residual-triple hypotheses. A joint-packet version is conditional on complete simultaneous sign-fiber support.
 
+### Update 21 · Joint sign fibers and primitive kernel cosets
+
+[Proofs](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/joint-sign-fiber-and-primitive-kernels.md). The simultaneous sign-fiber condition now follows in the graph reduction. When primitive fiber kernels differ, lifting over cosets permits some nonconstant blocks. The full conjecture remains open.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

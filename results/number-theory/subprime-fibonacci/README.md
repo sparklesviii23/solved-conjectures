@@ -19,3 +19,7 @@ Run `python3 verify.py` from this folder. The script uses only the Python standa
 ## Follow-up · Exact divisor signatures
 
 [Inverse-lattice proof and replay](divisor-signatures/README.md): periodic actual labels force cycling; a fixed formal label word has an exact test and density for primitive integral seeds. Conway’s conjecture stays open.
+
+## Separate result: Conjecture 10 on exact two-cycles
+
+[Written proof and exact replay](two-cycle-divisibility/README.md). In the 2026 Monthly paper’s setting, one entry divides the other in every exact two-cycle. The proof requires only the most-recent-term coefficient to be nonzero. This is separate from the two-even-term restriction and does not settle general eventual cycling.

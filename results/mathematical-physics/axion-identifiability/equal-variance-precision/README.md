@@ -104,3 +104,5 @@ All three updates concern the specified ideal receiver and monitor models, not m
 - [Hard subclass on any prescribed finite band](pass477-any-fixed-band-hard-class.md) · [Shot-noise recovery when a zero is bracketed](pass477-accessible-zero.md) · [Exact replay](verify_pass477_band_and_zero.py). The hard subclass has band-dependent guards. An available zero with the stated curvature bound gives a different acquisition problem and a different rate.
 
 These are ideal receiver-model results, not experimental performance claims.
+
+[Unknown regular zero: shot-noise recovery without a prior bracket](pass478-unknown-zero-bracket.md) · [Uniform order ceiling](pass478-zero-order-ceiling.md) · [Exact replay](verify_pass478_zero_order.py). The location and multiplicity may be unknown, but a uniformly regular zero is still required. No apparatus claim.
