@@ -1,0 +1,25 @@
+# Inverse lattices for Subprime Fibonacci divisor signatures
+
+**Pomirleanu Vlad-Andrei · 2 December 2026**
+
+## Statements and scope
+
+Write a step as \((a,b)\mapsto(b,(a+b)/d)\), with \(d=1\) if the sum is prime and \(d\) its least prime factor otherwise. An actual positive orbit whose divisor sequence is eventually periodic is eventually periodic as an orbit, from the first boundary of the periodic divisor tail. Separately, a finite **formal** divisor word has an exact test and density for primitive integral seeds. These tests alone do not ensure that its labels really are least prime factors. Conway’s eventual-cycling conjecture remains open. See [Guy–Khovanova–Salazar](https://arxiv.org/abs/1207.5099v2#S5) for the original signature framework and its uniqueness result for cycle signatures.
+
+## From periodic labels to a periodic orbit
+
+For a fixed word \(d_1,\ldots,d_L\), the forward matrix \(A\) has determinant \(\pm1/D\), where \(D=\prod_i d_i\). Its inverse is the product \(M=N_{d_1}\cdots N_{d_L}\) of integer matrices \(N_d=\left(\begin{smallmatrix}-1&d\\1&0\end{smallmatrix}\right)\). At period boundaries write \(v_j=A^jv_0\). A repeating actual word has \(D>1\), since after the first update a prime output is odd and three consecutive prime labels would require the sum of two odd primes to be prime. If \(v_0,v_1\) are independent, their nonzero determinant shrinks in absolute value by \(D^{-j}\) at successive boundaries, contradicting integrality. Thus \(Av_0=\lambda v_0\) for positive rational \(\lambda\). Integer \(v_j\) for every \(j\) forces \(\lambda\) to be an integer. Also \(1/\lambda\) is a rational eigenvalue of the integer matrix \(M\), hence integral. Therefore \(\lambda=1\), and the starting pair of the periodic tail repeats after one divisor period. The term period may divide the chosen divisor period.
+
+For two integer seeds with the same finite signature, \(D\) divides their determinant. If the seeds have positive coordinates at most \(H\) and \(D\ge H^2\), they must be proportional; primitive seeds then coincide. Actual length-\(L\) words have \(D\ge 2^{\lfloor(L-1)/3\rfloor}\), which gives a height separation bound. Two unbounded trajectories with identical complete signatures are also proportional by the determinant identity; an unbounded actual trajectory has unbounded prime outputs since a composite quotient cannot exceed the current maximum. Proportionality and primality then force equality.
+
+## Primitive integral seeds for a formal word
+
+The lattice of seeds whose formal steps stay integral is exactly \(M\mathbb Z^2\): backward maps are integral, and reversing them recovers the word. Positive seeds have positive formal outputs. A primitive seed exists exactly when the gcd of entries of \(M\) is 1, by Smith normal form. In that case the invariant factors are \(1,D\). Relative to all positive pairs in \([1,H]^2\), the density of primitive integral seeds, for this fixed word and \(H\to\infty\), is
+\[
+\frac{1}{D\zeta(2)}\prod_{\ell\mid D}\frac{\ell}{\ell+1}.
+\]
+Indeed unimodular changes preserve primitivity, and in Smith coordinates \((x,Dy)\) the primitive fraction at \(\ell\mid D\) is \(1-1/\ell\), compared with \(1-1/\ell^2\) otherwise. Count finitely many local conditions by congruence classes on the fixed-shaped scaled region. Beyond a large fixed cutoff all obstructing primes are coprime to \(D\); their contribution is bounded by the count of original pairs with both coordinates divisible by some such prime, at most \(H^2\sum_{\ell>\mathrm{cutoff}}\ell^{-2}\). If the entry gcd exceeds 1 the primitive density is zero.
+
+There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\ell\mid d_i\) reduces to \(uv^{\mathsf T}\), where \(u=(-1,1)^{\mathsf T}, v=(1,0)^{\mathsf T}\). All other factors are invertible. Thus \(M=0\bmod\ell\) iff at least one product \(Q\) strictly between consecutive \(\ell\)-divisible labels satisfies \(v^{\mathsf T}Qu=0\bmod\ell\). For \(\ell=2\), the intervening factors are all \(N_1\) modulo two, and the criterion becomes a gap of length \(1\bmod3\). Testing all primes dividing \(D\) decides whether any primitive formal seed exists.
+
+[Exact finite replay](verify.py) checks the rank-one criterion by direct matrix multiplication on 21,840 word-prime pairs. This is an analytic proof with a finite supporting replay, not a Lean formalization or a claim of priority.

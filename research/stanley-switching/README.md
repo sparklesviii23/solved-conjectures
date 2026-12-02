@@ -46,6 +46,10 @@ A balanced downward-harmonic trade of minimum support is exactly the alternating
 
 An invariant quadratic count forces balanced selections at every split in a binary hierarchy. Instead of assuming minimum support or checking each size, it reduces every hypothetical collision in this case to the pair argument. [Read the all-orders proof](../../results/graph-theory/stanley-two-switching-classes/mixed-two-group-orbits/PAPER.md) and [the intermediate notes](../../results/graph-theory/stanley-two-switching-classes/mixed-two-group-orbits/INTERMEDIATE.md).
 
+### Update 09 · Mixed residual symmetry actions
+
+[Written proof and exact replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md). A normal subgroup separates some mixed actions outright; a bound on the remaining cell permutations covers further cases. At the final odd-cell split, independent actions and certain diagonal triple actions cannot support a collision. None of this settles arbitrary mixed symmetry or the full conjecture.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

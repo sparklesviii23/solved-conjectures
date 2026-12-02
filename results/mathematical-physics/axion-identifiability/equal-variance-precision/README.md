@@ -24,3 +24,7 @@ The lower bounds allow adaptive choices of energies at the two pressures and ass
 From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boundary_band.py`. The scripts check exact signed-convolution normalization, moments and support, and alternating derivative-weight identities. The analytic asymptotic argument is in the papers; there is no Lean formalization claimed.
 
 [Problem home](../README.md) · [Research Issue #13](https://github.com/sparklesviii23/solved-conjectures/issues/13)
+
+## 2026-12-02 · Moving lower edge
+
+[Proof](moving-band.md) · [Exact replay](verify_moving_band.py). If the lower energy-coordinate edge approaches zero with total dose, the scale of that edge determines which precision regime applies. The replay checks 147 constrained Chebyshev normalization, variance and support identities.

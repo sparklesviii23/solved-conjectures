@@ -6,3 +6,7 @@
 - Proved that exactly two odd labels must be prime-sum steps. The determinant equation bounds all formal candidate odd prime divisors by 6,993 except in two explicit infinite families. In each exceptional family the supposed composite step would divide a prime by itself.
 - Confirmed the finite search with integer matrix multiplication and exact least-divisor checks: 36 ordered formal candidates, none an actual two-run cycle.
 - The [paper](PAPER.md) covers every period with exactly two even terms. It makes no claim about cycles with more even terms, or about eventual cycling from every seed. The [original conjecture](https://arxiv.org/html/1207.5099v2#S7) is distinct from period-two results for generalized recurrences.
+
+## 2026-12-02 — Primitive seeds and periodic divisor labels
+
+[Written proof and checker](divisor-signatures/README.md). The inverse-lattice criterion checks formal integrality, not whether the labels are least prime factors. The exact gap test passed 21,840 word-prime cases.

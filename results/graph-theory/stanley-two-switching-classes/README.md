@@ -15,6 +15,8 @@ Question posed by Richard P. Stanley in [Reconstruction from Vertex-Switching](h
 
 - [All-orders mixed 2-group theorem](mixed-two-group-orbits/PAPER.md): no size cap on even orbits.
 
+- [Mixed residual actions](mixed-residual-actions/README.md): further structural exclusions beyond 2-group images, with a supporting exact replay.
+
 ## Statement
 
 For each of the two Seidel seeds given in the paper, every graph in its switching class is determined up to isomorphism by its single-vertex switching deck, with card multiplicities retained.

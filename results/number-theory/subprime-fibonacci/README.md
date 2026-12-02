@@ -15,3 +15,7 @@
 Run `python3 verify.py` from this folder. The script uses only the Python standard library. The analytic part reduces arbitrary periods to a finite determinant check and two infinite formal families, both excluded by the least-divisor rule. The exact replay finds 36 ordered determinant candidates and zero valid cycles. No Lean certificate or external peer review is claimed.
 
 [Back to the catalog](../../../README.md)
+
+## Follow-up · Exact divisor signatures
+
+[Inverse-lattice proof and replay](divisor-signatures/README.md): periodic actual labels force cycling; a fixed formal label word has an exact test and density for primitive integral seeds. Conway’s conjecture stays open.
