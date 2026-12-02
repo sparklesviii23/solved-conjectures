@@ -40,3 +40,9 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 
 - [Occupancy pushforward](occupancy-pushforward.md) · [replay](verify_occupancy_pushforward.js). Any collision cancels after forgetting within-fiber positions; independent three-point rotations are excluded.
 - [Coupled rotation codes](coupled-three-point-code.md) · [replay](verify_coupled_three_point_code.js). On 27 three-point fibers a surviving coupled code needs a dual word of weight 3 modulo 4. This is a necessary condition, not a graph counterexample or a proof of the full conjecture.
+
+## Follow-up · Three- and five-point graph fibers
+
+- [Matching-component reduction](matching-components-three-point.md) and [three-point closure](graph-compatible-three-point.md) · [replay](verify_graph_compatible_three_point.js). This closes the graph-compatible three-point branch under full affine translations and the stated exterior stabilizer.
+- [Transitive five-point fibers](five-point-fibers.md) · [replay](verify_five_point_fibers.js). Independent fibers are excluded; in the linked case only the diagonal S5 model on nine parallel matching triangles survives.
+- [Linked five-point profiles](linked-five-point-profiles.md) · [replay](verify_linked_five_point_profiles.js). The signed measure has a common profile histogram and is annihilated separately by each ordered local deletion type. The linked case and unrestricted Stanley remain open.

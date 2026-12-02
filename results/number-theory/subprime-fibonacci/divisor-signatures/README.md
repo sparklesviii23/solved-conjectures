@@ -59,3 +59,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Full four-phase neutral seed sparsity](full-neutral-seed-sparsity.md) · [exact replay](verify_full_neutral_seed_sparsity.js). The complete neutral alphabet gives an upper count of order \(X^{83/100}\) in the stated central sector; it does not exclude a single persistent escaping seed.
 
 [Factor complexity of an escaping neutral itinerary](neutral-factor-complexity.md) · [exact replay](verify_neutral_factor_complexity.js). A genuine escaping word needs more than eight distinct length-L contexts per L asymptotically in the full neutral sector, and more than 27 in the specified two-phase sector. The conjecture remains open.
+
+[Required phase changes in an escaping neutral tail](neutral-phase-switches.md) · [exact arithmetic replay](verify_neutral_phase_switches.js). The run count through token n must grow at least on the order of its square root, with a stronger bound for a word of low factor complexity. This does not resolve Conway’s conjecture.

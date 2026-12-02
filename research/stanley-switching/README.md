@@ -122,6 +122,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Occupancy proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/occupancy-pushforward.md) · [coupled-code proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/coupled-three-point-code.md). Independent within-fiber rotations are excluded. With coupled rotations on 27 three-point fibers, any survivor must have a dual codeword of weight 3 modulo 4 and must meet exact inside/outside occupancy counts. This does not resolve coupled actions with such a word or Stanley’s unrestricted conjecture.
 
+### Update 28 · Graph-compatible three- and five-point fibers
+
+[Three-point closure](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/graph-compatible-three-point.md) excludes the remaining full-translation three-point case under the graph-stabilizer hypotheses. [Five-point work](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/five-point-fibers.md) excludes independent transitive fibers and [reduces the linked case](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/linked-five-point-profiles.md) to a common profile histogram and separate deletion equations. The linked and other branches remain open.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

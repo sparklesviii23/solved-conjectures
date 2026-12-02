@@ -155,3 +155,9 @@ All conclusions concern the specified ideal receiver and do not claim instrument
 - [Short-block interpolation](pass497-exposure-interpolation.md) and [bias-aware pooling](pass497-heterogeneous-charge.md) · [exact replay](verify_pass497_charges.py). Bounds shorter blocks and gives a reproducible weighting rule for unequal exposures. A matching lower bound is not claimed.
 
 These are mathematical results for the stated ideal counting experiment, not experimental calibration or axion-mass inference.
+
+### Time-resolved and unresolved drift
+
+- [Coarse anchors](pass498-local-center-dephasing.md) and [bounded temporal variation](pass498-bounded-variation.md) · [replay](verify_pass498_anchors.py). In the ideal resolved-block model, bounded total variation allows shot-noise calibration with unit-scale exposures, including unknown jumps.
+- [Timing mismatch](pass499-averaged-time-shares.md) and [sufficient timing conditions](pass499-timing-consequences.md) · [replay](verify_pass499_timing.py). Variance and mean mismatch control the additional bias from unresolved within-window motion.
+- [Extra pilot scales](pass500-multiscale-jitter.md) and [pilot-only alias order](pass500-pilot-identifiability-order.md) · [replay](verify_pass500_scales.py). Higher-order symmetric-jitter compensation uses an explicitly augmented receiver; the matching obstruction is only for pilot-only calibration, not the joint receiver.
