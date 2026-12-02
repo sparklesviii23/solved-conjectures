@@ -15,3 +15,7 @@ The statement c2>0 in Corollary 7(6) fails: take a=6,b=−1, x=11,y=22, giving i
 The proof above is analytic. The independent integer replay checked 4,892,160 bounded tuples, found 24 unequal-magnitude exact two-cycles, and confirmed 8 of those have negative b. No Lean check or priority claim.
 
 [Exact integer replay](verify.js), using Node.js.
+
+[Fermat-prime characterization, arbitrarily negative coefficients and counting](follow-up.md) · [exact replay](verify-follow-up.js).
+
+A second source correction: after Proposition 9 the printed cycle (2,4) at (2,1) is invalid because the return is 5, not 2. At those coefficients (5,10) is an exact two-cycle. See the [signed-cycle note](../signed-periods/README.md).

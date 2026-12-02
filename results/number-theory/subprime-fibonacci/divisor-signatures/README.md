@@ -51,3 +51,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Forced growth in two neutral sectors](two-neutral-growth-sectors.md) · [Exact replay](verify_two_neutral_growth_sectors.js). Infinite coprime neutral tails of either stated type would grow at least stretched-exponentially; existence is not established.
 
 [Neutral 2-adic cylinders](neutral-two-adic-cylinders.md) · [Exact replay](verify_neutral_two_adic_cylinders.js). Every infinite neutral word has a unique formal odd 2-adic slope; no rational seed or least-factor realization follows.
+
+[Thin 2-adic slope sets](neutral-2adic-dimension.md) · [exact replay](verify_neutral_2adic_dimension.js). Formal dimension and rational-height bounds apply in two neutral sectors; no actual escaping rational orbit is established.

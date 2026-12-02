@@ -106,3 +106,13 @@ All three updates concern the specified ideal receiver and monitor models, not m
 These are ideal receiver-model results, not experimental performance claims.
 
 [Unknown regular zero: shot-noise recovery without a prior bracket](pass478-unknown-zero-bracket.md) · [Uniform order ceiling](pass478-zero-order-ceiling.md) · [Exact replay](verify_pass478_zero_order.py). The location and multiplicity may be unknown, but a uniformly regular zero is still required. No apparatus claim.
+
+### Null access and fixed-band aperture resolution
+
+- [Nonadaptive calibration with a guaranteed zero](pass479-merely-guaranteed-zero.md) and [uniform critical-point count](pass479-uniform-critical-count.md) · [replay](verify_pass479_cardinal_norm.py). The upper rate is `sqrt(log N/N)`.
+- [Adaptive shot-noise calibration with a guaranteed zero](pass480-mere-zero-shot-noise.md) and [uniform sublevel lemma](pass480-uniform-sublevels.md) · [replay](verify_pass480_sublevel.py). No prior bracket, order, slope margin or zero separation is required.
+- [Nearby amplitude minima](pass481-near-zero-bias.md) and [exact continuum identifiability for even apertures](pass481-atomic-continuum.md) · [replay](verify_pass481_continuum.py). A near-zero bias term is an estimator bound, not an identifiability floor.
+- [Fixed-band calibration without a real null](pass482-fixed-band-calibration.md) and [sharp whole-aperture resolution](pass482-aperture-wasserstein.md) · [replay](verify_pass482_moments.py). With a variance guard, nonadaptive gain and baseline RMS is at most `N^(-1/2+o(1))`; full aperture recovery in Wasserstein distance is much slower, `log log N / log N` in the unrestricted even class.
+- [Sharp smooth-aperture resolution](pass483-smooth-aperture.md) and [bounded spectral-rate errors](pass483-aperture-bias-modulus.md) · [replay](verify_pass483_smooth_moments.py). Smoothness raises the exponent of the logarithmic resolution rate, while arbitrary uniform rate error can impose a nonzero aperture-recovery floor.
+
+These are ideal receiver results. None establishes lab performance, a physical mass-estimation floor, or nonadaptive root-N on the mere-zero class.

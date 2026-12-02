@@ -98,6 +98,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Proofs](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/joint-sign-fiber-and-primitive-kernels.md). The simultaneous sign-fiber condition now follows in the graph reduction. When primitive fiber kernels differ, lifting over cosets permits some nonconstant blocks. The full conjecture remains open.
 
+### Update 22 · Occupancy rules out the independent paired-label case
+
+[Proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/paired-label-occupancy.md) and [exact supporting replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_paired_label_occupancy.js). For the established fixed-exterior private-down reduction and centered ordered-pair action, this excludes every odd fiber size, not only singleton or three-point fibers. The [invariant partition extension](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/invariant-quotient-partitions.md) excludes some dependent quotients as well. The [signed support estimate](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/private-down-support.md) and [primitive fiber order bound](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/primitive-fiber-order.md) give independent tools. Stanley's unrestricted conjecture remains open.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

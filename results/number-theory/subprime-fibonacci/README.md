@@ -23,3 +23,7 @@ Run `python3 verify.py` from this folder. The script uses only the Python standa
 ## Separate result: Conjecture 10 on exact two-cycles
 
 [Written proof and exact replay](two-cycle-divisibility/README.md). In the 2026 Monthly paper’s setting, one entry divides the other in every exact two-cycle. The proof requires only the most-recent-term coefficient to be nonzero. This is separate from the two-even-term restriction and does not settle general eventual cycling.
+
+## Signed variants and exact periods
+
+[Full three- and six-cycle classifications, and 52 exact period witnesses](signed-periods/README.md). Every nonzero seed cycles at the specified signed coefficients. The witness table includes every period from 1 to 15 but does not settle the all-periods question or Conway's original recurrence.
