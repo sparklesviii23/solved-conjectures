@@ -2,6 +2,8 @@
 
 **Status: open in general.** This is the project index. Read the conjecture first, then the research updates in order. The results that are proved or checked have their own linked proof packages.
 
+[Open discussion: Stanley Issue #1](https://github.com/sparklesviii23/solved-conjectures/issues/1) · Milestone comments and discussion
+
 ## The original problem
 
 For a finite simple graph on at least five vertices, make one card for each vertex by toggling every adjacency incident to that vertex, without deleting the vertex. Forget the labels, but keep the multiplicities of isomorphic cards. **If two graphs have the same multiset of cards, must the original graphs be isomorphic?**
