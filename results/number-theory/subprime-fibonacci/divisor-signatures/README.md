@@ -23,3 +23,7 @@ Indeed unimodular changes preserve primitivity, and in Smith coordinates \((x,Dy
 There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\ell\mid d_i\) reduces to \(uv^{\mathsf T}\), where \(u=(-1,1)^{\mathsf T}, v=(1,0)^{\mathsf T}\). All other factors are invertible. Thus \(M=0\bmod\ell\) iff at least one product \(Q\) strictly between consecutive \(\ell\)-divisible labels satisfies \(v^{\mathsf T}Qu=0\bmod\ell\). For \(\ell=2\), the intervening factors are all \(N_1\) modulo two, and the criterion becomes a gap of length \(1\bmod3\). Testing all primes dividing \(D\) decides whether any primitive formal seed exists.
 
 [Exact finite replay](verify.py) checks the rank-one criterion by direct matrix multiplication on 21,840 word-prime pairs. This is an analytic proof with a finite supporting replay, not a Lean formalization or a claim of priority.
+
+## Genuine finite words
+
+[Finite realization theorem](finite-realization.md) · [Exact local replay](verify_realization.py). For finite words with at least two prime labels, the finite local test characterizes primitive genuine realizations at arbitrarily large scale.

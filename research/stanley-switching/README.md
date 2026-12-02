@@ -50,6 +50,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Written proof and exact replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md). A normal subgroup separates some mixed actions outright; a bound on the remaining cell permutations covers further cases. At the final odd-cell split, independent actions and certain diagonal triple actions cannot support a collision. None of this settles arbitrary mixed symmetry or the full conjecture.
 
+### Update 10 · Coupled triples and matching holonomy
+
+[Proof and exact replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/coupled-triples.md). Closed walks in the matching graph restrict the stabilizer; disjoint low-cell matches increase the support a collision would require. The resulting comparison excludes another restricted family, not arbitrary Stanley classes.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

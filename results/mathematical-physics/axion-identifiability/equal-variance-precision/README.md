@@ -28,3 +28,9 @@ From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boun
 ## 2026-12-02 · Moving lower edge
 
 [Proof](moving-band.md) · [Exact replay](verify_moving_band.py). If the lower energy-coordinate edge approaches zero with total dose, the scale of that edge determines which precision regime applies. The replay checks 147 constrained Chebyshev normalization, variance and support identities.
+
+## 2026-12-02 · Calibrating the aperture variance
+
+- [Uncertain variance ratio](variance-ratio.md) · [Exact replay](verify_variance_ratio.py): identified interval and sharp systematic floor in the ideal two-pressure model.
+- [Separate sensor dose](calibration-dose.md) · [Exact replay](verify_calibration_dose.py): matching science and calibration error bounds under independent exposure limits.
+- [Minimal mask monitor](moment-monitor.md) · [Exact replay](verify_moment_monitor.py): three or four preset masks under a certified aperture transfer, not a demonstrated apparatus.

@@ -10,3 +10,7 @@
 ## 2026-12-02 — Primitive seeds and periodic divisor labels
 
 [Written proof and checker](divisor-signatures/README.md). The inverse-lattice criterion checks formal integrality, not whether the labels are least prime factors. The exact gap test passed 21,840 word-prime cases.
+
+## 2026-12-02 — Exact finite realization test
+
+[Theorem and replay](divisor-signatures/finite-realization.md). An admissible finite word with at least two prime labels has arbitrarily large genuine primitive realizations by a linear-forms-in-primes theorem. No infinite-seed inference.
