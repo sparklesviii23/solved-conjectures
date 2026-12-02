@@ -13,6 +13,8 @@ Question posed by Richard P. Stanley in [Reconstruction from Vertex-Switching](h
 - [Start with the original conjecture and read the research updates in order](../../../research/stanley-switching/README.md).
 - [All-orders mixed two-/four-site theorem](mixed-small-orbits/README.md): a separate written proof and exact supporting checks for a restricted symmetry class.
 
+- [All-orders mixed 2-group theorem](mixed-two-group-orbits/PAPER.md): no size cap on even orbits.
+
 ## Statement
 
 For each of the two Seidel seeds given in the paper, every graph in its switching class is determined up to isomorphism by its single-vertex switching deck, with card multiplicities retained.

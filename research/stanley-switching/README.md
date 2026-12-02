@@ -12,7 +12,7 @@ For a finite simple graph on at least five vertices, make one card for each vert
 
 ## Research thread (oldest first)
 
-For the full set of preserved attempt files and their verification logs, see the [Stanley-only working archive](stanley-working-archive.zip). The messages below give the sequence of ideas, what worked, and what did not. The archive contains 243 portable research files, not unrelated work or scheduling files. Historical explorations are distinguished from the later checked proof packages.
+For the attempt files through Update 05 and their verification logs, see the [Stanley-only working archive](stanley-working-archive.zip). Later results are linked below. The messages below give the sequence of ideas, what worked, and what did not. The archive contains 243 portable research files, not unrelated work or scheduling files. Historical explorations are distinguished from the later checked proof packages.
 
 ### Update 01 · Encode the deck as a quotient of the Boolean cube
 
@@ -34,9 +34,21 @@ An odd symmetry orbit lets the signed action be rewritten as ordinary permutatio
 
 With a metabelian full symmetry group and both odd and even coordinate orbits, if every even orbit has size two or four the conjecture holds for that switching class at every graph order from eight upward. Normal subgroups handle the tetrahedral images. In the remaining case, a hypothetical collision forces a parity rule across the four-site blocks, but one actual graph swap violates it. [Paper, exact replay and proof notes](../../results/graph-theory/stanley-two-switching-classes/mixed-small-orbits/README.md).
 
+### Update 06 · Push the finite orbit audit to size eight
+
+Two independent exact enumerations covered all 576 subgroups of a fixed Sylow 2-subgroup on eight sites. Each found 32 repeated normalized down-shadow signatures, all confined to transversals of the invariant bottom pairs. This closed the all-2-group case for even orbit sizes two, four and eight. The next update replaced the finite audit with a uniform argument.
+
+### Update 07 · Rule out minimum-support collisions at any even orbit size
+
+A balanced downward-harmonic trade of minimum support is exactly the alternating set of transversals of a matching. In the 2-group setting the matching must be the invariant bottom partition. This ruled out collisions whose two signed orbits both have minimum support, but left larger support open at that stage.
+
+### Update 08 · Remove the orbit-size cap entirely in the mixed 2-group case
+
+An invariant quadratic count forces balanced selections at every split in a binary hierarchy. Instead of assuming minimum support or checking each size, it reduces every hypothetical collision in this case to the pair argument. [Read the all-orders proof](../../results/graph-theory/stanley-two-switching-classes/mixed-two-group-orbits/PAPER.md) and [the intermediate notes](../../results/graph-theory/stanley-two-switching-classes/mixed-two-group-orbits/INTERMEDIATE.md).
+
 ### What is still open
 
-The unrestricted conjecture remains open. The new theorem does not cover classes with no odd orbit, larger even orbits, or nonmetabelian symmetry groups in general. The next research tasks are to extend the orbit and parity arguments without assuming small even orbits, and to find a replacement for the odd-orbit gauge when no such orbit exists. The two sixteen-vertex checks and the all-orders mixed small-orbit theorem are different results.
+The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.
 
 ## Reuse this layout
 
