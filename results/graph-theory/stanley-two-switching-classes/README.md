@@ -2,11 +2,16 @@
 
 **Verified for two explicit classes; full conjecture open** · Scoped exact reconstruction result · Graph Theory · Verified 2026-12-02
 
-Each of two explicit and distinct 16-vertex switching classes contains 2,816 graph isomorphism types. All have distinct single-vertex switching decks within their class. This does not settle the general conjecture or claim the wider restricted argument as verified.
+Each of two explicit and distinct 16-vertex switching classes contains 2,816 graph isomorphism types. All have distinct single-vertex switching decks within their class. This finite result does not settle the general conjecture.
 
 [PDF](paper.pdf) · [Lean](Proof.lean) · [Python](verify.py) · [Audit](verification.txt) · [TeX](paper.tex) · [Replay](verify.sh) · [Source manuscript](PAPER.md)
 
 Question posed by Richard P. Stanley in [Reconstruction from Vertex-Switching](https://doi.org/10.1016/0095-8956(85)90078-4), Journal of Combinatorial Theory, Series B (1985), Section 1, vertex-switching reconstruction problem.
+
+## Project and follow-up
+
+- [Start with the original conjecture and read the research updates in order](../../../research/stanley-switching/README.md).
+- [All-orders mixed two-/four-site theorem](mixed-small-orbits/README.md): a separate written proof and exact supporting checks for a restricted symmetry class.
 
 ## Statement
 

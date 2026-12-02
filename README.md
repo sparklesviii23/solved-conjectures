@@ -127,7 +127,7 @@ Problems under active attack. Status changes only when a full entry lands in `re
 | Acyclic Minimum | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Odd Cycle | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Line Barbell | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
-| Stanley’s single-vertex switching reconstruction conjecture | Graph theory | [Stanley, 1985](https://doi.org/10.1016/0095-8956(85)90078-4) | Open | [Two 16-vertex switching classes](results/graph-theory/stanley-two-switching-classes/) verified by exact enumeration. This is not the general conjecture. |
+| [Stanley’s single-vertex switching reconstruction conjecture](research/stanley-switching/README.md) | Graph theory | [Stanley, 1985](https://math.mit.edu/~rstan/pubs/pubfiles/63.pdf) | Open | [Statement and chronological updates](research/stanley-switching/README.md) · [Two exact 16-vertex classes](results/graph-theory/stanley-two-switching-classes/) · [All-orders mixed small-orbit theorem](results/graph-theory/stanley-two-switching-classes/mixed-small-orbits/). |
 
 ## How a result is certified
 
