@@ -147,3 +147,11 @@ These are ideal receiver-model results, not experimental or axion-mass conclusio
 - [Finite detuning menu](pass494-finite-shift-menu.md) and [learning the unknown menu](pass494-learn-shift-menu.md) · [replay](verify_pass494_menu.py). A guarded fixed number of shift levels gives shot-noise calibration for arbitrary inner profiles, without knowing assignments.
 
 All conclusions concern the specified ideal receiver and do not claim instrument performance or axion-mass inference.
+
+### Continuous shifts with logarithmic scan bandwidth
+
+- [Polynomial dephasing](pass495-continuous-shift-polynomial.md), [unequal exposure version](pass495-block-exposure-weighting.md), and [exact replay](verify_pass495_polynomial.py). Gives a uniform finite-exposure upper bound for common calibration with arbitrary guarded shifts.
+- [Factorial moments](pass496-factorial-edge.md) and [broad-guard extension](pass496-factorial-broad-guard.md) · [moment](verify_pass496_factorial.py) and [affine](verify_pass496_affine.py) replays. With at least a sufficiently large multiple of log(total exposure) per block, common gain and pilot weight reach ordinary shot-noise precision.
+- [Short-block interpolation](pass497-exposure-interpolation.md) and [bias-aware pooling](pass497-heterogeneous-charge.md) · [exact replay](verify_pass497_charges.py). Bounds shorter blocks and gives a reproducible weighting rule for unequal exposures. A matching lower bound is not claimed.
+
+These are mathematical results for the stated ideal counting experiment, not experimental calibration or axion-mass inference.

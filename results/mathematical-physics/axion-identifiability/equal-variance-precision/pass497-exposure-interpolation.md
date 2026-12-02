@@ -1,0 +1,11 @@
+# Interpolation from small blocks to ordinary shot noise
+
+Under the broad guarded arc and otherwise unchanged separated edge-pilot model of Pass496, with equal exposures m=N/B>=1, a fixed design of nominal bandwidth O(log N) has the uniform gain/pilot RMS bound
+    C exp[-c log N / log(e+log N/m)].
+For m>=C_0 log N use instead the sharper ordinary shot-noise result. For example, at m=log N/loglog N, the exponent is of order log N/logloglog N, not log N/loglog N. At any positive fixed multiple of log N this estimate already decays like a fixed power of N (ordinary shot noise requires the stronger quantified constant of Pass496). This is an upper bound, not a phase transition or a lower bound.
+
+Use the affine factorial moments T_j on the good common Ahat event, retaining the notation of Pass496. Since |u'|<=r<1, the exact overlap variance and binom(j,a)*a!<=j^a give
+    Var(T_j) <= (1+K' j/m)^j-1 <= K' j^2/m (1+K' j/m)^(j-1).
+Here the constant absorbs the fixed edge share. Hence for all j<=P, V_P(m)=C(1+P)^2/m (1+C P/m)^P bounds their variance, and 1+V_P bounds the second moment. For the independent v-mark multiplier, the centered-product formula gives Var(V T_j)<=C(V_P + (1+V_P)/m)<=C' V_P, as m>=1. In the science variance conditional on marks, the deterministic Fourier envelope bounds the expected variance by C (1+V_P)/m, also bounded by C' V_P. The remaining variance is bounded by the coefficient absolute sum times the degreewise RMS, exactly as in Pass496. Thus block variance is at most V_P(m), after changing constant factors. The conditional mean has bias bounded by C rho^P+C exp(-c_0 J)+C |Ahat-A|, uniformly over all shifts and inner apertures. Pooled clipped estimates then satisfy
+    RMS <= C [rho^P + exp(-c_0 J) + N^(-1/2) + (1+P)(1+C P/m)^(P/2) / sqrt(N)].
+Fix J proportional to log N. If L=log N choose P=floor(c_1 L/log(e+L/m)) with sufficiently small fixed c_1>0, for all large N. The inequality log(1+C P/m)<=C_2 log(e+L/m) follows from P<=L and C fixed, so the last factor is at most (1+P) exp[-(1-C_2 c_1)L/2]. This is dominated by exp[-c L/log(e+L/m)] after reducing c. Constants depend only on fixed guards. The actual probability model is conditional on the independent Ahat; clipping controls the bad event with RMS O(N^(-1/2)). No nuisance is fitted individually.

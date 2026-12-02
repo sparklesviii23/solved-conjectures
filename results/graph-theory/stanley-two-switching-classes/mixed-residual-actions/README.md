@@ -35,3 +35,8 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 ## Follow-up · Exact orientation factorization
 
 [Two restricted theorems](orientation-factorization.md) · [Exact local replay](verify_orientation.py). A sign flip at fixed labels excludes larger triple matching components and handles a further sibling-only mixed class.
+
+## Follow-up · Three-point fibers
+
+- [Occupancy pushforward](occupancy-pushforward.md) · [replay](verify_occupancy_pushforward.js). Any collision cancels after forgetting within-fiber positions; independent three-point rotations are excluded.
+- [Coupled rotation codes](coupled-three-point-code.md) · [replay](verify_coupled_three_point_code.js). On 27 three-point fibers a surviving coupled code needs a dual word of weight 3 modulo 4. This is a necessary condition, not a graph counterexample or a proof of the full conjecture.

@@ -118,6 +118,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Rank-three singleton proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/affine-rank-three-singleton.md) · [exact orbit replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/verify_affine_rank_three_singleton.js). This closes the full-translation singleton branch, using the ATLAS maximal subgroup list and exact incidence tests. [Regular fiber bounds](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/affine-rank-three-regular-fibers.md) exclude some larger fibers. At rank two, [projection to affine-plane trades](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/affine-rank-two-translated-trades.md) explicitly identifies abstract obstructions that still need a graph argument. The full conjecture remains open.
 
+### Update 27 · Occupancy and coupled three-point rotations
+
+[Occupancy proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/occupancy-pushforward.md) · [coupled-code proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/coupled-three-point-code.md). Independent within-fiber rotations are excluded. With coupled rotations on 27 three-point fibers, any survivor must have a dual codeword of weight 3 modulo 4 and must meet exact inside/outside occupancy counts. This does not resolve coupled actions with such a word or Stanley’s unrestricted conjecture.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.
