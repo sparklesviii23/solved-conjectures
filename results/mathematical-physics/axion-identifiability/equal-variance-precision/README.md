@@ -46,3 +46,11 @@ From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boun
 - [Three exact finite-data aliases](pass452-three-shared-blur-roots.md) · [Replay](verify_pass452_three_roots.py). The previous algebraic ceiling is attained by admissible moments, not by identical whole spectra.
 - [Integrated gain reference](pass453-high-frequency-gain-tiebreaker.md) · [Replay](verify_pass453_gain_tiebreaker.py) · [Fixed-band synthesis](pass453-fixed-band-gain-tiebreaker.md) · [Replay](verify_pass453_band_weights.py). One extra scalar separates the candidates under the stated aperture bound; fixed-band extrapolation may be ill-conditioned.
 - [Sharp ideal gain dose rate](pass454-gain-band-dose.md) · [Replay](verify_pass454_gain_band.py) · [Stable mass inversion with gain](pass454-gain-stable-mass.md) · [Replay](verify_pass454_gain_mass.py). The inverse remains stable through zero variance contrast. The bandwidth scaling is sufficient, not known necessary; no detector validation is claimed.
+
+### Gain-reference settings, bandwidth, and allocation
+
+- [Contrast-guided pilot](pass455-contrast-adaptive-dose.md) · [Replay](verify_pass455_dose.py) · [Discrete exposures](pass455-discrete-gain-exposure.md) · [Replay](verify_pass455_discrete.py).
+- [Fixed-spaced spectral grid](pass456-spectral-grid.md) · [Replay](verify_pass456_spectral_grid.py) · [Positive-average setting lower bound](pass456-positive-grid-lower.md) · [Replay](verify_pass456_modulation.py).
+- [Bandwidth–settings tradeoff](pass457-gain-pareto.md) · [Replay](verify_pass457_tradeoff.py) · [Independent randomized presets](pass457-randomized-reference.md) · [Replay](verify_pass457_randomized.py).
+
+The bias-versus-settings bounds concern positive reference averages, not arbitrary gain estimators or demonstrated hardware.

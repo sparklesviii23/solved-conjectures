@@ -1,0 +1,11 @@
+# Pass456: frequency-count lower bound for nonnegative gain-reference grids
+
+Consider the restricted estimator that subtracts a positive weighted average of rates at M prescribed frequencies k_i in [K,2K] from the rate at zero and divides by known a. The weights p_i sum to one; repetitions may be merged. Fix d>0, G>0 and let r be a nonnegative integer. In a class of nonnegative smooth aperture densities supported in [-A,A] with an L2 weak derivative bound of order r, if the bound is sufficiently slack to include the baseline below and its small modulations, the worst-case downward gain bias is at least c (1+K)^(-2r)/M. This statement concerns this particular positive-reference estimator, not general signed, unbiased, adaptive or nonlinear designs.
+
+Choose an even, nonnegative, smooth compact baseline density f0 obtained as the law of a difference of two independent compact smooth samples with support width <A. Its transform phi0 is real and nonnegative everywhere, with phi0(0)=1. Pick i with p_i>=1/M and set omega=2d k_i and theta=eta/(1+omega)^r for sufficiently small fixed eta>0. Define
+     f(x)=f0(x)(1+theta cos(omega x))/(1+theta phi0(omega)).
+This is a nonnegative normalized density on the same support. By Leibniz, the L2 norm of the modulation's rth derivative is at most theta sum_(j<=r) binom(r,j) ||f0^(j)||_2 omega^(r-j), bounded by a fixed constant times eta independently of omega. The normalization is at least one, so small eta preserves any specified strict slack in the norm bound. The transform at omega is
+     [phi0(omega) + (theta/2)(1+phi0(2omega))]/(1+theta phi0(omega))
+and by positivity is at least theta/[2(1+theta)]. Consequently its squared contribution to the reference residual is at least p_i times that lower bound squared; all other contributions are nonnegative. This proves the claimed bias bound.
+
+In particular, when K is chosen at order N^(1/(2+4r)) as in the gain-band construction, uniform shot-noise-order RMS in this estimator family requires M=Omega(N^(1/(2+4r))). The fixed-spacing sampling construction attains this order. The restriction on K is important: the bound alone does not exclude using a larger bandwidth or a different estimator to reduce the number of frequencies.
