@@ -1,0 +1,26 @@
+# Sharp precision with equal aperture variance
+
+**Pomirleanu Vlad-Andrei · 2 December 2026**
+
+## Original question
+
+Can two guarded, bracketing pressure scans recover squared axion mass at the usual shot-noise rate when the two unknown field profiles differ but have equal variance? If not, what precision is achievable on a fixed energy band?
+
+## Model and common reduction
+
+At pressure $c_j$, write $u_j=(s-c_j)^2$ for the detuning parameter of squared mass $s$. The measured rate is $R_j(x)=B_j+A_j F_j(u_j x)$, with $x$ squared inverse energy, positive gains $A_j$, and independent constant baselines $B_j$. Here $F_j(z)$ is the lossless intensity transform of an even probability density of bounded spatial support. With $D_j$ the difference of two independent draws from that density, $F_j(z)=\mathbb E\cos(2\sqrt z D_j)$, an entire function of $z$. Both pressures strictly bracket the compact mass prior; contrast variance and gains are bounded away from zero, and Poisson intensities stay in a compact positive range.
+
+The rule $R_j'(0)=-2A_j u_j\mathbb E D_j^2$ follows directly from the cosine expansion. If the two unknown aperture variances are equal and the relative gain is calibrated, the gain-corrected slope ratio $r$ equals $u_-/u_+$. Thus $s=(c_-+\sqrt r\,c_+)/(1+\sqrt r)$, and a guarded slope estimate controls the mass error. The entire transform can be extrapolated from observations at positive $x$, but this extrapolation has a quantifiable statistical cost.
+
+## Result
+
+- **Fixed band $0<a<b$:** for dose $T$, the logarithm of $\sqrt T$ times the minimax RMS, divided by $\log T/\log\log T$, tends to $\tfrac14\log((\sqrt b+\sqrt a)/(\sqrt b-\sqrt a))$. [Fixed-band proof](fixed-positive-band.md).
+- **Arbitrarily small positive $x$ accessible:** the minimax RMS is $\Theta(T^{-1/2}(\log T/\log\log T)^2)$. The estimator never has to read at zero. [Boundary-band proof](boundary-band.md).
+
+The lower bounds allow adaptive choices of energies at the two pressures and assume local smooth profile perturbations and dilation within the declared field class. They still apply if gain and baseline are known. The two-pressure common-shape model has different hypotheses and is not constrained by these lower bounds. A preset design achieves each stated rate. These are analytic ideal-model results, not detector validation or a CAST measurement.
+
+## Replay
+
+From this directory, run `python3 verify_fixed_band.py` and `python3 verify_boundary_band.py`. The scripts check exact signed-convolution normalization, moments and support, and alternating derivative-weight identities. The analytic asymptotic argument is in the papers; there is no Lean formalization claimed.
+
+[Problem home](../README.md) · [Research Issue #13](https://github.com/sparklesviii23/solved-conjectures/issues/13)
