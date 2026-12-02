@@ -96,3 +96,11 @@ All three updates concern the specified ideal receiver and monitor models, not m
 ### Sharp rates for any fixed tone count
 
 [Exact finite-tone ambiguity](pass474-many-tone-alias.md) · [Sharp Poisson minimax rate](pass474-many-tone-minimax.md) · [Exact replay](verify_pass474_many_tones.py). With zero plus m≥5 fixed-ratio frequencies and five shared-affine monitor levels, the optimized worst-case RMS order is N^(-(m−4)/(2(m+1))) on the stated guarded class. Constants are not uniform in m or the ratios. This is not an apparatus claim.
+
+### Growing frequency menus and accessible zeros
+
+- [Chebyshev growing-menu upper bound](pass475-chebyshev-growing-menu.md) · [Optimal linear coefficient weights](pass475-chebyshev-jet-weights.md) · [Exact replay](verify_pass475_chebyshev.py).
+- [Adaptive minimax lower bound](pass476-small-band-minimax.md) · [Verification scope](pass476-verification-scope.md) · [Exact replay](verify_pass476_small_band.py). With only five affine moment levels, the fixed-band RMS order is N^(-1/2)(log N/log log N)^10 on the stated hard class.
+- [Hard subclass on any prescribed finite band](pass477-any-fixed-band-hard-class.md) · [Shot-noise recovery when a zero is bracketed](pass477-accessible-zero.md) · [Exact replay](verify_pass477_band_and_zero.py). The hard subclass has band-dependent guards. An available zero with the stated curvature bound gives a different acquisition problem and a different rate.
+
+These are ideal receiver-model results, not experimental performance claims.

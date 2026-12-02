@@ -1,0 +1,8 @@
+# Sharp linear coefficient-weight cost on a fixed band
+
+Let 0≤x_i≤H be deterministic nodes, and weights w_i reproduce the jth ordinary monomial coefficient on every polynomial of degree ≤m, with 1≤j≤m. Then
+ Σ|w_i| ≥ (2/H)^j ∏_(h=0)^(j−1)(m²−h²)/(j!(2j−1)!!).
+Apply exactness to T_m(1−2x/H), which is bounded by one on the interval. Equality holds for the interpolation weights at the m+1 Chebyshev–Lobatto nodes x_i=H(1−cos(π i/m))/2. Indeed the ith cardinal polynomial is ∏_(h≠i)(x−x_h)/∏_(h≠i)(x_i−x_h). For i>0 its numerator contains x and otherwise strictly positive roots, so its x^j coefficient has sign (−1)^(m−j); its denominator has sign (−1)^(m−i). For i=0 the same sign calculation holds with m strictly positive roots in the numerator. Thus each coefficient term weighted by (−1)^i has common sign (−1)^j, so the triangle inequality is exact. The derivative formula used here follows by differentiating the Chebyshev differential equation j−1 times and evaluating at z=1: (2j−1)T_m^(j)(1)=(m²−(j−1)²)T_m^(j−1)(1), with T_m(1)=1.
+
+If each node produces independent Poisson rate estimates at exposures τ_i totalling N, with every rate at least b_min>0, the variance of any such linear unbiased rule is at least b_min Σ_i w_i²/τ_i≥ b_min(Σ|w_i|)²/N. If rates have a uniform upper bound, allocating exposures proportionally to |w_i| attains that scaling order. This is exact as a norm optimum (and in variance for equal rates); it is not a minimax lower bound over estimators that exploit the physical shape or jointly fit gains and moments. The companion growing-menu upper bound uses this construction with fixed j≤5.
+

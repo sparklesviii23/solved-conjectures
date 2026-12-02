@@ -90,6 +90,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Proof and exact replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/three-independent-pairs.md). A common reflection rules out the two-plus-one arrangement under the stated block and coprimality assumptions, including the intermediate partner quotient. The general conjecture remains open.
 
+### Update 20 · Coupled characters must be independent
+
+[Proof and exact replay](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/coupled-character-independence.md). Closing the noncoloops under sibling pairing excludes dependent characters in every rank under the prior residual-triple hypotheses. A joint-packet version is conditional on complete simultaneous sign-fiber support.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

@@ -1,0 +1,8 @@
+# Every prescribed finite band has a guarded hard subclass
+
+For any fixed finite calibrated band 0≤k≤K, the previous [adaptive minimax lower](pass476-small-band-minimax.md) can be realized on a guarded nonparametric class with guard constants chosen for that band. Its rate matches the Chebyshev upper N^(-1/2)(log N/log log N)^10. This does not claim uniform constants in K, or that a preassigned stronger moment-contrast guard admits the same hard coalescence.
+
+The only place where the lower-bound construction required a small band was an analytic disk in x=k², strictly larger than [0,K²], on which the true aperture amplitude is close to one. Choose a disk radius R>K². For any even aperture supported in [-1,1],
+  |φ(x)−1|≤ m1 (cosh(sqrt R)−1) for |x|≤R,
+because W=Z²∈[0,1] and E W^j≤E W=m1 for every j≥1. At the interior coalescence of the [sharp fourth-jet contrast proof](pass470-sharp-fourth-jet-contrast.md), m1=x*=sqrt(5N_ε/7)/15, where N_ε=15ε+(197/50)ε² and ε=1/4−μ may be arbitrarily small. Thus m1→0 while the moment contrast m1−m2=m1(1−y*) is strictly positive at every choice. Choose ε so the disk bound is <1/8, then fix a positive moment-contrast guard below the attained value. The coalescent family in the adaptive lower-bound proof keeps its first-world m1 exactly fixed. It therefore has the same disk guard throughout. All the remaining moment realization, approximation and KL estimates go through with constants depending on the chosen band and local class. This proves sharpness for a hard class on each finite band with only the five specified monitor levels, even if exact, without implying any hardware validation.
+

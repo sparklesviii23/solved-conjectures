@@ -1,0 +1,12 @@
+# Growing Chebyshev frequency menus give a near-shot-noise gain upper rate
+
+Use the ideal five-monitor affine calibration problem, positive gain and moment-contrast guards of [joint stability](pass472-joint-jet-stability.md), and uniform upper bounds on count rates. Fix a positive calibrated band limit K. With N total exposure, a growing menu of m+1 science nodes and five monitor levels gives worst-case inverse-gain RMS
+  O_K(N^(-1/2) (log N / log log N)^10),
+where m=ceil(log N/(2 log log N)) suffices. This is an upper bound, not a proof of an unavoidable logarithmic penalty or a real detector result.
+
+Write x=k². Use x_i=K²(1−cos(π i/m))/2 for i=0,…,m, including zero and K². For each of the first five coefficients, use the linear functional on the data given by coefficient j of the interpolating polynomial. Its weight l1 norm A_j equals the absolute coefficient of x^j in T_m(1−2x/K²): the cardinal-coefficient signs are (−1)^(i−j) for j≥1, while that polynomial takes values (−1)^i at the nodes. In particular
+ A_j = (2/K²)^j [∏_(h=0)^(j−1)(m²−h²)] / [j! (2j−1)!!] = O_K(m^(2j)).
+The formula follows by successive derivatives at 1 in the differential equation (1−z²)T_m''−zT_m'+m²T_m=0. See the [weight optimality](pass475-chebyshev-jet-weights.md) for a direct derivation of the signs and the variance calculation.
+
+Split a fixed positive fraction of exposure among science and monitor readings. Within science, run independent allocations for each coefficient, allotting a fixed positive share to each of five estimators and within each allotting exposure proportional to its absolute weights; equivalently combine their per-node exposures. For each coefficient the Poisson RMS is O(A_j/√N). The degree-m Taylor remainder at all nodes is bounded by G_max (2K)^(2m+2)/(2m+2)! by the even cosine expansion and aperture |Z−Z'|≤2. Applying weights bounds the bias by A_j times that remainder. The specified m makes the factorial remainder N^(-1+o(1)), by the elementary factorial lower bound n!≥(n/e)^n. Five monitor levels have O(N^(-1/2)) RMS. The globally Lipschitz model projection transfers the five science and five monitor errors to the inverse gain (fixed coefficient factorial scalings do not change the order). The largest science factor is m^10. In particular the construction does not use a shrinking frequency band. Constants can depend on the fixed K and the guard margins. No optimality claim over nonlinear estimators or laboratory settings is made.
+
