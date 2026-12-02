@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact switching-deck reconstruction for two sixteen-vertex switching classes}
+\author{Pomirleanu Vlad-Andrei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give exhaustive, integer-exact certificates of single-vertex switching
+reconstructibility for every graph in two explicit sixteen-vertex
+switching classes. The classes are distinguished spectrally, and each
+has \(2{,}816\) graph isomorphism types. The calculation first verifies
+the complete signed symmetry group from anchored matrices, then checks
+the resulting quotient of the Boolean cube. This is a worked finite
+result, not a resolution of Stanley's general conjecture.
+\end{abstract}
+
+\section{Statement and the two seeds}
+For a simple graph, the Seidel matrix \(Q\) has zero diagonal and off-diagonal
+entry \(-1\) on edges and \(+1\) on nonedges. A switch at \(x\) complements
+all incidences at \(x\). The switching deck is the multiset of isomorphism
+classes of the graphs obtained by one switch at each vertex, counted with
+multiplicity. This is the operation in Stanley's conjecture
+\cite{stanley}.
+
+Let \(V=\{0,1,2,3\}\times\{0,1,2,3\}\). On the second coordinate, use
+bitwise exclusive or \(\oplus\), interpreting the four values as
+\(\mathbb F_2^2\). Write \(M=(1\,2\,3)\), fixing \(0\).
+For \(i=0,1,2\), specify
+\[
+\begin{aligned}
+Q_{(i,x),(i,y)}&=a_{M^{-i}(x\oplus y)},\\
+Q_{(i,x),(i+1\bmod 3,y)}&=b_{M^{-i}(x\oplus y)},\\
+Q_{(i,x),(3,y)}&=c_{M^{-i}(x\oplus y)}.
+\end{aligned}
+\]
+Take transposes where needed. The fourth diagonal block has all
+off-diagonal entries \(-1\) and zero diagonal. The parameter arrays,
+listed in index order \(0,1,2,3\), are
+\[
+\begin{array}{c|rrr}
+ & a & b & c\\ \hline
+ A & (0,1,-1,-1) & (-1,-1,1,-1) & (1,-1,-1,-1)\\
+ B & (0,1,1,-1) & (-1,1,-1,-1) & (1,-1,-1,-1).
+\end{array}
+\]
+
+\begin{theorem}
+Each graph represented by a switch of \(Q_A\) or \(Q_B\) is determined
+up to isomorphism by its single-vertex switching deck. Each seed
+has exactly \(2{,}816\) isomorphism types of switches. The two switching
+classes, taken up to relabeling, are disjoint.
+\end{theorem}
+
+\section{Reduction to a finite cube}
+For \(s\in\{0,1\}^{16}\), set \(D_s=\operatorname{diag}((-1)^{s_i})\)
+and \(Q_s=D_sQD_s\). Use the bit index \(4i+x\) for the vertex \((i,x)\).
+Switching at vertex \(j\) sends \(s\) to \(s\oplus 2^j\).
+The global complement of a mask leaves \(Q_s\) unchanged.
+
+A signed symmetry of \(Q\) consists of a permutation \(p\) and
+signs \(d_i\) such that \(Q_{ij}=d_i d_j Q_{p(i)p(j)}\). If \(Q_s\)
+and \(Q_t\) are isomorphic by \(p\), set \(d_i=(-1)^{s_i+t_{p(i)}}\).
+Then \((p,d)\) is a signed symmetry; conversely this equality of signs and
+a signed symmetry give an isomorphism of the switched graphs.
+In particular, when all signed symmetries have constant signs, the
+switch isomorphism types are exactly the orbits of mask transport
+by the underlying permutations together with global complement.
+
+For either seed, the twelve transformations \(p_{k,u}\), with
+\(0\leq k<3\) and \(u\in\mathbb F_2^2\), act as
+\[
+ (i,x)\longmapsto
+ \bigl(i+k\bmod 3,\ M^k x\oplus u\bigr)\quad (i<3),
+ \qquad (3,x)\longmapsto(3,M^k x\oplus u).
+\]
+The formulas preserve \(Q\) by direct substitution, using linearity
+of \(M\) over \(\mathbb F_2\). The permutations form a group isomorphic to
+\(A_4\): their faithful action on the fourth block consists of translations
+(which are double transpositions or the identity) and powers of a
+3-cycle. All twelve are unsigned symmetries and lift with both
+constant choices of sign.
+
+To prove these are all, anchor at vertex \(a=0\), and for any vertex \(t\)
+define the signed matrix \(R^t\) on \(V\setminus\{t\}\) by
+\(R^t_{ij}=Q_{ti}Q_{ij}Q_{tj}\). An isomorphism \(R^0\to R^t\)
+extends, by \(p(0)=t\), to a signed symmetry, and every signed symmetry
+arises this way. Indeed, normalizing \(d_0=1\) fixes all other signs
+as \(d_i=Q_{0i}Q_{t,p(i)}\); the equality of the anchored matrices exactly
+imposes the remaining equations. Thus each anchored isomorphism counts
+one permutation and exactly two choices of sign. The exhaustive
+enumeration below finds one anchored isomorphism for each target
+\(t=0,\ldots,11\) and none for \(t=12,\ldots,15\), for both seeds. Since
+the known twelve permutations already exhaust that count, no signed
+symmetry has nonconstant signs. The complete signed symmetry group is
+\(A_4\times\{\pm I\}\).
+
+Finally, a graph sharing a switching deck with \(Q_s\) shares at least
+one switched card with it. Pulling back the label permutation on that
+card and undoing one switch puts that graph in the switching class of
+\(Q\). It is therefore sufficient to check that different orbits within
+the class have different decks; this does not assume that a rival belongs
+to the class in advance.
+
+\section{Exact enumeration and replay}
+The executable checker \texttt{verify.py} uses only standard-library
+integer operations.
+\begin{enumerate}
+\item It compares \(R^0\) and \(R^t\) via simultaneous color refinement.
+A refinement signature records the previous color and the number of
+positive entries to each current color. Every color-respecting
+isomorphism preserves signatures. If color histograms disagree, the
+branch contributes zero. Otherwise, on an unresolved color class, the
+checker chooses one vertex and branches over all vertices of the same
+color on the other side, marking the selected pair with a fresh color.
+Singleton classes determine a permutation, at which point the full
+matrix equality is checked. The branches partition all isomorphisms.
+\item It iterates over all \(2^{16}=65{,}536\) masks in numerical order,
+assigning each mask the least number in its orbit. It verifies the orbit
+profile below; independently, Burnside's formula gives
+\((65{,}536+3\cdot512+8\cdot64)/24=2{,}816\).
+For each orbit representative \(s\), it sorts the sixteen orbit labels
+of \(s\oplus2^j\), retaining repeats. All \(2{,}816\) sorted tuples
+are distinct.
+\item It computes each characteristic polynomial by Newton identities
+from traces of successive exact integer matrix powers. Synthetic division
+finds multiplicity \(3\) at \(1\) for \(Q_A\) and multiplicity \(5\) at \(3\)
+for \(Q_B\). It also checks that the multiplicity at \(1\) is different
+for \(Q_B\), so that the classes are disjoint: switches and relabelings
+are similarity transformations of Seidel matrices.
+\end{enumerate}
+\[
+\begin{array}{c|rrrrr}
+ \text{orbit size}&2&6&8&12&24\\ \hline
+ \text{number of orbits}&2&10&30&112&2662
+\end{array}
+\]
+Run \texttt{python3 verify.py} to replay all these checks.
+An independent Lean executable certificate in \texttt{Proof.lean}
+checks the preservation of both seeds by the twelve permutations via
+Lean kernel reduction and separately recomputes the $2{,}816$ distinct
+deck signatures for the common mask action via 	exttt{#eval}. The Lean
+statement does not purport to formalize the anchored isomorphism search
+or the graph-theoretic reduction.
+in Python. The results concern the two displayed classes only; no
+priority or general resolution is claimed.
+
+\begin{thebibliography}{1}
+\bibitem{stanley}
+Richard P. Stanley, \emph{Reconstruction from vertex-switching},
+Journal of Combinatorial Theory, Series B 38 (1985), 132--138.
+\href{https://math.mit.edu/~rstan/pubs/pubfiles/63.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}

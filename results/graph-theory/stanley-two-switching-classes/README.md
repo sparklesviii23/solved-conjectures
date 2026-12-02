@@ -1,0 +1,43 @@
+# Exact switching-deck reconstruction for two sixteen-vertex switching classes
+
+**Verified for two explicit classes; full conjecture open** · Scoped exact reconstruction result · Graph Theory · Verified 2026-12-02
+
+Each of two explicit and distinct 16-vertex switching classes contains 2,816 graph isomorphism types. All have distinct single-vertex switching decks within their class. This does not settle the general conjecture or claim the wider restricted argument as verified.
+
+[PDF](paper.pdf) · [Lean](Proof.lean) · [Python](verify.py) · [Audit](verification.txt) · [TeX](paper.tex) · [Replay](verify.sh) · [Source manuscript](PAPER.md)
+
+Question posed by Richard P. Stanley in [Reconstruction from Vertex-Switching](https://doi.org/10.1016/0095-8956(85)90078-4), Journal of Combinatorial Theory, Series B (1985), Section 1, vertex-switching reconstruction problem.
+
+## Statement
+
+For each of the two Seidel seeds given in the paper, every graph in its switching class is determined up to isomorphism by its single-vertex switching deck, with card multiplicities retained.
+
+## What each part rests on
+
+| Part of the proof | Evidence |
+|---|---|
+| Isomorphism and deck reduction to a signed cube quotient | Written proof |
+| Signed symmetry group and complete deck enumeration for both seeds | Exact computation |
+| Supporting finite facts stated in Proof.lean | Lean kernel |
+
+## Verification
+
+Lean 4.19.0 (core and Std, no Mathlib) compiles every module with warnings as errors. Lean scope: supporting finite facts only.
+
+```text
+'StanleyTwoClasses.both_seeds_preserved' depends on axioms: [propext]
+```
+
+The Python checker verifies the full signed groups and exhaustively separates 2,816 deck signatures for each seed. Lean kernel-checks preservation of both seeds by the twelve symmetry actions. Its separate full deck replay runs via #eval, not as a kernel-certified theorem.
+
+Review status: Not externally refereed; no priority claim.
+
+## Reproduce
+
+From the repository root:
+
+```sh
+bash results/graph-theory/stanley-two-switching-classes/verify.sh
+```
+
+[Back to the catalog](../../../README.md)

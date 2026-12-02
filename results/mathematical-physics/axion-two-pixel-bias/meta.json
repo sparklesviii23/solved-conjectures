@@ -1,0 +1,49 @@
+{
+  "slug": "axion-two-pixel-bias",
+  "field": "Mathematical Physics",
+  "title": "Sharp preset-bias complexity for a two-pixel coherent receiver",
+  "short_title": "Two-pixel axion receiver: sharp bias-menu bounds",
+  "status": "Proved in the stated receiver model",
+  "result_type": "Sharp measurement-design theorem",
+  "proof_mode": "Analytic upper and lower bounds with supporting Lean arithmetic",
+  "source": {
+    "authors": [
+      "Pomirleanu Vlad-Andrei"
+    ],
+    "title": "Two-pixel coherent receiver model",
+    "venue": "This work (2026)",
+    "location": "Sections 1–3"
+  },
+  "summary": "For guarded two-window quadrature data with stable unknown within-pixel brightness, a finite fixed menu admits exact aliases; order log(T)/log log(T) distinct preset biases is necessary and sufficient for inverse-root exposure RMS. A written supplement treats bounded bias-induced shape changes. No detector or detection is validated.",
+  "statement_markdown": "In the model defined in the paper, the uniform RMS is at least $c\\max(T^{-1/2},\\exp[-C K\\log(K+1)])$ for every predetermined $K$-value menu in a bounded range. A deterministic equal-dose design with $K=O(\\log T/\\log\\log T)$ attains $O(T^{-1/2})$ when a fixed safe bias margin is available.",
+  "proof_parts": [
+    {
+      "part": "Stable-profile minimax upper and lower bounds",
+      "evidence": "Written proof"
+    },
+    {
+      "part": "Bounded profile response rate and preset-menu order",
+      "evidence": "Written proof in the bounded-response supplement"
+    },
+    {
+      "part": "Integer Fourier reproducer cutoff and exact no-alias index test",
+      "evidence": "Lean kernel and exact rational replay"
+    }
+  ],
+  "lean_version": "4.19.0",
+  "lean_dependencies": "core and Std, no Mathlib",
+  "lean_scope": "Supporting discrete interpolation lemmas only",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-02",
+  "check_summary": "The Python replays check exact rational Fourier arithmetic, bounded-response stencil identities, and within-pixel phase transport; separate numerical smoke tests are marked. Lean checks four supporting arithmetic lemmas; neither the analytic minimax argument nor the apparatus model is formalized.",
+  "review_status": "Not externally refereed; no priority claim",
+  "secondary_results": [
+    "With L¹-bounded bias response η, the continuum nonadaptive rate and sharp setting budget are proved in [the bounded-response supplement](bounded-response.md)."
+  ]
+}
