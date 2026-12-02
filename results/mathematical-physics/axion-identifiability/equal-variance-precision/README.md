@@ -116,3 +116,10 @@ These are ideal receiver-model results, not experimental performance claims.
 - [Sharp smooth-aperture resolution](pass483-smooth-aperture.md) and [bounded spectral-rate errors](pass483-aperture-bias-modulus.md) · [replay](verify_pass483_smooth_moments.py). Smoothness raises the exponent of the logarithmic resolution rate, while arbitrary uniform rate error can impose a nonzero aperture-recovery floor.
 
 These are ideal receiver results. None establishes lab performance, a physical mass-estimation floor, or nonadaptive root-N on the mere-zero class.
+
+### Structured and compact-transform detector backgrounds
+
+- [Polynomial backgrounds without a real null](pass484-polynomial-background.md) · [Structured versus arbitrary residual errors](pass484-structured-rate-error.md) · [Exact Hermite replay](verify_pass484_hermite.py). A bounded-degree polynomial background does not change the stated fixed-band aperture rates. A separate arbitrary residual can impose a floor.
+- [Sharp support threshold for Fourier-domain backgrounds](pass485-support-threshold.md) · [Separated edge-pilot aperture recovery](pass485-separated-edge-profile.md) · [Exact band and alias replay](verify_pass485_support.py). With aperture radius normalized to one, an unknown signed compact-transform background of radius below one permits exact continuum identification. At the endpoint the only aperture ambiguity is weighted central-atom exchange; above it smooth central ambiguities are possible. The separate edge-pilot subclass has a sharp logarithmic whole-aperture rate.
+
+These ideal model conclusions are not statements about a physical detector's actual background, experimental performance or mass error.
