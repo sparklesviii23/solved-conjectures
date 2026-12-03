@@ -82,3 +82,5 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 - [Rigid five-part links](fifteen-point-rigid-five-part.md) and [the primitive reduction](fifteen-point-transitive-closure.md) complete the transitive fifteen-point model under the stated assumptions. [Fourteen plus one](fourteen-plus-one.md) handles some nontransitive branches. The general conjecture remains open.
 
 - [Rigid](fourteen-plus-one-rigid-closure.md) and [nonrigid](fourteen-plus-one-nonrigid-closure.md) reductions finish fourteen-plus-one under the stated assumptions. The [prime-strip filter](fifteen-point-prime-strip-filter.md) excludes additional fifteen-point partitions. Other partitions and the unrestricted conjecture remain open.
+
+- [Unequal rigid links](unequal-rigid-links.md) treat twelve-plus-three and ten-plus-five. [Paired gadgets](ten-five-pair-compression.md) and [the final two-five cases](ten-five-closure.md) complete the scoped ten-plus-five partition. Other partitions and the unrestricted conjecture remain open.

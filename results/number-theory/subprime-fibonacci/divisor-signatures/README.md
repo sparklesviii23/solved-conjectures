@@ -81,3 +81,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Signed 3-adic period constraints](neutral-3adic-period.md) · [exact replay](verify_neutral_3adic_period.js). The neutral E/B/C sector needs periods of at least 110 or 114 updates under the stated additional height divisibility guards.
 
 [Modular matrix exclusion of the first period windows](neutral-modular-matrix-period.md) · [exact replay](verify_neutral_modular_matrix_period.js). The stated neutral E/B/C sector without D and with height coprime to 17 requires at least 138 ordinary updates.
+
+[Denominator-prime cycle characters](neutral-denominator-prime-characters.md) · [exact replay](verify_neutral_denominator_prime_characters.js). Two modular trace rules restrict neutral E/B/C words at any period; they are necessary conditions only.

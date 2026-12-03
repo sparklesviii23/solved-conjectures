@@ -229,3 +229,9 @@ These are ideal receiver results, not experimental calibration or axion-mass inf
 - [Polynomial alias](pass528-dense-aperture-polynomial-alias.md) and [weighted endpoint reproduction](pass528-weighted-endpoint-reproduction.md): positive fixed-support apertures can have different calibrated masses and identical samples across the entire central lattice through order m. [Exact checks](verify_pass528_bezout.py).
 - [Sharper finite-smoothness exponent](pass529-arc-markov-dense-lower.md) and [centered bounded-aperture construction](pass529-centered-source-bounded-aperture.md). [Exact checks](verify_pass529_centered.py).
 - [Even-order support obstruction](pass530-even-source-positivity-obstruction.md) and [sharp first-order reproduction cost](pass530-centered-reproducer-sharp.md) concern specific centered constructions, not the general dense minimax problem. [Exact checks](verify_pass530_peak.py).
+
+### The remaining dense-scan exponent gap
+
+- [Odd centered construction](pass531-odd-centered-smooth-alias.md) and [sharp fixed-source cost](pass531-odd-centered-sharp-reproduction.md) address the smooth aperture model. [Exact checks](verify_pass531_centered.py).
+- [Filtered exact reproducer](pass532-filtered-exact-reproducer.md) and [improved dense lower](pass532-near-matched-dense-lower.md) leave a one-power gap in uniform C^s aperture bandwidth. [Exact checks](verify_pass532_filter.py).
+- [Centered-source obstruction](pass533-centered-strength-obstruction.md) and [matching construction](pass533-low-odd-orders-attain.md) show that varying the strength of the stated odd-order source does not close that gap. [Exact checks](verify_pass533_scaling.py). No general dense minimax or apparatus result is claimed.

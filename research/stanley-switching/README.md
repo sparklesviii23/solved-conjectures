@@ -173,3 +173,7 @@ The [rigid and primitive analysis](../../results/graph-theory/stanley-two-switch
 ### Update 38 · Complete the fourteen-plus-one branch
 
 The [new nonrigid proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fourteen-plus-one-nonrigid-closure.md) completes 14+1 in the scoped affine model. A [prime-strip filter](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fifteen-point-prime-strip-filter.md) covers 61 fifteen-point partition patterns, including overlaps with prior reductions.
+
+### Update 39 · Complete the ten-plus-five branch
+
+The [new mixed-size proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/ten-five-closure.md) completes 10+5 in the scoped affine model. [Unequal rigid links](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/unequal-rigid-links.md) also exclude part of the 12+3 branch. General Stanley remains open.
