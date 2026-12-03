@@ -161,3 +161,9 @@ These are mathematical results for the stated ideal counting experiment, not exp
 - [Coarse anchors](pass498-local-center-dephasing.md) and [bounded temporal variation](pass498-bounded-variation.md) · [replay](verify_pass498_anchors.py). In the ideal resolved-block model, bounded total variation allows shot-noise calibration with unit-scale exposures, including unknown jumps.
 - [Timing mismatch](pass499-averaged-time-shares.md) and [sufficient timing conditions](pass499-timing-consequences.md) · [replay](verify_pass499_timing.py). Variance and mean mismatch control the additional bias from unresolved within-window motion.
 - [Extra pilot scales](pass500-multiscale-jitter.md) and [pilot-only alias order](pass500-pilot-identifiability-order.md) · [replay](verify_pass500_scales.py). Higher-order symmetric-jitter compensation uses an explicitly augmented receiver; the matching obstruction is only for pilot-only calibration, not the joint receiver.
+
+### Joint jitter limits and diffuse identification
+
+- [Coherent nonsymmetric jitter correction](pass501-coherent-nonsymmetric.md) and [moment-matched timing](pass501-moment-matched-timing.md) · [replay](verify_pass501_coherent.py). The augmented receiver can use conjugate observations to double the interpolation nodes.
+- [Joint atomic aliases](pass502-joint-jitter-alias.md) and [known-baseline cases](pass502-known-baseline.md) · [replay](verify_pass502_joint.py). Distinct jitter worlds can match both the auxiliary pilots and the science scan in the stated cases.
+- [Diffuse exact identification](pass503-diffuse-exact-jitter.md) and [statistical limitation](pass503-diffuse-statistical-limit.md) · [replay](verify_pass503_reflections.py). An infinitely supported inner aperture can identify the full detuning law, but smoothness alone does not ensure uniform statistical calibration. These are ideal-model proofs, not apparatus or axion-mass inference.

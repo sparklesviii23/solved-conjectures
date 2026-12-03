@@ -126,6 +126,10 @@ An invariant quadratic count forces balanced selections at every split in a bina
 
 [Three-point closure](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/graph-compatible-three-point.md) excludes the remaining full-translation three-point case under the graph-stabilizer hypotheses. [Five-point work](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/five-point-fibers.md) excludes independent transitive fibers and [reduces the linked case](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/linked-five-point-profiles.md) to a common profile histogram and separate deletion equations. The linked and other branches remain open.
 
+### Update 29 · Five-point graph-compatible case closed
+
+[Linked transitive closure](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/linked-five-point-closure.md) · [nontransitive reduction](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/five-point-nontransitive-reduction.md) · [remaining paired cases](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/five-point-paired-closure.md). This completes the five-point case with the stated full affine translations and graph-stabilizer hypotheses. Larger fibers, more restrictive markings and the unrestricted conjecture remain open.
+
 ### What is still open
 
 The unrestricted conjecture remains open. The new proof does not cover classes with no odd orbit, or arbitrary even orbit actions with an odd-prime divisor. The earlier theorem for metabelian two-/four-site mixtures includes some tetrahedral cases outside the new theorem's scope. These are separate from the two explicit sixteen-vertex checks.

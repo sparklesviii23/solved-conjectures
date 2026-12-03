@@ -61,3 +61,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Factor complexity of an escaping neutral itinerary](neutral-factor-complexity.md) · [exact replay](verify_neutral_factor_complexity.js). A genuine escaping word needs more than eight distinct length-L contexts per L asymptotically in the full neutral sector, and more than 27 in the specified two-phase sector. The conjecture remains open.
 
 [Required phase changes in an escaping neutral tail](neutral-phase-switches.md) · [exact arithmetic replay](verify_neutral_phase_switches.js). The run count through token n must grow at least on the order of its square root, with a stronger bound for a word of low factor complexity. This does not resolve Conway’s conjecture.
+
+[Mixed neutral growth](mixed-neutral-growth.md) · [replay](verify_mixed_neutral_growth.js). Alternating E runs and B/D spacers with at most one switch gives a growth guarantee when the upper fraction of reverse spacers is at most two fifths. This excludes cycles in that class; it does not establish an escaping seed.

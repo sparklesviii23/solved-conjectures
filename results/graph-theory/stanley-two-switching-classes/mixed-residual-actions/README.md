@@ -46,3 +46,8 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 - [Matching-component reduction](matching-components-three-point.md) and [three-point closure](graph-compatible-three-point.md) · [replay](verify_graph_compatible_three_point.js). This closes the graph-compatible three-point branch under full affine translations and the stated exterior stabilizer.
 - [Transitive five-point fibers](five-point-fibers.md) · [replay](verify_five_point_fibers.js). Independent fibers are excluded; in the linked case only the diagonal S5 model on nine parallel matching triangles survives.
 - [Linked five-point profiles](linked-five-point-profiles.md) · [replay](verify_linked_five_point_profiles.js). The signed measure has a common profile histogram and is annihilated separately by each ordered local deletion type. The linked case and unrestricted Stanley remain open.
+
+## Follow-up · Five-point graph-fiber closure
+
+- [Linked transitive case](linked-five-point-closure.md) · [exact integer replay](verify_linked_five_point_closure.js). Every profile of size at least eight forces at least ten profiles in a nine-component system.
+- [Nontransitive reduction](five-point-nontransitive-reduction.md) and [paired-case closure](five-point-paired-closure.md) · [exact replay](verify_five_point_paired_closure.js). The remaining paired cases would force 13 to be divisible by 3. This completes the stated five-point graph-compatible branch, not the general conjecture.
