@@ -11,6 +11,8 @@ The [master research log](workspace/MASTER_RESEARCH_LOG.md) gives the status of 
 
 ## Technical paper
 
+The [complete Hesse edition](paper/complete/README.md) contains 840 pages and embeds the full Hesse evidence archive. The five-page paper below gives the technical summary.
+
 [Projective simulation of Hesse measurements in dimensions three and four (PDF)](paper/n22-visibility.pdf) covers both open issues and the certificate evidence. The [LaTeX source](paper/n22-visibility.tex) builds with Tectonic. The [publication replay log](paper/publication-replay.log) records the four checks repeated for this report.
 
 ## Complete snapshot
