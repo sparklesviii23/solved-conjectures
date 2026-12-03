@@ -247,3 +247,8 @@ Every item below has a standalone zero-dependency exact rational/algebraic or ou
 - **float.** Masters restricted to gate-surviving tuples with a Clarabel convex cost oracle still rise above 1/12. At round 30, concave-only Master A reaches 0.0947 (n <= 12) and 0.0918 (n <= 9); full Master B reaches 0.0906 and 0.0874. Every support tuple has its own Gurvits expectation at most 0.058, so the obstruction comes from requiring one set of multipliers for all tuples.
 - **exact.** Seven rational certificates on the stored rows give tau >= 0.0874 to 0.0949 for every multiplier vector with max|x| <= 10^4. Stage 2 was not triggered. [Result](try/qutrit-exact-arsenal-lp/Result.md)
 - **Dead end.** The conditional-Parseval column family with (P), baa, B2, fixed-axis J_Y, trace, barycenter and kernel columns, restricted to (P)/B2/J/trace-surviving tuples, cannot certify Core-6 or G1 at 3/4.
+
+## 2026-12-02 — Whole-frame primal search on the cloud RTX PRO 6000
+
+- **float.** Weighted volume-polar, conditional pairs and anchored triples achieved positive normalized operator margins at visibility 3/4 on 631 GPU-screened frames and 1,812 additional conic geometry evaluations. The smallest rebuilt margin was 0.01147349 on five rays. The unrestricted 3/4 claim remains open.
+- **float, negative.** A Hilbert–Schmidt row reconstruction with anchor weights proportional to the positive leakage deficit plus 0.001 missed 200 of 631 frames. On its worst nine-ray frame it achieved −0.02907473, while the optimized library on the same rays achieved +0.04160569. [Run, logs and replay commands](try/qutrit-frame-adaptive-rtx/Result.md)
