@@ -240,3 +240,10 @@ Every item below has a standalone zero-dependency exact rational/algebraic or ou
 - **float.** The optimized 35-polar plus 105-anchored library stayed above three quarters in 41 direct CPU searches. Lowest visibility **0.76884034**. All three explicit balancing formulas tested had failures.
 - **exact.** Two archived counterexamples rule out the tested trace-and-volume-weighted average. On one geometry both component averages give visibility **below 0.73 for every admissible conditioning witness**, while every repeated label loses on the same cost. Statement 2 remains open.
 - Searches stopped at the user's request. [Checkpoint, data and standalone verifier commands](try/qutrit-close-k7/Result.md)
+
+## 2026-12-02 — Gated arsenal LP with exact convex Y-oracle, negative
+
+- **exact.** Gate 0 (`try/qutrit-exact-arsenal-lp/verify_gate0_identities.py`, `python3 -IS`, 6/6 mutations rejected) certifies the zero-mean and reweighting identities, the B2 normal mean and C_opt closed form, the barycenter cuts Ybar >= (43253/14278554) I and s_u < 7846024/2379759, and the pair-merged grouping. It also audits the old conditional-Parseval duals: 30 of 31 G1-summed rows sit on tuples that violate Equation (P). The certified minimum-trace cut at S = 1 is **651/10000**, not 19539/300000.
+- **float.** Masters restricted to gate-surviving tuples with a Clarabel convex cost oracle still rise above 1/12. At round 30, concave-only Master A reaches 0.0947 (n <= 12) and 0.0918 (n <= 9); full Master B reaches 0.0906 and 0.0874. Every support tuple has its own Gurvits expectation at most 0.058, so the obstruction comes from requiring one set of multipliers for all tuples.
+- **exact.** Seven rational certificates on the stored rows give tau >= 0.0874 to 0.0949 for every multiplier vector with max|x| <= 10^4. Stage 2 was not triggered. [Result](try/qutrit-exact-arsenal-lp/Result.md)
+- **Dead end.** The conditional-Parseval column family with (P), baa, B2, fixed-axis J_Y, trace, barycenter and kernel columns, restricted to (P)/B2/J/trace-surviving tuples, cannot certify Core-6 or G1 at 3/4.
