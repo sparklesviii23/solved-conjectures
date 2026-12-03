@@ -153,3 +153,7 @@ The [Cartesian occupancy proof](../../results/graph-theory/stanley-two-switching
 ### Update 33 · Extend the support method to larger fibers
 
 The [prime-fiber and nine-point updates](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#beyond-seven-points) rule out transitive cases in five larger prime degrees and narrow the nine-point partitions. The transitive prime-degree results do not cover the remaining nontransitive fibers at those sizes.
+
+### Update 34 · Two nine-point partitions remain
+
+The [six-plus-three, three-triple, and two-four-orbit proofs](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#beyond-seven-points) exclude those partitions under the same affine and exterior assumptions. The 8+1 partition and the transitive nine-point case are still open at this stage, as is full Stanley.

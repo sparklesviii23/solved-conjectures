@@ -71,3 +71,5 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 
 - [Transitive eleven- and thirteen-point fibers](transitive-eleven-thirteen.md) and [the seventeen-, nineteen- and twenty-three-point cases](transitive-higher-prime-fibers.md) use the prime-degree link reduction and weighted Cartesian support. The result requires transitivity, full translations and the stated fixed-exterior assumptions.
 - [Nine-point partition reduction](nontransitive-nine-point.md) and [two more six-orbit exclusions](nine-point-six-with-small-parts.md) leave five partitions in the stated graph setting. Full Stanley stays open.
+
+- [Six-plus-three and three-triple closures](nine-point-six-three-and-triples.md) and [two four-strips plus singleton](nine-point-two-four-strips.md) narrow the stated nine-point branch to 8+1 and the transitive 9 partition.

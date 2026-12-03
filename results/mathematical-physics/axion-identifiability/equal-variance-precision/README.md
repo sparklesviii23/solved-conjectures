@@ -197,3 +197,11 @@ These are ideal receiver results, not experimental calibration or axion-mass inf
 - [Sharp randomized threshold lower bound](pass515-randomized-sharp-floor.md) and [smooth sample bound](pass515-smooth-reference-sample-bound.md): in the specified Lipschitz detuning model with an admitted inner atom, the randomized threshold error term has order (K+1)^(-5/2), even with a known baseline. [Exact replay](verify_pass515_hiding.py).
 
 These are ideal receiver results, not instrument validation.
+
+### Smooth reference laws and mirrored science zeros
+
+- [Hölder upper](pass516-holder-reference-upper.md) and [matched randomized lower](pass516-holder-reference-lower.md): CDF smoothness s ≥ 1 yields an order (K+1)^(-s-1/2) threshold term in the stated class. [Exact replay](verify_pass516_holder.py).
+- [Analytic reference upper](pass517-analytic-gauss-reference.md) and [deterministic exact-CDF lower](pass517-analytic-deterministic-floor.md): Gaussian quadrature needs logarithmically many reference levels; the lower has a deterministic scope. [Exact replay](verify_pass517_analytic.py).
+- [Reflected jitter inverse](pass518-reflected-jitter-guard.md) and [paired-zero modulus](pass518-paired-zero-modulus.md): an even aperture can tolerate individual transfer zeros with nonzero mirrors; the paired-zero lower is sideband-only. [Exact replay](verify_pass518_reflected.py).
+
+These are ideal receiver results, not experimental calibration or axion-mass inference.

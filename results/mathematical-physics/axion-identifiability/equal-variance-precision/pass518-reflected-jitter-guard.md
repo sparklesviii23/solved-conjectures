@@ -1,0 +1,16 @@
+# A reflected-sideband inverse allows individual transfer zeros
+
+In the ideal separated receiver the positive-sideband measure is nu(dz)=D J(z) eta(dz), with unknown probability eta supported on a fixed symmetric interval about 1 and invariant under Rz=2−z. The positive edge is A J(2). Instead of a pointwise guard |J(z)|>g throughout the sideband, suppose only
+    K(z)=|J(z)|²+|J(2−z)|² >= g²
+there, with the separate positive guard on |J(2)| still in force. Assume the common detuning law is compactly supported. Then a controlled reference as in Pass510 or the subsequent comparator results yields the same gain/mixture RMS O(N^(-1/2)+reference RMS) at preset logarithmic science bandwidth. This allows zeros in the actual measured sideband whenever mirror information is available from the even aperture law. It is an ideal receiver theorem; an arbitrary asymmetric aperture does not have this guarantee.
+
+Exactly,
+    integral 2 conj(J(z))/K(z) nu(dz)
+       = D integral 2|J(z)|²/K(z) eta(dz) = D,
+since the integrands 2|J(z)|²/K(z) at z and Rz sum to two and eta is reflection invariant. This remains valid with atoms, including at a one-sided transfer zero. Fit a reference J_* in the compact detuning-law class with the paired guard and the guarded edge. Under uniform reference RMS eta_ref, the fitted law incurs O(eta_ref) bias: the paired division quotient varies Lipschitzly with J and its reflected value on the fixed guards and the spatial measures have bounded mass. The complex edge term is inverted as before.
+
+In the spatial design, use the same local sine and arcsin patches from Pass510 but replace the analytic denominator by
+    K(z)=J(z)J(-z)+J(2−z)J(z−2),
+whose real-axis values are the stated squared-modulus sum. Its numerator 2J(-z) is analytic as well. In a patch about any center c on the required sideband, use y=sin(tau(z−c)), with tau a large integer multiple of the base angular frequency. All four compositions J of signed affine functions of the arcsin map have an absolute Taylor-coefficient majorant dominated by exp((H/tau) arcsin(y)), where H bounds detuning and real phases at centers have modulus one. The coefficient sum of K(z)−K(c) tends to zero uniformly as tau increases, by multiplying these majorants (each increment away from its own center has coefficient sum at most exp(H pi/(2tau))−1). Choose fixed tau so that this sum is less than g²/2. Local inversion uses a geometric series in that increment, with a universal nonnegative summable coefficient envelope. The numerator has its own fixed summable envelope. Truncation then has exponential error on the enlarged patches, and all frequencies are on the original lattice. Sum with the same smoothed partition masks and their exponential leakage controls. The absolute coefficient envelope and preset exposures give conditional science noise O(N^(-1/2)). This proof does not divide by individual J values that could vanish.
+
+For example, a symmetric two-point detuning law ±theta gives J(z)=cos(theta z); one can choose theta so a zero lies just off the center of the sideband, while its reflection and the positive edge are nonzero. On any suitable compact sideband with no simultaneous mirrored zero the paired guard holds. The theorem does not remove a simultaneous mirrored zero or the edge guard.
