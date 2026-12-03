@@ -73,3 +73,6 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 - [Nine-point partition reduction](nontransitive-nine-point.md) and [two more six-orbit exclusions](nine-point-six-with-small-parts.md) leave five partitions in the stated graph setting. Full Stanley stays open.
 
 - [Six-plus-three and three-triple closures](nine-point-six-three-and-triples.md) and [two four-strips plus singleton](nine-point-two-four-strips.md) narrow the stated nine-point branch to 8+1 and the transitive 9 partition.
+
+- [Eight-plus-one](nine-point-eight-plus-one.md), [its four-part cases](nine-point-eight-plus-one-four-parts.md), and [the transitive nine-point closure](nine-point-transitive-closure.md) complete the nine-point model under the stated full-translation and fixed-exterior hypotheses.
+- [Fifteen-point nonrigid links](fifteen-point-nonrigid-links.md) exclude the triple-partition branch and several five-partition cases. This does not resolve Stanley’s conjecture.

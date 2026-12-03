@@ -1,0 +1,9 @@
+# deterministic arithmetic spacing of long B streaks
+
+On a positive primitive plateau of common height H=2x+5y with exclusively B and C tokens, assume H>250 and gcd(H,17·29·31·43)=1. Any two separate maximal B streaks of at least 42 tokens are separated by at least 25 B/C tokens, excluding the two streaks. With only 17, 17·29, or 17·29·31 in the coprimality assumption, the corresponding length thresholds and bridge minima are respectively (16,7), (28,11), (30,18). In particular no pure C spacer can separate two such long B runs under any of these hypotheses. Conway remains open. This applies to genuine runs, not all matrix products.
+
+Use u=x/H modulo each p. Exactly, x'_B=(3H−x)/10 and x'_C=(H+x)/28. Thus B acts by u↦(3−u)/10 and C by u↦(1+u)/28. The intended prime output is x'_B for B, and y'_C=(H−2x'_C)/5 for C, hence we discard B outputs u'=0 or C outputs u'=1/2. These outputs exceed 43 for H>250: x'_B>H/4 and x'_C<3H/56, so y'_C>5H/28. These are necessary tests only.
+
+For each selected p, −10 is primitive by exact modular iteration. Therefore its inverse multiplies the translated B coordinate u−3/11 with one orbit on the nonzero values; every nonfixed B orbit visits u=0 in any p−1 outputs. Long B streaks thus start and end at u=3/11 simultaneously for all selected primes. The intervening word starts and ends with C by maximality. Breadth-first search from the fixed residue tuple after a mandatory C, requiring a final C return and applying the necessary primality guards, proves the minima above. A pure C spacer is already impossible using p=17: C has fixed point 1/27 distinct from 3/11 mod 17, and 28 is primitive there, so return requires a full 16-step cycle including u=1/2. This spacing is not a same-orbit density estimate across height-changing E or D steps.
+
+[Exact breadth-first replay](verify_neutral_long_b_streak_bridges.js).

@@ -205,3 +205,9 @@ These are ideal receiver results, not instrument validation.
 - [Reflected jitter inverse](pass518-reflected-jitter-guard.md) and [paired-zero modulus](pass518-paired-zero-modulus.md): an even aperture can tolerate individual transfer zeros with nonzero mirrors; the paired-zero lower is sideband-only. [Exact replay](verify_pass518_reflected.py).
 
 These are ideal receiver results, not experimental calibration or axion-mass inference.
+
+### Paired-zero exposure and smooth central backgrounds
+
+- [Sideband-only Poisson rate](pass519-paired-zero-statistics.md) and [central-band bypass](pass519-central-band-recovery.md): paired zeros give the sharp order in the restricted sideband experiment, but the guarded central band restores the root-exposure rate with known baseline. [Exact checks](verify_pass519_scales.py).
+- [Free-baseline recovery](pass520-free-baseline-peak.md) and [bounded-background lattice floor](pass520-central-lattice-floor.md): a notch removes the atom; the bandwidth lower bound concerns the central-only model. [Exact checks](verify_pass520_central.py).
+- [Smooth-background lattice floor](pass521-smooth-lattice-floor.md) and [matching Poisson rate](pass521-central-poisson.md): in the calibrated central-only problem the rate is order N^(-1/2)+(m+1)^(-s-1). [Exact checks](verify_pass521_smooth.py). This lower bound does not apply to a structured aperture autocorrelation or the full receiver.

@@ -157,3 +157,7 @@ The [prime-fiber and nine-point updates](../../results/graph-theory/stanley-two-
 ### Update 34 · Two nine-point partitions remain
 
 The [six-plus-three, three-triple, and two-four-orbit proofs](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#beyond-seven-points) exclude those partitions under the same affine and exterior assumptions. The 8+1 partition and the transitive nine-point case are still open at this stage, as is full Stanley.
+
+### Update 35 · Close the scoped nine-point model
+
+The [remaining nine-point cases](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#beyond-seven-points) are excluded under full translations and the stated fixed-exterior hypotheses. The same methods eliminate the nonrigid triple-partition case for transitive fifteen-point fibers. The general conjecture remains open.

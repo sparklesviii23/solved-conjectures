@@ -73,3 +73,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Bridges between long equal-height streaks](neutral-long-streak-bridges.md) · [exact replay](verify_neutral_long_streak_bridges.js). Actual prime-output conditions force a long gap between two stated phase streaks under explicit coprimality guards. This supplies a necessary condition, not a proof of Conway.
 
 [Neutral height congruence and minimum cycle length](neutral-e-cycle-minimum.md) · [exact replay](verify_neutral_e_cycle_minimum.js). In the stated E-containing neutral sector without D, the conserved residue is modulo 36, and any such cycle requires at least 89 ordinary updates. No existence claim.
+
+[Spacing between long B streaks](neutral-long-b-streak-bridges.md) · [exact replay](verify_neutral_long_b_streak_bridges.js). Actual prime-output conditions force a gap of at least 25 B/C tokens under the stated fixed-height and coprimality hypotheses.
