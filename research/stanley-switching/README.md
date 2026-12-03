@@ -169,3 +169,7 @@ The [tensor-product support proof](../../results/graph-theory/stanley-two-switch
 ### Update 37 · Close the transitive fifteen-point model
 
 The [rigid and primitive analysis](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fifteen-point-transitive-closure.md) finishes the transitive fifteen-point scope, and [the fourteen-plus-one analysis](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fourteen-plus-one.md) addresses several nontransitive branches. General Stanley remains open.
+
+### Update 38 · Complete the fourteen-plus-one branch
+
+The [new nonrigid proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fourteen-plus-one-nonrigid-closure.md) completes 14+1 in the scoped affine model. A [prime-strip filter](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fifteen-point-prime-strip-filter.md) covers 61 fifteen-point partition patterns, including overlaps with prior reductions.

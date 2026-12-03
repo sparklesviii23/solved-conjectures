@@ -79,3 +79,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Mod-17 period constraints](neutral-mod17-period.md) · [exact replay](verify_neutral_mod17_period.js). The stated neutral E/B/C sector without D needs at least 99 updates for an E-containing cycle, and at least 131 when 17 does not divide the height.
 
 [Signed 3-adic period constraints](neutral-3adic-period.md) · [exact replay](verify_neutral_3adic_period.js). The neutral E/B/C sector needs periods of at least 110 or 114 updates under the stated additional height divisibility guards.
+
+[Modular matrix exclusion of the first period windows](neutral-modular-matrix-period.md) · [exact replay](verify_neutral_modular_matrix_period.js). The stated neutral E/B/C sector without D and with height coprime to 17 requires at least 138 ordinary updates.

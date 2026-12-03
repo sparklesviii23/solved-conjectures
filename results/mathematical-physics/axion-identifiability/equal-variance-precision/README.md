@@ -223,3 +223,9 @@ These are ideal receiver results, not experimental calibration or axion-mass inf
 - [Arithmetic progression aliases](pass525-progression-aperture-lower.md) and [the matched exposure tradeoff](pass525-progression-exposure.md) remove the logarithmic gap on this preset menu. [Exact checks](verify_pass525_progression.py).
 - [Gapped arithmetic menus](pass526-gapped-aperture-menus.md) retain the sharp rate for bounded run count; [a window-spacing threshold](pass526-window-spacing-threshold.md) limits stable linear moment interpolation. [Exact checks](verify_pass526_spacing.py).
 - [Dual windows for multiple residues](pass527-multiresidue-dual-windows.md) give the sharp bandwidth order for [bounded-run interleaved high bands](pass527-multiresidue-matching-rate.md) above the support threshold. [Exact checks](verify_pass527_residues.py). These are central-only models, not dense-lattice sharp bounds or apparatus evidence.
+
+### Dense central-lattice aperture ambiguity
+
+- [Polynomial alias](pass528-dense-aperture-polynomial-alias.md) and [weighted endpoint reproduction](pass528-weighted-endpoint-reproduction.md): positive fixed-support apertures can have different calibrated masses and identical samples across the entire central lattice through order m. [Exact checks](verify_pass528_bezout.py).
+- [Sharper finite-smoothness exponent](pass529-arc-markov-dense-lower.md) and [centered bounded-aperture construction](pass529-centered-source-bounded-aperture.md). [Exact checks](verify_pass529_centered.py).
+- [Even-order support obstruction](pass530-even-source-positivity-obstruction.md) and [sharp first-order reproduction cost](pass530-centered-reproducer-sharp.md) concern specific centered constructions, not the general dense minimax problem. [Exact checks](verify_pass530_peak.py).

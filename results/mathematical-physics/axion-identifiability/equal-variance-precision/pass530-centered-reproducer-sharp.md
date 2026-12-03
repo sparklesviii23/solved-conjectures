@@ -1,0 +1,9 @@
+# The bounded centered-source reproducer has sharp m-squared cost
+
+Fix the bounded baseline h of Pass529 and its interior source D=C^(-1)(lambda-derivative)delta_0. Any bounded signed density q on the angular period which reproduces D on all measured lattice indices |k|<=m has ||q||∞≥c m², matching the O(m²) explicit tapered reproducer. Therefore a symmetric perturbation h±a q that keeps both apertures nonnegative with this fixed bounded h can only use a=O(m^-2). This is sharp for that centered-source mechanism, not a sharp dense-lattice minimax lower over all bounded apertures.
+
+Take the peak P_m(x)=[sin(mx/2)/(m sin(x/2))]^2, m≥2. It is an even trigonometric polynomial of degree m−1 with nonnegative coefficients summing to one. The derivative P'_m is an allowed real trigonometric test through order m, and P'_m(0)=0, P''_m(0)=−(m²−1)/6 by the second derivative of its coefficients (or the sine expansions). Thus |D(P'_m)|=C^(-1)(m²−1)/6, since the negative derivative of a delta acts by positive derivative on tests.
+
+Meanwhile ||P'_m||_L1 on [-pi,pi] is bounded independently of m. For |x|<=1/m it is at most m by summing absolute Fourier coefficients with their frequency weights. For 1/m<=|x|<=pi, differentiate the sine ratio explicitly and bound both numerator sine/cosine factors by one and the denominator sin(|x|/2) below by c|x|. This gives
+    |P'_m(x)| <= C[(m x²)^(-1)+(m² |x|³)^(-1)],
+whose integral in the latter range is O(1). Since exact moment reproduction implies integral q P'_m = D(P'_m), the sup-norm lower follows. If h±a q are both nonnegative, |a q|<=h almost everywhere, so its possible amplitude cannot exceed a constant times m^-2. Other interpolation sources, non-symmetric perturbations, or pairs with different average aperture are not bounded by this comparison.

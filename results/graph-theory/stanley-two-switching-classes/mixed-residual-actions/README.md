@@ -80,3 +80,5 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 - [Fifteen-point five-part reduction](fifteen-point-five-part-reduction.md), [relational bounds](fifteen-point-relational-bounds.md), and [tensor-product support closure](fifteen-point-tensor-support.md) exhaust the nonrigid-only transitive fifteen-point cases under the stated hypotheses. The rigid branch has additional exclusions but is not closed.
 
 - [Rigid five-part links](fifteen-point-rigid-five-part.md) and [the primitive reduction](fifteen-point-transitive-closure.md) complete the transitive fifteen-point model under the stated assumptions. [Fourteen plus one](fourteen-plus-one.md) handles some nontransitive branches. The general conjecture remains open.
+
+- [Rigid](fourteen-plus-one-rigid-closure.md) and [nonrigid](fourteen-plus-one-nonrigid-closure.md) reductions finish fourteen-plus-one under the stated assumptions. The [prime-strip filter](fifteen-point-prime-strip-filter.md) excludes additional fifteen-point partitions. Other partitions and the unrestricted conjecture remain open.
