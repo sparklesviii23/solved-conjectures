@@ -1,0 +1,9 @@
+# Exact exposure, bandwidth and setting-count tradeoff for a separated arithmetic scan
+
+In the calibrated affine central-only Poisson model, under the smooth aperture C^s and compact interior parameter guards of the companion result, the preset k=0 and K equally spaced high-band frequencies of sufficient fixed separation have minimax RMS
+    Theta(N^(-1/2) + m^(-2s)/K).
+Here N is the total exposure, fixed known offsets and gains are guarded, the high band is [m/2,m], and known fixed constants may depend on the aperture window and on s. This result is for that preset menu, not for arbitrary choices or access to the full lattice.
+
+The companion exact aperture pair supplies the entire bandwidth lower for any allocation among these settings. For the independent shot-noise lower, hold eta fixed and perturb b inside its guard (or vary B oppositely to preserve the zero-frequency total). Rate differences are bounded by a constant times the parameter change at every setting. Chain rule for exposure-weighted Poisson relative entropy and rate positivity show that a change c/sqrt(N) has bounded total relative entropy even with adaptive allocation within the same menu. Two-point testing gives the root lower. The larger of the two lower bounds is equivalent to their sum.
+
+For the upper, use the average of the K high-frequency coefficients for b and subtract it from F_0 to recover B. The shell-power estimate bounds the bandwidth bias by C m^(-2s)/K. Give half the exposure to zero and split the rest equally over K settings; the inverse calibrated rates have bounded exposure-scaled variances, yielding RMS C N^(-1/2), independent of K. Consequently this design attains shot-noise order exactly when K m^(2s) is at least order sqrt(N), within the available high-band packing K=O(m/q). For example taking K of order m gives bandwidth order N^(1/(4s+2)) for shot-noise-limited recovery. No hardware sensitivity or actual noisy reference performance is inferred.

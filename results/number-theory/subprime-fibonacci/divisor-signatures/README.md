@@ -77,3 +77,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Spacing between long B streaks](neutral-long-b-streak-bridges.md) · [exact replay](verify_neutral_long_b_streak_bridges.js). Actual prime-output conditions force a gap of at least 25 B/C tokens under the stated fixed-height and coprimality hypotheses.
 
 [Mod-17 period constraints](neutral-mod17-period.md) · [exact replay](verify_neutral_mod17_period.js). The stated neutral E/B/C sector without D needs at least 99 updates for an E-containing cycle, and at least 131 when 17 does not divide the height.
+
+[Signed 3-adic period constraints](neutral-3adic-period.md) · [exact replay](verify_neutral_3adic_period.js). The neutral E/B/C sector needs periods of at least 110 or 114 updates under the stated additional height divisibility guards.

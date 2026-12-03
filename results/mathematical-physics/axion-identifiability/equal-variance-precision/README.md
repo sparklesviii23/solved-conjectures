@@ -217,3 +217,9 @@ These are ideal receiver results, not experimental calibration or axion-mass inf
 - [Exact smooth-aperture aliases](pass522-autocorrelation-alias.md) and [single-harmonic upper](pass522-smooth-aperture-upper.md): finite central data can still hide the baseline even when the diffuse component is a genuine autocorrelation. [Exact checks](verify_pass522_aperture.py).
 - [High-band averaging](pass523-averaged-aperture-shell.md) gains a bandwidth power, while the [two-setting result](pass523-terminal-harmonic-sharp.md) proves the single-harmonic floor. [Exact checks](verify_pass523_shell.py).
 - [Fixed frequency counts](pass524-fixed-menu-aperture-lower.md) retain the same floor for deterministic noiseless adaptive placement. [Well-separated high-band menus](pass524-separated-menu-aperture-lower.md) have a lower bound within one logarithm of the upper. [Exact checks](verify_pass524_menu.py). No dense-lattice sharp lower or apparatus claim.
+
+### Sharp rates for structured central scans
+
+- [Arithmetic progression aliases](pass525-progression-aperture-lower.md) and [the matched exposure tradeoff](pass525-progression-exposure.md) remove the logarithmic gap on this preset menu. [Exact checks](verify_pass525_progression.py).
+- [Gapped arithmetic menus](pass526-gapped-aperture-menus.md) retain the sharp rate for bounded run count; [a window-spacing threshold](pass526-window-spacing-threshold.md) limits stable linear moment interpolation. [Exact checks](verify_pass526_spacing.py).
+- [Dual windows for multiple residues](pass527-multiresidue-dual-windows.md) give the sharp bandwidth order for [bounded-run interleaved high bands](pass527-multiresidue-matching-rate.md) above the support threshold. [Exact checks](verify_pass527_residues.py). These are central-only models, not dense-lattice sharp bounds or apparatus evidence.

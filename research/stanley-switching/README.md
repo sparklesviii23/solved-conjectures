@@ -165,3 +165,7 @@ The [remaining nine-point cases](../../results/graph-theory/stanley-two-switchin
 ### Update 36 · Close the nonrigid fifteen-point model
 
 The [tensor-product support proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fifteen-point-tensor-support.md) closes the last aligned case under the graph-compatible affine assumptions. Some rigid fifteen-point cases and the unrestricted conjecture remain open.
+
+### Update 37 · Close the transitive fifteen-point model
+
+The [rigid and primitive analysis](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fifteen-point-transitive-closure.md) finishes the transitive fifteen-point scope, and [the fourteen-plus-one analysis](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/fourteen-plus-one.md) addresses several nontransitive branches. General Stanley remains open.

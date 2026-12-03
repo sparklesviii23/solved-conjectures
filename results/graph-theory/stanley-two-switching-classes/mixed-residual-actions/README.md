@@ -78,3 +78,5 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 - [Fifteen-point nonrigid links](fifteen-point-nonrigid-links.md) exclude the triple-partition branch and several five-partition cases. This does not resolve Stanley’s conjecture.
 
 - [Fifteen-point five-part reduction](fifteen-point-five-part-reduction.md), [relational bounds](fifteen-point-relational-bounds.md), and [tensor-product support closure](fifteen-point-tensor-support.md) exhaust the nonrigid-only transitive fifteen-point cases under the stated hypotheses. The rigid branch has additional exclusions but is not closed.
+
+- [Rigid five-part links](fifteen-point-rigid-five-part.md) and [the primitive reduction](fifteen-point-transitive-closure.md) complete the transitive fifteen-point model under the stated assumptions. [Fourteen plus one](fourteen-plus-one.md) handles some nontransitive branches. The general conjecture remains open.
