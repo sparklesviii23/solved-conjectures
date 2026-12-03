@@ -55,4 +55,9 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 ## Follow-up · Seven-point graph fibers
 
 - [Independent odd fibers and the transitive seven-point result](transitive-seven-point.md). This eliminates the transitive branch under the same affine and graph-stabilizer hypotheses.
-- [Nontransitive partitions](nontransitive-seven-point.md). Eleven of the fourteen nontransitive kernel partitions are excluded. The 6+1, 4+2+1 and 3+3+1 cases remain open.
+- [Nontransitive partitions](nontransitive-seven-point.md). Eleven of the fourteen nontransitive kernel partitions are excluded. At that point the 6+1, 4+2+1 and 3+3+1 cases remained open.
+
+### Remaining seven-point partitions
+
+- [Paired triples](seven-point-paired-triples.md) and [the four-plus-pair case](seven-point-paired-and-four.md) exclude the 3+3+1 and 4+2+1 partitions, respectively.
+- [Rigid and independent sextets](seven-point-sextet-rigid.md) and [nonrigid sextet reductions](seven-point-sextet-nonrigid.md) narrow the 6+1 case. Some nonrigid link systems and the unrestricted conjecture remain open.

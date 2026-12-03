@@ -141,3 +141,7 @@ The unrestricted conjecture remains open. The new proof does not cover classes w
 ## Reuse this layout
 
 The [problem-log template](../PROBLEM-LOG-TEMPLATE.md) keeps the original statement first, puts each substantial attempt in a dated or numbered update, and links proofs and code rather than copying them into the log.
+
+### Update 31 · Reduce the last seven-point partition to nonrigid links
+
+The [seven-point follow-ups](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#remaining-seven-point-partitions) exclude the paired-triple and four-plus-pair partitions under the same affine and graph hypotheses. For 6+1, independent sextets, rigid links, mixed part systems, and aligned three-position pair links are now excluded. Other nonrigid configurations and the general conjecture remain open.

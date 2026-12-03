@@ -173,3 +173,11 @@ These are mathematical results for the stated ideal counting experiment, not exp
 - [First bounded-Lipschitz modulus](pass504-diffuse-stability.md), [fixed-band consistency rate](pass504-fixed-band-modulus.md), and [replay](verify_pass504_extrapolation.py). A density cap makes the exact reflection proof quantitatively stable.
 - [Sharper direct interpolation](pass505-near-log-stability.md), [widening-band acquisition](pass505-growing-band.md), and [replay](verify_pass505_lemmas.py). A polynomially widening scan gives near inverse-log calibration error with the stated guard.
 - [Known-profile modulus](pass506-known-profile-stability.md), [near shot-noise calibration](pass506-near-shot-noise.md), and [replay](verify_pass506_representer.py). The faster result assumes the inner aperture is calibrated. These are ideal statistical upper bounds, not hardware results or sharp lower bounds.
+
+### What the calibration reference must measure
+
+- [Finite aperture moments](pass507-moment-calibrated-aperture.md) or [aperture-coordinate samples](pass507-sampled-profile-calibration.md) suffice for near shot-noise precision under a fixed lower-density guard. [Exact replay](verify_pass507_moments.py).
+- [Direct detuning samples](pass508-direct-jitter-calibration.md) yield the shot-noise rate at preset logarithmic science bandwidth without knowing the aperture shape. The [matching lower bound](pass508-calibration-lower-bound.md) assumes the class permits an inner atom and an unknown baseline. [Replay](verify_pass508_reference.py).
+- [Known additive readout noise](pass509-noisy-jitter-reference.md) preserves the rate under its stated finite-multiplicity and moment guards; [deterministic rounding](pass509-rounded-jitter-reference.md) introduces an exact resolution floor in the atom-inclusive, free-baseline class. [Exact replay](verify_pass509_reference.py).
+
+These are results for the stated ideal receiver model, not claims about an operating instrument or measured axion mass.

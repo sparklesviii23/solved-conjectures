@@ -65,3 +65,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Mixed neutral growth](mixed-neutral-growth.md) · [replay](verify_mixed_neutral_growth.js). Alternating E runs and B/D spacers with at most one switch gives a growth guarantee when the upper fraction of reverse spacers is at most two fifths. This excludes cycles in that class; it does not establish an escaping seed.
 
 [Charge individual reverse changes](reverse-switch-charge.md) · [replay](verify_reverse_switch_charge.js). A weighted pair of conserved forms gives stretched-exponential growth with arbitrary-length mixed spacers when direct D-to-B changes average at most one per E-run. This does not resolve Conway.
+
+[Common-height plateaus and four-phase growth](neutral-common-height-plateaus.md) · [exact replay](verify_neutral_common_height_plateaus.js). A nonrepeating equal-height segment using the two stated phases lasts \(O(H^{1/4})\); a separate growth criterion permits all four neutral letters under explicit frequency conditions. This does not resolve Conway.
