@@ -189,3 +189,11 @@ These are results for the stated ideal receiver model, not claims about an opera
 - [Sharp preset menu size](pass512-finite-comparator-menu.md) and [calibrated misclassification correction](pass512-biased-comparator.md) · [exact replay](verify_pass512_comparators.py). A menu of K thresholds has an order 1/(K+1) floor in the atom-inclusive model.
 
 These are ideal receiver results, not experimental calibration or axion-mass inference.
+
+### Active comparator calibration
+
+- [Finite atomic reference](pass513-active-atom-reference.md) and [matching threshold-count lower bound](pass513-adaptive-threshold-lower.md): order log M distinct adaptive thresholds suffice and are needed in the stated reference class. [Exact replay](verify_pass513_active.py).
+- [Mixed atomic and Lipschitz reference](pass514-mixed-adaptive-reference.md) and [deterministic floor](pass514-deterministic-smooth-floor.md): antithetic randomized quadrature handles the smooth part after atom localization. [Exact replay](verify_pass514_quadrature.py).
+- [Sharp randomized threshold lower bound](pass515-randomized-sharp-floor.md) and [smooth sample bound](pass515-smooth-reference-sample-bound.md): in the specified Lipschitz detuning model with an admitted inner atom, the randomized threshold error term has order (K+1)^(-5/2), even with a known baseline. [Exact replay](verify_pass515_hiding.py).
+
+These are ideal receiver results, not instrument validation.

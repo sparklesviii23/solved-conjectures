@@ -149,3 +149,7 @@ The [seven-point follow-ups](../../results/graph-theory/stanley-two-switching-cl
 ### Update 32 · Close the seven-point graph-compatible branch
 
 The [Cartesian occupancy proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/seven-point-cartesian-closure.md) changes the support count after compression into a low-degree polynomial bound. It excludes the last linked-pair configuration under the same affine and exterior assumptions. This closes the scoped seven-point branch, not the general conjecture.
+
+### Update 33 · Extend the support method to larger fibers
+
+The [prime-fiber and nine-point updates](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#beyond-seven-points) rule out transitive cases in five larger prime degrees and narrow the nine-point partitions. The transitive prime-degree results do not cover the remaining nontransitive fibers at those sizes.

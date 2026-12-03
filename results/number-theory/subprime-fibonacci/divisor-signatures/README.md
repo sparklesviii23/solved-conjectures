@@ -69,3 +69,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Common-height plateaus and four-phase growth](neutral-common-height-plateaus.md) · [exact replay](verify_neutral_common_height_plateaus.js). A nonrepeating equal-height segment using the two stated phases lasts \(O(H^{1/4})\); a separate growth criterion permits all four neutral letters under explicit frequency conditions. This does not resolve Conway.
 
 [Prime-output sieve for equal-height plateaus](neutral-plateau-prime-output-sieve.md) · [exact replay](verify_neutral_plateau_prime_output_sieve.js). True primality restrictions improve the quarter-power time bound when the conserved height satisfies the stated coprimality guards. General eventual cycling remains open.
+
+[Bridges between long equal-height streaks](neutral-long-streak-bridges.md) · [exact replay](verify_neutral_long_streak_bridges.js). Actual prime-output conditions force a long gap between two stated phase streaks under explicit coprimality guards. This supplies a necessary condition, not a proof of Conway.

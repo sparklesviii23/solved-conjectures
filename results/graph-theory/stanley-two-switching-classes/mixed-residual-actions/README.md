@@ -66,3 +66,8 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 
 - [Two-triple reduction](seven-point-sextet-triple-partition.md) excludes the remaining triple-part case without requiring aligned links.
 - [Cartesian occupancy bound and final closure](seven-point-cartesian-closure.md) excludes the last three-pair case, regardless of component size or part holonomy. Under the fixed-exterior, full-translation hypotheses, every seven-point graph-fiber case is now excluded. Larger fibers and unrestricted Stanley remain open.
+
+### Beyond seven points
+
+- [Transitive eleven- and thirteen-point fibers](transitive-eleven-thirteen.md) and [the seventeen-, nineteen- and twenty-three-point cases](transitive-higher-prime-fibers.md) use the prime-degree link reduction and weighted Cartesian support. The result requires transitivity, full translations and the stated fixed-exterior assumptions.
+- [Nine-point partition reduction](nontransitive-nine-point.md) and [two more six-orbit exclusions](nine-point-six-with-small-parts.md) leave five partitions in the stated graph setting. Full Stanley stays open.
