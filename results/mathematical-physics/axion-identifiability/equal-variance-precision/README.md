@@ -167,3 +167,9 @@ These are mathematical results for the stated ideal counting experiment, not exp
 - [Coherent nonsymmetric jitter correction](pass501-coherent-nonsymmetric.md) and [moment-matched timing](pass501-moment-matched-timing.md) · [replay](verify_pass501_coherent.py). The augmented receiver can use conjugate observations to double the interpolation nodes.
 - [Joint atomic aliases](pass502-joint-jitter-alias.md) and [known-baseline cases](pass502-known-baseline.md) · [replay](verify_pass502_joint.py). Distinct jitter worlds can match both the auxiliary pilots and the science scan in the stated cases.
 - [Diffuse exact identification](pass503-diffuse-exact-jitter.md) and [statistical limitation](pass503-diffuse-statistical-limit.md) · [replay](verify_pass503_reflections.py). An infinitely supported inner aperture can identify the full detuning law, but smoothness alone does not ensure uniform statistical calibration. These are ideal-model proofs, not apparatus or axion-mass inference.
+
+### Quantitative diffuse calibration
+
+- [First bounded-Lipschitz modulus](pass504-diffuse-stability.md), [fixed-band consistency rate](pass504-fixed-band-modulus.md), and [replay](verify_pass504_extrapolation.py). A density cap makes the exact reflection proof quantitatively stable.
+- [Sharper direct interpolation](pass505-near-log-stability.md), [widening-band acquisition](pass505-growing-band.md), and [replay](verify_pass505_lemmas.py). A polynomially widening scan gives near inverse-log calibration error with the stated guard.
+- [Known-profile modulus](pass506-known-profile-stability.md), [near shot-noise calibration](pass506-near-shot-noise.md), and [replay](verify_pass506_representer.py). The faster result assumes the inner aperture is calibrated. These are ideal statistical upper bounds, not hardware results or sharp lower bounds.

@@ -51,3 +51,8 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 
 - [Linked transitive case](linked-five-point-closure.md) · [exact integer replay](verify_linked_five_point_closure.js). Every profile of size at least eight forces at least ten profiles in a nine-component system.
 - [Nontransitive reduction](five-point-nontransitive-reduction.md) and [paired-case closure](five-point-paired-closure.md) · [exact replay](verify_five_point_paired_closure.js). The remaining paired cases would force 13 to be divisible by 3. This completes the stated five-point graph-compatible branch, not the general conjecture.
+
+## Follow-up · Seven-point graph fibers
+
+- [Independent odd fibers and the transitive seven-point result](transitive-seven-point.md). This eliminates the transitive branch under the same affine and graph-stabilizer hypotheses.
+- [Nontransitive partitions](nontransitive-seven-point.md). Eleven of the fourteen nontransitive kernel partitions are excluded. The 6+1, 4+2+1 and 3+3+1 cases remain open.

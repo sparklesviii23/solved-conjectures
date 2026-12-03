@@ -63,3 +63,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Required phase changes in an escaping neutral tail](neutral-phase-switches.md) · [exact arithmetic replay](verify_neutral_phase_switches.js). The run count through token n must grow at least on the order of its square root, with a stronger bound for a word of low factor complexity. This does not resolve Conway’s conjecture.
 
 [Mixed neutral growth](mixed-neutral-growth.md) · [replay](verify_mixed_neutral_growth.js). Alternating E runs and B/D spacers with at most one switch gives a growth guarantee when the upper fraction of reverse spacers is at most two fifths. This excludes cycles in that class; it does not establish an escaping seed.
+
+[Charge individual reverse changes](reverse-switch-charge.md) · [replay](verify_reverse_switch_charge.js). A weighted pair of conserved forms gives stretched-exponential growth with arbitrary-length mixed spacers when direct D-to-B changes average at most one per E-run. This does not resolve Conway.
