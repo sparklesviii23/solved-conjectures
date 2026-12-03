@@ -1,0 +1,7 @@
+## Turn 1. Question and test
+
+For a prescribed even n ≥ 10, sieve the candidate primes p ≤ n/2 by the prime divisors of n-p. Does the sum of the individual exclusion counts always stay below the candidate count? Success is either a proof of that strict inequality or a reproducible obstruction. Test n ≡ 2 modulo 2310, where 3, 5, 7 and 11 each exclude a nonzero residue class. Replay the written density calculation with python3 replay.py. Check separately whether keeping the union gives an exact criterion.
+
+Result. The exact union criterion holds for every prescribed even n ≥ 10, with all earlier admissible inputs handled separately. The proposed first-order inequality fails already at n=2310002 and along an infinite progression. More generally it fails after any fixed finite preliminary sieve on a progression depending on the sieve. See sieve-obstruction.md for the proof and fixed-modulus hypotheses. The failed assumption was that the sum of divisibility counts leaves a positive margin. Multiple divisors of one complement consume the margin repeatedly.
+
+Replay scope. replay.py enumerates all reduced residues 0 through 1154 and all primes 2 through 1155001, inclusive, using gcd and Eratosthenes respectively. Output is in replay.json. An independent run of python3 independent.py reproduced 89662 candidates and 91183 incidences via trial division. The written proof does not extrapolate from this sample. Next estimate the disjoint counts indexed by the least prime factor, with an input-dependent split at the cube root.

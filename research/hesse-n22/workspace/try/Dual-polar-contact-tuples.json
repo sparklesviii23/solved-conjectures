@@ -1,0 +1,45 @@
+{
+  "dimension_3_Hesse": {
+    "rays": "X^x Z^z (0,1,-1)/sqrt(2), x,z=0,1,2; X cyclic, Z=diag(1,omega,omega^2), omega=exp(2 pi i/3)",
+    "frame_weights": "1/3",
+    "costs": "I-P_i",
+    "canonical_threshold": "(1+4 cos(pi/9))/6"
+  },
+  "dimension_3_alternate_SIC": {
+    "rays": "Replace the Hesse seed by (0,1,1)/sqrt(2), with the same labels",
+    "frame_weights": "1/3",
+    "costs": "I-P_i",
+    "canonical_threshold": "((3/4)r(3/8)+(1/12)r(1/8)+4/9-1)/2; r(D) is (tr sqrt Gram)^2/3, see note",
+    "optimized_sampling_threshold_on_this_witness": "5/6"
+  },
+  "dimension_3_flagged_tetrahedron": {
+    "Q": "diag(1,1,0)",
+    "F": "diag(0,0,1)",
+    "P_i": "Embed (I_2+n_i.sigma)/2 in Q; n_i are the four sign triples with product +1, divided by sqrt(3)",
+    "effects": ["P_i/2 for four useful labels", "F for the flag"],
+    "h": "sqrt(2/3)",
+    "v": "(1+h)/(4-2h)",
+    "q": "(1-v)/3",
+    "costs": ["v*(Q-P_i)+q*(2*h-1)*F", "(v*(1-h)+q*(1-2*h))*Q"],
+    "ceiling": "v, for arbitrary independent-triple diagonal-weighted polars, any sampling, and all binary strategies"
+  },
+  "dimension_4_flagged_Hesse": {
+    "Q": "diag(1,1,1,0)",
+    "F": "diag(0,0,0,1)",
+    "P_i": "Embed the nine dimension_3_Hesse projectors in Q",
+    "effects": ["P_i/3", "F"],
+    "e,m,h": "Increasing positive roots of 8x^6-24x^4+18x^2-3",
+    "u": "(h+m)/(3-e)",
+    "t": "(4*u^2-1)/3",
+    "b": "-17/25",
+    "c": "(1-t)*(1+4*b+e)/4",
+    "y": "t*(1+b)+c",
+    "costs": ["t*(Q-P_i)-(t*(b+e)+c)*F", "y*Q"],
+    "K": "3*b+e+(3-e)*u^2",
+    "B": "3*b+(h+m+e)^2/3",
+    "s": "2*t-t*(b+e)-c",
+    "sf": "3*y",
+    "polar_and_repetitions_ceiling": "t-4*t*(K-B)/(3*s+sf)",
+    "tilted_threshold": "t"
+  }
+}

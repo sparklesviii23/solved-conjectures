@@ -1,0 +1,31 @@
+## Turn 1. Question and test
+
+For a prescribed even n ≥ 10, sieve the candidate primes p ≤ n/2 by the prime divisors of n-p. Does the sum of the individual exclusion counts always stay below the candidate count? Success is either a proof of that strict inequality or a reproducible obstruction. Test n ≡ 2 modulo 2310, where 3, 5, 7 and 11 each exclude a nonzero residue class. Replay the written density calculation with python3 replay.py. Check separately whether keeping the union gives an exact criterion.
+
+Result. The exact union criterion holds for every prescribed even n ≥ 10, with all earlier admissible inputs handled separately. The proposed first-order inequality fails already at n=2310002 and along an infinite progression. More generally it fails after any fixed finite preliminary sieve on a progression depending on the sieve. See sieve-obstruction.md for the proof and fixed-modulus hypotheses. The failed assumption was that the sum of divisibility counts leaves a positive margin. Multiple divisors of one complement consume the margin repeatedly.
+
+Replay scope. replay.py enumerates all reduced residues 0 through 1154 and all primes 2 through 1155001, inclusive, using gcd and Eratosthenes respectively. Output is in replay.json. An independent run of python3 independent.py reproduced 89662 candidates and 91183 incidences via trial division. The written proof does not extrapolate from this sample. Next estimate the disjoint counts indexed by the least prime factor, with an input-dependent split at the cube root.
+
+## Turn 2. Question and test
+
+For even n ≥ 10 let S be the number of prime p ≤ n/2 whose complement has no prime factor at most the cube root of n−2. Bound its composite part by counting ordered-by-size prime pairs r ≤ s above the cutoff with 2 ≤ n−rs ≤ n/2. Can replacing primality of n−rs by oddness and coprimality to n still give a strict upper bound below S? Success is a universal bound or an exactly replayed violating input, together with the exact unrelaxed reduction. Test powers of two, where the coprimality filter costs nothing on odd candidates. Replay with python3 cube_replay.py and python3 cube_replay.py --independent.
+
+Result. cube-reduction.md gives the exact identity G=S−D for every even n ≥ 10 and checks the three smaller admissible inputs. For powers of two the odd, coprime relaxation U of D fails to prove positivity: at 1024, U=42 exceeds S=31, though D=9. Moreover S=o(n/log n) and U is bounded below by a positive multiple of n/log n along all sufficiently large powers of two. The lost primality condition on n−rs matters even after repeated exclusions have been eliminated.
+
+Reproduction. python3 cube_replay.py uses Eratosthenes and enumerates ordered-by-size prime factors for n=2^k, 4 ≤ k ≤ 16, reporting the first failed strict bound in cube-witness.json. python3 cube_replay.py --independent replays that input by trial division on each p and n−p for 2 ≤ p ≤ 512. It returned (31, 9, 42, 22) for (S,D,U,G). The earlier scorer in replay.py counts four fixed congruences, which do not give D; the new scorer uses the same exact prime-sieve method. The next bound should retain arithmetic information on n−rs using a growing sieve on that variable.
+
+## Turn 3. Question and test
+
+Does the two-sided cube-root sieve certify G(n)>0 by G(n)>E(n), with E the unordered rough-semiprime plus rough-semiprime count? Prove the exact excess formula, search for a violating input, and test the weaker analytic prediction that the ratio of the sums of E and G over even X<n≤2X tends to (log 2)^2. Success for the latter requires a proof controlling the input-dependent cutoff and diagonal, not an observed trend. Reproduce the finite test with python3 two_sided.py and python3 two_sided.py --independent.
+
+Result. two-sided-reduction.md proves S−V=G−E for all even n≥10 and a positive asymptotic for the total margin on every sufficiently large dyadic interval. In fact the ratio of the E and G totals tends to (log 2)^2. The proof uses the prime number theorem on single-variable counts and counts pairs in rectangles, squeezing the variable cube-root cutoff between two fixed multiples of X^(1/3). This gives a theorem about an average of the proposed certificate; the passage to each prescribed n remains unjustified.
+
+Finite audit. All even n from 10 to 4096 inclusive were checked by reflected bit sets of primes and rough semiprimes. The second run used independent trial factorization of both summands. Both replay commands above reproduce two-sided-counts.json, including minimum gap 1. No falsifying input found. Next examine the signed convolution pointwise. Fixed-scale rectangle counts alone cannot bound a single line of constant sum.
+
+## Turn 4. Question and test
+
+For each even n ≥ 10, zero-pad the two summand indicators on the group of size M=2n. Can the zero Fourier mode plus the exact diagonal exceed the sum of the magnitudes of all remaining modes? More generally, how many individual modes must retain their signs before such a bound can be positive? Test via Parseval on the two indicators, with a finite integer certificate at n=1024 independently factored by trial division. Success is a pointwise bound or an obstruction with explicit scope. Replay with python3 fourier_replay.py and python3 fourier_replay.py --independent.
+
+Result. fourier-obstruction.md proves that for M=2n the triangle certificate with K exact modes requires at least ((1−log 2)/(1+(log 2)^2)+o(1)) log n modes. The lower bound on total magnitude comes from Parseval, not sampled phases. A separate exact obstruction at the unsupported sum 0 shows that keeping only modes of denominator dividing n fails for every multiple of 8 ≥16, regardless of their number. These facts concern a lower-bound strategy; they place no upper bound on the actual Goldbach count.
+
+Finite replay. On the single input n=1024 the two commands above classified every integer in [2,1022] and reproduced fourier-witness.json. Even the zero-plus-parity certificate is at most −119068 in unnormalized units while G−E=20. The failed assumption was that unsigned spectral tails can be absorbed by a few large modes. Next group signed adjacent frequencies before bounding and retain the phase variation between sums 0 and n.

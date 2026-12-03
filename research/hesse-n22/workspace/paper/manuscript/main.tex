@@ -1,0 +1,1523 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,graphicx,xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Filled in by the verification worker from VERIFICATION_REPORT.txt.
+\newcommand{\replaysummary}{The verifier manifest has $71$ entries. The $70$
+entries that use only the Python standard library were replayed with
+\texttt{python3 -IS}, each from a fresh empty temporary directory, and all $70$
+passed (exit status~$0$ and the expected key output line; recorded in
+\src{VERIFICATION_REPORT.txt}). Every verifier cited in this paper as
+certifying a statement is among these $70$. The remaining entry, \src{verify_hesse_interior.py}, requires the
+third-party package SymPy and is not part of the zero-dependency replay; no
+statement of this paper rests on it. Run once separately with SymPy~1.14.0
+supplied by \texttt{uv} (Python~3.13.5, empty working directory), it exited
+successfully and reported both of its certificates as passed.}
+% ---------------------------------------------------------------------------
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dv}{D_v}
+\newcommand{\vstar}{v^{*}}
+\newcommand{\tthree}{t_3}
+\newcommand{\tfour}{t_4}
+\newcommand{\C}{\mathbb{C}}
+\DeclareRobustCommand{\src}[1]{\path{#1}}
+\emergencystretch=3em
+\allowdisplaybreaks
+\newcommand{\Sref}[1]{Section~\ref{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Numerical observation (floating point)}
+
+\title{Certified bounds, extremality results and obstructions for\\
+projective simulability of depolarised qutrit and ququart measurements}
+\author{[Author names to be added]}
+\date{Draft of 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A positive-operator-valued measure (POVM) is projectively simulable if it is a
+classical mixture of projective measurements followed by classical
+post-processing. For a POVM $E$ on $\C^d$ let $\vstar(E)$ be the largest
+visibility at which the depolarised POVM is projectively simulable, and let
+$v_d=\inf_E \vstar(E)$. Cobucci et al.\ conjectured that the worst qutrit
+measurement is the Hesse SIC, with $\vstar=\tthree=(1+4\cos(\pi/9))/6$, and that
+the worst ququart measurement is the Hesse SIC with an orthogonal flag, whose
+threshold $\tfour\approx 0.782330022833$ is determined exactly below.
+\textbf{We do not resolve them. The unrestricted statements $v_3=\tthree$,
+$v_3\ge 3/4$ and $v_4=\tfour$ all remain open.}
+This paper reports what a machine-checkable research archive does certify.
+(i) Exact thresholds: $\tfour$ is the unique root in
+$(0.78233002283305,\,0.78233002283306)$ of an explicit irreducible sextic, and
+several tetrahedral landmarks and the ququart Weyl--Heisenberg SIC are
+enclosed. (ii) Restricted extremality: among Weyl--Heisenberg covariant qutrit
+measurements the Hesse SIC is a minimiser, and among their flagged ququart
+extensions the flagged Hesse measurement is a minimiser. (iii) Unrestricted
+lower bounds $v_3\ge 177/250$ and $v_4\ge 3/5$, with stronger bounds for
+jointly real, low-outcome and corank-one measurements. (iv) Structural
+exclusions: reducible qutrit measurements, ququart measurements with common
+blocks of sizes $1,1,2$ or $2,2$, near-sharp qutrit measurements and a
+quaternionic ququart class lie strictly above the Hesse benchmarks. (v) Local minimality of the Hesse and flagged Hesse
+measurements, with explicit radii. (vi) A set of certified obstructions showing
+that several natural proof strategies cannot reach $3/4$, including an exact
+refutation of a squared-determinant partition law. Every statement marked
+certified is replayed by a standard-library Python verifier using exact
+rational or outward-rounded interval arithmetic.
+\end{abstract}
+
+\tableofcontents
+
+%=============================================================================
+\section{Introduction and summary}\label{sec:intro}
+%=============================================================================
+
+\subsection{The problem}
+Let $E=(E_a)_{a=1}^n$ be a POVM on $\C^d$: $E_a\succeq 0$ and $\sum_a E_a=I$.
+Write
+\[
+  \Dv(X)=vX+(1-v)\tr(X)\,I/d ,\qquad 0\le v\le 1,
+\]
+for the depolarising map and $\Dv(E)=(\Dv(E_a))_a$. A POVM is
+\emph{projectively simulable} if it lies in the convex hull of POVMs of the form
+$F_a=\sum_r q(a|r)\,U_r$, where $(U_r)$ are the rank-one projectors of an
+orthonormal basis and $q$ is a stochastic map; outcome labels are retained
+throughout. This notion, and the fact that not every POVM is projectively
+simulable, are due to Oszmaniec, Guerini, Wittek and
+Ac\'in~\cite{Oszmaniec2017}, who also gave an exact semidefinite
+characterisation for qutrits.
+
+\begin{definition}\label{def:vstar}
+The \emph{depolarising projective-simulability threshold} of $E$ is
+\[
+  \vstar(E)=\max\{v\in[0,1] : \Dv(E)\ \text{is projectively simulable}\},
+\]
+and the \emph{universal threshold} in dimension $d$ is $v_d=\inf_E \vstar(E)$,
+the infimum being over all finite POVMs on $\C^d$.
+\end{definition}
+
+For qubits the universal visibility is $\sqrt{2/3}$, following
+Hirsch et al.~\cite{Hirsch2017} (see also~\cite{Cobucci2025}); it is attained
+by the equal-trace tetrahedron. In
+general dimension, Kotowski and Oszmaniec~\cite{Kotowski2025} proved that a
+dimension-independent visibility suffices. For $d=3$ and $d=4$,
+Cobucci et al.~\cite{Cobucci2025} found numerically that the least simulable
+qutrit measurement is one particular SIC (the Hesse SIC) and that the least
+simulable ququart measurement is not a SIC but a ten-outcome ``flagged''
+measurement; a hierarchy of relaxations is described by
+Brinster et al.~\cite{Brinster2025}. The value $\tthree$ for the Hesse SIC is
+already stated in~\cite{Cobucci2025}, which reports the flagged threshold
+numerically. We study the following three statements:
+\begin{align}
+  v_3 &= \tthree := \frac{1+4\cos(\pi/9)}{6}\approx 0.793128413857, \tag{N22-a}\label{N22a}\\
+  v_3 &\ge 3/4 \quad\text{(a weaker benchmark)}, \tag{N22-b}\label{N22b}\\
+  v_4 &= \tfour \approx 0.782330022833 . \tag{N22-c}\label{N22c}
+\end{align}
+Statements \eqref{N22a} and \eqref{N22c} are the conjectures
+of~\cite{Cobucci2025}; \eqref{N22b} is an intermediate benchmark used in the
+research archive and is not taken from the literature. The tags follow the
+archive's working name for this problem, ``Open Quantum Problems N22''. We
+could not locate a citable public source for that designation, so it is quoted
+here without a reference and nothing in this paper depends on it.
+
+\medskip
+\noindent\fbox{\parbox{0.97\textwidth}{\textbf{Status.} None of
+\eqref{N22a}, \eqref{N22b}, \eqref{N22c} is proved or disproved in this paper.
+The unrestricted statements $v_3=\tthree$, $v_3\ge 3/4$ and $v_4=\tfour$ remain
+open. Every extremality statement below is restricted to an explicitly named
+class of measurements, witnesses, or neighbourhoods. The best unrestricted
+enclosures certified here are
+\[
+  \tfrac{177}{250}\ \le\ v_3\ \le\ \tthree ,\qquad
+  \tfrac35\ \le\ v_4\ \le\ \tfour .
+\]}}
+
+\subsection{Nature of the evidence}
+The results come from a research archive consisting of proof notes and
+verifiers. We use three status labels, also recorded per claim in the
+accompanying file \src{claims.tsv}:
+\begin{itemize}
+\item \emph{certified}: an exact rational or outward-rounded interval
+computation that is replayed by a verifier named in the source note;
+\item \emph{analytic}: a hand proof written in the source note (possibly with
+its arithmetic identities re-checked exactly);
+\item \emph{float}: a floating-point diagnostic. Such items are never stated as
+theorems here; they appear only in environments headed ``Numerical observation
+(floating point)''.
+\end{itemize}
+Proofs below are sketches of a few sentences with a pointer to the source note
+(paths are relative to the archive directory \src{try/}) and to the verifier.
+A decimal with a trailing ellipsis, such as $0.79845220447136\ldots$, is a
+truncation of an exactly specified algebraic number, copied from the source.
+
+\subsection{Master table}
+Table~\ref{tab:master} maps each main result to its certified bound and the
+verifier file named by the source note.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\caption{Results, bounds and verifiers. ``Restricted'' results do not bound
+$v_3$ or $v_4$.}\label{tab:master}\\
+\toprule
+Result & Certified statement & Verifier (in \src{try/})\\
+\midrule
+\endfirsthead
+\toprule
+Result & Certified statement & Verifier (in \src{try/})\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:hesse3} & Hesse SIC: $\vstar=\tthree$ & \src{tilted-planted/verify_tilt.pyz}\\
+Thm.~\ref{thm:t4} & Flagged Hesse: $\vstar=\tfour\in(0.78233002283305,0.78233002283306)$ & \src{verify_threshold.py}\\
+Prop.~\ref{prop:tetra} & Flagged tetrahedra: $0.79845220447136\ldots$ ($d=3$), $0.78558330492978\ldots$ ($d=4$) & \src{ququart-refutation-hunt/verify_ququart_hunt.pyz}\\
+Prop.~\ref{prop:sic4} & Ququart WH SIC: $\vstar\in[0.825489,0.825496]$ & \src{ququart-refutation-hunt/verify_ququart_hunt.pyz}\\
+Thm.~\ref{thm:wh} & WH-covariant qutrit POVMs: $\vstar\ge\tthree$; flagged: $\vstar\ge\tfour$ (restricted) & \src{verify_global.pyz}\\
+Thm.~\ref{thm:v3} & $v_3\ge 177/250$ (unrestricted) & \src{qutrit-075/verify_qutrit_075.pyz}\\
+Thm.~\ref{thm:v4} & $v_4\ge 3/5$ (unrestricted) & \src{free-mass-cover/ququart/transfer/verify_transfer.pyz}\\
+Thm.~\ref{thm:real} & Jointly real: $29/40$ ($d=3$), $61/100$ ($d=4$); few outcomes: $0.7583$, $29/40$, $0.71$ & \src{free-mass-cover/verify_free_mass_cover.pyz}\\
+Thm.~\ref{thm:corank} & Rank-one, $d+1$ outcomes: $41/50$ ($d=3$), $4/5$ ($d=4$) & \src{verify_low_outcome.pyz}\\
+Thm.~\ref{thm:reducible} & Reducible: $793253/1000000$ ($d=3$), $782441/1000000$ ($d=4$) & \src{reducible/verify_reducible.pyz}\\
+Cor.~\ref{cor:slab} & Effect norm $\ge 1-3\times10^{-17}$ implies $\vstar\ge 793129/1000000$ & \src{reducible/verify_reducible.pyz}\\
+Thm.~\ref{thm:quat} & Two-plane reducible $0.782441$; quaternionic $0.784$ ($d=4$) & \src{joint-certificates/verify_joint_certificates.pyz}\\
+Thm.~\ref{thm:witness} & Sharp flagged-Hesse witness family at $\tfour$ & \src{directional-selection/verify_directional_selection.pyz}\\
+Thm.~\ref{thm:costs} & Rank-one costs $4/\sqrt{21}$, $2087/2500$; isotropic costs $19/25$, $15863/20000$ & \src{directional-selection/verify_directional_selection.pyz}\\
+Thm.~\ref{thm:local3} & Qutrit Hesse: strict local minimum, radius $10^{-60}$ & \src{variational/verify_variational.pyz}\\
+Thm.~\ref{thm:local4} & Flagged Hesse: local minimum, radius $10^{-60}$; splits $n\le16$ & \src{verify_ridge.py}, \src{verify_split.py}\\
+Thm.~\ref{thm:bridges} & Bridges: $\tfour+t^2/25$; $0.7851$; tube $1/4000$ & \src{ququart-refutation-hunt/verify_ququart_hunt.pyz}\\
+Thm.~\ref{thm:phase} & Phased SIC contacts pass at $3/4$ for all costs & \src{polar-majorant-075/verify_polar_majorant.pyz}\\
+Thm.~\ref{thm:clockcurve} & Phased SICs: exact clock curve $\ge\tthree$; tube $1/12000$ & \src{qutrit-clock-84-test/verify_clock_84.pyz}\\
+Thm.~\ref{thm:weights} & Near-equal contact weights: $143/200$, $29/40$ & \src{qutrit-moment-profile/verify_moment_profile.pyz}\\
+Thm.~\ref{thm:fivefold} & Fivefold trace gap passes at $143/200$ & \src{qutrit-star-joint-0715/verify_star_joint_0715.pyz}\\
+Thm.~\ref{thm:triple} & Single triple: $V(t)$; $3/4$ iff $t\le(\sqrt{88}-1)/24$ & \src{qutrit-clock-rounding/verify_clock.pyz}\\
+Thm.~\ref{thm:gurvits} & Partition normaliser $Z\ge 4096/729$ & \src{qutrit-pair-library/verify_partitions.pyz}\\
+Thm.~\ref{thm:d2} & Squared-determinant law $\le 0.623243168$ on one frame & \src{qutrit-d2-global/verify_d2_global.pyz}\\
+Prop.~\ref{prop:clockceil} & 84-clock library: $[0.762245,0.763248]$ on one frame & \src{qutrit-clock-84-test/reducible-limit/verify_coupled.py}\\
+Prop.~\ref{prop:haar} & Haar power laws $<0.665$, Gibbs $<0.699$ on Hesse & \src{gibbs-weingarten/verify_gibbs.pyz}\\
+\end{longtable}}
+
+%=============================================================================
+\section{Exact thresholds and landmarks}\label{sec:landmarks}
+%=============================================================================
+
+Let $X$ be the cyclic shift and $Z=\mathrm{diag}(1,\omega,\omega^2)$ with
+$\omega=e^{2\pi i/3}$ on $\C^3$. The \emph{Hesse SIC} consists of the nine
+effects $P_j/3$, where $P_j$ projects onto $h_j=X^xZ^z(0,1,-1)/\sqrt2$ with
+$j=x+3z$. The projectors have Hilbert--Schmidt Gram matrix $(3I+J)/4$, where $J$
+is the all-ones matrix. The \emph{flagged Hesse} measurement on
+$\C^4=\C^3\oplus\C$ has the ten effects $P_j/3$ (on the qutrit block) and the
+flag projector $F$.
+
+\begin{theorem}[Qutrit Hesse SIC]\label{thm:hesse3}
+The Hesse SIC has $\vstar=\tthree=(1+4\cos(\pi/9))/6$, which is the largest root of
+$72t^3-36t^2-18t+1$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Each of the $72$ linearly independent Hesse triples has ray matrix with
+singular values the positive roots of $8x^6-24x^4+18x^2-3$, and
+$\sqrt G$ has constant diagonal for its Gram matrix $G$. The polar basis of a
+triple, twirled with its labels over the Clifford group, gives the simulation.
+For the witness $W_i=P_i$ the majorant $k\sqrt{HH^*}$ with
+$k=\tr\sqrt G/3$ dominates each selected projector by a rank-one inverse test;
+dependent triples and repeated labels score at most two. The ceiling is
+$3k^2=1+2\tthree$. Sources: \src{tilted-planted/Tilted-planted.md},
+\src{variational/Local-curvature.md}; replayed by \src{tilted-planted/verify_tilt.pyz}.
+\end{proof}
+
+\begin{theorem}[Flagged Hesse]\label{thm:t4}
+The flagged Hesse measurement $H$ has $\vstar(H)=\tfour$, the unique root in
+$(0.78233002283305,\,0.78233002283306)$ of
+\begin{multline*}
+1326634929\,v^6-1571541750\,v^5+13239855\,v^4\\
+{}+342101772\,v^3-456705\,v^2-14959926\,v-384191 ,
+\end{multline*}
+and this sextic is the minimal polynomial of $\tfour$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+With $d<m<h$ the positive roots of $8x^6-24x^4+18x^2-3$, put
+$u=(h+m)/(3-d)$ and $v=(4u^2-1)/3$. An explicit algebraic basis, in which three
+SIC-labelled columns are tilted into the flag with parameter $u$, is twirled
+over the $216$ qutrit projective Clifford symmetries and both flag signs; this
+gives exact simulation. For the ceiling one uses the witness
+$W_i=P_i+bI+dF$, $W_f=0$ with $b=-17/25$. For the independent-triple pattern an
+explicit majorant gives the bound $3b+d+(3-d)u^2$, attained by the seed. The
+other $14$ symmetry classes among all $715$ unordered four-column label
+multisets are excluded by rational dual matrices tested with Sylvester's
+criterion. Polynomial elimination, a factorisation check and exclusion of
+low-degree factors modulo $7$ give minimality. Source: \src{Exact-threshold.md};
+verifier \src{verify_threshold.py}.
+\end{proof}
+
+\begin{proposition}[Tetrahedral landmarks]\label{prop:tetra}
+Let $P_i$ be the four tetrahedral qubit projectors, used with effects $P_i/2$,
+and append $\ell=d-2$ sharp orthogonal flags, $d\in\{3,4\}$. With
+\[
+x=\tfrac1{\sqrt3},\quad h=\sqrt{1-x^2},\quad k=2(d-1)-\ell(1-x),\quad
+L=2k-2\ell h^2,\quad q=\frac{L-\sqrt{L^2-4k^2x^2}}{2k^2},
+\]
+the threshold is $1-dq$. Thus:
+\begin{enumerate}
+\item the five-outcome qutrit ``tetrahedron with one flag'' has
+$\vstar=0.79845220447136\ldots$;
+\item the ququart tetrahedron with two sharp flags, with either separate or
+merged flag labels, has $\vstar=0.78558330492978\ldots$;
+\item the direct sum $\mathrm{SIC}_2\oplus\mathrm{SIC}_2$ of two qubit tetrahedra
+has the same threshold as in item~(2); this number lies in the interval
+\[(0.78558330492977,\ 0.78558330492980).\]
+\end{enumerate}
+All three exceed the corresponding Hesse benchmark.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Simulators are explicit two-column seeds tilted into a flag (or into the other
+block), twirled over the tetrahedral group. The ceilings use witnesses
+$P_i+gF$ with a qubit compression bound that is concave in the leakage, with
+tangent slope $-2g$. Sources:
+\src{ququart-refutation-hunt/cert/Calibration.md},
+\src{tilted-planted/Tilted-planted.md}, \src{Master-ladder.md}; verifiers
+\src{ququart-refutation-hunt/verify_ququart_hunt.pyz},
+\src{tilted-planted/verify_tilt.pyz}.
+\end{proof}
+
+\begin{proposition}[Ququart Weyl--Heisenberg SIC]\label{prop:sic4}
+For the ququart SIC generated by the fiducial of footnote~2
+of~\cite{Cobucci2025}, $\vstar\in[0.825489,\,0.825496]$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Lower endpoint: Gaussian-rational Cayley transforms give exact projective
+strategies whose Weyl twirl is compared with the target; the residual is
+realised by tensor-Pauli measurements. Upper endpoint: one Gaussian-rational
+matrix $Y$ generates witnesses $W_a=D_aYD_a^*$, and Weyl translation reduces
+the $3876$ label multisets to $252$ patterns, each closed by exact rational
+inequalities. Source: \src{ququart-refutation-hunt/cert/Calibration.md};
+verifier \src{ququart-refutation-hunt/verify_ququart_hunt.pyz}.
+\end{proof}
+
+\begin{remark}
+Since $\tfour<0.78558330492978\ldots<0.825489$, neither the ququart SIC nor the
+tetrahedral constructions are candidates for the ququart minimum. This agrees
+with the numerical findings of~\cite{Cobucci2025}.
+\end{remark}
+
+%=============================================================================
+\section{Weyl--Heisenberg covariant extremality}\label{sec:wh}
+%=============================================================================
+
+Let $D_j=X^xZ^z$, $j=x+3z$, be the nine qutrit Weyl operators. In this paper a
+\emph{Weyl--Heisenberg covariant qutrit POVM} is a nine-outcome POVM with
+labelled effects $D_j\rho D_j^*/3$ for a density matrix $\rho$ (the seed), and
+its \emph{flagged extension} adds one sharp flag effect on an orthogonal line
+in $\C^4$. All statements of this section are statements \emph{among
+Weyl--Heisenberg covariant measurements} in this sense.
+
+\begin{theorem}[Hesse is a minimiser on the Weyl--Heisenberg family]\label{thm:wh}
+For every unit vector $\varphi\in\C^3$ the POVM with the nine labelled effects
+$D_j|\varphi\rangle\langle\varphi|D_j^*/3$ is projectively simulable at
+visibility $\tthree$, and its orthogonal-flag extension to $\C^4$ is
+projectively simulable at $\tfour$. The same holds for mixed fiducial seeds, by
+convexity. Hence
+\begin{align*}
+  \vstar(E)&\ge\tthree &&\text{for every Weyl--Heisenberg covariant qutrit POVM }E,\\
+  \vstar(E\oplus F)&\ge\tfour &&\text{for its flagged extension } E\oplus F \text{ to } \C^4,
+\end{align*}
+with equality at $\varphi=(0,1,-1)/\sqrt2$. Thus, among Weyl--Heisenberg
+covariant measurements, the Hesse SIC and the flagged Hesse measurement are
+minimisers. Uniqueness of the minimising orbit is neither required nor
+asserted, and nothing is claimed for measurements outside this family.
+\end{theorem}
+\begin{proof}[Proof sketch]
+A Weyl operation and the order-$48$ stabiliser reduce $\varphi$ to a compact
+fundamental region in a four-real-parameter chart $y(z)$. Both problems are
+expressed through the same eight coordinates of an augmented trace-one seed,
+and a Frobenius ball of radius $1/10$ around $I/3$ is simulable by the universal
+qutrit bound $v_3>0.65$. Near the critical fiducials
+$(0,1,-e^{i\theta})/\sqrt2$, $\theta\in\{0,\pm2\pi/9\}$, an exact local patch of
+radius $\varepsilon<0.012$ is obtained from $24$ polar seeds. Elsewhere a
+dyadic box cover is used: at each corner the certificate exhibits rational
+template mixtures, and a multilinear interpolation identity whose remainder is
+a positive combination of two explicitly simulable states extends corners to
+whole boxes. The certificate has $31{,}804$ labelled basis templates and
+$12{,}838$ box-corner controls; the traversal returns $8{,}537$ excluded
+leaves, $477$ local leaves and $4{,}577$ interpolated leaves. Source:
+\src{WH-global-certificate.md}; verifier \src{verify_global.pyz}.
+\end{proof}
+
+\begin{remark}\label{rem:whpartition}
+For Weyl--Heisenberg covariant inputs, every projective simulation can be
+rewritten with partitions of the nine labels into three triples
+(\Sref{sec:partition}); with adaptive partition weights the partition threshold
+therefore equals the ordinary threshold on this family
+(\src{qutrit-pair-library/Partitions.tex}). Theorem~\ref{thm:wh} says nothing
+about measurements that are not Weyl--Heisenberg covariant.
+\end{remark}
+
+%=============================================================================
+\section{Unrestricted universal lower bounds}\label{sec:universal}
+%=============================================================================
+
+\subsection{Contact tuples}\label{sec:contact}
+All unrestricted bounds use the following reduction.
+
+\begin{definition}\label{def:contact}
+A \emph{contact tuple} in dimension $d$ consists of rank-one projectors $P_i$
+with weights $c_i>0$, $\sum_i c_iP_i=I$, and positive semidefinite \emph{costs}
+$A_i$ with $A_iP_i=0$. Write $s_i=\tr A_i$, $p_i=c_i/d$, normalise
+$\sum_ip_is_i=1$, and put $m=\min_is_i$. A labelled orthonormal basis with
+column projectors $U_r$ reporting labels $i_r$ has \emph{surplus}
+$\sum_r[(1-v)s_{i_r}/d-\tr(A_{i_r}U_r)]$. The tuple \emph{passes at} $v$ if some
+labelled basis has nonnegative surplus.
+\end{definition}
+
+\begin{proposition}[Contact reduction; analytic]\label{prop:contact}
+If $\Dv(E)$ is not projectively simulable for some POVM $E$ on $\C^d$, then
+there is a contact tuple with at most $d^2$ rays that does not pass at $v$.
+Consequently, if every contact tuple passes at $v$ then $v_d\ge v$; this covers
+arbitrary ranks, independent outcome splits and any finite number of labels.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Take a Helstrom optimum of a strictly separating witness after depolarisation
+and subtract the optimal common matrix; refine the optimum into rays in the
+kernels of its costs; a vertex of the feasible weight polytope has at most
+$d^2$ positive weights. Compactness and convex separation give the converse.
+Sources: \src{free-mass-cover/Result.md},
+\src{directional-selection/Strict-counterexamples.md}.
+\end{proof}
+
+\subsection{The main bounds}
+
+\begin{theorem}[Unrestricted qutrit bound]\label{thm:v3}
+Every finite complex qutrit POVM is projectively simulable at $v=177/250=0.708$.
+Hence $177/250\le v_3\le\tthree$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+By Proposition~\ref{prop:contact} it suffices that every contact tuple with at
+most nine rays passes. The proof partitions by the minimum trace $m$.
+Conditional pair strategies with an optimised in-plane basis (the minimum total
+compressed cost of two rank-one costs is given in closed form), an earlier
+distinct-triple branch and trace certificates give $707/1000$ on their own. At
+$0.708$ a basis with a planted ray and a simulated qubit measurement on its
+complement covers the two middle intervals $[0.410,0.450]$ and $[0.450,0.480]$,
+joined by optimised-pair certificates on $[0.403,0.411]$ and $[0.479,0.491]$.
+Finite rational tables certify the inequalities on continuous regions of
+weights, traces, overlaps and pair costs. Source: \src{qutrit-075/Result.md};
+verifier \src{qutrit-075/verify_qutrit_075.pyz}.
+\end{proof}
+
+\begin{theorem}[Unrestricted ququart bound]\label{thm:v4}
+Every finite ququart POVM is projectively simulable at $v=3/5$. Hence
+$3/5\le v_4\le\tfour$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+A first argument implements a qutrit basis in a three-dimensional subspace and
+chooses the report of the perpendicular column using the costs, giving
+$59/100$. A second argument combines optimised ququart strategies with the
+unrestricted qutrit simulator on the complement of a selected ray: a two-column
+construction covers normalised minimum trace through $0.43$ and sixteen
+rational profiles cover the rest. Source: \src{free-mass-cover/Result.md};
+verifiers \src{free-mass-cover/ququart/transfer/verify_transfer.pyz} and
+\src{free-mass-cover/verify_free_mass_cover.pyz}.
+\end{proof}
+
+\begin{remark}[Neither upper endpoint is proved universal]
+The source states explicitly that ``Neither upper endpoint has been proved
+universal, and no physical tuple with a strict separating witness below its
+endpoint has been certified.'' The gap between $177/250$ and the benchmark
+$3/4$ of \eqref{N22b}, and a fortiori $\tthree$, is open.
+\end{remark}
+
+\subsection{Restricted classes with stronger bounds}
+
+\begin{theorem}[Real and low-outcome measurements]\label{thm:real}
+\leavevmode
+\begin{enumerate}
+\item Every qutrit POVM with at most four outcomes, of arbitrary ranks, has
+$\vstar\ge 0.7583$.
+\item Every qutrit POVM with at most five outcomes, of arbitrary ranks, has
+$\vstar\ge 29/40=0.725$. The same bound holds for any number of effects that
+are simultaneously real in some orthonormal basis.
+\item Every qutrit POVM with at most seven outcomes has $\vstar\ge 0.71$.
+\item Every jointly real ququart POVM, of arbitrary ranks and outcome counts,
+has $\vstar\ge 61/100$.
+\item For qutrit POVMs with at most three outcomes, of arbitrary ranks, the
+worst threshold $v_{3,\le3}$ satisfies $0.8775\le v_{3,\le3}<0.8776051$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+Items (1)--(4) are contact-tuple covers restricted to smaller supports or to
+real frames; see \src{free-mass-cover/Result.md} with verifiers
+\src{free-mass-cover/verify_free_mass_cover.pyz},
+\src{free-mass-cover/ladder/normalized-polar/verify_cost_ratios.pyz} and
+\src{free-mass-cover/ququart/verify_spare.pyz}. Item (5) uses $4{,}032$ polygon
+vertices with rigorous interpolation; see \src{joint-certificates/Result.md}
+with verifier \src{joint-certificates/verify_joint_certificates.pyz}.
+\end{proof}
+
+\begin{theorem}[Corank-one rank-one frames]\label{thm:corank}
+Let $E$ be a POVM on $\C^d$ with $d+1$ rank-one effects (unequal traces,
+non-extremal frames and limits with zero effects are allowed). Then
+$\vstar(E)\ge 41/50$ if $d=3$ and $\vstar(E)\ge 4/5$ if $d=4$. Both bounds
+strictly exceed the corresponding Hesse value. The regular simplex of $d+1$ rays
+has exact threshold
+\[
+  \frac{\bigl((d-1)\sqrt{d+1}+1\bigr)^2/d^2-1}{d-1},
+\]
+equal to $8/9$ for $d=3$ and $(5+\sqrt5)/8$ for $d=4$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+A Householder chart parametrises $d$-by-$(d+1)$ isometries by a point of
+$[0,1/2]^d$. At box corners, integer templates divided by $10^{10}$ are
+polar-corrected to exact orthogonal bases; a Bernoulli vertex-interpolation
+identity with explicit variance bounds extends corners to boxes, and a separate
+argument covers a neighbourhood of the origin. Dimension three uses $648$
+interpolated and $35$ near-origin leaves; dimension four uses $4224$ and $107$.
+Source: \src{Low-outcome-global.md}; verifier \src{verify_low_outcome.pyz}.
+\end{proof}
+
+\begin{remark}
+The same note certifies partial results for one or two extra outcomes: after
+removing a rare effect of trace $t\le1/2500$, the bounds $0.807$ (one rare
+effect) and $0.794$ (two successive rare effects) hold for $d=3$ and $0.783$
+(one rare effect) for $d=4$; and around three explicit integer frames with
+$(d,n)=(3,5),(3,6),(4,6)$ every POVM in the operator-norm ball of radius
+$1/1000$ has visibility at least $0.794$ ($d=3$) or $0.783$ ($d=4$). The
+interiors of the higher-corank families remain unresolved.
+\end{remark}
+
+\subsection{Earlier and auxiliary universal bounds}
+Table~\ref{tab:history} records exact intermediate bounds that the archive
+certifies independently. They are superseded by Theorems~\ref{thm:v3}
+and~\ref{thm:v4} but document separate proof techniques.
+
+\begin{table}[ht]\centering\small
+\caption{Auxiliary certified universal lower bounds.}\label{tab:history}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Method & Bound & Source note\\
+\midrule
+Adaptive line-cut recursion from the qubit value $\sqrt{2/3}$ (analytic) &
+$v_3\ge(7+2\sqrt6)/25$; $v_4\ge(29+2\sqrt6)/86$ & \src{Exact-threshold.md}\\
+Flag-SOS v1, polynomial-free dual & $v_3\ge0.602078202366829$ & \src{flag-sos-engine-v2/Flag-SOS-v2.md}\\
+Flag-SOS v2, polynomial-free dual & $v_3\ge0.63017095$ & \src{flag-sos-engine-v2/Flag-SOS-v2.md}\\
+Flag-SOS v3, polynomial-free & $v_3\ge315541/500000$ & \src{flag-sos-engine-v3/Flag-SOS-v3.md}\\
+Full Flag-SOS v3 & $v_3\ge83799827/125000000$ & \src{flag-sos-engine-v3/Flag-SOS-v3.md}\\
+Ordered switch and Gram/recovery (v2) & $v_3\ge0.6707351564$ & \src{flag-sos-engine-v2/Flag-SOS-v2.md}\\
+Trace-ratio partition (v3) & $v_3\ge26833/40000$ & \src{flag-sos-engine-v3/Flag-SOS-v3.md}\\
+Centred stars ($d=3$); ternary simulation plus a fourth column ($d=4$) & $v_3\ge2703/4000$; $v_4\ge5669/10000$ & \src{joint-certificates/Result.md}\\
+Conditional pairs & $v_3\ge141/200$ & \src{free-mass-cover/Result.md}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Flag-SOS engine is a finite sum-of-squares relaxation over moments of the
+contact tuple; its polynomial-free bound moved
+$0.602078202366829\to0.63017095\to315541/500000$, the last
+improvement being exactly $18221/20000000$. Its limits as a proof method are
+discussed in Proposition~\ref{prop:flagsos}. Verifiers:
+\src{flag-sos-engine-v2/verify_all_v2.pyz},
+\src{flag-sos-engine-v3/verify_flag_sos_v3.pyz}.
+
+%=============================================================================
+\section{Structural exclusions}\label{sec:structural}
+%=============================================================================
+
+The results of this section show that certain structured classes of
+measurements, or of separating witnesses, cannot contain a counterexample to
+\eqref{N22a} or \eqref{N22c}. None of them bounds $v_3$ or $v_4$.
+
+\begin{theorem}[Reducible competitors]\label{thm:reducible}
+\leavevmode
+\begin{enumerate}
+\item Every finite labelled qutrit POVM with a common reducing line (block
+structure $1+2$) is projectively simulable at $793253/1000000$.
+\item Every ququart POVM with common blocks of sizes $1,1,2$ is projectively
+simulable at $782441/1000000$.
+\end{enumerate}
+Both values strictly exceed the respective Hesse benchmarks $\tthree$ and
+$\tfour$. Arbitrary ranks, traces and finite outcome counts are allowed.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Refinement and a vertex argument reduce the plane part to at most four Bloch
+directions. Directions are replaced by points of a regular $2N$-gon on each
+meridian with a common contraction, so completeness holds exactly, and a fold
+angle between two meridians is interpolated between $K$ nodes. For each node a
+three-slot edge decomposition is certified with integers in units of $10^{-9}$.
+The qutrit case uses $N=20$, $K=12$ and $45{,}045$ nonplanar nodes; the
+double-flag case uses $N=26$, $K=16$, $183{,}690$ nonplanar nodes and $56$ planar
+triples. Mixing with a zero-leakage simulator at signal $\sqrt{2/3}$ sharpens
+the continuum bounds to the stated values. Source: \src{reducible/Reducible.md};
+verifier \src{reducible/verify_reducible.pyz}.
+\end{proof}
+
+\begin{corollary}[Near-sharp effects; irreducibility]\label{cor:slab}
+Every qutrit POVM with an effect of operator norm at least $1-3\times10^{-17}$
+has $\vstar\ge793129/1000000>\tthree$. Consequently every qutrit POVM with
+$\vstar\le\tthree$ is irreducible, and each of its effects has operator norm
+strictly less than $1-3\times10^{-17}$.
+\end{corollary}
+\begin{proof}[Proof sketch]
+Pinch to the near-sharp eigenvector, whiten the remaining effects to a
+reducible POVM, spend mass $\lambda=v/b$ with $b=0.793253$, $v=0.793129$ on its
+simulation, and absorb exceptional labels and residuals by binary tests and a
+visibility-$1/3$ simulator. Source and verifier as in
+Theorem~\ref{thm:reducible}.
+\end{proof}
+
+\begin{theorem}[Two-plane and quaternionic ququart classes]\label{thm:quat}
+\leavevmode
+\begin{enumerate}
+\item Every finite ququart POVM with a common two-dimensional reducing subspace
+(block structure $2+2$, with arbitrary different qubit POVMs on the blocks) has
+$\vstar\ge0.782441$.
+\item Every ququart POVM all of whose effects commute with one antiunitary $J$
+with $J^2=-I$ has $\vstar\ge0.784$. This class contains complex-irreducible
+examples, and a six-outcome irreducible example in it has exact visibility
+$3/\sqrt{10}$.
+\item Every cyclically covariant three-outcome ququart POVM has
+$\vstar\ge0.79$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+The two-plane proof couples two independent pairs of qubit directions in a
+single four-dimensional basis and checks $183{,}690$ nonplanar nodes, $56$
+planar nodes, six refinements and the continuum between them. The antiunitary
+class uses tetrahedral assignments of actual basis columns. Source:
+\src{joint-certificates/Result.md}; verifier
+\src{joint-certificates/verify_joint_certificates.pyz}.
+\end{proof}
+
+\begin{remark}
+The source records what this leaves open in $d=4$: ``Reducible inputs with a
+general irreducible qutrit block and a flag, and general fully irreducible
+ququart inputs, remain open.''
+\end{remark}
+
+\begin{theorem}[Sharp flagged-Hesse witness theorem]\label{thm:witness}
+Let $F$ project onto a flag line in $\C^4$ and let $P_i$ be any finite list of
+rank-one projectors in the orthogonal qutrit space admitting weights
+$c_i\ge0$ with $\sum_ic_iP_i=I_3$. For any real $b,g$ consider the witness
+\[
+  W_f=0,\qquad W_i=P_i+bI_4+gF .
+\]
+At $v=\tfour$ the maximum of the witness over labelled projective measurements
+is at least its maximum over all depolarised POVMs. The flagged Hesse frame
+with an attaining witness gives equality, so the uniform visibility for this
+witness family is exactly $\tfour$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Only one blockwise Helstrom case needs a new argument: the optimiser is a
+qutrit Parseval frame plus a sharp flag. Select three rays with singular values
+$h\ge m\ge l$ and tilt the smallest left singular direction into the flag with
+cosine $z$; with $u_H^2=(1+3\tfour)/4$ the surplus is at least
+$(h+m+zl)^2/3-3u_H^2+g(u_H^2-z^2)$. Exact determinant moments of the frame rule
+out simultaneous failure of all tilts; the cover uses $11$ bounded intervals in
+$g$, both infinite tails and $5{,}431$ rational boxes. Source:
+\src{directional-selection/Result.md}; verifier
+\src{directional-selection/verify_directional_selection.pyz}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:witness} resolves every witness in the stated family on every
+input. As the source notes, ``A different witness with outcome-dependent
+matrices can still separate a flagged frame. The theorem does not yet give a
+simulator for every flagged frame.''
+\end{remark}
+
+\begin{theorem}[Exclusions by the shape of the dual costs]\label{thm:costs}
+In the language of Definition~\ref{def:contact}:
+\begin{enumerate}
+\item every qutrit contact tuple whose costs all have rank one (arbitrary
+directions and traces) passes at $4/\sqrt{21}>0.87287$;
+\item every ququart contact tuple whose costs all have rank one passes at
+$2087/2500=0.8348$;
+\item every qutrit contact tuple with isotropic costs $A_i=s_i(I-P_i)/2$,
+arbitrary positive traces and any complex Parseval frame, passes at $19/25$;
+\item the same costs pass at $15863/20000=0.79315$ whenever the tuple has a
+Parseval subframe of at most six rays; this includes jointly real frames.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+See \src{directional-selection/Result.md} and the notes it links
+(\src{directional-selection/anisotropy/Pure-pole.md},
+\src{directional-selection/Four-dimensional-pole.md},
+\src{directional-selection/weights/Six-rays.md}); verifier
+\src{directional-selection/verify_directional_selection.pyz}.
+\end{proof}
+
+\begin{theorem}[Sharp theorem for equal-trace isotropic costs; analytic]\label{thm:isotropic}
+For any finite qutrit Parseval frame $\sum_ic_iP_i=I$ of rank-one complex
+projectors there are three labels and an orthonormal basis with column
+projectors $U_r$ such that $\sum_r\tr(P_{i_r}U_r)\ge1+2\tthree$. Equivalently,
+every qutrit contact tuple with costs $A_i=(I-P_i)/2$ passes at $\tthree$. The
+Hesse frame attains equality, and on a linearly independent support the only
+equality configuration is Hesse up to unitary and relabelling.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Draw three independent labels with probabilities $c_i/3$. With $D$ the Gram
+determinant and $m=E[x^2]$ the second moment of squared overlaps, exact moment
+contractions give $E\,D=2/9$ and $E[D^2]\ge1/12+5\delta^2$ for
+$\delta=m-1/6\ge0$; a singular-value identity converts these into the score
+test. Source: \src{global-door/Sharp-qutrit-isotropic.md}. The proof is
+analytic; its moments and scalar constants are reproduced by the script
+\src{verify_qutrit_moments.py}, which is bundled in and replayed by
+\src{global-door/verify_global_door.pyz}.
+\end{proof}
+
+\begin{proposition}[Sufficient conditions at $3/4$]\label{prop:poles}
+Let $e_i=\lambda_2(A_i)/s_i$ and $a_i=1-2e_i$ for a qutrit contact tuple. The
+tuple passes at $v=3/4$ under any one of the following conditions:
+$\max_ie_i\le(4/\sqrt{21}-3/4)/(1+8/\sqrt{21})$;
+$\max_ia_i\le1/24$;
+$\sum_ip_is_ia_i\le77/2423$;
+$m\le1953/10000$;
+$m\le1/4$ and $\sum_ip_is_ia_i\le7/25$;
+$m\le3/10$ and $\sum_ip_is_ia_i\le4/25$;
+or the nine contact directions are near a rotated Hesse frame, each reference
+ray matching a labelled contact with squared projective distance at most
+$599/33047$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Weighted polar bases, pole cuts and a joint trace--anisotropy bound; source
+\src{qutrit-075/Result.md} (with \src{qutrit-075/poles/Poles.md}), verifier
+\src{qutrit-075/verify_qutrit_075.pyz}.
+\end{proof}
+
+%=============================================================================
+\section{Local extremality and ququart bridges}\label{sec:local}
+%=============================================================================
+
+Distances between labelled POVMs are tuple Frobenius distances unless stated
+otherwise.
+
+\begin{theorem}[Qutrit local minima]\label{thm:local3}
+\leavevmode
+\begin{enumerate}
+\item For the nine labelled Hesse effects $H_i=P_i/3$, every nine-outcome POVM
+at distance less than $10^{-60}$ has $\vstar\ge\tthree$, and equality requires
+a common unitary image of the labelled centre in this neighbourhood. Thus the
+Hesse SIC is a strict local minimum of $\vstar$ modulo common unitaries.
+\item For any finite positive split of the Hesse labels, with $s$ the least
+trace of a central child, the same holds with radius $s\,10^{-130}$; equality
+requires a rotated Hesse with proportional children.
+\item For the tetrahedron with one sharp flag and any positive proportional
+split into $n$ labels, with $p$ half the least within-group split probability,
+every POVM within $10^{-110}p^{40}/n$ has
+$\vstar\ge0.79845220447136\ldots$, with equality only for a rotated
+tetrahedron-plus-flag with proportional children.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+At $W_i=P_i$ every attaining strategy is the polar basis of one of the $72$
+independent triples. Varying all seed weights and rotating each seed by its own
+unitary gives a retained differential of rank $71$ in the $72$-dimensional
+normalised tuple space, so the dual face is the single witness $W_i=P_i$. A
+finite curvature comparison (a rational block matrix of order $116$ for Hesse
+and $59$ for the tetrahedron, tested by rounded Schur elimination) and a
+contraction-mapping lift give the radius; for the tetrahedron the differential
+has rank $34$ in dimension $36$, with the flag trace as second normal. Sources:
+\src{variational/Local-curvature.md}, \src{variational/Variational.md};
+verifier \src{variational/verify_variational.pyz}.
+\end{proof}
+
+\begin{theorem}[Ququart flagged Hesse is a local minimum]\label{thm:local4}
+\leavevmode
+\begin{enumerate}
+\item For every normalised ten-outcome POVM $E$ on $\C^4$ at distance less than
+$10^{-60}$ from the flagged Hesse measurement $H$ (or from any common unitary
+rotation of it), $D_{\tfour}(E)$ is projectively simulable; that is,
+$\vstar(E)\ge\tfour$.
+\item For a fixed positive stochastic split $q$ of the ten labels into
+$n\le16$ labels, with $p=\min(q)/2$, every normalised POVM at distance less
+than $10^{-80}p^{24}$ from the split measurement $(q_{aj}H_a)$ is projectively
+simulable at $\tfour$; child effects may have arbitrary ranks.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+The supporting witnesses $W_i=P_i+bI+dF$ form an interval $b\in[b_-,b_+]$, so
+there are two supporting normals (the score and the flag trace); both endpoint
+losses are at least $\|E-H\|_F^2/430$. Using the $72$ independent triples with
+each flag sign ($144$ seeds), the verifier proves that the retained-coordinate
+Gram of the differential exceeds $(0.000999)^2I$, so its rank is exactly $142$;
+for splits the rank is $142+16(n-10)$. A finite matrix inequality and a
+continuity argument complete the lift. Sources: \src{Ridge-local.md},
+\src{Independent-splits.md}; verifiers \src{verify_ridge.py},
+\src{verify_split.py}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:local4} is stated as in the source: simulability at $\tfour$
+in a neighbourhood. The source notes do not assert strictness of the ququart
+local minimum, and we do not claim it. The radii are stated as conservative.
+\end{remark}
+
+\begin{theorem}[Two coupling bridges in $d=4$]\label{thm:bridges}
+Mix two effect columns $a,b$ of a POVM by
+$a\mapsto ca+sb$, $b\mapsto-sa+cb$ with $c=(1-t^2)/(1+t^2)$,
+$s=2t/(1+t^2)$; every physical angle reduces to
+$0\le t\le\sqrt2-1<83/200$. Write $T=\tfour$ and
+$S=0.78558330492978\ldots$ for the direct-sum threshold of
+Proposition~\ref{prop:tetra}.
+\begin{enumerate}
+\item \emph{Hesse coupling} (one Hesse column and the flag):
+$\vstar(E_t)\ge T+t^2/25$ for $10^{-4}\le t\le83/200$, and every normalised
+ten-outcome POVM $E'$ with $\max_i\|E'_i-E_{t,i}\|_{\rm op}\le t^2/540$ is
+simulable at $T$.
+\item \emph{Tetrahedral coupling} (one column from each block of
+$\mathrm{SIC}_2\oplus\mathrm{SIC}_2$): $\vstar(E_t)\ge0.7851$ for every physical
+angle and relative phase; $\vstar(E_t)\ge S+t^2/40$ for $1/100\le t\le83/200$;
+and every normalised eight-outcome POVM within operator distance $1/4000$ of
+the entire bridge is simulable at $T$.
+\end{enumerate}
+For $t\ne0$ both families consist of irreducible extremal POVMs.
+\end{theorem}
+\begin{proof}[Proof sketch]
+At $155$ nonzero Hesse nodes and $97$ nonzero tetrahedral nodes an explicit
+positive mixture of integer bases is polar-corrected and repaired exactly by
+commuting binary strategies. Between nodes only two effects move, with opposite
+errors, so the interpolation residual has commuting effects and is bounded
+quadratically in the node spacing. Sources:
+\src{ququart-refutation-hunt/Result.md},
+\src{ququart-refutation-hunt/cert/Coherent-bridges.md}; verifier
+\src{ququart-refutation-hunt/verify_ququart_hunt.pyz}.
+\end{proof}
+
+\begin{remark}
+These are lower bounds on the threshold along two curves and in transverse
+neighbourhoods. The interval $0<t<10^{-4}$ on the Hesse slice between the
+$10^{-60}$ ball of Theorem~\ref{thm:local4} and the first new centre is not
+covered by this proof.
+\end{remark}
+
+\begin{observation}[Ququart refutation hunt]\label{obs:hunt}
+The search that accompanies Theorem~\ref{thm:bridges} found no certified ququart
+POVM with threshold below $\tfour$. It comprised $117$ planned structured
+evaluations ($36$ bridge, $58$ symmetric-family and $23$ representative points)
+and an unrestricted oracle that evaluated $176$ parent proposals plus $12$
+accepted polish or witness-response steps, with label counts $6$ through $16$.
+Two early finite basis pools gave apparent values $0.776252629$ and
+$0.781623207$ below $\tfour$; independent witnesses showed these ceilings were
+violated, and refitting raised the supported visibilities to $0.788260444$ and
+$0.786869298$. The audit stores ten exact rational breaking bases for violated
+ceilings. A search that finds nothing is numerical evidence only. Source:
+\src{ququart-refutation-hunt/Result.md}.
+\end{observation}
+
+%=============================================================================
+\section{Qutrit frame results}\label{sec:frames}
+%=============================================================================
+
+Throughout this section an \emph{equal-weight nine-ray frame} is a set of nine
+unit-ray projectors with $\sum_{i=1}^9P_i=3I$, giving the POVM $E_i=P_i/3$.
+
+\subsection{The phased SIC family}
+For $|t|=1$ the nine cyclic shifts and cube-root phases of $(0,1,-t)/\sqrt2$
+form a SIC; $t=1$ is the Hesse SIC.
+
+\begin{theorem}[Phased SIC contacts pass at $3/4$]\label{thm:phase}
+For every phase $t$ and every pivot $i$, the conditional ordinary volume-polar
+leakage operator on the complement of $P_i$ satisfies
+\[
+  K_i\preceq\frac{981}{12500}(I-P_i)<\frac{I-P_i}{12}.
+\]
+Consequently every contact tuple whose rays are a phased SIC with weights
+$1/3$ passes at $v=3/4$, for arbitrary cost traces, spectra and independent
+orientations. The reference ensemble continues to pass for matched contact
+rays within operator distance $17/2000$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+For a fixed pivot, $18$ pairs give triples in two coordinate groups (combined
+conditional probability $3/4$), which are diagonal-phase images of their $t=1$
+triples; nine pairs give one-ray-per-group triples (probability $1/4$), handled
+by an exact Fourier calculation; at $t=1$ the leakage is scalar with
+$6895/100000<k_H<6896/100000$. Sources: \src{polar-majorant-075/Result.md},
+\src{polar-majorant-075/spectral/Phase-family.md}; verifier
+\src{polar-majorant-075/verify_polar_majorant.pyz}.
+\end{proof}
+
+For a triple $(i,j,k)$ of an equal-weight nine-ray frame the \emph{clock basis}
+is the eigenbasis of a unitary polar factor of the contrast
+$C=P_i+\omega^2P_j+\omega P_k$. The \emph{84-clock library} consists of these
+bases for all $84$ triples, with arbitrary classical relabelling of columns.
+The \emph{84-clock visibility} of a frame is the largest $v$ at which
+$\Dv(P_i/3)$ is simulable using this library only; it is a lower bound on
+$\vstar$.
+
+\begin{theorem}[Exact clock curve and tube]\label{thm:clockcurve}
+Let $\alpha=\pi/9$, $c=\cos\alpha$, and use the fiducial
+$(0,1,e^{it})/\sqrt2$ reduced to $0\le t\le\alpha$ (Hesse is $t=\alpha$). With
+\[
+ q_2=\frac{9-8c}{27},\quad h_2=\frac{3+8c}{27},\quad q_3=\frac19,\quad
+ r(t)=\frac{4c}{9\cos(\alpha-t)},\quad a=\frac{r(t)-h_2}{q_3-q_2},
+\]
+the 84-clock visibility of the phased SIC is exactly
+\[
+  v_{84\text{-clock}}(t)=\frac{h_2+a(1/3-q_2)}{1/2+a/3},
+\]
+including all eigenbases from singular unitary completions. It decreases
+strictly on the reduced interval; its minimum is $\tthree$, attained at Hesse,
+and its maximum lies in $(0.80124444,\,0.80124445)$. Moreover, if $P'_i$ is an
+equal-weight nine-ray frame with $\max_i\|P'_i-P_i\|_{\rm op}\le1/12000$ for
+some phased SIC $(P_i)$ in any common unitary coordinates and labelling, then
+the clock library of the perturbed frame simulates $D_{3/4}(P'_i/3)$ exactly.
+\end{theorem}
+\begin{proof}[Proof sketch]
+After Weyl averaging the target is described by three real coordinates; $54$
+two-row triples contribute a $t$-independent point $(q_2,h_2)$ and the $27$
+three-row triples split into three sectors. A primal segment and a matching
+real linear functional give the formula. For the tube, the polar factors of the
+used contrasts have eigengap $\sqrt3$ and smallest singular value at least
+$1/20$, giving $\|U'-U\|<61d$ and projector distance below $36d$; a stochastic
+relabelling matrix corrects the transported simulator, the maximum required
+probability correction being $37/6786$ against a reserve of at least $4/711$.
+Sources: \src{qutrit-clock-84-test/Result.md},
+\src{qutrit-clock-84-test/theory/Clock-theory.md},
+\src{qutrit-clock-84-test/theory/Tube.md}; verifier
+\src{qutrit-clock-84-test/verify_clock_84.pyz}.
+\end{proof}
+
+\begin{proposition}[Full-spark reduction; analytic]\label{prop:fullspark}
+If the 84-clock library simulates $D_{3/4}(P_i/3)$ for every equal-weight
+nine-ray frame in which every triple is linearly independent, then it does so
+for all equal-weight nine-ray frames. Every independent triple has a polar
+factor with three distinct eigenvalues, hence exactly one unordered clock
+eigenbasis.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Simplicity follows from an inertia argument on the imaginary part of
+$e^{-i\theta}D$. Passing frames form a closed set by compactness (at most $73$
+deterministic labelled bases by Carath\'eodory), and full-spark frames are
+dense in the finite unit-norm tight frame variety by Cahill, Mixon and
+Strawn~\cite{Cahill2017}. Source:
+\src{qutrit-clock-84-test/theory/Global-reduction.md}.
+\end{proof}
+
+\subsection{Contact-weight, moment and trace-gap theorems}
+The next results concern qutrit contact tuples
+(Definition~\ref{def:contact}) with $\sum_ic_iP_i=I_3$,
+$\sum_ic_is_i=3$, and frame excess
+$E=\sum_{ij}c_ic_j\tr(P_iP_j)^2-3/2$.
+
+\begin{theorem}[Near-equal contact weights]\label{thm:weights}
+Let a qutrit contact tuple have nine positive contacts. For every minimum
+trace $m$, every frame excess and independently oriented costs:
+\begin{enumerate}
+\item if every $c_i\in[437/1500,\,563/1500]$ the tuple passes at $143/200$;
+\item if every $c_i\in[991/3000,\,1009/3000]$ the tuple passes at $29/40$.
+\end{enumerate}
+Moreover every tuple (any weights) passes at $143/200$, $29/40$, $147/200$
+respectively when $E\le184113143/10^{12}$, $52016103/10^{12}$,
+$286997/(5\cdot10^{11})$, and passes at $143/200$ when $E\ge15839/10800$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Twenty exact weight profiles cover support sizes four through nine; the
+excess bounds follow from a rational lower bound for the distinct ``STAR''
+surplus. Source: \src{qutrit-moment-profile/Result.md}; verifier
+\src{qutrit-moment-profile/verify_moment_profile.pyz}.
+\end{proof}
+
+\begin{theorem}[Trace-gap and spectral-tail results at $143/200$]\label{thm:fivefold}
+Let $s_1\le\cdots\le s_n$ be the sorted cost traces of a qutrit contact tuple.
+\begin{enumerate}
+\item \emph{Fivefold gap.} If $s_{k+1}\ge5s_k$ for some $k$, the tuple passes at
+$143/200$, for every weight, ray geometry, cost rank and minimum trace.
+\item \emph{One pivot.} If one label can be chosen so that the weighted excess
+of every other trace adds up to at most $7/100$ in units of the minimum trace,
+the tuple passes at $143/200$.
+\item \emph{Spectral-tail inequality.} With $p_{ij}=\tr(A_iP_j)/s_i$ and
+$x_{jk}=\tr(P_jP_k)$, every physical row satisfies, for any five-label set $T$,
+\[
+  2\sum_{j\in T}p_{ij}\ \ge\ \lambda_{\min}\bigl((x_{jk})_{j,k\in T}\bigr).
+\]
+\item \emph{Weight family.} The tuple passes at $143/200$ for every trace when
+one of the nine weights $w_i=c_i/3$ ranges through $[0,1/3]$ and the other
+eight are each within $1/1000$ of their mean.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+For (1) sample a high-trace label as the normal and relabel high-group plane
+outputs to the minimum-trace label; under binary failure the surplus is at
+least $(28015350199/3006592000000)\,m$. Item (3) is the cut that removes a
+nonphysical two-type pair distribution at $m=1617/5000$ in which five labels
+with mutual squared overlap $5/8$ have vanishing directed costs, although a
+physical row forces their sum to be at least $3/16$. A companion
+high-group overlap cut shows that at the exhibited two-type weights and traces
+the mean squared overlap among distinct high-group rays must exceed $23/24$. Source: \src{qutrit-star-joint-0715/Result.md}; verifier
+\src{qutrit-star-joint-0715/verify_star_joint_0715.pyz}.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{Trace-only cover: values of the minimum trace $m$ for which every
+qutrit contact tuple is certified to pass (sources:
+\src{qutrit-star-joint-0715/Result.md}, \src{qutrit-moment-profile/Result.md}).}
+\label{tab:bands}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Visibility & Certified for every tuple with $m$ in & Open in the trace-only proof\\
+\midrule
+$177/250$ & $[0,1]$ & empty\\
+$143/200$ & $[0,801/2500]\cup[317/500,1]$ & $(801/2500,\,317/500)$\\
+$29/40$ & $[0,27301/100000]\cup[233/250,1]$ & $(27301/100000,\,233/250)$\\
+$147/200$ & $[0,23859/100000]$ & $(23859/100000,\,1]$\\
+$3/4$ & $[0,19539/100000]$ & $(19539/100000,\,1]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The single-triple theorem}
+
+\begin{theorem}[Sharp single-triple theorem]\label{thm:triple}
+Let three unit kernel rays have maximum pairwise overlap amplitude
+$t\le1/2$. For any complementary positive costs of arbitrary traces on these
+rays, an orthonormal basis with one column assigned to each ray achieves
+visibility at least
+\[
+  V(t)=3\Bigl(\frac{\sqrt{1-2t}+2\sqrt{1+t}}{3}\Bigr)^2-2 ,
+\]
+and this is sharp as a guarantee depending on $t$ alone. In particular
+$V(1/3)=7/9$, and $V(t)\ge3/4$ precisely when $t\le(\sqrt{88}-1)/24$. Any
+contact tuple containing such a triple passes at that visibility irrespective
+of its other labels.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Writing the Gram matrix as $G=I+K$ and comparing the binomial series of
+$\sqrt{I+K}$ entrywise with that of $K=-t(J-I)$ gives
+$(\sqrt G)_{ii}\ge(\sqrt{1-2t}+2\sqrt{1+t})/3$; the polar basis has assigned
+amplitudes $(\sqrt G)_{ii}$ and $A_i\preceq s_i(I-P_i)$. Sharpness uses a cyclic
+orbit with rank-one costs and a twirl. Source:
+\src{qutrit-clock-rounding/Result.md}; verifier
+\src{qutrit-clock-rounding/verify_clock.pyz}.
+\end{proof}
+
+\begin{proposition}[Sharp one-triple criteria]\label{prop:criteria}
+For a triple with overlap amplitudes $t_1,t_2,t_3$, put
+$\sigma=t_1^2+t_2^2+t_3^2$, $D=\det G$, Gram eigenvalues
+$\lambda_1\le\mu\le\lambda_3$ and $p=\sqrt{\lambda_1\lambda_3}$. Then
+$\min_i(\sqrt G)_{ii}\ge(1+p)/\sqrt{3-\mu+2p}$, with equality attained for every
+admissible spectrum. The triple passes the polar test at $3/4$ (that is,
+$\min_i(\sqrt G)_{ii}^2\ge11/12$) under any one of:
+\begin{enumerate}
+\item $p^2+p/6+11\mu/12\ge7/4$;
+\item $D\ge7889/11264$, and this constant cannot be lowered;
+\item $\sigma\le(39-6\sqrt{11})/64$ for any phase, and this constant cannot be
+raised.
+\end{enumerate}
+A triple with $D=0$ never passes.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Chord bound for the concave function $\sqrt x$ on the spectral measure of $G$
+at $e_i$, followed by one-variable optimisations. Source:
+\src{qutrit-ramsey-harmonic/ramsey/Ramsey-clique.md}; identities replayed by
+\src{qutrit-ramsey-harmonic/verify_ramsey_harmonic.pyz}.
+\end{proof}
+
+\begin{proposition}[A direct simulator outside the single-triple test]\label{prop:direct}
+There is an explicit irreducible, extremal, equal-weight nine-outcome qutrit
+POVM outside the Weyl--Heisenberg class, in which every triple contains a pair
+of overlap amplitude greater than $7/20$, that is projectively simulable at
+$817/1000$. Every equal-weight nine-ray frame within projector operator-norm
+distance $1/50$ of it, label by label, is simulable at $3/4$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+A $47$-basis clock-library simulator is rounded over $\mathbb Q(\sqrt{-3})$ and
+shown to reproduce $D_h(E_i)$ within $10^{-6}$ in operator norm at
+$h=817320447/10^9$; pairwise binary effects repair the residual exactly. Source:
+\src{qutrit-clock-rounding/Result.md}; verifier
+\src{qutrit-clock-rounding/verify_clock.pyz}.
+\end{proof}
+
+\subsection{The partition framework}\label{sec:partition}
+There are $280$ partitions $\pi$ of the nine labels into three unordered
+triples. For a triple $T$ let $D_T=\det G_T$ be the Gram determinant of its unit
+rays, and define the \emph{determinant law}
+\[
+ w_\pi=\prod_{T\in\pi}D_T,\qquad Z=\sum_\pi w_\pi,\qquad p_\pi=w_\pi/Z,\qquad
+ m_T=\sum_{\pi\ni T}p_\pi .
+\]
+A partition simulator draws $\pi$, then one of its triples uniformly, and
+measures a randomised basis whose columns are labelled bijectively by the
+triple.
+
+\begin{theorem}[Partition existence and reductions]\label{thm:gurvits}
+For every equal-weight nine-ray frame:
+\begin{enumerate}
+\item $Z\ge4096/729$ and $\frac1{280}\sum_\pi w_\pi\ge512/25515$;
+\item \emph{(matrix-marginal reduction)} simulation at $3/4$ with the
+determinant law is equivalent to the existence of Hermitian
+$F_{iT}\succeq0$ ($i\in T$) with
+$\tr F_{iT}=m_T$, $\sum_{i\in T}F_{iT}=m_TI$ and
+$\sum_{T\ni i}F_{iT}=\tfrac34P_i+\tfrac1{12}I$;
+\item the determinant law has visibility at least $13\sqrt3/112>1/5$;
+\item \emph{(reducible matching collapse)} for three copies of $e_0$ and six
+planar rays, a triple has nonzero Gram determinant only with exactly one copy
+of $e_0$ and two planar rays, and exactly $90$ of the $280$ partitions can
+carry weight;
+\item $Z_2:=\sum_\pi\prod_TD_T^2\ge Z^2/280$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+(1) The polynomial $f(t)=\det(\sum_it_iP_i/3)^3$ is real stable with
+nonnegative coefficients, degree at most three in each variable and capacity
+one, and Gurvits' degree-sensitive coefficient bound~\cite{Gurvits2008} gives
+$6Z/3^9\ge\tfrac12(4/9)^7$. (2) Three positive qutrit effects of trace one
+summing to the identity are mixtures of labelled orthonormal bases: an extreme
+such triple must contain a projector, by a dimension count. (3) is a
+covering-free cut inequality from column exchanges. (4)--(5) are exact checks
+and Cauchy--Schwarz. Sources: \src{qutrit-pair-library/Partitions.tex},
+\src{qutrit-partition-lemma/Result.md}, \src{qutrit-d2-global/Result.md};
+verifiers \src{qutrit-pair-library/verify_partitions.pyz},
+\src{qutrit-partition-lemma/verify_partition_lemma.pyz},
+\src{qutrit-d2-global/verify_d2_global.pyz}.
+\end{proof}
+
+\begin{proposition}[Certified partition simulators and corrections]\label{prop:partfacts}
+\leavevmode
+\begin{enumerate}
+\item On the Hesse frame the determinant law is uniform on the $72$
+independent triples and attains exactly $\tthree$.
+\item On one enclosed ``search frame'' the partition simulator with adaptive
+weights certifies $\vstar\ge0.79634$, and the determinant law certifies
+$\vstar\ge0.78398$.
+\item On the doubled-trine plus tripled-flag stratum the threshold for every
+positive determinant power is exactly $(16+18\sqrt2)/49$.
+\item \emph{(Matrix-weighted affine-scaling correction.)} On an exact
+full-spark two-pair frame, every scalar choice of polar-versus-white mixing
+coefficients $\eta_T\in[0,1]$ followed by the minimum-norm transport has a
+normalised slot with Rayleigh quotient below $-1/500$, whereas the
+matrix-weighted correction starting from $\eta=1/5$ has normalised eigenvalue
+floor strictly greater than $1/125$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof sketch]
+Sources: \src{qutrit-pair-library/Partitions.tex} for (1)--(2) and
+\src{qutrit-partition-lemma/Result.md} for (3)--(4); verifiers
+\src{qutrit-pair-library/verify_partitions.pyz} and
+\src{qutrit-partition-lemma/verify_partition_lemma.pyz}.
+\end{proof}
+
+The matrix-marginal system of Theorem~\ref{thm:gurvits}(2) is \emph{not} proved
+to be solvable for every frame; see Problem~\ref{prob:marginal}.
+
+%=============================================================================
+\section{Certified obstructions and no-go ceilings}\label{sec:nogo}
+%=============================================================================
+
+The statements in this section are upper bounds on what \emph{restricted
+strategies or proof methods} can achieve. They are not upper bounds on
+$\vstar$ of the frames involved, and none is a counterexample to
+\eqref{N22a}--\eqref{N22c}.
+
+\begin{proposition}[Isotropisation is not monotone]\label{prop:nonmono}
+There is an explicit qutrit contact tuple, built on the tetrahedron with one
+flag, for which the true dual visibility with its anisotropic costs is
+$0.79845220447136\ldots$ while replacing the useful costs by isotropic costs of
+the same traces gives $0.8796119109674\ldots$. The ratio
+$0.90773236982797\ldots$ is the exact worst case for this frame and these cost
+traces. Hence replacing costs by their isotropic versions can increase the
+visibility, and bounds for isotropic costs (Theorems~\ref{thm:costs}
+and~\ref{thm:isotropic}) do not transfer to general costs.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Source: \src{structural/Three-avenues.md}; verifier
+\src{structural/verify_structural.pyz}.
+\end{proof}
+
+\begin{proposition}[Pair bases and fixed triple averages on Hesse]\label{prop:pairs}
+On the Hesse frame:
+\begin{enumerate}
+\item the library of the $36$ pair eigenbases (eigenbases of $P_i-P_j$), with
+arbitrary selection probabilities and relabellings, has visibility exactly
+$(1+\sqrt3)/4$;
+\item more generally any basis with a column perpendicular to two Hesse rays
+gives $v\le(1+\sqrt3)/4<0.684$;
+\item at the equal-trace isotropic Hesse contact, the archived conditional
+measurements with fixed weights on all distinct triples reach exactly
+$286391707545531/389032572993674\approx0.736164$;
+\item the residual average score of the ten-coefficient centred-star family
+fails already at $0.687$ for all admissible coefficient choices.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof sketch]
+For (1), in the eigenbasis of $P_i-P_j$ with eigenvalues $s,0,-s$, $s=\sqrt3/2$,
+the best relabelled basis scores $3/2+s$ against $W_i=P_i$, whose target score
+is $1+2v$; a Clifford twirl gives attainment. Sources:
+\src{qutrit-pair-library/Partitions.tex}, \src{free-mass-cover/Result.md},
+\src{joint-certificates/Result.md}; verifiers
+\src{qutrit-pair-library/verify_partitions.pyz},
+\src{free-mass-cover/verify_free_mass_cover.pyz},
+\src{joint-certificates/verify_joint_certificates.pyz}.
+\end{proof}
+
+\begin{proposition}[Ceilings for the clock libraries]\label{prop:clockceil}
+Each row of Table~\ref{tab:clock} refers to one fixed, exactly enclosed
+equal-weight nine-ray frame; both endpoints are certified on the same centre.
+In particular the Hesse frame is not the worst frame for the 84-clock library,
+and the lowest certified enclosure of an 84-clock visibility is
+$[0.762245,\,0.763248]$, still above $3/4$. For the 120-basis library
+($84$ clocks and $36$ pair bases) the visibility is at most
+$773759/1000000$ on one exact frame, and on a second ``search frame'' it lies
+in $[0.77000,\,0.77128)$ although that frame has $\vstar\ge0.79690$ (certified
+with $13$ additional bases); every tight frame whose projectors are within
+$469/31876$ of that frame in operator norm is simulable at $3/4$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Each upper bound is a rational separating functional evaluated against
+enclosures of all library bases with columnwise maximisation over labels; each
+lower bound is an explicit rational simulator. Sources:
+\src{qutrit-clock-84-test/Result.md},
+\src{qutrit-clock-84-test/reducible-limit/Reducible-limit.md},
+\src{qutrit-ramsey-harmonic/Result.md},
+\src{qutrit-pair-library/Partitions.tex}; verifiers
+\src{qutrit-clock-84-test/verify_clock_84.pyz},
+\src{qutrit-clock-84-test/reducible-limit/verify_record.py},
+\src{qutrit-clock-84-test/reducible-limit/verify_coupled.py},
+\src{qutrit-ramsey-harmonic/verify_ramsey_harmonic.pyz},
+\src{qutrit-pair-library/verify_partitions.pyz}.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{Certified enclosures of the 84-clock visibility on fixed frames.}
+\label{tab:clock}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Frame & 84 clocks only & With pair-plane bases\\
+\midrule
+Cluster near a reducible frame & $[0.752265,\,0.772268]$ & \\
+Stable $3+2+2+1+1$ cluster & $[0.775677,\,0.775715]$ & \\
+Three near-double clusters & $[0.774383,\,0.782031]$ & $\ge0.81232$\\
+Two-pair record frame & $[0.764455,\,0.764556]$ & \\
+Finite split of the coupled minimiser & $[0.762245,\,0.763248]$ & \\
+Phased SIC family & min $\tthree$, max $\in(0.80124444,0.80124445)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{observation}\label{obs:clock}
+Floating-point searches around these frames give: lowest 84-clock value seen
+anywhere about $0.7627$; a library using only triples that avoid both repeated
+pairs of a two-pair collision frame reaches $0.737484$, below $3/4$, on part of
+the two-pair stratum (so the split clocks are needed there); on reducible
+frames, the triples independent at the limit alone give $0.69614$; the
+principal search logged $10{,}511$ evaluations with lowest value
+$0.771500991225$. None of these is certified. Sources:
+\src{qutrit-clock-84-test/reducible-limit/Reducible-limit.md},
+\src{qutrit-clock-84-test/Result.md}.
+\end{observation}
+
+\begin{proposition}[Fixed polar bases are insufficient]\label{prop:truepolar}
+There is a nine-label, full-spark, irreducible qutrit frame with complementary
+costs that defeats the genuine polar basis of each of its $84$ triples at
+$0.793$, including all ways of assigning their columns and all binary
+fallbacks, while a tilted basis passes for the same costs at $0.8016$ and a
+primal certificate simulates the nine-effect measurement at $0.7984$.
+Similarly, one physical tuple satisfies $164$ of the $165$ strict failure
+certificates at the exact Hesse threshold, the single passing multiset
+depending on the whole tuple.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Sources: \src{free-mass-cover/Result.md}, \src{joint-certificates/Result.md};
+verifiers \src{free-mass-cover/verify_free_mass_cover.pyz},
+\src{joint-certificates/verify_joint_certificates.pyz}.
+\end{proof}
+
+\begin{proposition}[Haar, Gibbs and harmonic ceilings]\label{prop:haar}
+On the isotropic Hesse contact (rays of the Hesse SIC, costs $(I-P_i)/2$):
+\begin{enumerate}
+\item for every prior and every $0<\beta\le32$, the Gibbs partition threshold
+is below $0.515$ and the derivative threshold is below $0.699$; for the uniform
+prior at $\beta=32$ they lie in $(0.498627616080,\,0.498627616081)$ and
+$(0.698141692935,\,0.698141692936)$;
+\item the Haar power-law rule of order $k$, with arbitrary prior and admissible
+tilt, has visibility at most the cap in Table~\ref{tab:power}; in particular
+it is below $0.665$ for every integer $1\le k\le8$;
+\item any probability measure on orthonormal bases with uniform one-point
+marginals, with any labelling rule, certifies at most $1-1/\sqrt n$ for $n$
+labels with isotropic equal-trace costs: $2/3$ on Hesse.
+\end{enumerate}
+Independently of the number of outcomes, a Haar-random basis proves that every
+qutrit contact tuple passes at $v=3/10$, and this is the best universal bound
+obtained from the $\mathbb{CP}^2$ harmonic method.
+\end{proposition}
+\begin{proof}[Proof sketch]
+The Hesse Laplace calculation integrates each ordered triple analytically with
+a rational tail enclosure; the power-law values are exact contractions.
+Sources: \src{gibbs-weingarten/Gibbs-Weingarten.md},
+\src{gibbs-weingarten/Hesse-integrals.md},
+\src{qutrit-ramsey-harmonic/Result.md},
+\src{qutrit-ramsey-harmonic/harmonic/Harmonic-orthogonality.md}; verifiers
+\src{gibbs-weingarten/verify_gibbs.pyz},
+\src{qutrit-ramsey-harmonic/verify_ramsey_harmonic.pyz}.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{Exact Haar power-law visibilities on the isotropic Hesse contact
+(\src{gibbs-weingarten/Hesse-integrals.md}).}\label{tab:power}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$k$ & Equal-prior visibility & Cap for optimised weights and tilt\\
+\midrule
+1 & $1/4$ & $23/80$\\
+2 & $2/5$ & $876/2009$\\
+3 & $116967/235736$ & $113607/219320$\\
+4 & $10256647/18374380$ & $59687098/104843035$\\
+6 & $12113720121/19300555190$ & $487541118933/773796343775$\\
+8 & $4104405599897101/6177936033113086$ & $29512626798063132/44387684828211145$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Ramsey verdict]\label{prop:ramsey}
+An equal-weight nine-ray frame in which no triple has all three overlap
+amplitudes at most $t_0=(\sqrt{88}-1)/24$ has, by $R(3,4)=9$, four rays with
+pairwise amplitudes above $t_0$, and by Mantel's theorem at least $16$ such
+pairs. This gives no reduction of the frame space: the edge bound is attained
+by an explicit tight frame in which the pairs of amplitude at most $t_0$
+form exactly the graph $K_{4,5}$, and the set
+of frames failing the single-triple test is open and contains every SIC.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Source: \src{qutrit-ramsey-harmonic/Result.md} and
+\src{qutrit-ramsey-harmonic/ramsey/Ramsey-clique.md}; verifier
+\src{qutrit-ramsey-harmonic/verify_ramsey_harmonic.pyz}.
+\end{proof}
+
+\begin{proposition}[Limits of the scalar Flag-SOS relaxation]\label{prop:flagsos}
+The final Flag-SOS v2 relaxation has an exact dual certificate at $0.6703986$
+and an exact feasible primal point at $0.670399$, at $0.6704$ and at $0.75$.
+In the v3 four-scalar experiment the full tree reaches $0.670398616$, and at
+$0.67039862$ and at $3/4$ explicit exact pins survive. These feasible points of
+the relaxation are not realised by a single contact tuple: for instance at
+$0.75$ the weight-moment difference $E[p_0p_1]-E[p_0]^2$ is about
+$0.00501723$, whereas two independent label draws from one physical frame give
+zero. Thus the final v2 relaxation cannot certify any visibility from
+$0.670399$ upwards, which is below the independently proved floors of
+Table~\ref{tab:history}; this is a limit of the relaxation, not evidence about
+$v_3$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Sources: \src{flag-sos-engine-v2/Flag-SOS-v2.md},
+\src{flag-sos-engine-v3/Flag-SOS-v3.md}; verifiers
+\src{flag-sos-engine-v2/verify_all_v2.pyz},
+\src{flag-sos-engine-v3/verify_flag_sos_v3.pyz}.
+\end{proof}
+
+\subsection{Fixed partition laws}
+
+\begin{theorem}[Refutation of the squared-determinant partition law]\label{thm:d2}
+There is an exactly enclosed equal-weight nine-ray Parseval frame on which the
+matrix-marginal system with partition law $p_2(\pi)\propto\prod_TD_T^2$ is
+infeasible for every $v\ge13/20$; the certified upper bound on the visibility
+of this law on that frame is $0.623243168$, below $3/4$ and below $\tthree$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The frame has three near-coincident ray pairs close to an orthonormal basis
+plus three more rays forming a fourth, nearly orthogonal triple, so the squared
+law concentrates on four partitions. The certificate consists of Hermitian
+$W_i$ and, for each triple $T$, a Hermitian $Y_T$ and reals $t_{iT}$ with
+$Y_T+t_{iT}I-W_i\succeq0$ checked by all seven principal minors; the frame is
+enclosed by a Newton contraction with centre radius $10^{-25}$ and the masses
+by interval arithmetic over the $280$ partitions. Source:
+\src{qutrit-d2-global/Result.md}; verifier
+\src{qutrit-d2-global/verify_d2_global.pyz}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:d2} refutes one specific partition law. It does not affect
+the first-power determinant law or adaptive partition weights, and it is not a
+counterexample to \eqref{N22b}. An earlier note in the archive
+(\src{qutrit-partition-proof/Result.md}) suggested, on the basis of eight
+optimiser runs, that the squared law might be minimised at Hesse; that
+suggestion is false and is superseded by Theorem~\ref{thm:d2}.
+\end{remark}
+
+\begin{proposition}[The first-power determinant law]\label{prop:d1}
+Hesse is not a local minimum of the visibility of the first-power determinant
+law, nor of the law with any power $0<\alpha<1$: along the fiducials
+$(0,1,-e^{it})/\sqrt2$ an exact upper bound satisfies
+$U(t)=U(0)+bt^2+O(|t|^3)$ with $-0.11<b<-0.08$. A full-spark Weyl frame has
+fixed-law threshold in $[0.789921,\,0.789924)$ and a Gaussian-rational frame
+near a SIC has threshold in $[0.79070,\,0.79072)$, both below $\tthree$ and
+above $3/4$. The unequal-weight extension with one appearance of each of the
+nine labels fails exactly.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Source: \src{qutrit-partition-lemma/Result.md}; verifier
+\src{qutrit-partition-lemma/verify_partition_lemma.pyz}.
+\end{proof}
+
+\begin{proposition}[Exact spectrum of the triple operator]\label{prop:spectrum}
+For $Q_i=a\,u_iu_i^*+b(I-u_iu_i^*)$ with $a=1-2\eta/3$, $b=\eta/3$ and
+$(u_i)$ an orthonormal basis, the quadratic form
+$\sum_i\tr(H_iG_iH_iG_i)$ on the $16$-dimensional space of traceless Hermitian
+triples with zero sum has eigenvalues
+$1/(ab)$ (multiplicity $6$), $(2/a^2+1/b^2)/3$ ($1$), $(1/a^2+2/b^2)/3$ ($2$),
+$(b+2a)/(3ab^2)$ ($6$) and $1/b^2=9/\eta^2$ ($1$). At $\eta=1/5$ the spectrum is
+contained in $[225/13,\,225]$ with both ends attained. At Hesse the
+co-occurrence Laplacian is exactly $(3/4)I-J/12$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+The form is diagonal in the matrix units of the polar basis; verified exactly
+for $\eta=1/5,3/20,1/10,1/4,3/10$. Source:
+\src{qutrit-partition-proof/Result.md}; verifier
+\src{qutrit-partition-proof/verify_partition_proof.pyz}. The consequence drawn
+in the source is that an operator-norm estimate cannot close the
+affine-scaling argument, the factor $225$ being an attained eigenvalue.
+\end{proof}
+
+\begin{observation}\label{obs:d2}
+The following are floating-point SDP or optimiser outputs. (a) At Hesse, the
+second-order form of the squared-law visibility is positive ($0.073$ on a
+four-dimensional sector and $0.127$ on a sixteen-dimensional sector), so Hesse
+appears to be a strict local minimum of the squared law; this is a local
+statement and is consistent with Theorem~\ref{thm:d2}, whose frame is far from
+Hesse. (b) On the frame of Theorem~\ref{thm:d2} the first-power law gives
+$0.861619$ and adaptive partition weights give $0.877257$. (c) The lowest
+first-power fixed-law value observed in the searches is approximately
+$0.789921905$. (d) A damped two-step matrix-weighted correction passed all
+$1{,}056$ saved cases. (e) One affine-scaling step is not positive on every
+frame for any tested setting. Sources: \src{qutrit-d2-global/Result.md},
+\src{qutrit-partition-proof/Result.md}, \src{qutrit-partition-lemma/Result.md}.
+\end{observation}
+
+%=============================================================================
+\section{Open problems}\label{sec:open}
+%=============================================================================
+
+We restate what is \emph{not} established.
+
+\begin{problem}[Qutrit conjecture \eqref{N22a}]\label{prob:N22a}
+Is $v_3=\tthree=(1+4\cos(\pi/9))/6$? Certified here:
+$177/250\le v_3\le\tthree$ only.
+\end{problem}
+
+\begin{problem}[The $3/4$ benchmark \eqref{N22b}]\label{prob:N22b}
+Is $v_3\ge3/4$? This is open. At $3/4$ the trace-only cover certifies only
+$m\in[0,\,19539/100000]$ (Table~\ref{tab:bands}).
+\end{problem}
+
+\begin{problem}[Ququart conjecture \eqref{N22c}]\label{prob:N22c}
+Is $v_4=\tfour$? Certified here: $3/5\le v_4\le\tfour$ only. In particular
+reducible inputs with a general irreducible qutrit block and a flag, and
+general fully irreducible ququart inputs, are open.
+\end{problem}
+
+\begin{problem}[First-power matrix-marginal lemma]\label{prob:marginal}
+For every equal-weight nine-ray frame, is the matrix-marginal system of
+Theorem~\ref{thm:gurvits}(2) with the first-power determinant law feasible at
+$3/4$? The only universal bound proved for this law is $13\sqrt3/112$; no frame below
+$3/4$ was found, and the lowest certified frame threshold is in
+$[0.789921,\,0.789924)$.
+\end{problem}
+
+\begin{problem}[Universal 84-clock question]\label{prob:clock}
+Does the 84-clock library simulate $D_{3/4}(P_i/3)$ for every equal-weight
+nine-ray frame? By Proposition~\ref{prop:fullspark} full-spark frames suffice.
+The lowest certified enclosure of an 84-clock visibility is
+$[0.762245,\,0.763248]$ (Table~\ref{tab:clock}); no certified frame falls below
+$3/4$, and no covering of the $20$-dimensional frame space has been attempted.
+\end{problem}
+
+Further open points recorded by the sources include: the worst visibility in
+the uncovered trace intervals of Table~\ref{tab:bands}; a joint certificate at
+$143/200$ for tuples with irregular weights, every adjacent trace ratio below
+five and weighted trace excess above $7/100$ outside each pivot; the interval
+$0<t<10^{-4}$ on the Hesse bridge of Theorem~\ref{thm:bridges}; and strictness
+and a quantitative basin for the ququart local minimum.
+
+%=============================================================================
+\section{Conclusion}\label{sec:conclusion}
+%=============================================================================
+
+The archive supports the conjectured extremality of the Hesse SIC and of the
+flagged Hesse measurement on every restricted class that could be certified:
+all Weyl--Heisenberg covariant qutrit measurements and their flagged
+extensions, reducible and near-sharp qutrit measurements, ququart measurements
+with common blocks of sizes $1,1,2$ or $2,2$, the quaternionic ququart class,
+corank-one rank-one frames, one whole witness family, and explicit
+neighbourhoods. Ququart measurements with an irreducible qutrit block and a
+flag, the class containing the flagged Hesse measurement itself, are not
+covered.
+It also identifies, with exact certificates, why several natural universal
+strategies stop short of $3/4$.
+
+\textbf{The global statements \eqref{N22a}, \eqref{N22b} and \eqref{N22c} remain open:}
+it is not proved that $v_3=\tthree$ for unrestricted qutrit POVMs, it is not
+proved that $v_3\ge3/4$, and it is not proved that $v_4=\tfour$ for
+unrestricted ququart POVMs. The unrestricted statements certified here are
+$177/250\le v_3\le\tthree$ and $3/5\le v_4\le\tfour$. No counterexample to any
+of the three statements was found, and the absence of a counterexample in
+finite searches is not evidence of proof.
+
+\appendix
+%=============================================================================
+\section{Reproducibility}\label{app:repro}
+%=============================================================================
+
+Each statement marked certified is replayed by a verifier that uses only the
+Python standard library. Verifiers are run in isolated mode with site loading
+disabled, for example
+\begin{center}
+\texttt{python3 -IS /absolute/path/to/verify\_qutrit\_075.pyz}
+\end{center}
+from an empty working directory, with assertions enabled. Most verifiers are
+zip applications (\texttt{.pyz}) that bundle readable source and integer or
+rational certificate data; some are single \texttt{.py} files. A master script
+\src{verify_all.py} replays the standard-library verifiers listed in its
+manifest and names any entry that it does not replay.
+
+\medskip
+\noindent\textbf{Replay summary.} \replaysummary
+
+\medskip
+The verifiers check arithmetic: rational matrix inequalities by principal
+minors or exact elimination, outward-rounded interval enclosures, and exact
+polynomial identities. The implications from those finite checks to the stated
+theorems (contact reduction, interpolation over continua, twirling arguments)
+are given in the proof notes, as the sources themselves state: the finite
+computations prove the inequalities in the linked arguments, and the analytic
+reductions are given in the notes. Numerical search and proposal generators
+(NumPy, SciPy, CVXPY, Clarabel, CMA-ES) are not needed for replay and play no
+role in acceptance. Table~\ref{tab:verifiers} lists the verifiers by section.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\caption{Verifiers named by the source notes (paths relative to \src{try/}).}
+\label{tab:verifiers}\\
+\toprule
+Section & Verifier\\
+\midrule
+\endfirsthead
+\toprule
+Section & Verifier\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\ref{sec:landmarks} & \src{verify_threshold.py}; \src{tilted-planted/verify_tilt.pyz}; \src{ququart-refutation-hunt/verify_ququart_hunt.pyz}\\
+\ref{sec:wh} & \src{verify_global.pyz}\\
+\ref{sec:universal} & \src{qutrit-075/verify_qutrit_075.pyz}; \src{free-mass-cover/verify_free_mass_cover.pyz}; \src{free-mass-cover/ququart/transfer/verify_transfer.pyz}; \src{free-mass-cover/ququart/verify_spare.pyz}; \src{free-mass-cover/ladder/normalized-polar/verify_cost_ratios.pyz}; \src{verify_low_outcome.pyz}; \src{flag-sos-engine-v2/verify_all_v2.pyz}; \src{flag-sos-engine-v3/verify_flag_sos_v3.pyz}\\
+\ref{sec:structural} & \src{reducible/verify_reducible.pyz}; \src{joint-certificates/verify_joint_certificates.pyz}; \src{directional-selection/verify_directional_selection.pyz}; \src{global-door/verify_global_door.pyz}\\
+\ref{sec:local} & \src{variational/verify_variational.pyz}; \src{verify_ridge.py}; \src{verify_split.py}; \src{ququart-refutation-hunt/verify_ququart_hunt.pyz}\\
+\ref{sec:frames} & \src{polar-majorant-075/verify_polar_majorant.pyz}; \src{qutrit-clock-84-test/verify_clock_84.pyz}; \src{qutrit-moment-profile/verify_moment_profile.pyz}; \src{qutrit-star-joint-0715/verify_star_joint_0715.pyz}; \src{qutrit-clock-rounding/verify_clock.pyz}; \src{qutrit-ramsey-harmonic/verify_ramsey_harmonic.pyz}; \src{qutrit-pair-library/verify_partitions.pyz}; \src{qutrit-partition-lemma/verify_partition_lemma.pyz}\\
+\ref{sec:nogo} & \src{structural/verify_structural.pyz}; \src{qutrit-clock-84-test/reducible-limit/verify_record.py}; \src{qutrit-clock-84-test/reducible-limit/verify_coupled.py}; \src{gibbs-weingarten/verify_gibbs.pyz}; \src{qutrit-partition-proof/verify_partition_proof.pyz}; \src{qutrit-d2-global/verify_d2_global.pyz}\\
+\end{longtable}}
+
+\paragraph{Extremality criterion.} Statements that a POVM with linearly
+independent rank-one effects is extremal use the criterion of D'Ariano,
+Lo~Presti and Perinotti~\cite{DAriano2005}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

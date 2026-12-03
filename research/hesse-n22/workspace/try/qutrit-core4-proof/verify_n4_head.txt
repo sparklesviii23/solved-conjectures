@@ -1,0 +1,25 @@
+"""Exact certificate (python3 -IS, standard library only, run from any directory; the certificate is embedded at the end of this file).
+
+THEOREM (n = 4).  For every Parseval frame of four rays in C^3 (sum_i c_i P_i = I, P_i = |psi_i><psi_i|) and all Y_i >= 0 with Y_i P_i = 0:
+        sum_T w_T min( L_i, L_j, L_k )(T; Y)  <=  (1/12) sum_i c_i tr Y_i ,           w_T = c_i c_j c_k D_T  (Gurvits weights),
+   L_a(T; Y) = min over orthonormal bases that contain psi_a of the loss  sum_x <u_x|Y_x|u_x>
+             = (1/2) tr(P_a^perp (Y_b + Y_c)) - (1/2)(lmax - lmin)(P_a^perp (Y_b - Y_c) P_a^perp).
+   This is Core-3.  Core-4 = min(F1_polar, L_i, L_j, L_k), Core-6 and G1+ are pointwise <= Core-3, so the same bound holds for them.
+
+PROOF STRUCTURE.
+ (1) Model.  The rows of a 4x3 isometry V are the vectors sqrt(c_i) psi_i;  V V^* is a rank-3 projection I - |z><z|, z a unit vector of C^4.
+     Multiplying rays by phases makes z >= 0, relabelling makes z_1 <= z_2 <= z_3 <= z_4.  The statement is invariant under both.
+     Then C^3 = z^perp, sqrt(c_i) psi_i = e_i - z_i z, c_i = 1 - z_i^2, and the triple omitting ray l has w = det of the 3x3 Gram minor = z_l^2.
+     Since z_3 <= z_4 and sum z_i^2 = 1, (z_1, z_2, z_3) lies in [0, 3/4]^3 (indeed z_3^2 <= 1/2).   (If c_4 = 0 the frame is an orthonormal
+     basis and both sides are trivial; the certificate below never divides by c_4.)
+ (2) Primal certificate.  For each z, weights q >= 0 (sum 1 per triple) on explicit bases, each containing one of the triple's rays, such that
+     N_i = sum_T w_T sum_m q_m |u_i><u_i| satisfies K_i N_i K_i <= tau c_i K_i for all four rays (tau <= 1/12).  Then
+     sum_T w_T min_a L_a <= sum_T w_T sum_m q_m loss(basis_m; Y) = sum_i tr(Y_i N_i) <= tau sum_i c_i tr Y_i.
+ (3) Verification.  An octree on [0, 3/4]^3.  Every leaf is either certified to miss the domain {z_1 <= z_2 <= z_3 <= z_4} or carries weights
+     (constant on the leaf) for which the lock is certified on the whole leaf by outward-rounded interval arithmetic in mean-value form.
+     The tree is traversed from the root, so the leaves cover the cube.
+Floating point is used only as interval endpoints, rounded outward after every operation (IEEE-754 binary64 with correctly rounded
++, -, *, /, sqrt, as in CPython); box corners are dyadic and exact.  The weights were proposed by a floating-point SDP (gen_n4.py); their
+origin plays no role in the proof.
+
+Details of the model, the basis library and the lock test:

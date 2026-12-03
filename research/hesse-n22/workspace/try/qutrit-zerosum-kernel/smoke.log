@@ -1,0 +1,8 @@
+device cpu | torch 2.15.0 | mode core4 | 66 zero-sum terms
+round  0 | pool   2102 | LP max over pool t = -0.001511 (FEASIBLE on pool) | max scaled |alpha| = 1e+03 (bound 1e+03) | oracle max K/mu_T = +0.055505 at 'hesse + Adam' | sample 0.0s adam 4.5s
+round  1 | pool   2138 | LP max over pool t = -0.000292 (FEASIBLE on pool) | max scaled |alpha| = 1e+03 (bound 1e+03) | oracle max K/mu_T = +0.045814 at 'coplanar + Adam' | sample 0.0s adam 2.7s
+round  2 | pool   2176 | LP max over pool t = +0.000459 (INFEASIBLE on pool) | max scaled |alpha| = 1e+03 (bound 1e+03) | oracle max K/mu_T = +0.035926 at 'random + Adam' | sample 0.0s adam 3.0s
+round  3 | pool   2214 | LP max over pool t = +0.000912 (INFEASIBLE on pool) | max scaled |alpha| = 1e+03 (bound 1e+03)
+   binding pool points (LP dual weight, label, main term): 0.215 random +0.0043; 0.090 flag + Adam +0.0169; 0.073 hesse -0.0054; 0.065 flagged tetrahedron +0.0000; 0.051 Hesse -0.0099; 0.049 random + Adam +0.0158; 0.048 random +0.0005; 0.043 Hesse -0.0073
+checkpoint written to smoke_core4.json
+uv run --no-project --with torch --with numpy --with scipy python3  --samples  12.02s user 0.65s system 99% cpu 12.683 total

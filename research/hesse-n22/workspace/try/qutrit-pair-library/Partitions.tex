@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{174E50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{I}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\begin{document}
+{\Large\bfseries Three disjoint triples for qutrit simulation}\\[3pt]
+{\large Equal-weight nine-ray tight frames at visibility \(3/4\)}\\[6pt]
+Research note \(\cdot\) 30 November 2026
+
+\sect{What the certificates establish}
+Let \(P_i\) be unit-ray projectors in \(\mathbb C^3\) with \(\sum_{i=1}^9 P_i=3I\).
+Write \(S_i(v)=vP_i+(1-v)I/3\). The measurement effect for label \(i\) is \(S_i(v)/3\).
+A large feasible visibility is a stronger simulation. The universal \(3/4\) bound is open.
+
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Frame & Allowed simulation & Certified visibility\\\midrule
+Hesse & 36 pair eigenbases & exactly \((1+\sqrt3)/4\)\\
+Search frame & 84 clocks and 36 pairs & \(0.77000\le v^*<0.77128\)\\
+Same search frame & add 13 witness-selected bases & \(v^*\ge0.79690\)\\
+Same search frame & partitions into three triples & \(v^*\ge0.79634\)\\
+Same search frame & prescribed volume weights on partitions & \(v^*\ge0.78398\)\\\bottomrule
+\end{tabular}\end{center}
+Ten starting frames per objective and 80 accepted evaluations per start gave a lowest floating-point joined value of \(0.7712666282\). Each joined candidate included all 120 bases. The bounds in the table use a single enclosed physical frame, after refinement. They do not determine a global minimum. The augmented simulator uses 31 bases in total. The search included Hesse perturbations, saved difficult frames and random starts.
+
+\textbf{Why a pair derivation stops at Hesse.}
+Use the witness \(W_i=P_i\). Its score on the target effects is \(1+2v\).
+In the eigenbasis of \(P_i-P_j\), with eigenvalues \(s,0,-s\), we have \(s=\sqrt3/2\). The positive column has probability \((1+s)/2\) on ray \(i\), and the negative column has this probability on \(j\). This follows by diagonalizing the contrast on the two-ray span. Every other Hesse ray has squared overlap \(1/4\) with each endpoint, so its probabilities on the positive and negative columns coincide and are at most \(1/2\). The zero column attains maximum probability \(1/2\) among the nine rays. Indeed for two Hesse rays missing the same coordinate the zero column is that coordinate, and the affine Clifford action is transitive on pairs.
+
+The best relabeled basis thus scores \(3/2+s\). Twirl a maximizing labeling under the Hesse Clifford group. Transitivity gives trace \(1/3\) at every label. Its stabilizer acts irreducibly on the complementary plane (the diagonal phase on the missing coordinate and the Fourier transform suffice). The average therefore has precisely the form \(S_i(v)/3\), proving attainment. This ceiling allows arbitrary selection probabilities and classical relabelings.
+
+\newpage
+\sect{A partition law defined on every frame}
+Split the nine labels into three unordered triples. There are 280 partitions \(\pi\). For a triple \(T\), put \(D_T=\det G_T\), with \(G_T\) the Gram matrix of its unit rays. Define
+\[
+ w_\pi=\prod_{T\in\pi}D_T,\qquad Z=\sum_\pi w_\pi,\qquad
+ p_\pi=w_\pi/Z,\qquad m_T=\sum_{\pi\ni T}p_\pi .
+\]
+First draw \(\pi\), then choose one of its three triples uniformly. On that triple one may choose a randomized projective basis with its columns labeled bijectively by the triple. Every label belongs to exactly one triple per partition. A triple containing coincident rays has weight zero, independent of the direction in which those rays meet.
+
+\textbf{Quantitative existence.} For every such frame,
+\[
+ Z\ \ge\ \frac{4096}{729},\qquad
+ \frac1{280}\sum_\pi w_\pi\ \ge\ \frac{512}{25515}.
+\]
+Consider \(f(t)=\det(\sum_i t_iP_i/3)^3\). It is real stable since the matrix has positive-definite imaginary part whenever all variables have positive imaginary part. Cauchy--Binet gives nonnegative coefficients and degree at most three in each variable. Its capacity is one. Indeed \(\log f(e^s)\) is a log-sum-exp, vanishes at \(s=0\), and its gradient there is the all-ones vector by tightness and \(\tr P_i=1\). Convexity yields \(f(t)\ge\prod t_i\), with equality at all ones. Gurvits' degree-sensitive coefficient bound now gives
+\[
+ \frac{6 Z}{3^9}=[t_1\cdots t_9]f(t)
+ \ \ge\ \tfrac12(4/9)^7 .
+\]
+The factor six orders the three triples. Qualitative existence also follows from Rado--Horn because each subfamily of rank \(k\) has cardinality at most \(3k\).
+\href{https://arxiv.org/abs/0711.3496}{Gurvits, stable-polynomial coefficient theorem}.
+\href{https://arxiv.org/abs/1112.0161}{Casazza and Peterson, Rado--Horn theorem}.
+
+\textbf{The open matrix inequality.}
+For every frame, do there exist \(3\times3\) Hermitians \(F_{iT}\), for \(i\in T\), satisfying
+\[
+ \boxed{\quad F_{iT}\succeq0,\quad \tr F_{iT}=m_T,\quad
+ \sum_{i\in T}F_{iT}=m_T I,\quad
+ \sum_{T\ni i} F_{iT}=\tfrac34P_i+\tfrac1{12}I\quad ?}
+\]
+This is equivalent to simulation at \(3/4\) with the prescribed law. Divide a positive-mass block by \(m_T\). Three positive qutrit effects of trace one that sum to the identity are mixtures of labeled orthonormal bases. In fact, if all ranks are at least two, their traceless support perturbations have total dimension at least nine, exceeding the eight constraints from their sum. An extreme triple must thus contain a projector. The remaining two effects on its orthogonal plane are commuting complements, which completes the decomposition. Conversely, average any valid simulation over partitions containing \(T\). Multiplying the displayed system by \(Z\) clears its sole scalar denominator.
+\href{https://arxiv.org/abs/1609.06139}{Oszmaniec, Guerini, Wittek and Ac\'in, exact qutrit simulation SDP}.
+
+\newpage
+\sect{Two exact tests of the partition model}
+\textbf{Three copies of an orthonormal basis.}
+The determinant law selects only triples containing all three directions. The input is therefore simulable at visibility one under this law. Uniform sampling over all partitions already fails at \(3/4\). Against \(W_i=P_i\) its best single-triple score equals the number of distinct directions in the triple. The mean is \(3(1-\binom63/\binom93)=16/7\), below the target score \(5/2\). A universal proof with disjoint triples must allow their weights to depend on the frame, or use a different law from this uniform one.
+
+\textbf{Hesse with prescribed weights.}
+In the affine-plane labeling the 12 lines give dependent triples. Each of the 72 remaining Gram determinants is \(3/8\). The affine determinant-one Clifford action is transitive on those 72 unordered triples (one can reverse the sign of the orientation by reordering vertices). It preserves the partition law. Thus the selected triple is uniform on the 72 independent triples. Using their polar bases with their intended labels gives the archived Hesse simulation, exactly \(v_H=(1+4\cos(\pi/9))/6\). The unrestricted Hesse ceiling gives equality. The project archive derives the polar simulation in \texttt{try/Global-frontier.md} and \texttt{try/qutrit-clock-84-test/theory/Clock-theory.md}.
+\href{https://doi.org/10.1103/slt1-gfv6}{Cobucci et al., qutrit and ququart extremality conjectures}.
+
+\textbf{All Weyl--Heisenberg covariant inputs with adaptive partition weights.}
+For nine labels indexed by \(\mathbb F_3^2\), every projective simulation of a covariant measurement can be rewritten using partitions. Twirl each deterministically labeled basis by translations and handle its three label multiplicities separately.
+
+For three distinct labels, their pairwise differences occupy at most three of the four line directions. Translate along a missing direction. The three translates of the label set are disjoint and tile the plane. The nine translations split into three such groups, each a legal partition strategy.
+
+For a double and a single, write the single-minus-double label difference as \(g\ne0\). The trace-one conditional effect at label \(j\) has the form \((I-Q_j+Q_{j-g})/3\), where \(Q_j\) is the translated single-column projector with the common index offset absorbed into its definition. Along each of the three cosets of \(\langle g\rangle\) these positive effects telescope to \(I\). The qutrit triple decomposition on page 2 provides the basis simulators. For three identical labels the twirl gives \(I/3\) at every conditional label. Thus the partition threshold equals the ordinary projective threshold throughout this family. Together with the archived \texttt{try/WH-global-certificate.md}, this gives \(v\ge v_H\) for the entire family under adaptive partition weights. The fixed determinant law on that entire family remains a separate question.
+
+\textbf{Ramsey's constraint.}
+The absence of a triple with all overlaps small forces a four-clique by \(R(3,4)=9\). At Hesse all 36 overlap amplitudes are \(1/2\) and the mean square is exactly \(1/4\). The clique condition at the proposed \(0.349\) cutoff holds throughout a neighborhood of Hesse. Additional phase, determinant or spectral information is required to infer proximity to a collision.
+
+\newpage
+\sect{How to search for the missing bases}
+For any Hermitian witness \(W_i\), let \(h_{abc}\) be the largest score of one orthonormal basis with its columns reporting \(a,b,c\). The fixed-law inequality on page 2 is equivalent, by convex separation, to
+\[
+ \sum_T m_T h_T(W)\ \ge\ \sum_i\tr\!\left(W_i S_i(3/4)\right)
+ \qquad\text{for every Hermitian tuple }W.
+\]
+The factor \(1/3\) cancels. Allowing adaptive partition weights gives the left side \(\max_\pi\sum_{T\in\pi}h_T(W)\). If the prescribed law fails, the maximizing partition identifies another distribution to test.
+
+Set \(A=W_a-W_c,\ D=W_b-W_c\), with \(d_1\ge d_2\ge d_3\) the spectrum of \(D\). Define \(B_\lambda=\operatorname{adj}(\lambda I-D)\). Then
+\[
+ h_{abc}=\tr W_c+
+ \sup_{d_2\le\lambda\le d_1}
+   \left[\lambda+\inf_{\mu\ge0}\lambda_{\max}(A-\mu B_\lambda)\right].
+\]
+Indeed, fix the first column \(x\). The best second-column contribution is the largest eigenvalue of \(D\) compressed to \(x^\perp\). It lies in \([d_2,d_1]\), and the lower compression eigenvalue is at most \(d_2\). Thus the upper eigenvalue reaches \(\lambda\) exactly when \(x^*B_\lambda x\le0\), by the cofactor formula for the two-dimensional compression determinant. For fixed \(\lambda\) maximize \(\tr(A\rho)\) over density matrices with \(\tr(B_\lambda\rho)\le0\). Every extreme point has rank one, since rank \(r\ge2\) provides \(r^2>2\) Hermitian perturbation parameters on its support. Its SDP dual is the displayed infimum, with strict dual feasibility by a sufficiently large scalar upper bound. This covers coincident eigenvalues and endpoint infima.
+
+\textbf{A gap bound without eigenvector conditioning.}
+The inner optimum is nonincreasing in \(\lambda\) because its underlying feasible set of rays shrinks. A grid including both endpoints with maximum spacing \(\delta\) loses at most \(\delta\) in score. Replace the optimizing \(\lambda\) by the nearest grid point on its left. At a fixed grid point, the inner optimum is at least \(t\) exactly when no \(\mu\ge0\) makes \(tI-A+\mu B_\lambda\) positive definite. The three leading principal minors give polynomials of degrees at most one, two and three in \(\mu\). This reduces a fixed-witness triple test to univariate signs. The numerical generator samples candidate bases; the saved simulation is checked independently.
+\href{https://arxiv.org/abs/1908.03795}{Denton, Parke, Tao and Zhang, compression identities}.
+
+\textbf{A quick obstruction search.}
+For \(W_i=s_iQ\) with a common rank-one \(Q\), the exact triple score is \(\max_{i\in T}s_i\). Sorting the real \(s_i\) expresses them as a constant plus nonnegative upper-level-set indicators. Optimizing over \(Q\) therefore gives the exact family of subset tests
+\[
+ \lambda_{\max}\!\left(\sum_{i\in L} S_i(v)\right)
+ \le \sum_{T:T\cap L\ne\varnothing}m_T
+ \qquad(L\subseteq\{1,\ldots,9\}).
+\]
+A targeted numerical search evaluated all nontrivial subset sizes on 1,600 frame trials. Its lowest implied upper limit on \(v\) was approximately \(1.00000001\) after removing singleton tests and complements of size at most two. These witnesses gave no obstruction at \(3/4\) in the sample. General Hermitian witnesses remain essential to the test.
+
+\textbf{Literature context.}
+General qutrit simulation already has an exact SDP for a fixed input. Dimension-independent bounds from Kadison--Singer and approximate Naimark constructions address a different quantifier and constant. The proposed use of stable polynomials supplies a uniformly positive partition normalization. The positivity and marginal constraints on page 2 remain the missing step.
+\href{https://arxiv.org/abs/2501.09339}{Kotowski and Oszmaniec, general simulation bound}.
+
+\newpage
+\sect{Exact arithmetic and reproducibility}
+Run \texttt{python3 -IS verify\_partitions.pyz}. The portable verifier includes four compressed data files and the project's rational frame and spectral enclosure routines. It uses the Python standard library. The readable entry point is \texttt{verify\_joined.py}. Numerical search and LP generation use NumPy and SciPy.
+
+\textbf{Frame and finite libraries.}
+A Newton contraction encloses one exact nine-ray tight frame. The dual upper bound encloses the projectors of every one of the 84 clocks and 36 pairs, allowing any classical output on each column. The primal replays check stochastic weights and repair the rounding residual using a spanning set of Hermitian coordinates. The 13 additional bases use exact rational projectors obtained by orthogonalizing the two saved rational column vectors. The LP generators only supply candidates.
+
+\textbf{Partitions with adaptive weights.}
+Work in conditional units, so each label matrix has trace one and the sum is \(3I\). A white partition simulator draws a uniform bijection of all nine labels onto the slots of three copies of a basis. For any two labels \(i,j\) and orthogonal projectors \(Q_+,Q_-\), switch those labels whenever they occupy respectively a minus and a plus slot. This changes the conditional matrix at \(i\) by \((Q_+-Q_-)/8\) and makes the opposite change at \(j\). The event has probability \((3/9)(3/8)\). Every traceless Hermitian \(H\) is a positive combination of such spectral differences, of total coefficient \(\|H\|_1/2\le\|H\|_F\). Thus an error \(H_i\) can be transferred to the ninth label using at most \(8\|H_i\|_F\) of white mass. The replay checks that the sum for the first eight labels fits inside the available white mass.
+
+\textbf{Partitions with fixed volume weights.}
+Use the actual probability \(p_\pi\) in every component of the repair. Start with uniform column permutations within each triple. If \(i,j\) occur together with probability \(c_{ij}\), the analogous switch now transfers \(c_{ij}(Q_+-Q_-)/6\). The replay verifies that edges with \(c_{ij}\ge1/20\) form a connected graph. Transfer each label error down a spanning tree to label nine. At most eight edges per transfer suffice. This proves feasibility for the exact determinant law, including the residual repair.
+
+To enclose the law, the replay evaluates
+\(D_{ijk}=1-\sum_{\{a,b\}\subset\{i,j,k\}}\tr(P_aP_b)+2\Re\tr(P_iP_jP_k)\).
+If the nominal projectors are within operator error \(r\), a telescoping product and \(|\tr X|\le3\|X\|_{\rm op}\) bound each rounded determinant error by \(100r+10^{-18}\). Products have three factors in \([0,1]\). Their summed absolute errors, multiplied by two and divided by the nominal normalizer, bound the \(\ell^1\) error of the law. Every conditional matrix has Frobenius norm at most one. These bounds enter the tree-repair budget directly.
+
+\textbf{A neighborhood for unrestricted simulation.}
+The \(0.79690\) certificate also gives visibility \(v=3/4\) whenever corresponding projectors of another tight frame move by at most \(469/31876\) in operator norm. With \(a=v/0.79690\), keep weight \(a\) of the center simulator. In the remaining component the desired effects are \(I/9+\Delta_i\), where \(\Delta_i=v(P'_i-P_i)/(3(1-a))\). At the stated radius \(\|\Delta_i\|\le1/16\). Pick a pair uniformly and use its binary effect \(I/2+4(\Delta_i-\Delta_j)\) for label \(i\), its complement for \(j\). Both are positive, admit spectral projective implementations, and summing over partners gives the desired effects.
+
+\end{document}

@@ -25,3 +25,7 @@ Optional: `notes/`, `replay/` (code and data), and `coverage` data in `meta.json
 6. Run `bash results/<field>/<slug>/verify.sh` and save its output in `verification.txt` with the hashes.
 7. Add the problem to `frontier.json` while it is open. Mark it solved once the entry lands.
 8. Run `python3 scripts/build_site.py`, check the page in light and dark mode, then commit.
+
+## Ongoing problem updates
+
+Use one open GitHub issue per research problem. Post substantive updates, including unsuccessful approaches and revised conclusions, as comments on that issue. Link the relevant commit or release, proof or experiment, and logs. State which conclusions are exact and which are numerical. Locate existing threads in the [research issue index](research/ISSUE-INDEX.md).

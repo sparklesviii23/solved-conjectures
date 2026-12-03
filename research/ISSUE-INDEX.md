@@ -48,5 +48,7 @@ Where multiple catalog entries share one proof project, their individual landing
 | 44 | [Subprime Fibonacci: cycles and Conway’s eventual-cycling conjecture](../results/number-theory/subprime-fibonacci/README.md) | [#41](https://github.com/sparklesviii23/solved-conjectures/issues/41) | Open or partial |
 | — | [Gillibert’s fair traversal: expanded Petersen graph](../results/graph-theory/fair-traversal-petersen/README.md) | [#12](https://github.com/sparklesviii23/solved-conjectures/issues/12) | Open or partial |
 | — | [Winter’s strong polytope rigidity conjecture](../research/winter-polytope-rigidity/README.md) | [#14](https://github.com/sparklesviii23/solved-conjectures/issues/14) | Open or partial |
+| — | [N22 qutrit visibility and the seven-ray reduction](hesse-n22/README.md) | [#43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | Open |
+| — | [N22 four-dimensional flagged Hesse extremality](hesse-n22/README.md) | [#44](https://github.com/sparklesviii23/solved-conjectures/issues/44) | Open |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).

@@ -1,0 +1,10 @@
+CERT = """\
+@BLOB@"""
+if __name__ == "__main__":
+    import json, zlib, base64, sys
+    cert = json.loads(zlib.decompress(base64.b85decode(CERT.replace("\n", ""))))
+    num, den = cert["tau"]; tau = math.nextafter(num/den, 0)          # a float strictly below num/den: certifying the lock at it is stronger
+    if not (cert["R"] == 0.75 and tau < 1/12 + 1e-18 and num*12 <= den): raise SystemExit("FAIL: header")
+    sys.setrecursionlimit(10000); stat = [0, 0, 0]; walk(cert["tree"], [0., 0., 0.], cert["R"], tau, cert["K"], stat)
+    print("n = 4 THEOREM verified: sum_T w_T min(L_i, L_j, L_k) <= (%d/%d) sum_i c_i tr Y_i for every four-ray Parseval frame in C^3" % (num, den))
+    print("   octree on [0, 3/4]^3: %d splits, %d leaves certified outside the domain, %d leaves with a certified lock" % (stat[2], stat[0], stat[1]))

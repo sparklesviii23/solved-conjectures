@@ -1,0 +1,19 @@
+# Open Quantum Problems N22 research archive
+
+Both global visibility problems remain open. Subsequent research updates belong in comments on the applicable issue.
+
+| Problem | Research thread | Latest checkpoint in this snapshot |
+|---|---|---|
+| Qutrit Hesse, the 3/4 lower bound and seven-ray Statement 2 | [Issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | [Seven-ray construction experiment](workspace/try/qutrit-close-k7/Result.md) |
+| Four-dimensional flagged Hesse extremality | [Issue 44](https://github.com/sparklesviii23/solved-conjectures/issues/44) | [Research log](workspace/RESEARCH-LOG.md) |
+
+The [master research log](workspace/MASTER_RESEARCH_LOG.md) gives the status of each subtarget. The [workspace](workspace) contains browsable reports, scripts and logs. Some reports link to large datasets and verifiers contained in the release.
+
+## Complete snapshot
+
+Download the ZIP parts from the [December 2 research release](https://github.com/sparklesviii23/solved-conjectures/releases/tag/hesse-research-2026-12-02). Extract the parts into a common empty directory, preserving relative paths. Each ZIP is independently readable.
+
+- The hesse parts contain 9,921 files, including 647 logs, raw datasets, checkpoints, historical archives, papers and proof verifiers. [File checksums](hesse-manifest.sha256)
+- The nested-sources parts contain 111,678 files, including 17 logs, from the nested open-math-agents working tree and its formal-conjectures checkout. Uncommitted working files are included. [File checksums](nested-sources-manifest.sha256)
+
+The snapshot omits Git internals, installed virtual environments, generated Lean package/build trees, Python bytecode, dependency caches and macOS Finder metadata. Manifests use SHA-256 of file contents, or of the stored target string for symbolic links.

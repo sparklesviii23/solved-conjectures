@@ -1,0 +1,53 @@
+No certified counterexample survived at v_0 = \frac{3911649}{5000000} = 0.7823298: every symmetry-breaking perturbation of the exact Hesse dual witness W^* and every independent asymmetric witness across n = 5..16 failed the separation inequality S_{\text{POVM}}(W) > M_{\text{PVM}}(W).
+
+Saved handoff files (witness matrices, POVM effects, maximizing basis, C++17 Helstrom + rank-pattern SDP engine, and standalone verifier):
+
+⚬ best_irreducible_candidate.json — exported W_a, E_a, maximizing ONB U, labels, S_{\text{POVM}}, M_{\text{PVM}}, and M_{\text{RP}} for the strongest surviving irreducible 4D candidate.
+⚬ witness_first_v2_and_certify.cpp — C++17 witness-first DC optimizer with exact 16-variable Newton log-barrier Helstrom SDP and exact all-rank-patterns outer SDP solver.
+⚬ verify_best_witness_candidate.py — zero-dependency Python 3 verifier checking POVM positivity/completeness, S_{\text{POVM}}, ONB unitarity, M_{\text{PVM}}(U), and M_{\text{RP}}(W).
+
+1. Witness-First Method & Benchmark Validation
+
+For each normalized Hermitian witness tuple W = (W_0, \dots, W_{n-1}), we formed \widetilde{W}_a = v_0 W_a + (1 - v_0)\frac{\operatorname{Tr}(W_a)}{4}I_4, solved the convex 16-variable 4\times 4 Helstrom SDP
+
+
+$$S_{\text{POVM}}(W) = \max_{E_a \succeq 0,\, \sum_a E_a = I_4} \sum_{a=0}^{n-1} \operatorname{Tr}(\widetilde{W}_a E_a) = \min_{Z \succeq \widetilde{W}_a} \operatorname{Tr}(Z)$$
+
+
+to duality gap < 10^{-10}, and ran momentum DC ascent using the exact subgradient \nabla_{W_a}\Delta(W) = \Phi_{v_0}(E_a^*(W)) - P_a^*(W) while filtering out trivial scalar witnesses (\langle W, E^* - E_0^*\rangle \le 0.02).
+
+⚬ Hesse benchmark check: At the exact optimal Hesse dual witness W^*(\beta^* = -0.7231806629,\ \gamma^* = -0.2394911415) (normalized), the solver reproduces the exact threshold to 7 digits:
+  
+  $$S_{\text{POVM}}(W^*) = 0.1287791, \quad M_{\text{PVM}}(W^*) = 0.1287792, \quad M_{\text{RP}}(W^*\text{, all }715\text{ patterns}) = 0.1287793 \implies v_{\text{up}} = 0.7823300.$$
+
+2. Best Surviving Irreducible 4D Candidate & Failing Inequality
+
+Across Mode A (symmetry-breaking, block-mixing perturbations of W^*(\beta^*) for n = 10, 11, 12 with flag splitting) and Mode B (independent asymmetric full-rank and rank-1 witnesses across n = 5..16, excluding all previously ruled-out families):
+
+⚬ Mode A best v_{\text{up}}: 0.7989715 (n=10), 0.7977652 (n=11), 0.7975241 (n=12).
+⚬ Mode B best v_{\text{up}} across n = 5..16: ranged from 0.8675535 (n=5) to 0.9340384 (n=6), with n = 8, 11, 14, 15, 16 clustering around 0.876–0.885.
+
+Strongest surviving irreducible 4D candidate (hesse*_n12_e30_t1, n = 12, 10 nonzero effects):
+
+⚬ POVM verification: Hermiticity error 9.97\times 10^{-18}, certified Cholesky minimum eigenvalue \lambda_{\min}(E_a) \ge +6.58\times 10^{-10} for all a, completeness \Vert{}\sum_a E_a - I_4\Vert{}_{\max} = 5.55\times 10^{-16}, Hesse off-block coupling norm \Vert{}E_{[0..2, 3]}\Vert{}_F = 0.033259, effect traces [0.32823, 0.32042, 0.33600, 0.35898, 0.30633, 0.31228, 0.34625, 0.33449, 0.35723, 0.0, 0.99979, 0.0].
+⚬ POVM score at v_0: S_{\text{POVM}}(W, E) = 0.1507531278.
+⚬ Explicit ONB lower bound: Saved unitary U (unitarity error 2.89\times 10^{-15}) with labels [2, 10, 6, 3] achieves M_{\text{PVM}}(U) = 0.1602419802 (gap = -0.0094888524, v_{\text{up}} = 0.7982958).
+⚬ Rigorous rank-pattern outer SDP upper bound (all 1365 rank patterns \sum_a r_a = 4):
+  
+  $$M_{\text{RP}}(W) = 0.1602425899 \qquad (v_{\text{RP}} = 0.7982968,\ \text{RP gap} = -0.0094894622),$$
+  
+  attained at pattern labels = [2, 3, 6, 10], ranks = [1, 1, 1, 1].
+⚬ Which inequality failed: The core separation inequality S_{\text{POVM}}(W) > M_{\text{PVM}}(W) failed directly against the explicit ONB U:
+  
+  $$S_{\text{POVM}}(W) = 0.1507531 < M_{\text{PVM}}(U) = 0.1602420 \le M_{\text{RP}}(W) = 0.1602426.$$
+  
+  Crucially, the rank-pattern outer SDP is tight to 6.1\times 10^{-7} on this candidate (and to 10^{-7} on W^*), so the failure is not caused by SDP relaxation looseness.
+
+3. Precise Bottleneck for Next-Agent Pickup
+
+At W^*(\beta^*), the 144 optimal labeled PVMs of Flagged Hesse form a sharp ridge in witness space: any generic first-order symmetry-breaking perturbation \delta W breaks that 144-fold degeneracy linearly, immediately lifting M_{\text{PVM}}(W^* + \epsilon\delta W) faster than S_{\text{POVM}}(W^* + \epsilon\delta W) and causing first-order DC subgradient steps to zig-zag off the ridge.
+
+To pick up directly from the saved code without restarting the scan:
+
+1. Restrict perturbations \delta W to the nullspace of the 144-PVM active face at W^*(\beta^*) (so the first-order increase in M_{\text{PVM}} vanishes identically) and test second-order curvature of S_{\text{POVM}}(W^* + \epsilon \delta W) - M_{\text{PVM}}(W^* + \epsilon \delta W) in block-mixing directions.
+2. Replace first-order DC subgradients with a bundle/cutting-plane QP step in W around best_irreducible_candidate.json (and around independent n = 8..12 seeds) using the existing exact solve_helstrom_sdp and compute_exact_M_RP routines in witness_first_v2_and_certify.cpp.

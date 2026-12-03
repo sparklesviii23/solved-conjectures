@@ -1,0 +1,6 @@
+{
+  "problem.md": "# Legendre's conjecture\n\nDoes there always exist at least one prime between consecutive perfect squares?\n\nSource: https://lefttosolve.com/p/LegendreConjecture.legendre_conjecture\n\nWork with the full interval between successive squares. The necessary offset grows, so a fixed initial set of offsets fails.\nSee FiveNamedConjectures.lean and FourConjectureAttempts.lean for checked prior work. Record any candidate against the full fixed target.\n",
+  "claim.lean": "import Mathlib\n\n\ndef Conjecture : Prop := \u2200 n \u2265 1, \u2203 p \u2208 Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p\n",
+  "proof.lean": "import Mathlib\n\n\ndef Conjecture : Prop := \u2200 n \u2265 1, \u2203 p \u2208 Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p\n\n\ntheorem HarnessResult : Conjecture := by\n{{TACTICS}}\n\n#print axioms HarnessResult\n",
+  "counterexample.lean": "import Mathlib\n\n\ndef Conjecture : Prop := \u2200 n \u2265 1, \u2203 p \u2208 Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p\n\n\ntheorem HarnessResult : \u00ac Conjecture := by\n{{TACTICS}}\n\n#print axioms HarnessResult\n"
+}

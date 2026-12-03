@@ -1,0 +1,21 @@
+# Flagged-Hesse follow-up: exact unflagged simplex calculation
+
+This follow-up does not settle the universal ququart conjecture in Cobucci et al. (https://arxiv.org/abs/2508.03652). It rules out one symmetric unflagged candidate analytically and tests several others numerically. The flagged Hesse benchmark in that paper is approximately 0.78233002.
+
+## Exact visibility of the regular simplex
+
+Let ψ_i, i=1,…,d+1, be real regular simplex vectors in a d-dimensional Hilbert space, normalized with inner products −1/d off the diagonal. The effects are E_i=d/(d+1) P_i, P_i=|ψ_i⟩⟨ψ_i|. Write
+    β = [((d−1)√(1+1/d)+1/√d)/d]².
+The exact critical visibility for same-dimensional projective simulation under depolarization is (dβ−1)/(d−1). For d=4 this is (5+√5)/8 = 0.904508497… . No two simplex rays are orthogonal, so this is not an orthogonally flagged construction.
+
+Proof. For any fixed labeled projective basis, at most d distinct labels occur. Enlarge the set of occurring labels to any d labels J. The maximum of Σ_i Tr(P_i F_i) over *all* POVMs on J upper bounds any such projective basis, including repeated labels. Let V have the ψ_i for i∈J as columns. Its Gram matrix G has eigenvalues 1+1/d with multiplicity d−1 and 1/d once. Write a=Tr(√G)/d; by permutation symmetry each diagonal entry of √G is a. For Y=a√(VV†) we have ψ_i†Y⁻¹ψ_i=1, so Y≥P_i for every i∈J by the rank-one Schur inequality. Hence Tr Y=d a² upper bounds the score. This bound is attained by the projective basis given by the columns of V G^(−1/2): each matched coefficient is a, so the score is d a².
+
+Uniformly twirl this labeled basis by permutations of the d+1 simplex vertices with matching outcome relabeling. This is still a projective simulation and preserves the score. The subgroup fixing vertex i acts on its orthogonal complement as the irreducible standard representation of S_d. Thus the twirled E_i has form αP_i+γ(I−P_i), with the same α,γ for each i. Normalization fixes the trace of each effect to d/(d+1); the score fixes α. This twirled tuple therefore equals the depolarized simplex at visibility v satisfying v+(1−v)/d=β. The upper bound above certifies that no larger visibility works.
+
+## Exact dual formulation of the remaining universal question
+
+For fixed outcome count n let M be the convex set of all ququart POVMs and P the convex hull of labeled projective bases. In the natural dual pairing, depolarization D_v is self-adjoint on each effect. Hence D_v(M)⊆P is equivalent to h_M(D_v W)≤h_P(W) for every Hermitian witness tuple W, by convex separation. One can evaluate h_M(D_v W) by the state-discrimination SDP min Tr Y with Y≥(D_v W)_a for every a. The support h_P(W) equals max over orthonormal bases ∑_j max_a ⟨u_j|W_a|u_j⟩, since all label repetitions are permitted. The hard direction for a universal proof is to lower-bound this orthonormal-basis maximum uniformly in W, not merely to find an upper bound for a candidate witness. Outcome-dependent trace offsets in W generally matter; they cannot just be set to zero. It suffices to check n≤16: for a fixed finite label set, an extremal POVM has at most d² nonzero effects (linear dependence permits a nontrivial perturbation by scaling effects), all POVMs are convex combinations of extremals, and zero labels may be appended after simulation.
+
+## Numerical scouting and limits
+
+verify_15_frames.py builds a restricted library of *actual* labeled bases using polar factors of selected subsets and perturbed bases. It computes an inner-hull feasibility LP for five- through twelve-outcome harmonic frames and several random frames. The six harmonic fits give numerical feasible visibilities 0.79143 or higher. These are not certified exact decompositions, but give no useful counterexample lead in those tested harmonic configurations. Small LP values on generic random frames do not constitute upper bounds: the basis library is restricted and omits most bases and label patterns. In particular zero fits can simply mean the available directions do not positively span the local operator space. Compare 15_FRAME_SCAN.txt for the unrounded outputs. A certified counterexample still requires an actual separating witness on the full set of projective bases and a certified Hesse simulator at the same visibility.

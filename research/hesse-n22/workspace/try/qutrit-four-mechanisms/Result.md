@@ -1,0 +1,38 @@
+# Four qutrit proof mechanisms at \(3/4\)
+
+**The universal \(3/4\) problem remains open.** None of the four proposed mechanisms improved the project's unrestricted certified lower bound of \(177/250=0.708\). The strongest new instance result is on the physical, unequal-weight \(m=63/100\) benchmark. Its **unrestricted projective-simulation threshold is in \([0.808755,0.808770)\)**. In particular every witness for this measurement passes at \(t_3\). Yet its particular signed contact test under the fixed first-power partition rule already fails at \(0.791916<t_3\). Giving all partition weight to \((0,3,6),(1,4,7),(2,5,8)\) makes the same cost test pass through \(0.830768\). This isolates a loss caused by the determinant weights. [Previous unrestricted milestone](../qutrit-star-joint-0715/Result.md) · [Exact instance certificates](track3/shared_primal.py)
+
+## Ranked scorecard
+
+| Rank | Track | Decisive test | What survives |
+|---|---|---|---|
+| 1 | Matrix moments | A physical rank-one Hesse tuple scores \(-v\) on the Fourier basis and \(1-v\) on a cyclic coordinate basis. The specified one-basis failure SDP is feasible for **every** \(v>0\), even with all dimension-three identities. An added degree-four cut rejects the archived five-ray ghost by exact slack \(-1/4\). | Replacing the chosen basis with all assignment support bounds gives an exact, compact counterexample formulation with just one bilinear inequality between two spectrahedra. Its global inequality remains unproved. [Matrix SDP](track3/Matrix-NPA.md) · [Corrected formulation](track3/All-basis-formulation.md) |
+| 2 | First-power partition law | The triple-variable generating polynomial violates the Rayleigh inequality by covariance \(+5/324\). Every genuinely random partition law has a positively correlated pair of blocks. On two frames all **512** common-direction Hall tests pass at visibility 1, including one where the true fixed-law threshold is below \(0.789924\). | The matrix system has a new covering-free lower bound of \(13/64=0.203125\) for all witnesses and \(13/56\) for equal-strength rank-one witnesses in arbitrary directions. Exact two-step whitening with even triple-specific white mixing fails at every \(v>0\) on a reducible frame. [Derivations and benchmarks](track4/Gurvits-Hall.md) |
+| 3 | Harmonic kernel | The listed convexity, contact heights and geometric moments admit an explicit false contact profile for every \(0\le v<1\). With physical cost traces restored, a single positive invariant linear average has universal ceiling **at most \(5/12\)**. All benchmark means are negative at \(3/4\) and \(t_3\). | The exact Funk spectrum \(\lambda_k=(-1)^k/(k+1)\), 84 common-axis triangle coefficients, and a formula for the general tensor. A contact-dependent harmonic argument would have to use more than the fixed invariant average. [Analysis](track1/Harmonic-magic.md) · [Exact coefficients](track1/zonal-triangle.csv) |
+| 4 | Polarization | The same subset reflection connects nine-ray equal-weight frames with unrestricted visibilities \(1\) and \(\le622/625\). Improving a designated pair, triple, or Bargmann target can increase visibility. The optimized contact minimax also changes strictly. | Exact failure of the tested selectors. The 208 generated pairs and six benchmark rows are floating-point diagnostics with search gaps recorded. No monotone flow was established. [Proof and numerical panel](track2/Polarization.md) |
+
+## What the benchmarks decide
+
+| Benchmark | Certified outcome |
+|---|---|
+| B1, isotropic Hesse | The physical Haar mean is negative at \(3/4\). The best basis attains zero at \(t_3\), and the first-power matrix simulator reaches \(t_3\). |
+| B2, mixed and rank-one Hesse | The two physical Haar means are negative at both targets. Both tuples have passing and losing bases. The rank-one coordinate assignment passes through 1. The Hesse matrix simulator covers both costs at \(t_3\). |
+| B3, \(m=63/100\) | The frame's unrestricted interval clears \(t_3\). Its first-power **signed test** crosses in \((0.791914,0.791916)\). Selecting one explicit partition makes the same signed test pass through \(0.830768\). The three statements concern different requirements. |
+| B4, full-spark Weyl | First-power matrix threshold in \([0.789921,0.789924)\), as previously certified. The common-direction Hall tests reach 1. With isotropic costs, the unrestricted basis test passes through \(409/500\). |
+| B4, squared-law counterexample | On the **same exactly enclosed frame**, the squared law gives \(v<0.623244\), while the first power attains **at least \(0.8616\)**. This upgrades the \(0.861619\) floating-point first-power observation to a certified lower bound. |
+
+B4 supplies rays, so the contact diagnostics use the explicit isotropic lift \(A_i=(I-P_i)/2\). The two matrix-system bounds in the B4 rows cover arbitrary witnesses. B3 uses the plane-constant cost eigenvalues in the original shared tuple. An older weighted helper interleaved the three eigenvalues. The replay corrects the ordering locally.
+
+## What to try for the universal theorem
+
+The corrected formulation gives a specific sign problem. For each of 84 triples use a three-by-three matrix to upper-bound **every** basis assignment for that triple. The 72 repeated-label cases have an eigenvalue formula; the nine single-label cases are scalar. Normalize the positive contact costs \(A_i\) by \(\sum\operatorname{tr}A_i=1\), and let \(-\delta\) bound all assignment scores. Then at \(v=3/4\) it suffices, and is necessary, to prove
+\[
+  \frac34\sum_i\operatorname{tr}(A_iE_i)\ \ge\ \delta
+\]
+for every admissible cost/upper-bound tuple and every POVM \(E\). All constraints on the two sides separately are linear matrix inequalities. The only product is the displayed pairing. This is where a symmetry-reduced moment relaxation can make progress with the correct quantifier. Its first test should be the sign of this bilinear objective at \(177/250\) and \(3/4\); a negative relaxed value needs either a physical realization or an additional valid mixed-moment constraint. Nothing here establishes the degree needed. [Derivation and bounds on every auxiliary variable](track3/All-basis-formulation.md)
+
+The B3 certificates exercise both sides of this idea. The primal chooses triple frequencies fitting the three unequal frame weights and independently verifies positive conditional qutrit effects. The upper witness covers every distinct and repeated assignment. The gap between its physical threshold and the fixed signed test persists with exact arithmetic. The [instance proof](track3/Shared-frame.md) gives the normalization and the residual correction. The calculation uses the qutrit SDP characterization in the primary literature. The strong Rayleigh implication used in Track 4 concerns a different structural question. [Oszmaniec et al.](https://arxiv.org/abs/1609.06139) · [Borcea, Brändén and Liggett](https://arxiv.org/abs/0707.2340) · [Navascués and Vértesi on dimension-constrained moment methods](https://arxiv.org/abs/1412.0924)
+
+## Replay
+
+Run **python3 -IS** followed by the path to [verify_four_mechanisms.pyz](verify_four_mechanisms.pyz). The archive contains the harmonic, reflection, moment, and matrix certificates with their data. It requires only the Python standard library. Floating-point solvers generated candidate certificates and the separately identified Track 2 panel. The replay checks the certified bounds with rational arithmetic or outward rational enclosures. The analytic implications and the scope of the obstructions appear in the linked proofs.

@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/verify_independent.py", line 80, in verify
+    count+=pinched_gain(base,one,two,charge,s,t,(sl,sh,tl,th),c1,c2,v,xmax,None if collect is None else record)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 121, in pinched_gain
+    certify_slab(left,right,0)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 108, in certify_slab
+    certify_slab(left,middle,depth+1)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 109, in certify_slab
+    certify_slab(middle,right,depth+1)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 109, in certify_slab
+    certify_slab(middle,right,depth+1)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 108, in certify_slab
+    certify_slab(left,middle,depth+1)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 108, in certify_slab
+    certify_slab(left,middle,depth+1)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/pinching.py", line 114, in certify_slab
+    raise ArithmeticError(f"pinched pair on x in {tuple(map(float,ip))} y={y}, z={z}")
+ArithmeticError: pinched pair on x in (0.5234375, 0.525390625) y=(Fraction(1, 1), Fraction(-1, 1)), z=(Fraction(1, 1), Fraction(-1, 1))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/round_profile.py", line 65, in <module>
+    round_profile(Path(name),pad,collect,modes)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/round_profile.py", line 44, in round_profile
+    verify(data)
+    ~~~~~~^^^^^^
+  File "/Users/vii/Projects/harness/proof-harness/hesse conjecture/try/qutrit-075/independent/verify_independent.py", line 82, in verify
+    raise ArithmeticError(f"pair {n},{m}: {exc}") from exc
+ArithmeticError: pair (0, 14),(2, 12): pinched pair on x in (0.5234375, 0.525390625) y=(Fraction(1, 1), Fraction(-1, 1)), z=(Fraction(1, 1), Fraction(-1, 1))

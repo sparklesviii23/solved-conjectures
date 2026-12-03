@@ -1,0 +1,123 @@
+# Anti-ray planting with an arbitrary auxiliary POVM
+
+The optimization over auxiliary POVMs has an exact Helstrom dual for every frame. Whitening needs a kernel completion in singular cases. Optimizing the auxiliary fixes the completeness issue, but the anti-ray branch by itself has certified ceilings well below the proposed visibilities.
+
+## Results
+
+| Dimension and corpus | A · best anti-ray Helstrom | B · cost/ray whitening or original frame, best pivot | C · full planted, freely weighted polar, all binary |
+|---|---:|---:|---:|
+| 3, all tested | .681186217848 | .454124145232 | .767423461417 |
+| 4, all tested | .419533394053 | .296731726751 | .758020367138 |
+| 3, middle band only | .720468869103 | .559015488986 | .767423461417 |
+| 4, middle band only | .490195180253 | .384117108152 | .773401061073 |
+
+These are rounded **certified finite minima**. The middle-band parameter is the trace-weighted average of [(d−1)λ_max(A_j)/s_j−1]/(d−2), in [.4,.85]. This agrees with the specified qutrit α. Dimension four uses w₃=.67058554076 in this table. B keeps the specified dominant ray at an eigenvalue tie. For the all-tests B attainers the same limits follow through nondegenerate costs.
+
+C uses the earlier handoff's full planted family: a contact column, an arbitrary complementary projective basis, and classical responses. Every A or B output lies in its convex hull. If “standard” means only a recursively depolarized projected input with its intended labels, even allowing optimized projected weights, there is a different finite ququart minimum, .731525236082, both overall and in the middle band. The qutrit C minimum is unchanged under this interpretation. The portfolio passes .75/.65 on every new test under either interpretation. The supplementary result for all costs on the 52 archived frames concerns full C.
+
+| Unrestricted test | Qutrit | Ququart, polynomial-free | Ququart, with the previously certified qutrit input |
+|---|---:|---:|---:|
+| A and binary | .59419 | .33461 | .34235 |
+| Full portfolio | **.59419** | **.49541** | **.51943** |
+
+The last two portfolio bounds use standard planting as a fallback. In dimension three A can implement the same fallback directly. The whitened test and the Helstrom inequalities below provide additional tuple-dependent guarantees. The unrestricted column does not exceed the existing .67058554076/.56100228806 records. No tuple below the requested full-portfolio targets was certified, and no universal coverage at those targets was proved.
+
+## Search and rigor of the finite comparison
+
+The numerical search used the fractional Helstrom SDP, explicit normalized cost and dominant-ray effects, binary eigenbases, standard planted inputs and optimized responses on weighted polar bases. It included real and complex Parseval seeds at every outcome count d+1 through d², unequal cost traces, and separate local walks minimizing A, B or a C support lower estimate. A walk perturbed both the frame and the costs, reimposing kernel contact. The structured searches varied anisotropy continuously on the Hesse and orthogonal-tetrahedron families; the final comparisons use their exact formulas. Coordinate frames supply n=d. Some proposals repeat as different walks start from the same seed.
+
+The verifier reconstructs **96 qutrit and 108 ququart** generic proposed tuples. Each is defined exactly by Parseval normalization of stored rational columns followed by positive cost factors projected onto their exact ray complements. On each it certifies A, B and C **above the corresponding middle-band minima**, irrespective of that proposal's anisotropy. A uses explicit feasible auxiliary effects, B tests the actual inverse square root and C uses a polar of actual frame columns. When a ray-whitened certificate is needed it validates the dominant eigenprojectors by a spectral gap and a residual bound. Rounded orthogonal factors, SDP feasibility tolerances and the numerical objectives never enter as assumptions. The upper sides of the finite minima are attained by the analytic tuples below. The JSON search logs contain diagnostic objectives, including C lower estimates; their minimum alone would undercount the full C support.
+
+The exact flagged upper witnesses also close the full-C worst-cost calculation on the previous **52-frame corpus**. On a frame M_j=c_j P_j with a certified full-C simulation of D_v(M), any compatible costs give that simulation zero mean surplus at v: Σtr[(t s_j I−A_j)D_v(M_j)]=0 for t=(1−v)/d. Thus some component passes for *every* choice of contacting costs on that frame. The standalone script replays the stronger lower certificates for the other 49 fixtures. The two representations of the flagged tetrahedron and the flagged Hesse frame are handled analytically. This extends the finite C comparison to infinitely many costs on those fixed frames. Varying the underlying frame remains an unrestricted problem.
+
+## Exact score and the dual quantifier
+
+Let m=d−1, t=(1−v)/d, h=w/(d−2), ell=(1−w)/m, k=h+ell. At pivot i write Q=I−P_i, B_ij=Q A_j Q, b_ij=s_j−tr(P_i A_j). For any full auxiliary POVM X the complement trace is μ_ij=tr(Q X_j). The reduction (μ_ij Q−Q X_j Q)/(m−1) is positive by the largest-eigenvalue bound and sums to Q. It preserves μ_ij. Its noisy cost is k b_ij μ_ij−h tr(B_ij X_j). Hence the expected score is
+
+    t Σ p_i s_i + Σ tr(H_j X_j),
+    H_j = Σ_i p_i [(t s_j−k b_ij)Q_i + h Q_i A_j Q_i].
+
+This holds for cost-biased p_i as written. Equivalently, with M=Σp_i P_i and T_p(A)=Σ p_i tr(P_i A)P_i,
+
+    H_j = (t−k)s_j(I−M) + k tr(M A_j) I
+          + h(A_j−M A_j−A_j M) − ell T_p(A_j).
+
+For p_i=c_i/d put L(A)=Σ c_i tr(P_i A)P_i. Then
+
+    d H_j = w A_j − ell L(A_j) − [1−ell−(d−1)t] s_j I.
+
+In particular the average raw cost is exactly tr[(s_j I−A_j)X_j]/d. The white term still contains L(A_j). The dual is min tr Z over Hermitian Z≥H_j for every label, by strict feasibility of the finite-dimensional SDP. Failure for a fixed law is equivalent to existence of such a Z with tr Z < −t Σp_i s_i. A common offset can absorb this constant. Optimizing p and X jointly reduces to taking the best individual pivot and optimizing X there: for each X the score is affine in p. Failure of the optimized rule requires **a dual majorant for every pivot**, potentially different matrices. One majorant for the uniform-law problem cannot certify failure of the optimized rule. At a single pivot the SDP only needs order m since every compressed POVM extends to a full POVM by assigning the missing line to any label. Convex combinations in B also attain their best score at a vertex at fixed trial v.
+
+On the isotropic qutrit Hesse tuple the optimized uniform-law score gives visibility 3ell/4+(w−ell/4)/2, using L(A)=(sI+A)/4 and the exact optimal auxiliary payoff F/d=1/2. The per-pivot Helstrom visibility is .681186217848. These two optimizations already differ on a fully symmetric frame.
+
+## Whitening, including singular inputs
+
+Write G=Σc_j A_j and S=tr G. Its kernel is exactly the common kernel of the positive costs. For singular G, use G^{†/2} (the inverse square root on its support) and add any positive partition of the missing kernel projector to the effects. For G_R=Σc_j R_j apply the same completion. The costs can be full on their kernel complements even if G_R is singular. With an epsilon regularization of the inverse the missing effect is ε(G+εI)^{-1}, which must also be assigned. All these completed effects give exactly zero completeness defect.
+
+A common zero-cost line does not suffice for a zero-cost basis. In a qutrit take a qubit tetrahedron with weights 1/2 and a unit flag. Give each useful label the projector onto its qubit perpendicular, and give the flag label a duplicate of one of those costs. Then G has eigenvalues 2,1,0. Compressing any three basis columns onto the qubit gives a rank-one POVM using at most three cost labels; conversely such a POVM extends to a three-column ONB. For three tetrahedral Bloch points the face center has squared norm 1/9 and its circumradius is √(8/9). The centered trine with weights 2/3 attains cost 1−√(8/9), and the minorant [(1−√(8/9))I−centre·σ]/2 proves optimality, including repeated labels. Thus even the full projective minimum is strictly positive. If a common-kernel ray is an available pivot, ordinary planting on it *can* retain the universal lower-dimensional visibility: use the largest trace on that ray and a lower-dimensional contact simulation on the complement. Projecting the original contact rays there preserves cost-kernel contact and Parseval completeness. The first assigned trace covers the change of denominator from m to d. For unrestricted projective selection the common line can also be chosen freely; a specified contact-pivot corpus has its own allowed pivot set.
+
+Here is a closed whitened-cost test valid for arbitrary traces, spectra, phases and frame weights. Let X be the completed cost-whitened POVM, U=Σs_j tr X_j and F=Σtr A_j X_j. In the uniform-law score the assigned trace sum is [S+(d−1)U]/d. Since Σ c_i P_i⊗P_i ≤ Π_sym (compress Σ c_i P_i⊗I=I to the symmetric subspace), one has L(A)≤[tr(A)I+A]/2 for A≥0, by testing pairs of unit vectors. The white branch passes at least
+
+    [ S − (1−d ell/2)U + d(w−ell/2)F ] / [ S+(d−1)U ].
+
+A weaker bound requiring no products of inverse roots inside F uses F≥Σ_j c_j s_j²/tr(Π_j G)≥ S/(d−1), where Π_j is the support of A_j. In its eigenbasis, drop the nonnegative off-diagonal squared entries from tr(A_j G^{†/2} A_j G^{†/2}); scalar Jensen gives a sum of eigenvalue squares divided by the corresponding Rayleigh quotients of G. Two applications of Cauchy give the displayed estimates, using Π_j≤I−P_j. Kernel completion adds no cost to F. These inequalities certify a direct whitened test without a tightness hypothesis. If G is scalar and all s_j equal, Hilbert–Schmidt contraction of L gives Σtr L(A_j)X_j≤F (Cauchy on each rank-one frame expectation). Thus whitening alone reaches ell+(w−ell)Σ(c_j/d)tr(B_j²), B_j=A_j/s_j. The coordinate isotropic example attains this bound. Outside this class either the full formula or its general estimate must be used.
+
+## Unrestricted fallback and coupling
+
+An optimizing Helstrom majorant of the original noisy witness supplies positive costs with a kernel POVM. Spectral refinement and an extreme choice of positive Parseval weights leave at most d² rays. A nonnegative score on any labeled basis suffices by separation; labels can be coarse-grained afterward. A zero cost permits a constant output. This argument applies to any original outcome count.
+
+For a uniform pivot put x_ij=tr(P_i P_j), a_ij=tr(P_i A_j) and ρ=Σ c_i c_j x_ij a_ij / S. With intended original compressed weights the standard planting visibility at lower-dimensional coefficient u is K(1−ρ), K=[1+(d−2)u]/(d−1). This follows by expanding its noise term and summing Σc_i x_ij=1, Σc_i a_ij=s_j. The anti Helstrom optimum on its own can implement the same test with u=w/(d−2)², by feeding the reduction of the original projected POVM as auxiliary compression: applying the reduction twice equals depolarizing at 1/(m−1)². A different always feasible auxiliary is X_j=c_j(I−P_j)/(d−1); plugging it into the exact uniform score gives visibility [1−ell+ell ρ]/(d−1). Both branches are explicit consequences of the Helstrom test.
+
+If all binary strategies fail at v, planting the greatest-trace ray with minimum-trace default gives s_max/s_min ≤R=d/(1−v)−(d−1). Let m₁=Σ c_j² s_j/S. For n≤d² one has m₁≥m₀=4√R/[d(1+√R)²]. Indeed weighted Cauchy on c_j−m₁/2 gives 2d≤m₁[n+√(Σs_j Σ1/s_j)], and after rescaling, s+R/s≤1+R gives the product bound. The two ordered one-column binary eigenvalue tests bound the spectral spread of A_j−A_i by v(s_i+s_j). Its two-ray compression has spread squared [(1−x)(a_ij+a_ji)²+x(a_ij−a_ji)²]/(1−x)², so a_ij+a_ji≤v(s_i+s_j)√(1−x). Parallel contacts have both cross costs zero.
+
+Under the probability law c_i c_j a_ij/S, Jensen for x/√(1−x) and the last inequality give ρ/√(1−ρ)≤v(1−m₀). Independently, summing the spread bound without x and applying Cauchy off diagonal gives 1≤v√[(d−m₀)(d−1)]. Thus binary alone passes .43078/.29755. For each main trial V the verifier sets z=1−V/K, proves z>0 and z²>V²(1−m₀)²(1−z); binary failure forces the planted score strictly above the trial. This yields the unrestricted table.
+
+There is also an unrestricted guarantee for **A alone**. A can assign every complementary column to j by taking X_j=I, so failure still gives the trace-ratio bound and a_ij≤[1−(d−1)t]s_j−t s_i off diagonal. Multiplying by c_i c_j x_ij and symmetrizing gives ρ≤v(1−m₀). With the twice-reduced auxiliary and no external binary eigenbasis this proves .551606 in dimension three and .32467/.33173 in dimension four for the two recursion inputs.
+
+The weighted-polar test at u_iso=.757/.723 reaches 1−(d−1)(1−u_iso)Lbar for Lbar=Σc_j||A_j||/S. For comparison the centered binary majorization test gives squared visibility at least [Lbar²+(1−Lbar)²/(d−2)−((d−1)²+1)/d²]_+/(1−1/d²). To see this, put π=c/d, H=(Σπs)(Σπ/s), p=Σπs tr(B_j²)/Σπs, and B=ΣπB_j. The Ky Fan sums of s_j(B_j−I/d)−s_i(B_i−I/d) are bounded by the best binary visibility times those of the centered vector (s_j,0,…,0,−s_i). Square by majorization, divide by 2s_i s_j, then average off diagonal under π⊗π. The resulting bound is [H(p−1/d)−||B−I/d||²]/[(1−1/d)H+1/d−Σπ²]. It increases with H≥1 since Σπ²≤1/d. Use B≤(d−1)I/d, eigenvalue majorization and Jensen on the other d−2 nonzero cost eigenvalues. Consequently the explicit whitened test with polar and binary fallbacks also has unrestricted floors .55868/.30527; the latter floors already follow from the two fallback inequalities. Comparing all four tests gives stronger data-dependent results, but no contradiction at .75/.65 for unknown frame geometry.
+
+## Exact A and B finalists
+
+On isotropic Hesse take s=1 and A_j=(I−P_j)/2. At each pivot the other projected rays have squared norm 3/4. Their normalized perpendiculars resolve the qubit identity with suitable weights. Each optimal auxiliary effect can therefore use the top eigenvalue 1/2 of its corresponding compressed cost B, whose trace is 5/8. The pivot label cannot improve it. The scalar minorant of k tr(B)I−hB matches the construction and gives A=1−2(5k/8−h/2)=3(1+w)/8. The standard 2-design score gives this same lower bound for arbitrary contacting Hesse costs, since ρ=1/4 and qubit reduction is invertible.
+
+For the Hesse middle-band branch, in each group of three useful rays sharing a missing coordinate, put normalized cost λ on that coordinate ray and 1−λ on the other complementary ray. The auxiliary optimum is convex in λ, with its minimum at λ=1/2 by the preceding lower bound and attainment. It suffices to compare λ=.3 and .7 at the two band entrances. At the representative pivot the residual basis consists of the missing coordinate and the normalized sum of the other two coordinates. The phase stabilizer makes the optimal common minorant diagonal. The two other same-group labels give the diagonal caps b₀,b₁ of k tr(B)I−wB with B=diag(λ,(1−λ)/4); the pivot-label inequality is redundant. Across groups the diagonal of B is ((1−λ)/2,(1+λ)/4) and the off-diagonal modulus is (1−λ)/(2√2). Call the corresponding cost diagonal l₀,l₁ and its off-diagonal modulus g. The maximum minorant trace is l₀+l₁−min(u+v), with u≥max(0,l₀−b₀), v≥max(0,l₁−b₁), uv≥g². The program checks the endpoints and geometric mean directly. The lower band visibility is attained at λ=.7. For the full grid the cost-whitened choice has F/d=λ²+(1−λ)²; in the band the tight dominant-ray choice has F/d=max(λ,1−λ). Substitution into the Hesse 2-design formula certifies the B comparisons.
+
+For ququarts take four qubit tetrahedral rays in each of two orthogonal planes, all c_i=1/2. Give a label normalized cost a(I_own−P_i)+b I_other, b=(1−a)/2. All pivots are equivalent. On the remaining own line and the opposite plane the minimum cost of A is
+
+    L = min(k(a/3+2b)−h a/3, k(a+b)−h b),
+    E = min(k(a/3+2b)−h b, k(a+b)−h a),
+    V_A(a)=1−L−2E.
+
+A block-scalar minorant proves the lower cost estimate. On the line select the minimizing label; on the opposite plane the tetrahedral perpendiculars form a tight POVM when the high-eigenvalue option is used. Otherwise a constant label suffices. This attains both minima with one auxiliary POVM. V_A is a maximum of four affine functions. At a=(k+h)/(7k/3+5h/3) two active slopes have opposite signs. The exact minimum there is 3769623165918215540083/8985275592725000000000. On the middle band a≥.6, the minimum is at .6. Cost whitening gives ell+(w−2ell/3)a²+2(w−ell)b². In the band the dominant-ray choice gives ell+(w−2ell/3)a.
+
+For the all-tests B minimum use coordinate contacts and A_j=(I−P_j)/(d−1). Give label j the next coordinate as its dominant ray, cyclically. All the choices and pivots are related by cyclic symmetry. Here L(A_j)=A_j, and both whitening choices attain F/d=1/(d−1); the original-frame choice gives F=0. Their maximum is (1−ell)/(d−1). A positive perturbation towards the specified next coordinate makes the dominant ray simple and approaches the identical limit.
+
+The **middle-band B** minimum is attained instead on coordinate contacts with a common preferred axis: r_j is the normalized sum of all coordinates except j. Take A_j=b Q_j+α R_j, α=2/5, b=(1−α)/(d−1), with unit traces. The dominant-frame polar is 2J/d−I, where J has all entries one. Hence F/d=4(d−1)(b+α)/d² and Σtr L(A_j)X_j/d=4/d² for that whitening. Cost whitening uses the explicit inverse root of (1−γ)I+γJ, γ=(d−2)α/(d−1). The verifier checks both alternatives and the original input; dominant whitening wins. The best pivot equals the uniform score by permutation symmetry. For A a feasible higher-scoring auxiliary is the analogous reflected-coordinate basis on the complement.
+
+## Exact C finalists and the four-dimensional flag calculation
+
+For a block of dimension m and a sharp flag, use W_j=P_j−H Q on the useful labels and W_f=0. Q projects onto the block. In dimension two take a qubit tetrahedron; in dimension three take Hesse. Write p_l for the optimum score of l useful columns on the block before subtracting H per column. In the tetrahedron p₁=1,p₂=1+√(2/3). In Hesse p₁=1,p₂=1+√3/2 and p₃=(Σ sqrt(root))²/3 for the cubic below.
+
+For the last ceiling, the optimum for a tuple of up to three rays equals max over probabilities λ of (tr sqrt(Σλ_j P_j))², by the Euclidean dual of the amplitude vector and the polar trace maximum. Among each set of distinct rays the uniform weights attain the maximum: the Gram matrix and its square have constant diagonal, hence all its spectral projections do on its support, giving a constant first derivative on the simplex. Pool repeated rays. The coplanar Hesse triple gives value 2. For an independent triple the Gram eigenvalues are the three roots of 8x³−24x²+18x−3=0; the checker enumerates all triple determinants in the Eisenstein integers and isolates the roots. The resulting p₃ is (Σ sqrt(root))²/3. This bound covers all possible assigned bases and diagonal polar weights.
+
+Set H=p_m−p_{m−1}, C=p_m−mH. Any block-preserving basis has score ≤C, including arbitrary relabeling. Both indicated column counts attain C. A binary optimum has a block-preserving realization by diagonalizing a block-diagonal difference. A planted flag is covered. At a planted useful pivot the first column earns at most 1−H; every other useful ray compresses with squared norm m/(m+1) in the remaining block. Thus the residual score is at most (m−1)max(0,m/(m+1)−H), also for tilted residual columns since their projected effects sum to the residual block identity. The resulting total is ≤C, strictly below C when m=3. All positive-diagonally weighted polars preserve the split because an independent subset must contain the flag.
+
+The target score at v is m[v+q−H(v+m q)], q=(1−v)/(m+1). Equating it to C gives
+
+    v = [(m+1)C/m−1+mH]/(m−H).
+
+The contact costs exposing equality are A_j=v(Q−P_j)+q(mH−1)F and A_f=[v(1−H)+q(1−mH)]Q, F=I−Q. They come from subtracting D_v(W_j) from the common Helstrom majorant [v(1−H)+q(1−mH)]Q. All traces are positive, so the best contact visibility equals this v and fails strictly above it. A polar of the tightly scoring useful subset with m useful labels attains equality. The ququart result .758020367138194… resolves the earlier interval [.758019,.758021].
+
+There is also fixed-input attainment. Twirl the optimal m-useful and (m−1)-useful block strategies and give the latter probability m q. On the flag line report the flag with probability v+q, otherwise choose a uniform useful label. This gives exactly the flag effect and all useful-label traces. The symmetry stabilizer leaves two scalar components on the useful block, its signal and its ray perpendicular; the common witness score fixes the last free coefficient. For Hesse, at (0,1,−1)/√2 the phase on the missing coordinate, swap of the other two, and the Fourier transform enforce this commutant; in particular the Fourier transform mixes the missing coordinate and the symmetric sum in the orthogonal plane. The tetrahedral ray stabilizer gives the qubit statement. Independent relative block phase kills cross-block entries. This yields D_v of the full input.
+
+For the **ququart middle-band C** minimum, use the same double tetrahedron as above and write u=√(2/3), r=√(8/9). A polar pair in each plane costs 2a(1−u). Planting one useful contact and using the three-column face-trine measurement on the opposite plane costs b+a(1−r). The latter visibility increases with a and the former decreases. They cross at a=1/(3−4u+2r), giving 1−2a(1−u)=.773401061073…. At the crossing b>a(1−u) and a/3>b. Block-preserving and binary bases obey the polar cost lower bound. For a planted basis the all-opposite case obeys the face minorant above. With at most one opposite label among the three residual columns the cost is ≥2b. With two opposite labels their plane binary minorant has trace a(1−u) and top eigenvalue y=a(1−u+1/√3)/2; the one own-label column can lose at most y−b on its projected mass. Including the remaining own line gives cost ≥2b+a(1−u)−y. The verifier checks both alternatives strictly exceed the tied cost. These comparisons cover every diagonal weight and complementary projective basis. The flagged-Hesse contact tuple giving the lower all-tests C value has mean anisotropy .1990…, outside the band.
+
+Under the narrower standard-input convention the block-polar visibility and the opposite-pair binary visibility give max(1−2a(1−u),a) as a lower estimate throughout the double tetrahedron. At their crossing a=1/(3−2u), every block-preserving basis costs at least 2min(b,a(1−u))=2b. A is smaller by the exact formula above. A standard projected complement assigns unit trace on the own perpendicular and trace two on the opposite plane. Its intended-label cost is wa/3+ell(7a/3+4b), unaffected by choosing among the repeated projected own directions; the opposite tetrahedral weights are unique. Thus the narrower minimum on these tests is .731525236082…. This convention does not include the freely optimized face-trine complementary projective basis.
+
+## What the obstructions establish
+
+Hesse in dimension three and the double-tetrahedron kink in dimension four certify failure even after optimizing the *entire* anti-ray auxiliary and the pivot. Whitening and completeness repairs alone cannot reach the proposed targets. On these same tuples other portfolio branches pass. In particular no argument deriving a contradiction from anti-ray failure **alone** at .75/.65 can hold universally. A concrete analytic loss in the unrestricted portfolio proof is discarding the pivot-specific majorants and retaining only a scalar weighted overlap and its binary Jensen bound. The exact uniform-versus-pivot discrepancy on Hesse measures this loss on a real tuple. Which side of the target the unrestricted full-portfolio minimum occupies is unresolved; a finite floor and a local source of slack do not decide it.
+
+## Replay
+
+Run `python3 -IS /absolute/path/to/verify_auxiliary.pyz` from an empty directory. The default replay checks the analytic constants, new generic certificates, the archived primal lower certificates, and finally the separate input certificate for w₃=.67058554076. With `--base-only` the old input replay is skipped and the figures using that input are conditional. Only the optional stronger ququart recursion uses the old polynomial result. The search and proposal scripts require numerical libraries; the verifier uses Python's standard library only.

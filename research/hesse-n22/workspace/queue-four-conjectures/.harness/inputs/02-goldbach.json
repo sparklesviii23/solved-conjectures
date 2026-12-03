@@ -1,0 +1,6 @@
+{
+  "problem.md": "# Goldbach's conjecture\n\nCan every even integer greater than 2 be written as the sum of two primes?\n\nSource: https://lefttosolve.com/p/GoldbachConjecture.goldbach\n\nSearch for an estimate or construction for each specified even input. Any uniform cap on the smaller prime fails by the factorial construction.\nSee FiveNamedConjectures.lean and FourConjectureAttempts.lean for checked prior work. Record any candidate against the full fixed target.\n",
+  "claim.lean": "import Mathlib\n\n\ndef Conjecture : Prop := \u2200 n : \u2115, 2 < n \u2192 Even n \u2192 \u2203 p q, Nat.Prime p \u2227 Nat.Prime q \u2227 n = p + q\n",
+  "proof.lean": "import Mathlib\n\n\ndef Conjecture : Prop := \u2200 n : \u2115, 2 < n \u2192 Even n \u2192 \u2203 p q, Nat.Prime p \u2227 Nat.Prime q \u2227 n = p + q\n\n\ntheorem HarnessResult : Conjecture := by\n{{TACTICS}}\n\n#print axioms HarnessResult\n",
+  "counterexample.lean": "import Mathlib\n\n\ndef Conjecture : Prop := \u2200 n : \u2115, 2 < n \u2192 Even n \u2192 \u2203 p q, Nat.Prime p \u2227 Nat.Prime q \u2227 n = p + q\n\n\ntheorem HarnessResult : \u00ac Conjecture := by\n{{TACTICS}}\n\n#print axioms HarnessResult\n"
+}

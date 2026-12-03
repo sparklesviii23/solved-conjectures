@@ -1,0 +1,83 @@
+✓ Initialized. View run at 
+https://modal.com/apps/sparklesviii/main/ap-N3R6LuA7VoUFlg9B4Oxk46
+✓ Created objects.
+├── ✓ Uploaded /Users/vii/Projects/harness/proof-harness/hesse 
+│   conjecture/try/qutrit-cyclic-atlas/modal/cyclic_tilt_gpu.py
+└── ✓ Created Function sweep.
+identity error 2.22e-16 | Hesse polar 0.71472, cyclic tilt 0.78145857, max |b| 1.6e-05
+job 1: 20000 / 50000  (128s)
+job 1: 40000 / 50000  (197s)
+job 1: 50000 / 50000  (233s)
+Stopping app - uncaught exception raised locally: DeserializationError("Deserialization failed because the 'torch' module is not available in the local environment.").
+Runner terminated.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_serialization.py:117 in deserialize                                 │
+│                                                                              │
+│   116 │   try:                                                               │
+│ ❱ 117 │   │   return Unpickler(client, io.BytesIO(s)).load()                 │
+│   118 │   except AttributeError as exc:                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ModuleNotFoundError: No module named 'torch'
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/vii/Projects/harness/proof-harness/hesse                              │
+│ conjecture/try/qutrit-cyclic-atlas/modal/cyclic_tilt_gpu.py:373 in main      │
+│                                                                              │
+│   372 │   def main(samples: int = 500000, cones: int = 25000, steps: int = 3 │
+│ ❱ 373 │   │   summary, blob = sweep.remote(samples, cones, steps)            │
+│   374 │   │   out = Path(__file__).resolve().parents[1] / "data"             │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_object.py:49 in wrapped                                             │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_functions.py:2115 in remote                                         │
+│                                                                              │
+│   2114 │   │                                                                 │
+│ ❱ 2115 │   │   return await self._call_function(args, kwargs)                │
+│   2116                                                                       │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_functions.py:2050 in _call_function                                 │
+│                                                                              │
+│   2049 │   │                                                                 │
+│ ❱ 2050 │   │   return await invocation.run_function()                        │
+│   2051                                                                       │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_functions.py:508 in run_function                                    │
+│                                                                              │
+│    507 │   │   │   if await_response.output.result.status in TERMINAL_STATUS │
+│ ❱  508 │   │   │   │   return await _process_result(                         │
+│    509 │   │   │   │   │   await_response.output.result, await_response.outp │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_utils/function_utils.py:577 in _process_result                      │
+│                                                                              │
+│   576 │   try:                                                               │
+│ ❱ 577 │   │   return deserialize_data_format(data, data_format, client)      │
+│   578 │   except ModuleNotFoundError as deser_exc:                           │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_serialization.py:397 in deserialize_data_format                     │
+│                                                                              │
+│   396 │   if data_format == api_pb2.DATA_FORMAT_PICKLE:                      │
+│ ❱ 397 │   │   return deserialize(s, client)                                  │
+│   398 │   elif data_format == api_pb2.DATA_FORMAT_ASGI:                      │
+│                                                                              │
+│ /Users/vii/.cache/uv/archive-v0/Nj2iDfNB68aFvrPa/lib/python3.13/site-package │
+│ s/modal/_serialization.py:134 in deserialize                                 │
+│                                                                              │
+│   133 │   except ModuleNotFoundError as exc:                                 │
+│ ❱ 134 │   │   raise DeserializationError(                                    │
+│   135 │   │   │   f"Deserialization failed because the '{exc.name}' module i │
+╰──────────────────────────────────────────────────────────────────────────────╯
+DeserializationError: Deserialization failed because the 'torch' module is not 
+available in the local environment.
