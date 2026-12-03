@@ -9,6 +9,10 @@ Both global visibility problems remain open. Subsequent research updates belong 
 
 The [master research log](workspace/MASTER_RESEARCH_LOG.md) gives the status of each subtarget. The [workspace](workspace) contains browsable reports, scripts and logs. Some reports link to large datasets and verifiers contained in the release.
 
+## Technical paper
+
+[Projective simulation of Hesse measurements in dimensions three and four (PDF)](paper/n22-visibility.pdf) covers both open issues and the certificate evidence. The [LaTeX source](paper/n22-visibility.tex) builds with Tectonic. The [publication replay log](paper/publication-replay.log) records the four checks repeated for this report.
+
 ## Complete snapshot
 
 Download the ZIP parts from the [December 2 research release](https://github.com/sparklesviii23/solved-conjectures/releases/tag/hesse-research-2026-12-02). Extract the parts into a common empty directory, preserving relative paths. Each ZIP is independently readable.

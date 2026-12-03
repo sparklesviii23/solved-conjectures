@@ -1,0 +1,256 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Projective simulation of Hesse measurements in dimensions three and four},pdfsubject={Open Quantum Problems N22}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small N22\quad Projective simulation}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\exact}{\textsf{\textbf{exact}}}
+\newcommand{\flt}{\textsf{\textbf{float}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\arc}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/ed298cb7801d7264a9007f155f26668b4d3e2622/research/hesse-n22/workspace/#1}{#2}}
+\newcommand{\refp}[1]{\textnormal{[#1]}}
+\begin{document}
+{\small\sffamily\color{ink} OPEN QUANTUM PROBLEMS N22\hfill 2 December 2026}\par
+{\LARGE\bfseries\raggedright Projective simulation of Hesse measurements\\ in dimensions three and four\par}
+\vspace{3pt}
+\textbf{Abstract.} A projective simulation replaces a quantum measurement with a random projective measurement and a classical assignment of outcomes.
+This report studies the amount of depolarization that makes this replacement possible.
+In dimension three, an exact certificate gives a universal visibility of at least $35401/50000$.
+A reduction to seven rays isolates the remaining problem at $3/4$.
+An exact counterexample excludes two proposed weighted response averages.
+In dimension four, a polynomial of degree six gives the exact visibility of the flagged Hesse measurement.
+Both global minimization problems remain open. \refp{1--4}
+
+\section*{1\quad Measurement model and status}
+A finite positive operator-valued measure (POVM) is a tuple $E=(E_i)$ of positive semidefinite operators with $\sum_i E_i=I_d$.
+Depolarization acts in the physical dimension $d$ and preserves each trace.
+\[
+ D_v(E_i)=v E_i+(1-v)\tr(E_i)I_d/d,\qquad 0\le v\le1.
+\]
+A simulator chooses a basis with a classical probability distribution.
+It measures that basis and assigns each basis outcome to a measurement label.
+Convex mixing permits stochastic assignments and repeated labels.
+Write $v^*(E)$ for the largest feasible $v$ and $v_d=\inf_E v^*(E)$ for the unrestricted threshold.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Domain & Universal lower bound (\exact) & Upper bound from a fixed measurement (\exact)\\\midrule
+Qutrit ($d=3$) & $35401/50000=0.70802$ & $t_3=(1+4\cos(\pi/9))/6$\\
+Ququart ($d=4$) & $3/5=0.6$ & $t_4\in(0.78233002283305,\,0.78233002283306)$\\\bottomrule
+\end{tabularx}\end{center}
+A construction for every measurement gives a lower bound on $v_d$.
+A single measurement with a known threshold gives an upper bound.
+The conjectures assert $v_3=t_3$ and $v_4=t_4$.
+The weaker qutrit target $v_3\ge3/4$ also remains open.
+
+\textbf{Extent of the unrestricted bound (\exact).}
+The qutrit certificate partitions a normalized minimum cost trace into bands.
+Its verifier checks 1,305 cells and 2,955,245 pair vertices in 16 joining bands.
+Polynomial bounds cover each entire cell. The certificate also checks the inherited tails. \refp{3}
+
+The label \exact\ identifies a mathematical result supported by the archived certificates and their derivations.
+The label \flt\ identifies a numerical result.
+Section 5 identifies the checks repeated for this report.
+
+\newpage
+\section*{2\quad Symmetry restrictions and the qutrit reduction}
+Let $X$ cyclically permute the coordinate vectors in $\mathbb C^3$.
+Let $Z=\operatorname{diag}(1,\omega,\omega^2)$ with $\omega=e^{2\pi i/3}$.
+For a unit vector $h$, set $h_{xz}=X^x Z^z h$, where $x,z\in\{0,1,2\}$.
+The nine effects $h_{xz}h_{xz}^*/3$ form a POVM.
+The Hesse measurement uses $h=(0,1,-1)^{\mathsf T}/\sqrt2$.
+
+\textbf{Covariance and nine outcomes (\exact).}
+Every such Weyl--Heisenberg orbit admits simulation at $t_3$.
+Hesse attains equality. Convex mixing extends the lower bound to mixed fiducial seeds.
+The certificate reduces the seed to a four-real-parameter chart and verifies basis mixtures on a continuous cover. \refp{3}
+
+A separate certificate applies to equal-weight nine-ray frames near a phased symmetric informationally complete measurement (SIC).
+Suppose the labeled projectors differ by at most $1/12000$ in maximum operator norm after a common unitary transformation.
+The perturbed frame then admits simulation at $3/4$.
+The open nine-outcome target asks for $t_3$ for every rank-one nine-outcome qutrit POVM. \refp{3}
+
+\textbf{Five outcomes (\exact).}
+For five rank-one effects, let $c_i=\tr E_i$.
+If every $c_i\in[0.58,0.62]$, the guaranteed visibility is at least $0.75003$.
+The wider interval $[0.57992,0.62008]$ gives $3/4$ for every geometry in that band.
+The construction deletes one outcome, simulates a repaired measurement, and uses binary projective measurements to restore signal.
+Outside the certified bands, the repair can exceed its noise budget. \refp{4}
+
+\textbf{Reduction to seven rays (\exact).}
+A separating linear functional for a failed simulation admits an extreme optimizing POVM.
+If its effects have ranks $r_i$, extremality gives $\sum_i r_i^2\le9$.
+Spectral splitting and proportional splitting give nine rank-one effects and preserve the separating costs.
+Statement 1 supplies two effects whose sum is at most $I_3/2$.
+The retained seven effects have sum between $I_3/2$ and $I_3$. \refp{4}
+
+For seven unit rays $q_i$, set $P_i=q_iq_i^*$ and $Q_i=I_3-P_i$.
+The rays are admissible if some nonnegative weights of sum one give
+\[
+ S=\sum_i w_iP_i\succ0,\qquad \lambda_{\max}(S)\le2\lambda_{\min}(S).
+\]
+Let $Y_i=Q_iY_iQ_i\succeq0$ be a cost, with $s_i=\tr Y_i$ and $\sum_i s_i=1$.
+\textbf{Statement 2} requires a labeled basis $(u_a,\ell_a)_{a=1}^3$ for each such geometry and cost.
+\[
+ \sum_{a=1}^3 \bigl(s_{\ell_a}/12-u_a^*Y_{\ell_a}u_a\bigr)\ge0 .
+\]
+Such a basis would contradict the separating functional and establish $v_3\ge3/4$. The weights can include zeros.
+
+\newpage
+\section*{3\quad Directional leakage on seven rays}
+For a probability mixture of labeled bases, let $N_i$ be the sum of the weighted basis projectors assigned to label $i$.
+The all-cost certificate at $3/4$ requires
+\[
+ Q_iN_iQ_i\preceq \tfrac1{12}\tr(N_i)Q_i\quad(1\le i\le7).
+ \tag{1}
+\]
+Multiply each inequality by its supported positive cost and take the trace.
+The sum gives a nonnegative expected payoff. At least one basis in the mixture therefore satisfies Statement 2 for that cost.
+
+For each triple, the polar factor of its matrix of ray columns gives a basis when the matrix is nonsingular.
+An anchored block fixes one ray $q_j$ and assigns two plane effects $A$ and $Q_j-A$ to the other labels.
+The conditions $0\preceq A\preceq Q_j$ and $\tr A=1$ describe a mixture of two orthogonal plane assignments.
+The full library has up to 35 polar bases and 105 anchored blocks. \refp{5}
+
+\textbf{Single-triple obstruction (\exact).}
+An admissible configuration has 35 failing triples at $3/4$, even with arbitrary ternary mixtures using each of three labels once.
+The seven labels together admit a polar mixture at $3/4$.
+Both statements persist when each projector moves by operator norm at most $10^{-6}$.
+The separating cost can depend on the triple. \refp{5}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Library and population (\flt) & Count & Minimum $v$ & Below $3/4$\\\midrule
+Polar only, saved survivor records &184&0.785126&0\\
+Combined, archived finalists &37&0.768840&0\\
+Combined, distinct union of target groups &220&0.768840&0\\
+Combined, distinct scan endpoints &2,958&0.793128&0\\
+Combined, direct adversarial searches &41&0.768840&0\\\bottomrule
+\end{tabularx}\end{center}
+The populations overlap. The 184 records represent 171 distinct geometries.
+For the worst combined finalist, four polar bases and nine anchored blocks certify $v\ge96/125$ for every admissible cost (\exact). \refp{5}
+
+\textbf{Weighted-average obstruction (\exact).}
+For a triple $T$, define $D_T=|\det[q_i]_{i\in T}|^2$.
+Assign mass proportional to $D_T(\prod_{i\in T}w_i)(\sum_{i\in T}s_i)$.
+One rational-projector geometry admits a common cost where all 42 two-label choices lose.
+For every admissible $w$, both weighted responses have visibility below $0.73$.
+The first response averages polar payoffs. The second averages the optimal plane rotations over the three anchors per triple.
+Any global convex split between these averages fails for that cost.
+For a fixed triple, let $j$ be the anchor and let $k,l$ be the other labels.
+Set $H=Q_j(Y_k-Y_l)Q_j$.
+The least plane loss is $\tr(Q_jY_l)+\lambda_{\min}(H|_{q_j^\perp})$.
+The counterexample bounds this optimized loss before taking the weighted average.
+Equation (1) still allows independent masses for the different blocks. \refp{5}
+
+\newpage
+\section*{4\quad The orthogonal flag in dimension four}
+Let $F$ project onto the fourth coordinate and $Q=I_4-F$.
+Embed the nine Hesse effects in $Q\mathbb C^4$ and add $F$ as a tenth effect.
+The noise term for each embedded Hesse effect is $(1-v)I_4/12$.
+The flag receives $(1-v)I_4/4$.
+These terms couple the simulation constraints on the two subspaces.
+
+\textbf{Fixed measurement (\exact).}
+The exact threshold $t_4$ is the unique root in the interval on page 1 of
+\begin{align*}
+0={}&1326634929v^6-1571541750v^5+13239855v^4\\
+ &+342101772v^3-456705v^2-14959926v-384191 .
+\end{align*}
+An algebraic basis gives the lower certificate.
+Let $a<b<c$ be the positive roots of $8x^6-24x^4+18x^2-3$.
+The construction uses $u=(c+b)/(3-a)$ and $t_4=(4u^2-1)/3$.
+It averages the basis over the 216 projective Clifford symmetries of the qutrit and both flag signs.
+The average reproduces the ten depolarized effects. \refp{3}
+
+A matching linear functional gives the upper certificate.
+Ten labels on four basis columns give $\binom{13}{4}=715$ unordered label multisets.
+Symmetry reduces the multisets to 15 classes.
+One class attains the ceiling. Rational matrix inequalities exclude a greater score in the other 14 classes. \refp{3}
+
+\textbf{Competitors (\exact).}
+Every orthogonally flagged extension of a qutrit Weyl--Heisenberg orbit reaches $t_4$.
+The flag certificate uses depolarization in dimension four.
+The unrestricted lower bound for four-dimensional measurements is $3/5$. \refp{3}
+
+An additional test mixes one Hesse effect column and the flag column by a two-dimensional unitary.
+Let $t=\tan(\theta/2)$ denote the reduced mixing parameter.
+For the resulting measurement $E_t$, the archive proves
+\[
+ v^*(E_t)\ge t_4+t^2/25,\qquad 10^{-4}\le t\le\sqrt2-1 .
+\]
+For each center, the guarantee at $t_4$ extends to normalized ten-outcome POVMs within maximum effect distance $t^2/540$.
+A second family couples two qubit tetrahedra on orthogonal planes.
+Its simulation visibility is at least $0.7851$ across the full reduced angle interval. \refp{6}
+
+\textbf{Remaining question.}
+The common witness method tests a proposed competitor at a fixed visibility.
+It requires a separating score for its noisy effects and an upper bound on that score over all projective strategies.
+An incomplete basis list can underestimate that upper bound.
+These certificates exclude specified competitor families.
+A global proof requires a simulation at $t_4$ for every finite four-dimensional POVM.
+A refutation requires an explicit competitor and a certified threshold strictly below $t_4$.
+The archive contains neither result.
+
+\newpage
+\section*{5\quad Verification and evidence}
+The source snapshot is commit \texttt{ed298cb} in the public N22 archive.
+The release contains larger inputs and standalone verifiers omitted from the browsable tree.
+The publication check repeated the flagged-threshold verifier and three recent seven-ray verifiers.
+The numerical tables report saved computations. \refp{3--6}
+
+The following commands assume an extracted research archive.
+Set \texttt{ROOT} to its absolute path. Run the commands with assertions enabled.
+\begin{small}\begin{verbatim}
+cd /tmp
+python3 -IS "$ROOT/try/verify_threshold.py"
+python3 -IS "$ROOT/try/qutrit-polar-plus-anchored/verify.pyz" --mutations
+python3 -IS "$ROOT/try/qutrit-close-k7/verify.py" --mutations
+python3 -IS "$ROOT/try/qutrit-close-k7/verify_box.py" --mutations
+\end{verbatim}\end{small}
+\textbf{Replay outcomes.} The flagged checker covered all 715 rank multisets and verified the isolating interval.
+The three seven-ray checkers rejected eleven injected mutations in total.
+The polar checker encloses each true polar factor and verifies positive matrix inequalities on rational projectors.
+The final checker bounds all admissible conditioning weights before evaluating the two response averages.
+The mutation tests alter the supplied data and require rejection.
+The archive also provides independent replay instructions for the unrestricted lower bounds, continuous families, and five-outcome cover.
+
+\section*{References and archived evidence}
+\small
+\textbf{[1]} M. Oszmaniec, L. Guerini, P. Wittek and A. Ac\'in.
+Simulating Positive-Operator-Valued Measures with Projective Measurements.
+\emph{Physical Review Letters} 119, 190501 (2017).
+\href{https://doi.org/10.1103/PhysRevLett.119.190501}{Article}.
+
+\textbf{[2]} G. Cobucci et al.
+Maximally Non-projective Measurements Are Not Always Symmetric Informationally Complete.
+\emph{Physical Review Letters} 136, 060201 (2026).
+\href{https://arxiv.org/abs/2508.03652}{Preprint}.
+\href{https://openquantumproblems.com/p/N22}{N22 problem statement}.
+
+\textbf{[3]} N22 technical archive.
+\arc{try/qutrit-unrestricted-lift/Result.md}{Unrestricted qutrit bound}.
+\arc{paper/README.md}{dimension-four bound and restricted classes}.
+\arc{try/WH-global-certificate.md}{Weyl--Heisenberg cover}.
+\arc{try/Exact-threshold.md}{flagged sextic and ceiling}.
+The \href{https://github.com/sparklesviii23/solved-conjectures/releases/tag/hesse-research-2026-12-02}{research release} contains the full snapshot.
+
+\textbf{[4]} Qutrit reductions.
+\arc{try/qutrit-five-complete-map/Result.md}{Five-outcome cover}.
+\arc{try/qutrit-seven-ray-universal-075/Result.md}{conditional seven-ray implication}.
+
+\textbf{[5]} Seven-ray proof experiments.
+\arc{try/qutrit-three-ray-selflock/Result.md}{Individual triples}.
+\arc{try/qutrit-seven-ray-two-axis/Result.md}{two-axis rotations}.
+\arc{try/qutrit-polar-plus-anchored/Result.md}{combined conic solver and populations}.
+\arc{try/qutrit-close-k7/Result.md}{exact counterexamples to weighted averages}.
+
+\textbf{[6]} Four-dimensional competitors.
+\arc{try/ququart-refutation-hunt/Result.md}{Coupled columns, certified neighborhoods, and residual cases}.
+
+\textbf{Editorial reference.} \href{https://www.asd-ste100.org/}{ASD-STE100, Issue 9}.
+The text uses short descriptive sentences and defined mathematical terms.
+\end{document}
