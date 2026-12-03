@@ -211,3 +211,9 @@ These are ideal receiver results, not experimental calibration or axion-mass inf
 - [Sideband-only Poisson rate](pass519-paired-zero-statistics.md) and [central-band bypass](pass519-central-band-recovery.md): paired zeros give the sharp order in the restricted sideband experiment, but the guarded central band restores the root-exposure rate with known baseline. [Exact checks](verify_pass519_scales.py).
 - [Free-baseline recovery](pass520-free-baseline-peak.md) and [bounded-background lattice floor](pass520-central-lattice-floor.md): a notch removes the atom; the bandwidth lower bound concerns the central-only model. [Exact checks](verify_pass520_central.py).
 - [Smooth-background lattice floor](pass521-smooth-lattice-floor.md) and [matching Poisson rate](pass521-central-poisson.md): in the calibrated central-only problem the rate is order N^(-1/2)+(m+1)^(-s-1). [Exact checks](verify_pass521_smooth.py). This lower bound does not apply to a structured aperture autocorrelation or the full receiver.
+
+### Smooth aperture autocorrelations and scan size
+
+- [Exact smooth-aperture aliases](pass522-autocorrelation-alias.md) and [single-harmonic upper](pass522-smooth-aperture-upper.md): finite central data can still hide the baseline even when the diffuse component is a genuine autocorrelation. [Exact checks](verify_pass522_aperture.py).
+- [High-band averaging](pass523-averaged-aperture-shell.md) gains a bandwidth power, while the [two-setting result](pass523-terminal-harmonic-sharp.md) proves the single-harmonic floor. [Exact checks](verify_pass523_shell.py).
+- [Fixed frequency counts](pass524-fixed-menu-aperture-lower.md) retain the same floor for deterministic noiseless adaptive placement. [Well-separated high-band menus](pass524-separated-menu-aperture-lower.md) have a lower bound within one logarithm of the upper. [Exact checks](verify_pass524_menu.py). No dense-lattice sharp lower or apparatus claim.

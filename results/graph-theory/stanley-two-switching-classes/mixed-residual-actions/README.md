@@ -76,3 +76,5 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 
 - [Eight-plus-one](nine-point-eight-plus-one.md), [its four-part cases](nine-point-eight-plus-one-four-parts.md), and [the transitive nine-point closure](nine-point-transitive-closure.md) complete the nine-point model under the stated full-translation and fixed-exterior hypotheses.
 - [Fifteen-point nonrigid links](fifteen-point-nonrigid-links.md) exclude the triple-partition branch and several five-partition cases. This does not resolve Stanley’s conjecture.
+
+- [Fifteen-point five-part reduction](fifteen-point-five-part-reduction.md), [relational bounds](fifteen-point-relational-bounds.md), and [tensor-product support closure](fifteen-point-tensor-support.md) exhaust the nonrigid-only transitive fifteen-point cases under the stated hypotheses. The rigid branch has additional exclusions but is not closed.
