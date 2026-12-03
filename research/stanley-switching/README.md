@@ -145,3 +145,7 @@ The [problem-log template](../PROBLEM-LOG-TEMPLATE.md) keeps the original statem
 ### Update 31 · Reduce the last seven-point partition to nonrigid links
 
 The [seven-point follow-ups](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/README.md#remaining-seven-point-partitions) exclude the paired-triple and four-plus-pair partitions under the same affine and graph hypotheses. For 6+1, independent sextets, rigid links, mixed part systems, and aligned three-position pair links are now excluded. Other nonrigid configurations and the general conjecture remain open.
+
+### Update 32 · Close the seven-point graph-compatible branch
+
+The [Cartesian occupancy proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/seven-point-cartesian-closure.md) changes the support count after compression into a low-degree polynomial bound. It excludes the last linked-pair configuration under the same affine and exterior assumptions. This closes the scoped seven-point branch, not the general conjecture.

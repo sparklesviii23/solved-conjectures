@@ -1,0 +1,11 @@
+# A randomized one-bit detuning reference preserves shot-noise calibration
+
+Continue the ideal guarded separated receiver under the compact support and local nonvanishing assumptions of Pass510. A reference draw now observes only whether a fresh common detuning d lies below a known independently randomized threshold U, uniform on [-H,H]. Record U and the one-bit result B=1{d<=U}; d itself is not recorded. With M independently repeated reference draws and science exposure N, the same preset log-band science design achieves RMS O(N^(-1/2)+M^(-1/2)) on the two receiver parameters for arbitrary unknown inner aperture. The M lower transfers by data processing from direct detuning observations for the admitted atomic class, even with its baseline known. This is a comparator observation model, not an instrument claim or one bit for the entire reference record: the chosen threshold must be known to the estimator.
+
+For any d∈[-H,H] and real z,
+    exp(izH)−exp(izd) = integral_(d)^H iz exp(izu) du.
+Average first over the independent threshold and then over d to obtain
+    J(z)=exp(izH)−2H iz E[B exp(izU)].
+This identity holds for atoms, including boundary values. The estimator replacing the expectation by the paired sample average is unbiased for every z. On [-2,2] its centered error has root-M uniform RMS: expand exp(izU) in its power series, use the variance bound H^(2k) for B U^k, and sum by Minkowski, giving e^(2H)*4H/sqrt(M). The same proof works with any known threshold distribution on the same interval whose density is bounded below, using the bounded weight 1/density(U) instead of 2H. Fit an admissible compact law to the empirical J by the Pass510 uniform criterion (use its countable dense list and tolerance), and use the same local inverse and separated science masks. Substitution of the fitted law costs root-M under the true guard.
+
+For optimality of the M order in the restricted atomic receiver, one can generate exactly the comparison observations using analog detuning draws and independent synthetic thresholds. Thus the comparison data are no more informative than the analog reference in the known-baseline alias construction of Pass510. The same reasoning does not apply to a comparator at a single fixed threshold, a hidden threshold, or temporally dependent drift between the two experiments.

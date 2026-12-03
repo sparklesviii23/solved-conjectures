@@ -60,4 +60,9 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 ### Remaining seven-point partitions
 
 - [Paired triples](seven-point-paired-triples.md) and [the four-plus-pair case](seven-point-paired-and-four.md) exclude the 3+3+1 and 4+2+1 partitions, respectively.
-- [Rigid and independent sextets](seven-point-sextet-rigid.md) and [nonrigid sextet reductions](seven-point-sextet-nonrigid.md) narrow the 6+1 case. Some nonrigid link systems and the unrestricted conjecture remain open.
+- [Rigid and independent sextets](seven-point-sextet-rigid.md) and [nonrigid sextet reductions](seven-point-sextet-nonrigid.md) narrow the 6+1 case. Some nonrigid link systems remained at this intermediate stage.
+
+### Seven-point closure in the stated graph setting
+
+- [Two-triple reduction](seven-point-sextet-triple-partition.md) excludes the remaining triple-part case without requiring aligned links.
+- [Cartesian occupancy bound and final closure](seven-point-cartesian-closure.md) excludes the last three-pair case, regardless of component size or part holonomy. Under the fixed-exterior, full-translation hypotheses, every seven-point graph-fiber case is now excluded. Larger fibers and unrestricted Stanley remain open.

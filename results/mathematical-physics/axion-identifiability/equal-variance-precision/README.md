@@ -181,3 +181,11 @@ These are mathematical results for the stated ideal counting experiment, not exp
 - [Known additive readout noise](pass509-noisy-jitter-reference.md) preserves the rate under its stated finite-multiplicity and moment guards; [deterministic rounding](pass509-rounded-jitter-reference.md) introduces an exact resolution floor in the atom-inclusive, free-baseline class. [Exact replay](verify_pass509_reference.py).
 
 These are results for the stated ideal receiver model, not claims about an operating instrument or measured axion mass.
+
+### Local transfer guards and binary references
+
+- [Localized reciprocal](pass510-localized-reciprocal.md): compact detuning can be broad if the transfer is guarded on the science supports. [Known-baseline reference lower](pass510-known-baseline-reference-limit.md) and [exact replay](verify_pass510_reference.py).
+- [Randomized threshold comparator](pass511-binary-reference.md): a one-bit response at a recorded continuous threshold recovers the root calibration rate. [Deterministic rounding versus recorded dither](pass511-quantization-and-dither.md) and [exact replay](verify_pass511_reference.py).
+- [Sharp preset menu size](pass512-finite-comparator-menu.md) and [calibrated misclassification correction](pass512-biased-comparator.md) · [exact replay](verify_pass512_comparators.py). A menu of K thresholds has an order 1/(K+1) floor in the atom-inclusive model.
+
+These are ideal receiver results, not experimental calibration or axion-mass inference.

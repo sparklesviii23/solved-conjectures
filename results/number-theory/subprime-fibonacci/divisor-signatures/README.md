@@ -67,3 +67,5 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Charge individual reverse changes](reverse-switch-charge.md) · [replay](verify_reverse_switch_charge.js). A weighted pair of conserved forms gives stretched-exponential growth with arbitrary-length mixed spacers when direct D-to-B changes average at most one per E-run. This does not resolve Conway.
 
 [Common-height plateaus and four-phase growth](neutral-common-height-plateaus.md) · [exact replay](verify_neutral_common_height_plateaus.js). A nonrepeating equal-height segment using the two stated phases lasts \(O(H^{1/4})\); a separate growth criterion permits all four neutral letters under explicit frequency conditions. This does not resolve Conway.
+
+[Prime-output sieve for equal-height plateaus](neutral-plateau-prime-output-sieve.md) · [exact replay](verify_neutral_plateau_prime_output_sieve.js). True primality restrictions improve the quarter-power time bound when the conserved height satisfies the stated coprimality guards. General eventual cycling remains open.
