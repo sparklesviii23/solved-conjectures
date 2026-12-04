@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Three Short Helices Suffice: Designability of $K_3$ RNA Targets}
+\author{A computer-assisted proof for the Solved Conjectures project}
+\date{December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every finite noncrossing RNA secondary structure with no isolated base pairs, at most three maximal helices of length two, and no forbidden motifs $m_5$ or $m_{3\bullet}$ is designable in the four-letter Watson--Crick maximum-pair model. The proof constructs a proper separated coloring by one of two residue palettes, modulo 2 or modulo 8. An exact finite-state computation closes the full tree grammar, including arbitrary branching and arbitrary helix lengths; a second verifier independently reconstructs the state closure and checks every root case. The existing theorem converting proper separated colorings to unique designs then gives the result. The finite arithmetic is computer-assisted; the induction from the target grammar to the certificate is written out below.
+\end{abstract}
+
+\section{Statement and model}
+A structure is a noncrossing set of base-pair arcs on a finite linear sequence. A word over $\{A,C,G,U\}$ is compatible with an arc only for $A$--$U$, $U$--$A$, $C$--$G$, or $G$--$C$. Its score is its number of pairs. A target is \emph{designable} if some compatible word makes it the unique maximum-score compatible structure. Adjacent positions may pair; no minimum span restriction is imposed.
+
+The target class $K_3$ consists of structures that avoid $m_5$ and $m_{3\bullet}$, have no maximal helix of length one, and have at most three maximal helices of length two. Every other maximal helix has length at least three. In the interval-tree representation, a paired nonroot node has paired degree one plus its number of paired children, and the virtual root has paired degree equal to its number of paired children. Motif avoidance says that a marked nonroot loop (one with at least one direct unpaired position) has at most one paired child; an unmarked nonroot loop has at most three. A marked root has at most two paired children, and an unmarked root at most four.
+
+\begin{theorem}\label{thm:main}
+Every target in $K_3$ is designable in the four-letter Watson--Crick maximum-pair model.
+\end{theorem}
+
+\section{Coloring certificate}
+Use colors $B,W,G$, with $\operatorname{inv}(B)=W$, $\operatorname{inv}(W)=B$, and $\operatorname{inv}(G)=G$. Their level increments are $+1,-1,0$, respectively. At a paired node, its exposure is its inverse color together with the colors at all paired children. At the virtual root, the exposure consists only of its children. An exposure is proper if it has at most one $B$, at most one $W$, and at most two $G$.
+
+A coloring is separated if no integer level contains both a gray paired node and an unpaired position. We use the established coloring theorem of Hale\v{s} et al. and Jogalekar: every proper separated coloring in this model yields an explicit word for which the target is the unique maximum-pair compatible structure. This theorem concerns the combinatorial Watson--Crick model, not nearest-neighbor thermodynamic energies.
+
+For a modulus $m$ and a set $P\subseteq\mathbb Z/m\mathbb Z$, impose the following sufficient residue conditions: every unpaired position has level in $P$, and every gray pair has level outside $P$. Then the coloring is separated, since equal integer levels have equal residues. The palettes used are
+\[
+(m,P)=(2,\{1\})\qquad\text{and}\qquad(m,P)=(8,\{0,2,5\}).
+\]
+A single palette and a single translation are used throughout each target; the accepted root residue determines the translation.
+
+\section{Exact boundary transfer}
+For a subtree and a fixed palette $(m,P)$, its boundary table records the pairs $(y,c)$ for which a proper coloring exists when the level immediately before its top pair is $y\pmod m$ and the top pair has color $c$. Let $T_c$ be the set of residues in the table for color $c$. For a terminal loop with mark flag $b$ and child tables $K_1,\ldots,K_k$, define its paired-node transfer $J_{m,P,b}$ by including $(y,c)$ precisely when, with $z=y+\delta(c)\pmod m$:
+\begin{enumerate}
+\item $z\notin P$ if $c=G$, and $z\in P$ if the loop is marked;
+\item there are child head colors $c_1,\ldots,c_k$ such that $z\in K_i(c_i)$ for every $i$ and the exposure $\{\operatorname{inv}(c),c_1,\ldots,c_k\}$ is proper.
+\end{enumerate}
+At the root, omit the inverse parent color and require the root residue to be in $P$ only if the root is marked. These rules are exact in both directions: restrict any coloring to its top pair and child subtrees for necessity; for sufficiency, choose the locally permitted child heads and glue their witnesses at the shared residue.
+
+A helix of length $h$ with terminal transfer $J$ has table $E^{h-1}(J)$, where $E$ prepends one unmarked unary paired node. Thus length two is a single explicit transfer followed by one unary transfer; length three starts the long-helix orbit. For $h\ge3$, the synchronized pair of tables under the two palettes evolves deterministically on a finite state space. Once the full pair repeats, all later lengths repeat as well.
+
+\section{Structural grammar and finite induction}
+Contract each maximal stack to a helix. The terminal loop of a nonroot helix is exactly one of the following five constructors:
+\[
+(E,0),\quad(L,0),\quad(L,1),\quad(M,2),\quad(M,3),
+\]
+where $E$ is empty and unmarked, $L$ is marked with zero or one paired child, and $M$ is unmarked with two or three paired children. An unmarked one-child loop continues the same stack; any direct unpaired position is recorded by the mark. Helix lengths are either two, contributing one to the short-helix budget, or at least three, contributing zero. Children are arbitrary structures of the same grammar. At the virtual root the allowed cases are marked degree $0,1,2$ and unmarked degree $0,1,2,3,4$.
+
+Carry a state $(s,T_2,T_8)$, where $s\in\{0,1,2,3\}$ counts length-two helices and $T_2,T_8$ are the exact boundary tables of the \emph{same target shape} under the two palettes. They are alternative colorings, not a simultaneous coloring. Starting from the empty pool, close under each of the five loop constructors for every child-state multiset with total short count at most three. Insert the length-two transfer at cost one more when the budget permits. For long helices, insert the length-three state and iterate the unary transition on the correlated pair until it repeats. The resulting 80 states are listed in \texttt{replay/full\_certificate.json}. Their counts by short-helix budget are $3,10,20,47$.
+
+The verifier independently recomputes the reachable closure from the empty grammar, checks every length-two transition and every state along every synchronized long-helix orbit, and checks each root multiset. The exact root results are:
+\[
+\begin{array}{c|rrrr}
+\text{short helices} & \text{neither} & \bmod 2\text{ only} & \bmod 8\text{ only} & \text{both}\\\hline
+0&0&0&0&45\\
+1&0&0&0&240\\
+2&0&29&0&1056\\
+3&0&184&208&3816
+\end{array}
+\]
+There are 5,578 root/state cases and none is uncovered. Each root test ranges over all residues. If a root is accepted at residue $y$, subtracting $y$ from every level and translating $P$ by the same amount puts the actual virtual root at level zero while preserving both residue conditions. Child order does not affect the exposure test; the verifier enumerates child multisets, and every ordered target list is covered by its multiset.
+
+For completeness, induction on the number of helix components places every finite target subtree in the certified pool: each terminal constructor is one of the five listed cases, its child states lie in the pool by induction, and the appropriate short or long transfer is closed there. For long helices the full synchronized state orbit repeats, so the verified transitions cover every length $h\ge3$, without a depth or size bound. At the root, one of the two palettes has a proper coloring for every listed root multiset. This proves that every target in $K_3$ has a proper separated coloring.
+
+\section{Conclusion and scope}
+The separated-coloring design theorem now gives Theorem~\ref{thm:main}. The result is a structural success guarantee in the four-letter Watson--Crick maximum-pair model. It does not assert designability under nearest-neighbor energy models, pseudoknotted structures, noncanonical pairs, or other biological constraints.
+
+The finite computation is exact integer/set arithmetic, not floating-point evidence. \texttt{verify.py} is a separate implementation of the boundary transfer and checks the 80-state closure, 3,467 transition inclusions, and 5,578 roots. \texttt{Proof.lean} kernel-checks the residue-separation implication; the all-target structural induction and finite computation are documented here and replayed by the two independent Python implementations. The upstream design theorem is formalized in Lean and its axiom report is included in the replay record.
+
+\begin{thebibliography}{9}
+\bibitem{jogalekar2026} A. S. Jogalekar, \emph{Designability of RNA Targets with Up to Two Length-2 Helices}, arXiv:2608.25194v1 (2026), \url{https://arxiv.org/abs/2608.25194v1}.
+\bibitem{hales2017} J. Hale\v{s}, A. H\'eliou, J. Ma\v{n}uch, Y. Ponty, and L. Stacho, \emph{Combinatorial RNA design: designability and structure-approximating algorithm in Watson--Crick and Nussinov--Jacobson energy models}, Algorithmica 79 (2017), 760--790.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+'TieAudit.unique_of_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.height_eq_open_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.ranked_of_open_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.decode_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.ranked_of_face_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.unique_of_face_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceLabels.localDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceLabels.gray_child_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceLabels.gray_parent_unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCodes.code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FacePaths.normal_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ContourProof.all_targets : ∀ {n : ℕ} {T : SecondaryStructure n},
+  MotifFree T → (∀ (H : MaximalHelix T), H.length ≠ 1) → Designable T :=
+fun {n} {T} mf noOne =>
+  Exists.intro (word T) (unique_of_ranked compatible dots (localDistinct mf noOne) (all_ranks mf noOne))
+theorem ContourProof.every_budget : ∀ {n : ℕ} {T : SecondaryStructure n} (k : ℕ),
+  4 ≤ k → MotifFree T → (∀ (H : MaximalHelix T), H.length ≠ 1) → shortHelixCount T ≤ k → Designable T :=
+fun {n} {T} k _hk mf noOne _short => all_targets mf noOne
+'ContourProof.every_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContourProof.all_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TieAudit
+replaying AddressAudit
+replaying FaceLabels
+replaying PathCodes
+replaying FacePaths
+replaying ContourProof
+Kernel replay passed for all six proof modules.
