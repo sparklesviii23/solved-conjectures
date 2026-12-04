@@ -1,5 +1,7 @@
 # RNA designability with any number of short helices
 
+**Copyright and reuse:** © 2026 Vlad-Andrei Pomirleanu. All rights reserved. See the [rights notice](LICENSE); third-party materials remain subject to their own terms. Please credit the author and cite the [Zenodo record](https://doi.org/10.5281/zenodo.24833364).
+
 This research package presents a proposed general theorem, its written proof, a Lean formalization, and sequence-design programs. Independent human expert review of the definitions and proof is pending.
 
 ## Statement
