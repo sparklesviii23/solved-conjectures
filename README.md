@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**50 numbered evidence entries** · **16 frontier entries**
+**51 numbered evidence entries** · **16 frontier entries**
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
@@ -69,7 +69,8 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | ✅ | 47 | [Five-Letter Moments](results/combinatorics/five-letter-moments/README.md) · [Blitvić, Kammoun and Steingrímsson, §10](https://arxiv.org/html/2611.12829v1#S10) | Proved the Stieltjes moment representation for the remaining length-five sequence | ● | ○ | Not formalized | [Proof](results/combinatorics/five-letter-moments/proof.md) · [Replay](results/combinatorics/five-letter-moments/verify.py) |
 | ✅ | 48 | [Short-Thread Arrows](results/combinatorics/short-thread-arrows/README.md) · [Xu, Question 11.4](https://arxiv.org/html/2610.15145v1#S11) | Disproved by a subcubic 38-markable-edge piece | ● | ● | Not formalized | [Explicit witness](results/combinatorics/short-thread-arrows/witness.json) · [Replay](results/combinatorics/short-thread-arrows/verify_q11_4.py) |
 | ✅ | 49 | [Matroid defect unimodality](results/combinatorics/matroid-defect-unimodality/README.md) · [Sinclair v2, Conjecture C](https://arxiv.org/html/2608.18519v2#S1) | Disproved by an exact projective-geometry direct sum | ● | ○ | Not formalized | [Proof](results/combinatorics/matroid-defect-unimodality/PROOF.md) · [Arithmetic replay](results/combinatorics/matroid-defect-unimodality/verify.py) |
-| ✅ | 50 | [RNA designability with three short helices](results/rna-structure/three-short-helices/README.md) · [Jogalekar, Theorem 3.4](https://arxiv.org/abs/2608.25194v1) | Proved in the stated four-letter Watson–Crick maximum-pair model | ● | ● | Supporting residue lemma only | [Paper](results/rna-structure/three-short-helices/paper.pdf) · [Lean](results/rna-structure/three-short-helices/Proof.lean) · [Python](results/rna-structure/three-short-helices/verify.py) · [Audit](results/rna-structure/three-short-helices/verification.txt)
+| ✅ | 50 | [RNA designability with three short helices](results/rna-structure/three-short-helices/README.md) · [Jogalekar, Theorem 3.4](https://arxiv.org/abs/2608.25194v1) | Proved in the stated four-letter Watson–Crick maximum-pair model | ● | ● | Supporting residue lemma only | [Paper](results/rna-structure/three-short-helices/paper.pdf) · [Lean](results/rna-structure/three-short-helices/Proof.lean) · [Python](results/rna-structure/three-short-helices/verify.py) · [Audit](results/rna-structure/three-short-helices/verification.txt) |
+| ✅ | 51 | [RNA designability with any number of short helices](research/rna-general-k/README.md) · [Jogalekar 2026](https://arxiv.org/abs/2608.25194v1) | Proved in the stated Watson–Crick maximum-pair model; no bound on length-two helices | ● | ○ | `propext`, `Classical.choice`, `Quot.sound` (general theorem) | [Proof](research/rna-general-k/proof.md) · [Lean](research/rna-general-k/lean/ContourProof.lean) · [Replay](research/rna-general-k/lean/replay_lean.sh) · [Audit](research/rna-general-k/review/formal-audit.md) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
