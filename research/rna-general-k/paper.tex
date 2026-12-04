@@ -1,0 +1,1249 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{alltt}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=2.5em
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Every Motif-Free RNA Secondary Structure Without Isolated Base Pairs Is Designable in the Watson-Crick Maximum-Pair Model},pdfkeywords={RNA design, inverse folding, Watson-Crick model, designability, Lean 4}}
+
+% ------------------------------------------------------------------ theorems
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+
+% ------------------------------------------------------------------ notation
+\newcommand{\Sig}{\Sigma}
+\newcommand{\cp}[1]{\overline{#1}}
+\newcommand{\A}{\mathtt{A}}
+\newcommand{\C}{\mathtt{C}}
+\newcommand{\G}{\mathtt{G}}
+\newcommand{\U}{\mathtt{U}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\rt}{\rho}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pa}{p}
+\newcommand{\home}{\operatorname{home}}
+\newcommand{\Adm}{\mathcal{A}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\mfive}{m_5}
+\newcommand{\mthree}{m_{3\bullet}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title{Every Motif-Free RNA Secondary Structure\\ Without Isolated Base Pairs Is Designable\\ in the Watson--Crick Maximum-Pair Model}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Combinatorial RNA design asks for a sequence whose prescribed secondary structure is the unique structure with the maximum number of compatible base pairs.
+The model uses the alphabet $\{\A,\C,\G,\U\}$, permits only the pairs $\A$--$\U$ and $\C$--$\G$, and imposes no minimum hairpin length.
+Two local motifs, $\mfive$ and $\mthree$, are known to prevent design.
+Earlier work proved designability for motif-free targets without isolated base pairs in which the number of helices of length two is at most zero, two or three.
+This paper removes that bound.
+The main theorem states that every finite motif-free target without isolated base pairs is designable.
+Together with the known obstructions, this gives a complete characterization: a target without isolated base pairs is designable if and only if it avoids $\mfive$ and $\mthree$.
+The proof is constructive and yields a linear-time design algorithm.
+The construction labels the face tree of the target so that the prefix height is monotone along every branch.
+It does not separate unpaired positions from $\A$--$\U$ pairs by level.
+Instead, a signed record of the $\A$--$\U$ choices at all lower levels, called the address, distinguishes every unpaired position from every $\U$ at the same level.
+A general uniqueness criterion, proved by induction over the absolute level, converts this distinction into the exclusion of every competing structure.
+The main theorem is formalized end to end in Lean~4, and the kernel reports only the standard axioms.
+Exhaustive computation over all 228{,}162 admissible targets of length at most 22, and over random targets with up to 44 helices of length two, corroborates the result.
+\end{abstract}
+
+\noindent\textbf{Keywords:} RNA design, inverse folding, secondary structure, Watson--Crick model, maximum matching, designability, Lean~4.\\
+\noindent\textbf{MSC 2020:} 92D20, 05C05, 05C70, 68R15, 68V15.
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+RNA molecules fold when complementary bases pair.
+The secondary structure of a fold is its set of base pairs.
+The inverse problem, RNA design or inverse folding, asks for a sequence that folds into a prescribed target structure~\cite{hofacker1994}.
+Under nearest-neighbor energy models, design is computationally hard~\cite{bonnet2020}.
+A minimal combinatorial model keeps the essential difficulty and permits exact mathematical analysis~\cite{hales2017}.
+
+\paragraph{Model.}
+A sequence, called a word, is a string over $\{\A,\C,\G,\U\}$.
+A structure is a noncrossing set of base pairs on the positions of the word.
+A pair is compatible with the word if its two letters are $\A$ and $\U$, or $\C$ and $\G$.
+The score of a structure is its number of pairs, as in the maximum-pair algorithms of Nussinov and coauthors~\cite{nussinov1978,nussinov1980}.
+Adjacent positions may pair.
+A word designs a target if the target is compatible with the word and every other compatible structure has fewer pairs.
+A target is designable if some word designs it.
+
+\paragraph{Prior results.}
+Hale\v{s}, H\'eliou, Ma\v{n}uch, Ponty and Stacho introduced this problem~\cite{hales2017}.
+They characterized the designable targets without unpaired positions.
+They identified two motifs, $\mfive$ and $\mthree$, that make a target undesignable.
+They also introduced proper separated colorings as certificates of design.
+Boury, Gardelle, Bulteau and Ponty generalized separation to residues modulo $m$~\cite{boury2025}.
+They proved that every motif-free target in which every maximal helix has at least three pairs is designable, and they gave a linear-time algorithm for these targets.
+They also showed that the separation criterion can fail when helices of length two occur~\cite[Proposition~3]{boury2025}.
+Jogalekar proved designability for motif-free targets with no isolated base pair and at most two maximal helices of length two~\cite{jogalekar2026}.
+That proof is formalized in Lean~4~\cite{jogalekarlean}.
+A computer-assisted closure over residue palettes modulo 2 and modulo 8 later reported the same conclusion for at most three such helices~\cite{c3release}.
+
+Let $\K_k$ denote the class of motif-free targets with no isolated base pair and at most $k$ maximal helices of length two (\cref{def:class}).
+The results above cover $\K_0$, $\K_2$ and $\K_3$.
+Each proof depends on the bound $k$.
+This raises a natural question: does designability require any bound on the number of short helices?
+Equivalently, is there a least $k$ such that $\K_k$ contains an undesignable target?
+
+\paragraph{Main result.}
+This paper answers the question.
+No bound is required, and no least failing $k$ exists.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $T$ be a finite noncrossing secondary structure that avoids the motifs $\mfive$ and $\mthree$ and has no maximal helix of length one.
+Then the word $w(T)$ of \cref{sec:construction} designs $T$ in the Watson--Crick maximum-pair model.
+The word $w(T)$ is computable in time and space linear in the length of $T$.
+\end{theorem}
+
+\begin{corollary}\label{cor:allk}
+For every $k\ge0$, every target in $\K_k$ is designable.
+\end{corollary}
+
+\begin{corollary}[Characterization]\label{cor:iff}
+A finite target without isolated base pairs is designable if and only if it avoids $\mfive$ and $\mthree$.
+Consequently, design for targets without isolated base pairs is solvable in linear time: a degree test decides designability, and \cref{sec:construction} gives a designing word.
+\end{corollary}
+
+\Cref{cor:allk} is immediate from \cref{thm:main}.
+\Cref{cor:iff} combines \cref{thm:main} with the necessity of motif avoidance, which \cref{prop:necessity} restates with a short proof.
+
+\subsection{Idea of the proof}\label{sec:idea}
+
+The earlier proofs build a proper separated coloring.
+In such a coloring, $\G$--$\C$ pairs change a running level by $\pm1$, and $\A$--$\U$ pairs keep the level.
+Separation requires that no level holds both an unpaired position and an $\A$--$\U$ pair.
+With many short helices, the levels of different branches must be coordinated globally.
+For some targets with helices of length two, this criterion fails~\cite[Proposition~3]{boury2025}.
+
+The construction of this paper gives up level separation.
+It uses a greedy local labeling with one global feature.
+Every branch of the exterior face receives a fixed direction letter $\D\in\{\G,\C\}$.
+Every $\G$--$\C$ pair in that branch carries $\D$ on its opening side.
+Along every root path, the absolute height therefore increases by one at every $\G$--$\C$ pair.
+Every $\A$--$\U$ pair heads a helix, and the next pair of that helix advances the height.
+So the root path of a face splits into blocks $\D$, $\A\D$ and $\U\D$, one block per level.
+
+At each lower level, the signed number of open $\A$-headed and $\U$-headed pairs reads off the block at that level.
+The vector of these numbers is the address of a position.
+The address lemma (\cref{lem:address}) shows that an unpaired position and a $\U$ at the same height always have different addresses.
+The reason is short: the address determines a face, the face of an unpaired position is marked, and the face of a $\U$ is unmarked.
+
+A general uniqueness criterion (\cref{thm:criterion}) completes the proof.
+A competing structure with the maximum score leaves only $\A$ letters unpaired.
+Its $\A$--$\U$ pairs connect positions of equal height.
+An induction over the absolute height shows that a competitor cannot pair an unpaired target position.
+If it did, the address difference at a lower level would contradict the cancellation inside the competing pair.
+The remaining positions carry a perfect matching.
+On them, the Cayley tree of the free group of rank two forces the target.
+
+\subsection{Contributions and organization}
+
+The paper makes four contributions.
+\begin{enumerate}[label=(\arabic*)]
+\item \Cref{thm:main} and \cref{cor:iff}, with an explicit linear-time construction.
+\item A uniqueness criterion, ranked separation (\cref{thm:criterion}), that applies to any locally distinct word. It permits an unpaired position and an $\A$--$\U$ pair on the same level, provided that some lower level separates them.
+\item An end-to-end formalization of \cref{thm:main} in Lean~4 on the definitions of~\cite{jogalekarlean} (\cref{sec:lean}).
+\item Exact computational corroboration, and examples that show that the address cannot be shortened to a fixed window of levels or to parities (\cref{sec:examples,sec:computation}).
+\end{enumerate}
+
+\Cref{sec:model} fixes the model and the target class.
+\Cref{sec:construction} gives the construction and its structural properties.
+\Cref{sec:heights} relates prefix heights and counters of the word to root paths in the face tree.
+\Cref{sec:address} proves the address lemma.
+\Cref{sec:criterion} proves the uniqueness criterion.
+\Cref{sec:proofmain} assembles the proof of \cref{thm:main}.
+\Cref{sec:examples} discusses examples and controls.
+\Cref{sec:lean} describes the formalization, and \cref{sec:computation} the computations.
+\Cref{sec:discussion} discusses scope and open problems.
+
+% =====================================================================
+\section{Model and definitions}\label{sec:model}
+
+\subsection{Words, structures and design}
+
+Let $\Sig=\{\A,\C,\G,\U\}$.
+The complement map is $\cp{\A}=\U$, $\cp{\U}=\A$, $\cp{\G}=\C$ and $\cp{\C}=\G$.
+Call $\A$ and $\U$ the \emph{gray} letters.
+A \emph{word} of length $n$ is $w=w_1w_2\cdots w_n$ with $w_i\in\Sig$.
+Positions are $1,\dots,n$.
+A \emph{cut} $c\in\{0,1,\dots,n\}$ is the gap between positions $c$ and $c+1$.
+
+An \emph{arc} is a pair $(i,j)$ of positions with $i<j$.
+A \emph{structure} on $n$ positions is a set $S$ of arcs with pairwise distinct endpoints and with no two crossing arcs; that is, no $(i,j),(k,l)\in S$ satisfy $i<k<j<l$.
+There is no minimum span: the arc $(i,i+1)$ is permitted.
+The \emph{score} of $S$ is $|S|$.
+A position is \emph{$S$-paired} if it is an endpoint of an arc of $S$, and \emph{$S$-unpaired} otherwise.
+For a target structure $T$, the $T$-unpaired positions are the \emph{dots} of $T$.
+
+A structure $S$ is \emph{compatible} with $w$ if $w_j=\cp{w_i}$ for every $(i,j)\in S$.
+A word $w$ \emph{designs} $T$ if $T$ is compatible with $w$ and $|S|<|T|$ for every structure $S\neq T$ compatible with $w$.
+A target $T$ is \emph{designable} if some word designs it.
+
+Two integer functions on letters are used throughout.
+The \emph{weight} is $\omega(\G)=+1$, $\omega(\C)=-1$ and $\omega(\A)=\omega(\U)=0$.
+The \emph{charge} is $\chi(\A)=+1$, $\chi(\U)=-1$ and $\chi(\G)=\chi(\C)=0$.
+Both satisfy $\omega(\cp{x})=-\omega(x)$ and $\chi(\cp{x})=-\chi(x)$.
+For a word $w$, the \emph{prefix height} at cut $c$ is
+\[
+H(c)=\sum_{k=1}^{c}\omega(w_k),
+\]
+the number of $\G$ letters minus the number of $\C$ letters before the cut.
+The \emph{height} of position $k$ is $\eta(k)=H(k-1)$.
+For a gray position, $\eta(k)=H(k)$, since its weight is zero.
+
+\subsection{The face tree}
+
+Let $T$ be a structure on $n$ positions.
+The \emph{face tree} of $T$ has one vertex for each arc of $T$ and one additional vertex $\rt$, the \emph{root} or exterior face.
+An arc $a$ is also called the \emph{face} of $a$; it represents the region directly enclosed by $a$.
+The parent $\pa(a)$ of an arc $a$ is the innermost arc of $T$ that strictly encloses $a$, or $\rt$ if no such arc exists.
+The children $\ch(v)$ of a face $v$ are the arcs with parent $v$, ordered by left endpoint.
+The edge between $\pa(a)$ and $a$ is identified with the arc $a$.
+
+A dot $k$ of $T$ \emph{lies in} the innermost arc $(i,j)\in T$ with $i<k<j$, or in $\rt$ if no arc encloses $k$.
+A face is \emph{marked} if at least one dot lies in it.
+The \emph{degree} of a face $v$ is
+\[
+\deg(v)=|\ch(v)|+[v\neq\rt].
+\]
+So a nonroot face counts its own arc and its children; the root counts only its children.
+
+The \emph{root path} of a face $v$ is the sequence of faces $\rt=v_0,v_1,\dots,v_m=v$ with $\pa(v_s)=v_{s-1}$.
+Its arcs are $v_1,\dots,v_m$.
+
+\subsection{Helices}
+
+Two arcs $(i,j)$ and $(i+1,j-1)$ of $T$ are \emph{stacked}.
+A \emph{maximal helix} of length $\ell\ge1$ is a set of arcs
+$(i,j),(i+1,j-1),\dots,(i+\ell-1,j-\ell+1)$ in $T$ such that neither $(i-1,j+1)$ nor $(i+\ell,j-\ell)$ is in $T$.
+Every arc lies in exactly one maximal helix.
+The arc $(i,j)$ is the \emph{head} of the helix.
+An arc that forms a maximal helix of length one is an \emph{isolated base pair}.
+
+\begin{lemma}[Stacking]\label{lem:stacking}
+Let $a=(i,j)$ and $b$ be arcs of $T$.
+Then $b=(i+1,j-1)$ if and only if the face $a$ is unmarked and $\ch(a)=\{b\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $b=(i+1,j-1)$.
+Every position strictly between $i$ and $j$ other than $i+1$ and $j-1$ lies strictly inside $b$.
+So no dot lies in $a$, and every child of $a$ other than $b$ would have to lie inside $b$, which is impossible.
+Conversely, suppose that $a$ is unmarked and $\ch(a)=\{b\}$ with $b=(k,l)$.
+Every position $q$ with $i<q<k$ or $l<q<j$ is a dot in $a$ or an endpoint of an arc not inside $b$.
+Such an arc would be a child of $a$ or would lie inside a child of $a$.
+Both are excluded, so no such $q$ exists, and $k=i+1$, $l=j-1$.
+\end{proof}
+
+Call a nonroot face \emph{intermediate} if it is unmarked and has exactly one child.
+Call every other face, including $\rt$, an \emph{end face}.
+By \cref{lem:stacking}, an arc $a$ is the head of its maximal helix if and only if $\pa(a)$ is an end face.
+The maximal helix headed by $a$ consists of $a$ and the arcs reached from $a$ by descending through intermediate faces.
+In particular, the helix headed by $a$ has length at least two if and only if the face $a$ is intermediate.
+
+\subsection{Motifs and the target class}
+
+The motifs $\mfive$ and $\mthree$ of~\cite{hales2017} are local loop configurations.
+In the face tree, $\mfive$ is a face of degree at least five, and $\mthree$ is a marked face of degree at least three.
+The exterior face counts only its children.
+This reading is the predicate \lean{MotifFree} of the formal library~\cite{jogalekarlean}, and it is the convention of~\cite{c3release}.
+This paper adopts it.
+
+\begin{definition}[Target classes]\label{def:class}
+A structure $T$ is \emph{admissible} if it satisfies the following three conditions.
+\begin{enumerate}[label=(\textup{M\arabic*}),leftmargin=3em]
+\item Every face $v$ has $\deg(v)\le4$.\label{M1}
+\item Every marked face $v$ has $\deg(v)\le2$.\label{M2}
+\end{enumerate}
+\begin{enumerate}[label=(\textup{H}),leftmargin=3em]
+\item Every maximal helix has length at least two.\label{H}
+\end{enumerate}
+Let $\Adm$ denote the class of admissible structures.
+For $k\ge0$, let $\K_k$ denote the admissible structures with at most $k$ maximal helices of length exactly two.
+\end{definition}
+
+So $\Adm=\bigcup_{k\ge0}\K_k$, and \cref{thm:main} states that every member of $\Adm$ is designable.
+The empty structure and structures with dots only are admissible.
+
+\subsection{Local distinctness and the necessity of the motif conditions}
+
+Reading a word from left to right corresponds to a walk in the face tree.
+At the left endpoint of an arc $b$ the walk descends from $\pa(b)$ into $b$ and reads $w$ at that endpoint.
+At the right endpoint it ascends from $b$ to $\pa(b)$.
+For a face $v$, the \emph{outward letters} of $v$ are the letters read when the walk leaves $v$.
+They are the letter at the left endpoint of each child of $v$ and, if $v\neq\rt$, the letter at the right endpoint of $v$.
+
+\begin{definition}[Local distinctness]\label{def:ld}
+A word $w$ compatible with $T$ is \emph{locally distinct} for $T$ if, at every face of the face tree, the outward letters are pairwise distinct.
+\end{definition}
+
+This is the predicate \lean{LocallyDistinct} of~\cite{jogalekarlean}.
+It is the word-level form of properness in~\cite{hales2017}.
+Hale\v{s} et al.~\cite{hales2017} show that the motifs $\mfive$ and $\mthree$ are undesignable.
+A short self-contained proof follows, because \cref{cor:iff} depends on it.
+
+\begin{proposition}[Necessary conditions]\label{prop:necessity}
+If a word $w$ designs $T$, then $w$ is locally distinct for $T$, and $T$ satisfies~\ref{M1} and~\ref{M2}.
+\end{proposition}
+
+\begin{proof}
+Each step below exhibits a compatible structure $S\neq T$ with $|S|=|T|$ under a hypothesis. Then $w$ does not design $T$.
+
+\emph{Two children with equal outward letters.}
+Let $b=(k,l)$ and $b'=(k',l')$ be children of one face with $l<k'$ and $w_k=w_{k'}=x$.
+Replace $b$ and $b'$ by $(k,l')$ and $(l,k')$.
+Both new arcs are compatible, since $w_{l'}=w_l=\cp{x}$.
+The arcs inside $b$ and $b'$ and the siblings between them remain noncrossing.
+
+\emph{A child letter equal to the returning letter.}
+Let $v=(i,j)$ and let $c=(k,l)\in\ch(v)$ with $w_k=w_j$.
+Replace $v$ and $c$ by $(i,k)$ and $(l,j)$.
+Both are compatible, since $w_i=\cp{w_j}=\cp{w_k}$ and $w_l=\cp{w_k}=\cp{w_j}$.
+Again no crossing arises.
+
+These two cases show that a designing word is locally distinct.
+A face of degree five or more has at least five outward letters from a four-letter alphabet, so~\ref{M1} follows.
+
+\emph{A marked face of degree at least three.}
+Let a dot $q$ lie in a face $v$ of degree at least three.
+For every arc $e$ incident with $v$ (its own arc or a child), both endpoints of $e$ border the region of $v$.
+Pair $q$ with either endpoint of $e$ and delete $e$.
+The result is a noncrossing structure with $|T|$ arcs.
+It is compatible if $w_q$ is the complement of the chosen endpoint letter.
+The letters of $e$ are $\{x,\cp{x}\}$ for some $x$, so the endpoints of $e$ offer the whole class $\{\A,\U\}$ or $\{\G,\C\}$.
+By local distinctness, the incident arcs have at least three distinct outward letters, and three distinct letters meet both classes.
+So the endpoints of incident arcs offer all four letters, and some choice is compatible with $w_q$.
+Hence~\ref{M2} holds.
+\end{proof}
+
+\Cref{prop:necessity} shows that~\ref{M1} and~\ref{M2} are necessary.
+Condition~\ref{H} is not necessary in general: the word $\G\C$ designs the single isolated arc $(1,2)$.
+Condition~\ref{H} is a hypothesis of the method.
+\Cref{rem:H} shows where the construction uses it.
+
+% =====================================================================
+\section{The construction}\label{sec:construction}
+
+\subsection{Labeling rules}
+
+Fix an admissible target $T$.
+The construction assigns to every arc $a$ a letter $\ell(a)\in\Sig$ and a direction $\D(a)\in\{\G,\C\}$.
+It processes the faces from the root downward, in any order in which a parent precedes its children.
+
+\begin{definition}[The word $w(T)$]\label{def:construction}
+\leavevmode
+\begin{enumerate}[label=(\textup{R\arabic*}),leftmargin=3em]
+\item Let $a_1,\dots,a_m$ be the children of $\rt$ in order.
+Give $a_s$ the $s$-th letter of the list $(\G,\C,\A,\U)$.
+Set $\D(a_s)=\C$ if $\ell(a_s)=\C$, and $\D(a_s)=\G$ otherwise.\label{R1}
+\item Let $v$ be an arc with children $a_1,\dots,a_m$ in order.
+Give $a_s$ the $s$-th entry of the list $(\D(v),\A,\U)$, and set $\D(a_s)=\D(v)$.\label{R2}
+\end{enumerate}
+The word $w=w(T)$ has $w_i=\ell(a)$ and $w_j=\cp{\ell(a)}$ for every arc $a=(i,j)\in T$, and $w_k=\A$ for every dot $k$.
+An arc is \emph{gray} if its letter is gray.
+\end{definition}
+
+The direction is constant on each branch of the root: all arcs below a child $a$ of $\rt$ have direction $\D(a)$.
+The branch headed by $\C$ has direction $\C$.
+All other branches, including those headed by $\A$ or $\U$, have direction $\G$.
+
+An intermediate face has exactly one child, which is its first child.
+So~\ref{R2} gives every non-head arc the letter $\D$.
+Each helix therefore reads: its head letter, followed by the direction letter repeated.
+In particular, the last arc of every helix of length at least two carries the direction letter, even when the head is gray.
+
+\begin{lemma}[Well-definedness]\label{lem:welldef}
+The lists in~\ref{R1} and~\ref{R2} contain enough letters, and the letters of the children of each face are distinct.
+\end{lemma}
+
+\begin{proof}
+By~\ref{M1}, the root has at most four children and a nonroot face has at most three children.
+The entries of each list are distinct.
+\end{proof}
+
+\subsection{Structural properties}
+
+\begin{lemma}[Gray arcs]\label{lem:gray}
+Let $a$ be a gray arc of $w(T)$. Then the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item The parent face $\pa(a)$ is unmarked.\label{gray:a}
+\item The arc $a$ is the head of its maximal helix.\label{gray:b}
+\item The face $a$ is intermediate. Its unique child $b$ has $\ell(b)=\D(a)$, so $b$ is not gray.\label{gray:c}
+\end{enumerate}
+Consequently, no marked face is incident with a gray arc.
+A face whose own arc is gray has exactly one child, and that child is not gray.
+A face with a gray child is the root or has a non-gray own arc.
+\end{lemma}
+
+\begin{proof}
+\ref{gray:a}
+If $\pa(a)=\rt$, then $a$ is the third or fourth child of $\rt$ by~\ref{R1}, so $\deg(\rt)\ge3$.
+If $\pa(a)$ is an arc, then $a$ is the second or third child by~\ref{R2}, so $\deg(\pa(a))\ge3$.
+In both cases~\ref{M2} shows that $\pa(a)$ is unmarked.
+
+\ref{gray:b}
+The parent $\pa(a)$ is the root or has at least two children.
+In both cases it is an end face, so $a$ is a head.
+
+\ref{gray:c}
+By~\ref{H}, the helix headed by $a$ has length at least two.
+So the face $a$ is intermediate, and its unique child $b$ is its first child.
+Rule~\ref{R2} gives $\ell(b)=\D(a)\in\{\G,\C\}$.
+
+The consequences follow from~\ref{gray:a} and~\ref{gray:c}.
+\end{proof}
+
+\begin{lemma}[Directions]\label{lem:direction}
+Every non-gray arc $a$ has $\ell(a)=\D(a)$.
+\end{lemma}
+
+\begin{proof}
+A non-gray child of $\rt$ has letter $\G$ and direction $\G$, or letter $\C$ and direction $\C$.
+In~\ref{R2} the only non-gray entry of the list is $\D(v)=\D(a)$.
+\end{proof}
+
+\begin{lemma}[Local distinctness]\label{lem:ld}
+The word $w(T)$ is compatible with $T$, carries $\A$ at every dot, and is locally distinct for $T$.
+\end{lemma}
+
+\begin{proof}
+Compatibility and the letters at dots hold by \cref{def:construction}.
+At the root, the outward letters are the letters of its children, which are distinct by \cref{lem:welldef}.
+Let $v$ be an arc with direction $\D$.
+Its children carry distinct letters from $\{\D,\A,\U\}$.
+The remaining outward letter is $\cp{\ell(v)}$.
+If $v$ is not gray, then $\ell(v)=\D$ by \cref{lem:direction}, and $\cp{\D}\notin\{\D,\A,\U\}$.
+If $v$ is gray, then $\cp{\ell(v)}$ is gray, and by \cref{lem:gray} the only child of $v$ carries $\D$, which is not gray.
+\end{proof}
+
+\begin{remark}[Use of the hypotheses]\label{rem:H}
+Condition~\ref{M1} supplies enough letters.
+Condition~\ref{M2} keeps gray arcs away from marked parent faces.
+Condition~\ref{H} keeps gray arcs away from marked child faces, and it puts a non-gray arc directly after each gray arc.
+\Cref{sec:controls} gives words that break these properties; each of them fails to design its target.
+\end{remark}
+
+\subsection{Complexity}
+
+One left-to-right scan with a stack builds the face tree, the marks and the children in order.
+A second pass assigns the letters by~\ref{R1} and~\ref{R2}.
+Both passes take $O(n)$ time and space.
+The degree tests~\ref{M1}--\ref{M2} and the helix test~\ref{H} use the same data.
+\Cref{fig:arcs,fig:tree} in \cref{sec:worked} show the construction on an example.
+
+% =====================================================================
+\section{Heights, counters and root-path words}\label{sec:heights}
+
+This section relates two quantities of the word to the face tree: the prefix height and a family of layered counters.
+The first two lemmas apply to an arbitrary word.
+
+\begin{lemma}[Gray pairs are level]\label{lem:level}
+Let $S$ be a structure compatible with a word $w$, such that every $S$-unpaired position carries $\A$.
+Let $(i,j)\in S$ with $w_i$ gray.
+Then $\eta(i)=\eta(j)$.
+\end{lemma}
+
+\begin{proof}
+Let $i<k<j$ with $w_k\in\{\G,\C\}$.
+Then $k$ is $S$-paired, since it does not carry $\A$.
+Its partner lies strictly between $i$ and $j$, since $S$ is noncrossing and has distinct endpoints.
+So the $\G$ and $\C$ letters strictly inside $(i,j)$ are matched among themselves by compatible arcs, and $\sum_{i<k<j}\omega(w_k)=0$.
+Hence $\eta(j)=H(j-1)=H(i)=H(i-1)+\omega(w_i)=\eta(i)$.
+\end{proof}
+
+For a word $w$ compatible with $T$, a cut $c$ and an integer $t$, define the \emph{counter}
+\[
+\beta_t(c)=\sum_{\substack{k\le c,\ k\ T\text{-paired}\\ \eta(k)=t}}\chi(w_k).
+\]
+It is the number of $\A$ letters minus the number of $\U$ letters among $T$-paired positions of height $t$ before the cut.
+Dots do not contribute.
+
+An arc $(i,j)\in T$ is \emph{open} at cut $c$ if $i\le c<j$.
+
+\begin{lemma}[Contour identities]\label{lem:contour}
+Let $w$ be compatible with $T$ and carry $\A$ at every dot of $T$.
+For every cut $c$ and every integer $t$:
+\begin{align*}
+H(c)&=\sum_{(i,j)\in T\text{ open at }c}\omega(w_i),&
+\beta_t(c)&=\sum_{\substack{(i,j)\in T\text{ open at }c\\ \eta(i)=t}}\chi(w_i).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For $H(c)$: a dot before the cut contributes $\omega(\A)=0$.
+An arc with both endpoints before the cut contributes $\omega(w_i)+\omega(\cp{w_i})=0$.
+An open arc contributes $\omega(w_i)$.
+For $\beta_t(c)$, consider an arc of $T$ with gray letters and both endpoints before the cut.
+By \cref{lem:level} for $S=T$, its endpoints have equal heights.
+So they contribute $\chi(w_i)+\chi(\cp{w_i})=0$ at level $t$, or nothing.
+An arc with letters $\G$ and $\C$ contributes nothing.
+An open arc contributes its left endpoint.
+\end{proof}
+
+The arcs open at a cut $c$ are pairwise nested.
+If $a$ is open and $\pa(a)$ is an arc, then $\pa(a)$ is open too.
+So the open arcs are the arcs of the root path of one face, the innermost open arc or $\rt$.
+Denote this face by $\varphi(c)$.
+
+\subsection{Face heights and face counters}
+
+From now on, let $T$ be admissible and $w=w(T)$.
+For a face $v$ with root path arcs $v_1,\dots,v_m$, define the \emph{root-path word} $\pi(v)=\ell(v_1)\ell(v_2)\cdots\ell(v_m)$, the \emph{face height}
+\[
+h(v)=\sum_{s=1}^{m}\omega(\ell(v_s)),
+\]
+and the \emph{face counters}
+\[
+B_t(v)=\sum_{\substack{s:\ v_s\text{ gray}\\ h(v_{s-1})=t}}\chi(\ell(v_s)).
+\]
+For an open arc $a=(i,j)$, the arcs open at cut $i-1$ are those strictly enclosing $a$, so $\varphi(i-1)=\pa(a)$ and $\eta(i)=h(\pa(a))$ by \cref{lem:contour}.
+Hence \cref{lem:contour} reads
+\begin{equation}\label{eq:facecut}
+H(c)=h(\varphi(c)),\qquad \beta_t(c)=B_t(\varphi(c))\quad\text{for all cuts }c\text{ and integers }t.
+\end{equation}
+
+The \emph{home face} of a position $k$ is the face in which $k$ lies if $k$ is a dot, and the face $\pa(a)$ if $k$ is an endpoint of the arc $a$.
+
+\begin{lemma}[Positions and home faces]\label{lem:home}
+Let $k$ be a position with $w_k$ gray, and let $v$ be its home face.
+Then $\eta(k)=h(v)$, and $\beta_t(k-1)=B_t(v)$ for every integer $t\neq\eta(k)$.
+\end{lemma}
+
+\begin{proof}
+If $k$ is a dot, the arcs open at cut $k-1$ are those enclosing $k$, so $\varphi(k-1)=v$.
+If $k$ is the left endpoint of $a$, then $\varphi(k-1)=\pa(a)=v$.
+In these two cases \eqref{eq:facecut} gives the claim for all $t$.
+If $k$ is the right endpoint of $a$, then $a$ itself is open at cut $k-1$, and $\varphi(k-1)=a$.
+Since $w_k$ is gray, $a$ is gray.
+So $h(a)=h(v)+\omega(\ell(a))=h(v)$, and $B_t(a)=B_t(v)+[t=h(v)]\,\chi(\ell(a))$.
+With $\eta(k)=H(k-1)=h(a)=h(v)$, the claim follows for $t\neq\eta(k)$.
+\end{proof}
+
+\subsection{Block form of root paths}
+
+\begin{lemma}[Block form]\label{lem:blocks}
+Let $v$ be the root or an arc with a non-gray letter, and let $r=|h(v)|$.
+Then there are $\D\in\{\G,\C\}$ and $g_0,\dots,g_{r-1}\in\{\varepsilon,\A,\U\}$ such that
+\[
+\pi(v)=g_0\,\D\,g_1\,\D\,\cdots\,g_{r-1}\,\D .
+\]
+Here $\varepsilon$ is the empty word.
+If $r>0$, then $\D=\G$ when $h(v)>0$ and $\D=\C$ when $h(v)<0$.
+Let $\sigma=+1$ if $\D=\G$ and $\sigma=-1$ if $\D=\C$, and put $\chi(\varepsilon)=0$.
+Then $B_{\sigma s}(v)=\chi(g_s)$ for $0\le s<r$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:direction}, all non-gray letters of $\pi(v)$ equal the direction $\D$ of the branch of $v$.
+By \cref{lem:gray}, a gray arc is never followed by a gray arc on a root path.
+By hypothesis, $\pi(v)$ is empty or ends with a non-gray letter.
+So $\pi(v)$ splits uniquely into blocks $\D$ and $g\D$ with $g$ gray.
+The height $h(v)$ is $\sigma$ times the number of letters $\D$, so there are exactly $r$ blocks and the sign of $h(v)$ determines $\D$.
+The gray letter $g_s$ of block $s$ follows $s$ letters $\D$, so the face before it has height $\sigma s$.
+No other gray letter of $\pi(v)$ has this property.
+Hence $B_{\sigma s}(v)=\chi(g_s)$.
+\end{proof}
+
+\begin{lemma}[Decoder]\label{lem:decoder}
+Let $u$ and $v$ each be the root or an arc with a non-gray letter.
+Suppose $h(u)=h(v)=h$ and $B_t(u)=B_t(v)$ for every integer $t$ with $|t|<|h|$.
+Then $u=v$.
+\end{lemma}
+
+\begin{proof}
+Let $r=|h|$.
+If $r=0$, then both root-path words have no letter $\D$; by \cref{lem:blocks} both are empty, so $u=v=\rt$.
+If $r>0$, then the sign of $h$ gives the same $\D$ for both faces.
+By \cref{lem:blocks}, the counters at levels $\sigma s$, $0\le s<r$, give $\chi(g_s)$, and $\chi$ is injective on $\{\varepsilon,\A,\U\}$.
+So $\pi(u)=\pi(v)$.
+Finally, the children of each face carry distinct letters (\cref{lem:welldef}).
+By induction along the word, a root-path word determines its face.
+\end{proof}
+
+The digits $\chi(g_s)\in\{0,+1,-1\}$ form the \emph{address} of the face: one signed digit for each lower level.
+\Cref{tab:blocks} lists the three block types.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Block at radius $s$ & Root-path letters & Counter at level $\sigma s$\\
+\midrule
+direct & $\D$ & $0$\\
+via $\A$ & $\A\,\D$ & $+1$\\
+via $\U$ & $\U\,\D$ & $-1$\\
+\bottomrule
+\end{tabular}
+\caption{The three block types of \cref{lem:blocks}. A completed root path of radius $r$ is a sequence of $r$ blocks. A gray arc keeps the radius, and its unique continuation advances it.}
+\label{tab:blocks}
+\end{table}
+
+% =====================================================================
+\section{The address lemma}\label{sec:address}
+
+\begin{lemma}[Address lemma]\label{lem:address}
+Let $T$ be admissible and $w=w(T)$.
+Let $d$ be a dot of $T$, and let $u$ be a position with $w_u=\U$.
+If $\eta(d)=\eta(u)=h$, then there is an integer $t$ with $|t|<|h|$ and $\beta_t(d-1)\neq\beta_t(u-1)$.
+In particular, no dot and no $\U$ share the height $0$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be the home face of $d$.
+The face $x$ is marked.
+By \cref{lem:gray}, no marked face is incident with a gray arc, so $x$ is the root or has a non-gray letter.
+
+The position $u$ is not a dot, since dots carry $\A$.
+Let $a$ be the arc of $T$ with endpoint $u$.
+Then $\ell(a)=\U$ if $u$ is the left endpoint, and $\ell(a)=\A$ if $u$ is the right endpoint.
+In both cases $a$ is gray.
+The home face of $u$ is $y=\pa(a)$.
+By \cref{lem:gray}\ref{gray:a}, $y$ is unmarked.
+Since $y$ has the gray child $a$, \cref{lem:gray} shows that $y$ is the root or has a non-gray letter.
+
+By \cref{lem:home}, $h(x)=\eta(d)=h=\eta(u)=h(y)$.
+Assume that $\beta_t(d-1)=\beta_t(u-1)$ for every $t$ with $|t|<|h|$.
+Each such $t$ differs from $h$, so \cref{lem:home} gives $B_t(x)=B_t(y)$.
+By \cref{lem:decoder}, $x=y$.
+This contradicts the fact that $x$ is marked and $y$ is not.
+For $h=0$ the set of levels $t$ is empty, so the assumption holds vacuously; the contradiction shows that no such pair exists.
+\end{proof}
+
+The proof shows more: the counters below the height determine the home face up to its gray children.
+At a fixed signed height, the faces reachable without a final gray step have pairwise different addresses.
+
+\begin{remark}[A second proof by components]\label{rem:components}
+An equivalent argument avoids the decoder.
+Fix a signed height $h\neq0$ and consider the forest $\Gamma_h$ on the faces of height $h$ whose edges are the gray arcs of height $h$.
+By \cref{lem:direction,lem:gray}, the absolute face height is nondecreasing along root paths and increases by one at each non-gray arc.
+Crossing a gray arc of height $h$ changes only the counter at level $h$.
+So the counters at levels $|t|<|h|$ are constant on each component of $\Gamma_h$.
+A marked face is a singleton component, because it is incident with no gray arc.
+The home face of a $\U$ lies in a component that contains a gray arc.
+It remains to show that faces $x,y$ in different components have different counter vectors.
+If one of them is an ancestor of the other, then every arc between them keeps the absolute height, so every such arc is gray of height $h$ and $x,y$ lie in one component.
+The same holds if their last common ancestor $z$ has $|h(z)|=|h|$.
+Otherwise $|h(z)|<|h|$, and the first arcs from $z$ toward $x$ and $y$ are distinct.
+After its first arc, neither path carries another gray arc at level $h(z)$: a non-gray arc raises the absolute height at once, and a gray arc is followed by a non-gray arc.
+If exactly one first arc is gray, it changes the counter at level $h(z)$ by $\pm1$, while the other path changes nothing there.
+If both are gray, they carry $\A$ and $\U$, which have opposite charges.
+If neither is gray, then $z=\rt$ with children $\G$ and $\C$, and the heights of $x$ and $y$ have opposite signs, which is excluded.
+So different components have different counter vectors.
+\end{remark}
+
+% =====================================================================
+\section{A uniqueness criterion}\label{sec:criterion}
+
+This section proves a criterion for an arbitrary word.
+It replaces level separation by a weaker, rank-ordered condition.
+
+\begin{definition}[Ranked separation]\label{def:ranked}
+Let $w$ be a word compatible with $T$.
+For positions $i<j$ and an integer $t$, the \emph{interior score} is
+\[
+\Phi_t(i,j)=\sum_{\substack{i<k<j,\ k\ T\text{-paired}\\ \eta(k)=t}}\chi(w_k).
+\]
+A \emph{candidate pair} is a pair of positions $i<j$ with $\eta(i)=\eta(j)$ such that one of $i,j$ is a dot of $T$ and the other carries $\U$.
+Let $\rk\colon\Z\to\N$ be any function.
+The word $w$ is \emph{$\rk$-separated} for $T$ if every candidate pair $(i,j)$ admits an integer $t$ with $\rk(t)<\rk(\eta(i))$ and $\Phi_t(i,j)\neq0$.
+\end{definition}
+
+\begin{theorem}[Ranked separation criterion]\label{thm:criterion}
+Let $T$ be a structure and $w$ a word such that:
+\begin{enumerate}[label=(\roman*)]
+\item $T$ is compatible with $w$;\label{crit:i}
+\item every dot of $T$ carries $\A$;\label{crit:ii}
+\item $w$ is locally distinct for $T$;\label{crit:iii}
+\item $w$ is $\rk$-separated for $T$ for some $\rk\colon\Z\to\N$.\label{crit:iv}
+\end{enumerate}
+Then $w$ designs $T$.
+\end{theorem}
+
+\begin{remark}\label{rem:separated}
+If no dot of $T$ shares its height with a $\U$, then there is no candidate pair, and~\ref{crit:iv} holds vacuously.
+Separated colorings~\cite{hales2017,boury2025,jogalekar2026} aim at this vacuous case: they forbid an unpaired position and a gray pair on the same level.
+\Cref{thm:criterion} permits such collisions, provided that a level of smaller rank separates them.
+\end{remark}
+
+The proof uses five lemmas.
+Throughout, $T$ and $w$ satisfy~\ref{crit:i} and~\ref{crit:ii}.
+
+\begin{lemma}[Score bound and saturation]\label{lem:score}
+Every structure $S$ compatible with $w$ satisfies $|S|\le|T|$.
+If $|S|=|T|$, then every $S$-unpaired position carries $\A$.
+\end{lemma}
+
+\begin{proof}
+For any structure $R$ compatible with $w$, the charges of the two endpoints of each arc cancel.
+So $\sum_{k=1}^{n}\chi(w_k)$ equals the sum of $\chi$ over the $R$-unpaired positions.
+For $R=T$, this sum is $n-2|T|$, since every dot carries $\A$.
+For $R=S$, the sum is at most $n-2|S|$, since $\chi\le1$, with equality if and only if every $S$-unpaired position carries $\A$.
+Hence $n-2|T|\le n-2|S|$.
+\end{proof}
+
+\begin{remark}
+For $w=w(T)$ a counting argument gives the same bound.
+Every compatible pair contains exactly one letter from $\{\G,\U\}$.
+In $w(T)$ the number of such letters is $|T|$, since dots carry $\A$ and every arc of $T$ contains exactly one of them.
+\end{remark}
+
+For a structure $R$ and an integer $t$, let $U_t(R)$ denote the set of $R$-unpaired positions of height $t$.
+
+\begin{lemma}[Layer count]\label{lem:layer}
+Let $R$ be a structure compatible with $w$ in which every unpaired position carries $\A$.
+Then, for every integer $t$,
+\[
+|U_t(R)|=\sum_{k:\ \eta(k)=t}\chi(w_k).
+\]
+\end{lemma}
+
+\begin{proof}
+An arc of $R$ with letters $\G$ and $\C$ contributes nothing to the sum.
+An arc with gray letters has equal endpoint heights by \cref{lem:level}, so both endpoints are at level $t$ or neither is; their charges cancel.
+Each unpaired position at level $t$ contributes $\chi(\A)=1$.
+\end{proof}
+
+\begin{lemma}[Interior cancellation]\label{lem:interior}
+Let $R$ be as in \cref{lem:layer}, let $(i,j)\in R$, and let $t$ be an integer.
+Then
+\[
+\sum_{\substack{i<k<j,\ k\ R\text{-paired}\\ \eta(k)=t}}\chi(w_k)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The $R$-paired positions strictly inside $(i,j)$ have their partners strictly inside, since $R$ is noncrossing.
+Each such arc contributes zero at level $t$, as in the proof of \cref{lem:layer}.
+\end{proof}
+
+\begin{lemma}[Equal unpaired sets]\label{lem:sameunpaired}
+Assume~\ref{crit:iv} in addition.
+Let $S$ be compatible with $w$ and $|S|=|T|$.
+Then $S$ and $T$ have the same unpaired positions.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:score}, every $S$-unpaired position carries $\A$.
+So \cref{lem:level,lem:layer,lem:interior} apply to $R=S$ and to $R=T$.
+The proof shows $U_t(S)=U_t(T)$ for all $t$, by strong induction on $\rk(t)$.
+
+Fix $t$, and assume $U_{t'}(S)=U_{t'}(T)$ for every $t'$ with $\rk(t')<\rk(t)$.
+Let $d\in U_t(T)$, and suppose that $d$ is $S$-paired with partner $e$.
+Since $w_d=\A$, compatibility gives $w_e=\U$.
+Let $i=\min(d,e)$ and $j=\max(d,e)$.
+By \cref{lem:level} for $S$, $\eta(i)=\eta(j)=t$.
+So $(i,j)$ is a candidate pair, and~\ref{crit:iv} gives $t'$ with $\rk(t')<\rk(t)$ and $\Phi_{t'}(i,j)\neq0$.
+By the induction hypothesis, a position of height $t'$ is $T$-paired if and only if it is $S$-paired.
+So $\Phi_{t'}(i,j)$ equals the sum of \cref{lem:interior} for $R=S$ and the arc $(i,j)$, which is zero.
+This contradiction shows $U_t(T)\subseteq U_t(S)$.
+\Cref{lem:layer} gives $|U_t(T)|=|U_t(S)|$, since the right-hand side does not depend on $R$.
+Hence $U_t(S)=U_t(T)$.
+\end{proof}
+
+The last lemma treats targets without dots.
+It is the uniqueness half of the saturated theory of~\cite{hales2017}; the formal library~\cite{jogalekarlean} contains a version of it.
+The proof below uses the Cayley tree of a free group.
+
+\begin{lemma}[Saturated uniqueness]\label{lem:saturated}
+Let $P$ be a structure on $2m$ positions without unpaired positions.
+Let $w'$ be a word compatible with $P$ and locally distinct for $P$.
+Then $P$ is the only structure without unpaired positions that is compatible with $w'$.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be the free group on the two generators $\G$ and $\A$, and identify $\C=\G^{-1}$ and $\U=\A^{-1}$.
+Then $\cp{x}=x^{-1}$ for every letter $x$.
+
+\emph{Step 1: the face tree embeds in the Cayley tree.}
+Put $\gamma(\rt)=1$ and $\gamma(a)=\gamma(\pa(a))\,w'_i$ for each arc $a=(i,j)$ of $P$.
+Let $u\neq v$ be faces.
+Then $\gamma(u)^{-1}\gamma(v)$ is the product of the letters read along the simple path from $u$ to $v$.
+A step down an arc $a=(i,j)$ reads $w'_i$, and a step up reads $w'_j=(w'_i)^{-1}$.
+Let $z$ be an interior vertex of the path, entered along an edge $e$ and left along an edge $e'\neq e$.
+The entering letter is the inverse of the outward letter of $z$ along $e$.
+The leaving letter is the outward letter of $z$ along $e'$.
+By local distinctness these two outward letters differ, so the two consecutive letters do not cancel.
+Hence the path word is reduced and nonempty, and $\gamma(u)\neq\gamma(v)$.
+In particular, distinct arcs map to distinct edges of the Cayley graph of $F$.
+
+\emph{Step 2: the contour.}
+Let $\gamma_c=w'_1\cdots w'_c\in F$ for each cut $c$.
+By induction on $c$, $\gamma_c=\gamma(\varphi(c))$, where $\varphi(c)$ is the face at cut $c$.
+So the step at position $c$ traverses the Cayley edge $\{\gamma(\pa(b)),\gamma(b)\}$, where $b$ is the arc of $P$ with endpoint $c$.
+By Step 1, each such Cayley edge is traversed at exactly two positions: the two endpoints of one arc of $P$.
+
+\emph{Step 3: competitors.}
+Let $Q$ be a structure without unpaired positions that is compatible with $w'$, and let $(i,j)\in Q$.
+The positions strictly between $i$ and $j$ are matched by arcs of $Q$ inside $(i,j)$.
+An innermost such arc joins adjacent positions with letters $x$ and $x^{-1}$; delete them and repeat.
+So $w'_{i+1}\cdots w'_{j-1}=1$ in $F$, and $\gamma_{j-1}=\gamma_i$.
+The step at $i$ goes from $\gamma_{i-1}$ to $\gamma_i=\gamma_{i-1}w'_i$.
+The step at $j$ goes from $\gamma_{j-1}=\gamma_i$ to $\gamma_i(w'_i)^{-1}=\gamma_{i-1}$.
+Both steps traverse the same Cayley edge.
+By Step 2, $i$ and $j$ are the endpoints of one arc of $P$, so $(i,j)\in P$.
+Thus $Q\subseteq P$, and $|Q|=|P|=m$ gives $Q=P$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:criterion}]
+Let $S\neq T$ be compatible with $w$.
+By \cref{lem:score}, $|S|\le|T|$.
+Suppose $|S|=|T|$.
+By \cref{lem:sameunpaired}, $S$ and $T$ have the same unpaired positions.
+Delete these positions, and let $w'$, $T'$ and $S'$ be the restrictions.
+Then $T'$ and $S'$ have no unpaired positions and are compatible with $w'$.
+Deleting dots does not change the arcs, their nesting or their letters, so $w'$ is locally distinct for $T'$.
+By \cref{lem:saturated}, $S'=T'$, hence $S=T$, a contradiction.
+So $|S|<|T|$.
+\end{proof}
+
+% =====================================================================
+\section{Proof of the main theorem}\label{sec:proofmain}
+
+\begin{lemma}[Interior scores as counter differences]\label{lem:difference}
+Let $w$ be compatible with $T$ and carry $\A$ at every dot.
+Let $(i,j)$ be a candidate pair and $t\neq\eta(i)$.
+Then $\Phi_t(i,j)=\beta_t(j-1)-\beta_t(i-1)$.
+\end{lemma}
+
+\begin{proof}
+The difference $\beta_t(j-1)-\beta_t(i-1)$ is the sum of $\chi(w_k)$ over $T$-paired positions $i\le k\le j-1$ with $\eta(k)=t$.
+The term $k=i$ vanishes: either $i$ is a dot, or $\eta(i)\neq t$.
+The remaining sum is $\Phi_t(i,j)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $T$ be admissible and $w=w(T)$.
+Conditions~\ref{crit:i}--\ref{crit:iii} of \cref{thm:criterion} hold by \cref{lem:ld}.
+For~\ref{crit:iv}, take $\rk(t)=|t|$.
+Let $(i,j)$ be a candidate pair with height $h$, let $d\in\{i,j\}$ be its dot and $u\in\{i,j\}$ its $\U$.
+\Cref{lem:address} gives $t$ with $|t|<|h|$ and $\beta_t(d-1)\neq\beta_t(u-1)$.
+Since $t\neq h$, \cref{lem:difference} gives $\Phi_t(i,j)=\pm(\beta_t(u-1)-\beta_t(d-1))\neq0$.
+So $w$ is $|\cdot|$-separated, and \cref{thm:criterion} shows that $w$ designs $T$.
+The complexity claim is in \cref{sec:construction}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:iff}]
+If $T$ has no isolated base pair and avoids both motifs, then $T$ is admissible and \cref{thm:main} applies.
+If $T$ is designable, then \cref{prop:necessity} gives~\ref{M1} and~\ref{M2}.
+\end{proof}
+
+% =====================================================================
+\section{Examples and controls}\label{sec:examples}
+
+\subsection{A worked example with a level collision}\label{sec:worked}
+
+Consider the target of length 33
+\[
+T_0=\texttt{(())(())((((.))))(((((())(())))))}.
+\]
+It has 16 arcs, one dot, and four maximal helices of length two.
+The root has four children, which receive $\G$, $\C$, $\A$ and $\U$.
+The construction gives
+\[
+w(T_0)=\texttt{GGCCCCGGAGGGACCCUUGGGGGCCAGCUCCCA}.
+\]
+\Cref{fig:arcs} shows the arcs, letters and heights.
+\Cref{fig:tree} shows the face tree.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.455cm,y=0.455cm]
+\foreach \i/\j in {1/4,2/3,5/8,6/7,10/16,11/15,12/14,19/32,20/31,21/30,22/25,23/24,27/28}{
+  \draw[thick] (\i,0.55) arc[start angle=180,end angle=0,x radius={(\j-\i)/2},y radius={(\j-\i)/4+0.35}];
+}
+\foreach \i/\j in {9/17,18/33,26/29}{
+  \draw[thick,dashed,red!70!black] (\i,0.55) arc[start angle=180,end angle=0,x radius={(\j-\i)/2},y radius={(\j-\i)/4+0.35}];
+}
+\foreach \c [count=\k] in {G,G,C,C,C,C,G,G,A,G,G,G,A,C,C,C,U,U,G,G,G,G,G,C,C,A,G,C,U,C,C,C,A}{
+  \node[font=\ttfamily\small] at (\k,0) {\c};
+}
+\foreach \c [count=\k] in {{(},{(},{)},{)},{(},{(},{)},{)},{(},{(},{(},{(},{.},{)},{)},{)},{)},{(},{(},{(},{(},{(},{(},{)},{)},{(},{(},{)},{)},{)},{)},{)},{)}}{
+  \node[font=\ttfamily\scriptsize,gray] at (\k,-0.9) {\c};
+}
+\foreach \h [count=\k] in {0,1,2,1,0,-1,-2,-1,0,0,1,2,3,3,2,1,0,0,0,1,2,3,4,5,4,3,3,4,3,3,2,1,0}{
+  \node[font=\scriptsize] at (\k,-1.75) {$\h$};
+}
+\foreach \k in {1,5,10,15,20,25,30}{
+  \node[font=\tiny,gray] at (\k,-2.5) {\k};
+}
+\draw[blue!70!black,thick,rounded corners=2pt] (12.55,-2.1) rectangle (13.45,0.4);
+\draw[blue!70!black,thick,rounded corners=2pt] (28.55,-2.1) rectangle (29.45,0.4);
+\node[left,font=\scriptsize] at (0.4,0) {$w$};
+\node[left,font=\scriptsize] at (0.4,-0.9) {$T_0$};
+\node[left,font=\scriptsize] at (0.4,-1.75) {$\eta$};
+\end{tikzpicture}
+\caption{The target $T_0$ and its word $w(T_0)$. Dashed arcs are gray. The rows give the letters, the dot-bracket form, the height $\eta$ of each position and the position index. The boxed positions 13 (a dot) and 29 (a $\U$) have the same height 3.}
+\label{fig:arcs}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  face/.style={circle,draw,minimum size=6.2mm,inner sep=0pt,font=\scriptsize},
+  mface/.style={rectangle,draw,fill=black!15,minimum size=6.2mm,inner sep=0pt,font=\scriptsize},
+  lab/.style={font=\ttfamily\scriptsize,fill=white,inner sep=1pt},
+  arcname/.style={font=\tiny,gray},
+  x=1cm,y=1cm]
+\node[face] (r) at (0,0) {$0$};
+\node[above=2pt of r,font=\scriptsize] {$\rt$};
+% branch G
+\node[face] (b1) at (-5,-1.2) {$1$}; \node[face] (b2) at (-5,-2.4) {$2$};
+% branch C
+\node[face] (c1) at (-3,-1.2) {$-1$}; \node[face] (c2) at (-3,-2.4) {$-2$};
+% branch A
+\node[face] (a1) at (-1,-1.2) {$0$}; \node[face] (a2) at (-1,-2.4) {$1$};
+\node[face] (a3) at (-1,-3.6) {$2$}; \node[mface] (a4) at (-1,-4.8) {$3$};
+% branch U
+\node[face] (u1) at (2,-1.2) {$0$}; \node[face] (u2) at (2,-2.4) {$1$};
+\node[face] (u3) at (2,-3.6) {$2$}; \node[face] (u4) at (2,-4.8) {$3$};
+\node[face] (u5) at (1,-6.0) {$4$}; \node[face] (u6) at (1,-7.2) {$5$};
+\node[face] (u7) at (3.2,-6.0) {$3$}; \node[face] (u8) at (3.2,-7.2) {$4$};
+\draw (r)--node[lab]{G}(b1); \draw (b1)--node[lab]{G}(b2);
+\draw (r)--node[lab]{C}(c1); \draw (c1)--node[lab]{C}(c2);
+\draw[dashed,red!70!black,thick] (r)--node[lab]{A}(a1);
+\draw (a1)--node[lab]{G}(a2); \draw (a2)--node[lab]{G}(a3); \draw (a3)--node[lab]{G}(a4);
+\draw[dashed,red!70!black,thick] (r)--node[lab]{U}(u1);
+\draw (u1)--node[lab]{G}(u2); \draw (u2)--node[lab]{G}(u3); \draw (u3)--node[lab]{G}(u4);
+\draw (u4)--node[lab]{G}(u5); \draw (u5)--node[lab]{G}(u6);
+\draw[dashed,red!70!black,thick] (u4)--node[lab]{A}(u7); \draw (u7)--node[lab]{G}(u8);
+\node[arcname,right=1pt of b1] {(1,4)}; \node[arcname,right=1pt of b2] {(2,3)};
+\node[arcname,right=1pt of c1] {(5,8)}; \node[arcname,right=1pt of c2] {(6,7)};
+\node[arcname,right=1pt of a1] {(9,17)}; \node[arcname,right=1pt of a2] {(10,16)};
+\node[arcname,right=1pt of a3] {(11,15)}; \node[arcname,right=1pt of a4] {(12,14)};
+\node[arcname,right=1pt of u1] {(18,33)}; \node[arcname,right=1pt of u2] {(19,32)};
+\node[arcname,right=1pt of u3] {(20,31)}; \node[arcname,right=1pt of u4] {(21,30)};
+\node[arcname,left=1pt of u5] {(22,25)}; \node[arcname,left=1pt of u6] {(23,24)};
+\node[arcname,right=1pt of u7] {(26,29)}; \node[arcname,right=1pt of u8] {(27,28)};
+\node[font=\scriptsize,align=right,anchor=east] at (-1.9,-4.8) {face of dot 13\\ address $(+1,0,0)$};
+\node[font=\scriptsize,align=left,anchor=west] at (3.7,-4.8) {home face of $\U$ 29\\ address $(-1,0,0)$};
+\end{tikzpicture}
+\caption{The face tree of $T_0$. Each node shows its face height $h$; small labels give the arc. Edge labels are the letters $\ell(a)$; dashed edges are gray. The shaded square is the marked face. The address lists the face counters at levels $0,1,2$.}
+\label{fig:tree}
+\end{figure}
+
+Position 13 is a dot, and position 29 is the $\U$ that closes the gray arc $(26,29)$.
+Both have height 3.
+So $w(T_0)$ places a dot and a gray pair on the same level, and level separation fails for this word.
+The address lemma still separates them.
+The home face of the dot is $(12,14)$, with root-path word $\A\G\G\G$, blocks $(\A\G)(\G)(\G)$ and address $(+1,0,0)$ at levels $0,1,2$.
+The home face of the $\U$ is $(21,30)$, with root-path word $\U\G\G\G$ and address $(-1,0,0)$.
+So $\beta_0(12)=+1$ and $\beta_0(28)=-1$.
+The parities of these counters agree; their signs differ.
+An exact count of all compatible structures confirms that $T_0$ is the unique optimum of $w(T_0)$, with 16 pairs.
+
+\subsection{The address needs every lower level and every sign}\label{sec:window}
+
+The next family shows that no simplification of the address to a bounded window of levels, or to parities, works for this construction.
+Write $S_m(X)$ for $m$ nested arcs around a dot-bracket word $X$, put $P=S_3(\varepsilon)$, and for $L\ge3$ define
+\[
+B_L=S_L(\texttt{.}),\qquad F_L=S_L(PP),\qquad T_L=S_3(P\,B_L\,F_L).
+\]
+
+\begin{proposition}\label{prop:window}
+For every $L\ge3$, the target $T_L$ lies in $\K_0$.
+In $w(T_L)$, the dot $d$ of $B_L$ and the $\U$ $u$ that closes the second child of $F_L$ both have height $L+2$.
+Their counters satisfy $\beta_3(d-1)-\beta_3(u-1)=2$, and $\beta_t(d-1)=\beta_t(u-1)$ for every other $t$ with $|t|<L+2$.
+\end{proposition}
+
+\begin{proof}
+Every helix of $T_L$ has length 3 or $L$, and the degrees satisfy~\ref{M1}--\ref{M2}; so $T_L\in\K_0$.
+The root has one child, which receives $\G$, and the outer helix reads $\G\G\G$.
+Its end face has height 3 and three children $P$, $B_L$, $F_L$, which receive $\G$, $\A$, $\U$.
+The helix $B_L$ reads $\A\G^{L-1}$, so its face, which holds $d$, has height $L+2$ and root-path word $\G^3\A\G^{L-1}$.
+The helix $F_L$ reads $\U\G^{L-1}$.
+Its end face has height $L+2$ and root-path word $\G^3\U\G^{L-1}$.
+Its two children receive $\G$ and $\A$, and the closing letter of the second child is the $\U$ at position $u$, of height $L+2$.
+The only gray letters below level $L+2$ on the two root paths sit at level 3.
+\Cref{lem:home} now gives the counters.
+\end{proof}
+
+A rule that compares only the counters at levels $|t|\ge|h|-W$, for a fixed $W$, cannot separate $d$ and $u$ once $L-1>W$.
+A rule that compares counters modulo 2 cannot separate them for any $L$.
+\Cref{thm:main} nevertheless applies to every $T_L$: the full signed address separates the pair.
+The exact optimum count confirms uniqueness for $3\le L\le20$, in both orders of $B_L$ and $F_L$ (\cref{sec:computation}).
+Note that $T_L$ has no helix of length two.
+So level collisions occur in the construction even on $\K_0$, where separated colorings of other words exist~\cite{boury2025}.
+
+\subsection{Controls}\label{sec:controls}
+
+\Cref{tab:controls} lists words that break one ingredient of the construction.
+Each word has at least two optimal structures, so it does not design its target.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.8cm}ll>{\centering\arraybackslash}p{1.4cm}c}
+\toprule
+Ingredient broken & Target & Word & Max.\ pairs & Optima\\
+\midrule
+Distinct letters at the root (\cref{lem:ld}) & \texttt{((.))((.))((.))} & (\texttt{GGACC})$^3$ & 6 & 12\\
+Hypothesis~\ref{H}; rules applied anyway & \texttt{(.)(.)(.)} & \texttt{GACCAGAAU} & 3 & 2\\
+Constant direction (\cref{lem:direction}) & \texttt{(())(())} & \texttt{GGCCCGCG} & 4 & 2\\
+Gray head below a marked face (\cref{lem:gray}\ref{gray:a}) & \texttt{((.(())))} & \texttt{GGAAGCUCC} & 4 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Mutation controls. The last column counts all compatible structures with the maximum number of pairs.}
+\label{tab:controls}
+\end{table}
+
+In the second row, the third root child $(7,9)$ is a gray helix of length one whose face holds the dot 8.
+The structure that replaces $(7,9)$ by $(8,9)$ ties with the target.
+In the third row, the $\C$-headed branch continues with $\G$, so the outward letters at the face $(5,8)$ coincide.
+In the fourth row, the word is locally distinct, but the dot 3 and the $\U$ at position 7 have height 2 and the same home face $(2,8)$.
+No lower level separates them, and the competitor that pairs them ties with the target.
+So local distinctness alone does not suffice; the address condition is essential.
+
+% =====================================================================
+\section{Formal verification}\label{sec:lean}
+
+\Cref{thm:main} is formalized in Lean~4~\cite{lean4}, on top of Mathlib~\cite{mathlib} and the RNA library of~\cite{jogalekarlean} at commit \texttt{bf7541f36d03d935f44745d4fc0a2ffc5f5e20be}.
+That library defines words (\lean{Sequence n}), structures (\lean{SecondaryStructure n}), compatibility, the predicates \lean{UniqueDesigns} and \lean{Designable}, the face tree, \lean{MotifFree}, \lean{MaximalHelix}, \lean{shortHelixCount} and \lean{LocallyDistinct}.
+The present formalization adds six modules and does not modify the library.
+
+\subsection{Main statements}
+
+The kernel-checked statements read as follows.
+
+\begin{alltt}\small
+theorem ContourProof.all_targets : \(\forall\) \{n : \(\mathbb{N}\)\} \{T : SecondaryStructure n\},
+    MotifFree T \(\to\) (\(\forall\) (H : MaximalHelix T), H.length \(\neq\) 1) \(\to\) Designable T
+
+theorem ContourProof.every_budget : \(\forall\) \{n : \(\mathbb{N}\)\} \{T : SecondaryStructure n\} (k : \(\mathbb{N}\)),
+    4 \(\le\) k \(\to\) MotifFree T \(\to\) (\(\forall\) (H : MaximalHelix T), H.length \(\neq\) 1) \(\to\)
+    shortHelixCount T \(\le\) k \(\to\) Designable T
+\end{alltt}
+
+The witness of \lean{all\_targets} is the word \lean{FaceLabels.word T}, which implements \cref{def:construction}.
+The second statement is the bounded-$k$ form for $k\ge4$; the cases $k\le3$ are the earlier results.
+The criterion of \cref{thm:criterion} is the following declaration.
+
+\begin{alltt}\small
+theorem TieAudit.unique_of_ranked \{T : SecondaryStructure n\} \{w : Sequence n\}
+    \{rank : \(\mathbb{Z}\) \(\to\) \(\mathbb{N}\)\} (ht : StructureCompatible w T)
+    (dt : \(\forall\) i, \(\neg\) T.positionPaired i \(\to\) w i = .A)
+    (localLabels : LocallyDistinct T w) (sep : RankedSeparation T w rank) :
+    UniqueDesigns w T
+\end{alltt}
+
+\subsection{Modules and correspondence}
+
+\Cref{tab:lean} lists the modules and the paper results they prove.
+The formal proof follows the paper with two differences of presentation.
+First, the formal home face of a closing endpoint is the parent of its arc, and the proof notes that the arc itself contributes zero to the relevant projections, as in \cref{lem:home}.
+Second, the formal decoder works on root-path words stored from the current face toward the root. It recovers the block at the largest remaining radius first and then proceeds by induction (\lean{PathCodes.code\_inj}).
+\Cref{lem:saturated} is used through the library theorem \lean{saturated\_\allowbreak unique\_\allowbreak of\_\allowbreak localDistinctness}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lr>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.4cm}}
+\toprule
+Module & Lines & Content & Key declarations\\
+\midrule
+\lean{TieAudit} & 229 & \cref{lem:score,lem:level,lem:layer,lem:interior,lem:sameunpaired}, \cref{thm:criterion} & \lean{score\_and\_saturation}, \lean{equal\_height}, \lean{layer\_count}, \lean{same\_dots}, \lean{unique\_of\_ranked}\\
+\lean{AddressAudit} & 273 & \cref{lem:contour,lem:difference} & \lean{prefix\_eq\_open}, \lean{height\_eq\_open\_before}, \lean{ranked\_of\_open\_address}\\
+\lean{FaceLabels} & 199 & \cref{def:construction}, \cref{lem:gray,lem:direction,lem:ld} & \lean{word}, \lean{gray\_child\_face}, \lean{gray\_parent\_unmarked}, \lean{localDistinct}\\
+\lean{PathCodes} & 103 & block codes, \cref{lem:decoder} (word level) & \lean{code\_inj}\\
+\lean{FacePaths} & 147 & \cref{lem:blocks}, root-path words, injectivity & \lean{normal\_node}, \lean{normal\_clear}, \lean{path\_inj}\\
+\lean{ContourProof} & 196 & \cref{lem:home,lem:address}, \cref{thm:main} & \lean{face\_height}, \lean{face\_counter}, \lean{separate}, \lean{all\_ranks}, \lean{all\_targets}\\
+\bottomrule
+\end{tabular}
+\caption{Lean modules. Line counts are those of the source files.}
+\label{tab:lean}
+\end{table}
+
+\subsection{Axioms and replay}
+
+The replay script compiles the six modules in an empty temporary directory against the pinned library, with warnings treated as errors.
+It then runs the kernel replay tool \texttt{leanchecker} on each module.
+The recorded run uses Lean 4.34.0-rc1.
+For \lean{all\_targets}, \lean{every\_budget}, \lean{unique\_of\_ranked} and the supporting declarations,
+Lean reports the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
+No \lean{sorry} occurs.
+
+\subsection{Trust base}
+
+The formal theorem depends on the Lean kernel and on the definitions of~\cite{jogalekarlean}.
+Those definitions were inspected for agreement with \cref{sec:model}: the arc and compatibility conventions, the absence of a minimum span, the exterior-face convention of \lean{MotifFree}, and the definition of maximal helices.
+A reader who wishes to rely on the formal statement should repeat this inspection.
+\Cref{prop:necessity}, and hence the ``only if'' direction of \cref{cor:iff}, is not formalized here.
+
+% =====================================================================
+\section{Computational corroboration}\label{sec:computation}
+
+The proof uses no finite computation.
+The computations below test the construction and the argument independently.
+Two exact optimum counters are used.
+Each counts all compatible structures of maximum score by an unambiguous dynamic program over intervals, which branches on whether the first position of an interval is unpaired or paired with a later position.
+The counts saturate at a large cap; uniqueness only needs to distinguish one from more than one.
+
+\paragraph{Archived verifier.}
+The verifier distributed with the research package generates every admissible target of length at most 18 from a grammar, checks the grammar against a brute-force filter for lengths at most 12, and checks each constructed word.
+For lengths at most 11 it also enumerates all compatible structures directly (320 targets).
+It recomputes the counters from the raw word and target and verifies the address property.
+Further named examples reach 542 positions and 224 pairs, and 120 seeded random targets reach 295 positions.
+A replay for this paper reproduced all results in about two seconds on a laptop.
+
+\paragraph{Independent re-implementation.}
+A separate implementation, supplied as supplementary material, shares no code with the archived verifier.
+It builds the word from the rules of \cref{def:construction}, checks compatibility, local distinctness and the ranked-separation condition of \cref{def:ranked} directly, and counts optima with a separate C program.
+It also checks its own target grammar against a brute-force filter of all dot-bracket words of length at most 14.
+The full run takes about nine seconds.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrl}
+\toprule
+Run & Targets & Result\\
+\midrule
+Archived, exhaustive, length $\le18$ & 21{,}949 & unique optimum\\
+Archived, named examples, up to 542 nt & 5 & unique optimum\\
+Archived, seeded random, up to 295 nt & 120 & unique optimum\\
+Independent, exhaustive, length $\le22$ & 228{,}162 & unique optimum; separated\\
+Independent, random, $\le400$ nt, $\le44$ short helices & 2{,}000 & unique optimum; separated\\
+Window family $T_L$, $3\le L\le20$, both orders & 36 & unique optimum; level 3 separates\\
+\bottomrule
+\end{tabular}
+\caption{Computational checks. ``Separated'' means that the ranked-separation condition of \cref{def:ranked} holds with $\rk=|\cdot|$. In the random run, 889 of the 2{,}000 targets have at least one dot and one $\U$ at the same height, so level separation fails for their words.}
+\label{tab:computation}
+\end{table}
+
+The cumulative numbers of admissible targets agree between the two implementations: 594 up to length 12, 2{,}035 up to 14, 6{,}745 up to 16, 21{,}949 up to 18, 71{,}001 up to 20 and 228{,}162 up to 22.
+The mutation controls of \cref{tab:controls} were also replayed.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Separation by rank instead of by level.}
+The earlier proofs for $\K_0$, $\K_2$ and $\K_3$ certify design by separated colorings.
+\Cref{thm:criterion} shows that level separation is stronger than necessary.
+It suffices that every unpaired position and every $\U$ on the same level differ in a level of smaller rank.
+The monotone construction makes the lower levels a faithful code of the face, and this code separates a marked face from an unmarked one.
+No global coordination of levels is then needed, and the number of short helices plays no role.
+
+\paragraph{Algorithmic consequence.}
+For targets without isolated base pairs, \cref{cor:iff} reduces design to a local degree test, and \cref{def:construction} produces a designing word in linear time.
+For targets in $\K_0$, a linear-time algorithm was known~\cite{boury2025}.
+
+\paragraph{Scope.}
+The result concerns the combinatorial Watson--Crick maximum-pair model.
+It does not address nearest-neighbor energies, $\G$--$\U$ wobble pairs, minimum hairpin lengths or pseudoknots.
+The constructed words are low in complexity: they are rich in $\G$ and $\C$ and contain long runs.
+They are not proposed as biological designs.
+They can serve as seeds for thermodynamic design tools.
+
+\paragraph{Open problems.}
+Targets with isolated base pairs fall outside the method.
+Some of them are designable, such as the single arc designed by $\G\C$; a characterization of the designable ones remains open.
+Natural extensions include the Nussinov--Jacobson model with $\G$--$\U$ pairs~\cite{hales2017} and models with a minimum hairpin length.
+
+\section*{Data and code availability}
+The written proof, the Lean modules, the replay script and the archived verifier are available at \url{https://github.com/sparklesviii23/solved-conjectures}, in the folder \texttt{research/rna-general-k}.
+The independent re-implementation of \cref{sec:computation} (\texttt{check\_construction.py} and \texttt{count\_optima.c}) is in the subfolder \texttt{supplement} of the same folder.
+Run \texttt{python3 check\_construction.py 22 2000 20261204} there to reproduce \cref{tab:computation}.
+
+\begin{thebibliography}{99}
+
+\bibitem{bonnet2020}
+\'E.~Bonnet, P.~Rz\k{a}\.zewski and F.~Sikora,
+Designing RNA secondary structures is hard,
+\emph{Journal of Computational Biology} 27(3) (2020), 302--316.
+\doi{10.1089/cmb.2019.0420}
+
+\bibitem{boury2025}
+T.~Boury, S.~Gardelle, L.~Bulteau and Y.~Ponty,
+RNA inverse folding can be solved in linear time for structures without isolated stacks or base pairs,
+\emph{Algorithms for Molecular Biology} 20 (2025), article 20.
+\doi{10.1186/s13015-025-00278-6}
+
+\bibitem{c3release}
+\texttt{rna-design-3}: RNA designability for targets with at most three length-2 helices,
+software repository, 2026.
+\url{https://github.com/xxxxx119/rna-design-3}
+
+\bibitem{hales2017}
+J.~Hale\v{s}, A.~H\'eliou, J.~Ma\v{n}uch, Y.~Ponty and L.~Stacho,
+Combinatorial RNA design: designability and structure-approximating algorithm in Watson--Crick and Nussinov--Jacobson energy models,
+\emph{Algorithmica} 79(3) (2017), 835--856.
+\doi{10.1007/s00453-016-0196-x}.
+Preprint arXiv:1603.03577.
+
+\bibitem{hofacker1994}
+I.~L.~Hofacker, W.~Fontana, P.~F.~Stadler, L.~S.~Bonhoeffer, M.~Tacker and P.~Schuster,
+Fast folding and comparison of RNA secondary structures,
+\emph{Monatshefte f\"ur Chemie} 125(2) (1994), 167--188.
+\doi{10.1007/BF00818163}
+
+\bibitem{jogalekar2026}
+A.~S.~Jogalekar,
+Designability of RNA targets with up to two length-2 helices,
+preprint arXiv:2608.25194 (2026).
+
+\bibitem{jogalekarlean}
+A.~S.~Jogalekar,
+\texttt{rna-at-most-two-short-helices}: Lean~4 formalization and manuscript source,
+software repository, commit \texttt{bf7541f}, 2026.
+\url{https://github.com/ajogalekar/rna-at-most-two-short-helices}
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich,
+The Lean~4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}
+
+\bibitem{mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 2020, 367--381.
+\doi{10.1145/3372885.3373824}
+
+\bibitem{nussinov1980}
+R.~Nussinov and A.~B.~Jacobson,
+Fast algorithm for predicting the secondary structure of single-stranded RNA,
+\emph{Proceedings of the National Academy of Sciences USA} 77(11) (1980), 6309--6313.
+\doi{10.1073/pnas.77.11.6309}
+
+\bibitem{nussinov1978}
+R.~Nussinov, G.~Pieczenik, J.~R.~Griggs and D.~J.~Kleitman,
+Algorithms for loop matchings,
+\emph{SIAM Journal on Applied Mathematics} 35(1) (1978), 68--82.
+\doi{10.1137/0135006}
+
+\end{thebibliography}
+
+\end{document}
