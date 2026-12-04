@@ -2,9 +2,9 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**44 numbered evidence entries** · **16 frontier entries**
+**49 numbered evidence entries** · **17 frontier entries**
 
-[Browse the problem folders and research threads](research/ISSUE-INDEX.md).
+[Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
@@ -58,6 +58,11 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | 42 | [Two-pixel axion receiver: sharp bias-menu bounds](results/mathematical-physics/axion-two-pixel-bias/README.md) · Two-pixel coherent receiver model | Proved in the stated receiver model | ● | ○ | `propext`, `Quot.sound` (supporting discrete interpolation lemmas only) | [PDF](results/mathematical-physics/axion-two-pixel-bias/paper.pdf) · [Lean](results/mathematical-physics/axion-two-pixel-bias/Proof.lean) · [Python](results/mathematical-physics/axion-two-pixel-bias/verify.py) · [Audit](results/mathematical-physics/axion-two-pixel-bias/verification.txt) · [Bounded response](results/mathematical-physics/axion-two-pixel-bias/bounded-response.md) |
 | 43 | [Stanley switching decks: two exact 16-vertex classes](results/graph-theory/stanley-two-switching-classes/README.md) · [Stanley 1985](https://doi.org/10.1016/0095-8956(85)90078-4) | Verified for two explicit classes; full conjecture open | ● | ● | `propext` (supporting finite facts only) | [PDF](results/graph-theory/stanley-two-switching-classes/paper.pdf) · [Lean](results/graph-theory/stanley-two-switching-classes/Proof.lean) · [Python](results/graph-theory/stanley-two-switching-classes/verify.py) · [Audit](results/graph-theory/stanley-two-switching-classes/verification.txt) |
 | 44 | [Subprime Fibonacci: no two-run cycles](results/number-theory/subprime-fibonacci/README.md) · [Guy–Khovanova–Salazar, Conjecture 13](https://arxiv.org/html/1207.5099v2#S7) | Proved for all periods with two even terms; eventual cycling open | ● | ○ | Not formalized | [Paper](results/number-theory/subprime-fibonacci/PAPER.md) · [Python](results/number-theory/subprime-fibonacci/verify.py) · [Log](results/number-theory/subprime-fibonacci/RESEARCH-LOG.md) |
+| 45 | [Liminal Burning on Hypercubes](results/graph-theory/liminal-burning-hypercube/README.md) · [Bonato et al.](https://arxiv.org/abs/2505.10727v1) | Proved for each fixed k ≥ 2 and sufficiently large dimension | ● | ○ | Not formalized | [Research #45](https://github.com/sparklesviii23/solved-conjectures/issues/45) |
+| 46 | [Additive Wall–Sink reflection](results/combinatorics/wall-sink-reflection/README.md) · [Bhagat et al., Eq. (3)](https://arxiv.org/html/2601.18715v3) | Proved for all additive move sets | ● | ○ | Not formalized | [Research #46](https://github.com/sparklesviii23/solved-conjectures/issues/46) |
+| 47 | [Five-Letter Moments](results/combinatorics/five-letter-moments/README.md) · [Blitvić, Kammoun and Steingrímsson, §10](https://arxiv.org/html/2611.12829v1#S10) | Proved the Stieltjes moment representation for the remaining length-five sequence | ● | ○ | Not formalized | [Proof](results/combinatorics/five-letter-moments/proof.md) · [Replay](results/combinatorics/five-letter-moments/verify.py) |
+| 48 | [Short-Thread Arrows](results/combinatorics/short-thread-arrows/README.md) · [Xu, Question 11.4](https://arxiv.org/html/2610.15145v1#S11) | Disproved by a subcubic 38-markable-edge piece | ● | ● | Not formalized | [Explicit witness](results/combinatorics/short-thread-arrows/witness.json) · [Replay](results/combinatorics/short-thread-arrows/verify_q11_4.py) |
+| 49 | [Matroid defect unimodality](results/combinatorics/matroid-defect-unimodality/README.md) · [Sinclair v2, Conjecture C](https://arxiv.org/html/2608.18519v2#S1) | Disproved by an exact projective-geometry direct sum | ● | ○ | Not formalized | [Proof](results/combinatorics/matroid-defect-unimodality/PROOF.md) · [Arithmetic replay](results/combinatorics/matroid-defect-unimodality/verify.py) |
 
 Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no
 
@@ -130,6 +135,7 @@ Problems under active attack. Status changes only when a full entry lands in `re
 | Odd Cycle | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | Line Barbell | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | [Stanley’s single-vertex switching reconstruction conjecture](research/stanley-switching/README.md) | Graph theory | [Stanley, 1985](https://math.mit.edu/~rstan/pubs/pubfiles/63.pdf) | Open | [Statement and chronological updates](research/stanley-switching/README.md) · [Two exact 16-vertex classes](results/graph-theory/stanley-two-switching-classes/) · [All-orders mixed small-orbit theorem](results/graph-theory/stanley-two-switching-classes/mixed-small-orbits/). |
+| [Lee–Yang covering conjecture](research/lee-yang-covering/README.md) | Mathematical physics | [Watanabe, Conjecture 1](https://arxiv.org/abs/2612.02542v1) | Open in general | Restricted Petersen, matched-pentagon, and other cover theorems; [exact replays](research/lee-yang-covering/REPLAY.md). |
 
 ## How a result is certified
 

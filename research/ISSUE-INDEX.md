@@ -46,6 +46,12 @@ Where multiple catalog entries share one proof project, their individual landing
 | 42 | [Two-pixel axion receiver: sharp bias-menu bounds](../results/mathematical-physics/axion-two-pixel-bias/README.md) | [#40](https://github.com/sparklesviii23/solved-conjectures/issues/40) | Completed at the scope stated in the Issue |
 | 43 | [Stanley’s vertex-switching reconstruction conjecture](../research/stanley-switching/README.md) | [#1](https://github.com/sparklesviii23/solved-conjectures/issues/1) | Open or partial |
 | 44 | [Subprime Fibonacci: cycles and Conway’s eventual-cycling conjecture](../results/number-theory/subprime-fibonacci/README.md) | [#41](https://github.com/sparklesviii23/solved-conjectures/issues/41) | Open or partial |
+| 45 | [Liminal Burning on Hypercubes](../results/graph-theory/liminal-burning-hypercube/README.md) | [#45](https://github.com/sparklesviii23/solved-conjectures/issues/45) | Completed at the scope stated in the Issue |
+| 46 | [Additive Wall–Sink reflection](../results/combinatorics/wall-sink-reflection/README.md) | [#46](https://github.com/sparklesviii23/solved-conjectures/issues/46) | Completed at the scope stated in the Issue |
+| 47 | [Five-Letter Moments](../results/combinatorics/five-letter-moments/README.md) | [#47](https://github.com/sparklesviii23/solved-conjectures/issues/47) | Completed at the scope stated in the Issue |
+| 48 | [Short-Thread Arrows](../results/combinatorics/short-thread-arrows/README.md) | [#49](https://github.com/sparklesviii23/solved-conjectures/issues/49) | Completed at the scope stated in the Issue |
+| 49 | [Matroid defect unimodality](../results/combinatorics/matroid-defect-unimodality/README.md) | [#50](https://github.com/sparklesviii23/solved-conjectures/issues/50) | Completed at the scope stated in the Issue |
+| — | [Lee–Yang covering conjecture](lee-yang-covering/README.md) | [#48](https://github.com/sparklesviii23/solved-conjectures/issues/48) | Open or partial |
 | — | [Gillibert’s fair traversal: expanded Petersen graph](../results/graph-theory/fair-traversal-petersen/README.md) | [#12](https://github.com/sparklesviii23/solved-conjectures/issues/12) | Open or partial |
 | — | [Winter’s strong polytope rigidity conjecture](../research/winter-polytope-rigidity/README.md) | [#14](https://github.com/sparklesviii23/solved-conjectures/issues/14) | Open or partial |
 | — | [N22 qutrit visibility and the seven-ray reduction](hesse-n22/README.md) | [#43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | Open |
