@@ -1,0 +1,48 @@
+{
+  "slug": "three-short-helices",
+  "field": "RNA structure",
+  "title": "Three short helices suffice: designability of K3 RNA targets",
+  "short_title": "RNA designability with three short helices",
+  "status": "Proved",
+  "result_type": "Extension of the three-short-helix designability conjecture",
+  "proof_mode": "Written proof + exact finite computation + Lean residue lemma",
+  "source": {
+    "authors": [
+      "Ashutosh S. Jogalekar"
+    ],
+    "title": "Designability of RNA Targets with Up to Two Length-2 Helices",
+    "venue": "arXiv preprint (2026)",
+    "location": "Theorem 3.4; this result treats the extension to three length-two helices",
+    "arxiv": "2608.25194v1"
+  },
+  "summary": "Every finite motif-free noncrossing target with no isolated pairs and at most three maximal length-two helices has a four-letter Watson–Crick word for which it is the unique maximum-pair compatible structure. The proof uses a computer-checked closure of two exact residue palettes modulo 2 and modulo 8, with arbitrary target size and helix lengths.",
+  "statement_markdown": "Let $T$ be a finite noncrossing RNA secondary structure avoiding motifs $m_5$ and $m_{3\\\\bullet}$. Assume $T$ has no maximal helix of length one and at most three maximal helices of length two; every other maximal helix has length at least three. In the four-letter Watson–Crick model, permit adjacent positions to pair and score a compatible structure by its number of pairs. Then there exists a word $w$ compatible with $T$ such that $T$ is the unique maximum-score compatible structure.",
+  "proof_parts": [
+    {
+      "part": "Exact E/L/M tree grammar and all-target induction over arbitrary helix lengths",
+      "evidence": "Written proof in paper.tex"
+    },
+    {
+      "part": "Correlated mod-2/mod-8 boundary-state closure and root acceptance",
+      "evidence": "Exact integer/set computation; independently recomputed by verify.py"
+    },
+    {
+      "part": "Residue-palette condition implies integer-level separation",
+      "evidence": "Lean 4 kernel theorem RNAC3.residue_palette_separates"
+    }
+  ],
+  "lean_version": "4.34.0-rc1",
+  "lean_dependencies": "Core and Std; no Mathlib",
+  "lean_scope": "Supporting residue-separation lemma. The full finite table closure is checked by two independent Python implementations and the structural induction is written in paper.tex.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "lean_theorems": [
+    "RNAC3.residue_palette_separates"
+  ],
+  "lean_signature": "theorem residue_palette_separates (m : Int) (P : Int → Prop) (leafLevels grayLevels : List Int) (leaf_rule : ∀ ℓ, ℓ ∈ leafLevels → P (ℓ % m)) (gray_rule : ∀ ℓ, ℓ ∈ grayLevels → ¬ P (ℓ % m)) : ∀ ℓ ∈ leafLevels, ∀ g ∈ grayLevels, ℓ ≠ g",
+  "verified_date": "2026-12-04",
+  "check_summary": "Exact verifier: 80 correlated states (3,10,20,47 by short-stack count), 2,031 constructor child tuples, 3,467 short/long transition inclusions, and 5,578 root/state cases with zero uncovered roots. Terra’s separate verifier imports neither proof-side checker and reproduces all totals. Lean checks the residue-separation lemma with no axioms.",
+  "review_status": "Independent computational referee passed; not externally refereed"
+}
