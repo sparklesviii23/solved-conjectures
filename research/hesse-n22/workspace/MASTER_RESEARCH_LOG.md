@@ -240,3 +240,25 @@ Every item below has a standalone zero-dependency exact rational/algebraic or ou
 - **float.** The optimized 35-polar plus 105-anchored library stayed above three quarters in 41 direct CPU searches. Lowest visibility **0.76884034**. All three explicit balancing formulas tested had failures.
 - **exact.** Two archived counterexamples rule out the tested trace-and-volume-weighted average. On one geometry both component averages give visibility **below 0.73 for every admissible conditioning witness**, while every repeated label loses on the same cost. Statement 2 remains open.
 - Searches stopped at the user's request. [Checkpoint, data and standalone verifier commands](try/qutrit-close-k7/Result.md)
+
+## 2026-12-03 — Four-ray bridge: no counterexample, conditioning-only extraction refuted
+
+- **exact.** `try/qutrit-four-ray-bridge/verify_bridge.py` (`python3 -IS`, 8/8 mutations rejected):
+  - all 126 Hesse quartets have κ* ≥ 3.73205;
+  - all 36 Hesse 7-subsets are admissible;
+  - R(0.46) (one ray e0 plus three coplanar qubit rays with symmetric cone Bloch vectors) has κ* ≤ 338/125 and fails the 4-label lock at 3/4.
+  - So no "quartet with κ* ≤ K" extraction rule works.
+- **float.**
+  - Every adversarial quartet optimum is the R(h) family; the lock fails for κ > 2.5791.
+  - Universal 4-subset conjecture: no counterexample. Floors are +0.003723 (7-ray κ ≤ 2, Two-Trine x = 0.2) and +0.007871 (9-ray Parseval, Hesse).
+  - Extraction bound for quartets is 2+√3 (Hesse); for 5-subsets it is 2.8167 on 7-ray κ ≤ 2 sets, while the five-ray lock threshold lies in (8/3, 3).
+  - Box condition κ* ≤ 2+√3 with min D_T ≥ 3/8 locks, but is absent from 219 of 348 admissible geometries.
+- **Next.** A tradeoff curve κ* ≤ K(min D_T) plus an extraction check; the reducible stratum reduces to "κ* ≤ 2 quartets lock" (pen-and-paper sketch). [Result](try/qutrit-four-ray-bridge/Result.md) · [issue 43 comment](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7395768896)
+- **Compute.** Quadrillion CPU workspace, 8 cores, about 3 h of runs. Results were brought back as `bridge_results.zip` (SHA-256 prefix b4317717a1001c7f).
+
+## 2026-12-04 — Four-ray curve closed; Q-free rank-1 claim at 4/5 refuted
+
+- **exact.** `try/qutrit-four-ray-curve/verify_curve.py` (10/10 mutations rejected): a failing quartet with every D_T ≥ 3/8 and κ* ≤ 3.701 dominates every Hesse quartet. So 4-ray (κ*, min D_T) extraction is closed.
+- **exact.** `try/qutrit-rank1-dual-proof/verify_rank1_dual.py` (8/8 mutations rejected): a coplanar triple at Bloch height 3/5 satisfies Pinch 1 yet loses at v = 4/5 (−2.535e-3·Σs). The pair lemmas hold at 4/5 for overlap ≤ 9/25 and at 3/4 for overlap ≤ 7/16.
+- **float.** Rank-1 visibility minimum is 0.79335. The τ = 1/12 margin stays ≥ +0.00742 on 72 GPU finalists (L4, 46 min). G* status at 3/4 is open.
+- [Curve](try/qutrit-four-ray-curve/Result.md) · [Rank-1](try/qutrit-rank1-dual-proof/Result.md) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43)
