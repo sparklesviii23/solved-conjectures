@@ -10,6 +10,10 @@ Entries state the exact scope and evidence for each result. The newer written pr
 
 <a id="additional-checked-results"></a>
 
+## General RNA designability
+
+[Written proof, Lean replay and design tools for arbitrary numbers of short helices](research/rna-general-k/). The formal theorem is kernel checked; independent human expert review of the definitions and proof is pending.
+
 ## Evidence ledger
 
 **Resolution** · ✅ Solved (proof or counterexample for the stated target) · ⬜ Partial (a restricted result or reduction) · ☐ Unsolved.
