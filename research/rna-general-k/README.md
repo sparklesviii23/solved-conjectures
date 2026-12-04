@@ -8,6 +8,8 @@ For every finite noncrossing RNA secondary structure avoiding the forbidden moti
 
 ## Evidence and scope
 
+- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex): Pomirleanu Vlad-Andrei, *Every Motif-Free RNA Secondary Structure Without Isolated Base Pairs Is Designable in the Watson–Crick Maximum-Pair Model*. The complete write-up: model, construction, address lemma, ranked-separation uniqueness criterion, worked examples, Lean correspondence and computations. It also derives the characterization that a target without isolated base pairs is designable if and only if it avoids `m5` and `m3•`.
+- [Independent re-check](supplement/): a separate implementation of the construction with its own exact optimum counter in C. It checks all 228,162 admissible targets of length at most 22 and 2,000 random targets up to 400 nt with up to 44 length-two helices. Replay with `cd research/rna-general-k/supplement && python3 check_construction.py 22 2000 20261204` (about 9 s; needs a C compiler).
 - [Written proof](proof.md): construction, address lemma, and the argument against all competing folds.
 - [Lean modules](lean/): `ContourProof.all_targets` states the general theorem using the upstream RNA definitions. `ContourProof.every_budget` is the explicit bounded-k consequence. The kernel replay checks six modules, including the bridge to the upstream model. The printed dependencies are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
 - [Formal audit](review/formal-audit.md), [address audit](review/address_audit.md), and [tie bridge audit](review/tie_bridge_audit.md): written reviews and scope of supporting results. These are research notes and may describe intermediate stages.
