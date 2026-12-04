@@ -8,7 +8,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{alltt}
-\usepackage{xurl}
+\usepackage[hyphens]{url}
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{positioning,calc}
@@ -63,18 +63,14 @@
 
 \begin{abstract}
 Combinatorial RNA design asks for a sequence whose prescribed secondary structure is the unique structure with the maximum number of compatible base pairs.
-The model uses the alphabet $\{\A,\C,\G,\U\}$, permits only the pairs $\A$--$\U$ and $\C$--$\G$, and imposes no minimum hairpin length.
-Two local motifs, $\mfive$ and $\mthree$, are known to prevent design.
+In the model considered here, the alphabet is $\{\A,\C,\G,\U\}$, only the pairs $\A$--$\U$ and $\C$--$\G$ are permitted, and no minimum hairpin length is imposed; two local motifs, $\mfive$ and $\mthree$, are known to prevent design.
 Earlier work proved designability for motif-free targets without isolated base pairs in which the number of helices of length two is at most zero, two or three.
-This paper removes that bound.
-The main theorem states that every finite motif-free target without isolated base pairs is designable.
-Together with the known obstructions, this gives a complete characterization: a target without isolated base pairs is designable if and only if it avoids $\mfive$ and $\mthree$.
+This paper removes that bound: the main theorem states that every finite motif-free target without isolated base pairs is designable.
+Together with the known obstructions, this gives a complete characterization, namely that a target without isolated base pairs is designable if and only if it avoids $\mfive$ and $\mthree$.
 The proof is constructive and yields a linear-time design algorithm.
-The construction labels the face tree of the target so that the prefix height is monotone along every branch.
-It does not separate unpaired positions from $\A$--$\U$ pairs by level.
-Instead, a signed record of the $\A$--$\U$ choices at all lower levels, called the address, distinguishes every unpaired position from every $\U$ at the same level.
-A general uniqueness criterion, proved by induction over the absolute level, converts this distinction into the exclusion of every competing structure.
-The main theorem is formalized end to end in Lean~4, and the kernel reports only the standard axioms.
+Its construction labels the face tree of the target so that the prefix height is monotone along every branch, but it does not separate unpaired positions from $\A$--$\U$ pairs by level.
+Instead, a signed record of the $\A$--$\U$ choices at all lower levels, called the address, distinguishes every unpaired position from every $\U$ at the same level, and a general uniqueness criterion, proved by induction over the absolute level, converts this distinction into the exclusion of every competing structure.
+The main theorem is formalized end to end in Lean~4, with the kernel reporting only the standard axioms.
 Exhaustive computation over all 228{,}162 admissible targets of length at most 22, and over random targets with up to 44 helices of length two, corroborates the result.
 \end{abstract}
 
@@ -86,42 +82,31 @@ Exhaustive computation over all 228{,}162 admissible targets of length at most 2
 % =====================================================================
 \section{Introduction}\label{sec:intro}
 
-RNA molecules fold when complementary bases pair.
-The secondary structure of a fold is its set of base pairs.
+RNA molecules fold when complementary bases pair, and the secondary structure of a fold is its set of base pairs.
 The inverse problem, RNA design or inverse folding, asks for a sequence that folds into a prescribed target structure~\cite{hofacker1994}.
-Under nearest-neighbor energy models, design is computationally hard~\cite{bonnet2020}.
-A minimal combinatorial model keeps the essential difficulty and permits exact mathematical analysis~\cite{hales2017}.
+Under nearest-neighbor energy models design is computationally hard~\cite{bonnet2020}, but a minimal combinatorial model keeps the essential difficulty while permitting exact mathematical analysis~\cite{hales2017}.
 
 \paragraph{Model.}
-A sequence, called a word, is a string over $\{\A,\C,\G,\U\}$.
-A structure is a noncrossing set of base pairs on the positions of the word.
+A sequence, called a word, is a string over $\{\A,\C,\G,\U\}$, and a structure is a noncrossing set of base pairs on the positions of the word.
 A pair is compatible with the word if its two letters are $\A$ and $\U$, or $\C$ and $\G$.
-The score of a structure is its number of pairs, as in the maximum-pair algorithms of Nussinov and coauthors~\cite{nussinov1978,nussinov1980}.
-Adjacent positions may pair.
-A word designs a target if the target is compatible with the word and every other compatible structure has fewer pairs.
-A target is designable if some word designs it.
+As in the maximum-pair algorithms of Nussinov and coauthors~\cite{nussinov1978,nussinov1980}, the score of a structure is its number of pairs; adjacent positions may pair.
+A word designs a target if the target is compatible with the word and every other compatible structure has fewer pairs, and a target is designable if some word designs it.
 
 \paragraph{Prior results.}
 Hale\v{s}, H\'eliou, Ma\v{n}uch, Ponty and Stacho introduced this problem~\cite{hales2017}.
-They characterized the designable targets without unpaired positions.
-They identified two motifs, $\mfive$ and $\mthree$, that make a target undesignable.
-They also introduced proper separated colorings as certificates of design.
+They characterized the designable targets without unpaired positions, identified two motifs, $\mfive$ and $\mthree$, that make a target undesignable, and introduced proper separated colorings as certificates of design.
 Boury, Gardelle, Bulteau and Ponty generalized separation to residues modulo $m$~\cite{boury2025}.
-They proved that every motif-free target in which every maximal helix has at least three pairs is designable, and they gave a linear-time algorithm for these targets.
-They also showed that the separation criterion can fail when helices of length two occur~\cite[Proposition~3]{boury2025}.
-Jogalekar proved designability for motif-free targets with no isolated base pair and at most two maximal helices of length two~\cite{jogalekar2026}.
-That proof is formalized in Lean~4~\cite{jogalekarlean}.
+They proved that every motif-free target in which every maximal helix has at least three pairs is designable, gave a linear-time algorithm for these targets, and showed that the separation criterion can fail when helices of length two occur~\cite[Proposition~3]{boury2025}.
+Jogalekar then proved designability for motif-free targets with no isolated base pair and at most two maximal helices of length two~\cite{jogalekar2026}, and formalized that proof in Lean~4~\cite{jogalekarlean}.
 A computer-assisted closure over residue palettes modulo 2 and modulo 8 later reported the same conclusion for at most three such helices~\cite{c3release}.
 
 Let $\K_k$ denote the class of motif-free targets with no isolated base pair and at most $k$ maximal helices of length two (\cref{def:class}).
-The results above cover $\K_0$, $\K_2$ and $\K_3$.
-Each proof depends on the bound $k$.
+The results above cover $\K_0$, $\K_2$ and $\K_3$, but each proof depends on the bound $k$.
 This raises a natural question: does designability require any bound on the number of short helices?
 Equivalently, is there a least $k$ such that $\K_k$ contains an undesignable target?
 
 \paragraph{Main result.}
-This paper answers the question.
-No bound is required, and no least failing $k$ exists.
+This paper answers the question: no bound is required, and no least failing $k$ exists.
 
 \begin{theorem}[Main theorem]\label{thm:main}
 Let $T$ be a finite noncrossing secondary structure that avoids the motifs $\mfive$ and $\mthree$ and has no maximal helix of length one.
@@ -138,57 +123,43 @@ A finite target without isolated base pairs is designable if and only if it avoi
 Consequently, design for targets without isolated base pairs is solvable in linear time: a degree test decides designability, and \cref{sec:construction} gives a designing word.
 \end{corollary}
 
-\Cref{cor:allk} is immediate from \cref{thm:main}.
-\Cref{cor:iff} combines \cref{thm:main} with the necessity of motif avoidance, which \cref{prop:necessity} restates with a short proof.
+\Cref{cor:allk} is immediate from \cref{thm:main}, while \cref{cor:iff} combines \cref{thm:main} with the necessity of motif avoidance, which \cref{prop:necessity} restates with a short proof.
 
 \subsection{Idea of the proof}\label{sec:idea}
 
-The earlier proofs build a proper separated coloring.
-In such a coloring, $\G$--$\C$ pairs change a running level by $\pm1$, and $\A$--$\U$ pairs keep the level.
+The earlier proofs build a proper separated coloring, in which $\G$--$\C$ pairs change a running level by $\pm1$ and $\A$--$\U$ pairs keep the level.
 Separation requires that no level holds both an unpaired position and an $\A$--$\U$ pair.
-With many short helices, the levels of different branches must be coordinated globally.
-For some targets with helices of length two, this criterion fails~\cite[Proposition~3]{boury2025}.
+With many short helices, the levels of different branches must then be coordinated globally, and for some targets with helices of length two this criterion fails~\cite[Proposition~3]{boury2025}.
 
 The construction of this paper gives up level separation.
-It uses a greedy local labeling with one global feature.
-Every branch of the exterior face receives a fixed direction letter $\D\in\{\G,\C\}$.
-Every $\G$--$\C$ pair in that branch carries $\D$ on its opening side.
+It uses a greedy local labeling with a single global feature: every branch of the exterior face receives a fixed direction letter $\D\in\{\G,\C\}$, and every $\G$--$\C$ pair in that branch carries $\D$ on its opening side.
 Along every root path, the absolute height therefore increases by one at every $\G$--$\C$ pair.
-Every $\A$--$\U$ pair heads a helix, and the next pair of that helix advances the height.
-So the root path of a face splits into blocks $\D$, $\A\D$ and $\U\D$, one block per level.
+Every $\A$--$\U$ pair heads a helix, and the next pair of that helix advances the height, so the root path of a face splits into blocks $\D$, $\A\D$ and $\U\D$, one block per level.
 
-At each lower level, the signed number of open $\A$-headed and $\U$-headed pairs reads off the block at that level.
-The vector of these numbers is the address of a position.
+At each lower level, the signed number of open $\A$-headed and $\U$-headed pairs reads off the block at that level, and the vector of these numbers is the address of a position.
 The address lemma (\cref{lem:address}) shows that an unpaired position and a $\U$ at the same height always have different addresses.
-The reason is short: the address determines a face, the face of an unpaired position is marked, and the face of a $\U$ is unmarked.
+The reason is short: the address determines a face, and the face of an unpaired position is marked, whereas the face of a $\U$ is unmarked.
 
 A general uniqueness criterion (\cref{thm:criterion}) completes the proof.
-A competing structure with the maximum score leaves only $\A$ letters unpaired.
-Its $\A$--$\U$ pairs connect positions of equal height.
-An induction over the absolute height shows that a competitor cannot pair an unpaired target position.
-If it did, the address difference at a lower level would contradict the cancellation inside the competing pair.
-The remaining positions carry a perfect matching.
-On them, the Cayley tree of the free group of rank two forces the target.
+A competing structure with the maximum score leaves only $\A$ letters unpaired, and its $\A$--$\U$ pairs connect positions of equal height.
+An induction over the absolute height then shows that a competitor cannot pair an unpaired target position, since otherwise the address difference at a lower level would contradict the cancellation inside the competing pair.
+The remaining positions carry a perfect matching, on which the Cayley tree of the free group of rank two forces the target.
 
 \subsection{Contributions and organization}
 
 The paper makes four contributions.
 \begin{enumerate}[label=(\arabic*)]
 \item \Cref{thm:main} and \cref{cor:iff}, with an explicit linear-time construction.
-\item A uniqueness criterion, ranked separation (\cref{thm:criterion}), that applies to any locally distinct word. It permits an unpaired position and an $\A$--$\U$ pair on the same level, provided that some lower level separates them.
+\item A uniqueness criterion, ranked separation (\cref{thm:criterion}), that applies to any locally distinct word and permits an unpaired position and an $\A$--$\U$ pair on the same level, provided that some lower level separates them.
 \item An end-to-end formalization of \cref{thm:main} in Lean~4 on the definitions of~\cite{jogalekarlean} (\cref{sec:lean}).
-\item Exact computational corroboration, and examples that show that the address cannot be shortened to a fixed window of levels or to parities (\cref{sec:examples,sec:computation}).
+\item Exact computational corroboration, together with examples showing that the address cannot be shortened to a fixed window of levels or to parities (\cref{sec:examples,sec:computation}).
 \end{enumerate}
 
-\Cref{sec:model} fixes the model and the target class.
-\Cref{sec:construction} gives the construction and its structural properties.
+\Cref{sec:model} fixes the model and the target class, and \cref{sec:construction} gives the construction and its structural properties.
 \Cref{sec:heights} relates prefix heights and counters of the word to root paths in the face tree.
-\Cref{sec:address} proves the address lemma.
-\Cref{sec:criterion} proves the uniqueness criterion.
-\Cref{sec:proofmain} assembles the proof of \cref{thm:main}.
-\Cref{sec:examples} discusses examples and controls.
-\Cref{sec:lean} describes the formalization, and \cref{sec:computation} the computations.
-\Cref{sec:discussion} discusses scope and open problems.
+\Cref{sec:address} then proves the address lemma, \cref{sec:criterion} proves the uniqueness criterion, and \cref{sec:proofmain} assembles the proof of \cref{thm:main}.
+\Cref{sec:examples} discusses examples and controls, \cref{sec:lean} describes the formalization and \cref{sec:computation} the computations.
+\Cref{sec:discussion} closes with scope and open problems.
 
 % =====================================================================
 \section{Model and definitions}\label{sec:model}
@@ -1151,33 +1122,32 @@ The mutation controls of \cref{tab:controls} were also replayed.
 
 \paragraph{Separation by rank instead of by level.}
 The earlier proofs for $\K_0$, $\K_2$ and $\K_3$ certify design by separated colorings.
-\Cref{thm:criterion} shows that level separation is stronger than necessary.
-It suffices that every unpaired position and every $\U$ on the same level differ in a level of smaller rank.
+\Cref{thm:criterion} shows that level separation is stronger than necessary: it suffices that every unpaired position and every $\U$ on the same level differ in a level of smaller rank.
 The monotone construction makes the lower levels a faithful code of the face, and this code separates a marked face from an unmarked one.
 No global coordination of levels is then needed, and the number of short helices plays no role.
 
 \paragraph{Algorithmic consequence.}
 For targets without isolated base pairs, \cref{cor:iff} reduces design to a local degree test, and \cref{def:construction} produces a designing word in linear time.
-For targets in $\K_0$, a linear-time algorithm was known~\cite{boury2025}.
+For targets in $\K_0$, a linear-time algorithm was already known~\cite{boury2025}.
 
 \paragraph{Scope.}
-The result concerns the combinatorial Watson--Crick maximum-pair model.
-It does not address nearest-neighbor energies, $\G$--$\U$ wobble pairs, minimum hairpin lengths or pseudoknots.
-The constructed words are low in complexity: they are rich in $\G$ and $\C$ and contain long runs.
-They are not proposed as biological designs.
-They can serve as seeds for thermodynamic design tools.
+The result concerns the combinatorial Watson--Crick maximum-pair model and does not address nearest-neighbor energies, $\G$--$\U$ wobble pairs, minimum hairpin lengths or pseudoknots.
+The constructed words are low in complexity, being rich in $\G$ and $\C$ and containing long runs.
+They are therefore not proposed as biological designs, although they can serve as seeds for thermodynamic design tools.
 
 \paragraph{Open problems.}
 Targets with isolated base pairs fall outside the method.
-Some of them are designable, such as the single arc designed by $\G\C$; a characterization of the designable ones remains open.
+Some of them are designable, such as the single arc designed by $\G\C$, but a characterization of the designable ones remains open.
 Natural extensions include the Nussinov--Jacobson model with $\G$--$\U$ pairs~\cite{hales2017} and models with a minimum hairpin length.
 
 \section*{Data and code availability}
-The written proof, the Lean modules, the replay script and the archived verifier are available at \url{https://github.com/sparklesviii23/solved-conjectures}, in the folder \texttt{research/rna-general-k}.
+The written proof, the Lean modules, the replay script and the archived verifier are available in the folder \texttt{research/rna-general-k} of the repository
+\url{https://github.com/sparklesviii23/solved-conjectures}.
 The independent re-implementation of \cref{sec:computation} (\texttt{check\_construction.py} and \texttt{count\_optima.c}) is in the subfolder \texttt{supplement} of the same folder.
 Run \texttt{python3 check\_construction.py 22 2000 20261204} there to reproduce \cref{tab:computation}.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 
 \bibitem{bonnet2020}
 \'E.~Bonnet, P.~Rz\k{a}\.zewski and F.~Sikora,
@@ -1217,7 +1187,7 @@ preprint arXiv:2608.25194 (2026).
 \bibitem{jogalekarlean}
 A.~S.~Jogalekar,
 \texttt{rna-at-most-two-short-helices}: Lean~4 formalization and manuscript source,
-software repository, commit \texttt{bf7541f}, 2026.
+software repository, commit \texttt{bf7541f}, 2026.\hfill\break
 \url{https://github.com/ajogalekar/rna-at-most-two-short-helices}
 
 \bibitem{lean4}
