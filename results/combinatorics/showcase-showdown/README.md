@@ -55,3 +55,23 @@ Consequently each ordinary player gains strictly more than (0.37070−0.35968)/2
 No third-party packages are needed; Lean tested with 4.19.0. Python uses exact fractions for all interval operations; printed endpoints are rounded outwards. For u∈[0,1], the exponential is bounded below by the sum through degree 20 and above by that sum plus twice term 21 (later consecutive ratios are ≤1/22). Monotonicity encloses the exponential throughout an interval. Products use all four endpoint products.
 
 Lean independently recomputes the signed corners, inputs to the monotonicity proof, and both payoff enclosures with integer intervals at scale 10¹². It rounds products and positive divisions outwards and uses the same Taylor tail estimate. Lean proves the finite arithmetic by kernel reduction. The score law, the real-analysis soundness of the enclosure arithmetic, the derivative and existence arguments and their game-theoretic interpretation are mathematical arguments above, **not an end-to-end Lean formalization**. No priority claim is made.
+
+## All player counts: any ordinary coalition can gain
+
+**Theorem.** In the [Game II.3 Nash profile of Proposition 7](https://arxiv.org/html/2504.08822v1#S6.SS3), for every n ≥ 3 and every selected group of s ordinary players with 2 ≤ s ≤ n−1, all s strictly increase their winning probabilities if they lower their common threshold by a sufficiently small positive amount while the other thresholds stay fixed. In particular that profile is not strong Nash for any n ≥ 3. When all the ordinary players join, the privileged player strictly loses winning probability.
+
+**Proof.** Write x for the ordinary Nash cutoff and y for the privileged cutoff, with x < y. For a threshold z let F_z(t)=1−exp(z)(1−max{t,z}) on 0<t≤1, the score CDF including busts. Let H=F_x and B=F_y. Proposition 7(A) gives the ordinary indifference identity
+
+    I = ∫[x,1] H(t)^(n−2) B(t) dt = H(x)^(n−2) B(x) = h.
+
+The equilibrium cutoff is interior: x<y≤1, and if x=0, the positive integral on the left cannot equal the zero right-hand limit at 0 since n−2≥1. For z near x the win probability of each coalition member equals
+
+    U(z) = exp(z) ∫[z,1] [1−exp(z)(1−t)]^(s−1) H(t)^(n−1−s) B(t) dt.
+
+The prefactor is the density of that member's positive score. The integrand is the probability that the other s−1 deviators, the n−1−s ordinary outsiders, and the privileged player all score lower; the member never wins on a bust. Differentiation with a moving lower limit is valid: use the displayed affine formula for the deviating CDF throughout the integral, where t≥z; the fixed CDFs are continuous near and above x. At z=x the derivative of the prefactor contributes exp(x) I, and the lower-limit term contributes −exp(x) h. They cancel. The remaining term is
+
+    U′(x) = −(s−1) exp(2x) ∫[x,1] (1−t) H(t)^(n−3) B(t) dt < 0.
+
+The integrand is strictly positive in the interior, and its exponent n−3 is nonnegative. Thus U(x−ε)>U(x) for all sufficiently small ε>0. This needs no numerical enclosure of either equilibrium threshold. The gain for the all-ordinary coalition is paid for by the privileged player because precisely one player wins. The theorem does not show the deviation is self-enforcing or decide recursive coalition-proofness, uniqueness, or the numbered monotonicity conjecture. The specific certified three-player gain above is unchanged.
+
+**Replay scope.** `python3 check_all_n.py` compares the derivative with a finite difference at the rounded thresholds from Table 5 for n=3,4,10. This is illustrative, not an interval certificate or an all-n test. `lean CoalitionSlope.lean` checks the algebraic sign after indifference in an integer abstraction, not real differentiability or the game model. The all-n result is the analytic proof above.
