@@ -4,7 +4,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**53 numbered evidence entries** · **16 frontier entries**
+**56 numbered evidence entries** · **16 frontier entries**
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
@@ -76,6 +76,10 @@ Entries state the exact scope and evidence for each result. The newer written pr
 
 | ✅ | 52 | [Compass-Rose Mirror](results/combinatorics/compass-rose-mirror/README.md) · [Shaviv, arXiv Conjecture 15](https://arxiv.org/pdf/2110.05416#page=21) | Proved: identity and main-diagonal reflection are the only universal symmetries | ● | ● | Not formalized | [Proof](results/combinatorics/compass-rose-mirror/PROOF.md) · [Replay](results/combinatorics/compass-rose-mirror/verify.py) |
 | ✅ | 53 | [Seventeen-Column Tetris](results/combinatorics/seventeen-column-tetris/README.md) · [Hochberg, after Theorem 4](https://arxiv.org/pdf/1403.6730#page=5) | Proved the sharp width-nine bound for every length; includes companion fixed-width bounds | ● | ● | Not formalized | [Proof](results/combinatorics/seventeen-column-tetris/PROOF.md) · [Replay](results/combinatorics/seventeen-column-tetris/verify.py) |
+
+| ✅ | 54 | [Five-Block Avoiders](results/combinatorics/five-block-avoiders/README.md) · [Franklín, §1 length-growth prediction](https://arxiv.org/html/2410.07467v4#S1) | Proved exact length count 1 + C(n,3), strengthening the asymptotic prediction | ● | ● | Parameter bijection and counting lemmas | [Lean](results/combinatorics/five-block-avoiders/Proof.lean) · [Python](results/combinatorics/five-block-avoiders/verify.py) |
+| ✅ | 55 | [Showcase Showdown](results/combinatorics/showcase-showdown/README.md) · [Bayón et al., Remark 9](https://arxiv.org/html/2504.08822v1#S6.SS3) | Disproved the strong-Nash prediction: two players can both gain by switching to threshold 1/2 | ● | ● | Interval-arithmetic certificate | [Lean](results/combinatorics/showcase-showdown/Proof.lean) · [Python](results/combinatorics/showcase-showdown/verify.py) |
+| ✅ | 56 | [Rook’s Triameter](results/graph-theory/rook-triameter/README.md) · [AutoGraphForge, normalized line 935](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L935) | Disproved the Eulerian claw-free clique-cover inequality on a 5×5 rook graph | ● | ● | Finite counterexample certificate | [Lean](results/graph-theory/rook-triameter/Proof.lean) · [Python](results/graph-theory/rook-triameter/verify.py) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 
