@@ -4,7 +4,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**56 numbered evidence entries** · **16 frontier entries**
+**57 numbered evidence entries** · **16 frontier entries**
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
@@ -80,6 +80,7 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | ✅ | 54 | [Five-Block Avoiders](results/combinatorics/five-block-avoiders/README.md) · [Franklín, §1 length-growth prediction](https://arxiv.org/html/2410.07467v4#S1) | Proved exact length count 1 + C(n,3), strengthening the asymptotic prediction | ● | ● | Parameter bijection and counting lemmas | [Lean](results/combinatorics/five-block-avoiders/Proof.lean) · [Python](results/combinatorics/five-block-avoiders/verify.py) |
 | ✅ | 55 | [Showcase Showdown](results/combinatorics/showcase-showdown/README.md) · [Bayón et al., Remark 9](https://arxiv.org/html/2504.08822v1#S6.SS3) | Disproved strong Nash in Game II.3 for every n ≥ 3; certified explicit gain at n=3 | ● | ● | Interval-arithmetic certificate | [Lean](results/combinatorics/showcase-showdown/Proof.lean) · [Python](results/combinatorics/showcase-showdown/verify.py) |
 | ✅ | 56 | [Rook’s Triameter](results/graph-theory/rook-triameter/README.md) · [AutoGraphForge, normalized line 935](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L935) | Disproved the Eulerian claw-free clique-cover inequality; 25-vertex rook witness and 15-vertex middle-graph witness | ● | ● | Finite counterexample certificate | [Lean](results/graph-theory/rook-triameter/Proof.lean) · [Python](results/graph-theory/rook-triameter/verify.py) · [smaller witness Lean](results/graph-theory/rook-triameter/MiddleWitness.lean) · [smaller witness Python](results/graph-theory/rook-triameter/verify_middle.py) |
+| ✅ | 57 | [Showcase Showdown: the rising thresholds](results/combinatorics/showcase-threshold-monotonicity/README.md) · [Bayón et al., Conjecture 1](https://arxiv.org/html/2504.08822v1#S6.SS3) | Proved both Nash cutoffs increase strictly with player count and converge to 1 | ● | ● | Analytic proof; Lean checks ratio comparisons only | [Lean](results/combinatorics/showcase-threshold-monotonicity/Proof.lean) · [Python](results/combinatorics/showcase-threshold-monotonicity/verify.py) · [Replay](results/combinatorics/showcase-threshold-monotonicity/verification.txt) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 
