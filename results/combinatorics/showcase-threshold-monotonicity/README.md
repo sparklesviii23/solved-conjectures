@@ -55,3 +55,22 @@ If the increasing ordinary thresholds had limit L<1, choose a fixed t₀ with L<
 - `python3 verify.py` reproduces the threshold sequence for n=2,…,30 by bisection and closed-form integration. It is an illustrative numerical check, not a proof or interval certificate.
 - `lean Proof.lean` checks two division-free ratio comparisons on common integer scalings, without additional axioms. The real-analysis argument including strict Jensen is the proof above, not an end-to-end Lean formalization.
 - The result is about the specific Nash profile in Proposition 7; it makes no claim about uniqueness among arbitrary strategies. No publication priority is claimed.
+
+## Large-game limit: threshold gap and tie-break advantage
+
+Let x=x_n be the ordinary threshold, y=y_n the privileged threshold, and W_n the privileged player's winning probability in the Proposition 7 profile. All logarithms are natural. As n tends to infinity,
+
+    e n (1−x) = log n + 1 + o(1),
+    e n (1−y) = log n + 1 − log 2 + o(1),
+    e n (y−x) → log 2,
+    n W_n → 1 + 1/e.
+
+Each ordinary player wins with probability asymptotic to 1/n. Thus the designated tie-break winner is about 36.8% more likely to win than any one ordinary player, even though their absolute probability gap vanishes.
+
+**Proof.** Write d=1−x, s=1−y, k=n−1, b=exp(x), c=exp(y), p=1−bd, q=1−cs and h=1−bs. Then 0<s<d→0 by Sections 1 and 4, so b,c→e and p,q→1.
+
+1. In the normalized ordinary identity, the privileged CDF ratio is between 1 and 1/q. Hence the ordinary-only integral J=∫[x,1] (H_x(t)/p)^(n−2) dt satisfies q≤J≤1. Direct integration gives J=(p^(−k)−1)p/(bk). Thus J→1 and p^k∼1/(en), which implies −k log p=log n+1+o(1). Since −log p≥bd, we first get d=O(log n/n). Now −log p=ed+O(d²), and nd²→0, giving the first threshold expansion.
+2. The privileged condition (P) gives h^k=y p^k+(1−h^n)/(bn). The right side is O(1/n), so 0≤h^n≤h^k→0. Substitution gives h^k∼2/(en), hence −k log h=log n+1−log 2+o(1). Because s≤d, we have −log h=es+O(d²); multiplication by k again makes the error vanish. This gives the second threshold expansion and their gap.
+3. By [Eq. (19)](https://arxiv.org/html/2504.08822v1#S6.SS3), the win probability splits into the all-bust outcome q p^k∼1/(en) and the probability c(1−h^n)/(bn)∼1/n of winning with a positive score. All ordinary probabilities are equal and sum to 1−W_n, hence each is asymptotic to 1/n. The all-bust term accounts for the leading excess of the privileged player's probability over that of any one ordinary player.
+
+**Replay.** Run `node check_asymptotics.js`. Nested bisection and closed-form integrals illustrate the limits through n=1,000,000. The calculation is floating point; the proof above does not use it. The existing Lean file still checks only the ratio comparisons for the monotonicity result, not these asymptotic estimates.
