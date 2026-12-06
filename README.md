@@ -4,7 +4,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**51 numbered evidence entries** · **16 frontier entries**
+**53 numbered evidence entries** · **16 frontier entries**
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
@@ -73,6 +73,9 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | ✅ | 49 | [Matroid defect unimodality](results/combinatorics/matroid-defect-unimodality/README.md) · [Sinclair v2, Conjecture C](https://arxiv.org/html/2608.18519v2#S1) | Disproved by an exact projective-geometry direct sum | ● | ○ | Not formalized | [Proof](results/combinatorics/matroid-defect-unimodality/PROOF.md) · [Arithmetic replay](results/combinatorics/matroid-defect-unimodality/verify.py) |
 | ✅ | 50 | [RNA designability with three short helices](results/rna-structure/three-short-helices/README.md) · [Jogalekar, Theorem 3.4](https://arxiv.org/abs/2608.25194v1) | Proved in the stated four-letter Watson–Crick maximum-pair model | ● | ● | Supporting residue lemma only | [Paper](results/rna-structure/three-short-helices/paper.pdf) · [Lean](results/rna-structure/three-short-helices/Proof.lean) · [Python](results/rna-structure/three-short-helices/verify.py) · [Audit](results/rna-structure/three-short-helices/verification.txt) |
 | ✅ | 51 | [RNA designability with any number of short helices](research/rna-general-k/README.md) · [Jogalekar 2026](https://arxiv.org/abs/2608.25194v1) | Proved in the stated Watson–Crick maximum-pair model; no bound on length-two helices | ● | ● | `propext`, `Classical.choice`, `Quot.sound` (general theorem) | [PDF](research/rna-general-k/paper.pdf) · [Proof](research/rna-general-k/proof.md) · [Lean](research/rna-general-k/lean/ContourProof.lean) · [Replay](research/rna-general-k/lean/replay_lean.sh) · [Audit](research/rna-general-k/review/formal-audit.md) · [Exact check](research/rna-general-k/evidence/monotone-exact.txt) |
+
+| ✅ | 52 | [Compass-Rose Mirror](results/combinatorics/compass-rose-mirror/README.md) · [Shaviv, arXiv Conjecture 15](https://arxiv.org/pdf/2110.05416#page=21) | Proved: identity and main-diagonal reflection are the only universal symmetries | ● | ● | Not formalized | [Proof](results/combinatorics/compass-rose-mirror/PROOF.md) · [Replay](results/combinatorics/compass-rose-mirror/verify.py) |
+| ✅ | 53 | [Seventeen-Column Tetris](results/combinatorics/seventeen-column-tetris/README.md) · [Hochberg, after Theorem 4](https://arxiv.org/pdf/1403.6730#page=5) | Proved the sharp width-nine bound for every length; includes companion fixed-width bounds | ● | ● | Not formalized | [Proof](results/combinatorics/seventeen-column-tetris/PROOF.md) · [Replay](results/combinatorics/seventeen-column-tetris/verify.py) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 
