@@ -8,3 +8,7 @@ Use three triangles on {2,5,6}, {0,8,9}, {3,7,10}, with connecting edges 6–8 a
 Take S = {0,1,2,3,4}. Its complement induces the path 12–5–6–8–9–10–7–11. Every vertex of the path has a neighbor in S: 12 has 4, 5 and 6 have 2, 8 and 9 have 0, 10 and 7 have 3, and 11 has 1. Thus the outer-connected domination number is at most 5. The terminal triple (1,3,4) has pairwise distances 3, 9, and 7, respectively for pairs (1,3), (1,4), and (3,4). These distances follow from the forced bridges and the single-edge distances between ports in each triangle. So the triameter is at least 19 while the proposed upper bound is at most 17. These one-sided inequalities already disprove the conjecture. The independent Python replay computes the exact values, 19 and 5.
 
 Replay: `python3 checks/replay.py`; finite Lean certificates: `lean Proof.lean` (Lean 4.19.0, Std). The Lean certificates check a perfect elimination ordering, absence of an induced claw, the connected remainder and domination, and distance lower bounds from two integer functions changing by at most one across edges. The text connects those facts to the graph-theoretic statement. The title is descriptive. No publication-priority claim.
+
+## Follow-up
+
+[A ten-vertex counterexample and the sharp replacement bound](sharp-bound.md): for connected claw-free graphs, triameter is at most six times the domination number minus one. For each outer-connected domination number, a chordal claw-free graph attains the corresponding bound. The original thirteen-vertex Lean certificate is unchanged.
