@@ -1,4 +1,5 @@
 """Exact frontier certificate for Hochberg, arXiv:1403.6730."""
+from exact_gaps import TABLES, gaps
 
 def verify(w, first, period, start, bound, size):
     # A T has three of the four orthogonal neighbors of its center.
@@ -37,6 +38,15 @@ def verify(w, first, period, start, bound, size):
     hits = [n for n in range(first,len(zeros)) if zeros[n]-n//period == bound]
     print(f'width {w}: F[{start+period}]=F[{start}]+1 on {size} states;'
           f' max excess {bound}; first attained at n={hits[0]}')
+    p, s, prefix, word = TABLES[w]
+    assert p == period and 0 < s <= start
+    assert len(prefix) == s and len(word) == p
+    assert s + p - 1 < len(zeros)
+    assert all(gaps(w, n) == m for n, m in enumerate(zeros))
+    assert zeros[s - 1 + p] != zeros[s - 1] + 1
+    assert all(any(word[i] != word[(i+q) % p] for i in range(p))
+               for q in range(1, p))
+    print(f'  exact table: least eventual period p={p}, earliest onset s={s}')
     return zeros
 
 if __name__ == '__main__':
