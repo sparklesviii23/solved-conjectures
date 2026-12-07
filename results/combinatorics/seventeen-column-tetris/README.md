@@ -22,3 +22,7 @@ These tables answer the exact-error-function question posed in [Hochberg, §5.1]
 **Replay.** Run `python3 verify.py` to check the full frontier certificate and the tables, or `python3 exact_gaps.py WIDTH LENGTH` for direct lookup. For example, a 9-by-1,000,000,000 rectangle needs exactly **58,823,532** gaps. `lean Period.lean` checks the abstract propagation of a commuting shift, not the concrete masks, graph of states, or table values.
 
 **Separate global problem.** These strips do not settle the gap cap when both dimensions grow. [Torres and Vallejo (2024), Theorem 8 and conclusion](https://scienggj.org/2024/SciEnggJ%202024-vol17-no01-p128-133-Torres%20and%20Vallejo.pdf) bound that cap between 5 and 6; their remaining cases for the cap of 5 involve side residues (1,2) and (2,3) modulo 4, up to swapping dimensions.
+
+## Follow-up audit of Theorem 7
+
+[The 15 × 34 exception](width-15-audit/README.md): the exact minimum is six holes, not two. A second explicit packing gives two holes at 13 × 26, agreeing with arXiv v2 and correcting the journal exception list. This does not resolve the global gap cap.
