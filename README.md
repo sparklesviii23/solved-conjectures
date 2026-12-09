@@ -4,7 +4,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**60 numbered evidence entries** · **16 frontier entries**
+**61 numbered evidence entries** · **16 frontier entries**
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
@@ -84,6 +84,7 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | ✅ | 58 | [Compass-Rose Sink Switch](results/combinatorics/compass-rose-sink-switch/README.md) · [Shaviv, Question 16](https://arxiv.org/pdf/2110.05416#page=21) | Negative answer for all odd sizes, even allowing any single-cell isomorphism-preserving changes | ● | ● | Finite four-edge certificate | [Lean](results/combinatorics/compass-rose-sink-switch/Proof.lean) · [Python](results/combinatorics/compass-rose-sink-switch/verify.py) · [Replay](results/combinatorics/compass-rose-sink-switch/verification.txt) |
 | ✅ | 59 | [Matching Beats Domination](results/graph-theory/matching-beats-domination/README.md) · [AutoGraphForge, normalized line 1477](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L1477) | Disproved: a ten-vertex subcubic tree has matching number 5 and total domination number 4. Joining copies gives an unbounded gap. | ● | ● | Axiom-free finite certificate | [Lean](results/graph-theory/matching-beats-domination/Proof.lean) · [Python](results/graph-theory/matching-beats-domination/checks/replay.py) · [Replay](results/graph-theory/matching-beats-domination/verification.txt) |
 | ✅ | 60 | [Triangle-Spine Triameter](results/graph-theory/triangle-spine-triameter/README.md) · [AutoGraphForge, normalized line 2224](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L2224) | Disproved: a ten-vertex graph has triameter 14 and outer-connected domination number 3. [Sharp replacement: 6γₒ−1](results/graph-theory/triangle-spine-triameter/sharp-bound.md). | ● | ● | Axiom-free finite certificate (original 13-vertex witness) | [Lean](results/graph-theory/triangle-spine-triameter/Proof.lean) · [Python](results/graph-theory/triangle-spine-triameter/checks/replay.py) · [Replay](results/graph-theory/triangle-spine-triameter/verification.txt) |
+| ⬜ | 61 | [Explicit positive density for Collatz, tower 27](results/number-theory/collatz-density-tower27/README.md) · [Lau v2](https://hexagonmath.org/pdf/2610.00249v2) | Density denominator lowered to $2^{2^{2^{27}}}$ (Lau: $2^{2^{2^{163}}}$); Collatz itself open | ● | ● | Not formalized | [Proof](results/number-theory/collatz-density-tower27/proof.md) · [Replay](results/number-theory/collatz-density-tower27/verify.sh) · [Audit](results/number-theory/collatz-density-tower27/verification.txt) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 

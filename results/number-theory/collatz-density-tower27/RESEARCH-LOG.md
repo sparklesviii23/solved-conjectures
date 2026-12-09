@@ -1,0 +1,4 @@
+# Research log
+- 2026-12-09: Float probes of the B3 continuation factor showed that no pointwise or block contraction exists. The maximum over odd residues stays near 0.55, at X = ±1. The windowed discrepancy has a height-independent floor near 6.3. A tower-20 route through higher tables is therefore closed; see [proof](proof.md) §320.
+- 2026-12-09: Combined three upstream steps (windowed paid mass, the 77/100 one-passage band, split raw/closing tails) into exact ladders: Fourier constants 7933 at A = 173/100 and 5773 at A = 153/100. A mutation audit confirmed every binding margin. See [proof](proof.md) §318.
+- 2026-12-09: Composed 7933 into upstream's centered nested-offset count with the Gaussian-moment cover from 2^30. This closes tower 27 at period 8707000000 and width 77000000, with clean-clone replay in [verification](verification.txt). Tower 26 is blocked on this route (§319).

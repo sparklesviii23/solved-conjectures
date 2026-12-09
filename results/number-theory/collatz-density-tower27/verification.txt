@@ -1,0 +1,22 @@
+patched tree e77abaa1b1a554af09881f297c4d6f157e4c7dd6 on cafac98aeb2c041a4ab7ba387fe6114056434382
+replay: python3 -I scripts/b3_tables/combine_window.py results/b3-window-raw | cmp - results/lau-density-b3-window-tables.json
+PASS
+replay: python3 scripts/lau_density_b3_window_ladder.py | cmp - results/lau-density-b3-window-ladder.json
+PASS
+replay: python3 scripts/lau_density_b3_ceiling.py | cmp - results/lau-density-b3-ceiling.json
+PASS
+replay: python3 scripts/lau_density_b3_window_closing_ladder.py | cmp - results/lau-density-b3-window-closing-ladder.json
+PASS
+replay: cd scripts && python3 lau_density_w7933_signed_nested.py 0 0 --gate 30 --cover | cmp - ../results/lau-density-balanced-prefix-floor30.json
+PASS
+replay: cd scripts && python3 lau_density_w7933_signed_nested.py 77000000 8707000000 --gate 30 | cmp - ../results/lau-density-w7933-signed-nested-8707-77000000.json
+PASS
+Fourier inputs DF_b: {'WC173': 7933, 'WC153': 5773}
+D_0 = 8707000000  L = 77000000  k = 5610998570  tower K = 27  log2^3 D_A < 26.862805
+ALL REPLAYS PASSED
+
+README.md SHA256 7cfd73b1f89c357da09234e56f70c85ae34000acceed5ac362080c6148873716
+RESEARCH-LOG.md SHA256 fe25d748ed4c1453982df8508e54b742fc6795889610218072f4df8c07b9c02a
+proof.md SHA256 56c4a757b6e31fb46601367b25a9ab523591189e9676d0556ff3102638c0d8ce
+verify.sh SHA256 cfb985afe3616f09681c6c0b885511d92894cfb67d1728fbe1420bc17dd87855
+replay/windowed-b3-7932.zip SHA256 4417e00f60b0641d89fcf0b4433aa4641097677e98d7a770b45f43ddb952d697
