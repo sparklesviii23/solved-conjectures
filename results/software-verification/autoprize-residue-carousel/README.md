@@ -2,8 +2,12 @@
 
 **Proved for the AutoPrize model.** For a positive number of consumers, the owner given by the partition number modulo that count is strictly below the count.
 
-[Original challenge](https://autoprize.org/challenges/q1-msg-kafka-cg-disjoint-cg-disjoint) (AutoPrize: very hard) · [Lean source](Solution.lean) · [Verification record](verification.txt)
+[Original specification](https://autoprize.org/challenges/q1-msg-kafka-cg-disjoint-cg-disjoint) · [Accepted proof](https://autoprize.org/api/impossible/proof?id=4498) · [Lean source](Solution.lean) · [Verification record](verification.txt)
+
+## Argument
+
+[Original challenge title: Consumer Group Partition Disjointness: Consumer Group Partition Ownership Disjointness](https://autoprize.org/challenges/q1-msg-kafka-cg-disjoint-cg-disjoint) (AutoPrize: very hard). This result concerns the standalone model, not verification of deployed software.
 
 ## Replay
 
-Run `bash ../verify-autoprize.sh .` with Lean 4.36.0, Python 3, and curl. The script downloads the original statement, checks its SHA-256, and compiles the solution. This is a proof of the standalone challenge model, not verification of deployed software. Developed with AI assistance.
+From this directory, run `bash ../verify-autoprize.sh .` with Lean 4.36.0, Python 3, and curl. The script downloads the original AutoPrize specification and checks its SHA-256 before compiling. The solution was developed with AI assistance and submitted as `sparklesviii23`.
