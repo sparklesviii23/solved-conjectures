@@ -1,0 +1,302 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyvrb}
+\usepackage[no-math]{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+
+\fvset{fontsize=\small,frame=single,framerule=0.3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Nb}{N}
+\DeclareMathOperator{\ex}{ex}
+
+\title[Bounded common neighbours and maximum degree]{Common neighbours of bounded independent sets do not force linear maximum degree in triangle-free graphs}
+\author{Vlad-Andrei Pomirleanu}
+\date{10 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $I_{\le r}$ denote the property that every independent set of at most $r$ vertices has a common neighbour. Erd\H{o}s and Fajtlowicz asked whether every triangle-free graph on $n$ vertices with property $I_4$ has a vertex of degree at least $\varepsilon n$ for an absolute $\varepsilon>0$. This paper gives a negative answer for every fixed $r$. For every fixed $r\ge 1$ and every $\varepsilon>0$, there is $n_0$ such that for every $n\ge n_0$ a triangle-free graph on $n$ vertices has property $I_{\le r}$ and maximum degree less than $\varepsilon n$. Thus $f_{I_r}(3,n)=o(n)$ for each fixed $r$, in the notation of Erd\H{o}s and Pach. The construction has three steps. A triangle-free seed graph $F$ with small independence ratio is embedded as an induced subgraph of a finite $j$-existentially complete triangle-free graph $H$, given by a theorem of Carter. Then each seed vertex is blown up into an independent fibre of nearly equal size. The blow-up keeps triangle-freeness and common neighbours of independent sets of size at most $r$. Each neighbourhood meets at most $\alpha(F)$ seed fibres, and this bounds the maximum degree by $(\alpha(F)/|V(F)|+o(1))\,n$. A Lean~4 formalization checks the blow-up reduction. In the formalization, the seed and host existence statements are explicit hypotheses.
+\end{abstract}
+
+\subjclass[2020]{05C35, 05C69, 05C80}
+\keywords{triangle-free graphs, independent sets, common neighbours, existentially complete graphs, maximum degree, blow-up}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite, simple and loopless. For a graph $G$, $V(G)$ is the vertex set, $\Nb_G(v)$ is the neighbourhood of $v$, $\Delta(G)$ is the maximum degree and $\alpha(G)$ is the independence number. A vertex $z$ is a \emph{common neighbour} of $S\subseteq V(G)$ if $z$ is adjacent to every vertex of $S$. Then $z\notin S$, because $G$ is loopless.
+
+\begin{definition}
+Let $k\ge 1$. A graph $G$ has property $I_k$ if every independent set of exactly $k$ vertices has a common neighbour. A graph $G$ has property $I_{\le k}$ if every independent set of at most $k$ vertices has a common neighbour. A graph $G$ has property $I$ if every independent set has a common neighbour.
+\end{definition}
+
+Property $I_{\le k}$ implies property $I_k$. For $r\ge 3$ and $k\ge 2$, let $f_{I_k}(r,n)$ be the largest integer $f$ such that every $K_r$-free graph on $n$ vertices with property $I_k$ has a vertex of degree at least $f$ \cite{ErdosPach85}.
+
+Erd\H{o}s and Fajtlowicz conjectured that for small $\varepsilon>0$ no triangle-free graph with property $I_3$ has maximum degree less than $\varepsilon n$ \cite{Erdos79}. Pach disproved this conjecture \cite{Pach81}. Erd\H{o}s then stated that the problem with \emph{four} in place of \emph{three} remained open \cite[\S1]{Erdos79}. Erd\H{o}s and Pach stated the question in the following form \cite[p.~308]{ErdosPach85}.
+
+\begin{quote}
+Is there $\varepsilon>0$ such that every triangle-free graph on $n$ vertices with property $I_4$ has a vertex of degree at least $\varepsilon n$?
+\end{quote}
+
+In the same paper, Erd\H{o}s and Pach show $f_{I_k}(r,n)\ge(1-o(1))\,n^{1-1/k}$ for fixed $k\ge 2$ and $r\ge 3$. They also prove that every triangle-free graph on $n$ vertices with property $I_{\lceil\log n\rceil}$ has a vertex of degree at least $n/3$. Erd\H{o}s also asked whether $f(n;3,l)\ge cn$ holds for some $l>3$ \cite[\S11]{Erdos84}. Here $f(n;3,l)$ is the analogous function for property $I_l$.
+
+The main result gives a negative answer to both questions.
+
+\begin{theorem}\label{thm:main}
+Let $r\ge 1$ be an integer and let $\varepsilon>0$. There is $n_0=n_0(r,\varepsilon)$ with the following property. For every integer $n\ge n_0$, there is a triangle-free graph $G_n$ on $n$ vertices such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G_n$ has property $I_{\le r}$;
+\item $\Delta(G_n)<\varepsilon n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+For every fixed $r\ge 1$, $f_{I_r}(3,n)=o(n)$. In particular, no $\varepsilon>0$ answers the $I_4$ question positively.
+\end{corollary}
+
+\begin{proof}
+Property $I_{\le r}$ implies property $I_r$. Apply Theorem~\ref{thm:main} for each $\varepsilon>0$.
+\end{proof}
+
+\begin{remark}[Scope]\label{rem:scope}
+Theorem~\ref{thm:main} is a statement for fixed $r$. The value $n_0$ depends on $r$ and $\varepsilon$. The theorem makes no uniform statement for $r$ that grows with $n$. This is necessary: by \cite[Theorem~4]{ErdosPach85}, property $I_{\lceil\log n\rceil}$ forces a vertex of degree at least $n/3$. The theorem does not concern property $I$. The theorem also does not contradict the lower bound $f_{I_r}(3,n)\ge(1-o(1))n^{1-1/r}$. The proof gives no rate in $n$ for fixed $r$; see Remark~\ref{rem:rate}.
+\end{remark}
+
+The proof separates two requirements. A finite existentially complete triangle-free graph $H$ supplies the common neighbours. A triangle-free graph $F$ with small independence ratio, embedded in $H$ as an induced subgraph, controls the degrees after a blow-up of $F$. Carter recently proved that finite $k$-existentially complete triangle-free graphs exist for every $k$ \cite{Carter26}. This is the only deep input.
+
+Section~\ref{sec:inputs} gives the two inputs. Section~\ref{sec:blowup} defines the blow-up and proves Theorem~\ref{thm:main}. Section~\ref{sec:remarks} gives remarks on the construction. Section~\ref{sec:verification} describes the Lean formalization and a finite replay.
+
+\section{The two inputs}\label{sec:inputs}
+
+\subsection{A triangle-free seed with small independence ratio}
+
+\begin{lemma}\label{lem:seed}
+For every $\delta>0$, there is a triangle-free graph $F$ with $m=|V(F)|\ge 1$ vertices and $\alpha(F)<\delta m$.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be a large integer. Let $p=u^{-3/4}$ and $s=\lceil u^{7/8}\rceil$. Let $R$ be the binomial random graph $G(u,p)$.
+
+Let $T$ be the number of triangles in $R$. Then
+\[
+\mathbb{E}[T]=\binom{u}{3}p^3\le \frac{u^3}{6}\,u^{-9/4}=\frac{u^{3/4}}{6}.
+\]
+Markov's inequality gives $\Pr[T>u/2]\le u^{-1/4}/3$.
+
+Let $X$ be the number of independent $s$-sets in $R$. Then
+\[
+\mathbb{E}[X]=\binom{u}{s}(1-p)^{\binom{s}{2}}\le \exp\!\Bigl(s\log u-\frac{p\,s(s-1)}{2}\Bigr)
+=\exp\!\Bigl(-s\Bigl(\frac{p(s-1)}{2}-\log u\Bigr)\Bigr).
+\]
+Here $p(s-1)/2\ge (u^{1/8}-u^{-3/4})/2$. For large $u$ this exceeds $2\log u$. Thus $\mathbb{E}[X]\le \exp(-s\log u)\le u^{-1}$, and $\Pr[X\ge 1]\le u^{-1}$.
+
+For large $u$, $\Pr[T>u/2]+\Pr[X\ge 1]<1$. Fix an outcome $R_0$ with $T\le u/2$ and $\alpha(R_0)<s$. Delete one vertex from each triangle of $R_0$. Let $F$ be the induced subgraph on the remaining vertices. Then $F$ is triangle-free and $m=|V(F)|\ge u/2$. An independent set of $F$ is independent in $R_0$, so $\alpha(F)\le\alpha(R_0)<s$. Thus
+\[
+\frac{\alpha(F)}{m}<\frac{2\lceil u^{7/8}\rceil}{u}\le \frac{2u^{7/8}+2}{u}.
+\]
+The right-hand side tends to $0$. For large $u$ it is less than $\delta$.
+\end{proof}
+
+\begin{remark}
+Any triangle-free graph family with $\alpha=o(|V|)$ is sufficient for Lemma~\ref{lem:seed}. Sharper Ramsey bounds for $R(3,t)$ give a smaller seed for a given $\delta$. The proof of Theorem~\ref{thm:main} uses only the existence of $F$.
+\end{remark}
+
+\subsection{A finite extension host}
+
+\begin{definition}[\cite{Carter26}]
+Let $j\ge 1$. A graph $H$ is \emph{$j$-existentially complete triangle-free} ($j$-ECTF) if $H$ is triangle-free and the following \emph{extension property} holds. For all disjoint sets $A,B\subseteq V(H)$ with $A$ independent and $|A|+|B|\le j$, there is a vertex $w\in V(H)\setminus(A\cup B)$ that is adjacent to every vertex of $A$ and to no vertex of $B$.
+\end{definition}
+
+\begin{theorem}[Carter {\cite[Theorem~1.1]{Carter26}}]\label{thm:carter}
+For every $j\ge 1$, there is a finite $j$-ECTF graph.
+\end{theorem}
+
+Cherlin asked whether finite $j$-ECTF graphs exist for all $j$ \cite{Carter26}. Carter gives a construction. Carter states that GPT-6.2 Sol first found the construction.
+
+\begin{lemma}[Induced embedding]\label{lem:embed}
+Let $F$ be a triangle-free graph on $m$ vertices. Let $H$ be a $j$-ECTF graph with $j\ge m-1$. Then $H$ contains an induced subgraph isomorphic to $F$.
+\end{lemma}
+
+\begin{proof}
+Order the vertices of $F$ as $x_1,\dots,x_m$. Construct distinct $y_1,\dots,y_m\in V(H)$ such that, for all $a<b\le i$, $y_ay_b\in E(H)$ if and only if $x_ax_b\in E(F)$. Use induction on $i$. For $i=1$, let $y_1$ be any vertex of $H$. The extension property with $A=B=\emptyset$ gives a vertex.
+
+Suppose that $y_1,\dots,y_{i-1}$ satisfy the condition. Let
+\[
+A=\{y_a: a<i,\ x_ax_i\in E(F)\},\qquad B=\{y_a: a<i,\ x_ax_i\notin E(F)\}.
+\]
+The sets $A$ and $B$ are disjoint, and $|A|+|B|=i-1\le m-1\le j$. The set $\{x_a: x_ax_i\in E(F)\}$ is independent in $F$, because $F$ is triangle-free. By the induction hypothesis, $A$ is independent in $H$. The extension property gives $y_i\notin A\cup B$ adjacent to every vertex of $A$ and to no vertex of $B$. Thus $y_i$ is distinct from $y_1,\dots,y_{i-1}$, and $y_i$ has the prescribed adjacencies.
+\end{proof}
+
+\section{The balanced blow-up}\label{sec:blowup}
+
+\subsection{Construction}
+
+Fix $r\ge 1$ and $\varepsilon>0$. Apply Lemma~\ref{lem:seed} with $\delta=\varepsilon/2$. This gives a triangle-free graph $F$ with $m$ vertices and $a=\alpha(F)<\varepsilon m/2$. Let $j=\max(r,m)$. Theorem~\ref{thm:carter} gives a finite $j$-ECTF graph $H$. By Lemma~\ref{lem:embed}, $F$ is an induced subgraph of $H$. Identify $F$ with this induced copy. Let $S=V(F)$, $O=V(H)\setminus S$ and $h=|O|$.
+
+Let $n\ge h+m$. Write $n-h=qm+t$ with integers $q\ge 1$ and $0\le t<m$. Order $S$ as $v_1,\dots,v_m$. For each $i$, let $X_{v_i}$ be a set of $q+1$ new vertices if $i\le t$, and $q$ new vertices if $i>t$. For each $w\in O$, let $X_w=\{w\}$. The sets $X_v$, $v\in V(H)$, are pairwise disjoint. They are the \emph{fibres}. Let
+\[
+V(G_n)=\bigcup_{v\in V(H)}X_v,\qquad |V(G_n)|=(n-h)+h=n.
+\]
+Let $\pi\colon V(G_n)\to V(H)$ map each vertex of $X_v$ to $v$. Two vertices $x,y\in V(G_n)$ are adjacent in $G_n$ if and only if $\pi(x)\pi(y)\in E(H)$. Thus $G_n$ is the pullback of $H$ along $\pi$. Each fibre is independent, because $H$ is loopless. Each fibre is nonempty, so $\pi$ is surjective. Each seed fibre has at most $\lceil (n-h)/m\rceil$ vertices.
+
+\subsection{Properties}
+
+\begin{lemma}\label{lem:tf}
+$G_n$ is triangle-free.
+\end{lemma}
+
+\begin{proof}
+Let $x,y,z$ be pairwise adjacent in $G_n$. Then $\pi(x),\pi(y),\pi(z)$ are pairwise adjacent in $H$. They are distinct, because $H$ is loopless. Thus they form a triangle in $H$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:common}
+$G_n$ has property $I_{\le r}$.
+\end{lemma}
+
+\begin{proof}
+Let $I\subseteq V(G_n)$ be independent with $|I|\le r$. Let $P=\pi(I)$. Then $|P|\le|I|\le r\le j$.
+
+The set $P$ is independent in $H$. Let $v,v'\in P$ be distinct. Choose $x,x'\in I$ with $\pi(x)=v$ and $\pi(x')=v'$. If $vv'\in E(H)$, then $xx'\in E(G_n)$. This contradicts the independence of $I$.
+
+Apply the extension property of $H$ with $A=P$ and $B=\emptyset$. This gives $w\in V(H)$ adjacent to every vertex of $P$. Choose $z\in X_w$; this is possible because $X_w\neq\emptyset$. For each $x\in I$, $\pi(z)\pi(x)=w\pi(x)\in E(H)$. Thus $z$ is adjacent to $x$ in $G_n$, and $z$ is a common neighbour of $I$.
+\end{proof}
+
+\begin{lemma}\label{lem:degree}
+$\Delta(G_n)\le a\lceil (n-h)/m\rceil+h$, where $a=\alpha(F)$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in V(G_n)$ and $v=\pi(x)$. Then
+\[
+\Nb_{G_n}(x)=\bigcup_{u\in \Nb_H(v)}X_u
+=\bigcup_{u\in \Nb_H(v)\cap S}X_u\ \cup\ (\Nb_H(v)\cap O).
+\]
+The set $\Nb_H(v)$ is independent in $H$, because $H$ is triangle-free. Thus $\Nb_H(v)\cap S$ is independent in $H$. Since $F$ is an induced subgraph of $H$, the set $\Nb_H(v)\cap S$ is independent in $F$. Thus $|\Nb_H(v)\cap S|\le a$. Each seed fibre has at most $\lceil(n-h)/m\rceil$ vertices, and $|\Nb_H(v)\cap O|\le h$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+Let $F$, $H$, $m$, $a$ and $h$ be as in the construction. Let
+\[
+n_0=\max\Bigl(h+m,\ \Bigl\lfloor \frac{2(a+h)}{\varepsilon}\Bigr\rfloor+1\Bigr).
+\]
+Let $n\ge n_0$. Lemmas~\ref{lem:tf} and~\ref{lem:common} show that $G_n$ is triangle-free with property $I_{\le r}$. Lemma~\ref{lem:degree} and $\lceil y\rceil<y+1$ give
+\[
+\Delta(G_n)<a\Bigl(\frac{n-h}{m}+1\Bigr)+h\le \frac{a}{m}\,n+(a+h).
+\]
+Here $a/m<\varepsilon/2$ and $a+h<\varepsilon n/2$. Thus $\Delta(G_n)<\varepsilon n$. \qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Why both inputs are necessary]
+The host $H$ alone has property $I_{\le j}$. The proof does not control $\Delta(H)/|V(H)|$, so $H$ alone gives no degree bound. The blow-up of $F$ alone has small degrees, but it does not have common neighbours. The embedding transfers the common-neighbour property of $H$ to the blow-up. The seed fibres hold almost all vertices, and each neighbourhood meets at most $\alpha(F)$ of them.
+\end{remark}
+
+\begin{remark}[The blow-up is not existentially complete]
+Two vertices in the same fibre are twins. For twins $x,x'$, no vertex is adjacent to $x$ and not adjacent to $x'$. Thus $G_n$ fails the extension property with $A=\{x\}$ and $B=\{x'\}$. The proof uses only the case $B=\emptyset$. Lemma~\ref{lem:common} uses the fact that repeated projections only decrease $|P|$.
+\end{remark}
+
+\begin{remark}[Rate]\label{rem:rate}
+The proof gives $\Delta(G_n)/n\to\alpha(F)/m$ as $n\to\infty$ for fixed $F$ and $H$. To get $\varepsilon\to 0$, the proof replaces $F$ and $H$. The size of $H$ depends on Carter's construction for $j=\max(r,m)$. The proof gives no explicit function $g$ with $f_{I_r}(3,n)\le g(n)=o(n)$.
+\end{remark}
+
+\begin{remark}[A construction-level alternative]
+The research log records a separate argument that works directly inside Carter's construction. This argument uses a palette of $C>j^2+j$ colours and permutes the colours. Double counting then bounds the maximum degree by $2j|V|/C$. This argument is not used in the proof above. It is not formalized, and this paper does not rely on it.
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+\subsection{Lean formalization}
+
+The file \texttt{lean/BlowUp.lean} formalizes Section~\ref{sec:blowup} in Lean~4.19.0 without Mathlib. The file states Lemmas~\ref{lem:seed} and~\ref{lem:embed} together with Theorem~\ref{thm:carter} as two explicit hypotheses, \texttt{RamseyInput} and \texttt{HostInput}. They are not declared as axioms, and they are not proved in the file. Thus the formalization is not an end-to-end formal proof of Theorem~\ref{thm:main}.
+
+The file encodes the main objects as follows.
+\begin{itemize}[leftmargin=*]
+\item A graph is a symmetric, loopless, triangle-free relation \texttt{adj}.
+\item \texttt{Common G r} means: for every list $l$ of length at most $r$ whose members are pairwise non-adjacent, some $z$ is adjacent to every member of $l$. Duplicates in $l$ add no condition, because the graph is loopless.
+\item \texttt{DegreeAtMost G b} means: each neighbourhood injects into \texttt{Fin b}.
+\item The projection \texttt{project} maps $i<n-h$ to the seed vertex $i\bmod m$, and maps $i\ge n-h$ to outside vertex $i-(n-h)$. Each seed fibre has at most $\lfloor(n-h)/m\rfloor+1$ vertices. This bound is weaker than the bound in Section~\ref{sec:blowup}, but it is sufficient.
+\end{itemize}
+
+The two inputs and the main statement are:
+\begin{Verbatim}
+def RamseyInput : Prop :=
+  ∀ q : Nat, ∃ m a : Nat, q*a < m ∧ ∃ F : Graph (Fin m), SmallIndependent F a
+
+def HostInput : Prop :=
+  ∀ (m : Nat) (F : Graph (Fin m)) (r : Nat),
+    ∃ h : Nat, ∃ H : Graph (Sum (Fin m) (Fin h)),
+      Common H r ∧ ∀ x y, H.adj (.inl x) (.inl y) ↔ F.adj x y
+
+theorem sparse_at_every_large_order (seed : RamseyInput) (host : HostInput)
+    (r q : Nat) : ∃ n₀, ∀ n ≥ n₀, ∃ G : Graph (Fin n),
+      Common G r ∧ ∃ b, DegreeAtMost G b ∧ q*b < n
+\end{Verbatim}
+{\sloppy\texttt{SmallIndependent F a} means that every independent vertex set of $F$ injects into \texttt{Fin a}. \texttt{HostInput} follows from Theorem~\ref{thm:carter} and Lemma~\ref{lem:embed} with $j=\max(r,m)$. \texttt{RamseyInput} follows from Lemma~\ref{lem:seed} with $\delta=1/q$ and $a=\alpha(F)$. For $q\ge 1/\varepsilon$, $qb<n$ gives $\Delta<\varepsilon n$.\par}
+
+The file proves three main declarations:
+\begin{itemize}[leftmargin=*]
+\item \texttt{common\_pullback}: a surjective pullback keeps \texttt{Common};
+\item \texttt{capped\_pullback}: the fibre cap gives \texttt{DegreeAtMost};
+\item \texttt{sparse\_at\_every\_large\_order}: the main statement above.
+\end{itemize}
+The axiom report lists only the standard axioms \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+
+\subsection{Finite replay}
+
+The script \texttt{verify.py} is an exact finite check. It is not a proof of Theorem~\ref{thm:main} or of either input. The fixture uses the $5$-cycle $C_5$ as host $H$, and the path $v_0v_1v_2$ as seed $F$, with $m=3$, $a=2$ and $h=2$. For each $n=5,\dots,20$, the script builds $G_n$ by the balanced projection. It then checks the following properties exactly:
+\begin{itemize}[leftmargin=*]
+\item fibre sizes differ by at most $1$, and outside fibres are singletons;
+\item $G_n$ is triangle-free;
+\item $\Delta(G_n)\le a\lceil(n-h)/m\rceil+h$;
+\item each independent set of $1$ to $4$ vertices has a common neighbour, obtained by lifting a common neighbour of its projection.
+\end{itemize}
+The script checks $4551$ independent sets in total. Every independent set of $C_5$ has at most $2$ vertices and has a common neighbour. Here $a/m=2/3$, so the fixture gives no small degree ratio. Thus the fixture tests the projection, the witness lifts and the degree accounting. It does not test Lemma~\ref{lem:seed} or Theorem~\ref{thm:carter}.
+
+\subsection{Replay}
+
+The repository folder \texttt{results/graph-theory/erdos-fajtlowicz-i4} contains the proof, the Lean file and the replay. The replay command is \texttt{bash verify.sh}. It needs Python~3 and Lean~4.19.0, as pinned in \texttt{lean-toolchain}. The variable \texttt{LEAN} selects a different Lean binary. The recorded output is:
+\begin{Verbatim}
+PASS: orders 5–20, 4551 independent-set witness lifts and all degree bounds.
+'ErdosFajtlowicz.common_pullback' depends on axioms: [propext, Quot.sound]
+'ErdosFajtlowicz.capped_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFajtlowicz.sparse_at_every_large_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+
+\section*{Credit and status}
+
+The proof package was produced with AI-assisted discovery and auditing. The key existence theorem is due to Carter \cite{Carter26}. Carter credits GPT-6.2 Sol with the original construction and supplies a separate Lean companion for that theorem. The Lean file of this paper does not import that companion. A literature search did not find an earlier explicit resolution of the $I_4$ question. This is not a priority claim. The paper has not had external refereeing.
+
+\begin{thebibliography}{9}
+
+\bibitem{Carter26}
+D.~Carter, \emph{Finite $k$-existentially complete triangle-free graphs for all $k$}, arXiv:2611.38718v2 [math.CO], 2026.
+
+\bibitem{Erdos79}
+P.~Erd\H{o}s, \emph{Old and new problems in combinatorial analysis and graph theory}, in: Second International Conference on Combinatorial Mathematics, Ann. New York Acad. Sci. \textbf{319} (1979), 177--187.
+
+\bibitem{Erdos84}
+P.~Erd\H{o}s, \emph{On some problems in graph theory, combinatorial analysis and combinatorial number theory}, in: Graph Theory and Combinatorics (Cambridge, 1983), Academic Press, London, 1984, 1--17.
+
+\bibitem{ErdosPach85}
+P.~Erd\H{o}s and J.~Pach, \emph{Remarks on stars and independent sets}, in: Aspects of Topology, London Math. Soc. Lecture Note Ser. \textbf{93}, Cambridge Univ. Press, 1985, 307--313.
+
+\bibitem{Pach81}
+J.~Pach, \emph{Graphs whose every independent set has a common neighbour}, Discrete Math. \textbf{37} (1981), 217--228.
+
+\end{thebibliography}
+
+\end{document}
