@@ -2,6 +2,8 @@
 
 Each result is one folder, `results/<field>/<slug>/`. Use lowercase, hyphenated names, for example `results/rna-structure/three-short-helices/`.
 
+Archive accepted AutoPrize challenge proofs under [challenge-proofs/autoprize](challenge-proofs/autoprize/README.md), not under the research results or in the main evidence ledger. A challenge proof verifies its supplied model, not an open research conjecture.
+
 ## Required files
 
 | File | Contents |

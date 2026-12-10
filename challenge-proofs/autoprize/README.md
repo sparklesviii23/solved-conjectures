@@ -1,10 +1,12 @@
-# AutoPrize Lean proofs
+# AutoPrize challenge proofs
 
 965 archived accepted proofs (784 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The archived point total is 6,367; these challenges carry no cash award.
 
-**Latest batch:** [Ledger entries #530–#1029](autoprize-batch-500/README.md) contains 500 accepted proofs, 338 first solves and 2,782 points. The earlier entries are listed below.
+**500-proof batch:** [Archive entries #530–#1029](autoprize-batch-500/README.md) contains 500 accepted proofs, 338 first solves and 2,782 points. The 465 earlier entries are listed below.
 
-| Ledger | Model | Accepted proof | Points |
+The original entry numbers are retained as archive IDs. They are not part of the [research ledger](../../README.md#evidence-ledger). [Detailed evidence for the 465 earlier entries](evidence-details.md) · [Pre-move snapshot](https://github.com/sparklesviii23/solved-conjectures/tree/55e0f803f5feddd8d5628f417ee01938e2511dd0/results/software-verification).
+
+| Archive ID | Model | Accepted proof | Points |
 |---:|---|---|---:|
 | 64 | [Ring-buffer capacity](autoprize-ring-buffer-capacity/README.md) | [#3282](https://autoprize.org/api/impossible/proof?id=3282) | 6 |
 | 65 | [Sector alignment](autoprize-sector-alignment/README.md) | [#3302](https://autoprize.org/api/impossible/proof?id=3302) | 6 |
@@ -476,7 +478,6 @@ The original problem definitions are retrieved from AutoPrize at replay time. Th
 
 ## Separate verified model
 
-[Ledger #76: Durable journal under crash and retry](durable-journal-crash-retry/README.md) is locally kernel-checked, not an AutoPrize entry. It adds no leaderboard points.
 
 ## Independent check of entries 330–529
 

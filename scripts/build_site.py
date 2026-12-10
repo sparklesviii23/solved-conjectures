@@ -209,9 +209,15 @@ def root_readme(items, frontier):
         if not (path.parent / "meta.json").exists() and path.with_name("ledger.md").is_file()
     )
     additions = ROOT / "results/evidence-ledger-additions.md"
-    extra_rows = [row for row in additions.read_text(encoding="utf-8").splitlines() if row.startswith("| [")] if additions.exists() else []
+    extra_rows = [
+        row for row in additions.read_text(encoding="utf-8").splitlines()
+        if re.match(r"^\| (?:\d+ \| )?\[", row)
+    ] if additions.exists() else []
     n_results = len(items) + len(markdown_papers) + len(extra_rows)
-    L += [f"**{n_results} numbered evidence entries** · **{len(frontier)} frontier entries**", ""]
+    L += [f"**{n_results} numbered research results and scoped findings** · **{len(frontier)} frontier entries**", ""]
+    if (ROOT / "challenge-proofs/autoprize/README.md").is_file():
+        L += ["[AutoPrize challenge proofs](challenge-proofs/autoprize/README.md): "
+              "Accepted Lean proofs of standalone challenge models, counted separately from the research ledger.", ""]
 
     L += ["Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.", "", '<a id="additional-checked-results"></a>', ""]
     L += ["## Evidence ledger", "",
@@ -231,8 +237,25 @@ def root_readme(items, frontier):
     for paper in markdown_papers:
         L.append(paper.with_name("ledger.md").read_text(encoding="utf-8").strip())
     L.extend(extra_rows)
-    for number, row in enumerate(L[ledger_start:], start=1):
-        L[ledger_start + number - 1] = f"| {number} |" + row[1:]
+    next_number = 1
+    reserved = set()
+    for row in L[ledger_start:]:
+        match = re.match(r"^\| (\d+) \|", row)
+        if match:
+            number = int(match[1])
+            if number in reserved:
+                raise ValueError(f"Duplicate reserved ledger number: {number}")
+            reserved.add(number)
+    for position in range(ledger_start, len(L)):
+        row = L[position]
+        match = re.match(r"^\| (\d+) \|", row)
+        if match:
+            next_number = max(next_number, int(match[1]) + 1)
+        else:
+            while next_number in reserved:
+                next_number += 1
+            L[position] = f"| {next_number} |" + row[1:]
+            next_number += 1
     L += ["", "Written: written proof is part of the argument · Computed: exact computation is part of the argument · ● yes · ○ no", ""]
 
     L += ["## Featured papers", ""]
