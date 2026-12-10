@@ -1,6 +1,6 @@
 # AutoPrize Lean proofs
 
-25 accepted proofs (23 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 176; these challenges carry no cash award.
+45 accepted proofs (43 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 320; these challenges carry no cash award.
 
 | Ledger | Model | Accepted proof | Points |
 |---:|---|---|---:|
@@ -29,6 +29,26 @@
 | 87 | [Unanimous vote gate](autoprize-unanimous-vote-gate/README.md) | [#3643](https://autoprize.org/api/impossible/proof?id=3643) | 6 |
 | 88 | [Strict log-sequence growth](autoprize-strict-log-sequence-growth/README.md) | [#3649](https://autoprize.org/api/impossible/proof?id=3649) | 6 |
 | 89 | [Composing nonincreasing stages](autoprize-composing-nonincreasing-stages/README.md) | [#3650](https://autoprize.org/api/impossible/proof?id=3650) | 6 |
+| 90 | [Snapshot reclamation cutoff](autoprize-snapshot-reclamation-cutoff/README.md) | [#3729](https://autoprize.org/api/impossible/proof?id=3729) | 6 |
+| 91 | [Three-stage deadline budget](autoprize-three-stage-deadline-budget/README.md) | [#3727](https://autoprize.org/api/impossible/proof?id=3727) | 10 |
+| 92 | [Deficit-round budget](autoprize-deficit-round-budget/README.md) | [#3728](https://autoprize.org/api/impossible/proof?id=3728) | 6 |
+| 93 | [Serving generation lower bounds](autoprize-serving-generation-lower-bounds/README.md) | [#3730](https://autoprize.org/api/impossible/proof?id=3730) | 6 |
+| 94 | [Repeated log-position replay](autoprize-repeated-log-position-replay/README.md) | [#3731](https://autoprize.org/api/impossible/proof?id=3731) | 10 |
+| 95 | [Checkpoint truncation bound](autoprize-checkpoint-truncation-bound/README.md) | [#3732](https://autoprize.org/api/impossible/proof?id=3732) | 6 |
+| 96 | [Shutdown flush accounting](autoprize-shutdown-flush-accounting/README.md) | [#3734](https://autoprize.org/api/impossible/proof?id=3734) | 10 |
+| 97 | [Accepted-or-dropped accounting](autoprize-accepted-or-dropped-accounting/README.md) | [#3733](https://autoprize.org/api/impossible/proof?id=3733) | 6 |
+| 98 | [Timestamp clamping](autoprize-timestamp-clamping/README.md) | [#3736](https://autoprize.org/api/impossible/proof?id=3736) | 10 |
+| 99 | [Stale snapshot rejection](autoprize-stale-snapshot-rejection/README.md) | [#3735](https://autoprize.org/api/impossible/proof?id=3735) | 6 |
+| 100 | [Reader epoch gate](autoprize-reader-epoch-gate/README.md) | [#3737](https://autoprize.org/api/impossible/proof?id=3737) | 6 |
+| 101 | [Capped credit refill](autoprize-capped-credit-refill/README.md) | [#3738](https://autoprize.org/api/impossible/proof?id=3738) | 6 |
+| 102 | [Bounded insertion after eviction](autoprize-bounded-insertion-after-eviction/README.md) | [#3740](https://autoprize.org/api/impossible/proof?id=3740) | 6 |
+| 103 | [Bounded window increase](autoprize-bounded-window-increase/README.md) | [#3739](https://autoprize.org/api/impossible/proof?id=3739) | 6 |
+| 104 | [Flow credit balance](autoprize-flow-credit-balance/README.md) | [#3741](https://autoprize.org/api/impossible/proof?id=3741) | 6 |
+| 105 | [Upgrade gate bounds](autoprize-upgrade-gate-bounds/README.md) | [#3742](https://autoprize.org/api/impossible/proof?id=3742) | 10 |
+| 106 | [Deque head advancement](autoprize-deque-head-advancement/README.md) | [#3743](https://autoprize.org/api/impossible/proof?id=3743) | 6 |
+| 107 | [Priority aging cap](autoprize-priority-aging-cap/README.md) | [#3744](https://autoprize.org/api/impossible/proof?id=3744) | 6 |
+| 108 | [Audit append length](autoprize-audit-append-length/README.md) | [#3745](https://autoprize.org/api/impossible/proof?id=3745) | 10 |
+| 109 | [Two-update term bounds](autoprize-two-update-term-bounds/README.md) | [#3746](https://autoprize.org/api/impossible/proof?id=3746) | 6 |
 
 The original problem definitions are retrieved from AutoPrize at replay time. The accepted Lean solution files are published under the [MIT license](LICENSE); other repository material retains its existing terms.
 
