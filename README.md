@@ -4,7 +4,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**74 numbered evidence entries** · **16 frontier entries**
+**76 numbered evidence entries** · **16 frontier entries**
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
@@ -98,6 +98,8 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | ✅ | 72 | [AutoPrize: Cache capacity](results/software-verification/autoprize-cache-capacity/README.md) · [Challenge](https://autoprize.org/challenges/s2-mvcc-lsm-mvcc-gc-horizon-cache-cap-inv) | Proved for the stated model (first solve) | ○ | ○ | `Quot.sound`, `propext` (full challenge) | [Lean](results/software-verification/autoprize-cache-capacity/Solution.lean) · [Audit](results/software-verification/autoprize-cache-capacity/verification.txt) · [Accepted proof](https://autoprize.org/api/impossible/proof?id=3367) |
 | ✅ | 73 | [AutoPrize: Bloom-filter bitmask](results/software-verification/autoprize-bloom-filter-bitmask/README.md) · [Challenge](https://autoprize.org/challenges/s2-mvcc-lsm-btree-latch-crab-bloom-no-fn) | Proved for the stated model (first solve) | ○ | ○ | `Quot.sound`, `propext` (full challenge) | [Lean](results/software-verification/autoprize-bloom-filter-bitmask/Solution.lean) · [Audit](results/software-verification/autoprize-bloom-filter-bitmask/verification.txt) · [Accepted proof](https://autoprize.org/api/impossible/proof?id=3370) |
 | ✅ | 74 | [AutoPrize: Quorum arithmetic](results/software-verification/autoprize-quorum-arithmetic/README.md) · [Challenge](https://autoprize.org/challenges/s3-consensus-raft-commit-mono-byz-3f1) | Proved for the stated model (first solve) | ○ | ○ | `Quot.sound`, `propext` (full challenge) | [Lean](results/software-verification/autoprize-quorum-arithmetic/Solution.lean) · [Audit](results/software-verification/autoprize-quorum-arithmetic/verification.txt) · [Accepted proof](https://autoprize.org/api/impossible/proof?id=3369) |
+| ✅ | 75 | [AutoPrize: Message-pipeline audit completeness](results/software-verification/autoprize-message-audit-completeness/README.md) · [Challenge](https://autoprize.org/challenges/z1-closure-full-msg-eos-closure-audit) | Proved for the two-counter model (first solve) | ○ | ○ | `propext` (full challenge) | [Lean](results/software-verification/autoprize-message-audit-completeness/Solution.lean) · [Audit](results/software-verification/autoprize-message-audit-completeness/verification.txt) · [Accepted proof](https://autoprize.org/api/impossible/proof?id=3439) |
+| ✅ | 76 | [Durable journal under crash and retry](results/software-verification/durable-journal-crash-retry/README.md) · Standalone formalized model | Proved: exactly one durable record per committed ID after any finite event history, under atomic append | ● | ○ | `propext`, `Classical.choice`, `Quot.sound` (full stated model) | [Lean](results/software-verification/durable-journal-crash-retry/DurableJournal.lean) · [Replay](results/software-verification/durable-journal-crash-retry/verify.sh) · [Audit](results/software-verification/durable-journal-crash-retry/verification.txt) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 

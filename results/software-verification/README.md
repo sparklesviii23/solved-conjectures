@@ -1,6 +1,6 @@
 # AutoPrize Lean proofs
 
-11 accepted proofs (11 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 86; these challenges carry no cash award.
+12 accepted proofs (12 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 96; these challenges carry no cash award.
 
 | Ledger | Model | Accepted proof | Points |
 |---:|---|---|---:|
@@ -15,5 +15,10 @@
 | 72 | [Cache capacity](autoprize-cache-capacity/README.md) | [#3367](https://autoprize.org/api/impossible/proof?id=3367) | 6 |
 | 73 | [Bloom-filter bitmask](autoprize-bloom-filter-bitmask/README.md) | [#3370](https://autoprize.org/api/impossible/proof?id=3370) | 10 |
 | 74 | [Quorum arithmetic](autoprize-quorum-arithmetic/README.md) | [#3369](https://autoprize.org/api/impossible/proof?id=3369) | 10 |
+| 75 | [Message-pipeline audit completeness](autoprize-message-audit-completeness/README.md) | [#3439](https://autoprize.org/api/impossible/proof?id=3439) | 10 |
 
 The original problem definitions are retrieved from AutoPrize at replay time. The accepted Lean solution files are published under the [MIT license](LICENSE); other repository material retains its existing terms.
+
+## Separate verified model
+
+[Ledger #76: Durable journal under crash and retry](durable-journal-crash-retry/README.md) is locally kernel-checked, not an AutoPrize entry. It adds no leaderboard points.
