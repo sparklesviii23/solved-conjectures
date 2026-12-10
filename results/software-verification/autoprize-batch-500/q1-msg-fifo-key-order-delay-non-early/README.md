@@ -1,0 +1,9 @@
+# Per-Key Partition FIFO Order Guarantee: Delayed Job Non-Early Execution Gate
+
+**Proved for the AutoPrize model.** If now is earlier than the due time, the due-time boolean is false.
+
+[Original specification](https://autoprize.org/challenges/q1-msg-fifo-key-order-delay-non-early) · [Accepted proof](https://autoprize.org/api/impossible/proof?id=8739) · [Lean source](Solution.lean) · [Verification record](source.json)
+
+AutoPrize ratings: Very Hard. First accepted solve; 10 points. This verifies the standalone Lean statement, not deployed software.
+
+To replay from this directory, run `bash ../../verify-autoprize.sh .` with Lean 4.36.0, Python 3 and curl. The script retrieves the original specification and verifies its SHA-256 before compiling. The solution was developed with AI assistance and submitted as `sparklesviii23`. See the [MIT license](../../LICENSE).

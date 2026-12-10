@@ -1,0 +1,10 @@
+import Spec
+
+open Autoprize
+
+theorem solution : Autoprize.Statement := by
+  intro f n
+  simp only [PQuicMaxData0Send]
+  omega
+
+#print axioms solution

@@ -6,6 +6,8 @@ Each result links to its written proof, manuscript, or counterexample. Code, dat
 
 **529 numbered evidence entries** · **16 frontier entries**
 
+[AutoPrize batch: ledger entries #530–#1029](results/software-verification/autoprize-batch-500/README.md). These 500 accepted Lean challenge proofs are indexed separately from the table below.
+
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.

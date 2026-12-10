@@ -1,6 +1,8 @@
 # AutoPrize Lean proofs
 
-465 accepted proofs (446 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 3585; these challenges carry no cash award.
+965 archived accepted proofs (784 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The archived point total is 6,367; these challenges carry no cash award.
+
+**Latest batch:** [Ledger entries #530–#1029](autoprize-batch-500/README.md) contains 500 accepted proofs, 338 first solves and 2,782 points. The earlier entries are listed below.
 
 | Ledger | Model | Accepted proof | Points |
 |---:|---|---|---:|
