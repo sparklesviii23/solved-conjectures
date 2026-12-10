@@ -1,6 +1,6 @@
 # AutoPrize Lean proofs
 
-45 accepted proofs (43 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 320; these challenges carry no cash award.
+55 accepted proofs (53 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 408; these challenges carry no cash award.
 
 | Ledger | Model | Accepted proof | Points |
 |---:|---|---|---:|
@@ -49,22 +49,19 @@
 | 107 | [Priority aging cap](autoprize-priority-aging-cap/README.md) | [#3744](https://autoprize.org/api/impossible/proof?id=3744) | 6 |
 | 108 | [Audit append length](autoprize-audit-append-length/README.md) | [#3745](https://autoprize.org/api/impossible/proof?id=3745) | 10 |
 | 109 | [Two-update term bounds](autoprize-two-update-term-bounds/README.md) | [#3746](https://autoprize.org/api/impossible/proof?id=3746) | 6 |
+| 110 | [The Audit Shadow](autoprize-audit-shadow/README.md) | [#4030](https://autoprize.org/api/impossible/proof?id=4030) | 10 |
+| 111 | [The Quota Citadel](autoprize-quota-citadel/README.md) | [#4028](https://autoprize.org/api/impossible/proof?id=4028) | 10 |
+| 112 | [The Vanishing Page Cache](autoprize-vanishing-page-cache/README.md) | [#4029](https://autoprize.org/api/impossible/proof?id=4029) | 10 |
+| 113 | [The One-Write Paradox](autoprize-one-write-paradox/README.md) | [#4027](https://autoprize.org/api/impossible/proof?id=4027) | 6 |
+| 114 | [The Labyrinth Budget](autoprize-labyrinth-budget/README.md) | [#4031](https://autoprize.org/api/impossible/proof?id=4031) | 6 |
+| 115 | [The Saturating Vault](autoprize-saturating-vault/README.md) | [#4033](https://autoprize.org/api/impossible/proof?id=4033) | 6 |
+| 116 | [The Split-Brain Barrier](autoprize-split-brain-barrier/README.md) | [#4032](https://autoprize.org/api/impossible/proof?id=4032) | 10 |
+| 117 | [The Refinement Relay](autoprize-refinement-relay/README.md) | [#4034](https://autoprize.org/api/impossible/proof?id=4034) | 10 |
+| 118 | [The Last-Reference Lock](autoprize-last-reference-lock/README.md) | [#4035](https://autoprize.org/api/impossible/proof?id=4035) | 10 |
+| 119 | [The Replica Horizon](autoprize-replica-horizon/README.md) | [#4036](https://autoprize.org/api/impossible/proof?id=4036) | 10 |
 
 The original problem definitions are retrieved from AutoPrize at replay time. The accepted Lean solution files are published under the [MIT license](LICENSE); other repository material retains its existing terms.
 
 ## Separate verified model
 
 [Ledger #76: Durable journal under crash and retry](durable-journal-crash-retry/README.md) is locally kernel-checked, not an AutoPrize entry. It adds no leaderboard points.
-
-## Ten locally verified proofs awaiting AutoPrize review
-
-- [The Audit Shadow](autoprize-audit-shadow/README.md)
-- [The Quota Citadel](autoprize-quota-citadel/README.md)
-- [The Vanishing Page Cache](autoprize-vanishing-page-cache/README.md)
-- [The One-Write Paradox](autoprize-one-write-paradox/README.md)
-- [The Labyrinth Budget](autoprize-labyrinth-budget/README.md)
-- [The Saturating Vault](autoprize-saturating-vault/README.md)
-- [The Split-Brain Barrier](autoprize-split-brain-barrier/README.md)
-- [The Refinement Relay](autoprize-refinement-relay/README.md)
-- [The Last-Reference Lock](autoprize-last-reference-lock/README.md)
-- [The Replica Horizon](autoprize-replica-horizon/README.md)
