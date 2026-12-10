@@ -1,6 +1,6 @@
 # AutoPrize Lean proofs
 
-15 accepted proofs (13 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 112; these challenges carry no cash award.
+25 accepted proofs (23 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 176; these challenges carry no cash award.
 
 | Ledger | Model | Accepted proof | Points |
 |---:|---|---|---:|
@@ -19,6 +19,16 @@
 | 77 | [Balanced node split](autoprize-balanced-node-split/README.md) | [#3559](https://autoprize.org/api/impossible/proof?id=3559) | 5 |
 | 78 | [Clock merge](autoprize-clock-merge/README.md) | [#3560](https://autoprize.org/api/impossible/proof?id=3560) | 5 |
 | 79 | [Snapshot visibility](autoprize-snapshot-visibility/README.md) | [#3558](https://autoprize.org/api/impossible/proof?id=3558) | 6 |
+| 80 | [Newest-version selection](autoprize-newest-version-selection/README.md) | [#3630](https://autoprize.org/api/impossible/proof?id=3630) | 6 |
+| 81 | [Disjoint storage ranges](autoprize-disjoint-storage-ranges/README.md) | [#3632](https://autoprize.org/api/impossible/proof?id=3632) | 6 |
+| 82 | [Commit index monotonicity](autoprize-commit-index-monotonicity/README.md) | [#3629](https://autoprize.org/api/impossible/proof?id=3629) | 6 |
+| 83 | [Two-choice load selection](autoprize-two-choice-load-selection/README.md) | [#3631](https://autoprize.org/api/impossible/proof?id=3631) | 6 |
+| 84 | [Durability acknowledgment gate](autoprize-durability-acknowledgment-gate/README.md) | [#3644](https://autoprize.org/api/impossible/proof?id=3644) | 10 |
+| 85 | [Three-stage queue bound](autoprize-three-stage-queue-bound/README.md) | [#3642](https://autoprize.org/api/impossible/proof?id=3642) | 6 |
+| 86 | [Flush eligibility monotonicity](autoprize-flush-eligibility-monotonicity/README.md) | [#3641](https://autoprize.org/api/impossible/proof?id=3641) | 6 |
+| 87 | [Unanimous vote gate](autoprize-unanimous-vote-gate/README.md) | [#3643](https://autoprize.org/api/impossible/proof?id=3643) | 6 |
+| 88 | [Strict log-sequence growth](autoprize-strict-log-sequence-growth/README.md) | [#3649](https://autoprize.org/api/impossible/proof?id=3649) | 6 |
+| 89 | [Composing nonincreasing stages](autoprize-composing-nonincreasing-stages/README.md) | [#3650](https://autoprize.org/api/impossible/proof?id=3650) | 6 |
 
 The original problem definitions are retrieved from AutoPrize at replay time. The accepted Lean solution files are published under the [MIT license](LICENSE); other repository material retains its existing terms.
 
