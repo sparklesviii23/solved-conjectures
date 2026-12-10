@@ -1,6 +1,6 @@
 # AutoPrize Lean proofs
 
-12 accepted proofs (12 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 96; these challenges carry no cash award.
+15 accepted proofs (13 first solves) by `sparklesviii23`, independently checked by AutoPrize's Lean 4.36.0 kernel. These are proofs of standalone challenge models, not research-conjecture resolutions or verification of production software. The point total is 112; these challenges carry no cash award.
 
 | Ledger | Model | Accepted proof | Points |
 |---:|---|---|---:|
@@ -16,6 +16,9 @@
 | 73 | [Bloom-filter bitmask](autoprize-bloom-filter-bitmask/README.md) | [#3370](https://autoprize.org/api/impossible/proof?id=3370) | 10 |
 | 74 | [Quorum arithmetic](autoprize-quorum-arithmetic/README.md) | [#3369](https://autoprize.org/api/impossible/proof?id=3369) | 10 |
 | 75 | [Message-pipeline audit completeness](autoprize-message-audit-completeness/README.md) | [#3439](https://autoprize.org/api/impossible/proof?id=3439) | 10 |
+| 77 | [Balanced node split](autoprize-balanced-node-split/README.md) | [#3559](https://autoprize.org/api/impossible/proof?id=3559) | 5 |
+| 78 | [Clock merge](autoprize-clock-merge/README.md) | [#3560](https://autoprize.org/api/impossible/proof?id=3560) | 5 |
+| 79 | [Snapshot visibility](autoprize-snapshot-visibility/README.md) | [#3558](https://autoprize.org/api/impossible/proof?id=3558) | 6 |
 
 The original problem definitions are retrieved from AutoPrize at replay time. The accepted Lean solution files are published under the [MIT license](LICENSE); other repository material retains its existing terms.
 
