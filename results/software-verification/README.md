@@ -55,3 +55,16 @@ The original problem definitions are retrieved from AutoPrize at replay time. Th
 ## Separate verified model
 
 [Ledger #76: Durable journal under crash and retry](durable-journal-crash-retry/README.md) is locally kernel-checked, not an AutoPrize entry. It adds no leaderboard points.
+
+## Ten locally verified proofs awaiting AutoPrize review
+
+- [The Audit Shadow](autoprize-audit-shadow/README.md)
+- [The Quota Citadel](autoprize-quota-citadel/README.md)
+- [The Vanishing Page Cache](autoprize-vanishing-page-cache/README.md)
+- [The One-Write Paradox](autoprize-one-write-paradox/README.md)
+- [The Labyrinth Budget](autoprize-labyrinth-budget/README.md)
+- [The Saturating Vault](autoprize-saturating-vault/README.md)
+- [The Split-Brain Barrier](autoprize-split-brain-barrier/README.md)
+- [The Refinement Relay](autoprize-refinement-relay/README.md)
+- [The Last-Reference Lock](autoprize-last-reference-lock/README.md)
+- [The Replica Horizon](autoprize-replica-horizon/README.md)
