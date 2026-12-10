@@ -27,5 +27,7 @@ for path, data, key in [
     (tmp/path).write_bytes(data)
 PY
 cd "$d"
-lean -DwarningAsError=true -o Spec.olean Spec.lean
+# Some unchanged upstream specs name unused binders. Keep all other
+# spec warnings and every solution warning fatal.
+lean -Dlinter.unusedVariables=false -DwarningAsError=true -o Spec.olean Spec.lean
 LEAN_PATH=. lean -DwarningAsError=true Solution.lean
