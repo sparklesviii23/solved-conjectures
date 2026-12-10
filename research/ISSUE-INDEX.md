@@ -56,5 +56,6 @@ Where multiple catalog entries share one proof project, their individual landing
 | — | [Winter’s strong polytope rigidity conjecture](../research/winter-polytope-rigidity/README.md) | [#14](https://github.com/sparklesviii23/solved-conjectures/issues/14) | Open or partial |
 | — | [N22 qutrit visibility and the seven-ray reduction](hesse-n22/README.md) | [#43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | Open |
 | — | [N22 four-dimensional flagged Hesse extremality](hesse-n22/README.md) | [#44](https://github.com/sparklesviii23/solved-conjectures/issues/44) | Open |
+| 1030 | [Erdős–Fajtlowicz four-vertex common-neighbor question](../results/graph-theory/erdos-fajtlowicz-i4/README.md) | [#58](https://github.com/sparklesviii23/solved-conjectures/issues/58) | Disproved at the scope stated in the Issue |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).
