@@ -1,0 +1,69 @@
+# Draft contribution for Open Quantum Problems N22 (not submitted)
+
+**Status: draft for the repository owner's approval. Nothing has been posted upstream.** The owner must read it, decide whether to submit, and tick the two confirmation boxes personally. The headings below are the exact field labels of the live form `.github/ISSUE_TEMPLATE/contribution.yml` (upstream `main` at `a76caee`, read 2026-12-12; recheck before submitting).
+
+Suggested issue title (form placeholder `[ID]: short description`):
+
+> [N22]: Self-contained proofs of v₃ ≥ 141/200 and v₄ ≥ 3/5 (follow-up to #89), and v₃ ≥ 19/25
+
+---
+
+### Catalogue entry
+
+N22
+
+### Type of contribution
+
+Partial progress
+
+### Result
+
+This is a follow-up to the closed issue #89 and to its [review](https://github.com/jpbruneton/open_quantum_problems/issues/89#issuecomment-7463309155). The review suggested a single self-contained write-up of the 141/200 and 3/5 proofs. The linked paper provides it and also proves a stronger qutrit bound.
+
+Notation: for a finite POVM $E=(E_a)$ on $\mathbb C^d$ with effects of any rank, $D_v(E_a)=vE_a+(1-v)\operatorname{tr}(E_a)I/d$; $v^*(E)$ is the largest $v$ for which $D_v(E)$ is a convex mixture of projective measurements followed by classical post-processing; $v_d=\inf_E v^*(E)$ over all finite POVMs.
+
+1. **Self-contained replacement for #89 (Part I of the paper).** Complete proofs of $v_3\ge 141/200$ and $v_4\ge 3/5$ in one contiguous block. The block states every inequality behind the 10 qutrit and 16 ququart rational profiles, with indexed tables, the cell counts (661 ququart cells, recounted from the data), and a worked example per family. It also proves the separate qutrit bound $v_3\ge 7/10$ that the ququart transfer applies on a three-dimensional complement, and it shows why both identity coefficients equal $1/10$. It explains the small-minimum cutoffs $7/20$ and $43/100$. Stale note titles ("0.59", "0.702") are corrected in a table. The scope of the ququart result is unchanged: every finite POVM on $\mathbb C^4$.
+2. **Improved qutrit bound (Part II): $v_3\ge 19/25=0.76$** for every finite qutrit POVM, of any ranks and number of outcomes. The proof reduces a failure to at most nine rank-one contacts, sums 290 signed coefficients over ordered triples, and checks positive Gram blocks, conditional matrix squares over the seven completions of each ordered pair, signed transfers and exact error charges. The exact net margin is $14837787123729201/19703248369745920>0$ in certificate units. A second, independent coefficient set gives $1137500628808064973/1379227385882214400>0$. Separate certificates give $3/4$ and $151/200$. The #89 bounds are proved separately in Part I, not derived from 19/25.
+3. **Other results, each with its exact scope (Parts III–IV).** A sharp bound for the polar objective, with equality exactly at Hesse configurations; local theorems and quantitative stability at the Hesse visibility $(1+4\cos(\pi/9))/6$; restricted bounds (few outcomes, jointly real inputs, contact-level conditions); and an independent derivation of the flagged-Hesse threshold $t_4$, with the same sextic as 0xVora (#67), who has priority. The polar and local results concern restricted objectives or neighbourhoods. They are not bounds on $v_3$.
+
+**Relation to the entry.** All results are partial progress. The best proved bounds become $19/25\le v_3\le(1+4\cos(\pi/9))/6$ and $3/5\le v_4\le t_4$. Both optimality conjectures remain open. The remaining gaps are $0.76$ versus $0.79313$ for qutrits and $0.6$ versus $0.78233$ for ququarts.
+
+### Fixed link to the source
+
+{{PAPER_PDF_PERMALINK}} (paper, pinned to commit {{COMMIT}}; landing page with all links: {{LANDING_PERMALINK}})
+
+### Lean formalization (optional)
+
+{{LEAN_PERMALINK}} — Lean `v4.34.0-rc1`, mathlib `de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11`, pinned by `lake-manifest.json`.
+
+**Partial formalization; no headline bound is formalized.** Formalized without `sorry`, axioms limited to `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` in CI):
+{{LEAN_COVERAGE_LIST}}
+
+Not formalized: the strategy constructions of the 141/200, 3/5 and 19/25 proofs, the derivation of their polynomial inequalities, and verified checkers for their certificates. The statements `UniversalAt 3 (141/200)`, `UniversalAt 4 (3/5)` and `UniversalAt 3 (19/25)` are defined but not proved in Lean.
+
+### Verification and reproducibility (optional)
+
+Every certificate has a stand-alone verifier (Python 3.10+, standard library only). Run each from an empty directory with assertions enabled; `R` is `research/hesse-n22/workspace/try` in a checkout of {{COMMIT}}:
+
+```sh
+cd "$(mktemp -d)"
+python3 -ISB "$R/free-mass-cover/recovery/conditional-pair/verify_conditional_pair.pyz"   # 141/200
+python3 -ISB "$R/free-mass-cover/ququart/transfer/verify_transfer.pyz"                    # 7/10 and 3/5
+python3 -ISB "$R/qutrit-three-quarters/replay.py" "$R/qutrit-beyond755/v760.gz" 19/25     # 19/25
+python3 -ISB "$R/qutrit-beyond755/affine_check.py" "$R/qutrit-beyond755/affine760.gz" 19/25
+```
+
+Expected final lines: `Unrestricted qutrit projective simulability certified at 141/200`; `Unrestricted ququart projective simulability certified at 3/5.`; `visibility 19/25 net 14837787123729201/19703248369745920` then `PASS`; `visibility 19/25 net 1137500628808064973/1379227385882214400` then `PASS`. Measured on GitHub Actions: 53 s, 60 s, 23 s and 25 s, each under 110 MB.
+
+The paper's Section "Certificates and reproducibility" lists all commands and SHA-256 digests. Continuous integration ({{CI_RUN_LINK}}) checks the frozen input digests, replays every verifier from empty directories, builds the Lean project, runs the axiom audit and builds the PDF. Deliberately corrupted certificates are rejected; the logs are in `n22-package/replay/`.
+
+### AI-use statement
+
+{{AI_STATEMENT — owner to confirm}} Proposed text: The research used AI systems under my direction: ChatGPT and Codex (as stated in #89) and other AI agents, including Claude, for exploration, numerical search, certificate generation, verifier code and working notes. The self-contained paper, the proof reconstruction and audit, the replays and corruption tests, the Lean formalization and the CI were produced with Claude Code (Claude Opus 5.5) under my direction. I reviewed the submission.
+
+### Confirmation
+
+- [ ] The linked source is public, and it has not been withdrawn by its authors.
+- [ ] I agree that my contribution is published under the repository's licenses (CC BY 4.0 for content, MIT for code), and I have the right to submit it.
+
+*(Left unticked on purpose: only the repository owner can make these confirmations.)*

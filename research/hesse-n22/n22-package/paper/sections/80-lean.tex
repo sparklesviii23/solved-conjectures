@@ -1,0 +1,27 @@
+\section{Lean formalization}
+\label{sec:lean}
+
+\subsection{Project}
+
+The directory \texttt{n22-package/lean} is a Lake project pinned to Lean \texttt{v4.34.0-rc1} and mathlib commit \texttt{de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11}. The file \texttt{lake-manifest.json} pins every dependency. Build it with
+\begin{center}
+\texttt{lake exe cache get \&\& lake build \&\& lake env lean audit/Audit.lean}
+\end{center}
+The last command prints the axioms of every public theorem. Continuous integration runs these commands from a fresh checkout on every push.
+
+\subsection{Formal definitions}
+
+The formal objects match Section~\ref{sec:definitions} exactly. Effects are elements of \texttt{Matrix (Fin d) (Fin d) ℂ}. A measurement \texttt{N22.Measurement d Ω} has positive semidefinite effects summing to the identity, for an arbitrary finite type \texttt{Ω}; no rank or size condition is imposed. Depolarization is \texttt{N22.depol d v X = v • X + ((1-v)/d) • (tr X • 1)}. A labelled basis is a unitary matrix together with an arbitrary map \texttt{Fin d → Ω}; repeated and unused labels are allowed. \texttt{N22.Sim d Ω} is the real convex hull of all labelled-basis measurements. The statement $v_d\ge v$ is
+\begin{center}
+\texttt{N22.UniversalAt d v := ∀ (Ω : Type) [Fintype Ω] [DecidableEq Ω] (E : Measurement d Ω), (fun a => depol d v (E.eff a)) ∈ Sim d Ω}.
+\end{center}
+
+\subsection{Coverage}
+
+Table~\ref{tab:lean-coverage} lists every paper statement with a Lean counterpart and its status. ``Proved'' means that the declaration compiles without \texttt{sorry} and that \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No declaration uses \texttt{native\_decide} or any custom axiom.
+
+\input{tables/lean-coverage.tex}
+
+\subsection{What is not formalized}
+
+The three headline bounds are not formalized. The Lean statements \texttt{UniversalAt 3 (141/200)}, \texttt{UniversalAt 4 (3/5)} and \texttt{UniversalAt 3 (19/25)} are stated in the coverage table but have no Lean proof. The missing parts are the strategy constructions of Parts~I and~II, the derivation of the polynomial inequalities from them, and verified checkers for the certificates. Until these compile with the hypotheses above, this paper does not claim a formal proof of any bound on $v_3$ or $v_4$.

@@ -35,3 +35,9 @@ Lead writes: sections/00-front, 10-intro, 20-foundations (contact reduction, lab
 ## Log
 
 - 2026-12-12: checkout, branch, hashes, skeleton, agents launched.
+- 2026-12-12 13:48Z: CI run 48981721928 all 14 jobs green (13 replays + Lean). Logs in replay/ci-48981721928/. Nets confirmed: 19/25 14837787123729201/19703248369745920; affine 1137500628808064973/1379227385882214400; 3/4 662726296582250139/22517998136852480; 151/200 211971359341989283090371/19386420135960405606400.
+- Missing-at-a8257b9 files (verify_free_mass_cover.pyz, low-outcome nodes, ternary_nodes.json, verify_global.pyz, verify_low_outcome.pyz) recovered from release hesse-research-2026-12-02 via tools/fetch_release_files.py (range reads, SHA-256 vs release manifest). CI job replay-release added (run 48983225677).
+- Inventory agent done (CLAIMS.md 137 rows, 70-restricted, 90-ledger, refs.bib). 19/25 agent done (50-qutrit-1925.tex; k760 exports byte-identical to v760, so verifyk is an implementation cross-check only).
+- Lead wrote main.tex, 00-abstract, 10-intro, 20-foundations, 29/49 Part I brackets, 80-lean (skeleton), 85-repro, 95-limitations, SUBMISSION.md, FOLLOWUP-89.md (placeholders {{...}} to fill at publication).
+- Lean agents launched: leanreduction (Compact, Helstrom, Reduction), leantests (TraceOne, Tests, Hesse).
+- TODO at end: update lean-coverage table, ledger rows for release replays, landing README, paper CI job, issue #43/#44 comments, fill placeholders, recheck upstream form/entry.

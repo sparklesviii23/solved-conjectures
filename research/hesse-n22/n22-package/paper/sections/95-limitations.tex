@@ -1,0 +1,30 @@
+\section{Limitations, attribution and AI use}
+\label{sec:limitations}
+
+\subsection{Limitations}
+
+\begin{enumerate}
+\item \emph{Open problems.} The conjectures $v_3=\vHesse$ and $v_4=\tfour$ are open. The universal lower bounds $19/25$ and $3/5$ are below the conjectured values $\vHesse\approx0.79313$ and $\tfour\approx0.78233$.
+\item \emph{Polar and local results are not universal bounds.} Theorem~\ref{thm:sharp-polar} concerns the polar objective, which restricts the strategies to polar bases of triples. Theorems~\ref{thm:hesse-local} and~\ref{thm:polar-stability} concern neighbourhoods of Hesse configurations. None of them implies $v_3=\vHesse$.
+\item \emph{Fixed-measurement thresholds.} Theorem~\ref{thm:flagged-hesse-threshold} determines $\vstar$ of one measurement. It gives an upper bound on $v_4$, not a lower bound.
+\item \emph{Computer assistance.} The universal bounds depend on finite exact certificates. The certificates are checked by stand-alone Python programs in rational and integer arithmetic. A referee who accepts the written reductions must also accept that the programs implement the stated checks. Section~\ref{sec:repro} describes each check, and the verifiers are short enough to read. The Lean project (Section~\ref{sec:lean}) does not yet check these certificates.
+\item \emph{Partial formalization.} The Lean project covers the definitions and the parts listed in Table~\ref{tab:lean-coverage}. No headline bound of this paper is formalized end to end.
+\item \emph{Missing data in the snapshot.} Some historical restricted results use data files that are absent from commit \texttt{a8257b9} but present in the public release \texttt{hesse-research-2026-12-02}. Section~\ref{sec:repro} explains how the replay fetches them and checks their digests. All of these results lie at or below $19/25$ and follow from Theorem~\ref{thm:qutrit-1925}.
+\item \emph{No peer review.} This paper has not been peer reviewed.
+\end{enumerate}
+
+\subsection{Attribution}
+
+The problem and the conjectured values are due to Cobucci et al.~\cite{Cobucci2026}. The simulation framework is due to Oszmaniec et al.~\cite{Oszmaniec2017} and Guerini et al.~\cite{Guerini2017}. The qubit value is credited to Hirsch et al.~\cite{Hirsch2017}. The dimension-independent bounds are due to Kotowski and Oszmaniec~\cite{Kotowski2025} and Wang~\cite{Wang2026Quarter}. The bound $v_d\ge2/d-(2-\sqrt2)/(2(d-1))$, the exact sextic for the flagged Hesse measurement, and the flagged Weyl--Heisenberg results are due to 0xVora~\cite{Vora2026}. The Weyl--Heisenberg qutrit result and the rigorous upper bound $v_3\le\vHesse$ recorded by the catalogue are due to Wang~\cite{Wang2026WH}. The derivation of the flagged Hesse threshold in Section~\ref{sec:flagged-hesse} is independent of~\cite{Vora2026} and reaches the same polynomial; it is a confirmation, not a priority claim.
+
+All other results in this paper are from the research archive of the GitHub user \texttt{sparklesviii23}. The ledger in Section~\ref{sec:ledger} gives the date and source of each result. The catalogue maintainer's review of issue~\#89 is cited for its factual content only. It is not an endorsement of this paper.
+
+\subsection{AI-use statement}
+\label{sec:ai-use}
+
+AI systems were used throughout, under the direction of the repository owner.
+\begin{itemize}
+\item \emph{Research.} The issue~\#89 submission states that ChatGPT and Codex were used for exploration and verification code. The research archive also records work by other AI agents, including Claude. These systems proposed strategies, ran numerical searches, generated certificates and wrote the verifiers and working notes.
+\item \emph{This paper and package.} Claude Code (model Claude Opus~5.5) reconstructed the proofs from the archive, rechecked each step against the code and data, wrote the text of this paper, ran the replays and corruption tests, wrote the Lean project, and prepared the continuous-integration checks.
+\end{itemize}
+AI use is not evidence for or against correctness. The exact certificates, the replay logs and the Lean build are the evidence. The repository owner is responsible for the content.

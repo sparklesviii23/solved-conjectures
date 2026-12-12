@@ -1,0 +1,255 @@
+\section{Definitions and elementary facts}
+\label{sec:definitions}
+
+This section fixes the objects of the problem. All later results use these definitions without change.
+
+\subsection{Measurements, depolarization and projective simulation}
+
+Fix an integer $d\ge 2$. Let $\Herm_d$ denote the real vector space of Hermitian $d\times d$ complex matrices with the inner product $\ip{X}{Y}=\tr(XY)$. Write $X\succeq0$ when $X$ is positive semidefinite.
+
+\begin{definition}[Measurement]\label{def:measurement}
+Let $\Omega$ be a nonempty finite set. A \emph{measurement} on $\C^d$ with outcome set $\Omega$ is a tuple $E=(E_a)_{a\in\Omega}$ of matrices $E_a\succeq0$ with $\sum_{a\in\Omega}E_a=\Id$.
+\end{definition}
+
+The definition puts no restriction on the ranks of the effects $E_a$ or on the size of $\Omega$. An effect may be zero. A zero effect is an \emph{unused label}.
+
+\begin{definition}[Depolarization]\label{def:depolarization}
+For $v\in[0,1]$ and $X\in\Herm_d$ put
+\[
+ \Dv{v}{X}=vX+(1-v)\tr(X)\,\Id/d .
+\]
+For a measurement $E$ write $D_v(E)=(\Dv{v}{E_a})_{a\in\Omega}$. The number $v$ is the \emph{visibility}. The number $\alpha=(1-v)/d$ is the \emph{offset}.
+\end{definition}
+
+\begin{lemma}[Algebra of depolarization]\label{lem:depol-algebra}
+Let $v,w\in[0,1]$ and $X,Y\in\Herm_d$.
+\begin{enumerate}
+\item $D_v$ is real-linear and $\tr\Dv{v}{X}=\tr X$.
+\item $\tr(Y\,\Dv{v}{X})=\tr(\Dv{v}{Y}\,X)$.
+\item $D_w\circ D_v=D_{wv}$.
+\item If $v>0$, then $D_v$ is invertible and $D_v^{-1}(Y)=\big(Y-(1-v)\tr(Y)\Id/d\big)/v$.
+\item If $E$ is a measurement, then $D_v(E)$ is a measurement with the same outcome set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Item 1 is immediate. For item 2, both sides equal $v\tr(XY)+(1-v)\tr(X)\tr(Y)/d$. For item 3,
+$D_w(D_v(X))=wvX+\big(w(1-v)+(1-w)\big)\tr(X)\Id/d$ and $w(1-v)+1-w=1-wv$. For item 4, apply $D_v$ to the right-hand side and use item 1. For item 5, $\Dv{v}{E_a}$ is a nonnegative combination of $E_a\succeq0$ and $\tr(E_a)\Id\succeq0$, and $\sum_a\Dv{v}{E_a}=v\Id+(1-v)\tr(\Id)\Id/d=\Id$.
+\end{proof}
+
+\begin{definition}[Labelled basis]\label{def:labelled-basis}
+A \emph{labelled basis} $(x,\ell)$ consists of an orthonormal basis $x=(x_1,\dots,x_d)$ of $\C^d$ and a map $\ell:\{1,\dots,d\}\to\Omega$. Its \emph{labelled-basis measurement} is
+\[
+ \Pi^{x,\ell}_a=\sum_{j:\,\ell(j)=a}x_jx_j^{*}\qquad(a\in\Omega).
+\]
+\end{definition}
+
+The map $\ell$ need not be injective. Two columns with the same label form a \emph{repeated label}. A label outside the image of $\ell$ has the zero effect.
+
+\begin{definition}[Projective simulation]\label{def:simulation}
+The \emph{projective-simulable set} $\Sim_d(\Omega)$ is the convex hull of all labelled-basis measurements with outcome set $\Omega$. A measurement $F$ with outcome set $\Omega$ is \emph{projectively simulable} if $F\in\Sim_d(\Omega)$.
+\end{definition}
+
+The usual definition uses projective measurements of arbitrary rank and classical post-processing. Lemma~\ref{lem:sim-equivalent} shows that the two definitions agree.
+
+\begin{definition}[Refinement and post-processing]\label{def:postprocessing}
+A \emph{projective measurement} is a measurement $Q=(Q_k)_{k\in K}$ whose effects are orthogonal projectors. A \emph{refinement} of $Q$ is a projective measurement $Q'=(Q'_{k'})_{k'\in K'}$ together with a map $\rho:K'\to K$ such that $Q_k=\sum_{\rho(k')=k}Q'_{k'}$. A \emph{classical post-processing} from $K$ to $\Omega$ is a stochastic matrix $q(a\mid k)\ge0$ with $\sum_a q(a\mid k)=1$. It maps $Q$ to the measurement $\big(\sum_k q(a\mid k)Q_k\big)_{a\in\Omega}$.
+\end{definition}
+
+\begin{lemma}[Equivalent descriptions of $\Sim_d(\Omega)$]\label{lem:sim-equivalent}
+A measurement $F$ with outcome set $\Omega$ lies in $\Sim_d(\Omega)$ if and only if $F$ is a finite convex combination of measurements obtained from projective measurements by classical post-processing.
+\end{lemma}
+
+\begin{proof}
+A labelled-basis measurement is the projective measurement $(x_jx_j^*)_j$ followed by the deterministic post-processing $q(a\mid j)=[\ell(j)=a]$. This proves one inclusion. For the other inclusion it suffices, by convexity, to treat one projective measurement $Q=(Q_k)_{k\in K}$ with one post-processing $q$. Choose an orthonormal basis of the range of each $Q_k$. The ranges are mutually orthogonal and span $\C^d$, so the union is an orthonormal basis $x$ with a map $\kappa:\{1,\dots,d\}\to K$ that records the range of each vector. For a map $f:K\to\Omega$ put $\mu(f)=\prod_{k\in K}q(f(k)\mid k)$. This is a probability distribution on the finite set $\Omega^K$ with marginals $\sum_{f:\,f(k)=a}\mu(f)=q(a\mid k)$. Then
+\[
+ \sum_k q(a\mid k)Q_k=\sum_k\sum_{f:\,f(k)=a}\mu(f)\sum_{j:\,\kappa(j)=k}x_jx_j^*
+ =\sum_f\mu(f)\,\Pi^{x,f\circ\kappa}_a .
+\]
+The right-hand side is a convex combination of labelled-basis measurements.
+\end{proof}
+
+\begin{lemma}[Compactness]\label{lem:compact}
+$\Sim_d(\Omega)$ is a compact convex subset of $\Herm_d^{\Omega}$, and every element is a measurement.
+\end{lemma}
+
+\begin{proof}
+The set of labelled-basis measurements is the image of the compact set $U(d)\times\Omega^{\{1,\dots,d\}}$ under a continuous map. It is therefore compact. In a finite-dimensional real vector space the convex hull of a compact set is compact, by Carath\'eodory's theorem. Each labelled-basis measurement is a measurement, and the set of measurements is convex.
+\end{proof}
+
+\begin{lemma}[Downward closure and monotonicity]\label{lem:mono}
+Let $F\in\Sim_d(\Omega)$ and $t\in[0,1]$. Then $D_t(F)\in\Sim_d(\Omega)$. Consequently, if $D_v(E)\in\Sim_d(\Omega)$ and $0\le v'\le v$, then $D_{v'}(E)\in\Sim_d(\Omega)$.
+\end{lemma}
+
+\begin{proof}
+By linearity it suffices to treat $F=\Pi^{x,\ell}$. Let $c$ be the cyclic shift $j\mapsto j+1$ modulo $d$ on $\{1,\dots,d\}$, and let $n_a=\abs{\ell^{-1}(a)}$. For each $j$ the map $k\mapsto \ell(c^k(j))$, $k=0,\dots,d-1$, takes the value $a$ exactly $n_a$ times. Hence
+\[
+ \frac1d\sum_{k=0}^{d-1}\Pi^{x,\ell\circ c^k}_a=\frac1d\sum_j n_a\,x_jx_j^*=\frac{n_a}{d}\Id=\frac{\tr\Pi^{x,\ell}_a}{d}\Id .
+\]
+Therefore $D_t(\Pi^{x,\ell})=t\,\Pi^{x,\ell}+(1-t)\,d^{-1}\sum_k\Pi^{x,\ell\circ c^k}$, a convex combination of labelled-basis measurements. For the second statement, the case $v'=0$ follows from the first statement with $t=0$ applied to $D_v(E)$, because $D_0\circ D_v=D_0$. For $v'>0$ use $D_{v'}=D_{v'/v}\circ D_v$ (Lemma~\ref{lem:depol-algebra}).
+\end{proof}
+
+\begin{definition}[Threshold and universal visibility]\label{def:universal-visibility}
+For a measurement $E$ put $\vstar(E)=\max\{v\in[0,1]:D_v(E)\in\Sim_d(\Omega)\}$. Put
+\[
+ v_d=\inf\{\vstar(E): E\text{ a measurement on }\C^d\text{ with a finite outcome set}\}.
+\]
+\end{definition}
+
+The maximum exists: $D_0(E)\in\Sim_d(\Omega)$ by Lemma~\ref{lem:mono}, and the set of admissible $v$ is closed by Lemma~\ref{lem:compact} and continuity of $v\mapsto D_v(E)$. By Lemma~\ref{lem:mono} the admissible set is the interval $[0,\vstar(E)]$. Hence $v_d\ge v$ holds if and only if $D_v(E)\in\Sim_d(\Omega)$ for every finite measurement $E$. All lower bounds in this paper are proved in this second form.
+
+\begin{remark}[Four kinds of statements]\label{rem:kinds}
+This paper keeps four kinds of statements apart.
+\begin{enumerate}
+\item A \emph{universal bound} is a statement $v_d\ge v$. It covers every finite measurement on $\C^d$.
+\item A \emph{restricted bound} is a statement $\vstar(E)\ge v$ for every $E$ in a stated class, for example measurements with at most five outcomes.
+\item A \emph{fixed-measurement threshold} is the exact value of $\vstar(E_0)$ for one measurement $E_0$. It gives the upper bound $v_d\le\vstar(E_0)$.
+\item A \emph{conjectured optimum} is a conjectured equality $v_d=\vstar(E_0)$.
+\end{enumerate}
+\end{remark}
+
+\section{Reduction to contact systems}
+\label{sec:reduction}
+
+This section proves that a failure of projective simulation produces a finite system of at most $d^2$ rank-one contacts with positive semidefinite costs. Every universal bound in this paper is proved by excluding such systems.
+
+\begin{definition}[Contact system]\label{def:contact-system}
+Fix $d$ and $v\in(0,1]$, and put $\alpha=(1-v)/d$. A \emph{contact system} of size $n$ consists of
+\begin{enumerate}
+\item unit vectors $\psi_1,\dots,\psi_n\in\C^d$ with \emph{contact rays} $P_i=\psi_i\psi_i^*$,
+\item \emph{contact weights} $p_i>0$ with $\sum_ip_iP_i=\Id/d$ (hence $\sum_ip_i=1$ and $p_i\le1/d$),
+\item \emph{costs} $A_i\succeq0$ with $A_iP_i=0$; write $s_i=\tr A_i$.
+\end{enumerate}
+The costs are \emph{normalized} if $\sum_ip_is_i=1$. Then $m=\min_is_i$ is the \emph{normalized minimum trace}.
+\end{definition}
+
+\begin{definition}[Surplus and strict failure]\label{def:surplus}\label{def:strict-failure}\label{def:normalized-minimum}
+For a labelled basis $(x,\ell)$ with $\ell:\{1,\dots,d\}\to\{1,\dots,n\}$ the \emph{surplus} is
+\[
+ \sur(x,\ell)=\sum_{j=1}^d\Big[\alpha\, s_{\ell(j)}-x_j^*A_{\ell(j)}x_j\Big].
+\]
+The contact system is in \emph{strict failure} at visibility $v$ if $\sur(x,\ell)<0$ for every labelled basis.
+\end{definition}
+
+The 3/4 and 19/25 arguments in Section~\ref{sec:qutrit-1925} use the \emph{loss} $-\sur(x,\ell)$ and the weights $u_i=d^2p_i$. In $d=3$ these satisfy $\sum_iu_iP_i=3\Id$, $\sum_iu_i=9$ and $u_i\le3$.
+
+\subsection{Optimal measurements for a fixed score}
+
+\begin{lemma}[Optimality conditions]\label{lem:helstrom}
+Let $B=(B_a)_{a\in\Omega}$ be a tuple in $\Herm_d^\Omega$. The function $F\mapsto\sum_a\tr(B_aF_a)$ attains its maximum $\beta$ on the set of measurements with outcome set $\Omega$. Let $F^\star$ be a maximizer and let $H$ be the Hermitian part of $\sum_aB_aF^\star_a$. Then
+\[
+ H\succeq B_a\ \text{for all }a,\qquad \tr H=\beta,\qquad (H-B_a)F^\star_a=0\ \text{for all }a .
+\]
+\end{lemma}
+
+\begin{proof}
+The set of measurements is closed and bounded, because $0\preceq F_a\preceq\Id$. The function is continuous, so the maximum exists. Put $Y=\sum_aB_aF^\star_a$ and $H=(Y+Y^*)/2$. Then $\tr H=\Real\tr Y=\beta$, because $\tr(B_aF^\star_a)$ is real.
+
+Fix $b\in\Omega$ and a unit vector $\psi$, and put $\Pi=\psi\psi^*$. For $c\in(0,1]$ let $S=\Id-c\,\Pi$ and $t=2c-c^2\in(0,1]$. Define $F_a=SF^\star_aS+t\,[a=b]\,\Pi$. Each $F_a$ is positive semidefinite. Since $S^2=\Id-t\Pi$, the sum is $\sum_aF_a=S^2+t\Pi=\Id$. So $F$ is a measurement and $\sum_a\tr(B_aF_a)\le\beta$. Expand with $\tr(B_a\Pi F^\star_a)+\tr(B_aF^\star_a\Pi)=2\Real(\psi^*B_aF^\star_a\psi)$ and $\tr(B_a\Pi F^\star_a\Pi)=(\psi^*B_a\psi)(\psi^*F^\star_a\psi)$:
+\[
+ \sum_a\tr(B_aF_a)-\beta=t\,\psi^*B_b\psi-2c\,\psi^*H\psi+c^2\kappa
+ =2c\,(\psi^*B_b\psi-\psi^*H\psi)+c^2(\kappa-\psi^*B_b\psi),
+\]
+where $\kappa=\sum_a(\psi^*B_a\psi)(\psi^*F^\star_a\psi)$. The left-hand side is at most zero. Divide by $2c$ and let $c\to0$. This gives $\psi^*B_b\psi\le\psi^*H\psi$. Hence $H\succeq B_b$.
+
+Finally $\sum_a\tr\big((H-B_a)F^\star_a\big)=\tr H-\beta=0$. Each term is the trace of a product of two positive semidefinite matrices. Such a trace is nonnegative, and it vanishes only if the product is zero. Hence $(H-B_a)F^\star_a=0$.
+\end{proof}
+
+Lemma~\ref{lem:helstrom} is the complementary-slackness half of semidefinite duality for the state-discrimination problem. The proof above uses only a first-order perturbation, so the paper does not depend on a general duality theorem.
+
+\subsection{The reduction theorem}
+
+\begin{theorem}[Contact reduction]\label{thm:contact-reduction}
+Let $d\ge2$ and $v\in(0,1]$. Suppose that $D_v(E)\notin\Sim_d(\Omega)$ for some measurement $E$ with a finite outcome set $\Omega$. Then there is a contact system of size $n\le d^2$ in strict failure at visibility $v$. Its contact rays are linearly independent in $\Herm_d$, its traces satisfy $s_i>0$, and its costs can be normalized.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: separation.} By Lemma~\ref{lem:compact}, $\Sim_d(\Omega)$ is compact and convex in the Euclidean space $\Herm_d^\Omega$ with inner product $\sum_a\tr(X_aY_a)$. A point outside a compact convex set is strictly separated from it by a hyperplane. Hence there are $W\in\Herm_d^\Omega$ and $c\in\R$ with
+\[
+ \sum_a\tr\big(W_a\Dv{v}{E_a}\big)>c\ge\sum_a\tr(W_aF_a)\qquad\text{for all }F\in\Sim_d(\Omega).
+\]
+
+\emph{Step 2: optimal measurement.} Put $B_a=\Dv{v}{W_a}$. Apply Lemma~\ref{lem:helstrom} to $B$. It gives a maximizer $F^\star$ and $H\in\Herm_d$ with $A_a:=H-B_a\succeq0$ and $A_aF^\star_a=0$.
+
+\emph{Step 3: shift of the witness.} Put $W'_a=W_a-D_v^{-1}(H)$ (Lemma~\ref{lem:depol-algebra}). For every measurement $F$, $\sum_a\tr(D_v^{-1}(H)F_a)=\tr D_v^{-1}(H)=\tr H$. The separation therefore holds for $W'$ with $c'=c-\tr H$. Also $\Dv{v}{W'_a}=B_a-H=-A_a$. By Lemma~\ref{lem:depol-algebra},
+\[
+ \sum_a\tr\big(W'_a\Dv{v}{E_a}\big)=-\sum_a\tr(A_aE_a)\le0 .
+\]
+Hence $c'<0$, and $\sum_a\tr(W'_a\Pi^{x,\ell}_a)<0$ for every labelled basis $(x,\ell)$ with labels in $\Omega$. Lemma~\ref{lem:depol-algebra} gives $W'_a=-\big(A_a-(1-v)\tr(A_a)\Id/d\big)/v$. Therefore
+\[
+ \sum_a\tr(W'_a\Pi^{x,\ell}_a)=\frac1v\sum_{j=1}^d\Big[\alpha\tr A_{\ell(j)}-x_j^*A_{\ell(j)}x_j\Big]<0 .
+ \tag{R1}
+\]
+
+\emph{Step 4: spectral splitting.} Write the spectral decomposition $F^\star_a=\sum_k\lambda_{a,k}\varphi_{a,k}\varphi_{a,k}^*$ with $\lambda_{a,k}>0$ and unit vectors $\varphi_{a,k}$. From $A_aF^\star_a=0$ follows $A_a\varphi_{a,k}=0$. Index the pairs $r=(a,k)$ by a finite set $\mathcal R$. Put $Q_r=\varphi_{a,k}\varphi_{a,k}^*$ and $\lambda_r=\lambda_{a,k}$, and let $a(r)=a$. Then $\sum_r\lambda_rQ_r=\Id$ and $\sum_r\lambda_r=d$. So $\Id/d$ is a convex combination of the points $Q_r$.
+
+\emph{Step 5: vertex selection.} By Carath\'eodory's theorem, $\Id/d$ is a convex combination with positive coefficients $p_1,\dots,p_n$ of an affinely independent subfamily $Q_{r_1},\dots,Q_{r_n}$. All $Q_r$ lie in the affine hyperplane $\{X\in\Herm_d:\tr X=1\}$, which does not contain $0$. In this hyperplane affine independence is equivalent to linear independence in $\Herm_d$. Since $\dim_\R\Herm_d=d^2$, $n\le d^2$.
+
+\emph{Step 6: the contact system.} Put $P_i=Q_{r_i}$ and $A_i=A_{a(r_i)}$ for $i=1,\dots,n$. Several indices $i$ may carry copies of the same cost. Then $\sum_ip_iP_i=\Id/d$, $A_i\succeq0$ and $A_iP_i=0$. Let $\ell:\{1,\dots,d\}\to\{1,\dots,n\}$ and put $\ell'=a\circ r\circ\ell:\{1,\dots,d\}\to\Omega$. Then the surplus of $(x,\ell)$ for the contact system equals $v$ times the left-hand side of (R1) for $(x,\ell')$. Hence it is negative. This is strict failure.
+
+\emph{Step 7: positive traces and normalization.} If $s_i=0$, then $A_i=0$. The labelled basis with every column labelled $i$ then has surplus $0$, which contradicts strict failure. Hence every $s_i>0$. Multiplication of all costs by one positive number multiplies every surplus by the same number. Multiplication by $1/\sum_ip_is_i$ normalizes the costs.
+\end{proof}
+
+\begin{corollary}[Sufficient condition for a universal bound]\label{cor:sufficient}
+Let $d\ge2$ and $v\in(0,1]$. Suppose that every contact system of size at most $d^2$ with linearly independent rays and normalized costs has a labelled basis with nonnegative surplus. Then $D_v(E)\in\Sim_d(\Omega)$ for every finite measurement $E$, that is, $v_d\ge v$.
+\end{corollary}
+
+\begin{proof}
+This is the contrapositive of Theorem~\ref{thm:contact-reduction}.
+\end{proof}
+
+The theorem is not constructive. A proof by Corollary~\ref{cor:sufficient} shows that $D_v(E)$ lies in the convex hull $\Sim_d(\Omega)$, which by Definition~\ref{def:simulation} and Lemma~\ref{lem:sim-equivalent} is a projective simulation. It does not output the mixture. For a given $E$ the mixture can be computed by a finite-dimensional convex feasibility problem.
+
+\subsection{Elementary tests}
+
+The following tests are used in every later argument. Throughout, a contact system in strict failure at visibility $v$ is fixed.
+
+\begin{lemma}[Zero cost]\label{lem:zero-cost}
+Every $s_i$ is positive.
+\end{lemma}
+
+\begin{proof}
+This is Step 7 of the proof of Theorem~\ref{thm:contact-reduction}.
+\end{proof}
+
+\begin{lemma}[Binary caps]\label{lem:binary-cap}
+For all indices $i\ne j$,
+\[
+ \big(1-(d-1)\alpha\big)s_i-\alpha s_j-\tr(A_iP_j)>0 .
+\]
+Consequently $s_j<R\,s_i$ with $R=1/\alpha-(d-1)$ and $\tr(A_iP_j)<(1-(d-1)\alpha)s_i-\alpha s_j$. In $d=3$, $R=3/(1-v)-2$.
+\end{lemma}
+
+\begin{proof}
+Complete $x_1=\psi_j$ to an orthonormal basis $x_1,\dots,x_d$. Put $\ell(1)=j$ and $\ell(k)=i$ for $k\ge2$. Then $x_1^*A_jx_1=0$ and $\sum_{k\ge2}x_k^*A_ix_k=\tr\big(A_i(\Id-P_j)\big)=s_i-\tr(A_iP_j)$. Hence
+\[
+ \sur(x,\ell)=\alpha s_j+(d-1)\alpha s_i-s_i+\tr(A_iP_j)<0 .
+\]
+This is the first inequality. The second follows from $\tr(A_iP_j)\ge0$.
+\end{proof}
+
+\begin{lemma}[Trace-one ternary effects]\label{lem:trace-one}
+Let $d=3$ and let $G_1,G_2,G_3\succeq0$ satisfy $\tr G_1=\tr G_2=\tr G_3=t$ and $G_1+G_2+G_3=t\Id$. Then $(G_1,G_2,G_3)$ is a nonnegative combination, with total weight $t$, of ordered triples $(x_1x_1^*,x_2x_2^*,x_3x_3^*)$ of orthonormal bases.
+\end{lemma}
+
+\begin{proof}
+If $t=0$ there is nothing to prove. Otherwise divide by $t$, so that $t=1$. The set $\mathcal T$ of such triples is compact and convex in $\Herm_3^3$. By Minkowski's theorem it is the convex hull of its extreme points. Let $(G_1,G_2,G_3)$ be extreme, and let $r_k=\rank G_k$.
+
+Suppose that $r_k\ge2$ for every $k$. Let $V_k$ be the real space of traceless Hermitian matrices supported on the range of $G_k$. Then $\dim V_k=r_k^2-1\ge3$, so $\dim(V_1\oplus V_2\oplus V_3)\ge9$. The sum map from this space to the traceless Hermitian $3\times3$ matrices has a target of dimension $8$. Hence it has a nonzero kernel element $(X_1,X_2,X_3)$. Each $G_k$ is positive definite on its range, so $G_k\pm\varepsilon X_k\succeq0$ for small $\varepsilon>0$. Both $(G_k\pm\varepsilon X_k)_k$ lie in $\mathcal T$, and $(G_k)$ is their midpoint. This contradicts extremality.
+
+Hence some $G_k$ has rank one. With trace one it is $G_k=x x^*$ for a unit vector $x$. The other two effects $G_a,G_b$ satisfy $G_a+G_b=\Id-xx^*=:Q$ and $0\preceq G_a,G_b\preceq Q$. So both act on the two-dimensional range of $Q$, where they sum to the identity. They commute and have a common orthonormal eigenbasis $y,z$ of that range. With $\tr G_a=1$ the eigenvalues are $\tau,1-\tau$ for some $\tau\in[0,1]$. Hence
+\[
+ (G_k,G_a,G_b)=\tau\,(xx^*,yy^*,zz^*)+(1-\tau)\,(xx^*,zz^*,yy^*),
+\]
+in the positions $(k,a,b)$. Both triples come from ordered orthonormal bases. Thus every extreme point, and hence every point of $\mathcal T$, is a convex combination of basis triples.
+\end{proof}
+
+\begin{lemma}[Sampling]\label{lem:sampling}
+Let $\mu$ be a probability measure on labelled bases with $\int\sur\,d\mu\ge0$. Then some labelled basis has $\sur\ge0$. In $d=3$ the same holds for a probability measure on \emph{ternary strategies} $(G_1,G_2,G_3;\ell_1,\ell_2,\ell_3)$ with $G_k$ as in Lemma~\ref{lem:trace-one} with $t=1$ and labels $\ell_k\in\{1,\dots,n\}$, whose surplus is $\sum_k[\alpha s_{\ell_k}-\tr(A_{\ell_k}G_k)]$.
+\end{lemma}
+
+\begin{proof}
+The first claim holds because an average of negative numbers is negative. For the second claim, Lemma~\ref{lem:trace-one} writes $(G_k)$ as a convex combination of basis triples. The surplus of a ternary strategy is affine in $(G_k)$ and equals the surplus of the labelled basis $(x,\ell)$ when $(G_k)=(x_kx_k^*)$. Hence each ternary strategy has surplus equal to an average of labelled-basis surpluses.
+\end{proof}
+
+All strategies in this paper are probability measures on labelled bases or on ternary strategies. By Lemma~\ref{lem:sampling} and Corollary~\ref{cor:sufficient}, a proof that such a strategy has nonnegative expected surplus on every contact system proves the universal bound at that visibility. Different strategies may be combined: if strict failure holds, every strategy has negative expected surplus, so any nonnegative combination of the expected surpluses is negative. A certificate shows that one such combination is nonnegative.

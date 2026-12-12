@@ -1,0 +1,21 @@
+\section*{Start of Part I}
+\addcontentsline{toc}{section}{Start of Part I}
+\label{sec:part1-start}
+
+Part~I is the complete argument of issue~\#89. It proves
+\[
+ v_3\ge\tfrac{141}{200}\qquad\text{and}\qquad v_4\ge\tfrac35 .
+\]
+It uses only Sections~\ref{sec:definitions} and~\ref{sec:reduction}. It does not use Part~II, and it does not derive these bounds from $v_3\ge19/25$.
+
+Part~I has four sections.
+\begin{enumerate}
+\item The qutrit bound $141/200$ (Theorem~\ref{thm:qutrit-141}): notation, pointwise inequalities, the polar pair strategy, the small-minimum tail $m\le7/20$, the seven middle profiles and the three upper profiles.
+\item The STAR ternary simulator used by both dimensions (Lemma~\ref{lem:star}).
+\item The qutrit bound $7/10$ (Theorem~\ref{thm:qutrit-70}). The ququart proof applies this qutrit simulator on a three-dimensional complement. It has its own certificate, separate from the $141/200$ certificate.
+\item The ququart bound $3/5$ (Theorem~\ref{thm:ququart-35}): the transfer lemma, the two-column strategy for $m\le43/100$, and the sixteen ququart profiles.
+\end{enumerate}
+
+\paragraph{Sources and provenance.} The data and verifiers are the files submitted with issue~\#89 at commit \texttt{ed298cb7801d7264a9007f155f26668b4d3e2622}. The directory \texttt{free-mass-cover/} is byte-identical at that commit and at the frozen snapshot \texttt{a8257b9}. The working notes in that directory carry historical titles. Some titles state superseded numbers, for example ``0.59'' and ``0.702''. This paper replaces those notes; Section~\ref{sec:ledger} lists the stale titles with the statements that the notes actually prove.
+
+\paragraph{Verifiers.} The qutrit certificate is checked by \texttt{verify\_conditional\_pair.pyz}. The $7/10$ and ququart certificates are checked by \texttt{verify\_transfer.pyz}, which contains the $7/10$ checker as a nested archive. Section~\ref{sec:repro} gives the commands, the digests and the replay logs.

@@ -1,0 +1,710 @@
+\section{The unrestricted qutrit bound \texorpdfstring{$19/25$}{19/25}}
+\label{sec:qutrit-1925}
+
+This section proves $v_3\ge 19/25$ for all finite qutrit measurements. The proof is \textbf{computer-assisted (exact)}. A written argument reduces the bound to one strict inequality between two rational numbers. The rational numbers are computed from an integer certificate by the stand-alone verifier \texttt{qutrit-three-quarters/replay.py}. The verifier uses only integer and rational arithmetic. No floating-point number, tolerance, grid or numerical optimization enters the acceptance test. The same argument, the same verifier and the same file format give separate certificates at $3/4$ and at $151/200$.
+
+The written argument is a restatement of Sections~1--8 of \texttt{qutrit-three-quarters/Result.md} and of \texttt{qutrit-beyond755/Result.md}. All repository paths are relative to \texttt{research/hesse-n22/workspace/try/} at commit \texttt{a8257b9}. Section~\ref{sec:q1925-format} specifies the certificate files. Section~\ref{sec:q1925-verification} records the replays, the cross-checks and the negative controls.
+
+Throughout this section $d=3$, the visibility $v\in(0,1)$ is rational, and
+\begin{equation}\label{eq:q1925-params}
+ \alpha=\frac{1-v}{3},\qquad R=\frac1\alpha-2 .
+\end{equation}
+Since $\alpha<1/3$, $R>1$. The three visibilities used below give
+\[
+ v=\tfrac{19}{25}:\ \alpha=\tfrac{2}{25},\ R=\tfrac{21}{2};\qquad
+ v=\tfrac34:\ \alpha=\tfrac1{12},\ R=10;\qquad
+ v=\tfrac{151}{200}:\ \alpha=\tfrac{49}{600},\ R=\tfrac{502}{49}.
+\]
+
+\subsection{Statements}
+\label{sec:q1925-statements}
+
+\begin{theorem}[Unrestricted qutrit bound $19/25$; computer-assisted (exact)]\label{thm:qutrit-1925}
+Let $\Omega$ be a finite set and let $E=(E_a)_{a\in\Omega}$ be a measurement on $\C^3$, with arbitrary ranks and with unused or repeated labels allowed. Then
+\[
+ \Bigl(\tfrac{19}{25}\,E_a+\tfrac{2}{25}\tr(E_a)\,\Id\Bigr)_{a\in\Omega}=\Dv{19/25}{E}\in\Sim_3(\Omega).
+\]
+Hence $\vstar(E)\ge 19/25$ for every finite measurement $E$ on $\C^3$, and $v_3\ge19/25$.
+
+\noindent\emph{Certificate:} \texttt{qutrit-beyond755/v760.gz}, SHA-256 \texttt{84d44c8b2a848495}. \emph{Verifier:} \texttt{qutrit-three-quarters/replay.py}, SHA-256 \texttt{9608c446de2c42d0}, run as \texttt{python3 -ISB replay.py v760.gz 19/25}. \emph{Exact net} (Definition~\ref{def:q1925-net}): $14837787123729201/19703248369745920>0$. Format and replay: Sections~\ref{sec:q1925-format} and~\ref{sec:q1925-verification}, and Section~\ref{sec:repro}.
+\end{theorem}
+
+\begin{theorem}[Unrestricted qutrit bound $3/4$; computer-assisted (exact)]\label{thm:qutrit-34}
+For every finite measurement $E$ on $\C^3$,
+$\bigl(\tfrac34E_a+\tfrac1{12}\tr(E_a)\Id\bigr)_{a}=\Dv{3/4}{E}\in\Sim_3(\Omega)$.
+
+\noindent\emph{Certificate:} \texttt{qutrit-three-quarters/three-quarters.gz}, SHA-256 \texttt{9fb4e6003b214a97}. \emph{Verifier:} \texttt{replay.py} as above, run as \texttt{python3 -ISB replay.py three-quarters.gz 3/4}. \emph{Exact net:} $662726296582250139/22517998136852480>0$.
+\end{theorem}
+
+\begin{theorem}[Unrestricted qutrit bound $151/200$; computer-assisted (exact)]\label{thm:qutrit-151}
+For every finite measurement $E$ on $\C^3$,
+$\bigl(\tfrac{151}{200}E_a+\tfrac{49}{600}\tr(E_a)\Id\bigr)_{a}=\Dv{151/200}{E}\in\Sim_3(\Omega)$.
+
+\noindent\emph{Certificate:} \texttt{qutrit-three-quarters/v755.gz}, SHA-256 \texttt{432a3839e3b56c0f}. \emph{Verifier:} \texttt{replay.py} as above, run as \texttt{python3 -ISB replay.py v755.gz 151/200}. \emph{Exact net:} $211971359341989283090371/19386420135960405606400>0$.
+\end{theorem}
+
+Theorems~\ref{thm:qutrit-34} and~\ref{thm:qutrit-151} also follow from Theorem~\ref{thm:qutrit-1925} by Lemma~\ref{lem:mono}. They are stated separately because each has its own certificate. The three certificate files share one block structure and differ only in their integer coefficients (Section~\ref{sec:q1925-format}). Each file is checked on its own.
+
+\begin{corollary}[Earlier unrestricted milestones; computer-assisted (exact)]\label{cor:qutrit-milestones}
+For every finite measurement $E$ on $\C^3$ and every $v'\in[0,19/25]$, $\Dv{v'}{E}\in\Sim_3(\Omega)$. In particular $v_3$ is at least each of
+\[
+ \tfrac{141}{200},\ \tfrac{7}{10},\ \tfrac{35401}{50000},\ \tfrac{143}{200},\ \tfrac{18}{25},\ \tfrac{29}{40},\ \tfrac{147}{200},\ \tfrac{59}{80},\ \tfrac{37}{50},\ \tfrac{149}{200},\ \tfrac34,\ \tfrac{151}{200}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:mono} to Theorem~\ref{thm:qutrit-1925}. Every listed number is at most $19/25$.
+\end{proof}
+
+\begin{remark}[Scope of Corollary~\ref{cor:qutrit-milestones}]\label{rem:q1925-milestones}
+Corollary~\ref{cor:qutrit-milestones} does \emph{not} replace the original proofs of the earlier bounds. The bound $141/200$ of issue~\#89 has its own proof in Part~I (Theorem~\ref{thm:qutrit-141}), and the separate qutrit bound $7/10$ is Theorem~\ref{thm:qutrit-70}. Those proofs use different strategies and different certificates. The corollary is a second, later route to the same statements. It depends on the certificate of Theorem~\ref{thm:qutrit-1925}.
+\end{remark}
+
+The bounds above are universal lower bounds in the sense of Remark~\ref{rem:kinds}. They do not determine $v_3$. The conjectured value $(1+4\cos(\pi/9))/6\approx0.7931$ is larger than $19/25=0.76$.
+
+The proof of all three theorems runs through the following criterion. Its proof is written (Sections~\ref{sec:q1925-slots}--\ref{sec:q1925-conclusion}); only the evaluation of the net for a concrete file is computer-assisted.
+
+\begin{theorem}[Certificate criterion; written proof]\label{thm:q1925-criterion}
+Let $v\in(0,1)$ be rational. Let $\mathcal F$ be a certificate file in the format of Section~\ref{sec:q1925-format} with visibility field $v$. Suppose that $\mathcal F$ passes the structural checks (F1)--(F7) of Section~\ref{sec:q1925-format}, and that its net $N(\mathcal F)$ (Definition~\ref{def:q1925-net}) is positive. Then $\Dv{v}{E}\in\Sim_3(\Omega)$ for every finite measurement $E$ on $\C^3$.
+\end{theorem}
+
+The alternative certificate \texttt{qutrit-beyond755/affine760.gz} for $v=19/25$ uses a slightly more general rule for one family of blocks. Section~\ref{sec:q1925-affine} states and proves that variant.
+
+\subsection{Nine slots, losses and valid tests}
+\label{sec:q1925-slots}
+
+Fix a rational $v\in(0,1)$ and suppose, for contradiction, that $\Dv{v}{E}\notin\Sim_3(\Omega)$ for some finite measurement $E$. Theorem~\ref{thm:contact-reduction} gives a contact system $(\psi_c,p_c,A_c)_{c\in[n]}$ with $n\le9$, normalized costs and strict failure at visibility $v$ (Definitions~\ref{def:contact-system} and~\ref{def:strict-failure}).
+
+\paragraph{Conversion to the notation of the source.} The source note works with the weights $u=9p$, with the \emph{loss}, which is the negative of the surplus, and with the mean trace $M=\frac19\sum u_ks_k=\sum_cp_cs_c$. This section uses that notation from here on. Under the normalization of Definition~\ref{def:contact-system}, $M=1$. The argument only uses $M>0$; the symbol $M$ is kept so that every bound below is visibly homogeneous in the costs.
+
+\paragraph{Slots.} Put $[9]=\{1,\dots,9\}$ and define $\chi:[9]\to[n]$ by $\chi(k)=k$ for $k\le n$ and $\chi(k)=1$ for $k>n$. For a slot $k\in[9]$ put
+\[
+ \psi_k=\psi_{\chi(k)},\quad P_k=\psi_k\psi_k^*,\quad A_k=A_{\chi(k)},\quad s_k=\tr A_k,\quad
+ u_k=\begin{cases}9p_k,&k\le n,\\0,&k>n.\end{cases}
+\]
+Slots $k>n$ duplicate contact~$1$ with weight zero. For a labelled basis $(x,\ell)$ with $\ell:\{1,2,3\}\to[9]$ define the \emph{loss}
+\begin{equation}\label{eq:q1925-loss}
+ \lambda(x,\ell)=\sum_{b=1}^{3}\Bigl[x_b^*A_{\ell(b)}x_b-\alpha\,s_{\ell(b)}\Bigr]=-\sur(x,\chi\circ\ell).
+\end{equation}
+Exponents of weights follow the convention $0^0=1$.
+
+\begin{lemma}[Nine-slot normalization; written proof]\label{lem:q1925-slots}
+The slot data satisfy:
+\begin{enumerate}
+\item $0\le u_k\le3$, $\sum_ku_k=9$, $\sum_ku_kP_k=3\Id$, $A_k\succeq0$, $A_k\psi_k=0$ and $s_k>0$ for all $k\in[9]$;
+\item $M=\frac19\sum_ku_ks_k=1>0$;
+\item $\lambda(x,\ell)>0$ for every labelled basis $(x,\ell)$ with labels in $[9]$;
+\item $s_k\le R\,s_m$ for all $k,m\in[9]$, and consequently $s_k\le RM$ and $\sum_{k\in[9]}s_k\le 9RM$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Definition~\ref{def:contact-system} gives $\sum_cp_cP_c=\Id/3$ and $p_c\le1/3$. Multiplication by $9$ gives the frame identity and $u_k\le3$; taking traces gives $\sum_ku_k=9$. The relations $A_k\succeq0$, $A_kP_k=0$ hold for the contact $\chi(k)$; $A_kP_k=0$ is equivalent to $A_k\psi_k=0$. Lemma~\ref{lem:zero-cost} gives $s_k>0$.
+(2) Slots $k>n$ have $u_k=0$, so $\frac19\sum_ku_ks_k=\sum_cp_cs_c=1$.
+(3) By~\eqref{eq:q1925-loss}, $\lambda(x,\ell)=-\sur(x,\chi\circ\ell)$, which is positive by strict failure.
+(4) If $\chi(k)=\chi(m)$, then $s_k=s_m\le Rs_m$ because $R>1$. Otherwise Lemma~\ref{lem:binary-cap} with $i=\chi(m)$ and $j=\chi(k)$ gives $s_k<Rs_m$. Averaging $s_k\le Rs_m$ over $m$ with the weights $u_m/9$ gives $s_k\le RM$. Summing over the nine slots gives $\sum_ks_k\le9RM$.
+\end{proof}
+
+\begin{lemma}[Valid tests; written proof]\label{lem:q1925-tests}
+Let $k_0,k_1\in[9]$ be slots, let $H\in\Herm_3$ with $H\succeq0$, and let $h\ge0$ be real. Then:
+\begin{description}
+\item[(S)] $\tr(A_{k_0}H)\ge0$.
+\item[(B)] $\tr\bigl((A_{k_1}-A_{k_0})H\bigr)+\bigl[(1-2\alpha)s_{k_0}-\alpha s_{k_1}\bigr]\tr H\ge0$.
+\item[(R)] $h\,(s_{k_0}-s_{k_1}/R)\ge0$.
+\item[(P)] For pairwise distinct slots $k_0,k_1,k_2$ and any slot $k$, $s_k\tr\bigl[H\bigl(3\Id-u_{k_0}P_{k_0}-u_{k_1}P_{k_1}-u_{k_2}P_{k_2}\bigr)\bigr]\ge0$.
+\item[(T)] Let $F_1,F_2,F_3\succeq0$ satisfy $\tr F_1=\tr F_2=\tr F_3=t$ and $F_1+F_2+F_3=t\Id$, and let $l_1,l_2,l_3\in[9]$. Then $\sum_{a=1}^3\bigl[\tr(A_{l_a}F_a)-\alpha\,s_{l_a}\,t\bigr]\ge0$.
+\end{description}
+\end{lemma}
+
+\begin{proof}
+(S) holds because $A_{k_0}\succeq0$ and $H\succeq0$.
+
+(B) Write $H=\sum_r\eta_ry_ry_r^*$ with $\eta_r\ge0$ and unit vectors $y_r$. Complete $y_r$ to an orthonormal basis $(y_r,y_r',y_r'')$ and label it $(k_1,k_0,k_0)$. Lemma~\ref{lem:q1925-slots}(3) gives
+\[
+ 0<y_r^*A_{k_1}y_r-\alpha s_{k_1}+\tr\bigl(A_{k_0}(\Id-y_ry_r^*)\bigr)-2\alpha s_{k_0}
+ =y_r^*(A_{k_1}-A_{k_0})y_r+(1-2\alpha)s_{k_0}-\alpha s_{k_1}.
+\]
+Multiply by $\eta_r$ and sum over $r$; use $\sum_r\eta_r=\tr H$.
+
+(R) Lemma~\ref{lem:q1925-slots}(4) gives $s_{k_1}\le Rs_{k_0}$.
+
+(P) By Lemma~\ref{lem:q1925-slots}(1), $3\Id-\sum_{a=0}^2u_{k_a}P_{k_a}=\sum_{k'\notin\{k_0,k_1,k_2\}}u_{k'}P_{k'}\succeq0$. The trace of a product of two positive semidefinite matrices is nonnegative, and $s_k>0$.
+
+(T) Lemma~\ref{lem:trace-one} writes $(F_1,F_2,F_3)=\sum_q\mu_q\,(x_{q,1}x_{q,1}^*,x_{q,2}x_{q,2}^*,x_{q,3}x_{q,3}^*)$ with $\mu_q\ge0$, $\sum_q\mu_q=t$ and orthonormal bases $x_q$. Hence
+\[
+ \sum_a\bigl[\tr(A_{l_a}F_a)-\alpha s_{l_a}t\bigr]=\sum_q\mu_q\sum_a\bigl[x_{q,a}^*A_{l_a}x_{q,a}-\alpha s_{l_a}\bigr]=\sum_q\mu_q\,\lambda(x_q,l)\ge0
+\]
+by Lemma~\ref{lem:q1925-slots}(3), where $l(a)=l_a$.
+\end{proof}
+
+Test (T) is the only test that needs three effects at once. It is used after the corrections of Sections~\ref{sec:q1925-D3} and~\ref{sec:q1925-D4}.
+
+\subsection{Polynomial encoding}
+\label{sec:q1925-encoding}
+
+\begin{definition}[Local tuples, edges and monomials]\label{def:q1925-monomials}
+Let $\mathcal T_3$ be the set of ordered triples $\tau=(\tau_0,\tau_1,\tau_2)$ of pairwise distinct slots, and $\mathcal T_4$ the set of ordered quartets $\tau=(\tau_0,\dots,\tau_3)$ of pairwise distinct slots. Thus $\abs{\mathcal T_3}=9\cdot8\cdot7=504$ and $\abs{\mathcal T_4}=3024$. The positions $0,1,2$ (or $0,\dots,3$) are the \emph{local slots}. For a local tuple $\tau$ put
+\[
+ G_{ab}=G_{ab}(\tau)=\psi_{\tau_a}^*\psi_{\tau_b},\qquad u^e_\tau=\prod_a u_{\tau_a}^{e_a}\ \ (e\in\N^3\text{ or }\N^4),\qquad w_\tau=u_{\tau_0}u_{\tau_1}u_{\tau_2}u_{\tau_3}\ \ (\tau\in\mathcal T_4).
+\]
+\begin{enumerate}
+\item An \emph{edge} is an integer $\varepsilon=4a+b$ with local slots $a\ne b$. It denotes $G_{ab}$. An \emph{edge list} $x$ is a finite multiset of edges, and $g_x=\prod_{\varepsilon\in x}G_{\lfloor\varepsilon/4\rfloor,\,\varepsilon\bmod4}$, with $g_\emptyset=1$. The reversed list $\bar x$ replaces each $4a+b$ by $4b+a$; then $g_{\bar x}=\overline{g_x}$.
+\item A \emph{matrix monomial} is a triple $\mu=(a,b,x)$. If $a,b$ are local slots, $\mu(\tau)=g_x\,\psi_{\tau_a}\psi_{\tau_b}^*$. If $a=b=-1$, $\mu(\tau)=g_x\Id$; such a $\mu$ is called \emph{scalar}, and paired with a cost it gives $\tr(A\,\mu(\tau))=g_x\tr A$.
+\item A \emph{generator} is a pair $\gamma=(C,x)$ where $C$ is a list of at most two distinct local slots. Its value is $\gamma(\tau)=g_x$ if $C=()$, $g_x\psi_{\tau_c}$ if $C=(c)$, and $g_x\,\overline{\psi_{\tau_c}\times\psi_{\tau_{c'}}}$ if $C=(c,c')$. Here $\times$ is the cross product on $\C^3$ and the bar is entrywise complex conjugation.
+\end{enumerate}
+For a permutation $p$ of the local slots define $p\cdot\varepsilon=4p(a)+p(b)$ for $\varepsilon=4a+b$, $p\cdot x=\{p\cdot\varepsilon:\varepsilon\in x\}$ and $p\cdot(a,b,x)=(p(a),p(b),p\cdot x)$, with $p(-1)=-1$. For a map that identifies two slots, edges that become loops $4h+h$ are deleted.
+\end{definition}
+
+\begin{lemma}[Monomial facts; written proof]\label{lem:q1925-monomials}
+Let $\tau$ be a local tuple and $\mu=(a,b,x)$ a matrix monomial.
+\begin{enumerate}
+\item $\abs{G_{ab}}\le1$ and $\norm{\mu(\tau)}\le1$ in operator norm.
+\item $\mu(\tau)^*=\mu^*(\tau)$ with $\mu^*=(b,a,\bar x)$.
+\item $\tr\mu(\tau)=g_{x\cup\{4b+a\}}$ if $a\ne b$ are local slots, $\tr\mu(\tau)=g_x$ if $a=b\ge0$, and $\tr\mu(\tau)=3g_x$ if $\mu$ is scalar. In each case $\tr\mu(\tau)=n_\mu\,\hat\mu(\tau)$ with $n_\mu\in\{1,3\}$ and a scalar monomial $\hat\mu$.
+\item $(p\cdot\mu)(\tau)=\mu(\tau\circ p)$, where $(\tau\circ p)_a=\tau_{p(a)}$.
+\item Let $A\succeq0$ with $A\psi_{\tau_c}=0$. If $c\in\{a,b\}$, then $\tr(A\mu(\tau))=0$. For every matrix $Z$, $\abs{\tr(AZ)}\le\norm Z\tr A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Unit vectors give $\abs{G_{ab}}\le1$, and $\norm{\psi\phi^*}=1$ for unit $\psi,\phi$. (2) $(g_x\psi_{\tau_a}\psi_{\tau_b}^*)^*=\overline{g_x}\psi_{\tau_b}\psi_{\tau_a}^*$ and $\overline{G_{ab}}=G_{ba}$. (3) $\tr(\psi_{\tau_a}\psi_{\tau_b}^*)=\psi_{\tau_b}^*\psi_{\tau_a}=G_{ba}$, which is $1$ if $a=b$. (4) $G_{p(a)p(b)}(\tau)=\psi_{\tau_{p(a)}}^*\psi_{\tau_{p(b)}}=G_{ab}(\tau\circ p)$. (5) If $c=a$ then $\tr(A\psi_{\tau_a}\psi_{\tau_b}^*)=\psi_{\tau_b}^*A\psi_{\tau_a}=0$. If $c=b$ then the same trace is $(A\psi_{\tau_b})^*\psi_{\tau_a}=0$, as $A$ is Hermitian. Finally $\abs{\tr(AZ)}\le\norm{Z}\,\norm{A}_1=\norm Z\tr A$ for $A\succeq0$.
+\end{proof}
+
+\begin{lemma}[Adjugate identity; written proof]\label{lem:adjugate-identity}
+Let $k\ge1$, let $U=[u_1,\dots,u_k]$ and $W=[w_1,\dots,w_k]$ be complex $3\times k$ matrices, and let $J=U^*W$. Put
+\begin{equation}\label{eq:q1925-adj}
+ \Xi(U,W)=(\det J)\,\Id-W\,\adj(J)\,U^* .
+\end{equation}
+\begin{enumerate}
+\item If $k=2$, then $\Xi(U,W)=n(U)\,n(W)^*$ with $n(U)=\overline{u_1\times u_2}$.
+\item If $k=3$, then $\Xi(U,W)=0$.
+\item If $k=4$, then $\det J=0$.
+\end{enumerate}
+These identities hold for all $U,W$, including singular configurations and repeated columns.
+\end{lemma}
+
+\begin{proof}
+(1) For $y,z\in\C^3$ form the $3\times3$ matrices $[U\,y]$ and $[W\,z]$. Then $[U\,y]^*[W\,z]=\left(\begin{smallmatrix}J&U^*z\\y^*W&y^*z\end{smallmatrix}\right)$. The bordered determinant formula $\det\left(\begin{smallmatrix}A&\beta\\\gamma^{\mathsf T}&\delta\end{smallmatrix}\right)=\delta\det A-\gamma^{\mathsf T}\adj(A)\beta$ holds for every square $A$. Hence
+\[
+ \overline{\det[U\,y]}\,\det[W\,z]=(\det J)\,y^*z-y^*W\adj(J)U^*z=y^*\,\Xi(U,W)\,z .
+\]
+The triple product gives $\det[u_1\,u_2\,y]=(u_1\times u_2)^{\mathsf T}y=n(U)^*y$, so $\overline{\det[U\,y]}=y^*n(U)$. Likewise $\det[W\,z]=n(W)^*z$. Thus $y^*\Xi z=y^*n(U)n(W)^*z$ for all $y,z$.
+(2) If $U$ and $W$ are invertible, then $\adj(J)=\det(J)J^{-1}=\det(J)W^{-1}U^{-*}$ and $W\adj(J)U^*=\det(J)\Id$. The entries of $\Xi(U,W)$ are polynomials in the real and imaginary parts of the entries of $U,W$. They vanish on the dense set of invertible pairs, hence everywhere.
+(3) $J=U^*W$ is a $4\times4$ matrix of rank at most $3$.
+\end{proof}
+
+Expanding $\det J=\sum_\pi\operatorname{sgn}(\pi)\prod_rJ_{r\pi(r)}$ and $\adj(J)_{cr}=(-1)^{r+c}\det J^{(r,c)}$, where $J^{(r,c)}$ deletes row $r$ and column $c$, writes $\Xi(U,W)$ as an explicit integer combination of matrix monomials whenever the columns of $U$ and $W$ are local contact vectors: $J_{rc}=G_{a_rb_c}$ for $U=[\psi_{\tau_{a_1}},\dots]$ and $W=[\psi_{\tau_{b_1}},\dots]$, and $W\adj(J)U^*=\sum_{r,c}(-1)^{r+c}\det J^{(r,c)}\,\psi_{\tau_{b_c}}\psi_{\tau_{a_r}}^*$. Write $\Xi_{a,b}$ for this monomial expansion with column lists $a=(a_1,\dots,a_k)$ and $b=(b_1,\dots,b_k)$. By Lemma~\ref{lem:adjugate-identity}(1), for two generators $\gamma=(C,x)$ and $\gamma'=(C',x')$ with $\abs C=\abs{C'}$,
+\begin{equation}\label{eq:q1925-product}
+ \gamma(\tau)\gamma'(\tau)^*=g_{x\cup\bar x'}\cdot
+ \begin{cases}
+ 1, & \abs C=0,\\
+ \psi_{\tau_c}\psi_{\tau_{c'}}^*, & C=(c),\ C'=(c'),\\
+ \Xi_{C,C'}(\tau), & \abs C=2 .
+ \end{cases}
+\end{equation}
+This is how every product of generators becomes a finite integer combination of matrix monomials.
+
+\begin{lemma}[Fraction-free elimination; written proof]\label{lem:q1925-bareiss}
+Let $B=(B_{rs})_{r,s=0}^{n-1}$ be a symmetric integer matrix. Run the following procedure on its lower triangle $b_{rs}=B_{rs}$ $(s\le r)$. Set $q=1$. For $t=0,\dots,n-1$: let $p=b_{tt}$ and require $p>0$; for all $t<s\le r$ replace $b_{rs}$ by $(p\,b_{rs}-b_{rt}b_{st})/q$ and require that this division is exact; then set $q=p$. If every requirement holds, then $B$ is positive definite. Conversely, if $B$ is positive definite, every requirement holds.
+\end{lemma}
+
+\begin{proof}
+Let $D_t$ be the leading principal minor of order $t$, with $D_0=1$. For $t\le n$ let $S^{(t)}$ be the Schur complement of the leading $t\times t$ block in $B$ when $D_t\ne0$, indexed by $t\le r,s<n$. Claim: if the pivots of the steps $0,\dots,t-1$ were nonzero, then after these steps $b_{rs}=D_t\,S^{(t)}_{rs}$ for $t\le s\le r$, and the stored $q$ equals $D_t$. For $t=0$ this is the definition. Suppose it holds for $t$ and the pivot $p=b_{tt}=D_tS^{(t)}_{tt}$ is nonzero. The Schur determinant formula gives $D_{t+1}=D_tS^{(t)}_{tt}=p$. The quotient property of Schur complements gives $S^{(t+1)}_{rs}=S^{(t)}_{rs}-S^{(t)}_{rt}S^{(t)}_{ts}/S^{(t)}_{tt}$. Hence, using the symmetry $S^{(t)}_{ts}=S^{(t)}_{st}$,
+\[
+ \frac{p\,b_{rs}-b_{rt}b_{st}}{D_t}=D_t\bigl(S^{(t)}_{tt}S^{(t)}_{rs}-S^{(t)}_{rt}S^{(t)}_{st}\bigr)=D_{t+1}S^{(t+1)}_{rs}.
+\]
+This proves the claim. By the Schur determinant formula, $D_{t+1}S^{(t+1)}_{rs}$ is the determinant of the submatrix of $B$ with rows $\{0,\dots,t,r\}$ and columns $\{0,\dots,t,s\}$, an integer. So the divisions are exact whenever the pivots are nonzero. The pivots are $D_1,\dots,D_n$. All of them are positive if and only if $B$ is positive definite, by Sylvester's criterion.
+\end{proof}
+
+\begin{lemma}[Positive blocks; written proof]\label{lem:q1925-psd}
+Let $B$ be a real symmetric positive definite $n\times n$ matrix, let $f_1,\dots,f_n$ all lie in $\C^3$ or all lie in $\C$, and let $\omega_1,\dots,\omega_n$ be real. Then $\sum_{r,s}B_{rs}\,\omega_r\omega_s\,f_rf_s^*\succeq0$. For every set $S$ of local slots, the principal Gram minor $\det\bigl(G_{ab}(\tau)\bigr)_{a,b\in S}$ is real and nonnegative; for $S=\emptyset$ it is $1$.
+\end{lemma}
+
+\begin{proof}
+Write $B=\sum_q\beta_q\beta_q^{\mathsf T}$ with real vectors $\beta_q$. Then the sum equals $\sum_q\phi_q\phi_q^*$ with $\phi_q=\sum_r(\beta_q)_r\omega_rf_r$. The Gram matrix $(G_{ab})_{a,b\in S}=\Psi_S^*\Psi_S$ is positive semidefinite, where $\Psi_S$ has the columns $\psi_{\tau_a}$, $a\in S$.
+\end{proof}
+
+\subsection{The signed target}
+\label{sec:q1925-target}
+
+The target is a sum over ordered triples whose total is $84\delta M$ for every nine-slot configuration. It is the only place where the coefficient $\delta>0$ enters.
+
+Fix $\tau\in\mathcal T_3$. Write $X=P_{\tau_0}$, $Y=P_{\tau_1}$, $Z=P_{\tau_2}$, $u_a=u_{\tau_a}$ for $a=0,1,2$, $A=A_{\tau_0}$ and $s=s_{\tau_0}$. Put
+\[
+ \omega=\tr(XY)=\abs{G_{01}}^2,\qquad r=2\omega-1,
+\]
+\[
+ L=u_2\bigl(Z-\tfrac13\Id\bigr)+\tfrac17\Bigl[u_0\bigl(X-\tfrac13\Id\bigr)+u_1\bigl(Y-\tfrac13\Id\bigr)\Bigr],\qquad
+ \Delta=u_2-\frac{9-u_0-u_1}{7},
+\]
+\[
+ \ell_0=\tr(XL),\quad\ell_1=\tr(YL),\quad\ell_2=\Real\tr(XYL),\qquad \sigma_Y=\tr(AY).
+\]
+All of these are real. For a real function $f$ of $(u_0,u_1)$ define the \emph{conditional list} $\Gamma(f)$ of $35$ terms, in this order:
+\begin{itemize}
+\item for $h=0,1,2$, the nine terms $f\,r^h\cdot\bigl(s\ell_0,\ s\ell_1,\ s\ell_2,\ \sigma_Y\ell_0,\ \sigma_Y\ell_1,\ \sigma_Y\ell_2,\ \tr(AL),\ \Real\tr(AYL),\ \Real\tr(AYXL)\bigr)$;
+\item then, for $h=0,1,2,3$, the two terms $f\,r^h\Delta\cdot\bigl(s,\ \sigma_Y\bigr)$.
+\end{itemize}
+For a real function $f$ of $u_0$ define the \emph{row list} $\rho(f)$ of three terms
+\[
+ f\cdot\Bigl(s\bigl[u_1-\tfrac{9-u_0}{8}\bigr],\ \ s\bigl[u_1\omega-\tfrac{3-u_0}{8}\bigr],\ \ u_1\sigma_Y-\tfrac{3s}{8}\Bigr).
+\]
+The \emph{target list} $(t_0(\tau),\dots,t_{289}(\tau))$ is the concatenation
+\[
+ \Gamma(u_0^2),\ \Gamma(u_1^2),\ \Gamma(u_0^2u_1),\ \Gamma(u_0u_1^2),\ \rho(u_0^2),\ \Gamma(1),\ \Gamma(u_0),\ \Gamma(u_1),\ \Gamma(u_0u_1),\ \rho(u_0),\ \rho(1),\ \tfrac16u_0s .
+\]
+It has $8\cdot35+3\cdot3+1=290$ entries. The index ranges are $\Gamma(u_0^2)$: $0$--$34$, $\Gamma(u_1^2)$: $35$--$69$, $\Gamma(u_0^2u_1)$: $70$--$104$, $\Gamma(u_0u_1^2)$: $105$--$139$, $\rho(u_0^2)$: $140$--$142$, $\Gamma(1)$: $143$--$177$, $\Gamma(u_0)$: $178$--$212$, $\Gamma(u_1)$: $213$--$247$, $\Gamma(u_0u_1)$: $248$--$282$, $\rho(u_0)$: $283$--$285$, $\rho(1)$: $286$--$288$, and $t_{289}=u_0s/6$. Inside $\Gamma(f)$ starting at index $q_0$, the term $f r^h\cdot(\text{entry }c)$ of the first group has index $q_0+9h+c$ ($0\le c\le8$), and $f r^h\Delta\cdot(s,\sigma_Y)$ has indices $q_0+27+2h$ and $q_0+28+2h$.
+
+\begin{lemma}[Target identity; written proof]\label{lem:q1925-target}
+For every nine-slot configuration satisfying Lemma~\ref{lem:q1925-slots}(1),
+\[
+ \sum_{\tau\in\mathcal T_3}t_q(\tau)=0\quad(0\le q\le288),\qquad \sum_{\tau\in\mathcal T_3}t_{289}(\tau)=84M .
+\]
+Consequently, for integers $z_0,\dots,z_{289}$ and a positive integer $\mathrm{scale}$, with $\delta=z_{289}/\mathrm{scale}$,
+\begin{equation}\label{eq:q1925-target}
+ \sum_{\tau\in\mathcal T_3}\sum_{q=0}^{289}\frac{z_q}{\mathrm{scale}}\,t_q(\tau)=84\,\delta\,M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Conditional terms.} Fix the first two slots $\tau_0,\tau_1$ and sum over the seven completions $\tau_2=k\notin\{\tau_0,\tau_1\}$. By Lemma~\ref{lem:q1925-slots}(1), $\sum_ku_kP_k=3\Id-u_0X-u_1Y$ and $\sum_ku_k=9-u_0-u_1$. Hence
+\[
+ \sum_kL=3\Id-u_0X-u_1Y-\tfrac{9-u_0-u_1}{3}\Id+u_0\bigl(X-\tfrac13\Id\bigr)+u_1\bigl(Y-\tfrac13\Id\bigr)=0,\qquad
+ \sum_k\Delta=(9-u_0-u_1)-(9-u_0-u_1)=0 .
+\]
+Every term of $\Gamma(f)$ has the form $F\cdot\Phi(L)$ or $F\cdot\Delta$, where $F$ depends only on $(\tau_0,\tau_1)$ (through $f,r,s,\sigma_Y,A,X,Y$) and $\Phi$ is real linear. So each term sums to zero over the completions.
+
+\emph{Row terms.} Fix $\tau_0$ and sum over the eight choices $\tau_1=j\ne\tau_0$, for fixed $f=f(u_0)$. Then $\sum_ju_j=9-u_0$, $\sum_ju_j\tr(XP_j)=\tr\bigl(X(3\Id-u_0X)\bigr)=3-u_0$ and $\sum_ju_j\tr(AP_j)=\tr\bigl(A(3\Id-u_0X)\bigr)=3s$, because $AX=0$. Each of the three row terms therefore sums to zero over $j$. They do not depend on $\tau_2$, so the sum over $\mathcal T_3$ is seven times this zero.
+
+\emph{Last term.} Each slot is the first entry of $8\cdot7=56$ ordered triples. Hence $\sum_\tau u_{\tau_0}s_{\tau_0}/6=\frac{56}{6}\sum_ku_ks_k=\frac{56\cdot9}{6}M=84M$.
+\end{proof}
+
+In the certificate the vector $z$ has exactly $290$ entries, and the verifier asserts this. In all four certificate files of this section the entries $z_{176}$ and $z_{177}$ are zero; they multiply $r^3\Delta s$ and $r^3\Delta\sigma_Y$ in $\Gamma(1)$. This is a property of the data and is not used.
+
+The verifier records the target as cost terms at local slot $0$. A term $\Real\tr(AW)$ for a word $W$ in $X,Y,Z,\Id$ is recorded as the Hermitian part of the matrix monomial of $W$: a word $P_{c_1}P_{c_2}\cdots P_{c_m}$ is the monomial $(c_1,c_m,\{4c_\iota+c_{\iota+1}:c_\iota\ne c_{\iota+1}\})$, and a closed trace $\tr(P_{c_1}\cdots P_{c_m})$ adds the closing edge $4c_m+c_1$. The factor $r^h$ is expanded as $\sum_{\eta}\binom{h}{\eta}2^\eta(-1)^{h-\eta}\omega^\eta$ with $\omega=g_{\{1,4\}}$.
+
+\subsection{Positive blocks and their test values}
+\label{sec:q1925-blocks}
+
+All integer coefficients of a certificate are divided by the positive integer $\mathrm{scale}$ of the file. This division is implicit in every total below.
+
+\paragraph{Triple blocks.} A triple block is $\beta=[\textit{mode},i,j,\textit{factors},S,\textit{rows},\textit{lower}]$ with $\textit{mode}\in\{\mathrm T,\mathrm S,\mathrm B,\mathrm P,\mathrm R\}$, local slots $i,j\in\{0,1,2\}$, a list \textit{factors} of signed tags, a set $S\subseteq\{0,1,2\}$, rows $(t_r,\gamma_r)_{r<n}$ and the lower triangle of a symmetric integer matrix $B^\beta$. Each row has a multiset $t_r$ of positive tags in $\{1,2,3\}$ and a generator $\gamma_r$ on the local slots $\{0,1,2\}$; all generators of a block have column lists of the same length. A positive tag $\phi$ stands for $u_{\tau_{\phi-1}}$, a negative tag for $3-u_{\tau_{\abs\phi-1}}$. For $\tau\in\mathcal T_3$ put
+\[
+ \Phi_\beta(\tau)=\prod_{\phi\in\textit{factors}}\begin{cases}u_{\tau_{\phi-1}},&\phi>0\\3-u_{\tau_{\abs\phi-1}},&\phi<0\end{cases},\qquad
+ H_\beta(\tau)=\Phi_\beta(\tau)\,\det\bigl(G_{ab}(\tau)\bigr)_{a,b\in S}\sum_{r,s}B^\beta_{rs}\,u_\tau^{t_r}u_\tau^{t_s}\,\gamma_r(\tau)\gamma_s(\tau)^*,
+\]
+where $u_\tau^{t_r}=\prod_{\phi\in t_r}u_{\tau_{\phi-1}}$. If $B^\beta\succ0$, then $H_\beta(\tau)\succeq0$ by Lemma~\ref{lem:q1925-psd} and $u\le3$. If the generators are scalars, $H_\beta(\tau)$ is a number $h_\beta(\tau)\ge0$; in the modes T, S, B, P it is used as the matrix $h_\beta(\tau)\Id$. The \emph{test value} of $\beta$ at $\tau$ is
+\[
+ \theta_\beta(\tau)=\begin{cases}
+ \tr(A_{\tau_i}H) & \mathrm S,\\
+ \tr\bigl((A_{\tau_j}-A_{\tau_i})H\bigr)+\bigl[(1-2\alpha)s_{\tau_i}-\alpha s_{\tau_j}\bigr]\tr H & \mathrm B,\\
+ h\,(s_{\tau_i}-s_{\tau_j}/R) & \mathrm R\ (\text{scalar rows only}),\\
+ s_{\tau_i}\tr\bigl[H\bigl(3\Id-\textstyle\sum_{a=0}^2u_{\tau_a}P_{\tau_a}\bigr)\bigr] & \mathrm P,\\
+ \tr(A_{\tau_i}H)-\alpha\,s_{\tau_i}\tr H & \mathrm T,
+ \end{cases}
+ \qquad H=H_\beta(\tau).
+\]
+In mode T the matrix $H_\beta(\tau)$ is also recorded as an \emph{effect assigned to the local slot} $i$. Put
+\[
+ L_3^{\circ}=\sum_{\tau\in\mathcal T_3}\ \sum_{\beta:\ \textit{mode}\ne\mathrm T}\theta_\beta(\tau)\ \ge0,\qquad
+ \Lambda_3=\sum_{\tau\in\mathcal T_3}\ \sum_{\beta:\ \textit{mode}=\mathrm T}\theta_\beta(\tau).
+\]
+The inequality $L_3^\circ\ge0$ follows from Lemma~\ref{lem:q1925-tests}. The raw loss $\Lambda_3$ has no sign; Section~\ref{sec:q1925-D3} corrects it.
+
+\paragraph{Quartet blocks.} A quartet block is $\beta=[\textit{mode},S,\textit{rows},\textit{lower}]$ with $\textit{mode}\in\{\mathrm T,\mathrm B,\mathrm S,\mathrm R\}$ and $S\subseteq\{0,1,2,3\}$. Each row is an integer combination $\rho_r=\sum_\iota c_{r\iota}\gamma_{r\iota}$ of generators on the local slots $\{0,1,2,3\}$. For $\tau\in\mathcal T_4$ put $H_\beta(\tau)=\det(G_{ab}(\tau))_{a,b\in S}\sum_{r,s}B^\beta_{rs}\rho_r(\tau)\rho_s(\tau)^*\succeq0$. The test value $\theta_\beta(\tau)$ is given by the same table with $(i,j)=(0,1)$; mode P does not occur. In mode T the effect $H_\beta(\tau)$ is assigned to local slot $0$, and local slot $3$ is the \emph{excluded slot}. Put
+\[
+ L_4^\circ=\sum_{\tau\in\mathcal T_4}w_\tau\sum_{\beta:\ \textit{mode}\ne\mathrm T}\theta_\beta(\tau)\ \ge0,\qquad
+ \Lambda_4=\sum_{\tau\in\mathcal T_4}w_\tau\sum_{\beta:\ \textit{mode}=\mathrm T}\theta_\beta(\tau).
+\]
+
+\paragraph{Expansion into cost terms.} Every test value is a finite real combination of \emph{cost terms} $\tr(A_{\tau_a}\mu(\tau))$, with weights $u_\tau^e$. Indeed, expand $H_\beta(\tau)=\sum_\mu h_\mu\,u_\tau^{e_\mu}\mu(\tau)$ with~\eqref{eq:q1925-product}, the multiplication of $\Phi_\beta$ (a polynomial with integer coefficients, nonnegative on the configurations) and the determinant expansion of the Gram minor. Write $\tr\mu=n_\mu\hat\mu$ by Lemma~\ref{lem:q1925-monomials}(3), so that $s_{\tau_a}\tr\mu(\tau)=n_\mu\tr(A_{\tau_a}\hat\mu(\tau))$. Then, per monomial $\mu$ of $H$ with coefficient $h_\mu$:
+\begin{itemize}
+\item S: $h_\mu\tr(A_{\tau_i}\mu)$;
+\item B: $h_\mu\bigl[-\tr(A_{\tau_i}\mu)+\tr(A_{\tau_j}\mu)+(1-2\alpha)n_\mu\tr(A_{\tau_i}\hat\mu)-\alpha n_\mu\tr(A_{\tau_j}\hat\mu)\bigr]$;
+\item R: $h_\mu\bigl[\tr(A_{\tau_i}\mu)-R^{-1}\tr(A_{\tau_j}\mu)\bigr]$ for scalar $\mu$;
+\item P: $3h_\mu n_\mu\tr(A_{\tau_i}\hat\mu)$ at the weight $u^{e_\mu}$, and $-h_\mu\tr(A_{\tau_i}\mu_{[c]})$ at the weight $u^{e_\mu}u_{\tau_c}$ for $c=0,1,2$, where $\mu_{[c]}=(-1,-1,x\cup\{4b+c,4c+a\})$ for $\mu=(a,b,x)$ (loops deleted) and $\mu_{[c]}=\mu$ for scalar $\mu$; this is $\tr(\mu P_{\tau_c})$;
+\item T: $h_\mu\bigl[\tr(A_{\tau_i}\mu)-\alpha n_\mu\tr(A_{\tau_i}\hat\mu)\bigr]$, and $h_\mu\mu$ is added to the effect at local slot $i$.
+\end{itemize}
+
+\subsection{Conditional matrix squares}
+\label{sec:q1925-kernels}
+
+\begin{lemma}[Conditional matrix squares; written proof]\label{lem:cond-squares}
+Let $k_0\ne k_1$ be slots and $K=[9]\setminus\{k_0,k_1\}$. Let $(\varphi_k)_{k\in K}$ be vectors in $\C^3$, or all scalars. Then
+\begin{equation}\label{eq:q1925-cond}
+ H_0=\Bigl(\sum_{k\in K}u_k\varphi_k\Bigr)\Bigl(\sum_{l\in K}u_l\varphi_l\Bigr)^*\succeq0,\qquad
+ H_1=\sum_{k\in K}u_k\varphi_k\varphi_k^*-\frac13\sum_{k,l\in K}u_ku_l\,G_{kl}\,\varphi_k\varphi_l^*\succeq0,
+\end{equation}
+where $G_{kl}=\psi_k^*\psi_l$.
+\end{lemma}
+
+\begin{proof}
+$H_0$ is an outer square. For $H_1$ let $D$ be the $3\times\abs K$ matrix with columns $\sqrt{u_k}\,\psi_k$ and $F$ the matrix with columns $\sqrt{u_k}\,\varphi_k$, $k\in K$. Lemma~\ref{lem:q1925-slots}(1) gives $DD^*=\sum_{k\in K}u_kP_k\preceq\sum_{k\in[9]}u_kP_k=3\Id$. Hence $\norm D^2\le3$ and $D^*D\preceq3\Id$. Since $(D^*D)_{kl}=\sqrt{u_ku_l}\,G_{kl}$,
+\[
+ H_1=F\Bigl(\Id-\tfrac13D^*D\Bigr)F^*\succeq0 .
+\]
+\end{proof}
+
+A \emph{kernel block} is $\kappa=[\textit{mode},e,(\gamma_1,\dots,\gamma_n),\textit{lower}]$ with $\textit{mode}\in\{\mathrm B,\mathrm S,\mathrm R\}$, type $e\in\{0,1\}$, generators $\gamma_r$ on the local slots $\{0,1,2\}$ and a symmetric integer matrix $B^\kappa\succ0$. For an ordered pair $(k_0,k_1)$ of distinct slots and $k\in K$, the generator is evaluated at the triple $(k_0,k_1,k)$. Write $B^\kappa=\sum_q\beta_q\beta_q^{\mathsf T}$ and put $\varphi^{(q)}_k=\sum_r(\beta_q)_r\gamma_r(k_0,k_1,k)$. The same vectors $\varphi^{(q)}_k$ are used for every completion $k$. Summing~\eqref{eq:q1925-cond} over $q$ gives the positive semidefinite matrix
+\[
+ H_\kappa(k_0,k_1)=\sum_{r,s}B^\kappa_{rs}\sum_{k,l\in K}\varpi_e(k,l)\,\gamma_r(k_0,k_1,k)\,\gamma_s(k_0,k_1,l)^*,\qquad
+ \varpi_0(k,l)=u_ku_l,\quad \varpi_1(k,l)=u_k[k=l]-\tfrac13u_ku_lG_{kl}.
+\]
+The factorization of $B^\kappa$ is used only in this argument; the verifier expands both triangles of $B^\kappa$ directly. Apply test S, B or R of the block at the slots $(k_0,k_1)$, that is, with local $(i,j)=(0,1)$ in the table of Section~\ref{sec:q1925-blocks}, and multiply by $u_{k_0}u_{k_1}$. Summing over ordered pairs gives
+\[
+ L_{\mathrm{pair}}=\sum_{(k_0,k_1)}u_{k_0}u_{k_1}\sum_\kappa\theta_\kappa\bigl(H_\kappa(k_0,k_1)\bigr)\ \ge0 .
+\]
+Split $H_\kappa$ into the terms with $k=l$ and the terms with $k\ne l$. Since every test is linear in $H$, this splits $L_{\mathrm{pair}}$:
+\begin{itemize}
+\item \emph{Diagonal part.} The terms $k=l$ give, over the ordered triples $\tau=(k_0,k_1,k)\in\mathcal T_3$, the weight $u_{\tau_0}u_{\tau_1}\bigl(e\,u_{\tau_2}+c_eu_{\tau_2}^2\bigr)$ with $c_0=1$, $c_1=-\frac13$. These are triple terms at the exponents $(1,1,1)$ and $(1,1,2)$, with the generators of both factors at the local slots $(0,1,2)$. Their total is $L_{\mathrm{diag}}$.
+\item \emph{Off-diagonal part.} The terms $k\ne l$ give, over the ordered quartets $\tau=(k_0,k_1,k,l)\in\mathcal T_4$, the weight $w_\tau\,c_e\,G_{23}^{\,e}$ (with $G_{23}^0=1$). The first factor uses $\gamma_r$ at the local slots $(0,1,2)$, the second uses $\gamma_s$ with local slot $2$ renamed to $3$. Their total is $L_{\mathrm{off}}$.
+\end{itemize}
+The same coefficient matrix supplies both parts. The only sign information used about them is
+\begin{equation}\label{eq:q1925-pair}
+ L_{\mathrm{off}}+L_{\mathrm{diag}}=L_{\mathrm{pair}}\ge0 .
+\end{equation}
+Neither $L_{\mathrm{off}}$ nor $L_{\mathrm{diag}}$ is claimed to be nonnegative.
+
+\subsection{Zero identities and transfers}
+\label{sec:q1925-transfers}
+
+\paragraph{Zero identities.} A zero entry is $[k,a,b,x,r]$ with an array index $k\in\{0,1,2\}$, lists $a,b$ of local quartet slots of a common length $3$ or $4$, an edge list $x$ on $\{0,1,2,3\}$ and an integer $r$. Its matrix is $r\,g_x\,\Xi_{a,b}$ if the length is $3$, and $r\,g_x\det(G_{a_\iota b_{\iota'}})\Id$ if the length is $4$. By Lemma~\ref{lem:adjugate-identity}(2),(3) it vanishes at every $\tau\in\mathcal T_4$. For $k=0$ it is paired with $A_{\tau_0}$ and weighted by $w_\tau$; for $k=1$ it is added to the matrix array; for $k=2$ (length $4$ only) its scalar part is added to the trace array of Section~\ref{sec:q1925-D4}. Every zero entry contributes the number $0$ to every total; it only changes the representation of the totals.
+
+\paragraph{Transfers.} A transfer entry is $[0,a,b,x,z,r]$ with a matrix monomial $\mu=(a,b,x)$ on the local quartet slots, an \emph{eliminated slot} $z\in\{1,2,3\}$ and an integer $r$. Its quartet value is (the letter $Y$ for transfer totals follows the source and is unrelated to the projector $Y=P_{\tau_1}$ of Section~\ref{sec:q1925-target})
+\[
+ Y_\mu=r\sum_{\tau\in\mathcal T_4}w_\tau\,\Real\tr\bigl(A_{\tau_0}\mu(\tau)\bigr),\qquad Y=\sum_{\text{transfer entries}}Y_\mu .
+\]
+The slot $z$ occurs as a \emph{column} once for each edge $4\ell+z$ and once if $a=z$; it occurs as a \emph{conjugate column} once for each edge $4z+m$ and once if $b=z$. The entry is admissible if both counts are equal and at most $1$. Then $\mu(\tau)$ is linear in $P_{\tau_z}$: $\mu(\tau)=\mathcal L(P_{\tau_z})$ for a linear map $\mathcal L$ that depends on the other three slots, and $\mu$ does not involve $\psi_{\tau_z}$ at all if the counts are $0$.
+
+\begin{definition}[Slot elimination]\label{def:q1925-elimination}
+For an admissible $\mu$ define the \emph{identity part} $\mu^{\Id}$ and, for each retained local slot $h\ne z$, the \emph{substitution} $\mu^{z\to h}$:
+\begin{itemize}
+\item if the counts are $0$: $\mu^{\Id}=\mu^{z\to h}=\mu$;
+\item if edges $4\ell+z$ and $4z+m$ occur: $\mu^{\Id}$ replaces both by the single edge $4\ell+m$ (deleted if $\ell=m$);
+\item if $a=z$ and the edge $4z+m$ occurs: $\mu^{\Id}=(m,b,x\setminus\{4z+m\})$;
+\item if $b=z$ and the edge $4\ell+z$ occurs: $\mu^{\Id}=(a,\ell,x\setminus\{4\ell+z\})$;
+\item if $a=b=z$: $\mu^{\Id}=(-1,-1,x)$;
+\item $\mu^{z\to h}$ renames $z$ to $h$ everywhere and deletes the resulting loops.
+\end{itemize}
+Put $c_\mu=3$ if the counts are $1$ and $c_\mu=9$ if they are $0$.
+\end{definition}
+
+\begin{lemma}[Transfer identity; written proof]\label{lem:q1925-transfer}
+Let $\mu$ be admissible with eliminated slot $z\in\{1,2,3\}$. Let $\sigma\in\mathcal T_3$, and for a slot $t\notin\sigma$ let $\sigma\oplus_zt\in\mathcal T_4$ be the quartet that has $t$ at position $z$ and the entries of $\sigma$, in order, at the other positions. Relabel $\mu^{\Id}$ and $\mu^{z\to h}$ to the triple positions by the order-preserving map $\{0,1,2,3\}\setminus\{z\}\to\{0,1,2\}$. Then
+\[
+ \sum_{t\notin\sigma}u_t\,\mu(\sigma\oplus_zt)=c_\mu\,\mu^{\Id}(\sigma)-\sum_{h=0}^{2}u_{\sigma_h}\,\mu^{z\to h}(\sigma).
+\]
+Consequently
+\[
+ Y_\mu=r\sum_{\sigma\in\mathcal T_3}u_\sigma^{(1,1,1)}\Bigl[c_\mu\Real\tr\bigl(A_{\sigma_0}\mu^{\Id}(\sigma)\bigr)-\sum_{h=0}^2u_{\sigma_h}\Real\tr\bigl(A_{\sigma_0}\mu^{z\to h}(\sigma)\bigr)\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+If $\mu$ does not involve $\psi_{\tau_z}$, the claim is $\sum_{t\notin\sigma}u_t=9-\sum_hu_{\sigma_h}$. Otherwise $\mu(\sigma\oplus_zt)=\mathcal L(P_t)$ and Lemma~\ref{lem:q1925-slots}(1) gives $\sum_{t\notin\sigma}u_tP_t=3\Id-\sum_hu_{\sigma_h}P_{\sigma_h}$. By linearity it remains to identify $\mathcal L(\Id)$ and $\mathcal L(P_{\sigma_h})$. The single column $\psi_z$ and the single conjugate column $\psi_z^*$ combine into one factor $P_z$: $G_{\ell z}G_{zm}=\psi_\ell^*P_z\psi_m$, $G_{zm}\psi_z\psi_b^*=P_z\psi_m\psi_b^*$, $G_{\ell z}\psi_a\psi_z^*=\psi_a\psi_\ell^*P_z$, and $\psi_z\psi_z^*=P_z$. Replacing $P_z$ by $\Id$ gives $\mu^{\Id}$; replacing it by $P_{\sigma_h}$ gives the same expressions with $z$ renamed to $h$, where $G_{hh}=1$. The weight is $w_{\sigma\oplus_zt}=u_t\,u_\sigma^{(1,1,1)}$. Since $z\ne0$, the cost slot $\tau_0=\sigma_0$ is retained. Real parts commute with the finite sums.
+\end{proof}
+
+In the bookkeeping below, $+Y$ is entered in the quartet array of costs and $-Y$, in the triple form of Lemma~\ref{lem:q1925-transfer}, is entered in the triple costs. The two entries cancel exactly. The verifier asserts admissibility of every transfer and $z\ne0$.
+
+\subsection{Bookkeeping and canonical forms}
+\label{sec:q1925-bookkeeping}
+
+The verifier collects all contributions into finitely many coefficients. This section states the grouping rules and why they preserve the totals.
+
+\begin{lemma}[Relabelling; written proof]\label{lem:q1925-relabel}
+Let $e\in\N^3$, let $a$ be a local slot, $\mu$ a matrix monomial on $\{0,1,2\}$ and $p$ a permutation of $\{0,1,2\}$. Define $e'$ by $e'_{p(c)}=e_c$. Then
+\[
+ \sum_{\tau\in\mathcal T_3}u_\tau^e\tr\bigl(A_{\tau_a}\mu(\tau)\bigr)=\sum_{\tau\in\mathcal T_3}u_\tau^{e'}\tr\bigl(A_{\tau_{p(a)}}(p\cdot\mu)(\tau)\bigr).
+\]
+More precisely, for each unordered triple $\{k,k',k''\}$ the two sums restricted to its six orders agree term by term after the bijection $\tau'\mapsto\tau'\circ p$. The same holds for effects: the effect $\mu$ at local slot $a$ with weight $u^e$ equals, after summation over the six orders of an unordered triple, the effect $p\cdot\mu$ at local slot $p(a)$ with weight $u^{e'}$. The analogous statements hold on $\mathcal T_4$ for permutations of $\{0,1,2,3\}$, and for the adjoint $\mu^*$ in place of $\mu$ when real parts are taken.
+\end{lemma}
+
+\begin{proof}
+For $\tau=\tau'\circ p$ one has $\tau_a=\tau'_{p(a)}$, $u_\tau^e=\prod_cu_{\tau'_{p(c)}}^{e_c}=u_{\tau'}^{e'}$ and $\mu(\tau)=(p\cdot\mu)(\tau')$ by Lemma~\ref{lem:q1925-monomials}(4). The map $\tau'\mapsto\tau'\circ p$ permutes the orders of each unordered tuple. For adjoints, $\Real\tr(A\mu^*)=\Real\overline{\tr(A\mu)}=\Real\tr(A\mu)$ for Hermitian $A$.
+\end{proof}
+
+\paragraph{Triple canonical form.} For $e\in\N^3$ let $\bar e$ be its decreasing rearrangement, $\Pi_e=\{p\in S_3:\ e_c=\bar e_{p(c)}\text{ for }c=0,1,2\}$ and $g_e=\abs{\Pi_e}$, the order of the stabilizer of $\bar e$. A contribution with coefficient $\xi$, weight $u^e$, cost slot $a$ and monomial $\mu$ is recorded by adding $\xi$ to the coefficient of $p\cdot\mu$ in the polynomial $C_{\bar e,p(a)}$, for \emph{every} $p\in\Pi_e$. A raw T effect is recorded the same way in $T_{\bar e,p(a)}$. By Lemma~\ref{lem:q1925-relabel}, each $p\in\Pi_e$ gives an equal sum, so the recorded polynomials represent $g_{\bar e}$ copies, and the totals are recovered with the factor $1/g_{\bar e}$. In the certificates the sorted exponents that occur are the ten vectors
+\[
+ (0,0,0),\ (1,0,0),\ (1,1,0),\ (1,1,1),\ (2,0,0),\ (2,1,0),\ (2,1,1),\ (2,2,0),\ (3,0,0),\ (3,1,0).
+\]
+The triple contributions are: the target terms~\eqref{eq:q1925-target}; the negative transfer terms of Lemma~\ref{lem:q1925-transfer}; the expanded test values of all triple blocks, including the raw T losses; and the diagonal part of the kernel blocks. With $\mathcal C$ the resulting total,
+\begin{equation}\label{eq:q1925-book3}
+ \mathcal C:=\sum_{\tau\in\mathcal T_3}\sum_{\bar e}\frac{u_\tau^{\bar e}}{g_{\bar e}}\sum_{a=0}^2\Real\tr\bigl(A_{\tau_a}C_{\bar e,a}(\tau)\bigr)=84\delta M-Y+L_3^\circ+\Lambda_3+L_{\mathrm{diag}} .
+\end{equation}
+Each $T_{\bar e,a}(\tau)$ is Hermitian: within one block the pairs $(r,s)$ and $(s,r)$ have the same weight exponent and equal coefficients $B_{rs}=B_{sr}$, and relabelling commutes with adjoints.
+
+\paragraph{Quartet arrays.} The quartet contributions are collected in three arrays of real coefficients on equivalence classes of monomials.
+\begin{itemize}
+\item \emph{Array 0 (costs).} A contribution $\xi\,w_\tau\Real\tr(A_{\tau_a}\mu(\tau))$ is discarded if $a$ is an endpoint of $\mu$ (its value is $0$ by Lemma~\ref{lem:q1925-monomials}(5)). Otherwise $\xi$ is added to the class of $\mu$ under the relabellings $p\in S_4$ with $p(a)=0$ and under adjoints. Contributions: the cost terms of all quartet tests (including the raw T losses), $L_{\mathrm{off}}$, the transfers $+Y$ and the zero entries with $k=0$.
+\item \emph{Array 1 (centred effects).} For each quartet T block, the monomials of $H-\frac13\tr(H)\Id$, with the class under the relabellings $p\in S_4$ with $p(3)=3$ and under adjoints. Zero entries with $k=1$ are added to this array.
+\item \emph{Array 2 (marked traces).} For each quartet T block and each mark $c\in\{0,1,2\}$, the scalar monomials of $\tr H$ with coefficient $2$ if $c=0$ (the assigned slot) and $-1$ if $c\in\{1,2\}$, with the class under the relabellings $p\in S_4$ with $p(c)=0$, $p(3)=3$ and under complex conjugation. Zero entries with $k=2$ are added to this array.
+\end{itemize}
+Let $Q_k(\nu)$ be the total coefficient of the class $\nu$ in array $k$, and put $e_k=\sum_\nu\abs{Q_k(\nu)}$. (The letter $e_k$ for these sums follows the source; it is unrelated to the exponent vectors $e$.) By Lemma~\ref{lem:q1925-relabel},
+\begin{equation}\label{eq:q1925-book4}
+ \sum_{\tau\in\mathcal T_4}w_\tau\sum_\nu Q_0(\nu)\Real\tr\bigl(A_{\tau_0}\nu(\tau)\bigr)=Y+L_4^\circ+\Lambda_4+L_{\mathrm{off}},
+\end{equation}
+where $\nu(\tau)$ is evaluated at any representative of the class with the cost moved to slot $0$.
+
+\subsection{Triple correction and the charge \texorpdfstring{$D_3$}{D3}}
+\label{sec:q1925-D3}
+
+\begin{definition}[Coefficient bounds]\label{def:q1925-bound}
+Let $Z=\sum_\mu z_\mu\mu$ be a finite real combination of matrix monomials on $\{0,1,2\}$. The \emph{cycle reduction} repeatedly takes a scalar monomial $(-1,-1,x)$ whose edge list contains the three edges $1,6,8$ (the cycle $G_{01}G_{12}G_{20}$), and replaces $G_{01}G_{12}G_{20}\Id$ by $-\bigl(\Xi_{(0,1,2),(0,1,2)}-G_{01}G_{12}G_{20}\Id\bigr)$, multiplied by $g_{x\setminus\{1,6,8\}}$. Then
+\begin{itemize}
+\item $b(Z)$ is the sum of the absolute values of the coefficients after the reduction;
+\item $b_a(Z)$ is the same sum after omitting the monomials with endpoint $a$.
+\end{itemize}
+\end{definition}
+
+The replacement uses $\Xi_{(0,1,2),(0,1,2)}=0$ (Lemma~\ref{lem:adjugate-identity}(2)), in which the cycle appears in $\det(G)$ with coefficient $+1$. So the reduction does not change the value of $Z(\tau)$. The other scalar terms of $\Xi_{(0,1,2),(0,1,2)}$ are $1$, $-G_{01}G_{10}$, $-G_{02}G_{20}$, $-G_{12}G_{21}$ and $G_{02}G_{21}G_{10}$; each contains at most one of the edges $1,6,8$. Hence each replacement lowers the number of edges from $\{1,6,8\}$ in scalar monomials by at least two, and the reduction terminates. The source note phrases termination as a decrease of the number of copies of the cycle; the edge count is the decreasing quantity. Since the reduction of each monomial is a fixed linear combination, the result does not depend on the order of the replacements. By Lemma~\ref{lem:q1925-monomials}(1),(5),
+\begin{equation}\label{eq:q1925-bnorm}
+ \norm{Z(\tau)}\le b(Z),\qquad \abs{\tr\bigl(A_{\tau_a}Z(\tau)\bigr)}\le s_{\tau_a}\,b_a(Z)\qquad(\tau\in\mathcal T_3).
+\end{equation}
+
+Fix a sorted exponent $\bar e$. Write $T_a=T_{\bar e,a}$, $C_a=C_{\bar e,a}$ and $U=T_0+T_1+T_2$. Define
+\[
+ K_a=\bigl(2\tr U-3\tr T_a\bigr)\Id-3U,\qquad h_{\bar e}=\frac19\max_{a}b(K_a),
+ \qquad d_{\bar e,a}=b_a\Bigl(C_a+\tfrac19\bigl(K_a-\alpha\tr(K_a)\Id\bigr)\Bigr)+v\,h_{\bar e}.
+\]
+Here $\tr$ is applied monomialwise by Lemma~\ref{lem:q1925-monomials}(3). Put
+\[
+ N_t=9\cdot3^{\max(0,t-1)}\quad(t\ge0),\qquad
+ D_{3,\bar e}=\frac{N_{\bar e_0}N_{\bar e_1}N_{\bar e_2}}{g_{\bar e}}\sum_{a=0}^2R^{[\bar e_a=0]}\,d_{\bar e,a},\qquad
+ D_3=\sum_{\bar e}D_{3,\bar e}.
+\]
+
+\begin{lemma}[Triple charge; written proof]\label{lem:q1925-triple-charge}
+Let $\Lambda_3'$ be the sum, over unordered triples of slots, of the losses of the corrected effects defined in the proof, and $L_3=L_3^\circ+\Lambda_3'$. Then $L_3\ge0$ and
+\begin{equation}\label{eq:q1925-D3}
+ 84\delta M-Y+L_3+L_{\mathrm{diag}}\le D_3\,M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The corrected effects.} Fix $\bar e$ and $\tau\in\mathcal T_3$. The matrix $K_a(\tau)$ is Hermitian, and $\norm{K_a(\tau)}\le b(K_a)\le9h_{\bar e}$ by~\eqref{eq:q1925-bnorm}. Hence $K_a(\tau)/9+h_{\bar e}\Id\succeq0$. Put $T'_a=T_a+K_a/9+h_{\bar e}\Id$. From $\tr K_a=3\tr U-9\tr T_a$ and $\sum_aK_a=3\tr(U)\Id-9U$,
+\[
+ \tr T'_a=\tfrac13\tr U+3h_{\bar e}\ \ (a=0,1,2),\qquad T'_0+T'_1+T'_2=\Bigl(\tfrac13\tr U+3h_{\bar e}\Bigr)\Id .
+\]
+Now fix an unordered triple $\{k,k',k''\}$ of slots. For each of its labels $l$ let $F_l$ be the sum, over the six orders $\tau$ of the triple and over $\bar e$, of $g_{\bar e}^{-1}u_\tau^{\bar e}T'_{\bar e,a}(\tau)$ with $\tau_a=l$. By Lemma~\ref{lem:q1925-relabel}, the raw part of $F_l$ equals the sum of the original T block effects $H_\beta(\tau)$ assigned to $l$, over the six orders. That sum is positive semidefinite by Section~\ref{sec:q1925-blocks}. The correction part of $F_l$ is a sum of positive semidefinite matrices with nonnegative weights $u^{\bar e}_\tau$. Hence $F_l\succeq0$. Each pair $(\tau,\bar e)$ contributes equal traces to the three labels and a multiple of $\Id$ to their sum. So the three $F_l$ have a common trace $t$ and sum to $t\Id$. Lemma~\ref{lem:q1925-tests}(T) shows that their loss $\sum_l[\tr(A_lF_l)-\alpha s_lt]$ is nonnegative. Summing over unordered triples gives $\Lambda_3'\ge0$, and $L_3\ge0$ follows from $L_3^\circ\ge0$.
+
+\emph{The cost of the correction.} The added part $K_a/9+h_{\bar e}\Id$ at slot $\tau_a$ changes the loss by $\tr\bigl(A_{\tau_a}(K_a-\alpha\tr(K_a)\Id)\bigr)/9+(1-3\alpha)h_{\bar e}s_{\tau_a}$, and $1-3\alpha=v$. Hence
+\[
+ \Lambda_3'=\Lambda_3+\sum_{\tau}\sum_{\bar e}\frac{u_\tau^{\bar e}}{g_{\bar e}}\sum_a\Bigl[\tfrac19\tr\bigl(A_{\tau_a}(K_a-\alpha\tr(K_a)\Id)(\tau)\bigr)+v\,h_{\bar e}s_{\tau_a}\Bigr].
+\]
+Add this to~\eqref{eq:q1925-book3}. Since the left-hand side is real, it equals its real part, and
+\[
+ 84\delta M-Y+L_3+L_{\mathrm{diag}}=\sum_{\tau}\sum_{\bar e}\frac{u_\tau^{\bar e}}{g_{\bar e}}\sum_a\Bigl[\Real\tr\Bigl(A_{\tau_a}\bigl(C_a+\tfrac19(K_a-\alpha\tr(K_a)\Id)\bigr)(\tau)\Bigr)+v\,h_{\bar e}s_{\tau_a}\Bigr]
+ \le\sum_{\bar e}\frac1{g_{\bar e}}\sum_ad_{\bar e,a}\sum_\tau u_\tau^{\bar e}s_{\tau_a},
+\]
+by~\eqref{eq:q1925-bnorm}.
+
+\emph{Weight sums.} The terms $u_\tau^{\bar e}s_{\tau_a}$ are nonnegative. Extending the sum from $\mathcal T_3$ to all of $[9]^3$ gives
+$\sum_\tau u_\tau^{\bar e}s_{\tau_a}\le\prod_{c\ne a}\bigl(\sum_ku_k^{\bar e_c}\bigr)\cdot\sum_ku_k^{\bar e_a}s_k$.
+For $t=0$, $\sum_ku_k^0=9$; for $t\ge1$, $u_k^t\le3^{t-1}u_k$ gives $\sum_ku_k^t\le3^{t-1}\cdot9$. So $\sum_ku_k^t\le N_t$. For $t\ge1$, $\sum_ku_k^ts_k\le3^{t-1}\sum_ku_ks_k=N_tM$. For $t=0$, $\sum_ks_k\le9RM=N_0RM$ by Lemma~\ref{lem:q1925-slots}(4). Hence $\sum_\tau u_\tau^{\bar e}s_{\tau_a}\le N_{\bar e_0}N_{\bar e_1}N_{\bar e_2}R^{[\bar e_a=0]}M$, and~\eqref{eq:q1925-D3} follows.
+
+\emph{Averaging.} The verifier computes $C_a$, $T_a$, $K_a$ and $h_{\bar e}$ from the $g_{\bar e}$-fold recorded polynomials and divides the result by $g_{\bar e}$. All these quantities are positively homogeneous of degree one in the recorded data, so this equals the computation on the average over $\Pi_e$. The average removes any dependence of the bound on the chosen representative.
+\end{proof}
+
+\subsection{Quartet correction and the charge \texorpdfstring{$D_4$}{D4}}
+\label{sec:q1925-D4}
+
+\begin{lemma}[Quartet charge; written proof]\label{lem:q1925-quartet-charge}
+Let $e_0,e_1,e_2$ be the coefficient sums of the quartet arrays (Section~\ref{sec:q1925-bookkeeping}), and put
+\[
+ h_4=2e_1+\tfrac29e_2,\qquad D_4=9\cdot8\cdot7\cdot6\cdot\bigl(\tfrac98\bigr)^3\,(e_0+h_4).
+\]
+Let $\Lambda_4'$ be the sum of the losses of the corrected quartet effects defined in the proof, and $L_4=L_4^\circ+\Lambda_4'$. Then $L_4\ge0$ and
+\begin{equation}\label{eq:q1925-D4}
+ Y+L_4+L_{\mathrm{off}}\le D_4\,M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Array 0.} By~\eqref{eq:q1925-book4} and Lemma~\ref{lem:q1925-monomials}(1),(5),
+\[
+ Y+L_4^\circ+\Lambda_4+L_{\mathrm{off}}\le e_0\sum_{\tau\in\mathcal T_4}w_\tau s_{\tau_0}.
+\]
+
+\emph{Effects of one exclusion.} Fix an unordered triple $\{k,k',k''\}$ and an excluded slot $m\notin\{k,k',k''\}$. The six quartets $\tau=(\sigma,m)$, with $\sigma$ an order of the triple, all have the weight $w=u_ku_{k'}u_{k''}u_m$. For a label $l$ of the triple let $T_l$ be the sum of $w\,H_\beta(\tau)$ over these six quartets and the quartet T blocks $\beta$ with $\tau_0=l$. Then $T_l\succeq0$. Put $U=T_k+T_{k'}+T_{k''}$ and $\bar\tau=\tr U/3$. The matrix $U-\bar\tau\Id$ is the six-order sum of $w(H_\beta-\frac13\tr(H_\beta)\Id)$, plus zero identities. By Lemma~\ref{lem:q1925-relabel} it equals $w$ times the six-order sum of the array-1 classes. That sum is Hermitian, so it equals the sum of $Q_1(\nu)$ times the Hermitian parts of the class representatives, each of norm at most $1$. Hence $\norm{U-\bar\tau\Id}\le6e_1w$. For a label $l$ the six-order sum of the marked traces equals $2\tr T_l-\sum_{l'\ne l}\tr T_{l'}=3(\tr T_l-\bar\tau)$. After the relabelling that moves the mark to slot $0$ and fixes slot $3$, two orders remain, those with $\sigma_0=l$. Hence $3\abs{\tr T_l-\bar\tau}\le2e_2w$.
+
+\emph{Correction.} Put $T'_l=T_l+(\bar\tau-\tr T_l)\Id/3-(U-\bar\tau\Id)/3+h_4w\Id$. The added matrix lies between $0$ and $2h_4w\Id$, because $\norm{(U-\bar\tau\Id)/3}\le2e_1w$ and $\abs{\bar\tau-\tr T_l}/3\le\frac29e_2w$. Hence $T'_l\succeq0$. A direct computation gives $\tr T'_l=\bar\tau+3h_4w$ for each $l$ and $\sum_lT'_l=(\bar\tau+3h_4w)\Id$. Lemma~\ref{lem:q1925-tests}(T) gives a nonnegative loss for $(T'_l)_l$. An added matrix $0\preceq\Upsilon\preceq2h_4w\Id$ at label $l$ changes the loss by $\tr(A_l\Upsilon)-\alpha s_l\tr\Upsilon\le\tr(A_l\Upsilon)\le2h_4w\,s_l$.
+
+\emph{Summation.} Let $\Lambda_4'$ be the sum of these corrected losses over all unordered triples and exclusions. Then $\Lambda_4'\ge0$, so $L_4\ge0$, and $\Lambda_4'\le\Lambda_4+\sum 2h_4w\,(s_k+s_{k'}+s_{k''})$. In one unordered quartet each label lies in three of the four triples. So the correction cost per unordered quartet is at most $6h_4w\sum_{l}s_l=h_4\sum_\tau w_\tau s_{\tau_0}$, the sum over its $24$ orders. Therefore
+\[
+ Y+L_4+L_{\mathrm{off}}\le(e_0+h_4)\sum_{\tau\in\mathcal T_4}w_\tau s_{\tau_0}.
+\]
+
+\emph{Weight sum.} $\sum_{\tau\in\mathcal T_4}w_\tau s_{\tau_0}=\sum_ku_ks_k\cdot3!\,e_3(u_{-k})$, where $e_3(u_{-k})$ is the third elementary symmetric polynomial of the eight weights $u_{k'}$, $k'\ne k$. These are nonnegative with sum $9-u_k\le9$. Maclaurin's inequality gives $e_3\le\binom83(9/8)^3$. (Equivalently, replacing two of the weights by their mean keeps their sum and does not decrease $e_3$.) Hence $\sum_\tau w_\tau s_{\tau_0}\le6\binom83(\frac98)^3\cdot9M=9\cdot8\cdot7\cdot6\cdot(\frac98)^3M$.
+\end{proof}
+
+\subsection{Conclusion}
+\label{sec:q1925-conclusion}
+
+\begin{definition}[Net]\label{def:q1925-net}
+The \emph{net} of a certificate is $N=84\delta-D_3-D_4$, with $\delta=z_{289}/\mathrm{scale}$, $D_3$ from Section~\ref{sec:q1925-D3} and $D_4$ from Lemma~\ref{lem:q1925-quartet-charge}.
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q1925-criterion}]
+Suppose that $\Dv vE\notin\Sim_3(\Omega)$ for some finite $E$, and use the nine-slot data of Section~\ref{sec:q1925-slots}. The structural checks guarantee that every block matrix is positive definite (Lemma~\ref{lem:q1925-bareiss}), that every transfer is admissible, and that the bookkeeping of Section~\ref{sec:q1925-bookkeeping} is the one described. Add~\eqref{eq:q1925-D3} and~\eqref{eq:q1925-D4}. The transfer total $Y$ cancels, and~\eqref{eq:q1925-pair} gives
+\[
+ 84\delta M\le84\delta M+L_3+L_4+L_{\mathrm{pair}}\le(D_3+D_4)M .
+\]
+Since $M>0$, $84\delta\le D_3+D_4$, that is, $N\le0$. This contradicts $N>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:qutrit-1925}, \ref{thm:qutrit-34} and~\ref{thm:qutrit-151}]
+The replays of Section~\ref{sec:q1925-verification} check (F1)--(F7) for the three files and compute their nets exactly. The nets are the positive fractions stated in the theorems. Theorem~\ref{thm:q1925-criterion} applies.
+\end{proof}
+
+Table~\ref{tab:qutrit1925-charges} lists the ten triple charges $D_{3,\bar e}$, the target $84\delta$, $D_3$, $D_4$ and the net for $v=19/25$ and $v=3/4$. For $v=151/200$ the replay gives $84\delta=96554093808711/8796093022208$, $D_3=4434898891879815831/605825629248762675200$, $D_4=2011932388537841259/56520175323499724800$ and net $211971359341989283090371/19386420135960405606400$.
+
+\input{tables/qutrit1925-charges.tex}
+
+The size of the net is not comparable between files: the vector $z$ is defined only up to a positive factor, and each file fixes $\mathrm{scale}=2^{45}$. Only the sign of the net matters. The certificates leave most of the target after the charges: $N/(84\delta)\approx0.939$ at $19/25$ and $\approx0.988$ at $3/4$. This is not slack in the visibility. The cancellations in $C_{\bar e,a}$ depend on $v$: the same coefficients with the visibility field changed to $77/100$ give a negative net (Section~\ref{sec:q1925-verification}).
+
+\subsection{Alternative certificate with a free pair term}
+\label{sec:q1925-affine}
+
+The file \texttt{qutrit-beyond755/affine760.gz} (SHA-256 \texttt{a250a1b7417757a7}) is checked by \texttt{qutrit-beyond755/affine\_check.py} (SHA-256 \texttt{b735906ea4587eeb}). That script imports \texttt{replay.py} and changes only the treatment of kernel blocks of type $0$.
+
+\begin{proposition}[Free pair term; computer-assisted (exact)]\label{prop:q1925-affine}
+In a kernel block of type $0$, let some generators carry a tag $\vartheta\in\{(0,0),(1,0),(0,1)\}$ and use only the local slots $0,1$; the other generators are untagged. Write the coefficient matrix as $\sum_q\beta_q\beta_q^{\mathsf T}$. For an ordered pair $(k_0,k_1)$ of distinct slots, $k\in K$ and each $q$ put
+\[
+ \varphi^{(q)}_k=\sum_{r\ \text{untagged}}(\beta_q)_r\,\gamma_r(k_0,k_1,k),\qquad
+ b^{(q)}=\sum_{r\ \text{tagged}}(\beta_q)_r\,u_{k_0}^{\vartheta_{r,0}}u_{k_1}^{\vartheta_{r,1}}\,\gamma_r(k_0,k_1),
+\]
+where $\vartheta_r=(\vartheta_{r,0},\vartheta_{r,1})$ is the tag of row $r$. Then
+\[
+ H_0'(k_0,k_1)=\sum_q\Bigl(b^{(q)}+\sum_{k\in K}u_k\varphi^{(q)}_k\Bigr)\Bigl(b^{(q)}+\sum_{l\in K}u_l\varphi^{(q)}_l\Bigr)^*\succeq0 .
+\]
+The certificate \texttt{affine760.gz}, with $H_0'$ in place of $H_0$ for its kernel blocks of type $0$, has the exact net $1137500628808064973/1379227385882214400>0$. It gives a second proof of Theorem~\ref{thm:qutrit-1925}.
+\end{proposition}
+
+\begin{proof}
+$H_0'$ is a sum of outer squares; the verifier checks the coefficient matrix positive definite on the whole block, tagged and untagged rows together. Expand the squares and sum over $q$; this replaces $\sum_q\beta_q\beta_q^{\mathsf T}$ by the matrix itself. Products of two untagged generators are treated as in Section~\ref{sec:q1925-kernels}, using the principal submatrix of untagged generators. A product of a tagged generator $\vartheta$ with an untagged one at completion $k$ is a triple term at the exponent $(1,1,1)+(\vartheta,0)$. A product of two tagged generators $\vartheta,\vartheta'$ does not involve a completion. It is written as $\frac17$ times its sum over the seven completions, which is a triple term at the exponent $(1,1,0)+(\vartheta,0)+(\vartheta',0)$. All parts keep the factor $u_{k_0}u_{k_1}$ of the test. Only the sum of all parts is used, as in~\eqref{eq:q1925-pair}. The remaining argument is unchanged. The verifier multiplies its internal integer multiplier by $7$ so that the division by $7$ is exact.
+\end{proof}
+
+The replay of Section~\ref{sec:q1925-verification} gives $84\delta=3770837350539/4398046511104$, $D_3=899973178641711/344806846470553600$ and $D_4=845593298089767/28147497671065600$ for this file. The file is optional; Theorem~\ref{thm:qutrit-1925} rests on \texttt{v760.gz}.
+
+\subsection{Certificate format}
+\label{sec:q1925-format}
+
+This section specifies the files \texttt{three-quarters.gz}, \texttt{v755.gz}, \texttt{v760.gz} and \texttt{affine760.gz} precisely enough for an independent implementation. A file is a gzip-compressed JSON object. All numbers are JSON integers of arbitrary size, except the visibility.
+
+\paragraph{Top-level keys.}
+\begin{description}
+\item[\texttt{v}] The visibility as a string \texttt{"p/q"}. The verifier compares it with the command-line value.
+\item[\texttt{scale}] A positive integer, the common divisor of all coefficients. All four files use $2^{45}=35184372088832$.
+\item[\texttt{z}] A list of $290$ integers $z_0,\dots,z_{289}$ with $z_{289}>0$; $z_q/\mathrm{scale}$ multiplies the target term $t_q$ of Section~\ref{sec:q1925-target}.
+\item[\texttt{transfer}] A list of entries $[0,a,b,x,z,r]$ (Section~\ref{sec:q1925-transfers}). Either $a=b=-1$, or $a,b\in\{0,1,2,3\}$. The edge list $x$ has edges on $\{0,1,2,3\}$, $z\in\{1,2,3\}$, and $r$ is an integer.
+\item[\texttt{triples}] A list of triple blocks $[\textit{mode},i,j,\textit{factors},S,\textit{rows},\textit{lower}]$ (Section~\ref{sec:q1925-blocks}). Each row is $[\textit{tags},\textit{columns},\textit{edges}]$: \textit{tags} is a list of integers in $\{1,2,3\}$, \textit{columns} a list of at most two distinct local slots in $\{0,1,2\}$, \textit{edges} an edge list on $\{0,1,2\}$. The entries of \textit{factors} are in $\{\pm1,\pm2,\pm3\}$. $S$ is a list of distinct local slots.
+\item[\texttt{quartets}] A list of quartet blocks $[\textit{mode},S,\textit{rows},\textit{lower}]$. Each row is a list of pairs $[c,[\textit{columns},\textit{edges}]]$ with an integer $c$ and a generator on $\{0,1,2,3\}$.
+\item[\texttt{kernels}] A list of kernel blocks $[\textit{mode},e,\textit{generators},\textit{lower}]$ (Section~\ref{sec:q1925-kernels}), with generators $[\textit{columns},\textit{edges}]$ on $\{0,1,2\}$. In \texttt{affine760.gz} each generator is $[\vartheta,[\textit{columns},\textit{edges}]]$ with $\vartheta\in\{[\,],[0,0],[1,0],[0,1]\}$.
+\item[\texttt{zeros}] A list of zero entries $[k,a,b,x,r]$ (Section~\ref{sec:q1925-transfers}).
+\end{description}
+An edge is the integer $4a+b$ for local slots $a\ne b$. The \textit{lower} list of a block with $n$ rows has $n(n+1)/2$ entries, the lower triangle in row order $(0,0),(1,0),(1,1),(2,0),(2,1),(2,2),\dots$.
+
+\paragraph{Structural checks.} The verifier \texttt{replay.py} asserts the following; any failure stops it with a nonzero exit code.
+\begin{description}
+\item[(F1)] Types: every number except \texttt{v} is an integer; $0<v<1$; $\mathrm{scale}>0$; \texttt{z} has $290$ entries and $z_{289}>0$; modes lie in $\{\mathrm T,\mathrm S,\mathrm B,\mathrm P,\mathrm R\}$ for triples, $\{\mathrm T,\mathrm B,\mathrm S,\mathrm R\}$ for quartets and $\{\mathrm B,\mathrm S,\mathrm R\}$ for kernels; $e\in\{0,1\}$.
+\item[(F2)] Every coefficient matrix passes Lemma~\ref{lem:q1925-bareiss}.
+\item[(F3)] Ranges: slots, tags and subsets are in range; edges have distinct endpoints in the local slot set; column lists have at most two distinct entries; all generators of a block have column lists of one length; R blocks have scalar generators; mode P occurs only in triples.
+\item[(F4)] Every transfer is admissible (Section~\ref{sec:q1925-transfers}), with $z\ne0$.
+\item[(F5)] Zero entries have lists of equal length $3$ or $4$; array $k=2$ only with length $4$.
+\item[(F6)] Every division in the rational bookkeeping is exact after multiplication by $3\operatorname{lcm}(42,8,\operatorname{den}\alpha,\operatorname{num}R)$; for \texttt{affine\_check.py} this multiplier is further multiplied by $7$.
+\item[(F7)] The net is computed exactly as in Definition~\ref{def:q1925-net}, and $N>0$.
+\end{description}
+
+\paragraph{Implementation conventions.} A reimplementation that wants to reproduce the printed fractions exactly must use the same grouping. Edge lists are kept sorted. The triple canonical form is the one of Section~\ref{sec:q1925-bookkeeping}, with all $p\in\Pi_e$. The array classes are those of Section~\ref{sec:q1925-bookkeeping}; the verifier represents a class by the lexicographically smallest tuple $(a,b,\textit{sorted edges})$ among its members. The cycle reduction of Definition~\ref{def:q1925-bound} is applied before taking absolute values. Kernel blocks enter the triple polynomials at $(1,1,2)$ with coefficient $c_e$ and, for $e=1$, at $(1,1,1)$ with coefficient $1$. Their off-diagonal monomials get the extra edge $11$ ($=G_{23}$) when $e=1$. Any other valid grouping gives a valid bound, but possibly a different net.
+
+\paragraph{Counts.} The four files have the same block structure: the modes, rows, generators, subsets, factor lists, zero-entry shapes and transfer monomials coincide, and only the integer coefficients differ. \texttt{affine760.gz} in addition has tagged generators. The counts below were recomputed from the files.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+\hline
+Component & \texttt{three-quarters.gz}, \texttt{v755.gz}, \texttt{v760.gz} & \texttt{affine760.gz}\\
+\hline
+triple blocks & $4780$: T $630$, S $630$, B $965$, P $70$, R $2485$ & same\\
+\quad rows / max rows / matrix entries & $44038$ / $90$ / $545582$ & same\\
+\quad column lengths of rows & $0$: $11656$; $1$: $28764$; $2$: $3618$ & same\\
+quartet blocks & $292$: T $109$, B $109$, S $63$, R $11$ & same\\
+\quad rows / max rows / matrix entries & $7046$ / $129$ / $147435$ & same\\
+kernel blocks & $51$: (B,0) $12$, (B,1) $9$, (S,0) $12$, (S,1) $9$, (R,0) $5$, (R,1) $4$ & same\\
+\quad generators / max / matrix entries & $568$ / $30$ / $4840$ & $775$ / $45$ / $9097$\\
+\quad tagged generators & none & $69$ each of $(0,0),(1,0),(0,1)$\\
+zero entries & $693$: $(k,\text{len})=(0,3)$ $310$, $(1,3)$ $310$, $(0,4)$ $18$, $(1,4)$ $18$, $(2,4)$ $37$ & same\\
+transfers & $786$: $z=1$: $79$, $z=2$: $221$, $z=3$: $486$ & same\\
+\quad monomial types & scalar $210$, $a=b$: $262$, $a\ne b$: $314$ & same\\
+target vector \texttt{z} & $290$ entries, $288$ nonzero ($z_{176}=z_{177}=0$) & same\\
+\hline
+\end{tabular}
+\end{center}
+
+Of the $4780$ triple blocks, $2100$ have a factor list with a negative tag, $2060$ have $S=\emptyset$, $701$ each have $S=\{0,1\},\{0,2\},\{1,2\}$, and $617$ have $S=\{0,1,2\}$. The P blocks have $(i,j)=(0,0)$ ($35$), $(1,0)$ ($21$) and $(2,0)$ ($14$); the index $j$ is not used by P. The total number of positive blocks is $4780+292+51=5123$. The values $\delta=z_{289}/\mathrm{scale}$ are $10502431395/1099511627776$ (\texttt{v760.gz}), $6236254394493/17592186044416$ (\texttt{three-quarters.gz}), $4597813990891/35184372088832$ (\texttt{v755.gz}) and $179563683359/17592186044416$ (\texttt{affine760.gz}).
+
+\subsection{Verification record}
+\label{sec:q1925-verification}
+
+\paragraph{Environment.} The replays ran on macOS (Darwin 25.4.0, 12 cores, 24\,GiB) with Python 3.15.2 from the standard library only. Each command ran in a new empty directory as \texttt{/usr/bin/time -l python3 -ISB <absolute path> <args>}, with assertions enabled. Up to five commands ran concurrently, so wall times include contention. The logs are in \texttt{research/hesse-n22/n22-package/replay/agent-logs/qutrit1925/}.
+
+\paragraph{Exact replays.} All of the following exited with code $0$.
+\begin{center}
+\footnotesize
+\begin{tabular}{llrr}
+\hline
+Command (verifier, data, visibility) & Exact net & Wall (s) & Peak RSS (MB)\\
+\hline
+\texttt{replay.py v760.gz 19/25} & $14837787123729201/19703248369745920$ & $20.9$ & $114.7$\\
+\texttt{replay.py three-quarters.gz 3/4} & $662726296582250139/22517998136852480$ & $19.6$ & $118.7$\\
+\texttt{replay.py v755.gz 151/200} & $211971359341989283090371/19386420135960405606400$ & $19.2$ & $122.2$\\
+\texttt{affine\_check.py affine760.gz 19/25} & $1137500628808064973/1379227385882214400$ & $16.6$ & $131.4$\\
+\texttt{audit.py v760.gz 19/25} & as for \texttt{v760.gz} & $16.3$ & $133.1$\\
+\texttt{audit.py three-quarters.gz 3/4} & as for \texttt{three-quarters.gz} & $15.7$ & $121.7$\\
+\texttt{verifyk.py k760.gz} & $14837787123729201/19703248369745920$ & $34.8$ & $108.8$\\
+\texttt{verifyk.py k750.gz} & $662726296582250139/22517998136852480$ & $33.2$ & $99.9$\\
+\texttt{verifyk.py k755.gz} & $211971359341989283090371/19386420135960405606400$ & $32.7$ & $99.6$\\
+\hline
+\end{tabular}
+\end{center}
+The four nets of \texttt{replay.py} and \texttt{affine\_check.py} agree with the fractions recorded in the source logs \texttt{standalone750.log}, \texttt{standalone755.log}, \texttt{standalone760.log} and \texttt{affine760.log}. The arithmetic $84\delta-D_3-D_4=N$ and $D_3=\sum_{\bar e}D_{3,\bar e}$ was rechecked in exact arithmetic from the printed values.
+
+\paragraph{Files.} SHA-256 prefixes (first 16 hex digits); all files match the shipped \texttt{SHA256SUMS}.
+\begin{center}
+\footnotesize
+\begin{tabular}{ll@{\qquad}ll}
+\hline
+\texttt{qutrit-three-quarters/replay.py} & \texttt{9608c446de2c42d0} & \texttt{qutrit-beyond755/v760.gz} & \texttt{84d44c8b2a848495}\\
+\texttt{qutrit-three-quarters/audit.py} & \texttt{4420781f4445d162} & \texttt{qutrit-beyond755/k760.gz} & \texttt{439c2d5729244b66}\\
+\texttt{qutrit-three-quarters/export.py} & \texttt{d152025988594dfa} & \texttt{qutrit-beyond755/affine760.gz} & \texttt{a250a1b7417757a7}\\
+\texttt{qutrit-beyond755/affine\_check.py} & \texttt{b735906ea4587eeb} & \texttt{qutrit-three-quarters/three-quarters.gz} & \texttt{9fb4e6003b214a97}\\
+\texttt{qutrit-four-kernels/verifyk.py} & \texttt{f72763eb6269b77b} & \texttt{qutrit-three-quarters/v755.gz} & \texttt{432a3839e3b56c0f}\\
+\texttt{qutrit-four-kernels/k750.gz} & \texttt{87f19f08efa4082f} & \texttt{qutrit-four-kernels/k755.gz} & \texttt{62c2c14c5d96ce27}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{What the cross-check verifies.} The file \texttt{k760.gz} is the original encoding of the same solution. Its coefficient lists are ordered by generator lists that the first implementation constructs in code. The translator \texttt{qutrit-three-quarters/export.py} rewrites it with explicit rows, minors and identities. Running the translator on \texttt{k760.gz} gives a file whose decompressed JSON is byte-identical to that of \texttt{v760.gz} (SHA-256 of the decompressed content \texttt{44cbede9f5cb601c} for both). The same holds for \texttt{k750.gz} against \texttt{three-quarters.gz} (\texttt{7141d3c3ffa0c007}) and for \texttt{k755.gz} against \texttt{v755.gz} (\texttt{ed216f54d2b60033}). The gzip containers differ only in compression. Therefore \texttt{v760.gz} and \texttt{k760.gz} contain the same integer certificate. The cross-check is a check of the \emph{implementation}: two independently written programs, \texttt{replay.py} and \texttt{verifyk.py}, evaluate the same mathematical inequality on the same data and print the same fraction. It is not an independent second certificate. \texttt{verifyk.py} is not stand-alone. It imports $16$ further modules from the directories \texttt{qutrit-four-gram}, \texttt{qutrit-four-minors}, \texttt{qutrit-mean-fields}, \texttt{qutrit-weight-four}, \texttt{qutrit-three-weights}, \texttt{qutrit-anchor-weights}, \texttt{qutrit-projected-sos}, \texttt{qutrit-tilted-bands} and \texttt{qutrit-trace-sos} at \texttt{a8257b9}; their hashes are in the log \texttt{sha256.log}. The field $\texttt{lo}=0.4$ in \texttt{k760.gz} is inert: with the flag \texttt{inc}$=0$, \texttt{verifyk.py} adds no trace-interval tests and asserts that the trace-interval array is zero, and it prints ``unrestricted''. The alternative certificate \texttt{affine760.gz} is a different solution with different coefficients and a different net.
+
+\paragraph{Negative controls.} \texttt{audit.py} rejected a negative first pivot in the first triple, quartet and kernel block, a singular and an indefinite $2\times2$ matrix, a weight tag $4$, and a transfer that eliminates the cost slot. With all $51$ kernel blocks removed it reported the negative net $-7384578618559164482133/7881299347898368$ at $19/25$ and $-1153985191348616965773/1125899906842624$ at $3/4$; restoring them in a different summation order gave the stated positive nets. These numbers only show that the conditional squares are needed for these particular coefficients. They give no upper bound on $v_3$. Ten further corruptions, each changing one item of a copy of a certificate, were all rejected with exit code $1$:
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+\hline
+Change (file) & Verifier & Rejection\\
+\hline
+$z_{289}\times10$ (\texttt{v760.gz}) & \texttt{replay.py} & net $-48680917953230799/19703248369745920$\\
+visibility field $19/25\to77/100$ (\texttt{v760.gz}) & \texttt{replay.py \dots 77/100} & net $-15437545492530173341728537/575531884880278323200$\\
+$z_0\mapsto z_0+10^{12}$ (\texttt{v760.gz}) & \texttt{replay.py} & net $-11006610886721277963/98516241848729600$\\
+last diagonal entry of triple block $2390\to-1$ & \texttt{replay.py} & pivot assertion\\
+entry $(1,0)$ of quartet block $100\to10^{30}$ & \texttt{replay.py} & pivot assertion\\
+diagonal entry $(1,1)$ of kernel block $7\to0$ & \texttt{replay.py} & pivot assertion\\
+first edge of transfer $400\to$ loop edge $5$ & \texttt{replay.py} & edge assertion\\
+$z_{289}\times10$ (\texttt{k760.gz}) & \texttt{verifyk.py} & net $-48680917953230799/19703248369745920$\\
+first kernel coefficient negated (\texttt{k760.gz}) & \texttt{verifyk.py} & pivot assertion\\
+tagged generator moved to slot $2$ (\texttt{affine760.gz}) & \texttt{affine\_check.py} & slot assertion\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Floating-point checks of this restatement.} Three floating-point computations, which are \textbf{floating-point only} and not part of any proof, compare the description in this section with \texttt{replay.py} on random configurations. (i) On a configuration without the frame condition, the sum over $\mathcal T_3$ of each target term $t_q$ as defined in Section~\ref{sec:q1925-target} agrees with the verifier's cost polynomial for the unit vector $z=e_q$, for all $290$ indices, to relative accuracy $7\times10^{-14}$. On a frame configuration the first $289$ sums vanish to $2\times10^{-13}$ and the last equals $84M$. (ii) For $25$ randomly chosen transfers of \texttt{v760.gz}, the direct quartet sum $Y_\mu$ equals both the verifier's array-0 entry and the negative of its triple insertion, to $4\times10^{-13}$. (iii) For one kernel block of each $(\textit{mode},e)$, $L_{\mathrm{pair}}$ computed directly from~\eqref{eq:q1925-cond} equals the verifier's $L_{\mathrm{diag}}+L_{\mathrm{off}}$ to $9\times10^{-13}$ relative to the cancelling parts. The scripts and logs are in the log directory.

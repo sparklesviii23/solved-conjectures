@@ -1,0 +1,533 @@
+\section{The ququart bound $v_4\ge 3/5$}
+\label{sec:ququart-35}
+
+This section proves the ququart bound of issue \#89. The proof combines five ingredients. Theorem~\ref{thm:contact-reduction} reduces the claim to contact systems. A planted-ray strategy transfers the qutrit bound of Theorem~\ref{thm:qutrit-70} to the three-dimensional complement of a contact ray (Lemma~\ref{lem:transfer}). A polar pair strategy settles small normalized minimum traces (Lemma~\ref{lem:q4-small}). A ternary simulator with a spare fourth column (Lemma~\ref{lem:star4}) supplies the main surplus. Sixteen rational profiles settle the remaining normalized minimum traces (Lemma~\ref{lem:q4-profile}, Proposition~\ref{prop:q4-profiles}). Paths are relative to \texttt{research/hesse-n22/workspace/try/} at commit \texttt{a8257b9}; the tree \texttt{free-mass-cover} is byte-identical at the original \#89 commit \texttt{ed298cb}.
+
+\begin{theorem}[Ququart visibility $3/5$]\label{thm:ququart-35}
+Let $\Omega$ be a finite set and let $E$ be a measurement on $\C^4$ with outcome set $\Omega$. Then $D_{3/5}(E)\in\Sim_4(\Omega)$. Equivalently, $v_4\ge3/5$.
+\end{theorem}
+
+\noindent\emph{Status:} computer-assisted (exact); it uses Theorem~\ref{thm:qutrit-70}, which is computer-assisted (exact). \emph{Certificate:} the archive \texttt{free-mass-cover/ququart/transfer/verify\_transfer.pyz} (SHA-256 prefix \texttt{7b6fd81a2abd793f}). Its members are the sixteen profiles \texttt{profiles/3-5\_*.json} (Table~\ref{tab:ququart35-profiles}), the verifier \texttt{transfer.py} (byte-identical to \texttt{free-mass-cover/ququart/transfer/verify.py}, SHA-256 prefix \texttt{be28d90b0c9fef28}), the STAR module \texttt{star\_reference.py} with the row \texttt{QUQUART} (byte-identical to \texttt{star\_base.py} and to \texttt{joint-certificates/qutrit-moments/check.py}, SHA-256 prefix \texttt{f3c064eb0bb0df61}), the helper \texttt{pair\_tools.py}, and the nested $7/10$ certificate \texttt{qutrit.pyz} of Section~\ref{sec:qutrit-70}. \emph{Verifier:} \texttt{python3 -ISB verify\_transfer.pyz}; the entry point \texttt{\_\_main\_\_.py} runs \texttt{qutrit.pyz}, the STAR check \texttt{check(parameters(QUQUART),5669/10000,True,4)}, the function \texttt{small\_tail} and the function \texttt{verify} on every profile, and finally checks interval coverage. Section~\ref{sec:ququart-replay} records the replay.
+
+\subsection{Notation and elementary facts}
+
+Throughout this section, except in Section~\ref{sec:ququart-restricted}, $d=4$ and $v=3/5$. Put
+\[
+ \alpha=\frac{1-v}4=\frac1{10},\qquad R=\frac1\alpha-3=7,\qquad k=\frac13-\alpha=\frac7{30},\qquad K=\frac45 .
+\]
+Fix a contact system $(P_i,p_i,A_i)_{i\in[n]}$ in $\C^4$ with linearly independent rays and normalized costs, in strict failure at $v$. Theorem~\ref{thm:contact-reduction} gives $n\le16$. Write $P_i=\psi_i\psi_i^*$ and
+\[
+ x_{ij}=\tr(P_iP_j),\quad a_{ij}=\tr(A_iP_j),\quad t_i=\sum_jp_ja_{ji}=\tr(\bar AP_i)\ \ (\bar A=\textstyle\sum_jp_jA_j),\quad m=\min_is_i,\quad \rho=4\sum_{i,j}p_ip_jx_{ij}a_{ji}.
+\]
+
+\begin{lemma}[Elementary facts in dimension four]\label{lem:q4-basic}
+For all $i$ and all $j\ne i$:
+\begin{enumerate}
+\item[(a)] $x_{ii}=1$, $0\le x_{ij}<1$, $\sum_kp_kx_{ik}=1/4$ and $0<p_i\le1/4$.
+\item[(b)] $a_{ii}=0$, $0\le a_{ij}\le s_i(1-x_{ij})$, $\sum_kp_ka_{ik}=s_i/4$ and $\sum_ip_it_i=1/4$.
+\item[(c)] $16p_ip_jx_{ij}\le(1-4p_i)(1-4p_j)$.
+\item[(d)] $a_{ij}<(1-3\alpha)s_i-\alpha s_j$ and $s_j<Rs_i$. Hence $m\le s_i<7m$ and $m>1/7$.
+\item[(e)] $\dfrac{1-v}{v(3-4p_i)}<s_i<\dfrac{1+3v}{1-v+4vp_i}$ and $p_is_i+(1-p_i)m\le1$.
+\item[(f)] $\sum_{k\ne i}p_k=1-p_i$, $\sum_{k\ne i}p_kx_{ik}=\tfrac14-p_i$, $\sum_{k\ne i}p_ka_{ik}/s_i=\tfrac14$, $\sum_{k\ne i}p_ks_k=1-p_is_i$.
+\item[(g)] $0\le t_i\le1-m/4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The proofs of (a)--(f) are those of Lemma~\ref{lem:q3-basic} with $\Id/4$ in place of $\Id/3$. In (c) the determinant of $\Pi/4-p_iP_i-p_jP_j$ on the plane of $\psi_i,\psi_j$ is $1/16-(p_i+p_j)/4+p_ip_j(1-x_{ij})\ge0$. In (d), Lemma~\ref{lem:binary-cap} with $d=4$ gives the first inequality. In (e), averaging (d) with weights $p_j$ over $j\ne i$ gives $s_i\big[(1-3\alpha)(1-p_i)-\tfrac14+\alpha p_i\big]>\alpha$; the bracket equals $v(3-4p_i)/4$. Exchanging $i$ and $j$ and averaging gives $\alpha s_i(1-p_i)<(1-3\alpha)(1-p_is_i)-t_i$, which yields the upper bound because $(1-3\alpha)=(1+3v)/4$ and $t_i\ge0$. For $m>1/7$: $1=\sum_kp_ks_k<7m$. For (g), $A_j\preceq s_j(\Id-P_j)$ gives $\bar A\preceq\Id-\sum_jp_js_jP_j\preceq\Id-m\sum_jp_jP_j=(1-m/4)\Id$.
+\end{proof}
+
+\subsection{Pair caps}
+
+\begin{lemma}[Pair caps in dimension four]\label{lem:q4-caps}
+For $i\ne j$ put $K_{ij}=(1-3\alpha)s_i-\alpha s_j$, $x=x_{ij}$, $y=a_{ij}/s_i$ and $z=a_{ji}/s_j$. In strict failure:
+\begin{enumerate}
+\item[(C1)] $0\le y<1-3\alpha-\alpha s_j/s_i$ and $0\le y\le1-x$; symmetrically for $z$.
+\item[(C2)] $a_{ij}+a_{ji}<v(s_i+s_j)\sqrt{1-x}$.
+\item[(C3)] $a_{ij}<K_{ij}-xK_{ij}^2/(K_{ij}+a_{ji})$.
+\end{enumerate}
+Consequently, for any rationals $c_1\ge 1-3\alpha-\alpha s_j/s_i$, $c_2\ge1-3\alpha-\alpha s_i/s_j$, $\zeta_1\ge s_j/s_i$, $\zeta_2\ge s_i/s_j$ and $0\le r\le\min(s_i/s_j,s_j/s_i)$:
+\begin{enumerate}
+\item[(C2$'$)] $y+z\le(1+r)\,v\,\big(\tfrac{41}{40}-\tfrac58x\big)+(1-r)(1-x)$;
+\item[(C3$'$)] if $c_1>0$ then $y\le c_1-x\,c_1^2/(c_1+c_2\zeta_1)$, and if $c_2>0$ then $z\le c_2-x\,c_2^2/(c_2+c_1\zeta_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(C1) is Lemma~\ref{lem:q4-basic}(b),(d). (C2) is the trace-norm cap of Lemma~\ref{lem:pair-caps}; its proof does not depend on the dimension. With $B_l=A_l-\alpha s_l\Id$, the labelled bases that split $\C^4$ along a spectral projector of $B_i-B_j$ give $\norm{B_i-B_j}_1<v(s_i+s_j)$, because $\tr B_l=(1-4\alpha)s_l=vs_l$. Pairing $B_i-B_j$ with $P_j-P_i$, whose operator norm is $\sqrt{1-x}$, gives $a_{ij}+a_{ji}=\tr\big((B_i-B_j)(P_j-P_i)\big)<v(s_i+s_j)\sqrt{1-x}$.
+
+(C3) For a unit vector $\varphi$, the labelled basis with first column $\varphi$ labelled $j$ and the three orthogonal columns labelled $i$ has surplus $\varphi^*(A_i-A_j)\varphi-K_{ij}$. Strict failure gives $\lambda_{\max}(A_i-A_j)<K_{ij}$, so $K_{ij}>0$. Let $\Pi$ project onto the plane of $\psi_i,\psi_j$, and let $C$ be the compression of $A_i-A_j$ to this plane. Then $K_{ij}\Pi-C$ is positive definite on the plane. The compression of $A_i$ is $\gamma_i\,\psi_i^\perp\psi_i^{\perp*}$ with $\gamma_i=a_{ij}/(1-x)$, because $A_i\psi_i=0$ and $|\langle\psi_i^\perp,\psi_j\rangle|^2=1-x$; similarly for $A_j$. Hence $\tr C=(a_{ij}-a_{ji})/(1-x)$ and $\det C=-\gamma_i\gamma_j(1-|\langle\psi_i^\perp,\psi_j^\perp\rangle|^2)=-a_{ij}a_{ji}/(1-x)$. Positivity of $\det(K_{ij}\Pi-C)=K_{ij}^2-K_{ij}\tr C+\det C$ gives, after multiplication by $1-x>0$, $a_{ij}(K_{ij}+a_{ji})<K_{ij}(K_{ij}+a_{ji})-xK_{ij}^2$.
+
+(C2$'$) Suppose $s_i\le s_j$ and put $\sigma=s_i/s_j\in[r,1]$. By (C1) and (C2), $y+z=(s_iy+s_jz)/s_j+(1-\sigma)y\le(1+\sigma)v\sqrt{1-x}+(1-\sigma)(1-x)$. The tangent inequality $\sqrt{1-x}\le\tfrac58\big(\tfrac{41}{25}-x\big)$ holds because $\tfrac58(u^2+\tfrac{16}{25})-u=\tfrac58(u-\tfrac45)^2$ for $u=\sqrt{1-x}$. Put $T=\tfrac58(\tfrac{41}{25}-x)=\tfrac{41}{40}-\tfrac58x$. If $vT\ge1-x$, then the right-hand side of (C2$'$) is at least $2(1-x)\ge y+z$. Otherwise $v\sqrt{1-x}\le vT<1-x$, the bound $(1+\sigma)v\sqrt{1-x}+(1-\sigma)(1-x)$ decreases in $\sigma$, and its value at $\sigma=r$ is at most the right-hand side. The case $s_j\le s_i$ is symmetric.
+
+(C3$'$) The function $\phi(K,a)=K-xK^2/(K+a)$ satisfies $\partial_a\phi=xK^2/(K+a)^2\ge0$ and $\partial_K\phi=1-x(K^2+2Ka)/(K+a)^2\ge1-x\ge0$ for $K>0$, $a\ge0$. Divide (C3) by $s_i$: $y<\phi(K_{ij}/s_i,\,a_{ji}/s_i)$. Here $0<K_{ij}/s_i\le c_1$ and $a_{ji}/s_i=z\,s_j/s_i\le c_2\zeta_1$, using (C1) for $z$. Monotonicity gives $y\le\phi(c_1,c_2\zeta_1)$. The bound for $z$ is symmetric.
+\end{proof}
+
+\subsection{Planting a ray: the transfer lemma}
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $w\in[0,1]$ be such that $D_w(F)\in\Sim_3(\Omega')$ for every finite outcome set $\Omega'$ and every measurement $F$ on $\C^3$. Let $(P_j,p_j,A_j)_{j\in[n]}$ be a contact system in $\C^4$ at visibility $v'$, with offset $\alpha'=(1-v')/4$, and fix an index $i$. Put $Q_i=\Id-P_i$, $b=(1-w)/3$ and
+\[
+ F^{(i)}_j=4p_j\,Q_iP_jQ_i\qquad(j\in[n]),
+\]
+regarded as operators on the three-dimensional range of $Q_i$.
+\begin{enumerate}
+\item[(a)] $F^{(i)}$ is a measurement on $\operatorname{ran}Q_i\cong\C^3$ with outcome set $[n]$, and $\tr F^{(i)}_j=4p_j(1-x_{ij})$.
+\item[(b)] There is a probability measure $\mu_i$ on labelled bases of $\C^4$ whose first column is $\psi_i$ with label $i$ and whose other three columns lie in $\operatorname{ran}Q_i$. Its expected labelled-basis measurement is
+\[
+ M^{(i)}_a=[a=i]\,P_i+w\,F^{(i)}_a+b\,\tr\big(F^{(i)}_a\big)\,Q_i\qquad(a\in[n]).
+\]
+In particular $M^{(i)}\in\Sim_4([n])$.
+\item[(c)] The expected surplus of $\mu_i$ is
+\[
+ G_i=\alpha's_i+4\sum_jp_j\Big\{(\alpha'-b)(1-x_{ij})s_j+\big[b-(w+b)x_{ij}\big]a_{ji}\Big\}.
+\]
+\item[(d)] For normalized costs, $\sum_ip_iG_i=K_w(1-\rho)-v'$ with $K_w=w+b=(1+2w)/3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $F^{(i)}_j\succeq0$ and $\sum_jF^{(i)}_j=4Q_i\big(\sum_jp_jP_j\big)Q_i=Q_i$, which is the identity of $\operatorname{ran}Q_i$. Also $\tr(Q_iP_jQ_i)=\tr(P_j)-\tr(P_iP_j)=1-x_{ij}$. The term $j=i$ vanishes.
+
+(b) By hypothesis, $D_w(F^{(i)})$ is a finite convex combination $\sum_r\theta_r\Pi^{(r)}$ of labelled-basis measurements of $\operatorname{ran}Q_i$, with orthonormal bases $(y^{(r)}_1,y^{(r)}_2,y^{(r)}_3)$ of $\operatorname{ran}Q_i$ and labels $\ell_r:\{1,2,3\}\to[n]$. The depolarization on $\operatorname{ran}Q_i$ uses the identity $Q_i$ of that space: $D_w(F^{(i)}_a)=wF^{(i)}_a+(1-w)\tr(F^{(i)}_a)Q_i/3$. Each vector $y^{(r)}_k$ is orthogonal to $\psi_i$, so $(\psi_i,y^{(r)}_1,y^{(r)}_2,y^{(r)}_3)$ is an orthonormal basis of $\C^4$. Label its first column $i$ and its other columns by $\ell_r$. Its labelled-basis measurement is $[a=i]P_i+\Pi^{(r)}_a$. The measure $\mu_i$ chooses $r$ with probability $\theta_r$. Its expected measurement is $[a=i]P_i+D_w(F^{(i)}_a)$, which is the displayed $M^{(i)}_a$. It is a convex combination of labelled-basis measurements of $\C^4$, so $M^{(i)}\in\Sim_4([n])$.
+
+(c) For any labelled basis, $\sur=\sum_a\big[\alpha's_a\tr\Pi_a-\tr(A_a\Pi_a)\big]$. By linearity the expected surplus of $\mu_i$ is $\sum_a[\alpha's_a\tr M^{(i)}_a-\tr(A_aM^{(i)}_a)]$. The planted column contributes $\alpha's_i-\tr(A_iP_i)=\alpha's_i$. For the other part use $\tr M_a-[a=i]=\tr F^{(i)}_a=4p_a(1-x_{ia})$ and three identities. First, $\tr(A_aQ_i)=s_a-a_{ai}$. Second, since $A_aP_a=P_aA_a=0$ and $P_iP_aP_i=x_{ia}P_i$,
+\[
+ \tr(A_aQ_iP_aQ_i)=\tr\big(A_a(P_a-P_iP_a-P_aP_i+P_iP_aP_i)\big)=x_{ia}\,a_{ai}.
+\]
+Third, $\tr(A_aF^{(i)}_a)=4p_ax_{ia}a_{ai}$. Hence label $a$ contributes
+\[
+ \alpha's_a\,4p_a(1-x_{ia})-w\,4p_ax_{ia}a_{ai}-b\,4p_a(1-x_{ia})(s_a-a_{ai})
+ =4p_a\big\{(\alpha'-b)(1-x_{ia})s_a+[b(1-x_{ia})-wx_{ia}]a_{ai}\big\},
+\]
+and $b(1-x)-wx=b-(w+b)x$.
+
+(d) Use $\sum_ip_i(1-x_{ij})=3/4$, $\sum_ip_ia_{ji}=s_j/4$, $\sum_jp_js_j=1$ and $\sum_ip_is_i=1$: $\sum_ip_iG_i=\alpha'+3(\alpha'-b)+b-(w+b)\rho=4\alpha'-2b-K_w\rho$. Finally $4\alpha'-2b=1-v'-\tfrac23(1-w)=K_w-v'$.
+\end{proof}
+
+\begin{remark}[Matching of the identity coefficients]\label{rem:transfer-match}
+At $(v',w)=(3/5,7/10)$ the two noise coefficients coincide: the ququart offset is $\alpha'=(1-3/5)/4=1/10$ and the coefficient of the complement identity $Q_i$ in $D_{7/10}$ on $\operatorname{ran}Q_i$ is $b=(1-7/10)/3=1/10$. The noise part of $M^{(i)}_a$ is $b\tr(F^{(i)}_a)Q_i$; it pays the full offset $\alpha'\tr(F^{(i)}_a)s_a$ of the label's trace, minus the cost $b\tr(F^{(i)}_a)a_{ai}$ that the planted direction $\psi_i$ does not see. Hence the term $(\alpha'-b)(1-x_{ij})s_j$ in Lemma~\ref{lem:transfer}(c) vanishes, and
+\[
+ G_i=\frac{s_i}{10}-\frac25\sum_jp_j(8x_{ij}-1)a_{ji},\qquad \sum_ip_iG_i=\frac45(1-\rho)-\frac35=K\Big(1-\frac vK-\rho\Big).
+\]
+For $v'<3/5$ the dropped term is nonnegative, because $\alpha'>b$ and $x_{ij}\le1$. The constant $K=w+b=4/5$ and the pair coefficients $\tfrac43b=\tfrac2{15}$ and $\tfrac43(w+b)=\tfrac{16}{15}$ in \eqref{eq:q4-pair} below are hard-coded in \texttt{transfer.py}.
+\end{remark}
+
+\begin{corollary}[Pivot inequality at $3/5$]\label{cor:pivot}
+Theorem~\ref{thm:qutrit-70} gives the hypothesis of Lemma~\ref{lem:transfer} with $w=7/10$. In strict failure at $3/5$, every $i$ satisfies $G_i<0$, that is $\sum_jp_j(8x_{ij}-1)a_{ji}>s_i/4$, and $\rho>1/4$. In particular a contact system with $x_{ij}\le1/4$ for all $i\ne j$ is never in strict failure at $3/5$.
+\end{corollary}
+
+\begin{proof}
+$G_i$ is the expected surplus of a probability measure on labelled bases, hence negative in strict failure (Lemma~\ref{lem:sampling}). Averaging gives $K(1-\rho)-v<0$, i.e.\ $\rho>1-v/K=1/4$. If all off-diagonal overlaps are at most $1/4$, then $\rho\le4\cdot\tfrac14\sum_{i,j}p_ip_ja_{ji}=\sum_jp_js_j/4=1/4$, using $a_{ii}=0$.
+\end{proof}
+
+\subsection{Small normalized minimum}
+
+\begin{lemma}[Small normalized minimum at $3/5$]\label{lem:q4-small}
+If $m\le43/100$, a polar pair strategy in $\C^4$ has expected surplus at least $173013/664665800>0$. Hence strict failure at $3/5$ implies $m>43/100$.
+\end{lemma}
+
+\begin{proof}
+\emph{Strategy.} Draw an ordered pair $(i,j)$ with probability $\pi_{ij}=\tfrac43p_ip_j(1-x_{ij})$. By Lemma~\ref{lem:q4-basic}(a), $\sum_{i,j}p_ip_j(1-x_{ij})=1-\tfrac14=\tfrac34$, so $\pi$ is a probability distribution, and both slots have marginal $p$. Pairs with $x_{ij}=1$ have zero mass. Orthonormalize $\psi_i,\psi_j$ inside their plane by the polar decomposition: the columns are $\Psi G^{-1/2}$, where $\Psi=[\psi_i\ \psi_j]$ and $G=\Psi^*\Psi$. Label the two columns $i$ and $j$. Label both columns of an orthonormal basis of the orthogonal plane $b$, where $s_b=m$.
+
+\emph{Plane columns.} $G$ has eigenvalues $1\pm g$ with $g=\sqrt{x_{ij}}$, and the diagonal entries of $G^{1/2}$ equal $\tfrac12(\sqrt{1+g}+\sqrt{1-g})$. The overlap of the column labelled $i$ with $\psi_i$ is the diagonal entry of $\Psi^*\Psi G^{-1/2}=G^{1/2}$, so its squared modulus is $\tfrac14(2+2\sqrt{1-x_{ij}})$. The column therefore has population $\vartheta(x_{ij})=\tfrac12(1-\sqrt{1-x_{ij}})$ on the unit vector $\psi_i^\perp$ of the plane orthogonal to $\psi_i$. Since $A_i\psi_i=0$, its cost is $\vartheta(x_{ij})\,\psi_i^{\perp*}A_i\psi_i^\perp=\vartheta(x_{ij})a_{ij}/(1-x_{ij})$. The two plane columns cost in expectation
+\[
+ \sum_{i,j}\pi_{ij}\vartheta(x_{ij})\frac{a_{ij}+a_{ji}}{1-x_{ij}}=\frac43\sum_{i\ne j}p_ip_j\vartheta(x_{ij})(a_{ij}+a_{ji})=\frac83\sum_{i\ne j}\omega_{ij}\,\vartheta(x_{ij})\,y_{ij},
+\]
+with $\omega_{ij}=p_ip_j(s_i+s_j)/2$ and $y_{ij}=(a_{ij}+a_{ji})/(s_i+s_j)$. Their offsets contribute $2\alpha\sum_ip_is_i=2\alpha=1/5$.
+
+\emph{Orthogonal plane.} The plane projector satisfies $(1-x_{ij})\Pi_{ij}=P_i+P_j-P_iP_j-P_jP_i$; both sides vanish on vectors orthogonal to $\psi_i,\psi_j$ and agree on $\psi_i$ and $\psi_j$. Hence
+\[
+ \mathbb E[\Pi_{ij}]=\frac43\sum_{i,j}p_ip_j\big(P_i+P_j-P_iP_j-P_jP_i\big)=\frac43\Big(\frac12-\frac18\Big)\Id=\frac{\Id}2 ,
+\]
+where the diagonal terms $i=j$ vanish. The two columns of the orthogonal plane labelled $b$ contribute $2\alpha m-\tr(A_b\,\mathbb E[\Id-\Pi_{ij}])=2\alpha m-m/2=-vm/2$. The expected surplus is therefore $\tfrac15-\tfrac{3m}{10}-\tfrac83\sum_{i\ne j}\omega_{ij}\vartheta(x_{ij})y_{ij}$.
+
+\emph{Pointwise bound.} By Lemma~\ref{lem:q4-basic}(b) and (C2), $0\le y_{ij}\le\min\big(1-x_{ij},v\sqrt{1-x_{ij}}\big)$. With $A=23/200$ and $B=7/500$, the inequality $\vartheta(x)y\le Ax+By$ holds on this domain. It is affine in $y$ and holds at $y=0$, so it suffices to check the upper end. Put $u=\sqrt{1-x}\in[0,1]$. For $u\le3/5$ the upper end is $y=u^2$ and $Ax+By-\vartheta(x)y=\tfrac{23}{200}-\tfrac{601}{1000}u^2+\tfrac12u^3$; its cubic Bernstein coefficients on $[0,3/5]$ are $\tfrac{23}{200},\tfrac{23}{200},\tfrac{134}{3125},\tfrac{83}{12500}$, all positive. For $u\ge3/5$ the upper end is $y=vu$ and the difference is $\tfrac{23}{200}-\tfrac{729}{2500}u+\tfrac{37}{200}u^2$; its discriminant is $\tfrac{531441}{6250000}-\tfrac{851}{10000}=-\tfrac{434}{6250000}<0$, so it is positive. The verifier checks the same two polynomials with \texttt{root\_check}.
+
+\emph{Moments.} By Lemma~\ref{lem:q4-basic}(a),(b), $\sum_{i\ne j}\omega_{ij}x_{ij}=\sum_ip_is_i(\tfrac14-p_i)=\tfrac14-S$ with $S=\sum_ip_i^2s_i$, and $\sum_{i\ne j}\omega_{ij}y_{ij}=\sum_{i\ne j}p_ip_ja_{ij}=\tfrac14$.
+
+\emph{Lower bound for $S$.} Put $r_0=\sqrt7$. Lemma~\ref{lem:q4-basic}(d) gives $s_i\in[m,r_0^2m]$. As in Lemma~\ref{lem:q3-small}, Cauchy--Schwarz with $n\le16$ gives $(1+mr_0)^2\le16Sm(1+r_0)^2$ and hence $S\ge4r_0/(16(1+r_0)^2)$. For $r_1=1323/500$, $r_1^2=1750329/250000>7$, and $r\mapsto r/(1+r)^2$ decreases for $r>1$. Hence $S\ge4r_1/(16(1+r_1)^2)=165375/3323329$.
+
+\emph{Conclusion.} The matched columns cost at most $\tfrac83\big[A(\tfrac14-S)+\tfrac B4\big]\le\tfrac{117545647}{1661664500}$. For $m\le43/100$ the expected surplus is at least
+\[
+ \frac15-\frac{117545647}{1661664500}-\frac35\cdot\frac{43}{100}\cdot\frac12=\frac{173013}{664665800}>0 .
+\]
+This contradicts strict failure (Lemma~\ref{lem:sampling}). The verifier function \texttt{small\_tail} checks the two polynomials, $r_1^2>7$ and the final value exactly.
+\end{proof}
+
+\begin{remark}[The cutoffs $43/100$, $27/80$ and $7/20$]\label{rem:cutoffs}
+With the constants of Lemma~\ref{lem:q4-small}, the bound $\tfrac15-\tfrac{117545647}{1661664500}-\tfrac{3m}{10}$ is positive exactly for $m<71595751/166166450\approx0.43087$. The cutoff $43/100$ is the left end of the first profile. Three features make it larger than the qutrit cutoffs. In $\C^4$ the orthogonal complement of the plane has dimension two and costs $vm/2$ at offset $2\alpha=1/5$, while in $\C^3$ it is a line that costs $vm/3$ at offset $2\alpha=1/5$ for $v=7/10$. The ququart argument bounds the matched columns jointly with $\vartheta(x)y\le Ax+By$ and the trace-norm cap (C2). The $7/10$ argument of Lemma~\ref{lem:q3-small} uses only the weaker per-label concave tangent and stops at $27/80$ (positive below $0.33752$). The $141/200$ argument of Theorem~\ref{thm:qutrit-141} uses the joint bound in dimension three and stops at $7/20$ (positive below $0.35081$).
+\end{remark}
+
+\subsection{The ququart ternary simulator with a spare column}
+
+Lemma~\ref{lem:star} defines the ten-coefficient ternary simulator in $\C^3$ and its certified positivity. The ququart version below changes three constants, embeds the ternary assignment in a three-dimensional subspace, and uses the fourth column. It is the simulator of \texttt{joint-certificates/qutrit-moments/Centered-stars.md}, section ``Dimension four''.
+
+\emph{Data.} The row \texttt{QUQUART} of \texttt{star\_base.py} has fifteen integers. The ten coefficients $(a,b,c,e,f,g,L,H,J,K_0)$ are the first ten integers times $4999/(5000\cdot10^8)$; the constants $(m_0,j_0,u_0,T_0,\kappa)$ are the last five divided by $10^8$. In particular $\kappa=29129499/50000000$.
+
+\emph{Construction.} Draw labels $i,j,k$ independently with probabilities $p$ and put $X=P_i$, $Y=P_j$, $Z=P_k$. Let $V$ be a three-dimensional subspace containing $\psi_i,\psi_j,\psi_k$, chosen by a fixed rule when the span is smaller, let $\Pi_V$ be its projector and let $Q=\Id-\Pi_V$ be the \emph{spare line}. Let $D=\det[\langle\psi_a,\psi_b\rangle]_{a,b\in\{i,j,k\}}$ be the Gram determinant. Define $h$ and the slot operators by the formulas of Lemma~\ref{lem:star} with three changes: the centered factors are $f_C=(x_{CU}-\tfrac14)(x_{CV}-\tfrac14)$; the scalar is $h_0=\tfrac13+a(x_{XY}+x_{YZ}+x_{ZX}-\tfrac34)+b(\Real\tr(XYZ)-\tfrac1{16})$; and the traceless projection is $[B]_0=B-\tfrac13\tr(B)\,\Id_4$ for operators $B$ supported on $V$. The slot effect $F_X=h\Id_4+[B_X]_0$ then has a $V$-part $F'_X=\Pi_VF_X\Pi_V$ with $\tr F'_X=3h$ and a spare part $l_XQ$ with $l_X=h-\tfrac13\tr B_X$. In the chart of Lemma~\ref{lem:star} ($Y,Z$ at $(\sqrt{(1+t)/2},\pm\sqrt{(1-t)/2},0)$, populations of $X$ equal to $(r,(1-r)s,(1-r)(1-s))$, relative phase with $\cos^2\theta=w$) this is
+\[
+ l_X=h-\frac{L(\dot p-2t^2)}3-\frac{(2e+f)(2t^2-\dot p)}9-\frac{(Jf_X+2K_0U_c)-JU_c-2K_0f_X}3,\qquad D=(1-t^2)(1-r)(1-s),
+\]
+with $\dot p=(1+t)r+(1-t)(1-r)s$, $f_X=(\dot p/2-\tfrac14)^2-(1-t^2)r(1-r)sw$ and $U_c=(\dot p/2-\tfrac14)(t^2-\tfrac14)$. The function \texttt{minors(par,t,r,s,w,ambient=4)} returns the leading principal minors of $F'_X$ and the quantity $l_X-\kappa D$.
+
+The strategy STAR4 chooses the draw with probability $3h\,p_ip_jp_k$. Lemma~\ref{lem:trace-one} on $V$ writes $(F'_X,F'_Y,F'_Z)/(3h)$ as a convex combination of ordered orthonormal bases of $V$; the three columns receive the labels $i,j,k$. The spare line is the fourth column. It receives the label $i$, $j$ or $k$ with probability $(l_X-\kappa D)/(3h)$, $(l_Y-\kappa D)/(3h)$ or $(l_Z-\kappa D)/(3h)$, and a fresh label $a$, drawn independently with probability $p_a$, with probability $3\kappa D/(3h)$.
+
+\begin{lemma}[Ququart ternary simulator]\label{lem:star4}
+Let $(P_i,p_i)_{i\in[n]}$ satisfy $\sum_ip_iP_i=\Id/4$. Then:
+\begin{enumerate}
+\item[(i)] For every triple of rays $F'_X\succ0$ on $V$ and $l_X-\kappa D>0$; the same holds for the slots $Y$ and $Z$. Hence $h>0$, the probabilities above are valid, and STAR4 is a probability measure on labelled bases of $\C^4$ with $\mathbb E[3h]=1$.
+\item[(ii)] The expected labelled-basis measurement of STAR4 is $D_{w_0}(E)$ with $E_a=4p_aP_a$ and
+\[
+ w_0=\frac c2-\frac e4+\frac f8+\frac{3L}8+\frac{3\kappa}{32}=\frac{1116095993893}{2000000000000}\approx0.55805 .
+\]
+\item[(iii)] On a draw with $i=j=k$ the total effect is $3h_*\Id_4$ on label $i$, with $h_*=\tfrac13+\tfrac{9a}4+\tfrac{15b}{16}+\tfrac{27H}{16}=\tfrac{412097129089}{750000000000}$.
+\item[(iv)] On a draw with singleton label $i$ and repeated label $j\ne i$, put $x=x_{ij}$. Choose an orthonormal basis $e_0,e_1,e_2,e_3$ with $\psi_j\in\C e_0$, $\psi_i=\sqrt x\,e_0+\sqrt{1-x}\,e_2$ (after a phase change), $e_1\in V$ and $e_3\in\operatorname{ran}Q$. Label $i$ receives
+\[
+ F=d_1\Id_4+(d_0-d_1)e_0e_0^*+(d_2-d_1)e_2e_2^*+\sqrt{x(1-x)}\,o\,(e_0e_2^*+e_2e_0^*),
+\]
+and label $j$ receives $3h\Id_4-F$. Here $D=0$ and
+\[
+\begin{aligned}
+ h&=\tfrac{214712069}{1500000000}+\tfrac{1140576839}{7812500000}x+\tfrac{13016381203}{50000000000}x^2,\\
+ d_0&=\tfrac{1143318135823}{72000000000000}+\tfrac{1364840472301}{14400000000000}x+\tfrac{6320690609}{31250000000}x^2+\tfrac{23654073239}{100000000000}x^3,\\
+ d_1&=\tfrac{388265526409}{18000000000000}-\tfrac{2188665274381}{18000000000000}x+\tfrac{324742523503}{500000000000}x^2,\\
+ d_2&=\tfrac{28222157694541}{72000000000000}+\tfrac{33465127180691}{72000000000000}x-\tfrac{35382137157}{500000000000}x^2-\tfrac{23654073239}{100000000000}x^3,\\
+ o&=-\tfrac{35620759423}{8000000000000}+\tfrac{95679005371}{100000000000}x+\tfrac{23654073239}{100000000000}x^2 .
+\end{aligned}
+\]
+\item[(v)] Let $\mathbb E_D$ denote expectation under the probability measure on draws with density $D/\mathbb E[D]$ relative to $p^{\otimes3}$. Then $\mathbb E[D]=3/8$, the three labels are distinct $\mathbb E_D$-almost surely, each slot label has marginal $p$ under $\mathbb E_D$, the law of (labels, $Q$) is invariant under permutations of the slots, and
+\[
+ \mathbb E_D[Q]=\Id/4,\qquad \mathbb E_D[Q\mid\text{slot label }i]=(\Id-P_i)/3 .
+\]
+The fresh-label part of STAR4 has total weight $g=\mathbb E[3\kappa D]=9\kappa/8=262165491/400000000$, and its draws are distributed according to $\mathbb E_D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Computer-assisted (exact).} Every triple of rays in $\C^4$ lies in a three-dimensional subspace $V$. Inside $V$ the chart of Lemma~\ref{lem:star} applies: a unitary of $V$ and phase changes bring every triple to the chart with $(t,r,s,w)\in[0,1]^4$, and $D=|\det[\psi_i\ \psi_j\ \psi_k]|^2=(1-t^2)(1-r)(1-s)$. The call \texttt{check(parameters(QUQUART),5669/10000,True,4)} of \texttt{star\_base.py} interpolates the full Bernstein tensors of the three leading principal minors of $F'_X$ (separate degrees at most $(4n,3n,3n,n)$ for order $n$) and of $l_X-\kappa D$ (degrees at most $(4,3,3,1)$), cross-checks each tensor at one off-grid point, rounds every coefficient down at scale $10^{42}$, and subdivides until every coefficient is positive. It accepts $30$, $33$, $63$ and $3$ boxes, respectively. By Sylvester's criterion $F'_X\succ0$. The degree bounds are those of Lemma~\ref{lem:star}; the constants $\tfrac14,\tfrac34,\tfrac1{16}$ do not change degrees. For $l_X-\kappa D$ they follow from the displayed formula: $h$ has separate degrees at most $(3,2,2,1)$, and the trace terms and $\kappa D$ have degrees at most $(2,1,1,0)$. The script \texttt{tools/ququart\_examples.py} confirms these degrees at a generic rational point (degrees $(4,3,2,1)$, $(8,5,5,2)$, $(11,7,7,3)$ and $(3,2,2,1)$). The slots $Y,Z$ follow by the cyclic symmetry of the construction. Finally $3h=\tr F'_X>0$, the four spare probabilities are nonnegative and sum to $(l_X+l_Y+l_Z)/(3h)=1$, because $\sum_X\tr B_X=0$ (the bracketed terms cancel in the sum over the three slots, as in Lemma~\ref{lem:star}). Also $\mathbb E[h]=\tfrac13$ by the conditional means in (ii).
+
+(ii) The operators $Y,Z$ are independent of $X$ with $\mathbb E[Y]=\mathbb E[Z]=\Id/4$. Conditional on $X$, the means of the terms of $F_X$ are as follows. $\mathbb E[x_{XY}\mid X]=\tfrac14$ and $\mathbb E[\Real\tr(XYZ)\mid X]=\tfrac1{16}$, so $\mathbb E[h_0\mid X]=\tfrac13$. Every $f_C$ and every product $f_CU$ in the $H$, $J$, $K_0$ terms has an endpoint that is neither $X$ nor the ray supplying the matrix; integrating over that endpoint gives zero, as in Lemma~\ref{lem:star}. The centered $c$ term has mean $c\,(X-\tfrac13(X+\tfrac\Id2))=\tfrac{2c}3X-\tfrac c6\Id$. The centered $e$ term has $X$-coefficient $-\tfrac e3$, from $\mathbb E[XZ+ZX+XY+YX\mid X]=X$. The centered $f$ term has $X$-coefficient $\tfrac f4-\tfrac f{12}=\tfrac f6$. The $g$ term has mean zero, since all six products of $X,Y,Z$ have conditional mean $X/16$. The $L$ term has $X$-coefficient $\tfrac L2$. The traceless projections and $h$ add multiples of $\Id_4$ whose conditional means do not depend on $X$, because $\mathbb E[x_{XU}\mid X]=\tfrac14$. Part (v) gives $\mathbb E[\kappa DQ\mid X]=\kappa(\Id-X)/8$. Removing $\kappa DQ$ from the own label therefore adds $\tfrac\kappa8$ to the $X$-coefficient, and the fresh label adds only multiples of $\Id_4$. Hence $\mathbb E[\text{effect of slot }X\mid X]=\lambda X+\nu_0\Id_4$ with $\lambda=\tfrac{2c}3-\tfrac e3+\tfrac f6+\tfrac L2+\tfrac\kappa8$ and $\nu_0$ independent of $X$. Each label $a$ occupies each of the three slots with probability $p_a$, so its expected effect is $3p_a(\lambda P_a+\nu_0\Id)+(\text{fresh part})$, and the fresh part is $p_a\cdot3\kappa\,\mathbb E[DQ]=\tfrac{9\kappa}{32}p_a\Id$. The expected effects sum to $\mathbb E[3h]\Id=\Id$. Since $3\lambda\sum_ap_aP_a=\tfrac{3\lambda}4\Id$, the expected effect of label $a$ is $w_0E_a+(1-w_0)\tr(E_a)\Id/4$ with $w_0=\tfrac{3\lambda}4$, which is the displayed formula. The exact value is printed by the verifier as \texttt{raw}.
+
+(iii) If $X=Y=Z$, then $x_{XY}=x_{YZ}=x_{ZX}=1$, $\Real\tr(XYZ)=1$ and $f_C=\tfrac9{16}$, so $h_*=\tfrac13+\tfrac94a+\tfrac{15}{16}b+\tfrac{27}{16}H$. All columns carry the label $i$, and $D=0$. The total effect is $3h_*\Id_4$.
+
+(iv) A unitary of $\C^4$ that fixes $\psi_j$ maps the draw to the chart point $t=1$ ($Y=Z=e_0$), $r=x$, $s=0$; the phase $w$ does not enter because the population of $X$ on $e_1$ vanishes. In the chart, \texttt{minors} returns the diagonal $(d_0,d_1,d_2)$ and the entry $o$ of the $(0,2)$ position divided by $\sqrt{x(1-x)}$; the entries $(0,1)$ and $(1,2)$ carry the factor $\sqrt{p_0p_1}=\sqrt{p_1p_2}=0$. At $t=1$ the spare scalar equals $d_1$: both are $h-\tfrac{L(\dot p-2)}3-\tfrac{(2e+f)(2-\dot p)}9-\tfrac13(\ldots)$ with the same bracket. The script \texttt{tools/ququart\_examples.py} evaluates \texttt{minors} with a polynomial argument and prints the displayed polynomials; it also checks $l_X-d_1=0$ identically. Both repeated slots carry label $j$, so label $j$ receives $3h\Id_4-F$. Two equal rays give $D=0$.
+
+(v) Fix $X=e_1e_1^*$ in a suitable basis and let $y,z$ be unit vectors with $Y=yy^*$, $Z=zz^*$. Put $n_l=\sum_{a,b,c}\varepsilon_{labc}\overline{x_ay_bz_c}$ with the Levi-Civita symbol $\varepsilon$ and $x=e_1$. Then $n$ is orthogonal to $x,y,z$, $\abs n^2=D$ (Cauchy--Binet), and $nn^*=DQ$ whenever $D>0$. Independence and $\mathbb E[y_b\overline{y_{b'}}]=\mathbb E[z_c\overline{z_{c'}}]=\delta_{bb'}/4$ give
+\[
+ \mathbb E[n_l\overline{n_{l'}}\mid X]=\frac1{16}\sum_{a,a'}\overline{x_a}x_{a'}\sum_{b,c}\varepsilon_{labc}\varepsilon_{l'a'bc}=\frac18\big(\delta_{ll'}-x_l\overline{x_{l'}}\big),
+\]
+that is $\mathbb E[DQ\mid X]=(\Id-X)/8$. Taking traces, $\mathbb E[D\mid X]=3/8$ for every $X$, so $\mathbb E[D]=3/8$, the slot marginals under $\mathbb E_D$ are $p$, and $\mathbb E_D[Q\mid\text{slot label }i]=(\Id-P_i)/3$. Averaging over $i$ gives $\mathbb E_D[Q]=\Id/4$. If two labels coincide, two rays coincide and $D=0$. The density $D$ and the line $Q$ are symmetric in the three slots. The fresh label is drawn on a draw of mass $3h\,p_ip_jp_k$ with probability $3\kappa D/(3h)$, so its total weight is $3\kappa\,\mathbb E[D]=9\kappa/8$ and its draws have density proportional to $D$. The script \texttt{tools/ququart\_examples.py} also verifies $\mathbb E[nn^*]=(\Id-xx^*)/8$ exactly for a Gaussian-rational $x$ and two fixed orthonormal bases.
+\end{proof}
+
+\subsection{Repeated draws and spare-column savings}
+
+For a unit vector spanning $Q$ and a label $a$ write $h_a(Q)=\tr(A_aQ)-\alpha s_a$ for the cost of the column $Q$ with label $a$, and $\bar h(Q)=\sum_ap_ah_a(Q)$. A \emph{spare rule} $\mathcal R$ replaces the fresh label of STAR4 by a label chosen as a function of the draw, of $Q$ and of independent randomness. Its \emph{saving} is $\Gamma_{\mathcal R}=\mathbb E_D[\bar h(Q)-h_{\mathcal R}(Q)]$, where $h_{\mathcal R}(Q)$ is the expected cost of the chosen label.
+
+At $v=3/5$ define the four repeated-draw polynomials
+\[
+ U=d_1-\alpha(3h+d_1),\quad V=3h-d_1-\alpha(9h-d_1),\quad Y=\frac{d_a-d_1}{1-x},\quad X=\frac{d_1-d_2}{1-x},
+\]
+with $d_a=(1-x)d_0+xd_2-2x(1-x)o$. The numerators of $Y$ and $X$ are cubics divisible by $1-x$, and
+\[
+\begin{aligned}
+ U&=-\tfrac{470582749591}{20000000000000}-\tfrac{3064628286733}{20000000000000}x+\tfrac{2532191275437}{5000000000000}x^2, &
+ V&=\tfrac{5623672405591}{20000000000000}+\tfrac{1664081272169}{4000000000000}x-\tfrac{189242658897}{5000000000000}x^2,\\
+ Y&=-\tfrac{45527107757}{8000000000000}+\tfrac{3574094393129}{6000000000000}x-\tfrac{351003250307}{250000000000}x^2, &
+ X&=-\tfrac{1777939705927}{4800000000000}-\tfrac{95679005371}{100000000000}x-\tfrac{23654073239}{100000000000}x^2 .
+\end{aligned}
+\]
+The verifier function \texttt{poly4} builds these quadratics by interpolation at $x=0,\tfrac14,\tfrac12$ and checks the identities $(1-x)Y=d_a-d_1$, $(1-x)X=d_1-d_2$, and the values of $U,V$, at the five further points $x=\tfrac16,\tfrac27,\tfrac23,\tfrac78,1$. All four sides are polynomials of degree at most four in $x$ (part (iv) of Lemma~\ref{lem:star4}), so agreement at eight points proves the identities. The script \texttt{tools/ququart\_examples.py} obtains the same quadratics by exact polynomial division.
+
+\begin{lemma}[Deletion identity in dimension four]\label{lem:q4-net}
+Remove from STAR4 every draw whose labels are not distinct, and use a spare rule $\mathcal R$. The result is a nonnegative combination of labelled bases. Its expected surplus is
+\[
+ \Sigma_{\rm net}(\mathcal R)=(w_0-v)+3vh_*\sum_ip_i^3s_i+3\sum_{i<j}p_ip_j\big(p_jH_{ij}+p_iH_{ji}\big)+g\,\Gamma_{\mathcal R},
+\]
+\[
+ H_{ij}=s_iU(x_{ij})+s_jV(x_{ij})+Y(x_{ij})\,a_{ij}+X(x_{ij})\,a_{ji}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:star4}(ii) the full STAR4 strategy has surplus $\sum_a\big[4\alpha p_as_a-(1-w_0)p_as_a\big]=w_0-v$, since $\tr(A_aP_a)=0$ and $1-4\alpha=v$. A draw with all labels $i$ contributes $p_i^3\big(4\alpha s_i\cdot3h_*-3h_*s_i\big)=-3vh_*p_i^3s_i$. A draw with singleton $i$ and repeated $j$ contributes, for each of the three positions of the singleton, $p_ip_j^2$ times
+\[
+ \alpha s_i\tr F-\tr(A_iF)+\alpha s_j\tr(3h\Id-F)-\tr\big(A_j(3h\Id-F)\big).
+\]
+Here $\tr F=3h+d_1$ and $\tr(3h\Id-F)=9h-d_1$. In the basis of Lemma~\ref{lem:star4}(iv), $F-d_1\Id$ is supported on the plane $\spanop\{e_0,e_2\}$ of $\psi_i,\psi_j$. Since $A_i\psi_i=0$, the compression of $A_i$ to this plane is $\gamma_i\psi_i^\perp\psi_i^{\perp*}$ with $\psi_i^\perp=\sqrt{1-x}\,e_0-\sqrt x\,e_2$ and $\gamma_i=a_{ij}/(1-x)$. Hence $\tr(A_iF)=d_1s_i+\gamma_i\,\psi_i^{\perp*}(F-d_1\Id)\psi_i^\perp=d_1s_i+\gamma_i(d_a-d_1)=d_1s_i+Ya_{ij}$. Likewise the compression of $A_j$ is $\gamma_je_2e_2^*$ with $\gamma_j=a_{ji}/(1-x)$, so $\tr(A_j(3h\Id-F))=(3h-d_1)s_j-\gamma_j(d_2-d_1)=(3h-d_1)s_j+Xa_{ji}$. The bracket equals $-H_{ij}$. Removing the draws therefore adds $3vh_*p_i^3s_i$ and $3p_ip_j^2H_{ij}$.
+
+These draws have $D=0$, so they carry no fresh label. On the remaining draws, a column $Q$ with label $a$ contributes $-h_a(Q)$ to the surplus. Replacing the fresh label (expected contribution $-\bar h(Q)$) by the rule changes the surplus by $\bar h(Q)-h_{\mathcal R}(Q)$ on the fresh part, whose weight is $g$ times the law $\mathbb E_D$ (Lemma~\ref{lem:star4}(v)). Every retained draw remains a nonnegative combination of labelled bases (Lemma~\ref{lem:trace-one} on $V$, together with a label for $Q$).
+\end{proof}
+
+\begin{lemma}[Spare rules with an adaptive or fixed report]\label{lem:q4-spare}
+Let $b$ be a label with $s_b=m$. The rule $\mathcal R_b$ that always reports $b$ has $\Gamma_b=v(1-m)/4$. The rule $\mathcal R_{\min}$ that reports a label minimizing $h_a(Q)$ satisfies $\Gamma_{\min}\ge\max(0,\Gamma_b)$ and
+\begin{equation}\label{eq:q4-S2}
+ \Gamma_{\min}=\sum_ip_i\xi_i\ \ge\ 3\sum_ip_i^2\Big[k(s_i-1)+\frac{t_i}3+\xi_i\Big]\ \ge\ 3k\sum_ip_i^2(s_i-1)+\sum_ip_i^2t_i,
+\end{equation}
+where $\xi_i=\mathbb E_D[\bar h(Q)-\min_ah_a(Q)\mid\text{slot label }i]$ satisfies
+\begin{equation}\label{eq:q4-xi}
+ \max\Big(0,\,k(1-m)-\frac{t_i}3\Big)\le\xi_i\le\frac{1-t_i}3+\alpha(Rm-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:star4}(v) gives $\mathbb E_D[\bar h(Q)]=\sum_ap_as_a(\tfrac14-\alpha)=\tfrac v4$ and $\mathbb E_D[h_b(Q)]=m(\tfrac14-\alpha)=\tfrac{vm}4$; this is $\Gamma_b$. Pointwise $\min_ah_a\le h_b$ and $\min_ah_a\le\bar h$, which gives $\Gamma_{\min}\ge\max(0,\Gamma_b)$. By slot symmetry $\xi_i$ does not depend on the slot, and $\Gamma_{\min}=\sum_ip_i\xi_i$ because the slot marginal is $p$. Pointwise $\bar h(Q)-\min_ah_a(Q)=\sum_ap_a(h_a(Q)-\min h(Q))$ is a sum of nonnegative terms; keep the three terms of the three distinct slot labels. Conditional on slot label $i$, $\mathbb E_D[h_i(Q)]=\tr(A_i(\Id-P_i))/3-\alpha s_i=ks_i$ and $\mathbb E_D[\bar h(Q)]=\sum_ap_a\big((s_a-a_{ai})/3-\alpha s_a\big)=k-t_i/3$, so $\mathbb E_D[\min h(Q)]=k-t_i/3-\xi_i$. Summing $p_i\,\mathbb E_D[h_i-\min h]$ over the three slots gives the first inequality of \eqref{eq:q4-S2}; dropping $\xi_i\ge0$ gives the second. For \eqref{eq:q4-xi}: $\xi_i\ge\mathbb E_D[\bar h-h_b\mid i]=k-\tfrac{t_i}3-km+\tfrac{a_{bi}}3\ge k(1-m)-\tfrac{t_i}3$; and $h_a(Q)\ge-\alpha s_a\ge-\alpha Rm$ gives $\xi_i\le k-\tfrac{t_i}3+\alpha Rm$, which is the upper bound.
+\end{proof}
+
+\begin{lemma}[Spare rules conditioned on a proposed ray]\label{lem:q4-conditional}
+Under $\mathbb E_D$ let $i$ be the label of the first slot. The rules $\mathcal R_{\rm dir}$ and $\mathcal R_{\rm ch}$ report $j\ne i$ with probability $4p_jx_{ij}$ (the overlap of $\psi_j$ with the first proposed ray). They give the remaining probability $1-\sum_{j\ne i}4p_jx_{ij}=4p_i$ to an independent label drawn from $p$ ($\mathcal R_{\rm dir}$), or to the fixed least-trace label $b$ ($\mathcal R_{\rm ch}$). Then
+\[
+\begin{aligned}
+ \Gamma_{\rm dir}&=\frac{\rho-1/4}3+4k\sum_ip_i^2(s_i-1)+\frac43\sum_ip_i^2t_i,\\
+ \Gamma_{\rm ch}&=\frac{\rho-1/4}3+4k\sum_ip_i^2(s_i-m)+\frac43\sum_ip_i^2a_{bi}.
+\end{aligned}
+\]
+If $m_\ell\le m\le m_h$ and $\tau\ge0$, then
+\[
+ \sum_ip_i^2a_{bi}\ge\frac{\tau m_\ell}4-\sum_ip_i(\tau-p_i)_+\big[(1-3\alpha)m_h-\alpha s_i\big].
+\]
+\end{lemma}
+
+\begin{proof}
+The probabilities are valid by Lemma~\ref{lem:q4-basic}(a): $\sum_{j\ne i}4p_jx_{ij}=1-4p_i\ge0$. The reported label is independent of $Q$ given $i$, and $\mathbb E_D[h_j(Q)\mid i]=\tr(A_j(\Id-P_i))/3-\alpha s_j=ks_j-a_{ji}/3$. For $\mathcal R_{\rm dir}$ the expected cost is
+\[
+ \sum_ip_i\Big[\sum_{j\ne i}4p_jx_{ij}\Big(ks_j-\frac{a_{ji}}3\Big)+4p_i\Big(k-\frac{t_i}3\Big)\Big]
+ =k-4k\sum_ip_i^2(s_i-1)-\frac\rho3-\frac43\sum_ip_i^2t_i,
+\]
+because $\sum_{i\ne j}p_ip_jx_{ij}s_j=\sum_jp_js_j(\tfrac14-p_j)=\tfrac14-\sum_jp_j^2s_j$ and $\sum_{i\ne j}p_ip_jx_{ij}a_{ji}=\rho/4$. Subtract from $\mathbb E_D[\bar h(Q)]=v/4$ and use $v/4-k=-1/12$. For $\mathcal R_{\rm ch}$ replace $k-t_i/3$ by $km-a_{bi}/3$. For the last bound, $p_i\ge\tau-(\tau-p_i)_+$, $\sum_ip_ia_{bi}=s_b/4=m/4\ge m_\ell/4$, and $0\le a_{bi}\le(1-3\alpha)m_h-\alpha s_i$: for $i\ne b$ by Lemma~\ref{lem:q4-basic}(d), and for $i=b$ because $(1-3\alpha)m_h-\alpha m\ge vm\ge0$.
+\end{proof}
+
+\subsection{Profile certificates}
+
+\begin{definition}[Ququart profile]\label{def:q4-profile}
+A \emph{profile} at $v=3/5$ consists of rationals $0<m_\ell\le m_h\le1$; knots $0=P_0<\dots<P_I=1/4$ and $S_0<\dots<S_J$ with $S_0\le m_\ell$ and $S_J\ge7m_h$; a node value $(A,B,C,D,\lambda)\in\Q^5$ with $\lambda\ge0$ at each node; moments $\mu\le0$ and $\nu$; $\gamma\ge0$; $\beta,\eta\ge0$ with $\beta+\eta\le1$; a strategy in $\{\mathrm{prev},\mathrm{direct},\mathrm{cheap}\}$; and two flags \emph{spread} and \emph{eigen}. For the strategy cheap, $\tau=1/16$ is not interior to any interval $(P_a,P_{a+1})$. On each cell the five potentials are the bilinear interpolations of the node values. The cell $(a,b)$ is \emph{required} if
+\[
+ S_b\le\min\Big\{\frac{1+3v}{1-v+4vP_a},\;m_\ell+\frac{1-m_\ell}{P_a}\Big\}\quad\text{and}\quad S_{b+1}\ge\frac{1-v}{v(3-4P_a)},
+\]
+with the second entry of the minimum omitted for $P_a=0$. A node is \emph{active} if it is a vertex of a required cell.
+\end{definition}
+
+\emph{Row polynomial.} With $g=9\kappa/8$ and $\tau=1/16$ put
+\[
+ \Gamma_{\rm row}(p,s)=\frac{\beta v(1-m_h)}4+\eta\cdot
+ \begin{cases}
+ 3kp(s-1)&\text{(prev)},\\
+ -\tfrac1{12}+4kp(s-1)&\text{(direct)},\\
+ -\tfrac1{12}+4kp(s-m_h)+\tfrac43\Big[\tfrac{\tau m_\ell}4-(\tau-p)_+\big((1-3\alpha)m_h-\alpha s\big)\Big]&\text{(cheap)},
+ \end{cases}
+\]
+and
+\begin{multline}\label{eq:q4-row}
+ \rho_4(p,s)=p\Big[\gamma\Big(1-\frac vK\Big)+(w_0-v)s+3vh_*sp^2+g\,\Gamma_{\rm row}(p,s)\\
+ +3\Big(A(1-p)+B\big(\tfrac14-p\big)+\tfrac C4+D(1-ps)\Big)+\lambda\alpha s-\nu(s-1)-10^{-11}\Big]-\mu(1-16p).
+\end{multline}
+On each cell $\rho_4$ is a polynomial of degree at most $3$ in $p$ and at most $2$ in $s$; for the strategy cheap the factor $(\tau-p)_+$ is affine on each cell because $\tau$ is not interior to a cell.
+
+\emph{Pair function.} For two active nodes with coordinates $(p,s)$, $(u,t)$ and values $(A_1,B_1,C_1,D_1,\lambda_1)$, $(A_2,B_2,C_2,D_2,\lambda_2)$ put $(\theta_1,\theta_2)=(\tfrac13,0)$ for prev, $(\tfrac49,\tfrac49)$ for direct and $(0,\tfrac49)$ for cheap, and
+\begin{multline}\label{eq:q4-pair}
+ \Psi_4(x,y,z)=(su+tp)U+(sp+tu)V+sy\,(uY+pX)+tz\,(pY+uX)
+ +g\eta\big[\theta_1(usy+ptz)+\theta_2x(sy+tz)\big]\\
+ +\Big(\frac2{15}-\frac{16}{15}x\Big)(\lambda_2sy+\lambda_1tz)-\frac43\gamma x(sy+tz)
+ -\big[A_1+A_2+(B_1+B_2)x+C_1y+C_2z+D_1t+D_2s\big],
+\end{multline}
+with $U,V,Y,X$ evaluated at $x$. For the node pair let $p_\ell,u_\ell$ be the $P$ knots one step below the nodes (or $0$), and $s_\ell,s_h$, $t_\ell,t_h$ the $S$ knots one step below and above (clamped at the ends). Put
+\[
+ c_1=1-3\alpha-\frac{\alpha t_\ell}{s_h},\quad c_2=1-3\alpha-\frac{\alpha s_\ell}{t_h},\quad r=\min\Big(1,\frac{s_\ell}{t_h},\frac{t_\ell}{s_h}\Big),\quad x_{\max}=\min\Big\{1,\frac{(1-4p_\ell)(1-4u_\ell)}{16p_\ell u_\ell}\Big\}
+\]
+($x_{\max}=1$ if $p_\ell u_\ell=0$), and, if \emph{eigen} is set, $e_1=c_1^2/(c_1+c_2t_h/s_\ell)$ and $e_2=c_2^2/(c_2+c_1s_h/t_\ell)$ (otherwise $e_1=e_2=0$; also $e_k=0$ if $c_k=0$). The polygon $\mathcal P(x)$ is the set of $(y,z)$ with
+\[
+ 0\le y\le\min(c_1-e_1x,1-x),\quad0\le z\le\min(c_2-e_2x,1-x),\quad\text{and, if \emph{spread} is set, }y+z\le(1+r)v\Big(\frac{41}{40}-\frac58x\Big)+(1-r)(1-x).
+\]
+The node pair is \emph{feasible} if $\min(c_1,c_2)\ge0$ and $p_\ell s_\ell+u_\ell t_\ell+(1-p_\ell-u_\ell)m_\ell\le1$.
+
+\begin{lemma}[What a ququart profile proves]\label{lem:q4-profile}
+Let a profile satisfy the following conditions.
+\begin{enumerate}
+\item[(R4)] On every required cell the tensor Bernstein coefficients of $\rho_4$ of bidegree $(3,2)$ are nonnegative.
+\item[(P4)] For every unordered feasible pair of active nodes, possibly equal, and every $x\in[0,x_{\max}]$, $\Psi_4(x,y,z)\ge0$ at every vertex $(y,z)$ of $\mathcal P(x)$.
+\end{enumerate}
+Then no contact system in strict failure at $3/5$ has normalized minimum trace $m\in[m_\ell,m_h]$.
+\end{lemma}
+
+\begin{proof}
+Suppose such a system exists. Let $\lambda_i\ge0$ be the interpolated value of $\lambda$ at $(p_i,s_i)$ in a required cell containing it (see below). Combine three strategies.
+\begin{enumerate}
+\item The strategy of Lemma~\ref{lem:q4-net} whose spare rule is $\mathcal R_b$ with probability $\beta$, the rule $\mathcal R_\eta$ with probability $\eta$, and the fresh label otherwise; $\mathcal R_\eta$ is $\mathcal R_{\min}$ (prev), $\mathcal R_{\rm dir}$ (direct) or $\mathcal R_{\rm ch}$ (cheap). Its saving is $\beta\Gamma_b+\eta\Gamma_\eta$.
+\item For each $i$, the planted strategy $\mu_i$ of Lemma~\ref{lem:transfer} with $w=7/10$ (Corollary~\ref{cor:pivot}), with weight $p_i\lambda_i$.
+\item All planted strategies together with weights $p_i\gamma/K$.
+\end{enumerate}
+In strict failure every strategy has negative expected surplus, so
+\[
+ \Phi:=\Sigma_{\rm net}+\sum_ip_i\lambda_iG_i+\frac\gamma K\sum_ip_iG_i\le0 .
+\]
+The proof shows $\Phi\ge10^{-11}$.
+
+\emph{Lower bound for $\Phi$.} By Remark~\ref{rem:transfer-match}, $\frac\gamma K\sum_ip_iG_i=\gamma(1-\tfrac vK)-\gamma\rho$ and $G_i=\alpha s_i+4\sum_jp_j(\tfrac1{10}-\tfrac45x_{ij})a_{ji}$. Lemma~\ref{lem:q4-spare} gives $\Gamma_b\ge v(1-m_h)/4$ and, for prev, $\Gamma_{\min}\ge3k\sum_ip_i^2(s_i-1)+\sum_ip_i^2t_i$. Lemma~\ref{lem:q4-conditional} gives $\Gamma_{\rm dir}$ exactly and, using $4k\sum_ip_i^2(s_i-m)\ge4k\sum_ip_i^2(s_i-m_h)$ and the bound for $\sum_ip_i^2a_{bi}$ with $\tau=1/16$, a lower bound for $\Gamma_{\rm ch}$. Collect every term of $\Phi$ (with these bounds) that involves one label into a row term and every term that involves two labels into a pair term. The pair terms are, for an unordered pair $\{i,j\}$ and after division by $3p_ip_j$: $p_jH_{ij}+p_iH_{ji}$ (Lemma~\ref{lem:q4-net}); $\tfrac43(\tfrac1{10}-\tfrac45x_{ij})(\lambda_ja_{ij}+\lambda_ia_{ji})$ from the planted strategies; $-\tfrac43\gamma x_{ij}(a_{ij}+a_{ji})$ from $\rho=4\sum_{i<j}p_ip_jx_{ij}(a_{ij}+a_{ji})$; and $g\eta$ times $\tfrac13(p_ja_{ij}+p_ia_{ji})$ (prev, from $\sum_ip_i^2t_i$), or $\tfrac49(p_ja_{ij}+p_ia_{ji})+\tfrac49x_{ij}(a_{ij}+a_{ji})$ (direct, from $\tfrac43\sum_ip_i^2t_i$ and $\rho/3$), or $\tfrac49x_{ij}(a_{ij}+a_{ji})$ (cheap). With $(p,s,u,t)=(p_i,s_i,p_j,s_j)$, $y=a_{ij}/s_i$ and $z=a_{ji}/s_j$ these are the first two lines of \eqref{eq:q4-pair}. Add and subtract the potentials. Lemma~\ref{lem:q4-basic}(f) gives
+\[
+ \sum_{i<j}p_ip_j\big[A_i+A_j+(B_i+B_j)x_{ij}+C_iy_{ij}+C_jz_{ij}+D_is_j+D_js_i\big]
+ =\sum_ip_i\Big[A_i(1-p_i)+B_i\big(\tfrac14-p_i\big)+\tfrac{C_i}4+D_i(1-p_is_i)\Big].
+\]
+The row terms are $p_i$ times $\gamma(1-v/K)$, $(w_0-v)s_i$, $3vh_*s_ip_i^2$, $g\Gamma_{\rm row}(p_i,s_i)$ and $\lambda_i\alpha s_i$, because $\sum_ip_i=\sum_ip_is_i=1$. Hence
+\[
+ \Phi\ge\sum_i\Big[\rho_4(p_i,s_i)+\mu(1-16p_i)+\nu p_i(s_i-1)+10^{-11}p_i\Big]+3\sum_{i<j}p_ip_j\Psi_4^{\rm act}(x_{ij},y_{ij},z_{ij}),
+\]
+where $\Psi_4^{\rm act}$ is \eqref{eq:q4-pair} with the actual coordinates and interpolated potentials. Since $\sum_ip_i(s_i-1)=0$ and $\sum_i\mu(1-16p_i)=\mu(n-16)\ge0$, it suffices to show $\rho_4(p_i,s_i)\ge0$ and $\Psi_4^{\rm act}\ge0$.
+
+\emph{Rows.} As in the proof of Lemma~\ref{lem:q3-band}, Lemma~\ref{lem:q4-basic}(d),(e) and the monotonicity of the three bounds in $p$ place every $(p_i,s_i)$ in a required cell, because $S_0\le m_\ell\le m\le s_i<7m\le S_J$. Condition (R4) and Lemma~\ref{lem:bernstein} give $\rho_4(p_i,s_i)\ge0$.
+
+\emph{Pairs.} Fix $i\ne j$ with cells $c(i)$ and $c(j)$. For fixed $(x,y,z)$ the function $\Psi_4^{\rm act}$ is affine in each of $p_i,s_i,p_j,s_j$ separately: every term is a product of at most one coordinate of each label and of interpolants that are bilinear in the coordinates of one label. Hence $\Psi_4^{\rm act}$ is a convex combination of the values of \eqref{eq:q4-pair} at the $16$ pairs of vertices of $c(i)\times c(j)$, at the same $(x,y,z)$. Fix such a vertex pair. Every cell incident to a node lies within one knot step, so $p_\ell\le p_i$, $s_\ell\le s_i\le s_h$, $u_\ell\le p_j$ and $t_\ell\le s_j\le t_h$. Lemma~\ref{lem:q4-caps} applies with $c_1,c_2$, $\zeta_1=t_h/s_\ell$, $\zeta_2=s_h/t_\ell$ and $r$: (C1) gives $0\le y\le\min(c_1,1-x)$ and $0\le z\le\min(c_2,1-x)$; (C3$'$) gives the eigenvalue sides; (C2$'$) gives the spread side. Lemma~\ref{lem:q4-basic}(c) and the decrease of $(1-4p)/p$ give $x\le x_{\max}$. The vertex pair is feasible: $c_1>y\ge0$ and $c_2>z\ge0$ by (C1), and $ps+ut+(1-p-u)m_\ell$ increases in each coordinate when $s,t\ge m_\ell$, so its value at the vertex pair is at most $p_is_i+p_js_j+(1-p_i-p_j)m\le1$. So $(y,z)\in\mathcal P(x)$. For fixed $x$, \eqref{eq:q4-pair} is affine in $(y,z)$, so its minimum over the compact polygon $\mathcal P(x)$ is attained at a vertex. Condition (P4) gives $\Psi_4^{\rm act}\ge0$.
+
+Therefore $\Phi\ge10^{-11}>0$, a contradiction.
+\end{proof}
+
+\begin{remark}[How the verifier checks (R4) and (P4)]\label{rem:q4-checks}
+The function \texttt{row\_check} of \texttt{transfer.py} evaluates $\rho_4$ exactly at the $4\times3$ points $\big(P_a+\tfrac l3(P_{a+1}-P_a),S_b+\tfrac{l'}2(S_{b+1}-S_b)\big)$ and applies the inverse Bernstein collocation matrices (\texttt{binverse(3)}, \texttt{binverse(2)}); it raises an error on a negative coefficient. The function \texttt{pair\_check} enumerates, for each feasible node pair, the candidate vertices of $\mathcal P(x)$ as pairs of affine functions of $x$: all pairs formed from $\{0,\,c_1-e_1x,\,1-x\}$ and $\{0,\,c_2-e_2x,\,1-x\}$, and, with \emph{spread}, the intersections of the spread side with each of these lines. Every vertex of $\mathcal P(x)$ is the intersection of two of its sides with independent normals, so it is a candidate. For each candidate the function \texttt{interval\_for} computes the exact closed interval of $x\in[0,x_{\max}]$ on which the candidate satisfies all sides. On that interval \eqref{eq:q4-pair} at the candidate is a polynomial of degree at most $3$ in $x$ (the quadratics $U,V,Y,X$ times affine functions), and \texttt{root\_check} proves its nonnegativity (Lemma~\ref{lem:bernstein}). The function \texttt{verify} also checks $0<v\le3/5$, $m_\ell\le m_h\le1$, $P_0=0$, $P_I=1/4$, $S_0\le m_\ell$, $S_J\ge7m_h$, strictly increasing knots, $\lambda\ge0$ at every node, $\mu\le0$, $\gamma\ge0$, $\beta,\eta\ge0$, $\beta+\eta\le1$, $0\le\omega\le1$, and the position of $\tau$ for cheap. All archived profiles have $v=3/5$ and $\omega=0$; the optional $\omega$ term of \texttt{transfer.py} is therefore inactive and not used in this paper.
+\end{remark}
+
+\subsection{The sixteen profiles}
+
+\begin{proposition}[The sixteen ququart profiles]\label{prop:q4-profiles}
+The sixteen profiles of Table~\ref{tab:ququart35-profiles} satisfy the conditions of Definition~\ref{def:q4-profile}, (R4) and (P4). Their intervals, in increasing order, are
+\[
+\begin{gathered}
+ [\tfrac{43}{100},\tfrac{51}{100}],\ [\tfrac12,\tfrac{61}{100}],\ [\tfrac{59}{100},\tfrac{69}{100}],\ [\tfrac{17}{25},\tfrac{37}{50}],\ [\tfrac{147}{200},\tfrac{153}{200}],\ [\tfrac{19}{25},\tfrac{39}{50}],\ [\tfrac{77}{100},\tfrac{161}{200}],\ [\tfrac{401}{500},\tfrac{823}{1000}],\\
+ [\tfrac{41}{50},\tfrac{21}{25}],\ [\tfrac{419}{500},\tfrac{43}{50}],\ [\tfrac{107}{125},\tfrac{439}{500}],\ [\tfrac78,\tfrac{179}{200}],\ [\tfrac{891}{1000},\tfrac{911}{1000}],\ [\tfrac{227}{250},\tfrac{929}{1000}],\ [\tfrac{927}{1000},\tfrac{947}{1000}],\ [\tfrac{47}{50},1].
+\end{gathered}
+\]
+Each left end is at most the right end of its predecessor; in thousandths the consecutive pairs are $500\le510$, $590\le610$, $680\le690$, $735\le740$, $760\le765$, $770\le780$, $802\le805$, $820\le823$, $838\le840$, $856\le860$, $875\le878$, $891\le895$, $908\le911$, $927\le929$ and $940\le947$. Their union is $[43/100,1]$.
+\end{proposition}
+
+\noindent\emph{Status:} computer-assisted (exact). The verifier prints, for each profile, the number of required cells and of univariate pair polynomials. The script \texttt{tools/ququart\_tables.py} recomputes both numbers from the JSON data alone (it does not call the verifier) and obtains the same sixteen pairs of values. The required cells number $661$ in total ($48+47+45+42+39+38+32+34+34+32+58+55+51+47+42+17$ in the order above), and the pair polynomials number $241715$. Table~\ref{tab:ququart35-parameters} lists the scalar parameters. The profiles on $[43/100,69/100]$ use the strategy prev with $\beta=1$, $\eta=0$, all $\lambda=0$ and $\gamma>0$; they use the planted strategies only through $\gamma$. The profiles on $[17/25,39/50]$ use $\gamma=0$ and $\lambda=0$; they do not use Lemma~\ref{lem:transfer}. The remaining ten profiles use the strategies cheap or direct, the spread and eigen caps, and positive $\lambda$ at almost every node. Table~\ref{tab:ququart35-grids} lists all knots. All sixteen archive members are byte-identical to the files of the same name in \texttt{free-mass-cover/ququart/transfer/profiles/}; that directory holds eight further files that are not part of the certificate (Section~\ref{sec:ququart-replay}).
+
+\input{tables/ququart35-profiles}
+
+\subsection{Worked example: one cell and one node pair of a ququart profile}
+\label{sec:q4-example}
+
+The script \texttt{tools/ququart\_examples.py} (section~[4] of its output, log \texttt{replay/agent-logs/ququart35/examples.txt}) recomputes one row cell and one node pair of the profile \texttt{3-5\_47-50\_1-1.json} without the verifier code. The profile has $[m_\ell,m_h]=[47/50,1]$, strategy direct, $\beta=0$, $\eta=1$, $\gamma=0$, $\mu=-5733531/2000000000$ and $\nu=1904386873/10^{10}$. Its required cells are $(a,b)\in\{(0,0),\dots,(0,4),(1,0),(1,1),(1,2),(2,0),(2,1),(3,0),(3,1),(4,0),(4,1),(5,0),(6,0),(7,0)\}$, seventeen in all.
+
+\emph{Row cell.} The least Bernstein coefficient occurs on the cell $(0,4)$: $p\in[0,1/32]$, $s\in[11712349177/2500000000,\,7]$. The node values $(A,B,C,D,\lambda)$ are
+\[
+\begin{array}{ll}
+ (0,4):\ \big(\tfrac{9807259703}{5\cdot10^9},-2,\tfrac{1568985141}{5\cdot10^9},-2,\tfrac{7858270603}{1.25\cdot10^9}\big), &
+ (0,5):\ \big(-\tfrac{32979061}{10^{10}},-2,2,-2,\tfrac{26547854221}{2.5\cdot10^9}\big),\\[2pt]
+ (1,4):\ \big(\tfrac{16955843429}{10^{10}},-2,\tfrac{7057606287}{10^{10}},-2,\tfrac{34793839913}{5\cdot10^9}\big), &
+ (1,5):\ \big(-\tfrac{6783501677}{10^{10}},-2,2,-2,\tfrac{55679965299}{5\cdot10^9}\big).
+\end{array}
+\]
+With strategy direct, $\Gamma_{\rm row}=-\tfrac1{12}+4kp(s-1)$. The tensor Bernstein coefficients $\beta_{lm}$ ($l=0,\dots,3$ in $p$, $m=0,1,2$ in $s$) of $\rho_4$ on this cell are
+\[
+\begin{array}{lll}
+ \beta_{00}=\beta_{01}=\beta_{02}=\tfrac{5733531}{2000000000}, & &\\[2pt]
+ \beta_{10}=\tfrac{1402285401005633289607}{160000000000000000000000}, & \beta_{11}=\tfrac{1491327034570961221}{960000000000000000000000}, & \beta_{12}=\tfrac{323865495541}{192000000000000},\\[2pt]
+ \beta_{20}=\tfrac{21712840601194878457319}{960000000000000000000000}, & \beta_{21}=\tfrac{2015272946463843227879}{1920000000000000000000000}, & \beta_{22}=\tfrac{804703281}{256000000000000},\\[2pt]
+ \beta_{30}=\tfrac{4643517965373734026025899}{102400000000000000000000000}, & \beta_{31}=\tfrac{1549437401445665753469099}{204800000000000000000000000}, & \beta_{32}=\tfrac{195366411509}{40960000000000000}.
+\end{array}
+\]
+The row $l=0$ equals $\rho_4(0,s)=-\mu$. All twelve coefficients are positive; the least is $\beta_{11}\approx1.5535\times10^{-6}$.
+
+\emph{Node pair.} Take the active nodes $(1,1)$ and $(2,0)$: $(p,s)=(1/32,\,2809000953/2000000000)$ and $(u,t)=(1/16,\,47/50)$. Then
+\[
+ c_1=\tfrac{8593584521}{13115835030},\quad c_2=\tfrac{17783006671}{28090009530},\quad r=\tfrac{587500000}{1311583503},\quad x_{\max}=1,
+\]
+and $e_1,e_2$ are the exact fractions printed by the script ($e_1\approx0.26812$, $e_2\approx0.19123$). The polygon has eleven candidate vertices with a nonempty $x$-interval. At the vertex $y=z=1-x$ the spread side requires $(1+r)(1-x)\le(1+r)\tfrac35(\tfrac{41}{40}-\tfrac58x)$, that is $x\ge77/125$, independently of $r$; the other sides hold there. On $[77/125,1]$ the pair function is the cubic
+\[
+ -\tfrac{10552005333044195011181}{2560000000000000000000000}+\tfrac{131972160544211402469869}{2560000000000000000000000}x-\tfrac{28504062450363212902227}{160000000000000000000000}x^2+\tfrac{6040564227874776154119}{32000000000000000000000}x^3,
+\]
+whose Bernstein coefficients on $[77/125,1]$ are
+\[
+ \tfrac{259822504922422952227665477}{62500000000000000000000000000},\quad
+ \tfrac{12709630288400959308437147}{1250000000000000000000000000},\quad
+ \tfrac{98272444378208485045967}{4000000000000000000000000},\quad
+ \tfrac{1160939798713577291817}{20000000000000000000000},
+\]
+all positive. All eleven vertex cubics of this node pair are nonnegative on their intervals; one of them needs one bisection. The script prints every vertex, interval, cubic and Bernstein coefficient exactly.
+
+\subsection{Proof of Theorem~\ref{thm:ququart-35}}
+
+Suppose $D_{3/5}(E)\notin\Sim_4(\Omega)$ for some finite measurement $E$. Theorem~\ref{thm:contact-reduction} gives a contact system of size $n\le16$ with linearly independent rays and normalized costs, in strict failure at $3/5$. Lemma~\ref{lem:zero-cost} gives $m>0$, and $m\le\sum_ip_is_i=1$. Lemma~\ref{lem:q4-small} excludes $m\le43/100$. Proposition~\ref{prop:q4-profiles} and Lemma~\ref{lem:q4-profile} exclude every $m\in[43/100,1]$, including both endpoints; the planted strategies used there rest on Theorem~\ref{thm:qutrit-70}. No value of $m$ remains, which contradicts strict failure. Corollary~\ref{cor:sufficient} gives $D_{3/5}(E)\in\Sim_4(\Omega)$ for every finite measurement.\qed
+
+The verifier performs the same interval assembly: it starts from the band $[0,43/100]$ of \texttt{small\_tail}, adds the sixteen profile intervals in increasing order, requires every left end to be at most the current right end, and asserts that the final right end is at least $1$.
+
+\subsection{Restricted and superseded ququart results}
+\label{sec:ququart-restricted}
+
+The note \texttt{free-mass-cover/ququart/Universal-spare.md} (SHA-256 prefix \texttt{0bf004c17d179156}) and its verifier \texttt{free-mass-cover/ququart/verify\_spare.pyz} (SHA-256 prefix \texttt{994c8dcd133d31d8}; data \texttt{spare\_tangents.json}, prefix \texttt{7c188850aa667ab7}; entry point identical to \texttt{verify\_spare.py}, prefix \texttt{a4a84dcaa9fa126f}) prove ququart bounds that do not use the transfer lemma. They are stated here with their exact hypotheses. Only Theorem~\ref{thm:ququart-real-61} and Proposition~\ref{prop:q4-outcome-count} go beyond Theorem~\ref{thm:ququart-35}; the unrestricted statements at $59/100$ and $5669/10000$ are superseded by Theorem~\ref{thm:ququart-35} and Lemma~\ref{lem:mono}.
+
+\begin{proposition}[Spare-label certificates for few contacts]\label{prop:q4-spare-family}
+For each pair $(N,v_N)\in\{(6,\tfrac{131}{200}),(8,\tfrac58),(10,\tfrac{61}{100}),(12,\tfrac35),(16,\tfrac{59}{100})\}$, every ququart contact system of size $n\le N$ with normalized costs has a labelled basis with nonnegative surplus at visibility $v_N$.
+\end{proposition}
+
+\noindent\emph{Status:} computer-assisted (exact); verifier \texttt{python3 -ISB verify\_spare.pyz}, function \texttt{verify\_bound}; it checks $830$, $957$, $1139$, $1224$ and $1344$ collision intervals and $240$ cubics for each $N$.
+
+\begin{proof}
+Fix $(N,v)=(N,v_N)$, $\alpha=(1-v)/4$, $k=\tfrac13-\alpha$, $R=1/\alpha-3$, and suppose a contact system with $n\le N$ is in strict failure at $v$. Then $m\in[1/R,1]$ by Lemma~\ref{lem:q4-basic}(d). The data of \texttt{spare\_tangents.json} under the key $N$ are a policy $(a_0,b_0,c_0,e_0)$ and, for each of ten equal intervals of $m$ covering $[1/R,1]$, rationals $(T_0,T_1,T_2,\beta,\eta,\chi)$ with $\beta,\eta\ge0$ and $0\le\chi\le1$ (all integers divided by $10^9$).
+
+\emph{Repeated draws.} On a draw with singleton $a$ and repeated $b$ ($x=x_{ab}$, $r=s_a/s_b\in[1/R,R]$, $z_a=a_{ab}/((1-x)s_a)\in[0,1]$, $z_b=a_{ba}/((1-x)s_b)\in[0,1]$) two recoveries are available. The first removes the constant branches $u_0\Id$ from the singleton effect and $(m_0+j_0x)\Id$ from the repeated effect; this is valid because \texttt{check(\dots,4)} verifies $F\succeq u_0\Id$ and $3h\Id-F\succeq(m_0+j_0x)\Id$ for all $x\in[0,1]$ (degree-six univariate Bernstein tests of the diagonal entries and of the $2\times2$ minor in the basis of Lemma~\ref{lem:star4}(iv)), and the residual binary measurement has commuting effects. Its gain divided by $s_b$ is $v(u_0r+m_0+j_0x)$. The second removes the whole branch; by the proof of Lemma~\ref{lem:q4-net} its gain divided by $s_b$ is $r[U+z_a(d_a-d_1)]+V+z_b(d_1-d_2)$. The function \texttt{certify\_policy} subdivides $[0,1]$ dyadically and, on each interval, finds a fixed mixing weight $\lambda\in[0,1]$ such that $\lambda\cdot(\text{second})+(1-\lambda)\cdot(\text{first})-\big(a_0r+b_0+c_0x+e_0z_b(1-x)\big)$ has nonnegative degree-four Bernstein coefficients in $x$ at all eight corners $r\in\{1/R,R\}$, $z_a,z_b\in\{0,1\}$. The difference is affine in each of $r,z_a,z_b$, so the corners suffice. Summing the bound with masses $3p_b^2p_a$ over $a\ne b$ (Lemma~\ref{lem:q4-basic}(a),(b)) and adding the all-equal draws gives a collision gain of at least $\sum_bC(p_b,s_b)$ with
+\[
+ C(p,s)=3a_0p^2+s\Big\{\big[3b_0+\tfrac34(c_0+e_0)\big]p^2+3\big(vh_*-a_0-b_0-c_0\big)p^3\Big\}.
+\]
+Using only the first recovery gives $\sum_bC_0(p_b,s_b)$ with $C_0(p,s)=3vu_0p^2+vs\big(3(h_*-m_0-j_0-u_0)p^3+3(m_0+\tfrac{j_0}4)p^2\big)$. The weight $\chi$ mixes the two strategies.
+
+\emph{Spare column.} Use the rule $\mathcal R_{\min}$. Lemma~\ref{lem:q4-spare} gives $\Gamma_{\min}=\sum_ip_i\xi_i$, $\Gamma_{\min}\ge v(1-m)/4$ and \eqref{eq:q4-S2}. Hence $\Gamma_{\min}\ge(1-\beta-\eta)\sum_ip_i\xi_i+\beta v(1-m)/4+3\eta\sum_ip_i^2[k(s_i-1)+t_i/3+\xi_i]$ for all $\beta,\eta\ge0$; the first term is an identity, so $1-\beta-\eta$ may be negative.
+
+\emph{Slots.} Pad the labels with zero-weight dummies to $N$ slots. The surplus of the mixed strategy is at least the sum over slots of
+\begin{multline*}
+ \frac{w_0-v}N+(1-\chi)C_0(p,s)+\chi C(p,s)+g\Big[(1-\beta-\eta)p\xi+\frac{\beta v(1-m)}{4N}+\eta p^2\big(3k(s-1)+t+3\xi\big)\Big]\\
+ -T_0\Big(p-\frac1N\Big)-T_1\Big(ps-\frac1N\Big)-T_2\Big(pt-\frac1{4N}\Big),
+\end{multline*}
+because the three multiplier terms sum to zero ($\sum_ip_i=\sum_ip_is_i=1$, $\sum_ip_it_i=\tfrac14$). For fixed $p$ this expression is affine in $(m,s,t,\xi)$. The admissible set is the polytope $m\in[m',m'']$ (one of the ten intervals), $m\le s\le Rm$, $0\le t\le1-m/4$ (Lemma~\ref{lem:q4-basic}(g)) and \eqref{eq:q4-xi}. The verifier asserts at both ends of the interval that the kink $t=3k(1-m)$ of the lower bound for $\xi$ lies in $[0,1-m/4]$ and that the lower bound for $\xi$ does not exceed the upper bound; both conditions, and the difference of the two bounds for $\xi$, are affine in $m$, so a coincidence of two sides at an interior $m$ forces the coincidence on the whole interval; hence the combinatorial type of the cross-section is constant on the interval, and every vertex of the polytope has $m\in\{m',m''\}$, $s\in\{m,Rm\}$, $t\in\{0,3k(1-m),1-m/4\}$ and $\xi$ at one of its two bounds. For each of these $2\cdot2\cdot3\cdot2=24$ vertices and each of the ten intervals, \texttt{positive\_polynomial} proves that the resulting cubic in $p$ is strictly positive on $[0,1/4]$ by exact Bernstein interpolation and subdivision. This gives $240$ cubics. Hence every slot term is positive, the surplus of the mixed strategy is positive, and strict failure is contradicted.
+\end{proof}
+
+\begin{theorem}[Jointly real ququart measurements]\label{thm:ququart-real-61}
+\emph{(Restricted.)} Let $E$ be a measurement on $\C^4$ with a finite outcome set $\Omega$ such that all effects $E_a$ are real symmetric matrices in one orthonormal basis. Then $D_{61/100}(E)\in\Sim_4(\Omega)$.
+\end{theorem}
+
+\noindent\emph{Status:} written proof of the reduction; computer-assisted (exact) for the case $N=10$ of Proposition~\ref{prop:q4-spare-family}.
+
+\begin{proof}
+Work in the basis in which $E$ is real, and write $\bar X$ for the entrywise complex conjugate. Suppose $D_v(E)\notin\Sim_4(\Omega)$ with $v=61/100$. Step~1 of the proof of Theorem~\ref{thm:contact-reduction} gives a separating $W$. Complex conjugation maps labelled bases to labelled bases, so $\Sim_4(\Omega)$ is invariant under $F\mapsto\bar F$, and $\tr(\bar W_aX)=\overline{\tr(W_a\bar X)}=\tr(W_a\bar X)$ for Hermitian $X$. Since $D_v(E)$ is real, $W'=(W+\bar W)/2$ is real symmetric and separates with the same constant. In Step~2, $B_a=D_v(W'_a)$ is real; if $F^\star$ maximizes $\sum_a\tr(B_aF_a)$, so does $\bar F^\star$, hence the real measurement $(F^\star+\bar F^\star)/2$ is a maximizer. Use it. Then $H$ and $A_a=H-B_a$ are real symmetric, the spectral splitting of Step~4 gives real unit vectors, and Step~5 selects an affinely independent subfamily inside the real symmetric trace-one $4\times4$ matrices, an affine space of dimension $9$. Hence $n\le10$. Steps~6 and~7 apply unchanged. The resulting contact system of size at most $10$ is in strict failure at $61/100$, which contradicts Proposition~\ref{prop:q4-spare-family} with $N=10$.
+\end{proof}
+
+\begin{proposition}[Few outcomes]\label{prop:q4-outcome-count}
+\emph{(Restricted.)} Let $E$ be a measurement on $\C^4$ with at most $k$ outcomes. Then $D_v(E)\in\Sim_4(\Omega)$ for $(k,v)\in\{(3,\tfrac{131}{200}),(5,\tfrac58),(8,\tfrac{61}{100}),(11,\tfrac35)\}$.
+\end{proposition}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:contact-reduction} with one change in Step~2: the maximizers of the linear score form a nonempty compact convex face of the set of measurements, so it has an extreme point $F^\star$, which is an extreme point of the set of measurements. Let $r_a=\rank F^\star_a$ for the at most $k$ nonzero effects. The real spaces $\Herm(\operatorname{ran}F^\star_a)$ are linearly independent: if $\sum_aX_a=0$ with $X_a\in\Herm(\operatorname{ran}F^\star_a)$ not all zero, then $F^\star_a\pm\varepsilon X_a$ are measurements for small $\varepsilon>0$, which contradicts extremality. Hence $\sum_ar_a^2\le16$. The spectral splitting gives $\sum_ar_a$ rays, so $n\le\sum_ar_a$. Cauchy--Schwarz gives $\sum_ar_a\le\sqrt{16k}=4\sqrt k$, and $(r_a-1)(r_a-2)\ge0$ gives $3\sum_ar_a\le\sum_ar_a^2+2k\le16+2k$. For $k=3,5,8,11$ these give $n\le6,8,10,12$. Proposition~\ref{prop:q4-spare-family} with $N=6,8,10,12$ concludes. The case $k=11$ is superseded by Theorem~\ref{thm:ququart-35}.
+\end{proof}
+
+\begin{proposition}[Superseded unrestricted ququart bounds]\label{prop:q4-superseded}
+\emph{(Superseded by Theorem~\ref{thm:ququart-35}.)} (a) $v_4\ge59/100$: this is Proposition~\ref{prop:q4-spare-family} with $N=16$ and Theorem~\ref{thm:contact-reduction}. (b) $v_4\ge5669/10000$: STAR4 with the fresh label, the constant recoveries $u_0\Id$ and $(m_0+j_0x)\Id$ on repeated draws, and removal of all-equal draws has surplus at least $\sum_is_i\big[(w_0-v+\tfrac{3vu_0}{16})p_i+v(A'p_i^3+B'p_i^2)\big]$ with $A'=3(h_*-m_0-j_0-u_0)$ and $B'=3(m_0+\tfrac{j_0}4)$, using $\sum_jp_j^2\ge1/16$ and $u_0\ge0$; the call \texttt{check(parameters(QUQUART),5669/10000,True,4)} proves $s[(w_0-v+\tfrac{3vu_0}{16})p+v(A'p^3+B'p^2)]>T_0(p-\tfrac1{16})$ for $s\in\{1,R\}$ and $p\in[0,1/4]$, with costs normalized by $\min_is_i=1$; padding to $16$ slots makes the $T_0$ terms sum to zero.
+\end{proposition}
+
+\begin{remark}[A common reducing line]\label{rem:q4-reducing-line}
+\texttt{Universal-spare.md} also states a bound $0.66361698$ for ququart measurements with a common reducing line, from a coherent four-column lift in \texttt{Master-lift.md} applied to Theorem~\ref{thm:qutrit-70}. The verifier \texttt{verify\_spare.pyz} checks only the final arithmetic $(4w-h)/(4-h)>66361698/10^8$ at $w=7/10$ with a rational upper bound for $\sqrt3$. \textbf{[GAP: the lift formula $h=(9w-4)/5-B(1-w)^2/(3A)$, $A=1-w+3w^2$, $B=3-4\sqrt3/5$, and the reduction to a qutrit block plus a classical response are not proved in this section. The statement is not used anywhere in this paper.]}
+\end{remark}
+
+\subsection{Replay}
+\label{sec:ququart-replay}
+
+All commands ran from empty directories with Python~3.15.2 on macOS (Darwin 25.4.0, arm64), assertions enabled, and the standard library only. Logs are in \texttt{n22-package/replay/agent-logs/ququart35/}.
+
+\begin{center}
+\small
+\begin{tabular}{llrrl}
+\hline
+command & log & wall (s) & peak RSS (MB) & result\\
+\hline
+\texttt{python3 -ISB verify\_transfer.pyz} & \texttt{verify\_transfer.log} & 33.2 & 27.3$^*$ & exit 0, output equal to \texttt{replay.txt}\\
+\texttt{python3 -ISB qutrit.pyz} (extracted member) & \texttt{qutrit70\_nested.log} & 14.3 & 25.3 & exit 0\\
+\texttt{python3 -ISB verify\_spare.pyz} & \texttt{verify\_spare.log} & 7.4 & 25.3 & exit 0\\
+\texttt{python3 -ISB verify\_star\_simulators.pyz} & \texttt{verify\_star\_simulators.log} & 5.6 & 21.8 & exit 0\\
+\texttt{python3 -I tools/ququart\_corruption.py} & \texttt{corruption.log} & 69.1 & 27.1 & 7 rejections, 1 control accepted\\
+\texttt{python3 -I tools/ququart\_tables.py} & \texttt{tables.log} & 8 & -- & exit 0, 661 cells\\
+\texttt{python3 -I tools/ququart\_examples.py} & \texttt{examples.txt} & $<1$ & -- & exit 0\\
+\hline
+\end{tabular}
+
+\smallskip
+\footnotesize $^*$Peak RSS of the outer process; the nested \texttt{qutrit.pyz} runs as a child process and is measured in the second row.
+\end{center}
+
+The printed output of \texttt{verify\_transfer.pyz} (lines between the start and the timing block) is identical to \texttt{free-mass-cover/ququart/transfer/replay.txt}. The corruption tests change one item in a copy of an archive and run the copy with \texttt{python3 -ISB} from an empty directory. Each of the following exits with a nonzero code: (T1) the $A$ potential of one node of \texttt{3-5\_43-100\_51-100.json} raised by $1/5$ (pair check fails); (T2) the first coefficient of the nested band \texttt{7\_10-min-137\_200-1.json} raised by $1/5$ (nested pair check fails, outer run stops); (T3) the profile \texttt{3-5\_59-100\_69-100.json} deleted (the gap $(61/100,17/25)$ fails the coverage assertion); (T4) the nested band \texttt{7\_10-min-53\_100-69\_100.json} deleted (the nested coverage assertion fails); (T5) the unmodified archive run with \texttt{-O} (the guard refuses to run without assertions); (T6) the constant $b_0$ of the $N=10$ policy in \texttt{spare\_tangents.json} raised by $1/10$ (a collision interval does not close); (T7) the multiplier $T_1$ of the first $N=10$ interval multiplied by $100$ (a cubic fails). A control (C1) sets that $T_1$ to $0$; the verifier accepts it, which is correct, because $T_1$ multiplies $\sum_i(p_is_i-1/N)=0$ and every cubic stays positive. The sixteen archive profiles and the nine nested bands are byte-identical to the loose files in \texttt{free-mass-cover/ququart/transfer/profiles/} and \texttt{free-mass-cover/fixedframe/paircover/profiles/}. The loose directory of the ququart profiles contains eight further files that \texttt{build.py} does not package: \texttt{3-5\_19-20\_1-1.json} (an alternative profile on $[19/20,1]$ with $\omega=1$; the extracted verifier accepts it, but it is redundant because $[47/50,1]$ covers its interval) and seven profiles at $v=593/1000$.

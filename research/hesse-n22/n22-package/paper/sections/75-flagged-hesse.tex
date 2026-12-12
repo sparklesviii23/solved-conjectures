@@ -1,0 +1,1045 @@
+\section{The flagged Hesse measurement in dimension four}\label{sec:flagged-hesse}
+
+This section determines the threshold of one fixed ququart measurement, the
+flagged Hesse measurement $H$. Theorem~\ref{thm:flagged-hesse-threshold}
+gives $\vstar(H)=\tfour$ exactly. It implies only the upper bound
+$v_4\le\tfour$ (Corollary~\ref{cor:v4-upper}). The conjecture $v_4=\tfour$
+of Cobucci et al.\ (PRL 136, 060201 (2026), arXiv:2508.03652) remains open.
+Section~\ref{sec:four-dim} lists the other four-dimensional results of the
+research snapshot, each with its scope and status.
+
+Throughout this section a statement is labelled \textbf{written proof},
+\textbf{computer-assisted (exact)} or \textbf{floating-point only}. Paths are
+relative to \texttt{research/hesse-n22/workspace/try/} at commit
+\texttt{a8257b9}. The source note of the threshold is
+\texttt{Exact-threshold.md} (SHA-256 prefix \texttt{55e46cf48f41f14b}). Its
+verifier is \texttt{verify\_threshold.py} (SHA-256 prefix
+\texttt{03c8cbbc90abcff9}). Both files are byte-identical at the original
+commit \texttt{ed298cb}.
+
+\subsection{Notation}\label{sec:flagged-notation}
+
+Put $\omega=e^{2\pi i/3}$. Index the standard basis of $\C^3$ by
+$c\in\{0,1,2\}$ modulo $3$. Let $X e_c=e_{c+1}$ and $Z e_c=\omega^c e_c$. Then
+$ZX=\omega XZ$. Write $\mathbb F_3=\{0,1,2\}$. For a point
+$p=(x,z)\in\mathbb F_3^2$ put $D_p=X^xZ^z$ and
+\[
+  h_0=\tfrac{1}{\sqrt2}(0,1,-1)^{\mathsf T},\qquad h_p=D_ph_0,\qquad
+  P_p=h_ph_p^{*}.
+\]
+The archived files encode the point $(x,z)$ as the integer $x+3z$. This section
+uses the same integers: label $0$ is $(0,0)$, label $1$ is $(1,0)$, label $3$
+is $(0,1)$, and so on. A set of three points of $\mathbb F_3^2$ is
+\emph{collinear} if it is an affine line of $\mathbb F_3^2$. There are $12$
+affine lines. Three non-collinear points form a \emph{triangle}.
+
+Write $\C^4=\C^3\oplus\C$, with flag vector $e_{\mathrm f}=(0,0,0,1)$. Let
+$Q=I_3\oplus0$ and $F=0\oplus1$. Each $P_p$ is also regarded as the operator
+$P_p\oplus0$ on $\C^4$. For every $A\in M_3(\C)$ the Weyl average satisfies
+$\frac19\sum_pD_pAD_p^*=\tr(A)I_3/3$. Hence $\sum_pP_p=3I_3$.
+
+\begin{definition}[Flagged Hesse measurement]\label{def:flagged-hesse}
+Let $\Omega=\mathbb F_3^2\cup\{\mathrm f\}$, a set of ten outcomes. The
+\emph{flagged Hesse measurement} is $H=(H_a)_{a\in\Omega}$ with
+$H_p=P_p/3$ for $p\in\mathbb F_3^2$ and $H_{\mathrm f}=F$. The archived
+verifier encodes $\mathrm f$ as the integer $9$.
+\end{definition}
+
+Since $\tr H_p=1/3$ and $\tr H_{\mathrm f}=1$, the depolarized measurement is
+\begin{equation}\label{eq:flag-target}
+  \Dv{v}{H}_p=\tfrac{v}{3}P_p+\tfrac{1-v}{12}I_4,\qquad
+  \Dv{v}{H}_{\mathrm f}=vF+\tfrac{1-v}{4}I_4 .
+\end{equation}
+Write $T=[\,h_0\;h_1\;h_3\,]\in M_3(\C)$ for the matrix with columns $h_0$,
+$h_{(1,0)}$, $h_{(0,1)}$. Its singular values are denoted
+$\kappa_1>\kappa_2>\kappa_3>0$ (Lemma~\ref{lem:flag-gram}). Put
+\begin{equation}\label{eq:flag-u}
+  u=\frac{\kappa_1+\kappa_2}{3-\kappa_3},\qquad
+  \tfour=\frac{4u^2-1}{3},\qquad
+  b=-\frac{17}{25},\qquad
+  A_\star=3b+\kappa_3+(3-\kappa_3)u^2 .
+\end{equation}
+The source note writes $h,m,d$ for $\kappa_1,\kappa_2,\kappa_3$. This section
+reserves $d$ for the dimension.
+
+\subsection{Statement}\label{sec:flagged-statement}
+
+\begin{theorem}[Threshold of the flagged Hesse measurement]\label{thm:flagged-hesse-threshold}
+Let $H$ be the flagged Hesse measurement of Definition~\ref{def:flagged-hesse}.
+\begin{enumerate}
+\item $\vstar(H)=\tfour$, where $\tfour=(4u^2-1)/3$ and
+  $u=(\kappa_1+\kappa_2)/(3-\kappa_3)$. Here
+  $\kappa_1>\kappa_2>\kappa_3$ are the positive roots of
+  $8x^6-24x^4+18x^2-3$, namely
+  $\kappa_1=\sqrt2\cos(\pi/18)$, $\kappa_2=\sqrt2\cos(5\pi/18)$ and
+  $\kappa_3=\sqrt2\cos(7\pi/18)$.
+\item $\tfour$ is a root of
+  \[
+   p_4(v)=1326634929\,v^6-1571541750\,v^5+13239855\,v^4+342101772\,v^3
+   -456705\,v^2-14959926\,v-384191 .
+  \]
+  The polynomial $p_4$ is primitive and irreducible over $\Q$. Hence
+  $p_4/1326634929$ is the minimal polynomial of $\tfour$ and
+  $[\Q(\tfour):\Q]=6$.
+\item $p_4$ has exactly six real roots. The number $\tfour$ is the largest of
+  them and the only root of $p_4$ in the open interval
+  \[
+   \bigl(78233002283305\cdot10^{-14},\;78233002283306\cdot10^{-14}\bigr).
+  \]
+  Its decimal expansion begins $\tfour=0.78233002283305561922\ldots$.
+\item $\Dv{\tfour}{H}$ is the uniform mixture of $432$ labelled-basis
+  measurements, all images of one labelled basis
+  (Proposition~\ref{prop:flagged-lower}). For every $v>\tfour$ the linear
+  functional of Definition~\ref{def:flag-witness} separates $\Dv{v}{H}$ from
+  $\Sim_4(\Omega)$ (Proposition~\ref{prop:flagged-upper}).
+\end{enumerate}
+\textbf{Status.} Items~1 and~4: written proof, with one
+computer-assisted (exact) step for $14$ symmetry classes of label multisets
+(Lemma~\ref{lem:flag-inactive}). Items~2 and~3: computer-assisted (exact)
+polynomial arithmetic (Lemmas~\ref{lem:flag-elimination}
+and~\ref{lem:flag-irreducible}). Verifier: \texttt{verify\_threshold.py}
+(SHA-256 prefix \texttt{03c8cbbc90abcff9}). Independent re-check:
+\texttt{n22-package/replay/agent-logs/flagged/independent\_check\_flagged.py}.
+\end{theorem}
+
+\begin{corollary}\label{cor:v4-upper}
+$v_4\le\tfour$.
+\end{corollary}
+
+\begin{proof}
+By definition $v_4=\inf_E\vstar(E)\le\vstar(H)=\tfour$.
+\end{proof}
+
+\begin{remark}[Scope]\label{rem:flag-scope}
+Theorem~\ref{thm:flagged-hesse-threshold} concerns one fixed measurement. It
+gives the upper bound $v_4\le\tfour$ and nothing else about $v_4$. The
+best proved universal lower bound is $v_4\ge3/5$
+(Theorem~\ref{thm:ququart-35}). The conjecture $v_4=\tfour$ requires a
+projective simulation at $\tfour$ of every finite ququart measurement. It is
+\textbf{open}. A refutation requires one measurement with a certified
+threshold strictly below $\tfour$. None is known.
+\end{remark}
+
+\begin{remark}[Prior work, independent confirmation, new content]\label{rem:flag-credit}
+Cobucci et al.\ (PRL 136, 060201 (2026), arXiv:2508.03652) computed the
+threshold of $H$ numerically (about $0.782$) and conjectured that $H$
+minimizes $\vstar$ among ququart measurements. On 2 December 2026 the
+contributor 0xVora (upstream issue \#67, manuscript frozen at commit
+\texttt{1cc66a5}) derived a degree-six minimal polynomial of $\vstar(H)$. Issue
+\#67 states that this derivation starts from closed-form expressions in
+Appendix~E of Cobucci et al. The same issue reports a computer-assisted proof
+that $H$ is optimal among flagged Weyl--Heisenberg covariant measurements, and
+strict local optimality among ten-outcome measurements within distance
+$2\times10^{-8}$. The upstream maintainers replayed those certificates and
+recorded $v_4\le\vstar(H)$ as a result of \#67. Theorem~\ref{thm:flagged-hesse-threshold}
+was first made public at commit \texttt{ed298cb} (2 December 2026,
+21:31 UTC$-5$, after \#67 was opened) and was submitted in upstream issue
+\#89 on 6 December 2026. Its proof uses a separate route: the Gram spectrum of
+three Hesse rays, a Clifford twirl, and dual certificates for all label
+multisets. The upstream review of \#89 states that its root agrees with that
+of \#67, and the catalogue entry states that the polynomial is the same.
+Theorem~\ref{thm:flagged-hesse-threshold} is therefore an independent
+confirmation of a prior result. This paper claims no priority for $\tfour$,
+for its minimal polynomial, or for $v_4\le\tfour$. The content added here is a
+complete proof that a referee can check from this section and the listed
+finite data.
+\end{remark}
+
+\subsection{Hesse rays, symmetries and the Gram spectrum of a triangle}\label{sec:flag-geometry}
+
+\begin{lemma}[Ray geometry]\label{lem:flag-rays}
+\begin{enumerate}
+\item $\abs{\ip{h_p}{h_q}}^2=1/4$ for $p\ne q$. The nine operators $P_p$ are
+  linearly independent and span $M_3(\C)$.
+\item $h_0+h_{(1,0)}+h_{(2,0)}=0$.
+\item The Gram matrix of $(h_0,h_{(1,0)},h_{(0,1)})$ is
+  \[
+   G=T^*T=\begin{pmatrix}1&-\tfrac12&-\tfrac12\\[2pt]-\tfrac12&1&-\tfrac{\omega^2}{2}\\[2pt]-\tfrac12&-\tfrac{\omega}{2}&1\end{pmatrix},
+   \qquad \det G=\tfrac38 .
+  \]
+\end{enumerate}
+\textbf{Status:} written proof.
+\end{lemma}
+
+\begin{proof}
+For $p=(x,z)$ the vector $h_p$ has entries
+$(h_p)_c=\frac1{\sqrt2}\beta_{c-x}\,\omega^{z(c-x)}$ with
+$(\beta_0,\beta_1,\beta_2)=(0,1,-1)$. Item~3 follows by direct multiplication:
+$\ip{h_0}{h_{(1,0)}}=\ip{h_0}{h_{(0,1)}}=-\frac12$ and
+$\ip{h_{(1,0)}}{h_{(0,1)}}=-\omega^2/2$. Expansion along the first row gives
+$\det G=\frac34-\frac14-\frac{\omega+\omega^2}{8}-\frac14=\frac38$.
+Item~2 is the identity $(0,1,-1)+(-1,0,1)+(1,-1,0)=0$. For item~1,
+$\ip{h_p}{h_q}=\ip{h_0}{D_p^*D_qh_0}$ and $D_p^*D_q$ is a phase times
+$D_{q-p}$. A direct computation of the eight numbers $\ip{h_0}{D_rh_0}$,
+$r\ne0$, gives modulus $1/2$ in each case. The Hilbert--Schmidt Gram matrix
+of $(P_p)$ is therefore $\frac34I_9+\frac14J_9$, which is invertible. Nine
+linearly independent operators span the nine-dimensional space $M_3(\C)$.
+\end{proof}
+
+Let $\Phi=\frac1{\sqrt3}(\omega^{jk})_{j,k=0}^{2}$ be the Fourier matrix and
+$S=\mathrm{diag}(1,1,\omega)$. Let $\mathcal G\subset U(3)$ be the group
+generated by $X,Z,\Phi,S$. Let $\mathrm{ASL}(2,3)$ denote the group of
+affine maps $p\mapsto Mp+\tau$ of $\mathbb F_3^2$ with $\det M=1$. It has
+$24\cdot9=216$ elements.
+
+\begin{lemma}[Symmetries]\label{lem:flag-symmetries}
+For every $V\in\mathcal G$ there is a unique $g_V\in\mathrm{ASL}(2,3)$ with
+$VP_pV^*=P_{g_V(p)}$ for all $p$. The map $V\mapsto g_V$ is a homomorphism
+onto $\mathrm{ASL}(2,3)$. Its kernel consists of the scalar matrices in
+$\mathcal G$. The stabilizer of the point $0$ contains the images of
+$\Phi$, of $\Phi^2$ (the transposition $e_1\leftrightarrow e_2$) and of
+$\mathrm{diag}(\omega,1,1)=\omega Z^2S$.
+\textbf{Status:} written proof; the image is also enumerated by the
+verifiers (computer-assisted, exact).
+\end{lemma}
+
+\begin{proof}
+The relations $ZX=\omega XZ$, $\Phi X\Phi^*=Z$, $\Phi Z\Phi^*=X^{-1}$,
+$SXS^*=XZ$ and $SZS^*=Z$ follow from the action on basis vectors. Hence each
+generator conjugates every $D_r$ to a phase times $D_{M r}$ for a linear map
+$M$: the identity for $X$ and $Z$, $M_\Phi(x,z)=(-z,x)$ and
+$M_S(x,z)=(x,x+z)$. Direct evaluation gives $Xh_0=h_{(1,0)}$,
+$Zh_0=h_{(0,1)}$, $\Phi h_0=ih_0$ and $Sh_0=\bar\omega h_{(0,1)}$. Write
+$Vh_0=\theta_V h_{\tau_V}$ with $\abs{\theta_V}=1$. Then
+$Vh_p=VD_pV^*\,Vh_0$ is a phase times $D_{M_Vp}D_{\tau_V}h_0$, a phase times
+$h_{M_Vp+\tau_V}$. So every generator, and hence every element of
+$\mathcal G$, permutes the nine projectors by an affine map of determinant one.
+Uniqueness holds because the $P_p$ are distinct. The image contains the
+translations (from $X$, $Z$) and the linear maps $(x,z)\mapsto(-z,x)$ and
+$(x,z)\mapsto(x,x+z)$. These two matrices are the reductions modulo $3$ of
+the standard generators of $\mathrm{SL}(2,\mathbb Z)$, and reduction
+$\mathrm{SL}(2,\mathbb Z)\to\mathrm{SL}(2,\mathbb Z/3)$ is onto. Hence the
+image is all of $\mathrm{ASL}(2,3)$. If $g_V$ is the identity, $V$ commutes
+with every $P_p$. By Lemma~\ref{lem:flag-rays} the $P_p$ span $M_3(\C)$, so
+$V$ is scalar. Finally $\Phi$ fixes $h_0$ up to a phase,
+$\Phi^2e_c=e_{-c}$ maps $h_0$ to $-h_0$, and $\mathrm{diag}(\omega,1,1)$ fixes
+$h_0$ because its first entry is zero. The identity
+$\mathrm{diag}(\omega,1,1)=\omega Z^2S$ is checked entrywise. The archived
+verifier lists the $216$ maps $(x,z)\mapsto(ax+cz+j,\,ex+fz+k)$ with
+$af-ce\equiv1$. The independent checker generates the label action of
+$\langle X,Z,\Phi,S\rangle$ by closure in exact arithmetic over $\Q(\omega)$
+and confirms that the two sets of $216$ permutations coincide (check E2).
+\end{proof}
+
+For each $g\in\mathrm{ASL}(2,3)$ fix one $V_g\in\mathcal G$ with $g_{V_g}=g$.
+Extend $g$ to $\Omega$ by $g(\mathrm f)=\mathrm f$.
+
+\begin{lemma}[Gram spectrum of a triangle]\label{lem:flag-gram}
+\begin{enumerate}
+\item The eigenvalues of $G$ are the roots of
+  $\det(yI-G)=y^3-3y^2+\frac94y-\frac38$, namely $2\cos^2(\pi/18)$,
+  $2\cos^2(5\pi/18)$ and $2\cos^2(7\pi/18)$. Hence the singular values of $T$
+  are $\kappa_1=\sqrt2\cos(\pi/18)$, $\kappa_2=\sqrt2\cos(5\pi/18)$ and
+  $\kappa_3=\sqrt2\cos(7\pi/18)$, the positive roots of
+  $8x^6-24x^4+18x^2-3$. They satisfy
+  $\kappa_1^2+\kappa_2^2+\kappa_3^2=3$ and $\kappa_1^2\kappa_2^2\kappa_3^2=3/8$.
+\item Rational enclosures: $1.39<\kappa_1<1.40$, $0.90<\kappa_2<0.91$,
+  $0.48368<\kappa_3<0.48370$. Consequently $0.908<u<1$ and
+  $\kappa_2u>\kappa_3$.
+\item Let $T=LKR^*$ be a singular value decomposition with $L,R\in U(3)$ and
+  $K=\mathrm{diag}(\kappa_1,\kappa_2,\kappa_3)$. Then $\abs{R_{jk}}^2=1/3$
+  for all $j,k$.
+\end{enumerate}
+\textbf{Status:} written proof; the enclosures in item~2 are sign checks of a
+polynomial at rational points (computer-assisted, exact).
+\end{lemma}
+
+\begin{proof}
+Item~1. The trace of $G$ is $3$. The sum of its principal $2\times2$ minors
+is $3(1-\frac14)=\frac94$. Its determinant is $\frac38$
+(Lemma~\ref{lem:flag-rays}). This gives the characteristic polynomial. The
+substitution $y=1+z$ turns $8y^3-24y^2+18y-3$ into $8z^3-6z-1$. The equation
+$4z^3-3z=\frac12$ has the roots $z=\cos\theta$ with $\cos3\theta=\frac12$,
+that is $\theta\in\{\pi/9,5\pi/9,7\pi/9\}$. Then
+$y=1+\cos\theta=2\cos^2(\theta/2)$. The eigenvalues of $G=T^*T$ are the
+squared singular values of $T$. The sum and product relations are Vieta's
+formulas.
+
+Item~2. The polynomial $g(x)=8x^6-24x^4+18x^2-3$ changes sign on each of the
+intervals $(0.48368,0.48370)$, $(0.90,0.91)$ and $(1.39,1.40)$. The verifier
+evaluates $g$ exactly at these rational endpoints and bisects further. Then
+$u>(1.39+0.90)/(3-0.48368)>0.908$ and
+$u<(1.40+0.91)/(3-0.48370)<1$. Hence $\kappa_2u>0.90\cdot0.908>0.81>\kappa_3$.
+
+Item~3. The three eigenvalues $\lambda_k=\kappa_k^2$ of $G$ are distinct. The
+spectral projector of $\lambda_k$ is
+$\Pi_k=Re_ke_k^*R^*=\prod_{l\ne k}(G-\lambda_lI)/(\lambda_k-\lambda_l)$, a
+polynomial of degree two in $G$. The diagonal entries of $I$, $G$ and $G^2$
+are constant: those of $G$ equal $1$ and those of $G^2$ equal
+$1+\frac14+\frac14=\frac32$. Hence the diagonal of $\Pi_k$ is constant. Since
+$\tr\Pi_k=1$, each diagonal entry equals $\frac13$. The $j$th diagonal entry of
+$\Pi_k$ is $\abs{R_{jk}}^2$.
+\end{proof}
+
+\subsection{The simulation at \texorpdfstring{$\tfour$}{t4}}\label{sec:flag-lower}
+
+\begin{lemma}[Covariant measurements]\label{lem:flag-covariant}
+Let $N=(N_a)_{a\in\Omega}$ be a measurement on $\C^4$. Assume that every
+$N_a$ commutes with $F$, and that $(V\oplus1)N_a(V\oplus1)^*=N_{g_V(a)}$ for
+all $V\in\mathcal G$ and $a\in\Omega$. Then there are real numbers
+$c_P,c_\perp,c_F$ such that, for all $p\in\mathbb F_3^2$,
+\[
+ N_p=c_PP_p+c_\perp(Q-P_p)+c_FF,\qquad
+ N_{\mathrm f}=(1-3c_P-6c_\perp)Q+(1-9c_F)F .
+\]
+Moreover $9c_P=\sum_p\tr(P_pN_p)$, $9c_F=\sum_p\tr(FN_p)$ and
+$9(c_P+2c_\perp+c_F)=\sum_p\tr N_p$.
+\textbf{Status:} written proof.
+\end{lemma}
+
+\begin{proof}
+Since $N_a$ commutes with $F$, it has the block form $N_a=B_a\oplus\gamma_a$
+with $B_a\in M_3(\C)$ Hermitian. Covariance gives $VB_aV^*=B_{g_V(a)}$ and
+$\gamma_{g_V(a)}=\gamma_a$.
+
+First let $a=0$. By Lemma~\ref{lem:flag-symmetries}, $B_0$ commutes with
+$\mathrm{diag}(\omega,1,1)$, with $\Phi^2$ and with $\Phi$. Commutation with
+$\mathrm{diag}(\omega,1,1)$ makes $B_0$ block diagonal for
+$\C e_0\oplus\mathrm{span}(e_1,e_2)$. Commutation with the transposition
+$\Phi^2$ makes the $2\times2$ block equal to $\mu I_2+\nu J_2$ with $\nu$
+real, where $J_2$ is the transposition matrix. Its eigenvectors are
+$h_0=(e_1-e_2)/\sqrt2$ and $e_+=(e_1+e_2)/\sqrt2$. Thus
+$B_0=\rho\,e_0e_0^*+(\mu-\nu)P_0+(\mu+\nu)e_+e_+^*$. The vector
+$\Phi e_0=(e_0+\sqrt2e_+)/\sqrt3$ is an eigenvector of $B_0$ with eigenvalue
+$\rho$, since $B_0\Phi e_0=\Phi B_0e_0$. Comparing coefficients gives
+$\mu+\nu=\rho$. Hence $B_0=c_PP_0+c_\perp(I_3-P_0)$ with $c_P=\mu-\nu$ and
+$c_\perp=\rho$. Put $c_F=\gamma_0$.
+
+For a general point $p$ the translation $V=D_p$ satisfies $g_V(0)=p$ and
+$VP_0V^*=P_p$. Covariance gives $B_p=c_PP_p+c_\perp(I_3-P_p)$ and
+$\gamma_p=c_F$.
+
+The block $B_{\mathrm f}$ commutes with $X$ and $Z$. Commutation with $Z$
+makes it diagonal, and commutation with $X$ makes the diagonal constant. So
+$N_{\mathrm f}=c\,Q+c'F$. Normalization and $\sum_pP_p=3I_3$ give
+$\sum_pN_p=(3c_P+6c_\perp)Q+9c_FF$, which fixes $c$ and $c'$. The three moment
+identities follow from $\tr(P_pP_p)=1$, $\tr(P_p(Q-P_p))=0$, $\tr(P_pF)=0$,
+$\tr(Q-P_p)=2$ and $\tr F=1$.
+\end{proof}
+
+\begin{lemma}[Twirl]\label{lem:flag-twirl}
+Let $(x,l)$ be a labelled basis of $\C^4$ with labels in $\Omega$. Define
+\[
+  \mathcal T(x,l)_a=\frac1{432}\sum_{g\in\mathrm{ASL}(2,3)}\ \sum_{s=\pm1}
+  (V_g\oplus s)\,\Pi^{x,l}_{g^{-1}(a)}\,(V_g\oplus s)^* .
+\]
+Then $\mathcal T(x,l)\in\Sim_4(\Omega)$, and $\mathcal T(x,l)$ satisfies the
+hypotheses of Lemma~\ref{lem:flag-covariant}. Its coefficients are
+determined by
+\[
+ 9c_P=\sum_{j:\,l(j)\ne\mathrm f}\abs{\ip{h_{l(j)}}{x_j}}^2,\quad
+ 9c_F=\sum_{j:\,l(j)\ne\mathrm f}\abs{\ip{e_{\mathrm f}}{x_j}}^2,\quad
+ 9(c_P+2c_\perp+c_F)=\#\{j:l(j)\ne\mathrm f\}.
+\]
+\textbf{Status:} written proof.
+\end{lemma}
+
+\begin{proof}
+The vectors $(V_g\oplus s)x_j$, $j=1,\dots,4$, form an orthonormal basis. The
+labelled basis $\bigl((V_g\oplus s)x,\,g\circ l\bigr)$ has the measurement
+$(V_g\oplus s)\Pi^{x,l}_{g^{-1}(a)}(V_g\oplus s)^*$. So $\mathcal T(x,l)$ is a
+uniform mixture of $432$ labelled-basis measurements and lies in
+$\Sim_4(\Omega)$.
+
+The sum over $s$ equals
+$N_b=Q\Pi^{x,l}_bQ+F\Pi^{x,l}_bF$, conjugated by $V_g\oplus1$. Hence
+$\mathcal T(x,l)_a=\frac1{216}\sum_g(V_g\oplus1)N_{g^{-1}(a)}(V_g\oplus1)^*$.
+Every $N_b$ commutes with $F$, so every $\mathcal T(x,l)_a$ commutes with $F$.
+For block-diagonal operators, conjugation by $\theta V\oplus1$ with
+$\abs\theta=1$ equals conjugation by $V\oplus1$. Let $V\in\mathcal G$ and
+$h=g_V$. Then $VV_g$ and $V_{hg}$ induce the same label map, so they differ by
+a phase (Lemma~\ref{lem:flag-symmetries}). Therefore
+\[
+ (V\oplus1)\mathcal T(x,l)_a(V\oplus1)^*
+ =\frac1{216}\sum_g(V_{hg}\oplus1)N_{(hg)^{-1}(h(a))}(V_{hg}\oplus1)^*
+ =\mathcal T(x,l)_{h(a)} .
+\]
+For the moments, $V_g^*P_pV_g=P_{g^{-1}(p)}$, $V_g\oplus s$ commutes with $F$,
+and conjugation preserves traces. Hence each of the $432$ terms has
+$\sum_p\tr(P_p\,\cdot\,)$, $\sum_p\tr(F\,\cdot\,)$ and $\sum_p\tr(\cdot)$
+equal to the corresponding sums for $\Pi^{x,l}$. For $\Pi^{x,l}$ these sums
+are the three right-hand sides. Lemma~\ref{lem:flag-covariant} converts them
+into $c_P$, $c_F$ and $c_P+2c_\perp+c_F$.
+\end{proof}
+
+\begin{proposition}[Simulation at $\tfour$]\label{prop:flagged-lower}
+Let $T=LKR^*$ be as in Lemma~\ref{lem:flag-gram}, and put
+$w=\sqrt{1-u^2}$. Define the unitary
+\[
+  U=(L\oplus1)\,
+  \begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&u&-w\\0&0&w&u\end{pmatrix}
+  (R^*\oplus1),
+\]
+with columns $x_j=Ue_j$, and the labels $l=(0,1,3,\mathrm f)$, that is
+$l(1)=(0,0)$, $l(2)=(1,0)$, $l(3)=(0,1)$, $l(4)=\mathrm f$. Then
+$\mathcal T(x,l)=\Dv{\tfour}{H}$. Hence $\Dv{\tfour}{H}\in\Sim_4(\Omega)$.
+\textbf{Status:} written proof.
+\end{proposition}
+
+\begin{proof}
+The middle matrix is a real rotation in the plane of $e_3,e_4$, and $0<u<1$ by
+Lemma~\ref{lem:flag-gram}. So $U$ is unitary. For $j\le3$ the qutrit part of
+$x_j$ is $L\,\mathrm{diag}(1,1,u)R^*e_j$ and $h_{l(j)}=Te_j=LKR^*e_j$. Hence
+\[
+ \ip{h_{l(j)}}{x_j}=e_j^*RK\,\mathrm{diag}(1,1,u)R^*e_j
+ =\sum_{k}\abs{R_{jk}}^2\kappa_k\,(1,1,u)_k
+ =\frac{\kappa_1+\kappa_2+u\kappa_3}{3}=u ,
+\]
+by Lemma~\ref{lem:flag-gram} and $u(3-\kappa_3)=\kappa_1+\kappa_2$. The flag
+entry of $x_j$ is $w\,\overline{R_{j3}}$, so
+$\sum_{j\le3}\abs{\ip{e_{\mathrm f}}{x_j}}^2=w^2\sum_j\abs{R_{j3}}^2=1-u^2$.
+Three columns carry labels in $\mathbb F_3^2$. Lemma~\ref{lem:flag-twirl}
+gives
+\[
+ c_P=\frac{u^2}{3},\qquad c_F=\frac{1-u^2}{9},\qquad
+ c_\perp=\frac12\Bigl(\frac13-c_P-c_F\Bigr)=\frac{1-u^2}{9}.
+\]
+By \eqref{eq:flag-target} and $I_4=P_p+(Q-P_p)+F$, the target
+$\Dv{v}{H}_p$ has the form of Lemma~\ref{lem:flag-covariant} with
+$c_P=(1+3v)/12$ and $c_\perp=c_F=(1-v)/12$. At $v=\tfour$ one has
+$1+3v=4u^2$ and $1-v=\frac43(1-u^2)$. So all three coefficients agree. Both
+measurements have the same effects $N_p$ for $p\in\mathbb F_3^2$, and both
+sum to $I_4$. Hence the flag effects agree too.
+\end{proof}
+
+\begin{remark}
+The simulating basis couples the qutrit block and the flag: the three
+qutrit-labelled columns carry total flag weight $1-u^2\approx0.1633$. The
+workspace note \texttt{../proofs/15-FLAGGED-HESSE-RESTRICTED-THRESHOLD.md}
+treats strategies whose bases respect the splitting $\C^3\oplus\C$. It gives
+the value $0.75802037$ for that restricted class
+(\textbf{written proof}, not re-derived for this paper). That value is not a
+bound on $\vstar(H)$.
+\end{remark}
+
+\subsection{The separating witness}\label{sec:flag-upper}
+
+\begin{definition}[Witness]\label{def:flag-witness}
+Let $W_p=P_p+bI_4+\kappa_3F$ for $p\in\mathbb F_3^2$ and
+$W_{\mathrm f}=0$, with $b=-17/25$. For a measurement $M$ with outcomes in
+$\Omega$ put $\mathcal S(M)=\sum_{a\in\Omega}\tr(W_aM_a)$. The \emph{ceiling}
+is $C_W=\sup\mathcal S(\Pi^{x,l})$ over all labelled bases $(x,l)$ of $\C^4$
+with labels in $\Omega$. For a labelled basis,
+$\mathcal S(\Pi^{x,l})=\sum_{j=1}^4x_j^*W_{l(j)}x_j$.
+\end{definition}
+
+\begin{lemma}[Score of the target]\label{lem:flag-target-score}
+For $0\le v\le1$,
+\[
+ \mathcal S(\Dv{v}{H})=3b+\frac{3+3\kappa_3+v(9-3\kappa_3)}{4}
+ =A_\star+\frac{9-3\kappa_3}{4}(v-\tfour).
+\]
+\textbf{Status:} written proof.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:flag-target}, $\tr(W_p\Dv{v}{H}_p)=\frac v3\tr(W_pP_p)
++\frac{1-v}{12}\tr W_p$. Here $\tr(W_pP_p)=1+b$ and
+$\tr W_p=1+4b+\kappa_3$. Summing over the nine points gives
+$3v(1+b)+\frac34(1-v)(1+4b+\kappa_3)$, which equals the first expression. At
+$v=\tfour$ one has $v(9-3\kappa_3)=(4u^2-1)(3-\kappa_3)$, and the first
+expression becomes $3b+\kappa_3+(3-\kappa_3)u^2=A_\star$.
+\end{proof}
+
+The \emph{label multiset} of a labelled basis $(x,l)$ is the function
+$r(a)=\#l^{-1}(a)$ on $\Omega$, with $\sum_ar(a)=4$. There are
+$\binom{13}{4}=715$ label multisets.
+
+\begin{lemma}[Pattern majorant]\label{lem:flag-majorant}
+Let $r$ be a label multiset. Suppose a Hermitian $Y$ on $\C^4$ and reals
+$t_a$ satisfy $Y+t_aI_4\succeq W_a$ for every $a$ with $r(a)>0$. Then every
+labelled basis with label multiset $r$ has score at most
+$\tr Y+\sum_ar(a)t_a$.
+\textbf{Status:} written proof.
+\end{lemma}
+
+\begin{proof}
+$\sum_jx_j^*W_{l(j)}x_j\le\sum_jx_j^*(Y+t_{l(j)}I)x_j=\tr Y+\sum_ar(a)t_a$,
+because $(x_j)$ is an orthonormal basis.
+\end{proof}
+
+\begin{lemma}[Reduction to $15$ classes]\label{lem:flag-classes}
+For $V\in\mathcal G$ one has $(V\oplus1)W_a(V\oplus1)^*=W_{g_V(a)}$. The
+supremum of the score over labelled bases with label multiset $r$ is
+therefore equal to the supremum over multiset $r\circ g^{-1}$, for every
+$g\in\mathrm{ASL}(2,3)$. The $715$ label multisets fall into exactly $15$
+orbits under $\mathrm{ASL}(2,3)$. Table~\ref{tab:flag-classes} lists a
+representative and the size of each orbit.
+\textbf{Status:} written proof of the reduction; the orbit decomposition is a
+finite enumeration (computer-assisted, exact), cross-checked by the type count
+below.
+\end{lemma}
+
+\begin{proof}
+$V\oplus1$ commutes with $I_4$ and $F$, and $VP_pV^*=P_{g_V(p)}$. If $(x,l)$
+has multiset $r$, then $((V\oplus1)x,\,g_V\circ l)$ is a labelled basis with
+multiset $r\circ g_V^{-1}$ and the same score. Both verifiers enumerate the
+$715$ multisets and compute the lexicographically least image under the $216$
+maps. Both obtain exactly the $15$ representatives of
+Table~\ref{tab:flag-classes}. The orbit sizes agree with a count by type. Let
+$k$ be the number of flag entries. For $k=4,3,2$ the types are $\mathrm f^4$
+($1$), $a\mathrm f^3$ ($9$), $a^2\mathrm f^2$ ($9$) and $ab\mathrm f^2$
+($\binom92=36$). For $k=1$ they are $a^3\mathrm f$ ($9$), $a^2b\mathrm f$
+($72$), a line plus $\mathrm f$ ($12$) and a triangle plus $\mathrm f$
+($84-12=72$). For $k=0$ they are $a^4$ ($9$), $a^3b$ ($72$), $a^2b^2$ ($36$),
+$a^2bc$ with $\{a,b,c\}$ a line ($9\cdot4=36$), $a^2bc$ with a triangle
+($9\cdot24=216$), four points containing a line ($12\cdot6=72$) and four points
+with no three collinear ($126-72=54$). The total is $715$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrl@{}}
+\hline
+Representative & Type & Orbit size & Ceiling bound $\tr Y+\sum_ar(a)t_a$\\
+\hline
+\texttt{0000} & $a^4$ & 9 & $-123627/100000$\\
+\texttt{0001} & $a^3b$ & 72 & $-740479/2000000$\\
+\texttt{000f} & $a^3\mathrm f$ & 9 & $-695337/1250000$\\
+\texttt{0011} & $a^2b^2$ & 36 & $-1851219/5000000$\\
+\texttt{0012} & $a^2bc$, line & 36 & $-472539/2000000$\\
+\texttt{0013} & $a^2bc$, triangle & 216 & $3499871/10000000$\\
+\texttt{001f} & $a^2b\mathrm f$ & 72 & $1548779/5000000$\\
+\texttt{00ff} & $a^2\mathrm f^2$ & 9 & $154663/1250000$\\
+\texttt{0123} & line $+$ point & 72 & $1170199/2500000$\\
+\texttt{012f} & line $+\,\mathrm f$ & 12 & $554663/1250000$\\
+\texttt{0134} & no three collinear & 54 & $54331/100000$\\
+\texttt{013f} & triangle $+\,\mathrm f$ (active) & 72 & $A_\star$ (Lemma~\ref{lem:flag-active})\\
+\texttt{01ff} & $ab\mathrm f^2$ & 36 & $2530329/5000000$\\
+\texttt{0fff} & $a\mathrm f^3$ & 9 & $800101/2500000$\\
+\texttt{ffff} & $\mathrm f^4$ & 1 & $1/25000$\\
+\hline
+\end{tabular}
+\caption{The $15$ orbits of label multisets. Digits are point labels
+$x+3z$ and $\mathrm f$ is the flag. Every bound except the active one is
+smaller than $A_\star>0.5492$. The smallest margin is $0.0058$, for
+\texttt{0134}.}\label{tab:flag-classes}
+\end{table}
+
+\begin{lemma}[Active class]\label{lem:flag-active}
+Every labelled basis whose label multiset is $\{p,q,s,\mathrm f\}$, with
+$\{p,q,s\}$ a triangle, has score at most $A_\star$. The labelled basis of
+Proposition~\ref{prop:flagged-lower} has score exactly $A_\star$.
+\textbf{Status:} written proof.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flag-classes} and the transitivity of $\mathrm{ASL}(2,3)$
+on triangles (orbit size $72$ in Table~\ref{tab:flag-classes}), it suffices
+to treat $\{0,1,3,\mathrm f\}$. Let
+\[
+ Y=L\,\mathrm{diag}(\kappa_1u-\kappa_3,\ \kappa_2u-\kappa_3,\ 0)\,L^*\oplus0,
+ \qquad t_p=b+\kappa_3\ (p\in\{0,1,3\}),\qquad t_{\mathrm f}=0 .
+\]
+By Lemma~\ref{lem:flag-gram}, $\kappa_1u>\kappa_2u>\kappa_3$, so
+$Y\succeq0=W_{\mathrm f}-t_{\mathrm f}I$. For $p\in\{0,1,3\}$,
+\[
+ Y+t_pI_4-W_p=\bigl(L\,\mathrm{diag}(\kappa_1u,\kappa_2u,\kappa_3)L^*-P_p\bigr)\oplus0 .
+\]
+Write $\Delta=\mathrm{diag}(\kappa_1u,\kappa_2u,\kappa_3)$ and
+$y=L^*h_p$. With $h_p=Te_j$ one gets $y=KR^*e_j$, so
+$\abs{y_k}^2=\kappa_k^2/3$ by Lemma~\ref{lem:flag-gram}. For a positive
+diagonal $\Delta$, $\Delta-yy^*\succeq0$ holds if and only if
+$y^*\Delta^{-1}y\le1$. Here
+\[
+ y^*\Delta^{-1}y=\frac{\kappa_1^2}{3\kappa_1u}+\frac{\kappa_2^2}{3\kappa_2u}
+ +\frac{\kappa_3^2}{3\kappa_3}=\frac{\kappa_1+\kappa_2}{3u}+\frac{\kappa_3}{3}
+ =\frac{3-\kappa_3}{3}+\frac{\kappa_3}{3}=1 .
+\]
+Lemma~\ref{lem:flag-majorant} bounds the score by
+$\tr Y+3(b+\kappa_3)=(\kappa_1+\kappa_2)u-2\kappa_3+3b+3\kappa_3
+=3b+\kappa_3+(3-\kappa_3)u^2=A_\star$. The seed basis has score
+$\sum_{j\le3}\bigl(\abs{\ip{h_{l(j)}}{x_j}}^2+b+\kappa_3\abs{\ip{e_{\mathrm f}}{x_j}}^2\bigr)
+=3u^2+3b+\kappa_3(1-u^2)=A_\star$ by the proof of
+Proposition~\ref{prop:flagged-lower}.
+\end{proof}
+
+\begin{lemma}[The other $14$ classes]\label{lem:flag-inactive}
+For each representative $r$ of Table~\ref{tab:flag-classes} other than
+\texttt{013f}, the integer data listed below define $Y^{(r)}=Y_Q\oplus y_{\mathrm f}$
+and reals $t_a$ (all in units of $10^{-7}$) with $Y^{(r)}+t_aI_4\succ W_a$ for
+every label $a$ in $r$. The bound $\tr Y^{(r)}+\sum_ar(a)t_a$ is the value in
+Table~\ref{tab:flag-classes}. Each value is smaller than $A_\star$.
+\textbf{Status:} computer-assisted (exact).
+Data: the list \texttt{DATA} embedded in \texttt{verify\_threshold.py}
+(SHA-256 prefix \texttt{03c8cbbc90abcff9}).
+\end{lemma}
+
+\begin{proof}
+Each matrix inequality is block diagonal for $\C^3\oplus\C$, because $W_a$ and
+$Y^{(r)}$ commute with $F$. For a point label $p$ the qutrit block is
+$Y_Q+(t_p-b)I_3-P_p$ and the flag block is $y_{\mathrm f}+t_p-b-\kappa_3$.
+For the flag label the blocks are $Y_Q+t_{\mathrm f}I_3$ and
+$y_{\mathrm f}+t_{\mathrm f}$. The entries of $Y_Q$ lie in $\Q(i)$ and those of
+$P_p$ in $\Q(\omega)$. So the leading principal minors of each qutrit block
+are real numbers in $\Q(\sqrt3)$, and their signs are decidable exactly. Two
+programs check the data.
+\begin{itemize}
+\item The archived verifier replaces $\sqrt3/2$ by $8660254/10^7$. Its
+  entrywise error is below $1/(2\cdot10^7)$, so the operator-norm error per
+  column is at most $3/(2\cdot10^7)$. It checks positive definiteness of
+  $2\cdot10^7$ times the rounded qutrit block by Sylvester's criterion in
+  integer arithmetic. It replaces $\kappa_3$ by $48369/10^5$ in the flag
+  block, and $\abs{\kappa_3-48369/10^5}<10^{-5}$. It then checks
+  $\tr Y^{(r)}+\sum_ar(a)t_a+6\cdot10^{-7}+10^{-5}$ against a rational lower
+  bound of $A_\star$, which it shows to exceed $0.5492$. The allowance $6\cdot10^{-7}$ covers four
+  columns. The allowance $10^{-5}$ covers the flag coefficient, because the
+  total flag weight of a basis is $1$.
+\item The independent checker uses exact arithmetic in $\Q(\sqrt3)(i)$. It
+  verifies that all three leading principal minors of each qutrit block are
+  positive, with no rounding allowance. It checks each flag block against a
+  rational upper bound of $\kappa_3$ from bisection. It compares the exact
+  bound with a rational lower bound of $A_\star$.
+\end{itemize}
+Both programs pass. The bounds then follow from
+Lemma~\ref{lem:flag-majorant}.
+\end{proof}
+
+The data of Lemma~\ref{lem:flag-inactive} are reproduced here from
+\texttt{verify\_threshold.py}. In units of $10^{-7}$,
+$Y_Q=\begin{pmatrix}Y_{11}&Y_{12}&Y_{13}\\ \bar Y_{12}&Y_{22}&Y_{23}\\ \bar Y_{13}&\bar Y_{23}&Y_{33}\end{pmatrix}$
+in the coordinates $e_0,e_1,e_2$, and $y_{\mathrm f}=Y_{44}$. A label with no
+listed offset has $t=0$.
+{\small
+\begin{verbatim}
+0000 Y11=-6799900 Y22=-1799900 Y33=-1799900 Y44=-1963000
+     Y12=0 Y13=0 Y23=-5000000
+     t0=0
+0001 Y11=1337061 Y22=5537750 Y33=5937414 Y44=5312843
+     Y12=-230740+4i Y13=-630384-2i Y23=-4831088-5i
+     t0=-7275821 t1=0
+000f Y11=101 Y22=5000101 Y33=5000101 Y44=4837001
+     Y12=0 Y13=0 Y23=-5000000
+     t0=-6800000 tf=0
+0011 Y11=-1413463 Y22=-1413463 Y33=1087488 Y44=-1963000
+     Y12=-1442743-3148i Y13=-3943694+3148i Y23=-3943694-3148i
+     t0=0 t1=0
+0012 Y11=-133232 Y22=-133232 Y33=-133232 Y44=-1962999
+     Y12=-3333333-52i Y13=-3333333+52i Y23=-3333333-52i
+     t0=0 t1=0 t2=0
+0013 Y11=2549721 Y22=4435381 Y33=6476469 Y44=2484876
+     Y12=-993789+45691i Y13=-3090825-130721i Y23=-2859473+879301i
+     t0=-4447875 t1=-3550826 t3=0
+001f Y11=2734573 Y22=3211542 Y33=5473061 Y44=1629378
+     Y12=-236477 Y13=-2497995 Y23=-2974964
+     t0=-3592377 t1=-2766242 tf=0
+00ff Y11=101 Y22=4362416 Y33=4362417 Y44=3561632
+     Y12=0 Y13=0 Y23=-4362315
+     t0=-5524631 tf=0
+0123 Y11=3806865 Y22=4998037 Y33=4997917 Y44=1616513
+     Y12=-2631375+12199i Y13=-2631404-12200i Y23=-2035929+1043951i
+     t0=-3579512 t1=-3579512 t2=-3579512 t3=0
+012f Y11=5384375 Y22=5384379 Y33=5384381 Y44=2913417
+     Y12=-2692140-39i Y13=-2692139+9i Y23=-2692137-24i
+     t0=-4876416 t1=-4876416 t2=-4876416 tf=0
+0134 Y11=1339808 Y22=1340298 Y33=4715993 Y44=-1962999
+     Y12=96723-169517i Y13=-892786-1546797i Y23=-892241+1545853i
+     t0=0 t1=0 t3=0 t4=0
+01ff Y11=1959779 Y22=1959813 Y33=4459865 Y44=101
+     Y12=270455+5i Y13=-2229978+5i Y23=-2230054-6i
+     t0=-1659504 t1=-1659396 tf=0
+0fff Y11=101 Y22=2547471 Y33=2547469 Y44=101
+     Y12=0 Y13=0 Y23=-2547369-1i
+     t0=-1894738 tf=0
+ffff Y11=100 Y22=100 Y33=100 Y44=100
+     Y12=0 Y13=0 Y23=0
+     tf=0
+\end{verbatim}
+}
+
+\begin{proposition}[Ceiling and separation]\label{prop:flagged-upper}
+$C_W=A_\star$. For every $M\in\Sim_4(\Omega)$, $\mathcal S(M)\le A_\star$.
+For every $v>\tfour$, $\mathcal S(\Dv{v}{H})>A_\star$, so
+$\Dv{v}{H}\notin\Sim_4(\Omega)$.
+\textbf{Status:} written proof using Lemma~\ref{lem:flag-inactive}
+(computer-assisted, exact).
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:flag-classes} every labelled basis has the same score as a
+labelled basis whose multiset is one of the $15$ representatives.
+Lemmas~\ref{lem:flag-active} and~\ref{lem:flag-inactive} bound these scores by
+$A_\star$, with equality attained. Hence $C_W=A_\star$. The functional
+$\mathcal S$ is linear, and $\Sim_4(\Omega)$ is the convex hull of
+labelled-basis measurements. So $\mathcal S(M)\le C_W$ on $\Sim_4(\Omega)$.
+By Lemma~\ref{lem:flag-target-score} and $\kappa_3<3$, the score of
+$\Dv{v}{H}$ is strictly increasing in $v$ and equals $A_\star$ at $\tfour$.
+\end{proof}
+
+\subsection{The algebraic number \texorpdfstring{$\tfour$}{t4}}\label{sec:flag-algebra}
+
+\begin{lemma}[Elimination]\label{lem:flag-elimination}
+Let $g(x)=8x^6-24x^4+18x^2-3$ and
+\[
+  q(x,v)=\bigl[x\bigl((1+3v)(3-x)^2-4(3-x^2)\bigr)\bigr]^2-24 .
+\]
+Then $q(\kappa_3,\tfour)=0$, and the resultant in $x$ satisfies the identity
+of polynomials in $v$
+\[
+  \mathrm{Res}_x\bigl(g(x),q(x,v)\bigr)=3^{11}\,p_4(v)\,o(v),
+\]
+where $o(v)=5459403v^6+2542734v^5-1416555v^4-1243068v^3-324795v^2-35634v-1349$.
+Moreover $o(\tfour)>0$. Consequently $p_4(\tfour)=0$.
+\textbf{Status:} written proof of $q(\kappa_3,\tfour)=0$; the resultant
+identity and the sign of $o$ are computer-assisted (exact).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flag-gram}, $\kappa_1^2+\kappa_2^2=3-\kappa_3^2$ and
+$\kappa_1\kappa_2=\sqrt{3/8}/\kappa_3$. Hence
+$(\kappa_1+\kappa_2)^2=3-\kappa_3^2+2\kappa_1\kappa_2=3-\kappa_3^2+\sqrt{24}/(4\kappa_3)$. With
+$4u^2=1+3\tfour$ and $u(3-\kappa_3)=\kappa_1+\kappa_2$ this gives
+$(1+3\tfour)(3-\kappa_3)^2=4(3-\kappa_3^2)+\sqrt{24}/\kappa_3$. Multiply by
+$\kappa_3$, isolate $\sqrt{24}$ and square: $q(\kappa_3,\tfour)=0$.
+
+Since $g$ has the constant leading coefficient $8$, the Sylvester determinant
+satisfies $\mathrm{Res}_x(g,q(\cdot,v))=8^6\prod_{g(\xi)=0}q(\xi,v)$ for every
+$v$, with roots counted with multiplicity. At $v=\tfour$ the factor with
+$\xi=\kappa_3$ vanishes, so the resultant vanishes. The resultant is a
+polynomial of degree at most $12$ in $v$, since each of the six rows of
+coefficients of $q$ has entries of degree at most $2$ in $v$. The archived
+verifier computes $\prod_\xi q(\xi,v)$ as the determinant of multiplication by
+$q$ in $\Q[x]/(g)$ at $v=0,\dots,12$. It checks
+$8^6\prod_\xi q(\xi,v)=3^{11}p_4(v)o(v)$ at these $13$ points. The independent
+checker computes the $12\times12$ Sylvester determinant at $v=-10,\dots,10$,
+interpolates, and compares all coefficients with $3^{11}p_4o$. Agreement at
+$13$ points of two polynomials of degree at most $12$ proves the identity.
+Finally, both programs bound $o$ from below on a rational interval of width
+below $10^{-20}$ that contains $\tfour$ (from the enclosures of
+Lemma~\ref{lem:flag-gram}). The bound is positive.
+\end{proof}
+
+\begin{lemma}[Irreducibility and isolation]\label{lem:flag-irreducible}
+\begin{enumerate}
+\item The coefficients of $p_4$ have greatest common divisor $1$, and
+  $1326634929\equiv4\pmod7$.
+\item The reduction $\bar p_4\in\mathbb F_7[x]$ satisfies
+  $\gcd(\bar p_4,x^{7^k}-x)=1$ for $k=1,2,3$. Hence $\bar p_4$ is
+  irreducible of degree $6$, and $p_4$ is irreducible over $\Q$.
+\item $p_4(78233002283305\cdot10^{-14})<0<p_4(78233002283306\cdot10^{-14})$.
+  The Sturm sequence of $p_4$ shows six real roots, three of them positive,
+  exactly one root in this interval and no root above it.
+\end{enumerate}
+\textbf{Status:} computer-assisted (exact); the deductions below are a written
+proof.
+\end{lemma}
+
+\begin{proof}
+The polynomial $x^{7^k}-x$ is the product of all monic irreducible polynomials
+over $\mathbb F_7$ of degree dividing $k$. So item~2 excludes every factor of
+degree $1$, $2$ or $3$. A reducible polynomial of degree $6$ has such a
+factor. Suppose $p_4=fh$ over $\Q$ with $\deg f,\deg h\ge1$. By Gauss's lemma
+there is such a factorization in $\mathbb Z[x]$ with the same degrees. The
+product of the leading coefficients is $1326634929\not\equiv0\pmod7$, so
+reduction modulo $7$ preserves both degrees. This contradicts item~2. The
+archived verifier proves the same exclusion by dividing by all $7+49+343$ monic
+polynomials of degree $1$ to $3$ over $\mathbb F_7$. The independent checker
+uses the gcd test of item~2. For item~3 the archived verifier shows that the
+interval contains $\tfour$ and that $p_4'>0$ on it, so $\tfour$ is the only
+root there. The independent checker evaluates $p_4$ at both endpoints and the
+Sturm sequence at $-\infty$, $0$, both endpoints and $+\infty$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:flagged-hesse-threshold}}\label{sec:flag-proof}
+
+Item~1. Proposition~\ref{prop:flagged-lower} gives
+$\Dv{\tfour}{H}\in\Sim_4(\Omega)$. By Lemma~\ref{lem:mono},
+$\Dv{v}{H}\in\Sim_4(\Omega)$ for all $v\le\tfour$.
+Proposition~\ref{prop:flagged-upper} gives $\Dv{v}{H}\notin\Sim_4(\Omega)$ for
+all $v>\tfour$. Hence $\vstar(H)=\tfour$. The closed forms of the
+$\kappa_k$ are Lemma~\ref{lem:flag-gram}.
+
+Item~2. Lemma~\ref{lem:flag-elimination} gives $p_4(\tfour)=0$.
+Lemma~\ref{lem:flag-irreducible} gives primitivity and irreducibility. An
+irreducible polynomial with root $\tfour$ is a scalar multiple of its
+minimal polynomial.
+
+Item~3. The enclosures of Lemma~\ref{lem:flag-gram} give rational bounds on
+$u$, hence on $\tfour$. Both programs confirm that this enclosure lies in the
+stated interval. The independent checker narrows it to width
+$4.3\times10^{-36}$. By Lemma~\ref{lem:flag-irreducible}, $\tfour$ is the
+unique root of $p_4$ in the interval and the largest real root. Exact
+bisection of $p_4$ gives the stated digits.
+
+Item~4 is Propositions~\ref{prop:flagged-lower} and~\ref{prop:flagged-upper}.
+\hfill$\square$
+
+\begin{remark}[What the witness does not show]\label{rem:flag-witness-scope}
+The functional $\mathcal S$ separates $\Dv{v}{H}$ for $v>\tfour$ only. It gives
+no information on other measurements. The note \texttt{Exact-threshold.md}
+contains further statements that the proof above does not use: a nuclear-norm
+formula for fixed label patterns, the optima of the rank-deficient patterns,
+uniqueness of $H$ as maximizer of the fixed witness, a quadratic drift bound
+$\norm{E-H}^2/430$ for that witness, and an adaptive recursion for universal
+bounds. These are \textbf{written} statements in the source; they were not
+re-derived line by line for this paper. The recursion bound
+$v_4\ge(29+2\sqrt6)/86\approx0.3942$ is superseded by
+Theorem~\ref{thm:ququart-35}.
+\end{remark}
+
+\subsection{Replay}\label{sec:flag-replay}
+
+Both programs run on the Python standard library. Commands, outputs, times and
+peak memory are recorded in
+\texttt{n22-package/replay/agent-logs/flagged/replay-flagged.log}.
+\begin{verbatim}
+cd "$(mktemp -d)"
+python3 -ISB "$TRY/verify_threshold.py"
+python3 -ISB "$PKG/replay/agent-logs/flagged/independent_check_flagged.py" \
+        "$TRY/verify_threshold.py"
+\end{verbatim}
+On Python 3.15.2 (macOS), \texttt{verify\_threshold.py} exits with status $0$
+in $0.08$\,s with peak resident memory $16$\,MB. It prints that all $715$
+labelled rank multisets are covered, that the minimal polynomial, the
+irreducibility modulo $7$ and the isolating interval are verified, and that
+the adaptive recursion is verified. The independent checker exits with status
+$0$ in $0.17$\,s with peak memory $21$\,MB. Four corrupted copies of the
+archived verifier were rejected with status $1$. The changes were: a raised
+entry $Y_{11}$ in class \texttt{0134} (ceiling assertion), the constant term
+of $p_4$ changed by one (resultant identity), a wrong class key (orbit
+assertion), and a lowered entry $Y_{11}$ in class \texttt{0013} (Sylvester
+test). The checker's own mutation mode, which weakens one entry of class
+\texttt{0123}, also fails as intended. The file
+\texttt{ququart-refutation-hunt/cert/hesse\_landmark.py} is byte-identical to
+\texttt{verify\_threshold.py}. It is therefore not an independent check.
+
+\section{Other four-dimensional results}\label{sec:four-dim}
+
+This section lists every other four-dimensional result found in the research
+snapshot \texttt{a8257b9}, with exact hypotheses, status and source. None of
+these results changes the bounds $3/5\le v_4\le\tfour$. The universal bound
+$v_4\ge3/5$ is Theorem~\ref{thm:ququart-35}. The bound $61/100$ for jointly
+real ququart measurements is Theorem~\ref{thm:ququart-real-61}. A result is
+\emph{replayed} if its verifier was run for this paper with
+\texttt{python3 -ISB} from an empty directory and exited with status $0$. The
+logs are in \texttt{n22-package/replay/agent-logs/flagged/} and its
+subdirectory \texttt{other-4d/}. Several verifiers cited by the sources are
+absent from the snapshot, or their data files are absent. Those results are
+marked \emph{not replayable here}. For them the paper relies on the source note
+and on an earlier recorded replay, which is not reproduced. No result in this
+section is proved in this paper; each entry states what its source claims.
+Distances are those of the sources: ``tuple Frobenius distance'' is
+$(\sum_a\norm{E_a-E'_a}_F^2)^{1/2}$, and ``maximum operator distance'' is
+$\max_a\norm{E_a-E'_a}_{\mathrm{op}}$.
+
+\subsection{Other fixed measurements}
+
+\begin{description}
+\item[Two flags on a qubit tetrahedron.] Four tetrahedral qubit effects
+  $P_i/2$ on a plane of $\C^4$, plus two sharp orthogonal flags (six outcomes),
+  have threshold strictly between $0.78558330492978$ and
+  $0.78558330492979$. The same value holds with the two flags merged, and for
+  the direct sum $\mathrm{SIC}_2\oplus\mathrm{SIC}_2$ of two qubit tetrahedra.
+  This upper bound on $v_4$ is weaker than $\tfour$. Status:
+  computer-assisted (exact). Sources: \texttt{Master-ladder.md},
+  \texttt{ququart-refutation-hunt/cert/Calibration.md}. Verifiers:
+  \texttt{master\_ladder.py} (\texttt{7c6a9db7794a3fb7}, replayed) and
+  \texttt{ququart-refutation-hunt/cert/tetra\_landmarks.py}
+  (\texttt{cc6a6d46903f6bcf}, replayed). Superseded earlier values: the
+  bound $0.785523$ of \texttt{../RESEARCH-LOG.md} and the crossing
+  $0.7855227694$ of \texttt{../proofs/15-TETRAHEDRAL-COMPETITOR-CERTIFICATES.md}.
+\item[Ququart Weyl--Heisenberg SIC.] For the fiducial of footnote~2 of
+  Cobucci et al., $\vstar\in[0.825489,0.825496]$. Status: computer-assisted
+  (exact), not replayable here (the data file \texttt{sic4-exact.json.gz}
+  is absent). Source: \texttt{ququart-refutation-hunt/cert/Calibration.md}.
+\item[Regular simplex.] Five equiangular rank-one effects in $\C^4$ have
+  threshold $(5+\sqrt5)/8$. Status: written proof. Sources:
+  \texttt{Low-outcome-global.md},
+  \texttt{../proofs/15-SIMPLEX-AND-DUAL-REDUCTION.md}.
+\item[Quaternionic example.] A regular six-outcome measurement commuting with
+  an antiunitary $J$, $J^2=-I$, has threshold $3/\sqrt{10}$. Status: written
+  proof. Source: \texttt{joint-certificates/ququart/Quaternionic.md}.
+\end{description}
+
+\subsection{Restricted classes of measurements}\label{sec:four-dim-classes}
+
+Each item is a lower bound on $\vstar(E)$ for every finite measurement $E$ in
+the stated class. Arbitrary ranks and outcome numbers are allowed unless a
+restriction is stated.
+\begin{description}
+\item[$d+1$ rank-one outcomes.] Rank-one measurements with five outcomes
+  (unequal traces, non-extremal frames and limits with zero effects allowed):
+  $\vstar\ge4/5$. A higher-rank measurement is covered when it has a covered
+  rank-one refinement. Status: computer-assisted (exact), not replayable here
+  (\texttt{verify\_low\_outcome.pyz} and \texttt{nodes4.json.gz} are absent).
+  Source: \texttt{Low-outcome-global.md}.
+\item[Six rank-one outcomes, partial.] A rank-one measurement with six
+  outcomes, one of which has trace at most $1/2500$, has $\vstar\ge0.783$.
+  Every measurement within maximum operator distance $1/1000$ of an explicit
+  integer six-outcome frame (\texttt{anchors.json}) has $\vstar\ge0.783$,
+  including perturbations that change ranks. Status: computer-assisted (exact). The neighbourhood
+  statement was replayed (partial run of \texttt{low-outcome/}). The
+  rare-effect statement depends on the previous item and is not replayable
+  here. Source: \texttt{Low-outcome-global.md}.
+\item[Common two-dimensional reducing subspace.] Every finite measurement with
+  a common invariant plane (blocks $2+2$, arbitrary and different qubit
+  measurements on the two blocks) has $\vstar\ge782441/1000000$. This contains
+  the block type $1,1,2$ of \texttt{reducible/Reducible.md}. Status:
+  computer-assisted (exact), not replayable here
+  (\texttt{verify\_two\_blocks.pyz}, \texttt{verify\_reducible.pyz} and their
+  data are absent). Sources:
+  \texttt{joint-certificates/ququart/Two-qubit-blocks.md},
+  \texttt{reducible/Reducible.md}. The sources state that measurements with
+  an irreducible three-dimensional block and a flag remain open.
+\item[Quaternionic symmetry.] Every measurement whose effects commute with one
+  antiunitary $J$ with $J^2=-I$ has $\vstar\ge98/125$. Status: written proof
+  with exact scalar checks (\texttt{joint-certificates/ququart/verify\_spin.py},
+  \texttt{d5ce62b1c6ce0cf7}, replayed). Source:
+  \texttt{joint-certificates/ququart/Quaternionic.md}.
+\item[Cyclic ternary.] Every three-outcome measurement with
+  $E_i=Z^iE_0Z^{-i}$ for a unitary $Z$ with $Z^3=I$ has $\vstar\ge79/100$.
+  Status: computer-assisted (exact). Verifier
+  \texttt{joint-certificates/qutrit-structure/verify\_covariant\_four.py}
+  (\texttt{b1eb1c2f0b080d08}, replayed). Source:
+  \texttt{joint-certificates/qutrit-structure/Cyclic-four.md}.
+\item[Reducing line with three reports.] A measurement with a common reducing
+  line and at most three outcomes on the complementary qutrit has
+  $\vstar\ge1053/1249$. The proof uses the qutrit three-outcome bound
+  $351/400$. Status: computer-assisted, not replayable here
+  (\texttt{ternary\_nodes.json} is absent). Source:
+  \texttt{joint-certificates/qutrit-structure/Ternary.md}.
+\item[Refinement family with a flag.] The independent-refinement qutrit family
+  of the source, extended by a sharp orthogonal flag, has
+  $\vstar\ge249/317$. Its rank-one members have an operator neighbourhood of
+  radius $1/200000$ at $0.782331$. Status: written proof (flag lift) and
+  computer-assisted (radius), not replayable here (\texttt{fixed.json.gz} is
+  absent). Source: \texttt{joint-certificates/refinements/Binary-refinements.md}.
+\item[Cyclic one-fixed-label frames.] Six-outcome rank-one frames on which a
+  unitary acts as a $5$-cycle of labels fixing one label have
+  $\vstar\ge41/50$. Status: computer-assisted (exact). Verifier
+  \texttt{master\_ladder.py} (replayed). Source: \texttt{Master-ladder.md}.
+\item[Flag lift of a qutrit measurement.] For every qutrit measurement $E$
+  with $w=\vstar(E)$, the extension $E\oplus F$ by a sharp orthogonal flag
+  satisfies $\vstar(E\oplus F)\ge(4w-\delta)/(4-\delta)$ with
+  $\delta=(9w-4)/5-B(1-w)^2/(3A)$, $A=1-w+3w^2$, $B=3-4\sqrt3/5$. At
+  $w=t_3$ this equals $0.75542514943\ldots<\tfour$. The proof uses the universal
+  qutrit input $w\ge0.66$. Status: written proof; \texttt{master\_lift.py}
+  (\texttt{878e3527101fcf62}, replayed) checks the constants. Source:
+  \texttt{Master-lift.md}. It supersedes $(11w+4)/(24-9w)$ of
+  \texttt{Gram-volume-and-flag-lift.md}. The implication ``$v_3\ge t_3$
+  implies $\vstar(E\oplus F)\ge\tfour$'' remains open.
+\item[Dominant label.] A rank-one measurement with one effect of trace at
+  least $1-10^{-12}$ has $\vstar\ge0.62$. The argument uses the universal
+  qutrit input $0.660$. Status: written proof; the source does not name a
+  verifier. Source: \texttt{Gram-volume-and-flag-lift.md}.
+\end{description}
+
+\subsection{Symmetry-restricted family}
+
+\begin{description}
+\item[Flagged Weyl--Heisenberg orbits.] For every unit vector
+  $\varphi\in\C^3$, the ten-outcome measurement with effects
+  $D_p\varphi\varphi^*D_p^*/3$ ($p\in\mathbb F_3^2$) and $F$ is simulable at
+  $\tfour$. Mixed seeds follow by convexity. Equality holds at
+  $\varphi=h_0$. Status: computer-assisted (exact), not replayable here: the
+  verifier package \texttt{verify\_global.pyz} with its \texttt{cover.json}
+  is absent. The present \texttt{verify\_global.py}
+  (\texttt{1f7f9ce3a40c9706}) ran its embedded checks and then stopped with
+  a missing-file error. Source: \texttt{WH-global-certificate.md}. Prior
+  work: 0xVora (issue \#67, 2 December 2026) gives a computer-assisted proof
+  of the same statement with equality exactly at the $81$ Hesse fiducials;
+  the upstream maintainers replayed it. The phase family of
+  \texttt{Global-frontier.md} is a special case and is superseded.
+\end{description}
+
+\subsection{Local results}
+
+\begin{description}
+\item[Ten-outcome neighbourhood.] Every normalized ten-outcome measurement
+  within tuple Frobenius distance $10^{-60}$ of $H$, or of a common unitary
+  rotation of $H$, is simulable at $\tfour$. Ranks may change. Status:
+  computer-assisted (exact) with a written argument. Verifier
+  \texttt{verify\_ridge.py} (\texttt{baca7115e3ce4fe4}, replayed). Source:
+  \texttt{Ridge-local.md}. Prior work: 0xVora (issue \#67) proves strict
+  local optimality within distance $2\times10^{-8}$; the upstream
+  maintainers replayed it.
+\item[Label splits.] For a fixed positive stochastic split $q$ of the ten
+  labels into $n\le16$ labels and $p=\min(q)/2$, every normalized measurement
+  within tuple Frobenius distance $10^{-80}p^{24}$ of the split measurement is
+  simulable at $\tfour$. Status: computer-assisted (exact). Verifier
+  \texttt{verify\_split.py} (\texttt{a3cf520c70314950}, replayed). Source:
+  \texttt{Independent-splits.md}.
+\item[Coupling bridges.] Rotate one Hesse column and the flag column by the
+  reduced angle $t=\tan(\theta/2)$. Then $\vstar(E_t)\ge\tfour+t^2/25$ for
+  $10^{-4}\le t\le83/200$. Every ten-outcome measurement within maximum
+  operator distance $t^2/540$ of $E_t$ is simulable at $\tfour$. For one
+  column from each block of $\mathrm{SIC}_2\oplus\mathrm{SIC}_2$:
+  $\vstar\ge0.7851$ for all angles and phases, $\vstar\ge
+  0.78558330492978\ldots+t^2/40$ for $1/100\le t\le83/200$, and a tube of
+  radius $1/4000$ at $\tfour$. The range $0<t<10^{-4}$ is not covered. Status:
+  computer-assisted, not replayable here (\texttt{verify\_ququart\_hunt.pyz}
+  is absent). Source: \texttt{ququart-refutation-hunt/cert/Coherent-bridges.md}.
+\end{description}
+
+\subsection{Statements about witnesses, not about classes of measurements}
+
+These results restrict the shape of a possible separating functional or
+contact system. They are not lower bounds on $\vstar$ for a class of
+measurements.
+\begin{description}
+\item[Flagged witness family.] For a flag line $F$, any rank-one projectors
+  $P_i$ on the orthogonal qutrit with $\sum_ic_iP_i=I_3$ for some $c_i\ge0$,
+  and any reals $b,g$, the witness $W_f=0$, $W_i=P_i+bI_4+gF$ cannot separate
+  any depolarized measurement at $\tfour$. The flagged Hesse measurement
+  attains equality. Status: written proof with exact interval checks.
+  Verifiers \texttt{directional-selection/verify\_directional\_selection.pyz}
+  (\texttt{78d78cb4cc949258}), \texttt{directional-selection/ququart/verify\_tilt.py}
+  (\texttt{8f3a8ea02d7fe558}) and \texttt{check\_flag\_offsets.py}
+  (\texttt{e43643bcb726b90b}), all replayed. Sources:
+  \texttt{directional-selection/Result.md},
+  \texttt{directional-selection/ququart/Tilted-selection.md}. The source notes
+  that witnesses with outcome-dependent matrices are not covered.
+\item[Rank-one costs.] Every ququart contact system whose costs all have rank
+  one passes at $2087/2500$. Status: written proof with exact checks.
+  Verifier \texttt{directional-selection/verify\_four\_pure.py}
+  (\texttt{f365e7e9bbb99d23}, replayed). Source:
+  \texttt{directional-selection/Four-dimensional-pole.md}. It supersedes the
+  value $83/100$ of \texttt{directional-selection/anisotropy/Ququart-pole.md}.
+\item[Fixed archived witness.] At $v_0=3911649/5000000$ the flagged Hesse
+  measurement maximizes the noisy score of the rational witness
+  $W_i=P_i-\frac{17}{25}Q-\frac{19631}{100000}F$ over all measurements, and the
+  projective ceiling is at most $549207/1000000$. A search that keeps this
+  witness cannot separate any measurement at $v_0$. Status: computer-assisted
+  (exact). Verifier \texttt{../replays/verify\_existing\_roof\_gate.py}
+  (\texttt{6069c51c6f538852}, replayed). Source: \texttt{../NEXT-PROOF-TARGET.md}.
+\end{description}
+
+\subsection{Superseded and floating-point items}
+
+\begin{description}
+\item[Earlier bracket for $H$.] $0.7823298\le\vstar(H)\le984293/1258155$
+  (\texttt{../proofs/15-HESSE-RATIONAL-PRIMAL-CERTIFICATE.md},
+  \texttt{../RESEARCH-LOG.md}). It is consistent with
+  Theorem~\ref{thm:flagged-hesse-threshold} and superseded by it. Its
+  verifiers need SymPy and were not replayed. The archive files
+  \texttt{../README.md} and \texttt{../NEXT-PROOF-TARGET.md} still describe
+  this bracket as the current state; that description is stale.
+\item[Earlier universal bounds.] The snapshot contains the universal bounds
+  $(1+2\sqrt6)/15$, $(29+2\sqrt6)/86$, $0.43726518$,
+  $14253073847/25600000000$, $28555848226133/51200000000000$,
+  $1047986056562837/1878271621604627$,
+  $2855584822613300000/5114592644692534599$,
+  $28555848226133/50907059200000$, $40052023341/71398400000$,
+  $5669/10000$ and $59/100$. All are below $3/5$ and superseded by
+  Theorem~\ref{thm:ququart-35}. Sources: \texttt{../RESEARCH-LOG.md},
+  \texttt{Exact-threshold.md}, \texttt{Global-frontier.md},
+  \texttt{Universal-triple-SDP.md}, \texttt{Gram-volume-and-flag-lift.md},
+  \texttt{Master-dual.md}, \texttt{Directional-costs.md},
+  \texttt{Mixed-bridge.md}, \texttt{Four-draw-primal.md},
+  \texttt{joint-certificates/Result.md}, \texttt{free-mass-cover/Result.md}.
+  The universal bound $v_4\ge(1+\sqrt2)/6$ of issue \#67 is also superseded.
+\item[Other competitors.] $\mathrm{SIC}_2\oplus\mathrm{SIC}_2$ is simulable at
+  $3911649/5000000$ (\texttt{../replays/certify\_hesse\_double\_tetra\_user.py},
+  replayed). $\mathrm{SIC}_2\otimes\mathrm{SIC}_2$ at $0.789$ and
+  $\mathrm{SIC}_2$ plus a regular polygon at $157/200$ have SymPy verifiers
+  and were not replayed (\texttt{../proofs/15-TETRAHEDRAL-COMPETITOR-CERTIFICATES.md},
+  \texttt{../proofs/15-SIC2-REGULAR-POLYGON-SIMULATION.md}). All lie above
+  $\tfour$.
+\item[Refutation searches (floating-point only).] Structured and unrestricted
+  searches ($117$ planned evaluations and $176$ parent proposals) found no
+  ququart measurement with a certified threshold below $\tfour$. Two early
+  finite basis pools gave apparent values $0.776252629$ and $0.781623207$.
+  Those ceilings were shown to be violated, and refits gave values above
+  $\tfour$. Source: \texttt{ququart-refutation-hunt/Result.md}. A search that
+  finds nothing is not evidence of a proof.
+\end{description}

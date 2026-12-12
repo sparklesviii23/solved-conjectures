@@ -1,0 +1,97 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The problem}
+
+Entry N22 of the Open Quantum Problems catalogue asks for the most non-projective measurements in dimensions three and four. The question comes from Cobucci, Brinster, Khandelwal, Kampermann, Bru\ss, Wyderka and Tavakoli~\cite{Cobucci2026}. The framework of projective simulation is due to Oszmaniec, Guerini, Wittek and Ac\'in~\cite{Oszmaniec2017} and Guerini, Bavaresco, Terra Cunha and Ac\'in~\cite{Guerini2017}. Section~\ref{sec:definitions} gives all definitions. In short, $\vstar(E)$ is the largest visibility $v$ at which the depolarized measurement $D_v(E)$ is projectively simulable, and $v_d=\inf_E\vstar(E)$ over all finite measurements on $\C^d$.
+
+The conjecture of~\cite{Cobucci2026} states
+\[
+ v_3=\vHesse:=\frac{1+4\cos(\pi/9)}{6}\approx0.79313,
+ \qquad
+ v_4=\tfour\approx0.78233,
+\]
+where $\vHesse$ is attained by the Hesse SIC measurement and $\tfour$ by the flagged Hesse measurement. Both equalities are open.
+
+\subsection{Results}
+
+Remark~\ref{rem:kinds} distinguishes universal bounds, restricted bounds, fixed-measurement thresholds and conjectured optima. Table~\ref{tab:results} uses these four kinds.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.14\textwidth}p{0.20\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Statement & Kind & Proof type & Location \\
+\midrule
+$v_3\ge141/200$ & universal & computer-assisted, exact & Part~I, Theorem~\ref{thm:qutrit-141} \\
+$v_3\ge7/10$ (used inside the ququart proof) & universal & computer-assisted, exact & Part~I, Theorem~\ref{thm:qutrit-70} \\
+$v_4\ge3/5$ & universal & computer-assisted, exact & Part~I, Theorem~\ref{thm:ququart-35} \\
+$v_3\ge19/25$ & universal & computer-assisted, exact & Part~II, Theorem~\ref{thm:qutrit-1925} \\
+$v_3\ge3/4$, $v_3\ge151/200$ (separate certificates) & universal & computer-assisted, exact & Part~II, Theorems~\ref{thm:qutrit-34}, \ref{thm:qutrit-151} \\
+Sharp polar bound, equality only at Hesse configurations & polar objective (not $v_3$); work in progress & see Part~III & Part~III, Theorem~\ref{thm:sharp-polar} \\
+Local theorems and stability at $\vHesse$ & restricted (neighbourhoods of Hesse); work in progress & see Part~III & Part~III, Theorems~\ref{thm:hesse-local}, \ref{thm:polar-stability} \\
+Bounds for few outcomes, jointly real inputs, contact-level conditions & restricted & computer-assisted, exact & Part~IV, Section~\ref{sec:restricted} \\
+$\vstar(\text{flagged Hesse})=\tfour$, root of an irreducible sextic & fixed measurement & computer-assisted, exact & Part~IV, Theorem~\ref{thm:flagged-hesse-threshold} \\
+$v_3=\vHesse$, $v_4=\tfour$ & conjecture & open & \\
+\bottomrule
+\end{tabular}
+\caption{Results of this paper. ``Computer-assisted, exact'' means that a written reduction leads to a finite set of inequalities between rational numbers, and a stand-alone program checks all of them in exact rational or integer arithmetic. No result in the table depends on a floating-point computation. Part~III records work in progress on the Hesse configuration. Its results are not among the claims of this paper's N22 submission.}
+\label{tab:results}
+\end{table}
+
+The best proved bounds after this paper are
+\[
+ \tfrac{19}{25}\le v_3\le\vHesse,\qquad \tfrac35\le v_4\le\tfour .
+\]
+The upper bound $v_3\le\vHesse$ is a fixed-measurement result for the Hesse SIC. The catalogue records a rigorous proof by Wang~\cite{Wang2026WH}. The upper bound $v_4\le\tfour$ is the flagged Hesse threshold. It was first derived exactly by 0xVora~\cite{Vora2026}. Section~\ref{sec:flagged-hesse} gives an independent derivation with the same sextic.
+
+\subsection{Relation to earlier work}
+
+For qubits, $v_2=\sqrt{2/3}$, attained by the SIC measurement; the catalogue credits this result to Hirsch, Quintino, V\'ertesi, Navascu\'es and Brunner~\cite{Hirsch2017}. Kotowski and Oszmaniec proved $v_d\ge0.02$ in every dimension~\cite{Kotowski2025}. Wang improved the dimension-independent constant to $1/15$~\cite{Wang2026Quarter}. 0xVora proved $v_d\ge 2/d-(2-\sqrt2)/(2(d-1))$, which gives $v_3\ge0.5202$ and $v_4\ge0.4024$~\cite{Vora2026}. Wang proved $\vstar(E)\ge\vHesse$ for all Weyl--Heisenberg covariant qutrit measurements~\cite{Wang2026WH}, and 0xVora proved the analogous statement for flagged Weyl--Heisenberg covariant measurements in $d=4$~\cite{Vora2026}. These covariant results are restricted bounds by prior authors. This paper does not claim them.
+
+The bounds $v_3\ge141/200$ and $v_4\ge3/5$ were submitted in issue~\#89 on 6 December 2026. The catalogue maintainer recorded them as partial progress. The maintainer replayed the two verifiers and asked for one self-contained account. Part~I is that account. The bound $v_3\ge19/25$ and the results of Part~III date from 12 December 2026. Section~\ref{sec:ledger} gives the dated history of every bound, including superseded values.
+
+\subsection{Method in one paragraph}
+
+Theorem~\ref{thm:contact-reduction} turns a failure of simulation at visibility $v$ into a \emph{contact system}: at most $d^2$ rank-one projectors $P_i$ with weights $p_i$ resolving $\Id/d$, and positive semidefinite costs $A_i$ with $A_iP_i=0$, such that every labelled orthonormal basis has negative surplus. Each proof then exhibits random labelled bases, or random trace-one ternary effects (Lemma~\ref{lem:trace-one}), whose expected surplus is nonnegative on every contact system. The expected surplus is a polynomial in the overlaps and cost entries. Exact certificates prove the needed polynomial inequalities on finitely many boxes (Part~I) or by positive semidefinite Gram blocks with exact error charges (Part~II).
+
+\subsection{Proof dependencies}
+
+Figure~\ref{fig:deps} shows the dependencies between the main statements. An arrow $X\to Y$ means that the proof of $Y$ uses $X$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 10mm,
+  box/.style={draw,rounded corners,align=center,font=\footnotesize,inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (red) {Contact reduction\\Thm~\ref{thm:contact-reduction}};
+\node[box,below left=of red] (tests) {Binary caps, trace-one,\\sampling (Lem~\ref{lem:binary-cap}--\ref{lem:sampling})};
+\node[box,below right=of red] (mono) {Monotonicity\\Lem~\ref{lem:mono}};
+\node[box,below=12mm of tests,xshift=-22mm] (star) {STAR simulator\\Lem~\ref{lem:star}};
+\node[box,right=of star] (polar) {Polar pairs\\Lem~\ref{lem:polar-pair}, \ref{lem:normal-mean}};
+\node[box,below=of star] (q141) {$v_3\ge141/200$\\Thm~\ref{thm:qutrit-141}};
+\node[box,right=of q141] (q70) {$v_3\ge7/10$\\Thm~\ref{thm:qutrit-70}};
+\node[box,right=of q70] (q35) {$v_4\ge3/5$\\Thm~\ref{thm:ququart-35}};
+\node[box,right=14mm of polar] (gram) {Gram blocks, transfers,\\charges (Sec.~\ref{sec:qutrit-1925})};
+\node[box,below=of gram,xshift=10mm] (q1925) {$v_3\ge19/25$\\Thm~\ref{thm:qutrit-1925}};
+\draw[arr] (red) -- (tests);
+\draw[arr] (red) -- (mono);
+\draw[arr] (tests) -- (star);
+\draw[arr] (tests) -- (polar);
+\draw[arr] (star) -- (q141);
+\draw[arr] (polar) -- (q141);
+\draw[arr] (star) -- (q70);
+\draw[arr] (polar) -- (q70);
+\draw[arr] (q70) -- node[above,font=\scriptsize]{transfer} (q35);
+\draw[arr] (tests) -- (gram);
+\draw[arr] (gram) -- (q1925);
+\end{tikzpicture}
+\caption{Dependencies of the universal bounds. Part~I uses the left branch. Part~II uses the right branch and does not use Part~I. Monotonicity (Lemma~\ref{lem:mono}) gives the weaker universal values from $19/25$, but Part~I proves $141/200$, $7/10$ and $3/5$ directly.}
+\label{fig:deps}
+\end{figure}
+
+\subsection{How to check this paper}
+
+A referee can check every proof from this document and the finite data listed in Section~\ref{sec:repro}. The data files are frozen at commit \texttt{a8257b9} of the repository; Section~\ref{sec:repro} gives their SHA-256 digests. Each certificate has a stand-alone verifier that uses only the Python standard library, runs from an empty directory, and exits with a nonzero status on any failed check. Deliberately corrupted certificates are rejected. Historical working notes are not needed. Where this paper cites a working note, the citation records provenance only.

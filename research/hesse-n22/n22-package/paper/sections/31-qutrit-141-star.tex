@@ -1,0 +1,414 @@
+% Part I.B (continued): the STAR ternary simulator and the all-distinct mixture.
+% Sources: joint-certificates/qutrit-moments/Centered-stars.md, check.py (= star_base.py),
+% free-mass-cover/fixedframe/paircover/Pair-cover.md, verify.py (= pairs.py), at a8257b9.
+\section{Part I.B (continued): the STAR ternary simulator}
+\label{sec:qutrit-141-star}
+\begingroup\sloppy % local line-breaking tolerance for long exact numbers and paths
+
+This section defines the STAR ternary simulator of
+\path{joint-certificates/qutrit-moments/Centered-stars.md}, proves its properties,
+and derives the surplus $\Sigma_{\mathrm{AD}}$ of its all-distinct part
+(\path{free-mass-cover/fixedframe/paircover/Pair-cover.md}). The STAR coefficients
+are written in sans-serif type to separate them from other symbols.
+
+\subsection{Definition}
+
+\begin{definition}[STAR coefficients]\label{def:q141-star-coeff}
+The archived integer row \texttt{STAR} is
+\begin{align*}
+&(-39484007,\ 65411504,\ 191165285,\ 104584802,\ -71461703,\ -33399296,\ 1844476,\\
+&\ \ 15505843,\ 7471360,\ 50764902,\ 1272884,\ 7811038,\ 662748,\ 4296423).
+\end{align*}
+The function \texttt{parameters} of \path{star_base.py} maps it to
+\begin{align*}
+(\mathsf a,\mathsf b,\mathsf c,\mathsf e,\mathsf f,\mathsf g,\mathsf L,\mathsf H,\mathsf J,\mathsf K)
+&=\tfrac{4999}{5000}\cdot10^{-8}\cdot(\text{first ten entries}),\\
+(m_\star,j_\star,u_\star,T_\star)&=10^{-8}\cdot(\text{last four entries}).
+\end{align*}
+The exact reduced fractions are listed in Section~\ref{sec:q141-examples}. Only the ten
+coefficients $\mathsf a,\dots,\mathsf K$ enter Part~I.B. The four auxiliary parameters
+enter only the separate bound $v_3\ge2703/4000$ of \path{Centered-stars.md}
+(Remark~\ref{rem:q141-check-extra}).
+\end{definition}
+
+For Hermitian $B$ on $\C^3$ write $[B]_0=B-\tfrac13\tr(B)I$. For rank-one projectors
+$U,V$ write $x_{UV}=\tr(UV)$.
+
+\begin{definition}[STAR slot effects]\label{def:q141-star}
+Let $(X,Y,Z)$ be an ordered triple of rank-one projectors on $\C^3$. Define
+\begin{align*}
+h_0&=\tfrac13+\mathsf a\,(x_{XY}+x_{YZ}+x_{ZX}-1)+\mathsf b\,\bigl(\Real\tr(XYZ)-\tfrac19\bigr),\\
+f_X&=(x_{XY}-\tfrac13)(x_{XZ}-\tfrac13),\quad
+f_Y=(x_{YZ}-\tfrac13)(x_{YX}-\tfrac13),\quad
+f_Z=(x_{ZX}-\tfrac13)(x_{ZY}-\tfrac13),\\
+h&=h_0+\mathsf H\,(f_X+f_Y+f_Z),\\
+\mathcal E_X&=\mathsf cX+\mathsf e(YZ+ZY)+\mathsf f\,x_{YZ}X+\mathsf g(YXZ+ZXY),\\
+\mathcal L_X&=(x_{XY}+x_{XZ})X-x_{YZ}(Y+Z),
+\end{align*}
+and let $\mathcal E_Y,\mathcal E_Z$ be obtained from $\mathcal E_X$ by the cyclic
+substitutions $(X,Y,Z)\mapsto(Y,Z,X)$ and $(X,Y,Z)\mapsto(Z,X,Y)$. The \emph{slot effect}
+of the first slot is
+\[
+F_X=hI+\Bigl[\mathcal E_X-\tfrac13(\mathcal E_X+\mathcal E_Y+\mathcal E_Z)+\mathsf L\,\mathcal L_X
++\mathsf J\bigl(f_XX-\tfrac12(f_YY+f_ZZ)\bigr)+\mathsf K\bigl((f_Y+f_Z)X-f_X(Y+Z)\bigr)\Bigr]_0 .
+\]
+The slot effects of the other slots are $F_Y(X,Y,Z)=F_X(Y,Z,X)$ and
+$F_Z(X,Y,Z)=F_X(Z,X,Y)$.
+\end{definition}
+
+This is the definition of \path{Centered-stars.md}, Section ``The ternary simulator'':
+there $F_X=F_X^0+(h-h_0)I+\mathsf J[\cdots]_0+\mathsf K[\cdots]_0$ with
+$F_X^0=h_0I+[\mathrm{cent}\{\cdots\}+\mathsf L(\cdots)]_0$, which equals the displayed
+formula because $[\cdot]_0$ is linear. The scalar $h$ is symmetric in the three
+proposals, so all three slots carry the same $h$.
+
+\begin{definition}[STAR strategy]\label{def:q141-star-strategy}
+Given a contact system, draw labels $(i,j,k)\in[n]^3$ independently with
+probabilities $p_i,p_j,p_k$, and put $(X,Y,Z)=(P_i,P_j,P_k)$. Give the draw the
+nonnegative mass $3h\,p_ip_jp_k$. Report the normalized slot effects
+$(F_X,F_Y,F_Z)/(3h)$ with the labels $(i,j,k)$. The \emph{all-distinct STAR mixture} keeps
+only the draws with $i,j,k$ pairwise distinct.
+\end{definition}
+
+\subsection{Properties of the slot effects}
+
+\begin{lemma}[STAR ternary simulator]\label{lem:star}
+Let $X,Y,Z$ be rank-one projectors on $\C^3$.
+\begin{enumerate}
+\item[(a)] $F_X\succ0$, hence $h>0$.
+  \textbf{Computer-assisted (exact)}: Lemmas~\ref{lem:q141-chart}
+  and~\ref{lem:q141-star-cert}.
+\item[(b)] $\tr F_X=\tr F_Y=\tr F_Z=3h$ and $F_X+F_Y+F_Z=3hI$. \textbf{Written proof.}
+\item[(c)] For every unitary $W$, $F_X(WXW^*,WYW^*,WZW^*)=WF_X(X,Y,Z)W^*$.
+  \textbf{Written proof.}
+\item[(d)] Let $Y,Z$ be independent random rank-one projectors, independent of $X$,
+  with $\mathbb E[Y]=\mathbb E[Z]=I/3$. Then $\mathbb E[h\mid X]=1/3$ and
+  \[
+  \mathbb E[F_X\mid X]=wX+\tfrac{1-w}{3}I,\qquad
+  w=\tfrac23\mathsf c-\tfrac49\mathsf e+\tfrac29\mathsf f+\tfrac23\mathsf L
+  =\tfrac{62153811751}{93750000000}\approx0.662974 .
+  \]
+  \textbf{Written proof.}
+\item[(e)] For a contact system, the STAR strategy is a finite nonnegative combination of
+  labelled bases with total mass $\mathbb E[3h]=1$. Its expected surplus is
+  $(w-v)\sum_ip_is_i=w-v$. \textbf{Written proof} given~(a).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) The bracket is traceless, so $\tr F_X=\tr(hI)=3h$.
+For the sum, the cyclic substitution maps the bracket of $F_X$ to those of $F_Y,F_Z$.
+The centred terms sum to zero. For the $\mathsf L$ terms the coefficient of $X$ in
+$\mathcal L_X+\mathcal L_Y+\mathcal L_Z$ is $(x_{XY}+x_{XZ})-x_{ZX}-x_{XY}=0$, and the
+same holds for $Y$ and $Z$. For the $\mathsf J$ terms the coefficient of $X$ is
+$f_X-\tfrac12f_X-\tfrac12f_X=0$. For the $\mathsf K$ terms it is
+$(f_Y+f_Z)-f_Y-f_Z=0$. The map $[\cdot]_0$ is linear. Hence
+$F_X+F_Y+F_Z=3hI$.
+
+(c) Every term of Definition~\ref{def:q141-star} is a product of the matrices
+$X,Y,Z$ with real scalar coefficients that are polynomials in traces of products. Traces
+are unitarily invariant and products are covariant.
+
+(d) Condition on $X$. Independence and $\mathbb E[Y]=\mathbb E[Z]=I/3$ give
+$\mathbb E[x_{XY}]=\mathbb E[x_{XZ}]=\mathbb E[x_{YZ}]=1/3$ and
+$\mathbb E[\tr(XYZ)]=\tr(X)/9=1/9$, so $\mathbb E[h_0\mid X]=1/3$. In $f_X$ the two
+factors depend on $Y$ and on $Z$ separately, and each has mean zero. In $f_Y$ the
+factor $x_{YZ}-1/3$ has mean zero over $Z$ for every fixed $Y$, because $\tr Y=1$; the
+same holds for $f_Z$ over $Y$. So $\mathbb E[h\mid X]=1/3$. Next,
+\begin{align*}
+\mathbb E[\mathcal E_X\mid X]&=\bigl(\mathsf c+\tfrac13\mathsf f+\tfrac29\mathsf g\bigr)X+\tfrac29\mathsf e\,I,\\
+\mathbb E[\mathcal E_Y\mid X]=\mathbb E[\mathcal E_Z\mid X]&=\bigl(\tfrac23\mathsf e+\tfrac29\mathsf g\bigr)X+\bigl(\tfrac13\mathsf c+\tfrac19\mathsf f\bigr)I,
+\end{align*}
+since for instance $\mathbb E[ZX+XZ]=\tfrac23X$, $\mathbb E[x_{ZX}Y]=\tfrac19I$ and
+$\mathbb E[ZYX+XYZ]=\tfrac29X$. Hence the centred term has conditional mean
+$\tfrac23(\mathsf c-\tfrac23\mathsf e+\tfrac13\mathsf f)X$ plus a multiple of $I$.
+Further $\mathbb E[\mathcal L_X\mid X]=\tfrac23X-2\,\mathbb E[x_{YZ}Y]=\tfrac23X-\tfrac29I$,
+because $\mathbb E[x_{YZ}Y]=\mathbb E[Y\tr(Y\,\mathbb E Z)]=\tfrac19I$. Every product
+$f_CU$ in the $\mathsf J$ and $\mathsf K$ terms has a factor $x_{UV}-\tfrac13$ in which
+one projector, $Y$ or $Z$, appears in no other factor of the product. Integrating that
+projector first gives zero. For example
+$\mathbb E[f_XY\mid X]=\mathbb E[(x_{XY}-\tfrac13)Y]\cdot\mathbb E[x_{XZ}-\tfrac13]=0$ and
+$\mathbb E[f_YY\mid X]=\mathbb E\bigl[(x_{YX}-\tfrac13)Y\,\mathbb E_Z[x_{YZ}-\tfrac13]\bigr]=0$.
+Since $[\cdot]_0$ is linear and kills multiples of $I$,
+$\mathbb E[F_X\mid X]=\tfrac13I+w[X]_0=wX+\tfrac{1-w}3I$.
+
+(e) The draws form a finite set. By~(a),(b) the normalized slot effects are three
+positive semidefinite trace-one matrices with sum $I$. By Lemma~\ref{lem:trace-one} each
+such triple is a convex combination of labelled-basis measurements, the $k$-th column
+carrying the label of the $k$-th slot. Define the surplus of a draw as
+$\sum_{\text{slots}}[\alpha s_l\tr F-\tr(A_lF)]$, the mass $3h$ times the surplus of the
+normalized triple. Summing with weights $p_ip_jp_k$ gives
+$\sum_l[\alpha s_l\tr\bar E_l-\tr(A_l\bar E_l)]$, where $\bar E_l$ is the sum over draws of
+the weighted slot effects reported to $l$. By the definition of $F_Y,F_Z$ and the
+exchangeability of independent draws, $\bar E_l=3\sum_{j,k}p_lp_jp_kF_X(P_l,P_j,P_k)
+=3p_l\,\mathbb E[F_X\mid X=P_l]$. Part~(d) applies with $\mathbb E[Y]=\sum_jp_jP_j=I/3$,
+so $\bar E_l=3p_l(wP_l+\tfrac{1-w}3I)$. Then $\tr\bar E_l=3p_l$ and
+$\tr(A_l\bar E_l)=(1-w)p_ls_l$, because $A_lP_l=0$. The expected surplus is
+$\sum_lp_ls_l(3\alpha-1+w)=w-v$. The total mass is $\mathbb E[3h]=1$ by~(d).
+\end{proof}
+
+\subsection{The chart and the positivity certificate}
+
+\begin{lemma}[Chart]\label{lem:q141-chart}
+For $t\in[0,1]$, $(r,s)\in[0,1]^2$ and $\theta\in\mathbb R$ put
+$p=(p_0,p_1,p_2)=(r,(1-r)s,(1-r)(1-s))$, $\alpha_t=\sqrt{(1+t)/2}$,
+$\beta_t=\sqrt{(1-t)/2}$, and
+\[
+y=(\alpha_t,\beta_t,0),\qquad z=(\alpha_t,-\beta_t,0),\qquad
+\xi=(\sqrt{p_0},\ \sqrt{p_1}\,e^{\mathrm i\theta},\ \sqrt{p_2}) .
+\]
+\begin{enumerate}
+\item[(a)] \textbf{Written proof.} Every ordered triple $(X,Y,Z)$ of rank-one projectors on
+  $\C^3$ is unitarily equivalent to $(\xi\xi^*,yy^*,zz^*)$ for some $(t,r,s,\theta)$.
+\item[(b)] \textbf{Computer-assisted (exact).} For $n=1,2,3$ let $\Delta_n(t,r,s,\omega)$ be
+  the $n$-th output of \texttt{minors(par,t,r,s,$\omega$)} in \path{star_base.py}
+  (the values \texttt{d0}, \texttt{m2}, \texttt{det}), with \texttt{par} the STAR
+  parameters. Then $\Delta_n$ is a polynomial with rational coefficients. Its separate
+  degrees in $(t,r,s,\omega)$ are $(4,3,2,1)$, $(8,5,5,2)$ and $(11,7,7,3)$ for
+  $n=1,2,3$, within the bounds $(4n,3n,3n,n)$ that the certificate assumes. The
+  leading principal minor of order $n$ of the matrix of
+  $F_X(\xi\xi^*,yy^*,zz^*)$ in the standard basis equals
+  $\Delta_n(t,r,s,\cos^2\theta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $Y=\hat y\hat y^*$, $Z=\hat z\hat z^*$ and $X=\hat\xi\hat\xi^*$ with unit
+vectors. Rephase $\hat z$ so that $t:=\ip{\hat y}{\hat z}\ge0$; then $t\in[0,1]$. If
+$t<1$ put $e_0=(\hat y+\hat z)/\sqrt{2+2t}$ and $e_1=(\hat y-\hat z)/\sqrt{2-2t}$. These are
+orthonormal, and $\hat y=\alpha_te_0+\beta_te_1$, $\hat z=\alpha_te_0-\beta_te_1$. If $t=1$
+then $\hat y=\hat z$; put $e_0=\hat y$ and let $e_1$ be any unit vector orthogonal to
+$e_0$. Complete to an orthonormal basis $(e_0,e_1,e_2)$. Write
+$\hat\xi=\sum_k\xi_ke_k$. Multiply $\hat\xi$ by a phase so that $\xi_0\ge0$, and
+multiply $e_2$ by a phase so that $\xi_2\ge0$; neither change alters $X,Y,Z$. Then
+$\xi_1=\sqrt{p_1}e^{\mathrm i\theta}$ with $p_k=\abs{\xi_k}^2$. Put $r=p_0$ and
+$s=p_1/(1-p_0)$ if $p_0<1$, $s=0$ otherwise. The unitary that maps $e_k$ to the
+standard basis vector $k$ maps $(X,Y,Z)$ to the chart triple.
+
+(b) The script \path{n22-package/tools/qutrit141_star_chart.py} (standard library
+only) performs an exact symbolic computation. It introduces the symbols
+$t,a_0,a_1,a_2,c,q,\mathrm{sn},\mathrm i$ for $t$, $\sqrt{p_k}$, $\cos\theta$,
+$2\alpha_t\beta_t=\sqrt{1-t^2}$, $\sin\theta$ and the imaginary unit, with the rewriting
+rules $q^2\to1-t^2$, $\mathrm{sn}^2\to1-c^2$, $\mathrm i^2\to-1$. These rules hold at
+every chart point. The entries of $yy^*$, $zz^*$ are $(1\pm t)/2$ and $\pm q/2$. The
+script builds $F_X$ directly from Definition~\ref{def:q141-star}, independently of
+\path{star_base.py}, and computes its three leading principal minors. It checks that
+every monomial of each minor has even degree in $a_0,a_1,a_2,c$, and degree zero in
+$q$, $\mathrm{sn}$ and $\mathrm i$. It then substitutes $a_0^2=r$, $a_1^2=(1-r)s$,
+$a_2^2=(1-r)(1-s)$, $c^2=\omega$. Finally it executes the archived function
+\texttt{minors} on formal polynomials in $(t,r,s,\omega)$ and checks that the two
+polynomials coincide, coefficient by coefficient. At a chart point the substituted
+values are the true values of $a_k^2$ and $c^2$. Hence the identity holds at every
+chart point. The degrees are read off the polynomials.
+\end{proof}
+
+The same script also checks, in exact arithmetic, that $F_X$ is Hermitian with trace
+$3h$; the conditional mean of Lemma~\ref{lem:star}(d) on a tight frame of nine complex
+rays with weights $1/9$ (the three standard basis vectors and
+$(e_j\pm\mathrm ie_k)/\sqrt2$ for $j<k$); and the repeated-draw formula of
+Lemma~\ref{lem:q141-repeated} against \texttt{pairs.polynomials}. The replay log is in
+\path{n22-package/replay/agent-logs/qutrit141/}.
+
+\begin{lemma}[Bernstein enclosures]\label{lem:bernstein}
+\textbf{Written proof.} Let $q$ be a real polynomial of degree at most $N$ and $a<b$.
+Write $q(a+(b-a)\tau)=\sum_{k=0}^N\beta_k\binom Nk\tau^k(1-\tau)^{N-k}$.
+\begin{enumerate}
+\item[(a)] If every $\beta_k\ge0$ then $q\ge0$ on $[a,b]$. If every $\beta_k>0$ then
+  $q>0$ on $[a,b]$. Also $\beta_0=q(a)$ and $\beta_N=q(b)$.
+\item[(b)] (Subdivision.) The coefficients on $[a,(a+b)/2]$ are
+  $\beta^{\mathrm L}_j=2^{-j}\sum_{k\le j}\binom jk\beta_k$; those on $[(a+b)/2,b]$ are
+  $\beta^{\mathrm R}_j=2^{-(N-j)}\sum_k\binom{N-j}k\beta_{j+k}$. Both are obtained by
+  repeated averaging of neighbouring entries (de Casteljau), and both are nondecreasing
+  functions of $(\beta_k)_k$.
+\item[(c)] (Tensor form.) For a polynomial on a box of separate degrees
+  $(N_1,\dots,N_d)$, the tensor Bernstein coefficients have the properties (a)
+  and~(b), the subdivision acting on one axis at a time.
+\item[(d)] (Interpolation.) If $q$ has separate degrees at most $(N_1,\dots,N_d)$, its
+  tensor Bernstein coefficients on $[0,1]^d$ are obtained exactly from its values on the
+  grid $\prod_l\{0,1/N_l,\dots,1\}$ by applying the inverse of the univariate collocation
+  matrix $\bigl(\binom{N}{k}(i/N)^k(1-i/N)^{N-k}\bigr)_{i,k}$ along each axis.
+\item[(e)] (Downward rounding.) Let integers $\gamma_k\le M\beta_k$ for some $M>0$.
+  Replace the averages in~(b) by $\lfloor(\gamma_k+\gamma_{k+1})/2\rfloor$. The resulting
+  integers are at most $M$ times the exact subdivided coefficients. If they are all
+  positive on every leaf of a subdivision of $[a,b]$, then $q>0$ on $[a,b]$.
+\item[(f)] (Cubic test.) If $N=3$ then $\beta_1=q(a)+\tfrac{b-a}3q'(a)$ and
+  $\beta_2=q(b)-\tfrac{b-a}3q'(b)$.
+\item[(g)] (Square-root substitution.) Let $\mathcal P$ be a cubic and $\mathcal D$ an
+  affine polynomial, and $0\le x_-\le x_+\le1$. If
+  $\hat q(u)=\mathcal P(1-u^2)-\tfrac{1-u}2\mathcal D(1-u^2)$ is nonnegative on an interval
+  containing $[\sqrt{1-x_+},\sqrt{1-x_-}]$, then $\mathcal P(x)-\ell(x)\mathcal D(x)\ge0$ on
+  $[x_-,x_+]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The Bernstein basis polynomials are nonnegative on $[0,1]$ and sum to $1$, so $q$ is a
+convex combination of the $\beta_k$; the endpoint values are immediate. (b) This is
+the de Casteljau algorithm at $\tau=1/2$; each output is a convex combination of inputs
+with nonnegative weights. (c) Apply (a),(b) to the tensor product basis. (d) The
+univariate collocation matrix at distinct nodes is invertible, and the tensor product
+of univariate interpolations reproduces every polynomial of the stated separate
+degrees. (e) By induction over the averaging steps: if $\gamma\le M\beta$ entrywise
+then $\lfloor(\gamma_k+\gamma_{k+1})/2\rfloor\le M(\beta_k+\beta_{k+1})/2$. On a leaf all
+exact coefficients are then positive, and~(a) applies. (f) Differentiate the Bernstein
+form at $\tau=0$ and $\tau=1$. (g) For $x\in[x_-,x_+]$ put $u=\sqrt{1-x}$; then
+$\ell(x)=(1-u)/2$ and $\mathcal P(x)-\ell(x)\mathcal D(x)=\hat q(u)$.
+\end{proof}
+
+The checkers use these facts as follows. \path{star_base.positive_polynomial} and
+\path{star_base.certify_box} use (a)--(e).
+\texttt{pairs.root\_check} (identical in \path{previous.py}) tests a cubic $q$ with
+integer coefficients on $[x,y]$: it computes $k^3q(n/k)$ and $k^2q'(n/k)$ at both rational
+endpoints, rejects a negative endpoint value, accepts if $3\beta_1$ and $3\beta_2$ of~(f)
+(scaled by positive integers) are nonnegative, and otherwise bisects, at most $24$
+times. \path{conditional.check_polar} implements~(g): it encloses
+$[\sqrt{1-x_+},\sqrt{1-x_-}]$ in $[\underline u,\overline u]$ with
+$\underline u=\lfloor10^9\sqrt{1-x_+}\rfloor/10^9$ and $\overline u\ge\sqrt{1-x_-}$ the
+next multiple of $10^{-9}$ (equal to it when it is a multiple), computed with integer
+square roots. After \texttt{int\_coeff} scales $\hat q$ by a positive integer, the function
+\texttt{transform} returns the integer matrix that maps its power coefficients to
+$60\cdot10^{54}$ times its Bernstein coefficients on $[\underline u,\overline u]$
+(the factor $60/\binom6j$ is an integer for every $j$, and $10^{54}=(10^9)^6$).
+\texttt{positive\_controls} accepts nonnegative coefficients, rejects a negative endpoint
+coefficient, and otherwise subdivides by~(b) with power-of-two scaling, at most $20$ times.
+
+\begin{lemma}[STAR positivity certificate]\label{lem:q141-star-cert}
+\textbf{Computer-assisted (exact).} For $n=1,2,3$, $\Delta_n>0$ on $[0,1]^4$.
+Consequently $F_X\succ0$ for every ordered triple of rank-one projectors, which is
+Lemma~\ref{lem:star}(a).
+\end{lemma}
+
+\begin{proof}
+The function \path{certify_box(par,n,True)} of \path{star_base.py} (SHA-256 prefix
+\texttt{f3c064eb0bb0df61}) evaluates $\Delta_n$ exactly on the grid with
+$(4n+1)(3n+1)^2(n+1)$ points and converts the values to the tensor Bernstein coefficients
+of separate degrees $(4n,3n,3n,n)$ by Lemma~\ref{lem:bernstein}(d). These degrees bound
+the true degrees by Lemma~\ref{lem:q141-chart}(b), so the coefficients are exact. The
+function also compares the Bernstein form with $\Delta_n$ at the point
+$(3/11,4/17,5/19,2/7)$. It multiplies every coefficient by $10^{42}$, rounds down, and
+subdivides by Lemma~\ref{lem:bernstein}(e), cycling through the four axes, until every
+leaf has positive integer controls; it fails if some leaf has no positive control or the
+depth reaches $63$. The accepted leaves number $17$, $42$ and $75$ for $n=1,2,3$. Hence
+$\Delta_n>0$ on $[0,1]^4$. By Lemma~\ref{lem:q141-chart}, the three leading principal
+minors of $F_X$ in the chart basis are positive for every triple. By Sylvester's
+criterion $F_X\succ0$. Unitary covariance (Lemma~\ref{lem:star}(c)) transfers this to
+every triple.
+\end{proof}
+
+\begin{remark}[Further checks run by \texttt{star\_base.check}]\label{rem:q141-check-extra}
+The archive driver calls \path{check(parameters(STAR),2703/4000,True)}. Besides the
+three calls of \texttt{certify\_box}, this function verifies
+$\min(m_\star,m_\star+j_\star,u_\star)\ge0$, two cubic trace inequalities at
+$s\in\{1,R'\}$ with $R'=3/(1-2703/4000)-2$, and six univariate degree-six positivity
+checks for the residual binary measurement of a repeated draw. These checks prove the
+separate bound $v_3\ge2703/4000$ of \path{Centered-stars.md}. Part~I.B does not use
+them: it discards every repeated draw and accounts for it exactly
+(Lemma~\ref{lem:q141-alldistinct}). The printed line
+{\footnotesize
+\begin{verbatim}
+Unrestricted visibility in dimension 3 >= 2703/4000 raw 62153811751/93750000000
+Bernstein leaves [17, 42, 75]
+\end{verbatim}
+}\noindent
+(one line in the output) reports that separate bound, the value of $w$, and the leaf
+counts of Lemma~\ref{lem:q141-star-cert}.
+\end{remark}
+
+\subsection{The all-distinct mixture}
+
+\begin{lemma}[Repeated draws]\label{lem:q141-repeated}
+\textbf{Written proof} (also checked symbolically by
+\path{tools/qutrit141_star_chart.py}). Let $Q,P$ be rank-one projectors and
+$x=\tr(PQ)$. Then
+\begin{gather*}
+F_X(Q,P,P)=d(x)I+b_X(x)Q+b_Y(x)P+b_Z(PQ+QP),\\
+F_Y(Q,P,P)+F_Z(Q,P,P)=3h(x)I-F_X(Q,P,P),
+\end{gather*}
+where, with $f_x=(x-\tfrac13)^2$ and $f_y=\tfrac23(x-\tfrac13)$,
+\begin{align*}
+h(x)&=\tfrac13-\tfrac19\mathsf b+(2\mathsf a+\mathsf b)x+\mathsf H(f_x+2f_y),\\
+b_X(x)&=\tfrac23(\mathsf c+\mathsf f)+2\mathsf Lx+\mathsf Jf_x+2\mathsf Kf_y,\\
+b_Y(x)&=\tfrac23(2\mathsf e-\mathsf c)+\tfrac23(2\mathsf g-\mathsf f)x-2\mathsf L-2\mathsf Kf_x-\mathsf Jf_y,\\
+b_Z&=-\tfrac23(\mathsf e+\mathsf g),\qquad
+d(x)=h(x)-\tfrac13\bigl(b_X(x)+b_Y(x)+2b_Zx\bigr).
+\end{align*}
+For $Q=P$ all three slot effects equal $h_*I$ with
+$h_*=\tfrac13+2\mathsf a+\tfrac89\mathsf b+\tfrac43\mathsf H=\tfrac{746625729989}{2250000000000}$.
+\end{lemma}
+
+\begin{proof}
+Put $X=Q$, $Y=Z=P$. Then $x_{XY}=x_{XZ}=x$, $x_{YZ}=1$, $PQP=xP$ and
+$\Real\tr(QPP)=x$. So $h_0=\tfrac13+2\mathsf ax+\mathsf b(x-\tfrac19)$, $f_X=f_x$ and
+$f_Y=f_Z=f_y$. Next $\mathcal E_X=(\mathsf c+\mathsf f)Q+2(\mathsf e+\mathsf gx)P$ and
+$\mathcal E_Y=\mathcal E_Z=(\mathsf c+\mathsf fx)P+(\mathsf e+\mathsf g)(PQ+QP)$. The centred
+term is $\tfrac23(\mathcal E_X-\mathcal E_Y)$. Further $\mathcal L_X=2xQ-2P$,
+$f_XX-\tfrac12(f_YY+f_ZZ)=f_xQ-f_yP$ and $(f_Y+f_Z)X-f_X(Y+Z)=2f_yQ-2f_xP$. Collect the
+coefficients of $Q$, $P$ and $PQ+QP$. The bracket in Definition~\ref{def:q141-star} has
+trace $b_X+b_Y+2b_Zx$ before the subtraction $[\cdot]_0$; this gives $d$. The second
+identity is Lemma~\ref{lem:star}(b). For $Q=P$, all proposals coincide, every bracket
+term vanishes by symmetry, and $x=1$ gives $h_*$.
+\end{proof}
+
+The exact rational coefficients of $h,b_X,b_Y,b_Z,d$ and of
+\[
+U(x)=d(x)-(1-v)h(x),\qquad V(x)=(1+2v)h(x)-d(x)
+\]
+are listed in Section~\ref{sec:q141-examples}. The function \texttt{polynomials(v)} of
+\path{pairs.py} returns $(w,h_*,b_X,b_Y,U,V)$ as coefficient vectors in powers of $x$.
+
+\begin{lemma}[All-distinct surplus]\label{lem:q141-alldistinct}
+\textbf{Written proof} given Lemma~\ref{lem:star}(a). For a contact system put
+\[
+H_{ij}=s_iU(x_{ij})+s_jV(x_{ij})+b_Y(x_{ij})\,a_{ij}-b_X(x_{ij})\,a_{ji}\qquad(i\ne j).
+\]
+The total surplus of the all-distinct STAR mixture is
+\[
+\Sigma_{\mathrm{AD}}=(w-v)+3vh_*\sum_is_ip_i^3+3\sum_{i<j}p_ip_j\bigl[p_jH_{ij}+p_iH_{ji}\bigr].
+\]
+Under strict failure $\Sigma_{\mathrm{AD}}<0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:star}(e) the full STAR strategy has total surplus $w-v$. Split the draws
+into three classes.
+
+\emph{Three equal labels $i$.} Probability $p_i^3$. Each slot is $h_*I$ with trace $3h_*$
+(Lemma~\ref{lem:q141-repeated}). The surplus is $3[\alpha s_i\cdot3h_*-h_*s_i]=-3vh_*s_i$.
+
+\emph{Two equal labels.} Let $i$ be the singleton label and $j\ne i$ the repeated label.
+The singleton occupies one of three positions. By the cyclic definition of $F_Y,F_Z$, the
+singleton slot effect is $F:=F_X(P_i,P_j,P_j)$ in each position, and the two other
+slots sum to $3hI-F$. The total probability is $3p_ip_j^2$. By
+Lemma~\ref{lem:q141-repeated}, $A_iP_i=0$ and $P_iA_i=0$,
+\[
+\tr(A_iF)=d\,s_i+b_Ya_{ij},\qquad \tr(A_jF)=d\,s_j+b_Xa_{ji},
+\]
+since for example $\tr(A_iP_iP_j)=\tr(A_iP_jP_i)=0$. The surplus of the draw is
+\begin{align*}
+&[\alpha s_i\cdot3h-\tr(A_iF)]+[\alpha s_j\cdot6h-\tr(A_j(3hI-F))]\\
+&\quad=s_i\bigl((1-v)h-d\bigr)+s_j\bigl(d-(1+2v)h\bigr)-b_Ya_{ij}+b_Xa_{ji}=-H_{ij},
+\end{align*}
+using $3\alpha=1-v$.
+
+\emph{Three distinct labels.} These draws form the all-distinct mixture.
+
+Hence $\Sigma_{\mathrm{AD}}=(w-v)+3vh_*\sum_ip_i^3s_i+\sum_{i\ne j}3p_ip_j^2H_{ij}$, and
+grouping the ordered pairs $(i,j)$ and $(j,i)$ gives the formula. Under strict failure:
+$n\ge3$ (Lemma~\ref{lem:q141-tight}(e)) and $h>0$, so the all-distinct mixture has
+positive total mass. After normalization it is a probability measure on finitely many
+trace-one slot triples. Each triple is a convex combination of labelled bases
+(Lemma~\ref{lem:trace-one}), each with negative surplus. So $\Sigma_{\mathrm{AD}}<0$
+(Lemma~\ref{lem:sampling}).
+\end{proof}
+
+\begin{remark}
+The sum $p_jH_{ij}+p_iH_{ji}$ is symmetric in $i,j$. With $y=a_{ij}/s_i$ and
+$z=a_{ji}/s_j$ it equals
+\begin{equation}\label{eq:q141-pair-H}
+(s_ip_j+s_jp_i)U(x)+(s_ip_i+s_jp_j)V(x)+y\,s_i\bigl(p_jb_Y(x)-p_ib_X(x)\bigr)
++z\,s_j\bigl(p_ib_Y(x)-p_jb_X(x)\bigr),
+\end{equation}
+which is the expression assembled by \texttt{pairs.scan\_pairs} and
+\texttt{conditional.verify} (variables \texttt{base}, \texttt{one}, \texttt{two}).
+\end{remark}
+\endgroup

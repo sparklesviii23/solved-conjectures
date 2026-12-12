@@ -1,0 +1,486 @@
+% Part I.B (continued): rational profiles, the two certificate families, assembly, replay.
+% Sources: free-mass-cover/recovery/conditional-pair/{Conditional-pair.md,conditional.py},
+% free-mass-cover/fixedframe/paircover/{Pair-cover.md,verify.py},
+% free-mass-cover/ladder/normalized-polar/{Polar-extension.md,verify_polar_extension.pyz}, at a8257b9.
+\section{Part I.B (continued): rational profiles and assembly}
+\label{sec:qutrit-141-profiles}
+\begingroup\sloppy % local line-breaking tolerance for long exact numbers and paths
+
+This section states exactly what the ten profile certificates check, proves that the
+checks exclude every normalized minimum trace in $[7/20,1]$, and assembles the proof of
+Theorem~\ref{thm:qutrit-141}. The notation of Section~\ref{sec:qutrit-141} remains in
+force; in particular $v=141/200$, $\alpha=59/600$, $\kappa=241/600$, $R=482/59$, and
+$w$, $h_*$, $U$, $V$, $b_X$, $b_Y$ are the STAR quantities of
+Section~\ref{sec:qutrit-141-star}.
+
+\subsection{Profile data}\label{sec:q141-profile-data}
+
+\begin{definition}[Profile]\label{def:q141-profile}
+A \emph{profile} is a JSON file with the following keys.
+\begin{itemize}
+\item \texttt{v}, \texttt{ml}, \texttt{mh}: rationals $v$, $m_\ell$, $m_h$ (strings
+  \path{"p/q"}).
+\item \texttt{P}, \texttt{S}: strictly increasing rational grids
+  $0=P_0<\dots<P_{N}=1/3$ and $0<S_0<\dots<S_{M}$.
+\item \texttt{nodes}: a list of index pairs $(a,b)$; the node $(a,b)$ has coordinates
+  $(P_a,S_b)$.
+\item \texttt{scale} $=10^{10}$; every stored node number is an integer divided by the
+  scale.
+\item Middle profiles: \texttt{values}, five integers per node, read as
+  $(\Phi_0,\Phi_x,\Phi_y,\Phi_s,\lambda)\cdot10^{-10}$, and \texttt{multipliers}, three
+  rational strings read as $(\mu,\nu,\eta)$. (In \path{conditional.py} the five values are
+  called \texttt{A,B,C,D,lam} and $\eta$ is called \texttt{h}.)
+\item Upper profiles: \texttt{coefs}, four integers per node in node order, read as
+  $(\Phi_0,\Phi_x,\Phi_y,\Phi_s)\cdot10^{-10}$, followed by $\mu$, $\nu$ and one further
+  integer that the checker does not read; \texttt{pad}, a rational; \texttt{polar}, an
+  integer $\pi\cdot10^{10}$. The checker replaces $\Phi_0$ by $\Phi_0-\mathrm{pad}$ at
+  every node.
+\end{itemize}
+The quantities $\Phi_0,\Phi_x,\Phi_y,\Phi_s$ are \emph{potentials}: constant term,
+coefficient of the overlap $x$, coefficient of the own normalized directional cost $y$,
+and coefficient of the partner's trace.
+\end{definition}
+
+\begin{definition}[Cells and interpolation]\label{def:q141-cells}
+The \emph{cell} $(i_p,j_s)$ is $[P_{i_p},P_{i_p+1}]\times[S_{j_s},S_{j_s+1}]$ with local
+coordinates $(\theta,\varphi)\in[0,1]^2$, $p=(1-\theta)P_{i_p}+\theta P_{i_p+1}$,
+$s=(1-\varphi)S_{j_s}+\varphi S_{j_s+1}$. A node quantity $g$ is interpolated bilinearly:
+$g(\theta,\varphi)=(1-\theta)(1-\varphi)g_{00}+(1-\theta)\varphi g_{01}+\theta(1-\varphi)g_{10}+\theta\varphi g_{11}$,
+where $g_{ab}$ is its value at node $(i_p+a,j_s+b)$. With
+\[
+U_0(p)=\frac{1+2v}{1-v+3vp},\quad
+U_1(p)=\begin{cases}\min\bigl(U_0(p),\,m_\ell+(1-m_\ell)/p\bigr)&p>0,\\ U_0(0)&p=0,\end{cases}\quad
+\ell_0(p)=\frac{1-v}{v(2-3p)},
+\]
+the cell is \emph{required} if $S_{j_s}\le U_1(P_{i_p})$ and
+$S_{j_s+1}\ge\ell_0(P_{i_p})$ (function \texttt{required\_cells}). A node is \emph{active}
+if it is a corner of a required cell. The \emph{neighbourhood bounds} of the node
+$\nu=(a,b)$ are $p_\ell(\nu)=P_{\max(0,a-1)}$, $s_\ell(\nu)=S_{\max(0,b-1)}$ and
+$s_h(\nu)=S_{\min(M,b+1)}$.
+\end{definition}
+
+\begin{lemma}[Labels lie in required cells]\label{lem:q141-cells}
+\textbf{Written proof.} Assume strict failure, $m\in[m_\ell,m_h]$, $P_0=0$,
+$P_N=1/3$, $S_0\le m_\ell$ and $S_M\ge Rm_h$. Then every label $i$ has $(p_i,s_i)$ in some
+required cell. If $\nu$ is a corner of a cell that contains $(p_i,s_i)$, then
+$p_i\ge p_\ell(\nu)$ and $s_\ell(\nu)\le s_i\le s_h(\nu)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:q141-tight}(d), $0<p_i\le1/3$. By Lemma~\ref{lem:pair-caps}(a),
+$S_0\le m_\ell\le m\le s_i\le Rm\le Rm_h\le S_M$. Choose $i_p$ with
+$P_{i_p}\le p_i\le P_{i_p+1}$ and $j_s$ with $S_{j_s}\le s_i\le S_{j_s+1}$. The functions
+$U_0$ and $p\mapsto m_\ell+(1-m_\ell)/p$ decrease, and $\ell_0$ increases. By
+Lemma~\ref{lem:pair-caps}(g), $s_i<U_0(p_i)$ and $s_i\le m+(1-m)/p_i\le
+m_\ell+(1-m_\ell)/p_i$ (the middle expression decreases in $m$ because $p_i\le1$), and
+$s_i>\ell_0(p_i)$. Hence $S_{j_s}\le s_i\le U_1(P_{i_p})$ and
+$S_{j_s+1}\ge s_i\ge\ell_0(P_{i_p})$. The corner $\nu=(i_p+a,j_s+b)$, $a,b\in\{0,1\}$,
+has $p_\ell(\nu)\le P_{i_p}\le p_i$ and $[S_{j_s},S_{j_s+1}]\subseteq[s_\ell(\nu),s_h(\nu)]$.
+\end{proof}
+
+\begin{definition}[Node-pair region]\label{def:q141-region}
+For active nodes $\nu,\nu'$ write $p_\ell,s_\ell,s_h$ and $p'_\ell,s'_\ell,s'_h$ for their
+neighbourhood bounds and put
+\begin{gather*}
+c_1=1-2\alpha-\alpha\frac{s'_\ell}{s_h},\qquad c_2=1-2\alpha-\alpha\frac{s_\ell}{s'_h},\\
+r_1=\frac{s_\ell}{s'_h},\qquad r_2=\frac{s'_\ell}{s_h},\qquad r=\min(1,r_1,r_2),\\
+x_{\max}=\begin{cases}\min\bigl(1,\frac{(1-3p_\ell)(1-3p'_\ell)}{9p_\ell p'_\ell}\bigr)&p_\ell p'_\ell>0,\\1&\text{otherwise.}\end{cases}
+\end{gather*}
+The pair $\{\nu,\nu'\}$ is \emph{excluded} if $\min(c_1,c_2)<0$ or
+$p_\ell s_\ell+p'_\ell s'_\ell+(1-p_\ell-p'_\ell)m_\ell>1$. For $x\in[0,x_{\max}]$ let
+$\Gamma(x)$ be the set of $(y,z)$ with
+\begin{gather*}
+y\ge0,\quad z\ge0,\quad y\le1-x,\quad z\le1-x,\\
+y\le Y_1(x):=c_1-x\frac{c_1^2}{c_1+c_2/r_1},\qquad z\le Z_1(x):=c_2-x\frac{c_2^2}{c_2+c_1/r_2},\\
+y+z\le T_\tau(x)\quad(\tau\in\{\tfrac12,\tfrac{13}{20},\tfrac45,\tfrac{19}{20}\}),
+\end{gather*}
+with $T_\tau$ from Lemma~\ref{lem:pair-caps}(d) for this $r$ (and $Y_1=0$ if $c_1=0$,
+$Z_1=0$ if $c_2=0$). Let $\Gamma^{\mathrm{box}}(x)=[0,\min(c_1,1-x)]\times[0,\min(c_2,1-x)]$.
+\end{definition}
+
+\begin{lemma}[Physical pairs lie in the region]\label{lem:q141-region}
+\textbf{Written proof.} Under the hypotheses of Lemma~\ref{lem:q141-cells}, let $i\ne j$ be
+labels, $\nu$ a corner of the cell of $i$ and $\nu'$ a corner of the cell of $j$. Then
+$\{\nu,\nu'\}$ is not excluded, $x=x_{ij}\in[0,x_{\max}]$, and
+$(y,z)=(a_{ij}/s_i,a_{ji}/s_j)\in\Gamma(x)\cap\Gamma^{\mathrm{box}}(x)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:q141-cells}, $s_j/s_i\ge s'_\ell/s_h$, $s_i/s_j\ge s_\ell/s'_h=r_1$ and
+$s_j/s_i\ge r_2$. Hence $K_{ij}/s_i=1-2\alpha-\alpha s_j/s_i\le c_1$ and
+$K_{ji}/s_j\le c_2$. Lemma~\ref{lem:pair-caps}(a) gives $0<K_{ij}/s_i$, so $c_1>0$, and
+likewise $c_2>0$. The left side of the second exclusion test is increasing in $p_i$
+(coefficient $s_i-m\ge0$), in $s_i$, in $p_j$, $s_j$ and in $m$ (coefficient
+$1-p_i-p_j\ge1/3$). Lemma~\ref{lem:pair-caps}(g) gives the value at the true data at
+most $1$, so the test value is at most $1$. Lemma~\ref{lem:q141-tight}(d) gives
+$x\le(1-3p_i)(1-3p_j)/(9p_ip_j)$, and the right side decreases in $p_i$ and $p_j$; also
+$x\le1$. So $x\le x_{\max}$. Lemma~\ref{lem:pair-caps}(b) gives $0\le y,z\le1-x$, and
+(a) gives $y<K_{ij}/s_i\le c_1$, $z\le c_2$. For~(f) take $c=c_1$ and
+$\bar\omega=c_2/r_1$: indeed $a_{ji}/s_i=z\,s_j/s_i<(K_{ji}/s_j)(s_j/s_i)\le c_2/r_1$. So
+$y<Y_1(x)$, and symmetrically $z<Z_1(x)$. Since $r\le\min(s_i/s_j,s_j/s_i)$,
+Lemma~\ref{lem:pair-caps}(d) gives $y+z\le T_\tau(x)$ for every $\tau>0$.
+\end{proof}
+
+\begin{lemma}[Polygon vertices]\label{lem:q141-polygon}
+\textbf{Written proof.} Fix a non-excluded node pair. Let
+$\mathcal Y=\{0,Y_1,1-x\}$, $\mathcal Z=\{0,Z_1,1-x\}$ and $\mathcal T=\{T_\tau\}$, all affine
+functions of $x$. Every extreme point of $\Gamma(x)$ is one of the \emph{candidates}
+$(y_c,z_c)$, $(y_c,t-y_c)$, $(t-z_c,z_c)$ with $y_c\in\mathcal Y$, $z_c\in\mathcal Z$,
+$t\in\mathcal T$, evaluated at $x$. Each candidate lies in $\Gamma(x)$ exactly for $x$ in a
+closed interval $[x_-,x_+]\subseteq[0,x_{\max}]$, possibly empty. Consequently, if a
+function $\Psi(x,y,z)$ is affine in $(y,z)$ for fixed $x$, and
+$\Psi(x,y_c(x),z_c(x))\ge0$ on the interval of every candidate, then $\Psi(x,y,z)\ge0$ for
+all $x\in[0,x_{\max}]$ and $(y,z)\in\Gamma(x)$.
+\end{lemma}
+
+\begin{proof}
+$\Gamma(x)$ is a compact convex polygon, since $0\le y,z\le1-x$. A point of a polyhedron
+in $\mathbb R^2$ is extreme exactly when two linearly independent defining constraints
+are active there. The boundary lines fall into three parallel classes: $y=$ const,
+$z=$ const and $y+z=$ const. Two non-parallel lines meet at a candidate. A candidate is
+in $\Gamma(x)$ iff finitely many affine functions of $x$ are nonnegative, which defines a
+closed interval. An affine function on a nonempty compact polygon attains its minimum at
+an extreme point.
+\end{proof}
+
+The function \path{conditional.polygon} enumerates exactly these candidates, with
+$Y_1$ and $1-x$ in \texttt{yu}, $Z_1$ and $1-x$ in \texttt{zu}, and the four $T_\tau$ in
+\texttt{sums}, and returns each candidate with its interval when the interval is
+nonempty. The script \path{tools/qutrit141_examples.py} reimplements this enumeration
+independently and compares the two outputs on the worked example of
+Section~\ref{sec:q141-examples}.
+
+\subsection{Middle profiles}\label{sec:q141-middle}
+
+For a middle profile define the \emph{row polynomial} of a cell $c$,
+\begin{multline*}
+\rho_c(\theta,\varphi)=p\Bigl[(w-v)s+3vh_*sp^2+3\bigl(\Phi_0(1-p)+\Phi_x(\tfrac13-p)+\tfrac13\Phi_y+\Phi_s(1-ps)\bigr)\\
++\lambda(\alpha s-\kappa m_h)+\eta(2\alpha-\tfrac v3m_h)-\nu(s-1)-10^{-12}\Bigr]-\mu(1-9p),
+\end{multline*}
+where $p,s$ and the interpolated $\Phi_\bullet,\lambda$ are functions of $(\theta,\varphi)$
+on $c$. For active nodes $\nu,\nu'$ with coordinates $(p,s)$, $(p',s')$ and node values
+$(\Phi,\lambda)$, $(\Phi',\lambda')$ define the \emph{pair function}
+\begin{align*}
+\Psi_{\nu\nu'}(x,y,z)={}&(sp'+s'p)U(x)+(sp+s'p')V(x)+y\,s\bigl(p'b_Y(x)-pb_X(x)\bigr)+z\,s'\bigl(pb_Y(x)-p'b_X(x)\bigr)\\
+&-\bigl[\Phi_0+\Phi'_0+(\Phi_x+\Phi'_x)x+\Phi_yy+\Phi'_yz+\Phi_ss'+\Phi'_ss\bigr]\\
+&+\tfrac\alpha2(\lambda s'+\lambda's)(1-x)-\bigl(\eta+\tfrac12(\lambda+\lambda')\bigr)\ell(x)(sy+s'z).
+\end{align*}
+For a candidate $(y_c(x),z_c(x))=(y_0+y_1x,\,z_0+z_1x)$ this is
+$\mathcal P(x)-\ell(x)\mathcal D(x)$ with $\mathcal P$ a polynomial of degree at most $3$ and
+$\mathcal D(x)=(\eta+\tfrac12(\lambda+\lambda'))\bigl(s\,y_c(x)+s'z_c(x)\bigr)$ affine.
+
+\begin{proposition}[Middle-profile certificate]\label{prop:q141-middle}
+\textbf{Written proof.} Suppose a middle profile with $v=141/200$ satisfies:
+\begin{enumerate}
+\item[(M0)] $0<m_\ell\le m_h\le1$, $P_0=0$, $P_N=1/3$, $0<S_0\le m_\ell$,
+  $S_M\ge Rm_h$, both grids strictly increasing, every node has $\lambda\ge0$,
+  $\mu\le0$, $\eta\ge0$;
+\item[(M1)] in every required cell, $\lambda_{01}\ge\lambda_{00}$ and
+  $\lambda_{11}\ge\lambda_{10}$ ($\lambda$ is nondecreasing in $s$ at both $p$-ends);
+\item[(M2)] in every required cell, the twelve tensor Bernstein coefficients of $\rho_c$
+  of bidegree $(3,2)$ are nonnegative;
+\item[(M3)] for every unordered pair $\{\nu,\nu'\}$ of active nodes (including $\nu=\nu'$)
+  that is not excluded, and every candidate of Lemma~\ref{lem:q141-polygon} with
+  nonempty interval $[x_-,x_+]$, $\mathcal P-\ell\mathcal D\ge0$ on $[x_-,x_+]$.
+\end{enumerate}
+Then no contact system with strict failure at $v$ has $m\in[m_\ell,m_h]$.
+\end{proposition}
+
+\begin{proof}
+Assume strict failure and $m\in[m_\ell,m_h]$.
+
+\emph{Step 0 (labels and potentials).} By (M0) and Lemma~\ref{lem:q141-cells}, choose for
+every label $i$ a required cell $c(i)$ containing $(p_i,s_i)$ and local coordinates
+$(\theta_i,\varphi_i)$. Let $\Phi_{\bullet,i}$ and $\lambda_i$ be the interpolated values
+there. By (M0), $\lambda_i\ge0$.
+
+\emph{Step 1 (sign of the combination).} Put
+$\mathcal T=\Sigma_{\mathrm{AD}}+\eta L+\sum_ip_i\lambda_iL_i$. By
+Lemma~\ref{lem:q141-alldistinct}, Proposition~\ref{prop:q141-pivot}, $\eta\ge0$ and
+$\lambda_i\ge0$, $\mathcal T<0$.
+
+\emph{Step 2 (rearrangement).} Insert the definitions of $L$ and $L_i$. The terms with
+$i=j$ in $L_i$ vanish. Grouping the ordered pairs $(i,j)$ and $(j,i)$ gives
+\[
+\mathcal T=\sum_ip_i\bigl[(w-v)s_i+3vh_*s_ip_i^2+\eta(2\alpha-\tfrac v3m)+\lambda_i(\alpha s_i-\kappa m)\bigr]
++3\sum_{i<j}p_ip_j\,\Xi_{ij},
+\]
+with $\Xi_{ij}=p_jH_{ij}+p_iH_{ji}+\tfrac\alpha2(1-x_{ij})(\lambda_is_j+\lambda_js_i)
+-(\eta+\tfrac12(\lambda_i+\lambda_j))\ell(x_{ij})(a_{ij}+a_{ji})$. Here
+$\sum_ip_i(w-v)s_i=w-v$ and $\sum_ip_i=1$ were used.
+
+\emph{Step 3 (pair inequality).} Fix $i\ne j$ and the true values
+$(x,y,z)=(x_{ij},a_{ij}/s_i,a_{ji}/s_j)$. For
+$\vartheta=(\theta_i,\varphi_i,\theta_j,\varphi_j)\in[0,1]^4$ let $G(\vartheta)$ be
+$\Psi$ at $(x,y,z)$ with the node data of $\nu,\nu'$ replaced by the data interpolated at
+$(\theta_i,\varphi_i)$ in $c(i)$ and at $(\theta_j,\varphi_j)$ in $c(j)$. At the true local
+coordinates, \eqref{eq:q141-pair-H} gives
+\[
+G=\Xi_{ij}-\bigl[\Phi_{0,i}+\Phi_{0,j}+(\Phi_{x,i}+\Phi_{x,j})x+\Phi_{y,i}y+\Phi_{y,j}z+\Phi_{s,i}s_j+\Phi_{s,j}s_i\bigr].
+\]
+Every term of $G$ is affine in each of the four coordinates separately, except the two
+own-trace products $s_i\lambda_i$ and $s_j\lambda_j$, which carry the coefficients
+$-\tfrac12\ell(x)y\le0$ and $-\tfrac12\ell(x)z\le0$. (The products $s_ip_i$, $s_ip_j$,
+$\Phi_{\bullet,i}s_j$ and $\lambda_is_j$ are multilinear.) On $c(i)$ write
+$\lambda(\theta,\varphi)=\lambda(\theta,0)+\varphi\,\delta(\theta)$ with
+$\delta(\theta)=(1-\theta)(\lambda_{01}-\lambda_{00})+\theta(\lambda_{11}-\lambda_{10})\ge0$
+by (M1). With $s=S_{j_s}+\varphi\Delta$, $\Delta=S_{j_s+1}-S_{j_s}>0$,
+\[
+(1-\varphi)S_{j_s}\lambda(\theta,0)+\varphi S_{j_s+1}\lambda(\theta,1)-s\lambda(\theta,\varphi)
+=\Delta\,\delta(\theta)\,\varphi(1-\varphi)\ge0 .
+\]
+The left bracket is the bilinear interpolant $I_i$ of the corner values of $s\lambda$.
+Let $\widetilde G$ be $G$ with $s_i\lambda_i$ and $s_j\lambda_j$ replaced by $I_i$ and $I_j$.
+Then $G\ge\widetilde G$, $\widetilde G$ is multilinear, and $\widetilde G=G$ at the sixteen
+vertices of $[0,1]^4$. A multilinear function on a box attains its minimum at a vertex.
+At the vertex that selects corner $\nu$ of $c(i)$ and corner $\nu'$ of $c(j)$,
+$G=\Psi_{\nu\nu'}(x,y,z)$. By Lemma~\ref{lem:q141-region}, $\{\nu,\nu'\}$ is not
+excluded and $(y,z)\in\Gamma(x)$ with $x\in[0,x_{\max}]$. The function
+$\Psi_{\nu\nu'}(x,\cdot,\cdot)$ is affine. By (M3) and Lemma~\ref{lem:q141-polygon},
+$\Psi_{\nu\nu'}(x,y,z)\ge0$. If the checker lists the pair in the order $(\nu',\nu)$, then
+$\Psi_{\nu'\nu}(x,z,y)=\Psi_{\nu\nu'}(x,y,z)$ and the region of $(\nu',\nu)$ is the mirror
+image of $\Gamma(x)$ under $y\leftrightarrow z$, so the same conclusion holds. Hence
+$G\ge0$ at the true coordinates:
+\[
+\Xi_{ij}\ge\Phi_{0,i}+\Phi_{0,j}+(\Phi_{x,i}+\Phi_{x,j})x_{ij}+\Phi_{y,i}\frac{a_{ij}}{s_i}+\Phi_{y,j}\frac{a_{ji}}{s_j}+\Phi_{s,i}s_j+\Phi_{s,j}s_i .
+\]
+
+\emph{Step 4 (summation).} Multiply by $3p_ip_j$ and sum over $i<j$. By
+Lemma~\ref{lem:q141-tight}(a),(b), $\sum_{j\ne i}p_j=1-p_i$,
+$\sum_{j\ne i}p_jx_{ij}=\tfrac13-p_i$, $\sum_{j\ne i}p_ja_{ij}/s_i=\tfrac13$ and
+$\sum_{j\ne i}p_js_j=1-p_is_i$. So
+$3\sum_{i<j}p_ip_j\Xi_{ij}\ge3\sum_ip_i\bigl[\Phi_{0,i}(1-p_i)+\Phi_{x,i}(\tfrac13-p_i)+\tfrac13\Phi_{y,i}+\Phi_{s,i}(1-p_is_i)\bigr]$.
+Replace $m$ by $m_h\ge m$; the coefficients $-\eta v/3$ and $-\lambda_i\kappa$ are
+nonpositive. Then
+\[
+\mathcal T\ge\sum_i\Bigl[\rho_{c(i)}(\theta_i,\varphi_i)+\nu p_i(s_i-1)+10^{-12}p_i+\mu(1-9p_i)\Bigr]
+=\sum_i\rho_{c(i)}(\theta_i,\varphi_i)+10^{-12}+\mu(n-9),
+\]
+using $\sum_ip_is_i=\sum_ip_i=1$. By (M2) and Lemma~\ref{lem:bernstein}(a),(c), every
+$\rho_{c(i)}\ge0$; note $\rho_c$ has bidegree at most $(3,2)$ in $(\theta,\varphi)$, because
+$p$ and the potentials are affine in $\theta$ and $s,\lambda$ and the potentials are
+affine in $\varphi$. Also $\mu\le0$ and $n\le9$. So $\mathcal T\ge10^{-12}>0$, a
+contradiction with Step~1.
+\end{proof}
+
+\paragraph{Correspondence with \texttt{conditional.verify}.} The function
+\texttt{verify} of \path{conditional.py} (SHA-256 prefix \texttt{94819e8176cd1c15})
+performs exactly these checks: (M0) in its first assertions; (M1) by the assertion that the last entry ($\lambda$) of
+\texttt{vertices[1]} is at least that of \texttt{vertices[0]}, and that of
+\texttt{vertices[3]} at least that of \texttt{vertices[2]};
+(M2) by evaluating $\rho_c$ on the grid $\theta\in\{0,\tfrac13,\tfrac23,1\}$,
+$\varphi\in\{0,\tfrac12,1\}$ and applying the inverse collocation matrices
+\texttt{binverse(3)}, \texttt{binverse(2)} (Lemma~\ref{lem:bernstein}(d)); (M3) by the
+loop over \path{combinations_with_replacement(active,2)}, the exclusion test, the call
+\path{polygon(c1,c2,sl/th,tl/sh,v,xmax)} and \texttt{check\_polar}. In \texttt{check\_polar},
+$\mathcal D\equiv0$ is tested with \texttt{root\_check} (Lemma~\ref{lem:bernstein}(f)),
+and otherwise the substitution $u=\sqrt{1-x}$ (Lemma~\ref{lem:bernstein}(g)) produces the
+degree-six polynomial $\hat q$ with power coefficients
+\[
+\bigl(\mathcal P_0+\mathcal P_1+\mathcal P_2+\mathcal P_3-\tfrac{\mathcal D_0+\mathcal D_1}2,\
+\tfrac{\mathcal D_0+\mathcal D_1}2,\ -\mathcal P_1-2\mathcal P_2-3\mathcal P_3+\tfrac{\mathcal D_1}2,\
+-\tfrac{\mathcal D_1}2,\ \mathcal P_2+3\mathcal P_3,\ 0,\ -\mathcal P_3\bigr),
+\]
+where $\mathcal P=\sum_k\mathcal P_kx^k$ and $\mathcal D=\mathcal D_0+\mathcal D_1x$. This
+expansion follows from $x=1-u^2$ and $\ell=(1-u)/2$.
+
+\subsection{Upper profiles}\label{sec:q141-upper}
+
+For an upper profile let $\hat\Phi_0=\Phi_0-\mathrm{pad}$, $a_\star=7401/50000$ and
+$b_\star=99/250$ (Lemma~\ref{lem:q141-tail}), and define
+\begin{multline*}
+\rho^{\mathrm U}_c(\theta,\varphi)=p\Bigl[(w-v)s+3vh_*sp^2+3\bigl(\hat\Phi_0(1-p)+\Phi_x(\tfrac13-p)+\tfrac13\Phi_y+\Phi_s(1-ps)\bigr)-\nu(s-1)-10^{-12}\Bigr]\\
+-\mu(1-9p)-\pi p\bigl(s(a_\star-b_\star p)-2\alpha+\tfrac v3m_h\bigr),
+\end{multline*}
+and let $\Psi^{\mathrm U}_{\nu\nu'}$ be $\Psi_{\nu\nu'}$ with $\lambda=\lambda'=\eta=0$ and
+$\hat\Phi_0$ in place of $\Phi_0$; it is a cubic polynomial in $x$ for fixed affine
+$y(x),z(x)$.
+
+\begin{proposition}[Upper-profile certificate]\label{prop:q141-upper}
+\textbf{Written proof.} Suppose an upper profile with $v=141/200$ satisfies:
+\begin{enumerate}
+\item[(U0)] $P_0=0$, $P_N=1/3$, $S_0\le m_\ell$, $S_M\ge Rm_h$, both grids strictly
+  increasing, $\mu\le0$, $\pi\ge0$, and \texttt{coefs} has $4\cdot\#\text{nodes}+3$ entries;
+\item[(U1)] in every required cell the twelve tensor Bernstein coefficients of
+  $\rho^{\mathrm U}_c$ are nonnegative;
+\item[(U2)] for every non-excluded unordered pair of active nodes, with cut points
+  $\{0,x_{\max},\min(x_{\max},1-c_1),\min(x_{\max},1-c_2)\}$, on every resulting closed
+  subinterval $[x_-,x_+]$ (or $[0,0]$ if $x_{\max}=0$), and for every
+  $(\epsilon_1,\epsilon_2)\in\{0,1\}^2$, the cubic
+  $\Psi^{\mathrm U}_{\nu\nu'}(x,\epsilon_1\bar y(x),\epsilon_2\bar z(x))$ is nonnegative on
+  $[x_-,x_+]$, where $\bar y=c_1$ if $x_+\le1-c_1$ and $\bar y=1-x$ if $x_-\ge1-c_1$, and
+  likewise $\bar z$ with $c_2$.
+\end{enumerate}
+Then no contact system with strict failure at $v$ has $m\in[m_\ell,m_h]$.
+\end{proposition}
+
+\begin{proof}
+Follow the proof of Proposition~\ref{prop:q141-middle} with
+$\mathcal T^{\mathrm U}=\Sigma_{\mathrm{AD}}$ and with $\hat\Phi_0$ in place of $\Phi_0$
+(a common downward shift of one potential changes nothing in the argument). Here
+$\Xi_{ij}=p_jH_{ij}+p_iH_{ji}$ is multilinear, so no convexity step is needed. The cut
+points split $[0,x_{\max}]$ into intervals on which $\min(c_1,1-x)$ and
+$\min(c_2,1-x)$ are single affine functions $\bar y,\bar z$. By
+Lemma~\ref{lem:q141-region}, $(y,z)\in\Gamma^{\mathrm{box}}(x)=[0,\bar y(x)]\times[0,\bar z(x)]$,
+whose extreme points are the four corners of (U2). Let
+$X_h=\sum_ip_i[s_i(a_\star-b_\star p_i)-2\alpha+\tfrac v3m_h]$. Step~1 of the proof of
+Lemma~\ref{lem:q141-tail} reads $X_m:=\sum_ip_i[s_i(a_\star-b_\star p_i)-2\alpha+\tfrac v3m]=-\bigl(\tfrac{2(1-v)-vm}3-a_\star+b_\star\Sigma_2\bigr)\ge-L>0$,
+and $X_h\ge X_m$. Step~4 now gives
+$\Sigma_{\mathrm{AD}}\ge\sum_i\rho^{\mathrm U}_{c(i)}(\theta_i,\varphi_i)+\pi X_h+10^{-12}+\mu(n-9)\ge10^{-12}$,
+which contradicts $\Sigma_{\mathrm{AD}}<0$. (All three upper profiles have $\pi=0$, so the
+term $\pi X_h$ vanishes for them.)
+\end{proof}
+
+\paragraph{Correspondence with \texttt{previous.verify}.} The function \texttt{verify} of
+\path{previous.py} (SHA-256 prefix \texttt{348e2b6864a33af3}) performs (U0) in
+\texttt{decode} and \texttt{scan\_rows}, (U1) in \texttt{scan\_rows} with the same
+interpolation grid as above, and (U2) in \texttt{scan\_pairs} with \texttt{root\_check}.
+It prints ``row Bernstein min'' (the least row coefficient, as a float, for information
+only) and ``A padding'' (the value of pad, $1/16000=6.25\cdot10^{-5}$). The count
+``pair polynomials'' is the number of cubics tested in (U2).
+
+\subsection{The ten profiles}\label{sec:q141-table}
+
+\begin{lemma}[Profile certificates]\label{lem:q141-profiles}
+\textbf{Computer-assisted (exact).} The seven middle profiles Q1--Q7 of
+Table~\ref{tab:qutrit141-profiles} satisfy (M0)--(M3), and the three upper profiles
+Q8--Q10 satisfy (U0)--(U2). Certificate: the members \path{middle/*.json} and
+\path{upper/*.json} of
+\path{free-mass-cover/recovery/conditional-pair/verify_conditional_pair.pyz}
+(SHA-256 prefix \texttt{75e4f4487f2c825d}); verifier: the archive entry point
+\path{__main__.py}, which calls \texttt{conditional.verify} on each middle profile
+and \texttt{previous.verify} on each upper profile.
+\end{lemma}
+
+Table~\ref{tab:qutrit141-profiles} lists the profiles; Table~\ref{tab:qutrit141-grids}
+gives their exact grids and multipliers. Both tables are generated from the JSON files by
+\path{n22-package/tools/qutrit141_tables.py}, which also recomputes the numbers of
+required cells and of pair checks independently of the checkers' printed output; they
+agree with the replay transcript.
+
+\input{tables/qutrit141-profiles}
+
+\subsection{Worked examples}\label{sec:q141-examples}
+
+The script \path{n22-package/tools/qutrit141_examples.py} recomputes, with its own
+code, the exact STAR constants, the tail constants of Lemmas~\ref{lem:q141-majorant}
+and~\ref{lem:q141-tail}, one row cell and one node pair of the middle profile Q6
+(\path{middle/141-200_111-250_469-1000.json}), and one row cell and one node pair of
+the upper profile Q8 (\path{upper/141_200-min-11_20-3_5.json}). It compares each
+result with the archived checker functions. Its own Bernstein conversion expands the
+power basis directly (not through \texttt{binverse}), and its own polygon enumeration is
+independent of \path{conditional.polygon}. The middle row cell $(0,6)$ is one of the two
+cells of Q6 where $\lambda$ is positive at a corner; it exercises the own-trace term
+$\lambda(\alpha s-\kappa m_h)$ and the monotonicity test (M1). The middle node pair
+$\bigl((0,7),(6,0)\bigr)$ has a positive charge $\eta+\tfrac12(\lambda+\lambda')$, so its
+candidates with $\mathcal D\ne0$ use the substitution $u=\sqrt{1-x}$. All numbers below
+are exact; decimal values marked $\approx$ are for orientation only.
+
+{\small
+\input{tables/qutrit141-examples}
+}
+
+\subsection{Assembly}\label{sec:q141-assembly}
+
+\begin{lemma}[Coverage]\label{lem:q141-coverage}
+\textbf{Written proof.} $(0,7/20]\cup\bigcup_{k=1}^{10}[m_\ell^{(k)},m_h^{(k)}]=(0,1]$, where
+the intervals are those of Table~\ref{tab:qutrit141-profiles}.
+\end{lemma}
+
+\begin{proof}
+The intervals, in increasing order of their left ends, are $[7/20,73/200]$,
+$[91/250,191/500]$, $[19/50,399/1000]$, $[79/200,17/40]$, $[423/1000,56/125]$,
+$[111/250,469/1000]$, $[93/200,11/20]$, $[11/20,3/5]$, $[3/5,69/100]$ and $[137/200,1]$.
+Each left end is at most the largest right end before it, starting from $7/20$:
+$7/20\le7/20$, $91/250=0.364\le0.365$, $19/50=0.38\le0.382$, $79/200=0.395\le0.399$,
+$423/1000\le0.425$, $111/250=0.444\le0.448$, $93/200=0.465\le0.469$, $11/20\le11/20$,
+$3/5\le3/5$, $137/200=0.685\le0.69$. The last right end is $1$. All intervals are closed,
+so every endpoint is covered.
+\end{proof}
+
+The archive driver performs the same test: it starts from \path{end=7/20}, sorts the
+intervals, asserts \texttt{lo<=end} for each, updates \texttt{end=max(end,hi)}, and asserts
+\texttt{end==1}. It also asserts that every profile has visibility at least $141/200$ and
+$0\le m_\ell\le m_h\le1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:qutrit-141}]
+Let $E$ be a finite measurement on $\C^3$ and suppose $\Dv{v}{E}\notin\Sim_3(\Omega)$ for
+$v=141/200$. Theorem~\ref{thm:contact-reduction} gives a contact system with strict failure
+at $v$. Its normalized minimum trace satisfies $0<m\le1$. If $m\le7/20$,
+Lemma~\ref{lem:q141-tail} gives a contradiction. Otherwise, by
+Lemma~\ref{lem:q141-coverage}, $m\in[m_\ell,m_h]$ for one of the ten profiles, and
+Lemma~\ref{lem:q141-profiles} with Proposition~\ref{prop:q141-middle} or
+Proposition~\ref{prop:q141-upper} gives a contradiction. Hence $\Dv{v}{E}$ is simulable for
+every finite $E$, so $\vstar(E)\ge141/200$ and $v_3=\inf_E\vstar(E)\ge141/200$. By
+Lemma~\ref{lem:mono}, $\Dv{v'}{E}$ is simulable for every $v'\in[0,141/200]$.
+\end{proof}
+
+\subsection{Replay}\label{sec:q141-replay}
+
+All runs used the system \texttt{python3} (CPython~3.15.2 on macOS), the standard
+library only, flags \texttt{-ISB}, assertions enabled, and an empty working directory.
+Logs with the exact commands, exit codes, wall times and peak resident set sizes are in
+\path{n22-package/replay/agent-logs/qutrit141/}; the driver script is
+\texttt{runall.sh} in the same directory.
+
+\paragraph{Main certificate.} The command
+\texttt{python3 -ISB}
+\path{.../free-mass-cover/recovery/conditional-pair/verify_conditional_pair.pyz}
+exits with code $0$ and prints:
+{\footnotesize
+\begin{verbatim}
+minor 1 leaves 17
+minor 2 leaves 42
+minor 3 leaves 75
+Unrestricted visibility in dimension 3 >= 2703/4000 raw 62153811751/93750000000
+  Bernstein leaves [17, 42, 75]
+Certified qutrit small-trace tail at 141/200 through 7/20
+Verified conditional-polar qutrit band 141/200 111/250 469/1000 cells 68 pair vertices 41439
+Verified conditional-polar qutrit band 141/200 19/50 399/1000 cells 77 pair vertices 50996
+Verified conditional-polar qutrit band 141/200 423/1000 56/125 cells 68 pair vertices 41956
+Verified conditional-polar qutrit band 141/200 7/20 73/200 cells 70 pair vertices 43933
+Verified conditional-polar qutrit band 141/200 79/200 17/40 cells 69 pair vertices 42765
+Verified conditional-polar qutrit band 141/200 91/250 191/500 cells 77 pair vertices 51328
+Verified conditional-polar qutrit band 141/200 93/200 11/20 cells 65 pair vertices 39195
+Exact normalized trace-minimum band 141/200 11/20 3/5 cells 53 pair polynomials 24884
+  row Bernstein min 7.013869759826782e-06 A padding 6.25e-05
+Exact normalized trace-minimum band 141/200 137/200 1 cells 38 pair polynomials 14972
+  row Bernstein min 3.858065302852759e-06 A padding 6.25e-05
+Exact normalized trace-minimum band 141/200 3/5 69/100 cells 50 pair polynomials 22676
+  row Bernstein min 7.013877675555556e-06 A padding 6.25e-05
+Unrestricted qutrit projective simulability certified at 141/200
+\end{verbatim}
+}
+(Two long lines are wrapped here.) The output is identical to the archived transcript
+\path{free-mass-cover/recovery/conditional-pair/replay.txt}. The run takes about
+$45$--$50$\,s of wall time with a peak resident set size of about $58$\,MB. With
+\texttt{python3 -O} the driver refuses to run (\texttt{RuntimeError: Enable
+assertions.}) and exits with code~$1$.
+
+\paragraph{Auxiliary scripts.} \path{qutrit141_star_chart.py} (Lemma~\ref{lem:q141-chart})
+exits with code $0$ in under one second;
+\path{qutrit141_examples.py} and \path{qutrit141_tables.py} exit with code $0$ and
+regenerate \path{tables/qutrit141-examples.tex} and \path{tables/qutrit141-profiles.tex}.
+The table script asserts that the seven loose files in
+\path{free-mass-cover/recovery/conditional-pair/profiles/} are byte-identical to the
+members \path{middle/*.json}; the provenance log also records that the three members
+\path{upper/*.json} are byte-identical to the corresponding members of
+\path{free-mass-cover/ladder/normalized-polar/verify_polar_extension.pyz}.
+
+\paragraph{Corruption tests.} The script \path{tools/qutrit141_corrupt.py} rebuilds the
+archive with one change, runs it with \texttt{python3 -ISB} from an empty directory, and
+asserts a nonzero exit code. Results:
+\begin{center}\small
+\begin{tabular}{|p{0.46\textwidth}|c|p{0.36\textwidth}|}\hline
+change & exit & first failing check \\ \hline
+none (baseline) & 0 & --- \\ \hline
+middle Q1: $\Phi_0$ at node $(3,2)$ raised by $1/100$ & 1 & \texttt{ArithmeticError} in a pair check of Q1 \\ \hline
+middle Q7: multiplier $\mu$ made positive & 1 & \texttt{AssertionError} ($\mu\le0$) \\ \hline
+upper Q8: $\Phi_0$ at node $(3,1)$ raised by $1/100$ & 1 & \texttt{ArithmeticError} in a pair check of Q8 \\ \hline
+STAR: $\mathsf a$ numerator $-39484007\to-38484007$ & 1 & \texttt{AssertionError} in \texttt{certify\_box} (minor 1) \\ \hline
+STAR: $\mathsf L$ numerator $1844476\to1744476$ (STAR positivity still holds) & 1 & see log \\ \hline
+tail endpoint $7/20\to9/25$ & 1 & \texttt{AssertionError} (tail margin) \\ \hline
+band Q3 deleted & 1 & \texttt{AssertionError: Uncovered normalized-minimum interval} \\ \hline
+\end{tabular}
+\end{center}
+\endgroup

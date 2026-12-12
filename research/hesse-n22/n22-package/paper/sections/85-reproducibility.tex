@@ -1,0 +1,56 @@
+\section{Certificates and reproducibility}
+\label{sec:repro}
+
+\subsection{Frozen inputs}
+
+All data and verifiers are files of the repository \url{https://github.com/sparklesviii23/solved-conjectures} at commit \texttt{a8257b9a662605a68789815c61b622d201d4dce6}, below \texttt{research/hesse-n22/workspace/try/}. The file \texttt{n22-package/INPUTS.sha256} lists the SHA-256 digests of 209 input files. Continuous integration checks every digest before each replay. The issue~\#89 files at commit \texttt{ed298cb} are byte-identical to the corresponding files at \texttt{a8257b9}.
+
+A few historical verifiers and data files are absent from \texttt{a8257b9}. They are present in the public release \texttt{hesse-research-2026-12-02} of the same repository. The script \texttt{n22-package/tools/fetch\_release\_files.py} reads single members of the release archives by HTTP range requests and checks each member against the SHA-256 manifest of that release. The script stops if a digest differs.
+
+\subsection{Requirements}
+
+Every verifier needs only Python~3.10 or later and its standard library. Run each verifier with assertions enabled (no \texttt{-O}) from an empty directory, with the flags \texttt{-I -S -B}, which ignore the environment, site packages and bytecode files. A verifier exits with status~0 only if every check passes.
+
+\subsection{Commands}
+
+Set \texttt{R} to the absolute path of \texttt{research/hesse-n22/workspace/try} in a checkout of the repository. Then run the commands of Table~\ref{tab:replays}, each from a fresh empty directory.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.18\textwidth}p{0.50\textwidth}p{0.11\textwidth}r r@{}}
+\toprule
+Statement & Command (after \texttt{cd "\$(mktemp -d)"}) & SHA-256 (16) & Time & RSS \\
+\midrule
+$v_3\ge141/200$ & \texttt{python3 -ISB "\$R/free-mass-cover/recovery/conditional-pair/verify\_conditional\_pair.pyz"} & \texttt{75e4f4487f2c825d} & 53\,s & 49\,MB \\
+$v_3\ge7/10$, $v_4\ge3/5$ & \texttt{python3 -ISB "\$R/free-mass-cover/ququart/transfer/verify\_transfer.pyz"} & \texttt{7b6fd81a2abd793f} & 60\,s & 19\,MB \\
+jointly real, $d=4$, $61/100$ & \texttt{python3 -ISB "\$R/free-mass-cover/ququart/verify\_spare.pyz"} & \texttt{994c8dcd133d31d8} & 7\,s & 18\,MB \\
+$v_3\ge19/25$ & \texttt{python3 -ISB "\$R/qutrit-three-quarters/replay.py" "\$R/qutrit-beyond755/v760.gz" 19/25} & \texttt{9608c446de2c42d0} \texttt{84d44c8b2a848495} & 23\,s & 100\,MB \\
+$v_3\ge19/25$, alternative & \texttt{python3 -ISB "\$R/qutrit-beyond755/affine\_check.py" "\$R/qutrit-beyond755/affine760.gz" 19/25} & \texttt{b735906ea4587eeb} \texttt{a250a1b7417757a7} & 25\,s & 99\,MB \\
+$19/25$, first implementation & \texttt{python3 -ISB "\$R/qutrit-four-kernels/verifyk.py" "\$R/qutrit-beyond755/k760.gz"} & \texttt{f72763eb6269b77b} \texttt{439c2d5729244b66} & 56\,s & 80\,MB \\
+$19/25$, negative controls & \texttt{python3 -ISB "\$R/qutrit-three-quarters/audit.py" "\$R/qutrit-beyond755/v760.gz" 19/25} & \texttt{4420781f4445d162} & 21\,s & 98\,MB \\
+$v_3\ge3/4$ & \texttt{python3 -ISB "\$R/qutrit-three-quarters/replay.py" "\$R/qutrit-three-quarters/three-quarters.gz" 3/4} & \texttt{9fb4e6003b214a97} & 23\,s & 99\,MB \\
+$v_3\ge151/200$ & \texttt{python3 -ISB "\$R/qutrit-three-quarters/replay.py" "\$R/qutrit-three-quarters/v755.gz" 151/200} & \texttt{432a3839e3b56c0f} & 17\,s & 100\,MB \\
+sharp polar & \texttt{python3 -ISB "\$R/qutrit-sharp-polar/check.py"} & \texttt{78f86fc09888f76c} & 1\,s & 14\,MB \\
+Hesse local & \texttt{python3 -ISB "\$R/qutrit-hesse-local/verify.py"} & \texttt{86ad2873fe0e1b58} & 1\,s & 13\,MB \\
+polar stability & \texttt{python3 -ISB "\$R/qutrit-polar-stability/constants.py"} & \texttt{5f27065e73688514} & 1\,s & 10\,MB \\
+flagged Hesse $\tfour$ & \texttt{python3 -ISB "\$R/verify\_threshold.py"} & \texttt{03c8cbbc90abcff9} & 1\,s & 11\,MB \\
+\bottomrule
+\end{tabular}
+\caption{Replay commands. Times and peak resident set sizes are from the GitHub Actions run \texttt{48981721928} (Ubuntu runner, Python~3.13). The local replays with Python~3.15.2 on macOS agree. The full list of digests is in \texttt{INPUTS.sha256}.}
+\label{tab:replays}
+\end{table}
+
+The exact outputs that matter are the final lines. For $v_3\ge19/25$ the primary verifier prints the net margin $14837787123729201/19703248369745920$, and the alternative verifier prints $1137500628808064973/1379227385882214400$. For $3/4$ the net is $662726296582250139/22517998136852480$. For $151/200$ the net is $211971359341989283090371/19386420135960405606400$. The original implementation \texttt{verifyk.py} prints the same net for $19/25$ as the primary verifier. Its input \texttt{k760.gz} is a different encoding of the same certificate: the export script maps it byte for byte to \texttt{v760.gz}. The agreement therefore confirms the implementation, not a second certificate. The alternative certificate \texttt{affine760.gz} is a second, independent set of coefficients.
+
+\subsection{Negative controls}
+
+A verifier that accepts everything proves nothing. Each verifier was therefore run on deliberately corrupted inputs: a changed rational coefficient, a changed visibility, a removed profile that opens a gap in the interval cover, a singular or indefinite Gram block, a bad tag, and a transfer that eliminates the cost slot. Every corrupted input was rejected with a nonzero exit status. The logs are in \texttt{n22-package/replay/agent-logs/}. A change that keeps a certificate valid, for example adding a small positive integer to a diagonal Gram entry, can be accepted; such a change is not a corruption.
+
+\subsection{Continuous integration}
+
+The workflow \texttt{.github/workflows/n22-package.yml} runs on every push to the branch \texttt{formalization/n22-issue-89}. It checks the input digests, runs every command of Table~\ref{tab:replays} in a separate job from an empty directory, fetches and replays the release-only verifiers, builds the Lean project from a fresh checkout with \texttt{lake build}, and runs the axiom audit. The logs are uploaded as artifacts and copied into \texttt{n22-package/replay/}.
+
+\subsection{Building this paper}
+
+Run \texttt{tectonic main.tex} in \texttt{n22-package/paper}. The Markdown version \texttt{n22-paper.md} is generated from the same sources with Pandoc.

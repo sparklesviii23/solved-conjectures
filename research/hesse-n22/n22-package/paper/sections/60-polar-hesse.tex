@@ -1,0 +1,611 @@
+\section{The sharp polar bound, local theorems at the Hesse visibility, and polar stability}
+\label{sec:polar-hesse}
+
+This section works in dimension $d=3$. It concerns the conjectured qutrit value
+\[
+ \vHesse=\frac{1+4\cos(\pi/9)}{6}=0.7931284138\ldots
+\]
+and proves three results.
+\begin{enumerate}
+\item Theorem~\ref{thm:sharp-polar} is a sharp lower bound for a polar objective of contact rays and contact weights. Equality holds exactly for the Hesse configuration. It is a \textbf{written proof}.
+\item Theorem~\ref{thm:hesse-local} gives two local statements at the exact visibility $\vHesse$. Part~(1) concerns input measurements in a Frobenius ball of radius $1/270$ around the Hesse measurement. Part~(2) concerns contact rays in an operator-norm ball of radius $1/50$ around the Hesse rays, with arbitrary costs. Both parts rest on a frame estimate for $72$ polar bases on a $55$-dimensional space (Proposition~\ref{prop:hesse-frame}). The theorem is \textbf{computer-assisted (exact)}.
+\item Theorem~\ref{thm:polar-stability} shows that a polar objective within $10^{-8}$ of its minimum forces the contact rays into the ball of Theorem~\ref{thm:hesse-local}(2). It is a \textbf{written proof}. Its consequence for costs (Corollary~\ref{cor:polar-cost}) is \textbf{computer-assisted (exact)}, because it uses Theorem~\ref{thm:hesse-local}(2).
+\end{enumerate}
+Remark~\ref{rem:polar-scope} states what these results imply for $v_3$ and what they do not imply. None of them proves $v_3=\vHesse$. Remark~\ref{rem:old-tube} states the earlier neighbourhood of radius $1/12000$ at visibility $3/4$ and separates it from the radii of this section.
+
+\paragraph{Sources.} Paths are relative to \texttt{research/hesse-n22/workspace/try/} at commit \texttt{a8257b9}. The sources are \texttt{qutrit-sharp-polar/Result.md} (SHA-256 prefix \texttt{f00b1c7e366d8029}), \texttt{qutrit-hesse-local/Result.md} (\texttt{5d1e304af27a6194}) and \texttt{qutrit-polar-stability/Result.md} (\texttt{a172a988945e1cb1}). An earlier form of Theorem~\ref{thm:sharp-polar} is \texttt{global-door/Sharp-qutrit-isotropic.md} (\texttt{217ff2a9e259ae44}). The proofs below follow the sources. Every step has been rederived for this paper, and every rational constant has been recomputed (Section~\ref{sec:polar-replay}).
+
+\paragraph{Conventions.} The inner product is $\ip{x}{y}=x^*y$. For matrices, $\norm{\cdot}_F$ is the Frobenius norm and $\norm{\cdot}_{\rm op}$ is the operator norm. For a tuple $Z=(Z_i)_i$ of Hermitian matrices, $\norm{Z}_F=(\sum_i\norm{Z_i}_F^2)^{1/2}$. Throughout, $\omega=e^{2\pi i/3}$. For a rank-one projector $P$ put $Q=\Id-P$. Every Hermitian $X$ splits as $X=PXP+\mathrm{off}_P(X)+QXQ$ with $\mathrm{off}_P(X)=PXQ+QXP$. The three parts are orthogonal for the Hilbert--Schmidt inner product. The sources write \emph{loss} for $-\sur$. This section uses the surplus $\sur$ of Definition~\ref{def:surplus}.
+
+\subsection{The constants}
+\label{sec:polar-constants}
+
+Put $c_9=\cos(\pi/9)$ and define
+\[
+ T_{\rm H}=3(1+2\vHesse)=4+4c_9,\qquad
+ b_{\rm H}=\frac{T_{\rm H}(T_{\rm H}-6)}{4},\qquad
+ \alpha_{\rm H}=\frac{1-\vHesse}{3}.
+\]
+For $u\in\R$ put $b(u)=u(u-6)/4$, so $b_{\rm H}=b(T_{\rm H})$.
+
+\begin{lemma}[Minimal polynomials and rational isolation; written proof]\label{lem:polar-constants}
+\begin{enumerate}
+\item $c_9$ is the unique root in $(1/2,1)$ of $8c^3-6c-1$.
+\item $\vHesse$ is the unique root in $(1/2,1)$ of
+\[
+ m(v)=72v^3-36v^2-18v+1 .
+\]
+The polynomial $m$ is irreducible over $\Q$, so it is the minimal polynomial of $\vHesse$ up to a scalar. Its other two roots lie in $(-1,0)$ and $(0,1/10)$.
+\item $T_{\rm H}$ is the unique root in $(6,\infty)$ of $T^3-12T^2+36T-24=T(T-6)^2-24$.
+\item $b_{\rm H}^2=3T_{\rm H}/2$, $b_{\rm H}^2/(4T_{\rm H})=3/8$, $\sqrt{3/8}/\sqrt{T_{\rm H}}=(T_{\rm H}-6)/8$, and $b_{\rm H}$ is the root in $(3,4)$ of $x^3-9x-9$.
+\item The following rational bounds hold:
+\begin{gather*}
+ 0.79312841385727225603<\vHesse<0.79312841385727225604,\qquad \tfrac{79}{100}<\vHesse<\tfrac45,\\
+ \tfrac{31}{4}<T_{\rm H}<\tfrac{194}{25},\qquad 3<b_{\rm H}<\tfrac{342}{100}.
+\end{gather*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The triple-angle formula $\cos3\theta=4\cos^3\theta-3\cos\theta$ at $\theta=\pi/9$ gives $4c_9^3-3c_9=1/2$. Since $0<\pi/9<\pi/3$, $c_9\in(1/2,1)$. The derivative $24c^2-6$ is positive on $(1/2,1)$, so the root there is unique.
+
+(2) Put $v=(1+4c)/6$. Expanding gives $m\big((1+4c)/6\big)=\tfrac83(8c^3-6c-1)$. Hence $m(\vHesse)=0$. The factorization $m'(v)=18(6v+1)(2v-1)$ shows that $m$ increases strictly on $[1/2,1]$, so $\vHesse$ is its only root there. Also $m(-1)<0<m(0)$ and $m(1/10)<0$, which places the other roots. A rational root of $m$ has the form $\pm1/q$ with $q\mid72$ by the rational root test. Evaluation at these $24$ candidates gives no zero. A cubic without a rational root is irreducible over $\Q$.
+
+(3) At $T=3+6v$ one has $T(T-6)^2-24=3m(v)$. Hence $T_{\rm H}$ is a root. For $T>6$ the derivative of $T(T-6)^2$ is $(T-6)(3T-6)>0$, so the root in $(6,\infty)$ is unique. $T_{\rm H}=4+4c_9>6$.
+
+(4) $b_{\rm H}^2=T_{\rm H}\cdot T_{\rm H}(T_{\rm H}-6)^2/16=24T_{\rm H}/16=3T_{\rm H}/2$. Hence $b_{\rm H}^2/(4T_{\rm H})=3/8$. Also $(T_{\rm H}-6)^2/64=24/(64T_{\rm H})=3/(8T_{\rm H})$, and $T_{\rm H}-6>0$. Substituting $T_{\rm H}=2b_{\rm H}^2/3$ into $b_{\rm H}=T_{\rm H}(T_{\rm H}-6)/4$ gives $b_{\rm H}=b_{\rm H}^4/9-b_{\rm H}^2$, so $b_{\rm H}^3-9b_{\rm H}-9=0$ since $b_{\rm H}\neq0$.
+
+(5) The decimal bracket follows from $200$ bisection steps for $m$ on $[1/2,1]$ in exact rational arithmetic. The other bounds follow from the sign changes $m(79/100)<0<m(4/5)$, from $T(T-6)^2<24$ at $T=31/4$ and $T(T-6)^2>24$ at $T=194/25$, and from the monotonicity of $b(u)$ for $u>3$: $b(31/4)=217/64>3$ and $b(194/25)=2134/625<342/100$.
+\end{proof}
+
+The package tool \texttt{tools/polar\_constants.py}, Part~A, checks every identity and inequality of Lemma~\ref{lem:polar-constants} in exact arithmetic. The source verifiers check the bracket $31/4<T_{\rm H}<194/25$ (\texttt{qutrit-sharp-polar/check.py}, \texttt{qutrit-hesse-local/verify.py}, \texttt{qutrit-polar-stability/constants.py}).
+
+\subsection{Triples, polar bases and the polar objective}
+\label{sec:polar-objective}
+
+\begin{definition}[Triple data and polar basis]\label{def:triple-data}
+Let $u_1,u_2,u_3\in\C^3$ be unit vectors, $V=[u_1\,u_2\,u_3]$ and $G=V^*V$. Put
+\[
+ x=\abs{G_{12}}^2,\quad y=\abs{G_{23}}^2,\quad z=\abs{G_{31}}^2,\quad S=x+y+z,\quad B=G_{12}G_{23}G_{31},\quad D=\det G .
+\]
+The \emph{polar trace} of the triple is $t=\tr\sqrt G$. The triple is \emph{independent} if $D>0$. Then its \emph{polar basis} is the orthonormal basis formed by the columns $w_1,w_2,w_3$ of $W=VG^{-1/2}$, with $w_i$ labelled by $u_i$.
+\end{definition}
+
+\begin{definition}[Polar objective and score]\label{def:polar-objective}
+In this section \emph{contact rays and contact weights} denote unit vectors $\psi_1,\dots,\psi_n\in\C^3$ with $P_i=\psi_i\psi_i^*$ and weights $p_i>0$ with $\sum_ip_iP_i=\Id/3$ and $n\le9$, as in Definition~\ref{def:contact-system} but without costs. A set $J=\{i,j,k\}$ of three distinct indices is an \emph{independent triple} if $\psi_i,\psi_j,\psi_k$ are linearly independent. Write $t_J$ for its polar trace. The \emph{polar objective} is
+\[
+ \Lambda(\psi,p)=\max\{t_J^2: J\text{ an independent triple}\}.
+\]
+The \emph{score} of a labelled basis $(x,\ell)$ with $\ell:\{1,2,3\}\to\{1,\dots,n\}$ is $\mathrm{sc}(x,\ell)=\sum_{j=1}^3\abs{\ip{x_j}{\psi_{\ell(j)}}}^2$. Put $M(\psi)=\max_{(x,\ell)}\mathrm{sc}(x,\ell)$.
+\end{definition}
+
+An independent triple exists, because $\sum_ip_iP_i=\Id/3$ forces the $\psi_i$ to span $\C^3$. The maximum in $M(\psi)$ exists by compactness of the unitary group. The polar objective, the score and $M$ depend only on the rays, not on costs. The surplus of Definition~\ref{def:surplus} also depends on costs.
+
+\begin{lemma}[Polar trace identity; written proof]\label{lem:polar-trace}
+In the notation of Definition~\ref{def:triple-data}:
+\begin{enumerate}
+\item $D=1-S+2\Real B$, the second elementary symmetric function of the eigenvalues of $G$ is $3-S$, $\sqrt3\le t\le3$, and
+\begin{equation}\label{eq:polar-identity}
+ \Big(\frac{t^2-3}{2}\Big)^2=3-S+2t\sqrt D .
+\end{equation}
+\item For $r\ge\sqrt3$ put $\varphi(r)=\big(((r^2-3)/2)^2-3+S\big)/(2r)$. Then $\varphi(t)=\sqrt D$, $\varphi$ is strictly increasing on $[\sqrt3,\infty)$, and $\varphi(\sqrt\tau)=\big(S-3/4+b(\tau)\big)/(2\sqrt\tau)$ for $\tau\ge3$.
+\item Let $\tau\ge3$. If $t^2\le\tau$, then
+\begin{equation}\label{eq:polar-det}
+ 4\tau D\le\big(S-\tfrac34+b(\tau)\big)^2 .
+\end{equation}
+If moreover $D>0$ and $t^2<\tau$, the inequality is strict.
+\item If $D>0$, $S=3/4$ and $D=3/8$, then $t^2=T_{\rm H}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Expansion of the determinant of the Hermitian matrix $G$ with unit diagonal gives $D=1-x-y-z+G_{12}G_{23}G_{31}+\overline{G_{12}G_{23}G_{31}}$. The second elementary symmetric function equals the sum of the principal $2\times2$ minors $1-\abs{G_{ab}}^2$. Let $\lambda_1,\lambda_2,\lambda_3\ge0$ be the eigenvalues of $G$ and $\sigma_k=\sqrt{\lambda_k}$. Then $\sum_k\lambda_k=\tr G=3$. So $t^2=\sum_k\sigma_k^2+2e_2(\sigma)=3+2e_2(\sigma)\ge3$, and $t^2\le3\sum_k\lambda_k=9$ by Cauchy--Schwarz. The polynomial identity $e_2(\sigma)^2=e_2(\lambda)+2e_3(\sigma)e_1(\sigma)$ with $e_2(\sigma)=(t^2-3)/2$, $e_2(\lambda)=3-S$, $e_3(\sigma)=\sqrt D$ and $e_1(\sigma)=t$ gives \eqref{eq:polar-identity}.
+
+(2) The identity $\varphi(t)=\sqrt D$ is \eqref{eq:polar-identity}. With $g(r)=((r^2-3)/2)^2-3+S$ one has $g'(r)=r(r^2-3)$ and
+\[
+ \varphi'(r)=\frac{2r\,g'(r)-2g(r)}{4r^2}=\frac{3(r^2-1)^2-4S}{8r^2}.
+\]
+Each squared overlap is at most $1$, so $S\le3$. For $r>\sqrt3$, $3(r^2-1)^2>12\ge4S$. Hence $\varphi$ is strictly increasing on $[\sqrt3,\infty)$. Finally $((\tau-3)/2)^2-3+S=S-3/4+\tau(\tau-6)/4$.
+
+(3) If $t^2\le\tau$, then $\sqrt D=\varphi(t)\le\varphi(\sqrt\tau)$ by (2). Both sides are nonnegative, so squaring gives \eqref{eq:polar-det}. If $t^2<\tau$, then $\sqrt D<\varphi(\sqrt\tau)$, and squaring keeps the strict inequality.
+
+(4) By (2) and Lemma~\ref{lem:polar-constants}(4), $\varphi(\sqrt{T_{\rm H}})=b_{\rm H}/(2\sqrt{T_{\rm H}})=\sqrt{b_{\rm H}^2/(4T_{\rm H})}=\sqrt{3/8}=\sqrt D=\varphi(t)$. Strict monotonicity gives $t=\sqrt{T_{\rm H}}$.
+\end{proof}
+
+\begin{lemma}[Polar basis and score bounds; written proof]\label{lem:polar-score}
+In the notation of Definition~\ref{def:triple-data}, let $D>0$.
+\begin{enumerate}
+\item $W$ is unitary and $\ip{u_i}{w_i}=(\sqrt G)_{ii}>0$. The assigned squared overlaps satisfy $\sum_i\abs{\ip{u_i}{w_i}}^2\ge t^2/3$.
+\item Suppose $x=y=z$. Then $(\sqrt G)_{ii}=t/3$ for $i=1,2,3$. For every orthonormal basis $\chi_1,\chi_2,\chi_3$ and every map $\ell:\{1,2,3\}\to\{1,2,3\}$,
+\[
+ \sum_{j=1}^3\abs{\ip{\chi_j}{u_{\ell(j)}}}^2\le\frac{t^2}{3}.
+\]
+The polar basis attains this value with $\ell=\mathrm{id}$.
+\end{enumerate}
+Moreover, for arbitrary unit vectors $u'_1,u'_2,u'_3$ that span a subspace of dimension at most $2$, every orthonormal basis $\chi$ satisfies $\sum_j\abs{\ip{\chi_j}{u'_j}}^2\le2$.
+\end{lemma}
+
+\begin{proof}
+(1) $W^*W=G^{-1/2}GG^{-1/2}=\Id$. Also $V^*W=G\,G^{-1/2}=\sqrt G$, so $\ip{u_i}{w_i}=(\sqrt G)_{ii}$, which is positive because $\sqrt G\succ0$. By Cauchy--Schwarz, $\sum_i(\sqrt G)_{ii}^2\ge(\sum_i(\sqrt G)_{ii})^2/3=t^2/3$.
+
+(2) The diagonal of $G$ is $1$ and the diagonal of $G^2$ is $1+2x$ in every position. Let $\kappa$ be the polynomial of degree at most $2$ that interpolates the square root on the spectrum of $G$. Then $\sqrt G=\kappa(G)$, so the diagonal of $\sqrt G$ is constant, equal to $q=t/3$. Put $Y=q\,(VV^*)^{1/2}$. From $V=W\sqrt G$ follows $(VV^*)^{1/2}=W\sqrt GW^*$ and $u_i=W\sqrt G e_i$. Hence $u_i^*Y^{-1}u_i=q^{-1}e_i^*\sqrt G e_i=1$. For $Y\succ0$ and a vector $u$, $uu^*\preceq Y$ holds if and only if $u^*Y^{-1}u\le1$. So $u_iu_i^*\preceq Y$ for each $i$. Therefore
+\[
+ \sum_j\abs{\ip{\chi_j}{u_{\ell(j)}}}^2\le\sum_j\chi_j^*Y\chi_j=\tr Y=q\,\tr\sqrt G=t^2/3 .
+\]
+For the polar basis, (1) gives the value $3q^2=t^2/3$.
+
+For the last claim let $\Theta$ be the orthogonal projector onto the span, of rank at most $2$. For a unit vector $u$ in its range, $\abs{\ip{\chi}{u}}^2=\abs{\ip{\Theta\chi}{u}}^2\le\norm{\Theta\chi}^2$. The sum is at most $\tr\Theta\le2$.
+\end{proof}
+
+\subsection{Determinant moments}
+\label{sec:polar-moments}
+
+Fix contact rays and contact weights $(\psi_i,p_i)_{i\le n}$ with $n\le9$. Draw three indices $i,j,k$ independently with law $p$, and apply Definition~\ref{def:triple-data} to $(\psi_i,\psi_j,\psi_k)$. Write $x_{ab}=\abs{\ip{\psi_a}{\psi_b}}^2$, so $x=x_{ij}$, $y=x_{jk}$, $z=x_{ki}$. Repeated indices are allowed and give $D=0$. Define the \emph{frame variance}
+\[
+ \nu=\mathbb E[x^2]-\frac16=\sum_{a,b}p_ap_bx_{ab}^2-\frac16 .
+\]
+
+\begin{lemma}[Determinant moments; written proof]\label{lem:det-moments}
+\begin{enumerate}
+\item $0\le\nu\le1/6$.
+\item $\mathbb E[x]=1/3$, $\mathbb E[xy]=1/9$, $\mathbb E[B\mid i,j]=x/3$ and $\mathbb E[D\mid i,j]=(1-x)/3$.
+\item $\mathbb E[D]=2/9$ and $\mathbb E[D(S-3/4)]=-\nu$.
+\item Pad the weights with zeros to nine positions. Then
+\begin{equation}\label{eq:nu-split}
+ \nu=\frac9{16}\sum_{a=1}^{9}\Big(p_a-\frac19\Big)^2+\sum_{a\neq b}p_ap_b\Big(x_{ab}-\frac14\Big)^2 .
+\end{equation}
+\item $\mathbb E[D(S-3/4)^2]\le3\nu$.
+\item $\mathbb E[D^2]\ge1/12+5\nu^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\mathcal M=\sum_ap_aP_a\otimes P_a$ on $\C^3\otimes\C^3$. It is positive semidefinite with trace $1$. Its range lies in the symmetric subspace, of dimension $6$, because $P_a\otimes P_a=(\psi_a\otimes\psi_a)(\psi_a\otimes\psi_a)^*$. Also $\tr\mathcal M^2=\sum_{a,b}p_ap_b\tr(P_aP_b)^2=\mathbb E[x^2]$. Cauchy--Schwarz on at most six nonzero eigenvalues gives $\tr\mathcal M^2\ge1/6$, so $\nu\ge0$. Since $x^2\le x$ and $\mathbb E[x]=1/3$ (item~(2)), $\nu\le1/3-1/6$.
+
+(2) The condition $\sum_ap_aP_a=\Id/3$ gives $\mathbb E[P_k]=\Id/3$. Hence $\mathbb E[x\mid i]=\psi_i^*\mathbb E[P_j]\psi_i=1/3$. Given $j$, the variables $x=x_{ij}$ and $y=x_{jk}$ are independent with conditional means $1/3$, so $\mathbb E[xy]=1/9$. Next $\mathbb E[B\mid i,j]=G_{ij}\,\psi_j^*\mathbb E[P_k]\psi_i=G_{ij}G_{ji}/3=x/3$. Finally $\mathbb E[D\mid i,j]=1-x-\mathbb E[y+z\mid i,j]+2\Real\mathbb E[B\mid i,j]=1-x-2/3+2x/3$.
+
+(3) $\mathbb E[D]=(1-1/3)/3=2/9$. The determinant is invariant under permutations of the three vectors, and the law of $(i,j,k)$ is exchangeable. Hence $\mathbb E[Dy]=\mathbb E[Dz]=\mathbb E[Dx]=\mathbb E[x(1-x)]/3=(1/3-1/6-\nu)/3$. So $\mathbb E[DS]=1/6-\nu$ and $\mathbb E[D(S-3/4)]=1/6-\nu-(3/4)(2/9)=-\nu$.
+
+(4) $\mathbb E[(x-1/4)^2]=\mathbb E[x^2]-\mathbb E[x]/2+1/16=1/16+\nu$. The pairs with $a=b$ have $x_{aa}=1$ and contribute $(9/16)\sum_ap_a^2$. With nine positions, $\sum_a(p_a-1/9)^2=\sum_ap_a^2-1/9$. Hence $(9/16)\sum_ap_a^2=(9/16)\sum_a(p_a-1/9)^2+1/16$, which gives \eqref{eq:nu-split}.
+
+(5) $D\ge0$ as a Gram determinant. By $(\sum_{k=1}^3c_k)^2\le3\sum_kc_k^2$ and exchangeability,
+\[
+ \mathbb E[D(S-3/4)^2]\le9\,\mathbb E[D(x-1/4)^2]=9\,\mathbb E\big[(x-1/4)^2\,\mathbb E[D\mid i,j]\big]=3\,\mathbb E[(1-x)(x-1/4)^2].
+\]
+Pairs with $i=j$ contribute zero because $x=1$. For the others $0\le1-x\le1$. By \eqref{eq:nu-split} the remaining sum is at most $3\sum_{a\neq b}p_ap_b(x_{ab}-1/4)^2\le3\nu$. This step uses $n\le9$ through \eqref{eq:nu-split}.
+
+(6) Let $\mathcal N$ be the operator $X\mapsto\sum_ap_aP_a\tr(P_aX)$ on $M_3(\C)$ with the Hilbert--Schmidt inner product. It is positive semidefinite with $\tr\mathcal N=\sum_ap_a\tr(P_a^2)=1$ and $\tr\mathcal N^2=\sum_{a,b}p_ap_b\tr(P_aP_b)^2=\mathbb E[x^2]$. Since $\mathcal N(\Id)=\Id/3$, the identity is an eigenvector with eigenvalue $1/3$. Multiplying out three independent factors gives
+\[
+ \tr\mathcal M^3=\mathbb E[\tr(P_iP_jP_k)^2]=\mathbb E[B^2],\qquad
+ \tr\mathcal N^3=\mathbb E[x\,y\,z]=\mathbb E[\abs B^2],
+\]
+because $\tr(P_iP_jP_k)=G_{ij}G_{jk}G_{ki}=B$. For nonnegative numbers $\mu_k$, Cauchy--Schwarz gives $(\sum\mu_k^2)^2\le(\sum\mu_k)(\sum\mu_k^3)$. Applied to $\mathcal M$ this gives $\tr\mathcal M^3\ge(1/6+\nu)^2$. Applied to the eigenvalues of $\mathcal N$ other than the eigenvalue $1/3$ at $\Id$, with sum $2/3$ and sum of squares $1/18+\nu$, it gives $\tr\mathcal N^3\ge1/27+\tfrac32(1/18+\nu)^2$.
+
+Now $D^2=(1-S)^2+4(1-S)\Real B+2\Real(B^2)+2\abs B^2$. By item~(2), $\mathbb E[S]=1$ and $\mathbb E[S^2]=3\mathbb E[x^2]+6\mathbb E[xy]$, so $\mathbb E[(1-S)^2]=1/6+3\nu$. Also $\mathbb E[B]=1/9$ and $\mathbb E[xB]=\mathbb E[x^2]/3$. The cyclic shift $(i,j,k)\mapsto(j,k,i)$ preserves $B$ and the law, and it maps $x$ to $y$ and $y$ to $z$. Hence $\mathbb E[SB]=\mathbb E[x^2]$ and $\mathbb E[(1-S)B]=1/9-1/6-\nu$, a real number. Therefore
+\[
+ \mathbb E[D^2]=2(\tr\mathcal M^3+\tr\mathcal N^3)-\frac1{18}-\nu
+ \ge2\Big[\Big(\frac16+\nu\Big)^2+\frac1{27}+\frac32\Big(\frac1{18}+\nu\Big)^2\Big]-\frac1{18}-\nu=\frac1{12}+5\nu^2. \qedhere
+\]
+\end{proof}
+
+\subsection{The Hesse configuration}
+\label{sec:hesse-config}
+
+For $j,m\in\{0,1,2\}$ let $h_{3j+m}$ be the cyclic shift of $(1,-\omega^m,0)/\sqrt2$ by $j$ positions to the left. So the nine \emph{Hesse rays} are
+\[
+ \tfrac1{\sqrt2}(1,-\omega^m,0),\qquad\tfrac1{\sqrt2}(-\omega^m,0,1),\qquad\tfrac1{\sqrt2}(0,1,-\omega^m),\qquad m=0,1,2 .
+\]
+Put $P^{\rm H}_i=h_ih_i^*$. The \emph{Hesse measurement} is $E^{\rm H}=(P^{\rm H}_i/3)_{i\le9}$. This is the Weyl--Heisenberg orbit of $(0,1,-1)/\sqrt2$, with the labels of \texttt{qutrit-hesse-local/verify.py}.
+
+\begin{lemma}[Hesse data; written proof]\label{lem:hesse-data}
+\begin{enumerate}
+\item $\abs{\ip{h_a}{h_b}}^2=1/4$ for $a\neq b$, and $\sum_aP^{\rm H}_a=3\Id$. With $p_a=1/9$ the frame variance is $\nu=0$.
+\item Of the $84$ sets of three distinct indices, $12$ are dependent and $72$ are independent. Every independent triple has $D=3/8$ and $t^2=T_{\rm H}$. Every pair lies in exactly one dependent triple. Every index lies in exactly $24$ independent triples.
+\item The Hilbert--Schmidt Gram matrix of $P^{\rm H}_1,\dots,P^{\rm H}_9$ is $(3\Id+J)/4$, with $J$ the all-ones matrix. It is positive definite. Hence the $P^{\rm H}_a$ form a basis of $\Herm_3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For two rays in one group, $\abs{\ip{h_a}{h_b}}^2=\abs{1+\omega^r}^2/4=1/4$ for $r\in\{1,2\}$. For two rays in different groups, the inner product is $-\omega^s/2$ for some $s$, of squared modulus $1/4$. Each coordinate has squared modulus $1/2$ in exactly six rays, so $\sum_aP^{\rm H}_a$ has diagonal $3$. The off-diagonal entries vanish because $\sum_m\omega^m=0$. Then $\nu=9\cdot\frac1{81}+72\cdot\frac1{81}\cdot\frac1{16}-\frac16=0$.
+
+(2) The column determinant of $(1,-\omega^p,0)$, $(-\omega^q,0,1)$ and $(0,1,-\omega^r)$ equals $\omega^{p+q+r}-1$ up to sign, so $D=\abs{1-\omega^{p+q+r}}^2/8\in\{0,3/8\}$. Three rays of one group lie in a coordinate plane, so $D=0$. For two rays of one group and one of another, expansion along the coordinate that vanishes on the two gives a determinant of modulus $\abs{\omega^{p}-\omega^{q}}=\sqrt3$ up to a unit factor, so $D=3/8$. Hence the dependent triples are the three groups and the nine triples with one ray in each group and $p+q+r\equiv0\pmod 3$. These $12$ triples are the lines of the affine plane $\mathbb F_3^2$, and every pair lies on exactly one line. Each index lies on four lines, hence in $28-4=24$ independent triples. Independent triples have $S=3/4$ and $D=3/8$, so $t^2=T_{\rm H}$ by Lemma~\ref{lem:polar-trace}(4).
+
+(3) The entries are $\tr(P^{\rm H}_aP^{\rm H}_b)=\abs{\ip{h_a}{h_b}}^2$. The eigenvalues of $(3\Id+J)/4$ are $3/4$ (eight times) and $3$. Nine linearly independent matrices span the nine-dimensional real space $\Herm_3$.
+\end{proof}
+
+Part~C of \texttt{tools/polar\_constants.py} recomputes Lemma~\ref{lem:hesse-data} in $\mathbb Z[\omega]$. The source check \texttt{qutrit-sharp-polar/check.py} enumerates the $504$ ordered triples of distinct indices and finds $8D=0$ for $72$ and $8D=3$ for $432$ of them.
+
+\begin{lemma}[Rigidity of the Hesse configuration; written proof]\label{lem:hesse-rigidity}
+Let $\phi_1,\dots,\phi_9\in\C^3$ be unit vectors with $\sum_a\phi_a\phi_a^*=3\Id$ and $\abs{\ip{\phi_a}{\phi_b}}^2=1/4$ for $a\neq b$. Suppose that every set of three distinct indices has Gram determinant $0$ or $3/8$. Then there are a unitary $U$, a permutation $\pi$ of $\{1,\dots,9\}$ and unimodular numbers $c_a$ with $U\phi_a=c_ah_{\pi(a)}$ for all $a$.
+\end{lemma}
+
+\begin{proof}
+\emph{Pair count.} Apply Lemma~\ref{lem:det-moments}(2) with $p_a=1/9$. For $a\neq b$, $\sum_k\tfrac19D_{abk}=(1-1/4)/3$, so $\sum_kD_{abk}=9/4$. The terms with $k\in\{a,b\}$ vanish, and the others lie in $\{0,3/8\}$. Hence exactly six of the seven other indices $k$ give $D_{abk}=3/8$, and exactly one gives $D_{abk}=0$. Since $\phi_a,\phi_b$ are independent, this $k$ is the unique other index with $\phi_k$ in the plane of $\phi_a,\phi_b$.
+
+\emph{A dependent triple.} Let $\{a,b,c\}$ be dependent. Its vectors span a plane, since they are pairwise independent. The matrix $\Xi_{abc}=\phi_a\phi_a^*+\phi_b\phi_b^*+\phi_c\phi_c^*$ has rank $2$, trace $3$ and $\tr\Xi_{abc}^2=3+6/4=9/2$. Its two nonzero eigenvalues $\lambda_1,\lambda_2$ satisfy $(\lambda_1-\lambda_2)^2=2\cdot\frac92-9=0$, so $\Xi_{abc}=\tfrac32E$ with $E$ the projector onto the plane. The Gram matrix $\Gamma$ of $(\phi_a,\phi_b,\phi_c)$ has the same nonzero eigenvalues, so $\Gamma=\tfrac32(\Id-kk^*)$ for a unit vector $k\in\C^3$. Its unit diagonal gives $\abs{k_r}^2=1/3$. Multiplying $\phi_a,\phi_b,\phi_c$ by unimodular numbers replaces $k$ by a rephased vector, so one may take $k=(1,\omega,\omega^2)/\sqrt3$. The vectors $f_r=(1,-\omega^r,0)/\sqrt2$, $r=0,1,2$, have Gram matrix with entries $(1+\omega^{s-r})/2=-\omega^{r-s}/2$ for $r\neq s$, which is the same matrix $\tfrac32(\Id-kk^*)$. Two triples of vectors with equal Gram matrices differ by an isometry between their spans, and this isometry extends to a unitary of $\C^3$. Hence one may assume $\phi_a=f_0$, $\phi_b=f_1$, $\phi_c=f_2$, and $E$ is the projector onto the first two coordinates.
+
+\emph{The other six vectors.} Let $\phi=(\alpha,\beta,\gamma)$ be one of them. Then $\tfrac32\norm{E\phi}^2=\phi^*\Xi_{abc}\phi=3/4$, so $\abs\alpha^2+\abs\beta^2=1/2=\abs\gamma^2$. Also $\abs{\ip{f_r}{\phi}}^2=\tfrac12\big(\tfrac12-2\Real(\omega^{-r}\bar\alpha\beta)\big)=1/4$ for $r=0,1,2$. So $\Real(\omega^{-r}\bar\alpha\beta)=0$ for $r=0,1$, which forces $\bar\alpha\beta=0$. The $(1,1)$ entry of $\sum_a\phi_a\phi_a^*=3\Id$ receives $3/2$ from $f_0,f_1,f_2$ and $\abs\alpha^2\in\{0,1/2\}$ from each other vector. Hence exactly three of the six have $\beta=0$ and three have $\alpha=0$. After rephasing, the vectors with $\alpha=0$ are $(0,1,-a_r)/\sqrt2$ with $\abs{a_r}=1$. Their pairwise squared overlaps $\abs{1+\bar a_ra_s}^2/4=1/4$ force $\bar a_ra_s\in\{\omega,\omega^2\}$, so they are $(0,1,-a\omega^r)/\sqrt2$, $r=0,1,2$, for one unimodular $a$. In the same way the vectors with $\beta=0$ are $(-a'\omega^r,0,1)/\sqrt2$.
+
+\emph{The phases.} The unique dependent triple through $f_0$ and $g_0=(0,1,-a)/\sqrt2$ cannot contain a vector with third coordinate $0$, since $g_0$ is not in the plane $E$. It cannot contain a vector with first coordinate $0$, since $f_0$ has first coordinate $\neq0$. So it is $\{f_0,g_0,(-a'\omega^r,0,1)/\sqrt2\}$ for some $r$. The determinant of these three columns is $(1-aa'\omega^r)/(2\sqrt2)$, hence $aa'=\omega^{-r}$. Apply the diagonal unitary $\mathrm{diag}(1,1,\bar a)$ and multiply each vector of the last group by $a$. The three groups become $(1,-\omega^r,0)$, $(0,1,-\omega^r)$ and $(-\omega^{r'},0,1)$, divided by $\sqrt2$, with $r'$ running over $\{0,1,2\}$. These are the Hesse rays.
+\end{proof}
+
+\subsection{The sharp polar theorem}
+\label{sec:sharp-polar}
+
+\begin{theorem}[Sharp polar bound with Hesse equality; written proof]\label{thm:sharp-polar}
+Let $(\psi_i,p_i)_{i\le n}$ be contact rays and contact weights with $n\le9$ and frame variance $\nu$.
+\begin{enumerate}
+\item There is an independent triple $J$ with $t_J^2\ge T_{\rm H}+\nu$. If $\nu>0$, there is one with $t_J^2>T_{\rm H}+\nu$. Hence $\Lambda(\psi,p)\ge T_{\rm H}+\nu$.
+\item $M(\psi)\ge\Lambda(\psi,p)/3\ge1+2\vHesse+\nu/3$. The polar basis of $J$ with labels $J$ attains a score of at least $t_J^2/3$.
+\item If $\Lambda(\psi,p)\le T_{\rm H}$, or if $M(\psi)\le1+2\vHesse$, then $\nu=0$, $n=9$, $p_i=1/9$ for all $i$, and there are a unitary $U$, a permutation $\pi$ and unimodular $c_i$ with $U\psi_i=c_ih_{\pi(i)}$.
+\item For the Hesse rays with $p_i=1/9$, every independent triple has $t_J^2=T_{\rm H}$, so $\Lambda=T_{\rm H}$, and $M=1+2\vHesse=T_{\rm H}/3$.
+\end{enumerate}
+Consequently the minimum of $\Lambda$ over all contact rays and contact weights with $n\le9$ is $T_{\rm H}$, the minimum of $M$ is $1+2\vHesse$, and both minima are attained exactly at the Hesse configuration, up to a unitary, phases and a permutation.
+\end{theorem}
+
+\begin{proof}
+\emph{Averaged inequality.} Let $\tau\ge3$ and suppose that $t_J^2\le\tau$ for every independent triple. Then \eqref{eq:polar-det} holds for every draw $(i,j,k)$: on independent triples by Lemma~\ref{lem:polar-trace}(3), and trivially when $D=0$. Multiply by $D\ge0$ and take expectations. Lemma~\ref{lem:det-moments}(3),(5) give
+\begin{equation}\label{eq:averaged}
+ 4\tau\,\mathbb E[D^2]\le\mathbb E[D(S-\tfrac34)^2]+2b(\tau)\,\mathbb E[D(S-\tfrac34)]+b(\tau)^2\,\mathbb E[D]
+ \le3\nu-2b(\tau)\nu+\tfrac29b(\tau)^2 .
+\end{equation}
+
+\emph{Part (1), case $\nu>0$.} Suppose that $t_J^2\le\tau=T_{\rm H}+\nu$ for every independent triple. By Lemma~\ref{lem:det-moments}(1), $T_{\rm H}\le\tau\le T_{\rm H}+1/6<8$ (Lemma~\ref{lem:polar-constants}(5)). On $[3,8]$ the derivative $b'(u)=(u-3)/2$ lies in $[0,5/2]$. Hence $b_{\rm H}\le b(\tau)\le b_{\rm H}+\tfrac52\nu$. Combine \eqref{eq:averaged} with Lemma~\ref{lem:det-moments}(6):
+\[
+ 4(T_{\rm H}+\nu)\Big(\frac1{12}+5\nu^2\Big)\le\frac29\Big(b_{\rm H}+\frac52\nu\Big)^2-2b_{\rm H}\nu+3\nu .
+\]
+With $b_{\rm H}^2=3T_{\rm H}/2$, the left side minus the right side equals
+\[
+ \Big(\frac{8b_{\rm H}}9-\frac83\Big)\nu+\Big(20T_{\rm H}-\frac{25}{18}\Big)\nu^2+20\nu^3 .
+\]
+Since $b_{\rm H}>3$, every coefficient is positive, and the expression is positive for $\nu>0$. This contradiction proves the strict claim.
+
+\emph{Part (1), case $\nu=0$.} Suppose that $t_J^2<T_{\rm H}$ for every independent triple. By Lemma~\ref{lem:polar-trace}(3), \eqref{eq:polar-det} with $\tau=T_{\rm H}$ is strict on every independent triple. Independent triples have positive probability, since $\mathbb E[D]=2/9>0$ and $D=0$ elsewhere. Hence $4T_{\rm H}\mathbb E[D^2]<\mathbb E[D(S-\tfrac34+b_{\rm H})^2]\le\tfrac29b_{\rm H}^2=T_{\rm H}/3$ by \eqref{eq:averaged} with $\nu=0$. Lemma~\ref{lem:det-moments}(6) gives $4T_{\rm H}\mathbb E[D^2]\ge T_{\rm H}/3$, a contradiction.
+
+\emph{Part (2).} Lemma~\ref{lem:polar-score}(1) applied to the triple $J$ of part~(1).
+
+\emph{Part (3).} If $M(\psi)\le1+2\vHesse$, then $\Lambda\le3M\le T_{\rm H}$ by part~(2). Assume $\Lambda\le T_{\rm H}$. Part~(1) excludes $\nu>0$, so $\nu=0$. By \eqref{eq:nu-split}, all nine padded weights equal $1/9$, so $n=9$, and $x_{ab}=1/4$ for $a\neq b$. Apply \eqref{eq:averaged} with $\tau=T_{\rm H}$ and $\nu=0$, and Lemma~\ref{lem:det-moments}(6):
+\[
+ 0\le\mathbb E\big[D\big((S-\tfrac34+b_{\rm H})^2-4T_{\rm H}D\big)\big]\le\frac{T_{\rm H}}3-\frac{T_{\rm H}}3=0 .
+\]
+The integrand is nonnegative for every draw, and every ordered triple of distinct indices has probability $9^{-3}>0$. Hence every independent triple has $4T_{\rm H}D=(S-\tfrac34+b_{\rm H})^2=b_{\rm H}^2$, that is, $D=3/8$. The vectors $\phi_a=\psi_a$ satisfy the hypotheses of Lemma~\ref{lem:hesse-rigidity}, because $\sum_a\psi_a\psi_a^*=9\sum_ap_aP_a=3\Id$.
+
+\emph{Part (4).} Lemma~\ref{lem:hesse-data}(2) gives $t_J^2=T_{\rm H}$ for all $72$ independent triples. Let $(x,\ell)$ be a labelled basis. If the rays $h_{\ell(1)},h_{\ell(2)},h_{\ell(3)}$ are three distinct rays of an independent triple, Lemma~\ref{lem:polar-score}(2) applies because all pairwise overlaps equal $1/4$, and the score is at most $T_{\rm H}/3$. Otherwise the three rays span at most a plane, and the score is at most $2<T_{\rm H}/3$ by the last claim of Lemma~\ref{lem:polar-score}. The polar bases attain $T_{\rm H}/3$.
+
+The final sentence combines parts (1), (3) and (4).
+\end{proof}
+
+Part~B of \texttt{tools/polar\_constants.py} verifies the polynomial identities used above: \eqref{eq:polar-identity}, the formula for $\varphi'$, the moment algebra of Lemma~\ref{lem:det-moments} and the cubic gap with coefficients $8b_{\rm H}/9-8/3>0.3657$ and $20T_{\rm H}-25/18>0$. The source check \texttt{qutrit-sharp-polar/check.py} (SHA-256 prefix \texttt{78f86fc09888f76c}) tests the identities of Lemma~\ref{lem:det-moments} in exact rational arithmetic on three explicit frames with $3$, $6$ and $9$ positive weights. These are consistency tests on examples. They are not part of the proof.
+
+\begin{corollary}[Isotropic and near-isotropic costs; written proof]\label{cor:isotropic-polar}
+Let $(P_i,p_i,A_i)_{i\le n}$ be a contact system in $d=3$ with $n\le9$ and frame variance $\nu$.
+\begin{enumerate}
+\item If $A_i=a(\Id-P_i)$ for one $a>0$, then for every $v\le\vHesse+\nu/6$ some labelled basis has $\sur(x,\ell)\ge0$ at offset $\alpha=(1-v)/3$. The system is not in strict failure at such $v$.
+\item Let $L=\max_i\norm{A_i}_{\rm op}$ and let $s$ be the sum of the three smallest traces $s_i$. If $L\big(3-\Lambda(\psi,p)/3\big)\le\alpha_{\rm H}s$, then some labelled basis has $\sur\ge0$ at $\vHesse$. Since $\Lambda\ge T_{\rm H}+\nu$, the condition $L\big(3-(T_{\rm H}+\nu)/3\big)\le\alpha_{\rm H}s$ suffices.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Here $s_i=2a$ and $x_j^*A_{\ell(j)}x_j=a(1-\abs{\ip{x_j}{\psi_{\ell(j)}}}^2)$. Hence $\sur(x,\ell)=a\big(6\alpha-3+\mathrm{sc}(x,\ell)\big)=a\big(\mathrm{sc}(x,\ell)-(1+2v)\big)$. By Theorem~\ref{thm:sharp-polar}(2) some labelled basis has $\mathrm{sc}\ge1+2\vHesse+\nu/3\ge1+2v$.
+
+(2) $A_iP_i=0$ gives $A_i=Q_iA_iQ_i\preceq LQ_i$ with $Q_i=\Id-P_i$. Take the polar basis $w$ of an independent triple $J$ with $t_J^2=\Lambda(\psi,p)$, labelled by $J$. By Lemma~\ref{lem:polar-score}(1),
+\[
+ \sur\ge\alpha_{\rm H}\sum_{i\in J}s_i-L\sum_{i\in J}\big(1-\abs{\ip{w_i}{\psi_i}}^2\big)\ge\alpha_{\rm H}s-L\Big(3-\frac{\Lambda(\psi,p)}3\Big)\ge0. \qedhere
+\]
+\end{proof}
+
+Corollary~\ref{cor:isotropic-polar}(1) is sharp. For the Hesse rays with $p_i=1/9$ and $A_i=\Id-P^{\rm H}_i$, Theorem~\ref{thm:sharp-polar}(4) gives $\sur=\mathrm{sc}-1-2v<0$ for every labelled basis when $v>\vHesse$. It supersedes the isotropic visibility $463/600$ obtained from the earlier polar bound $t^2>763/100$ of \texttt{qutrit-projected-sos/Polar.md}.
+
+\subsection{Local theorems at the Hesse visibility}
+\label{sec:hesse-local}
+
+In this subsection $P_i=P^{\rm H}_i$ and $Q_i=\Id-P_i$ for $i=1,\dots,9$. Let $\mathcal J$ be the set of the $72$ independent triples of Lemma~\ref{lem:hesse-data}. For $J\in\mathcal J$ let $W_J$ be the polar basis of $(h_i)_{i\in J}$ (Definition~\ref{def:triple-data}). For $i\in J$ let $R_{Ji}$ be the projector onto the column of $W_J$ labelled by $i$, and put $R_{Ji}=0$ for $i\notin J$. Then $R_J=(R_{Ji})_{i\le9}$ is a labelled-basis measurement. Lemma~\ref{lem:polar-score}(1),(2) and Lemma~\ref{lem:hesse-data}(2) give
+\begin{equation}\label{eq:hesse-diag}
+ \tr(P_iR_{Ji})=\frac{T_{\rm H}}9=\vHesse+\alpha_{\rm H}\qquad(i\in J).
+\end{equation}
+
+Let $\mathcal H=\Herm_3^9$ with $\ip{Z}{Z'}=\sum_i\tr(Z_iZ'_i)$. Define
+\[
+ \mathcal H_0=\{Z\in\mathcal H:\tr Z_i=0,\ P_iZ_iP_i=0\ \text{for all }i\},\qquad
+ \mathcal W=\Big\{Z\in\mathcal H_0:\sum_i[P_i,Z_i]=0\Big\}.
+\]
+Let $\Gamma:\mathcal H_0\to\mathcal H_0$ be $\Gamma(Z)_i=Z_i+3Q_iZ_iQ_i$. It multiplies the plane block $Q_iZ_iQ_i$ by $4$ and leaves $\mathrm{off}_{P_i}(Z_i)$ unchanged. It is invertible. Put
+\[
+ L_{Ji}=R_{Ji}-\mathbf 1[i\in J]\,(\vHesse P_i+\alpha_{\rm H}\Id),\qquad B_J=\Gamma(L_J).
+\]
+
+\begin{lemma}[The $55$-dimensional space; written proof]\label{lem:hesse-W}
+\begin{enumerate}
+\item $\dim_\R\mathcal H_0=63$ and $\dim_\R\mathcal W=55$.
+\item For every $J\in\mathcal J$, $\sum_i[P_i,R_{Ji}]=0$.
+\item For every $J\in\mathcal J$, $L_J\in\mathcal W$ and $B_J\in\mathcal W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In an orthonormal basis adapted to $P_i$, an element of $\mathcal H_0$ in slot $i$ has the form $\left(\begin{smallmatrix}0&w^*\\w&K\end{smallmatrix}\right)$ with $w\in\C^2$ and $K$ a traceless Hermitian $2\times2$ matrix. This gives $4+3=7$ real dimensions per slot and $63$ in total. Let $\mathfrak{su}(3)$ be the traceless skew-Hermitian matrices, with the inner product $-\tr(KK')$. The map $\mathcal C(Z)=\sum_i[P_i,Z_i]$ sends $\mathcal H_0$ into $\mathfrak{su}(3)$. For $K\in\mathfrak{su}(3)$, $\tr(K\,\mathcal C(Z))=\sum_i\tr([K,P_i]Z_i)$. The tuple $([K,P_i])_i$ lies in $\mathcal H_0$: $[K,P_i]$ is Hermitian and traceless, and $P_i[K,P_i]P_i=0$. Hence $\mathcal W=\ker\mathcal C$ is the orthogonal complement in $\mathcal H_0$ of $\{([K,P_i])_i:K\in\mathfrak{su}(3)\}$. The map $K\mapsto([K,P_i])_i$ is injective: if $K$ commutes with every $P_i$, it commutes with $\Herm_3$ by Lemma~\ref{lem:hesse-data}(3), hence with $M_3(\C)=\Herm_3+i\Herm_3$, so $K$ is scalar and traceless, hence $0$. So the complement has dimension $8$ and $\dim\mathcal W=55$.
+
+(2) For a unitary $V$, the tuple $(VR_{Ji}V^*)_i$ is again a labelled-basis measurement with labels in $J$. By Lemma~\ref{lem:polar-score}(2) and Lemma~\ref{lem:hesse-data}(1), $f(V)=\sum_i\tr(P_iVR_{Ji}V^*)\le T_{\rm H}/3=f(\Id)$. For skew-Hermitian $K$ the function $s\mapsto f(e^{sK})$ has a maximum at $s=0$, so its derivative $\sum_i\tr(P_i[K,R_{Ji}])=\tr\big(K\sum_i[R_{Ji},P_i]\big)$ vanishes. The matrix $A=\sum_i[R_{Ji},P_i]$ is skew-Hermitian. The choice $K=A$ gives $\tr(A^2)=-\norm A_F^2=0$.
+
+(3) For $i\in J$, $\tr L_{Ji}=1-\vHesse-3\alpha_{\rm H}=0$, and $P_iL_{Ji}P_i=(\tr(P_iR_{Ji})-\vHesse-\alpha_{\rm H})P_i=0$ by \eqref{eq:hesse-diag}. For $i\notin J$, $L_{Ji}=0$. Since $[P_i,P_i]=[P_i,\Id]=0$, part~(2) gives $\sum_i[P_i,L_{Ji}]=0$. The map $\Gamma$ preserves the trace condition, because $\tr(Q_iZQ_i)=\tr Z-\tr(P_iZP_i)=0$ on $\mathcal H_0$. It preserves the condition $P_iZP_i=0$. It preserves the commutator condition, because $[P_i,Q_iZQ_i]=0$.
+\end{proof}
+
+\begin{proposition}[Frame estimate for the $72$ polar bases; computer-assisted (exact)]\label{prop:hesse-frame}
+\[
+ \sum_{J\in\mathcal J}B_J=0\qquad\text{and}\qquad
+ \sum_{J\in\mathcal J}\ip{B_J}{Z}^2\ge\Big(\frac9{10}\Big)^2\norm Z_F^2\quad\text{for all }Z\in\mathcal W .
+\]
+Consequently $\sum_JL_J=0$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathsf K$ be the $72\times72$ Gram matrix $\mathsf K_{JJ'}=\ip{B_J}{B_{J'}}$, and let $\mathcal A:\R^{72}\to\mathcal W$, $\mathcal A(c)=\sum_Jc_JB_J$. Then $\mathcal A^*\mathcal A=\mathsf K$, and $\sum_J\ip{B_J}{Z}^2=\ip{Z}{\mathcal A\mathcal A^*Z}$. The verifier establishes two facts.
+\begin{enumerate}
+\item[(a)] $\sum_JB_J=0$ exactly.
+\item[(b)] $\mathsf K$ has at least $55$ eigenvalues larger than $41/50-72/10^6>81/100$.
+\end{enumerate}
+By Lemma~\ref{lem:hesse-W}(3), $\operatorname{rank}\mathsf K\le\dim\mathcal W=55$. With (b), $\mathsf K$ has exactly $55$ nonzero eigenvalues, all larger than $81/100$. The operator $\mathcal A\mathcal A^*$ on $\mathcal W$ has the same nonzero eigenvalues and rank $55=\dim\mathcal W$. Hence $\mathcal A\mathcal A^*\succeq(81/100)\Id$ on $\mathcal W$. The identity $\sum_JL_J=\Gamma^{-1}(\sum_JB_J)=0$ follows from (a).
+
+\emph{The computation.} The verifier is \texttt{qutrit-hesse-local/verify.py} (SHA-256 prefix \texttt{86ad2873fe0e1b58}); it reads no data file, see Section~\ref{sec:repro} and Table~\ref{tab:claim-ledger}. It works in the ring $\mathbb Z[T,\omega]$ modulo $T^3-12T^2+36T-24$ and $\omega^2+\omega+1$. An identity in this ring holds after the substitution $T=T_{\rm H}$, $\omega=e^{2\pi i/3}$, by Lemma~\ref{lem:polar-constants}(3). The verifier performs the following steps.
+\begin{enumerate}
+\item It takes the unnormalized rays $\sqrt2h_i$. For each of the $84$ triples it forms $H=V_0^*V_0=2G$ and checks $\det H\in\{0,3\}$. It finds $72$ independent triples.
+\item For an independent triple, the characteristic polynomial of $\sqrt G$ is $\lambda^3-\sqrt{T_{\rm H}}\lambda^2+e\lambda-\sqrt{3/8}$ with $e=(T_{\rm H}-3)/2$, by Lemma~\ref{lem:polar-trace}(1). Cayley--Hamilton and $\sqrt G^2=G$ give $\sqrt G(G+e\Id)=\sqrt{T_{\rm H}}\,G+\sqrt{3/8}\,\Id$. With $\sqrt{3/8}/\sqrt{T_{\rm H}}=(T_{\rm H}-6)/8$ (Lemma~\ref{lem:polar-constants}(4)), the columns of $VG^{-1/2}$ equal the columns of $Y=V_0\mathsf C\operatorname{adj}\mathsf U$ divided by $\sqrt{2T_{\rm H}}\det\mathsf U$, where $\mathsf U=4H+(T-6)\Id$ and $\mathsf C=4H+4(T-3)\Id$. The verifier checks $Y^*Y=\mathsf D\Id$ with $\mathsf D=2T(\det\mathsf U)^2$, the same element for all $72$ triples, and $\mathsf D>0$ at $T=T_{\rm H}$.
+\item It forms $36\mathsf D\,L_{Ji}$ and checks its trace and its $P_i$-block for zero. It forms the scaled rows $72\mathsf D\,B_{Ji}$ and checks $24$ occurrences per index and $\sum_JB_{Ji}=0$ in the ring. This is (a).
+\item Each entry $(72\mathsf D)^2\mathsf K_{JJ'}$ is a real element of $\mathbb Z[T]$. The verifier encloses $T_{\rm H}$ by $150$ rational bisections of $[31/4,194/25]$ and evaluates the entries and $72\mathsf D$ in interval arithmetic. It rounds each $\mathsf K_{JJ'}$ to an integer multiple $y_{JJ'}/10^6$ and checks $\abs{\mathsf K_{JJ'}-y_{JJ'}/10^6}\le10^{-6}$.
+\item It runs fraction-free symmetric elimination on the integer matrix $(y_{JJ'}-820000\,\delta_{JJ'})$. Every division is checked to be exact, and every leading principal minor is nonzero. The signs of consecutive minor ratios give the inertia $(55,17)$ by Sylvester's law. So the rounded matrix minus $(41/50)\Id$ has $55$ positive eigenvalues. The rounding error has Frobenius norm at most $72\cdot10^{-6}$. Weyl's inequality gives (b).
+\end{enumerate}
+\end{proof}
+
+\paragraph{Independent recomputation.} Part~D of \texttt{tools/polar\_constants.py} rebuilds the $72$ rows from a different polar formula. With $\beta=b_{\rm H}$, the root in $(3,4)$ of $\beta^3-9\beta-9$, one has $T_{\rm H}=2\beta^2/3$, and the polar columns are proportional to the columns of $V_0\big(3G_0+(2\beta^2-9)\Id\big)\operatorname{adj}(2\beta G_0+3\Id)$, $G_0=V_0^*V_0$ (the formula of \texttt{free-mass-cover/ladder/Ladder.md}). The tool works in $\Q(\beta)(\omega)$ with exact rational coefficients. It checks orthonormality, that $V_0^*Y$ is positive definite (so $Y$ is a positive multiple of the polar factor), equation~\eqref{eq:hesse-diag}, Lemma~\ref{lem:hesse-W}(2) and (3) for each row, and the zero sums of $B$ and $L$. It encloses each Gram entry with width below $10^{-40}$, rounds to multiples of $10^{-15}$, and computes inertias by exact integer elimination. The $55$th eigenvalue of $\mathsf K$ lies in $[0.83184188,0.83184257]$. This is above the value $81/100$ used in Proposition~\ref{prop:hesse-frame}. The tool also confirms the eigenvalue counts of the floating-point diagnostic \texttt{qutrit-hesse-local/rank.log} for the Gram matrix of the rows $L_J$ at six thresholds.
+
+\begin{theorem}[Local theorems at the exact Hesse visibility; computer-assisted (exact)]\label{thm:hesse-local}
+Let $P_i=P^{\rm H}_i$.
+\begin{enumerate}
+\item[(1)] \emph{Input measurements, Frobenius norm on the effect tuple.} Let $E=(E_i)_{i\le9}$ be a measurement on $\C^3$ with nine outcomes. Suppose that there are a unitary $U$ and a permutation $\pi$ of $\{1,\dots,9\}$ with
+\[
+ \Big(\sum_{i=1}^9\norm{UE_{\pi(i)}U^*-P_i/3}_F^2\Big)^{1/2}\le\frac1{270}.
+\]
+Then $\Dv{\vHesse}{E}\in\Sim_3(\{1,\dots,9\})$. No condition is imposed on the ranks or the traces of the $E_i$. The simulation is a convex combination of the $72$ rotated polar measurements and the nine constant labelled-basis measurements.
+\item[(2)] \emph{Dual contact rays, operator norm on each projector.} Let $X_1,\dots,X_9$ be rank-one projectors on $\C^3$. Suppose that there are a unitary $U$ and a permutation $\pi$ with $\max_i\norm{UX_{\pi(i)}U^*-P_i}_{\rm op}\le1/50$. Let $A_i\succeq0$ with $A_iX_i=0$ and $s_i=\tr A_i$. Then some labelled basis with labels in $\{1,\dots,9\}$ has $\sur\ge0$ at the offset $\alpha_{\rm H}$, computed with the costs $A_i$. It can be taken to be a rotated Hesse polar basis. No condition on weights, traces, isotropy or tightness of the $X_i$ is imposed.
+\end{enumerate}
+\end{theorem}
+
+The two radii measure different objects. In part~(1), $1/270$ bounds the Frobenius distance of the input measurement $E$ to $E^{\rm H}$, summed over the nine effects. In part~(2), $1/50$ bounds the operator distance of each dual contact ray $X_i$ to $P_i$. Part~(2) applies to every contact system (Definition~\ref{def:contact-system}) with nine contact rays in this ball. Such a system is not in strict failure at $\vHesse$. Neither part covers configurations outside its ball.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hesse-local}(1)]
+Relabel by $\pi$ and choose $U_0$ that minimizes $\sum_i\norm{U_0E_iU_0^*-P_i/3}_F^2$; the unitary group is compact. Replace $E$ by $U_0EU_0^*$. Simulability is invariant under a common unitary, because $D_v$ commutes with it and it maps labelled bases to labelled bases. Let $\epsilon\le1/270$ be the minimal distance.
+
+\emph{Stationarity.} The distance equals $\sum_i(\norm{E_i}_F^2+1/9)-\tfrac23\sum_i\tr(P_iE_i)$, and the last sum is maximal at the identity rotation. Differentiating along $e^{sK}$ for skew-Hermitian $K$ gives $\sum_i\tr(K[E_i,P_i])=0$, hence $\sum_i[P_i,E_i]=0$ as in Lemma~\ref{lem:hesse-W}(2).
+
+\emph{Decomposition.} Put $d_i=\tr(Q_iE_i)/2\ge0$, $d=\sum_id_i$, $O_i=\mathrm{off}_{P_i}(E_i)$ and $H_i=Q_iE_iQ_i-d_iQ_i$. Since $Q_iP_i=0$, Cauchy--Schwarz gives
+\[
+ d=\tfrac12\sum_i\tr\big(Q_i(E_i-P_i/3)\big)\le\tfrac12\sqrt2\sum_i\norm{E_i-P_i/3}_F\le\tfrac{\sqrt{18}}2\,\epsilon\le3\epsilon .
+\]
+The parts $O_i$ and $H_i$ are the orthogonal projections of $E_i-P_i/3$ onto the off-diagonal block and onto the traceless plane block. Hence $\sum_i(\norm{O_i}_F^2+\norm{H_i}_F^2)\le\epsilon^2$. Put $Z=\vHesse\,\Gamma(O+H)=\vHesse(O+4H)$. Then $\norm Z_F\le4\vHesse\epsilon$. Also $Z\in\mathcal W$: the trace and $P_i$-block conditions hold by construction, and $\sum_i[P_i,Z_i]=\vHesse\sum_i[P_i,O_i]=\vHesse\sum_i[P_i,E_i]=0$, because $P_iE_iP_i$ and $Q_iE_iQ_i$ commute with $P_i$.
+
+\emph{Coefficients.} By Proposition~\ref{prop:hesse-frame}, $\mathcal A\mathcal A^*\succeq(81/100)\Id$ on $\mathcal W$. The minimum-norm solution $c=\mathcal A^*(\mathcal A\mathcal A^*)^{-1}Z$ of $\sum_Jc_JB_J=Z$ satisfies $\norm c_2\le(10/9)\norm Z_F$. It lies in $(\ker\mathcal A)^\perp$. The all-ones vector lies in $\ker\mathcal A$ by Proposition~\ref{prop:hesse-frame}, so $\sum_Jc_J=0$. With $\vHesse<4/5$ and $\epsilon\le1/270$,
+\[
+ \norm c_\infty\le\frac{10}9\cdot4\cdot\frac45\cdot\frac1{270}=\frac{32}{2430}<\frac{1-3/270}{72}\le\frac{1-d}{72}.
+\]
+Applying $\Gamma^{-1}$ gives $\sum_Jc_JL_J=\vHesse(O+H)$.
+
+\emph{The mixture.} Use the weight $(1-d)/72+c_J>0$ on the labelled-basis measurement $R_J$ for each $J\in\mathcal J$, and the weight $d_i$ on the labelled basis with all three columns labelled $i$. The weights are nonnegative and sum to $(1-d)+0+d=1$. Let $F$ be the resulting measurement. Apply the slotwise map $\Psi_i(X)=X-\tr(X)(\vHesse P_i+\alpha_{\rm H}\Id)$. It maps $R_{Ji}$ to $L_{Ji}$, and it maps the constant effect $\Id$ in slot $i$ to $\vHesse(\Id-3P_i)$, since $1-3\alpha_{\rm H}=\vHesse$. Using $\sum_JL_J=0$,
+\[
+ \Psi_i(F_i)=\vHesse\big(O_i+H_i+d_i(\Id-3P_i)\big)=\vHesse\big(E_i-\tr(E_i)P_i\big)=\Psi_i\big(\Dv{\vHesse}{E_i}\big).
+\]
+The middle equality follows from $E_i=\tr(P_iE_i)P_i+O_i+H_i+d_iQ_i$ and $\tr E_i=\tr(P_iE_i)+2d_i$. The last equality uses $\Dv{\vHesse}{E_i}=\vHesse E_i+\alpha_{\rm H}\tr(E_i)\Id$, whose trace is $\tr E_i$. Hence $F_i-\Dv{\vHesse}{E_i}=\mu_i(\vHesse P_i+\alpha_{\rm H}\Id)$ for real $\mu_i$. Both tuples sum to $\Id$, so $\sum_i\mu_i\Dv{\vHesse}{P_i}=0$. The map $D_{\vHesse}$ is invertible (Lemma~\ref{lem:depol-algebra}) and the $P_i$ are linearly independent (Lemma~\ref{lem:hesse-data}(3)), so every $\mu_i=0$. Thus $F=\Dv{\vHesse}{E}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hesse-local}(2)]
+Relabel by $\pi$. Choose a unitary that minimizes $\sum_i(1-\tr(P_iVX_iV^*))$ and apply it to all $X_i$ and $A_i$. The surplus of a labelled basis is invariant when the basis is rotated with them. For rank-one projectors, $1-\tr(PX)=\norm{X-P}_{\rm op}^2$. Hence $e_i=1-\tr(P_iX_i)$ satisfies $E_*:=\sum_ie_i\le9/2500$.
+
+\emph{The tangent tuple.} Put $F_i=\mathrm{off}_{P_i}(X_i)=P_iX_i+X_iP_i-2P_iX_iP_i$. Stationarity of the rotation gives $\sum_i[P_i,X_i]=0$ as in part~(1), so $F\in\mathcal W$. Writing $X_i=\xi\xi^*$ and $P_i=hh^*$, one gets $\norm{F_i}_F^2=2\tr(P_iX_iQ_iX_i)=2(1-e_i)e_i$, so $\norm F_F^2\le2E_*$.
+
+\emph{The cost tuple.} Put $a_i=\tr(P_iA_i)\ge0$ and $a=\sum_ia_i$. Define $Z\in\mathcal H_0$ by $Z_i=\mathrm{off}_{P_i}(A_i)+\tfrac14\big(Q_iA_iQ_i-\tfrac12\tr(Q_iA_i)Q_i\big)$, and let $Z^0$ be its orthogonal projection onto $\mathcal W$. Since $F\in\mathcal W$ and only the off-diagonal parts pair,
+\[
+ -\ip{F}{Z^0}=-\ip FZ=-\sum_i\tr(F_iA_i)=2\sum_i(1-e_i)a_i\ge2(1-E_*)a .
+\]
+Here $A_iX_i=X_iA_i=0$ removes $\tr(A_iP_iX_i)$ and $\tr(A_iX_iP_i)$, and $P_iX_iP_i=(1-e_i)P_i$. Cauchy--Schwarz gives $2(1-E_*)a\le\sqrt{2E_*}\,\norm{Z^0}_F$.
+
+\emph{Surplus of the polar bases.} Let $b_J=-\sur$ for the labelled basis $R_J$, that is, $b_J=\sum_{i\in J}\tr\big(A_i(R_{Ji}-\alpha_{\rm H}\Id)\big)$. For $i\in J$, $\tr(B_{Ji}Z_i)=\tr(L_{Ji}A_i)$: the off-diagonal parts pair directly, the plane parts pair with the factors $4\cdot\frac14$, the scalar part of $Q_iA_iQ_i$ pairs with $\tr(Q_iL_{Ji}Q_i)=0$, and $P_iL_{Ji}P_i=0$. Since $B_J\in\mathcal W$,
+\[
+ b_J=\ip{B_J}{Z^0}+\vHesse h_J,\qquad h_J=\sum_{i\in J}a_i .
+\]
+Suppose $b_J>0$ for all $J$. Each index lies in $24$ triples, and $\sum_JB_J=0$, so $\sum_Jb_J=24\vHesse a$. If $a=0$ this sum is $0$, a contradiction. Let $a>0$. Since $b_J>0$ and $0\le h_J\le a$,
+\[
+ \Big(\frac9{10}\Big)^2\norm{Z^0}_F^2\le\sum_J\ip{B_J}{Z^0}^2=\norm{b-\vHesse h}_2^2\le\sum_Jb_J^2+\vHesse^2\sum_Jh_J^2\le(24\vHesse a)^2+24\vHesse^2a^2=600\,\vHesse^2a^2 .
+\]
+The cross term was dropped because $b_Jh_J\ge0$, and $\sum_Jh_J^2\le a\sum_Jh_J=24a^2$. Combining with the bound from the tangent tuple gives $2(81/100)(1-E_*)^2\le600\,\vHesse^2E_*$. The left side decreases and the right side increases in $E_*$. At $E_*=9/2500$ and with $\vHesse<4/5$, the right side is less than $1.39$ and the left side is greater than $1.60$. This contradiction shows $b_J\le0$, that is $\sur\ge0$, for some $J$.
+\end{proof}
+
+\begin{corollary}[Exact threshold of the Hesse measurement]\label{cor:hesse-threshold}
+$\vstar(E^{\rm H})=\vHesse$. Consequently $v_3\le\vHesse$. The upper bound $\vstar(E^{\rm H})\le\vHesse$ has a \textbf{written proof}. The lower bound is the case $\epsilon=0$ of Theorem~\ref{thm:hesse-local}(1). It uses only the exact identity $\sum_JL_J=0$: the uniform mixture of the $72$ measurements $R_J$ equals $\Dv{\vHesse}{E^{\rm H}}$ (\textbf{computer-assisted (exact)}).
+\end{corollary}
+
+\begin{proof}
+Suppose $\Dv{v}{E^{\rm H}}=\sum_\lambda q_\lambda\Pi^{x_\lambda,\ell_\lambda}$ with $q_\lambda\ge0$ and $\sum_\lambda q_\lambda=1$. Pair both sides with $(Q_i)_i$. On the left, $\tr\big(Q_i\Dv{v}{P_i/3}\big)=2(1-v)/9$, with total $2(1-v)$. On the right, each labelled basis gives $\sum_j(1-\abs{\ip{x_j}{h_{\ell(j)}}}^2)=3-\mathrm{sc}(x,\ell)\ge3-(1+2\vHesse)$ by Theorem~\ref{thm:sharp-polar}(4). Hence $2(1-v)\ge2(1-\vHesse)$, that is $v\le\vHesse$. For the lower bound take $E=E^{\rm H}$, $U=\Id$ and $\pi=\mathrm{id}$ in Theorem~\ref{thm:hesse-local}(1). Then $\epsilon=0$, $d=0$ and $c=0$, so the mixture is $\tfrac1{72}\sum_JR_J$. The bound $v_3\le\vstar(E^{\rm H})$ is Definition~\ref{def:universal-visibility}.
+\end{proof}
+
+\begin{remark}[Relation to prior work]\label{rem:hesse-threshold-prior}
+Corollary~\ref{cor:hesse-threshold} is not new as a statement. Cobucci et al.~\cite{Cobucci2026} gave an explicit projective simulation of $\Dv{\vHesse}{E^{\rm H}}$, and the catalogue records a rigorous proof of the matching upper bound by Wang~\cite{Wang2026WH}. The proof above is an independent derivation from Theorems~\ref{thm:sharp-polar} and~\ref{thm:hesse-local}. It is part of the work in progress of Part~III.
+\end{remark}
+
+\subsection{Polar stability}
+\label{sec:polar-stability}
+
+Put $r=10^{-4}$ and $\eta=r^2=10^{-8}$.
+
+\begin{theorem}[Polar stability; written proof]\label{thm:polar-stability}
+Let $(\psi_i,p_i)_{i\le n}$ be contact rays and contact weights with $n\le9$. Suppose that $t_J^2\le T_{\rm H}+\eta$ for every independent triple $J$. Then $n=9$, $\abs{p_i-1/9}\le4r/3$ for all $i$, and there are a unitary $U$ and a permutation $\pi$ with
+\[
+ \max_i\norm{P_i-UP^{\rm H}_{\pi(i)}U^*}_{\rm op}<\frac1{50}.
+\]
+\end{theorem}
+
+\begin{corollary}[Cost criterion at the exact visibility; computer-assisted (exact)]\label{cor:polar-cost}
+Let $(P_i,p_i,A_i)_{i\le n}$ be a contact system in $d=3$ with $n\le9$. Let $L=\max_i\norm{A_i}_{\rm op}$ and let $s$ be the sum of the three smallest traces $s_i$. If
+\begin{equation}\label{eq:polar-cost}
+ L\,(9-T_{\rm H}-\eta)\le(1-\vHesse)\,s ,
+\end{equation}
+then some labelled basis has $\sur\ge0$ at $\vHesse$. In particular $6L\le(1+8\cdot10^{-9})\,s$ suffices. No condition on the geometry of the contact rays is imposed.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:polar-cost}]
+If every independent triple has $t_J^2\le T_{\rm H}+\eta$, Theorem~\ref{thm:polar-stability} puts the nine contact rays in the ball of Theorem~\ref{thm:hesse-local}(2), which gives a labelled basis with $\sur\ge0$ for any costs. Otherwise some independent triple has $t_J^2>T_{\rm H}+\eta$. Its polar basis has squared sine error $\sum_{i\in J}(1-\abs{\ip{w_i}{\psi_i}}^2)<3-(T_{\rm H}+\eta)/3$ by Lemma~\ref{lem:polar-score}(1). As in Corollary~\ref{cor:isotropic-polar}(2), $\sur\ge\alpha_{\rm H}s-L\big(3-(T_{\rm H}+\eta)/3\big)$, which is nonnegative by \eqref{eq:polar-cost}. For the simpler condition, $9-T_{\rm H}=6(1-\vHesse)$ and $9-T_{\rm H}<5/4$. So $1/(1-\eta/(9-T_{\rm H}))>1+\eta/(9-T_{\rm H})>1+8\cdot10^{-9}$, and $6L\le(1+8\cdot10^{-9})s$ implies \eqref{eq:polar-cost}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polar-stability}]
+All rational comparisons below are listed in Table~\ref{tab:polar-stability-constants}.
+
+\emph{Step 1: moment gap.} Put $\tau=T_{\rm H}+\eta$ and $f(S)=(S-3/4+b(\tau))^2/(4\tau)$. By Theorem~\ref{thm:sharp-polar}(1), $T_{\rm H}+\nu\le\Lambda\le T_{\rm H}+\eta$, so $\nu\le\eta$. Lemma~\ref{lem:polar-trace}(3) gives $D\le f(S)$ for every draw. The expansion in \eqref{eq:averaged} uses only Lemma~\ref{lem:det-moments}(3),(5), so $4\tau\,\mathbb E[Df(S)]\le3\nu-2b(\tau)\nu+\tfrac29b(\tau)^2$. With Lemma~\ref{lem:det-moments}(6), $b_{\rm H}\le b(\tau)\le b_{\rm H}+5\eta/2$ and $\tfrac29b_{\rm H}^2=T_{\rm H}/3$,
+\[
+ 0\le4\tau\,\mathbb E[D(f(S)-D)]\le\tfrac29\big(b_{\rm H}+\tfrac52\eta\big)^2+(3-2b_{\rm H})\nu-4\tau\big(\tfrac1{12}+5\nu^2\big)
+ \le\eta\Big(\frac{10}9b_{\rm H}-\frac13+\frac{25}{18}\eta\Big)\le4\eta .
+\]
+The last steps drop $(3-2b_{\rm H})\nu\le0$ and $-20\tau\nu^2\le0$.
+
+\emph{Step 2: weights and overlaps.} Pad to nine positions. By \eqref{eq:nu-split}, $\frac9{16}(p_a-\frac19)^2\le\nu\le r^2$, so $\abs{p_a-1/9}\le4r/3$. Put $p_-=1/9-4r/3$ and $p_+=1/9+4r/3$. Then $0.11<p_-\le p_a\le p_+<0.112$. All nine positions are positive, so $n=9$. For $a\neq b$ put $\delta_{ab}=\abs{x_{ab}-1/4}$. Since $p_ap_b>1/100$, \eqref{eq:nu-split} gives $\sum_{a\neq b}\delta_{ab}^2\le100r^2$ over ordered pairs. So $2\delta_{ab}^2\le100r^2$, $\delta_{ab}<10r$ and $x_{ab}\in(0.249,0.251)$. For three distinct indices, $\abs{S-3/4}<30r$.
+
+\emph{Step 3: determinant bands.} For $\abs{S-3/4}\le30r$, $0<f'(S)=(S-3/4+b(\tau))/(2\tau)<0.23$. At $S=3/4$, $f=b(\tau)^2/(4\tau)$. The bounds $b(\tau)^2/(4\tau)\le(b_{\rm H}+5\eta/2)^2/(4T_{\rm H})$ and $b(\tau)^2/(4\tau)\ge b_{\rm H}^2/(4\tau)=\tfrac38\,T_{\rm H}/\tau$ give $\abs{f(3/4)-3/8}\le\eta$. Hence $\abs{f(S)-3/8}<\eta+0.23\cdot30r<0.0007$ for three distinct indices. An unordered triple of distinct indices has probability at least $6p_-^3$. Step~1 and $D(f-D)\ge0$ give $D(f-D)\le\eta/(6p_-^3T_{\rm H})<25\eta$ for each such triple. Call a triple \emph{small} if $D<0.18$ and \emph{large} otherwise. A small triple has $f-D>0.3743-0.18$, so $D<130\eta$. A large triple has $f-D\le25\eta/0.18<140\eta$, so $0.374<D<0.376$.
+
+\emph{Step 4: pair counts.} For $a\neq b$, Lemma~\ref{lem:det-moments}(2) gives $\sum_kp_kD_{abk}=(1-x_{ab})/3\in[0.749/3,0.751/3]$. The terms $k\in\{a,b\}$ vanish. If at most five of the seven other $k$ were large, the sum would be at most $5p_+\cdot0.376+7p_+\cdot130\eta<0.749/3$. If all seven were large, it would be at least $7p_-\cdot0.374>0.751/3$. Hence every pair lies in exactly one small triple and in six large ones.
+
+\emph{Step 5: rounding the cyclic phases.} For $a\neq b$ put $g_{ab}=\ip{\psi_a}{\psi_b}\neq0$ and $z_{ab}=g_{ab}/\abs{g_{ab}}$, so $z_{ba}=\bar z_{ab}$. For an ordered triple put $\zeta_{abc}=z_{ab}z_{bc}z_{ca}$. Then $B=\sqrt{x_{ab}x_{bc}x_{ca}}\,\zeta_{abc}$, so
+\[
+ \Real\zeta_{abc}=\frac{D+S-1}{2\sqrt{x_{ab}x_{bc}x_{ca}}},\qquad 0.248<2\sqrt{x_{ab}x_{bc}x_{ca}}<0.252 .
+\]
+\emph{Large triples.} Let $\mathsf h(x,y,z)=(f(S)+S-1)/(2\sqrt{xyz})$ on $[0.249,0.251]^3$, with $S=x+y+z$. Replacing $D$ by $f$ changes $\Real\zeta$ by at most $140\eta/0.248$. The partial derivative $\partial_x\mathsf h=(f'(S)+1)/(2\sqrt{xyz})-(f(S)+S-1)/(4x\sqrt{xyz})$ is a difference of two positive terms. The first is less than $1.23/0.248<5$. The second is less than $0.13/(0.248\cdot2\cdot0.249)<5$, because $0<f+S-1<0.13$. So $\abs{\partial\mathsf h}<5$. At the centre, $\mathsf h=4f(3/4)-1$ differs from $1/2$ by at most $4\eta\le\eta/0.248$. The mean value theorem gives
+\[
+ \abs{\Real\zeta_{abc}-\tfrac12}\le5(\delta_{ab}+\delta_{bc}+\delta_{ca})+\frac{141\eta}{0.248}\le5(\delta_{ab}+\delta_{bc}+\delta_{ca})+600\eta<0.016 .
+\]
+Define $\rho_{abc}=e^{\pm i\pi/3}$ with the sign of $\Imag\zeta_{abc}$, and $q_{abc}=\abs{\zeta_{abc}-\rho_{abc}}$. The chord is at most the arc, and $\abs{\arccos'(u)}=(1-u^2)^{-1/2}<1.25$ for $\abs u\le0.516$. Hence $q_{abc}\le7(\delta_{ab}+\delta_{bc}+\delta_{ca})+800\eta$.
+
+\emph{Small triples.} Here $\Real\zeta_{abc}\le(130\eta+0.753-1)/0.252<-0.979$. Put $\rho_{abc}=-1$. Then $q_{abc}^2=2+2\Real\zeta_{abc}<0.042<0.21^2$.
+
+Reversing the orientation conjugates $\zeta$ and $\rho$, so $q$ depends only on the unordered triple; write $q_J$.
+
+\emph{Cocycle.} For four distinct indices, $\zeta_{abc}=\zeta_{abd}\zeta_{bcd}\zeta_{cad}$, because $z_{ed}z_{de}=1$. Let $\{a,b,c\}$ be small and $d\notin\{a,b,c\}$. Each of $\{a,b,d\},\{b,c,d\},\{c,a,d\}$ contains a pair of $\{a,b,c\}$ and is therefore large by Step~4. The product $\rho_{abd}\rho_{bcd}\rho_{cad}$ is an odd power of $e^{i\pi/3}$. For unimodular numbers, $\abs{\prod_k\zeta_k-\prod_k\rho_k}\le\sum_k\abs{\zeta_k-\rho_k}$. Hence the product lies within $0.21+3(7\cdot30r+800\eta)<1$ of $-1$. The odd sixth roots $e^{\pm i\pi/3}$ have distance $\sqrt3$ from $-1$, so the product is $-1=\rho_{abc}$. Therefore $q_{abc}\le q_{abd}+q_{bcd}+q_{cad}$.
+
+\emph{Averaging.} Squaring gives $q_{abc}^2\le3(q_{abd}^2+q_{bcd}^2+q_{cad}^2)$. Average over the six choices of $d$ and sum over small triples. A large triple $K$ occurs in the resulting double sum only through a pair $e\subset K$, the unique small triple containing $e$, and $d=K\setminus e$. So it occurs at most three times, and
+\[
+ \sum_{\text{small}}q_J^2\le\frac36\cdot3\sum_{\text{large}}q_K^2=\frac32\sum_{\text{large}}q_K^2 .
+\]
+There are at most $84$ triples, and each pair lies in seven. By the triangle inequality in $\ell^2$ and $(\sum_{e\subset K}\delta_e)^2\le3\sum_{e\subset K}\delta_e^2$,
+\[
+ \Big(\sum_{\text{large}}q_K^2\Big)^{1/2}\le7\Big(3\cdot7\sum_{\{a,b\}}\delta_{ab}^2\Big)^{1/2}+800\sqrt{84}\,\eta\le7\sqrt{1050}\,r+8000\eta<230r .
+\]
+Hence $\sum_Jq_J^2\le\frac52(230r)^2$. Each triple contains three indices, so some index $h$ satisfies $\sum_{J\ni h}q_J^2\le\frac13\sum_Jq_J^2$. Counting ordered pairs,
+\[
+ \sum_{\substack{i\neq j\\ i,j\neq h}}q_{hij}^2\le\frac23\cdot\frac52(230r)^2<(300r)^2 .
+\]
+
+\emph{Step 6: a Hesse Gram matrix.} Multiply each $\psi_i$, $i\neq h$, by a unimodular number so that $g_{hi}>0$. This changes neither the projectors nor any $\zeta$. Now $z_{hi}=1$ and $z_{ij}=\zeta_{hij}$ for $i,j\neq h$. Define the Hermitian $9\times9$ matrix $\widehat G$ by $\widehat G_{ii}=1$, $\widehat G_{hi}=\widehat G_{ih}=1/2$ and $\widehat G_{ij}=\rho_{hij}/2$ for distinct $i,j\neq h$. Let $G=(g_{ij})$ be the Gram matrix of the nine columns. Since $\abs{\sqrt{x}-1/2}=\abs{x-1/4}/(\sqrt x+1/2)\le\delta/0.99$,
+\[
+ \norm{\widehat G-G}_F\le\frac{1}{0.99}\Big(\sum_{a\neq b}\delta_{ab}^2\Big)^{1/2}+\frac12\Big(\sum_{i,j\neq h}q_{hij}^2\Big)^{1/2}<11r+150r<0.017 .
+\]
+Let $V=[\psi_1\cdots\psi_9]$. The frame identity $V\mathrm{diag}(p)V^*=\Id/3$ gives $G\,\mathrm{diag}(p)\,G=G/3$, so $G^2-3G=G(\Id-9\,\mathrm{diag}(p))G$. Also $\norm G_{\rm op}=\norm{VV^*}_{\rm op}\le1/(3p_-)<3.01$ and $\max_a\abs{1-9p_a}\le12r$. With $\Delta=\widehat G-G$,
+\[
+ \norm{\widehat G^2-3\widehat G}_{\rm op}\le12r\,(3.01)^2+(2\cdot3.01+0.017+3)\cdot0.017<0.165<\tfrac14 .
+\]
+The entries of $\widehat G$ lie in $\tfrac12\mathbb Z[\omega]$, because the sixth roots of unity lie in $\mathbb Z[\omega]$. So the entries of $\widehat G^2-3\widehat G$ lie in $\tfrac14\mathbb Z[\omega]$. A nonzero element $a+b\omega$ of $\mathbb Z[\omega]$ has $\abs{a+b\omega}^2=a^2-ab+b^2\ge1$. Each entry has modulus at most the operator norm, which is less than $1/4$. Hence $\widehat G^2=3\widehat G$. So $\widehat G/3$ is an orthogonal projector of rank $\tr\widehat G/3=3$, and $\widehat G=\Phi^*\Phi$ for some $\Phi\in\C^{3\times9}$ with $\Phi\Phi^*=3\Id$. Its columns $\phi_a$ are unit vectors with pairwise squared overlaps $1/4$ and $\sum_a\phi_a\phi_a^*=3\Id$. For three distinct indices the cyclic product of entries of $\widehat G$ is $1/8$ times a product of one or three odd sixth roots of unity, hence $1/8$ times an odd sixth root. So the Gram determinant is $1/4+\tfrac14\Real(\cdot)\in\{0,3/8\}$. Lemma~\ref{lem:hesse-rigidity} identifies the $\phi_a$ with the Hesse rays up to a unitary, phases and a permutation.
+
+\emph{Step 7: alignment.} Let $\mathsf P=\widehat G/3$, the orthogonal projector onto the row space of $\Phi$. Put $C=V\Phi^*/3$ and let $A$ be a unitary polar factor of $C$. Since $V\Phi^*\Phi/3=C\Phi$,
+\[
+ V-A\Phi=V(\Id-\mathsf P)+(C-A)\Phi .
+\]
+The rows of the first term lie in the range of $\Id-\mathsf P$, and the rows of the second lie in the range of $\mathsf P$. So the two terms are orthogonal in the Frobenius inner product. First, $V^*V(\Id-\mathsf P)=(G-\widehat G)(\Id-\mathsf P)$ because $\widehat G(\Id-\mathsf P)=\widehat G-\widehat G^2/3=0$. From $V\mathrm{diag}(p)V^*=\Id/3$ and $p\le p_+$ follows $VV^*\succeq\Id/(3p_+)\succ2\Id$. Hence $2\norm{V(\Id-\mathsf P)}_F^2\le\norm{V^*V(\Id-\mathsf P)}_F^2\le\norm{G-\widehat G}_F^2$. Second, $C^*C=\Phi G\Phi^*/9$ and $\Phi\widehat G\Phi^*/9=(\Phi\Phi^*)^2/9=\Id$, so $C^*C-\Id=\Phi(G-\widehat G)\Phi^*/9$ and $\norm{C^*C-\Id}_F\le\norm{G-\widehat G}_F/3$. With the singular values $\sigma_k\ge0$ of $C$, $\norm{C-A}_F^2=\sum_k(\sigma_k-1)^2\le\sum_k(\sigma_k^2-1)^2$. Hence
+\[
+ \norm{V-A\Phi}_F^2\le\Big(\frac12+\frac13\Big)\norm{G-\widehat G}_F^2<\frac56(0.017)^2<\Big(\frac1{50}\Big)^2 .
+\]
+For unit vectors $\xi,\zeta'$, $\norm{\xi\xi^*-\zeta'\zeta'^*}_{\rm op}=(1-\abs{\ip\xi{\zeta'}}^2)^{1/2}\le\norm{\xi-\zeta'}$. So $\norm{P_a-A\phi_a\phi_a^*A^*}_{\rm op}<1/50$ for every $a$. Together with Step~6 this proves the theorem.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+Inequality & Role & Checked by \\
+\hline
+$\tfrac{10}9b_{\rm H}-\tfrac13+\tfrac{25}{18}\eta<4$ & Step 1 & C, T \\
+$\tfrac9{16}(4r/3)^2=\eta$, $0.11<p_-$, $p_+<0.112$ & Step 2 & C, T \\
+$p_-^2>1/100$, so $\sum\delta^2<100r^2$ & Step 2 & T \\
+$1/(6p_-^3T_{\rm H})<25$ & Step 3 & C, T \\
+$\tfrac52(2b_{\rm H}+\tfrac52\eta)/(4T_{\rm H})<1$ and $\tfrac38/T_{\rm H}<1$ & Step 3, $\abs{f(3/4)-3/8}\le\eta$ & C, T \\
+$(b(T_{\rm H}+\eta)+30r)/(2T_{\rm H})<0.23$ & Step 3, $f'$ & C, T \\
+$\eta+0.23\cdot30r<0.0007$ & Step 3 & C, T \\
+$25/(0.3743-0.18)<130$, $25/0.18<140$, $0.3743-140\eta>0.374$ & Step 3 & C, T \\
+$5p_+\cdot0.376+7p_+\cdot130\eta<0.749/3$, $7p_-\cdot0.374>0.751/3$ & Step 4 & C, T \\
+$0.248^2<4\cdot0.249^3$, $4\cdot0.251^3<0.252^2$ & Step 5 & C, T \\
+$1.23/0.248<5$, $0.13/(0.248\cdot2\cdot0.249)<5$ & Step 5 & C, T \\
+$141/0.248<600$, $150r+600\eta<0.016$ & Step 5 & C, T \\
+$1/(1-0.52^2)<1.25^2$, $1.25\cdot5<7$, $1.25\cdot600<800$ & Step 5 & C, T \\
+$(130\eta+0.753-1)/0.252<-0.979$, $2(1-0.979)<0.21^2$ & Step 5 & C, T \\
+$0.21+3(210r+800\eta)<1$ & Step 5 & C, T \\
+$32.5^2>1050$, $10^2>84$, $7\cdot32.5\,r+8000\eta<230r$ & Step 5 & C, T \\
+$\tfrac23\cdot\tfrac52\cdot230^2<300^2$ & Step 5 & C, T \\
+$0.49^2<0.249$, $10/0.99<11$, $161r<0.017$ & Step 6 & C, T \\
+$1/(3p_-)<3.01$; $12r(3.01)^2+(9.037)(0.017)<1/4$ & Step 6 & C, T \\
+$1/(3p_+)>2$; $\tfrac56(0.017)^2<(1/50)^2$ & Step 7 & C, T \\
+$1+8\cdot10^{-9}<1/(1-\eta/(9-31/4))$ & Corollary~\ref{cor:polar-cost} & C, T \\
+\hline
+\end{tabular}
+\caption{Rational comparisons in the proof of Theorem~\ref{thm:polar-stability}. ``C'' is \texttt{qutrit-polar-stability/constants.py} (SHA-256 prefix \texttt{5f27065e73688514}); ``T'' is Part~F of \texttt{tools/polar\_constants.py}. Bounds for $T_{\rm H}$ and $b_{\rm H}$ come from Lemma~\ref{lem:polar-constants}(5).}
+\label{tab:polar-stability-constants}
+\end{table}
+
+The constants of Theorem~\ref{thm:hesse-local} are checked in the same way. The comparisons $\tfrac{10}9\cdot4\cdot\tfrac45\cdot\tfrac1{270}<(1-3/270)/72$, $600(4/5)^2(9/2500)<2(81/100)(1-9/2500)^2$ and $41/50-72/10^6>81/100$ are asserted in \texttt{qutrit-hesse-local/verify.py} and in Part~E of the package tool. With the constant $81/100$ and the exact value of $\vHesse$, the first comparison holds for all $\epsilon<1/256.8$, and the second for all operator radii below $0.0218$. These margins are recorded for information only. The theorem uses $1/270$ and $1/50$.
+
+\subsection{Scope}
+\label{sec:polar-scope}
+
+\begin{remark}[Polar objective versus simulation]\label{rem:polar-scope}
+The polar objective $\Lambda$ and the score maximum $M$ are functions of the contact rays alone. The simulation problem involves arbitrary costs. By Theorem~\ref{thm:contact-reduction}, $v_3<\vHesse$ holds if and only if some contact system with $n\le9$ is in strict failure at $\vHesse$. Its costs $A_i$ are arbitrary positive semidefinite matrices with $A_iP_i=0$.
+\begin{enumerate}
+\item Theorem~\ref{thm:sharp-polar} is a statement about the score of the best labelled basis. It excludes strict failure at $\vHesse$ only for equal isotropic costs (Corollary~\ref{cor:isotropic-polar}(1)) and for costs with $L(3-\Lambda/3)\le\alpha_{\rm H}s$ (Corollary~\ref{cor:isotropic-polar}(2)). It does not show that the Hesse measurement minimizes $\vstar$ among all measurements.
+\item Theorem~\ref{thm:hesse-local}(1) gives $\vstar(E)\ge\vHesse$ for every nine-outcome measurement $E$ in the Frobenius ball of radius $1/270$ around $E^{\rm H}$, modulo a common unitary and relabelling. It is a restricted bound in the sense of Remark~\ref{rem:kinds}.
+\item Theorem~\ref{thm:hesse-local}(2) excludes strict failure at $\vHesse$ for every contact system whose nine contact rays lie within operator distance $1/50$ of the Hesse rays, with arbitrary costs.
+\item Theorem~\ref{thm:polar-stability} and Corollary~\ref{cor:polar-cost} together show the following. A contact system in strict failure at $\vHesse$ must have an independent triple with $t_J^2>T_{\rm H}+10^{-8}$, and its costs must violate \eqref{eq:polar-cost}, in particular $6L>(1+8\cdot10^{-9})s$.
+\item No result of this section excludes contact systems with both properties in item~4. Hence none of them proves $v_3\ge\vHesse$, and none proves $v_3=\vHesse$. The only global statement about $v_3$ here is the upper bound $v_3\le\vHesse$ of Corollary~\ref{cor:hesse-threshold}. The universal lower bound proved in this paper is Theorem~\ref{thm:qutrit-1925}.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[The earlier tube of radius $1/12000$ at visibility $3/4$]\label{rem:old-tube}
+The source \texttt{qutrit-clock-84-test/theory/Tube.md} (SHA-256 prefix \texttt{681cb5b5d24985b1}) proves the following earlier statement. Let $(P_i)_{i\le9}$ be a phased SIC, that is, the Weyl--Heisenberg orbit of $(0,1,e^{i\theta})/\sqrt2$ for some real $\theta$, in any unitary coordinates and with any labelling. The Hesse rays are the member $\theta=\pi$. Let $(P'_i)_{i\le9}$ be rank-one projectors with $\sum_iP'_i=3\Id$ and $\max_i\norm{P'_i-P_i}_{\rm op}\le1/12000$. Then $\Dv{3/4}{(P'_i/3)_i}$ is a convex combination of labelled-basis measurements. The simulation transports the $84$-clock bases of the phased SIC to the perturbed rays and corrects the effects by a stochastic relabelling. The rational constants (correction at most $37/6786$, reserve at least $4/711$) are checked by \texttt{qutrit-clock-84-test/theory/certify\_tube.py} (SHA-256 prefix \texttt{2eb2f45150219fa1}). The same check is part of \texttt{qutrit-clock-84-test/verify\_clock\_84.pyz}. The written argument in \texttt{Tube.md} was not rederived for this paper.
+
+This statement differs from Theorem~\ref{thm:hesse-local} in five respects.
+\begin{enumerate}
+\item Visibility: $3/4$, not $\vHesse$.
+\item Inputs: rank-one, equal-weight measurements $(P'_i/3)_i$ only. Theorem~\ref{thm:hesse-local}(1) allows any ranks and traces.
+\item Norm: the maximum operator distance of the input projectors, at most $1/12000$. Theorem~\ref{thm:hesse-local}(1) uses the Frobenius distance of the effect tuple, at most $1/270$. Theorem~\ref{thm:hesse-local}(2) uses the operator distance of dual contact rays, at most $1/50$, and concerns costs, not inputs.
+\item Centre: the whole phased-SIC family, not only the Hesse rays.
+\item Simulators: the $84$-clock bases of the perturbed rays, not the $72$ fixed Hesse polar bases.
+\end{enumerate}
+At the Hesse centre the earlier tube is contained in the ball of Theorem~\ref{thm:hesse-local}(1). For rank-one projectors $\norm{P'_i-P_i}_F=\sqrt2\norm{P'_i-P_i}_{\rm op}$, so the tuple distance is at most $\sqrt2/12000<1/270$. The conclusion of the earlier tube at $3/4$ also follows from Theorem~\ref{thm:qutrit-1925} and Lemma~\ref{lem:mono}. It is recorded here only to keep the radii apart.
+\end{remark}
+
+\begin{remark}[Other occurrences of the number $72$]\label{rem:72}
+The $72$ polar bases of this section are indexed by the $72$ independent triples of Hesse rays. The source \texttt{free-mass-cover/ladder/Ladder.md} reports that exactly $72$ of the $84$ six-ray subsets of the Hesse rays carry a positive mixture of polar bases at $\vHesse$. Those $72$ subsets are the complements of the independent triples. That statement concerns supports of certificates on the fixed Hesse frame. It is not used here.
+\end{remark}
+
+\subsection{Replay}
+\label{sec:polar-replay}
+
+Each verifier was run as \texttt{python3 -ISB <verifier>} from an empty directory with Python~3.15.2. Logs are in \texttt{replay/agent-logs/polarhesse/} of the package.
+\begin{center}
+\small
+\begin{tabular}{llrrl}
+\hline
+Verifier & SHA-256 prefix & Exit & Time (s) & Output \\
+\hline
+\texttt{qutrit-sharp-polar/check.py} & \texttt{78f86fc09888f76c} & 0 & 0.2 & identical to \texttt{check.log} \\
+\texttt{qutrit-hesse-local/verify.py} & \texttt{86ad2873fe0e1b58} & 0 & 0.6 & inertia $(55,17)$; identical to \texttt{exact.log} \\
+\texttt{qutrit-polar-stability/constants.py} & \texttt{5f27065e73688514} & 0 & 0.1 & identical to \texttt{exact.log} \\
+\texttt{qutrit-hesse-local/rank.py} & \texttt{3c47a8d26e671e6b} & 1 & 0.1 & needs NumPy; floating point only \\
+\texttt{tools/polar\_constants.py} & \texttt{fb6d81f7e08a4182} & 0 & 20 & PASS \\
+\texttt{qutrit-clock-84-test/theory/certify\_tube.py} & \texttt{2eb2f45150219fa1} & 0 & 0.1 & tube $1/12000$ at $3/4$ \\
+\texttt{qutrit-clock-84-test/verify\_clock\_84.pyz} & \texttt{0d505a6c67317ced} & 0 & 7.5 & all checks passed \\
+\hline
+\end{tabular}
+\end{center}
+The check \texttt{check.py} imports \texttt{qutrit-three-weights/audit3.py} and, through it, files of \texttt{qutrit-anchor-lift}, \texttt{qutrit-anchor-weights}, \texttt{qutrit-trace-sos}, \texttt{qutrit-projected-sos} and \texttt{qutrit-tilted-bands}. These directories are absent from the sparse checkout. They were extracted from commit \texttt{a8257b9} with \texttt{git show} into a scratch tree with the same layout. The diagnostic \texttt{rank.py} needs NumPy, which is not installed, and it cannot run under \texttt{-I -S}. It is not part of any proof. Part~D of the package tool reproduces its eigenvalue counts in exact arithmetic. Corrupting one rational constant in an exact verifier makes it exit with status $1$. At least two such tests were run for each of \texttt{check.py}, \texttt{verify.py}, \texttt{constants.py} and the package tool, and one for \texttt{certify\_tube.py} (logs \texttt{corrupt-*.log}). Raising the shift in \texttt{verify.py} from $820000$ to $831000$ still passes, and raising it to $832000$ fails. This agrees with the bracket $[0.83184188,0.83184257]$ for the $55$th eigenvalue.

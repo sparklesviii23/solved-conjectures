@@ -1,0 +1,466 @@
+% Part I.B of the #89 argument: the qutrit bound v_3 >= 141/200.
+% Written by the qutrit141 section agent. Sources: research/hesse-n22/workspace/try
+% at commit a8257b9 (identical to ed298cb for the free-mass-cover tree).
+\section{Part I.B: the qutrit bound 141/200}
+\label{sec:qutrit-141}
+\begingroup\sloppy % local line-breaking tolerance for long exact numbers and paths
+
+This part proves the qutrit bound of issue~\#89. Sections~\ref{sec:qutrit-141},
+\ref{sec:qutrit-141-star} and~\ref{sec:qutrit-141-profiles} form one argument.
+
+\begin{theorem}[Qutrit bound]\label{thm:qutrit-141}
+Let $v=141/200$. For every finite outcome set $\Omega$ and every measurement
+$E=(E_a)_{a\in\Omega}$ on $\C^3$, the depolarized measurement
+$(\Dv{v}{E_a})_{a\in\Omega}$ lies in $\Sim_3(\Omega)$. Hence $\vstar(E)\ge 141/200$
+for every finite measurement $E$ on $\C^3$, and $v_3\ge 141/200$.
+\end{theorem}
+
+\paragraph{Status.} The proof of Theorem~\ref{thm:qutrit-141} is a written proof
+that uses exact computer-assisted certificates at the following places.
+\begin{enumerate}
+\item[(C1)] Positivity of the STAR slot effects (Lemma~\ref{lem:q141-star-cert}):
+  \textbf{computer-assisted (exact)}, Bernstein certificate in
+  \path{star_base.py}.
+\item[(C2)] Identity between the matrix of a STAR slot effect and the polynomials
+  that the certificate~(C1) tests (Lemma~\ref{lem:q141-chart}):
+  \textbf{computer-assisted (exact)}, symbolic computation in
+  \path{n22-package/tools/qutrit141_star_chart.py}. The archive does not contain
+  this check; it was added for this paper.
+\item[(C3)] The ten profile certificates (Propositions~\ref{prop:q141-middle}
+  and~\ref{prop:q141-upper}, Table~\ref{tab:qutrit141-profiles}):
+  \textbf{computer-assisted (exact)}, \path{conditional.py} and
+  \path{previous.py}.
+\end{enumerate}
+All other steps, including the rational arithmetic of the small-minimum tail
+(Lemma~\ref{lem:q141-tail}), are \textbf{written proofs}. No step uses
+floating-point arithmetic.
+
+\paragraph{Certificate archive.} All certificates are in the archive
+\path{free-mass-cover/recovery/conditional-pair/verify_conditional_pair.pyz}
+(SHA-256 prefix \texttt{75e4f4487f2c825d}, git blob \texttt{dbf0f1b5}, identical at
+commits \texttt{ed298cb} and \texttt{a8257b9}). Its entry point is the member
+\path{__main__.py} (SHA-256 \texttt{8593b9cd112d66b6}). The members are
+\path{conditional.py} (\texttt{94819e8176cd1c15}, identical to
+\path{free-mass-cover/recovery/conditional-pair/conditional.py}),
+\path{pairs.py} (\texttt{1fe6fc84f466a2a4}, identical to
+\path{free-mass-cover/fixedframe/paircover/verify.py}),
+\path{previous.py} (\texttt{348e2b6864a33af3}, identical to the member
+\path{verify.py} of
+\path{free-mass-cover/ladder/normalized-polar/verify_polar_extension.pyz}),
+\path{star_base.py} (\texttt{f3c064eb0bb0df61}, identical to
+\path{joint-certificates/qutrit-moments/check.py}), seven middle profiles
+\path{middle/*.json}, three upper profiles \path{upper/*.json}, and three notes.
+The replay command is
+\begin{center}
+\texttt{python3 -ISB <absolute path>/verify\_conditional\_pair.pyz}
+\end{center}
+run from an empty directory with assertions enabled. Section~\ref{sec:q141-replay}
+records the replay and the corruption tests.
+
+\subsection{Plan of the proof}\label{sec:q141-plan}
+
+Throughout Part~I.B the visibility is fixed:
+\[
+v=\tfrac{141}{200},\qquad \alpha=\tfrac{1-v}{3}=\tfrac{59}{600},\qquad
+\kappa=\tfrac12-\alpha=\tfrac{1+2v}{6}=\tfrac{241}{600},\qquad
+R=\tfrac{1}{\alpha}-2=\tfrac{3}{1-v}-2=\tfrac{482}{59}.
+\]
+Assume that Theorem~\ref{thm:qutrit-141} fails for some finite measurement $E$.
+Then $\Dv{v}{E}$ is not simulable, and Theorem~\ref{thm:contact-reduction} gives a
+contact system with strict failure at $v$. Let $m$ be its normalized minimum trace
+(Definition~\ref{def:normalized-minimum}). Then $0<m\le 1$, because every $s_i>0$
+and $\sum_ip_is_i=1$. The proof derives a contradiction for every value of $m$.
+It uses three strategies.
+\begin{enumerate}
+\item[(S1)] The \emph{polar pair strategy}
+  (Section~\ref{sec:q141-polar}). It samples an ordered pair of contact rays, takes
+  the polar orthonormal basis of their plane, and gives the normal line to a label of
+  least trace. Its expected surplus is $L$ (Proposition~\ref{prop:q141-pivot}).
+\item[(S2)] The same strategy conditioned on its first label $i$, the \emph{pivot}.
+  Its conditional expected surplus is at least $L_i$
+  (Proposition~\ref{prop:q141-pivot}).
+\item[(S3)] The \emph{all-distinct STAR mixture}
+  (Section~\ref{sec:qutrit-141-star}). It draws three contact labels independently,
+  keeps only draws with three distinct labels, and realizes the STAR ternary slot
+  effects as a mixture of labelled bases. Its total surplus is $\Sigma_{\mathrm{AD}}$
+  (Lemma~\ref{lem:q141-alldistinct}).
+\end{enumerate}
+Under strict failure $L<0$, $L_i<0$ for every label $i$, and $\Sigma_{\mathrm{AD}}<0$.
+The interval $0<m\le 1$ is covered in three ranges.
+\begin{itemize}
+\item $m\le 7/20$: the inequality $L<0$ alone is impossible
+  (Lemma~\ref{lem:q141-tail}).
+\item $7/20\le m\le 11/20$: seven middle profiles show that
+  $\Sigma_{\mathrm{AD}}+\eta L+\sum_ip_i\lambda_iL_i>0$ for suitable multipliers
+  $\eta\ge0$ and $\lambda_i\ge0$ (Proposition~\ref{prop:q141-middle}).
+\item $11/20\le m\le 1$: three upper profiles show that $\Sigma_{\mathrm{AD}}>0$
+  (Proposition~\ref{prop:q141-upper}).
+\end{itemize}
+Section~\ref{sec:q141-assembly} checks that these ranges cover $(0,1]$ and completes
+the proof.
+
+\subsection{Notation and pointwise inequalities}\label{sec:q141-notation}
+
+Fix a contact system $(P_i,p_i,A_i)_{i\in[n]}$ in dimension $d=3$
+(Definition~\ref{def:contact-system}): $P_i=\psi_i\psi_i^*$ are linearly independent
+rank-one projectors, $n\le 9$, $p_i>0$, $\sum_ip_iP_i=I/3$, $A_i\PSD$, $A_iP_i=0$,
+$s_i=\tr A_i>0$ and $\sum_ip_is_i=1$. Write $m=\min_is_i$. For labels $i,j$ put
+\[
+x_{ij}=\tr(P_iP_j)=\abs{\ip{\psi_i}{\psi_j}}^2,\qquad a_{ij}=\tr(A_iP_j),\qquad
+B_i=A_i-\alpha s_iI .
+\]
+Thus $x_{ii}=1$ and $a_{ii}=0$. Linear independence gives $x_{ij}<1$ for $i\ne j$.
+For a labelled basis $(x,l)$ the surplus (Definition~\ref{def:surplus}) is
+\begin{equation}\label{eq:q141-surplus-B}
+\sur(x,l)=\sum_{k=1}^3\bigl[\alpha s_{l(k)}-x_k^*A_{l(k)}x_k\bigr]
+=-\sum_{k=1}^3x_k^*B_{l(k)}x_k .
+\end{equation}
+For an ordered pair $(i,j)$ with $i\ne j$ the normalized directional costs are
+$y=a_{ij}/s_i$ and $z=a_{ji}/s_j$. Write $u=\sqrt{1-x_{ij}}$ and
+\[
+\ell(x)=\frac{1-\sqrt{1-x}}{2}\qquad(0\le x\le 1).
+\]
+
+\begin{lemma}[Tightness identities]\label{lem:q141-tight}
+\textbf{Written proof.} For every label $i$:
+\begin{enumerate}
+\item[(a)] $\sum_jp_jx_{ij}=1/3$ and $\sum_{j\ne i}p_jx_{ij}=1/3-p_i$;
+\item[(b)] $\sum_jp_ja_{ij}=\sum_{j\ne i}p_ja_{ij}=s_i/3$;
+\item[(c)] $\sum_{i,j}p_ip_jx_{ij}=1/3$ and $\sum_jp_jP_iP_j=\sum_jp_jP_jP_i=P_i/3$;
+\item[(d)] $p_i\le 1/3$, and $9p_ip_jx_{ij}\le(1-3p_i)(1-3p_j)$ for $i\ne j$;
+\item[(e)] $n\ge 3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_jp_jx_{ij}=\tr(P_i\sum_jp_jP_j)=\tr(P_i)/3=1/3$, and the term $j=i$ equals
+$p_i$. (b) $\sum_jp_ja_{ij}=\tr(A_iI/3)=s_i/3$, and $a_{ii}=0$.
+(c) $\sum_{i,j}p_ip_jx_{ij}=\tr\bigl((I/3)^2\bigr)=1/3$, and
+$\sum_jp_jP_iP_j=P_i(I/3)$.
+(d) The operator $M=p_iP_i+p_jP_j$ satisfies $M\preceq\sum_kp_kP_k=I/3$. Write
+$V=[\psi_i\ \psi_j]$ and $D=\mathrm{diag}(p_i,p_j)$. The nonzero eigenvalues of
+$M=VDV^*$ are those of $D^{1/2}V^*VD^{1/2}$. This $2\times2$ matrix has trace
+$p_i+p_j$ and determinant $p_ip_j(1-x_{ij})$. Its eigenvalues lie in $[0,1/3]$. Hence
+$p_i\le\lambda_{\max}(M)\le1/3$ and
+$(1/3-\lambda_+)(1/3-\lambda_-)\ge0$, that is,
+$1/9-(p_i+p_j)/3+p_ip_j(1-x_{ij})\ge0$. Multiplication by $9$ gives
+$(1-3p_i)(1-3p_j)\ge 9p_ip_jx_{ij}$.
+(e) The operator $\sum_ip_iP_i=I/3$ has rank $3$, and each $P_i$ has rank one.
+\end{proof}
+
+\begin{lemma}[Pointwise pair caps]\label{lem:pair-caps}
+\textbf{Written proof.} Assume strict failure (Definition~\ref{def:strict-failure}).
+Let $i\ne j$, $x=x_{ij}$, $u=\sqrt{1-x}$, $y=a_{ij}/s_i$, $z=a_{ji}/s_j$ and
+\[
+K_{ij}=(1-2\alpha)s_i-\alpha s_j .
+\]
+\begin{enumerate}
+\item[(a)] (Binary cap.) $\varphi^*(A_i-A_j)\varphi<K_{ij}$ for every unit vector
+  $\varphi\in\C^3$. In particular $0\le a_{ij}<K_{ij}$, so $K_{ij}>0$ and
+  $s_j<Rs_i$. Consequently $m\le s_k\le Rm$ for every label $k$.
+\item[(b)] (Positivity cap.) $0\le y\le 1-x$ and $0\le z\le 1-x$.
+\item[(c)] (Binary trace norm.) $\norm{B_i-B_j}_1<v(s_i+s_j)$, and
+  $s_iy+s_jz=a_{ij}+a_{ji}<v(s_i+s_j)u$.
+\item[(d)] (Sum bound.) Let $0<r\le\min(s_i/s_j,\,s_j/s_i)$. Then
+  $y+z\le(1+r)vu+(1-r)u^2$. For every $\tau>0$,
+  \[
+  y+z\le T_\tau(x):=(1+r)v\,\frac{\tau^2+1-x}{2\tau}+(1-r)(1-x).
+  \]
+\item[(e)] (Span eigenvalue constraint.)
+  $a_{ij}<K_{ij}-x\,K_{ij}^2/(K_{ij}+a_{ji})$.
+\item[(f)] (Monotone form of (e).) Let $c\ge K_{ij}/s_i$ and $\bar\omega\ge a_{ji}/s_i$.
+  Then $y<c-x\,c^2/(c+\bar\omega)$.
+\item[(g)] (Row bounds.) $\dfrac{1-v}{v(2-3p_i)}<s_i<\dfrac{1+2v}{1-v+3vp_i}$,
+  $p_is_i+(1-p_i)m\le1$, and $p_is_i+p_js_j+(1-p_i-p_j)m\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\varphi$ be a unit vector and complete it to an orthonormal basis
+$(\varphi,\varphi_2,\varphi_3)$. Give $\varphi$ the label $j$ and $\varphi_2,\varphi_3$
+the label $i$. By~\eqref{eq:q141-surplus-B} the surplus is
+$\alpha s_j-\varphi^*A_j\varphi+2\alpha s_i-\tr(A_i(I-\varphi\varphi^*))
+=-\bigl[K_{ij}-\varphi^*(A_i-A_j)\varphi\bigr]$. Strict failure makes it negative.
+This is the argument of Lemma~\ref{lem:binary-cap} with $\varphi$ in place of $\psi_j$.
+For $\varphi=\psi_j$ the term $\psi_j^*A_j\psi_j$ vanishes, so $a_{ij}<K_{ij}$. Since
+$a_{ij}\ge0$, $K_{ij}>0$, that is $s_j<\frac{1-2\alpha}{\alpha}s_i=Rs_i$. Apply this
+with $i$ a label of least trace: every $s_k$ with $k\ne i$ satisfies $s_k<Rm$. Also
+$R>1$.
+
+(b) $A_i\PSD$ and $A_i\psi_i=0$, so $A_i\preceq\lambda_{\max}(A_i)(I-P_i)\preceq
+s_i(I-P_i)$. Hence $a_{ij}\le s_i\tr((I-P_i)P_j)=s_i(1-x)$.
+
+(c) Let $Q$ be a spectral projector of $B_j-B_i$, the sum of the eigenprojectors of
+its negative eigenvalues. Choose an eigenbasis of $B_j-B_i$. Give the columns in the
+range of $Q$ the label $j$ and the others the label $i$. By~\eqref{eq:q141-surplus-B}
+the surplus is $-\tr(B_jQ)-\tr(B_i(I-Q))=-[\tr B_i+\tr((B_j-B_i)Q)]$. Here
+$\tr B_i=(1-3\alpha)s_i=vs_i$ and $\tr((B_j-B_i)Q)=-\norm{(B_j-B_i)_-}_1$, where
+$X_-$ denotes the negative part. Strict failure gives
+$\norm{(B_i-B_j)_+}_1=\norm{(B_j-B_i)_-}_1<vs_i$. Exchange $i$ and $j$:
+$\norm{(B_i-B_j)_-}_1<vs_j$. Add the two inequalities. For the second claim compute
+\[
+\tr\bigl((B_i-B_j)(P_j-P_i)\bigr)=(a_{ij}-\alpha s_i)+\alpha s_i+\alpha s_j+(a_{ji}-\alpha s_j)
+=a_{ij}+a_{ji}.
+\]
+The Hermitian matrix $P_j-P_i$ has trace $0$, rank at most $2$ and
+$\tr((P_j-P_i)^2)=2-2x$. Its eigenvalues are $\pm u$ and $0$, so
+$\norm{P_j-P_i}_\infty=u$. Hence $a_{ij}+a_{ji}\le\norm{B_i-B_j}_1\,u<v(s_i+s_j)u$.
+
+(d) Both sides are symmetric under the exchange of $(i,y)$ and $(j,z)$. Assume
+$s_i\le s_j$ and put $\rho=s_i/s_j\in[r,1]$. Divide~(c) by $s_j$:
+$\rho y+z<v(1+\rho)u$. With $y\le u^2$ from~(b),
+\[
+y+z=(\rho y+z)+(1-\rho)y< v(1+\rho)u+(1-\rho)u^2=:\phi(\rho).
+\]
+The function $\phi$ is affine with slope $vu-u^2$. If $vu\le u^2$ then
+$\phi(\rho)\le\phi(r)$. If $vu>u^2$, then~(b) gives $y+z\le2u^2$, and
+$2u^2=\phi(r)-(1+r)(vu-u^2)<\phi(r)$. In both cases $y+z\le(1+r)vu+(1-r)u^2$. Finally
+$u\le(\tau^2+u^2)/(2\tau)$ for $\tau>0$, and $(1+r)v>0$.
+
+(e) Let $\Pi=\mathrm{span}(\psi_i,\psi_j)$, a plane because $x<1$. Let $e_i\in\Pi$ be a
+unit vector orthogonal to $\psi_i$ and $e_j\in\Pi$ a unit vector orthogonal to $\psi_j$.
+Every $\varphi\in\Pi$ equals $\ip{\psi_i}{\varphi}\psi_i+\ip{e_i}{\varphi}e_i$, and
+$A_i\psi_i=0$. Hence $\varphi^*A_i\varphi=\abs{\ip{e_i}{\varphi}}^2e_i^*A_ie_i$. For
+$\varphi=\psi_j$ this gives $a_{ij}=(1-x)e_i^*A_ie_i$, because
+$\abs{\ip{e_i}{\psi_j}}^2=1-x$. So the compression of $A_i$ to $\Pi$ is
+$\beta_1e_ie_i^*$ with $\beta_1=a_{ij}/(1-x)$. In the same way the compression of $A_j$
+is $\beta_2e_je_j^*$ with $\beta_2=a_{ji}/(1-x)$. In the orthonormal basis
+$(e_i,\psi_i)$ of $\Pi$ write $e_j=\gamma e_i+\delta\psi_i$. Since $(\psi_j,e_j)$ is also
+an orthonormal basis of $\Pi$,
+$\abs{\gamma}^2=\abs{\ip{e_i}{e_j}}^2=1-\abs{\ip{e_i}{\psi_j}}^2=x$ and
+$\abs\delta^2=1-x$. The compression $M$ of $A_i-A_j$ to $\Pi$ has the matrix
+\[
+M=\begin{pmatrix}\beta_1-\beta_2\abs\gamma^2&-\beta_2\gamma\bar\delta\\
+-\beta_2\bar\gamma\delta&-\beta_2\abs\delta^2\end{pmatrix},\qquad
+\tr M=\frac{a_{ij}-a_{ji}}{1-x},\qquad \det M=-\beta_1\beta_2(1-x)=-\frac{a_{ij}a_{ji}}{1-x}.
+\]
+By~(a), $\varphi^*M\varphi<K:=K_{ij}$ for every unit $\varphi\in\Pi$. So $KI_\Pi-M$ is
+positive definite and $\det(KI_\Pi-M)=K^2-K\tr M+\det M>0$, that is
+$K^2-K(\beta_1-\beta_2)-\beta_1\beta_2(1-x)>0$. Rearrange:
+$\beta_1\bigl(K+\beta_2(1-x)\bigr)<K(K+\beta_2)$. Multiply by $1-x>0$ and insert
+$\beta_1,\beta_2$: $a_{ij}(K+a_{ji})<K\bigl(K(1-x)+a_{ji}\bigr)$. Since $K+a_{ji}>0$,
+\[
+a_{ij}<K\,\frac{K(1-x)+a_{ji}}{K+a_{ji}}=K-\frac{xK^2}{K+a_{ji}} .
+\]
+
+(f) Put $g(\kappa',\omega')=\kappa'-x\kappa'^2/(\kappa'+\omega')$ for $\kappa'>0$,
+$\omega'\ge0$. Then
+$\partial_{\kappa'}g=1-x\kappa'(\kappa'+2\omega')/(\kappa'+\omega')^2\ge1-x\ge0$ and
+$\partial_{\omega'}g=x\kappa'^2/(\kappa'+\omega')^2\ge0$. Divide~(e) by $s_i$:
+$y<g(K_{ij}/s_i,\,a_{ji}/s_i)\le g(c,\bar\omega)$, since $0<K_{ij}/s_i\le c$.
+
+(g) Multiply $a_{ij}<(1-2\alpha)s_i-\alpha s_j$ by $p_j$ and sum over $j\ne i$. By
+Lemma~\ref{lem:q141-tight}(b), $s_i/3<(1-2\alpha)(1-p_i)s_i-\alpha(1-p_is_i)$. With
+$1-2\alpha=(1+2v)/3$ and $\alpha=(1-v)/3$ this reads $\alpha<s_iv(2-3p_i)/3$, the
+lower bound. For the upper bound use (a) for the ordered pair $(j,i)$:
+$\alpha s_i<(1-2\alpha)s_j-a_{ji}\le(1-2\alpha)s_j$. Multiply by $p_j$ and sum over
+$j\ne i$: $\alpha s_i(1-p_i)<(1-2\alpha)(1-p_is_i)$. This reads
+$s_i(1-v+3vp_i)<1+2v$. The last two claims follow from $\sum_kp_ks_k=1$,
+$s_k\ge m$ and $p_i+p_j\le 2/3<1$.
+\end{proof}
+
+\subsection{The polar pair strategy}\label{sec:q141-polar}
+
+\begin{definition}[Polar basis of a pair]\label{def:q141-polar-basis}
+Let $i\ne j$ and $x=x_{ij}<1$. Rephase $\psi_j$ so that
+$\ip{\psi_i}{\psi_j}=\sqrt x\ge0$. Let $G=\begin{pmatrix}1&\sqrt x\\ \sqrt x&1\end{pmatrix}$
+be the Gram matrix and define the \emph{polar columns}
+$[\chi_i\ \chi_j]=[\psi_i\ \psi_j]\,G^{-1/2}$. Let $n_{ij}$ be a unit vector orthogonal
+to $\Pi=\mathrm{span}(\psi_i,\psi_j)$ and $N_{ij}=n_{ij}n_{ij}^*$. The \emph{polar basis}
+of $(i,j)$ is $(\chi_i,\chi_j,n_{ij})$.
+\end{definition}
+
+\begin{lemma}[Polar pair sampler]\label{lem:polar-pair}
+\textbf{Written proof.}
+\begin{enumerate}
+\item[(a)] $(\chi_i,\chi_j,n_{ij})$ is an orthonormal basis. The projectors
+  $\chi_i\chi_i^*$, $\chi_j\chi_j^*$ and $N_{ij}$ depend only on $P_i$ and $P_j$.
+\item[(b)] $\abs{\ip{\psi_i}{\chi_i}}^2=\abs{\ip{\psi_j}{\chi_j}}^2=(1+\sqrt{1-x})/2$.
+  Hence $\chi_i$ has population $\ell(x)$ on the unit vector of $\Pi$ orthogonal to
+  $\psi_i$, and
+  \[
+  \chi_i^*A_i\chi_i=\ell(x)\frac{a_{ij}}{1-x},\qquad
+  \chi_j^*A_j\chi_j=\ell(x)\frac{a_{ji}}{1-x}.
+  \]
+\item[(c)] (Normal-line identity.) For all labels $i,j$, including $i=j$,
+  \[
+  \widehat N_{ij}:=(1-x_{ij})I-P_i-P_j+P_iP_j+P_jP_i
+  \]
+  satisfies $\widehat N_{ij}=(1-x_{ij})N_{ij}$ when $i\ne j$, and $\widehat N_{ii}=0$.
+\item[(d)] (Sampler.) The weights
+  $\Pr(i,j)=\tfrac32p_ip_j(1-x_{ij})$ on ordered pairs $(i,j)\in[n]^2$ define a
+  probability distribution. It vanishes on $i=j$. Both marginals equal $(p_i)_i$. The
+  conditional distribution of the second label given the first label $i$ is
+  $\tfrac32p_j(1-x_{ij})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $(G^{-1/2})^*[\psi_i\ \psi_j]^*[\psi_i\ \psi_j]G^{-1/2}=G^{-1/2}GG^{-1/2}=I_2$, so
+$\chi_i,\chi_j$ are orthonormal and span $\Pi$. Given $P_i$ and $P_j$, the
+normalisation $\ip{\psi_i}{\psi_j}\ge0$ fixes the pair $(\psi_i,\psi_j)$ up to one
+common phase $e^{\mathrm i\phi}$ (and up to an arbitrary phase of $\psi_j$ when $x=0$,
+in which case $G=I_2$ and $\chi_j=\psi_j$). A common phase multiplies $\chi_i$ and
+$\chi_j$ by $e^{\mathrm i\phi}$. The column projectors do not change. $N_{ij}=I-Q_\Pi$
+depends only on $\Pi$.
+
+(b) $\ip{\psi_i}{\chi_i}$ is the $(1,1)$ entry of $G\,G^{-1/2}=G^{1/2}$. The matrix $G$ has
+eigenvectors $(1,\pm1)/\sqrt2$ with eigenvalues $1\pm\sqrt x$. Hence
+$(G^{1/2})_{11}=(G^{1/2})_{22}=\bigl(\sqrt{1+\sqrt x}+\sqrt{1-\sqrt x}\bigr)/2$, and its
+square is $\bigl(2+2\sqrt{1-x}\bigr)/4$. Let $e_i\in\Pi$ be the unit vector orthogonal
+to $\psi_i$. Then $\abs{\ip{e_i}{\chi_i}}^2=1-(1+\sqrt{1-x})/2=\ell(x)$. The proof of
+Lemma~\ref{lem:pair-caps}(e) gives $\varphi^*A_i\varphi=\abs{\ip{e_i}{\varphi}}^2a_{ij}/(1-x)$
+for $\varphi\in\Pi$. Put $\varphi=\chi_i$. The same argument applies to $j$.
+
+(c) Let $g=\ip{\psi_i}{\psi_j}$ and $\widetilde G=\begin{pmatrix}1&g\\ \bar g&1\end{pmatrix}$.
+The orthogonal projector onto $\Pi$ is $Q_\Pi=V\widetilde G^{-1}V^*$ with
+$V=[\psi_i\ \psi_j]$, and $\widetilde G^{-1}=(1-x)^{-1}\begin{pmatrix}1&-g\\-\bar g&1\end{pmatrix}$.
+Hence $(1-x)Q_\Pi=P_i+P_j-g\psi_i\psi_j^*-\bar g\psi_j\psi_i^*=P_i+P_j-P_iP_j-P_jP_i$,
+because $P_iP_j=\psi_i(\psi_i^*\psi_j)\psi_j^*=g\psi_i\psi_j^*$. Multiply
+$N_{ij}=I-Q_\Pi$ by $1-x$. For $i=j$: $\widehat N_{ii}=0-2P_i+2P_i=0$.
+
+(d) By Lemma~\ref{lem:q141-tight}(c), $\sum_{i,j}\tfrac32p_ip_j(1-x_{ij})=\tfrac32(1-\tfrac13)=1$.
+By Lemma~\ref{lem:q141-tight}(a), $\sum_j\tfrac32p_ip_j(1-x_{ij})=\tfrac32p_i\cdot\tfrac23=p_i$.
+The weights are symmetric in $(i,j)$ and vanish for $i=j$ since $x_{ii}=1$.
+\end{proof}
+
+\begin{lemma}[Conditional mean normal projector]\label{lem:normal-mean}
+\textbf{Written proof.} Draw $(i,j)$ from the sampler of Lemma~\ref{lem:polar-pair}(d).
+Then
+\[
+\mathbb E\bigl[N_{ij}\bigm| \text{first label } i\bigr]=\tfrac12(I-P_i),
+\qquad \mathbb E[N_{ij}]=\tfrac13 I .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:polar-pair}(c),(d) and Lemma~\ref{lem:q141-tight}(a),(c),
+\[
+\mathbb E[N_{ij}\mid i]=\sum_j\tfrac32p_j(1-x_{ij})N_{ij}=\tfrac32\sum_jp_j\widehat N_{ij}
+=\tfrac32\Bigl[\tfrac23I-P_i-\tfrac13I+\tfrac13P_i+\tfrac13P_i\Bigr]=\tfrac12(I-P_i).
+\]
+Average over $i$ with weights $p_i$: $\sum_ip_i(I-P_i)/2=(I-I/3)/2=I/3$.
+\end{proof}
+
+\begin{proposition}[Pivot inequalities]\label{prop:q141-pivot}
+\textbf{Written proof.} Fix a label $b$ with $s_b=m$. Consider the strategy that draws
+$(i,j)$ from the sampler of Lemma~\ref{lem:polar-pair}(d) and uses the polar basis
+$(\chi_i,\chi_j,n_{ij})$ with labels $(i,j,b)$. Define
+\begin{align*}
+L_i&=\alpha s_i-\kappa m+\tfrac32\sum_jp_j\bigl[\alpha(1-x_{ij})s_j-\ell(x_{ij})(a_{ij}+a_{ji})\bigr],\\
+L&=2\alpha-\tfrac{v}{3}m-3\sum_{i<j}p_ip_j\,\ell(x_{ij})(a_{ij}+a_{ji}).
+\end{align*}
+Then $\mathbb E[\sur\mid\text{first label }i]=L_i+a_{bi}/2\ge L_i$ and
+$\mathbb E[\sur]=L$. Under strict failure $L<0$ and $L_i<0$ for every label $i$.
+\end{proposition}
+
+\begin{proof}
+For a drawn pair $(i,j)$, $i\ne j$, Lemma~\ref{lem:polar-pair}(b) gives the surplus
+\[
+\sur_{ij}=\alpha(s_i+s_j+m)-\ell(x_{ij})\frac{a_{ij}+a_{ji}}{1-x_{ij}}-\tr(A_bN_{ij}).
+\]
+Condition on the first label $i$. Lemma~\ref{lem:normal-mean} gives
+$\mathbb E[\tr(A_bN_{ij})\mid i]=\tr(A_b(I-P_i))/2=(m-a_{bi})/2$. With the conditional
+weights $\tfrac32p_j(1-x_{ij})$,
+\[
+\mathbb E[\sur\mid i]=\alpha s_i+\tfrac32\sum_jp_j\bigl[\alpha(1-x_{ij})s_j-\ell(x_{ij})(a_{ij}+a_{ji})\bigr]
++\alpha m-\tfrac12(m-a_{bi})=L_i+\tfrac12a_{bi}.
+\]
+The term $j=i$ of the sum vanishes because $x_{ii}=1$ and $a_{ii}=0$. Average over $i$
+with weights $p_i$. By Lemma~\ref{lem:q141-tight}(a),(b),
+$\sum_ip_i\alpha s_i=\alpha$, $\tfrac32\sum_{i,j}p_ip_j\alpha(1-x_{ij})s_j=\alpha$ and
+$\sum_ip_ia_{bi}=s_b/3=m/3$. Each unordered pair $\{i,j\}$ occurs twice in the double
+sum. Hence
+$\mathbb E[\sur]=2\alpha-\kappa m+m/6-3\sum_{i<j}p_ip_j\ell(x_{ij})(a_{ij}+a_{ji})=L$,
+because $\kappa-1/6=1/3-\alpha=v/3$. The strategy is a finite mixture of labelled
+bases. Under strict failure every one of them has negative surplus, so every
+conditional and unconditional expectation is negative (Lemma~\ref{lem:sampling}).
+\end{proof}
+
+\begin{remark}
+The identity $\mathbb E[N_{ij}]=I/3$ alone gives the default cost $m/3$, which is the
+term $-vm/3$ in $L$. The pivot identity of Lemma~\ref{lem:normal-mean} refines it to
+the default cost $(m-a_{bi})/2\le m/2$ conditional on each pivot.
+\end{remark}
+
+\subsection{The small-minimum tail}\label{sec:q141-tail}
+
+\begin{lemma}[Polar majorant at 141/200]\label{lem:q141-majorant}
+\textbf{Written proof.} Let $B_\star=33/250$ and $C_\star=801/50000$. If $0\le x\le1$
+and $0\le y\le\min\bigl(1-x,\,v\sqrt{1-x}\bigr)$, then $\ell(x)y\le B_\star x+C_\star y$.
+\end{lemma}
+
+\begin{proof}
+The difference $B_\star x+C_\star y-\ell(x)y$ is affine in $y$. At $y=0$ it equals
+$B_\star x\ge0$. Put $u=\sqrt{1-x}\in[0,1]$, so $x=1-u^2$ and $\ell=(1-u)/2$. The
+upper endpoint is $y=u^2$ for $u\le v$ and $y=vu$ for $u\ge v$. For $u\in[0,v]$ the
+difference at $y=u^2$ is
+\[
+q_1(u)=B_\star-\bigl(B_\star+\tfrac12-C_\star\bigr)u^2+\tfrac12u^3
+=\tfrac{33}{250}-\tfrac{30799}{50000}u^2+\tfrac12u^3 .
+\]
+Its derivative $u\bigl(\tfrac32u-\tfrac{30799}{25000}\bigr)$ is negative on $(0,v]$,
+because $v=0.705<\tfrac{30799}{37500}$. So $q_1$ decreases on $[0,v]$ and
+$q_1\ge q_1(v)=1043853/10^9>0$. For $u\in[v,1]$ the difference at $y=vu$ is
+\[
+q_2(u)=B_\star+v\bigl(C_\star-\tfrac12\bigr)u+\bigl(\tfrac v2-B_\star\bigr)u^2
+=\tfrac{33}{250}-\tfrac{3412059}{10^7}u+\tfrac{441}{2000}u^2 ,
+\]
+a convex quadratic with minimum value $q_2(u_*)=574559/(2\cdot10^{11})>0$ at
+$u_*=162479/210000$. The values are exact; Section~\ref{sec:q141-examples} reproduces
+them with \path{tools/qutrit141_examples.py}. The archive checks the same two
+polynomials with the exact cubic test \texttt{root\_check} in
+\path{previous.polar_majorant} (Lemma~\ref{lem:bernstein}(f)).
+\end{proof}
+
+\begin{lemma}[Small-minimum tail]\label{lem:q141-tail}
+\textbf{Written proof.} A contact system with strict failure at $v=141/200$ has
+$m>7/20$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma_2=\sum_ip_i^2s_i$, $a_\star=B_\star+C_\star=7401/50000$ and
+$b_\star=3B_\star=99/250$.
+
+\emph{Step 1: the plane cost.} For $i\ne j$ put
+$\bar y_{ij}=(a_{ij}+a_{ji})/(s_i+s_j)$. Lemma~\ref{lem:pair-caps}(b),(c) give
+$0\le\bar y_{ij}\le\min(1-x_{ij},v\sqrt{1-x_{ij}})$. Lemma~\ref{lem:q141-majorant} gives
+$\ell(x_{ij})(a_{ij}+a_{ji})\le B_\star(s_i+s_j)x_{ij}+C_\star(a_{ij}+a_{ji})$. Hence, by
+Lemma~\ref{lem:q141-tight}(a),(b),
+\[
+3\sum_{i<j}p_ip_j\ell(x_{ij})(a_{ij}+a_{ji})
+\le 3B_\star\sum_{i\ne j}p_ip_js_ix_{ij}+3C_\star\sum_{i\ne j}p_ip_ja_{ij}
+=B_\star(1-3\Sigma_2)+C_\star .
+\]
+Proposition~\ref{prop:q141-pivot} then gives
+$0>L\ge\tfrac{2(1-v)-vm}{3}-a_\star+b_\star\Sigma_2$.
+
+\emph{Step 2: a lower bound on $\Sigma_2$.} Put $r=\sqrt R$; then $r>1$. By
+Lemma~\ref{lem:pair-caps}(a), $s_k\in[m,r^2m]$ for every $k$. The function
+$s\mapsto(s+mr)^2/s$ is convex on $(0,\infty)$ and takes the value $m(1+r)^2$ at both
+$s=m$ and $s=r^2m$. Cauchy--Schwarz and $n\le9$ give
+\[
+(1+mr)^2=\Bigl(\sum_kp_k\sqrt{s_k}\cdot\frac{s_k+mr}{\sqrt{s_k}}\Bigr)^2
+\le\Sigma_2\sum_k\frac{(s_k+mr)^2}{s_k}\le 9\,\Sigma_2\,m(1+r)^2 .
+\]
+With $(1+mr)^2\ge4mr$ this yields $\Sigma_2\ge\varphi(r):=4r/(9(1+r)^2)$. The function
+$\varphi$ decreases on $[1,\infty)$.
+
+\emph{Step 3: rational enclosure.} Let $\bar r=(1+\lfloor\sqrt{\lfloor10^{16}R\rfloor}\rfloor)/10^8
+=35727903/12500000$. Then $\bar r^2>R$, so $\bar r>r>1$ and
+$\Sigma_2\ge\underline S:=\varphi(\bar r)=198488350000000/2325930627777409$.
+
+\emph{Step 4: conclusion.} The function
+$m\mapsto\tfrac{2(1-v)-vm}{3}-a_\star+b_\star\underline S$ decreases in $m$. At
+$m=7/20$ its value is
+\[
+\frac{132709321375939871}{697779188333222700000}\approx1.9019\times10^{-4}>0 .
+\]
+So $m\le7/20$ contradicts $L<0$.
+\end{proof}
+
+The driver \path{__main__.py} of the archive performs Steps~3 and~4 with the
+same rational numbers (lines \texttt{upper=...} to \texttt{assert ...>0}); it obtains
+$a_\star,b_\star$ from \path{previous.polar_majorant(v)}, which returns
+$(B_\star+C_\star,3B_\star)$ after checking $q_1\ge0$ on $[0,v]$ and $q_2\ge0$ on $[v,1]$.
+\endgroup
