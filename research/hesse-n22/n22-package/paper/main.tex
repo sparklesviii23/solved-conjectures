@@ -9,10 +9,34 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{etoolbox}
+\BeforeBeginEnvironment{tabular}{\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{tabular}{\end{adjustbox}}
 \usepackage[hidelinks,pdfusetitle,bookmarksnumbered,bookmarksopen]{hyperref}
 \usepackage{bookmark}
 \urlstyle{same}
 \setlength{\LTcapwidth}{\textwidth}
+\setlength{\emergencystretch}{4em}
+
+
+% Allow line breaks inside \texttt after / . - _ (paths, file names, Lean names).
+\ExplSyntaxOn
+\cs_new_eq:Nc \__nxx_orig_texttt:n { texttt ~ }
+\tl_new:N \l__nxx_tt_tl
+\cs_new_protected:Npn \__nxx_tt:n #1
+  {
+    \tl_set:Nn \l__nxx_tt_tl {#1}
+    \tl_replace_all:Nnn \l__nxx_tt_tl { / } { / \allowbreak }
+    \tl_replace_all:Nnn \l__nxx_tt_tl { . } { . \allowbreak }
+    \tl_replace_all:Nnn \l__nxx_tt_tl { - } { - \allowbreak }
+    \tl_replace_all:Nnn \l__nxx_tt_tl { \_ } { \_ \allowbreak }
+    \exp_args:NV \__nxx_orig_texttt:n \l__nxx_tt_tl
+  }
+\RenewDocumentCommand \texttt { m } { \__nxx_tt:n {#1} }
+\ExplSyntaxOff
 
 \input{macros.tex}
 
@@ -61,6 +85,7 @@ complete proofs of $v_3\ge 141/200$, $v_4\ge 3/5$ and $v_3\ge 19/25$}
 \input{sections/29-part1-intro.tex}
 \inputif{sections/30-qutrit-141.tex}
 \inputif{sections/31-qutrit-141-star.tex}
+\inputif{sections/32-qutrit-141-profiles.tex}
 \inputif{sections/41-qutrit-70.tex}
 \inputif{sections/40-ququart-35.tex}
 \input{sections/49-part1-end.tex}

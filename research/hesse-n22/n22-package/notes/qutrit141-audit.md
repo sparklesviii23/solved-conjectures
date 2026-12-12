@@ -100,7 +100,7 @@ exact script.
 - `Polar-pairs.md` contains an earlier tail bound with `f(p)=(1-1/sqrt(2-3p))/2` and a 7/10
   tail; neither is used at 141/200.
 - Lead's reproducibility table (`85-reproducibility.tex`) lists 53 s and 49 MB. Measured here:
-  27-48 s wall in three runs (machine load varies), maximum resident set size 52-59 MB,
+  27-48 s wall in four runs (machine load varies), maximum resident set size 52-59 MB,
   "peak memory footprint" about 50 MB (macOS `time -l`). The 49 MB figure matches the
   footprint, not the RSS.
 

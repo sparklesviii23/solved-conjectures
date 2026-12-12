@@ -520,7 +520,7 @@ print("upper pair", NU, MU, "intervals", len(ivals), "polynomials", len(rows_up)
 tex(r"\paragraph{Upper example: node pair.} Nodes $%s$ and $%s$: $c_1=%s$, $c_2=%s$, $x_{\max}=%s$." % (
     str(NU), str(MU), fr(cap1), fr(cap2), fr(xmax)))
 tex(r"The cut points are $%s$. The four corner polynomials on each interval and their least own Bernstein coefficients are:" % ", ".join(frl(c) for c in cuts))
-tex(r"{\scriptsize\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.45\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|}\hline")
+tex(r"{\scriptsize\begin{longtable}{|>{\raggedright\arraybackslash}p{0.19\textwidth}|c|>{\raggedright\arraybackslash}p{0.43\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|}\hline")
 tex(r"interval & $(\epsilon_1,\epsilon_2)$ & polynomial in $x$ & least coeff. \\ \hline")
 for lo, hi, b1, b2, poly, st in rows_up:
     lc = min(c for _, _, c in st if c >= 0)

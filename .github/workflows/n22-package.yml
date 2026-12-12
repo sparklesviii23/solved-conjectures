@@ -144,6 +144,35 @@ jobs:
             research/hesse-n22/n22-package/paper/main.log
             research/hesse-n22/n22-package/paper/n22-paper.md
 
+  supplementary:
+    name: supplementary exact checks and corruption tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run
+        run: |
+          set -o pipefail
+          R="$GITHUB_WORKSPACE/$TRY"; T="$GITHUB_WORKSPACE/research/hesse-n22/n22-package/tools"
+          L="$GITHUB_WORKSPACE/supplementary.log"
+          CP="$R/free-mass-cover/recovery/conditional-pair/verify_conditional_pair.pyz"
+          run() { echo "### $*" | tee -a "$L"; W="$(mktemp -d)"; (cd "$W" && "$@") 2>&1 | tee -a "$L"; echo "### exit $?" | tee -a "$L"; }
+          run python3 -ISB "$T/qutrit141_star_chart.py" "$CP"
+          run python3 -ISB "$T/qutrit141_examples.py" "$CP"
+          run python3 -ISB "$T/qutrit141_corrupt.py" "$CP" "$(mktemp -d)"
+          run python3 -I "$T/ququart_examples.py" "$R"
+          run python3 -I "$T/ququart_corruption.py" "$R" "$(mktemp -d)"
+          run python3 -ISB "$T/polar_constants.py"
+          run python3 -ISB "$GITHUB_WORKSPACE/research/hesse-n22/n22-package/replay/agent-logs/flagged/independent_check_flagged.py" "$R/verify_threshold.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supplementary
+          path: supplementary.log
+
   lean:
     name: lean build and axiom audit
     runs-on: ubuntu-latest

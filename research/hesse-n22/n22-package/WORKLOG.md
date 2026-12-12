@@ -41,3 +41,7 @@ Lead writes: sections/00-front, 10-intro, 20-foundations (contact reduction, lab
 - Lead wrote main.tex, 00-abstract, 10-intro, 20-foundations, 29/49 Part I brackets, 80-lean (skeleton), 85-repro, 95-limitations, SUBMISSION.md, FOLLOWUP-89.md (placeholders {{...}} to fill at publication).
 - Lean agents launched: leanreduction (Compact, Helstrom, Reduction), leantests (TraceOne, Tests, Hesse).
 - TODO at end: update lean-coverage table, ledger rows for release replays, landing README, paper CI job, issue #43/#44 comments, fill placeholders, recheck upstream form/entry.
+- 14:16Z: User scope decision: keep all; Part III Hesse (sharp polar, local, stability) labelled work in progress, outside submission claims; submission stays Partial progress (N22 not solved).
+- Release replays green (run 48983225677): 351/400, 41/50, 7583/10000, WH cover, A05, B03 now replayed; ledger/restricted updated.
+- Lean reduction agent done: contact_reduction, universalAt_of_normalized, helstrom_optimality, isCompact_Sim proved; 27 theorems audited (3 std axioms). Commit 60b279f8 pushed; CI run 48984441258.
+- Waiting: qutrit141 (32-* sections), ququart35 (40), flagged (75), leantests (TraceOne/Tests/Hesse).

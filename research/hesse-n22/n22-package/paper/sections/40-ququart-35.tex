@@ -1,4 +1,4 @@
-\section{The ququart bound $v_4\ge 3/5$}
+\section{The ququart bound \texorpdfstring{$v_4\ge 3/5$}{v4 >= 3/5}}
 \label{sec:ququart-35}
 
 This section proves the ququart bound of issue \#89. The proof combines five ingredients. Theorem~\ref{thm:contact-reduction} reduces the claim to contact systems. A planted-ray strategy transfers the qutrit bound of Theorem~\ref{thm:qutrit-70} to the three-dimensional complement of a contact ray (Lemma~\ref{lem:transfer}). A polar pair strategy settles small normalized minimum traces (Lemma~\ref{lem:q4-small}). A ternary simulator with a spare fourth column (Lemma~\ref{lem:star4}) supplies the main surplus. Sixteen rational profiles settle the remaining normalized minimum traces (Lemma~\ref{lem:q4-profile}, Proposition~\ref{prop:q4-profiles}). Paths are relative to \texttt{research/\allowbreak hesse-n22/\allowbreak workspace/\allowbreak try/\allowbreak } at commit \texttt{a8257b9}; the tree \texttt{free-mass-cover} is byte-identical at the original \#89 commit \texttt{ed298cb}.
@@ -164,14 +164,14 @@ This contradicts strict failure (Lemma~\ref{lem:sampling}). The verifier functio
 \end{proof}
 
 \begin{remark}[The cutoffs $43/100$, $27/80$ and $7/20$]\label{rem:cutoffs}
-With the constants of Lemma~\ref{lem:q4-small}, the bound $\tfrac15-\tfrac{117545647}{1661664500}-\tfrac{3m}{10}$ is positive exactly for $m<71595751/166166450\approx0.43087$. The cutoff $43/100$ is the left end of the first profile. Three features make it larger than the qutrit cutoffs. In $\C^4$ the orthogonal complement of the plane has dimension two and costs $vm/2$ at offset $2\alpha=1/5$, while in $\C^3$ it is a line that costs $vm/3$ at offset $2\alpha=1/5$ for $v=7/10$. The ququart argument bounds the matched columns jointly with $\vartheta(x)y\le Ax+By$ and the trace-norm cap (C2). The $7/10$ argument of Lemma~\ref{lem:q3-small} uses only the weaker per-label concave tangent and stops at $27/80$ (positive below $0.33752$). The $141/200$ argument of Theorem~\ref{thm:qutrit-141} uses the joint bound in dimension three and stops at $7/20$ (positive below $0.35081$).
+With the constants of Lemma~\ref{lem:q4-small}, the bound $\tfrac15-\tfrac{117545647}{1661664500}-\tfrac{3m}{10}$ is positive exactly for $m<71595751/\allowbreak 166166450\approx0.43087$. The cutoff $43/100$ is the left end of the first profile. Three features make it larger than the qutrit cutoffs. In $\C^4$ the orthogonal complement of the plane has dimension two and costs $vm/2$ at offset $2\alpha=1/5$, while in $\C^3$ it is a line that costs $vm/3$ at offset $2\alpha=1/5$ for $v=7/10$. The ququart argument bounds the matched columns jointly with $\vartheta(x)y\le Ax+By$ and the trace-norm cap (C2). The $7/10$ argument of Lemma~\ref{lem:q3-small} uses only the weaker per-label concave tangent and stops at $27/80$ (positive below $0.33752$). The $141/200$ argument of Theorem~\ref{thm:qutrit-141} uses the joint bound in dimension three and stops at $7/20$ (positive below $0.35081$).
 \end{remark}
 
 \subsection{The ququart ternary simulator with a spare column}
 
 Lemma~\ref{lem:star} defines the ten-coefficient ternary simulator in $\C^3$ and its certified positivity. The ququart version below changes three constants, embeds the ternary assignment in a three-dimensional subspace, and uses the fourth column. It is the simulator of \texttt{joint-certificates/\allowbreak qutrit-moments/\allowbreak Centered-stars.md}, section ``Dimension four''.
 
-\emph{Data.} The row \texttt{QUQUART} of \texttt{star\_base.py} has fifteen integers. The ten coefficients $(a,b,c,e,f,g,L,H,J,K_0)$ are the first ten integers times $4999/(5000\cdot10^8)$; the constants $(m_0,j_0,u_0,T_0,\kappa)$ are the last five divided by $10^8$. In particular $\kappa=29129499/50000000$.
+\emph{Data.} The row \texttt{QUQUART} of \texttt{star\_base.py} has fifteen integers. The ten coefficients $(a,b,c,e,f,g,L,H,J,K_0)$ are the first ten integers times $4999/(5000\cdot10^8)$; the constants $(m_0,j_0,u_0,T_0,\kappa)$ are the last five divided by $10^8$. In particular $\kappa=29129499/\allowbreak 50000000$.
 
 \emph{Construction.} Draw labels $i,j,k$ independently with probabilities $p$ and put $X=P_i$, $Y=P_j$, $Z=P_k$. Let $V$ be a three-dimensional subspace containing $\psi_i,\psi_j,\psi_k$, chosen by a fixed rule when the span is smaller, let $\Pi_V$ be its projector and let $Q=\Id-\Pi_V$ be the \emph{spare line}. Let $D=\det[\langle\psi_a,\psi_b\rangle]_{a,b\in\{i,j,k\}}$ be the Gram determinant. Define $h$ and the slot operators by the formulas of Lemma~\ref{lem:star} with three changes: the centered factors are $f_C=(x_{CU}-\tfrac14)(x_{CV}-\tfrac14)$; the scalar is $h_0=\tfrac13+a(x_{XY}+x_{YZ}+x_{ZX}-\tfrac34)+b(\Real\tr(XYZ)-\tfrac1{16})$; and the traceless projection is $[B]_0=B-\tfrac13\tr(B)\,\Id_4$ for operators $B$ supported on $V$. The slot effect $F_X=h\Id_4+[B_X]_0$ then has a $V$-part $F'_X=\Pi_VF_X\Pi_V$ with $\tr F'_X=3h$ and a spare part $l_XQ$ with $l_X=h-\tfrac13\tr B_X$. In the chart of Lemma~\ref{lem:star} ($Y,Z$ at $(\sqrt{(1+t)/2},\pm\sqrt{(1-t)/2},0)$, populations of $X$ equal to $(r,(1-r)s,(1-r)(1-s))$, relative phase with $\cos^2\theta=w$) this is
 \[
@@ -208,7 +208,7 @@ and label $j$ receives $3h\Id_4-F$. Here $D=0$ and
 \[
  \mathbb E_D[Q]=\Id/4,\qquad \mathbb E_D[Q\mid\text{slot label }i]=(\Id-P_i)/3 .
 \]
-The fresh-label part of STAR4 has total weight $g=\mathbb E[3\kappa D]=9\kappa/8=262165491/400000000$, and its draws are distributed according to $\mathbb E_D$.
+The fresh-label part of STAR4 has total weight $g=\mathbb E[3\kappa D]=9\kappa/8=262165491/\allowbreak 400000000$, and its draws are distributed according to $\mathbb E_D$.
 \end{enumerate}
 \end{lemma}
 
@@ -411,7 +411,7 @@ Each left end is at most the right end of its predecessor; in thousandths the co
 \subsection{Worked example: one cell and one node pair of a ququart profile}
 \label{sec:q4-example}
 
-The script \texttt{tools/\allowbreak ququart\_examples.py} (section~[4] of its output, log \texttt{replay/\allowbreak agent-logs/\allowbreak ququart35/\allowbreak examples.txt}) recomputes one row cell and one node pair of the profile \texttt{3-5\_47-50\_1-1.json} without the verifier code. The profile has $[m_\ell,m_h]=[47/50,1]$, strategy direct, $\beta=0$, $\eta=1$, $\gamma=0$, $\mu=-5733531/2000000000$ and $\nu=1904386873/10^{10}$. Its seventeen required cells $(a,b)$ are $(0,0)$ to $(0,4)$, $(1,0)$ to $(1,2)$, $(2,0)$, $(2,1)$, $(3,0)$, $(3,1)$, $(4,0)$, $(4,1)$, $(5,0)$, $(6,0)$ and $(7,0)$.
+The script \texttt{tools/\allowbreak ququart\_examples.py} (section~[4] of its output, log \texttt{replay/\allowbreak agent-logs/\allowbreak ququart35/\allowbreak examples.txt}) recomputes one row cell and one node pair of the profile \texttt{3-5\_47-50\_1-1.json} without the verifier code. The profile has $[m_\ell,m_h]=[47/50,1]$, strategy direct, $\beta=0$, $\eta=1$, $\gamma=0$, $\mu=-5733531/\allowbreak 2000000000$ and $\nu=1904386873/10^{10}$. Its seventeen required cells $(a,b)$ are $(0,0)$ to $(0,4)$, $(1,0)$ to $(1,2)$, $(2,0)$, $(2,1)$, $(3,0)$, $(3,1)$, $(4,0)$, $(4,1)$, $(5,0)$, $(6,0)$ and $(7,0)$.
 
 \emph{Row cell.} The least Bernstein coefficient occurs on the cell $(0,4)$, where $0\le p\le1/32$ and $S_4\le s\le S_5$ with $S_4=\tfrac{11712349177}{2500000000}$ and $S_5=7$. The node values $(A,B,C,D,\lambda)$ are
 \begin{align*}
@@ -430,7 +430,7 @@ With strategy direct, $\Gamma_{\rm row}=-\tfrac1{12}+4kp(s-1)$. The tensor Berns
 \end{align*}
 The row $l=0$ equals $\rho_4(0,s)=-\mu$. All twelve coefficients are positive; the least is $\beta_{11}\approx1.5535\times10^{-6}$.
 
-\emph{Node pair.} Take the active nodes $(1,1)$ and $(2,0)$: $(p,s)=(1/32,\,2809000953/2000000000)$ and $(u,t)=(1/16,\,47/50)$. Then
+\emph{Node pair.} Take the active nodes $(1,1)$ and $(2,0)$: $(p,s)=(1/32,\,2809000953/\allowbreak 2000000000)$ and $(u,t)=(1/16,\,47/50)$. Then
 \[
  c_1=\tfrac{8593584521}{13115835030},\quad c_2=\tfrac{17783006671}{28090009530},\quad r=\tfrac{587500000}{1311583503},\quad x_{\max}=1,
 \]
