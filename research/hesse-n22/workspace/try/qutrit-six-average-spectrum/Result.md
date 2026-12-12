@@ -106,3 +106,5 @@ do
   python3 -IS replay.py trial$k.gz 79313/100000 6 .$k
 done
 ~~~
+
+[Extensions to seven and eight slots](Extensions.md) give the weighted bounds $14/25$ and $51/100$ respectively.
