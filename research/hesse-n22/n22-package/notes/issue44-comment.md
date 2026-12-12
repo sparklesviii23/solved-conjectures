@@ -1,6 +1,6 @@
 **N22 package, four dimensions: self-contained proof of v₄ ≥ 3/5 and an independent check of the flagged-Hesse threshold.** No new bound. The proved range is 3/5 ≤ v₄ ≤ t₄ ≈ 0.78233002283306, and flagged-Hesse extremality remains open.
 
-[Commit {{SHORT}}]({{BASE}}/commit/{{COMMIT}}) · [paper (PDF)]({{BASE}}/blob/{{COMMIT}}/research/hesse-n22/n22-package/paper/n22-paper.pdf) · [4D ledger]({{BASE}}/blob/{{COMMIT}}/research/hesse-n22/n22-package/notes/ledger-4d.md) · [CI run]({{CI}})
+[Commit 6942ba61](https://github.com/sparklesviii23/solved-conjectures/commit/6942ba616cf90121cd9fdc1a03f45f3bac40e99a) · [paper (PDF)](https://github.com/sparklesviii23/solved-conjectures/blob/6942ba616cf90121cd9fdc1a03f45f3bac40e99a/research/hesse-n22/n22-package/paper/n22-paper.pdf) · [4D ledger](https://github.com/sparklesviii23/solved-conjectures/blob/6942ba616cf90121cd9fdc1a03f45f3bac40e99a/research/hesse-n22/n22-package/notes/ledger-4d.md) · [CI run](https://github.com/sparklesviii23/solved-conjectures/actions/runs/48985958456)
 
 **Exact, computer-assisted:**
 - Part I gives the complete #89 ququart proof. It covers the transfer lemma, with qutrit simulation at 7/10 on the complement of a planted ray. Both identity coefficients are (1−3/5)/4 = (1−7/10)/3 = 1/10, so the mismatch term vanishes.
