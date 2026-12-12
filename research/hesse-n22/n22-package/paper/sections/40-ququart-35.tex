@@ -1,13 +1,20 @@
 \section{The ququart bound $v_4\ge 3/5$}
 \label{sec:ququart-35}
 
-This section proves the ququart bound of issue \#89. The proof combines five ingredients. Theorem~\ref{thm:contact-reduction} reduces the claim to contact systems. A planted-ray strategy transfers the qutrit bound of Theorem~\ref{thm:qutrit-70} to the three-dimensional complement of a contact ray (Lemma~\ref{lem:transfer}). A polar pair strategy settles small normalized minimum traces (Lemma~\ref{lem:q4-small}). A ternary simulator with a spare fourth column (Lemma~\ref{lem:star4}) supplies the main surplus. Sixteen rational profiles settle the remaining normalized minimum traces (Lemma~\ref{lem:q4-profile}, Proposition~\ref{prop:q4-profiles}). Paths are relative to \texttt{research/hesse-n22/workspace/try/} at commit \texttt{a8257b9}; the tree \texttt{free-mass-cover} is byte-identical at the original \#89 commit \texttt{ed298cb}.
+This section proves the ququart bound of issue \#89. The proof combines five ingredients. Theorem~\ref{thm:contact-reduction} reduces the claim to contact systems. A planted-ray strategy transfers the qutrit bound of Theorem~\ref{thm:qutrit-70} to the three-dimensional complement of a contact ray (Lemma~\ref{lem:transfer}). A polar pair strategy settles small normalized minimum traces (Lemma~\ref{lem:q4-small}). A ternary simulator with a spare fourth column (Lemma~\ref{lem:star4}) supplies the main surplus. Sixteen rational profiles settle the remaining normalized minimum traces (Lemma~\ref{lem:q4-profile}, Proposition~\ref{prop:q4-profiles}). Paths are relative to \texttt{research/\allowbreak hesse-n22/\allowbreak workspace/\allowbreak try/\allowbreak } at commit \texttt{a8257b9}; the tree \texttt{free-mass-cover} is byte-identical at the original \#89 commit \texttt{ed298cb}.
 
 \begin{theorem}[Ququart visibility $3/5$]\label{thm:ququart-35}
 Let $\Omega$ be a finite set and let $E$ be a measurement on $\C^4$ with outcome set $\Omega$. Then $D_{3/5}(E)\in\Sim_4(\Omega)$. Equivalently, $v_4\ge3/5$.
 \end{theorem}
 
-\noindent\emph{Status:} computer-assisted (exact); it uses Theorem~\ref{thm:qutrit-70}, which is computer-assisted (exact). \emph{Certificate:} the archive \texttt{free-mass-cover/ququart/transfer/verify\_transfer.pyz} (SHA-256 prefix \texttt{7b6fd81a2abd793f}). Its members are the sixteen profiles \texttt{profiles/3-5\_*.json} (Table~\ref{tab:ququart35-profiles}), the verifier \texttt{transfer.py} (byte-identical to \texttt{free-mass-cover/ququart/transfer/verify.py}, SHA-256 prefix \texttt{be28d90b0c9fef28}), the STAR module \texttt{star\_reference.py} with the row \texttt{QUQUART} (byte-identical to \texttt{star\_base.py} and to \texttt{joint-certificates/qutrit-moments/check.py}, SHA-256 prefix \texttt{f3c064eb0bb0df61}), the helper \texttt{pair\_tools.py}, and the nested $7/10$ certificate \texttt{qutrit.pyz} of Section~\ref{sec:qutrit-70}. \emph{Verifier:} \texttt{python3 -ISB verify\_transfer.pyz}; the entry point \texttt{\_\_main\_\_.py} runs \texttt{qutrit.pyz}, the STAR check \texttt{check(parameters(QUQUART),5669/10000,True,4)}, the function \texttt{small\_tail} and the function \texttt{verify} on every profile, and finally checks interval coverage. Section~\ref{sec:ququart-replay} records the replay.
+\noindent\emph{Status:} computer-assisted (exact); it uses Theorem~\ref{thm:qutrit-70}, which is computer-assisted (exact). \emph{Certificate:} the archive \texttt{free-mass-cover/\allowbreak ququart/\allowbreak transfer/\allowbreak verify\_transfer.pyz} (SHA-256 prefix \texttt{7b6fd81a2abd793f}) with the following members.
+\begin{itemize}
+\item The sixteen profiles \texttt{profiles/3-5\_*.json} (Table~\ref{tab:ququart35-profiles}).
+\item The verifier \texttt{transfer.py}, byte-identical to \texttt{free-mass-cover/\allowbreak ququart/\allowbreak transfer/\allowbreak verify.py} (SHA-256 prefix \texttt{be28d90b0c9fef28}).
+\item The STAR module \texttt{star\_reference.py} with the row \texttt{QUQUART}; it is byte-identical to \texttt{star\_base.py} and to \texttt{joint-certificates/\allowbreak qutrit-moments/\allowbreak check.py} (SHA-256 prefix \texttt{f3c064eb0bb0df61}).
+\item The helper \texttt{pair\_tools.py} and the nested $7/10$ certificate \texttt{qutrit.pyz} of Section~\ref{sec:qutrit-70}.
+\end{itemize}
+\emph{Verifier:} \texttt{python3 -ISB verify\_transfer.pyz}. The entry point \texttt{\_\_main\_\_.py} runs \texttt{qutrit.pyz} in a child process, then the STAR check \texttt{check(\allowbreak parameters(\allowbreak QUQUART),\allowbreak 5669/\allowbreak 10000,\allowbreak True,\allowbreak 4)}, the function \texttt{small\_tail}, the function \texttt{verify} on every profile, and finally the interval coverage. Section~\ref{sec:ququart-replay} records the replay.
 
 \subsection{Notation and elementary facts}
 
@@ -16,9 +23,10 @@ Throughout this section, except in Section~\ref{sec:ququart-restricted}, $d=4$ a
  \alpha=\frac{1-v}4=\frac1{10},\qquad R=\frac1\alpha-3=7,\qquad k=\frac13-\alpha=\frac7{30},\qquad K=\frac45 .
 \]
 Fix a contact system $(P_i,p_i,A_i)_{i\in[n]}$ in $\C^4$ with linearly independent rays and normalized costs, in strict failure at $v$. Theorem~\ref{thm:contact-reduction} gives $n\le16$. Write $P_i=\psi_i\psi_i^*$ and
-\[
- x_{ij}=\tr(P_iP_j),\quad a_{ij}=\tr(A_iP_j),\quad t_i=\sum_jp_ja_{ji}=\tr(\bar AP_i)\ \ (\bar A=\textstyle\sum_jp_jA_j),\quad m=\min_is_i,\quad \rho=4\sum_{i,j}p_ip_jx_{ij}a_{ji}.
-\]
+\begin{gather*}
+ x_{ij}=\tr(P_iP_j),\qquad a_{ij}=\tr(A_iP_j),\qquad m=\min_is_i,\\
+ t_i=\sum_jp_ja_{ji}=\tr(\bar AP_i)\ \ \Big(\bar A=\sum_jp_jA_j\Big),\qquad \rho=4\sum_{i,j}p_ip_jx_{ij}a_{ji}.
+\end{gather*}
 
 \begin{lemma}[Elementary facts in dimension four]\label{lem:q4-basic}
 For all $i$ and all $j\ne i$:
@@ -54,7 +62,7 @@ Consequently, for any rationals $c_1\ge 1-3\alpha-\alpha s_j/s_i$, $c_2\ge1-3\al
 \end{lemma}
 
 \begin{proof}
-(C1) is Lemma~\ref{lem:q4-basic}(b),(d). (C2) is the trace-norm cap of Lemma~\ref{lem:pair-caps}; its proof does not depend on the dimension. With $B_l=A_l-\alpha s_l\Id$, the labelled bases that split $\C^4$ along a spectral projector of $B_i-B_j$ give $\norm{B_i-B_j}_1<v(s_i+s_j)$, because $\tr B_l=(1-4\alpha)s_l=vs_l$. Pairing $B_i-B_j$ with $P_j-P_i$, whose operator norm is $\sqrt{1-x}$, gives $a_{ij}+a_{ji}=\tr\big((B_i-B_j)(P_j-P_i)\big)<v(s_i+s_j)\sqrt{1-x}$.
+(C1) is Lemma~\ref{lem:q4-basic}(b),(d). (C2) is the trace-norm cap of Lemma~\ref{lem:pair-caps}; its proof does not depend on the dimension. Put $B_l=A_l-\alpha s_l\Id$, so $\tr B_l=(1-4\alpha)s_l=vs_l$. For an orthogonal projector $\Pi$, the labelled basis that labels an orthonormal basis of $\operatorname{ran}\Pi$ by $i$ and one of $\operatorname{ran}(\Id-\Pi)$ by $j$ has surplus $-\tr\big((B_i-B_j)\Pi\big)-\tr B_j$. Strict failure with $\Pi$ the spectral projector of the negative part of $B_i-B_j$ gives $\norm{(B_i-B_j)_-}_1<vs_j$; exchanging $i$ and $j$ gives $\norm{(B_i-B_j)_+}_1<vs_i$. Hence $\norm{B_i-B_j}_1<v(s_i+s_j)$. Pairing $B_i-B_j$ with $P_j-P_i$, whose operator norm is $\sqrt{1-x}$, gives $a_{ij}+a_{ji}=\tr\big((B_i-B_j)(P_j-P_i)\big)<v(s_i+s_j)\sqrt{1-x}$.
 
 (C3) For a unit vector $\varphi$, the labelled basis with first column $\varphi$ labelled $j$ and the three orthogonal columns labelled $i$ has surplus $\varphi^*(A_i-A_j)\varphi-K_{ij}$. Strict failure gives $\lambda_{\max}(A_i-A_j)<K_{ij}$, so $K_{ij}>0$. Let $\Pi$ project onto the plane of $\psi_i,\psi_j$, and let $C$ be the compression of $A_i-A_j$ to this plane. Then $K_{ij}\Pi-C$ is positive definite on the plane. The compression of $A_i$ is $\gamma_i\,\psi_i^\perp\psi_i^{\perp*}$ with $\gamma_i=a_{ij}/(1-x)$, because $A_i\psi_i=0$ and $|\langle\psi_i^\perp,\psi_j\rangle|^2=1-x$; similarly for $A_j$. Hence $\tr C=(a_{ij}-a_{ji})/(1-x)$ and $\det C=-\gamma_i\gamma_j(1-|\langle\psi_i^\perp,\psi_j^\perp\rangle|^2)=-a_{ij}a_{ji}/(1-x)$. Positivity of $\det(K_{ij}\Pi-C)=K_{ij}^2-K_{ij}\tr C+\det C$ gives, after multiplication by $1-x>0$, $a_{ij}(K_{ij}+a_{ji})<K_{ij}(K_{ij}+a_{ji})-xK_{ij}^2$.
 
@@ -106,7 +114,7 @@ and $b(1-x)-wx=b-(w+b)x$.
 \end{proof}
 
 \begin{remark}[Matching of the identity coefficients]\label{rem:transfer-match}
-At $(v',w)=(3/5,7/10)$ the two noise coefficients coincide: the ququart offset is $\alpha'=(1-3/5)/4=1/10$ and the coefficient of the complement identity $Q_i$ in $D_{7/10}$ on $\operatorname{ran}Q_i$ is $b=(1-7/10)/3=1/10$. The noise part of $M^{(i)}_a$ is $b\tr(F^{(i)}_a)Q_i$; it pays the full offset $\alpha'\tr(F^{(i)}_a)s_a$ of the label's trace, minus the cost $b\tr(F^{(i)}_a)a_{ai}$ that the planted direction $\psi_i$ does not see. Hence the term $(\alpha'-b)(1-x_{ij})s_j$ in Lemma~\ref{lem:transfer}(c) vanishes, and
+At $(v',w)=(3/5,7/10)$ the two noise coefficients coincide: the ququart offset is $\alpha'=(1-3/5)/4=1/10$ and the coefficient of the complement identity $Q_i$ in $D_{7/10}$ on $\operatorname{ran}Q_i$ is $b=(1-7/10)/3=1/10$. By the proof of Lemma~\ref{lem:transfer}(c), label $a$ receives the offset credit $\alpha's_a\tr(F^{(i)}_a)$, and the noise part $b\tr(F^{(i)}_a)Q_i$ of $M^{(i)}_a$ costs $b\tr(F^{(i)}_a)(s_a-a_{ai})$. For $\alpha'=b$ the credit cancels the noise cost except for $b\tr(F^{(i)}_a)a_{ai}$, the part of the cost that lies on the planted direction $\psi_i$ and that the noise on $Q_i$ never meets. Hence the term $(\alpha'-b)(1-x_{ij})s_j$ in Lemma~\ref{lem:transfer}(c) vanishes, and
 \[
  G_i=\frac{s_i}{10}-\frac25\sum_jp_j(8x_{ij}-1)a_{ji},\qquad \sum_ip_iG_i=\frac45(1-\rho)-\frac35=K\Big(1-\frac vK-\rho\Big).
 \]
@@ -161,7 +169,7 @@ With the constants of Lemma~\ref{lem:q4-small}, the bound $\tfrac15-\tfrac{11754
 
 \subsection{The ququart ternary simulator with a spare column}
 
-Lemma~\ref{lem:star} defines the ten-coefficient ternary simulator in $\C^3$ and its certified positivity. The ququart version below changes three constants, embeds the ternary assignment in a three-dimensional subspace, and uses the fourth column. It is the simulator of \texttt{joint-certificates/qutrit-moments/Centered-stars.md}, section ``Dimension four''.
+Lemma~\ref{lem:star} defines the ten-coefficient ternary simulator in $\C^3$ and its certified positivity. The ququart version below changes three constants, embeds the ternary assignment in a three-dimensional subspace, and uses the fourth column. It is the simulator of \texttt{joint-certificates/\allowbreak qutrit-moments/\allowbreak Centered-stars.md}, section ``Dimension four''.
 
 \emph{Data.} The row \texttt{QUQUART} of \texttt{star\_base.py} has fifteen integers. The ten coefficients $(a,b,c,e,f,g,L,H,J,K_0)$ are the first ten integers times $4999/(5000\cdot10^8)$; the constants $(m_0,j_0,u_0,T_0,\kappa)$ are the last five divided by $10^8$. In particular $\kappa=29129499/50000000$.
 
@@ -169,7 +177,7 @@ Lemma~\ref{lem:star} defines the ten-coefficient ternary simulator in $\C^3$ and
 \[
  l_X=h-\frac{L(\dot p-2t^2)}3-\frac{(2e+f)(2t^2-\dot p)}9-\frac{(Jf_X+2K_0U_c)-JU_c-2K_0f_X}3,\qquad D=(1-t^2)(1-r)(1-s),
 \]
-with $\dot p=(1+t)r+(1-t)(1-r)s$, $f_X=(\dot p/2-\tfrac14)^2-(1-t^2)r(1-r)sw$ and $U_c=(\dot p/2-\tfrac14)(t^2-\tfrac14)$. The function \texttt{minors(par,t,r,s,w,ambient=4)} returns the leading principal minors of $F'_X$ and the quantity $l_X-\kappa D$.
+with $\dot p=(1+t)r+(1-t)(1-r)s$, $f_X=(\dot p/2-\tfrac14)^2-(1-t^2)r(1-r)sw$ and $U_c=(\dot p/2-\tfrac14)(t^2-\tfrac14)$. The function \texttt{minors(par,\allowbreak t,\allowbreak r,\allowbreak s,\allowbreak w,\allowbreak ambient=4)} returns the leading principal minors of $F'_X$ and the quantity $l_X-\kappa D$.
 
 The strategy STAR4 chooses the draw with probability $3h\,p_ip_jp_k$. Lemma~\ref{lem:trace-one} on $V$ writes $(F'_X,F'_Y,F'_Z)/(3h)$ as a convex combination of ordered orthonormal bases of $V$; the three columns receive the labels $i,j,k$. The spare line is the fourth column. It receives the label $i$, $j$ or $k$ with probability $(l_X-\kappa D)/(3h)$, $(l_Y-\kappa D)/(3h)$ or $(l_Z-\kappa D)/(3h)$, and a fresh label $a$, drawn independently with probability $p_a$, with probability $3\kappa D/(3h)$.
 
@@ -205,19 +213,19 @@ The fresh-label part of STAR4 has total weight $g=\mathbb E[3\kappa D]=9\kappa/8
 \end{lemma}
 
 \begin{proof}
-(i) \emph{Computer-assisted (exact).} Every triple of rays in $\C^4$ lies in a three-dimensional subspace $V$. Inside $V$ the chart of Lemma~\ref{lem:star} applies: a unitary of $V$ and phase changes bring every triple to the chart with $(t,r,s,w)\in[0,1]^4$, and $D=|\det[\psi_i\ \psi_j\ \psi_k]|^2=(1-t^2)(1-r)(1-s)$. The call \texttt{check(parameters(QUQUART),5669/10000,True,4)} of \texttt{star\_base.py} interpolates the full Bernstein tensors of the three leading principal minors of $F'_X$ (separate degrees at most $(4n,3n,3n,n)$ for order $n$) and of $l_X-\kappa D$ (degrees at most $(4,3,3,1)$), cross-checks each tensor at one off-grid point, rounds every coefficient down at scale $10^{42}$, and subdivides until every coefficient is positive. It accepts $30$, $33$, $63$ and $3$ boxes, respectively. By Sylvester's criterion $F'_X\succ0$. The degree bounds are those of Lemma~\ref{lem:star}; the constants $\tfrac14,\tfrac34,\tfrac1{16}$ do not change degrees. For $l_X-\kappa D$ they follow from the displayed formula: $h$ has separate degrees at most $(3,2,2,1)$, and the trace terms and $\kappa D$ have degrees at most $(2,1,1,0)$. The script \texttt{tools/ququart\_examples.py} confirms these degrees at a generic rational point (degrees $(4,3,2,1)$, $(8,5,5,2)$, $(11,7,7,3)$ and $(3,2,2,1)$). The slots $Y,Z$ follow by the cyclic symmetry of the construction. Finally $3h=\tr F'_X>0$, the four spare probabilities are nonnegative and sum to $(l_X+l_Y+l_Z)/(3h)=1$, because $\sum_X\tr B_X=0$ (the bracketed terms cancel in the sum over the three slots, as in Lemma~\ref{lem:star}). Also $\mathbb E[h]=\tfrac13$ by the conditional means in (ii).
+(i) \emph{Computer-assisted (exact).} Every triple of rays in $\C^4$ lies in a three-dimensional subspace $V$. Inside $V$ the chart of Lemma~\ref{lem:star} applies: a unitary of $V$ and phase changes bring every triple to the chart with $(t,r,s,w)\in[0,1]^4$, and $D=|\det[\psi_i\ \psi_j\ \psi_k]|^2=(1-t^2)(1-r)(1-s)$. The call \texttt{check(parameters(QUQUART),\allowbreak 5669/\allowbreak 10000,\allowbreak True,\allowbreak 4)} of \texttt{star\_base.py} interpolates the full Bernstein tensors of the three leading principal minors of $F'_X$ (separate degrees at most $(4n,3n,3n,n)$ for order $n$) and of $l_X-\kappa D$ (degrees at most $(4,3,3,1)$), cross-checks each tensor at one off-grid point, rounds every coefficient down at scale $10^{42}$, and subdivides until every coefficient is positive. It accepts $30$, $33$, $63$ and $3$ boxes, respectively. By Sylvester's criterion $F'_X\succ0$. The degree bounds are those of Lemma~\ref{lem:star}; the constants $\tfrac14,\tfrac34,\tfrac1{16}$ do not change degrees. For $l_X-\kappa D$ they follow from the displayed formula: $h$ has separate degrees at most $(3,2,2,1)$, and the trace terms and $\kappa D$ have degrees at most $(2,1,1,0)$. The script \texttt{tools/\allowbreak ququart\_examples.py} confirms these degrees at a generic rational point (degrees $(4,3,2,1)$, $(8,5,5,2)$, $(11,7,7,3)$ and $(3,2,2,1)$). The slots $Y,Z$ follow by the cyclic symmetry of the construction. Finally $3h=\tr F'_X>0$, the four spare probabilities are nonnegative and sum to $(l_X+l_Y+l_Z)/(3h)=1$, because $\sum_X\tr B_X=0$ (the bracketed terms cancel in the sum over the three slots, as in Lemma~\ref{lem:star}). Also $\mathbb E[h]=\tfrac13$ by the conditional means in (ii).
 
 (ii) The operators $Y,Z$ are independent of $X$ with $\mathbb E[Y]=\mathbb E[Z]=\Id/4$. Conditional on $X$, the means of the terms of $F_X$ are as follows. $\mathbb E[x_{XY}\mid X]=\tfrac14$ and $\mathbb E[\Real\tr(XYZ)\mid X]=\tfrac1{16}$, so $\mathbb E[h_0\mid X]=\tfrac13$. Every $f_C$ and every product $f_CU$ in the $H$, $J$, $K_0$ terms has an endpoint that is neither $X$ nor the ray supplying the matrix; integrating over that endpoint gives zero, as in Lemma~\ref{lem:star}. The centered $c$ term has mean $c\,(X-\tfrac13(X+\tfrac\Id2))=\tfrac{2c}3X-\tfrac c6\Id$. The centered $e$ term has $X$-coefficient $-\tfrac e3$, from $\mathbb E[XZ+ZX+XY+YX\mid X]=X$. The centered $f$ term has $X$-coefficient $\tfrac f4-\tfrac f{12}=\tfrac f6$. The $g$ term has mean zero, since all six products of $X,Y,Z$ have conditional mean $X/16$. The $L$ term has $X$-coefficient $\tfrac L2$. The traceless projections and $h$ add multiples of $\Id_4$ whose conditional means do not depend on $X$, because $\mathbb E[x_{XU}\mid X]=\tfrac14$. Part (v) gives $\mathbb E[\kappa DQ\mid X]=\kappa(\Id-X)/8$. Removing $\kappa DQ$ from the own label therefore adds $\tfrac\kappa8$ to the $X$-coefficient, and the fresh label adds only multiples of $\Id_4$. Hence $\mathbb E[\text{effect of slot }X\mid X]=\lambda X+\nu_0\Id_4$ with $\lambda=\tfrac{2c}3-\tfrac e3+\tfrac f6+\tfrac L2+\tfrac\kappa8$ and $\nu_0$ independent of $X$. Each label $a$ occupies each of the three slots with probability $p_a$, so its expected effect is $3p_a(\lambda P_a+\nu_0\Id)+(\text{fresh part})$, and the fresh part is $p_a\cdot3\kappa\,\mathbb E[DQ]=\tfrac{9\kappa}{32}p_a\Id$. The expected effects sum to $\mathbb E[3h]\Id=\Id$. Since $3\lambda\sum_ap_aP_a=\tfrac{3\lambda}4\Id$, the expected effect of label $a$ is $w_0E_a+(1-w_0)\tr(E_a)\Id/4$ with $w_0=\tfrac{3\lambda}4$, which is the displayed formula. The exact value is printed by the verifier as \texttt{raw}.
 
 (iii) If $X=Y=Z$, then $x_{XY}=x_{YZ}=x_{ZX}=1$, $\Real\tr(XYZ)=1$ and $f_C=\tfrac9{16}$, so $h_*=\tfrac13+\tfrac94a+\tfrac{15}{16}b+\tfrac{27}{16}H$. All columns carry the label $i$, and $D=0$. The total effect is $3h_*\Id_4$.
 
-(iv) A unitary of $\C^4$ that fixes $\psi_j$ maps the draw to the chart point $t=1$ ($Y=Z=e_0$), $r=x$, $s=0$; the phase $w$ does not enter because the population of $X$ on $e_1$ vanishes. In the chart, \texttt{minors} returns the diagonal $(d_0,d_1,d_2)$ and the entry $o$ of the $(0,2)$ position divided by $\sqrt{x(1-x)}$; the entries $(0,1)$ and $(1,2)$ carry the factor $\sqrt{p_0p_1}=\sqrt{p_1p_2}=0$. At $t=1$ the spare scalar equals $d_1$: both are $h-\tfrac{L(\dot p-2)}3-\tfrac{(2e+f)(2-\dot p)}9-\tfrac13(\ldots)$ with the same bracket. The script \texttt{tools/ququart\_examples.py} evaluates \texttt{minors} with a polynomial argument and prints the displayed polynomials; it also checks $l_X-d_1=0$ identically. Both repeated slots carry label $j$, so label $j$ receives $3h\Id_4-F$. Two equal rays give $D=0$.
+(iv) A unitary of $\C^4$ that fixes $\psi_j$ maps the draw to the chart point $t=1$ ($Y=Z=e_0$), $r=x$, $s=0$; the phase $w$ does not enter because the population of $X$ on $e_1$ vanishes. In the chart, \texttt{minors} returns the diagonal $(d_0,d_1,d_2)$ and the entry $o$ of the $(0,2)$ position divided by $\sqrt{x(1-x)}$; the entries $(0,1)$ and $(1,2)$ carry the factor $\sqrt{p_0p_1}=\sqrt{p_1p_2}=0$. At $t=1$ the spare scalar equals $d_1$: both are $h-\tfrac{L(\dot p-2)}3-\tfrac{(2e+f)(2-\dot p)}9-\tfrac13(\ldots)$ with the same bracket. The script \texttt{tools/\allowbreak ququart\_examples.py} evaluates \texttt{minors} with a polynomial argument and prints the displayed polynomials; it also checks $l_X-d_1=0$ identically. Both repeated slots carry label $j$, so label $j$ receives $3h\Id_4-F$. Two equal rays give $D=0$.
 
 (v) Fix $X=e_1e_1^*$ in a suitable basis and let $y,z$ be unit vectors with $Y=yy^*$, $Z=zz^*$. Put $n_l=\sum_{a,b,c}\varepsilon_{labc}\overline{x_ay_bz_c}$ with the Levi-Civita symbol $\varepsilon$ and $x=e_1$. Then $n$ is orthogonal to $x,y,z$, $\abs n^2=D$ (Cauchy--Binet), and $nn^*=DQ$ whenever $D>0$. Independence and $\mathbb E[y_b\overline{y_{b'}}]=\mathbb E[z_c\overline{z_{c'}}]=\delta_{bb'}/4$ give
 \[
  \mathbb E[n_l\overline{n_{l'}}\mid X]=\frac1{16}\sum_{a,a'}\overline{x_a}x_{a'}\sum_{b,c}\varepsilon_{labc}\varepsilon_{l'a'bc}=\frac18\big(\delta_{ll'}-x_l\overline{x_{l'}}\big),
 \]
-that is $\mathbb E[DQ\mid X]=(\Id-X)/8$. Taking traces, $\mathbb E[D\mid X]=3/8$ for every $X$, so $\mathbb E[D]=3/8$, the slot marginals under $\mathbb E_D$ are $p$, and $\mathbb E_D[Q\mid\text{slot label }i]=(\Id-P_i)/3$. Averaging over $i$ gives $\mathbb E_D[Q]=\Id/4$. If two labels coincide, two rays coincide and $D=0$. The density $D$ and the line $Q$ are symmetric in the three slots. The fresh label is drawn on a draw of mass $3h\,p_ip_jp_k$ with probability $3\kappa D/(3h)$, so its total weight is $3\kappa\,\mathbb E[D]=9\kappa/8$ and its draws have density proportional to $D$. The script \texttt{tools/ququart\_examples.py} also verifies $\mathbb E[nn^*]=(\Id-xx^*)/8$ exactly for a Gaussian-rational $x$ and two fixed orthonormal bases.
+that is $\mathbb E[DQ\mid X]=(\Id-X)/8$. Taking traces, $\mathbb E[D\mid X]=3/8$ for every $X$, so $\mathbb E[D]=3/8$, the slot marginals under $\mathbb E_D$ are $p$, and $\mathbb E_D[Q\mid\text{slot label }i]=(\Id-P_i)/3$. Averaging over $i$ gives $\mathbb E_D[Q]=\Id/4$. If two labels coincide, two rays coincide and $D=0$. The density $D$ and the line $Q$ are symmetric in the three slots. The fresh label is drawn on a draw of mass $3h\,p_ip_jp_k$ with probability $3\kappa D/(3h)$, so its total weight is $3\kappa\,\mathbb E[D]=9\kappa/8$ and its draws have density proportional to $D$. The script \texttt{tools/\allowbreak ququart\_examples.py} also verifies $\mathbb E[nn^*]=(\Id-xx^*)/8$ exactly for a Gaussian-rational $x$ and two fixed orthonormal bases.
 \end{proof}
 
 \subsection{Repeated draws and spare-column savings}
@@ -229,15 +237,13 @@ At $v=3/5$ define the four repeated-draw polynomials
  U=d_1-\alpha(3h+d_1),\quad V=3h-d_1-\alpha(9h-d_1),\quad Y=\frac{d_a-d_1}{1-x},\quad X=\frac{d_1-d_2}{1-x},
 \]
 with $d_a=(1-x)d_0+xd_2-2x(1-x)o$. The numerators of $Y$ and $X$ are cubics divisible by $1-x$, and
-\[
-\begin{aligned}
- U&=-\tfrac{470582749591}{20000000000000}-\tfrac{3064628286733}{20000000000000}x+\tfrac{2532191275437}{5000000000000}x^2, &
+\begin{align*}
+ U&=-\tfrac{470582749591}{20000000000000}-\tfrac{3064628286733}{20000000000000}x+\tfrac{2532191275437}{5000000000000}x^2,\\
  V&=\tfrac{5623672405591}{20000000000000}+\tfrac{1664081272169}{4000000000000}x-\tfrac{189242658897}{5000000000000}x^2,\\
- Y&=-\tfrac{45527107757}{8000000000000}+\tfrac{3574094393129}{6000000000000}x-\tfrac{351003250307}{250000000000}x^2, &
+ Y&=-\tfrac{45527107757}{8000000000000}+\tfrac{3574094393129}{6000000000000}x-\tfrac{351003250307}{250000000000}x^2,\\
  X&=-\tfrac{1777939705927}{4800000000000}-\tfrac{95679005371}{100000000000}x-\tfrac{23654073239}{100000000000}x^2 .
-\end{aligned}
-\]
-The verifier function \texttt{poly4} builds these quadratics by interpolation at $x=0,\tfrac14,\tfrac12$ and checks the identities $(1-x)Y=d_a-d_1$, $(1-x)X=d_1-d_2$, and the values of $U,V$, at the five further points $x=\tfrac16,\tfrac27,\tfrac23,\tfrac78,1$. All four sides are polynomials of degree at most four in $x$ (part (iv) of Lemma~\ref{lem:star4}), so agreement at eight points proves the identities. The script \texttt{tools/ququart\_examples.py} obtains the same quadratics by exact polynomial division.
+\end{align*}
+The verifier function \texttt{poly4} builds these quadratics by interpolation at $x=0,\tfrac14,\tfrac12$ and checks the identities $(1-x)Y=d_a-d_1$, $(1-x)X=d_1-d_2$, and the values of $U,V$, at the five further points $x=\tfrac16,\tfrac27,\tfrac23,\tfrac78,1$. All four sides are polynomials of degree at most four in $x$ (part (iv) of Lemma~\ref{lem:star4}), so agreement at eight points proves the identities. The script \texttt{tools/\allowbreak ququart\_examples.py} obtains the same quadratics by exact polynomial division.
 
 \begin{lemma}[Deletion identity in dimension four]\label{lem:q4-net}
 Remove from STAR4 every draw whose labels are not distinct, and use a spare rule $\mathcal R$. The result is a nonnegative combination of labelled bases. Its expected surplus is
@@ -335,9 +341,10 @@ with $U,V,Y,X$ evaluated at $x$. For the node pair let $p_\ell,u_\ell$ be the $P
  c_1=1-3\alpha-\frac{\alpha t_\ell}{s_h},\quad c_2=1-3\alpha-\frac{\alpha s_\ell}{t_h},\quad r=\min\Big(1,\frac{s_\ell}{t_h},\frac{t_\ell}{s_h}\Big),\quad x_{\max}=\min\Big\{1,\frac{(1-4p_\ell)(1-4u_\ell)}{16p_\ell u_\ell}\Big\}
 \]
 ($x_{\max}=1$ if $p_\ell u_\ell=0$), and, if \emph{eigen} is set, $e_1=c_1^2/(c_1+c_2t_h/s_\ell)$ and $e_2=c_2^2/(c_2+c_1s_h/t_\ell)$ (otherwise $e_1=e_2=0$; also $e_k=0$ if $c_k=0$). The polygon $\mathcal P(x)$ is the set of $(y,z)$ with
-\[
- 0\le y\le\min(c_1-e_1x,1-x),\quad0\le z\le\min(c_2-e_2x,1-x),\quad\text{and, if \emph{spread} is set, }y+z\le(1+r)v\Big(\frac{41}{40}-\frac58x\Big)+(1-r)(1-x).
-\]
+\begin{gather*}
+ 0\le y\le\min(c_1-e_1x,1-x),\qquad0\le z\le\min(c_2-e_2x,1-x),\\
+ \text{and, if \emph{spread} is set, }\ y+z\le(1+r)v\Big(\frac{41}{40}-\frac58x\Big)+(1-r)(1-x).
+\end{gather*}
 The node pair is \emph{feasible} if $\min(c_1,c_2)\ge0$ and $p_\ell s_\ell+u_\ell t_\ell+(1-p_\ell-u_\ell)m_\ell\le1$.
 
 \begin{lemma}[What a ququart profile proves]\label{lem:q4-profile}
@@ -397,33 +404,30 @@ The sixteen profiles of Table~\ref{tab:ququart35-profiles} satisfy the condition
 Each left end is at most the right end of its predecessor; in thousandths the consecutive pairs are $500\le510$, $590\le610$, $680\le690$, $735\le740$, $760\le765$, $770\le780$, $802\le805$, $820\le823$, $838\le840$, $856\le860$, $875\le878$, $891\le895$, $908\le911$, $927\le929$ and $940\le947$. Their union is $[43/100,1]$.
 \end{proposition}
 
-\noindent\emph{Status:} computer-assisted (exact). The verifier prints, for each profile, the number of required cells and of univariate pair polynomials. The script \texttt{tools/ququart\_tables.py} recomputes both numbers from the JSON data alone (it does not call the verifier) and obtains the same sixteen pairs of values. The required cells number $661$ in total ($48+47+45+42+39+38+32+34+34+32+58+55+51+47+42+17$ in the order above), and the pair polynomials number $241715$. Table~\ref{tab:ququart35-parameters} lists the scalar parameters. The profiles on $[43/100,69/100]$ use the strategy prev with $\beta=1$, $\eta=0$, all $\lambda=0$ and $\gamma>0$; they use the planted strategies only through $\gamma$. The profiles on $[17/25,39/50]$ use $\gamma=0$ and $\lambda=0$; they do not use Lemma~\ref{lem:transfer}. The remaining ten profiles use the strategies cheap or direct, the spread and eigen caps, and positive $\lambda$ at almost every node. Table~\ref{tab:ququart35-grids} lists all knots. All sixteen archive members are byte-identical to the files of the same name in \texttt{free-mass-cover/ququart/transfer/profiles/}; that directory holds eight further files that are not part of the certificate (Section~\ref{sec:ququart-replay}).
+\noindent\emph{Status:} computer-assisted (exact). The verifier prints, for each profile, the number of required cells and of univariate pair polynomials. The script \texttt{tools/\allowbreak ququart\_tables.py} recomputes both numbers from the JSON data alone (it does not call the verifier) and obtains the same sixteen pairs of values. The required cells number $661$ in total ($48+47+45+42+39+38+32+34+34+32+58+55+51+47+42+17$ in the order above), and the pair polynomials number $241715$. Table~\ref{tab:ququart35-parameters} lists the scalar parameters. The profiles on $[43/100,69/100]$ use the strategy prev with $\beta=1$, $\eta=0$, all $\lambda=0$ and $\gamma>0$; they use the planted strategies only through $\gamma$. The profiles on $[17/25,39/50]$ use $\gamma=0$ and $\lambda=0$; they do not use Lemma~\ref{lem:transfer}. The remaining ten profiles use the strategies cheap or direct, the spread and eigen caps, and positive $\lambda$ at almost every node. Table~\ref{tab:ququart35-grids} lists all knots. All sixteen archive members are byte-identical to the files of the same name in \texttt{free-mass-cover/\allowbreak ququart/\allowbreak transfer/\allowbreak profiles/\allowbreak }; that directory holds eight further files that are not part of the certificate (Section~\ref{sec:ququart-replay}).
 
 \input{tables/ququart35-profiles}
 
 \subsection{Worked example: one cell and one node pair of a ququart profile}
 \label{sec:q4-example}
 
-The script \texttt{tools/ququart\_examples.py} (section~[4] of its output, log \texttt{replay/agent-logs/ququart35/examples.txt}) recomputes one row cell and one node pair of the profile \texttt{3-5\_47-50\_1-1.json} without the verifier code. The profile has $[m_\ell,m_h]=[47/50,1]$, strategy direct, $\beta=0$, $\eta=1$, $\gamma=0$, $\mu=-5733531/2000000000$ and $\nu=1904386873/10^{10}$. Its required cells are $(a,b)\in\{(0,0),\dots,(0,4),(1,0),(1,1),(1,2),(2,0),(2,1),(3,0),(3,1),(4,0),(4,1),(5,0),(6,0),(7,0)\}$, seventeen in all.
+The script \texttt{tools/\allowbreak ququart\_examples.py} (section~[4] of its output, log \texttt{replay/\allowbreak agent-logs/\allowbreak ququart35/\allowbreak examples.txt}) recomputes one row cell and one node pair of the profile \texttt{3-5\_47-50\_1-1.json} without the verifier code. The profile has $[m_\ell,m_h]=[47/50,1]$, strategy direct, $\beta=0$, $\eta=1$, $\gamma=0$, $\mu=-5733531/2000000000$ and $\nu=1904386873/10^{10}$. Its seventeen required cells $(a,b)$ are $(0,0)$ to $(0,4)$, $(1,0)$ to $(1,2)$, $(2,0)$, $(2,1)$, $(3,0)$, $(3,1)$, $(4,0)$, $(4,1)$, $(5,0)$, $(6,0)$ and $(7,0)$.
 
-\emph{Row cell.} The least Bernstein coefficient occurs on the cell $(0,4)$: $p\in[0,1/32]$, $s\in[11712349177/2500000000,\,7]$. The node values $(A,B,C,D,\lambda)$ are
-\[
-\begin{array}{ll}
- (0,4):\ \big(\tfrac{9807259703}{5\cdot10^9},-2,\tfrac{1568985141}{5\cdot10^9},-2,\tfrac{7858270603}{1.25\cdot10^9}\big), &
- (0,5):\ \big(-\tfrac{32979061}{10^{10}},-2,2,-2,\tfrac{26547854221}{2.5\cdot10^9}\big),\\[2pt]
- (1,4):\ \big(\tfrac{16955843429}{10^{10}},-2,\tfrac{7057606287}{10^{10}},-2,\tfrac{34793839913}{5\cdot10^9}\big), &
- (1,5):\ \big(-\tfrac{6783501677}{10^{10}},-2,2,-2,\tfrac{55679965299}{5\cdot10^9}\big).
-\end{array}
-\]
+\emph{Row cell.} The least Bernstein coefficient occurs on the cell $(0,4)$, where $0\le p\le1/32$ and $S_4\le s\le S_5$ with $S_4=\tfrac{11712349177}{2500000000}$ and $S_5=7$. The node values $(A,B,C,D,\lambda)$ are
+\begin{align*}
+ (0,4)&:\ \big(\tfrac{9807259703}{5\cdot10^9},\,-2,\,\tfrac{1568985141}{5\cdot10^9},\,-2,\,\tfrac{7858270603}{1.25\cdot10^9}\big), &
+ (0,5)&:\ \big(-\tfrac{32979061}{10^{10}},\,-2,\,2,\,-2,\,\tfrac{26547854221}{2.5\cdot10^9}\big),\\
+ (1,4)&:\ \big(\tfrac{16955843429}{10^{10}},\,-2,\,\tfrac{7057606287}{10^{10}},\,-2,\,\tfrac{34793839913}{5\cdot10^9}\big), &
+ (1,5)&:\ \big(-\tfrac{6783501677}{10^{10}},\,-2,\,2,\,-2,\,\tfrac{55679965299}{5\cdot10^9}\big).
+\end{align*}
 With strategy direct, $\Gamma_{\rm row}=-\tfrac1{12}+4kp(s-1)$. The tensor Bernstein coefficients $\beta_{lm}$ ($l=0,\dots,3$ in $p$, $m=0,1,2$ in $s$) of $\rho_4$ on this cell are
-\[
-\begin{array}{lll}
- \beta_{00}=\beta_{01}=\beta_{02}=\tfrac{5733531}{2000000000}, & &\\[2pt]
- \beta_{10}=\tfrac{1402285401005633289607}{160000000000000000000000}, & \beta_{11}=\tfrac{1491327034570961221}{960000000000000000000000}, & \beta_{12}=\tfrac{323865495541}{192000000000000},\\[2pt]
- \beta_{20}=\tfrac{21712840601194878457319}{960000000000000000000000}, & \beta_{21}=\tfrac{2015272946463843227879}{1920000000000000000000000}, & \beta_{22}=\tfrac{804703281}{256000000000000},\\[2pt]
- \beta_{30}=\tfrac{4643517965373734026025899}{102400000000000000000000000}, & \beta_{31}=\tfrac{1549437401445665753469099}{204800000000000000000000000}, & \beta_{32}=\tfrac{195366411509}{40960000000000000}.
-\end{array}
-\]
+\begin{align*}
+ \beta_{00}&=\beta_{01}=\beta_{02}=\tfrac{5733531}{2000000000},\\
+ \beta_{10}&=\tfrac{1402285401005633289607}{160000000000000000000000},\quad \beta_{11}=\tfrac{1491327034570961221}{960000000000000000000000},\quad \beta_{12}=\tfrac{323865495541}{192000000000000},\\
+ \beta_{20}&=\tfrac{21712840601194878457319}{960000000000000000000000},\quad \beta_{21}=\tfrac{2015272946463843227879}{1920000000000000000000000},\quad \beta_{22}=\tfrac{804703281}{256000000000000},\\
+ \beta_{30}&=\tfrac{4643517965373734026025899}{102400000000000000000000000},\quad \beta_{31}=\tfrac{1549437401445665753469099}{204800000000000000000000000},\\
+ \beta_{32}&=\tfrac{195366411509}{40960000000000000}.
+\end{align*}
 The row $l=0$ equals $\rho_4(0,s)=-\mu$. All twelve coefficients are positive; the least is $\beta_{11}\approx1.5535\times10^{-6}$.
 
 \emph{Node pair.} Take the active nodes $(1,1)$ and $(2,0)$: $(p,s)=(1/32,\,2809000953/2000000000)$ and $(u,t)=(1/16,\,47/50)$. Then
@@ -431,16 +435,17 @@ The row $l=0$ equals $\rho_4(0,s)=-\mu$. All twelve coefficients are positive; t
  c_1=\tfrac{8593584521}{13115835030},\quad c_2=\tfrac{17783006671}{28090009530},\quad r=\tfrac{587500000}{1311583503},\quad x_{\max}=1,
 \]
 and $e_1,e_2$ are the exact fractions printed by the script ($e_1\approx0.26812$, $e_2\approx0.19123$). The polygon has eleven candidate vertices with a nonempty $x$-interval. At the vertex $y=z=1-x$ the spread side requires $(1+r)(1-x)\le(1+r)\tfrac35(\tfrac{41}{40}-\tfrac58x)$, that is $x\ge77/125$, independently of $r$; the other sides hold there. On $[77/125,1]$ the pair function is the cubic
-\[
- -\tfrac{10552005333044195011181}{2560000000000000000000000}+\tfrac{131972160544211402469869}{2560000000000000000000000}x-\tfrac{28504062450363212902227}{160000000000000000000000}x^2+\tfrac{6040564227874776154119}{32000000000000000000000}x^3,
-\]
+\begin{multline*}
+ -\tfrac{10552005333044195011181}{2560000000000000000000000}+\tfrac{131972160544211402469869}{2560000000000000000000000}x\\
+ -\tfrac{28504062450363212902227}{160000000000000000000000}x^2+\tfrac{6040564227874776154119}{32000000000000000000000}x^3,
+\end{multline*}
 whose Bernstein coefficients on $[77/125,1]$ are
-\[
+\begin{gather*}
  \tfrac{259822504922422952227665477}{62500000000000000000000000000},\quad
- \tfrac{12709630288400959308437147}{1250000000000000000000000000},\quad
+ \tfrac{12709630288400959308437147}{1250000000000000000000000000},\\
  \tfrac{98272444378208485045967}{4000000000000000000000000},\quad
  \tfrac{1160939798713577291817}{20000000000000000000000},
-\]
+\end{gather*}
 all positive. All eleven vertex cubics of this node pair are nonnegative on their intervals; one of them needs one bisection. The script prints every vertex, interval, cubic and Bernstein coefficient exactly.
 
 \subsection{Proof of Theorem~\ref{thm:ququart-35}}
@@ -452,10 +457,10 @@ The verifier performs the same interval assembly: it starts from the band $[0,43
 \subsection{Restricted and superseded ququart results}
 \label{sec:ququart-restricted}
 
-The note \texttt{free-mass-cover/ququart/Universal-spare.md} (SHA-256 prefix \texttt{0bf004c17d179156}) and its verifier \texttt{free-mass-cover/ququart/verify\_spare.pyz} (SHA-256 prefix \texttt{994c8dcd133d31d8}; data \texttt{spare\_tangents.json}, prefix \texttt{7c188850aa667ab7}; entry point identical to \texttt{verify\_spare.py}, prefix \texttt{a4a84dcaa9fa126f}) prove ququart bounds that do not use the transfer lemma. They are stated here with their exact hypotheses. Only Theorem~\ref{thm:ququart-real-61} and Proposition~\ref{prop:q4-outcome-count} go beyond Theorem~\ref{thm:ququart-35}; the unrestricted statements at $59/100$ and $5669/10000$ are superseded by Theorem~\ref{thm:ququart-35} and Lemma~\ref{lem:mono}.
+The note \texttt{free-mass-cover/\allowbreak ququart/\allowbreak Universal-spare.md} (SHA-256 prefix \texttt{0bf004c17d179156}) and its verifier \texttt{free-mass-cover/\allowbreak ququart/\allowbreak verify\_spare.pyz} (SHA-256 prefix \texttt{994c8dcd133d31d8}; data \texttt{spare\_tangents.json}, prefix \texttt{7c188850aa667ab7}; entry point identical to \texttt{verify\_spare.py}, prefix \texttt{a4a84dcaa9fa126f}) prove ququart bounds that do not use the transfer lemma. They are stated here with their exact hypotheses. Only Theorem~\ref{thm:ququart-real-61} and Proposition~\ref{prop:q4-outcome-count} go beyond Theorem~\ref{thm:ququart-35}; the unrestricted statements at $59/100$ and $5669/10000$ are superseded by Theorem~\ref{thm:ququart-35} and Lemma~\ref{lem:mono}.
 
 \begin{proposition}[Spare-label certificates for few contacts]\label{prop:q4-spare-family}
-For each pair $(N,v_N)\in\{(6,\tfrac{131}{200}),(8,\tfrac58),(10,\tfrac{61}{100}),(12,\tfrac35),(16,\tfrac{59}{100})\}$, every ququart contact system of size $n\le N$ with normalized costs has a labelled basis with nonnegative surplus at visibility $v_N$.
+Let $(N,v_N)$ be one of the pairs $(6,\tfrac{131}{200})$, $(8,\tfrac58)$, $(10,\tfrac{61}{100})$, $(12,\tfrac35)$ and $(16,\tfrac{59}{100})$. Every ququart contact system of size $n\le N$ with normalized costs has a labelled basis with nonnegative surplus at visibility $v_N$.
 \end{proposition}
 
 \noindent\emph{Status:} computer-assisted (exact); verifier \texttt{python3 -ISB verify\_spare.pyz}, function \texttt{verify\_bound}; it checks $830$, $957$, $1139$, $1224$ and $1344$ collision intervals and $240$ cubics for each $N$.
@@ -498,7 +503,7 @@ Run the proof of Theorem~\ref{thm:contact-reduction} with one change in Step~2: 
 \end{proof}
 
 \begin{proposition}[Superseded unrestricted ququart bounds]\label{prop:q4-superseded}
-\emph{(Superseded by Theorem~\ref{thm:ququart-35}.)} (a) $v_4\ge59/100$: this is Proposition~\ref{prop:q4-spare-family} with $N=16$ and Theorem~\ref{thm:contact-reduction}. (b) $v_4\ge5669/10000$: STAR4 with the fresh label, the constant recoveries $u_0\Id$ and $(m_0+j_0x)\Id$ on repeated draws, and removal of all-equal draws has surplus at least $\sum_is_i\big[(w_0-v+\tfrac{3vu_0}{16})p_i+v(A'p_i^3+B'p_i^2)\big]$ with $A'=3(h_*-m_0-j_0-u_0)$ and $B'=3(m_0+\tfrac{j_0}4)$, using $\sum_jp_j^2\ge1/16$ and $u_0\ge0$; the call \texttt{check(parameters(QUQUART),5669/10000,True,4)} proves $s[(w_0-v+\tfrac{3vu_0}{16})p+v(A'p^3+B'p^2)]>T_0(p-\tfrac1{16})$ for $s\in\{1,R\}$ and $p\in[0,1/4]$, with costs normalized by $\min_is_i=1$; padding to $16$ slots makes the $T_0$ terms sum to zero.
+\emph{(Superseded by Theorem~\ref{thm:ququart-35}.)} (a) $v_4\ge59/100$: this is Proposition~\ref{prop:q4-spare-family} with $N=16$ and Theorem~\ref{thm:contact-reduction}. (b) $v_4\ge5669/10000$: STAR4 with the fresh label, the constant recoveries $u_0\Id$ and $(m_0+j_0x)\Id$ on repeated draws, and removal of all-equal draws has surplus at least $\sum_is_i\big[(w_0-v+\tfrac{3vu_0}{16})p_i+v(A'p_i^3+B'p_i^2)\big]$ with $A'=3(h_*-m_0-j_0-u_0)$ and $B'=3(m_0+\tfrac{j_0}4)$, using $\sum_jp_j^2\ge1/16$ and $u_0\ge0$; the call \texttt{check(parameters(QUQUART),\allowbreak 5669/\allowbreak 10000,\allowbreak True,\allowbreak 4)} of \texttt{star\_base.py} (SHA-256 prefix \texttt{f3c064eb0bb0df61}; replayed by \texttt{verify\_transfer.pyz}, \texttt{verify\_spare.pyz} and \texttt{joint-certificates/\allowbreak qutrit-moments/\allowbreak verify\_star\_simulators.pyz}, SHA-256 prefix \texttt{a0312baaa90f241a}) proves $s[(w_0-v+\tfrac{3vu_0}{16})p+v(A'p^3+B'p^2)]>T_0(p-\tfrac1{16})$ for $s\in\{1,R\}$ and $p\in[0,1/4]$, with costs normalized by $\min_is_i=1$; padding to $16$ slots makes the $T_0$ terms sum to zero.
 \end{proposition}
 
 \begin{remark}[A common reducing line]\label{rem:q4-reducing-line}
@@ -508,26 +513,27 @@ Run the proof of Theorem~\ref{thm:contact-reduction} with one change in Step~2: 
 \subsection{Replay}
 \label{sec:ququart-replay}
 
-All commands ran from empty directories with Python~3.15.2 on macOS (Darwin 25.4.0, arm64), assertions enabled, and the standard library only. Logs are in \texttt{n22-package/replay/agent-logs/ququart35/}.
+All commands ran from empty directories with Python~3.15.2 on macOS (Darwin 25.4.0, arm64), assertions enabled, and the standard library only. Logs are in \texttt{n22-package/\allowbreak replay/\allowbreak agent-logs/\allowbreak ququart35/\allowbreak }.
 
 \begin{center}
-\small
-\begin{tabular}{llrrl}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrl}
 \hline
-command & log & wall (s) & peak RSS (MB) & result\\
+command (log) & wall (s) & RSS (MB) & result\\
 \hline
-\texttt{python3 -ISB verify\_transfer.pyz} & \texttt{verify\_transfer.log} & 33.2 & 27.3$^*$ & exit 0, output equal to \texttt{replay.txt}\\
-\texttt{python3 -ISB qutrit.pyz} (extracted member) & \texttt{qutrit70\_nested.log} & 14.3 & 25.3 & exit 0\\
-\texttt{python3 -ISB verify\_spare.pyz} & \texttt{verify\_spare.log} & 7.4 & 25.3 & exit 0\\
-\texttt{python3 -ISB verify\_star\_simulators.pyz} & \texttt{verify\_star\_simulators.log} & 5.6 & 21.8 & exit 0\\
-\texttt{python3 -I tools/ququart\_corruption.py} & \texttt{corruption.log} & 69.1 & 27.1 & 7 rejections, 1 control accepted\\
-\texttt{python3 -I tools/ququart\_tables.py} & \texttt{tables.log} & 8 & -- & exit 0, 661 cells\\
-\texttt{python3 -I tools/ququart\_examples.py} & \texttt{examples.txt} & $<1$ & -- & exit 0\\
+\texttt{verify\_transfer.pyz} (\texttt{verify\_transfer.log}) & 33.2 & 27.3$^*$ & exit 0; output equals \texttt{replay.txt}\\
+\texttt{qutrit.pyz}, extracted member (\texttt{qutrit70\_nested.log}) & 14.3 & 25.3 & exit 0\\
+\texttt{verify\_spare.pyz} (\texttt{verify\_spare.log}) & 7.4 & 25.3 & exit 0\\
+\texttt{verify\_star\_simulators.pyz} (\texttt{verify\_star\_simulators.log}) & 5.6 & 21.8 & exit 0\\
+\texttt{tools/ququart\_corruption.py} (\texttt{corruption.log}) & 69.1 & 27.1 & 7 rejections; control accepted\\
+\texttt{tools/ququart\_tables.py} (\texttt{tables.log}) & 8 & -- & exit 0; 661 cells\\
+\texttt{tools/ququart\_examples.py} (\texttt{examples.txt}) & $<1$ & -- & exit 0\\
 \hline
 \end{tabular}
 
 \smallskip
-\footnotesize $^*$Peak RSS of the outer process; the nested \texttt{qutrit.pyz} runs as a child process and is measured in the second row.
+\footnotesize Archives ran as \texttt{python3 -ISB} \emph{archive}, tools as \texttt{python3 -I} \emph{tool} \emph{TRY} \dots; RSS is the peak resident set size. $^*$Outer process only; the nested \texttt{qutrit.pyz} runs as a child process and is measured in the second row.
 \end{center}
 
-The printed output of \texttt{verify\_transfer.pyz} (lines between the start and the timing block) is identical to \texttt{free-mass-cover/ququart/transfer/replay.txt}. The corruption tests change one item in a copy of an archive and run the copy with \texttt{python3 -ISB} from an empty directory. Each of the following exits with a nonzero code: (T1) the $A$ potential of one node of \texttt{3-5\_43-100\_51-100.json} raised by $1/5$ (pair check fails); (T2) the first coefficient of the nested band \texttt{7\_10-min-137\_200-1.json} raised by $1/5$ (nested pair check fails, outer run stops); (T3) the profile \texttt{3-5\_59-100\_69-100.json} deleted (the gap $(61/100,17/25)$ fails the coverage assertion); (T4) the nested band \texttt{7\_10-min-53\_100-69\_100.json} deleted (the nested coverage assertion fails); (T5) the unmodified archive run with \texttt{-O} (the guard refuses to run without assertions); (T6) the constant $b_0$ of the $N=10$ policy in \texttt{spare\_tangents.json} raised by $1/10$ (a collision interval does not close); (T7) the multiplier $T_1$ of the first $N=10$ interval multiplied by $100$ (a cubic fails). A control (C1) sets that $T_1$ to $0$; the verifier accepts it, which is correct, because $T_1$ multiplies $\sum_i(p_is_i-1/N)=0$ and every cubic stays positive. The sixteen archive profiles and the nine nested bands are byte-identical to the loose files in \texttt{free-mass-cover/ququart/transfer/profiles/} and \texttt{free-mass-cover/fixedframe/paircover/profiles/}. The loose directory of the ququart profiles contains eight further files that \texttt{build.py} does not package: \texttt{3-5\_19-20\_1-1.json} (an alternative profile on $[19/20,1]$ with $\omega=1$; the extracted verifier accepts it, but it is redundant because $[47/50,1]$ covers its interval) and seven profiles at $v=593/1000$.
+The printed output of \texttt{verify\_transfer.pyz} (lines between the start and the timing block) is identical to \texttt{free-mass-cover/\allowbreak ququart/\allowbreak transfer/\allowbreak replay.txt}. The corruption tests change one item in a copy of an archive and run the copy with \texttt{python3 -ISB} from an empty directory. Each of the following exits with a nonzero code: (T1) the $A$ potential of one node of \texttt{3-5\_43-100\_51-100.json} raised by $1/5$ (pair check fails); (T2) the first coefficient of the nested band \texttt{7\_10-min-137\_200-1.json} raised by $1/5$ (nested pair check fails, outer run stops); (T3) the profile \texttt{3-5\_59-100\_69-100.json} deleted (the gap $(61/100,17/25)$ fails the coverage assertion); (T4) the nested band \texttt{7\_10-min-53\_100-69\_100.json} deleted (the nested coverage assertion fails); (T5) the unmodified archive run with \texttt{-O} (the guard refuses to run without assertions); (T6) the constant $b_0$ of the $N=10$ policy in \texttt{spare\_tangents.json} raised by $1/10$ (a collision interval does not close); (T7) the multiplier $T_1$ of the first $N=10$ interval multiplied by $100$ (a cubic fails). A control (C1) sets that $T_1$ to $0$; the verifier accepts it, which is correct, because $T_1$ multiplies $\sum_i(p_is_i-1/N)=0$ and every cubic stays positive. The sixteen archive profiles and the nine nested bands are byte-identical to the loose files in \texttt{free-mass-cover/\allowbreak ququart/\allowbreak transfer/\allowbreak profiles/\allowbreak } and \texttt{free-mass-cover/\allowbreak fixedframe/\allowbreak paircover/\allowbreak profiles/\allowbreak }. The loose directory of the ququart profiles contains eight further files that \texttt{build.py} does not package: \texttt{3-5\_19-20\_1-1.json} (an alternative profile on $[19/20,1]$ with $\omega=1$; the extracted verifier accepts it, but it is redundant because $[47/50,1]$ covers its interval) and seven profiles at $v=593/1000$.

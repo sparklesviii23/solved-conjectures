@@ -1,0 +1,16 @@
+ququart35 agent replay index (all runs: macOS Darwin 25.4.0 arm64, Python 3.15.2, stdlib only, assertions enabled)
+TRY = research/hesse-n22/workspace/try at a8257b9 (free-mass-cover identical at ed298cb)
+
+verify_transfer.log         cd <empty> && /usr/bin/time -l python3 -ISB TRY/free-mass-cover/ququart/transfer/verify_transfer.pyz
+                            exit 0, 33.17 s, max RSS 27344896 B (outer process only; nested child measured below);
+                            printed lines identical to TRY/free-mass-cover/ququart/transfer/replay.txt
+qutrit70_nested.log         cd <empty> && /usr/bin/time -l python3 -ISB <member qutrit.pyz extracted byte-for-byte>
+                            exit 0, 14.28 s, max RSS 25313280 B
+verify_spare.log            cd <empty> && /usr/bin/time -l python3 -ISB TRY/free-mass-cover/ququart/verify_spare.pyz
+                            exit 0, 7.36 s, max RSS 25313280 B
+verify_star_simulators.log  cd <empty> && /usr/bin/time -l python3 -ISB TRY/joint-certificates/qutrit-moments/verify_star_simulators.pyz
+                            exit 0, 5.62 s, max RSS 21823488 B
+corruption.log              /usr/bin/time -l python3 -I n22-package/tools/ququart_corruption.py TRY <scratch>
+                            7 corruptions rejected (nonzero exit), 1 control (free multiplier) accepted; 69.08 s
+tables.log                  python3 -I n22-package/tools/ququart_tables.py TRY n22-package/paper/tables   (exit 0; 661 cells)
+examples.txt                python3 -I n22-package/tools/ququart_examples.py TRY                         (exit 0)

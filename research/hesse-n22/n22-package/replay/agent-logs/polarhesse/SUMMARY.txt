@@ -1,0 +1,100 @@
+polarhesse agent replay index (section 60-polar-hesse.tex)
+All runs: cd <fresh empty dir> && /usr/bin/time -l python3 -ISB <script>; Python 3.15.2 (/opt/homebrew/bin/python3), macOS.
+Source snapshot: research/hesse-n22/workspace/try at commit a8257b9.
+
+== Replays (log | expected | exit | wall s | peak RSS bytes)
+replay-certify-tube.log | pass | 0 | 0.05 | 15368192
+replay-check.log | pass | 0 | 0.18 | 20168704
+replay-constants.log | pass | 0 | 0.06 | 15810560
+replay-polar-constants.log | pass | 0 | 19.91 | 29327360
+replay-rank.log | fail-no-numpy | 1 | 0.08 | 19087360
+replay-verify-clock-84.log | pass | 0 | 7.49 | 24182784
+replay-verify.log | pass | 0 | 0.58 | 18939904
+
+== Corruption tests (log | expected | exit | one-line change)
+corrupt-check-bracket.log | fail | 1 | assert cubic(F(31,4))<0<cubic(F(7,1))
+corrupt-check-ray.log | fail | 1 | for t in [(-1,0),(0,-1),(1,0)]:
+corrupt-check-weight.log | fail | 1 | return [[C(int(i==j)) for j in range(3)] for i in range(3)],[F(1,3),F(1,3),F(1,4)],None,None
+corrupt-const-017.log | fail | 1 | assert (11+150)*r<F('.016')
+corrupt-const-301.log | fail | 1 | assert p>F('.11') and q<F('.112') and 1/(3*p)<F('3.00')
+corrupt-const-r.log | fail | 1 | r=F(1,5000)
+corrupt-tool-cubic.log | fail | 1 | return (c0 + 9 * c3, c1 + 9 * c3 + 9 * c4, c2 + 10 * c4)
+corrupt-tool-eps.log | fail | 1 | eps = F(1, 250)
+corrupt-tube-radius.log | fail | 1 | h0, v, d = Q(79, 100), Q(3, 4), Q(1, 10000)
+corrupt-verify-cubic.log | fail | 1 | return (p+25*s,q+24*t-36*s,r+12*s-36*t)
+corrupt-verify-eps.log | fail | 1 | eps=F(1,250)
+corrupt-verify-radius.log | fail | 1 | assert 600*F(4,5)**2*F(9,1600)<2*F(81,100)*(1-F(9,2500))**2
+corrupt-verify-shift831.log | pass-control | 0 | line.append(rounded(val)-831000*(i==j))
+corrupt-verify-shift832.log | fail | 1 | line.append(rounded(val)-832000*(i==j))
+
+== Provenance of files not in the sparse checkout (extracted with git show a8257b9:<path>)
+2eb2f45150219fa1 try/qutrit-clock-84-test/theory/certify_tube.py
+4126f66460e62b60 try/qutrit-anchor-lift/audit2.py
+d17e4dd2b8aaba28 try/qutrit-anchor-lift/audit_region.py
+b524583a267c75b2 try/qutrit-anchor-lift/fitregion.py
+9a9193b8c0144099 try/qutrit-anchor-lift/lift.py
+f17a0dd0d203e488 try/qutrit-anchor-lift/liftcheck.py
+b9dec17b012ea8bb try/qutrit-anchor-lift/pack2.py
+f13415ec0d7c0acd try/qutrit-anchor-lift/region.py
+f543a9e6a041106d try/qutrit-anchor-lift/sample.py
+0179881e30a6b8e9 try/qutrit-anchor-lift/slack.py
+6d389d9349c27a47 try/qutrit-anchor-weights/audit.py
+b6a25aa093312c35 try/qutrit-anchor-weights/compact.py
+aca994b45029cc53 try/qutrit-anchor-weights/forms.py
+69a6de5e9ced2b91 try/qutrit-anchor-weights/pack.py
+fb4f02abd794ff2c try/qutrit-anchor-weights/solve.py
+37caf01b9eb28cd6 try/qutrit-anchor-weights/theorem.py
+72902e6d7298b24d try/qutrit-anchor-weights/weighted.py
+3c47a8d26e671e6b try/qutrit-hesse-local/rank.py
+86ad2873fe0e1b58 try/qutrit-hesse-local/verify.py
+5f27065e73688514 try/qutrit-polar-stability/constants.py
+95f103026e76cc7b try/qutrit-projected-sos/audit.py
+eadf6727573a8c97 try/qutrit-projected-sos/counttrade.py
+d2cc48aa11342c17 try/qutrit-projected-sos/fast.py
+2d3b7c431b8abf92 try/qutrit-projected-sos/fit.py
+c479f057799c83fe try/qutrit-projected-sos/joint.py
+0189dbb0944b21ab try/qutrit-projected-sos/model.py
+31e1991eafa9b57e try/qutrit-projected-sos/normaltrade.py
+af2f8da45ffdccdb try/qutrit-projected-sos/polar.py
+2168cfb97d2e39bc try/qutrit-projected-sos/polish.py
+5ff3e4a1b904f662 try/qutrit-projected-sos/round.py
+153c768d8dcf04e8 try/qutrit-projected-sos/search.py
+931e2c24de80fa99 try/qutrit-projected-sos/trade.py
+4257d9ec6d4f1e74 try/qutrit-projected-sos/verify.py
+4026b0cf1626adb6 try/qutrit-projected-sos/weights.py
+78f86fc09888f76c try/qutrit-sharp-polar/check.py
+1e40f2e1b28eb92c try/qutrit-three-weights/audit3.py
+5aac0d6218abf709 try/qutrit-three-weights/failed.py
+5ba83ad95fea819c try/qutrit-three-weights/localcone.py
+c0418dd4e0b1e898 try/qutrit-three-weights/moment3.py
+dd7ec518881dd71e try/qutrit-three-weights/pack3.py
+54a815ce6b6d03a3 try/qutrit-three-weights/probe.py
+87a9aa3f6190fe5c try/qutrit-three-weights/sdp.py
+47b37a61bb7159ee try/qutrit-three-weights/verify3.py
+fd10d56e0784a4ed try/qutrit-three-weights/wide.py
+e9cde0820ad46e7d try/qutrit-tilted-bands/accept.py
+96f75c49dad03ab2 try/qutrit-tilted-bands/audit.py
+f5884e91d5670f81 try/qutrit-tilted-bands/ceiling.py
+52c49537dac2056b try/qutrit-tilted-bands/cheb.py
+efd4bc7e7c3b33e0 try/qutrit-tilted-bands/checker.py
+bc477bfa92b92cda try/qutrit-tilted-bands/construct.py
+109182d2eab13be2 try/qutrit-tilted-bands/exact_star.py
+62e8753755692287 try/qutrit-tilted-bands/examples.py
+ce6fee5d3d4fc419 try/qutrit-tilted-bands/gram_engine.py
+327d1088077d2cf3 try/qutrit-tilted-bands/mixture.py
+ce26d34fafd4d624 try/qutrit-tilted-bands/moment_engine.py
+17157743673fe802 try/qutrit-tilted-bands/mutations.py
+f1fd779e6998f0e8 try/qutrit-tilted-bands/new.py
+329c57ea021a14e3 try/qutrit-tilted-bands/sos_blocks.py
+31e0144210d0cd49 try/qutrit-tilted-bands/verify.py
+5982b6d0b5fa45a3 try/qutrit-tilted-bands/verify_sos.py
+5cbaa32fbc7fe3a5 try/qutrit-trace-sos/algebra.py
+e69ca50e3b9321e2 try/qutrit-trace-sos/bench.py
+52eaa400edd93317 try/qutrit-trace-sos/conecheck.py
+d47f070c167838d6 try/qutrit-trace-sos/edges.py
+59bc3a5c2a82c6fe try/qutrit-trace-sos/joint.py
+0d505a6c67317ced try/qutrit-clock-84-test/verify_clock_84.pyz
+
+check.py was run from the extracted tree (its sibling imports qutrit-three-weights/audit3.py etc. are absent from the sparse checkout); its SHA-256 equals the checkout copy.
+rank.py (NumPy floating diagnostic) cannot run: NumPy is not installed and -I -S disables site-packages; no installs per brief.
+verify-shift831 is a positive control (shift 0.831 < 55th eigenvalue 0.831842); expected to pass.

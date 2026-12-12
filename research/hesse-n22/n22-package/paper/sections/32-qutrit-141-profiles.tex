@@ -55,15 +55,15 @@ U_1(p)=\begin{cases}\min\bigl(U_0(p),\,m_\ell+(1-m_\ell)/p\bigr)&p>0,\\ U_0(0)&p
 the cell is \emph{required} if $S_{j_s}\le U_1(P_{i_p})$ and
 $S_{j_s+1}\ge\ell_0(P_{i_p})$ (function \texttt{required\_cells}). A node is \emph{active}
 if it is a corner of a required cell. The \emph{neighbourhood bounds} of the node
-$\nu=(a,b)$ are $p_\ell(\nu)=P_{\max(0,a-1)}$, $s_\ell(\nu)=S_{\max(0,b-1)}$ and
-$s_h(\nu)=S_{\min(M,b+1)}$.
+$\mathbf n=(a,b)$ are $p_\ell(\mathbf n)=P_{\max(0,a-1)}$, $s_\ell(\mathbf n)=S_{\max(0,b-1)}$ and
+$s_h(\mathbf n)=S_{\min(M,b+1)}$.
 \end{definition}
 
 \begin{lemma}[Labels lie in required cells]\label{lem:q141-cells}
 \textbf{Written proof.} Assume strict failure, $m\in[m_\ell,m_h]$, $P_0=0$,
 $P_N=1/3$, $S_0\le m_\ell$ and $S_M\ge Rm_h$. Then every label $i$ has $(p_i,s_i)$ in some
-required cell. If $\nu$ is a corner of a cell that contains $(p_i,s_i)$, then
-$p_i\ge p_\ell(\nu)$ and $s_\ell(\nu)\le s_i\le s_h(\nu)$.
+required cell. If $\mathbf n$ is a corner of a cell that contains $(p_i,s_i)$, then
+$p_i\ge p_\ell(\mathbf n)$ and $s_\ell(\mathbf n)\le s_i\le s_h(\mathbf n)$.
 \end{lemma}
 
 \begin{proof}
@@ -74,19 +74,19 @@ $U_0$ and $p\mapsto m_\ell+(1-m_\ell)/p$ decrease, and $\ell_0$ increases. By
 Lemma~\ref{lem:pair-caps}(g), $s_i<U_0(p_i)$ and $s_i\le m+(1-m)/p_i\le
 m_\ell+(1-m_\ell)/p_i$ (the middle expression decreases in $m$ because $p_i\le1$), and
 $s_i>\ell_0(p_i)$. Hence $S_{j_s}\le s_i\le U_1(P_{i_p})$ and
-$S_{j_s+1}\ge s_i\ge\ell_0(P_{i_p})$. The corner $\nu=(i_p+a,j_s+b)$, $a,b\in\{0,1\}$,
-has $p_\ell(\nu)\le P_{i_p}\le p_i$ and $[S_{j_s},S_{j_s+1}]\subseteq[s_\ell(\nu),s_h(\nu)]$.
+$S_{j_s+1}\ge s_i\ge\ell_0(P_{i_p})$. The corner $\mathbf n=(i_p+a,j_s+b)$, $a,b\in\{0,1\}$,
+has $p_\ell(\mathbf n)\le P_{i_p}\le p_i$ and $[S_{j_s},S_{j_s+1}]\subseteq[s_\ell(\mathbf n),s_h(\mathbf n)]$.
 \end{proof}
 
 \begin{definition}[Node-pair region]\label{def:q141-region}
-For active nodes $\nu,\nu'$ write $p_\ell,s_\ell,s_h$ and $p'_\ell,s'_\ell,s'_h$ for their
+For active nodes $\mathbf n,\mathbf n'$ write $p_\ell,s_\ell,s_h$ and $p'_\ell,s'_\ell,s'_h$ for their
 neighbourhood bounds and put
 \begin{gather*}
 c_1=1-2\alpha-\alpha\frac{s'_\ell}{s_h},\qquad c_2=1-2\alpha-\alpha\frac{s_\ell}{s'_h},\\
 r_1=\frac{s_\ell}{s'_h},\qquad r_2=\frac{s'_\ell}{s_h},\qquad r=\min(1,r_1,r_2),\\
 x_{\max}=\begin{cases}\min\bigl(1,\frac{(1-3p_\ell)(1-3p'_\ell)}{9p_\ell p'_\ell}\bigr)&p_\ell p'_\ell>0,\\1&\text{otherwise.}\end{cases}
 \end{gather*}
-The pair $\{\nu,\nu'\}$ is \emph{excluded} if $\min(c_1,c_2)<0$ or
+The pair $\{\mathbf n,\mathbf n'\}$ is \emph{excluded} if $\min(c_1,c_2)<0$ or
 $p_\ell s_\ell+p'_\ell s'_\ell+(1-p_\ell-p'_\ell)m_\ell>1$. For $x\in[0,x_{\max}]$ let
 $\Gamma(x)$ be the set of $(y,z)$ with
 \begin{gather*}
@@ -100,8 +100,8 @@ $Z_1=0$ if $c_2=0$). Let $\Gamma^{\mathrm{box}}(x)=[0,\min(c_1,1-x)]\times[0,\mi
 
 \begin{lemma}[Physical pairs lie in the region]\label{lem:q141-region}
 \textbf{Written proof.} Under the hypotheses of Lemma~\ref{lem:q141-cells}, let $i\ne j$ be
-labels, $\nu$ a corner of the cell of $i$ and $\nu'$ a corner of the cell of $j$. Then
-$\{\nu,\nu'\}$ is not excluded, $x=x_{ij}\in[0,x_{\max}]$, and
+labels, $\mathbf n$ a corner of the cell of $i$ and $\mathbf n'$ a corner of the cell of $j$. Then
+$\{\mathbf n,\mathbf n'\}$ is not excluded, $x=x_{ij}\in[0,x_{\max}]$, and
 $(y,z)=(a_{ij}/s_i,a_{ji}/s_j)\in\Gamma(x)\cap\Gamma^{\mathrm{box}}(x)$.
 \end{lemma}
 
@@ -158,10 +158,11 @@ For a middle profile define the \emph{row polynomial} of a cell $c$,
 +\lambda(\alpha s-\kappa m_h)+\eta(2\alpha-\tfrac v3m_h)-\nu(s-1)-10^{-12}\Bigr]-\mu(1-9p),
 \end{multline*}
 where $p,s$ and the interpolated $\Phi_\bullet,\lambda$ are functions of $(\theta,\varphi)$
-on $c$. For active nodes $\nu,\nu'$ with coordinates $(p,s)$, $(p',s')$ and node values
+on $c$. For active nodes $\mathbf n,\mathbf n'$ with coordinates $(p,s)$, $(p',s')$ and node values
 $(\Phi,\lambda)$, $(\Phi',\lambda')$ define the \emph{pair function}
 \begin{align*}
-\Psi_{\nu\nu'}(x,y,z)={}&(sp'+s'p)U(x)+(sp+s'p')V(x)+y\,s\bigl(p'b_Y(x)-pb_X(x)\bigr)+z\,s'\bigl(pb_Y(x)-p'b_X(x)\bigr)\\
+\Psi_{\mathbf n\mathbf n'}(x,y,z)={}&(sp'+s'p)U(x)+(sp+s'p')V(x)\\
+&+y\,s\bigl(p'b_Y(x)-pb_X(x)\bigr)+z\,s'\bigl(pb_Y(x)-p'b_X(x)\bigr)\\
 &-\bigl[\Phi_0+\Phi'_0+(\Phi_x+\Phi'_x)x+\Phi_yy+\Phi'_yz+\Phi_ss'+\Phi'_ss\bigr]\\
 &+\tfrac\alpha2(\lambda s'+\lambda's)(1-x)-\bigl(\eta+\tfrac12(\lambda+\lambda')\bigr)\ell(x)(sy+s'z).
 \end{align*}
@@ -179,7 +180,7 @@ $\mathcal D(x)=(\eta+\tfrac12(\lambda+\lambda'))\bigl(s\,y_c(x)+s'z_c(x)\bigr)$ 
   $\lambda_{11}\ge\lambda_{10}$ ($\lambda$ is nondecreasing in $s$ at both $p$-ends);
 \item[(M2)] in every required cell, the twelve tensor Bernstein coefficients of $\rho_c$
   of bidegree $(3,2)$ are nonnegative;
-\item[(M3)] for every unordered pair $\{\nu,\nu'\}$ of active nodes (including $\nu=\nu'$)
+\item[(M3)] for every unordered pair $\{\mathbf n,\mathbf n'\}$ of active nodes (including $\mathbf n=\mathbf n'$)
   that is not excluded, and every candidate of Lemma~\ref{lem:q141-polygon} with
   nonempty interval $[x_-,x_+]$, $\mathcal P-\ell\mathcal D\ge0$ on $[x_-,x_+]$.
 \end{enumerate}
@@ -212,7 +213,7 @@ $\sum_ip_i(w-v)s_i=w-v$ and $\sum_ip_i=1$ were used.
 \emph{Step 3 (pair inequality).} Fix $i\ne j$ and the true values
 $(x,y,z)=(x_{ij},a_{ij}/s_i,a_{ji}/s_j)$. For
 $\vartheta=(\theta_i,\varphi_i,\theta_j,\varphi_j)\in[0,1]^4$ let $G(\vartheta)$ be
-$\Psi$ at $(x,y,z)$ with the node data of $\nu,\nu'$ replaced by the data interpolated at
+$\Psi$ at $(x,y,z)$ with the node data of $\mathbf n,\mathbf n'$ replaced by the data interpolated at
 $(\theta_i,\varphi_i)$ in $c(i)$ and at $(\theta_j,\varphi_j)$ in $c(j)$. At the true local
 coordinates, \eqref{eq:q141-pair-H} gives
 \[
@@ -233,14 +234,15 @@ The left bracket is the bilinear interpolant $I_i$ of the corner values of $s\la
 Let $\widetilde G$ be $G$ with $s_i\lambda_i$ and $s_j\lambda_j$ replaced by $I_i$ and $I_j$.
 Then $G\ge\widetilde G$, $\widetilde G$ is multilinear, and $\widetilde G=G$ at the sixteen
 vertices of $[0,1]^4$. A multilinear function on a box attains its minimum at a vertex.
-At the vertex that selects corner $\nu$ of $c(i)$ and corner $\nu'$ of $c(j)$,
-$G=\Psi_{\nu\nu'}(x,y,z)$. By Lemma~\ref{lem:q141-region}, $\{\nu,\nu'\}$ is not
+At the vertex that selects corner $\mathbf n$ of $c(i)$ and corner $\mathbf n'$ of $c(j)$,
+$G=\Psi_{\mathbf n\mathbf n'}(x,y,z)$. By Lemma~\ref{lem:q141-region}, $\{\mathbf n,\mathbf n'\}$ is not
 excluded and $(y,z)\in\Gamma(x)$ with $x\in[0,x_{\max}]$. The function
-$\Psi_{\nu\nu'}(x,\cdot,\cdot)$ is affine. By (M3) and Lemma~\ref{lem:q141-polygon},
-$\Psi_{\nu\nu'}(x,y,z)\ge0$. If the checker lists the pair in the order $(\nu',\nu)$, then
-$\Psi_{\nu'\nu}(x,z,y)=\Psi_{\nu\nu'}(x,y,z)$ and the region of $(\nu',\nu)$ is the mirror
-image of $\Gamma(x)$ under $y\leftrightarrow z$, so the same conclusion holds. Hence
-$G\ge0$ at the true coordinates:
+$\Psi_{\mathbf n\mathbf n'}(x,\cdot,\cdot)$ is affine. By (M3) and Lemma~\ref{lem:q141-polygon},
+$\Psi_{\mathbf n\mathbf n'}(x,y,z)\ge0$. If the checker lists the pair in the order $(\mathbf n',\mathbf n)$, then
+$\Psi_{\mathbf n'\mathbf n}(x,z,y)=\Psi_{\mathbf n\mathbf n'}(x,y,z)$ and the region of $(\mathbf n',\mathbf n)$ is the mirror
+image of $\Gamma(x)$ under $y\leftrightarrow z$, so the same conclusion holds. Hence,
+at the true coordinates, $G\ge\widetilde G\ge\min\Psi_{\mathbf n\mathbf n'}(x,y,z)\ge0$, the
+minimum taken over the sixteen corner pairs:
 \[
 \Xi_{ij}\ge\Phi_{0,i}+\Phi_{0,j}+(\Phi_{x,i}+\Phi_{x,j})x_{ij}+\Phi_{y,i}\frac{a_{ij}}{s_i}+\Phi_{y,j}\frac{a_{ji}}{s_j}+\Phi_{s,i}s_j+\Phi_{s,j}s_i .
 \]
@@ -292,7 +294,7 @@ $b_\star=99/250$ (Lemma~\ref{lem:q141-tail}), and define
 \rho^{\mathrm U}_c(\theta,\varphi)=p\Bigl[(w-v)s+3vh_*sp^2+3\bigl(\hat\Phi_0(1-p)+\Phi_x(\tfrac13-p)+\tfrac13\Phi_y+\Phi_s(1-ps)\bigr)-\nu(s-1)-10^{-12}\Bigr]\\
 -\mu(1-9p)-\pi p\bigl(s(a_\star-b_\star p)-2\alpha+\tfrac v3m_h\bigr),
 \end{multline*}
-and let $\Psi^{\mathrm U}_{\nu\nu'}$ be $\Psi_{\nu\nu'}$ with $\lambda=\lambda'=\eta=0$ and
+and let $\Psi^{\mathrm U}_{\mathbf n\mathbf n'}$ be $\Psi_{\mathbf n\mathbf n'}$ with $\lambda=\lambda'=\eta=0$ and
 $\hat\Phi_0$ in place of $\Phi_0$; it is a cubic polynomial in $x$ for fixed affine
 $y(x),z(x)$.
 
@@ -307,7 +309,7 @@ $y(x),z(x)$.
   $\{0,x_{\max},\min(x_{\max},1-c_1),\min(x_{\max},1-c_2)\}$, on every resulting closed
   subinterval $[x_-,x_+]$ (or $[0,0]$ if $x_{\max}=0$), and for every
   $(\epsilon_1,\epsilon_2)\in\{0,1\}^2$, the cubic
-  $\Psi^{\mathrm U}_{\nu\nu'}(x,\epsilon_1\bar y(x),\epsilon_2\bar z(x))$ is nonnegative on
+  $\Psi^{\mathrm U}_{\mathbf n\mathbf n'}(x,\epsilon_1\bar y(x),\epsilon_2\bar z(x))$ is nonnegative on
   $[x_-,x_+]$, where $\bar y=c_1$ if $x_+\le1-c_1$ and $\bar y=1-x$ if $x_-\ge1-c_1$, and
   likewise $\bar z$ with $c_2$.
 \end{enumerate}
@@ -452,8 +454,9 @@ Unrestricted qutrit projective simulability certified at 141/200
 \end{verbatim}
 }
 (Two long lines are wrapped here.) The output is identical to the archived transcript
-\path{free-mass-cover/recovery/conditional-pair/replay.txt}. The run takes about
-$45$--$50$\,s of wall time with a peak resident set size of about $58$\,MB. With
+\path{free-mass-cover/recovery/conditional-pair/replay.txt}. In three runs on the same machine the wall time was
+$27$--$48$\,s and the maximum resident set size $52$--$59$\,MB (macOS \texttt{time -l};
+``peak memory footprint'' about $50$\,MB). With
 \texttt{python3 -O} the driver refuses to run (\texttt{RuntimeError: Enable
 assertions.}) and exits with code~$1$.
 
@@ -471,16 +474,17 @@ members \path{middle/*.json}; the provenance log also records that the three mem
 archive with one change, runs it with \texttt{python3 -ISB} from an empty directory, and
 asserts a nonzero exit code. Results:
 \begin{center}\small
-\begin{tabular}{|p{0.46\textwidth}|c|p{0.36\textwidth}|}\hline
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.44\textwidth}|c|>{\raggedright\arraybackslash}p{0.40\textwidth}|}\hline
 change & exit & first failing check \\ \hline
 none (baseline) & 0 & --- \\ \hline
-middle Q1: $\Phi_0$ at node $(3,2)$ raised by $1/100$ & 1 & \texttt{ArithmeticError} in a pair check of Q1 \\ \hline
-middle Q7: multiplier $\mu$ made positive & 1 & \texttt{AssertionError} ($\mu\le0$) \\ \hline
-upper Q8: $\Phi_0$ at node $(3,1)$ raised by $1/100$ & 1 & \texttt{ArithmeticError} in a pair check of Q8 \\ \hline
-STAR: $\mathsf a$ numerator $-39484007\to-38484007$ & 1 & \texttt{AssertionError} in \texttt{certify\_box} (minor 1) \\ \hline
-STAR: $\mathsf L$ numerator $1844476\to1744476$ (STAR positivity still holds) & 1 & see log \\ \hline
-tail endpoint $7/20\to9/25$ & 1 & \texttt{AssertionError} (tail margin) \\ \hline
-band Q3 deleted & 1 & \texttt{AssertionError: Uncovered normalized-minimum interval} \\ \hline
+Q1: $\Phi_0$ at node $(3,2)$ raised by $1/100$ & 1 & \texttt{ArithmeticError}, pair check of node pair $(1,6),(3,2)$ in \texttt{conditional.verify} \\ \hline
+Q7: multiplier $\mu$ made positive & 1 & \texttt{AssertionError}, $\mu\le0$ in \texttt{conditional.verify} \\ \hline
+Q8: $\Phi_0$ at node $(3,1)$ raised by $1/100$ & 1 & \texttt{ArithmeticError}, pair check of node pair $(0,0),(3,1)$ in \texttt{previous.scan\_pairs} \\ \hline
+STAR: $\mathsf a$ numerator $-39484007\to-38484007$ & 1 & \texttt{AssertionError} in \texttt{certify\_box}, minor of order~1 (depth $63$) \\ \hline
+STAR: $\mathsf L$ numerator $1844476\to1744476$ & 1 & \texttt{AssertionError} in \texttt{positive\_polynomial} within \texttt{check}, a part used only for $2703/4000$ (Remark~\ref{rem:q141-check-extra}); with this change \texttt{certify\_box} still accepts all three minors (log \path{star_L_probe.log}) \\ \hline
+same $\mathsf L$ change, and the call of \texttt{check} removed from the driver & 1 & \texttt{ArithmeticError}, negative row coefficient in cell $(0,0)$ of Q6 \\ \hline
+tail endpoint $7/20\to9/25$ in the driver & 1 & \texttt{AssertionError}, tail margin \\ \hline
+member of band Q3 deleted & 1 & \texttt{AssertionError: Uncovered normalized-minimum interval} \\ \hline
 \end{tabular}
 \end{center}
 \endgroup

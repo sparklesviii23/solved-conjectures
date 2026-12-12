@@ -1,18 +1,21 @@
+% Body of the flagged-Hesse section (agent: flagged). The group with \sloppy
+% lets long repository paths break between words; it ends at the end of the file.
+\begingroup\sloppy
 \section{The flagged Hesse measurement in dimension four}\label{sec:flagged-hesse}
 
 This section determines the threshold of one fixed ququart measurement, the
 flagged Hesse measurement $H$. Theorem~\ref{thm:flagged-hesse-threshold}
 gives $\vstar(H)=\tfour$ exactly. It implies only the upper bound
 $v_4\le\tfour$ (Corollary~\ref{cor:v4-upper}). The conjecture $v_4=\tfour$
-of Cobucci et al.\ (PRL 136, 060201 (2026), arXiv:2508.03652) remains open.
+of Cobucci et al.~\cite{Cobucci2026} remains open.
 Section~\ref{sec:four-dim} lists the other four-dimensional results of the
 research snapshot, each with its scope and status.
 
 Throughout this section a statement is labelled \textbf{written proof},
 \textbf{computer-assisted (exact)} or \textbf{floating-point only}. Paths are
-relative to \texttt{research/hesse-n22/workspace/try/} at commit
+relative to \texttt{research/\allowbreak{}hesse-n22/\allowbreak{}workspace/\allowbreak{}try/\allowbreak{}} at commit
 \texttt{a8257b9}. The source note of the threshold is
-\texttt{Exact-threshold.md} (SHA-256 prefix \texttt{55e46cf48f41f14b}). Its
+\texttt{Exact-\allowbreak{}threshold.md} (SHA-256 prefix \texttt{55e46cf48f41f14b}). Its
 verifier is \texttt{verify\_threshold.py} (SHA-256 prefix
 \texttt{03c8cbbc90abcff9}). Both files are byte-identical at the original
 commit \texttt{ed298cb}.
@@ -74,10 +77,10 @@ Let $H$ be the flagged Hesse measurement of Definition~\ref{def:flagged-hesse}.
   $\kappa_1=\sqrt2\cos(\pi/18)$, $\kappa_2=\sqrt2\cos(5\pi/18)$ and
   $\kappa_3=\sqrt2\cos(7\pi/18)$.
 \item $\tfour$ is a root of
-  \[
-   p_4(v)=1326634929\,v^6-1571541750\,v^5+13239855\,v^4+342101772\,v^3
-   -456705\,v^2-14959926\,v-384191 .
-  \]
+  \begin{multline*}
+   p_4(v)=1326634929\,v^6-1571541750\,v^5+13239855\,v^4\\
+   {}+342101772\,v^3-456705\,v^2-14959926\,v-384191 .
+  \end{multline*}
   The polynomial $p_4$ is primitive and irreducible over $\Q$. Hence
   $p_4/1326634929$ is the minimal polynomial of $\tfour$ and
   $[\Q(\tfour):\Q]=6$.
@@ -99,7 +102,8 @@ computer-assisted (exact) step for $14$ symmetry classes of label multisets
 polynomial arithmetic (Lemmas~\ref{lem:flag-elimination}
 and~\ref{lem:flag-irreducible}). Verifier: \texttt{verify\_threshold.py}
 (SHA-256 prefix \texttt{03c8cbbc90abcff9}). Independent re-check:
-\texttt{n22-package/replay/agent-logs/flagged/independent\_check\_flagged.py}.
+\texttt{independent\_check\_flagged.py} in
+\texttt{n22-package/\allowbreak{}replay/\allowbreak{}agent-logs/\allowbreak{}flagged/\allowbreak{}} (Section~\ref{sec:flag-replay}).
 \end{theorem}
 
 \begin{corollary}\label{cor:v4-upper}
@@ -121,10 +125,10 @@ threshold strictly below $\tfour$. None is known.
 \end{remark}
 
 \begin{remark}[Prior work, independent confirmation, new content]\label{rem:flag-credit}
-Cobucci et al.\ (PRL 136, 060201 (2026), arXiv:2508.03652) computed the
+Cobucci et al.~\cite{Cobucci2026} computed the
 threshold of $H$ numerically (about $0.782$) and conjectured that $H$
 minimizes $\vstar$ among ququart measurements. On 2 December 2026 the
-contributor 0xVora (upstream issue \#67, manuscript frozen at commit
+contributor 0xVora~\cite{Vora2026} (upstream issue \#67, manuscript frozen at commit
 \texttt{1cc66a5}) derived a degree-six minimal polynomial of $\vstar(H)$. Issue
 \#67 states that this derivation starts from closed-form expressions in
 Appendix~E of Cobucci et al. The same issue reports a computer-assisted proof
@@ -132,9 +136,10 @@ that $H$ is optimal among flagged Weyl--Heisenberg covariant measurements, and
 strict local optimality among ten-outcome measurements within distance
 $2\times10^{-8}$. The upstream maintainers replayed those certificates and
 recorded $v_4\le\vstar(H)$ as a result of \#67. Theorem~\ref{thm:flagged-hesse-threshold}
-was first made public at commit \texttt{ed298cb} (2 December 2026,
-21:31 UTC$-5$, after \#67 was opened) and was submitted in upstream issue
-\#89 on 6 December 2026. Its proof uses a separate route: the Gram spectrum of
+first appears in the public repository at commit \texttt{ed298cb}, with commit
+date 2 December 2026, 21:31 UTC$-5$. This is after \#67 was opened
+(2 December 2026, 09:36 UTC). It was submitted upstream in issue \#89 on
+6 December 2026. Its proof uses a separate route: the Gram spectrum of
 three Hesse rays, a Clifford twirl, and dual certificates for all label
 multisets. The upstream review of \#89 states that its root agrees with that
 of \#67, and the catalogue entry states that the polynomial is the same.
@@ -206,8 +211,11 @@ $h_{M_Vp+\tau_V}$. So every generator, and hence every element of
 $\mathcal G$, permutes the nine projectors by an affine map of determinant one.
 Uniqueness holds because the $P_p$ are distinct. The image contains the
 translations (from $X$, $Z$) and the linear maps $(x,z)\mapsto(-z,x)$ and
-$(x,z)\mapsto(x,x+z)$. These two matrices are the reductions modulo $3$ of
-the standard generators of $\mathrm{SL}(2,\mathbb Z)$, and reduction
+$(x,z)\mapsto(x,x+z)$. Over $\mathbb Z$, the matrices
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and
+$L=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ satisfy
+$J^{-1}LJ=\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)$, so
+they generate $\mathrm{SL}(2,\mathbb Z)$. Reduction
 $\mathrm{SL}(2,\mathbb Z)\to\mathrm{SL}(2,\mathbb Z/3)$ is onto. Hence the
 image is all of $\mathrm{ASL}(2,3)$. If $g_V$ is the identity, $V$ commutes
 with every $P_p$. By Lemma~\ref{lem:flag-rays} the $P_p$ span $M_3(\C)$, so
@@ -271,7 +279,7 @@ $\tr\Pi_k=1$, each diagonal entry equals $\frac13$. The $j$th diagonal entry of
 $\Pi_k$ is $\abs{R_{jk}}^2$.
 \end{proof}
 
-\subsection{The simulation at \texorpdfstring{$\tfour$}{t4}}\label{sec:flag-lower}
+\subsection{The simulation at $\tfour$}\label{sec:flag-lower}
 
 \begin{lemma}[Covariant measurements]\label{lem:flag-covariant}
 Let $N=(N_a)_{a\in\Omega}$ be a measurement on $\C^4$. Assume that every
@@ -326,11 +334,11 @@ Let $(x,l)$ be a labelled basis of $\C^4$ with labels in $\Omega$. Define
 Then $\mathcal T(x,l)\in\Sim_4(\Omega)$, and $\mathcal T(x,l)$ satisfies the
 hypotheses of Lemma~\ref{lem:flag-covariant}. Its coefficients are
 determined by
-\[
- 9c_P=\sum_{j:\,l(j)\ne\mathrm f}\abs{\ip{h_{l(j)}}{x_j}}^2,\quad
- 9c_F=\sum_{j:\,l(j)\ne\mathrm f}\abs{\ip{e_{\mathrm f}}{x_j}}^2,\quad
+\begin{gather*}
+ 9c_P=\sum_{j:\,l(j)\ne\mathrm f}\abs{\ip{h_{l(j)}}{x_j}}^2,\qquad
+ 9c_F=\sum_{j:\,l(j)\ne\mathrm f}\abs{\ip{e_{\mathrm f}}{x_j}}^2,\\
  9(c_P+2c_\perp+c_F)=\#\{j:l(j)\ne\mathrm f\}.
-\]
+\end{gather*}
 \textbf{Status:} written proof.
 \end{lemma}
 
@@ -341,8 +349,9 @@ $(V_g\oplus s)\Pi^{x,l}_{g^{-1}(a)}(V_g\oplus s)^*$. So $\mathcal T(x,l)$ is a
 uniform mixture of $432$ labelled-basis measurements and lies in
 $\Sim_4(\Omega)$.
 
-The sum over $s$ equals
-$N_b=Q\Pi^{x,l}_bQ+F\Pi^{x,l}_bF$, conjugated by $V_g\oplus1$. Hence
+Since $V_g\oplus s=(V_g\oplus1)(I_3\oplus s)$, one half of the sum over $s$
+equals $(V_g\oplus1)N_b(V_g\oplus1)^*$ with
+$N_b=Q\Pi^{x,l}_bQ+F\Pi^{x,l}_bF$ and $b=g^{-1}(a)$. Hence
 $\mathcal T(x,l)_a=\frac1{216}\sum_g(V_g\oplus1)N_{g^{-1}(a)}(V_g\oplus1)^*$.
 Every $N_b$ commutes with $F$, so every $\mathcal T(x,l)_a$ commutes with $F$.
 For block-diagonal operators, conjugation by $\theta V\oplus1$ with
@@ -380,11 +389,11 @@ $\mathcal T(x,l)=\Dv{\tfour}{H}$. Hence $\Dv{\tfour}{H}\in\Sim_4(\Omega)$.
 The middle matrix is a real rotation in the plane of $e_3,e_4$, and $0<u<1$ by
 Lemma~\ref{lem:flag-gram}. So $U$ is unitary. For $j\le3$ the qutrit part of
 $x_j$ is $L\,\mathrm{diag}(1,1,u)R^*e_j$ and $h_{l(j)}=Te_j=LKR^*e_j$. Hence
-\[
- \ip{h_{l(j)}}{x_j}=e_j^*RK\,\mathrm{diag}(1,1,u)R^*e_j
- =\sum_{k}\abs{R_{jk}}^2\kappa_k\,(1,1,u)_k
- =\frac{\kappa_1+\kappa_2+u\kappa_3}{3}=u ,
-\]
+\begin{align*}
+ \ip{h_{l(j)}}{x_j}&=e_j^*RK\,\mathrm{diag}(1,1,u)R^*e_j
+ =\sum_{k}\abs{R_{jk}}^2\kappa_k\,(1,1,u)_k\\
+ &=\frac{\kappa_1+\kappa_2+u\kappa_3}{3}=u ,
+\end{align*}
 by Lemma~\ref{lem:flag-gram} and $u(3-\kappa_3)=\kappa_1+\kappa_2$. The flag
 entry of $x_j$ is $w\,\overline{R_{j3}}$, so
 $\sum_{j\le3}\abs{\ip{e_{\mathrm f}}{x_j}}^2=w^2\sum_j\abs{R_{j3}}^2=1-u^2$.
@@ -405,7 +414,7 @@ sum to $I_4$. Hence the flag effects agree too.
 \begin{remark}
 The simulating basis couples the qutrit block and the flag: the three
 qutrit-labelled columns carry total flag weight $1-u^2\approx0.1633$. The
-workspace note \texttt{../proofs/15-FLAGGED-HESSE-RESTRICTED-THRESHOLD.md}
+workspace note \texttt{../\allowbreak{}proofs/\allowbreak{}15-\allowbreak{}FLAGGED-\allowbreak{}HESSE-\allowbreak{}RESTRICTED-\allowbreak{}THRESHOLD.md}
 treats strategies whose bases respect the splitting $\C^3\oplus\C$. It gives
 the value $0.75802037$ for that restricted class
 (\textbf{written proof}, not re-derived for this paper). That value is not a
@@ -517,8 +526,8 @@ smaller than $A_\star>0.5492$. The smallest margin is $0.0058$, for
 \end{table}
 
 \begin{lemma}[Active class]\label{lem:flag-active}
-Every labelled basis whose label multiset is $\{p,q,s,\mathrm f\}$, with
-$\{p,q,s\}$ a triangle, has score at most $A_\star$. The labelled basis of
+Every labelled basis whose label multiset is $\{p_1,p_2,p_3,\mathrm f\}$,
+with $\{p_1,p_2,p_3\}$ a triangle, has score at most $A_\star$. The labelled basis of
 Proposition~\ref{prop:flagged-lower} has score exactly $A_\star$.
 \textbf{Status:} written proof.
 \end{lemma}
@@ -527,10 +536,10 @@ Proposition~\ref{prop:flagged-lower} has score exactly $A_\star$.
 By Lemma~\ref{lem:flag-classes} and the transitivity of $\mathrm{ASL}(2,3)$
 on triangles (orbit size $72$ in Table~\ref{tab:flag-classes}), it suffices
 to treat $\{0,1,3,\mathrm f\}$. Let
-\[
- Y=L\,\mathrm{diag}(\kappa_1u-\kappa_3,\ \kappa_2u-\kappa_3,\ 0)\,L^*\oplus0,
- \qquad t_p=b+\kappa_3\ (p\in\{0,1,3\}),\qquad t_{\mathrm f}=0 .
-\]
+\begin{gather*}
+ Y=L\,\mathrm{diag}(\kappa_1u-\kappa_3,\ \kappa_2u-\kappa_3,\ 0)\,L^*\oplus0,\\
+ t_p=b+\kappa_3\ \ (p\in\{0,1,3\}),\qquad t_{\mathrm f}=0 .
+\end{gather*}
 By Lemma~\ref{lem:flag-gram}, $\kappa_1u>\kappa_2u>\kappa_3$, so
 $Y\succeq0=W_{\mathrm f}-t_{\mathrm f}I$. For $p\in\{0,1,3\}$,
 \[
@@ -582,8 +591,8 @@ programs check the data.
   integer arithmetic. It replaces $\kappa_3$ by $48369/10^5$ in the flag
   block, and $\abs{\kappa_3-48369/10^5}<10^{-5}$. It then checks
   $\tr Y^{(r)}+\sum_ar(a)t_a+6\cdot10^{-7}+10^{-5}$ against a rational lower
-  bound of $A_\star$, which it shows to exceed $0.5492$. The allowance $6\cdot10^{-7}$ covers four
-  columns. The allowance $10^{-5}$ covers the flag coefficient, because the
+  bound of $A_\star$, which it shows to exceed $0.5492$. The allowance $6\cdot10^{-7}$ covers the
+  error $3/(2\cdot10^7)$ for each of at most four columns. The allowance $10^{-5}$ covers the flag coefficient, because the
   total flag weight of a basis is $1$.
 \item The independent checker uses exact arithmetic in $\Q(\sqrt3)(i)$. It
   verifies that all three leading principal minors of each qutrit block are
@@ -600,7 +609,7 @@ The data of Lemma~\ref{lem:flag-inactive} are reproduced here from
 $Y_Q=\begin{pmatrix}Y_{11}&Y_{12}&Y_{13}\\ \bar Y_{12}&Y_{22}&Y_{23}\\ \bar Y_{13}&\bar Y_{23}&Y_{33}\end{pmatrix}$
 in the coordinates $e_0,e_1,e_2$, and $y_{\mathrm f}=Y_{44}$. A label with no
 listed offset has $t=0$.
-{\small
+{\footnotesize
 \begin{verbatim}
 0000 Y11=-6799900 Y22=-1799900 Y33=-1799900 Y44=-1963000
      Y12=0 Y13=0 Y23=-5000000
@@ -666,7 +675,7 @@ By Lemma~\ref{lem:flag-target-score} and $\kappa_3<3$, the score of
 $\Dv{v}{H}$ is strictly increasing in $v$ and equals $A_\star$ at $\tfour$.
 \end{proof}
 
-\subsection{The algebraic number \texorpdfstring{$\tfour$}{t4}}\label{sec:flag-algebra}
+\subsection{The algebraic number $\tfour$}\label{sec:flag-algebra}
 
 \begin{lemma}[Elimination]\label{lem:flag-elimination}
 Let $g(x)=8x^6-24x^4+18x^2-3$ and
@@ -766,7 +775,7 @@ Item~4 is Propositions~\ref{prop:flagged-lower} and~\ref{prop:flagged-upper}.
 
 \begin{remark}[What the witness does not show]\label{rem:flag-witness-scope}
 The functional $\mathcal S$ separates $\Dv{v}{H}$ for $v>\tfour$ only. It gives
-no information on other measurements. The note \texttt{Exact-threshold.md}
+no information on other measurements. The note \texttt{Exact-\allowbreak{}threshold.md}
 contains further statements that the proof above does not use: a nuclear-norm
 formula for fixed label patterns, the optima of the rank-deficient patterns,
 uniqueness of $H$ as maximizer of the fixed witness, a quadratic drift bound
@@ -781,13 +790,19 @@ Theorem~\ref{thm:ququart-35}.
 
 Both programs run on the Python standard library. Commands, outputs, times and
 peak memory are recorded in
-\texttt{n22-package/replay/agent-logs/flagged/replay-flagged.log}.
+\texttt{n22-\allowbreak{}package/\allowbreak{}replay/\allowbreak{}agent-\allowbreak{}logs/\allowbreak{}flagged/\allowbreak{}replay-\allowbreak{}flagged.log}.
+Let \texttt{TRY} be the directory \texttt{research/\allowbreak{}hesse-n22/\allowbreak{}workspace/\allowbreak{}try}
+and \texttt{LOG} the directory
+\texttt{research/\allowbreak{}hesse-n22/\allowbreak{}n22-package/\allowbreak{}replay/\allowbreak{}agent-logs/\allowbreak{}flagged}, both as
+absolute paths.
+{\small
 \begin{verbatim}
 cd "$(mktemp -d)"
 python3 -ISB "$TRY/verify_threshold.py"
-python3 -ISB "$PKG/replay/agent-logs/flagged/independent_check_flagged.py" \
+python3 -ISB "$LOG/independent_check_flagged.py" \
         "$TRY/verify_threshold.py"
 \end{verbatim}
+}
 On Python 3.15.2 (macOS), \texttt{verify\_threshold.py} exits with status $0$
 in $0.08$\,s with peak resident memory $16$\,MB. It prints that all $715$
 labelled rank multisets are covered, that the minimal polynomial, the
@@ -800,7 +815,7 @@ of $p_4$ changed by one (resultant identity), a wrong class key (orbit
 assertion), and a lowered entry $Y_{11}$ in class \texttt{0013} (Sylvester
 test). The checker's own mutation mode, which weakens one entry of class
 \texttt{0123}, also fails as intended. The file
-\texttt{ququart-refutation-hunt/cert/hesse\_landmark.py} is byte-identical to
+\texttt{ququart-\allowbreak{}refutation-\allowbreak{}hunt/\allowbreak{}cert/\allowbreak{}hesse\_landmark.py} is byte-identical to
 \texttt{verify\_threshold.py}. It is therefore not an independent check.
 
 \section{Other four-dimensional results}\label{sec:four-dim}
@@ -812,11 +827,13 @@ $v_4\ge3/5$ is Theorem~\ref{thm:ququart-35}. The bound $61/100$ for jointly
 real ququart measurements is Theorem~\ref{thm:ququart-real-61}. A result is
 \emph{replayed} if its verifier was run for this paper with
 \texttt{python3 -ISB} from an empty directory and exited with status $0$. The
-logs are in \texttt{n22-package/replay/agent-logs/flagged/} and its
-subdirectory \texttt{other-4d/}. Several verifiers cited by the sources are
-absent from the snapshot, or their data files are absent. Those results are
-marked \emph{not replayable here}. For them the paper relies on the source note
-and on an earlier recorded replay, which is not reproduced. No result in this
+logs are in \texttt{n22-package/\allowbreak{}replay/\allowbreak{}agent-logs/\allowbreak{}flagged/\allowbreak{}} and its
+subdirectory \texttt{other-4d/\allowbreak{}}. Several verifiers or data files cited by the sources
+are absent from the git tree at \texttt{a8257b9}. The archive states that its
+release \texttt{hesse-research-2026-12-02} contains larger inputs and
+standalone verifiers omitted from the browsable tree. That release was not
+available for this paper. Those results are marked \emph{not replayable
+here}. For them this paper relies on the source note only. No result in this
 section is proved in this paper; each entry states what its source claims.
 Distances are those of the sources: ``tuple Frobenius distance'' is
 $(\sum_a\norm{E_a-E'_a}_F^2)^{1/2}$, and ``maximum operator distance'' is
@@ -831,24 +848,24 @@ $\max_a\norm{E_a-E'_a}_{\mathrm{op}}$.
   $0.78558330492979$. The same value holds with the two flags merged, and for
   the direct sum $\mathrm{SIC}_2\oplus\mathrm{SIC}_2$ of two qubit tetrahedra.
   This upper bound on $v_4$ is weaker than $\tfour$. Status:
-  computer-assisted (exact). Sources: \texttt{Master-ladder.md},
-  \texttt{ququart-refutation-hunt/cert/Calibration.md}. Verifiers:
+  computer-assisted (exact). Sources: \texttt{Master-\allowbreak{}ladder.md},
+  \texttt{ququart-\allowbreak{}refutation-\allowbreak{}hunt/\allowbreak{}cert/\allowbreak{}Calibration.md}. Verifiers:
   \texttt{master\_ladder.py} (\texttt{7c6a9db7794a3fb7}, replayed) and
-  \texttt{ququart-refutation-hunt/cert/tetra\_landmarks.py}
+  \texttt{ququart-\allowbreak{}refutation-\allowbreak{}hunt/\allowbreak{}cert/\allowbreak{}tetra\_landmarks.py}
   (\texttt{cc6a6d46903f6bcf}, replayed). Superseded earlier values: the
-  bound $0.785523$ of \texttt{../RESEARCH-LOG.md} and the crossing
-  $0.7855227694$ of \texttt{../proofs/15-TETRAHEDRAL-COMPETITOR-CERTIFICATES.md}.
+  bound $0.785523$ of \texttt{../\allowbreak{}RESEARCH-\allowbreak{}LOG.md} and the crossing
+  $0.7855227694$ of \texttt{../\allowbreak{}proofs/\allowbreak{}15-\allowbreak{}TETRAHEDRAL-\allowbreak{}COMPETITOR-\allowbreak{}CERTIFICATES.md}.
 \item[Ququart Weyl--Heisenberg SIC.] For the fiducial of footnote~2 of
   Cobucci et al., $\vstar\in[0.825489,0.825496]$. Status: computer-assisted
-  (exact), not replayable here (the data file \texttt{sic4-exact.json.gz}
-  is absent). Source: \texttt{ququart-refutation-hunt/cert/Calibration.md}.
+  (exact), not replayable here (the data file \texttt{sic4-\allowbreak{}exact.json.gz}
+  is absent). Source: \texttt{ququart-\allowbreak{}refutation-\allowbreak{}hunt/\allowbreak{}cert/\allowbreak{}Calibration.md}.
 \item[Regular simplex.] Five equiangular rank-one effects in $\C^4$ have
   threshold $(5+\sqrt5)/8$. Status: written proof. Sources:
-  \texttt{Low-outcome-global.md},
-  \texttt{../proofs/15-SIMPLEX-AND-DUAL-REDUCTION.md}.
+  \texttt{Low-\allowbreak{}outcome-\allowbreak{}global.md},
+  \texttt{../\allowbreak{}proofs/\allowbreak{}15-\allowbreak{}SIMPLEX-\allowbreak{}AND-\allowbreak{}DUAL-\allowbreak{}REDUCTION.md}.
 \item[Quaternionic example.] A regular six-outcome measurement commuting with
   an antiunitary $J$, $J^2=-I$, has threshold $3/\sqrt{10}$. Status: written
-  proof. Source: \texttt{joint-certificates/ququart/Quaternionic.md}.
+  proof. Source: \texttt{joint-\allowbreak{}certificates/\allowbreak{}ququart/\allowbreak{}Quaternionic.md}.
 \end{description}
 
 \subsection{Restricted classes of measurements}\label{sec:four-dim-classes}
@@ -862,52 +879,52 @@ restriction is stated.
   $\vstar\ge4/5$. A higher-rank measurement is covered when it has a covered
   rank-one refinement. Status: computer-assisted (exact), not replayable here
   (\texttt{verify\_low\_outcome.pyz} and \texttt{nodes4.json.gz} are absent).
-  Source: \texttt{Low-outcome-global.md}.
+  Source: \texttt{Low-\allowbreak{}outcome-\allowbreak{}global.md}.
 \item[Six rank-one outcomes, partial.] A rank-one measurement with six
   outcomes, one of which has trace at most $1/2500$, has $\vstar\ge0.783$.
   Every measurement within maximum operator distance $1/1000$ of an explicit
   integer six-outcome frame (\texttt{anchors.json}) has $\vstar\ge0.783$,
   including perturbations that change ranks. Status: computer-assisted (exact). The neighbourhood
-  statement was replayed (partial run of \texttt{low-outcome/}). The
+  statement was replayed (partial run of \texttt{low-outcome/\allowbreak{}}). The
   rare-effect statement depends on the previous item and is not replayable
-  here. Source: \texttt{Low-outcome-global.md}.
+  here. Source: \texttt{Low-\allowbreak{}outcome-\allowbreak{}global.md}.
 \item[Common two-dimensional reducing subspace.] Every finite measurement with
   a common invariant plane (blocks $2+2$, arbitrary and different qubit
   measurements on the two blocks) has $\vstar\ge782441/1000000$. This contains
-  the block type $1,1,2$ of \texttt{reducible/Reducible.md}. Status:
+  the block type $1,1,2$ of \texttt{reducible/\allowbreak{}Reducible.md}. Status:
   computer-assisted (exact), not replayable here
   (\texttt{verify\_two\_blocks.pyz}, \texttt{verify\_reducible.pyz} and their
   data are absent). Sources:
-  \texttt{joint-certificates/ququart/Two-qubit-blocks.md},
-  \texttt{reducible/Reducible.md}. The sources state that measurements with
+  \texttt{joint-\allowbreak{}certificates/\allowbreak{}ququart/\allowbreak{}Two-\allowbreak{}qubit-\allowbreak{}blocks.md},
+  \texttt{reducible/\allowbreak{}Reducible.md}. The sources state that measurements with
   an irreducible three-dimensional block and a flag remain open.
 \item[Quaternionic symmetry.] Every measurement whose effects commute with one
   antiunitary $J$ with $J^2=-I$ has $\vstar\ge98/125$. Status: written proof
-  with exact scalar checks (\texttt{joint-certificates/ququart/verify\_spin.py},
+  with exact scalar checks (\texttt{joint-\allowbreak{}certificates/\allowbreak{}ququart/\allowbreak{}verify\_spin.py},
   \texttt{d5ce62b1c6ce0cf7}, replayed). Source:
-  \texttt{joint-certificates/ququart/Quaternionic.md}.
+  \texttt{joint-\allowbreak{}certificates/\allowbreak{}ququart/\allowbreak{}Quaternionic.md}.
 \item[Cyclic ternary.] Every three-outcome measurement with
   $E_i=Z^iE_0Z^{-i}$ for a unitary $Z$ with $Z^3=I$ has $\vstar\ge79/100$.
   Status: computer-assisted (exact). Verifier
-  \texttt{joint-certificates/qutrit-structure/verify\_covariant\_four.py}
+  \texttt{joint-\allowbreak{}certificates/\allowbreak{}qutrit-\allowbreak{}structure/\allowbreak{}verify\_covariant\_four.py}
   (\texttt{b1eb1c2f0b080d08}, replayed). Source:
-  \texttt{joint-certificates/qutrit-structure/Cyclic-four.md}.
+  \texttt{joint-\allowbreak{}certificates/\allowbreak{}qutrit-\allowbreak{}structure/\allowbreak{}Cyclic-\allowbreak{}four.md}.
 \item[Reducing line with three reports.] A measurement with a common reducing
   line and at most three outcomes on the complementary qutrit has
   $\vstar\ge1053/1249$. The proof uses the qutrit three-outcome bound
   $351/400$. Status: computer-assisted, not replayable here
   (\texttt{ternary\_nodes.json} is absent). Source:
-  \texttt{joint-certificates/qutrit-structure/Ternary.md}.
+  \texttt{joint-\allowbreak{}certificates/\allowbreak{}qutrit-\allowbreak{}structure/\allowbreak{}Ternary.md}.
 \item[Refinement family with a flag.] The independent-refinement qutrit family
   of the source, extended by a sharp orthogonal flag, has
   $\vstar\ge249/317$. Its rank-one members have an operator neighbourhood of
   radius $1/200000$ at $0.782331$. Status: written proof (flag lift) and
   computer-assisted (radius), not replayable here (\texttt{fixed.json.gz} is
-  absent). Source: \texttt{joint-certificates/refinements/Binary-refinements.md}.
+  absent). Source: \texttt{joint-\allowbreak{}certificates/\allowbreak{}refinements/\allowbreak{}Binary-\allowbreak{}refinements.md}.
 \item[Cyclic one-fixed-label frames.] Six-outcome rank-one frames on which a
   unitary acts as a $5$-cycle of labels fixing one label have
   $\vstar\ge41/50$. Status: computer-assisted (exact). Verifier
-  \texttt{master\_ladder.py} (replayed). Source: \texttt{Master-ladder.md}.
+  \texttt{master\_ladder.py} (replayed). Source: \texttt{Master-\allowbreak{}ladder.md}.
 \item[Flag lift of a qutrit measurement.] For every qutrit measurement $E$
   with $w=\vstar(E)$, the extension $E\oplus F$ by a sharp orthogonal flag
   satisfies $\vstar(E\oplus F)\ge(4w-\delta)/(4-\delta)$ with
@@ -915,13 +932,13 @@ restriction is stated.
   $w=t_3$ this equals $0.75542514943\ldots<\tfour$. The proof uses the universal
   qutrit input $w\ge0.66$. Status: written proof; \texttt{master\_lift.py}
   (\texttt{878e3527101fcf62}, replayed) checks the constants. Source:
-  \texttt{Master-lift.md}. It supersedes $(11w+4)/(24-9w)$ of
-  \texttt{Gram-volume-and-flag-lift.md}. The implication ``$v_3\ge t_3$
+  \texttt{Master-\allowbreak{}lift.md}. It supersedes $(11w+4)/(24-9w)$ of
+  \texttt{Gram-\allowbreak{}volume-\allowbreak{}and-\allowbreak{}flag-\allowbreak{}lift.md}. The implication ``$v_3\ge t_3$
   implies $\vstar(E\oplus F)\ge\tfour$'' remains open.
 \item[Dominant label.] A rank-one measurement with one effect of trace at
   least $1-10^{-12}$ has $\vstar\ge0.62$. The argument uses the universal
   qutrit input $0.660$. Status: written proof; the source does not name a
-  verifier. Source: \texttt{Gram-volume-and-flag-lift.md}.
+  verifier. Source: \texttt{Gram-\allowbreak{}volume-\allowbreak{}and-\allowbreak{}flag-\allowbreak{}lift.md}.
 \end{description}
 
 \subsection{Symmetry-restricted family}
@@ -935,11 +952,11 @@ restriction is stated.
   verifier package \texttt{verify\_global.pyz} with its \texttt{cover.json}
   is absent. The present \texttt{verify\_global.py}
   (\texttt{1f7f9ce3a40c9706}) ran its embedded checks and then stopped with
-  a missing-file error. Source: \texttt{WH-global-certificate.md}. Prior
-  work: 0xVora (issue \#67, 2 December 2026) gives a computer-assisted proof
+  a missing-file error. Source: \texttt{WH-\allowbreak{}global-\allowbreak{}certificate.md}. Prior
+  work: 0xVora~\cite{Vora2026} (issue \#67, 2 December 2026) gives a computer-assisted proof
   of the same statement with equality exactly at the $81$ Hesse fiducials;
   the upstream maintainers replayed it. The phase family of
-  \texttt{Global-frontier.md} is a special case and is superseded.
+  \texttt{Global-\allowbreak{}frontier.md} is a special case and is superseded.
 \end{description}
 
 \subsection{Local results}
@@ -950,7 +967,7 @@ restriction is stated.
   rotation of $H$, is simulable at $\tfour$. Ranks may change. Status:
   computer-assisted (exact) with a written argument. Verifier
   \texttt{verify\_ridge.py} (\texttt{baca7115e3ce4fe4}, replayed). Source:
-  \texttt{Ridge-local.md}. Prior work: 0xVora (issue \#67) proves strict
+  \texttt{Ridge-\allowbreak{}local.md}. Prior work: 0xVora~\cite{Vora2026} (issue \#67) proves strict
   local optimality within distance $2\times10^{-8}$; the upstream
   maintainers replayed it.
 \item[Label splits.] For a fixed positive stochastic split $q$ of the ten
@@ -958,7 +975,7 @@ restriction is stated.
   within tuple Frobenius distance $10^{-80}p^{24}$ of the split measurement is
   simulable at $\tfour$. Status: computer-assisted (exact). Verifier
   \texttt{verify\_split.py} (\texttt{a3cf520c70314950}, replayed). Source:
-  \texttt{Independent-splits.md}.
+  \texttt{Independent-\allowbreak{}splits.md}.
 \item[Coupling bridges.] Rotate one Hesse column and the flag column by the
   reduced angle $t=\tan(\theta/2)$. Then $\vstar(E_t)\ge\tfour+t^2/25$ for
   $10^{-4}\le t\le83/200$. Every ten-outcome measurement within maximum
@@ -968,7 +985,7 @@ restriction is stated.
   0.78558330492978\ldots+t^2/40$ for $1/100\le t\le83/200$, and a tube of
   radius $1/4000$ at $\tfour$. The range $0<t<10^{-4}$ is not covered. Status:
   computer-assisted, not replayable here (\texttt{verify\_ququart\_hunt.pyz}
-  is absent). Source: \texttt{ququart-refutation-hunt/cert/Coherent-bridges.md}.
+  is absent). Source: \texttt{ququart-\allowbreak{}refutation-\allowbreak{}hunt/\allowbreak{}cert/\allowbreak{}Coherent-\allowbreak{}bridges.md}.
 \end{description}
 
 \subsection{Statements about witnesses, not about classes of measurements}
@@ -982,64 +999,76 @@ measurements.
   and any reals $b,g$, the witness $W_f=0$, $W_i=P_i+bI_4+gF$ cannot separate
   any depolarized measurement at $\tfour$. The flagged Hesse measurement
   attains equality. Status: written proof with exact interval checks.
-  Verifiers \texttt{directional-selection/verify\_directional\_selection.pyz}
-  (\texttt{78d78cb4cc949258}), \texttt{directional-selection/ququart/verify\_tilt.py}
+  Verifiers \texttt{directional-\allowbreak{}selection/\allowbreak{}verify\_directional\_selection.pyz}
+  (\texttt{78d78cb4cc949258}), \texttt{directional-\allowbreak{}selection/\allowbreak{}ququart/\allowbreak{}verify\_tilt.py}
   (\texttt{8f3a8ea02d7fe558}) and \texttt{check\_flag\_offsets.py}
   (\texttt{e43643bcb726b90b}), all replayed. Sources:
-  \texttt{directional-selection/Result.md},
-  \texttt{directional-selection/ququart/Tilted-selection.md}. The source notes
+  \texttt{directional-\allowbreak{}selection/\allowbreak{}Result.md},
+  \texttt{directional-\allowbreak{}selection/\allowbreak{}ququart/\allowbreak{}Tilted-\allowbreak{}selection.md}. The source notes
   that witnesses with outcome-dependent matrices are not covered.
 \item[Rank-one costs.] Every ququart contact system whose costs all have rank
   one passes at $2087/2500$. Status: written proof with exact checks.
-  Verifier \texttt{directional-selection/verify\_four\_pure.py}
+  Verifier \texttt{directional-\allowbreak{}selection/\allowbreak{}verify\_four\_pure.py}
   (\texttt{f365e7e9bbb99d23}, replayed). Source:
-  \texttt{directional-selection/Four-dimensional-pole.md}. It supersedes the
-  value $83/100$ of \texttt{directional-selection/anisotropy/Ququart-pole.md}.
+  \texttt{directional-\allowbreak{}selection/\allowbreak{}Four-\allowbreak{}dimensional-\allowbreak{}pole.md}. It supersedes the
+  value $83/100$ of \texttt{directional-\allowbreak{}selection/\allowbreak{}anisotropy/\allowbreak{}Ququart-\allowbreak{}pole.md}.
 \item[Fixed archived witness.] At $v_0=3911649/5000000$ the flagged Hesse
   measurement maximizes the noisy score of the rational witness
   $W_i=P_i-\frac{17}{25}Q-\frac{19631}{100000}F$ over all measurements, and the
   projective ceiling is at most $549207/1000000$. A search that keeps this
   witness cannot separate any measurement at $v_0$. Status: computer-assisted
-  (exact). Verifier \texttt{../replays/verify\_existing\_roof\_gate.py}
-  (\texttt{6069c51c6f538852}, replayed). Source: \texttt{../NEXT-PROOF-TARGET.md}.
+  (exact). Verifier \texttt{../\allowbreak{}replays/\allowbreak{}verify\_existing\_roof\_gate.py}
+  (\texttt{6069c51c6f538852}, replayed). Source: \texttt{../\allowbreak{}NEXT-\allowbreak{}PROOF-\allowbreak{}TARGET.md}.
 \end{description}
 
 \subsection{Superseded and floating-point items}
 
 \begin{description}
 \item[Earlier bracket for $H$.] $0.7823298\le\vstar(H)\le984293/1258155$
-  (\texttt{../proofs/15-HESSE-RATIONAL-PRIMAL-CERTIFICATE.md},
-  \texttt{../RESEARCH-LOG.md}). It is consistent with
+  (\texttt{../\allowbreak{}proofs/\allowbreak{}15-\allowbreak{}HESSE-\allowbreak{}RATIONAL-\allowbreak{}PRIMAL-\allowbreak{}CERTIFICATE.md},
+  \texttt{../\allowbreak{}RESEARCH-\allowbreak{}LOG.md}). It is consistent with
   Theorem~\ref{thm:flagged-hesse-threshold} and superseded by it. Its
   verifiers need SymPy and were not replayed. The archive files
-  \texttt{../README.md} and \texttt{../NEXT-PROOF-TARGET.md} still describe
+  \texttt{../\allowbreak{}README.md} and \texttt{../\allowbreak{}NEXT-\allowbreak{}PROOF-\allowbreak{}TARGET.md} still describe
   this bracket as the current state; that description is stale.
-\item[Earlier universal bounds.] The snapshot contains the universal bounds
-  $(1+2\sqrt6)/15$, $(29+2\sqrt6)/86$, $0.43726518$,
-  $14253073847/25600000000$, $28555848226133/51200000000000$,
-  $1047986056562837/1878271621604627$,
-  $2855584822613300000/5114592644692534599$,
-  $28555848226133/50907059200000$, $40052023341/71398400000$,
-  $5669/10000$ and $59/100$. All are below $3/5$ and superseded by
-  Theorem~\ref{thm:ququart-35}. Sources: \texttt{../RESEARCH-LOG.md},
-  \texttt{Exact-threshold.md}, \texttt{Global-frontier.md},
-  \texttt{Universal-triple-SDP.md}, \texttt{Gram-volume-and-flag-lift.md},
-  \texttt{Master-dual.md}, \texttt{Directional-costs.md},
-  \texttt{Mixed-bridge.md}, \texttt{Four-draw-primal.md},
-  \texttt{joint-certificates/Result.md}, \texttt{free-mass-cover/Result.md}.
-  The universal bound $v_4\ge(1+\sqrt2)/6$ of issue \#67 is also superseded.
+\item[Earlier universal bounds.] The snapshot contains the following universal
+  lower bounds on $v_4$. All are below $3/5$ and superseded by
+  Theorem~\ref{thm:ququart-35}. Decimals are truncated.
+  \begin{itemize}
+  \item $(1+2\sqrt6)/15\approx0.39326$: \texttt{../\allowbreak{}RESEARCH-\allowbreak{}LOG.md}.
+  \item $(29+2\sqrt6)/86\approx0.39417$: \texttt{Exact-\allowbreak{}threshold.md}.
+  \item $0.43726518$: \texttt{Global-\allowbreak{}frontier.md}.
+  \item $14253073847/25600000000\approx0.55676$:
+    \texttt{Universal-\allowbreak{}triple-\allowbreak{}SDP.md}.
+  \item $28555848226133/51200000000000\approx0.55773$:
+    \texttt{Gram-\allowbreak{}volume-\allowbreak{}and-\allowbreak{}flag-\allowbreak{}lift.md}.
+  \item $1047986056562837/1878271621604627\approx0.55795$:
+    \texttt{Master-\allowbreak{}dual.md}.
+  \item $2855584822613300000/5114592644692534599\approx0.55832$:
+    \texttt{Directional-\allowbreak{}costs.md}.
+  \item $28555848226133/50907059200000\approx0.56094$:
+    \texttt{Mixed-\allowbreak{}bridge.md}, \texttt{PGM-\allowbreak{}door.md},
+    \texttt{Directional-\allowbreak{}operator.md}.
+  \item $40052023341/71398400000\approx0.56096$: \texttt{Four-\allowbreak{}draw-\allowbreak{}primal.md}.
+  \item $5669/10000$: \texttt{joint-\allowbreak{}certificates/\allowbreak{}qutrit-\allowbreak{}moments/\allowbreak{}Centered-\allowbreak{}stars.md}
+    (verifier \texttt{verify\_star\_simulators.pyz},
+    \texttt{a0312baaa90f241a}, replayed).
+  \item $59/100$: \texttt{free-\allowbreak{}mass-\allowbreak{}cover/\allowbreak{}Result.md}.
+  \item $(1+\sqrt2)/6\approx0.40236$: upstream issue \#67 (0xVora~\cite{Vora2026}).
+  \end{itemize}
 \item[Other competitors.] $\mathrm{SIC}_2\oplus\mathrm{SIC}_2$ is simulable at
-  $3911649/5000000$ (\texttt{../replays/certify\_hesse\_double\_tetra\_user.py},
+  $3911649/5000000$ (\texttt{../\allowbreak{}replays/\allowbreak{}certify\_hesse\_double\_tetra\_user.py},
   replayed). $\mathrm{SIC}_2\otimes\mathrm{SIC}_2$ at $0.789$ and
   $\mathrm{SIC}_2$ plus a regular polygon at $157/200$ have SymPy verifiers
-  and were not replayed (\texttt{../proofs/15-TETRAHEDRAL-COMPETITOR-CERTIFICATES.md},
-  \texttt{../proofs/15-SIC2-REGULAR-POLYGON-SIMULATION.md}). All lie above
+  and were not replayed (\texttt{../\allowbreak{}proofs/\allowbreak{}15-\allowbreak{}TETRAHEDRAL-\allowbreak{}COMPETITOR-\allowbreak{}CERTIFICATES.md},
+  \texttt{../\allowbreak{}proofs/\allowbreak{}15-\allowbreak{}SIC2-\allowbreak{}REGULAR-\allowbreak{}POLYGON-\allowbreak{}SIMULATION.md}). All lie above
   $\tfour$.
 \item[Refutation searches (floating-point only).] Structured and unrestricted
   searches ($117$ planned evaluations and $176$ parent proposals) found no
   ququart measurement with a certified threshold below $\tfour$. Two early
   finite basis pools gave apparent values $0.776252629$ and $0.781623207$.
   Those ceilings were shown to be violated, and refits gave values above
-  $\tfour$. Source: \texttt{ququart-refutation-hunt/Result.md}. A search that
+  $\tfour$. Source: \texttt{ququart-\allowbreak{}refutation-\allowbreak{}hunt/\allowbreak{}Result.md}. A search that
   finds nothing is not evidence of a proof.
 \end{description}
+\endgroup

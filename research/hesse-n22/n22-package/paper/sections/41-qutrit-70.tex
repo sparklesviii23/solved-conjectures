@@ -1,7 +1,7 @@
 \section{The qutrit bound $v_3\ge 7/10$ used by the ququart transfer}
 \label{sec:qutrit-70}
 
-This section proves Theorem~\ref{thm:qutrit-70}. Section~\ref{sec:ququart-35} applies it on the three-dimensional complement of one contact ray (Lemma~\ref{lem:transfer}). The proof is \textbf{computer-assisted (exact)}. Its certificate is the archive \texttt{qutrit.pyz}, which is a member of \texttt{free-mass-cover/ququart/transfer/verify\_transfer.pyz}. The member is byte-identical to \texttt{free-mass-cover/fixedframe/paircover/verify\_pair\_cover.pyz} (SHA-256 prefix \texttt{cfdf28bab850d09a}). The outer verifier extracts it and runs it with assertions enabled before any ququart check. All paths are relative to \texttt{research/hesse-n22/workspace/try/} at commit \texttt{a8257b9}; the tree \texttt{free-mass-cover} is identical at the original \#89 commit \texttt{ed298cb}.
+This section proves Theorem~\ref{thm:qutrit-70}. Section~\ref{sec:ququart-35} applies it on the three-dimensional complement of one contact ray (Lemma~\ref{lem:transfer}). The proof is \textbf{computer-assisted (exact)}. Its certificate is the archive \texttt{qutrit.pyz}, which is a member of \texttt{free-mass-cover/\allowbreak ququart/\allowbreak transfer/\allowbreak verify\_transfer.pyz}. The member is byte-identical to \texttt{free-mass-cover/\allowbreak fixedframe/\allowbreak paircover/\allowbreak verify\_pair\_cover.pyz} (SHA-256 prefix \texttt{cfdf28bab850d09a}). The outer verifier extracts it and runs it with assertions enabled before any ququart check. All paths are relative to \texttt{research/\allowbreak hesse-n22/\allowbreak workspace/\allowbreak try/\allowbreak } at commit \texttt{a8257b9}; the tree \texttt{free-mass-cover} is identical at the original \#89 commit \texttt{ed298cb}.
 
 Theorem~\ref{thm:qutrit-141} and Lemma~\ref{lem:mono} also imply Theorem~\ref{thm:qutrit-70}, because $141/200>7/10$. The proof below does not use that implication. It is the separate dependency that ships with the original ququart verifier, and it gives an independent second route to the hypothesis of Lemma~\ref{lem:transfer}.
 
@@ -9,7 +9,7 @@ Theorem~\ref{thm:qutrit-141} and Lemma~\ref{lem:mono} also imply Theorem~\ref{th
 Let $\Omega$ be a finite set and let $E$ be a measurement on $\C^3$ with outcome set $\Omega$. Then $D_{7/10}(E)\in\Sim_3(\Omega)$. Equivalently, $v_3\ge 7/10$.
 \end{theorem}
 
-\noindent\emph{Status:} computer-assisted (exact). \emph{Data:} the nine band files of Table~\ref{tab:qutrit70-bands} (members \texttt{profiles/7\_10-min-*.json} of \texttt{qutrit.pyz}) and the fourteen integers \texttt{STAR} in \texttt{star\_base.py} (SHA-256 prefix \texttt{f3c064eb0bb0df61}, byte-identical to \texttt{joint-certificates/qutrit-moments/check.py}). \emph{Verifier:} \texttt{python3 -ISB qutrit.pyz}, entry point \texttt{\_\_main\_\_.py} of the member; the band checks are the functions \texttt{verify} and \texttt{small\_tail} of \texttt{verify.py} in the member. The replay is recorded in Section~\ref{sec:ququart-replay}.
+\noindent\emph{Status:} computer-assisted (exact). \emph{Data:} the nine band files of Table~\ref{tab:qutrit70-bands} (members \texttt{profiles/\allowbreak 7\_10-min-*.json} of \texttt{qutrit.pyz}) and the fourteen integers \texttt{STAR} in \texttt{star\_base.py} (SHA-256 prefix \texttt{f3c064eb0bb0df61}, byte-identical to \texttt{joint-certificates/\allowbreak qutrit-moments/\allowbreak check.py}). \emph{Verifier:} \texttt{python3 -ISB qutrit.pyz}, entry point \texttt{\_\_main\_\_.py} of the member; the band checks are the functions \texttt{verify} and \texttt{small\_tail} of \texttt{verify.py} in the member. The replay is recorded in Section~\ref{sec:ququart-replay}.
 
 \subsection{Setting and elementary facts}
 
@@ -57,11 +57,11 @@ and the repeated label receives $3h\Id-F_i$. Here $h,b_X,b_Y$ are quadratics and
  b_Z&=-\tfrac{2(e+g)}3, & d&=h-\tfrac{b_X+b_Y+2b_Zx}{3}.
 \end{aligned}
 \]
-These are the formulas of the function \texttt{polynomials} in \texttt{verify.py} of \texttt{qutrit.pyz}. That file is byte-identical to \texttt{pairs.py} in the archive of Theorem~\ref{thm:qutrit-141}. The script \texttt{tools/ququart\_examples.py} (section [2c] of its output) evaluates the chart function \texttt{minors} of \texttt{star\_base.py} at $t=1$, $r=x$, $s=0$ with a polynomial argument and confirms, as identities of polynomials in $x$, that its entries equal $d+b_Xx+b_Y+2b_Zx$, $d$, $d+b_X(1-x)$ on the diagonal, $b_X+b_Z$ in the scaled $(0,2)$ position, and $h$; this cross-checks the two code paths. At $v=7/10$ put
+These are the formulas of the function \texttt{polynomials} in \texttt{verify.py} of \texttt{qutrit.pyz}. That file is byte-identical to \texttt{pairs.py} in the archive of Theorem~\ref{thm:qutrit-141}. The script \texttt{tools/\allowbreak ququart\_examples.py} (section [2c] of its output) evaluates the chart function \texttt{minors} of \texttt{star\_base.py} at $t=1$, $r=x$, $s=0$ with a polynomial argument and confirms, as identities of polynomials in $x$, that its entries equal $d+b_Xx+b_Y+2b_Zx$, $d$, $d+b_X(1-x)$ on the diagonal, $b_X+b_Z$ in the scaled $(0,2)$ position, and $h$; this cross-checks the two code paths. At $v=7/10$ put
 \[
  U=d-(1-v)h,\qquad V=(1+2v)h-d .
 \]
-The script \texttt{tools/ququart\_examples.py} prints the exact coefficients; for example $U=-\tfrac{1929554846749}{45000000000000}-\tfrac{412937091061}{2812500000000}x+\tfrac{6329769507857}{15000000000000}x^2$.
+The script \texttt{tools/\allowbreak ququart\_examples.py} prints the exact coefficients; for example $U=-\tfrac{1929554846749}{45000000000000}-\tfrac{412937091061}{2812500000000}x+\tfrac{6329769507857}{15000000000000}x^2$.
 
 \begin{lemma}[Deletion identity in dimension three]\label{lem:q3-net}
 Remove from the STAR strategy every draw whose three labels are not distinct. The remaining part is a nonnegative combination of labelled bases. Its expected surplus is
@@ -139,7 +139,7 @@ Lemma~\ref{lem:q3-polar-f} with $q=53/70$ ($q^2=2809/4900>1/2$) gives $a_q=10232
  2\alpha-\frac{vm}3-\sum_ip_is_i(a_q-b_qp_i)=\frac15-\frac{7m}{30}-a_q+b_qS
  \ge \frac15-\frac7{30}\cdot\frac{27}{80}-a_q+b_q\frac{385}{4489}=\frac{7181}{1539727000}.
 \]
-The verifier function \texttt{small\_tail} checks $R=8$, $r_1^2>8$, $1/2<q^2\le1$ and the final value exactly; the script \texttt{tools/ququart\_examples.py} reproduces every intermediate fraction. The bound is positive, which contradicts strict failure (Lemma~\ref{lem:sampling}).
+The verifier function \texttt{small\_tail} checks $R=8$, $r_1^2>8$, $1/2<q^2\le1$ and the final value exactly; the script \texttt{tools/\allowbreak ququart\_examples.py} reproduces every intermediate fraction. The bound is positive, which contradicts strict failure (Lemma~\ref{lem:sampling}).
 \end{proof}
 
 The same constants give a positive bound for every $m<1455128187/4311235600\approx0.33752$. The cutoff $27/80=0.3375$ lies below this value and above the left end $337/1000$ of the first band.
@@ -217,16 +217,16 @@ The nine bands of Table~\ref{tab:qutrit70-bands} satisfy (R3) and (P3). Their in
 and each left end is at most the right end of its predecessor ($346/1000\le347/1000$, $355/1000\le356/1000$, $367/1000\le368/1000$, $382/1000\le385/1000$, $400/1000\le402/1000$, $455/1000\le455/1000$, $530/1000\le535/1000$, $685/1000\le690/1000$). Their union is $[337/1000,1]$.
 \end{proposition}
 
-\noindent\emph{Status:} computer-assisted (exact). The verifier prints, for each band, the number of required cells and of univariate pair cubics; the script \texttt{tools/ququart\_tables.py} recomputes both numbers from the JSON data without the verifier and obtains the same values (Table~\ref{tab:qutrit70-bands}; $486$ cells and $249048$ cubics in total). The three bands $[337/1000,347/1000]$, $[173/500,89/250]$ and $[71/200,46/125]$ use a positive polar multiplier $\pi$; the other six use $\pi=0$ (Table~\ref{tab:qutrit70-parameters}). Table~\ref{tab:qutrit70-grids} lists all knots.
+\noindent\emph{Status:} computer-assisted (exact). The verifier prints, for each band, the number of required cells and of univariate pair cubics; the script \texttt{tools/\allowbreak ququart\_tables.py} recomputes both numbers from the JSON data without the verifier and obtains the same values (Table~\ref{tab:qutrit70-bands}; $486$ cells and $249048$ cubics in total). The three bands $[337/1000,347/1000]$, $[173/500,89/250]$ and $[71/200,46/125]$ use a positive polar multiplier $\pi$; the other six use $\pi=0$ (Table~\ref{tab:qutrit70-parameters}). Table~\ref{tab:qutrit70-grids} lists all knots.
 
 \input{tables/qutrit70-bands}
 
 \subsection{Worked example: one cell of a $7/10$ band}
 \label{sec:q3-example}
 
-The script \texttt{tools/ququart\_examples.py} (section~[5] of its output, log \texttt{replay/agent-logs/ququart35/examples.txt}) recomputes one row cell and one pair node of the band \texttt{7\_10-min-337\_1000-347\_1000.json} without the verifier code. The band has $v=7/10$, $[m_\ell,m_h]=[337/1000,347/1000]$, $\pi=1766141703/10^{10}$, $\delta=358431/(8\cdot10^{10})$, $\mu=-50910347/10^{10}$ and $\nu=-42504279/19531250$.
+The script \texttt{tools/\allowbreak ququart\_examples.py} (section~[5] of its output, log \texttt{replay/\allowbreak agent-logs/\allowbreak ququart35/\allowbreak examples.txt}) recomputes one row cell and one pair node of the band \texttt{7\_10-min-337\_1000-347\_1000.json} without the verifier code. The band has $v=7/10$, $[m_\ell,m_h]=[337/1000,347/1000]$, $\pi=1766141703/10^{10}$, $\delta=358431/(8\cdot10^{10})$, $\mu=-50910347/10^{10}$ and $\nu=-42504279/19531250$.
 
-\emph{Row cell.} Among its $80$ required cells the least Bernstein coefficient occurs on the cell $p\in[0,1/30]$, $s\in[337/1000,\,4386353167/10^{10}]$. The four node values $(A-\delta,B,C,D)$ are
+\emph{Row cell.} Among its $80$ required cells the least Bernstein coefficient occurs on the cell $0\le p\le1/30$, $337/1000\le s\le4386353167/10^{10}$. The four node values $(A-\delta,B,C,D)$ are
 \[
 \begin{array}{ll}
  (0,0):\ \big(-\tfrac{39354153519}{8\cdot10^{10}},\tfrac{100851483}{4\cdot10^8},\tfrac{2471775381}{10^{10}},\tfrac{177309527}{2.5\cdot10^8}\big), &
@@ -254,10 +254,10 @@ Suppose $D_{7/10}(E)\notin\Sim_3(\Omega)$ for some finite measurement. Theorem~\
 \subsection{Relation to the $141/200$ checker}
 \label{sec:q3-vs-141}
 
-The verifier of Theorem~\ref{thm:qutrit-141} (\texttt{free-mass-cover/recovery/conditional-pair/verify\_conditional\_pair.pyz}, SHA-256 prefix \texttt{75e4f4487f2c825d}) and the $7/10$ verifier share code. A byte comparison (\texttt{cmp}) gives the following.
+The verifier of Theorem~\ref{thm:qutrit-141} (\texttt{free-mass-cover/\allowbreak recovery/\allowbreak conditional-pair/\allowbreak verify\_conditional\_pair.pyz}, SHA-256 prefix \texttt{75e4f4487f2c825d}) and the $7/10$ verifier share code. A byte comparison (\texttt{cmp}) gives the following.
 \begin{enumerate}
 \item \texttt{pairs.py} in the $141/200$ archive, \texttt{verify.py} in \texttt{qutrit.pyz}, and \texttt{pair\_tools.py} in \texttt{verify\_transfer.pyz} are byte-identical. The functions \texttt{polynomials}, \texttt{required\_cells}, \texttt{decode}, \texttt{scan\_rows}, \texttt{scan\_pairs}, \texttt{root\_check} and \texttt{small\_tail} are therefore the same code.
-\item \texttt{star\_base.py} is byte-identical in all three archives and to \texttt{joint-certificates/qutrit-moments/check.py}. Both qutrit verifiers run the same STAR positivity check at $2703/4000$ with $17$, $42$ and $75$ accepted boxes.
+\item \texttt{star\_base.py} is byte-identical in all three archives and to \texttt{joint-certificates/\allowbreak qutrit-moments/\allowbreak check.py}. Both qutrit verifiers run the same STAR positivity check at $2703/4000$ with $17$, $42$ and $75$ accepted boxes.
 \item The $7/10$ driver checks all nine bands with \texttt{verify} of \texttt{verify.py} (rows \eqref{eq:q3-row} with the tangent $q=3/4$; pairs on the box of (P3)), and closes the small minima with \texttt{small\_tail} at $27/80$ (Lemma~\ref{lem:q3-small}).
 \item The $141/200$ driver checks seven middle bands with \texttt{conditional.py} (conditional polar terms, the trace-norm and span-eigenvalue caps of Lemma~\ref{lem:pair-caps}, a degree-six Bernstein test in $u=\sqrt{1-x}$) and three upper bands with \texttt{previous.py}. The file \texttt{previous.py} differs from \texttt{pairs.py} in three places only: it imports \texttt{star\_base} without a fallback path; its row term uses the majorant $(B+C)-3Bp$ of a joint bound $\vartheta(x)y\le Bx+Cy$ (function \texttt{polar\_majorant}, $B=33/250$) instead of the tangent of $f$ at $q=3/4$; and it has no \texttt{small\_tail}. The $141/200$ driver closes small minima up to $7/20$ with the same joint bound and a lower bound for $S$ from a rational upper bound of $\sqrt R$ at scale $10^8$.
 \end{enumerate}
