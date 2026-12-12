@@ -2,12 +2,12 @@
 
 Both global visibility problems remain open. Subsequent research updates belong in comments on the applicable issue.
 
-| Problem | Research thread | Latest checkpoint in this snapshot |
+| Problem | Research thread | Research checkpoint |
 |---|---|---|
-| Qutrit Hesse, the 3/4 lower bound and seven-ray Statement 2 | [Issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | [Seven-ray construction experiment](workspace/try/qutrit-close-k7/Result.md) |
+| Qutrit Hesse, the 3/4 lower bound and seven-ray Statement 2 | [Issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | [Unrestricted lower bound of 19/25](workspace/try/qutrit-beyond755/Result.md) and [three results at the Hesse threshold with combined replay](workspace/try/qutrit-hesse-checkpoint/README.md) |
 | Four-dimensional flagged Hesse extremality | [Issue 44](https://github.com/sparklesviii23/solved-conjectures/issues/44) | [Research log](workspace/RESEARCH-LOG.md) |
 
-The [master research log](workspace/MASTER_RESEARCH_LOG.md) gives the status of each subtarget. The [workspace](workspace) contains browsable reports, scripts and logs. Some reports link to large datasets and verifiers contained in the release.
+The [master research log](workspace/MASTER_RESEARCH_LOG.md) records the original snapshot. See the issue threads for subsequent results. The [workspace](workspace) contains browsable reports, scripts and logs. Some reports link to large datasets and verifiers contained in the release.
 
 ## Technical paper
 
