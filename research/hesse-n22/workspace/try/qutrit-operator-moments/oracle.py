@@ -94,7 +94,8 @@ class Oracle:
         if abs(self.eq@x-1)>1.e-3:return None
         return -q@x,x
     def residual(self,x):
-        return max([abs(x@self.eq-1)]+[-np.min(np.linalg.eigvalsh(np.tensordot(x,H,axes=1))) for H in [self.A,self.T]+([self.bin] if self.nbin else [])])
+        err = np.max(np.abs(x@self.S-1/3)) if self.equaltrace else 0
+        return max([err,abs(x@self.eq-1)]+[-np.min(np.linalg.eigvalsh(np.tensordot(x,H,axes=1))) for H in [self.A,self.T]+([self.bin] if self.nbin else [])])
     def fixed(self,X):
         # maximize the minimum balanced total per unit trace, over label probabilities
         X=X.reshape(3,4)
