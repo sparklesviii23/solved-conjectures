@@ -1,0 +1,65 @@
+"""Negative controls for the stand-alone replay and an order-of-summation test."""
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import replay as r
+
+
+def rejects(message, test):
+    try:
+        test()
+    except AssertionError:
+        print("rejected", message, flush=True)
+    else:
+        raise ValueError(message)
+
+
+def test(path):
+    data = r.read(path)
+    assert r.Q(data['v']) == (r.Q(sys.argv[2]) if len(sys.argv) > 2 else r.Q(3, 4))
+    p = r.Proof(data)
+    blocks = 0
+    for name in ('triples', 'quartets', 'kernels'):
+        group = data[name]
+        sizes = [len(t[-2]) for t in group]
+        print(name, len(group), 'rows', sum(sizes), 'max', max(sizes),
+              'entries', sum(len(t[-1]) for t in group), flush=True)
+        blocks += len(group)
+        old = group[0][-1][0]
+        group[0][-1][0] = -1
+        rejects(name + " first pivot", getattr(p, name))
+        group[0][-1][0] = old
+    print('total positive blocks', blocks)
+    assert not any(p.four) and len(p.T) == len(p.C) == 0
+    rejects("singular matrix", lambda: list(r.gram(2, [1, 2, 4])))
+    rejects("indefinite matrix", lambda: list(r.gram(2, [4, 3, 2])))
+    rejects("bad weight tag", lambda: r.weights([4]))
+    old = data['transfer'][0][4]
+    data['transfer'][0][4] = 0
+    rejects("eliminating the cost slot", p.transfers)
+    data['transfer'][0][4] = old
+    p.targets()
+    p.zeros()
+    p.transfers()
+    p.quartets()
+    p.triples()
+    # Suppress the conditional squares only for this check.
+    log = StringIO()
+    try:
+        with redirect_stdout(log):
+            p.finish()
+    except AssertionError:
+        last = log.getvalue().splitlines()[-1]
+        assert last.startswith('visibility ') and r.Q(last.split()[-1]) < 0
+        print('without kernels', last, flush=True)
+    else:
+        raise ValueError("unexpected sign after dropping kernels")
+    p.kernels()
+    print('with kernels restored')
+    p.finish()
+
+
+if __name__ == '__main__':
+    test(sys.argv[1])
