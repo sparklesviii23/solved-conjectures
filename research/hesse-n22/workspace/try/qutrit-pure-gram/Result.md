@@ -2,7 +2,7 @@
 
 **Scope.** These searches use floating point. The separate [five-outcome proof](../qutrit-pure-cost-exclusion/Result.md) checks integer files with an independent standard-library program. No upper bound on the achievable margins follows from the unsuccessful searches.
 
-The first construction [pg.py](pg.py) uses weighted vectors and contracts the identity in the plane normal to a pure cost. Its [flagterms.py](flagterms.py) variant counts the unit normal separately. With four ordinary slots and degree five the latter gave a positive estimate at [0.60](d5.60.log) and no positive estimate at [0.71](d5.71.log) or [0.79313](d5.log). The [degree-three run](ft43.79313.log) also missed the target.
+The first construction [pg.py](pg.py) uses weighted vectors and contracts the identity in the plane normal to a pure cost. Its [flagterms.py](flagterms.py) variant counts the unit normal separately. With four ordinary slots and degree five the weighted-vector program gave a positive estimate at [0.60](d5.60.log) and no positive estimate at [0.71](d5.71.log) or [0.79313](d5.log). The [degree-three normal-variant run](ft43.79313.log) also missed the target.
 
 The new pair calculation uses unit vectors, explicit physical weights and the identity $BZ=0$ for the effect $B$ of the pure cost $Z$. The [equal-weight experiment](plane.py) led to [pairweight.py](pairweight.py). Neither the [first-degree](min1.log) nor the [second-degree](min2.log) weight factors alone gave positive estimates on the full weight domain. The successful [capac.py](capac.py) adds principal minors, scalar and matrix bounds on the residual effect, and conditioning on the total ordinary weight $s$.
 
@@ -18,7 +18,7 @@ export DYLIB=../qutrit-anchor-weights/scatter.dylib
 cc -O3 -dynamiclib ../qutrit-anchor-weights/scatter.c -o "$DYLIB"
 export CONTACTS=6
 export PYTHONPATH=../qutrit-six-orbit:$PYTHONPATH
-for t in .60 .71 .79313; do VIS=$t python flagterms.py run 4 5; done
+for t in .60 .71 .79313; do VIS=$t python pg.py 4 5; done
 python flagterms.py run 4 3
 for m in min1 min2; do MD=$m python pairweight.py 8; done
 MD=min2 S=2.5 python capac.py 8
