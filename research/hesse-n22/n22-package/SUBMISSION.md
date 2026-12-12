@@ -1,4 +1,4 @@
-# Draft contribution for Open Quantum Problems N22 (not submitted)
+# Contribution for Open Quantum Problems N22 (submitted by the owner as upstream issue #122)
 
 **Status: draft for the repository owner's approval. Nothing has been posted upstream.** The owner must read it, decide whether to submit, and tick the two confirmation boxes personally. The headings below are the exact field labels of the live form `.github/ISSUE_TEMPLATE/contribution.yml` (upstream `main` at `a76caee`, read 2026-12-12; recheck before submitting).
 
@@ -20,7 +20,7 @@ Partial progress
 
 This is a follow-up to the closed issue #89 and to its [review](https://github.com/jpbruneton/open_quantum_problems/issues/89#issuecomment-7463309155). The review suggested a single self-contained write-up of the 141/200 and 3/5 proofs. The linked paper provides it and also proves a stronger qutrit bound.
 
-Notation: for a finite POVM $E=(E_a)$ on $\mathbb C^d$ with effects of any rank, $D_v(E_a)=vE_a+(1-v)\operatorname{tr}(E_a)I/d$; $v^*(E)$ is the largest $v$ for which $D_v(E)$ is a convex mixture of projective measurements followed by classical post-processing; $v_d=\inf_E v^*(E)$ over all finite POVMs.
+Notation: for a finite POVM $E=(E_a)$ on $\mathbb C^d$ with effects of any rank, $D_v(E_a)=vE_a+(1-v)\mathrm{tr}(E_a)I/d$; $v^{\ast}(E)$ is the largest $v$ for which $D_v(E)$ is a convex mixture of projective measurements followed by classical post-processing; $v_d=\inf_E v^{\ast}(E)$ over all finite POVMs.
 
 1. **Self-contained replacement for #89 (Part I of the paper).** Complete proofs of $v_3\ge 141/200$ and $v_4\ge 3/5$ in one contiguous block. The block states every inequality behind the 10 qutrit and 16 ququart rational profiles, with indexed tables, the cell counts (661 ququart cells, recounted from the data), and a worked example per family. It also proves the separate qutrit bound $v_3\ge 7/10$ that the ququart transfer applies on a three-dimensional complement, and it shows why both identity coefficients equal $1/10$. It explains the small-minimum cutoffs $7/20$ and $43/100$. Stale note titles ("0.59", "0.702") are corrected in a table. The scope of the ququart result is unchanged: every finite POVM on $\mathbb C^4$.
 2. **Sub-target 2 settled — improved qutrit bound (Part II): $v_3\ge 19/25=0.76>0.75$** for every finite qutrit POVM, of any ranks and number of outcomes. The proof reduces a failure to at most nine rank-one contacts, sums 290 signed coefficients over ordered triples, and checks positive Gram blocks, conditional matrix squares over the seven completions of each ordered pair, signed transfers and exact error charges. The exact net margin is $14837787123729201/19703248369745920>0$ in certificate units. A second, independent coefficient set gives $1137500628808064973/1379227385882214400>0$. Separate certificates give $3/4$ and $151/200$. The #89 bounds are proved separately in Part I, not derived from 19/25.

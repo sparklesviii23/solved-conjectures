@@ -414,10 +414,11 @@ v_d=\inf\{v^{*}(E): E\text{ a measurement on }\mathbb{C}^d\text{ with a finite o
 
 </div>
 
-The maximum exists: $`D_0(E)\in\mathrm{Sim}_d(\Omega)`$ by
-Lemma <a href="#lem:mono" data-reference-type="ref"
-data-reference="lem:mono">9</a>, and the set of admissible $`v`$ is
-closed by Lemma <a href="#lem:compact" data-reference-type="ref"
+The maximum exists: $`D_0(E)\in\mathrm{Sim}_d(\Omega)`$, because
+$`D_0(E)_a=\mathop{\mathrm{tr}}(E_a)I/d=\sum_b(\mathop{\mathrm{tr}}E_b/d)\,\Pi^{x,\ell\equiv b}_a`$
+is a convex combination of labelled-basis measurements with constant
+labels, and the set of admissible $`v`$ is closed by
+Lemma <a href="#lem:compact" data-reference-type="ref"
 data-reference="lem:compact">8</a> and continuity of
 $`v\mapsto D_v(E)`$. By
 Lemma <a href="#lem:mono" data-reference-type="ref"
@@ -697,7 +698,7 @@ data-reference="thm:contact-reduction">15</a>. ◻
 ``` math
 \big(1-(d-1)\alpha\big)s_i-\alpha s_j-\mathop{\mathrm{tr}}(A_iP_j)>0 .
 ```
-Consequently $`s_j<R\,s_i`$ with $`R=1/\alpha-(d-1)`$ and
+Consequently, if $`v<1`$, $`s_j<R\,s_i`$ with $`R=1/\alpha-(d-1)`$ and
 $`\mathop{\mathrm{tr}}(A_iP_j)<(1-(d-1)\alpha)s_i-\alpha s_j`$. In
 $`d=3`$, $`R=3/(1-v)-2`$.*
 
@@ -798,8 +799,12 @@ data-reference="cor:sufficient">16</a>, a proof that such a strategy has
 nonnegative expected surplus on every contact system proves the
 universal bound at that visibility. Different strategies may be
 combined: if strict failure holds, every strategy has negative expected
-surplus, so any nonnegative combination of the expected surpluses is
-negative. A certificate shows that one such combination is nonnegative.
+surplus, so any nonnegative combination of the expected surpluses with
+at least one positive coefficient is negative. A certificate checked at
+a stored visibility $`v'\ge v`$ also serves at $`v`$, because strict
+failure at $`v`$ implies strict failure at every $`v'\ge v`$: the offset
+$`\alpha`$ decreases in $`v`$, so every surplus decreases. A certificate
+shows that one such combination is nonnegative.
 
 # Part I. The issue \#89 argument: $`v_3\ge 141/200`$ and $`v_4\ge 3/5`$
 
@@ -836,8 +841,8 @@ Part I consists of the following sections.
 3.  The qutrit bound $`7/10`$
     (Theorem <a href="#thm:qutrit-70" data-reference-type="ref"
     data-reference="thm:qutrit-70">52</a>). The ququart proof applies
-    this qutrit simulator on a three-dimensional complement. It has its
-    own certificate, separate from the $`141/200`$ certificate.
+    this qutrit bound on a three-dimensional complement. It has its own
+    certificate, separate from the $`141/200`$ certificate.
 
 4.  The ququart bound $`3/5`$
     (Theorem <a href="#thm:ququart-35" data-reference-type="ref"
@@ -4545,6 +4550,12 @@ with $`\dot p=(1+t)r+(1-t)(1-r)s`$,
 $`f_X=(\dot p/2-\tfrac14)^2-(1-t^2)r(1-r)sw`$ and
 $`U_c=(\dot p/2-\tfrac14)(t^2-\tfrac14)`$. The function returns the
 leading principal minors of $`F'_X`$ and the quantity $`l_X-\kappa D`$.
+This identity is proved in exact polynomial arithmetic by : it builds
+$`F'_X`$ and $`l_X`$ from the definition above in the chart, checks
+$`\mathop{\mathrm{tr}}F'_X=3h`$, $`l_X+l_Y+l_Z=3h`$ and
+$`D=(1-t^2)(1-r)(1-s)`$, and finds the three minors, the diagonal, $`h`$
+and $`l_X-\kappa D`$ identical, as polynomials in $`(t,r,s,w)`$, to the
+outputs of , and $`l_X`$ identical to the displayed formula.
 
 The strategy STAR4 chooses the draw with probability $`3h\,p_ip_jp_k`$.
 Lemma <a href="#lem:trace-one" data-reference-type="ref"
@@ -4626,14 +4637,16 @@ $`(4,3,3,1)`$), cross-checks each tensor at one off-grid point, rounds
 every coefficient down at scale $`10^{42}`$, and subdivides until every
 coefficient is positive. It accepts $`30`$, $`33`$, $`63`$ and $`3`$
 boxes, respectively. By Sylvester’s criterion $`F'_X\succ0`$. The degree
-bounds are those of Lemma <a href="#lem:star" data-reference-type="ref"
-data-reference="lem:star">34</a>; the constants
-$`\tfrac14,\tfrac34,\tfrac1{16}`$ do not change degrees. For
-$`l_X-\kappa D`$ they follow from the displayed formula: $`h`$ has
-separate degrees at most $`(3,2,2,1)`$, and the trace terms and
-$`\kappa D`$ have degrees at most $`(2,1,1,0)`$. The script confirms
-these degrees at a generic rational point (degrees $`(4,3,2,1)`$,
-$`(8,5,5,2)`$, $`(11,7,7,3)`$ and $`(3,2,2,1)`$). The slots $`Y,Z`$
+bounds, and the identification of the interpolated functions with the
+minors of $`F'_X`$ and with $`l_X-\kappa D`$, are proved exactly by (log
+). For arbitrary values of the fifteen constants it evaluates on a
+degree-tracking value (degrees add under products and take maxima under
+sums), which gives separate degrees in $`(t,r,s,w)`$ at most
+$`(4,3,3,1)`$ for each diagonal entry, $`(8,6,6,2)`$ for the second
+minor, $`(12,9,9,3)`$ for the determinant and $`(3,2,2,1)`$ for
+$`l_X-\kappa D`$; all lie within the grids $`(4n,3n,3n,n)`$ and
+$`(4,3,3,1)`$ used by . For the row the exact degrees are $`(4,3,2,1)`$,
+$`(8,5,5,2)`$, $`(11,7,7,3)`$ and $`(3,2,2,1)`$. The slots $`Y,Z`$
 follow by the cyclic symmetry of the construction. Finally
 $`3h=\mathop{\mathrm{tr}}F'_X>0`$, the four spare probabilities are
 nonnegative and sum to $`(l_X+l_Y+l_Z)/(3h)=1`$, because
