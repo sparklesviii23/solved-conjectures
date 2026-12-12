@@ -82,3 +82,5 @@ python3 -IS replay.py trial.gz 79313/100000 6 18/25
 ~~~
 
 The [additional certificates](Extensions.md) raise this sufficient ratio to 0.75 for six contacts and establish 0.62 for seven contacts.
+
+The [eight-contact extension](Eight.md) gives ratio 0.54. A [weighted mean condition](../qutrit-six-average-spectrum/Result.md) also allows individual rank-one costs.
