@@ -1,7 +1,5 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img src="assets/banner-light.svg" alt="Solved Conjectures: open problems from the life sciences, settled with written proof, exact computation and Lean." width="100%"></picture></p>
 
-**Copyright and reuse:** © 2026 Vlad-Andrei Pomirleanu. All rights reserved where applicable. See the [repository rights notice](LICENSE); third-party materials remain subject to their own terms.
-
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
 **65 numbered research results and scoped findings** · **16 frontier entries**
