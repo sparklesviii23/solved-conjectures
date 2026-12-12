@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**65 numbered research results and scoped findings** · **16 frontier entries**
+**65 numbered research results and scoped findings** · **16 work-in-progress entries**
 
 [AutoPrize challenge proofs](challenge-proofs/autoprize/README.md): 965 accepted Lean proofs of standalone challenge models, counted separately from the research ledger.
 
