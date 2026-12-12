@@ -72,6 +72,46 @@ jobs:
           name: replay-${{ matrix.name }}
           path: ${{ matrix.name }}.log
 
+  replay-release:
+    name: release replay ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: free-mass-cover-combined
+            files: try/free-mass-cover/verify_free_mass_cover.pyz
+            cmd: 'python3 -ISB "$F/try/free-mass-cover/verify_free_mass_cover.pyz"'
+          - name: low-outcome
+            files: try/verify_low_outcome.pyz
+            cmd: 'python3 -ISB "$F/try/verify_low_outcome.pyz"'
+          - name: wh-global
+            files: try/verify_global.pyz
+            cmd: 'python3 -ISB "$F/try/verify_global.pyz"'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Fetch files from release hesse-research-2026-12-02 (SHA-256 checked against its manifest)
+        run: |
+          F="$(mktemp -d)"; echo "F=$F" >> "$GITHUB_ENV"
+          python3 -I research/hesse-n22/n22-package/tools/fetch_release_files.py "$F" ${{ matrix.files }} | tee fetch.log
+      - name: Run from an empty directory
+        run: |
+          W="$(mktemp -d)"; cd "$W"
+          set -o pipefail
+          /usr/bin/time -v bash -c "${{ matrix.cmd }}" 2>&1 | tee "$GITHUB_WORKSPACE/${{ matrix.name }}.log"
+          echo "EXIT 0" >> "$GITHUB_WORKSPACE/${{ matrix.name }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-replay-${{ matrix.name }}
+          path: |
+            ${{ matrix.name }}.log
+            fetch.log
+
   lean:
     name: lean build and axiom audit
     runs-on: ubuntu-latest
