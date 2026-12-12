@@ -21,3 +21,13 @@ python3 -IS research/hesse-n22/workspace/try/qutrit-hesse-checkpoint/replay.py
 The [runner](replay.py) uses a fresh temporary directory for each check and compares the output with the archived log. See the [combined log](replay.log) and [checksums](SHA256SUMS). The polar script checks examples, moment identities on those examples and the Hesse enumeration. The local script certifies the finite frame calculation. The stability script checks rational bounds. The written arguments supply the deductions for general inputs.
 
 [Research record on issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43)
+
+For a small offline copy, extract [qutrit-hesse-checks.zip](qutrit-hesse-checks.zip) into an empty directory. From that directory run
+
+```sh
+cd qutrit-hesse-checkpoint
+shasum -a 256 -c SHA256SUMS
+python3 -IS replay.py
+```
+
+The archive includes the sibling Python modules imported by the polar examples. Links to other experiments and the research discussion require the repository or internet access.
