@@ -29,8 +29,8 @@ for f in angles verifycap masses contraction
 do
   python3 -IS "$f.py" n6p75b.gz
 done
-python3 -IS replay.py n7p62.gz 79313/100000 6 31/50
-python3 -IS audit.py n7p62.gz 79313/100000 6
+python3 -IS replay.py n7p62.gz 79313/100000 7 31/50
+python3 -IS audit.py n7p62.gz 79313/100000 7
 for f in angles verifycap masses contraction
 do
   python3 -IS "$f.py" n7p62.gz
