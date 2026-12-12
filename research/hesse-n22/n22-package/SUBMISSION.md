@@ -30,11 +30,11 @@ Notation: for a finite POVM $E=(E_a)$ on $\mathbb C^d$ with effects of any rank,
 
 ### Fixed link to the source
 
-https://github.com/sparklesviii23/solved-conjectures/blob/6942ba616cf90121cd9fdc1a03f45f3bac40e99a/research/hesse-n22/n22-package/paper/n22-paper.pdf (paper, pinned to commit 6942ba616cf90121cd9fdc1a03f45f3bac40e99a; landing page with all links: https://github.com/sparklesviii23/solved-conjectures/blob/6942ba616cf90121cd9fdc1a03f45f3bac40e99a/research/hesse-n22/n22-package/README.md)
+https://github.com/sparklesviii23/solved-conjectures/blob/05aa37deef67beea624765977cf0daab6c97eaed/research/hesse-n22/n22-package/paper/n22-paper.pdf (paper, pinned to commit 05aa37deef67beea624765977cf0daab6c97eaed; landing page with all links: https://github.com/sparklesviii23/solved-conjectures/blob/05aa37deef67beea624765977cf0daab6c97eaed/research/hesse-n22/n22-package/README.md)
 
 ### Lean formalization (optional)
 
-https://github.com/sparklesviii23/solved-conjectures/blob/6942ba616cf90121cd9fdc1a03f45f3bac40e99a/research/hesse-n22/n22-package/lean — Lean `v4.34.0-rc1`, mathlib `de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11`, pinned by `lake-manifest.json`.
+https://github.com/sparklesviii23/solved-conjectures/blob/05aa37deef67beea624765977cf0daab6c97eaed/research/hesse-n22/n22-package/lean — Lean `v4.34.0-rc1`, mathlib `de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11`, pinned by `lake-manifest.json`.
 
 **Partial formalization; no headline bound is formalized.** Formalized without `sorry`, axioms limited to `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` in CI):
 - Definitions: `N22.Measurement`, `N22.depol`, `N22.lbm`, `N22.Sim`, `N22.UniversalAt` (all finite outcome types, arbitrary ranks).
@@ -48,7 +48,7 @@ Not formalized: the strategy constructions of the 141/200, 3/5 and 19/25 proofs,
 
 ### Verification and reproducibility (optional)
 
-Every certificate has a stand-alone verifier (Python 3.10+, standard library only). Run each from an empty directory with assertions enabled; `R` is `research/hesse-n22/workspace/try` in a checkout of 6942ba616cf90121cd9fdc1a03f45f3bac40e99a:
+Every certificate has a stand-alone verifier (Python 3.10+, standard library only). Run each from an empty directory with assertions enabled; `R` is `research/hesse-n22/workspace/try` in a checkout of 05aa37deef67beea624765977cf0daab6c97eaed:
 
 ```sh
 cd "$(mktemp -d)"
@@ -60,7 +60,7 @@ python3 -ISB "$R/qutrit-beyond755/affine_check.py" "$R/qutrit-beyond755/affine76
 
 Expected final lines: `Unrestricted qutrit projective simulability certified at 141/200`; `Unrestricted ququart projective simulability certified at 3/5.`; `visibility 19/25 net 14837787123729201/19703248369745920` then `PASS`; `visibility 19/25 net 1137500628808064973/1379227385882214400` then `PASS`. Measured on GitHub Actions: 53 s, 60 s, 23 s and 25 s, each under 110 MB.
 
-The paper's Section "Certificates and reproducibility" lists all commands and SHA-256 digests. Continuous integration (https://github.com/sparklesviii23/solved-conjectures/actions/runs/48985958456) checks the frozen input digests, replays every verifier from empty directories, builds the Lean project, runs the axiom audit and builds the PDF. Deliberately corrupted certificates are rejected; the logs are in `n22-package/replay/`.
+The paper's Section "Certificates and reproducibility" lists all commands and SHA-256 digests. Continuous integration (https://github.com/sparklesviii23/solved-conjectures/actions/runs/48986163092) checks the frozen input digests, replays every verifier from empty directories, builds the Lean project, runs the axiom audit and builds the PDF. Deliberately corrupted certificates are rejected; the logs are in `n22-package/replay/`.
 
 ### AI-use statement
 
