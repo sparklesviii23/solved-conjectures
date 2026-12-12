@@ -112,6 +112,38 @@ jobs:
             ${{ matrix.name }}.log
             fetch.log
 
+  paper:
+    name: paper PDF and Markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research/hesse-n22/n22-package/paper
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tectonic and Pandoc
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+      - name: Build PDF
+        run: |
+          tectonic -X compile --keep-logs main.tex
+          ! grep -E "Reference .* undefined|Citation .* undefined|There were undefined" main.log
+      - name: Build Markdown
+        run: |
+          python3 -I ../tools/flatten_tex.py main.tex > flat.tex
+          pandoc flat.tex --from=latex --to=gfm+tex_math_dollars --standalone --citeproc --bibliography=refs.bib --number-sections -o n22-paper.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper
+          path: |
+            research/hesse-n22/n22-package/paper/main.pdf
+            research/hesse-n22/n22-package/paper/main.log
+            research/hesse-n22/n22-package/paper/n22-paper.md
+
   lean:
     name: lean build and axiom audit
     runs-on: ubuntu-latest
