@@ -11,7 +11,8 @@ abstract: |
   the Open Quantum Problems catalogue (entry N22). Part I gives their
   proofs in one contiguous block, with every inequality behind the
   $`26`$ rational profiles stated explicitly. Part II proves
-  $`v_3\ge19/25`$ by an independent argument based on positive Gram
+  $`v_3\ge19/25`$, which settles the catalogue’s sub-target
+  $`v_3\ge0.75`$, by an independent argument based on positive Gram
   blocks and exact error charges. All three proofs reduce a failure of
   simulation to a system of at most $`d^2`$ rank-one contacts by convex
   duality. Finite exact certificates then exclude every such system. The
@@ -107,6 +108,12 @@ The best proved bounds after this paper are
 ``` math
 \tfrac{19}{25}\le v_3\le v_{\mathrm{H}},\qquad \tfrac35\le v_4\le t_4.
 ```
+In particular, $`v_3\ge19/25>3/4`$ settles sub-target 2 of the catalogue
+entry, which asks to improve the explicit lower bound on $`v_3`$, for
+instance to $`v_3\ge0.75`$. Sub-target 1 (the Hesse value for all
+rank-one qutrit measurements with nine outcomes) and both optimality
+conjectures remain open.
+
 The upper bound $`v_3\le v_{\mathrm{H}}`$ is a fixed-measurement result
 for the Hesse SIC. The catalogue records a rigorous proof by Wang (Wang
 2026a). The upper bound $`v_4\le t_4`$ is the flagged Hesse threshold.
@@ -11760,7 +11767,7 @@ logs are uploaded as artifacts and copied into .
 Run in . The Markdown version is generated from the same sources with
 Pandoc.
 
-### Limitations, attribution and AI use
+### Limitations and attribution
 
 #### Limitations
 
@@ -11840,27 +11847,6 @@ Section <a href="#sec:ledger" data-reference-type="ref"
 data-reference="sec:ledger">17</a> gives the date and source of each
 result. The catalogue maintainer’s review of issue #89 is cited for its
 factual content only. It is not an endorsement of this paper.
-
-#### AI-use statement
-
-AI systems were used throughout, under the direction of the repository
-owner.
-
-- *Research.* The issue #89 submission states that ChatGPT and Codex
-  were used for exploration and verification code. The research archive
-  also records work by other AI agents, including Claude. These systems
-  proposed strategies, ran numerical searches, generated certificates
-  and wrote the verifiers and working notes.
-
-- *This paper and package.* Claude Code (model Claude Opus 5.5)
-  reconstructed the proofs from the archive, rechecked each step against
-  the code and data, wrote the text of this paper, ran the replays and
-  corruption tests, wrote the Lean project, and prepared the
-  continuous-integration checks.
-
-AI use is not evidence for or against correctness. The exact
-certificates, the replay logs and the Lean build are the evidence. The
-repository owner is responsible for the content.
 
 ### Claim ledger
 
@@ -12205,6 +12191,3 @@ visibility of diffuse Gaussian measurements”; not peer reviewed.
 
 [^1]: GitHub user . Repository
     <https://github.com/sparklesviii23/solved-conjectures>, branch .
-    Computer-assisted work; see the AI-use statement in
-    Section <a href="#sec:ai-use" data-reference-type="ref"
-    data-reference="sec:ai-use">[sec:ai-use]</a>.

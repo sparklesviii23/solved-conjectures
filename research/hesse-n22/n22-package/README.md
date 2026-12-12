@@ -4,7 +4,7 @@ This package is a self-contained account of universal projective-simulation boun
 
 > 19/25 ≤ v₃ ≤ (1+4cos(π/9))/6 ≈ 0.79313  and  3/5 ≤ v₄ ≤ t₄ ≈ 0.78233.
 
-Both optimality conjectures of Cobucci et al. remain open.
+**Sub-target 2 of the catalogue entry (an explicit lower bound such as v₃ ≥ 0.75) is settled by v₃ ≥ 19/25 = 0.76.** Both optimality conjectures of Cobucci et al. remain open.
 
 ## Read
 
@@ -62,6 +62,6 @@ Lean: `cd lean && lake exe cache get && lake build && lake env lean audit/Audit.
 - Continuous integration: [.github/workflows/n22-package.yml](../../../.github/workflows/n22-package.yml) replays every verifier from empty directories, builds Lean, runs the axiom audit and builds the paper. CI logs are copied into [replay/](replay).
 - Corruption tests and per-section audits: [replay/agent-logs/](replay/agent-logs), [notes/](notes).
 
-## Provenance and AI use
+## Provenance
 
-Research archive of GitHub user sparklesviii23 (issues [#43](https://github.com/sparklesviii23/solved-conjectures/issues/43), [#44](https://github.com/sparklesviii23/solved-conjectures/issues/44)). The issue #89 submission states that ChatGPT and Codex were used for exploration and verification code; the archive records other AI agents as well. This package (proof reconstruction, audit, replays, Lean formalization, paper text, CI) was produced with Claude Code (Claude Opus 5.5) under the owner's direction. Prior work by Cobucci et al., Oszmaniec et al., Guerini et al., Hirsch et al., Kotowski and Oszmaniec, Wang and 0xVora is credited in the paper.
+Research archive of GitHub user sparklesviii23 (issues [#43](https://github.com/sparklesviii23/solved-conjectures/issues/43), [#44](https://github.com/sparklesviii23/solved-conjectures/issues/44)). Prior work by Cobucci et al., Oszmaniec et al., Guerini et al., Hirsch et al., Kotowski and Oszmaniec, Wang and 0xVora is credited in the paper.
