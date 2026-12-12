@@ -217,3 +217,8 @@ The data and verifiers that row H07 lists as missing from `a8257b9` were fetched
 | C09, C10 | `verify_low_outcome.pyz`: "Irreducible open ball 3 5 radius 1/1000 at 397/500", "... 3 6 ...", "... 4 6 ... at 783/1000", "Flag lifting, Hesse comparisons, small effects and volume obstruction passed." |
 | C14 (WH cover) | `verify_global.pyz` (a538daaa62bad840): "WH phase family covered continuously at both Hesse visibilities." Written argument not rederived here; prior result of Wang. |
 | A04 (659/1000, 556/1000) | Not printed by the replayed verifiers; status unchanged. |
+
+## Prior-work note (lead, read 2026-12-12 from the manuscript at 0xVora/nonprojective-povm-d4@1cc66a5, `paper/manuscript.md`)
+
+- Row C02 (41/50 for rank-one qutrit measurements with four outcomes) is weaker than Theorem 6b of 0xVora's manuscript (2 December 2026), which states v* ≥ (16+18√2)/49 ≈ 0.8460 for every four-outcome rank-one qutrit measurement and every three-outcome qutrit measurement, with equality at the flagged qubit trine. This package has not checked that theorem; the upstream catalogue does not record it. Row C01 (351/400 for three outcomes) is stronger than the three-outcome part of that statement.
+- The flagged-Hesse minimal polynomial printed in that manuscript (Theorem 1b) has the same seven coefficients as `Exact-threshold.md`; compared directly.

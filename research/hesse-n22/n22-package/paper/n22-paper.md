@@ -813,14 +813,14 @@ and <a href="#sec:reduction" data-reference-type="ref"
 data-reference="sec:reduction">3</a>. It does not use Part II, and it
 does not derive these bounds from $`v_3\ge19/25`$.
 
-Part I has four sections.
+Part I consists of the following sections.
 
 1.  The qutrit bound $`141/200`$
     (Theorem <a href="#thm:qutrit-141" data-reference-type="ref"
     data-reference="thm:qutrit-141">21</a>): notation, pointwise
-    inequalities, the polar pair strategy, the small-minimum tail
-    $`m\le7/20`$, the seven middle profiles and the three upper
-    profiles.
+    inequalities, the polar pair strategy and the small-minimum tail
+    $`m\le7/20`$; then, after the STAR section, the seven middle
+    profiles, the three upper profiles and the assembly.
 
 2.  The STAR ternary simulator used by both dimensions
     (Lemma <a href="#lem:star" data-reference-type="ref"
@@ -845,8 +845,8 @@ The data and verifiers are the files submitted with issue #89 at commit
 snapshot . The working notes in that directory carry historical titles.
 Some titles state superseded numbers, for example “0.59” and “0.702”.
 This paper replaces those notes;
-Section <a href="#sec:ledger" data-reference-type="ref"
-data-reference="sec:ledger">17</a> lists the stale titles with the
+Appendix <a href="#sec:stale-titles" data-reference-type="ref"
+data-reference="sec:stale-titles">18</a> lists the stale titles with the
 statements that the notes actually prove.
 
 ###### Verifiers.
@@ -9654,9 +9654,10 @@ $`d=3`$ line again from its own copy of the data. ◻
 
 <div id="rem:r-vora-ternary" class="remark">
 
-*Remark 131*. Issue \#67 (<span class="nocase">0xVora</span> 2026)
-states the bound $`(16+18\sqrt2)/49\approx0.8460`$ for every rank-one
-qutrit measurement with four outcomes and for every three-outcome qutrit
+*Remark 131*. The manuscript of issue \#67
+(<span class="nocase">0xVora</span> 2026) (commit , Theorem 6b) states
+the bound $`(16+18\sqrt2)/49\approx0.8460`$ for every rank-one qutrit
+measurement with four outcomes and for every three-outcome qutrit
 measurement, with equality at a flagged qubit trine. The upstream
 catalogue entry and its review of issue \#67 do not record this
 statement, and this package does not check it.
@@ -10187,7 +10188,7 @@ restricted bounds; this is its source.
 |:---|:---|---:|---:|:---|
 |  | ( ) | 0 | 22.7 | $`7583/10000`$, $`117123`$ boxes |
 |  | ( ) | 0 | 40.0 | $`29/40`$ ($`n\le6`$), $`71/100`$ ($`n\le7`$) |
-|  | ( ) | 1 | – | data file missing |
+|  | ( ) | 1 | – | data file missing at ; passes inside the release verifier (CI run 48983225677) |
 |  |  | 0 | 5.0 | bands, $`0.736164`$ ceiling |
 |  | ( ) | 0 | 2.0 | balanced weights |
 |  | ( ) | 0 | 0.02 | $`137/300`$, $`463/600`$ |
@@ -10407,7 +10408,14 @@ UTC). It was submitted upstream in issue \#89 on 6 December 2026. Its
 proof uses a separate route: the Gram spectrum of three Hesse rays, a
 Clifford twirl, and dual certificates for all label multisets. The
 upstream review of \#89 states that its root agrees with that of \#67,
-and the catalogue entry states that the polynomial is the same.
+and the catalogue entry states that the polynomial is the same. The
+manuscript of 0xVora frozen at commit (file , Theorem 1b) prints the
+minimal polynomial
+$`1326634929v^6-1571541750v^5+13239855v^4+342101772v^3-456705v^2-14959926v-384191`$.
+This package compared it with
+Theorem <a href="#thm:flagged-hesse-threshold" data-reference-type="ref"
+data-reference="thm:flagged-hesse-threshold">141</a>: all seven
+coefficients agree.
 Theorem <a href="#thm:flagged-hesse-threshold" data-reference-type="ref"
 data-reference="thm:flagged-hesse-threshold">141</a> is therefore an
 independent confirmation of a prior result. This paper claims no
@@ -11336,8 +11344,12 @@ $`d+1`$ rank-one outcomes.
 Rank-one measurements with five outcomes (unequal traces, non-extremal
 frames and limits with zero effects allowed): $`v^{*}\ge4/5`$. A
 higher-rank measurement is covered when it has a covered rank-one
-refinement. Status: computer-assisted (exact), not replayable here ( and
-are absent). Source: .
+refinement. Status: computer-assisted (exact). The verifier and are
+absent from ; they are fetched from the release with digest checks
+(Section <a href="#sec:repro" data-reference-type="ref"
+data-reference="sec:repro">15</a>). In continuous-integration run the
+verifier exits $`0`$ and prints “Dimension 4 rank-one outcomes 5
+visibility 4/5 … checked nodes 3721”. Source: .
 
 Six rank-one outcomes, partial.  
 A rank-one measurement with six outcomes, one of which has trace at most
@@ -11345,8 +11357,10 @@ $`1/2500`$, has $`v^{*}\ge0.783`$. Every measurement within maximum
 operator distance $`1/1000`$ of an explicit integer six-outcome frame (
 ) has $`v^{*}\ge0.783`$, including perturbations that change ranks.
 Status: computer-assisted (exact). The neighbourhood statement was
-replayed (partial run of ). The rare-effect statement depends on the
-previous item and is not replayable here. Source: .
+replayed (partial run of ). The full verifier from the release also
+exits $`0`$ in run and prints “Flag lifting, Hesse comparisons, small
+effects and volume obstruction passed”; this package did not map that
+line to the rare-effect statement in detail. Source: .
 
 Common two-dimensional reducing subspace.  
 Every finite measurement with a common invariant plane (blocks $`2+2`$,
@@ -12078,6 +12092,40 @@ four-report checkers), (rows A05, B03, B10, C02, C09, C10) and (row
 C14). This update supersedes the entries “not replayable” and “verifier
 not located” in those rows, and it resolves H07. Row A04 is unchanged,
 because the replayed verifiers do not print its values.
+
+### Stale titles in the issue \#89 working notes
+
+The working notes linked from issue #89 carry their original headings.
+Several headings state numbers that are no longer the statement that the
+\#89 argument uses. This paper does not depend on those notes.
+Table <a href="#tab:stale-titles" data-reference-type="ref"
+data-reference="tab:stale-titles">17</a> records, for each note in the
+chain, what the note actually proves and how Part I uses it. Paths are
+relative to at commit ; the tree is byte-identical at .
+
+| Note | Heading as written | What the note proves; use in Part I |
+|:---|:---|:---|
+| Note | Heading as written | What the note proves; use in Part I |
+|  | “…simulable at visibility 0.59” | $`v_4\ge59/100`$ by the spare-label simulator (superseded by $`3/5`$); the restricted bounds $`61/100`$ (jointly real ququart inputs) and $`0.66361698`$ (common reducing line). Part I uses the spare-column strategy and Theorem <a href="#thm:ququart-real-61" data-reference-type="ref"
+data-reference="thm:ququart-real-61">78</a>. |
+|  | “…at visibility 0.702” | $`v_3\ge351/500`$ (superseded). Part I uses only its three $`141/200`$ profiles on $`m\in[11/20,1]`$. |
+|  | “Unrestricted qutrit visibility of at least 7/10” | $`v_3\ge7/10`$ (superseded as a universal bound). Part I uses its row and pair potentials; the ququart proof re-certifies $`7/10`$ (Theorem <a href="#thm:qutrit-70" data-reference-type="ref"
+data-reference="thm:qutrit-70">52</a>). |
+|  | “…at 0.705” | $`v_3\ge141/200`$ (Theorem <a href="#thm:qutrit-141" data-reference-type="ref"
+data-reference="thm:qutrit-141">21</a>). Heading correct. |
+|  | “A joint contradiction for general qutrit costs below the Hesse threshold” | $`v_3\ge2703/4000`$ (superseded). Part I uses only the STAR ternary simulator (Lemma <a href="#lem:star" data-reference-type="ref"
+data-reference="lem:star">34</a>). |
+|  | “A shared-cost qutrit lower bound from oriented collisions” | $`v_3\ge691/1000`$ (superseded) and contact-count and weight-band certificates. |
+|  | “A strict counterexample has rational data on a full contact simplex” | The contact reduction (Theorem <a href="#thm:contact-reduction" data-reference-type="ref"
+data-reference="thm:contact-reduction">15</a>) and a rational Hesse regression tuple. It asserts no counterexample to N22. |
+|  | “Unrestricted projective simulation in dimensions three and four” | $`v_3\ge141/200`$, $`v_4\ge3/5`$. Its sentence on “previous” bounds omits the intermediate values $`691/1000`$, $`7/10`$, $`351/500`$ and $`59/100`$. |
+|  | (ququart note) | The $`0.79145`$ whitened flagged-Hesse frame; not the $`59/100`$ material, which is in . |
+
+Headings of the \#89 chain and the statements they should carry.
+{#tab:stale-titles}
+
+The full list, including later research notes whose headings state
+superseded milestones, is .
 
 <div id="refs" class="references csl-bib-body hanging-indent">
 
