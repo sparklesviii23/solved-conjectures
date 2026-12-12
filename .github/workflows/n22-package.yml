@@ -1,0 +1,105 @@
+name: N22 package (replays, Lean, paper)
+
+on:
+  push:
+    branches: ["formalization/n22-issue-89"]
+    paths:
+      - "research/hesse-n22/n22-package/**"
+      - ".github/workflows/n22-package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TRY: research/hesse-n22/workspace/try
+
+jobs:
+  replay:
+    name: replay ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: qutrit-141-200
+            cmd: 'python3 -ISB "$R/free-mass-cover/recovery/conditional-pair/verify_conditional_pair.pyz"'
+          - name: ququart-3-5
+            cmd: 'python3 -ISB "$R/free-mass-cover/ququart/transfer/verify_transfer.pyz"'
+          - name: ququart-real-61-100
+            cmd: 'python3 -ISB "$R/free-mass-cover/ququart/verify_spare.pyz"'
+          - name: qutrit-19-25-primary
+            cmd: 'python3 -ISB "$R/qutrit-three-quarters/replay.py" "$R/qutrit-beyond755/v760.gz" 19/25'
+          - name: qutrit-19-25-affine
+            cmd: 'python3 -ISB "$R/qutrit-beyond755/affine_check.py" "$R/qutrit-beyond755/affine760.gz" 19/25'
+          - name: qutrit-19-25-original-encoding
+            cmd: 'python3 -ISB "$R/qutrit-four-kernels/verifyk.py" "$R/qutrit-beyond755/k760.gz"'
+          - name: qutrit-19-25-controls
+            cmd: 'python3 -ISB "$R/qutrit-three-quarters/audit.py" "$R/qutrit-beyond755/v760.gz" 19/25'
+          - name: qutrit-3-4
+            cmd: 'python3 -ISB "$R/qutrit-three-quarters/replay.py" "$R/qutrit-three-quarters/three-quarters.gz" 3/4'
+          - name: qutrit-151-200
+            cmd: 'python3 -ISB "$R/qutrit-three-quarters/replay.py" "$R/qutrit-three-quarters/v755.gz" 151/200'
+          - name: flagged-hesse-threshold
+            cmd: 'python3 -ISB "$R/verify_threshold.py"'
+          - name: sharp-polar
+            cmd: 'python3 -ISB "$R/qutrit-sharp-polar/check.py"'
+          - name: hesse-local
+            cmd: 'python3 -ISB "$R/qutrit-hesse-local/verify.py"'
+          - name: polar-stability
+            cmd: 'python3 -ISB "$R/qutrit-polar-stability/constants.py"'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check frozen input hashes
+        run: |
+          cd research/hesse-n22/workspace
+          sha256sum -c ../n22-package/INPUTS.sha256 --quiet
+      - name: Run from an empty directory
+        run: |
+          R="$GITHUB_WORKSPACE/$TRY"
+          W="$(mktemp -d)"; cd "$W"
+          python3 -c 'import sys; print(sys.version)'
+          set -o pipefail
+          /usr/bin/time -v bash -c "${{ matrix.cmd }}" 2>&1 | tee "$GITHUB_WORKSPACE/${{ matrix.name }}.log"
+          echo "EXIT 0" >> "$GITHUB_WORKSPACE/${{ matrix.name }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-${{ matrix.name }}
+          path: ${{ matrix.name }}.log
+
+  lean:
+    name: lean build and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/hesse-n22/n22-package/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Forbidden tokens
+        run: |
+          ! grep -RInE '\b(sorry|admit|native_decide|implemented_by|extern|unsafe)\b|^\s*axiom\b|ofReduceBool|skipKernelTC' N22 N22.lean
+      - name: Fetch mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build 2>&1 | tee lake-build.log
+      - name: Axiom audit
+        run: |
+          lake env lean audit/Audit.lean 2>&1 | tee axioms.log
+          ! grep -vE "depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]|does not depend on any axioms|^$" axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-logs
+          path: |
+            research/hesse-n22/n22-package/lean/lake-build.log
+            research/hesse-n22/n22-package/lean/axioms.log
