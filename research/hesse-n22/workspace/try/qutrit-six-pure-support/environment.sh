@@ -1,0 +1,27 @@
+export PYTHONPATH=../qutrit-cost-colors:../qutrit-distinct-triples:../qutrit-weighted-triples:../qutrit-projected-sos:../qutrit-tilted-bands
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=../qutrit-cost-quadratic:../qutrit-trace-sos:$PYTHONPATH
+export PYTHONPATH=../qutrit-gram-higher:$PYTHONPATH
+export PYTHONPATH=../qutrit-schur:$PYTHONPATH
+export PYTHONPATH=../qutrit-nested-anchor:$PYTHONPATH
+export PYTHONPATH=../qutrit-anchor-weights:$PYTHONPATH
+export PYTHONPATH=../qutrit-anchor-lift:$PYTHONPATH
+export PYTHONPATH=../qutrit-three-weights:$PYTHONPATH
+export PYTHONPATH=../qutrit-weight-four:$PYTHONPATH
+export PYTHONPATH=../qutrit-weight-five:$PYTHONPATH
+export PYTHONPATH=../qutrit-gram-stream:$PYTHONPATH
+export PYTHONPATH=../qutrit-color-blocks:$PYTHONPATH
+export PYTHONPATH=../qutrit-mean-fields:$PYTHONPATH
+export PYTHONPATH=../qutrit-four-gram:../qutrit-independent-labels:$PYTHONPATH
+export PYTHONPATH=../qutrit-larger-grams:$PYTHONPATH
+export PYTHONPATH=../qutrit-adaptive-gram:$PYTHONPATH
+export PYTHONPATH=../qutrit-four-minors:$PYTHONPATH
+export PYTHONPATH=../qutrit-four-kernels:$PYTHONPATH
+export DYLIB=../qutrit-anchor-weights/scatter.dylib
+export PYTHONPATH=../qutrit-beyond755:$PYTHONPATH
+export PYTHONPATH=../qutrit-aggregate-bases:$PYTHONPATH
+export PYTHONPATH=../qutrit-conditional-harmonics:$PYTHONPATH
+export PYTHONPATH=../qutrit-support-descent:$PYTHONPATH
+export CONTACTS=6
+export PYTHONPATH=../qutrit-six-orbit:$PYTHONPATH
+cc -O3 -dynamiclib ../qutrit-anchor-weights/scatter.c -o "$DYLIB"
