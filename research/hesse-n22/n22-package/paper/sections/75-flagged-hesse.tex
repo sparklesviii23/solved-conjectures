@@ -877,8 +877,12 @@ restriction is stated.
 \item[$d+1$ rank-one outcomes.] Rank-one measurements with five outcomes
   (unequal traces, non-extremal frames and limits with zero effects allowed):
   $\vstar\ge4/5$. A higher-rank measurement is covered when it has a covered
-  rank-one refinement. Status: computer-assisted (exact), not replayable here
-  (\texttt{verify\_low\_outcome.pyz} and \texttt{nodes4.json.gz} are absent).
+  rank-one refinement. Status: computer-assisted (exact). The verifier
+  \texttt{verify\_low\_outcome.pyz} and \texttt{nodes4.json.gz} are absent from
+  \texttt{a8257b9}; they are fetched from the release
+  \texttt{hesse-research-2026-12-02} with digest checks (Section~\ref{sec:repro}).
+  In continuous-integration run \texttt{48983225677} the verifier exits $0$ and
+  prints ``Dimension 4 rank-one outcomes 5 visibility 4/5 \ldots{} checked nodes 3721''.
   Source: \texttt{Low-\allowbreak{}outcome-\allowbreak{}global.md}.
 \item[Six rank-one outcomes, partial.] A rank-one measurement with six
   outcomes, one of which has trace at most $1/2500$, has $\vstar\ge0.783$.
@@ -886,8 +890,10 @@ restriction is stated.
   integer six-outcome frame (\texttt{anchors.json}) has $\vstar\ge0.783$,
   including perturbations that change ranks. Status: computer-assisted (exact). The neighbourhood
   statement was replayed (partial run of \texttt{low-outcome/\allowbreak{}}). The
-  rare-effect statement depends on the previous item and is not replayable
-  here. Source: \texttt{Low-\allowbreak{}outcome-\allowbreak{}global.md}.
+  full verifier \texttt{verify\_low\_outcome.pyz} from the release also exits $0$
+  in run \texttt{48983225677} and prints ``Flag lifting, Hesse comparisons, small
+  effects and volume obstruction passed''; this package did not map that line to
+  the rare-effect statement in detail. Source: \texttt{Low-\allowbreak{}outcome-\allowbreak{}global.md}.
 \item[Common two-dimensional reducing subspace.] Every finite measurement with
   a common invariant plane (blocks $2+2$, arbitrary and different qubit
   measurements on the two blocks) has $\vstar\ge782441/1000000$. This contains
