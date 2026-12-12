@@ -1,5 +1,5 @@
 \begin{longtable}{@{}p{0.26\textwidth}p{0.36\textwidth}p{0.16\textwidth}p{0.14\textwidth}@{}}
-\caption{Lean coverage (provisional; updated at each build).}\label{tab:lean-coverage}\\
+\caption{Lean coverage. ``Proved'' means compiled without \texttt{sorry}; axioms only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.}\label{tab:lean-coverage}\\
 \toprule
 Paper statement & Lean declaration & File & Status \\
 \midrule
@@ -13,6 +13,12 @@ Lem.~\ref{lem:compact} (elements are measurements) & \texttt{Sim\_posSemidef}, \
 Lem.~\ref{lem:depol-algebra} (1), (3) & \texttt{trace\_depol}, \texttt{depol\_depol} & \texttt{N22/Simulation} & proved \\
 Lem.~\ref{lem:mono} & \texttt{depol\_mem\_Sim}, \texttt{depol\_mono\_mem}, \texttt{UniversalAt.mono} & \texttt{N22/Simulation} & proved \\
 $v=0$ & \texttt{universalAt\_zero} & \texttt{N22/Simulation} & proved \\
+Lem.~\ref{lem:compact} (compactness) & \texttt{isCompact\_Sim}, \texttt{isClosed\_Sim}, \texttt{isCompact\_MeasSet} & \texttt{N22/Compact} & proved \\
+Lem.~\ref{lem:helstrom} & \texttt{helstrom\_optimality} (perturbation step \texttt{helstrom\_le}) & \texttt{N22/Helstrom} & proved \\
+Def.~\ref{def:contact-system}, \ref{def:surplus} & \texttt{ContactSystem}, \texttt{surplus}, \texttt{StrictFailure}, \texttt{offset} & \texttt{N22/ReductionDefs} & defined \\
+Lem.~\ref{lem:zero-cost} & \texttt{trace\_pos\_of\_strictFailure} & \texttt{N22/ReductionDefs} & proved \\
+Thm.~\ref{thm:contact-reduction} & \texttt{contact\_reduction}, \texttt{contact\_reduction\_normalized} & \texttt{N22/Reduction} & proved \\
+Cor.~\ref{cor:sufficient} & \texttt{universalAt\_of\_normalized}, \texttt{universalAt\_of\_no\_strictFailure} & \texttt{N22/Reduction} & proved \\
 Thm.~\ref{thm:qutrit-141}, \ref{thm:ququart-35}, \ref{thm:qutrit-1925} & \texttt{UniversalAt 3 (141/200)}, \texttt{UniversalAt 4 (3/5)}, \texttt{UniversalAt 3 (19/25)} & --- & not formalized \\
 \bottomrule
 \end{longtable}

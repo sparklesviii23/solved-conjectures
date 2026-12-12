@@ -22,6 +22,14 @@ Table~\ref{tab:lean-coverage} lists every paper statement with a Lean counterpar
 
 \input{tables/lean-coverage.tex}
 
+\subsection{The formal reduction}
+
+The reduction of Section~\ref{sec:reduction} is formalized completely. The theorem
+\begin{center}
+\texttt{N22.contact\_reduction : 0 < v → v ≤ 1 → (D\_v E ∉ Sim d Ω) → ∃ n ≤ d\textasciicircum2, ∃ C : ContactSystem d n, StrictFailure v C ∧ (∀ i, 0 < re tr A\_i) ∧ LinearIndependent ℝ C.P}
+\end{center}
+holds for every $d$ with $d\ne0$ (\texttt{[NeZero d]}), which includes the paper's case $d\ge2$. The proof follows Steps~1--7: geometric Hahn--Banach separation from the compact set \texttt{Sim d Ω}, representation of the separating functional by a Hermitian witness, the optimality conditions of Lemma~\ref{lem:helstrom} (proved by the same polynomial perturbation, without derivatives), the witness shift, spectral splitting, Carath\'eodory's theorem, and the bound $n\le d^2$ from linear independence of Hermitian matrices. The hypothesis $v\le1$ is not used. The corollary \texttt{N22.universalAt\_of\_normalized} is Corollary~\ref{cor:sufficient}: if every contact system with $n\le d^2$, linearly independent rays and normalized costs has a labelled basis with nonnegative surplus, then \texttt{UniversalAt d v}. Mathlib lacks a lemma that the convex hull of a compact set in finite dimension is compact; \texttt{N22.isCompact\_convexHull\_of\_isCompact} proves it from Carath\'eodory's theorem.
+
 \subsection{What is not formalized}
 
 The three headline bounds are not formalized. The Lean statements \texttt{UniversalAt 3 (141/200)}, \texttt{UniversalAt 4 (3/5)} and \texttt{UniversalAt 3 (19/25)} are stated in the coverage table but have no Lean proof. The missing parts are the strategy constructions of Parts~I and~II, the derivation of the polynomial inequalities from them, and verified checkers for the certificates. Until these compile with the hypotheses above, this paper does not claim a formal proof of any bound on $v_3$ or $v_4$.
