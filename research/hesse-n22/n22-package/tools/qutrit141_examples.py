@@ -57,9 +57,17 @@ def tex(line=""):
     TEX.append(line)
 
 
-def brk(s, n=12):
+def brk(s, n=5):
+    """Integers with more than 12 digits are printed in groups of five digits,
+    counted from the right, separated by thin spaces where a line may break."""
     s = str(s)
-    return r"\allowbreak{}".join(s[i:i + n] for i in range(0, len(s), n))
+    sign = "-" if s.startswith("-") else ""
+    d = s.lstrip("-")
+    if len(d) <= 12:
+        return s
+    head = len(d) % n
+    groups = ([d[:head]] if head else []) + [d[i:i + n] for i in range(head, len(d), n)]
+    return sign + r"\,\allowbreak{}".join(groups)
 
 
 def fr(x):
@@ -87,7 +95,10 @@ def poly_str(co, var="x"):
         if not k:
             continue
         mon = "" if j == 0 else (var if j == 1 else var + "^{%d}" % j)
-        terms.append((frl(k) if k > 0 else "-" + frl(-k)) + (r"\," + mon if mon else ""))
+        if mon and abs(k) == 1:
+            terms.append(mon if k > 0 else "-" + mon)
+        else:
+            terms.append((frl(k) if k > 0 else "-" + frl(-k)) + (r"\," + mon if mon else ""))
     if not terms:
         return "0"
     out = terms[0]
@@ -412,12 +423,12 @@ for y, z, (lo, hi) in mine:
     assert ok
     rows_pair.append((y, z, lo, hi, Ppoly, cost, upoly, enc, st))
 print("middle pair", NODE_N, NODE_M, "vertices", len(mine), "charge", charge)
-tex(r"\paragraph{Middle example: node pair.} Nodes $n=%s$ and $n'=%s$ of the same profile." % (str(NODE_N), str(NODE_M)))
-tex(r"Neighbourhood data: $p_\ell=%s$, $s_\ell=%s$, $s_h=%s$ for $n$; $p_\ell'=%s$, $s_\ell'=%s$, $s_h'=%s$ for $n'$." % (
+tex(r"\paragraph{Middle example: node pair.} Nodes $\mathbf n=%s$ and $\mathbf n'=%s$ of the same profile." % (str(NODE_N), str(NODE_M)))
+tex(r"Neighbourhood data: $p_\ell=%s$, $s_\ell=%s$, $s_h=%s$ for $\mathbf n$; $p_\ell'=%s$, $s_\ell'=%s$, $s_h'=%s$ for $\mathbf n'$." % (
     fr(pdm["pl"]), fr(pdm["sl"]), fr(pdm["sh"]), fr(pdm["ul"]), fr(pdm["tl"]), fr(pdm["th"])))
 tex(r"Caps $c_1=%s$, $c_2=%s$; ratio bounds $r_1=%s$, $r_2=%s$; $x_{\max}=%s$;" % (
     fr(pdm["c1"]), fr(pdm["c2"]), fr(pdm["r1"]), fr(pdm["r2"]), fr(pdm["xmax"])))
-tex(r"normalisation test value $%s\le1$. Node values: $\lambda_n=%s$, $\lambda_{n'}=%s$, charge $\eta+(\lambda_n+\lambda_{n'})/2=%s$." % (
+tex(r"normalisation test value $%s\le1$. Node values: $\lambda_{\mathbf n}=%s$, $\lambda_{\mathbf n'}=%s$, charge $\eta+(\lambda_{\mathbf n}+\lambda_{\mathbf n'})/2=%s$." % (
     fr(pdm["feas"]), frl(la), frl(lb), frl(charge)))
 tex(r"The polygon has %d vertices $(y(x),z(x))$ (affine in $x$) with feasibility intervals:" % len(mine))
 tex(r"{\scriptsize\begin{longtable}{|c|>{\raggedright\arraybackslash}p{0.29\textwidth}|>{\raggedright\arraybackslash}p{0.29\textwidth}|>{\raggedright\arraybackslash}p{0.29\textwidth}|}\hline")
@@ -509,7 +520,7 @@ print("upper pair", NU, MU, "intervals", len(ivals), "polynomials", len(rows_up)
 tex(r"\paragraph{Upper example: node pair.} Nodes $%s$ and $%s$: $c_1=%s$, $c_2=%s$, $x_{\max}=%s$." % (
     str(NU), str(MU), fr(cap1), fr(cap2), fr(xmax)))
 tex(r"The cut points are $%s$. The four corner polynomials on each interval and their least own Bernstein coefficients are:" % ", ".join(frl(c) for c in cuts))
-tex(r"{\scriptsize\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.47\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|}\hline")
+tex(r"{\scriptsize\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.45\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|}\hline")
 tex(r"interval & $(\epsilon_1,\epsilon_2)$ & polynomial in $x$ & least coeff. \\ \hline")
 for lo, hi, b1, b2, poly, st in rows_up:
     lc = min(c for _, _, c in st if c >= 0)

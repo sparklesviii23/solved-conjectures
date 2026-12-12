@@ -271,11 +271,11 @@ def write_q4(rows, path, archive_sha, loose_report):
     w(f"% Loose copies under {LOOSE_Q4}: {loose_report}.")
     w(f"% Total cells over the 16 profiles (recomputed from the JSON data): {total}.")
     w("\\begin{table}[p]")
-    w("\\centering\\scriptsize")
+    w("\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}")
     w("\\caption{The sixteen ququart profiles at $v=3/5$ (archive \\texttt{verify\\_transfer.pyz}, members \\texttt{profiles/*.json}). "
       "Columns: index; file; first 16 hex digits of the SHA-256 of the member; certified interval $[m_\\ell,m_h]$ of the normalized minimum trace; "
-      "grid sizes $|P|\\times|S|$; stored nodes; cells required by Lemma~\\ref{lem:q4-basic}; active nodes (vertices of required cells); "
-      "node pairs that pass the feasibility filters of Lemma~\\ref{lem:q4-profile}; univariate pair polynomials (polygon vertices with nonempty domain). "
+      "grid sizes $|P|\\times|S|$; stored nodes; cells required by Definition~\\ref{def:q4-profile}; active nodes (vertices of required cells); "
+      "node pairs that are feasible in the sense of Definition~\\ref{def:q4-profile}; univariate pair polynomials (polygon vertices with nonempty domain). "
       f"All counts are recomputed from the JSON data by \\texttt{{tools/ququart\\_tables.py}}. The cells sum to {total}.}}")
     w("\\label{tab:ququart35-profiles}")
     w("\\begin{tabular}{rllcccccc}")
@@ -292,10 +292,10 @@ def write_q4(rows, path, archive_sha, loose_report):
     w("\\end{table}")
     w("")
     w("\\begin{table}[p]")
-    w("\\centering\\scriptsize")
+    w("\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}")
     w("\\caption{Scalar parameters of the ququart profiles. All values are exact; decimals are exact decimal fractions. "
       "$\\mu,\\nu$ are the stored moments divided by the scale $10^{10}$; the node values $(A,B,C,D,\\lambda)$ are integers divided by $10^{10}$ and are given losslessly by the archive member named in Table~\\ref{tab:ququart35-profiles}. "
-      "Strategy: \\emph{prev} uses the adaptive spare bounds (S1)--(S2) of Lemma~\\ref{lem:q4-spare}; \\emph{cheap} and \\emph{direct} use Lemma~\\ref{lem:q4-conditional}. "
+      "Strategy: \\emph{prev} uses the adaptive spare bounds of Lemma~\\ref{lem:q4-spare}; \\emph{cheap} and \\emph{direct} use Lemma~\\ref{lem:q4-conditional}. "
       "Checks: R = row inequality \\eqref{eq:q4-row} in tensor Bernstein form of bidegree $(3,2)$ on every required cell; "
       "P = pair inequality \\eqref{eq:q4-pair} on every vertex of the polygon cut out by $y,z\\ge0$, $y,z\\le1-x$, the binary caps (C1) and $x\\le x_{\\max}$; "
       "T = spread cap (C2') with the tangent at $\\sqrt{1-x}=4/5$; E = affine eigenvalue cap (C3'); "
@@ -317,9 +317,9 @@ def write_q4(rows, path, archive_sha, loose_report):
     w("\\end{table}")
     w("")
     w("\\begin{table}[p]")
-    w("\\centering\\scriptsize")
+    w("\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}")
     w("\\caption{Knot grids of the ququart profiles (exact). Every $P$ grid starts at $0$ and ends at $1/4$; "
-      "every $S$ grid starts at $m_\\ell$ and ends at or above $7m_h$ (Lemma~\\ref{lem:q4-profile}).}")
+      "every $S$ grid starts at or below $m_\\ell$ and ends at or above $7m_h$ (Definition~\\ref{def:q4-profile}).}")
     w("\\label{tab:ququart35-grids}")
     w("\\begin{tabular}{rp{0.30\\textwidth}p{0.58\\textwidth}}")
     w("\\hline")
@@ -345,9 +345,9 @@ def write_q3(rows, path, nested_sha, loose_report):
     w(f"% Loose copies under {LOOSE_Q3}: {loose_report}.")
     w(f"% Total cells over the 9 bands (recomputed from the JSON data): {total}.")
     w("\\begin{table}[p]")
-    w("\\centering\\scriptsize")
+    w("\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}")
     w("\\caption{The nine qutrit bands at $v=7/10$ (member \\texttt{qutrit.pyz} of \\texttt{verify\\_transfer.pyz}, members \\texttt{profiles/*.json}). "
-      "Columns as in Table~\\ref{tab:ququart35-profiles}; cells are those required by Lemma~\\ref{lem:q3-basic}; "
+      "Columns as in Table~\\ref{tab:ququart35-profiles}; cells are those required by Definition~\\ref{def:q3-band}; "
       "pair polynomials count the cubic checks of Lemma~\\ref{lem:q3-band} (four switch patterns on each piece of $[0,x_{\\max}]$). "
       f"All counts are recomputed from the JSON data. The cells sum to {total}.}}")
     w("\\label{tab:qutrit70-bands}")
@@ -365,7 +365,7 @@ def write_q3(rows, path, nested_sha, loose_report):
     w("\\end{table}")
     w("")
     w("\\begin{table}[p]")
-    w("\\centering\\scriptsize")
+    w("\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}")
     w("\\caption{Scalar parameters of the 7/10 bands (exact). $\\mu,\\nu$ are the stored coefficients \\texttt{coefs[-3]}, \\texttt{coefs[-2]} divided by $10^{10}$; "
       "\\texttt{coefs[-1]} is stored but not read by the exact decoder. $\\pi$ (\\texttt{polar}) is the multiplier of the optional polar row term; "
       "$\\delta$ (\\texttt{pad}) is subtracted from every stored $A$ potential. "
@@ -385,9 +385,9 @@ def write_q3(rows, path, nested_sha, loose_report):
     w("\\end{table}")
     w("")
     w("\\begin{table}[p]")
-    w("\\centering\\scriptsize")
+    w("\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}")
     w("\\caption{Knot grids of the 7/10 bands (exact). Every $P$ grid starts at $0$ and ends at $1/3$; "
-      "every $S$ grid starts at $m_\\ell$ and ends at or above $8m_h$.}")
+      "every $S$ grid starts at or below $m_\\ell$ and ends at or above $8m_h$ (Definition~\\ref{def:q3-band}).}")
     w("\\label{tab:qutrit70-grids}")
     w("\\begin{tabular}{rp{0.30\\textwidth}p{0.58\\textwidth}}")
     w("\\hline")

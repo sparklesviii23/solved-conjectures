@@ -27,3 +27,17 @@ import N22
 #print axioms N22.contact_reduction_normalized
 #print axioms N22.universalAt_of_no_strictFailure
 #print axioms N22.universalAt_of_normalized
+#print axioms N22.vHesse_cubic
+#print axioms N22.vHesse_bounds
+#print axioms N22.hesseCubic_unique_root_ge_half
+#print axioms N22.trace_one_ternary
+#print axioms N22.trace_one_ternary_general
+#print axioms N22.zero_cost
+#print axioms N22.binary_cap
+#print axioms N22.binary_cap_ratio
+#print axioms N22.sampling
+#print axioms N22.sampling_ternary
+#print axioms N22.sampling_ternary_measure
+#print axioms N22.surplus_eq_surplusOf
+#print axioms N22.ContactSystem.binary_cap
+#print axioms N22.ContactSystem.sampling_ternary

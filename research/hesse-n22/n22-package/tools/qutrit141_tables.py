@@ -125,7 +125,7 @@ def tx(x):
     x = F(x)
     if x.denominator == 1:
         return str(x.numerator)
-    return r"\tfrac{%d}{%d}" % (x.numerator, x.denominator)
+    return r"%d/%d" % (x.numerator, x.denominator)
 
 
 def grid_desc(P):
@@ -207,7 +207,7 @@ L.append(r"\begin{longtable}{|c|>{\raggedright\arraybackslash}p{0.86\textwidth}|
 L.append(r"\caption{Exact grids and multipliers of the profiles of Table~\ref{tab:qutrit141-profiles}.")
 L.append(r"Node values are integers over the scale $10^{10}$ under the listed JSON keys. The hash is the SHA-256 prefix of")
 L.append(r"\texttt{json.dumps([nodes, values])} (middle) or \texttt{json.dumps([nodes, coefs])} (upper) with separators")
-L.append(r"\texttt{(\",\",\":\")}.}\label{tab:qutrit141-grids}\\")
+L.append(r'\texttt{(",", ":")}.}\label{tab:qutrit141-grids}\\')
 L.append(r"\hline Id & grids, multipliers and array keys \\ \hline\endfirsthead")
 L.append(r"\hline Id & grids, multipliers and array keys (continued) \\ \hline\endhead")
 L.append(r"\hline\endfoot")
