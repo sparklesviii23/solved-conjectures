@@ -1,6 +1,6 @@
 # Master Research Log — Qutrit Hesse & Ququart Flagged-Hesse Conjectures (Open Quantum Problems N22)
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-13
 **Purpose:** Complete, ground-truth record of everything proved, discovered, tested, and falsified in this workspace so any new agent (Claude, Astra, Gemini, etc.) can resume immediately at the true research frontier without repeating dead ends.
 
 **Hard Ground Rules for Any Agent Reading This Log:**
@@ -10,6 +10,81 @@
 4. **Do NOT repeat any dead end in Section 5** unless you have a genuinely new mathematical mechanism that directly bypasses the recorded obstruction.
 
 ---
+
+## 2026-12-13 — N22 stopping point and verification record
+
+- **Unrestricted qutrit problem remains open.** The [certified lower bound](try/qutrit-residual-compression/Result.md) is 763/1000. The Hesse upper value is \((1+4\cos(\pi/9))/6\). The [uniform volume theorem](try/qutrit-uniform-volume-certificate/Result.md) covers arbitrary prices with isotropic complementary costs. The [reducible case](try/qutrit-flagged-jung/Result.md) and [SIC stability theorem](try/qutrit-sic-tangent-spectrum/Result.md) cover other cases.
+- **Exact replay.** The [pure-anchor Python replay](try/qutrit-pure-anchor-python-replay/Result.md) passed 57,996,000 controls over 44,750 boxes. Visibility .79313 requires an available rank-one cost. The separate older subdivision run was stopped and supplies no additional certificate.
+- **Analytic obstructions.** The [most-biased anchor](try/qutrit-min-bias-anchor/Result.md) fails on the entire interval [.09,.35]. [Column maxima](try/qutrit-d2-biased-master/Result.md) fail through .35. The [five-ray argument](try/qutrit-d2-local-majorant/Result.md) bounds geometry-only rules for the unnormalized sum by .780331 for all positive powers.
+- **Floating results.** [Higher-floor tests](try/qutrit-d2-column-boundary/Result.md) found positive M scores at .38 for power 2 and .40 for power 1.5. [Larger fresh samples](try/qutrit-floored-iid-grams/Extended.md) missed 47/1779, 11/1773 and 2/1762 at six labels and 40/1582 at nine labels. Three extended fits are unfinished. The normalized and unnormalized sums survived 94 joint searches. A [quadratic multiplier](try/qutrit-d2-trace-multiplier/Result.md) survived 33 more, but both local fits fell short. There is no global proof of these sums.
+
+[Research archive](https://github.com/sparklesviii23/solved-conjectures/commit/233fefb5891a9ea817e161f57c94fbf78247450c) · [Issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43).
+
+## 2026-12-13 — A five-ray ceiling for geometry-only basis rules
+
+- **Analytic negative.** Unnormalized determinant inequality E with a universal geometry-only rule forces visibility at most (1 + 3/√2)/4 even with isotropic costs. The optimized E and normalized N candidates remain open. **Floating.** No successful linear fit in five pilots. [Note, logs and replay](try/qutrit-d2-local-majorant/Result.md). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/f0252c818ecb77667e7685bcbefad00d44e563bc) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7668499291).
+
+## 2026-12-13 — Floored three-draw sweep at .79313
+
+- **Floating only.** First clean six-label sample at floor .30 with 0/511 violations, after 2/518 at .25. No margin for any of the sixteen nine-label floor pairs. No overlap with the prescribed anchor tests. [Note, logs and replay](try/qutrit-floored-iid-grams/Result.md). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/92fce10009181711b22558902c084f9c0a862528) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7668457955).
+
+## 2026-12-13 — Most-biased anchor obstruction on a full interval
+
+- **Analytic negative.** Every d in [.09,.35] admits a five-ray obstruction to the restricted ternaries. A flag split yields six distinct rays. Matrix bounds interpolate in d. **Floating.** Seven two-draw fits collapsed. The .05 case stays undecided. [Note, logs and replay](try/qutrit-min-bias-anchor/Result.md). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/d973fcfde76a913b7076f943e93e8e30385f5109) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7668420996).
+
+## 2026-12-13 — Pure-anchor ceiling diagnostic
+
+- **Exact from the archived proof.** Each active eigenvalue share of a strict separator must exceed (0.79313 − v_H)/(1 + 2·0.79313). **Floating.** Positive local refinements at .79318. Feasible negative fixed score at .79350. No certified increase. [Note, logs and replay](try/qutrit-pure-anchor-ceiling/Result.md). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/e23512baf2e9fe26c37ae39dd616de5e0f7f047f) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7668360038).
+
+## 2026-12-13 — A seven-ray obstruction to column maxima and two surviving determinant sums
+
+- **Analytic negative.** A double trine plus its shared axis refutes the column maximum for every determinant power in [1.5, 2.5] through floor .35. **Floating only.** No detected counterexample to the two compensated sums across 94 joint searches. Polar bias can scale as √ν or persist on phased SICs. [Proof, logs and replay](try/qutrit-d2-biased-master/Result.md). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/fc7b11b3b9ca3544d325e2feccee209518dd043f) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7668218437).
+
+## 2026-12-13 — Price-corrected dual autopsy and real frame fits
+
+- **Floating with an analytic identity.** 203 active rows. Marking by the squared local price gives ν=.069800, H=.189812. The D conditional mean on δ≤.20 is .256451 instead of 2/9. Genuine 6–9 ray fits to eight coarse moments all have negative all-assignment scores at v_H. [Support](try/qutrit-iid-dual-autopsy/support.csv) · [analysis](try/qutrit-iid-dual-autopsy/Result.md) · [game check](try/qutrit-iid-dual-autopsy/frames.log). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/31e26712e70d0e8f7b1120b8571d75a4aa87b3fb) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7667916036).
+
+## 2026-12-13 — Independent triples and quadratic price Grams at six contacts
+
+- **Floating negative.** At .79313 the dense and global-mean price fits respectively missed 43 and 119 of 1,138 fresh local triple tests. Both minima were coplanar. A refit fell to 1.27e−8 and was stopped during the next LP. The local rows need not extend to real six-contact frames. [Details](try/qutrit-iid-global-mean/Result.md) · [replay](try/qutrit-iid-global-mean/checks.log). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/5cff1ccdfda270d5bf3855cd3f095d51f63b925f) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7667734509).
+
+## 2026-12-13 — Uniform transverse gap and a 40,000-fold SIC stability improvement
+
+- **Exact computer-assisted.** For ≤9 rays, ν≤1.6e−9 implies a single phased SIC within 67/5000 and thus nonpositive loss at exact v_H for arbitrary complementary costs. The derivative outside covariance and common rotations has a uniform spectral gap. Centering the normal part requires a determinant correction. [Proof and replay](try/qutrit-sic-tangent-spectrum/Result.md) · [coverage](try/qutrit-sic-tangent-spectrum/rough.log) · [audit](try/qutrit-sic-tangent-spectrum/audit.log). The unrestricted theorem remains open. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/f97b96ea0c0fd978a3352f27bdb810dc2d916945) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7667682016).
+
+## 2026-12-13 — One rank-one cost excludes separation for any number of qutrit outcomes
+
+- **Exact theorem at 0.79313.** If one rank-one cost is available, a winning basis exists with at most two other labels and strictly negative shifted loss. Every active effect of a separating optimizer at the Hesse visibility must therefore have rank one. This is a restriction on optimizers, not general simulability for higher-rank input effects. [Proof](try/qutrit-pure-anchor-polynomials/Result.md) · [complete exact log](try/qutrit-pure-anchor-polynomials/exact-all.log) · [audit](try/qutrit-pure-anchor-polynomials/audit.log).
+- **Exact negative and repair.** [Original 435-term score falsified](try/qutrit-pure-anchor-polynomials/obstruction.log). A localized pair of Gram terms resolved the failure. Full clean fast replay and audit passed all 6,685,623 multipliers and 57,996,000 residual controls. The fast check uses a C++20 integer backend. A separate standard-library implementation is available. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/49ea46511724b4eced9a6d866e8840045db65838) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7667414419).
+
+## 2026-12-13 — Limits of selecting a single qutrit label by its weight and cost spectrum
+
+- **Exact negative result.** On six extreme effects no real power of weight times both ordered plane eigenvalues gives a universal anchor rule, even with all binary assignments retained. A strict maximum relative gap of 0.83 can fail too. An eight-effect example has a unique simultaneous maximum of weight, both eigenvalues and relative gap. Each admits an unrestricted winning basis. [Proof and numerical discovery](try/qutrit-spectral-anchor-tests/Result.md) · [replay](try/qutrit-spectral-anchor-tests/exact.log). [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/756d1c20221c269dc6e46a779ccc7a2b6edfd6da) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7667127018).
+
+## 2026-12-13 — Two planes with arbitrary balanced phases at 0.797
+
+- **Exact primal simulation.** Arbitrary balanced phase probabilities on two coordinate planes at one latitude per group, with axis remainders, reach 797/1000. The [pair lemma](try/qutrit-circular-jung/Result.md) passed 774 boxes and the [path theorem](try/qutrit-balanced-phase-paths/Result.md) passed two exact replays on 1,564 vertices.
+- **Negative.** Zero tilt stopped numerically around 0.790. The distinct-pair rule at tilt 11/40 fails exactly at factor 979/1000. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/b46d3c97b1c34201c531d088568d9db3aef5b140) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7666724194).
+
+## 2026-12-13 — Sharp Two-Trine visibility and failure of the best-purity choice
+
+- **Exact.** Visibility of the actual Two-Trine measurement lies in (0.8286190090704513, 0.8286190090704514). For paired trines with squared common amplitude x in [1/5,1/2], contact sufficiency at v_H holds exactly between the roots 0.203122598649546… and 0.495149339608063…. [Proof and replay](try/qutrit-six-label-purity-failure/Result.md).
+- **Exact negative.** The unique best six-set by weighted or uniform purity fails on a continuum of resolving arrays and on X01-00874 and X01-01981 in the finite atlas. Other six-sets pass on both archived cases. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/47450646769db79e8fb48531e78160e5c9dc714b) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7666581982).
+
+## 2026-12-13 — All 10,515 finite atlas entries at the Hesse visibility
+
+- **Exact.** For the additional 9,760 archived direction arrays, 9,756 have strict witnesses and four geodesic starts use Hesse stability. The full finite collection has a uniform independent per-ray radius of 949212/10^10, with 7,710 entries at 1/100 or larger. [Proof and replay](try/qutrit-six-label-atlas/Result.md).
+- **Floating point.** 9,754 new cases used the first six-set by weighted purity, two needed a second. No unrestricted bound follows from counts. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/8a014718de21bebae05d06b5abe502b51bc1fa19) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7666483329).
+
+## 2026-12-13 — Six-label certificates on all 755 corpus neighborhoods
+
+- **Exact.** A uniform independent projector radius 949212/10^10 works throughout the finite corpus for all complementary costs at v_H. At least 689 neighborhoods admit radius 1/100 and 522 admit 1/20. The 753 fixed witnesses passed 4,461 additional ambient matrix checks. Two Hesse entries use the local theorem. [Proof and replay](try/qutrit-six-label-corpus/Result.md).
+- **Floating point.** An initial residual cutoff missed R10-033, which passed exact verification after discovery. A finite covering does not settle the unrestricted theorem. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/81d4a972e3fb1919a85cd7c4575d13bcd1bdf4dc) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7666453116).
+
+## 2026-12-13 — Seventeen ternary assignments across the phased SIC family
+
+- **Exact fixed-direction game.** For p = tan(t/2)/√3, one fixed six-set suffices at v_H + p/8 − p²/5 along 0 ≤ t ≤ π/9. Per-ray operator perturbations up to 1/25000 allow a common six-set at v_H. [Proof and replay](try/qutrit-six-label-phased-sic/Result.md).
+- **Floating point.** The first steeper slope missed an exact node check. The revised 14-interval field passed 714 effect and 672 Bernstein matrix tests. [Commit](https://github.com/sparklesviii23/solved-conjectures/commit/55e382e5e402be351e996b6d3683eded83df7a49) · [issue 43](https://github.com/sparklesviii23/solved-conjectures/issues/43#issuecomment-7666375563).
 
 ## 1. Executive Scoreboard — Open Quantum Problems N22
 
