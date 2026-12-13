@@ -1,0 +1,7 @@
+# Conditioning on an outlying weight
+
+**Exact necessary restriction, numerical fit.** A strict six-contact obstruction at $0.79313$ must have an index with $|a_i-1/2|>1/10$ by the [central window theorem](../qutrit-six-weight-window/Result.md). Mark such indices. [out.py](out.py) uses mode zero only, marking the endpoints as well up to numerical tolerance.
+
+Conditional on a fixed first index $i$, if this index is marked, a uniform triple containing it is marked with probability one. Otherwise, among the ten choices of an unordered pair of other positions, four contain a particular marked index. Therefore even after weighting triples by the sum of their three cost traces, at least $2/5$ of the mass contains a mark. Given two unmarked indices there is a mark among the four completions, giving the conditional $1/4$ bound. This can be multiplied by a nonnegative function of the given pair. For the last cut observe $\sum (a_i-1/2)^2>0.012$ by minimizing the variance at a given outlier using Cauchy. Conditional on $i$, the other two draws sample two of the five remaining squared deviations.
+
+The numerical [distinct-triple obstruction](../qutrit-matrix-distinct-six/deepen.log) puts about 0.20316 of its mass on marked triples. It cannot itself be a mixture of unresolved frames in this normalization. Adding the above restrictions removes that obstruction, but the [new fit](out.log) again lost its margin. [Combined numerical report and commands](../qutrit-matrix-price-order/Result.md).
