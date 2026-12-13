@@ -57,5 +57,8 @@ Where multiple catalog entries share one proof project, their individual landing
 | — | [N22 qutrit visibility and the seven-ray reduction](hesse-n22/README.md) | [#43](https://github.com/sparklesviii23/solved-conjectures/issues/43) | Open |
 | — | [N22 four-dimensional flagged Hesse extremality](hesse-n22/README.md) | [#44](https://github.com/sparklesviii23/solved-conjectures/issues/44) | Open |
 | 1030 | [Erdős–Fajtlowicz four-vertex common-neighbor question](../results/graph-theory/erdos-fajtlowicz-i4/README.md) | [#58](https://github.com/sparklesviii23/solved-conjectures/issues/58) | Disproved at the scope stated in the Issue |
+| 1031 | [Lemke square and order-eight Lemke graph products](../results/graph-theory/lemke-square/README.md) | [#60](https://github.com/sparklesviii23/solved-conjectures/issues/60) | Completed at the stated finite scope |
+| 1032 | [Doppelgangers and Lemke graphs: Conjectures 7–9](../results/graph-theory/doppelgangers-and-lemke-graphs/README.md) | [#61](https://github.com/sparklesviii23/solved-conjectures/issues/61) | 7 and 8 proved; 9 disproved and corrected |
+| 1033 | [Bermond’s Lobster Conjecture: maximum degree four](../results/graph-theory/bermond-degree-four/README.md) | [#59](https://github.com/sparklesviii23/solved-conjectures/issues/59) | Maximum degree four proved; higher degrees open |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).
