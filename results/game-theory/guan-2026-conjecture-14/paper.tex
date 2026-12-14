@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A second-player strategy in the transversal achievement game}
+\author{Guan, Conjecture 14 \quad / \quad 90}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+For each $n\ge4$, on the $n\times n$ board with alternating claims
+of single empty cells, the second player can prevent the first player
+from owning a transversal before ply $2n+3$.
+
+\paragraph{One spare cell.}
+Write $A$ for the first player and $B$ for the second. A matching
+uses each row and each column at most once. A transversal is a matching
+of size $n$. Denote the players' moves by $A_t,B_t$ in that order.
+It suffices to prevent a win through $A_{n+1}$, or to win as $B$ first.
+Thus at most one cell of $A$ can be omitted from a winning matching.
+If an earlier cell of $A$ is forced to be omitted by time $A_n$,
+then $B$ can defend. Indeed, until $A_n$ any legal responses suffice.
+At $A_n$ the other $n-1$ cells must be a matching, with a unique
+completing cell. Block that cell on $B_n$ if it is still empty.
+If two omissions are necessary, there is nothing to defend.
+
+Suppose that $A$ first ceases to be a matching on $A_t$. If the new
+cell meets both a used row and a used column, it conflicts with two
+distinct previous cells. Only its own omission can repair this. In
+the remaining case, transpose the board if necessary. There are two
+cells in one row $u$, in distinct columns $p,q$. All $t$ columns are
+distinct. One of the two cells in row $u$ must be omitted. Until
+$A$ uses a column from $\{p,q\}$ again, the only moves that preserve
+both choices use a row and a column previously unused by $A$.
+Indeed a further repetition of a row requires a second omission.
+A repetition in any column other than $p,q$ also requires a second
+omission. A repetition in $p$ or $q$ forces the omission in row $u$
+to be the cell in that column, if a win is still possible.
+Call a move using an unused row and column \emph{fresh}.
+
+\paragraph{Early repetition, $t\le n-2$.}
+While $A$ remains a matching, on moves through $B_{n-3}$ keep $B$
+a matching too. This is possible since the subboard of rows and
+columns unused by $B$ has side at least four and $A$ occupies at
+most one cell per row.
+
+At the first repetition of the one-row kind, the subboard unused
+by $B$ has side $m=n-t+1\ge3$. At most $m-1$ columns of the whole
+board are unused by $A$. Hence some column $P$ of the subboard
+already contains a cell of $A$ on the whole board. Reserve $P$.
+It contains just one cell of $A$. If its row is in the subboard,
+play $B_t$ in this row outside $P$ within the subboard. This is
+possible since at most two cells of the row are occupied by $A$,
+one in $P$. If that row is outside the subboard, play any empty
+cell of the subboard outside $P$. Such a cell exists since
+each column contains at most one cell of $A$.
+
+Now $P$ is completely empty in the smaller subboard. As long as
+$A$ plays fresh moves, this remains true and each other column has
+at most one cell of $A$. At side at least two, choose any column
+other than $P$ and play in any empty row of that column within the
+subboard. Remove the row and column used by this move from the
+subboard. If $A$ continues with fresh moves through $A_n$, then
+$B_n$ completes a transversal in $P$. A departure by $A$ from
+fresh moves by that time permits the one-omission defense above.
+
+\paragraph{Late repetition.}
+Suppose $A_{n-2}$ still leaves a matching. Two rows and two columns
+are unused by $A$. Ensure that $B$ has a cell $(a,c)$ in their
+intersection by the end of $B_{n-2}$, using any legal move if this
+already holds. The matching condition on $B$ can now be dropped.
+
+If $A_{n-1}$ still leaves a matching, block its unique completion.
+Then a win at $A_n$ is impossible. A win at $A_{n+1}$ must omit
+one of the original $n-1$ cells, since their completion was blocked.
+If $A_n$ conflicts with two of them, this is impossible. Otherwise
+it conflicts with exactly one, forcing its omission. Apply the
+one-omission defense.
+
+It remains to consider a first repetition on $A_{n-1}$ with a
+duplicated row. The same argument applies after transposition to a
+duplicated column. Write $a,b$ for the unused rows before the
+repetition, $c,d$ for the unused columns and $(a,c)$ for the marked
+cell of $B$. The new cell of $A$ uses column $c$ or $d$.
+\begin{itemize}
+\item If it uses $d$, block $(b,c)$ on $B_{n-1}$. No fresh move
+is possible.
+\item If it uses $c$, block $(a,d)$ on $B_{n-1}$. The only possible
+fresh move is $(b,d)$. After that move, row $a$ must be filled using
+one of the two columns of the duplicated row. One is $c$, already
+blocked at $a$. Block the other on $B_n$.
+\end{itemize}
+An instruction to block a cell already held by $B$ permits any legal
+move. A nonfresh move on $A_n$ was covered above. This exhausts
+the cases. \hfill$\square$
+
+\smallskip\noindent\textbf{Source.} K. Guan,
+\href{https://arxiv.org/abs/2608.13501}{The transversal achievement game on a square grid},
+\S7, Conjecture 14, p.~14. Index V1266.
+\end{document}
