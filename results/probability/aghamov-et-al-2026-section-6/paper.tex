@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\pa}{\operatorname{pa}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Generic faithfulness of binary dynamic Bayesian networks\\[2pt]
+with shared transition tables}\\[5pt]
+Aghamov et al., Section 6 \quad / \quad 149
+\end{center}
+
+\paragraph{Theorem.}
+For each finite binary dynamic Bayesian-network template of [1],
+the set of initial and shared step parameters producing a
+conditional independence without d-separation on some current
+slice at some finite time has Lebesgue measure zero.
+
+\section{One family for every finite directed acyclic graph}
+Consider first any finite directed acyclic graph. Use binary
+variables $X_v\in\{0,1\}$. With a positive parameter $s$ put
+\[
+ \Pr(X_v=1\mid X_{\pa(v)}=x)
+  = s+s^2\sum_{\varnothing\ne A\subseteq\pa(v)}
+                       \prod_{a\in A} x_a
+  = s+s^2(2^{\sum_{a\in\pa(v)}x_a}-1).                         \tag{1}
+\]
+Take $s$ small enough for all entries to lie in $(0,1)$.
+Only the number of active parents matters, so this specialization
+respects the time identifications in any unrolling.
+
+Fix distinct vertices $i,j$ and a set $Z$ containing neither.
+Let $P(U)$ be the probability that all variables indexed by
+$Z\cup U$ are one. We will show that if $i,j$ are d-connected
+given $Z$, then the polynomial
+\[
+             P(\{i,j\})P(\varnothing)-P(\{i\})P(\{j\})          \tag{2}
+\]
+has positive lowest nonzero coefficient in $s$.
+
+\paragraph{Expansion.}
+Begin with demanded vertices $Z\cup U$ and process vertices
+in reverse topological order. At each demanded vertex $v$
+choose a subset $A_v\subseteq\pa(v)$, with cost one if empty
+and two otherwise. Demand every vertex of $A_v\setminus Z$.
+A vertex is processed once even if demanded several times.
+Draw a link from $v$ to each vertex of $A_v\setminus Z$.
+The full choice $A_v$ is remembered, including any parents in
+$Z$, but these parents give no links.
+
+The resulting objects have weights $s^{\text{total cost}}$,
+whose sum is $P(U)$. Indeed at the next variable to eliminate,
+an undemanded variable sums out with factor one. For a demanded
+variable use (1), with the choice of a term specifying $A_v$.
+Repeated indicator factors collapse since $X_v^2=X_v$.
+A parent in $Z$ is already demanded independently of this choice.
+This explains the omission of links to such parents.
+
+\section{Two copies}
+Expand each product in (2) as an ordered pair of objects.
+The positive pairs demand both $i,j$ as initial vertices in
+the first copy. The negative pairs demand $i$ in the first
+and $j$ in the second. Both copies always start with $Z$.
+Superimpose the two link graphs on the original vertex names,
+including isolated demanded vertices, and ignore directions.
+
+\paragraph{Cancellation.}
+If $i,j$ are in different connected components, exchange the
+two copies on the entire component containing $j$. Exchange
+initial demands there as well as all choices and demand records.
+This is valid because every demand for a vertex outside $Z$
+comes from an initial demand or a link within that component.
+Vertices of $Z$ are initial in both copies, so occurrences of their
+names in other choices require no exchange outside the component.
+The operation preserves total cost and the superimposed graph,
+is its own inverse, and interchanges signs. All such pairs cancel.
+
+\paragraph{Strict decrease for negative pairs.}
+For a remaining negative pair form a positive pair by taking
+all demands in the first copy and using the union of the chosen
+parent sets at each demanded vertex. An absent choice contributes
+nothing to this union. In the second copy demand only $Z$ and
+take every choice empty. The first object is valid: demands
+are exactly the union of those reached from the combined initial
+set by the combined choices. Its links contain the original
+connection between $i$ and $j$.
+
+The total cost does not increase at any vertex.
+A vertex outside $Z$ demanded in both copies gives a strict
+decrease, since two costs of at least one become a single cost
+of one if both were empty and at most two otherwise.
+At a vertex in $Z$ there is a strict decrease if both choices
+were nonempty: the two costs of two become two and one.
+At least one strict decrease occurs. Otherwise no vertex
+outside $Z$ belongs to both copies and no vertex in $Z$ has
+incident links from both copies, since links to parents in $Z$
+were omitted. There could be no path from the initial $i$
+of copy one to the initial $j$ of copy two.
+
+\paragraph{Existence of a connected pair.}
+Choose every available parent in the first copy of a positive
+pair, with empty choices in the second. An active path from
+$i$ to $j$ given $Z$ is contained in the undirected link graph.
+Indeed every collider on the path is in $Z$ or has a directed
+path to $Z$. Follow the latter only to its first vertex in $Z$.
+Thus every collider is reached by the demand process.
+Each interior noncollider is outside $Z$ and has an outgoing
+path edge. Following arrows along the path leads to an endpoint
+or collider, so that noncollider is reached as well.
+No path edge points from a parent in $Z$, since a path vertex
+in $Z$ must be a collider. Thus every path edge gives a link.
+
+It follows that the surviving pairs are nonempty. Every negative
+one has a positive one of strictly smaller cost, so the minimum
+cost among survivors occurs only with positive sign. This proves
+the assertion about (2), without any need to distinguish the
+parameters of different vertices.
+
+\section{Shared parameters and all times}
+Fix a finite time $t$ and disjoint current-slice sets $X,Y,Z$
+without d-separation. There is an active path between some
+$i\in X$ and $j\in Y$. Conditional independence of the sets
+would imply conditional independence of this pair given $Z$.
+In particular (2) would be zero, even if the conditioning
+assignment of all ones has probability zero.
+
+In the original finite-dimensional parameter cube, (2) is a
+polynomial by factorization of the joint distribution and
+finite summation, even after reusing step rows. Substituting
+(1) into that very cube gives the nonzero polynomial just proved.
+Hence the original polynomial is nonzero and its zero set has
+Lebesgue measure zero. A finite union covers the exceptional
+parameters for time $t$, and a countable union covers all
+finite times. \hfill$\square$
+
+\paragraph{One simultaneous specialization.}
+The indegree is bounded uniformly in time. Choosing any sufficiently
+small positive transcendental $s$ in (1) also gives an explicit
+rule avoiding all these extra independences simultaneously,
+since the specialized nonzero polynomials have integer coefficients.
+
+\medskip\noindent\small\raggedright
+[1] R. Aghamov, C. Baier, J. Ouaknine, J. Piribauer,
+M. Vahanwala and I. Vialard,
+\href{https://ojs.aaai.org/index.php/AAAI/article/download/40983/44944}{\emph{Temporal Properties of Conditional Independence in Dynamic
+Bayesian Networks}}, AAAI 2026, Section 6.
+\end{document}
