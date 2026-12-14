@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Equal partitions of odd permutations into conjugacy classes}
+\author{Sobchuk, Section 3.4 \quad / \quad 104}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} For $n\ge2$ an equal partition of
+$S_n\setminus A_n$ into two unions of $S_n$-conjugacy classes exists
+if and only if $n\notin\{2,3,6\}$. For $n=1$ the odd set is empty,
+so both sets can be empty if the convention permits this.
+
+\paragraph{A stronger induction statement.}
+Normalize a class size by $n!$ and call the result its weight.
+For each parity the total weight is $1/2$ when $n\ge2$.
+Put
+\[
+ D_n=2^{10+\lfloor\log_2 n\rfloor}.
+\]
+For every $n\ge20$ and either specified parity, a union of classes
+of that parity can attain \emph{each} weight
+\[
+           \frac{j}{D_n}\in [1/16,7/16],\qquad j\in\mathbb Z. \tag{1}
+\]
+It suffices to attain the part up to $1/4$. The complement within
+that parity gives the other half. Taking $1/4$ for the odd parity
+gives the theorem for $n\ge20$.
+
+\paragraph{Induction step.}
+Suppose $n\ge220$ and (1) holds for each smaller degree at least 20.
+Use lengths
+\[
+       \lfloor n/2\rfloor+1\le d\le\lfloor 10n/11\rfloor,
+       \qquad m=n-d .
+\]
+A permutation has at most one such cycle. Adjoining a $d$-cycle to
+a cycle type on $m$ letters divides its weight by $d$, since the
+new cycle is unique. Equivalently, there are
+$\binom nd(d-1)!$ choices of the cycle and its letters.
+Choose the parity on the remaining $m\ge20$ letters to give the
+required final parity. Distinct $d$ give disjoint collections of
+whole classes.
+
+Measure weights in units of $1/D_n$. For a given $d$ any integer $q$
+with
+\[
+   \frac{D_n}{16d}\le q\le\frac{7D_n}{16d},
+   \qquad R_d:=D_n/D_m\ \text{divides } dq
+\]
+is attainable. Indeed $dq/D_n$ is an admissible weight in (1)
+on the remaining letters. These choices form an arithmetic progression
+with step $s_d=R_d/\gcd(R_d,d)$. The ratio $R_d$ is a power of two
+at most 16 since $n/m\le11$. Each unrounded interval has length
+$(6/16)D_n/d>192$, so each progression is nonempty.
+
+The length range contains a multiple of 16. Its progression has step
+one and spans at least 190 units. Adding any other progression of
+step at most 16 to this interval of integers fills every integer
+between the new endpoints, since consecutive translates overlap.
+Iterate to get all integers between the sums of the respective
+first and last terms.
+
+Write $H=\sum_d 1/d$. In normalized weight, endpoint rounding costs
+less than
+\[
+  \sum_d\frac{s_d}{D_n}\le \sum_d\frac1{D_m}
+  < \frac{1+\log(11/2)}{512}<\frac3{512},
+\]
+using $D_m>512m$ and the integral bound for the harmonic sum.
+The same integral comparison gives
+\[
+ \log(9/5)\le \log\frac{10n/11}{n/2+1}
+ \le H \le \log\frac{10n/11}{\lfloor n/2\rfloor}
+ \le\log 2 .
+\]
+Hence the first endpoint is below
+$\log(2)/16+3/512<1/16$, and the last exceeds
+$7\log(9/5)/16-3/512>1/4$.
+For the latter inequality one can use
+$\log(9/5)>2(2/7+(2/7)^3/3)$ from the series for
+$\log((1+x)/(1-x))$. This proves the induction step.
+
+\paragraph{Finite part of the proof.}
+The accompanying \texttt{verify.py} checks the starting interval
+$20\le n\le219$ and the smaller cases by exact arithmetic.
+Here are the grouping rule, the interval certificate and its
+verification. A cycle type with $c_j$ cycles of length $j$ has weight
+$\prod_j(j^{c_j}c_j!)^{-1}$ by counting cyclic orders. For each
+$i\ge0$, collect cycles of length $2^i b$ with $b$ odd, and let
+$m_i$ be the sum of their odd parts $b$. Thus $\sum_i 2^i m_i=n$.
+The parity is $\sum_{i\ge1}m_i$ modulo two, since each even cycle
+reverses the sign. This groups whole classes without splitting any.
+
+The combined weight for one vector $(m_i)$ is $\prod_i p_i(m_i)$,
+where the cycle count formula gives
+\[
+  F_i(x)=\sum_{m\ge0}p_i(m)x^m
+   =\exp\left(2^{-i}\sum_{b\ {\rm odd},\,b>0}\frac{x^b}b\right).
+\]
+From $(1-x^2)F_i'=2^{-i}F_i$,
+\[
+  p_i(0)=1,\quad p_i(-1)=0,\qquad
+  m p_i(m)=2^{-i}p_i(m-1)+(m-2)p_i(m-2)\quad(m\ge1).
+\]
+The program uses exact fractions and checks that every
+denominator used is a power of two. For $i=0$,
+$F_0=(1+x)/\sqrt{1-x^2}$, so $p_0(2a)=p_0(2a+1)$.
+Increasing $m_0$ by one transfers the entire list for even $n$
+to $n+1$ with weights and parity unchanged. Also $D_{n+1}=D_n$
+for these pairs. Thus it suffices to check 100 even degrees for
+each of the two parities.
+
+\paragraph{How to verify an interval.}
+Arrange the weights by reduced denominator $2^e$. At the end of
+level $e$, keep a list of closed integer intervals. Each integer $t$
+in them certifies that a subset of the groups processed so far has
+weight $t/2^e$. Start at level zero with $[0,0]$.
+\begin{enumerate}
+\item Moving to the next grid doubles each stored integer. One can
+keep the resulting singletons. Alternatively consume one new weight
+with odd numerator $v$. An old interval $[l,r]$ gives the interval
+$[2l+v-1,2r+1]$ if nonempty. Every even integer there is in
+$[2l,2r]$. Every odd integer there is a doubled old integer plus $v$.
+\item For each unused numerator $v$ at this level, take the union
+of the current list with its translate by $v$. Merge overlapping
+or adjacent integer intervals. Dropping intervals at any stage
+only weakens the certificate.
+\item At a gap near the end, one can instead enumerate all subset
+sums of the remaining weights. Retain the sums on the previous grid
+and add those shifts to the old list, staying on that grid.
+\end{enumerate}
+The test accepts only when some stored interval contains
+$[2^e/16,2^e/4]$ with $2^e\ge D_n$, on the grid actually used.
+The computation verifies this inclusion for all 200 cases.
+In particular, discarding intervals cannot cause a false acceptance.
+
+For even $12\le n\le18$ the complete subset sum of the grouped
+odd weights contains $1/4$, checked by a bit set with one bit per
+integer on the finest grid. The same holds at the next odd degree.
+For $2\le n\le11$ direct subset sums of the original odd class sizes
+give exactly the exceptions in the theorem. In degrees 2 and 3 the
+odd set has odd size. In degree 6 the sizes are $15,15,90,120,120$,
+with no subcollection summing to 180. This completes the proof.
+\hfill$\square$
+
+\paragraph{Source and scope.}
+Mariia Sobchuk, \href{https://hdl.handle.net/10012/21079}
+{\emph{Algebraic Approach to Quantum Isomorphisms}}, University
+of Waterloo, 2024, p.~34, after Corollary 3.4.2. The source reports
+the degrees 3 through 10. The additional question concerning quantum
+isomorphism of the resulting graphs is separate.
+\end{document}
