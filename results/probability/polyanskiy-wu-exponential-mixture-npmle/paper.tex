@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.93in,bottom=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A logarithmic support bound for the exponential mixture NPMLE}
+\author{Polyanskiy--Wu, Section 5.2, Example 3 \quad / \quad 85}
+\date{}
+\begin{document}
+\maketitle
+\footnotetext{Question.Y. Polyanskiy and Y. Wu,
+\href{https://arxiv.org/abs/2008.08244v2}{Self-regularizing Property of Nonparametric Maximum Likelihood Estimator in Mixture Models},
+Section 5.2, Example 3, discussion of (37). Index V1097.}
+
+\begin{theorem}
+Let $X_1,\ldots,X_n$ be independent with common density
+$f(x)=\int\lambda e^{-\lambda x}\dd\pi(\lambda)$ on $x\ge0$, with
+$\pi$ a probability law on $[1,2]$. Maximize the likelihood over all
+probability laws on $(0,\infty)$. With probability tending to one,
+every maximizing law has at most $C\log n$ support points for an
+absolute constant $C$.
+\end{theorem}
+
+\paragraph{Outline.}
+Zeros of the likelihood score locate the support. In a rate interval
+$[T,2T]$, many zeros make the score small on a complex neighborhood.
+We test this with a function whose Laplace transform is exponentially
+small on the positive axis but appreciable near the imaginary axis.
+The empirical test then has to be unusually close to its expectation.
+Two details matter. At moderate rates we use Laguerre moments to bound
+the contribution of the fitted law. At high rates a single score zero
+controls the mass of its high-rate component locally. We average the
+resulting small-ball tests over the high-rate intervals to obtain a
+fixed constant with probability tending to one.
+
+Write $L=\log n$, $P$ for the true law and $P_n$ for empirical averaging.
+All statements below are for sufficiently large $n$. Letters $C,c$
+denote positive absolute constants that can change between uses.
+Put $q(x)=\int\lambda e^{-\lambda x}\dd Q(\lambda)$ for a maximizing
+law. The argument is simultaneous in $Q$.
+
+\section{Global bounds}
+With probability tending to one
+\[
+             (nL^{1/4})^{-1}\le\min X_i\le\max X_i\le4L
+\]
+by $f\le2$ and $P(X>x)\le e^{-x}$. A rate outside
+$[1/\max X_i,1/\min X_i]$ can be clipped to the nearer endpoint,
+strictly increasing every observation density. Thus all maximizers
+are supported in $[1/(4L),nL^{1/4}]$ on this event and existence follows
+by compactness. Differentiating toward a point mass gives
+\begin{equation}
+ F(z)=zP_n(e^{-zX}/q(X))-1,\qquad
+ F(t)\le0\ (t>0),\qquad F=0\text{ on }\supp Q .
+\end{equation}
+The equality follows by integration and continuity. This entire
+function has $F(0)=-1$.
+
+\begin{lemma}
+With probability tending to one, uniformly in the maximizer,
+\begin{equation}
+ \|q-f\|_1\le\delta=L^2/\sqrt n,\qquad q(x)\ge c e^{-Cx}\quad(x\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here are details of a finite likelihood cover. Partition the displayed
+rate range into $O(L)$ intervals $[a,5a/4]$ with disjoint interiors,
+allocating endpoints once. In each write $\lambda=a(1+u)$.
+Expand $e^{-aux}$ through degree $d=\lceil20 L\rceil$.
+The error after multiplication by $a(1+u)e^{-ax}$ is at most
+$2a\,4^{-d-1}$ since $e^{-v}v^j/j!\le1$ for $v\ge0$.
+Round each integral of $(1+u)u^j$ over its interval under $Q$ to
+a multiple of $n^{-12}$. Its coefficient has modulus at most $a$.
+The resulting $\exp(O(L^3))$ functions approximate all $q$ uniformly
+within $n^{-8}$. Add $n^{-8}$ and take the positive part on $[0,4L]$,
+setting the result to zero elsewhere. For each $q$ this gives a majorant
+$g$ on the sample range with $\int g\le1+8Ln^{-8}$. On the sample range $0\le g-q\le2n^{-8}$.
+Outside that range $g=0$. Hence
+\[
+ \int\sqrt{gf}\le\int\sqrt{qf}+\sqrt{8Ln^{-8}}.
+\]
+If $\|q-f\|_1>\delta$, Cauchy--Schwarz applied to the difference of
+squares gives $\int\sqrt{qf}\le1-\delta^2/8$.
+For each such majorant, the probability that its likelihood dominates
+that of $f$ is at most $(\int\sqrt{gf})^n$ by Markov's inequality.
+The union bound tends to zero since $n\delta^2=L^4$.
+Finally $Q$ must place mass at least $c$ on a fixed compact subinterval
+of $(0,\infty)$: the probability of $[1,2]$ under $f$ is bounded below
+and that for a single exponential tends to zero at either rate extreme.
+This gives the lower bound.
+\end{proof}
+
+Set $z_\lambda=\lambda/(1+\lambda)$ and $J=\lceil10L\rceil$.
+For $j\ge1$ we have
+\begin{equation}
+ \left|\int z_\lambda^j\dd(Q-\pi)\right|\le\delta,\qquad
+ \int z_\lambda^J\dd Q\le2\delta .
+\end{equation}
+Indeed, for the Laguerre polynomial
+$L_h(x)=\sum_{i=0}^h\binom hi(-x)^i/i!$,
+$\int_0^\infty e^{-x} L_h(x)\lambda e^{-\lambda x}\dd x=z_\lambda^{h+1}$.
+Also $|e^{-x}L_h(x)|\le1$. To see this, integrate
+$J_0(2\sqrt{xt})$ against $e^{-t}t^h/h!$ on the positive axis.
+This gives $e^{-x}L_h(x)$ by the power series and Vandermonde's
+identity, and $|J_0(y)|\le1$ by its cosine integral for real $y$.
+The second inequality uses $z_\lambda\le2/3$ on the true support.
+In particular
+\begin{equation}
+ Q((T,\infty))\le2\delta e^{J/T}\quad(T>0).
+\end{equation}
+
+Write $q_{\le b},q_{>b}$ for the two parts of the density cut at rate
+$b$. We will use
+\begin{equation}
+     \sup_{0\le x\le1}|q_{\le L^2}(x)-f(x)|\le \delta_0=C L^6/\sqrt n.
+\end{equation}
+The $L^1$ error is $O(\delta)$ by (4). Both densities here can be
+approximated uniformly on $[0,1]$ to error $n^{-10}$ by polynomials of
+degree $\lceil10L^2\rceil$, by Taylor expansion of each exponential
+at zero and the factorial bound. For a polynomial of degree $b$ on
+this interval, $\|p\|_\infty\le C b^2\|p\|_1$ for $b\ge1$, since
+Markov's derivative inequality preserves at least half the maximum
+modulus over a one-sided interval of length $c/b^2$. This proves (5).
+
+\section{Local score estimates}
+Use dyadic $T$ from a sufficiently large fixed power of two $T_0$
+through $n/\sqrt L$. Put $N=n/T$ and
+\[
+ A_T=1+\sqrt N\,T\sup_{x\ge0}e^{-Tx/8}|(P_n-P)[0,x]|.
+\]
+We record the probabilistic estimates used below:
+\begin{equation}
+ \E A_T^2\le C,\qquad
+ \max_T A_T/\sqrt N=o_{\PP}(1),\qquad
+ \PP\left(\sum_T A_T\le C L,\ \max_T A_T\le L\right)\to1 .
+\end{equation}
+For an interval of probability $p$, the expected square of the supremum
+of the centered empirical mass of its initial segments is at most $Cp/n$.
+Indeed symmetrize with an independent sample, insert independent signs
+on paired differences by swapping, and split the two signed sums.
+Conditional on the points each is a partial sum of signs in sorted order.
+The $L^2$ maximal inequality and the expected count $np$ give the claim.
+Apply this on $[0,(j+1)/T]$ with weight $e^{-j/8}$ and sum in $L^2$
+over $j\ge0$. This gives the first assertion. The bounds for the maxima
+follow by union bounds using $\sum_T 1/N=O(L^{-1/2})$ and $O(L)$ scales.
+
+Here are details for the sum in (6). For fixed $K>2$, truncate the
+supremum to $1/K\le Tx\le K$ and replace $[0,x]$ by $[1/(KT),x]$.
+The $L^2$ error is bounded uniformly by
+$C(K^{-1/2}+\sum_{j\ge K-1}e^{-j/8}\sqrt{j+1})$ by the same estimate.
+For disjoint windows of probabilities $p,p'$ the absolute correlation
+of any two square-integrable statistics of their respective restrictions
+is at most $\sqrt{pp'/((1-p)(1-p'))}$. For one observation, conditional
+on the two membership indicators the observed values contribute no
+additional covariance, since at most one is present. The absolute
+correlation of the indicators is the stated quantity. For independent
+observations this bound tensorizes: expand each statistic in products
+of orthonormal bases with the constant first, the standardized indicator
+second, and remaining functions orthogonal to both. The only nonzero
+cross terms for centered statistics match identical nonempty subsets
+of indicator factors. Cauchy--Schwarz gives the bound.
+For fixed $K$, overlapping pairs number $O_K(L)$ and the probabilities
+of the windows tend to zero as $T\to\infty$. Thus the variance of
+the truncated sum divided by $L^2$ tends to zero. Send $K$ to infinity
+in the $L^2$ error estimate. The original sum divided by $L$ concentrates
+about its bounded mean, as required.
+
+In what follows work on these high-probability events, taking
+$\max A_T/\sqrt N$ sufficiently small. Put $y=Tx$ and
+\[
+ S_T(z)=T P_n(e^{-zTX}/q(X))-1/z,\qquad
+ \epsilon_T=A_T/\sqrt N,\qquad
+ \eta_T=\begin{cases}
+ L^{34}/\sqrt n,& T\le L^{30},\\
+ \epsilon_T,&T>L^{30}.
+ \end{cases}
+\]
+Suppose $S_T$ has a real zero $b\in[1,2]$. We claim
+\begin{align}
+ \sup_{|z-3/2|\le1}|S_T(z)|&\le C\eta_T, \label{eq:local}\\
+ q(1/T)&\le C. \label{eq:point}
+\end{align}
+Indeed, uniformly on this disk,
+\[
+ T|(P_n-P)(e^{-zTX}/q(X))|\le C\epsilon_T .
+\]
+Integrate by parts against the empirical distribution difference.
+The weighted variation of $e^{-zTx}/q(x)$ with weight $e^{Tx/8}$
+is bounded, since $1/q$ is increasing and at most $Ce^{Cx}$ by (2).
+More explicitly the two terms are bounded by a constant times
+$\int T e^{-3Tx/8}/q(x)\dd x+\int e^{-3Tx/8}\dd(1/q(x))$,
+which are bounded for $T_0$ large. Thus the remaining score is
+$T\int e^{-zTx}(f-q)/q\dd x$ up to $O(\epsilon_T)$.
+At moderate scales this integral is $O(T\delta)$ by (2), proving
+\eqref{eq:local}. There $q(1/T)\le2+T\delta$ by monotonicity.
+
+At high scales $T>L^{30}$ put $h=q_{>L^2}/q$. This function decreases,
+by comparing the exponential decay rates of the two parts.
+By (5) and (2) the remaining score equals
+$-T\int e^{-zTx}h(x)\dd x+O(\delta_0+e^{-cT})$, splitting at $x=1$.
+Here $\delta_0=o(1/\sqrt N)$. The zero at $b$ implies
+$\int_0^1 h(y/T)\dd y\le C\epsilon_T$, so $h(1/T)\le C\epsilon_T$.
+Monotonicity then controls the integral over $y>1$ with any
+$\Re z\ge1/2$. This proves \eqref{eq:local} and, by (5),
+\eqref{eq:point}. In particular
+\begin{equation}
+ \int_{\lambda\le T}\lambda\dd Q\le C,\qquad
+ \int_{L^2<\lambda\le T}\lambda\dd Q\le C\epsilon_T\quad(T>L^{30}),
+\end{equation}
+where the first bound holds at both kinds of scales, by evaluating
+the corresponding density at $1/T$.
+
+\section{Tests at one scale}
+For integers $m\ge2$ use the inverse Laplace transform
+\[
+ H_m(w)=\left(\frac{2w}{(1+w)^2}\right)^m,\qquad
+ U_m(y)=2^m e^{-y}\sum_{j=0}^m(-1)^j\binom mj
+                       \frac{y^{m+j-1}}{(m+j-1)!},\quad y\ge0.
+\]
+Thus $\int U_m(y)e^{-wy}\dd y=H_m(w)$ for $\Re w\ge0$.
+We use the following elementary estimates:
+\begin{align}
+ &0\le H_m(w)\le2^{-m},\quad w H_m(w)\le 2^{2-m}
+                                      &&(w\ge0),\label{eq:real}\\
+ &\sup |U_m|\le C,\quad \int U_m^2\dd y\ge c/\sqrt m,\quad
+                       |U_m(y)|\le C^m e^{-y/2},\label{eq:osc}\\
+ &\sup_{0\le y\le a m}|U_m(y)|\le C e^{-cm}
+                         &&\text{for some fixed }a>0.\label{eq:small}
+\end{align}
+For the first line use $2w/(1+w)^2\le1/2$ and absorb one factor
+against $w$. For the second, extend $U_m$ by zero. Its Fourier transform
+has modulus $(2|v|/(1+v^2))^m$. Its integral is bounded by the case
+$m=2$, and the square integral is at least $c/\sqrt m$ from
+$|v-1|\le1/\sqrt m$. Apply Fourier inversion and Plancherel.
+The exponential envelope follows from the displayed sum using
+$e^{-y/2}(y/2)^k/k!\le1$. For the last line use
+$y^k/k!\le(eam/k)^k$ for $k\ge m-1$ and choose $a$ small.
+
+Let $M_T$ count the distinct support points in $[T,2T]$. If $M_T\ge1$,
+division by the disk Blaschke factors of these zeros in
+$|z-3/2|\le1$ gives
+\[
+           \sup_{|z-3/2|\le3/4}|S_T(z)|\le C\eta_T e^{-cM_T}.
+\]
+Indeed each factor has modulus one on the boundary and modulus
+at most a fixed number below one on the smaller disk for any zero
+within $1/2$ of the center. Cauchy's derivative estimate at $1+\lambda/T$
+for $0\le\lambda\le T$, with radius $1/8$, and the sum defining $U_m$
+give
+\[
+ \left|T P_n\frac{U_m(TX)e^{-\lambda X}}{q(X)}
+       -T\int U_m(Tx)e^{-\lambda x}\dd x\right|
+                   \le C^m\eta_T e^{-cM_T}.
+\]
+Each factorial is canceled by the derivative estimate. Multiply by
+$\lambda$ and integrate in $Q$ up to $T$, using (9). With
+$h_T=q_{>T}/q$ this gives
+\begin{equation}
+ \left|T P_n U_m(TX)-
+    \int_{\lambda\le T}\lambda H_m(\lambda/T)\dd Q\right|
+ \le C^m\eta_T e^{-cM_T}+ T P_n(|U_m(TX)|h_T(X)). \label{eq:test}
+\end{equation}
+
+\paragraph{The omitted rates.}
+We show that the last term of \eqref{eq:test} is bounded by
+\begin{equation}
+ C e^{-cm}
+ \begin{cases}
+ L^{40} n^{-1/2} e^{J/T}, &T\le L^{30},\\
+ \epsilon_T,& T>L^{30}.
+ \end{cases} \label{eq:tail}
+\end{equation}
+For $y=Tx\ge1$, the numerator $q_{>T}(x)$ is at most
+$e^{1-y}q_{>T}(1/T)$. At high scales the latter density at $1/T$
+is $O(\epsilon_T)$ as proved above. At moderate scales it is
+$O(T\delta e^{J/T})$ by (4). Divide by the lower bound (2) to get
+an envelope $Ce^{-y/2}$ times the corresponding scale factor in
+\eqref{eq:tail}. Further, $T P_n e^{-TX/4}\le C$ by the empirical
+discrepancy bound and $f\le2$. Thus the contribution from $y\ge1$
+has the additional factor $Ce^{-cm}$ by \eqref{eq:small} for
+$y\le am$ and by the exponential envelope of $h_T$ for $y>am$.
+
+On $y\le1$, $U_m$ is $O(e^{-cm})$, adjusting constants for bounded
+$m$. The function $h_T$ is decreasing and bounded by one, so replacing
+$T P_n$ by $T P$ on this initial interval in the integral of $h_T$
+costs $O(\epsilon_T)$ by integration by parts. At high scales $h_T\le h$,
+whose integral there was bounded using the root. At moderate scales
+use $f/q\le C$ there and (4). This proves \eqref{eq:tail}.
+
+\paragraph{The fitted transform at moderate scales.}
+We need cancellation between the two mixing measures. We claim, for
+$T_0\le T\le L^{30}$,
+\begin{equation}
+ \left|\int_{\lambda\le T}\lambda H_m(\lambda/T)\dd(Q-\pi)\right|
+ \le C L^{40} n^{-1/2}\exp(C L/\sqrt T-cm). \label{eq:drift}
+\end{equation}
+Here and below $T_0$ can be increased by a fixed amount.
+Write $z=z_\lambda$ and expand
+\[
+       B(z)=\frac{z}{1-z}H_m\left(\frac{z}{T(1-z)}\right)
+                    =\sum_{j\ge0} b_j z^j .
+\]
+On $|z|=1-1/\sqrt T$ the prefactor has modulus at most $\sqrt T$
+and the argument of $H_m$ at most $1/\sqrt T$. Hence
+$|b_j|\le\sqrt T(C/\sqrt T)^m(1-1/\sqrt T)^{-j}$.
+Integrating the polynomial of degrees $0,\ldots,J-1$ against $Q-\pi$
+costs at most $\delta J\sqrt T(C/\sqrt T)^m e^{2J/\sqrt T}$ by (3)
+and equality of the masses.
+
+For $0\le z\le1-2/\sqrt T$ the series tail in absolute value is at most
+$T(C/\sqrt T)^m e^{2J/\sqrt T}z^J$ by geometric summation.
+For $1-2/\sqrt T\le z<1$ bound $|B|$ by $4T2^{-m}$ from
+\eqref{eq:real}, add the bound for the polynomial, and use
+$1\le e^{4J/\sqrt T}z^J$. In either case integration of the remainder
+against $Q+\pi$ now uses $\int z^J\dd(Q+\pi)\le3\delta$.
+This bounds the full integral. Removing $\lambda>T$ costs at most
+$8T2^{-m}\delta e^{J/T}$ by (4) and \eqref{eq:real}. These estimates
+give \eqref{eq:drift}.
+
+\paragraph{The fitted transform at high scales.}
+For $T>L^{30}$ and $m\le K\log L$ with any fixed $K$, the left side
+of \eqref{eq:drift} is bounded by
+\begin{equation}
+        C2^{-m}\epsilon_T+C(m+1)\delta_0+C^m e^{-T/2}. \label{eq:high}
+\end{equation}
+For $L^2<\lambda\le T$ use (9) and \eqref{eq:real}.
+For the rest the difference is
+$T\int U_m(Tx)(q_{\le L^2}-f)(x)\dd x$.
+Use (5) on $[0,1]$ and $\int |U_m|\le C(m+1)$ by \eqref{eq:osc}.
+On the remaining interval integrate the exponential envelope, using
+monotonicity and the bound at one. This proves \eqref{eq:high}.
+
+\section{Probability and summation}
+Define the centered statistic
+\[
+                 W_{T,m}=\sqrt{nT}(P_n-P)U_m(TX).
+\]
+Its standard deviation satisfies, uniformly for large $T_0$,
+\begin{equation}
+ \sigma_{T,m}\ge c m^{-1/4} e^{-C m/T},\qquad
+ \PP(|W_{T,m}|\le u)\le
+ C\left(u m^{1/4}e^{Cm/T}+m^{3/4}e^{Cm/T}/\sqrt N\right)
+ \quad(u\ge0). \label{eq:be}
+\end{equation}
+In fact $T P U_m(TX)^2=\int U_m(y)^2 f(y/T)\dd y$.
+On $0\le y\le C_1m$ the density is at least $e^{-2C_1m/T}$,
+and for a sufficiently large absolute $C_1$ this interval carries
+at least $c/\sqrt m$ of the squared integral by \eqref{eq:osc}.
+The squared mean correction $T(P U_m(TX))^2$ is at most
+$4\cdot4^{-m}/T$ by \eqref{eq:real}, negligible relative to this
+lower bound for large $T_0$. Fourier inversion and Plancherel also
+give $\int |U_m|^3\le C$. Thus the third absolute centered moment
+of $\sqrt T U_m(TX)$ is at most $C\sqrt T$. Berry--Esseen gives
+\eqref{eq:be}.
+
+Combining \eqref{eq:test}--\eqref{eq:high}, and using
+$TP U_m(TX)=\int\lambda H_m(\lambda/T)\dd\pi$, gives the following
+implications for an absolute integer $B_0$ sufficiently large:
+\begin{align}
+ M_T\ge B_0m,\quad T\le L^{30}
+ &\ \Longrightarrow\
+ |W_{T,m}|\le C L^{40}\exp(C L/\sqrt T-cm), \label{eq:midimp}\\
+ M_T\ge B_0m,\quad T>L^{30}
+ &\ \Longrightarrow\
+ |W_{T,m}|\le C A_T e^{-cm}+L^{-7}
+                         \quad(2\le m\le K\log L). \label{eq:bigimp}
+\end{align}
+Indeed multiply the bounds by $\sqrt N$. In the second line
+$\sqrt N\delta_0\le C L^{-9}$. All constants in the exponential
+rates can be fixed independently of $K$.
+
+\paragraph{Moderate scales.}
+Take $m=\lceil B_1(L/\sqrt T+\log L)\rceil$ with $B_1$ a sufficiently
+large absolute constant. Increase $T_0$ after choosing $B_1$ so the
+factor $e^{Cm/T}$ in \eqref{eq:be} absorbs less than half the negative
+exponent $cm$ in \eqref{eq:midimp}, and $Cm/T\le L/8$ for large $n$.
+Equations \eqref{eq:be} and \eqref{eq:midimp} then give probability
+$O(L^{-3})$ for each such small-ball event. There are $O(\log L)$
+moderate scales. Outside a set of probability tending to zero their
+total count is $O(\sum_T L/\sqrt T+(\log L)^2)=O(L)$, on the good
+events used above.
+
+\paragraph{High scales.}
+Let $m_*=\lfloor K\log L\rfloor$ with $K$ so large that
+$CL e^{-cm_*}\le L^{-7}$ in \eqref{eq:bigimp}.
+By (6) and \eqref{eq:be}, with probability tending to one
+$M_T<B_0m_*$ at every high scale. Indeed the sum of small-ball
+probabilities is
+$O(L^{-6}(\log L)^{1/4}+(\log L)^{3/4}L^{-1/4})$ because
+$\sum_T N^{-1/2}=O(L^{-1/4})$.
+
+To sum the counts without an extra logarithm, for $2\le m\le m_*$
+put
+\[
+       I_{T,m}=\ind\{|W_{T,m}|\le C e^{-cm/2}+L^{-7}\},
+\]
+using the constants of \eqref{eq:bigimp}. The event $M_T\ge B_0m$
+requires either $A_T>e^{cm/2}$ or $I_{T,m}=1$. The first alternative,
+summed over $T,m$, occurs at most $C\sum_T A_T=O(L)$ times with high
+probability by (6). For the second, \eqref{eq:be} implies
+\[
+ \limsup_{n\to\infty}\frac1L
+ \sum_{T>L^{30}}\sum_{m=M}^{m_*}\E I_{T,m}
+ \le C\sum_{m=M}^\infty m^{1/4}e^{-cm/2}.
+\]
+All sums over scales here stop at $n/\sqrt L$.
+
+For each fixed $m$, the sum of $I_{T,m}$ over the high scales divided
+by $L$ concentrates about its mean. To verify this, take two sequences
+of high scales $T<S$ with $S/T\to\infty$. Each variance tends to
+$f(0)\int U_m^2>0$ by dominated convergence. The absolute covariance
+of the two centered statistics is $O_m(\sqrt{T/S})$, by bounding one
+kernel in supremum norm and integrating the other in $L^1$, using
+$f\le2$. The joint limit is a pair of independent normals by the
+triangular-array central limit theorem: each centered summand in
+either normalized sum is bounded by $C\sqrt{S/n}=o(1)$.
+Thus the indicator covariance tends to zero, since the limiting interval
+boundaries have zero mass. Pairs with bounded dyadic separation number
+only $O(L)$ for each fixed separation. More formally, for any tolerance,
+covariances are below it for all sufficiently large $n$ and sufficiently
+large separations, or a contrary sequence would contradict the joint
+limit. Summing covariances proves the concentration assertion.
+
+It follows that the double sum of indicators divided by $L$ differs
+from its bounded mean by $o_{\PP}(1)$: truncate at fixed $M$, use the
+preceding concentration, and send $M$ to infinity using the expectation
+tail and Markov's inequality. Finally $M_T<B_0m_*$ implies
+$M_T\le B_0(2+\sum_{m=2}^{m_*}\ind\{M_T\ge B_0m\})$.
+This gives $O(L)$ points in total on the high scales with probability
+tending to one.
+
+\paragraph{The two ends.}
+Below $T_0$, Jensen's formula centered at zero applied to $F$ on the
+disk of radius $2T_0$ gives $O(L)$ zeros within radius $T_0$.
+Indeed $F(0)=-1$ and the logarithm of the maximum modulus is $O(L)$
+by (2) and the sample maximum bound.
+
+Set $t_0=n/\sqrt L$ and $R=10nL^{1/4}$. At $R$,
+\[
+   R P_n(e^{-RX}/q(X))
+   \le 2 e^{-R\min X_i/2}\,(R/2)P_n(e^{-RX/2}/q(X))
+   \le2e^{-5}
+\]
+by (1). Thus $|F(R)|\ge1/2$. On $|z-R|\le R-t_0/2$ we have
+$|F(z)|\le 1+|z|/\Re z\le1+4R/t_0$, also by (1).
+Jensen's bound on the smaller radius $R-t_0$ gives
+$O((R/t_0)\log(2R/t_0))=o(L)$ zeros there. This covers all remaining
+possible rates from $t_0$ to $1/\min X_i$. The dyadic intervals cover
+the intervening range. All exclusions used events depending only on
+the sample and the true law. This proves the theorem. \hfill$\square$
+\end{document}
