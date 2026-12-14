@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\title{A characteristic-two term in a $q$-deformed\\graphical arrangement}
+\author{Nian et al., Conjecture 13 \quad / \quad 130}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{The graph.}
+Take vertices $v_i,w_i$ indexed by $i\in\mathbb Z/7\mathbb Z$.
+Join $v_i$ to $v_{i+1}$ and join $w_i$ to the three vertices
+$v_j$ with
+\[
+                       j\in L_i=\{i,i+1,i+3\}.
+\]
+There are no other edges. The triangles are exactly
+$\{w_i,v_i,v_{i+1}\}$, since the only neighboring pair of
+cycle indices in $L_i$ is $i,i+1$. There are no larger cliques.
+
+\paragraph{Claim.}
+Put $N=q^2+q+1$ and
+$F(q)=N(N-1)(N-q-1)(N-3q)$. For a single polynomial $R$ independent
+of the characteristic,
+\[
+ \chi(\mathcal A_G^q,q^3)=(q-1)^{14}
+       \big(R(q)+{\bf1}_{\operatorname{char}\F_q=2} F(q)\big).
+\]
+Since $F(q)>0$ for every prime power $q$, this contradicts the
+polynomiality in \cite[Conjecture 13]{N}.
+
+\section{Projective assignments}
+Evaluation at $q^3$ counts the complement over $\F_{q^3}$.
+Indeed each intersection of dimension $d$ over $\F_q$ has
+$q^{3d}$ points over the extension, so the assertion follows by
+M\"obius inversion. Identify the extension with the vector space
+$\F_q^3$. By the definition of the arrangement, the vectors on
+every clique must be linearly independent. In particular all
+are nonzero. Passing to points of $\PP^2(\F_q)$ removes the
+factor $(q-1)^{14}$. Endpoints of each edge must be different
+and the three points on each triangle must be noncollinear.
+
+Let $p_i$ be the point at $v_i$, with $p_i\ne p_{i+1}$.
+There are $q^2$ points off the line through this adjacent pair.
+For $w_i$ one must also exclude $p_{i+3}$ if it is off this line.
+Thus the projective count is
+\begin{equation}\label{projective}
+ \sum_{p_i\ne p_{i+1}}\ \prod_{i=0}^6
+   \big(q^2-1+{\bf1}_{p_i,p_{i+1},p_{i+3}\ \mathrm{collinear}}\big).
+\end{equation}
+Repeated points in a triple count as collinear. The auxiliary
+vertices have no edges between them, so the choices multiply.
+
+\section{The polynomial terms}
+Expand the product and partition the seven labels by equality
+of the assigned points, omitting partitions that identify
+neighbors. Each term is a polynomial factor times a count of
+\emph{distinct} labeled points subject to specified collinearities.
+Triples with repeated labels impose no condition after identification.
+
+We give the counting argument to isolate the only possible
+exception. Merge required collinear sets whenever they share two
+or more labels. This preserves the count because two distinct
+points determine a line. Discard sets of size below three. Among
+$k\le6$ labels, each label belongs to at most
+$\lfloor(k-1)/2\rfloor\le2$ remaining sets. Indeed each such
+set uses at least two other labels, disjointly.
+
+Remove a label occurring in at most two sets. Retain the required
+collinearities of the remaining labels, including the remainders
+of the sets through the removed label. For a fixed admissible
+assignment on those labels the possible new point, before excluding
+the old points, has the following number of choices:
+\begin{itemize}
+\item $N$ if no line is required,
+\item $q+1$ if one line is required,
+\item $1+q\,{\bf1}_{\text{the two lines coincide}}$ if two
+lines are required.
+\end{itemize}
+Each required line contains at least two old labels. Coincidence
+of the two lines is the additional collinearity of their union.
+Subtract one for each old point lying on every required line.
+Each such membership test also imposes only collinearities on
+the old labels. Thus the total is a polynomial combination of
+counts on fewer labels. Starting from the empty assignment proves
+polynomiality for up to six labels, uniformly in the field.
+
+For seven distinct labels the $L_i$ form the Fano triples:
+every unordered pair occurs exactly once, since the ordered
+nonzero differences of $\{0,1,3\}$ exhaust the six nonzero
+residues. Each label occurs three times. Any proper subfamily
+has a label occurring at most twice. The same removal argument
+then reduces its count to at most six labels. The only remaining
+term in \eqref{projective} is the injective assignment with all
+seven collinearities imposed. Its coefficient is one.
+
+\section{All seven triples}
+Fully collinear assignments contribute the polynomial
+$N(q+1)q(q-1)(q-2)(q-3)(q-4)(q-5)$, since the common line is
+unique. If two prescribed lines coincide, five labels are on
+that line: every two Fano triples meet in one label, by the pair
+property and the three triples through each label. Each remaining
+label is then on a prescribed line through two of these five,
+since its three pairs of partners partition the six other labels.
+Thus in the remaining assignments the seven lines are distinct.
+No other triple can be collinear, since two different prescribed
+lines through its pairs would then coincide.
+
+The complement of $L_0=\{0,1,3\}$ is therefore a projective
+frame, with no three of $p_2,p_4,p_5,p_6$ collinear. There are
+$F(q)$ ordered frames. Choose two different points, a third off
+their line, and a fourth off the three sides of the resulting
+triangle, whose union has $3q$ points. Normalize the frame by
+a projective change of coordinates to
+\[
+            p_2=e_1,\quad p_4=e_2,\quad p_5=e_3,\quad
+            p_6=(1:1:1).
+\]
+The six triples other than $L_0$ force the intersections
+\[
+ p_0=(0:1:1),\qquad p_1=(1:1:0),\qquad p_3=(1:0:1).
+\]
+They are distinct and outside the frame. The determinant of
+the three displayed representatives has absolute integer value
+two. Hence the last collinearity holds precisely in characteristic
+two. Each frame gives exactly one such assignment in that case.
+
+This proves the claim. If a single $P_G(q,z)$ existed, its
+specialization at $z=q^3$ would agree with $(q-1)^{14}R(q)$
+on infinitely many odd prime powers, and therefore identically.
+The even prime powers contradict that identity. Failure of the
+first requirement suffices to refute the conjecture. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{N} T. Nian, S. Tsujie, R. Uchiumi and M. Yoshinaga,
+\emph{$q$-deformation of chromatic polynomials and graphical
+arrangements}, Electron. J. Combin. 33(3) (2026), P3.63,
+\href{https://doi.org/10.37236/14149}{Definition 1 and Conjecture 13}.
+\end{thebibliography}
+\end{document}
