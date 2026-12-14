@@ -113,6 +113,24 @@ By Theorem~\ref{t:browder}, $\ell^2\oplus_2\ell^4$ therefore has no weakly seque
 \end{itemize}
 \textbf{Open.} Is (P) equivalent to Browder's property for smooth reflexive spaces? Theorem~\ref{t:char} gives an intrinsic equivalent, and Corollary~\ref{c:local} a testable necessary condition.
 
+\section{Evidence on necessity: a Hilbert perturbation}
+Browder's property has two parts: behaviour at limits $x\neq0$, and $J_\mu(z_n)\rightharpoonup0$ for weakly null $(z_n)$. Property (P) only involves limits $x\ne0$. The following example shows that, at least in this case, (P) still detects a failure of the second part.
+\begin{theorem}\label{t:pert}
+Let $X=\mathbb R\oplus\ell^2$, $E(a,w)=(a^2+\|w\|^2)^{1/2}$, $S(w)=\sum_kw_k^3$, $\varepsilon=\tfrac1{50}$ and
+\[N(a,w)=E(a,w)+\varepsilon\,\frac{a\,S(w)}{E(a,w)^3}.\]
+Then: (a) $N$ is a norm, equivalent to $E$, smooth away from $0$; so $X$ is smooth and reflexive. (b) No duality map of $(X,N)$ is weakly sequentially continuous. (c) $(X,N)$ does not have (P).
+\end{theorem}
+\begin{proof}
+(a) $g=aS/E^3$ is even, $1$-homogeneous and $C^2$ off $0$. On the unit sphere $|a|\le1$, $|S|\le\|w\|_3^3\le1$, $\|\nabla S\|=3\|w\|_4^2\le3$, $\|D^2S\|=6\|w\|_\infty\le6$, $\|\nabla E^{-3}\|=3$ and $\|D^2E^{-3}\|=\|-3I+15vv^{\mathsf T}\|=12$. The product rule gives $\|D^2g\|\le6+6+18+6+12=48$. By homogeneity $D^2g(v)v=0$, so $D^2g(v)[h,h]=D^2g(v)[h_\perp,h_\perp]$, with $h_\perp$ the component orthogonal to $v$. Also $D^2E(v)[h,h]=\|h_\perp\|^2$. Hence $D^2N\ge(1-48\varepsilon)\|h_\perp\|^2\ge0$, and $N$ is convex. Finally $|g|\le E$, so $(1-\varepsilon)E\le N\le(1+\varepsilon)E$.
+(b) At $(0,e_n)$ we have $\partial_aN=S/E^3=1$ and $\nabla_wN=e_n$, so $j(0,e_n)=(\varepsilon,e_n)\rightharpoonup(\varepsilon,0)\ne0$. For a gauge $\mu$, $J_\mu(0,e_n)=\mu(1)j(0,e_n)$ does not tend weakly to $J_\mu(0)=0$, although $(0,e_n)\rightharpoonup0$.
+(c) Let $x=(0,e_1-e_2)$, $x_n=x+e_{n}$ for $n\ge3$, $y=(1,0)$, and $K=\overline{\operatorname{conv}}\{x,y,x_n\}$. Every $u\in K$ has the form $u=(\alpha,\ c(e_1-e_2)+\gamma)$ with $\alpha,c\ge0$, $\alpha+c=1$, and $\gamma\ge0$ supported on $\{n\ge3\}$. So $0\notin K$, $S(w)=\sum\gamma_n^3\ge0$, and for $v=(\alpha',w')\in K$: $\langle w,w'\rangle=2cc'+\langle\gamma,\gamma'\rangle\ge0$ and $\langle w^2,w'\rangle=\sum\gamma_n^2\gamma'_n\ge0$. Since
+\[\langle j(u),v\rangle=\frac{\alpha\alpha'+\langle w,w'\rangle}{E}+\varepsilon\Big[\frac{S}{E^3}\Big(1-\frac{3\alpha^2}{E^2}\Big)\alpha'+3\alpha\frac{\langle w^2,w'\rangle}{E^3}-3\alpha\frac{S\langle w,w'\rangle}{E^5}\Big],\]
+$S\le\|w\|^3\le E^3$ and $\alpha\le E$, the negative terms are at most $2\varepsilon\alpha'$ (and only when $\alpha\ge E/\sqrt3$) and $3\varepsilon\langle w,w'\rangle/E$. These are dominated by $\alpha\alpha'/E\ge\alpha'/\sqrt3$ and $\langle w,w'\rangle/E$. So $K$ is scalarly positive. Now $x_n\rightharpoonup x$, $N(x_n)=\sqrt3$, $N(x)=\sqrt2$, $\langle j(x_n),y\rangle=\varepsilon/3^{3/2}$ for all $n$ and $\langle j(x),y\rangle=0$. On $K_{100}$ (Lemma~\ref{l:cone}), at the point $100y$,
+\[\langle j(x_n),x_n-100y\rangle=\sqrt3-\frac{2}{3\sqrt3}=\frac{7}{3\sqrt3}<\sqrt2=\langle j(x),x-100y\rangle,\]
+because $49/27<2$. Hence $\nabla N$ is not Fan-hemicontinuous on $K_{100}$.
+\end{proof}
+So this perturbation, built to break Browder's property only at $0$, also fails (P). The failure appears along Birkhoff-orthogonal directions with $x\ne0$. This supports the conjecture that (P) is equivalent to Browder's property. The general question remains open.
+
 \begin{thebibliography}{9}
 \bibitem{B22} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in Hilbert space, Math.\ Slovaca 72 (2022), 1567--1572, doi:10.1515/ms-2022-0107.
 \bibitem{B25} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in several reflexive Banach spaces, Topol.\ Methods Nonlinear Anal.\ 66 (2025), 71--89, doi:10.12775/TMNA.2024.061.

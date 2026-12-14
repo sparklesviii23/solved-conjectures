@@ -132,4 +132,36 @@ check("l2+l4: FH fails: <grad||x_n||, x_n - y> < <grad||x||, x - y> for all n", 
 check("l2+l4: x_n and y lie in the ball B(x, ||x||/3) (scalarly positive by Lemma 1)",
       lt(d_, B_/3) and lt(t_*s_, B_/3))
 
+
+# ---------------------------------------------------------------------------
+# Part 5. Hilbert perturbation theorem: Hilbert perturbation N = E + eps a S(w)/E^3, eps = 1/50 (Browder fails at 0, (P) fails).
+# ---------------------------------------------------------------------------
+from fractions import Fraction as Fq
+check("Hilbert perturbation: convexity margin 1 - 48 eps > 0 for eps = 1/50", 1 - 48*Fq(1, 50) > 0)
+check("Hilbert perturbation: positivity margins 2 eps < 1/sqrt3 and 3 eps < 1", (2*Fq(1, 50))**2 < Fq(1, 3) and 3*Fq(1, 50) < 1)
+check("Hilbert perturbation: violation sqrt3 - 100*(eps/3^(3/2)) = 7/(3 sqrt3) < sqrt2  <=>  49/27 < 2",
+      Fq(49, 27) < 2 and 100*Fq(1, 50) == 2)
+import random as _r
+_r.seed(5)
+eps7 = 1/50
+def J7(v):
+    a = v[0]; w = v[1:]; E2 = a*a + sum(t*t for t in w); E = E2**0.5; S = sum(t**3 for t in w)
+    g = [a/E + eps7*(S/E**3 - 3*a*a*S/E**5)]
+    g += [t/E + eps7*a*(3*t*t/E**3 - 3*S*t/E**5) for t in w]
+    return g
+Fn = 6
+pts = []
+xv = [0.0, 1.0, -1.0] + [0.0]*Fn; yv = [1.0, 0.0, 0.0] + [0.0]*Fn
+pts = [xv, yv] + [[0.0, 1.0, -1.0] + [1.0 if j == i else 0.0 for j in range(Fn)] for i in range(Fn)]
+worst = 1e9
+for _ in range(100000):
+    c1 = [_r.random()**3 for _ in pts]; c2 = [_r.random()**3 for _ in pts]
+    s1, s2 = sum(c1), sum(c2)
+    u = [sum(c1[i]*pts[i][k] for i in range(len(pts)))/s1 for k in range(len(xv))]
+    v = [sum(c2[i]*pts[i][k] for i in range(len(pts)))/s2 for k in range(len(xv))]
+    worst = min(worst, sum(a*b for a, b in zip(J7(u), v)))
+check(f"Hilbert perturbation: sampled <j(u),v> >= 0 on conv K (100000 pairs, min {worst:.2e})", worst >= -1e-12)
+jxn = J7([0.0, 1.0, -1.0, 1.0] + [0.0]*(Fn-1))
+check("Hilbert perturbation: <j(x_n), y> = eps/3^(3/2), <j(x), y> = 0", abs(jxn[0] - eps7/3**1.5) < 1e-15 and J7(xv)[0] == 0.0)
+
 print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
