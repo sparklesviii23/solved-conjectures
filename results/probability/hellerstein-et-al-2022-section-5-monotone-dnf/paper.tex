@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Prb}{\mathbb P}
+\title{A monotone DNF with adaptivity gap of order at least $n/\log n$}
+\author{Hellerstein--Kletenik--Liu--Witter, Section 5 \quad / \quad 93}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+For all sufficiently large $n$ there is a monotone DNF with $n$
+relevant variables and at most $n^{1+o(1)}$ terms such that under
+independent fair bits and unit test costs an adaptive policy costs
+$O(\log n)$ in expectation, whereas every fixed test order costs
+$\Omega(n)$ in expectation. A fixed order may stop as soon as the
+value is determined.
+
+\paragraph{Construction.}
+Put $l=\log_2 n$ and set
+\[
+ m=\lceil l+l^{3/4}\rceil,\quad N=n-m,\quad
+ r=\lfloor m/\log_2 m\rfloor,\quad w=\lceil 2\log_2 m\rceil.
+\]
+Let $H\subseteq[m]$ index the ones among the first $m$ bits.
+The other $N$ bits are data bits $y_i$. Write
+\[
+ a=\lceil m/2-\sqrt m\rceil,\quad b=\lfloor m/2+\sqrt m\rfloor,
+ \qquad {\cal B}=\{S\subseteq[m]:a\le |S|\le b\}.
+\]
+For each $S\in{\cal B}$ take $m$ trials. A trial consists of $r$
+groups of $w$ distinct data indices each. Use disjoint groups
+throughout all $m$ trials for a given $S$, possible since
+$mrw=O(m^2)=o(N)$. Allow reuse between different $S$.
+A trial succeeds if every group contains a one.
+
+Fix a set $T\subseteq[m]$ of size $a-1$. The function returns one if
+at least one of the following holds:
+\begin{enumerate}
+\item $|H|>b$.
+\item Some $S\in{\cal B}$ with $S\subseteq H$ has a successful trial.
+\item $T\subseteq H$ and all $N$ data bits are one.
+\end{enumerate}
+These are monotone conditions. List the $(b+1)$-sets for the first.
+For a trial list every choice of one index per group together with $S$.
+The resulting DNF has at most
+$2^m+2^m m w^r+1=n^{1+o(1)}$ terms, since $r\log w=o(m)$.
+At $H=T$ every data bit matters. At $y=0$ the function is a
+threshold on $H$, so every first bit matters too.
+
+\paragraph{Adaptive cost for any placement.}
+Read $H$. Above the band stop. Below the band only the last
+condition can apply, and testing the conjunction when needed costs
+less than two on average. In the band use just the trials for $S=H$.
+A trial fails with probability at most $r2^{-w}\le1/m$ by a union
+bound. The trials for this $S$ are independent even after fixing $H$.
+Check trials until one succeeds, then return one. If all fail,
+read every remaining bit to decide the function exactly. Counting
+even a full $rw$ reads per trial gives conditional expected data cost
+at most
+\[
+           rw\sum_{j=0}^{m-1}m^{-j}+N m^{-m}=O(m).
+\]
+In particular, conditional on any $H$ in the band, the function is
+one with probability at least $1-m^{-m}$.
+
+\paragraph{Placement against every fixed prefix.}
+Choose an independent uniform ordered sample of $mrw$ different
+indices for each $S$ and split it into groups as above. Fix a set
+$D$ of at most $N/32$ data indices. Call $S$ covered if one of
+its trials has every group meeting $D$. This ignores the values
+read and is only a necessary condition for that trial to certify one.
+
+During exposure of the sample for $S$, the fraction of indices
+still available that are in $D$ is at most $1/16$, since the sample
+uses at most $N/2$ indices. Conditional on all earlier groups, the
+probability a new group misses $D$ is at least
+\[
+              (15/16)^w\ge \tfrac12 m^{-1/4}.
+\]
+The bound follows by exposing its $w$ indices successively and using
+$2\log_2(16/15)<1/4$. Thus the chance that $S$ is covered is at most
+\[
+        q=m\exp(-r m^{-1/4}/2)=o(\exp(-m^{2/3})).
+\]
+Here the conditional estimate bounds a whole trial by multiplication,
+and a union bound suffices across trials.
+
+Write $L=\lceil 2^m\exp(-m^{2/3})\rceil$. For the fixed $D$ the
+coverage events for distinct $S$ are independent. If at least $L$
+are covered, some $L$-set of labels is covered. Its union bound is
+\[
+        {2^m\choose L}q^L\le (e2^m q/L)^L\le 2^{-L}
+\]
+for large $n$. Since $L/N\to\infty$ by the choice of $m$, a union
+bound over at most $2^N$ choices of $D$ leaves a placement with
+fewer than $L$ covered labels for every such $D$. Fix this placement
+before choosing the order.
+
+\paragraph{Fixed-order cost.}
+Give the evaluator all first $m$ bits for free, along with the data
+indices $D$ in the first $\lfloor N/32\rfloor$ positions of its
+fixed order and their values. In the band any $S\subseteq H$ from
+the band omits at most $2\sqrt m$ elements of $H$. Thus a given $S$
+is contained in at most
+\[
+        \sum_{j\le 2\sqrt m}{m\choose j}
+                 =\exp(O(\sqrt m\log m))
+\]
+band members. Uniformity of $H$ shows that the probability of being
+in the band and containing any covered $S$ is at most
+$2^{-m}L\exp(O(\sqrt m\log m))=o(1)$, uniformly in the order.
+
+In the band without such a label, setting every unseen data bit to
+zero gives value zero. No trial can succeed and the last condition
+fails. But the actual value is one except on an event of probability
+at most $m^{-m}$ within the band, by the adaptive estimate.
+Chebyshev's inequality gives $\Prb(H\in{\cal B})\ge3/4$.
+Consequently with probability at least $3/4-o(1)$ even the augmented
+prefix does not determine the answer. The order costs $\Omega(n)$
+in expectation. Averaging gives the same bound for a randomized
+choice of order independent of the input. \hfill$\square$
+
+\smallskip\noindent\textbf{Question.}
+L. Hellerstein, D. Kletenik, N. Liu and R. T. Witter,
+\href{https://arxiv.org/abs/2208.03810}{Adaptivity Gaps for the
+Stochastic Boolean Function Evaluation Problem}, Theorem 7 and
+\S5. Index V0650.
+\end{document}
