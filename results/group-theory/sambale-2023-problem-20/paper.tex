@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A counterexample to the Gasch\"utz complement property\\[2pt]
+for $\mathrm{SmallGroup}(144,187)$}\\[6pt]
+Sambale, Problem 20 \quad / \quad 143
+\end{center}
+
+\paragraph{Claim.}
+Let $Q=Q_8$ and let $A=\mathbb F_3^2\rtimes Q$ use the natural
+action from $Q\le\mathrm{SL}_2(\mathbb F_3)$. For $N=A\times C_2$
+there is a counterexample with subgroup index five.
+
+\paragraph{The action.}
+Use additive notation over $\mathbb F_2$ for all elementary abelian
+two-groups. Write $\pi:A\to Q$ for the quotient map and identify
+$Q$ with its given copy in $A$. Take a nonzero homomorphism
+$\chi:Q\to\mathbb F_2$, possible since $Q^{\mathrm{ab}}=C_2^2$.
+For $x\in Q^5$, with coordinates numbered modulo five, put
+\[
+  f(x)=(\chi(x_i))_{i=0}^4,\qquad
+  u(x)=\sum_{i=0}^4\chi(x_i),\qquad p(x)=f(x)+u(x)\mathbf1
+\]
+where $\mathbf1$ is the all-ones vector. Let $E$ be the even-sum
+subspace of $\mathbb F_2^5$, so $p(x)\in E$ because five is odd.
+
+Use the direct product
+\[
+          D=A\times\mathbb F_2\times Q^5\times E
+\]
+with coordinates $(a,z,x,c)$. Let $\ell$ act by
+\[
+    (a,z,x,c)\longmapsto
+      \big(a,\ z+\chi(\pi(a))+u(x),\ x,\ c+p(x)\big).
+\]
+This is an involutory automorphism because the shifts are
+homomorphisms into central factors and depend only on unchanged
+coordinates. Let $\rho$ simultaneously rotate the five coordinates
+of $x,c$, fixing $a,z$. This order-five automorphism commutes with
+$\ell$ by the definitions of $u,p$. Set
+\[
+    G=D\rtimes(\langle\ell\rangle\times\langle\rho\rangle),
+       \qquad H=D\rtimes\langle\ell\rangle .
+\]
+The first two factors of $D$ give the normal subgroup $N$:
+both actions preserve it. Since $|N|=144$ and $[G:H]=5$,
+the required coprimality holds.
+
+\paragraph{A complement in $H$.}
+In $D$ take the subgroup
+\[
+                B=\{(x_0,c_0,x,c):x\in Q^5,\ c\in E\}.
+\]
+It is the graph of a homomorphism and maps bijectively to $D/N$.
+Moreover $\ell$ preserves it, since
+\[
+             c_0+\chi(x_0)+u(x)=(c+p(x))_0.
+\]
+Thus $B\rtimes\langle\ell\rangle$ maps isomorphically to $H/N$
+and is a complement.
+
+\paragraph{No complement in $G$.}
+Suppose a section $s:G/N\to G$ exists. The projection from $D$
+to $Q$ given by $(a,z,x,c)\mapsto\pi(a)$ extends to a homomorphism
+on $G$ killing $\ell,\rho$, since both actions leave $a$ unchanged.
+Compose with $s$ to get $\theta:G/N\to Q$.
+
+Inside $G/N$ use the five copies of $Q$ from the $x$ coordinate.
+The image of $\rho N$ under $\theta$ is trivial by its order.
+Thus the restrictions of $\theta$ to the five copies coincide
+under their natural identifications. Since different copies commute,
+this common image is abelian. It is an abelian quotient of $Q$,
+so its exponent divides two. In $Q$ every such subgroup lies in
+$\{1,-1\}=Q'$, on which $\chi$ vanishes.
+
+Choose $q$ with $\chi(q)=1$ and put $x=(q,q,q,q,q)$.
+Then $p(x)=0$ and $u(x)=1$. Let $v$ be the image of
+$(1,0,x,0)$ in $G/N$. It commutes there with $\ell N$, since
+the change of the $z$ coordinate vanishes in the quotient.
+Consequently $s(v)$ and $s(\ell N)$ must commute. They have the forms
+\[
+                (a,z,x,0)\qquad\text{and}\qquad
+                (b,w,1,0)\ell .
+\]
+Comparing their products in the two orders, the $z$ coordinates
+are $z+w$ and $w+z+\chi(\pi(a))+u(x)$.
+But $\pi(a)=\theta(v)$ belongs to the common abelian image above.
+Hence the two coordinates differ by one. This contradiction
+excludes a section, equivalently a complement. \hfill$\square$
+
+\medskip\noindent\small
+Source: B. Sambale, \emph{On the converse of Gasch\"utz's
+complement theorem}, \href{https://www.iazd.uni-hannover.de/fileadmin/iazd/sambale/pdfs/GaConverse.pdf}{Problem 20, p.~11}, 16 June 2023.
+\end{document}
