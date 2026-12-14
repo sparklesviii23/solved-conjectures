@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Signless Laplacian spectral radius with a fixed induced subgraph}\\[6pt]
+Li--Wang--Guo, Conjecture 1 \quad / \quad 134
+\end{center}
+
+\paragraph{Theorem.}
+Let $G$ be a finite simple graph and $H$ a nonempty induced
+subgraph. Write $t=|E(G)|-|E(H)|$. For some $v\in V(H)$,
+\[
+           q(G)\le q(H_v^t),
+\]
+where $q$ is the largest eigenvalue of the signless Laplacian
+and $H_v^t$ is obtained by attaching $t$ new leaves at $v$.
+
+\paragraph{Proof.}
+If $t=0$, the extra vertices are isolated. Assume $t>0$.
+Let $B$ be the unsigned vertex by edge incidence matrix of $G$.
+Each column has a one at both endpoints.
+Then $BB^T=D+A$, with $D$ the degree matrix and $A$ the
+adjacency matrix. The squared Euclidean operator norm of $B$
+equals $q(G)$. Choose a real unit vector on the edges attaining
+this squared norm. One may take the vector nonnegative by taking absolute values, since $B$ is entrywise nonnegative.
+
+Split the input into $x$ on $E(H)$ and $y$ on the $t$ other
+edges. Write $u=B_H x$ extended by zeros outside $H$,
+where $B_H$ is the incidence matrix of $H$.
+Write $b_i$ for the column of the $i$th other edge.
+Choose $v\in V(H)$ maximizing $|u_v|$. Since $H$ is induced,
+each other edge has at most one endpoint in $H$. Thus
+$|u^Tb_i|\le |u_v|$. Simplicity gives
+$\|b_i\|^2=2$ and $|b_i^Tb_j|\le1$ for $i\ne j$,
+since distinct edges share at most one endpoint. Consequently
+\begin{align*}
+ q(G)
+ &=\left\|u+\sum_{i=1}^t y_i b_i\right\|^2\\
+ &\le\|u\|^2+2|u_v|\sum_i|y_i|+
+              2\sum_i y_i^2+2\sum_{i<j}|y_i y_j|\\
+ &=\|u\|^2+2|u_v|\|y\|_1+\|y\|_2^2+\|y\|_1^2 .
+\end{align*}
+
+On $H_v^t$ retain $x$ on the old edges and give the new edges
+weights $|y_i|$. Here $u_v$ is nonnegative.
+The contribution at $v$ now has absolute value
+$|u_v|+\|y\|_1$. Each new leaf contributes $y_i^2$ to the
+squared norm, and all other old coordinates stay fixed.
+Thus the squared output norm equals the last displayed upper
+bound. The input still has norm one, so this value is at most
+$q(H_v^t)$. \hfill$\square$
+
+\paragraph{Source.}
+W.-J. Li, Z. Wang and J.-M. Guo,
+\emph{The (Signless) Laplacian Spectral Radius with a Fixed
+Induced Subgraph of a Graph}, Electron. J. Combin. (2026),
+\href{https://doi.org/10.37236/12935}{Conjecture 1, p.~3}.
+\end{document}
