@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\M}{\mathcal M}
+\title{A finite equivalence criterion for simple graphical continuous Lyapunov models}
+\author{Am\'endola et al., Problem 5.6 \quad / \quad 101}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Setting.}
+Graphs on $n$ labeled vertices have all loops and at most one arrow
+per pair of distinct vertices. The space $L_G$ consists of matrices
+supported on $G$, with $j\to i$ permitting entry $(i,j)$.
+The model $\M_{G,C}$ consists of positive definite $\Sigma$ solving
+$A\Sigma+\Sigma A^\top=-C$ for some Hurwitz $A\in L_G$.
+Assume $C$ positive diagonal. Conjugating $A$ by $C^{-1/2}$ and
+replacing $\Sigma$ by $C^{-1/2}\Sigma C^{-1/2}$ preserves supports
+and reduces both models to $C=I$.
+
+\paragraph{Criterion.}
+Write $N=n(n+1)/2$ and $D=N(N-1)+1$. Complete $H$ arbitrarily
+to a tournament $T$ with loops. For a symmetric matrix $Z$, let
+$R_T(Z)$ keep the orientation permitted by $T$ on each off-diagonal
+pair, set the other entry to zero, and halve the diagonal. Thus
+$R_T(Z)+R_T(Z)^\top=Z$.
+
+Form the matrix $X$ with one distinct indeterminate per permitted
+entry of $G$, including the loops, and zeros elsewhere. Starting at
+$S_0=I$, compute for $r=1,\ldots,D$
+\begin{align*}
+ S_r &= (X S_{r-1}+S_{r-1} X^\top)/2,\\
+ B_r &= R_T\left(2S_r-
+       \sum_{j=1}^{r-1}(B_j S_{r-j}+S_{r-j}B_j^\top)\right).
+\end{align*}
+All entries are homogeneous polynomials of degree $r$ with rational
+coefficients.
+
+\medskip\noindent\textbf{Theorem.}
+$\M_{G,C}=\M_{H,C}$ if and only if
+\begin{enumerate}
+\item the undirected skeletons are identical, and
+\item every entry of every $B_r$, $1\le r\le D$, on an arrow
+of $T$ absent from $H$ is the zero polynomial.
+\end{enumerate}
+Only one direction of the test is needed. The answer is independent
+of the completion. Expanding in monomials gives a deterministic
+criterion using just the two graphs, with no stability or positivity
+test over a continuum.
+
+\paragraph{Invertibility and geometry.}
+For positive definite $S$, the map $A\mapsto AS+SA^\top$ on
+$L_T$ is an isomorphism onto $\sym_n$. Indeed, in its kernel
+$S^{-1/2}AS^{1/2}$ is skew-symmetric, so $\tr(A^2)\le0$, with
+equality only at zero. But the lack of opposite arrows gives
+$\tr(A^2)=\sum_i A_{ii}^2\ge0$. Both spaces have dimension $N$.
+This also gives injectivity for every subgraph.
+
+Use $S=2\Sigma$, so the right side is $-2I$. The unique tournament
+solution $A_T(S)$ is continuous in positive definite $S$ and
+Hurwitz: the symmetric part of $S^{-1/2}A_T(S)S^{1/2}$ is
+$-S^{-1}$. Thus the scaled $H$ model is relatively closed in the
+positive definite cone, being the zero set of the missing entries
+of $A_T(S)$. The same holds for $G$.
+
+Conversely, for Hurwitz $A$ the linear map on $\sym_n$ sending
+$S$ to $AS+SA^\top$ is invertible: in its kernel
+$e^{tA}S e^{tA^\top}=S$ for all $t$, and the left side tends to
+zero. The solution with right side $-2I$ is positive definite
+by the integral $2\int_0^\infty e^{tA}e^{tA^\top}\,dt$.
+Thus the scaled model is homeomorphic to the open set of Hurwitz
+matrices in its support space, using the tournament inverse for
+continuity in the reverse direction. This open set is path connected
+by the segments from $A$ to $-I$, as is seen on the eigenvalues.
+
+\paragraph{Finite degree and exactness.}
+Use $A=-I+X$ and regard $X$ first as small real entries near zero.
+Then the solution $S$ satisfies
+\[
+           2S-XS-SX^\top=2I.
+\]
+Write $A_T(S)=-I+B$. Equating degrees in the two linear systems
+for $S$ and $B$ gives exactly the displayed recurrences, with
+constant terms $I$ and $0$ respectively. Both systems are
+nonsingular at the origin.
+
+By Cramer's rule write $S=P/\Delta$ with $\deg\Delta\le N$,
+$\deg P_{ij}\le N-1$. Indeed the first system has $N$ rows,
+affine coefficients and constant right side. The second system is
+\[
+                    BP+PB^\top=2(P-\Delta I).
+\]
+Its unknowns are the $N$ entries permitted by $T$. After replacing
+one column by the right side, the determinant has degree at most
+$(N-1)^2+N=D$. The denominator is nonzero at zero and throughout
+the Hurwitz region by the invertibility facts above. Hence an
+entry of $B$ vanishes identically if its terms through degree $D$
+vanish: multiply by the denominator and compare the numerator
+through its full degree.
+
+Equality of models forces the missing entries to vanish in a
+neighborhood of zero, hence in all degrees. It also forces
+identical skeletons. Indeed $B_1=R_T(X+X^\top)$ detects any
+arrow of $G$ whose pair is missing from $H$, and the reverse
+inclusion gives the other direction. Conversely condition 2
+makes the missing entries vanish on the entire Hurwitz region,
+giving inclusion of the scaled $G$ model in the scaled $H$ model.
+By condition 1 the support dimensions agree. In the homeomorphic
+coordinates above this inclusion is a continuous injection between
+open sets of the same Euclidean dimension. Invariance of domain
+makes its image open. It is also relatively closed and nonempty,
+so connectedness gives equality. This proves the theorem.
+\hfill$\square$
+
+\paragraph{Randomized test.}
+After checking the skeletons, independently assign each variable
+a uniform value in $\{1,\ldots,2D\}/(4Dn)$. The maximum absolute
+row sum of $X$ is at most $1/2$, so $-I+X$ is Hurwitz. Solve the
+two rational linear systems and reject equality if a missing
+entry is nonzero. Equal models always pass. Otherwise at least
+one numerator is a nonzero polynomial of degree at most $D$, and
+the polynomial grid bound gives false acceptance probability at
+most $1/2$. This bound follows by induction on variables, applying
+the univariate root bound and accounting for vanishing of the
+leading coefficient. Repeat independently $b$ times for error at
+most $2^{-b}$. Entry bit lengths are polynomial by the determinant
+bounds for the two successive systems, so exact rational elimination
+takes polynomial bit time in $n,b$.
+
+\paragraph{Examples.}
+All tournaments have the full model, including cyclic tournaments.
+In contrast, take arrows $1\to2\to3\to4$ and $2\to4$ besides the
+loops, and reverse $3\to4$. The two endpoints of the reversed edge
+have identical closed neighborhoods. In the first graph take $X$
+with $X_{11}=X_{21}=X_{32}=X_{43}=1$, other entries zero, as a
+direction for the homogeneous recurrence. Complete the second graph
+by $1\to3,1\to4$. The fourth coefficient at the missing entry
+$(4,1)$ is $1/8$, distinguishing the models. The direction is
+used for coefficients only, equivalently by substituting $tX$
+near $t=0$.
+
+\smallskip\noindent\textbf{Question.} C. Am\'endola, T. Boege,
+B. Hollering and P. Misra,
+\href{https://arxiv.org/abs/2510.04985}{Structural Identifiability
+of Graphical Continuous Lyapunov Models}, Problem 5.6. Index V0715.
+\end{document}
