@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\D}{\mathbb D}
+\newcommand{\eps}{\varepsilon}
+\title{Packing dimension of planar harmonic measure\\in the simply connected case}
+\author{Badger, Challenge 5b \quad / \quad 119}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $\Omega$ be a bounded simply connected plane domain and $x\in\Omega$.
+There is a Borel set of full harmonic measure $\omega_\Omega^x$ with
+packing dimension at most one. Every Borel set of positive harmonic
+measure has Hausdorff dimension at least one. Thus both the full-measure
+and the positive-measure definitions give packing dimension one.
+The second assertion is the familiar lower bound from Makarov's theorem.
+A disk estimate below proves it here as well.
+
+\section{Control on radii}
+Take a conformal bijection $f:\D\to\Omega$ with $f(0)=x$. Write
+$g=\log(f'/f'(0))$, with the branch that vanishes at zero.
+The classical second coefficient bound for univalent functions gives
+\[
+ |(1-|z|^2)g'(z)-2\bar z|\le4,\qquad
+ |g'(z)|\le 6/(1-|z|^2).
+\]
+Indeed, precompose $f$ with $(z+w)/(1+\bar z w)$ and normalize the
+value and derivative at $w=0$ to zero and one. The second derivative
+at zero is the first expression inside the absolute value.
+
+Let $m$ be normalized length on the circle. From Parseval's identity,
+or by integrating each term in the Taylor series of $g$, one has
+\[
+ \int |g(r\zeta)|^2\,dm(\zeta)
+ =4\int_0^r t\log(r/t)\int |g'(t\zeta)|^2\,dm(\zeta)\,dt
+ \le 144\log\frac1{1-r}.
+\]
+In fact $t\log(r/t)\le r-t\le1-t$. Take $r_j=1-2^{-j^2}$.
+For each $\eta>0$ the measures of the sets
+$|g(r_j\zeta)|>\eta j^2$ sum to a finite number by Chebyshev's
+inequality. Borel--Cantelli with $\eta=1/k$, $k\ge1$, gives
+$g(r_j\zeta)=o(j^2)$ almost everywhere. Between $r_j$ and $r_{j+1}$
+the derivative estimate allows change at most
+$6(2j+1)\log 2$. Consequently
+\[
+ \log |f'(r\zeta)|=o\!\left(\log\frac1{1-r}\right)
+ \quad\text{for }m\text{-almost every }\zeta,\quad r\uparrow1.
+\]
+
+Fix $0<\eps<1/4$. For each integer $M\ge2$ let $K_M$ consist of
+the angles, identified with points $\zeta$ on the circle, for which
+\begin{equation}\label{good}
+ h^\eps\le |f'((1-h)\zeta)|\le h^{-\eps}
+ \quad\text{for all }0<h\le1/M .
+\end{equation}
+These sets are compact, increasing, and their union has full length.
+Radial integration gives a continuous limit $F$ on each $K_M$ and
+\begin{equation}\label{tail}
+ |F(\zeta)-f((1-h)\zeta)|\le h^{1-\eps}/(1-\eps).
+\end{equation}
+The limit belongs to the boundary by continuity of the inverse
+inside $\Omega$. Define $F$ arbitrarily at the remaining null set.
+Then $F_*m=\omega_\Omega^x$. Indeed, the exit distribution from
+$f(r\D)$ is the pushforward by $f(r\,\cdot)$ by conformal invariance.
+The exit times increase to the exit time from $\Omega$ since each
+compact initial path before exit lies in some $f(r\D)$. Boundedness
+gives finite exit time almost surely. Continuity of Brownian paths
+and bounded convergence against continuous test functions prove
+the identity.
+
+\section{Upper bound}
+Take $\zeta,\xi\in K_M$ at angular distance $h\le1/M$.
+The arc between $(1-h)\zeta$ and $(1-h)\xi$ has length at most $h$.
+Along it $|g'|\le 6/h$, hence $|f'|\le e^6 h^{-\eps}$ there by
+\eqref{good} at just one endpoint. Adding \eqref{tail} at both ends
+gives
+\[
+ |F(\zeta)-F(\xi)|\le (e^6+2/(1-\eps))h^{1-\eps}.
+\]
+Cover the circle by $O(1/h)$ arcs of length at most $h$ and use one
+image ball for each nonempty intersection with $K_M$. Thus the upper
+box dimension of $F(K_M)$ is at most $1/(1-\eps)$. Packing dimension
+is bounded by upper box dimension on bounded sets and is countably
+stable. The Borel set $\bigcup_M F(K_M)$ has full harmonic measure
+and packing dimension at most $1/(1-\eps)$. Intersect these full
+sets over a sequence $\eps\downarrow0$ to get the required set.
+
+\section{Lower bound}
+Write $\nu_M=F_*(m|_{K_M})$. Let $B(w,h)$ be any disk with
+$0<h\le1/M$. Choose a maximal set of angles separated by at least
+$h$ in $K_M\cap F^{-1}(B(w,h))$, and let $N$ be its size.
+At the points $z=(1-h)\zeta$ for these angles the disks $B(z,h/10)$
+are disjoint in $\D$. Indeed the separation of centers is at least
+$2(1-h)h/\pi\ge h/\pi$. Univalence and the Koebe quarter theorem
+give disjoint image disks centered at $f(z)$ of radius at least
+$h^{1+\eps}/40$. By \eqref{tail} the disks of exactly that radius
+lie in $B(w,4h^{1-\eps})$. Area comparison and maximality give
+\[
+ N\le 160^2h^{-4\eps},\qquad
+ \nu_M(B(w,h))\le Nh/\pi\le C h^{1-4\eps}.
+\]
+Every Borel set of positive harmonic measure has positive $\nu_M$
+measure for some $M$. Applying the last estimate to any cover by
+small disks shows that its Hausdorff dimension is at least
+$1-4\eps$. Letting $\eps\downarrow0$ and using
+$\dim_H\le\dim_P$ completes the proof. \hfill$\square$
+
+\paragraph{Source.}
+M. Badger, \emph{Six Challenges on the Dimension of Harmonic Measure},
+\href{https://tangentmeasure.com/talk/dc299999\%20web.pdf}{slides 3 and 15},
+Challenge 5b.
+\end{document}
