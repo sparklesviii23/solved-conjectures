@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Om}{\Omega}
+\title{Prescribing the Hardy and Bergman numbers\\of a plane domain}
+\author{Cruz-Zamorano, Question 3.15 \quad / \quad 118}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+For each $0\le p\le q\le+\infty$ there is a proper domain $\Om$ in
+$\C$ with $h(\Om)=p$ and $b(\Om)=q$ in the notation of \cite{cz}.
+The construction uses two different restrictions on passage through
+an annulus. Removing points affects its hyperbolic metric but does
+not change the probability of Brownian passage.
+
+\section{Two tests}
+The Hardy number is the supremum of the exponents $t>0$ for which
+every holomorphic map $\D\to\Om$ belongs to $H^t$, with zero included
+in the supremum. Suppose $0\in\Om$. By the harmonic measure formula
+of Ess\'en in the form of Kim and Sugawa \cite[Theorem 3.7]{cz},
+\[
+ h(\Om)=\liminf_{R\to\infty}
+ \frac{-\log\omega_R}{\log R}.
+\]
+Here $\omega_R$ is the probability that planar Brownian motion from
+zero reaches the circle of radius $R$ before leaving $\Om$, counting
+a tie on the circle. Equivalently, use the outer circular boundary
+of the component of $\Om\cap R\D$ containing zero. For polar complement
+the number is zero. Only circles in gaps between closed obstacles
+will be needed below.
+
+Use the hyperbolic metric of curvature $-1$, with density
+$\lambda_{\D}(z)=2/(1-|z|^2)$. For an unbounded hyperbolic domain
+containing zero put
+\[
+ m(R)=\inf_{w\in\Om,\ |w|=R} d_{\Om}(0,w).
+\]
+Then
+\begin{equation}\label{test}
+ b(\Om)=\liminf_{R\to\infty}m(R)/\log R.
+\end{equation}
+Indeed, $b(\Om)$ is the infimum over holomorphic $f:\D\to\Om$
+of the supremum of $t/(\alpha+2)$ for which $t>0,\ \alpha>-1$ and
+$\int_\D |f|^t(1-|z|^2)^\alpha\,dA<\infty$, with zero again included.
+For $0<c$ below the right side of \eqref{test}, Schwarz--Pick and
+the triangle inequality give
+\[
+ c\log|f(z)|\le d_\Om(0,f(0))+\log\frac{1+|z|}{1-|z|}
+\]
+when $|f(z)|$ is large. Thus the integral converges for
+$t<c(\alpha+1)$. Send $\alpha$ to infinity to get $b(\Om)\ge c$.
+
+Conversely, take a universal covering $f$ with $f(0)=0$.
+The submean inequality on disks of radius $(1-|z|)/2$ shows that
+each finite integral gives
+$|f(z)|^t\le C(1-|z|)^{-(\alpha+2)}$, since the weight on such a
+disk is comparable to $(1-|z|)^\alpha$. Thus
+$d_\D(0,z)\ge (t/(\alpha+2))\log|f(z)|-O(1)$.
+Lift paths from zero to $w$ starting at zero. Their lengths are
+preserved, so the infimum over the fiber gives $d_\Om(0,w)$.
+This proves the other inequality, also when the limit inferior
+is zero.
+
+\section{The domain}
+If $p=\infty$, take $\D$. Otherwise choose a finite
+$L>\max(1,p)$, also larger than $q$ if $q$ is finite.
+Use $s=\log|z|$ and $\theta=\arg z$ modulo $2\pi$, with
+$|\theta|$ the distance to angle zero. Put $a=\pi/L$.
+Remove $-1,-2$ from the plane to ensure hyperbolicity.
+For $n=1,2,\ldots$ divide the interval
+$[s_n,s_{n+1}]$, where $s_n=2+n(n-1)/2$, into three successive
+pieces of lengths
+\[
+ \ell_n=pn/L,\qquad
+ u_n=\begin{cases}(q-p)n/L & q<\infty,\\ n-\ell_n & q=\infty,\end{cases}
+ \qquad v_n=n-\ell_n-u_n .
+\]
+Ignore every piece of zero length, including its endpoints.
+\begin{enumerate}
+\item On the first closed piece remove the closed angular band
+$|\theta|\ge a/2$. This gives a passage of width $a$.
+\item On the second closed piece remove a finite $1/n$-net of the
+part with $|\theta|\ge a_n/2$, using points of that part only.
+Here $a_n=a$ if $q<\infty$ and $a_n=a/n$ otherwise.
+Use the flat metric on the logarithmic cylinder.
+\item Make no further deletions on the third piece.
+\end{enumerate}
+The deletions are locally finite closed sets. Before the point
+deletions the remaining open set is connected, since every remaining
+arc can be joined to the positive ray. A locally finite set of
+points does not disconnect a plane domain, by small detours along
+any compact path. Hence the remainder $\Om$ is a domain and contains
+zero and the positive ray.
+
+\section{Hyperbolic distance}
+In a piece of the first or second kind discard a margin of length
+$\sqrt n$ at each end. Uniformly on the remaining part in $\Om$,
+\begin{equation}\label{density}
+ |z|\lambda_\Om(z)\ge L-o(1)
+\end{equation}
+for fixed aperture $a$. For the second kind with $q=\infty$ the
+left side tends uniformly to infinity.
+
+To see this, take any sequence of such points with $n\to\infty$,
+scale each domain by $1/|z|$, and let $f_n$ be its covering map
+from the disk centered over $z/|z|$. Then
+$|f_n'(0)|=2/(|z|\lambda_\Om(z))$. Every fixed nonzero point
+strictly outside the closed limiting sector is a limit of omitted
+values of these maps. This follows from the margins and the mesh
+bound. Use two such distinct values and infinity to apply Montel's
+theorem, by normalizing the two moving finite values with affine
+maps converging to a nonsingular affine map. A subsequential limit
+is finite at zero, hence holomorphic by local uniform spherical
+convergence and Hurwitz applied to reciprocals near any putative
+pole. A nonconstant limit must omit each of the indicated points
+by Hurwitz, and therefore maps into the open sector by openness.
+When $a_n\to0$, a nonconstant limit is impossible. Otherwise the
+sector has density
+$L/(|w|\cos(L\arg w))$ by the power map to the right half-plane.
+Schwarz--Pick at zero gives $|f'(0)|\le 2/L$ for the limit.
+A constant limit has derivative zero. Applying this argument to
+any sequence violating the claimed bounds proves uniformity.
+
+Every path to log radius $s_{N+1}$ crosses the pieces in the
+first $N$ blocks. On each crossing $|dz|/|z|\ge |ds|$.
+For finite $q$, integration of \eqref{density} thus gives a lower
+bound of $L\sum_{n\le N}(\ell_n+u_n)-o(N^2)$ for the distance.
+Indeed the discarded lengths total $O(N^{3/2})$, and a sequence
+$o(1)$ weighted by $n$ sums to $o(N^2)$. For infinite $q$ the
+second pieces occupy a fixed positive fraction of the length
+and give distance divided by $s_{N+1}$ tending to infinity.
+
+For finite $q$ the whole sector $|\theta|<a/2$ lies in $\Om$.
+Along the positive ray the cost per unit $s$ is at most $L$.
+On a third piece at distance at least $\sqrt n$ from each end,
+the map $\zeta\mapsto \exp(s+\sqrt n\,\zeta)$ from the disk
+gives cost at most $2/\sqrt n$ by Schwarz--Pick. The ray from
+$0$ to $e^2$ has finite cost. This proves the matching upper bound
+$L\sum_{n\le N}(\ell_n+u_n)+o(N^2)$.
+The distance to circles is nondecreasing by path crossing, and
+$s_{N+1}/s_N\to1$. Equation \eqref{test} now gives $b(\Om)=q$.
+
+\section{Harmonic measure}
+Brownian motion avoids all deleted points almost surely, since
+there are countably many. If $p=0$ the complement is polar, so
+$h(\Om)=0$. Suppose $p>0$. Write $A=s_n$, $B=A+\ell_n$ and
+$g_n=s_{n+1}-B$. Both $\ell_n$ and $g_n$ tend to infinity.
+In a bounded log-radius interval away from the origin, conformal
+invariance represents the path up to a time change by independent
+Brownian coordinates in $s$ and $\theta$, the latter taken modulo
+$2\pi$. Let $J=\{|\theta|\le a/4\}$.
+
+Here are uniform passage estimates for large $n$. In a rectangle
+$(0,D)\times(0,a)$ the probability from $(x,y)$ of exiting at
+the right through a subinterval $I$ of the side is
+\[
+ \sum_{j\ge1} c_j\sin(jLy)
+ \frac{\sinh(jLx)}{\sinh(jLD)},\qquad
+ c_j=\frac2a\int_I\sin(jLt)\,dt .
+\]
+This follows by the sine series solution of the Dirichlet problem.
+At $x=1$ the first term is $O(e^{-LD})$ and the remaining sum
+is $O(e^{-2LD})$ uniformly, by $|c_j|\le2$ and a geometric sum.
+For the middle half of the side and $y$ in the middle half,
+the first term is at least $c e^{-LD}$ with $c>0$ independent of
+$D$ for large $D$.
+
+\begin{itemize}
+\item From the first hit of $A+1$, the probability of ever
+reaching $B$ alive is at most $C e^{-L\ell_n}$. In the rectangle
+$(A,B)\times(-a/2,a/2)$ a single trial has this upper bound.
+On exiting to the left, success requires another visit to $A+1$.
+At each trial the probability of hitting a horizontal side first
+is at least a fixed $\delta>0$. For example, the first coordinate
+can stay in $(A,A+2)$ for one unit of time while the other moves
+by more than $a$ in that time. The strong Markov property bounds
+the sum over trials by the single-trial bound divided by $\delta$.
+\item From $A-1$ with angle in $J$, the probability of reaching
+$B+1$ in $J$ is at least $c e^{-L\ell_n}$. Restrict the path to
+the narrower allowed region given by the rectangle from $A-2$
+to $B+1$ with angular width $a$. Apply the lower estimate with
+$D=\ell_n+3$. The neighboring gaps permit these extensions.
+\item From $B+1$ one can reach $s_{n+1}-1$ in $J$ before returning
+to $B$ with probability at least $c'/g_n$. For the radial coordinate
+first require one time unit in $(B,B+3)$ ending in $[B+1,B+2]$.
+This has a fixed positive probability. The one-dimensional hitting
+formula then gives probability at least $1/(g_n-1)$ to hit the
+target before $B$. The angular transition density on the circle
+has a positive uniform lower bound for all times at least one,
+by positivity at time one and the semigroup law. Condition on
+the radial path to use this bound.
+\end{itemize}
+
+Choose a fixed large $n_0$. There is positive probability to
+reach $s_{n_0}-1$ in $J$ from the origin, for example along a
+thin tube about the positive ray. Multiply the estimates by the
+strong Markov property, using only the first bound for the upper
+estimate. For $R_N=\exp(s_{N+1}-1)$ this gives
+\[
+ -\log\omega_{R_N}=L\sum_{n=n_0}^N\ell_n+O(N\log N).
+\]
+Indeed the total extra cost of the gaps is at most a constant
+per gap plus $\sum\log g_n$. Since $\log R_N\sim N^2/2$ and
+the probability is nonincreasing with $R$, the Hardy number
+is $p$. This completes the construction. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{cz} F. J. Cruz-Zamorano, \emph{A problem on spaces of
+holomorphic maps and the geometry of image domains},
+Question 3.15 and Theorem 3.7.
+\href{https://doi.org/10.1515/conop-2025-0013}{doi:10.1515/conop-2025-0013}.
+\end{thebibliography}
+\end{document}
