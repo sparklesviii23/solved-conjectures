@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\title{A uniform limit for partial pivoting with iid real entries}
+\author{Gunawan, Peca-Medlin and Zhong, Conjecture 1 (iid case) \quad / \quad 79}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let the entries of an $n$ by $n$ matrix be independent copies of a fixed
+nonconstant real random variable $X$. Use exact Gaussian elimination
+with partial pivoting, selecting the first current row of largest absolute
+value in the active column. For a zero active column take the first active
+row and skip the update. Let $\sigma(j)$ be the original label of the
+row placed at position $j$. Then
+\[
+             \frac1n\sum_{j=1}^n\delta_{(j/n,\sigma(j)/n)}
+             \ \longrightarrow\ \mathrm{Leb}_{[0,1]^2}
+\]
+weakly in probability. Inverting the permutation exchanges the coordinates
+and gives the same conclusion. No moment assumption is needed.
+
+\paragraph{Strategy.}
+A tie can bias the order of the rows. To test a tie, leave out a losing
+row and compare its residual with the maximum in the other rows.
+The coefficients of this residual depend on the previous pivots. We
+first bound the probability of a large atom for a dense normal to
+\emph{any} candidate set of pivot rows. We handle sparse normals only
+for actually selected rows, using the independence of the next column.
+
+\paragraph{Notation.}
+Put $q=\sup_x\Prb(X=x)<1$. For independent copies $X_i$ write
+$\rho(v)=\sup_x\Prb(\sum v_iX_i=x)$.
+A vector of independent copies in $\R^l$ lies in any fixed subspace of
+codimension $s$ with probability at most $q^s$. Indeed $s$ coordinates
+are determined by the others. All constants below may depend on the law.
+
+\begin{lemma}
+Fix $\beta>0$. For a $k$ by $l=k+1$ iid matrix of rank $k$ consider
+a nonzero normal $v$ to its rows. The probability that the rank is $k$,
+$|\supp v|\ge\beta l$ and $\rho(v)\ge l^{-6}$ is at most
+$\exp(-c l\log l)$ for all sufficiently large $l$, with $c>0$.
+\end{lemma}
+\begin{proof}
+If $X$ has at most one atom, the concentration is at most $q^{|\supp v|}$,
+by conditioning on which entries come from the atom. Otherwise choose
+two atoms at distance $b>0$ with masses $p_1,p_2$.
+\newpage
+For $\phi(s)=\E e^{isX}$, expansion using an independent copy gives
+$1-|\phi(s)|^2\ge 2p_1p_2(1-\cos(bs))$. Hence
+\[
+ |\phi(s)|\le 1-\mu+\mu\cos(bs),\qquad \mu=p_1p_2\le1/4 .
+\]
+The right side is nonnegative. It is the characteristic function of
+$b\eta$, where $\eta$ equals zero with probability $1-\mu$ and takes
+each sign with probability $\mu/2$. Multiply over coordinates with
+arguments $sv_i$. Average over $[-T,T]$ after inserting the phase
+$e^{-isx}$ on the left before taking the absolute value of the average.
+Bounded convergence of the averaged exponentials as $T\to\infty$ gives
+\[
+              \rho(v)\le\Prb\Big(\sum_i\eta_i v_i=0\Big)
+\]
+for independent copies $\eta_i$. This step applies also to mixed laws.
+
+Fix $0<\delta<\min(\beta/2,1/100)$. Divide the possible concentrations
+into dyadic intervals $a\le\rho(v)<2a$ with $a\ge l^{-6}/2$.
+Use Nguyen and Vu [2, Theorems 2.1 and 2.4] in the torsion-free additive
+group of reals, with exceptional fraction $\delta$ and exponent 7.
+Their condition (5) holds since
+$0\le1-\mu+\mu\cos(2\pi x)\le\exp(-8\mu\|x\|^2)$
+where $\|x\|$ denotes distance to the nearest integer.
+The theorem gives a proper symmetric generalized arithmetic progression
+of rank $r=O(1)$ containing all but at most $\delta l$ coordinates,
+with volume at most $C a^{-1}l^{-r/2}$. Its rank is at least one since
+a rank zero symmetric progression contains only zero.
+
+For clarity, count subspaces, without discretizing real generators.
+The progression has terms $\sum_{j=1}^r z_j g_j$ with $|z_j|\le L_j$
+integral, and $\prod_j(2L_j+1)\le C a^{-1}l^{-1/2}$.
+There are polynomially many choices of rank and integer side lengths.
+Choose the exceptional positions and a coefficient tuple at each
+remaining position. Let the $g_j$ and the exceptional entries vary freely.
+This covers all candidates by at most
+\[
+       l^{O(1)}2^l(C a^{-1}l^{-1/2})^l
+\]
+linear subspaces, each of dimension $d\le\delta l+O(1)$.
+A nonempty choice of progression has volume at least one.
+
+On any such subspace of positive dimension containing the normal, the
+row functionals have rank $d-1$, since the entire kernel has dimension
+one. Choose $d-1$ rows whose restrictions determine the normal line.
+Conditional on these rows the line is fixed. If it has concentration
+in the desired interval, the remaining rows annihilate it with probability
+at most $(2a)^{l-d}$. This uses the original independent rows, with
+no conditioning on full rank. Union over at most $2^k$ row choices.
+\newpage
+The resulting bound per interval is at most
+$e^{O(l)}l^{-l/2}a^{-d}\le e^{O(l)}l^{-l/2+6\delta l+O(1)}$.
+Summing over $O(\log l)$ intervals proves the lemma.
+\end{proof}
+
+\paragraph{The middle steps.}
+Put $m=\lceil n/\log n\rceil$ for large $n$. With probability tending to
+one the first $n-m$ columns have full column rank. Expose successive
+columns and sum the subspace bounds $\sum_{j=0}^{n-m-1}q^{n-j}$.
+On this event all corresponding pivots are nonzero.
+
+Fix a row label $i$. Run elimination with that row replaced by a vacant
+slot. Ignore the slot in all comparisons, moving it under swaps just
+as a row would move. Stop this auxiliary run if a pivot is zero.
+All its decisions are independent of row $i$. Until that row wins a
+pivot, the other rows and their positions agree with the original run
+whenever the original pivots are nonzero. This holds even after a lost
+tie, because removal of a loser leaves the first maximizer unchanged.
+
+For $m\le k<n-m$, suppose the auxiliary run has completed $k$ nonzero
+pivots. Let $B$ be the invertible block on the chosen original rows
+and first $k$ columns, and $y$ their original column $k+1$.
+For any remaining original row $x$ the active entry is
+\[
+             x_{k+1}-x_{1:k}B^{-1}y.
+\]
+Indeed elimination subtracts the unique combination of the pivot rows
+that cancels its first $k$ entries. Put $v=(-B^{-1}y,1)$ as a column.
+
+Conditional on the first $k$ columns of the auxiliary run's input, the
+pivot rows are fixed and $y$ still has iid entries. The probability
+that $B^{-1}y$ is supported on at most $\beta(k+1)$ positions is at most
+\[
+       \sum_{s\le\beta(k+1)}\binom{k}{s} q^{k-s}\le e^{-c'k}
+\]
+for sufficiently small fixed $\beta>0$, by the subspace bound on each
+span of $s$ columns of $B$ and $\binom{k}{s}\le(ek/s)^s$ for $s>0$.
+If $q=0$ the sum is zero. This also covers a normal with fewer than
+$\beta(k+1)$ nonzero entries.
+
+For dense normals, union over all $\binom nk$ choices of original rows
+in the first $k+1$ columns and apply Lemma 1. The factor
+$\binom nk\le(en/k)^k$ has logarithm $O(k\log\log n)$ in this range.
+Thus, even after summing over $i,k$, the probability of any defined
+normal with $\rho(v)\ge(k+1)^{-6}$ tends to zero.
+\newpage
+Given the other rows, let $M$ be the largest absolute active entry in
+the auxiliary run at step $k+1$. If row $i$ loses a tie for the maximum
+at that step in the original run with all previous pivots nonzero,
+then $|x_{1:k+1}v|=M$ for the omitted row. For each fixed auxiliary
+input with a good normal this has probability at most $2(k+1)^{-6}$.
+We do not condition the omitted row on survival. Summing these bounds
+over $i,k$ costs at most $2n^2m^{-6}=o(1)$. Every tied maximum has a
+loser. Thus with probability tending to one all middle maxima are unique.
+
+\paragraph{Removal of the initial bias.}
+One cannot simply assume exchangeability after the first $m$ selections.
+For each fixed set $I$ of $m$ row labels, take the Schur complement of
+its block in the first $m$ columns, ordering both sets of rows by label.
+If this block is singular, use an independent uniform ordering of the
+remaining labels. Otherwise run elimination on the complement, breaking
+ties uniformly at random, also for zero columns. For fixed $I$ the
+output ordering of the complement is uniform by exchangeability of
+the remaining rows and equivariance of uniform tie choices. Equivalently,
+one can choose uniformly among maximizing labels in an unordered set
+and update all remaining rows. No conditioning on $I$ being selected
+has occurred.
+
+For each fixed $I$, any prefix of length $s$ in this ordering contains
+a hypergeometric number of labels at most $b$, of mean
+$s|[b]\setminus I|/(n-m)$. The probability of a deviation exceeding
+$\epsilon n$ is at most $2\exp(-2\epsilon^2 n)$ by Hoeffding's inequality
+for sampling without replacement (the empty prefix is deterministic).
+Sum over $s,b$ and all $I$. Since $\log\binom nm=o(n)$, all these
+bounds hold simultaneously with probability tending to one for each
+fixed $\epsilon>0$.
+
+Now use the actual first $m$ labels as $I$. Its block is invertible
+on the full-rank event above. The Schur complement is independent of
+the order of elimination of that block by the same uniqueness argument
+as for the residual formula. Unique middle maxima force agreement of
+the next $n-2m$ labels with the auxiliary ordering for this $I$.
+For any prefix of length $j$ discard the first and last groups of $m$
+positions, retaining a middle prefix of size $s$. This loses at most
+$2m$ counts, $|s-j|\le2m$, and the hypergeometric mean differs from
+$sb/n$ by at most $m$. Thus uniformly in $j,b$ the scaled counts differ
+from $jb/n^2$ by at most $\epsilon+5m/n$. This proves convergence on
+anchored rectangles and hence weak convergence in probability by finite
+grid approximation. \hfill$\square$
+
+\smallskip\noindent [1] K. Gunawan, J. Peca-Medlin and C. Zhong,
+\href{https://arxiv.org/abs/2610.10481}{Random permutations using GEPP}, Conjecture 1.
+
+\noindent [2] H. Nguyen and V. Vu,
+\href{https://math.osu.edu/~nguyen.1261/cikk/optimalILO-final.pdf}{Optimal inverse Littlewood--Offord theorems},
+Theorems 2.1 and 2.4.
+\end{document}

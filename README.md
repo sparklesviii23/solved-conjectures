@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**78 numbered research results and scoped findings** · **19 work-in-progress entries**
+**79 numbered research results and scoped findings** · **19 work-in-progress entries**
 
 [AutoPrize challenge proofs](challenge-proofs/autoprize/README.md): 965 accepted Lean proofs of standalone challenge models, counted separately from the research ledger.
 
@@ -104,6 +104,7 @@ Research entries have their own consecutive numbers. The [AutoPrize archive](cha
 | ✅ | 76 | [Efraimidis–Gumenyuk (2026), Problem 5.4](results/complex-analysis/efraimidis-gumenyuk-2026-problem-5-4/problem.md) · [Source](https://doi.org/10.4171/RMI/1570) | Scalar criterion for hyperbolic convexity and an example for all thresholds | ● | 567 rational examples | ○ | [Readme](results/complex-analysis/efraimidis-gumenyuk-2026-problem-5-4/README.md) · [Proof](results/complex-analysis/efraimidis-gumenyuk-2026-problem-5-4/paper.pdf) · [Check](results/complex-analysis/efraimidis-gumenyuk-2026-problem-5-4/verify.py) |
 | ⬜ | 77 | [r-descents in two pattern classes](results/combinatorics/erz-r-descents/README.md) · [Elizalde–Rivera–Zhuang, Problem 4.3](https://arxiv.org/html/2408.15111v2#S4.SS1) | Exact distributions for two pattern sets at all lengths and thresholds; broader problem not settled here | ● | Examples through length 8 | ○ | [Proof](results/combinatorics/erz-r-descents/proof.md) · [Replay](results/combinatorics/erz-r-descents/verify.py) · [Issue #72](https://github.com/sparklesviii23/solved-conjectures/issues/72) |
 | ✅ | 78 | [Fernandes et al. (2026), Problem 6.1](results/group-theory/fernandes-et-al-2026-problem-6-1/problem.md) · [Source](https://arxiv.org/abs/2609.20516v1) | Another proof via an infinite family of groups of exponent 465 | ● | Two parameter values | ○ | [Readme](results/group-theory/fernandes-et-al-2026-problem-6-1/README.md) · [Proof](results/group-theory/fernandes-et-al-2026-problem-6-1/paper.pdf) · [Check](results/group-theory/fernandes-et-al-2026-problem-6-1/verify.py) |
+| ✅ | 79 | [Gunawan et al. (2026), Conjecture 1, iid case](results/probability/gunawan-et-al-2026-conjecture-1-iid/problem.md) · [Source](https://arxiv.org/abs/2610.10481) | Uniform permutation limit for iid real entries with any fixed nondegenerate law. Wigner case excluded. | ● | 512 sign matrices | ○ | [Readme](results/probability/gunawan-et-al-2026-conjecture-1-iid/README.md) · [Proof](results/probability/gunawan-et-al-2026-conjecture-1-iid/paper.pdf) · [Check](results/probability/gunawan-et-al-2026-conjecture-1-iid/verify.py) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 
