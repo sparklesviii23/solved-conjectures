@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\PHM}{\mathrm{PHM}}
+\newcommand{\PVM}{\mathrm{PVM}}
+\newcommand{\Q}{\mathbb Q}
+\title{Hamming-weight marginals with at most two surviving terms}
+\author{Broadrick et al., Section 6 \quad / \quad 100}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+In the Turing model with explicit binary numerators and denominators,
+$\PVM\subsetneq\PHM$, even among probability distributions. A second
+example, with polynomial output length for all rational queries,
+has polynomial-time Hamming-weight marginalization and
+$\#\mathrm P$-hard virtual-evidence evaluation.
+
+\paragraph{Queries.}
+A Hamming-weight query sums over inputs satisfying a partial
+assignment and having a prescribed total number of ones. A
+virtual-evidence query evaluates the multilinear extension
+\[
+             p(z)=\sum_{x\in\{0,1\}^n} f_n(x)
+                     \prod_{x_i=1}z_i\prod_{x_i=0}(1-z_i).
+\]
+For $z\in[0,1]^n$ this is expectation under independent bits
+with means $z_i$. To recall the inclusion [1], fix pinned inputs
+to their values and give every free input the same value $t$.
+For $a$ free inputs the coefficient of $t^j(1-t)^{a-j}$ in this
+basis is the sum with exactly $j$ free ones. Evaluate at
+$t=u/(1+u)$ for $u=0,\ldots,a$ and multiply by $(1+u)^a$.
+Ordinary polynomial interpolation recovers all coefficients in
+polynomial bit time if the virtual queries are polynomial time.
+Indeed the nodes and products of their differences have polynomial
+bit length, as do the polynomially many returned rationals.
+
+\paragraph{The indexing array.}
+Fix $m\ge2$ and let $D=81\binom m2$. For a binary string
+$t\in\{0,1\}^m$ form a word $c(t)$ of length $D$ over
+$\{0,1,*\}$. The coordinates are all pairs $i<j$ together with
+all $3^4=81$ maps $\phi:\{0,1\}^2\to\{0,1,*\}$.
+The coordinate value is $\phi(t_i,t_j)$. Each symbol occurs
+$D/3$ times for each $t$.
+
+Any three distinct strings have a coordinate giving all three
+symbols. Indeed one bit separates one string from the other two,
+and another bit separates those two. The resulting bit pairs are
+distinct and one of the maps sends them to three different symbols.
+Consequently, if one symbol per coordinate is forbidden, at most
+two strings can avoid all forbidden symbols. They can be found
+in polynomial time. Extend surviving prefixes by each bit and
+check the constraints on pairs of positions so far. The same
+three-string argument bounds the list by two at every step,
+including the first step trivially.
+
+\paragraph{A common family.}
+In addition to the $m$ bits $t$ use $D$ pairs of bits, each required
+to be $(x_i,1-x_i)$. Thus $n=m+2D$. Define
+\[
+  (h_0(0),h_0(1))=(0,1),\quad (h_1(0),h_1(1))=(1,0),\quad
+  (h_*(0),h_*(1))=(1,-1).
+\]
+For any uniformly polynomial-time rational $a(t)\in[0,1]$ set
+\[
+ f_n(t,(x_i,1-x_i)_{i=1}^D)=
+       2^{-(m+D+1)}
+       \left(2+a(t)\prod_{i=1}^D h_{c_i(t)}(x_i)\right)
+\]
+and put zero on invalid pairs. Other lengths use the uniform
+distribution. These are nonnegative probabilities: for fixed $t$
+the product sums to zero over $x$ because the word contains a star.
+The constant contribution sums to one. The special lengths are
+strictly increasing and recognizable in polynomial time.
+
+A partial assignment restricts each pair to an allowed set of
+$x_i$ equal to $\varnothing,\{0\},\{1\}$ or $\{0,1\}$. An empty
+set gives zero. Otherwise the pair contributes exactly one to
+Hamming weight. Thus total weight $k$ requires $|t|=k-D$.
+If $b$ marker bits of $t$ are pinned to one and $u$ are free,
+there are $\binom{u}{k-D-b}$ eligible marker strings, using zero
+for invalid indices. The constant term follows by multiplying this
+count by two and by all allowed-set sizes, then normalizing.
+
+For the product term, summation over each allowed set kills exactly
+one symbol: $0$ for $\{0\}$, $1$ for $\{1\}$ and $*$ for
+$\{0,1\}$. Find the at most two surviving marker strings by the
+prefix algorithm. Apply the marker pins and weight condition,
+evaluate $a(t)$, and use the corresponding products of local sums.
+All arithmetic has polynomial bit size, proving membership in
+$\PHM$.
+
+\paragraph{An unconditional separation.}
+Give the two coordinates of every pair the rational means
+$(1/3,1/2)$. The local contributions to the product term are
+$1/6,1/3,1/6$ in symbol order $0,1,*$. Their product is
+$C=2^{D/3}6^{-D}$, independent of $t$. The probability of valid
+pairs is $2^{-D}$. Hence, for any independent marker bits $T$,
+\[
+                 p(z)=2^{-(m+D+1)}
+                  \left(2^{1-D}+C\,\mathbb E a(T)\right).      \tag{1}
+\]
+Choose $a(t)=1/(1+\operatorname{bin}(t))$ with the usual unsigned
+binary value. With fair marker bits the expectation is
+$2^{-m}H_{2^m}$, where $H_N=\sum_{i=1}^N1/i$.
+
+Every prime $N/2<q\le N$ divides the reduced denominator of $H_N$:
+only $1/q$ has denominator divisible by $q$. For large $m$ these
+primes exceed three. Neither the nonzero multiplier of $H_N$ in
+(1) nor the added dyadic rational cancels any such denominator
+prime. By the prime number theorem the sum of the binary logarithms
+of these primes is $\Omega(N)$. The answer therefore requires
+$\Omega(2^m)$ bits, superpolynomial in the input length
+$O(n)=O(m^2)$. This excludes $\PVM$ without a complexity assumption.
+
+\paragraph{A short-output variant.}
+For even $m=2L$ use the first $L$ bits of $t$ to encode a Boolean
+formula of length $L$ and the remaining $L$ bits for an assignment.
+Take $a(t)=1$ precisely for a valid encoding and a satisfying
+assignment, with unused assignment bits required to be zero.
+Use a standard encoding with at most $L$ variables and a canonical
+ordering of distinct variables. Otherwise set $a(t)=0$, also for
+odd $m$. In (1) pin the formula bits and make the assignment bits
+fair. Then $\mathbb E a(T)$ is the number of satisfying assignments
+divided by $2^L$. Equation (1) recovers this count from one exact
+query by polynomial-bit arithmetic. Thus virtual evaluation is
+$\#\mathrm P$-hard by counting satisfiability. Every rational
+query has polynomial output length here: a common denominator
+is the normalization denominator times the product of the input
+denominators. The numerators of the individual summands have
+polynomial bit length and summing $2^n$ terms adds at most $n$
+bits to the maximum absolute numerator length. This variant
+separates the classes for short outputs assuming
+$\mathrm{FP}\ne\#\mathrm P$. \hfill$\square$
+
+\smallskip\noindent [1] O. Broadrick, S. Agarwal, G. Van den Broeck
+and M. Bl\"aser,
+\href{https://starai.cs.ucla.edu/papers/BroadrickArxiv25.pdf}{The
+Limits of Tractable Marginalization}, Definitions 4.1 and 5.1,
+Proposition 5.3 and \S6. Index V0518.
+\end{document}
