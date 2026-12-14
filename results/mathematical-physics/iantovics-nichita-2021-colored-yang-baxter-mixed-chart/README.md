@@ -30,6 +30,13 @@ Put the points P = colours × G, and let [p, q] be the arrow from p to q. A unit
 
 `unital_several_colours.py` checks both directions against every unital assignment for five (field, group, colours) cases, with zero mismatches.
 
+
+## Non-unital several-colour case: type-level structure (verified, value-level open)
+
+Give each point a shift according to its unit loop: identity (normal), (1, 0, κ) (lower), (0, 1, κ) (upper) or (0, 0, 1) (null). On the non-null points, the types are exactly as follows. There is one G-invariant preorder ≼ with chain up-sets. An arrow p → q has d ≠ 0 if and only if p ≺ q, or p ∼ q and neither point is upper. It has e ≠ 0 if and only if q ≺ p, or p ∼ q and neither point is lower. `nonunital_type_check.py` confirms this for every solution with (GF(3), 1 group element, 3 colours): 1006 solutions; (GF(5), Z/2, 2 colours): 1292 solutions; and (GF(5), 1 group element, 3 colours): 14,400 solutions.
+
+Null points follow separate rules, which are proved from the unit loop. Arrows into a null point have d = 0, and arrows out of it have e = 0. So arrows between two null points are always (0, 0, 1). The full value-level classification with null points and shifted points is not yet proved.
+
 ## Verification
 
 - An exhaustive search over all maps Z/n → P²(GF(p)) with invertible values gives exactly the predicted solutions for 13 pairs (n, p), up to GF(7).
@@ -52,6 +59,7 @@ The one-colour proof does not extend directly. With one colour, commutativity of
 - `replay.py`: dependency-free exhaustive and window checks.
 - `several_colours_search.py`: exhaustive search for several colours (exploration only).
 - `unital_several_colours.py`: exhaustive two-way check of the unital several-colour theorem.
+- `nonunital_type_check.py`: type-level check of the shift model (exploration).
 - `verification.txt`: output.
 
 ## Credit
