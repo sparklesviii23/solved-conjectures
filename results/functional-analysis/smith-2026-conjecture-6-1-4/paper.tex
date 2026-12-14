@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\K}{\mathbb K}
+\title{A Hilbert space representation for coordinatewise\\
+multiplication on an unconditional basis}
+\author{Smith, Conjecture 6.1.4 \quad / \quad 120}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $(b_i)$ be a normalized $1$-unconditional Schauder basis of a
+Banach space $X$ over $\K=\mathbb R$ or $\mathbb C$. Use coordinatewise
+multiplication. For every $R>0$ there is a bounded linear algebra
+homomorphism $T:X\to B(H)$ on a separable Hilbert space over $\K$
+such that
+\[
+ R^2\|x\|\le\|T(x)\|\le(R^2+2\sqrt{2}R+1)\|x\|\qquad(x\in X).
+\]
+Thus $T$ has closed range and a bounded inverse onto $X$ from that
+range. In particular, $\|T\|\|T^{-1}\|$ can be made arbitrarily
+close to one.
+
+\paragraph{Finite norming functionals.}
+Write $x=\sum x_i b_i$. Coordinate projections are contractions by
+averaging sign changes. Thus $|x_i|\le\|x\|$. Multiplication of
+coordinates by real scalars in $[-1,1]$ is contractive, first on
+finite sums by convexity, then on $X$ by density. For complex scalars
+in the unit disk, splitting into real and imaginary parts gives the
+bound $2$. In particular the product belongs to $X$ and is continuous.
+Under the unimodular convention for complex $1$-unconditionality the
+bound is one.
+
+For each initial span $X_m=\operatorname{span}(b_1,\ldots,b_m)$ take a
+countable dense subset of the unit ball of $X_m^*$. Extend each
+functional by the initial projection. This countable family
+$\mathcal F$ is norming, since its supremum on $x$ in absolute value
+is $\sup_m\|\sum_{i\le m}x_i b_i\|=\|x\|$. For $\varphi\in\mathcal F$
+write $c_i=\varphi(b_i)$, $1\le i\le m$. Choosing coordinate factors
+of modulus one to align all the numbers $c_i x_i$ gives
+\[
+ \sum_{i\le m}|c_i|\,|x_i|\le 2\|x\|,
+ \qquad
+ \sum_{i\le m}|c_i|\,|x_i|^2\le 2\|x\|^2.                 \tag{1}
+\]
+The same argument works if the basis is finite, using only existing
+initial spans.
+
+\paragraph{Matrix blocks.}
+Factor $c_i=u_i v_i$ with $|u_i|=|v_i|=\sqrt{|c_i|}$, taking both
+zero if $c_i=0$. On $\K\oplus_2\ell_2^m\oplus_2\K$ define
+\[
+ T_\varphi(x)=
+ \begin{pmatrix}
+ 0 & R(u_i x_i)_{i=1}^m & R^2\varphi(x)\\
+ 0 & \operatorname{diag}(x_1,\ldots,x_m) & R[(v_i x_i)_{i=1}^m]^{\mathsf T}\\
+ 0 & 0 & 0
+ \end{pmatrix}.
+\]
+The first vector is a row, the second a column. All entries use
+ordinary matrix multiplication, with no conjugation of the input.
+These blocks are linear in $x$. In $T_\varphi(x)T_\varphi(y)$ the
+diagonal, row and column acquire the products $x_i y_i$. The upper
+right entry is exactly
+\[
+ R^2\sum_{i=1}^m u_i x_i v_i y_i = R^2\varphi(xy).
+\]
+The zero first column and last row prevent any further terms.
+Thus each block is multiplicative.
+
+By (1) the two vector blocks each have norm at most
+$\sqrt2 R\|x\|$. The diagonal has norm at most $\|x\|$, and the
+corner has norm $R^2|\varphi(x)|$. The triangle inequality gives
+the stated upper bound uniformly over the blocks. Conversely,
+applying a block to the last coordinate unit vector and taking the
+first coordinate bounds its norm below by $R^2|\varphi(x)|$.
+
+Take the Hilbert direct sum of all the blocks indexed by
+$\mathcal F$. The uniform bound makes $T(x)=\bigoplus_\varphi
+T_\varphi(x)$ a bounded operator. The norming identity gives the
+lower bound. Completeness of $X$ now gives closed range, as required.
+\hfill$\square$
+
+\paragraph{Source.}
+J. S. Smith, \emph{Closed Ideals in the Algebra of Bounded Operators
+on Baernstein and Schreier Spaces}, Lancaster University,
+\href{https://eprints.lancs.ac.uk/id/eprint/236409/1/2026SmithPhD.pdf}
+{Conjecture 6.1.4, p.~109}. The representation need not be unital
+or self-adjoint.
+\end{document}
