@@ -10,6 +10,14 @@ Each result links to its written proof, manuscript, or counterexample. Code, dat
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
+## UMFST open problems (George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș)
+
+This index lists open questions from papers by UMFST authors. Each entry gives the exact paper title, the authors, the DOI and the resolution status.
+
+<!-- UMFST-INDEX-START -->
+- **On the Colored and the Set-Theoretical Yang–Baxter Equations** — László Barna Iantovics (Laszlo Barna Iantovics), Florin Felix Nichita — *Axioms* 2021, 10(3), 146, §2 Eqs. (5)–(9) — DOI [10.3390/axioms10030146](https://doi.org/10.3390/axioms10030146). **Status:** Solved on rational and jointly meromorphic branches; unrestricted discontinuous mixed-chart case remains open. Folder: [results/mathematical-physics/yang-baxter-2021](results/mathematical-physics/yang-baxter-2021/README.md).
+<!-- UMFST-INDEX-END -->
+
 <a id="additional-checked-results"></a>
 
 ## General RNA designability

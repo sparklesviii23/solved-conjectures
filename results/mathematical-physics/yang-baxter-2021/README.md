@@ -1,4 +1,14 @@
-# Affine composition for the Iantovics–Nichita colored Yang–Baxter system
+# Iantovics & Nichita (2021), Axioms 10(3) 146, §2 Eqs. (5)–(9): colored Yang–Baxter system
+
+- **Status:** Partially Solved — See Scope. Solved on rational and jointly meromorphic branches; unrestricted discontinuous mixed-chart case remains open.
+- **Original Paper:** "On the Colored and the Set-Theoretical Yang–Baxter Equations". László Barna Iantovics (Laszlo Barna Iantovics) and Florin Felix Nichita. *Axioms* 2021, 10(3), 146, Section 2, Eqs. (5)–(9). DOI: [10.3390/axioms10030146](https://doi.org/10.3390/axioms10030146).
+- **Original Open Question:** Construct and classify the solutions of the colored Yang–Baxter system in Eqs. (5)–(9) of Section 2.
+- **Result Summary:** The manuscript gives complete normal forms for the rational branch and the jointly meromorphic branch. It gives exact global constructions on two pointwise charts, with invertibility conditions. The unrestricted discontinuous mixed-chart case is not classified here and remains open.
+- **Keywords:** László Barna Iantovics, Laszlo Barna Iantovics, Florin Felix Nichita, Iantovics Nichita, On the Colored and the Set-Theoretical Yang–Baxter Equations, 10.3390/axioms10030146, Axioms 2021, colored Yang–Baxter equation, set-theoretical Yang–Baxter equation, Eqs. (5)–(9), six-vertex model, UMFST, George Emil Palade University of Medicine Pharmacy Science and Technology of Târgu Mureș, Targu Mures.
+- **Remaining open subcase:** unrestricted discontinuous mixed-chart solutions of Eqs. (5)–(9). See [the mixed-chart note](#remaining-open-subcase-umfst-4b) below.
+
+## Construction summary
+
 
 **Original question.** How can the colored Yang–Baxter solutions in Iantovics–Nichita §2 be constructed and classified within the stated rational and meromorphic branches?
 
