@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Fréchet smoothness off countably many hyperplanes\\
+forces separability of the dual}
+\author{Russo, page 7 \quad / \quad 115}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $X$ be a separable real Banach space with a norm $N$
+equivalent to its given norm. If $N$ is Fréchet differentiable
+off a countable union of closed linear hyperplanes, then $X^*$
+is separable in norm. In particular no such norm exists on $\ell_1$.
+
+\paragraph{A line average.}
+Assume $X\ne\{0\}$ and use $N$ as the norm of $X$.
+By the Baire category theorem choose a nonzero $v$ in none
+of the exceptional hyperplanes. Define
+\[
+           F(x)=\tfrac12\int_{-1}^1 N(x+tv)\,dt .
+\]
+This is convex and $1$-Lipschitz. By symmetry and convexity
+$F(x)\ge N(x)$. For every fixed $x$, each hyperplane meets the
+line $x+\mathbb R v$ at most once. Thus $N$ is Fréchet differentiable
+at $x+tv$ for almost every $t$.
+
+For $h\in X$ define $L_x(h)$ as the same average of
+$DN(x+tv)h$, taking zero at the countably many exceptional
+parameters. This scalar integrand is measurable by difference
+quotients. Linearity and the bound $|L_x(h)|\le N(h)$ give
+$L_x\in X^*$. For \emph{any} sequence $h_j\to0$, $h_j\ne0$,
+the functions
+\[
+  \frac{N(x+tv+h_j)-N(x+tv)-DN(x+tv)h_j}{N(h_j)}
+\]
+tend to zero almost everywhere and are bounded in absolute value
+by two, with the same zero convention for the derivative.
+Dominated convergence gives
+$F(x+h_j)-F(x)-L_x(h_j)=o(N(h_j))$. Since the sequence was
+arbitrary, $F$ is Fréchet differentiable at every $x$.
+
+\paragraph{Continuity of the gradient.}
+Given $x$ and $\epsilon>0$, choose $s>0$ small enough that
+$F(x+su)-F(x)\le s\,DF(x)u+s\epsilon$ for all $N(u)=1$.
+Convexity at $y$ and the Lipschitz bound give
+\[
+ DF(y)u\le \frac{F(y+su)-F(y)}s
+        \le DF(x)u+\epsilon+2N(y-x)/s .
+\]
+Using both signs of $u$ proves norm continuity of $DF$ at $x$.
+Hence $DF(X)$ is separable.
+
+\paragraph{Density in the dual ball.}
+If $\|f\|_{N^*}\le1$, then $G=F-f$ is bounded below by zero.
+For each $\epsilon>0$ there is $y$ with
+$G(z)\ge G(y)-\epsilon N(z-y)$ for all $z$. Here is a direct
+variational argument. Start at any $y_0$, put
+\[
+ S(a)=\{z:G(z)+\epsilon N(z-a)\le G(a)\}
+\]
+and choose $y_{j+1}\in S(y_j)$ with
+$G(y_{j+1})\le\inf_{S(y_j)}G+2^{-j}$. These nonempty closed sets
+are nested by the triangle inequality. The sum of the step
+lengths is bounded by $(G(y_0)-\inf G)/\epsilon$ by telescoping.
+Completeness gives a limit $y$ belonging to every $S(y_j)$.
+If $z\in S(y)$, then $z$ belongs to every $S(y_j)$ as well.
+Passing to the limit in $G(y_{j+1})\le G(z)+2^{-j}$ gives
+$G(y)\le G(z)$, so $z=y$. This proves the claimed inequality.
+
+Taking directional derivatives now yields
+$\|DF(y)-f\|_{N^*}\le\epsilon$. Thus the entire dual unit ball
+lies in the norm closure of the separable gradient range. Since
+$F$ is $1$-Lipschitz, that closure is exactly the ball.
+Countable dilations give separability of the whole dual.
+
+\paragraph{Application.}
+The dual of $\ell_1$ contains the uncountable set of sign sequences
+in $\ell_\infty$, at pairwise distance two in the usual norm.
+Equivalent norms preserve separability of the dual. This contradicts
+the conclusion above. The same obstruction applies to the complex
+space by taking the underlying real space and real derivatives of
+the norm. A closed complex hyperplane is contained in a closed real
+hyperplane.
+\hfill$\square$
+
+\paragraph{Source and method.}
+Tommaso Russo, \emph{Structure and Topology in non-separable
+Banach Spaces}, p.~7, citing [GMZ'16, Problem 148].
+The density argument is the differentiable case of Ekeland's
+variational principle, included here to make the obstruction explicit.
+\end{document}
