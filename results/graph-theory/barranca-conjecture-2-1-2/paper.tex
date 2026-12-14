@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\co}{\overline H}
+\begin{document}
+\begin{center}
+{\Large\bfseries Induced subgraphs determined by the adjacency spectrum}\\[6pt]
+Barranca, Conjecture 2.1.2 \quad / \quad 138
+\end{center}
+
+\paragraph{Theorem.}
+Let $H$ be a nonempty finite simple graph. The adjacency spectrum of
+an arbitrary finite simple graph determines whether it contains $H$
+as an induced subgraph if and only if
+\[
+                        H\in\{K_1,K_2,2K_1,K_3,P_3\}
+\]
+up to isomorphism. The proof uses a finite computation for small orders.
+
+\paragraph{Positive cases.}
+Order, size and triangle count follow from the number of eigenvalues
+and the traces of the second and third powers of the adjacency matrix.
+These decide the first four cases. A graph with no induced $P_3$
+is a union of cliques, since a shortest path between nonadjacent points
+of a connected component would contain such a triple. Thus its adjacency
+matrix plus the identity is positive semidefinite. Conversely an induced
+$P_3$ violates this condition on a principal submatrix, since its least
+adjacency eigenvalue is $-\sqrt2$.
+
+\paragraph{Simultaneous switching.}
+Call a pair of graphs a witness for $H$ if their adjacency spectra
+agree and exactly one contains an induced $H$.
+We give the matrix details of the four-vertex Godsil--McKay switches
+used here. Write $n=|V(H)|$, $\delta=\delta(H)$ and $\Delta=\Delta(H)$.
+
+Choose a set $S$ of vertices. Replace each $v\in S$ by four independent
+vertices $v_0,v_1,v_2,v_3$. For adjacent $v,w\in S$ join the corresponding
+indices by a matching, with no edges for nonadjacent pairs.
+Keep the graph outside $S$. For each edge $vx$ to a vertex outside
+$S$, join $x$ to $v_0$ and $v_i$ where $i\in\{1,2,3\}$ may depend
+on the edge. Make no other connections. The vertices with index zero
+and the outside vertices induce $H$.
+
+Conjugate the adjacency matrix by the block diagonal orthogonal
+matrix with $Q=J_4/2-I_4$ on each group of four and identity
+elsewhere. Each matching block is unchanged since $Q^2=I_4$.
+Each two-entry neighbor set in a group is replaced by its complement,
+and a zero column stays zero. This gives another simple graph.
+The matrix fixes the all-ones vector, so conjugation also works on
+the complement adjacency matrix $J-I-A$.
+Consequently any successful switch for $H$ also gives a witness for
+$\co$ by complementing both graphs. This observation applies to
+these switches even though cospectral graphs in general need not
+have cospectral complements.
+
+\paragraph{Single switches.}
+Take $S=\{v\}$ and $d=\deg_H(v)\ge3$. Partition $N_H(v)$
+into three nonempty color classes $A_i$, specifying the indices $i$
+above. After switching $v_0$ is isolated and $v_i$ has neighbors
+$N_H(v)\setminus A_i$ for $1\le i\le3$.
+
+If $\Delta\ge3$ and no vertex has degree $\Delta-1$, switch a
+maximum-degree vertex. All new vertices have smaller degree.
+Each other vertex gains at most one, so the resulting graph has
+fewer vertices of degree at least $\Delta$ than $H$. This is a witness.
+
+If $\delta\ge3$, switch a vertex of degree $d=\delta$.
+An induced $H$ would have to omit the isolate and use $r=1,2$ or
+$3$ of the other new vertices. Before deleting $r-1$ old vertices,
+compare the edge count with that of $H$.
+For $r=1$ there is already a deficit. For $r=2$ the surplus is the
+size of the omitted class, at most $d-2$, whereas each old vertex
+has degree at least $d$. For $r=3$ the surplus is $d$, but deleting
+two old vertices costs at least $2d-1$. None is possible.
+
+\paragraph{A degree bound.}
+Order the degrees $d_1\ge\cdots\ge d_n$. If for some $1\le h\le\Delta-2$
+\[
+                     \min(2d_{h+1},d_{h+1}+h)<\Delta,       \tag{1}
+\]
+switch the $h$ highest vertices together. For each switched vertex
+of degree $\Delta$, at least $\Delta-(h-1)\ge3$ neighbors are outside,
+so use all three colors there. Each copy of this vertex now misses
+at least one of its original adjacencies. Every other switched
+vertex gives copies of degree at most its original degree.
+Outside vertices gain one per switched neighbor, so their degrees
+satisfy (1)'s bound. The new maximum degree is less than $\Delta$.
+
+\paragraph{Minimum degree two.}
+Suppose $n\ge8$, the minimum degrees of $H,\co$ are both positive
+and at most two, and one is two. Name the latter graph $H$.
+Assume none of the switches above or below gives a witness on
+either side. Both maxima are at least $n-3$. The missing-degree
+test on $\co$ gives a vertex of degree three in $H$, because
+$\Delta(\co)=n-3$. Switch this vertex with singleton color classes.
+
+As before an induced $H$ cannot use just one new nonisolated vertex.
+For two the surplus is one, too little to delete an old vertex.
+For three it is three. The two deleted old vertices must be adjacent
+and both have degree two before deletion. Neither was a neighbor of
+the switched vertex, since those neighbors each gained one.
+We obtain two necessary facts about $H$:
+\begin{itemize}
+\item Its set $L$ of degree-two vertices contains an edge, from the
+original pair of deleted vertices.
+\item It contains three independent degree-two vertices whose
+neighborhoods are the three pairs of a three-element set disjoint
+from the triple, from the surviving copies in the induced graph.
+\end{itemize}
+In particular $|L|\ge4$.
+
+If $\delta(\co)=2$, apply the same reasoning to $\co$.
+The set $M$ of degree $n-3$ in $H$ has size at least four and
+contains a nonedge. It is disjoint from $L$. Counting cross edges
+from $L$ and cross nonedges from $M$ gives
+\[
+                  |L||M|\le 2|L|-2+2|M|-2,
+\]
+which is impossible for both sizes at least four.
+
+If $\delta(\co)=1$, there are vertices of degrees $n-2,n-3$
+in $H$ by the missing-degree test. Together they receive at least
+$2|L|-3$ edges from $L$. Thus at most three of the $2|L|$
+degree incidences at $L$ are left. An edge within $L$ uses two.
+At least one member of the three-element neighborhood set lies
+outside the two high vertices. It receives two edges from the triple.
+If it lies outside $L$, these use two more incidences. If it lies
+inside $L$, those two internal edges alone use four. Both are impossible.
+
+\paragraph{All larger orders.}
+Let $n\ge11$. By the reductions we only need the cases where
+the two minimum degrees are both one, or one is zero and the other
+is at most two. Choose $H$ with $\delta$ the smaller of the two.
+In $\co$ put $m=\Delta(\co)=n-1-\delta$, and let $h$ count
+the vertices of degree strictly below $m/2$ in $\co$.
+If $h\ge n-m+2$, switch its $n-h$ largest vertices by (1)
+in $\co$, since $1\le n-h\le m-2$.
+Otherwise $h\le\delta+2$. These $h$ vertices have the highest
+degrees in $H$, and $h\ge1$ because $\delta(\co)\le2$.
+For $\delta=0$, the other vertices of $H$ have degrees at most
+$\lfloor(n-1)/2\rfloor$ and $h\le2$. Thus
+$d_{h+1}+h<n-3\le\Delta$.
+For $\delta=1$ the bound is $\lfloor n/2\rfloor$ and $h\le3$,
+so $d_{h+1}+h<n-2=\Delta$. In both cases $h\le\Delta-2$,
+and (1) applies to $H$.
+
+\paragraph{Finite certificate.}
+The accompanying \texttt{verify.py} is part of the proof.
+All computations use integers. Run \texttt{sh verify.sh}.
+The following describes the exhaustive steps and their output.
+
+For orders three through five, \texttt{PAIRS} gives twenty witness
+pairs in adjacency row masks. The program verifies simplicity,
+symmetry and equal traces of powers $1$ through the common order
+of each pair. Newton's identities give identical characteristic
+polynomials. For each pattern order $n$ it considers all ordered
+injections of $n$ vertices into each host. It encodes the resulting
+induced graph by the upper triangle in lexicographic pair order,
+least significant bit first. The union of the symmetric differences
+of the pattern sets leaves just the following masks uncovered:
+\[
+\begin{array}{c|c}
+ n&\text{uncovered masks}\\ \hline
+ 3&3,5,6,7\\
+ 4&\text{none}\\
+ 5&1023
+\end{array}
+\]
+These are the positive cases on three vertices and $K_5$,
+already handled by the minimum-degree switch.
+
+For orders six through ten, generate every nonincreasing degree
+sequence in $[0,n-1]$ of even sum. Keep one orientation under
+complementation and apply the proved reductions in either orientation.
+For each remaining sequence, fill row $i$ by choosing every possible
+subset of later vertices with remaining capacity to complete its degree.
+This covers every realization with these sorted degrees.
+For each realization try a single switch in either orientation
+at vertices of degree at least three. Try all nonempty three-color
+partitions of the neighborhood, identifying permutations of the colors.
+For each trial delete every possible set of three vertices from the
+resulting graph. Compare the degree multiset and the multiset over
+vertices of their sorted lists of neighbor degrees, all computed
+within the retained graph. A trial succeeds only if every deletion
+fails some invariant. This sufficient test avoids any assumption
+that the invariants characterize isomorphism.
+\[
+\begin{array}{c|rrrrr}
+ n&6&7&8&9&10\\ \hline
+ \text{realizations tested}&183&1826&364&1097&3545\\
+ \text{without successful switch}&0&0&0&0&0
+\end{array}
+\]
+Every pattern outside the list therefore has a witness. \hfill$\square$
+
+\medskip\noindent\small
+Source: Emily Barranca, \emph{Recognizing Induced Subgraph and Tree
+Structure from the Adjacency Spectrum of a Graph}, Conjecture 2.1.2,
+printed p.~26. The switching argument is given directly above.
+\end{document}
