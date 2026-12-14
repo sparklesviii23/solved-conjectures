@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\inj}{\widehat\otimes_{\varepsilon}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{An isometric ideal that fails after an injective tensor product}
+\author{Mart\'inez Va\~n\'o--Rueda Zoca, Question 4 \quad / \quad 97}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+There exist real Banach spaces $Y\subset X$ and $Z$ such that $Y$
+is an isometric ideal in $X$ but $Y\inj Z$ is not an isometric
+ideal in $X\inj Z$. Here the maps from finite-dimensional test
+spaces must be exact linear isometries fixing the intersection
+pointwise.
+
+\paragraph{Spaces.}
+Let $Y$ be real $\ell_2$ with orthonormal basis $e_1,e_2,\ldots$,
+and $X=Y\oplus_2\R e_*$ with $e_*$ a further unit vector. For a
+finite-dimensional $E\subset X$, keep $E\cap Y$ fixed and map its
+orthogonal complement in $E$ isometrically into its orthogonal
+complement in $Y$. There is room because $Y$ is infinite dimensional.
+This proves the ideal property.
+
+Set $t_m=1/(m+1)$ for $m\ge1$ and let $K=\{0\}\cup\{t_m:m\ge1\}$.
+Take $Z=C(K)$, the space of convergent real sequences with the
+supremum norm. For either $H=X$ or $H=Y$ identify
+\[
+                        H\inj C(K)=C(K,H).
+\]
+Indeed $\sum_i h_i\otimes f_i$ represents $t\mapsto\sum_i f_i(t)h_i$.
+Taking the supremum over the dual unit ball of $C(K)$ first and then
+over that of $H$ gives precisely the supremum norm of this function.
+Functions equal to their limit outside a finite set are finite sums
+of this form and are dense. Under these identifications the inclusion
+is the usual one.
+
+\paragraph{The four test functions.}
+Define
+\[
+ u(t)=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right),
+ \quad h_1(t)=u_1(t)e_1,\quad h_2(t)=u_2(t)e_1,\quad v(t)=e_* .
+\]
+Let $j(m)=2+\nu_2(m)$, where $\nu_2(m)$ is the exponent of two
+dividing $m$. Define $w(0)=0$ and $w(t_m)=t_m e_{j(m)}$.
+This is continuous, and each $j\ge2$ occurs infinitely often.
+The functions $h_1,h_2,w,v$ are linearly independent. Their span
+$E$ meets $C(K,Y)$ in the span of the first three.
+
+Suppose $U:E\to C(K,Y)$ is a linear isometry fixing that
+intersection and write $g=Uv$. Fix $m$. The function
+\[
+        h=u_1(t_m) h_1+u_2(t_m) h_2
+\]
+takes value $e_1$ at $t_m$ and has norm strictly below one at
+every other point. Indeed $u$ is injective with unit length and
+positive first coordinate, so no two values are antipodal.
+Since $t_m$ is isolated, the complement is compact and there is a
+positive gap to one on it.
+
+For all sufficiently small real $a,b$, both $h+bw+av$ and
+$h+bw+ag$ still attain their supremum norm at $t_m$. This follows
+by requiring the supremum norm of each perturbation to be less
+than a third of that gap. By isometry, squaring their norms gives
+\[
+  1+b^2t_m^2+a^2
+       =\norm{e_1+b t_m e_{j(m)}+a g(t_m)}^2.
+\]
+Compare the coefficients of $a^2$, $a$ and $ab$ in this polynomial
+identity on an open rectangle. They give
+\[
+ \norm{g(t_m)}=1,\quad
+ \langle e_1,g(t_m)\rangle=0,\quad
+ \langle e_{j(m)},g(t_m)\rangle=0.
+\]
+Continuity implies $\norm{g(0)}=1$. Passing to a subsequence for
+each $j\ge2$ also makes $g(0)$ orthogonal to every basis vector
+of $Y$, including $e_1$. This contradiction proves the theorem.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} E. Mart\'inez Va\~n\'o and
+A. Rueda Zoca,
+\href{https://doi.org/10.1007/s13163-026-00572-w}{Transfinite
+(almost isometric) ideals in Banach spaces}, Definition 4.1,
+Remark 6.5 and Question 4 in \S7. Index V2749.
+\end{document}
