@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Paths to stationary Markov-perfect equilibrium with frozen best responders}
+\author{Yongacoglu et al., Appendix C \quad / \quad 102}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+In every finite discounted Markov game with $n$ players, from every
+stationary randomized profile there is a path of at most $n$ profile
+changes to a stationary Markov-perfect Nash equilibrium. Each player
+who is a best responder from every state keeps the entire policy at
+the next step. More precisely, if $r\ge1$ players initially fail
+the best response condition, at most $n-r+1$ changes suffice.
+
+\paragraph{Advantages.}
+Let $\gamma\in(0,1)$, let $x$ be a stationary profile with independent
+randomization, and write $P(x)$ and $r_i(x)$ for its transition matrix
+and expected stage reward vector. Use unnormalized discounted values
+\[
+ V_i(x)=(I-\gamma P(x))^{-1}r_i(x).
+\]
+The inverse exists by the geometric series. Define
+\[
+ A_{isa}(x)=r_i(s,a,x_{-i})+
+ \gamma\sum_{s'}P(s'\mid s,a,x_{-i})V_i(x)(s')-V_i(x)(s),
+\]
+where $a$ is an action of player $i$ at $s$ and opponents use their
+policies at $s$. These numbers average to zero at each state under
+$x_i(\cdot\mid s)$. A player is a best responder from every state
+exactly when no advantage is positive. Indeed a positive advantage
+permits an improvement at that state by a one-step deviation, or by
+switching there permanently and using the nonnegative discounted
+resolvent of the new transition matrix. Conversely, if all advantages
+are nonpositive, the discounted inequalities telescope along any
+deviation, giving at most the stated value. In particular a player
+with full support at each state and any nonzero advantage fails the
+best response condition.
+
+For any line segment of stationary profiles, all advantages are
+rational functions of the segment parameter without poles on the
+segment. The entries of rewards and transitions are polynomials by
+independent randomization. Apply the formula for a matrix inverse.
+An advantage nonzero at one end therefore has only finitely many
+zeros unless the segment is constant, when it has none.
+
+\paragraph{Expanding the set of players free to move.}
+At a current profile $x$ let $F$ be the set of players with a
+positive advantage somewhere. If $F$ is empty, the profile is an
+equilibrium. Otherwise hold every policy outside $F$ fixed.
+Suppose some profile obtainable by changing only $F$ causes a
+player $j\notin F$ to have a positive advantage. The inequality
+is open by continuity. Hence there exists such a profile $z$
+where every player in $F$ has full support at every state, by
+mixing their policies slightly with uniform ones.
+
+On the segment $x(t)=(1-t)x+tz$, choose for each $i\in F$ one
+advantage positive at $t=0$. Avoid the finite union of their zero
+sets by taking $t<1$ sufficiently close to one, keeping $j$'s
+advantage positive. Each player in $F$ now has full support and a
+nonzero advantage. Even if its sign changed, the zero average
+at that state implies a positive advantage somewhere. Thus the
+set of players free to move has strictly increased in a single
+permitted change.
+
+\paragraph{Finishing.}
+In the remaining case every player outside $F$ remains satisfied
+under every choice of the policies in $F$. There exists a stationary
+equilibrium for the players in $F$ against these fixed policies.
+For completeness, on the finite product of the policy simplices
+of $F$, apply Brouwer's theorem to the continuous map with components
+\[
+      x_i(a\mid s)\longmapsto
+        \frac{x_i(a\mid s)+[A_{isa}(x)]_+}
+             {1+\sum_b[A_{isb}(x)]_+},
+      \qquad [u]_+=\max(u,0).
+\]
+At a fixed point, if the sum of positive parts at some player and
+state were positive, every action in that player's support there
+would have strictly positive advantage. This contradicts the zero
+average. Thus all the players in $F$ are satisfied. Moving directly
+to that profile leaves the others satisfied as well.
+
+There can be at most $n-r$ strict expansions and one finishing
+change. The argument uses no restriction on the dependence of
+transitions on the joint action. It uses exact best responses in
+the full-support step. \hfill$\square$
+
+\smallskip\noindent\textbf{Question.} B. Yongacoglu, G. Arslan,
+L. Pavel and S. Y\"uksel,
+\href{https://arxiv.org/abs/2403.18079}{Paths to Equilibrium in Games},
+\S4, second question, and Appendix C. Index V0484.
+\end{document}
