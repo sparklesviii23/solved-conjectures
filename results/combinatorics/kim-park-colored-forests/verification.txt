@@ -1,0 +1,25 @@
+Verification: 2026-12-14
+Lean 4.19.0; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Each command below exited with status 0.
+
+$ lake env lean ColoredBridge.lean
+'KimPark.coloredBridge' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'KimPark.squaredTailBase' depends on axioms: [propext]
+
+$ lake env lean SignedBridge.lean
+'KimPark.finiteBridge' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'KimPark.integerTailBounds' depends on axioms: [propext]
+
+Python replays, with assertions enabled:
+$ python3 kimpark11_check.py
+signed forests: 398 strictly positive tested determinants
+signed trees: all tested determinants positive except {3: -2, 5: -21, 7: -21}
+contour constants, bridge, and induction base passed
+$ python3 kimpark42_bounds.py
+Tail, real critical point, barrier, jump and coefficient bounds passed.
+$ python3 kimpark42_bridge.py
+3 lower-min 11 2.0194127322769244 upper-max 639 2.230241872638942
+4 lower-min 11 2.068767523712939 upper-max 639 2.295581511017635
+5 lower-min 11 2.0812679020284093 upper-max 639 2.312059045094588
+6 lower-min 11 2.0844580836581534 upper-max 639 2.316141409791356
+>=7 lower-min 11 2.08462588590682 upper-max 639 2.4002342944233455

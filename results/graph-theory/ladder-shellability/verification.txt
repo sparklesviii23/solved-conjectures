@@ -1,0 +1,52 @@
+Verification: 2026-12-14
+Lean 4.19.0; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Each command below exited with status 0.
+
+$ lake env lean RootedTable.lean
+'LadderRootedTable.audit1' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'LadderRootedTable.audit2' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+
+$ lake env lean WalkCertificate.lean
+'LadderCertificates.weightBound' depends on axioms: [propext, Quot.sound]
+'LadderCertificates.noNonnegativeWitness' depends on axioms: [propext, Quot.sound]
+
+Python replays, with assertions enabled:
+$ python3 comb_ladder_01_root.py
+1 749 6327 37 297 2432 -1
+2 715 6206 30 293 2431 -1
+$ python3 comb_ladder_01_open.py
+0 250 1704 9 104 832 -1
+1 145 1185 9 101 803 -1
+$ python3 comb_ladder_05_link.py
+graph masks checked: 87040
+twist: 0
+initial split products: [96, 122, 223, 493, 67, 76, 164, 400, 129, 160, 164, 400]
+hard final product: 1843
+mask / DFA states / decision states / viable: 2 27 150 150
+mask / DFA states / decision states / viable: 3 27 106 106
+mask / DFA states / decision states / viable: 4 35 216 216
+mask / DFA states / decision states / viable: 5 38 183 183
+mask / DFA states / decision states / viable: 6 41 259 259
+mask / DFA states / decision states / viable: 7 70 418 418
+twist: 1
+initial split products: [92, 105, 217, 434, 59, 68, 152, 348, 123, 156, 152, 348]
+hard final product: 1603
+mask / DFA states / decision states / viable: 2 25 130 130
+mask / DFA states / decision states / viable: 3 28 106 106
+mask / DFA states / decision states / viable: 4 36 208 208
+mask / DFA states / decision states / viable: 5 37 172 172
+mask / DFA states / decision states / viable: 6 39 242 242
+mask / DFA states / decision states / viable: 7 65 391 391
+$ python3 comb_ladder_01_relative.py 9
+4 {'P': 108, 'active': 63, 'attach': 5, 'blind': 14, 'grow': 7, 'instances': 6, 'late': 6, 'pivot': 5, 'robust': 5, 'wide': 16}
+5 {'P': 976, 'active': 380, 'attach': 28, 'blind': 65, 'fixed': 9, 'grow': 48, 'instances': 16, 'late': 16, 'pivot': 56, 'robust': 25, 'wide': 108}
+6 {'P': 5888, 'active': 1564, 'attach': 111, 'blind': 217, 'fixed': 72, 'grow': 212, 'instances': 30, 'late': 30, 'pivot': 298, 'robust': 88, 'wide': 448}
+7 {'P': 29708, 'active': 5382, 'attach': 359, 'blind': 642, 'fixed': 338, 'grow': 752, 'instances': 48, 'late': 48, 'pivot': 1191, 'robust': 264, 'wide': 1524}
+8 {'P': 136584, 'active': 16709, 'attach': 1028, 'blind': 1796, 'fixed': 1232, 'grow': 2348, 'instances': 70, 'late': 70, 'pivot': 4119, 'robust': 715, 'wide': 4686}
+9 {'P': 595900, 'active': 48688, 'attach': 2738, 'blind': 4879, 'fixed': 3893, 'grow': 6751, 'instances': 96, 'late': 96, 'pivot': 13111, 'robust': 1808, 'wide': 13604}
+$ python3 comb_ladder_05_replay.py 9
+through n 5 : 6 instances, 802 generators, 56076 ordered earlier/later comparisons
+through n 6 : 16 instances, 5698 generators, 1430919 ordered earlier/later comparisons
+through n 7 : 30 instances, 29822 generators, 28145937 ordered earlier/later comparisons
+through n 8 : 48 instances, 138160 generators, 497706642 ordered earlier/later comparisons
+through n 9 : 70 instances, 602550 generators, 8315066428 ordered earlier/later comparisons

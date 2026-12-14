@@ -1,0 +1,16 @@
+# Lane 01: short shelling of open ladders, also at a pinned endpoint
+
+Auxiliary result for Agarwal–Basak–Dubey–Ghosh, arXiv:2612.16996v1, Question 9.3; no priority claim. Ordinary open-grid shellability was already proved in Chandrakar–Hazra–Rout–Singh, arXiv:2408.07646, Theorem 5.6. Here the same short order also handles a fixed corner.
+
+For any number of columns in an ordinary 2×m grid, consider the complements of disconnected k-vertex sets for k≥3. Optionally require that the first top corner belongs to the disconnected set. In either case allow arbitrary deletion of other vertices. The following is a shelling order.
+
+Encode each disconnected k-set by its column symbols . (empty), a (top), b (bottom), X (both). Compare at the first differing column. If all earlier columns were empty use a,X,b,. in that order; otherwise use .,a,b,X. This defines a total order by the prefix trie. Vertex restrictions follow from the full-grid case: the required intermediate set for A earlier than B is an earlier B′ obtained from B by replacing one element with an element of A∖B. Thus B′ uses only A∪B. If the corner is required, do not allow it as the removed element.
+
+Finite verification for ALL lengths in comb_ladder_01_open.py, Python 3 with assertions. The proof is a weighted automaton as in comb_ladder_01_root.md; its checker is standalone. Encode the symbols as 0,1,2,3 in .abX order. State 4 means no vertex read yet; state −4 means already disconnected. Otherwise 0,1,2,3 are the previous occupied masks, including 0 if currently in a gap after a first occupied run. After the start, a new nonempty symbol intersects its preceding mask iff the occupied graph remains connected. State −4 is absorbing.
+
+Read symbols (a,v) of A,B simultaneously. Track each connectivity state, their comparison, whether B∖A is nonempty, and |B| capped at 3. Also maintain a set of records for candidate B′. Each record tracks the connectivity of the modified B prefix, a 2-bit mask for removal and insertion already used, and comparison to B. Unmodified prefixes are implicit. At any column remove 0 or 1 bit of v, and add 0 or 1 bit present in a but not v, subject to those budgets. Skip a later-than-B record. All candidates not modified yet compare based on the state of the common prefix. When a completed earlier record becomes permanently disconnected discard the entire pair-state. For the optional pin require a,v each contain the top bit at the first column and never remove it. The first column is recognized by the initial state, since all other reachable states in the pinned case already contain at least one selected B vertex.
+
+A potential violation has |B|≥3, B∖A nonempty, A earlier than B, both disconnected and no complete disconnected earlier record. Weight each transition by popcount(a)−popcount(v). On all states that can reach a potential violation compute D with D(start)=0 and D(z)≥D(i)+w on each edge i→z of weight w. The checker verifies those inequalities and negativity of every potential violation's D, so telescoping excludes every weight-zero violation. Output: pin flag, reachable states and edges, target count, coaccessible states and edges, maximum target value.
+
+    0 250 1704 9 104 832 −1
+    1 145 1185 9 101 803 −1
