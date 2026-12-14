@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_1}
+\begin{document}
+\begin{center}
+{\Large\bfseries A rational series for minimax forecast aggregation}\\[4pt]
+Chen--Peng--Tang, Section 3.2 \quad / \quad 153
+\end{center}
+
+\paragraph{Value.}
+Write $V$ for the infimum over aggregation rules of the supremum of
+$\E(f(X_1,X_2)-Z)^2$, where $X_i=\E(\theta\mid s_i)$,
+$Z=\E(\theta\mid s_1,s_2)$, the signals are independent given $\theta$,
+and $\theta$ has at most two values in $[0,1]$. The rule sees only
+$X_1,X_2$. Values can be clipped to $[0,1]$.
+Here is one exact answer in series form. It has a large computational
+cost but needs no unknown constants or optimization over real functions.
+For $n_j=2^{2j+10}$ and the rational recursion $L(n)$ below, put
+$B_j=\max_{0\le i\le j} L(n_i)$. Then
+\[
+ \boxed{\displaystyle V=B_0+\sum_{j=1}^{\infty}(B_j-B_{j-1}),
+ \qquad 0\le V-B_j\le 2^{-j}.}                                   \tag{1}
+\]
+The rule produced at stage $j$ has worst regret at most $V+2^{-j}$.
+The proof gives a common limit for lower certificates and feasible
+upper bounds. It does not impose a parametric form on the rule.
+
+\paragraph{Finite list for $L(n)$.}
+Let $h=1/n$, $D=\{0,h,\ldots,1\}$. Enumerate endpoints $a<b$ in $D$,
+means $m\in[a,b]$ on the mesh $h^2$, and for each expert a probability
+$\mu_i$ of mean $m$ on at most two points of $D\cap[a,b]$.
+The two masses on points $x<y$ are $(y-m)/(y-x),(m-x)/(y-x)$.
+Include point masses when possible. The list also includes every constant
+model on $D$. List constants first in increasing order. Then use lexicographic
+order of endpoints, mean and the two supports, with singleton supports
+before pairs and points in increasing order.
+
+For one such model set $\pi=(m-a)/(b-a)$ and form the vectors
+\[
+ U_i(x)=\mu_i(x)(x-a)/(b-a),\qquad D_i(x)=\mu_i(x)-U_i(x).
+\]
+On the cells $c=(x,y)\in D^2$ put
+\[
+ J_b=U_1\otimes U_2/\pi,\qquad J_a=D_1\otimes D_2/(1-\pi),
+ \qquad w=J_a+J_b,\qquad z=(aJ_a+bJ_b)/w .                       \tag{2}
+\]
+Use zero for every zero-denominator term. In a constant model put mass
+one on the constant pair with that constant as $z$. In all cases these
+are actual experiments. Sample the hidden state and then independently
+draw the reports with the indicated conditional distributions. Bayes'
+rule gives each specified report as the corresponding posterior mean.
+The oracle is $z$ on the cells of positive mass.
+
+\paragraph{Recursion.}
+Initialize two arrays $S_c=1$, $R_c=1/2$ and run $T=n^5$ steps.
+At step $t$ set $f_t(c)=R_c/S_c$. Choose the first list member maximizing
+$\ell_t(f_t)=\sum_c w_c(f_t(c)-z_c)^2$, writing $\ell_t$ for this
+member's loss function. Store its $w,z$ and add $w_c$ to $S_c$ and
+$w_cz_c$ to $R_c$. At the end put
+\[
+ L(n)=\frac1T\sum_c\left(\sum_t w_{tc}z_{tc}^2-
+              \frac{(\sum_t w_{tc}z_{tc})^2}{\sum_t w_{tc}}\right),
+ \qquad f_D=\frac1T\sum_t f_t .                                  \tag{3}
+\]
+As before, a zero denominator contributes zero. The output rule is the
+bilinear interpolant of $f_D$, equivalently the mean table entry after
+independent rounding of the inputs to adjacent grid points with probabilities
+preserving each input's mean.
+
+\paragraph{Finite lower and upper bounds.}
+The uniform mixture of the selected models gives Bayes risk $L(n)$
+by completing squares in each cell. Thus $V\ge L(n)$ even for arbitrary
+rules. On the finite list the worst loss of $f_D$ is at most
+\[
+ L(n)+ e_n,\qquad e_n=(n+1)^2(1+2\log(1+T))/T.                   \tag{4}
+\]
+Indeed $f_{t+1}$ minimizes the sum of the first $t$ losses and
+$\ell_0(f)=\sum_c(f(c)-1/2)^2$. The sum of the losses evaluated at
+their successive minimizers, including $\ell_0(f_1)$, is at most the
+minimum cumulative loss. This follows by induction, testing the preceding
+sum at the new minimizer. The minimum cumulative loss is at most
+$TL(n)+(n+1)^2$. Changing $f_{t+1}$ to $f_t$ in $\ell_t$ costs at
+most $\sum_c2w_{tc}^2/S_c^{\rm new}$, by the update and the Lipschitz
+constant two of squared error on $[0,1]$. Each cell contributes at most
+$2\log(1+T)$ in total, since $w_{tc}\le1$ and
+$w_{tc}/S_c^{\rm new}\le\log(S_c^{\rm new}/S_c^{\rm old})$.
+Convexity and the maximizing choice at each step prove (4).
+
+\paragraph{An estimate for changing laws.}
+For a possibly continuous observation space with a fixed reference measure
+write $w$ for the joint observation density and $C$ for the corresponding
+first-moment density of $\theta$. Loss for output $f$ against the oracle
+is the integral of
+\[
+                  w f^2-2fC+C^2/w .
+\]
+On $0\le C\le w$, $0\le f\le1$, its partial derivatives in $w,C$
+are bounded in absolute value by $1,2$ respectively. By continuity at
+the origin the change in loss is at most
+$\norm{w-w'}+2\norm{C-C'}$. This avoids a lower bound on cell masses.
+
+\paragraph{Continuous means on the discrete grid.}
+For fixed grid endpoints and fixed mean the loss is separately linear
+in the two marginal report laws: in (2) each joint mass has a common
+factor $\mu_1(x)\mu_2(y)$ which cancels out of $z$. The largest loss
+is attained with at most two reports per expert, since the nonnegative
+mass vectors satisfy only the total mass and mean equations.
+If a marginal is constant then $m\in D$. Otherwise round $m$ within
+the intersection of the two supporting intervals to the $h^2$ mesh.
+This is possible with change at most $h^2$ since all endpoints are
+grid points. Each marginal changes in $\ell^1$ by at most $2h$ and
+$\pi$ changes by at most $h$. For two pairs of nonnegative vectors
+of common masses $p$ and $p'$ respectively,
+\[
+ \norm{A\otimes B/p-A'\otimes B'/p'}
+ \le\norm{A-A'}+\norm{B-B'}+|p-p'|.
+\]
+For positive masses insert $A'\otimes B/p$ and use the triangle
+inequality; zero masses follow directly. Thus each hidden-state joint
+array changes by at most $5h$, and both $w$ and $C$ change by at most
+$10h$. With arbitrary means and grid reports and endpoints, (4) therefore
+holds with $30h$ added.
+
+\paragraph{Continuous reports and endpoints.}
+Let the original endpoints be $a<b$ with gap $\Delta=b-a$ and
+$a<m<b$. Formula (2) holds also for arbitrary report laws, using
+densities relative to $\mu_1\otimes\mu_2$. Indeed the conditional
+high-state probability given signal $s_i$ is $(X_i-a)/\Delta$.
+Consequently the conditional signal densities relative to their
+marginals depend only on $X_i$, so conditional independence gives
+the same oracle from the reports as from both signals.
+
+Round $a$ down and $b$ up to grid points $a',b'$. On each marginal
+space adjoin a mean-preserving adjacent rounding $x'$ of $x$.
+Use the product of these two augmented marginal laws as reference.
+The old experiment has high-state conditional densities
+$1+(x-m)/(m-a)$ and low-state densities $1-(x-m)/(b-m)$ for each
+expert. A second experiment uses $x',a',b'$ in the same formulas with
+the same $m$. Its densities depend only on the rounded reports, each
+with mean $m$ under its marginal. Its loss for the rounded table
+is therefore bounded by (4) plus $30h$.
+
+For the high-state density the $\ell^1$ change per expert is at most
+$3h/(m-a')$, using $\E|X_i-m|\le2(m-a)$ under the marginal.
+For the low state the bound is $3h/(b'-m)$ by reflection.
+The change of a product of two probability densities is bounded in
+$\ell^1$ by the sum of the two changes. Weighting by the old state
+probabilities gives at most $12h/\Delta$ in total. The prior mass
+of either state changes by at most $h/\Delta$, since the two outward
+extensions are each at most $h$. Thus
+\[
+       \norm{w-w'}\le14h/\Delta,\qquad
+       \norm{C-C'}\le14h/\Delta+h .
+\]
+In the old experiment the independent rounding leaves the oracle
+unchanged given the original reports. Jensen's inequality puts the loss
+of the interpolant below the loss using the random table entry.
+The total additional cost from this paragraph is at most
+$42h/\Delta+2h$.
+
+\paragraph{Small gaps.}
+Set $s=\sqrt h$ and take $n\ge1024$. If $\Delta\ge 4s$, the preceding
+estimates give a bound $L(n)+e_n+32h+10.5s$.
+If $\Delta<4s$, every rounded pair $x\le y$ has gap $d\le 4s+2h$.
+There is a list experiment producing this ordered pair with probability
+at least $1-2d$ and oracle in $[x,y]$. If $x\le1/2$, use endpoints
+$0,1$, mean $y$, second expert constant, first expert supported on $x,1$.
+The pair has probability $(1-y)/(1-x)$ and oracle $x$.
+If $x>1/2$, reflect and exchange the roles. The same argument applies
+to reversed pairs and equal reports. Thus its table error squared relative
+to that oracle is at most $L(n)+e_n+2d$: the contribution of the missing
+mass is at most $2d$ since squared error is bounded by one.
+Changing this oracle to the true one costs at most $2(\Delta+h)$, since
+both lie between $a-h$ and $b+h$ and the true one lies in $[a,b]$.
+This also covers a deterministic parameter by taking $\Delta=0$.
+Jensen's inequality again applies. The total bound here is
+$L(n)+e_n+16s+6h$.
+
+For $n\ge1024$, $e_n\le s$ by (4), for example using
+$\log(1+n^5)\le 6\log n$ and $\log n\le n$. Both cases now give
+\[
+       L(n)\le V\le \sup_{\rm models}{\rm loss}(f_D\text{ interpolated})
+                   \le L(n)+32/\sqrt n .
+\]
+This proves (1), including its explicit remainder and the stated rules.
+
+\paragraph{A separate numerical lower certificate.}
+Take $x=167324327/10^9$, $t=624567073/10^9$, endpoints $x,1$ and
+mean $m=x+t(1-2x)$. Give each expert marginal reports $x,1-x$ with
+upper mass $t$, using (2). Mix this model equally with its reflection
+about $1/2$. In the first model each mixed pair has probability
+$w=xt(1-t)/(1-m)$, the diagonal masses are $u=1-t-w$ and $v=t-w$,
+and only the high diagonal has oracle different from $x$, namely
+$z=x+(m-x)/v$. The mixture's cellwise Bayes risk is
+\[
+      w(1-2x)^2/2 + \frac{uv}{u+v}(x+z-1)^2
+                  > 0.02337880453867 .
+\]
+This certificate is independent of the series. No equality with this
+particular lower bound is needed.
+
+\medskip\noindent Z. Chen, C. Peng and W. Tang,
+\emph{Prior-Agnostic Robust Forecast Aggregation}, Sections 2 and 3.2,
+\url{https://arxiv.org/abs/2604.24517}.
+\end{document}
