@@ -1,0 +1,1 @@
+export PYTHONPATH=../qutrit-d2-biased-master:../qutrit-volume-transport:../qutrit-anchor-game:../qutrit-coherent-anchor:../qutrit-six-adaptive-library
