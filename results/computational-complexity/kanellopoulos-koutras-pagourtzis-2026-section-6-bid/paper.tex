@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Counting type multiplicities in independent blocks\\
+parameterized by support-graph pathwidth}
+\author{Kanellopoulos, Koutras and Pagourtzis, Section 6 \quad / \quad 114}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Exact class probability in a block-independent disjoint database
+is $\#\mathrm{W}[1]$-hard under fixed-parameter Turing reductions
+parameterized by the pathwidth of the block--type support graph.
+The same conclusion holds for treewidth. A path decomposition can
+be supplied, every probability can be dyadic, and every block has
+at most six possible types. In particular an FPT algorithm for
+either parameter would count $k$-cliques in FPT time.
+
+We reduce directly from counting $k$-cliques of a simple graph
+with vertex set $[n]$. Assume $3\le k\le n$ since the other
+cases are immediate. For each of $k$ positions, take a copy of
+$[n]$. A choice of one vertex per position with every pair
+adjacent gives an ordered clique. The final count is divided
+by $k!$ over the integers.
+
+\section*{Encoding consistency by multiplicities}
+Order the $g=\binom{k}{2}$ pairs of positions, and at each
+position $i$ use the induced cyclic order of its $k-1$ incident
+pairs. For each incidence $(i,e)$ introduce a type variable $X_{i,e}$.
+Write $e^+_i$ for the next pair at $i$. For $e=\{i,j\}$ with $i<j$
+let
+\[
+ P_e=\sum_{(u,v):\,\{u,v\}\in E}
+ X_{i,e}^{u}X_{i,e^+_i}^{n-u}
+ X_{j,e}^{v}X_{j,e^+_j}^{n-v},
+ \qquad D=2n ,
+\]
+using both orientations of each edge of the input graph.
+Each $P_e$ is homogeneous of degree $D$ in four variables.
+In $\prod_e P_e$ the coefficient of
+$X^{\mathcal K}=\prod_{i,e\ni i}X_{i,e}^{n}$ counts ordered cliques:
+at each incidence the exponent is $n$ plus the current choice
+minus the preceding choice at that position. The target forces
+all choices at that position to agree.
+
+\section*{Realizing a polynomial with independent blocks}
+Fix an odd prime $\ell>gD$. Work first over $\mathbb F_\ell$.
+For each factor, denoting its four variables by $X_1,\ldots,X_4$,
+compute a representation
+\[
+       P_e=\sum_{s\in\{0,\ldots,D\}^4} w_{es} L_s^D,
+       \qquad L_s=\sum_{j=1}^4 s_j X_j.
+\]
+Indeed interpolate $(\sum_j y_j X_j)^D$ in the four $y_j$ on
+this grid. The coefficient of $y^\alpha$ is the corresponding
+monomial in $X$ times the multinomial coefficient, invertible
+since $\ell>D$. Taking the required linear combination gives
+the weights by polynomially many field operations.
+
+For a field element $t$ let $m_{es}$ be the least nonnegative
+representative of $t w_{es}$ modulo $\ell$. Form
+\[
+ F_e(t;X)=\left[\prod_s(1+L_s)^{m_{es}}\right]_{\deg D},
+\]
+where the bracket extracts the homogeneous part of degree $D$.
+Although the multiplicities depend on residues, the coefficients
+of $F_e$ are evaluations of polynomials in $t$ of degree at most $D$.
+Indeed up through degree $D$ one can use
+$\binom{tw_{es}}j$ as a polynomial for each binomial coefficient.
+The constant term in $t$ vanishes. The linear term can use a
+nonconstant term from only one factor, and
+$[z]\binom{z}{D}=(-1)^{D-1}/D$. Hence
+\[
+ [t]F_e(t;X)=\frac{(-1)^{D-1}}D P_e .
+\]
+It follows that
+\[
+ Q(t)=[X^{\mathcal K}]\prod_e F_e(t;X)
+ \quad\text{has degree at most } gD,\qquad
+ [t^g]Q(t)=\left(\frac{(-1)^{D-1}}D\right)^g
+                 [X^{\mathcal K}]\prod_e P_e .
+\]
+The shared interpolation parameter therefore extracts one desired
+linear term per factor, without a separate interpolation grid for
+each pair.
+
+\section*{A legal probability query}
+For each pair $e$ introduce a private type $Z_e$.
+Replace each of the $m_{es}$ copies of $1+L_s$ by a block with
+probability generating polynomial
+\[
+ \frac{Z_e+L_s+(R-1-\sum_j s_j)W}{R}
+\]
+over ordinary nonnegative rationals, where $R$ is a power of two
+larger than $1+4D$ and $W$ is a common extra type. Add one
+deterministic $W$ block and require its count to be one. Thus
+none of the displayed blocks can choose $W$. Write
+$M_e=\sum_s m_{es}$. Add $D+1$ deterministic $Z_e$ blocks and
+require a count of $M_e+1$ for $Z_e$. Precisely $D$ blocks of
+the group must then choose an incidence variable. When $M_e<D$
+this is impossible, as required by the homogeneous extraction.
+Require count $n$ for every incidence variable. The counts sum to
+the number of blocks since $k(k-1)n=gD$.
+
+Independence gives the desired probability as a coefficient of the
+product of the generating polynomials. Multiplying the oracle
+answer by $R^{\sum_e M_e}$ gives an integer whose reduction modulo
+$\ell$ is $Q(t)$. There are no constraints on joint choices beyond
+the type counts. Evaluate at $0,\ldots,gD$, interpolate, and divide
+by the indicated nonzero field factor to recover the ordered count
+modulo $\ell$.
+
+\section*{Size and width}
+Use enough primes above $gD$ that their product exceeds $n^k$.
+For completeness let $L=gD+k\lceil\log_2 n\rceil+2$ and
+$N=16L^2$. There are more than $L$ primes up to $N$: the central
+binomial coefficient is at least $2^N/(N+1)$, while each prime
+power dividing it is at most $N$, by subtracting the factorial
+valuations one power at a time. Thus the prime count is at least
+$(N-\log_2(N+1))/\log_2 N>L$. Sieving suffices. The Chinese
+remainder theorem now gives the integer count uniquely.
+All query sizes and bit lengths are polynomial in $n,k$ since the
+grid has four coordinates and $m_{es}<\ell$. The scaling integers
+also have polynomial bit length.
+
+Process the factor groups in their chosen order. Keep $W$ and
+the current $Z_e$ while processing its blocks, one block vertex per
+bag. Each incidence type is used only at its pair and the preceding
+pair at that position. Keep it from the earlier to the later of
+these groups. Across a cut, at most two incidence types per position
+are active, including the wraparound. Inside a group at most four
+more are needed. Thus bags have size at most $2k+7$, including
+the current block. The deterministic blocks fit in the same order.
+This is a path decomposition, since each type occurs on an interval
+and every edge has both ends together in a bag. Treewidth is at
+most pathwidth. This proves the claimed reduction.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} S. Kanellopoulos, I. Koutras
+and A. Pagourtzis, \href{https://arxiv.org/abs/2609.21245}
+{\emph{The Complexity of Computing Class Probabilities in BID
+Probabilistic Databases}}, Section 6.
+\end{document}
