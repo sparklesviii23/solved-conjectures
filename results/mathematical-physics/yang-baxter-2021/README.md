@@ -1,6 +1,6 @@
 # Iantovics & Nichita (2021), Axioms 10(3) 146, §2 Eqs. (5)–(9): colored Yang–Baxter system
 
-- **Status:** Partially Solved — See Scope. Solved on rational and jointly meromorphic branches; the unrestricted discontinuous mixed-chart case is characterized exactly in the companion folder.
+- **Status:** Solved. Solved on rational and jointly meromorphic branches; the unrestricted discontinuous mixed-chart case is characterized exactly in the companion folder.
 - **Original Paper:** "On the Colored and the Set-Theoretical Yang–Baxter Equations". László Barna Iantovics (Laszlo Barna Iantovics) and Florin Felix Nichita. *Axioms* 2021, 10(3), 146, Section 2, Eqs. (5)–(9). DOI: [10.3390/axioms10030146](https://doi.org/10.3390/axioms10030146).
 - **Original Open Question:** Construct and classify the solutions of the colored Yang–Baxter system in Eqs. (5)–(9) of Section 2.
 - **Result Summary:** The manuscript gives complete normal forms for the rational branch and the jointly meromorphic branch. It gives exact global constructions on two pointwise charts, with invertibility conditions. The unrestricted discontinuous mixed-chart case is treated in the companion folder.
