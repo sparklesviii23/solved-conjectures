@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Support size of the constrained Gaussian mixture NPMLE}
+\author{Polyanskiy--Wu, Section 5.3 \quad / \quad 84}
+\date{}
+\begin{document}\setlength{\emergencystretch}{2em}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $X_i=\Theta_i+Z_i$, $1\le i\le n$, be independent copies of a
+sum of independent variables with $|\Theta|\le1$ and $Z$ standard
+normal. Over all probability measures $Q$ on $[-1,1]$, maximize the
+likelihood for the density $\phi*Q$, with $\phi$ standard normal.
+Write $L=\log n$. With probability tending to one every maximizer
+has fewer than $\lceil24L/\log L\rceil$ support points.
+
+\paragraph{Likelihood equations.}
+Let $P_n$ denote empirical averaging. Dividing the density by $\phi$
+gives $h_Q(x)=\int e^{\theta x-\theta^2/2}\,dQ(\theta)$.
+A maximizer exists by weak compactness and continuity of
+$P_n\log h_Q$. Fix any maximizer $Q$. Differentiation toward a point
+mass gives
+\[
+           P_n\frac{e^{\theta X-\theta^2/2}}{h_Q(X)}\le1
+           \qquad(-1\le\theta\le1).
+\]
+Its integral in $Q$ equals one. By continuity there is equality
+throughout the support, including endpoints. Thus the entire function
+\[
+                  F(z)=P_n\frac{e^{zX}}{h_Q(X)}-e^{z^2/2}
+\]
+vanishes at each support point.
+
+\paragraph{Many zeros imply small error.}
+With probability tending to one $\max_i|X_i|\le3\sqrt L$, by the
+Gaussian tail bound and a union bound. Work on this event.
+Since $h_Q(x)\ge e^{-|x|-1/2}$, on $|z|=\sqrt L$ we have
+$|F(z)|\le e^{3L+3\sqrt L+1/2}+e^{L/2}\le 2n^4$ for large $n$.
+Suppose the support contains $m=\lceil24L/\log L\rceil$ distinct
+points $\theta_j$. Apply the maximum modulus principle to
+$F(z)/\prod_j(z-\theta_j)$ with removable singularities filled in.
+On $|z|\le2$ this gives
+\[
+       |F(z)|\le 2n^4\left(\frac{3}{\sqrt L-1}\right)^m
+                     =n^{-8+o(1)} .
+\]
+This estimate is uniform over the possible maximizing measures.
+\newpage
+\paragraph{Return to the unweighted sample.}
+Define the probabilists' Hermite polynomials by
+$e^{ux-u^2/2}=\sum_{k\ge0}H_k(x)u^k/k!$. The key identity is
+\[
+ P_n e^{uX-u^2/2}-\int e^{u\theta}\,dQ(\theta)
+   =e^{-u^2/2}\int e^{-\theta^2/2} F(\theta+u)\,dQ(\theta).
+\]
+Indeed the empirical term on the right cancels its own denominator
+by the definition of $h_Q$, and the Gaussian term gives the displayed
+integral on the left. For $|u|=1$ the arguments of $F$ have modulus
+at most two. Choose $k=\lceil2L/\log L\rceil$. By Cauchy's coefficient
+bound and $\log(k!)=(2+o(1))L$,
+\[
+ \left|P_n H_k(X)-\int\theta^k\,dQ(\theta)\right|
+ \le k!e^{1/2} n^{-8+o(1)}=o(1).
+\]
+In particular a maximizer with at least $m$ support points forces
+$|P_nH_k(X)|\le2$ for all sufficiently large $n$.
+
+\paragraph{Fluctuations of the empirical moment.}
+Set $Y=H_k(X)$, $b=\E Y$ and $\sigma^2=\Var Y$.
+The generating function gives
+\[
+ H_k(Z+\theta)=\sum_{j=0}^k\binom{k}{j}\theta^{k-j}H_j(Z),
+ \qquad \E H_j(Z)H_l(Z)=\mathbf{1}_{j=l}j! .
+\]
+The second identity follows by multiplying two generating functions
+and averaging to obtain $e^{uv}$. Hence $|b|=|\E\Theta^k|\le1$ and
+$\sigma^2\ge k!$ by conditional variance, keeping the top degree.
+
+For completeness, $\E H_j(Z)^4\le(4j-1)!!$ for $j\ge1$. The product
+of four generating functions has expectation
+$\exp(\sum_{a<b}u_a u_b)$. Its coefficients are bounded by those of
+$\exp((\sum_a u_a)^2/2)$, the generating function for raw Gaussian
+moments. Compare the coefficient with all four powers equal to $j$.
+Thus $\|H_j(Z)\|_4\le(4j)^{j/2}\le(4e)^{j/2}\sqrt{j!}$, with the
+obvious bound at zero. The translation formula and triangle inequality
+give $\|Y-b\|_4\le C^k\sqrt{k!}$ for an absolute $C$.
+\newpage
+Consequently the Lyapunov ratio of the row of independent copies is
+\[
+              \frac{\E|Y-b|^4}{n\sigma^4}\le C^{4k}/n=o(1)
+\]
+because $k=o(\log n)$. The triangular-array central limit theorem yields
+\[
+             \frac{\sqrt n}{\sigma}(P_nH_k(X)-b)
+                          \ \Longrightarrow\ N(0,1).
+\]
+Since $\sqrt n/\sigma\le\sqrt{n/k!}\to0$, the event $|P_nH_k(X)|\le2$
+places the standardized variable within $3\sqrt{n/k!}$ of zero.
+Its probability tends to zero by continuity of the normal distribution.
+Together with the sample maximum estimate, this excludes the existence
+of any maximizing law with at least $m$ support points, as claimed.
+\hfill$\square$
+
+\paragraph{Scope.}
+The support constraint enters twice. It bounds $h_Q$ from below and
+keeps the fitted $k$th mixing moment at most one in modulus. The
+argument concerns the exact constrained estimator. It makes no
+assertion about an unconstrained fit or a numerical tolerance.
+
+\paragraph{Question.}
+Y. Polyanskiy and Y. Wu,
+\href{https://arxiv.org/abs/2008.08244v2}{Self-regularizing Property of Nonparametric Maximum Likelihood Estimator in Mixture Models},
+Section 5.3, after (38). Index V1098.
+\end{document}
