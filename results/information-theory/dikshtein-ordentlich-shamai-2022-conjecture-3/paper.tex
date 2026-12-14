@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Binary symmetric compression near independent sources\\
+in the double-sided information bottleneck}
+\author{Dikshtein, Ordentlich and Shamai, Conjecture 3 \quad / \quad 106}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $X$ be a fair bit and $Y=X\oplus N$ with independent
+$N\sim\mathrm{Bernoulli}(p)$, $0\le p\le1/2$. For finite
+$U-X-Y-V$ impose $I(X;U)\le c$ and $I(Y;V)\le d$ in bits.
+For $0<c,d<1$, put
+\[
+ \alpha=h_2^{-1}(1-c),\quad\beta=h_2^{-1}(1-d),
+ \qquad a=1-2\alpha,\quad b=1-2\beta
+\]
+using the inverse on $[0,1/2]$. Define
+\[
+ J(s)=\sum_{j\ge1}\frac{s^j}{2j(2j-1)},\qquad
+ m=\min\left\{\frac{b^2}{J'(a^2)},\frac{a^2}{J'(b^2)}\right\}>0 .
+\]
+Then whenever $3/(6+m)<p\le1/2$,
+\[
+   \sup I(U;V)=1-h_2(\alpha*p*\beta),\qquad
+   u*v=u(1-v)+(1-u)v .
+\]
+Independent binary symmetric test channels with crossover probabilities
+$\alpha,\beta$ attain the bound. The threshold is sufficient.
+For $p<1/2$ in this interval, merging symbols with identical posteriors
+gives binary symmetric channels for every optimum, up to relabeling.
+
+\paragraph{Posterior representation.}
+Put $A=\mathbb E[(-1)^X\mid U]$, $B=\mathbb E[(-1)^Y\mid V]$
+and $t=1-2p$. Both biases have mean zero. Bayes' formula and the
+Markov condition give the likelihood ratio
+\[
+ \frac{\Pr(U=u,V=v)}{\Pr(U=u)\Pr(V=v)}=1+t A(u) B(v)
+\]
+on the product of the supports. The expansion of $(1+x)\log(1+x)$
+therefore gives, in natural units,
+\begin{equation}\label{series}
+ (\log 2)I(U;V)
+ =\sum_{k\ge2}\frac{(-1)^k t^k}{k(k-1)}
+     \mathbb E[A^k]\,\mathbb E[B^k] .
+\end{equation}
+The moments are taken separately under the respective marginals.
+Absolute convergence follows even at $t=1$. The even part of the
+same expansion gives
+$J(x^2)=(\log 2)(1-h_2((1-x)/2))$. Hence
+$\mathbb E J(A^2)\le J(a^2)$ and $\mathbb E J(B^2)\le J(b^2)$.
+The binary symmetric choices give uniform signs times $a,b$,
+respectively. Their value in \eqref{series} is $J(t^2 a^2 b^2)$.
+
+\paragraph{The quadratic deficit.}
+Let $D_A=\mathbb E(A^2-a^2)^2$ and $D_B=\mathbb E(B^2-b^2)^2$.
+The quadratic coefficient of $J$ is $1/12$ and all higher powers
+are convex on $[0,1]$. Thus
+\[
+ J(s)\ge J(a^2)+J'(a^2)(s-a^2)+(s-a^2)^2/12 .
+\]
+Taking expectations shows
+$a^2-\mathbb E A^2\ge D_A/(12J'(a^2))$, and likewise for $B$.
+Consequently $a^2 b^2-\mathbb E A^2\,\mathbb E B^2$ is at least
+each of $b^2(a^2-\mathbb E A^2)$ and $a^2(b^2-\mathbb E B^2)$.
+Taking their average, the loss from the $k=2$ term relative to
+the symmetric choices is at least
+\[
+             \frac{t^2 m}{48}(D_A+D_B).
+\]
+
+\paragraph{All remaining terms.}
+For odd $k=2j+1$, $j\ge1$, centering and the derivative bound on
+$s^j$ give
+\[
+ |\mathbb E A^{2j+1}|=|\mathbb E A((A^2)^j-a^{2j})|
+       \le j\sqrt{D_A}.
+\]
+Thus the absolute moment product is at most $j^2(D_A+D_B)/2$.
+For even $k=2j$, $j\ge2$, Taylor's formula and the sign of
+$\mathbb E A^2-a^2$ give
+\[
+   \mathbb E A^{2j}-a^{2j}\le \tfrac12 j(j-1)D_A .
+\]
+The product excess is at most $j(j-1)(D_A+D_B)/2$, by changing
+one factor at a time and using that even moments are in $[0,1]$.
+In either case division by $k(k-1)$ leaves at most $(D_A+D_B)/8$
+as the possible gain before multiplication by $t^k$.
+
+For $t<1$ the total excess over $J(t^2a^2b^2)$ is therefore at most
+\[
+ t^2(D_A+D_B)\left(\frac{t}{8(1-t)}-\frac{m}{48}\right).
+\]
+The parenthesis is negative for $t<m/(6+m)$, exactly the stated
+range. When $t>0$, equality requires both squared biases to be
+constant. Centering forces the two signs to have equal probabilities.
+This proves the assertion, including the equality description.
+At $t=0$ the two outputs are independent.
+
+\paragraph{Endpoint budgets.}
+If either budget is zero the value is zero. If $c=1$, take $U=X$,
+which loses nothing by data processing. The objective in natural
+units is then $\mathbb E J(t^2 B^2)$. The function
+$J(t^2 J^{-1}(u))$ is increasing in the weak sense and concave on
+$[0,\log 2]$. Indeed its derivative at $u=J(s)$ is
+$t^2J'(t^2s)/J'(s)$, the average of $t^{2j}$ with weights
+proportional to $s^{j-1}/(2(2j-1))$. This average decreases weakly
+with $s$, since its derivative with respect to $\log s$ is the
+covariance of a decreasing and an increasing sequence. Continuity
+covers the endpoints. Jensen's inequality gives the same symmetric
+formula, and exchanging sides handles $d=1$.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} M. Dikshtein, O. Ordentlich and
+S. Shamai (Shitz), \href{https://doi.org/10.3390/e24091321}
+{\emph{The Double-Sided Information Bottleneck Function}},
+Entropy 24 (2022), 1321, Section 3.1, Conjecture 3.
+\end{document}
