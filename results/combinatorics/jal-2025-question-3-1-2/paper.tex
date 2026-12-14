@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A skew shape avoiding $332/1$ with a non-real-rooted\\
+non-nesting rook polynomial}
+\author{Jal, Question 3.1.2 \quad / \quad 129}
+\date{}
+\begin{document}
+\begin{center}
+{\Large\bfseries Non-nesting rooks on a skew shape avoiding $332/1$}\\[6pt]
+Jal, Question 3.1.2 \quad / \quad 129
+\end{center}
+
+\noindent\textbf{Counterexample.}
+Take $\lambda=(12,12,8,6,6,6,6,2,2,2,2)$ and
+$\mu=(2,2,2)$, padded with zeros. Row numbers increase downward
+and column numbers increase to the right. The nonempty cells
+in each row form the following intervals, with endpoints included:
+\[
+\begin{array}{c|c}
+\text{rows}&\text{columns}\\ \hline
+1,2&3,\ldots,12\\
+3&3,\ldots,8\\
+4,\ldots,7&1,\ldots,6\\
+8,\ldots,11&1,2
+\end{array}
+\]
+
+\paragraph{Avoidance.}
+A copy of $(3,3,2)/(1)$ on columns $a<b<c$ requires its three
+rows to meet these columns in $\{b,c\},\{a,b,c\},\{a,b\}$,
+respectively. The first row must start strictly later than the
+second, so the first is among rows $1,2,3$ and the second is
+among rows $4$ through $11$. The second must end strictly later
+than the third. Hence the second is among rows $4$ through $7$
+and the third is among rows $8$ through $11$. But the first
+and third rows have no common column $b$. This proves avoidance.
+
+\paragraph{Counting.}
+Let $P_{ij}$ count non-nesting placements with weight $t$ per
+rook in the first $i$ rows and columns $j$ through $12$.
+Put $P_{0j}=P_{i,13}=1$. If $I_i$ is the interval in row $i$,
+then
+\[
+ P_{ij}=P_{i-1,j}+t\sum_{\substack{c\in I_i\\c\ge j}}P_{i-1,c+1}.
+\]
+Indeed the last row is empty or has a unique rook at $c$,
+and all earlier rooks must lie strictly to its right.
+For reproducibility the coefficient lists of $P_{i,1}$ at
+the row boundaries are given below, starting with the constant.
+\begin{center}\small
+\begin{tabular}{r|l}
+$i$ & coefficients \\ \hline
+2 & 1, 20, 45\\
+3 & 1, 26, 123, 116\\
+7 & 1, 50, 717, 3808, 8359, 7836, 2934, 336\\
+11 & 1, 58, 1075, 8212, 28657, 48316, 40068, 15836, 2538, 96\\
+\end{tabular}
+\end{center}
+For $P=P_{11,1}$ this gives
+\begin{align*}
+ P(t)={}&1+58t+1075t^2+8212t^3+28657t^4+48316t^5\\
+        &+40068t^6+15836t^7+2538t^8+96t^9 .
+\end{align*}
+
+\paragraph{A rational certificate.}
+At $t=-3/2$ direct substitution gives
+\[
+  P=-\frac{3079}{128},\qquad
+  P'=\frac{11185}{16},\qquad P''=-23887.
+\]
+If all roots $\rho$ of $P$ were real, logarithmic differentiation
+at any real nonroot would give
+\[
+         (P')^2-PP''=P^2\sum_{\rho}\frac1{(t-\rho)^2}\ge0,
+\]
+counting roots with multiplicity. Instead, the three rational
+values give $-21991921/256$. Thus the polynomial has a nonreal
+conjugate pair. \hfill$\square$
+
+\paragraph{Source.}
+A. Jal, \emph{Enumerative and matroidal aspects of rook placements},
+KTH, 2025,
+\href{https://www.diva-portal.org/smash/get/diva2\%3A1958137/FULLTEXT01.pdf}
+{Definition 2.10 and Question 3.1.2}.
+\end{document}
