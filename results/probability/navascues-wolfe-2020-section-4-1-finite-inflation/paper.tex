@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{No uniform finite order for distribution inflation\\
+on a five-observation path}
+\author{Navascués and Wolfe, Section 4.1 \quad / \quad 112}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Consider the correlation scenario
+\[
+             S\;-\; A\;-\; C\;-\; B\;-\; T ,
+\]
+where each dash denotes a separate independent latent parent of
+its two endpoints. The four outer observations are binary and $C$
+has four values. No fixed finite order of the distribution-inflation
+test is exact for all laws on these alphabets.
+
+\paragraph{A restriction on finite orders.}
+For a fixed order the inflated joint probability vector has finitely
+many entries. Normalization, positivity and symmetry are linear
+constraints. The prescribed diagonal marginal is the tensor power
+of the proposed observed law $P$. Thus its entries are polynomials
+in $P$, and the marginal map on the inflated vector is linear.
+Projecting the fixed polytope of symmetric laws onto this marginal
+gives a polytope. Equivalently, one can eliminate the inflated
+probabilities by linear elimination with constant coefficients.
+The pass set is therefore given by a finite \emph{conjunction}
+of weak polynomial inequalities in $P$, with equalities expressible
+by two inequalities. The same holds on any affine family of laws.
+
+\paragraph{An affine family.}
+Let $a=1/4$ and $0<b,d<7/20$. Take independent fair $S,T$.
+Given any setting pair $s,t$, make $(A,B)$ uniform on the four
+binary pairs before conditioning on $C$. Use the response strings
+$u_0=(0,0)$ and $u_1=(0,1)$, indexed by the binary setting.
+Give $C$ three distinguished labels $00,01,11$ and a fourth
+label $*$. Set
+\[
+       m_{00}=a,\qquad m_{01}=b,\qquad m_{11}=d .
+\]
+For label $ij$ place mass $m_{ij}/4$ conditional on $s,t$ at
+$(A,B,C)=(u_i(s),u_j(t),ij)$. Put the remaining mass of each
+outcome pair at $C=*$. This is feasible because $a+b+d<1$.
+All the observed probabilities are affine in $b,d$.
+
+\paragraph{Exact compatibility on this family.}
+We claim that the law is compatible precisely when some $x,y\in[0,1]$
+satisfy
+\begin{equation}\label{conditions}
+       xy\ge a,\qquad x(1-y)\ge b,\qquad (1-x)(1-y)\ge d.
+\end{equation}
+For necessity let $U,V$ be the independent sources on the two
+edges incident to $C$. Given $S=s$ and $U$, average over the
+leftmost source conditional on $S=s$ and the private randomness
+of $A$. This gives a response kernel at each $s$ depending only
+on $U$. Draw a pair $(A_0,A_1)$ from those kernels, independently
+conditional on $U$. Similarly draw $(B_0,B_1)$ given $V$.
+Sample $C$ from its kernel given $U,V$ with separate randomness.
+This generates the required conditional laws of $(A_s,B_t,C)$,
+since the two outer sources are independent of each other and of
+$U,V$. The two response strings are independent unconditionally.
+
+Each entry of each string is fair. Thus the four string probabilities
+on the left, in the order $00,01,10,11$, must have the form
+\[
+       x/2,\quad(1-x)/2,\quad(1-x)/2,\quad x/2 .
+\]
+Use the analogous parameter $y$ on the right. Whenever $C=ij$,
+the two strings must equal $u_i,u_j$ almost surely: each of the
+two entries on each side is prescribed by the observed law.
+The probability $m_{ij}/4$ is therefore bounded above by the
+product of the two indicated string probabilities. This gives
+\eqref{conditions}.
+
+Conversely, let $U,V$ be independent strings with exactly these
+probabilities, and let the two outer sources generate fair settings.
+Output the selected string entries. On each of the three distinct
+string pairs $(u_i,u_j)$, emit label $ij$ with probability
+$(m_{ij}/4)/\Pr(U=u_i,V=u_j)$. Use $*$ otherwise.
+The bounds ensure valid probabilities and give the prescribed law.
+Any private randomization of $C$ can also be supplied by an
+independent component of $U$ ignored by $A$.
+
+\paragraph{The boundary.}
+Given $x$, the smallest possible $y$ is $a/x$. This choice maximizes
+both other left sides of \eqref{conditions}. Hence we need
+$x\ge a+b$ and $d\le (1-x)(1-a/x)$. The right side
+$1+a-x-a/x$ increases up to $x=\sqrt a=1/2$ and decreases
+thereafter. Compatibility on the open rectangle is exactly
+\[
+ d\le
+ \begin{cases}
+  1/4,& b\le1/4,\\[2pt]
+  R(b)=b(3/4-b)/(1/4+b),& b>1/4.
+ \end{cases}
+\]
+Notice that $1/4-R(b)=(b-1/4)^2/(1/4+b)$.
+
+\paragraph{Why no finite conjunction works.}
+Suppose this set were cut out on the rectangle by finitely many
+polynomials $P_i(b,d)\ge0$. Discard zero polynomials. For each
+one, expand
+\[
+ P_i(b,R(b)+h)=h^{k_i}\big(c_i(b)+O_b(h)\big)
+\]
+where $c_i$ is a nonzero rational function, choosing the first
+coefficient not identically zero. Choose $0<b<1/4$ avoiding
+the finitely many zeros of all $c_i$. The point $(b,R(b))$
+is interior to the compatible set. Both signs of small $h$ must
+be accepted, so every $k_i$ is even.
+
+Now choose $1/4<b<7/20$ again avoiding those zeros. The point
+$(b,R(b))$ is on the boundary. All sufficiently small negative
+$h$ are accepted, so every $c_i(b)$ is positive. Since the orders
+are even, all sufficiently small positive $h$ must be accepted as
+well, a contradiction. This proves the theorem.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Scope.}
+The incompatible law that passes a fixed order may depend on the
+order. This is consistent with asymptotic completeness.
+The question is from Miguel Navascués and Elie Wolfe,
+\href{https://doi.org/10.1515/jci-2018-0008}
+{\emph{The Inflation Technique Completely Solves the Causal
+Compatibility Problem}}, Section 4.1.
+\end{document}
