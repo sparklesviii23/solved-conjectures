@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A two-player game without stationary extreme risk equilibrium}\\[4pt]
+Brice--Henzinger--Thejaswini, after Theorem 24 \quad / \quad 154
+\end{center}
+
+\paragraph{Game.}
+Start at $A$. The optimist controls $A$ and maximizes the essential
+supremum of the first payoff. The pessimist controls $B$ and maximizes
+the essential infimum of the second. Use the following transitions.
+\[
+\begin{array}{c|l}
+ A & \text{choose } B \text{ or } C\\
+ B & \text{choose } A \text{ or } E\\
+ C & \text{chance: } D \text{ or } B,\ \text{each with probability }1/2\\
+ D & \text{terminal with payoffs }(-1,2)\\
+ E & \text{terminal with payoffs }(-2,1)
+\end{array}
+\]
+An infinite play pays $(0,0)$. For these finite sets of possible rewards,
+each extreme is taken over outcomes having strictly positive probability.
+
+\paragraph{No stationary randomized equilibrium.}
+Let $p$ be the probability of choosing $C$ at $A$ and $q$ the probability
+of choosing $E$ at $B$. Stationarity gives these same conditional
+probabilities at every visit. Each round from $A$ ends at $D$ with
+probability $p/2$, ends at $E$ with probability $(1-p/2)q$, and returns
+to $A$ otherwise. If either parameter is positive, the probability of
+infinitely many returns is zero by geometric decay.
+\begin{itemize}
+\item If $p=q=0$, the play is infinite. The pessimist can set $q=1$
+to get $1$ instead of zero.
+\item If $p=0$ and $q>0$, only $E$ occurs almost surely. By setting
+$p=1$ the optimist gives $D$ positive probability and improves from
+$-2$ to $-1$.
+\item If $p>0$ and $q>0$, both terminals have positive probability.
+The pessimist gets $1$. Setting $q=0$ makes $D$ almost sure, giving $2$.
+\item If $p>0$ and $q=0$, $D$ is almost sure. The optimist can set
+$p=0$ to play forever and improve from $-1$ to zero.
+\end{itemize}
+In every case a pure stationary deviation suffices. This refutes the
+stationary assertion after Theorem 24 of [1].
+
+\paragraph{What memory changes.}
+For this example the optimist can always choose $C$, and the pessimist
+can choose $A$ after $C$ and $E$ after a direct move from $A$.
+Then $D$ is almost sure and the pessimist already gets the maximum $2$.
+Against this strategy an optimist who ever moves directly to $B$ ends
+at $E$ on that play. Infinite play requires surviving arbitrarily many
+visits to $C$, of probability at most $2^{-k}$ for $k$ visits survived.
+Thus no randomized history-dependent deviation yields essential
+supremum above $-1$. This gives a pure equilibrium with memory.
+The general existence question without stationarity is separate.
+
+\medskip\noindent [1] L. Brice, T. A. Henzinger and K. S. Thejaswini,
+\emph{Finding Equilibria: Simpler for Pessimists, Simplest for Optimists},
+MFCS 2025, p. 30:16. \url{https://doi.org/10.4230/LIPIcs.MFCS.2025.30}.
+\end{document}
