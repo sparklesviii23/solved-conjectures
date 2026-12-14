@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Verifying Nash equilibrium in multi-sender Bayesian persuasion is coNP-hard}
+\author{Tonghan Wang, Section 5.3.1 \quad / \quad 88}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} In the finite common-state persuasion model
+with independent signaling policies and a Bayesian receiver, deciding
+whether a specified rational policy profile is a Nash equilibrium
+is coNP-hard under polynomial many-one reductions. Two senders
+suffice, one with constant utility. The reduction is valid for any
+receiver tie rule supported on maximizing actions.
+
+\paragraph{A coloring instance.}
+A proper two-coloring of a hypergraph gives both colors to each edge.
+Start from the NP-complete problem of properly two-coloring a
+3-uniform hypergraph $H$. A derivation from 3-SAT is given below.
+Remove isolated vertices.
+
+We construct a 4-uniform hypergraph $G$ with a specified coloring
+violating exactly one edge. Take seven new vertices with every
+four-subset as an edge except $D=\{x,u,v,w\}$. In any proper
+coloring of this part, one color occurs at least four times, so
+its class must be exactly $D$. Conversely this coloring works.
+Introduce a fresh $y$ and the edge $\{x,u,v,y\}$, forcing $y$ opposite
+to $x$. Finally for each old edge $e$ include $e\cup\{x\}$ and
+$e\cup\{y\}$. These two edges are both proper exactly when $e$
+is proper, given opposite colors at $x,y$. Thus $G$ is colorable
+if and only if $H$ is. The specified coloring assigns zero to $D$
+and $y$, and one to all others. Only $\{x,u,v,y\}$ fails.
+Write $M$ for the number of edges of $G$.
+
+\paragraph{Prior and signals.}
+The states are one state for each vertex of $G$ and an extra state $*$.
+Their prior probabilities are
+\[
+             p_*=\frac15,\qquad p_i=\frac{\deg_G(i)}{5M}.
+\]
+They sum to one since every edge has size four. Use a common alphabet
+of $M$ signals labeled by edges. Sender 2 has utility zero and sends a
+uniform edge at $*$ and a uniform incident edge at vertex $i$.
+The joint probability of an edge signal $e$ and any one state in
+$\{*\}\cup e$ is therefore $1/(5M)$, with zero elsewhere.
+\newpage
+\paragraph{Receiver.}
+Provide an idle action of value zero and, for each vertex $i$, two actions
+$G_i,B_i$. Specify their utilities by linear forms on unnormalized
+posterior masses $z$:
+\[
+      G_i(z)=10z_i-9z_* ,\qquad
+      B_i(z)=G_i(z)+10\sum_{j\ne *}z_j-33z_* .
+\]
+The coefficients are the state utilities. Positive normalization
+does not change comparisons. Sender 1 receives one exactly in state
+$*$ when the receiver chooses any $G_i$, and zero otherwise.
+
+Consider any policy of sender 1, any signal $s$ with
+$\alpha=\Pr(s\mid *)>0$, and signal $e$ of sender 2. Conditional
+independence and the prior give unnormalized masses $z_*=1$ and
+$z_i=r_i=\Pr(s\mid i)/\alpha$ for $i\in e$, with zeros at all
+other vertices. Importantly, the same $r_i$ works for every edge
+containing $i$. If any $G_i$ is optimal, comparison with idle and
+$B_i$ implies
+\[
+               \max_{j\in e}r_j\ge9/10,\qquad
+               \sum_{j\in e}r_j\le33/10 .
+\]
+Thus coloring vertices one when $r_j\ge9/10$ and zero otherwise
+makes $e$ proper: four ones would give sum at least $36/10$.
+Conversely if the ratios are binary and $e$ is proper, some good
+action has value one and every bad action is strictly worse than
+its good counterpart. Only good actions maximize. For an all-zero
+edge idle wins, and for an all-one edge the bad actions win.
+
+\paragraph{The specified policy and deviations.}
+Sender 1 sends one fixed signal in state $*$ and at vertices of
+color one in the specified coloring, and a distinct signal otherwise.
+The ratios for the signal sent at $*$ are exactly the binary colors.
+Its payoff is $(M-1)/(5M)$.
+If $H$ is colorable, a proper coloring of $G$ gives the same type
+of policy earning $1/5$, a strict improvement.
+
+If $H$ is not colorable, for each $s$ with $\alpha>0$ the threshold
+coloring fails on at least one edge. At that edge no good action
+can be optimal. Conditional on $*$ and $s$ the edge is uniform.
+Hence conditional reward is at most $(M-1)/M$. Averaging over $s$
+and multiplying by $1/5$ bounds every deviation by the specified
+payoff. Signals with $\alpha=0$ earn nothing. Sender 2 cannot improve.
+Thus the profile is an equilibrium exactly for the no-instances of
+two-colorability. All tables have polynomial size and rational entries
+of polynomial bit length. This proves coNP-hardness. \hfill$\square$
+
+\paragraph{Starting problem.}
+For completeness, reduce 3-SAT with three distinct variables per clause
+to proper two-coloring of triples. The distinct-variable restriction
+follows by deleting tautologies and expanding a short clause $C$ into
+$C\lor z$ and $C\lor\neg z$ with a fresh variable until it has length
+three. Use a reference vertex $f$ for false. Give each variable two
+vertices for its literals, constrained to have opposite colors.
+To force two distinct vertices $a,b$ opposite, use the complete
+3-uniform hypergraph on $a$ and four fresh vertices with one triple
+$\{a,c,d\}$ omitted. The same majority argument forces this triple
+monochromatic and allows either color. Add $\{a,c,b\}$.
+
+For literals $a,b,c$ of a clause, require that $a,b,c,f$ are not all
+the same color. This expresses satisfaction when the color of $f$
+means false. Implement the condition using a fresh opposite pair
+$u,v$ and the triples $\{a,b,u\}$ and $\{v,c,f\}$.
+If $a,b$ agree, $u$ must be opposite to them. If $c,f$ agree, $u$
+must have their color. These requirements conflict exactly when all
+four agree. Thus every satisfying assignment extends and every
+proper coloring gives a satisfying assignment. The construction is
+polynomial, and membership in NP follows by checking a coloring.
+
+\paragraph{Source.}
+T. Wang, \href{https://dash.harvard.edu/server/api/core/bitstreams/20b3c009-00f8-4b88-98bb-de860b77bd56/content}{Advancing Deep Learning for Multiagent AI: Mechanisms, Organizations, and Dynamics},
+Harvard dissertation (2025), Sections 5.2 and 5.3.1, question after
+Theorem 13. Index V0110.
+\end{document}
