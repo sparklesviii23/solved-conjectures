@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{The codegree squared sum of nontrivial intersecting families}
+\author{Brooks, Conjecture 4.4.2 \quad / \quad 87}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $k\ge4$, $n>2k$ and $\F\subseteq\bin{[n]}k$ be pairwise
+intersecting with empty total intersection. For $|E|=k-1$, put
+$d(E)=|\{A\in\F:E\subset A\}|$. Then $\Phi(\F)=\sum_E d(E)^2$
+is uniquely maximized up to relabeling by
+\[
+  \HH=\{Y\}\cup\{A\in\bin{[n]}k:x\in A,\ A\cap Y\ne\emptyset\},
+                   \qquad |Y|=k,\quad x\notin Y .
+\]
+This family is intersecting, and each point of $Y$ can be omitted
+by a member through $x$, so its total intersection is empty.
+
+\paragraph{The spectral estimate.}
+Write $m=n-k$, $N=\bin nk$, $S=\bin{n-1}{k-1}=kN/n$,
+$D=k+(k-1)m$ and $t=|\F|$. Let $J,K$ be the adjacency matrices
+on all $k$-sets for intersection sizes $k-1,0$, respectively.
+For the indicator vector $v$ of $\F$,
+\[
+              \Phi(\F)=v^T(kI+J)v,\qquad v^T K v=0 .
+\]
+The first formula counts ordered pairs through a common $(k-1)$-set.
+We show that every intersecting family satisfies
+\begin{equation}
+              \Phi(\F)\le t\,[D-(n-1)(1-t/S)] . \label{eq:bound}
+\end{equation}
+
+For $0\le j\le k$ let $U_j$ be spanned by $e_A(B)=\mathbf1_{A\subseteq B}$
+for $j$-sets $A$ and $k$-sets $B$. The spaces are nested by summing
+over one-element extensions, and $U_k$ is the whole space.
+On $U_j\cap U_{j-1}^\perp$ (with $U_{-1}=0$), the eigenvalues are
+\[
+       J:\ km-j(n+1-j),\qquad K:\ (-1)^j\bin{m-j}{k-j}.
+\]
+Indeed $Ke_A$ counts disjoint choices containing $A$, so equals
+$\bin{m-j}{k-j}\sum_{C\subseteq A}(-1)^{|C|}e_C$.
+For $Je_A$, a set containing $A$ has $(k-j)m$ suitable neighbors,
+one missing exactly one element of $A$ has $k-j+1$, and all others
+have zero. Hence the coefficient of $e_A$ modulo $U_{j-1}$ is
+$(k-j)m-j(k-j+1)$. Symmetry gives the stated simultaneous action.
+
+\paragraph{Combining the two spectra.}
+Assume $t>0$. Divide the squared projection lengths of $v$ by $t$
+and write $a,b,c$ for the masses in levels zero, one and all higher
+levels, respectively. Then $a=t/N$ and $a+b+c=1$. The disjointness
+eigenvalues divided by $\bin mk$ have decreasing absolute values.
+Consequently
+\[
+  0\le a-\frac{k}{m}b+\frac{k(k-1)}{m(m-1)}c,
+  \qquad
+  c\ge\frac{m-1}{n-2}(1-t/S).
+\]
+The Johnson eigenvalues decrease, with drops $n$ and $n-2$ at the
+first two steps. Therefore
+\[
+ \Phi(\F)/t\le k+km-n(1-a)-(n-2)c
+     \le D-k(1-t/S)-(m-1)(1-t/S).
+\]
+This proves \eqref{eq:bound}. Its right side is strictly increasing
+for $t\ge0$, since $D-(n-1)=(k-2)m+1>0$.
+
+\paragraph{Comparison with the candidate.}
+Put
+\[
+ B=\bin{m-1}{k-1},\qquad u=\bin{m-2}{k-2},\qquad
+ t_0=S-B-u+2 .
+\]
+A full star has Johnson degree $(k-1)m$. To obtain the star part of
+$\HH$, remove $B$ sets. Each removed set has exactly $k(k-1)$
+neighbors in the retained part, by replacing one noncentral element
+by one element of $Y$. The added set $Y$ has $k$ neighbors there.
+Counting directed incidences gives
+\[
+             \Phi(\HH)=D(S-B)-k(k-1)B+3k .
+\]
+If $\F$ is contained in a relabeling of $\HH$, strict monotonicity
+under adding a set proves the assertion. Otherwise it is contained
+in neither a star nor a Hilton--Milner family. The Han--Kohayakawa
+theorem [2] gives $t\le t_0$ for $n>2k$, $k\ge4$.
+
+By \eqref{eq:bound} it suffices to show positivity of
+\[
+ \Phi(\HH)-t_0[D-(n-1)(1-t_0/S)]
+  =(2k-m)u-2D+3k+(n-1)(B+u-2)t_0/S ,
+\]
+where $(k-1)B=(m-1)u$ was used.
+Since $B+u\le\bin m{k-1}$, the quantity $t_0$ is at least the number
+of sets in a star meeting a prescribed $(k-1)$-set outside the center.
+In particular $t_0/S\ge(k-1)/(n-1)$, by requiring one fixed point.
+Thus the last display is at least
+\[
+           (3k-2)(u-1)-2(k-1)m+2k .
+\]
+Since $2\le k-2\le m-3$, we have $u\ge m-2$ by unimodality.
+The resulting lower bound is $k(m-7)+6$, positive for $m\ge7$.
+
+\paragraph{Small parameters.}
+For completeness the table gives the exact difference above multiplied
+by $S$, including the first few cases also covered by the general bound.
+Every entry follows by substitution in the displayed formulas.
+\[
+\begin{array}{c|rrrr}
+ m\backslash k&4&5&6&7\\\hline
+ 5&1088\\
+ 6&7140&8540\\
+ 7&22400&70741&53676\\
+ 8&54516&271707&535808&301609
+\end{array}
+\]
+This proves strict inequality outside the proposed family and its
+relabelings. \hfill$\square$
+
+\paragraph{Sources.}
+[1] G. H. Brooks, \href{https://scholarcommons.sc.edu/cgi/viewcontent.cgi?article=9363&context=etd}{Explorations in Extremal Combinatorics},
+Conjecture 4.4.2, pp. 83--84. Index V0170.
+
+\smallskip\noindent [2] J. Han and Y. Kohayakawa, The maximum size of a
+non-trivial intersecting uniform family that is not a subfamily of the
+Hilton--Milner family, Proc. Amer. Math. Soc. 145 (2017).
+See also the statement in
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i4p3/pdf/}{Electronic Journal of Combinatorics 31 (2024), P4.3, Theorem 9}.
+\end{document}
