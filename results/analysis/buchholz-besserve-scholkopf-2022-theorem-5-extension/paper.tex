@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\pa}{\partial}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Analytic rigidity for all positive box scales}\\[4pt]
+Buchholz--Besserve--Sch\"olkopf, extension of Theorem 5 \quad / \quad 156
+\end{center}
+
+\paragraph{Theorem.}
+Let $\nu$ be uniform probability on $(0,1)^d$, $R$ orthogonal and
+$D=\operatorname{diag}(L_1,\ldots,L_d)$ with every $L_i>0$.
+Let $\Phi_t$ be a smooth family of diffeomorphisms onto their images,
+real analytic in $t$ on a connected interval about zero. Suppose the
+Jacobian columns are mutually orthogonal, $\Phi_0(x)=RDx$ and
+$(\Phi_t)_\#\nu=(RD)_\#\nu$. Then $\Phi_t=\Phi_0$ throughout the
+interval. Smoothness is needed only on the open spatial domain.
+
+\paragraph{Reduction.}
+Set $B=\prod_i(0,L_i)$ and $F_t(x)=R^T\Phi_t(D^{-1}x)$.
+Each $F_t$ has orthogonal columns, starts at the identity, and sends
+uniform probability on $B$ to itself. Its open image is contained in $B$
+since every open piece of the image has positive mass. By change of
+variables and continuity its Jacobian has absolute determinant one
+everywhere. The sign is positive by continuity from the identity.
+In dimension one the result follows at once. Assume $d\ge2$.
+
+\section*{1. Regularity near the interior of a face}
+We give details because the hypotheses impose no boundary values.
+Near each point of an open face the family extends smoothly up to that
+face for sufficiently small $|t|$, with the neighborhood and parameter
+range allowed to depend on the point.
+
+Use a spatial coordinate $s$ increasing toward the face and the other
+coordinates $y$ tangent to it. We may permute or reflect input and output
+together. Let $A_j=\pa_{y_j} F_t$, $j=1,\ldots,d-1$. The last column
+$\pa_s F_t=N(A)$ is determined by $N\perp A_j$ and
+$\det[A_1,\ldots,A_{d-1},N]=1$. For independent columns this is smooth
+and equals the oriented normal cofactor vector divided by its squared
+length. Let $r_i$ be the tangent dual vectors, so
+$r_i\cdot A_j=\delta_{ij}$ and $r_i\cdot N=0$.
+Differentiating orthogonality and the determinant in $A_i$ gives
+\[
+           D_{A_i}N=-r_i N^T-Nr_i^T=:B_i(A).
+\]
+In fact the tangent components of the variation in direction $h$
+are $-r_i(N\cdot h)$ and the normal part is $-N(r_i\cdot h)$.
+These matrices are symmetric. Commuting tangential derivatives now gives
+the system
+\[
+                  \pa_s A_j=\sum_i B_i(A)\pa_{y_i} A_j.             \tag{2}
+\]
+
+Here is the local estimate used to reach the face. Let $A^0$ be the
+identity frame of tangent columns. In a fixed small neighborhood of
+$A^0$ choose $c>1$ larger than the norm of
+$\sum_i n_i B_i$ for every unit tangential $n$. Center a tangential
+ball of radius $r$ at the chosen point's tangential coordinates, with
+closure away from the other faces. Start on an interior slice at
+distance $h<r/(2c)$ from the face, taking $s=0$ on this slice, and
+use balls $K_s$ of radius $r-cs$ for $0\le s<h$.
+Write $U=A-A^0$, $m=d-1$, and take an integer $k>m+3$.
+For $E_k(s)=\sum_{|\alpha|\le k}\int_{K_s}|\pa_y^\alpha U|^2$,
+as long as $A$ stays in that neighborhood and $E_k\le1$,
+\[
+                            E_k'\le C_k E_k.                      \tag{3}
+\]
+Indeed differentiate (2) in $y$, multiply by the differentiated $U$
+and integrate. The principal part contributes a boundary quadratic
+form with matrix $\sum n_iB_i-cI$, which is nonpositive, and a volume
+term bounded by a constant times $\|\nabla_y B\|_\infty E_k$.
+The remaining products in the differentiated equation have smooth
+bounded coefficients and positive-order derivatives of $U$, of total
+order at most $k+1$, each of order at most $k$. At most one factor
+has order greater than $(k+1)/2$. Bound one highest factor in $L^2$
+and all others in $L^\infty$ by Sobolev embedding on the balls
+of radii in $[r/2,r]$. This proves (3) with uniform constants.
+
+The initial norm tends to zero with $t$. Gronwall's inequality and
+Sobolev embedding therefore keep both bootstrap bounds strict up to
+$s=h$, using only the already smooth solution for $s<h$.
+All higher spatial norms are bounded successively: at order $l>k$
+the lower factors of order at most $(l+1)/2$ are bounded by the
+preceding $H^{l-1}$ bound, giving the same linear energy estimate
+with a new constant. For $\pa_t^j U$, $j\ge1$, the equation has the
+same symmetric principal part, a linear term with coefficients formed
+from $A,\nabla_y A$, and sources using only lower parameter derivatives.
+Induction in $j$, using the spatial estimates at every order, bounds
+each differentiated energy by Gronwall (with a bounded source).
+The initial values are uniformly bounded on the compact interior slice
+for a fixed small closed parameter interval. Equation (2) recovers
+normal derivatives and $\pa_sF_t=N(A)$ recovers those of $F_t$.
+Thus every derivative is uniformly bounded in a smaller cylinder.
+The next derivative bounds imply continuous limits at the face,
+giving the claimed smooth extension. In particular its values lie in
+$\overline B$.
+
+\section*{2. Taylor coefficients at the edges of the box}
+Use Taylor coefficients with factorials included in the denominator.
+Suppose there is a first nonzero positive order $k$, with coefficient
+$V$, and denote the coefficient at order $2k$ by $W$. Vanishing at
+an order means identical vanishing as a field. For every coefficient
+$U$ from $k$ through $2k$ write
+\[
+ \dv U=d_0,\qquad \pa_jU_i+\pa_iU_j=f_{ij}\quad(i\ne j).
+                                                                    \tag{4}
+\]
+Before $2k$ these right sides vanish. At $2k$, expanding the determinant
+and inner products gives
+\[
+ d_0=\tfrac12\tr((DV)^2),\qquad f_{ij}=-\pa_i V\cdot\pa_j V.         \tag{5}
+\]
+We prove in order that each coefficient extends smoothly to the closed
+box and has zero normal component on each face.
+
+At each step the right sides extend smoothly by the preceding steps.
+Also $\int_B d_0=0$. In the only nontrivial case,
+$\tr((DV)^2)=\dv((V\cdot\nabla)V)$ since $\dv V=0$. The normal
+component of the latter vector field vanishes on each flat face because
+$V$ is tangent there and its normal component vanishes identically
+along the face. On each open face the inward component of $U$ is
+nonnegative by Section 1, using $t>0$ and the vanishing of all earlier
+normal coefficients.
+
+For distinct $i,j,l$ the identity
+\[
+ 2\pa_j\pa_l U_i=\pa_j f_{il}+\pa_l f_{ij}-\pa_i f_{jl}             \tag{6}
+\]
+shows that these mixed derivatives extend smoothly. Anchor every
+coordinate at its midpoint. By expanding the product of the evaluation
+at each midpoint and the difference from it (that is, the product of
+their sums), $U_i$ is a sum of a smooth term up to the whole boundary
+and terms depending only on $x_i,x_j$ for one $j\ne i$.
+Indeed any term with differences in two coordinates other than $i$
+is a double integral of (6), possibly with other differences applied.
+Single-coordinate slices are smooth up to their ends by Section 1.
+Thus it suffices to study two-coordinate slices with the other
+coordinates fixed at their midpoints.
+
+On such a slice for $i,j$, $\pa_iU_i+\pa_jU_j$ extends smoothly up to
+the corners: subtract the other $\pa_l U_l$ from $d_0$. Each subtracted
+term has smooth mixed $i,j$ derivative by differentiating (6) for $U_l$
+and has smooth single-variable slices. Double integration gives the
+assertion. Reflect the two coordinates and the corresponding components
+if needed so the corner is at $(0,0)$ and the coordinates $x,y$ point
+inward. Call the components $u,v$. Both
+\[
+  (\pa_x+\pa_y)(u+v),\qquad(\pa_x-\pa_y)(u-v)
+\]
+extend smoothly by the two-variable divergence and the off-diagonal
+equation. Integrating the first toward a fixed positive interior diagonal
+shift shows $u+v$ is smooth at the corner. Integrating the second along
+$x+y=\text{constant}$ from the diagonal midpoint shows
+\[
+              u=u_0+g(x+y),\qquad v=v_0-g(x+y)
+\]
+near the corner with $u_0,v_0$ smooth up to it. The two inequalities
+$u(0,y)\ge0$ and $v(x,0)\ge0$ bound $g$ on both sides.
+Consequently all the fields $U$ under consideration at this step are
+bounded on the box by the slice expansion.
+
+Apply the divergence theorem on boxes inset by a distance $\eta$,
+then let $\eta\downarrow0$. Boundedness and the open-face limits give
+convergence of the flux by dominated convergence. Since the total
+flux is zero and each inward component is nonnegative, every such
+component vanishes identically on the open faces. Now
+$g(y)=-u_0(0,y)$ extends smoothly through the corner.
+The slice expansion gives smoothness up to the whole box. This
+completes the induction without assuming a boundary condition.
+
+\section*{3. Resonance at twice the first order}
+Reflect the fields periodically to the torus of periods $2L_i$,
+making component $i$ odd in $x_i$ and even in the other variables.
+Zero normal traces give continuous, piecewise smooth fields with weak
+first derivatives given by the reflected derivatives. Equations
+(4)--(5) persist almost everywhere by reflection symmetry.
+Also $V$ is $C^1$ across the faces: on an $i$-face all tangential
+derivatives of $V_i$ vanish, and (4) gives $\pa_i V_j=0$ for $j\ne i$.
+
+For a nonzero frequency $\xi$ in the dual lattice (using angular
+frequencies) and coefficient $v$ of $V$, we have
+$\xi\cdot v=0$ and $\xi_i v_j+\xi_j v_i=0$ for $i\ne j$.
+Off the support of $\xi$ the entries of $v$ vanish. On the support
+the ratios $v_i/\xi_i$ are pairwise negatives. Three or more indices
+force zero, as does a single index by divergence. For two indices
+a nonzero solution requires equal absolute frequencies. The constant
+term vanishes by oddness. Thus the only possible waves are
+\[
+   (e_i-\epsilon e_j)g(x_i+\epsilon x_j),\qquad
+                  i<j,\quad\epsilon=\pm1.                         \tag{7}
+\]
+Here each line of frequencies is grouped into one mean-zero periodic
+function. If the periods are incommensurate the corresponding line
+has no nonzero modes. The projection onto a nontrivial lattice line is
+averaging over the kernel of its primitive torus character, so the
+functions in (7) are $C^1$.
+
+Fix a line $e_i+\epsilon e_j$. At any of its nonzero frequencies the
+Fourier coefficient of $\dv W-\epsilon(\pa_j W_i+\pa_i W_j)$ vanishes
+by direct multiplication. Hence by (5) the same holds for
+\[
+             \tfrac12\tr((DV)^2)+\epsilon\,\pa_i V\cdot\pa_j V.    \tag{8}
+\]
+The product of two waves on the chosen line contributes precisely
+$2(g')^2$ in total, since the rank-one derivative has square zero.
+Two frequencies with the same pair of indices and opposite slopes
+cannot sum to a nonzero frequency on the chosen line unless one is zero.
+Frequencies on disjoint pairs cannot contribute either. The only other
+possibility uses pairs $i,l$ and $j,l$ with a common third index.
+Write the two derivative matrices, omitting scalar factors, as
+\[
+ A=(e_i-\delta e_l)(e_i+\delta e_l)^T,\qquad
+ B=(e_j-\eta e_l)(e_j+\eta e_l)^T .
+\]
+Cancellation of the $l$ frequency requires $\delta+\epsilon\eta=0$.
+The cross coefficient in (8) is
+$\tr(AB)+\epsilon(Ae_i)\cdot(Be_j)=1+\epsilon\delta\eta=0$.
+These product calculations hold also for infinite series by $L^2$
+approximation of first derivatives and $L^1$ convergence of products.
+
+It follows that every nonconstant Fourier coefficient of $(g')^2$
+vanishes. The continuous real derivative has constant absolute value.
+On a connected circle it is constant, and its integral is zero.
+Thus every wave vanishes, contradicting $V\ne0$. All positive Taylor
+coefficients are therefore zero. Real analyticity in the parameter
+at each spatial point and the identity theorem give the result.
+
+\medskip\noindent S. Buchholz, M. Besserve and B. Sch\"olkopf,
+\emph{Function Classes for Identifiable Nonlinear Independent Component
+Analysis}, Theorem 5 and the question following it.
+\url{https://arxiv.org/abs/2208.06406}.
+\end{document}
