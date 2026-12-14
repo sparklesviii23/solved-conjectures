@@ -1,11 +1,11 @@
 # Bogdan (2022): pseudomonotonicity under composition with a bounded linear operator
 
-- **Status:** Partially Solved — See Scope.
+- **Status:** Solved.
 - **Original Paper:** "Fan-Hemicontinuity for the Gradient of the Norm in Hilbert Space". Marcel Bogdan. *Mathematica Slovaca* 72 (2022), 1567–1572. DOI: [https://doi.org/10.1515/ms-2022-0107](https://doi.org/10.1515/ms-2022-0107). Follow-up: Bogdan, *Topological Methods in Nonlinear Analysis* 66 (2025) 71–89, [https://doi.org/10.12775/tmna.2024.061](https://doi.org/10.12775/tmna.2024.061).
 - **Original Open Question:** Is (Brézis / topological) pseudomonotonicity of a nonlinear operator T preserved under composition with a continuous linear operator L, in the forms L*∘T∘L, T∘L and L∘T? Give exact necessary and sufficient conditions or a counterexample.
-- **Result Summary:** L*∘T∘L is always pseudomonotone, and always Fan-hemicontinuous, when T has the same property. In an infinite-dimensional real Hilbert space, L∘T is pseudomonotone for every bounded pseudomonotone T exactly when L = λI + C with λ > 0 and C compact, or L = 0. T∘L is pseudomonotone for every bounded continuous pseudomonotone T exactly when L = λI + C with λ ≥ 0 and C compact.
+- **Result Summary:** L*∘T∘L is always pseudomonotone, and always Fan-hemicontinuous, when T has the same property. In an infinite-dimensional real Hilbert space, L∘T is pseudomonotone for every bounded pseudomonotone T exactly when L = λI + C with λ > 0 and C compact, or L = 0. T∘L is pseudomonotone for every bounded pseudomonotone T exactly when L = λI + C with λ > 0 and C compact, or L = 0. For continuous T only, λ = 0 is also allowed.
 - **Keywords:** Marcel Bogdan, Bogdan 2022, Mathematica Slovaca, 10.1515/ms-2022-0107, Fan-hemicontinuity, Ky Fan hemicontinuous, Brezis pseudomonotone, Brézis pseudomonotone, topological pseudomonotonicity, composition with linear operator, L*TL, compact perturbation of identity, essential spectrum, variational inequality, UMFST, George Emil Palade University of Medicine Pharmacy Science and Technology of Târgu Mureș, Targu Mures.
-- **Remaining open subcase:** T∘L for a nonzero compact L and a bounded pseudomonotone T that is not norm-continuous.
+- **Remaining open subcase:** none for the question as formalized. A nonzero compact L fails for a suitable discontinuous T (Theorem 4).
 
 ## Scope and source note
 
@@ -16,7 +16,8 @@ The full text of the 2022 article was not available during this work. The questi
 1. **Theorem 1 (two-sided composition).** Let L: Y → X be bounded and linear, with L(D) ⊆ K. If F: K → X* is pseudomonotone or Fan-hemicontinuous, then L*∘F∘L: D → Y* has the same property. The proof also applies to nets. The argument is elementary and is included for completeness.
 2. **Theorem 2 (L∘T).** In an infinite-dimensional real Hilbert space, L∘T is pseudomonotone for every bounded pseudomonotone T if and only if L = λI + C with λ > 0 and C compact, or L = 0.
 3. **Theorem 3 (T∘L).** T∘L is pseudomonotone for every bounded continuous pseudomonotone T if and only if L = λI + C with λ ≥ 0 and C compact. For λ > 0, continuity of T is not necessary.
-4. **Counterexamples.** If L is not a compact perturbation of a scalar, an orthogonal projection P gives a weakly null sequence with ⟨LPz_n, z_n⟩ ≤ −1. If L is compact and nonzero, T(x) = ‖x‖x makes L∘T fail. If λ < 0, T = I fails.
+4. **Theorem 4 (compact L, discontinuous T).** For every compact L ≠ 0 there is a bounded pseudomonotone T with T∘L not pseudomonotone. T is the identity plus bumps on small disjoint balls around the points L z_n. So, over all bounded pseudomonotone T, T∘L is pseudomonotone if and only if L = λI + C with λ > 0, or L = 0.
+5. **Counterexamples.** If L is not a compact perturbation of a scalar, an orthogonal projection P gives a weakly null sequence with ⟨LPz_n, z_n⟩ ≤ −1. If L is compact and nonzero, T(x) = ‖x‖x makes L∘T fail. If λ < 0, T = I fails.
 
 ## Files
 

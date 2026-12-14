@@ -10,7 +10,7 @@
 \date{December 14, 2026}
 \begin{document}\maketitle
 \begin{abstract}
-For a bounded linear operator $L$ and a pseudomonotone operator $T$ in the sense of Br\'ezis, the composition $L^{*}\circ T\circ L$ is always pseudomonotone, and the same holds for Ky Fan hemicontinuity. For the one-sided compositions in an infinite-dimensional real Hilbert space $H$ we give exact descriptions. The operator $L\circ T$ is pseudomonotone for every bounded pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda>0$ and $C$ compact, or $L=0$. The operator $T\circ L$ is pseudomonotone for every bounded continuous pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda\ge 0$ and $C$ compact. Without continuity of $T$, the same description holds for $\lambda>0$; the case of a nonzero compact $L$ remains open.
+For a bounded linear operator $L$ and a pseudomonotone operator $T$ in the sense of Br\'ezis, the composition $L^{*}\circ T\circ L$ is always pseudomonotone, and the same holds for Ky Fan hemicontinuity. For the one-sided compositions in an infinite-dimensional real Hilbert space $H$ we give exact descriptions. The operator $L\circ T$ is pseudomonotone for every bounded pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda>0$ and $C$ compact, or $L=0$. The operator $T\circ L$ is pseudomonotone for every bounded continuous pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda\ge 0$ and $C$ compact. For all bounded pseudomonotone $T$, continuous or not, $T\circ L$ is pseudomonotone exactly when $L=\lambda I+C$ with $\lambda>0$, or $L=0$. A nonzero compact $L$ fails, by an explicit discontinuous $T$.
 \end{abstract}
 
 \section{Definitions}
@@ -78,9 +78,16 @@ With $y=x$ the last term tends to $0$, because $T(u_n)$ is bounded and $C(x_n-x)
 \emph{Necessity.} For an orthogonal projection $P$, $\ip{PLz}{z}=\ip{L^{*}Pz}{z}$. If $L\notin\mathbb RI+\mathcal K(H)$, then $L^{*}\notin\mathbb RI+\mathcal K(H)$, and Lemma~\ref{l:scalar} with $M=L^{*}$ gives $P$ such that $P\circ L$ fails Lemma~\ref{l:lin}. If $L=\lambda I+C$ with $\lambda<0$, then $T=I$ fails as in Theorem~\ref{t:left}.
 \end{proof}
 
-\begin{remark}[Open subcase]
-For a nonzero compact $L$ and a bounded pseudomonotone $T$ that is not norm-continuous, the pseudomonotonicity of $T\circ L$ is not settled here. Bounded pseudomonotone operators on $H$ are demicontinuous by Lemma~\ref{l:weak}, so the question reduces to the interaction between a demicontinuity defect of $T$ on $\overline{L(H)}$ and weakly null sequences.
-\end{remark}
+\begin{theorem}[Compact $L$ and discontinuous $T$]\label{t:compact}
+Let $L\ne0$ be compact. There is a bounded pseudomonotone $T:H\to H$ such that $T\circ L$ is not pseudomonotone. Consequently, $T\circ L$ is pseudomonotone for every bounded pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda>0$ and $C$ compact, or $L=0$.
+\end{theorem}
+\begin{proof}
+\emph{Choice of a sequence.} If $(\ker L)^\perp$ is infinite-dimensional, take an orthonormal sequence $z_n$ in it and put $g_n=-z_n$. Otherwise $\ker L$ is infinite-dimensional. Then take a unit vector $e\in(\ker L)^\perp$, an orthonormal sequence $w_n\in\ker L$, $z_n=e/n+w_n$ and $g_n=-w_n$. In both cases $(z_n)$ and $(g_n)$ are bounded and weakly null, $\|g_n\|=1$, $\langle g_n,z_n\rangle\to-1$, and $p_n:=Lz_n\ne0$ with $p_n\to0$ in norm. Passing to a subsequence, the norms $\|p_n\|$ strictly decrease.
+\emph{The operator.} Choose radii $0<r_n<\tfrac13\min(\|p_n\|,\ \|p_n\|-\|p_{n+1}\|,\ \|p_{n-1}\|-\|p_n\|)$. Then $B_n=B(p_n,r_n)$ lies in the annulus $\|p_n\|-r_n<\|w\|<\|p_n\|+r_n$. These annuli are pairwise disjoint, so the balls are disjoint, avoid $0$, and accumulate only at $0$. Let $\chi_n(w)=\max(0,1-\|w-p_n\|/r_n)$ and $T(w)=w+\sum_n\chi_n(w)g_n$. At most one term is nonzero, so $\|T(w)-w\|\le1$ and $T$ is bounded. $T$ is norm-continuous off $0$. At $0$, if $w_k\to0$ then $T(w_k)-w_k$ is $0$ or $\chi_{n_k}(w_k)g_{n_k}$ with $n_k\to\infty$, which tends weakly to $0=T(0)$. So $T$ is demicontinuous.
+\emph{$T$ is pseudomonotone.} Let $v_k\rightharpoonup v$ with $\limsup\langle Tv_k,v_k-v\rangle\le0$. We show $v_k\to v$ in norm. Take any subsequence. (a) If $v_k$ lies in no ball along a further subsequence, then $\langle Tv_k,v_k-v\rangle=\|v_k-v\|^2+o(1)$, so $v_k\to v$. (b) If $v_k\in B_n$ for a fixed $n$ along a further subsequence, then $\langle\chi_n(v_k)g_n,v_k-v\rangle\to0$, and again $v_k\to v$. (c) Otherwise $v_k\in B_{n_k}$ with $n_k\to\infty$, so $\|v_k\|\le\|p_{n_k}\|+r_{n_k}\to0$, and $v=0=\lim v_k$. Every subsequence has a further subsequence converging in norm to $v$, so $v_k\to v$. By demicontinuity $Tv_k\rightharpoonup Tv$, hence $\langle Tv_k,v_k-y\rangle\to\langle Tv,v-y\rangle$ for every $y$.
+\emph{Failure of $T\circ L$.} Let $x_n=z_n\rightharpoonup0$. Then $Lx_n=p_n$ and $T(p_n)=p_n+g_n$, so $\langle T(Lx_n),x_n-0\rangle=\langle p_n,z_n\rangle+\langle g_n,z_n\rangle\to-1$. The hypothesis holds, but for $y=0$ the conclusion would require $-1\ge\langle T(0),0\rangle=0$.
+The equivalence follows from Theorem~\ref{t:right} and the case $L=0$, where $T\circ L\equiv T(0)$ is constant.
+\end{proof}
 
 \begin{remark}
 In finite dimension, weak and strong convergence agree, so every continuous $T$ is pseudomonotone and all three compositions preserve the class of continuous operators. The restrictions above come from infinite dimension only.

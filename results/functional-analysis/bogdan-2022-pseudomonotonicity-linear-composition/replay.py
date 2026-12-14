@@ -69,4 +69,22 @@ Lm = 2*sp.eye(N) + C
 vals = [ (Lm*sp.eye(N)[:, k]).dot(sp.eye(N)[:, k]) for k in range(1, N) ]
 check("2I + C: q(e_k) = 2 > 0 for k >= 2 (essential part positive)", all(v == 2 for v in vals))
 
+
+# 7. Theorem (compact L, discontinuous T): finite truncation of the construction.
+#    H truncated to R^(N+1); L = diag(0? ...): take L z_n = p_n = 2^-n e_0 + 0 ... use case (ker L)^perp
+#    infinite: L e_k = 2^-k e_k (compact), z_n = e_n, p_n = 2^-n e_n, g_n = -e_n.
+N = 8
+vals_ok = True
+for n in range(1, N+1):
+    z = sp.zeros(N+1, 1); z[n] = 1
+    pvec = z * sp.Rational(1, 2**n)
+    T_p = pvec + (-z)                       # chi_n(p_n) = 1, g_n = -z_n
+    pairing = T_p.dot(z)                    # <T(L x_n), x_n - 0>
+    vals_ok &= pairing == sp.Rational(1, 2**n) - 1
+check("compact L counterexample: <T(L z_n), z_n> = 2^-n - 1 -> -1 (hypothesis holds, conclusion fails at y = 0)", vals_ok)
+# disjoint balls: radii r_n = (1/3) min(|p_n|, |p_n - p_{n+1}|), p_n = 2^-n e_n orthogonal
+rad = [sp.Rational(1, 3)*min(sp.Rational(1, 2**n), sp.sqrt(sp.Rational(1, 4**n) + sp.Rational(1, 4**(n+1)))) for n in range(1, N+1)]
+dist_ok = all(sp.sqrt(sp.Rational(1, 4**a) + sp.Rational(1, 4**b)) > rad[a-1] + rad[b-1] for a in range(1, N+1) for b in range(a+1, N+1))
+check("compact L counterexample: balls B(p_n, r_n) pairwise disjoint and avoid 0", dist_ok and all(r < sp.Rational(1, 2**(i+1)) for i, r in enumerate(rad)))
+
 print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
