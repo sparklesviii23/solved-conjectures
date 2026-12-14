@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\cl}{\operatorname{cl}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Deciding sure parity with several probabilistic parity goals}\\[4pt]
+Berthon--Katoen--Winkler, Section 6 \quad / \quad 152
+\end{center}
+
+\paragraph{Theorem.}
+In a finite rational fully observed MDP it is decidable whether a policy
+wins a parity objective on every consistent path and meets finitely many
+rational lower bounds on probabilities of parity objectives. This includes
+unbounded memory, randomization and a variable number of objectives.
+
+\paragraph{A more general subproblem.}
+Let $\Inf$ denote the set of states seen infinitely often.
+Write $H$ for the sure parity objective and let $G$ be any family of state
+sets. Require $H$ on \emph{all} paths consistent with the policy, including
+null paths, and $\Inf\in G$ almost surely. Call such policies admissible.
+Initially $G$ contains all sets. For each set $E$ let $r(E)\in\{0,1\}^d$
+give the truth values of the other parity conditions if $\Inf=E$.
+From a fixed start $s$ let $A$ consist of the vectors
+$\mathbb E r(\Inf)$ for admissible policies. We decide if $A$ intersects
+the closed region $Q=\{x:x_i\ge q_i\}$.
+
+We use the qualitative decision theorem for one sure and one almost-sure
+parity condition [2, Theorem 1]. It computes the set $W$ of states with
+an admissible policy by testing each start. Indeed the almost-sure Muller
+condition $G$ can be read by a finite deterministic parity monitor.
+Maintain a list of states in order of most recent visit, initially arbitrary.
+When the new state has old position $k$ (numbering from one), output
+$2k$ if the set of the first $k$ old entries belongs to $G$, and $2k-1$
+otherwise. Move the state to the front. Eventually only the first
+$|\Inf|$ positions are used and the last of those positions is used
+infinitely often, since otherwise its occupant would never be revisited.
+Thus the largest recurring output is even exactly as required.
+Store the output in the product and leave $H$ unchanged. The monitor
+can be simulated on histories. Splitting actions into choice and chance
+vertices if necessary preserves both conditions by copying the source
+priority and updating the monitor only at original states.
+
+If $s\notin W$, answer no. Otherwise restrict to $W$ and to actions
+whose entire positive support is in $W$. Every finite consistent history
+has positive probability. Its continuation must still be admissible
+because both conditions ignore finite prefixes. Hence this restriction
+loses no admissible policy. Fix one admissible fallback from each state
+in $W$.
+
+\paragraph{Convexity.}
+The set $A$ is convex. A finite mixture can be implemented by weighting
+the component action probabilities at each history by their posterior
+weights given the history. This gives the mixture law on all cylinders.
+Every consistent infinite path has each finite prefix consistent with at
+least one component of positive weight. The nested nonempty sets of
+possible components have nonempty intersection by finiteness. Thus
+the sure condition is retained even on paths of probability zero.
+
+\paragraph{The closure.}
+Enumerate the nonempty end components $E$ of the restricted MDP,
+including nonmaximal ones. This means some nonempty choice of actions
+at each member stays in $E$ and gives a strongly connected support graph
+on $E$. Call $E$ good if it satisfies $H$ and belongs to $G$. Introduce
+at each $x\in E$ for each good $E$ an auxiliary stop action with vector
+reward $r(E)$. These actions are used only for the calculation.
+Enumerate the deterministic stationary policies that stop almost surely
+from every state in this auxiliary MDP. Let $P$ be the convex hull of
+their expected vectors at $s$, computed by rational linear equations.
+We claim that
+\[
+                             \cl A=P.                              \tag{1}
+\]
+
+First, under any policy, $\Inf$ is almost surely an end component.
+For each state-action pair used infinitely often, each successor of
+positive probability occurs infinitely often after that pair almost
+surely. The chance of missing a given successor in $k$ further uses
+while making those uses is at most $(1-p)^k$ for its probability $p$.
+Apply this after each fixed time. After the finitely used pairs disappear,
+the remaining pairs witness closure and strong connectivity by the path
+itself. Consequently an admissible policy reaches the union of the good
+components almost surely. Stopping on first entry gives an almost surely
+stopping policy from each state.
+
+For any rational direction $l$, take scalar stop rewards
+$K+l\cdot r(E)>0$ with one common shift $K$ and zero for never stopping.
+There is a deterministic stationary optimal policy from all states.
+Indeed discount rewards at time $t$ by $\delta^t$, $0<\delta<1$.
+Taking the maximum over stop rewards and discounted successor averages
+is a contraction. Greedy choices at its fixed point attain it and bound
+all competing policies from above by finite iteration with a bounded
+tail of order $\delta^t$. Along a sequence tending to one choose a
+subsequence with the same deterministic policy. Bounded convergence for
+this policy and for each fixed competitor proves the assertion. The
+optimal policy stops almost surely from every state. Otherwise a reachable
+closed recurrent class without a stop gives zero from its members, where
+a strictly positive return is possible by the preceding paragraph.
+
+Let $v(x)$ be the optimal shifted value minus $K$. It is therefore
+computable by the enumeration above, and
+\[
+ v(x)\ge \sum_y p(y\mid x,a)v(y),\qquad
+ v(x)\ge l\cdot r(E)\quad (x\in E,\ E\text{ good}) .                \tag{2}
+\]
+The first inequality holds for every original retained action by taking
+it once and then following the optimum. Under any admissible policy
+$v(X_t)$ is a bounded supermartingale, with almost sure limit $L$.
+Each state visited infinitely often has value $L$, so
+$L\ge l\cdot r(\Inf)$ almost surely. Taking expectations gives
+$l\cdot\mathbb E r(\Inf)\le v(s)=\max_{x\in P} l\cdot x$.
+Rational directions suffice by separation, giving $\cl A\subseteq P$.
+
+Conversely, an auxiliary stop in $E$ can be simulated with arbitrarily
+small error. Within $E$ use a fixed randomized policy giving positive
+probability to every witnessing action. It induces a finite irreducible
+chain on $E$. In round $k\ge1$, allow a finite number of steps sufficient
+to visit all of $E$ with probability at least $1-\epsilon 2^{-k}$
+from any starting member. Such a bound follows from irreducibility and
+finiteness. If the round fails, switch permanently to the fallback
+at the current state. Otherwise start another round. Every path with
+all rounds successful has $\Inf=E$, including null paths. Every failure
+has a finite prefix followed by an admissible policy. Thus $H$ holds
+surely and $G$ almost surely, with probability of any failure at most
+$\epsilon$. Also impose a finite deadline for the original auxiliary
+policy to stop, switching to the fallback if it misses the deadline.
+The deadline can make this event have probability below $\epsilon$.
+The resulting admissible vector differs by at most $2\epsilon$ per
+coordinate from the auxiliary vector. Convexity now proves (1).
+
+\paragraph{Attainment on a face.}
+Let $F$ be any proper nonempty exposed face of $P$, using a rational
+normal $l$ and maximum $v(s)$. Recompute $v$ for that normal as above.
+Keep only original actions giving equality in the first part of (2).
+Replace $G$ by
+\[
+ G'=\{E\in G: E\ne\varnothing,\quad
+              v(x)=l\cdot r(E)\text{ for every }x\in E\}.
+\]
+There is a retained action at every state: a good stop attaining the
+optimum can be replaced there by a witnessing action inside its component,
+where all values are at least the stop value, and (2) forces equality.
+A non-stop optimal choice already gives equality.
+
+The new attainable set from $s$ is precisely $A\cap F$. Indeed equality
+at $s$ in the support bound forces
+$\mathbb E L=v(s)$ and $L=l\cdot r(\Inf)$ almost surely. No strict
+one-step loss in expected $v$ can then occur with positive probability.
+Every action in the support at a consistent history must be retained.
+The limit identity gives $G'$ almost surely. Conversely, under the new
+requirements $v(X_t)$ is a bounded martingale whose limit is the required
+scalar payoff almost surely. Expectations give equality at $s$.
+This step requires neither a stationary witness nor an assumption that
+the face is attained.
+
+\paragraph{Decision.}
+If $P\cap Q$ is empty, answer no. If the relative interior of $P$
+meets $Q$, answer yes. Indeed the relative interior of the closure
+of a nonempty convex set belongs to that set: surround an interior
+point in the affine hull by a small simplex, then approximate its
+vertices by attainable points closely enough to keep the point inside.
+Dimension zero is immediate. Otherwise any witness lies on a relative
+facet of $P$. For every such facet meeting $Q$ make the restriction
+just proved and recurse, answering yes if any call succeeds.
+All polytope operations, including relative interior tests, are finite
+rational linear calculations. Every nonempty child closure is contained
+in its parent facet, so affine dimension strictly decreases.
+This proves termination and correctness for the question in [1].
+
+\medskip\noindent [1] R. Berthon, J.-P. Katoen and T. Winkler,
+\emph{Markov Decision Processes with Sure Parity and Multiple Reachability
+Objectives}, Section 6, \url{https://arxiv.org/abs/2408.01212}.
+
+\smallskip\noindent [2] K. Chatterjee and N. Piterman,
+\emph{Combinations of Qualitative Winning for Stochastic Parity Games},
+CONCUR 2019, Theorem 1. \url{https://doi.org/10.4230/LIPIcs.CONCUR.2019.6}.
+\end{document}
