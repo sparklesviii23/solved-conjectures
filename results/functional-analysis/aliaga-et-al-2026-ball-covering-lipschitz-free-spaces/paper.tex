@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A nonseparable Banach space whose Lipschitz-free space\\
+has the ball-covering property}
+\author{Aliaga et al., Questions 1--3 \quad / \quad 117}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $X=\ell_\infty(\mathbb N)\oplus_\infty c_0(\mathbb N)$ over
+the reals, with its norm metric and base point zero. Then $X$ is
+nonseparable and the unit sphere of $\mathcal F(X)$ is covered
+by countably many closed balls, none containing zero.
+
+View $X$ as a space of bounded sequences indexed by two disjoint
+copies of $\mathbb N$, the second giving a null sequence.
+Write $e_i$ for the coordinate vectors. The first copy contains
+an uncountable separated family of binary sequences.
+
+The space $\mathcal F(X)$ is the closed span of the evaluations
+$\delta_x$ in the dual of the space $\operatorname{Lip}_0(X)$
+of real Lipschitz functions vanishing at zero. Its own dual is
+$\operatorname{Lip}_0(X)$: a functional gives $f(x)$ by evaluation
+on $\delta_x$, and $\|\delta_x-\delta_y\|=\|x-y\|$ by the
+distance function. For a Lipschitz function $f$ write
+$f^\circ=f-f(0)$ and $\langle\mu,f\rangle=\mu(f^\circ)$.
+On families of uniformly bounded Lipschitz constant, pointwise
+convergence implies convergence against each $\mu\in\mathcal F(X)$.
+Indeed it does so for finite sums of evaluations, which approximate
+$\mu$ in norm.
+
+\section*{A countable separating family}
+Use the functions
+\[
+           g_{I,a}(x)=\max_{i\in I}(x_i+a_i),
+\]
+with $I$ any nonempty finite set of coordinates and $a_i$ rational.
+They are $1$-Lipschitz. Suppose a free-space element $\mu$ annihilates
+all of them. For every finite list of distinct coordinates with
+projection $P:X\to\ell_\infty^m$, it also annihilates
+\[
+       F_t(Px)=\max\{0,(Px)_1-t_1,\ldots,(Px)_m-t_m\},
+                \qquad t\in\mathbb R^m.
+\]
+To see this first use rational offsets and append a coordinate
+with zero offset tending to infinity in the $c_0$ copy, outside
+the finite list. Its value tends to zero at every $x$. Then
+approximate arbitrary offsets by rationals.
+
+We verify that the $F_t$ suffice in finite dimension. For a smooth
+compactly supported function $\varphi$ on $\mathbb R^m$ put
+$D=\sum_{i=1}^m\partial_i$ and $H=\partial_1\cdots\partial_m D\varphi$.
+For $z\in\mathbb R^m$,
+\begin{equation}\label{identity}
+        \int_{\mathbb R^m} F_t(z) H(t)\,dt
+                  =(-1)^{m+1}\varphi(z).
+\end{equation}
+Indeed, writing $\mathbf1$ for the all-ones vector,
+\[
+ F_t(z)=\int_0^\infty
+        \big(1-\mathbf1_{\{t\ge z-r\mathbf1\}}\big)\,dr ,
+\]
+where the inequality is coordinatewise. For fixed $z$ and $t$
+on the support of $H$ the integrand vanishes above a common finite
+$r$. The integral of $H$ is zero and its integral over
+$t\ge z-r\mathbf1$ is $(-1)^m D\varphi(z-r\mathbf1)$ by successive
+integration. Integrating in $r$ proves \eqref{identity}.
+Riemann sums over a fixed box have uniformly bounded Lipschitz
+constant as functions of $z$, since the absolute sums of their
+weights are bounded. Hence $\mu$ annihilates $\varphi\circ P$.
+
+Every Lipschitz function on $\ell_\infty^m$ vanishing at zero
+is a pointwise limit of smooth compactly supported functions
+with bounded Lipschitz constants. Multiply by a smooth cutoff
+equal to one on the radius-$R$ ball, supported in the radius-$2R$
+ball, with Lipschitz constant $O_m(1/R)$. The function on this
+ball is bounded by $2R$ times its Lipschitz constant. Convolution
+with a smooth probability kernel supported at scale $1/R$ now
+gives the stated approximation as $R\to\infty$.
+Thus $\mu$ annihilates all finite-coordinate Lipschitz functions.
+
+Finally let $P_n$ retain the first $n$ coordinates of each copy.
+For any $1$-Lipschitz $f$ on $X$ and any finite set $E\subset X$
+containing zero, use
+\[
+   f_{E,n}(x)=\min_{y\in E}
+       \big(f(y)+\|P_n x-P_n y\|_\infty\big).
+\]
+These functions are $1$-Lipschitz and converge to $f$ on $E$,
+because projected distances increase to the full distance.
+Approximate $\mu$ by a sum $\nu$ of evaluations on $E$ with
+$\|\mu-\nu\|<\epsilon$, choosing $E$ accordingly. Since
+$\langle\mu,f_{E,n}\rangle=0$, passing to the limit on $E$
+gives $|\langle\mu,f\rangle|\le2\epsilon$.
+This proves separation without requiring the truncations of
+$x$ to converge in norm.
+
+\section*{Forcing each test on a ball}
+Fix $I,a$ and a positive integer $R$. Write $g=g_{I,a}$ and
+take an integer $L>2R+2\max_{i\in I}|a_i|+1$. Set
+\[
+      p=-\sum_{i\in I}(L+a_i)e_i,\qquad
+      q_i=L e_i,\qquad
+      y=\sum_{i\in I}(\delta_{q_i}-\delta_p).
+\]
+The norm of $y$ is $\sum_i(2L+a_i)$ because the distance to
+$p$ attains the triangle upper bound term by term. For any
+norm-one functional $f$ with $f(y)=\|y\|$, equality holds in
+each term, so $f(q_i)-f(p)=2L+a_i$. For $\|x\|\le R$,
+\[
+       \|x-p\|=L+g(x),\qquad \|x-q_i\|=L-x_i .
+\]
+The first distance gives $f(x)-f(p)\le L+g(x)$.
+The others give $f(x)-f(p)\ge L+a_i+x_i$ for every $i$.
+Therefore $f$ agrees with $g^\circ$ on this ball, by using
+$f(0)=0$.
+
+\section*{Covering the sphere}
+For a unit vector $\mu$ choose a test $g$ with
+$|\langle\mu,g\rangle|=\delta>0$. Choose a finite sum of evaluations
+within $\delta/4$ of $\mu$ and an integer $R$ containing all their
+points in its ball. Use the preceding $y$, replacing it by $-y$
+if $\langle\mu,g\rangle<0$. Every norm-one functional norming this
+signed $y$ takes value at least $\delta/2$ on $\mu$, since the
+two Lipschitz functions agree up to the prescribed sign on the
+finite set.
+
+There must be an integer $n\ge1$ with
+$\|ny-\mu\|<n\|y\|$. Otherwise take unit functionals $f_n$
+norming $ny-\mu$. Then $f_n(\mu)\le0$ and
+$f_n(y)\ge\|y\|-1/n$. A weak-star cluster point in the dual
+unit ball norms $y$ and is nonpositive on $\mu$, a contradiction.
+Hence $\mu$ belongs to a closed ball of center $ny$ and rational
+radius strictly less than $n\|y\|$. There are only countably many
+choices of the data, signs, integers and radii. All these balls
+avoid zero.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} R. J. Aliaga, C. Petitjean,
+A. Procházka and D. Puglisi,
+\href{https://arxiv.org/abs/2609.27485v1}
+{\emph{The Ball-Covering Property in Lipschitz-Free Spaces}}.
+The assertion addressed here is the question for nonseparable
+Banach spaces with their norm metrics.
+\end{document}
