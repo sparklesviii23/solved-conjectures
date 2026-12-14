@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}[1]{\left\|#1\right\|}
+\title{A polyhedral renorming of $c_0$ and failure of optimal tensor representation in $L_1$}
+\author{Garc\'ia-Lirola--Guerrero-Viu, Question 5.13 \quad / \quad 89}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} There are a separable real polyhedral Banach
+space $Y$, a probability space $(\Omega,\mu)$ and a continuous
+$f:\Omega\to Y$ of constant norm one for which no representation
+\[
+ f=\sum_{j\ge1}g_j y_j\ \text{in }L_1(\mu,Y),\qquad
+ \sum_{j\ge1}\op{g_j}_1\op{y_j}=\op f_1
+\]
+exists with scalar $g_j\in L_1(\mu)$ and $y_j\in Y$.
+
+\paragraph{The norm.}
+Use $\R\oplus c_0$ with coordinates $(t,x_1,x_2,\ldots)$ and initial
+supremum norm. Let $F_\emptyset(t,x)=t$. For each sign string
+$s=(s_1,\dots,s_n)$ of length $n\ge1$ put
+\[
+ F_s=\sum_{j=0}^{n-1}2^{-j-1}F_{s|j}+2^{-n}F_\emptyset
+                +2^{-n}(s_n x_n^*-2^{-n}F_\emptyset),
+\]
+where $s|j$ denotes the prefix of length $j$ and $x_n^*$ extracts
+$x_n$. The first two terms form a convex combination. In the original
+dual norm the maximum over levels up to $n$ therefore increases by
+at most $2^{1-n}$ from level $n-1$. All functionals have norm at
+most three. Define
+\[
+       \op{(t,x)}_Y=\max\{\op{x}_\infty,\ \sup_s |F_s(t,x)|\},
+\]
+including the empty string. This is equivalent to the original norm.
+
+\paragraph{A family of extreme points.}
+For each infinite sign sequence $\omega$ set
+$u_\omega=(1,2^{-1}\omega_1,2^{-2}\omega_2,\ldots)$.
+When evaluated at this point, the perturbation at level $n$ is
+either zero or $-2\cdot4^{-n}$. Induction therefore gives
+\[
+      1-\sum_{j=1}^n2\cdot4^{-j}\le F_s(u_\omega)\le1
+                  \qquad(|s|=n),
+\]
+and $F_{\omega|j}(u_\omega)=1$ at every level. Thus $u_\omega$ has
+norm one. If it is the midpoint of two points in the unit ball, both
+must give value one on all these prefix functionals. The empty prefix
+forces $t=1$. At level $j$ the convex combination is one, forcing
+$x_j=2^{-j}\omega_j$. Both points are $u_\omega$, proving extremality.
+
+\paragraph{Finite-dimensional sections.}
+Fix a finite-dimensional subspace $E$ of dimension at least two.
+The dual ball for the restricted norm is the closed convex hull of
+the restrictions of $\pm F_s$ and $\pm x_j^*$, by the defining
+supremum and finite-dimensional separation. Write $K$ for the closure
+of this bounded generating set in $E^*$. It is compact, so its convex
+hull is compact and every extreme point of that hull belongs to $K$.
+
+The coordinate restrictions tend to zero in norm by finite
+dimensionality. From any sequence of strings of lengths tending to
+infinity one can extract a subsequence stabilizing on every fixed
+prefix of one infinite sequence $\omega$. Along it the functionals
+converge even in the original dual norm to
+\[
+                   F^\infty_\omega=\sum_{j=0}^\infty
+                                  2^{-j-1}F_{\omega|j}.
+\]
+Indeed the tail of the convex combination is uniformly bounded by
+three times the tail weight and the perturbation tends to zero.
+Consequently any accumulation point of the generators is zero or a
+signed restriction of such a limit.
+
+No such accumulation point is extreme. Zero is interior. If the
+restriction of $F^\infty_\omega$ is extreme, all the restricted prefix
+functionals must equal it. To see this, separate any one positive
+weight in the series and normalize the remainder to a point of the
+dual ball. Equality of all the restrictions with $F_\emptyset|_E$
+forces $x_j=2^{-j}\omega_j t$ on $E$ for every $j$ by the recursion.
+This puts $E$ in a line, a contradiction. The negative case follows
+by symmetry.
+
+In particular each extreme point belongs to the original generating
+set. If there were infinitely many distinct extreme points, a
+subsequence would either come from coordinate restrictions or from
+unbounded string lengths with a common limiting branch. Its limit
+need not be extreme, so the preceding observation alone does not
+suffice. We now show that these limits cannot be approached by
+extreme points.
+
+Let $z=F^\infty_\omega|_E$ lie on the boundary of the dual ball.
+A norm-one supporting vector $y\in E$ satisfies $z(y)=1$. All
+prefix restrictions then take value one at $y$. As above $y=u_\omega$.
+The common kernel in $E$ of the differences
+$(F_{\omega|j}-F_\emptyset)|_E$ is precisely the line through $y$.
+Thus the affine hull of the prefix restrictions is the full supporting
+hyperplane $\{\varphi:\varphi(y)=1\}$. In its intersection with the
+dual ball, $z$ is a relative interior point. Otherwise a nonconstant
+affine functional on that hyperplane attaining its maximum there at
+$z$ would have to attain it at every prefix by the positive weights,
+contradicting the affine span.
+
+A relative open disk about $z$ in this hyperplane therefore belongs
+to the ball. Its convex hull with zero fills a one-sided neighborhood
+of $z$ on the inner side of the hyperplane. Explicitly, for $\varphi$
+in the ball sufficiently near $z$, $\varphi(y)>0$ and
+$\varphi/\varphi(y)$ lies in the disk. If $\varphi(y)<1$ this gives
+a nontrivial segment representation, and if $\varphi(y)=1$ the open
+disk provides one since $\dim E\ge2$. Hence no extreme points occur
+in that neighborhood. Interior limits and negatives are covered as
+well. Compactness now implies that there are only finitely many
+extreme points. The dual ball is a polytope, so its polar is too.
+Dimensions zero and one are immediate. This proves polyhedrality.
+
+\paragraph{The Bochner function.}
+Take $\Omega=\{-1,1\}^{\mathbb N}$ with product topology and fair
+product measure. Set $f(\omega)=u_\omega$. The geometric tail bound
+and norm equivalence give continuity. The map is injective and every
+singleton has measure zero.
+
+Suppose an optimal representation as in the theorem exists, discarding
+zero terms. Tonelli's theorem gives absolute convergence almost
+everywhere, with the pointwise sum equal to $f$ almost everywhere by
+$L_1$ convergence. The nonnegative difference
+$\sum_j |g_j(\omega)|\op{y_j}-\op{f(\omega)}$ has integral zero.
+Thus almost everywhere $f(\omega)$ is a convex combination with weights
+$|g_j(\omega)|\op{y_j}$ of the signed unit vectors
+$\operatorname{sgn}(g_j(\omega))y_j/\op{y_j}$ for positive weights.
+Extremality forces each such term to equal $f(\omega)$ by separating
+one weight as before. This confines $f$ almost surely to a countable
+set, contradicting injectivity and nonatomicity. \hfill$\square$
+
+\smallskip\noindent\textbf{Question.}
+L. C. Garc\'ia-Lirola and J. Guerrero-Viu,
+\href{https://arxiv.org/abs/2607.02263}{Functions in $L_1(\mu,Y)$ with optimal tensor representations},
+Question 5.13. Index V2050.
+\end{document}
