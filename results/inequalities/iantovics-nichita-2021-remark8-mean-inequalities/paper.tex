@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\title{On the exponential--mean inequalities of Theorem 4 and Remark 8 in Iantovics--Nichita (2021)}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 14, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Theorem 4 of Iantovics and Nichita (Axioms 2021) states
+$\log_2(2^{\sqrt a}+2^{\sqrt b}-1)\le\sqrt{ab}\le\frac{a+b}2\le\log_{\sqrt2}(\sqrt2^{\,a}+\sqrt2^{\,b})-2$ for $a,b>0$, and Remark 8 proposes a three-variable analogue as an open problem. We show the following. (i) The first inequality of Theorem 4 fails at $a=b=1$; we determine exactly where it holds. (ii) The three-variable lower bound of Remark 8 fails at $(1/8,8,8)$, but it holds strictly whenever $a,b,c\ge1$. (iii) The right-hand inequalities hold for every $n\ge2$, with equality if and only if all variables are equal. (iv) For every $n\ge1$ and base $B>1$ we prove a sharp inclusion--exclusion inequality on $[1,\infty)^n$, with equality if and only if $\min a_i=1$. Its proof writes the defect as an $n$-th mixed difference of the absolutely monotone function $v\mapsto B^{e^v}$.
+\end{abstract}
+
+\section{The statements in the source}
+Theorem 4 of \cite{IN}: for positive reals,
+$\log_2(2^{\sqrt a}+2^{\sqrt b}-1)\le\sqrt{ab}\le\frac{a+b}{2}\le\log_{\sqrt2}(\sqrt2^{\,a}+\sqrt2^{\,b})-2$.
+Remark 8 of \cite{IN} proposes, for all $a,b,c>0$,
+\[\log_3\!\big(3^{\sqrt[3]{ab}}+3^{\sqrt[3]{bc}}+3^{\sqrt[3]{ca}}-3^{\sqrt[3]{a}}-3^{\sqrt[3]{b}}-3^{\sqrt[3]{c}}+1\big)\le\sqrt[3]{abc}\le\frac{a+b+c}3\le\log_{\sqrt[3]3}\!\big(\sqrt[3]3^{\,a}+\sqrt[3]3^{\,b}+\sqrt[3]3^{\,c}\big)-3 .\]
+
+\section{Counterexamples}
+\begin{theorem}\label{t:ce}
+(a) At $a=b=1$, $\log_2(2+2-1)=\log_23>1=\sqrt{ab}$.
+(b) At $(a,b,c)=(1/8,8,8)$ the argument of $\log_3$ in Remark 8 is $3+81+3-\sqrt3-9-9+1=70-\sqrt3>27$. So the left side exceeds $3$, while $\sqrt[3]{abc}=2$. Numerically, the left side is $\log_3(70-\sqrt3)\approx3.844341$.
+\end{theorem}
+The printed proof of Theorem 4 shows $2^{\sqrt a}+2^{\sqrt b}-1\le2^{\sqrt a+\sqrt b}$, since $(2^{\sqrt a}-1)(2^{\sqrt b}-1)\ge0$. This gives $\log_2(2^{\sqrt a}+2^{\sqrt b}-1)\le\sqrt a+\sqrt b$, which is true for all $a,b\ge0$.
+
+\begin{theorem}[Exact region for Theorem 4]\label{t:region}
+Put $x=\sqrt a$, $y=\sqrt b$. The inequality $2^x+2^y-1\le2^{xy}$ fails whenever $\min(x,y)\le1$. For $x>1$, the function $f(y)=2^{xy}-2^y-2^x+1$ is strictly increasing on $[0,\infty)$, with $f(1)=-1$ and $f(y)\to\infty$. Hence the inequality holds if and only if $x>1$ and $y\ge y^{*}(x)$, where $y^{*}(x)>1$ is the unique root of $f$. In particular it holds when $(x-1)(y-1)\ge1$.
+\end{theorem}
+\begin{proof}
+If $x\le1$, then $2^{xy}\le2^y<2^y+(2^x-1)$. If $x>1$, then $f'(y)=\ln2\,(x2^{xy}-2^y)>0$ for $y\ge0$. If $(x-1)(y-1)\ge1$, then $xy\ge x+y$ and $2^{xy}\ge2^{x+y}\ge2^x+2^y-1$.
+\end{proof}
+
+\section{A sharp $n$-variable inequality}
+For $B>1$, $x\in[1,\infty)^n$ and $S\subseteq[n]$, put $\pi_S=\prod_{i\in S}x_i$ with $\pi_\emptyset=1$, and
+\[H_n(x)=\sum_{S\subseteq[n]}(-1)^{n-|S|}B^{\pi_S},\qquad F_n(x)=B^{\pi_{[n]}}-H_n(x)=\sum_{S\subsetneq[n]}(-1)^{n-1-|S|}B^{\pi_S}.\]
+For $n=2$, $F_2=B^{x_1}+B^{x_2}-B$. For $n=3$, $F_3=\sum B^{x_ix_j}-\sum B^{x_i}+B$.
+\begin{lemma}\label{l:psi}
+$\psi(v)=B^{e^v}=\exp(\ln B\,e^v)$ satisfies $\psi^{(k)}>0$ for every $k\ge0$.
+\end{lemma}
+\begin{proof}
+$\psi=\exp\circ g$ with $g(v)=\ln B\,e^v$, and every derivative of $g$ is positive. By Fa\`a di Bruno's formula $\psi^{(k)}=\psi\cdot T_k(\ln B\,e^v)$, where $T_k$ is the Touchard polynomial, which has nonnegative coefficients and positive leading coefficient.
+\end{proof}
+\begin{theorem}[Sharp inequality]\label{t:sharp}
+For $n\ge1$, $B>1$ and $x\in[1,\infty)^n$: $H_n(x)\ge0$, with equality if and only if $\min_i x_i=1$. Moreover $F_n(x)>0$. Hence
+\[\log_B F_n(x)\le x_1x_2\cdots x_n,\qquad\text{with equality if and only if }\min_ix_i=1 .\]
+\end{theorem}
+\begin{proof}
+Put $v_i=\ln x_i\ge0$ and $v_S=\sum_{i\in S}v_i$. Then $B^{\pi_S}=\psi(v_S)$, including $S=\emptyset$. Hence $H_n$ is the mixed difference
+\[H_n=\sum_{S\subseteq[n]}(-1)^{n-|S|}\psi(v_S)=\int_0^{v_1}\!\!\cdots\int_0^{v_n}\psi^{(n)}(t_1+\dots+t_n)\,dt_n\cdots dt_1 .\]
+This follows by induction from the fundamental theorem of calculus. By Lemma~\ref{l:psi} the integrand is positive. So $H_n\ge0$, and $H_n=0$ exactly when some $v_i=0$. For positivity of $F_n$, write $H^{w}_m$ and $F^{w}_m$ for the same sums with $\psi$ replaced by $\psi(w+\cdot)$. Splitting by whether $n\in S$ gives $H_n=H^{v_n}_{n-1}-H^{0}_{n-1}$ and $F_n=F^{v_n}_{n-1}+H^{0}_{n-1}$. Lemma~\ref{l:psi} applies to every shift of $\psi$, so $H^{0}_{n-1}\ge0$. Induction from $F^{w}_1=\psi(w)>0$ gives $F_n>0$.
+\end{proof}
+\begin{corollary}[Valid sharp forms of Theorem 4 and Remark 8]\label{c:forms}
+For $a_1,\dots,a_n\ge1$ put $x_i=a_i^{1/n}$. Then $\pi_S=(\prod_{i\in S}a_i)^{1/n}$ and
+\[\log_B\Big(\sum_{S\subsetneq[n]}(-1)^{n-1-|S|}B^{(\prod_{i\in S}a_i)^{1/n}}\Big)\le\sqrt[n]{a_1\cdots a_n},\]
+where the empty set contributes $(-1)^{n-1}B$. Equality holds if and only if $\min a_i=1$. In particular:
+\begin{itemize}
+\item $n=2$: $\log_2(2^{\sqrt a}+2^{\sqrt b}-2)\le\sqrt{ab}$ for $a,b\ge1$, with equality if and only if $\min(a,b)=1$;
+\item $n=3$: $\log_3(3^{\sqrt[3]{ab}}+3^{\sqrt[3]{bc}}+3^{\sqrt[3]{ca}}-3^{\sqrt[3]a}-3^{\sqrt[3]b}-3^{\sqrt[3]c}+3)\le\sqrt[3]{abc}$ for $a,b,c\ge1$, with equality if and only if $\min(a,b,c)=1$.
+\end{itemize}
+The constant $\pm B$ cannot be improved: on the face $\min a_i=1$ both sides agree.
+\end{corollary}
+\begin{corollary}[Status of the printed constants]
+Replace $(-1)^{n-1}B$ by $(-1)^{n-1}\cdot1$, as in \cite{IN}. For odd $n$ the argument decreases by $B-1$. So Remark 8, with $+1$, holds strictly for all $a,b,c\ge1$; its argument is at least $1$ there. For even $n$ the argument increases by $B-1$. So the printed form fails on the whole face $\min a_i=1$; for $n=2$ this is Theorem~\ref{t:region}.
+\end{corollary}
+
+\section{The right-hand inequalities for all $n$}
+\begin{theorem}\label{t:right}
+For $n\ge2$ and $a_1,\dots,a_n>0$,
+\[\sqrt[n]{a_1\cdots a_n}\le\frac{a_1+\dots+a_n}n\le\log_{\sqrt[n]n}\Big(\sum_i\sqrt[n]n^{\,a_i}\Big)-n,\]
+with equality in each inequality if and only if $a_1=\dots=a_n$. The same holds with $\sqrt[n]n$ replaced by $\sqrt[n]B$ and $n$ on the right replaced by $n\log_Bn$, for any $B>1$.
+\end{theorem}
+\begin{proof}
+The first inequality is AM--GM. For the second, $\log_{\sqrt[n]n}(\sum n^{a_i/n})-n=n\log_n\big(\tfrac1n\sum n^{a_i/n}\big)$. Jensen's inequality for the strictly convex function $t\mapsto n^t$ gives $\tfrac1n\sum n^{a_i/n}\ge n^{\sum a_i/n^2}$.
+\end{proof}
+For $n=2$ and $n=3$ this is the right-hand part of Theorem 4 and Remark 8, respectively.
+
+\section{Remaining question}
+For $n=3$, the exact region of $(0,\infty)^3$ where the printed Remark 8 bound holds is not determined here. Theorem~\ref{t:ce} and Corollary~\ref{c:forms} show that it contains $[1,\infty)^3$ and excludes $(1/8,8,8)$.
+
+\begin{thebibliography}{9}
+\bibitem{IN} L.~B.~Iantovics, F.~F.~Nichita, On the colored and the set-theoretical Yang--Baxter equations, Axioms 10 (2021), 146, doi:10.3390/axioms10030146.
+\end{thebibliography}
+\end{document}
