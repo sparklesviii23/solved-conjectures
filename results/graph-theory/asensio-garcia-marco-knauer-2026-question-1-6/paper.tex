@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Graph retracts of zero-divisor graphs\\[2pt]
+of finite commutative nonassociative rings}\\[6pt]
+Asensio--Garc\'ia-Marco--Knauer, Question 1.6 \quad / \quad 136
+\end{center}
+
+\paragraph{Theorem.}
+For each finite simple graph $G$ without isolated vertices there
+is a finite commutative nonassociative ring with identity
+whose zero-divisor graph retracts onto $G$.
+
+\paragraph{A bilinear model.}
+First let $n=|V(G)|>0$, so $G$ has an edge. Fix $d=4n+6$.
+Work over the field $\F_q$ for odd primes $q$ tending to infinity.
+All implicit constants may depend on $n,d$.
+In $V=\F_q^d$ let $U$ be the span of the first $n$ coordinate vectors.
+Write $xy$ for a symmetric tensor, the product of two linear
+forms in the symmetric algebra. Set
+\[
+    L=\langle e_i e_j:ij\in E(G)\rangle\subseteq\Sym^2 U.
+\]
+Choose a uniform linear map $B:\Sym^2 V/L\to V$. Write
+$\beta(x,y)=B(xy+L)$. For any $s$ linearly independent
+classes the probability that all their images vanish is $q^{-ds}$.
+
+On the projective points of $V$ put an edge when $\beta(x,y)=0$,
+initially allowing loops. Points and nonzero representatives use
+the same letters. Write $P=\PP(U)$.
+With probability $1-o(1)$ every zero product within $P$
+is prescribed by $L$. Indeed at most $O(q^{2n-2})$ pairs
+each risk an extra zero with probability $q^{-d}$.
+For $x,y\in P$, membership $xy\in L$ requires disjoint supports
+by the square coefficients. The mixed coefficients then require
+every cross pair of support indices to be an edge. These conditions
+also suffice. Thus there are no loops on $P$, and choosing the
+first support index gives a homomorphism fixing all coordinate points
+under the identification $i\leftrightarrow e_i$.
+
+\paragraph{Paths starting in $P$.}
+With probability $1-o(1)$ there is no walk
+\[
+         x_0,x_1,\ldots,x_t,y \qquad(t\ge1)
+\]
+where $x_0\in P$, the $x_1,\ldots,x_t$ are independent modulo $U$,
+$y\in\PP(U+\langle x_1,\ldots,x_t\rangle)$ and $y\ne x_{t-1}$.
+Indeed the $t+1$ edge tensors are independent modulo $L$.
+Extend a basis of $U$ by the independent vectors and complete to a basis.
+The first $t$ products are independent modulo $\Sym^2 U$ by
+successive new variables. In a relation involving the last product,
+the terms containing $x_t$ would force
+$x_t(y+a x_{t-1})$ to have no $x_t$ terms for some scalar $a$.
+This forces $y=-a x_{t-1}$, contrary to the condition.
+For each $1\le t\le d-n$ the expected count is at most
+\[
+ O\left(q^{n-1+t(d-1)+n+t-1-d(t+1)}\right)
+       =O(q^{2n-2-d}).
+\]
+In particular no component outside $P$ has two distinct edges
+to $P$. Otherwise join their exterior ends by a simple path
+(possibly of length zero). Starting at the first end in $P$,
+stop at the first vertex dependent modulo $U$ after leaving $P$.
+It exists by the return to $P$. This gives the excluded walk,
+even if the two ends in $P$ coincide.
+
+\paragraph{Exterior cycles.}
+Consider independent $x_1,\ldots,x_t$ in $V$, all outside $P$,
+forming a path, with $1\le t\le d$. Independence here is absolute.
+The $t-1$ products on the path are independent modulo $L$.
+In fact, in a nonempty linear combination take the smallest
+edge index $i$ with nonzero coefficient at $x_i x_{i+1}$.
+The partial derivative in the variable $x_i$, in a basis extending
+the list, is a nonzero multiple of $x_{i+1}$. Every first derivative
+of a tensor in $L$ belongs to $U$, which excludes this possibility.
+
+Seek one further edge to $y\in\PP(W)$ where
+$W=\langle x_1,\ldots,x_t\rangle$ and, for $t\ge2$, $y\ne x_{t-1}$.
+If $x_t y$ increases the rank modulo $L$, the expected count
+for this $t$ is
+\[
+                 O(q^{t(d-1)+t-1-dt})=O(q^{-1}).
+\]
+Otherwise there are scalars with
+\[
+          H=x_t y+\sum_{i<t} a_i x_i x_{i+1}\in L.
+\]
+This tensor is nonzero. An equality to zero would force every
+term before the last path edge to vanish by its distinct monomial
+and then give a backtrack (or $y=0$ if $t=1$).
+Two restrictions now hold on the path alone.
+
+\begin{enumerate}
+\item $\dim(W\cap U)\ge2$. All first derivatives of $H$ belong
+to $W\cap U$. Their span has dimension at least two, since the
+coefficient matrix of these derivatives in the original coordinates
+has zero diagonal and a nonzero off-diagonal entry with its symmetric mate.
+\item Some pair of $x_i$ have proportional images modulo $U$.
+Indeed a nonzero product of $x_t\notin U$ with any vector cannot
+belong to $\Sym^2 U$, by using a basis extending $U$ by $x_t$.
+Thus some $a_i\ne0$ with $i<t-1$. Take the least such $i$.
+The derivative of $H$ in variable $x_i$ gives
+$a_i x_{i+1}+b x_t\in U$ for some $b$.
+Both vectors are exterior, so $b\ne0$.
+\end{enumerate}
+The expected number of independent exterior paths of $t$ vertices
+before these restrictions is $O(q^{d-t})$. Each fixed independent
+exterior list has the same path probability $q^{-d(t-1)}$.
+For $t\le n+1$, a uniform independent list spans a uniform
+$t$-space. Its probability of containing a given two-space is
+$O(q^{-2(d-t)})$, by counting ordered independent pairs.
+There are $O(q^{2(n-2)})$ two-spaces in $U$, by the same count
+divided by the number of ordered bases. Consequently the expected
+path count under the first restriction is
+\[
+                  O(q^{-d+t+2n-4})=o(1).
+\]
+For $t>n+1$, a specified pair in an independent list has probability
+$O(q^{n+1-d})$ of being exterior with proportional images,
+since the second point must lie in the span of $U$ and the first.
+Counting the bounded number of pairs, the second restriction gives
+$O(q^{n+1-t})=o(1)$. These counts need no factor for the possible
+choices of $y$: in this case the path itself is excluded.
+
+Thus, with probability tending to one, there is no such extension
+for any $t$. A loop or simple cycle outside $P$ would give one,
+by traversing it up to the first linear dependence, at latest
+on returning to the start. The exterior graph is therefore a forest.
+
+\paragraph{Retraction and identity.}
+Take a choice with all three conclusions. Map each attached tree
+alternately to the image of its unique attachment point in $P$
+and a neighbor of that image. Map each unattached tree alternately
+to the ends of a fixed edge. This extends the support map.
+There are no projective loops, so the same map on nonzero vectors
+preserves zero products between distinct vectors.
+
+Identify $V$ linearly with $K=\F_{q^d}$ and now use juxtaposition
+in $K$ for field multiplication. On $R=K\oplus K$ set
+\[
+ (a,x)(b,y)=(ab+\beta(x,y),\,ay+bx).
+\]
+This operation is symmetric and biadditive with identity $(1,0)$.
+Every zero product of nonzero factors has $x,y\ne0$. Then
+$a/x=-b/y$. At slope zero the edge condition is exactly
+$\beta(x,y)=0$. At nonzero slope the two opposite slopes are
+distinct and all edges run between them. Map each such pair
+of slope classes to the two ends of a fixed edge of $G$.
+With the preceding map at slope zero, restriction to the nonzero
+zero divisors is a retraction fixing $(0,e_i)$ for all $i$.
+These elements are vertices because each $i$ has a neighbor.
+For adjacent coordinate vectors $x,y$, the product of $(0,x)$
+and $(0,y)$ is zero, whereas $(0,x)( (0,y)^2 )$ is nonzero
+since $\beta(y,y)\ne0$. This also verifies nonassociativity.
+
+\paragraph{Empty graph.}
+If the empty graph is admitted, use the same ring formula over
+$K=\F_{3^2}$ with $\beta(x,y)=c(xy)^3$ for a nonsquare $c$.
+A zero product of nonzero elements would give
+$(a/x)^2=c(xy)^2$, impossible. The graph is empty.
+For $z^3\ne z$, consider the triple
+\[
+           (0,1),\quad (0,1),\quad (0,z).
+\]
+Its two bracketings have second coordinates $cz$ and $cz^3$. \hfill$\square$
+
+\medskip\noindent\small
+Source: S. Asensio, I. Garc\'ia-Marco and K. Knauer,
+\emph{Rings are $\chi$-bounded}, Question 1.6,
+\href{https://arxiv.org/abs/2609.17401}{arXiv:2609.17401}.
+\end{document}
