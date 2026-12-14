@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Cartesian supports need not admit all the probabilities\\
+required by d-separation}
+\author{Khanna et al., footnote 55 \quad / \quad 111}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Counterexample.}
+Take the Bell graph $X\to A\leftarrow L\to B\leftarrow Y$.
+Only $L$ is latent. The four observed variables are binary.
+Use the following nine events, with entries ordered as indicated:
+\[
+\begin{array}{c|c}
+ (X,Y) & \text{allowed }(A,B)\\ \hline
+ (0,0)&(0,0),(1,1)\\
+ (0,1)&(0,0),(1,1)\\
+ (1,0)&(0,0),(1,1)\\
+ (1,1)&(0,0),(0,1),(1,1)
+\end{array}
+\]
+
+\paragraph{Every required support is rectangular.}
+The projections on $(X,Y,A)$ and $(X,Y,B)$ are the full binary
+cubes. These suffice. In fact no d-separation can put $X,A$,
+$A,B$, or $B,Y$ on opposite sides, since the intervening edges
+or the latent fork are active. A separation of $X$ from $B$
+cannot condition on $A$, which would open their path, and the
+reflected statement holds for $Y$ and $A$. Finally $X$ and $Y$
+are connected if both $A$ and $B$ are conditioned on. Hence
+every nontrivial observed d-separation uses variables contained
+in one of the two indicated triples. All its projected fibers
+are therefore Cartesian products.
+
+\paragraph{The probabilities are inconsistent.}
+Two required independences are
+$A\perp Y\mid X$ and $B\perp X\mid Y$. Every setting pair
+has positive probability in a law with this exact support. Write
+$r_x=\Pr(A=1\mid X=x)$ and $s_y=\Pr(B=1\mid Y=y)$.
+The independences give these same marginals conditional on the
+setting pair $(x,y)$. The first three rows therefore imply
+\[
+           r_0=s_0,\qquad r_0=s_1,\qquad r_1=s_0 .
+\]
+But the last row gives
+$s_1-r_1=\Pr(A=0,B=1\mid X=1,Y=1)>0$.
+This contradicts the equalities. Thus the support fails compatibility
+even with just the observed conditional independences.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} S. Khanna, M. M. Ansanelli,
+M. F. Pusey and E. Wolfe,
+\href{https://doi.org/10.1103/PhysRevResearch.6.023038}
+{\emph{Classifying causal structures: Ascertaining when classical
+correlations are constrained by inequalities}}, Physical Review
+Research 6 (2024), 023038, Section IV.E, Definition 17 and
+footnote 55.
+\end{document}
