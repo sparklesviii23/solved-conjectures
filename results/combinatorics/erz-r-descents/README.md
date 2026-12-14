@@ -10,6 +10,7 @@ An \(r\)-descent is a drop greater than \(r\) between adjacent entries. For exam
 - [Follow-on: four singleton classes](singletons.md) · [replay](verify_singletons.py)
 - [Follow-on: the singleton class 321](singleton-321.md) · [replay](verify_321.js)
 - [Follow-on: the singleton class 123](singleton-123.md) · [replay](verify_123.js)
+- [Sharp equivalence classification for cutoffs r ≥ 2](equivalences.md) · [replay](verify-equivalences.js)
 - [Update log](UPDATES.md)
 - [Research thread #72](https://github.com/sparklesviii23/solved-conjectures/issues/72)
 
