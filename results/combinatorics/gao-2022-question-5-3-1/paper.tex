@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Self-duality of strong Bruhat intervals is not\\
+closed under root subsystem restriction}
+\author{Gao, Question 5.3.1 \quad / \quad 121}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Claim.}
+No set of Billey--Postnikov patterns characterizes self-duality of
+$[e,w]$ by avoidance across finite Weyl groups.
+
+\paragraph{Restriction.}
+Use positive roots $e_i\pm e_j$ for $i<j$ in type $D_n$.
+An even signed permutation $u$ sends $e_i$ to
+$\operatorname{sgn}(u_i)e_{|u_i|}$. Inversions are positive roots
+sent to negative roots. Consider
+\[
+ w=(3,4,-1,5,-2)\in W(D_5),\qquad v=(3,-1,4,-2)\in W(D_4).
+\]
+Intersect the $D_5$ roots with the span of $e_1,e_3,e_4,e_5$.
+This is the full $D_4$ subsystem on those indices, with the indicated
+order. The corresponding entries of $w$ are $3,-1,5,-2$.
+Compressing absolute values to ranks gives $v$. Indeed, the sign
+of the image of $e_i\pm e_j$ is the sign of its coefficient at the
+smaller of $|w_i|,|w_j|$. Compression preserves that sign, so the
+restricted inversion set is precisely that of $v$.
+
+\paragraph{Finite certificate.}
+Number the simple reflections so that $s_i$ for $i<n$ exchanges
+positions $i,i+1$ on right multiplication and $s_n$ exchanges
+the last two entries and negates both. The following words give
+$w$ and $v$, respectively, with one digit per generator:
+\[
+ 121324353,\qquad 1213242 .
+\]
+They are reduced, since the inversion counts are $9$ and $7$.
+For each word form the set of all distinct subword products,
+including the identity. By the subword criterion this gives the
+whole interval. Order the set first by increasing inversion count,
+then lexicographically by ordinary signed integer tuples in
+increasing order. Number it from $1$. Put an arrow from $u$ to
+$u'$ if $u'$ is obtained by exchanging two entries of $u$, with
+or without negating both, and increasing the inversion count by
+one. These exchanges are exactly the root reflections. Thus the
+arrows are precisely the upward covers in strong Bruhat order.
+
+The two intervals have the following data.
+\[
+\begin{array}{c|c|r|r}
+ &\text{rank sizes}&\text{elements}&\text{arrows}\\ \hline
+ D_5&1,5,14,26,35,35,26,14,5,1&162&621\\
+ D_4&1,4,9,13,13,9,4,1&54&162
+\end{array}
+\]
+
+In the larger interval interchange each index $i=1,\ldots,81$
+with the $i$th entry of this array, read across the rows.
+\[
+\begin{array}{rrrrrrrrr}
+162&157&158&159&160&161&143&144&145\\
+149&148&146&150&153&152&147&151&155\\
+154&156&118&117&122&121&130&119&123\\
+126&134&131&125&133&138&120&124&128\\
+136&132&127&135&139&140&129&137&142\\
+141&82&83&91&87&84&95&92&105\\
+86&94&99&109&104&89&85&97&93\\
+107&88&96&100&110&106&101&111&114\\
+90&98&103&113&108&102&112&115&116
+\end{array}
+\]
+The entries are a permutation of $82,\ldots,162$. The resulting
+involution $d$ reverses the arrow set. For the smaller interval
+the four numbers of covers above the atoms, in increasing order,
+are $4,4,4,6$. The corresponding counts below the coatoms are
+$4,4,5,5$. These finite calculations can be checked as follows,
+with $E$ the set of ordered arrow pairs for the indicated interval.
+\begin{verbatim}
+D5: compare E with {(d(j),d(i)) for (i,j) in E}.
+D4: for each (1,j) in E count the pairs starting at j.
+    for each (i,54) in E count the pairs ending at i.
+\end{verbatim}
+The accompanying \texttt{verify.py} carries out all steps from the
+two words and the array by integer operations. This is a finite
+certificate check, with no isomorphism search required.
+
+\paragraph{Conclusion.}
+Reversing covers reverses the entire order by transitive closure.
+Thus $[e,w]$ is self-dual. An order reversal must pair atoms with
+coatoms and preserve their respective counts above and below,
+so $[e,v]$ is not self-dual. Root subsystem restriction is transitive:
+intersecting a subsystem with a further subspace restricts both
+the roots and the inversion set once more. Positive-system
+isometries transport the same intersections. Therefore any
+forbidden pattern of $v$ would also be a pattern of $w$. The two
+intervals contradict the required closure under restriction.
+\hfill$\square$
+
+\paragraph{Source.}
+Y. Gao, \emph{Symmetric structures in the weak and strong Bruhat
+orders}, MIT, 2022,
+\href{https://dspace.mit.edu/server/api/core/bitstreams/f0e7b418-e3ee-4b38-b6f6-f444087e8483/content}
+{Definition 2.3.4 and Question 5.3.1}.
+\end{document}
