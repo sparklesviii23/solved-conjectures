@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\clB}{\overline B}
+\newcommand{\DN}{\dim_{\mathrm N}}
+\title{Nagata dimension under quasiregular maps on relatively compact sets}
+\author{Garg--Tyson, Question 6.2 \quad / \quad 94}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $\Omega\subset\R^n$, $n\ge2$, be a domain and let
+$f:\Omega\to\R^n$ be nonconstant and quasiregular. If
+$X=\overline A$ is a compact subset of $\Omega$, then
+$\DN f(A)=\DN A$. If constant maps are included in the definition,
+a nondegenerate line segment gives a counterexample for those maps.
+
+\section*{1. Rescaled compact pieces}
+We use $\DN X\le k$ to mean that for every $s>0$ there is a cover
+of mesh at most $Cs$ such that each set of diameter at most $s$
+meets at most $k+1$ members. Here $C$ is independent of $s$.
+This dimension is unchanged by closure. Indeed a cover as above
+is locally finite even at closure points, since balls of radius
+$s/3$ meet only finitely many sets. The closures of its members
+cover the closure and have the multiplicity bound at scale $s/2$,
+by approximation. Monotonicity gives the reverse inequality.
+Since $f(X)=\overline{f(A)}$, it suffices to treat compact $X$.
+We may assume $X\ne\varnothing$.
+
+Let $\mathcal T(X)$ consist of Hausdorff limits of nonempty compact
+sets
+\[
+           E_j\subset ((X-c_j)/r_j)\cap\clB(0,1),\qquad r_j\to0^+ .
+\]
+Centers are arbitrary. With $\dim$ denoting covering dimension,
+\[
+       \DN X\le k\quad\Longleftrightarrow\quad
+           \dim E\le k\quad\text{for all } E\in\mathcal T(X).       \tag{1}
+\]
+For the forward implication give $E_j$ the induced rescaled covers
+at a fixed scale $s$. For Hausdorff distance less than $s/5$,
+the open $s/4$-neighborhoods of their members cover $E$. Their
+order is at most $k+1$ since a common point gives witnesses within
+a set of diameter at most $s$. The meshes are at most $(C+1)s$,
+so arbitrarily fine such covers exist.
+
+Conversely, a compact metric space of dimension at most $k$ has
+finite covers of arbitrarily small mesh in $k+1$ colors, with
+positive separation between distinct members of each color.
+Indeed take a finite fine open cover of order at most $k+1$ and
+a subordinate partition of unity. Map to the nerve by these
+coordinates and take its barycentric subdivision. For each vertex
+of the subdivision use the closed set where its subdivided
+barycentric coordinate is maximal. Pull these sets back, coloring
+each vertex by the dimension of its original face. Two distinct
+faces of the same dimension are not in a common chain, so the sets
+of each color are disjoint. A positive coordinate at a face implies
+positive original coordinates at all its vertices, giving the
+required mesh. Disjoint compact sets have positive separation.
+
+For each prescribed mesh $\delta>0$ the normalized pieces in the
+definition, at all sufficiently small radii, therefore admit
+$(k+1)$-colored covers of mesh at most $\delta$ with uniform
+same-color separation $\eta(\delta)>0$. Otherwise choose radii
+tending to zero and pieces for which separation $1/j$ fails.
+By compactness of the hyperspace of nonempty compact subsets of
+the unit ball, a subsequence converges. Thicken a colored cover
+of its limit of mesh below $\delta/2$ by a sufficiently small fixed
+amount. This gives the missing covers, a contradiction.
+
+Here is the gluing argument to obtain a global bound. Work in
+$X/R$ for small $R>0$ and tile space by closed cubes of side
+$1/\sqrt n$. Group them by parity of the $n$ integer tile indices.
+Distinct tiles in a group have distance at least $1/\sqrt n$.
+Their nonempty intersections with $X/R$, translated into the unit
+ball, are among the pieces just considered. Thus each group admits
+a cover at any prescribed mesh with a uniform positive separation
+in each color, taking the minimum with $1/\sqrt n$.
+
+Start with mesh one on the first group. Given a cover of the groups
+so far with same-color separation $t>0$, cover the next group at
+mesh at most $t/10$ with separation $u>0$. Within each color,
+attach each new set at distance less than $t/10$ from an old set
+to that old set, keeping the other new sets separate. The attachment
+is unique. Each enlarged set is within $t/5$ of its old set.
+Distinct enlarged sets have distance at least $3t/5$. Unattached
+sets are separated from old cores by $t/10$ and from attached new
+sets by $u$. Hence separation at least $\min(t/10,u)$ remains,
+and the mesh increases by at most $2t/5$ if the old bound is at
+least $t/10$ (decrease $t$ if needed). The number of groups is
+fixed. All prescribed meshes and separation bounds can be chosen
+successively independent of $R$, then $R$ taken below the finitely
+many required cutoffs. The final mesh is bounded by a constant and
+separation by a positive constant $\sigma$ from below. Scaling back
+and taking $R=2s/\sigma$ proves the required bound at every small
+scale $s$. Compactness handles the other scales. This proves (1).
+
+\section*{2. Open maps and normalized limits}
+A continuous open map $g$ of bounded multiplicity on a Euclidean
+domain preserves covering dimension on compact subsets. To see
+this, let $m(x)$ be the least upper bound on fiber sizes achievable
+by restriction to a neighborhood of $x$, that is, the minimum of
+these integer bounds over neighborhoods. The sets $\{m\ge p\}$
+are relatively closed. Within any open $U$ of multiplicity at most
+$p$, the restriction to $U\cap\{m\ge p\}$ is injective. Otherwise
+choose disjoint neighborhoods in $U$ of two points with common
+image. By openness, shrink the first so that its image is inside
+the image of the second. Some value has at least $p$ preimages in
+the first, and one more in the second, a contradiction.
+Taking closed rational balls inside such neighborhoods and all
+integers $p$ covers any compact subset by countably many compact
+pieces on which $g$ is a homeomorphism onto its image. The
+countable closed sum theorem for covering dimension [3] on both
+sides gives the assertion.
+
+We use two facts from Martio, Srebro and V\"ais\"al\"a [2].
+Nonconstant quasiregular maps are open and discrete and have
+bounded multiplicity on compact subsets, by local normal
+neighborhoods and a finite cover. Also, a sequence of
+$K$-quasiregular maps $g_j:B(0,2)\to\R^n$ of uniformly bounded
+multiplicity with $g_j(0)=0$ has a locally uniformly converging
+subsequence if there are continua $C_j$ containing zero with
+\[
+           \max_{C_j}|z|=1,\qquad \max_{C_j}|g_j(z)|=1.
+\]
+This is [2, Theorem 2.4]. The limit is quasiregular of bounded
+multiplicity and is nonconstant by the normalization on the
+compact unit ball. It therefore preserves covering dimension on
+compact subsets by the preceding argument.
+
+\section*{3. Comparing the two dimensions}
+Fix a compact neighborhood $K_0$ of $X$ in $\Omega$ with $X$ in
+its interior, and let $M$ bound the multiplicity there.
+Take $E_j\to E$ as in (1). By choosing a point of $E_j$ as new
+origin and dividing the translated pieces by two, we may assume
+$c_j\in X$. This changes the limit only by a similarity after
+passing to a subsequence. Set
+\[
+ s_j=\max_{|z|\le1}|f(c_j+r_jz)-f(c_j)|,\qquad
+ g_j(z)=\frac{f(c_j+r_jz)-f(c_j)}{s_j}.
+\]
+Here $s_j>0$ tends to zero and the doubled balls lie in $K_0$
+eventually. Apply the preceding compactness result with
+$C_j=\clB(0,1)$, obtaining a limit $g$. Uniform convergence on the
+unit ball gives $g_j(E_j)\to g(E)$. These are normalized pieces
+of $f(X)$, so $\dim E=\dim g(E)\le\DN f(X)$. By (1),
+$\DN X\le\DN f(X)$.
+
+For the other direction let
+\[
+        D_j\subset ((f(X)-y_j)/s_j)\cap\clB(0,1),
+        \qquad s_j\to0^+,\qquad D_j\to D
+\]
+be nonempty compact pieces. Take the components $U$ of
+$f^{-1}(B(y_j,2s_j))$ meeting $X$. Their closures eventually lie in
+the interior of $K_0$, and their diameters tend uniformly to zero.
+Otherwise for a fixed sufficiently small $\rho>0$ a path in one
+such open component from $X$ reaches distance $\rho$ from its
+starting point, along a subsequence. Stop at first exit. These
+compact connected path images in $K_0$ have a Hausdorff limit
+along a further subsequence, connected and of diameter at least
+$\rho$. Its image is a singleton by uniform continuity and the
+bound $4s_j$ on image diameters. This contradicts discreteness.
+
+Each component maps onto the whole target ball. Its image is open
+and relatively closed there, since its closure is compact and its
+boundary maps into the boundary sphere. Thus each contains a point
+$c$ with $f(c)=y_j$, and there are at most $M$ components. Split
+$s_jD_j+y_j$ into the images of its compact preimages in
+$X\cap\overline U$, discarding empty pieces. Pass to a subsequence
+with a fixed number of pieces and label them arbitrarily.
+
+For each label put $r=\max_{x\in\overline U}|x-c|$ and normalize by
+\[
+             C_j=(\overline U-c)/r,\qquad
+             g_j(z)=\frac{f(c+rz)-y_j}{2s_j}.
+\]
+Here $r\to0$, the doubled balls are eventually in $K_0$, and the
+continua $C_j$ meet both normalization requirements. The normalized
+compact preimages are in the unit ball. Pass to a common subsequence
+on which for each label they converge to some $E\in\mathcal T(X)$
+and the maps converge locally uniformly to $g$ as above. Restoring
+the factor two, $D$ is the finite union of the compact sets $2g(E)$
+over the labels. Each has dimension $\dim E\le\DN X$. The closed
+sum theorem and (1) now give $\DN f(X)\le\DN X$. \hfill$\square$
+
+\small
+\paragraph{References.}
+[1] M. Garg and J. T. Tyson,
+\href{https://arxiv.org/abs/2603.00323v1}{Analytic and quasiregular
+distortion of Nagata dimension}, Question 6.2. Index V3339.
+
+\noindent [2] O. Martio, U. Srebro and J. V\"ais\"al\"a,
+\href{https://www.acadsci.fi/mathematica/Vol24/martio.pdf}{Normal
+families, multiplicity and the branch set of quasiregular maps},
+Ann. Acad. Sci. Fenn. Math. 24 (1999), 231--252, Theorem 2.4 and
+the discussion of normal neighborhoods in Section 3.
+
+\noindent [3] R. Engelking,
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf}{Dimension Theory},
+Chapter 1, the sum theorem for separable metric spaces.
+\end{document}
