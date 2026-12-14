@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{A type inequality for random transpositions\\without a logarithmic loss}
+\author{Gordin, Section 4.2.2.1 \quad / \quad 81}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $1\le p\le2$, let $X$ be a Banach space of Rademacher type $p$,
+and let $\mu$ be uniform on $S_n$, $n\ge2$. For every $f:S_n\to X$,
+\[
+ \norm{f-\E_\mu f}_{L^p(\mu;X)}
+ \le 2\pi T_p(X)n^{-1/p}
+ \left(\sum_{i<j}\E_\mu\norm{f(x)-f((ij)x)}^p\right)^{1/p}.
+\]
+Here $T=T_p(X)$ is the least constant for which independent uniform signs
+$\epsilon_i$ satisfy
+$\E\norm{\sum_i\epsilon_i x_i}^p\le T^p\sum_i\norm{x_i}^p$.
+For nonzero $X$, $T\ge1$. Thus the type 2 case implies the bound with
+$T_2(X)^2$ in the question. The zero space is immediate.
+
+\paragraph{Independent inputs.}
+We give the product estimate explicitly, using the cube interpolation
+of Ivanisvili, van Handel and Volberg [2]. For a function $F$ of finitely
+many independent finite-valued inputs $Z$, let $Z^{(i)}$ replace input
+$i$ by an independent copy. We claim
+\begin{equation}
+ \norm{F(Z)-\E F(Z)}_{L^p}
+ \le \pi 2^{-1/p} T
+ \left(\sum_i\E\norm{F(Z)-F(Z^{(i)})}^p\right)^{1/p}.
+ \tag{1}
+\end{equation}
+First consider $g$ on a uniform sign cube with variable $x$.
+Write $\partial_i g(x)=(g(x)-g(x^{\oplus i}))/2$, where the bit $i$
+is flipped. Take independent signs $\xi_i$ of mean $u\in[0,1)$,
+independent of $x$. With coordinatewise products,
+\[
+ \frac{d}{du}\E_\xi g(x\xi)
+ =\frac{1}{1-u^2}\E_\xi\sum_i(\xi_i-u)\partial_i g(x\xi).
+\]
+Indeed on a monomial $\prod_{i\in S}x_i$ the two sides multiply it
+by $|S|u^{|S|-1}$ for nonempty $S$, and vanish on constants.
+Such monomials span all cube functions with vector coefficients.
+\newpage
+Take the $L^p$ norm in $x$ and use Jensen's inequality. Since $x\xi$
+is uniform independently of $\xi$, the numerator is bounded in this
+norm by the joint $L^p$ norm of $\sum_i(\xi_i-u)\partial_i g(x)$.
+Replace $u$ by independent copies $\xi_i'$ inside the sum to obtain
+an upper bound by Jensen's inequality. The differences are independent
+and symmetric, so independent uniform signs can multiply them without
+changing their joint law. Applying type conditional on the differences
+and $x$, and using
+$\E|\xi_i-\xi_i'|^p=2^{p-1}(1-u^2)$, gives
+\[
+ \norm{\frac{d}{du}\E_\xi g(x\xi)}_{L^p(x)}
+ \le 2^{1-1/p}T(1-u^2)^{1/p-1}
+       \left(\sum_i\E\norm{\partial_i g}^p\right)^{1/p}.
+\]
+The integral of the weight from zero to one is at most $\pi/2$ since
+$p\le2$. The endpoint averages are $\E g$ and $g$.
+Integration and the triangle inequality for $g(x)-g(-x)$ therefore give
+\[
+ \norm{g(x)-g(-x)}_{L^p(x)}
+ \le \pi 2^{-1/p}T
+ \left(\sum_i\E\norm{g(x)-g(x^{\oplus i})}^p\right)^{1/p}.
+\]
+Condition on two independent input arrays $Z,Z'$ and let $g(x)$ evaluate
+$F$ using the sign at each coordinate to choose between the two entries.
+Take $p$-th powers and average over the arrays. The antipodal pair of
+inputs has the law of two independent copies. A flip gives precisely
+a single resampling. Jensen's inequality in the second independent
+copy proves (1).
+
+\paragraph{Shuffle.}
+Independently choose $J_j$ uniformly from $[j]$ for $2\le j\le n$.
+Put $\tau_j=(j\,J_j)$ with $(j\,j)$ the identity. Then
+$\Pi=\tau_n\cdots\tau_2$ is uniform. Indeed $\Pi(n)=J_n$ determines
+$\tau_n$, and removing that factor leaves the same construction on
+$[n-1]$. Thus each permutation has one representation.
+
+For fixed permutations $a,b$, apply (1) to $F(J)=f(a\Pi b)$.
+The left side is always the desired norm. Raise to the power $p$
+and average over independent uniform $a,b$, independent of the shuffle.
+This averaging takes place after applying (1), so there are no
+resampling terms for $a,b$.
+\newpage
+Write
+\[
+ \mathcal E=\binom n2^{-1}\sum_{i<j}\E_\mu
+                  \norm{f(x)-f((ij)x)}^p .
+\]
+For fixed $u,v\in S_n$ with $v=su$ for a transposition $s$,
+\[
+                 \E_{a,b}\norm{f(aub)-f(avb)}^p=\mathcal E .
+\]
+Indeed $asa^{-1}$ is uniform on the transpositions, while $aub$ is
+uniform even conditional on $a$, by the independent right translation.
+For $u=v$ the cost is zero.
+
+Fix the choices and one resampling. The two products have forms
+$A\tau_j B$ and $A\tau'_j B$. Insert $AB$ between them.
+Each of the two steps is either stationary or left multiplication
+by a transposition, since $A\tau_j A^{-1}$ and $A\tau'_j A^{-1}$
+are conjugates of the corresponding factors. Hence the averaged cost
+for each resampling is at most $2^{p-1}(2\mathcal E)$ by convexity.
+There are $n-1$ inputs. Substitution into (1) gives
+\[
+ \norm{f-\E_\mu f}_{L^p}^p
+ \le \frac{\pi^p}{2}T^p\,2^p(n-1)\mathcal E
+ =\frac{(2\pi T)^p}{n}
+ \sum_{i<j}\E_\mu\norm{f(x)-f((ij)x)}^p .
+\]
+This proves the assertion. \hfill$\square$
+
+\paragraph{Dimension dependence.}
+For $X=\ell_p^n$, take $f(x)=e_{x(1)}$. Then $T_p(X)=1$ by the scalar
+second moment bound and $\ell_2\le\ell_p$ on coefficient vectors.
+The centered norm is at least $1-1/n$. Each transposition moves $x(1)$
+with probability $2/n$ and then contributes 2 to the $p$-th power.
+The sum is $2(n-1)$. Thus the order $n^{-1/p}$ cannot be decreased
+uniformly over such spaces.
+
+\paragraph{References.}
+[1] M. Gordin,
+\href{https://miragordin.github.io/mira_gordin_phd_thesis_final.pdf}{Vector-valued concentration inequalities on discrete spaces},
+Princeton PhD dissertation (2025), Theorem 4.3 and Section 4.2.2.1,
+pp. 32--33.
+
+\smallskip\noindent [2] P. Ivanisvili, R. van Handel and A. Volberg,
+Rademacher type and Enflo type coincide, Annals of Mathematics
+192 (2020), 665--678.
+\end{document}
