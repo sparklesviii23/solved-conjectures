@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref,longtable}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\title{Invertible monomial solutions of the constant quantum Yang--Baxter equation in dimension three: a complete certified classification\\
+\large On Remark 2(iii) and Section 7 of Iantovics--Nichita (2021)}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 14, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Iantovics and Nichita (Axioms 2021) recall that the classification of invertible solutions of the constant quantum Yang--Baxter equation $R_{12}R_{13}R_{23}=R_{23}R_{13}R_{12}$ is open for $\dim V\ge3$. We do not solve the general problem. We give a complete, machine-certified classification of one natural stratum for $\dim V=3$: the invertible \emph{monomial} solutions $R=P\check R$ with $\check R(e_x\otimes e_y)=\lambda(x,y)\,e_{r(x,y)}$. An exhaustive search over all $9!$ bijections of $X^2$ shows that exactly $73$ bijections $r$ satisfy the set-theoretic braid relation; they form $29$ classes under relabeling. For each class the admissible weights form an algebraic group $(\mathbb C^\times)^f\times(\text{finite})$. Up to diagonal gauge and scaling, the moduli space is $(\mathbb C^\times)^{f'}\times(\text{finite})$, with Smith invariants computed exactly. Of the $29$ classes, $26$ are not additively charge-conserving under any relabeling. They lie outside the ansatz of Hietarinta--Martin--Rowell.
+\end{abstract}
+
+\section{Setting and reduction}
+Let $V=\mathbb C^3$ with basis $e_0,e_1,e_2$, $X=\{0,1,2\}$, and $P$ the flip. Then $R$ solves the QYBE if and only if $\check R=PR$ solves the braid relation $\check R_{12}\check R_{23}\check R_{12}=\check R_{23}\check R_{12}\check R_{23}$. A matrix is \emph{monomial} if each row and each column has exactly one nonzero entry. Thus an invertible monomial $\check R$ has the form above, with $r$ a bijection of $X^2$ and $\lambda:X^2\to\mathbb C^\times$.
+\begin{lemma}[Support and weights]\label{l:split}
+An invertible monomial $\check R$ solves the braid relation if and only if (a) $r$ solves the set-theoretic braid relation $r_{12}r_{23}r_{12}=r_{23}r_{12}r_{23}$ on $X^3$, and (b) for each $(x,y,z)\in X^3$ the products of the three weights met along the two sides are equal.
+\end{lemma}
+\begin{proof}
+Each side maps $e_x\otimes e_y\otimes e_z$ to a nonzero multiple of a single basis vector. The basis vectors are given by the two set-theoretic composites, and the multiples are the products of the weights.
+\end{proof}
+Condition (b) is a system of binomial equations $\lambda^{a}=1$, $a\in\Lambda_r\subset\mathbb Z^9$. Its solution set is $\operatorname{Hom}(\mathbb Z^9/\Lambda_r,\mathbb C^\times)$.
+
+\emph{Equivalence.} Monomial base change $Q=\Pi D$ ($\Pi$ a permutation matrix, $D$ diagonal) and scaling $\check R\mapsto c\check R$ preserve the stratum. A relabeling $\pi\in S_3$ conjugates $r$. The diagonal gauge $D=\operatorname{diag}(d)$ and the scalar act on weights by $\lambda(x,y)\mapsto c\,\lambda(x,y)\,d_ud_v/(d_xd_y)$, where $(u,v)=r(x,y)$; denote by $M_r$ the $4\times9$ matrix of these exponents.
+\begin{lemma}[Moduli]\label{l:mod}
+$\Lambda_r\subseteq\ker_{\mathbb Z}M_r$. The set of weights modulo gauge and scaling is $\operatorname{Hom}(K_r,\mathbb C^\times)$ with $K_r=\ker_{\mathbb Z}M_r/\Lambda_r$. Here $K_r$ is the group of gauge-invariant monomials. If $K_r\cong\mathbb Z^{f'}\oplus T$, the moduli space is $(\mathbb C^\times)^{f'}\times\widehat T$.
+\end{lemma}
+\begin{proof}
+Gauge transformations map solutions to solutions, so $M_r a=0$ for $a\in\Lambda_r$. The functor $\operatorname{Hom}(-,\mathbb C^\times)$ is exact because $\mathbb C^\times$ is divisible. Hence the quotient of $\operatorname{Hom}(\mathbb Z^9/\Lambda_r,\mathbb C^\times)$ by the image of the torus is $\operatorname{Hom}$ of the kernel of $\mathbb Z^9/\Lambda_r\to\mathbb Z^4$, which is $K_r$.
+\end{proof}
+
+\section{Results}
+\begin{theorem}[Enumeration]\label{t:enum}
+Exactly $73$ of the $9!=362880$ bijections of $X^2$ satisfy the set-theoretic braid relation. Under relabeling by $S_3$ they form $29$ classes.
+\end{theorem}
+\begin{theorem}[Classification of the monomial stratum]\label{t:class}
+Every invertible monomial solution of the QYBE on $\mathbb C^3$ is, after a relabeling of the basis, of the form $P\check R$ with $r$ one of the $29$ representatives in Table~\ref{tab}. Its weights lie in the group described by the columns ``torus'' (dimension of the identity component) and ``tors'' (component group). Up to diagonal gauge and scaling, the solutions of class $k$ are parametrized by $(\mathbb C^\times)^{f'}\times\widehat T$, where $f'$ is the ``moduli'' column and $T$ the ``m.tors'' column. Counting classes by (moduli dimension, torsion): $(0,-)$: 8, $(0,\mathbb Z/3)$: 2, $(2,-)$: 1, $(3,-)$: 13, $(4,-)$: 3, $(4,\mathbb Z/2)$: 1, $(8,-)$: 1. The last class is $r=$ flip, which gives the diagonal solutions $R$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{l:split} reduces the problem to Theorem~\ref{t:enum} and to Smith normal forms of $\Lambda_r$ and $K_r$. The search, the Smith forms and Lemma~\ref{l:mod} are carried out in \texttt{enumerate.py} and \texttt{classify.py}. \texttt{replay.py} verifies exactly, for each class, that the generic identity-component weights satisfy the $27\times27$ braid relation and that $R=P\check R$ satisfies the QYBE. It also checks that the number of components equals the Smith torsion, and it verifies a solution outside the identity component for every class with torsion.
+\end{proof}
+
+\begin{center}
+\small
+\begin{longtable}{rlrccc rr rr}
+\caption{The $29$ classes. $r$ lists the base-3 indices $3u+v$ of $r(x,y)$ for $(x,y)=00,01,\dots,22$. Columns: number of maps in the class, involutive, left and right nondegenerate, additively charge conserving after some relabeling, solution torus dimension, its torsion, moduli dimension, moduli torsion.}\label{tab}\\
+\# & $r$ & maps & inv & nd & ACC & torus & tors & moduli & m.tors\\\hline
+\endhead
+\input{table.tex}
+\end{longtable}
+\end{center}
+
+\section{Scope}
+\begin{itemize}
+\item The general classification of invertible $9\times9$ solutions remains open. Non-monomial solutions, such as the Drinfeld--Jimbo $U_q(\mathfrak{sl}_3)$ $R$-matrix, are not covered. Equivalence under general $GL_3$ base change between distinct monomial classes is not decided here.
+\item Hietarinta \cite{Hi} treats upper-triangular solutions, and Hietarinta--Martin--Rowell \cite{HMR} classify all solutions under the additive charge-conservation ansatz in dimension 3. Of the $29$ monomial classes, $26$ violate additive charge conservation under every relabeling. Their complete parametrization here is outside that ansatz.
+\item Classes are taken up to relabeling. The residual finite symmetries (stabilizers in $S_3$, $R\mapsto R^{-1}$, $R\mapsto R^{T}$, $R\mapsto R_{21}$) are not quotiented in the moduli counts.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{IN} L.~B.~Iantovics, F.~F.~Nichita, On the colored and the set-theoretical Yang--Baxter equations, Axioms 10 (2021), 146, doi:10.3390/axioms10030146.
+\bibitem{Hi} J.~Hietarinta, The upper triangular solutions to the three-state constant quantum Yang--Baxter equation, J.\ Phys.\ A 26 (1993), 7077--7095, doi:10.1088/0305-4470/26/23/044, arXiv:solv-int/9306001.
+\bibitem{HMR} J.~Hietarinta, P.~Martin, E.~C.~Rowell, Solutions to the constant Yang--Baxter equation: additive charge conservation in three dimensions, Proc.\ R.\ Soc.\ A 480 (2024), 20230810, arXiv:2310.03816.
+\bibitem{ESS} P.~Etingof, T.~Schedler, A.~Soloviev, Set-theoretical solutions to the quantum Yang--Baxter equation, Duke Math.\ J.\ 100 (1999), 169--209.
+\end{thebibliography}
+\end{document}
