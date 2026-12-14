@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Aligned Z channels minimize shared information\\
+for two observations of a fair bit}
+\author{Dikshtein, Ordentlich and Shamai, Conjecture 2 \quad / \quad 107}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $X$ be a fair bit and $U,V$ arbitrary finite observations
+independent conditional on $X$. Fix $I(X;U)=c$ and $I(X;V)=d$
+in bits, with $0<c,d<1$. Define $Z_a,Z_b$ by conditional
+independence given $X$ and
+$\Pr(Z_a=1\mid X=x)=ax$, $\Pr(Z_b=1\mid X=x)=bx$, where
+\[
+ h_2(a/2)-h_2(a)/2=c,\qquad h_2(b/2)-h_2(b)/2=d .
+\]
+Then $I(U;V)\ge I(Z_a;Z_b)$. Equivalently, aligned Z channels
+maximize $I(X;U,V)$ at these rates, because conditional independence
+gives $I(X;U,V)=c+d-I(U;V)$ in bits.
+
+\paragraph{Posterior laws.}
+Use natural logarithms for the proof. Let $A=2\Pr(X=1\mid U)-1$
+and $B=2\Pr(X=1\mid V)-1$. Their means are zero. Every finite
+centered law with masses $w_i$ at $x_i\in[-1,1]$ is realizable:
+use conditional output probabilities $w_i(1+x_i)$ and $w_i(1-x_i)$
+in states 1 and 0, respectively. Define
+\[
+ f(x)=(1+x)\log(1+x),\quad
+ \phi(x)=\tfrac12(f(x)+f(-x)),\quad H(x)=\log 2-\phi(x),
+\]
+with $0\log 0=0$. Thus $H(x)$ is the entropy at bias $x$ and
+$\mathbb E\phi(A)=c\log 2$, $\mathbb E\phi(B)=d\log 2$.
+The joint likelihood ratio with respect to the product of the
+observation marginals is $1+AB$. Consequently mutual information
+in natural units is the integral of $f(xy)$ against the
+\emph{product} of the two bias laws.
+
+\paragraph{Reducing each support.}
+Fix the law of $B$ and put $g(x)=\mathbb E f(xB)$.
+For $-1<x<1$ we have
+\[
+ R(x)=\frac{g''(x)}{\phi''(x)}
+ =(1-x^2)\mathbb E\frac{B^2}{1+xB},\qquad
+ R''(x)=-2\mathbb E\frac{B^2(1-B^2)}{(1+xB)^3}.
+\]
+Unless $B$ is supported on $\{-1,0,1\}$, $R$ is strictly concave.
+In the exceptional case the two endpoint masses agree, so $g$
+is a multiple of $\phi$ and every feasible first law is minimizing.
+One may then take a law supported on $\{-1,0,1\}$.
+
+Otherwise minimize the expectation of $g(A)$ with the given mean and
+$\phi$ moment. The convex hull of $(x,\phi(x),g(x))$ is compact.
+The prescribed pair $(0,c\log2)$ is interior to its projection onto
+the first two coordinates: it is interior even to the triangle from
+$-1,0,1$. Thus the lowest point of that vertical fiber admits a
+support plane from below of the form
+\[
+           g(x)-\lambda\phi(x)-\mu x-\nu\ge0 .
+\]
+For example, separate a point just below the fiber and take a limit
+of unit normals. The interior condition excludes a vertical support.
+A finite mixture realizes the minimum by the convex hull description,
+and all its support points are contacts.
+
+Two distinct interior contacts would have $R\ge\lambda$ at both by
+the second derivative test. Strict concavity would then give
+$R>\lambda$ strictly between them. The left side of the displayed
+inequality would be strictly convex between its two zeros, contradicting
+nonnegativity. Thus there is at most one interior contact.
+
+Replacing the first law by a minimizer and then doing the same for
+the second cannot increase the objective. Both resulting supports
+now consist of endpoints and one interior value each. Each needs
+an interior value because its rate is less than one bit.
+
+\paragraph{The two interior values.}
+Write them as $x=\tanh u$ and $y=\tanh v$. The mass at $x$ must be
+$w=(1-c)\log 2/H(x)$ and the two endpoint masses must be nonnegative.
+By centering this is equivalent to $w(1+|x|)\le1$. The function
+$H(x)/(1+x)$ decreases strictly from $\log2$ to zero on $[0,1]$.
+Thus $|u|\le u_c$ for a unique positive $u_c$, with equality
+precisely when one endpoint disappears. Similarly $|v|\le u_d$.
+
+Only the joint interior outcome contributes to $H(X\mid U,V)$.
+Any endpoint observation reveals $X$. The joint interior probability
+is the product of the two interior masses times $1+xy$, and the
+combined bias there is $(x+y)/(1+xy)=\tanh(u+v)$.
+With
+\[
+ F(u)=\cosh u\, H(\tanh u)
+     =\cosh u\log(2\cosh u)-u\sinh u
+\]
+this gives
+\[
+ H(X\mid U,V)=(1-c)(1-d)(\log 2)^2
+            \frac{F(u+v)}{F(u)F(v)} .
+\]
+
+\paragraph{Log concavity.}
+The positive even function $F$ tends to zero at both infinities and
+satisfies $F''=F-1/\cosh u$. Hence
+\[
+           F(u)=\tfrac12\int_{\mathbb R}
+                    \frac{e^{-|u-t|}}{\cosh t}\,dt .
+\]
+Indeed splitting the integral at $u$ gives the same differential
+equation and decay, which determine the solution uniquely.
+Under the density proportional to the integrand, $(\log F)'(u)$
+is the expectation of $-\tanh t$, by translating the integration
+variable before differentiating. Differentiating this expectation
+with $t$ fixed gives the covariance of $-\tanh t$ with
+$-\operatorname{sign}(u-t)$. This is strictly negative since the
+first function decreases strictly and the second increases across
+$u$, with positive mass on both sides. The differentiations follow
+by domination, since both logarithmic derivatives are bounded
+where defined.
+
+Thus $F$ decreases on the positive half-line. For given magnitudes
+the ratio is smallest with the same sign. For $u,v\ge0$ its logarithmic
+derivative in $u$ is $(\log F)'(u+v)-(\log F)'(u)\le0$, and the
+same holds in $v$. The minimum is attained at $u=-u_c,v=-u_d$.
+Each law then has only the endpoint $+1$ and a negative interior
+bias. The revealing symbol occurs only when $X=1$, exactly the
+aligned Z channels. The rate uniquely fixes the transition
+probability, since the negative bias is $-a/(2-a)$ for the first
+channel and likewise for the second. This proves the theorem.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} M. Dikshtein, O. Ordentlich and
+S. Shamai (Shitz), \href{https://doi.org/10.3390/e24091321}
+{\emph{The Double-Sided Information Bottleneck Function}},
+Entropy 24 (2022), 1321, Section 3.1, Remark 5 and Conjecture 2.
+\end{document}
