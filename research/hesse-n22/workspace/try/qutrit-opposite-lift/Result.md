@@ -38,3 +38,22 @@ python3 -IS reuse.py .7630001
 ~~~
 
 [Late certificate rejection](h7635_60-exact.log) · [Old data rejection](rescale.log).
+
+## Lower steps
+
+The .7632 search gave a small positive floating estimate. The refined iterate 48 has an exact target of about 0.0001063. The triple and quartet charges total about 0.004332. Its [exact replay](h7632_48p-exact.log) fails with a net of about −0.004226. The .7631 and .76305 floating runs stopped at iteration 51 without positive objectives. These fits are numerically sensitive. They give no mathematical upper bounds.
+
+~~~sh
+. ./env.sh
+SAVE=h7632 IT=53 TOL=2e-8 python -u search.py .7632
+python -u batch.py .7632
+sh screen.sh h7632_48p
+SAVE=h7631 python -u joint.py .7631
+SAVE=h76305 python -u joint.py .76305
+~~~
+
+To reproduce the exact rejection without the numerical packages, run the following in a clean checkout. The expected outcome is a negative net followed by an assertion failure.
+
+~~~sh
+python3 -IS ../qutrit-residual-compression/replay.py h7632_48p.gz 477/625
+~~~
