@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ax}{\mathrm{ax}}
+\newcommand{\KL}{\mathrm{KL}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strict concavity does not imply uniqueness or injectivity\\
+for the information bottleneck}
+\author{Charvin, Catenacci Volpi and Polani, Conjecture 1 \quad / \quad 105}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There is a finite joint law with strictly concave information curve
+on $[0,H(X)]$ and two optimal canonical bottlenecks at the same
+positive rate with different output weights, even up to permutation.
+The posterior channel of each is noninjective on probability distributions.
+Both bottlenecks use $|X|$ symbols.
+\end{theorem}
+
+The construction uses a regular polygon. At a small positive rate the
+optimal posterior means point to the midpoints of the sides. Reflection
+then gives a linear dependence among their rotations. To check strict
+concavity one must also control the change from side directions at small
+rates to vertex directions at large rates. The second angular harmonic
+of the channel will make this change continuous.
+
+\section{A finite channel and its variational problem}
+Use natural logarithms. Let $q$ be a sufficiently large even integer,
+$p=q/2$, and write $v(\theta)=(\cos\theta,\sin\theta)$.
+The input $X$ is uniform on the $q$ vertices $v_j=v(2\pi j/q)$,
+$0\le j<q$. The output directions are $u_y=v(\phi_y)$ with
+$\phi_y=2\pi y/q^2$, $0\le y<q^2$. Set
+\[
+ c=8/q,\quad a=2/q!,\qquad
+ \eta=\frac{a c^2 q(q-1)}4 (2/c)^q,\qquad
+ b=a(c/2)^q\frac{q(q-1)}{2q(2q-1)}.
+\]
+Use a parameter $0\le\delta\le1$ and let
+\[
+ w_y=\frac{1-(1+\delta)\eta(\cos(q\phi_y)+\cos(2q\phi_y))}{q^2},
+ \qquad
+ \Pr(Y=y\mid X=v_j)=w_y(1+c\,u_y\cdot v_j).
+\]
+Here $\eta\to0$ and $b/(q^2 a^2)\to\infty$ by Stirling's formula,
+since $4/e>1$. The weights are positive for large $q$. Their sum
+is one and their vector mean is zero by root-of-unity sums. They
+are the marginal law of $Y$. The channel respects the rotations
+and reflections of the input polygon.
+
+Let $P$ denote a posterior on the input vertices, $U$ their uniform
+law, and $x=\E_P X$. Define
+\[
+ I(x)=\min_{\E_P X=x}\KL(P\Vert U),\quad
+ D(x)=\frac4{c^2}\sum_y w_y (1+c\,u_y\cdot x)\log(1+c\,u_y\cdot x).
+\]
+Thus $D$ is the output divergence multiplied by $4/c^2$. We study
+the maxima of $D(x)-\beta I(x)$ over the polygon for $\beta>0$.
+An equivalent problem maximizes $D(\E_P X)-\beta\KL(P\Vert U)$
+over all $P$. Every maximizer has full support, since moving a small
+distance toward $U$ gains entropy of order $-\epsilon\log\epsilon$
+at any zero and changes $D$ by $O(\epsilon)$. With
+\[
+ M(h)=q^{-1}\sum_j\exp(h\cdot v_j),\qquad K(h)=\log M(h),
+\]
+the stationarity equations therefore give
+\begin{equation}\label{station}
+ h=\nabla D(x)/\beta,\qquad
+ P_j=e^{h\cdot v_j}/(qM(h)),\qquad x=\nabla K(h).
+\end{equation}
+For an interior $x$ the unique minimizing posterior for $I$ is this
+exponential family with $\nabla K(h)=x$. Indeed $K(h)-h\cdot x$
+is coercive and strictly convex, and subtracting the divergence to
+the exponential law gives $I(x)=h\cdot x-K(h)$. For every $x$ and
+$h$, $I(x)\ge h\cdot x-K(h)$.
+
+Use $r=|x|$, $s=r^2$ and $z=\cos(q\theta)$ for
+$x=r v(\theta)$. A nonzero mean is determined up to polygon symmetry
+by $(s,z)$. We will prove that at each $\beta>0$ the optimal posteriors
+form one orbit under these symmetries.
+
+\section{Radial estimates}
+All constants below can be chosen independently of large even $q$ and
+$0\le\delta\le1$, unless a dependence is specified. Symmetry gives
+$\sum w_y u_y u_y^{\mathsf T}=\tfrac12\mathrm{Id}$ and all odd moments
+vanish. The power series for $(1+t)\log(1+t)$ gives
+\begin{equation}\label{radD}
+ D(x)=r^2+O(c^2r^4)
+\end{equation}
+on the unit disk, with first and second derivative errors
+$O(c^2r^3)$ and $O(c^2r^2)$, respectively. These bounds follow by
+termwise differentiation for $c\le1/2$.
+
+Put $k(t)=K(t v_0)$ and $m(t)=k'(t)$, which increases from zero
+to one. For $r=m(t)$ the minimizing parameter for $r v_0$ is
+$t v_0$ by reflection. Write $I_\Ax(r)=I(r v_0)$,
+$D_\Ax(r)=D(r v_0)$. Then $I_\Ax'(r)=t$.
+
+\begin{lemma}\label{rad}
+For some absolute $d>0$ and all $t>0$,
+\[
+ 1-tm'(t)/m(t)\ge d\min(t^2,1),\qquad
+ t/(2m(t))\ge 1+d\,m(t)^2 .
+\]
+In particular $I_\Ax(r)\ge r^2+(d/2)r^4$.
+For $0<\beta<1$ there is exactly one maximizing radius on the vertex ray.
+\end{lemma}
+\begin{proof}
+Near zero $m(t)=t/2-t^3/16+O(t^5)$ uniformly, by the first
+four moments of the vertices and bounded higher derivatives.
+On compact positive $t$ intervals the means and derivatives converge
+uniformly by Riemann sums to the continuous circle values. For that
+circle the ratio of the mean to $t$ equals
+\[
+ \frac12\frac{\sum_{j\ge0}(t^2/4)^j/((j!)^2(j+1))}
+                  {\sum_{j\ge0}(t^2/4)^j/(j!)^2}.
+\]
+Its derivative is strictly negative. Up to a positive factor the
+derivative is the covariance of $j$ and $1/(j+1)$ under the normalized
+denominator weights. This proves the first inequality on compact
+intervals away from zero.
+
+For $t\ge1$ put $d_j=1-\cos(2\pi j/q)$. With $j$ represented in
+$[-q/2,q/2]$, $d_j$ is comparable to $j^2/q^2$. Thus
+$\sum_j e^{-t d_j}$ is comparable to $1+q/\sqrt t$ by Gaussian
+integral comparison and counting $|j|\le q/\sqrt t$.
+The variance $m'(t)$ is bounded by the tilted second moment of $d_j$,
+which is $O(t^{-2})$ since $d_j^2 e^{-t d_j}\le C t^{-2} e^{-t d_j/2}$.
+Also $m(t)\ge m(1)$ is bounded away from zero. This proves the first
+inequality for large $t$. The second follows, reducing $d$ if needed,
+from the small-$t$ expansion and the decrease of $m(t)/t$.
+Integrating proves the bound for $I_\Ax$ including the limiting vertex.
+
+The stationary equation on this ray is $\beta=D_\Ax'(m(t))/t$.
+The right side decreases strictly from one to zero. Its logarithmic
+derivative with respect to $\log t$ is
+\[
+  \frac{t m'(t)}{m(t)}\big(1+O(c^2 m(t)^2)\big)-1<0
+\]
+by \eqref{radD} and the first inequality. This gives the asserted
+unique maximum.
+\end{proof}
+
+\section{Excluding other directions away from the origin}
+Let $B_j(t)=\sum_{\ell\ge0}(t/2)^{j+2\ell}/(\ell!(j+\ell)!)$ for
+$j\ge0$. Expanding both exponentials in
+$e^{t\cos u}=e^{(t/2)e^{iu}}e^{(t/2)e^{-iu}}$ gives
+\[
+ M(t v(\theta))=B_0(t)+2\sum_{j\ge1} B_{jq}(t)\cos(jq\theta).
+\]
+In particular, for $r=m(t)$, choosing the trial parameter
+$t v(\theta)$ in the lower bound on $I$ gives
+\begin{equation}\label{angleI}
+ I(x)-I_\Ax(r)\ \ge\ k(t)-K(t v(\theta))
+ \ \ge\ \frac{2B_q(t)}{M(t v_0)}(1-z).
+\end{equation}
+By Lemma \ref{rad} and \eqref{radD}, $I(x)>D(x)$ for every nonzero
+$x$ when $q$ is large. Thus $\beta\ge1$ has just the uniform optimum.
+For $0<\beta<1$ the optimum has $r>0$ by the quadratic terms at zero.
+
+For $D$ we need the upper bound
+\begin{equation}\label{angleD}
+ D(x)-D_\Ax(r)\le a(1+\delta)r^q(1+C r^2)(1-z).
+\end{equation}
+Here are details including the effect of using a finite output grid.
+For positive even $j$, the coefficient of $e^{iju}$ in
+$(1+cr\cos u)\log(1+cr\cos u)$ is
+\[
+ L_j(r)=\sum_{\ell\ge0}
+ \frac{(cr/2)^{j+2\ell}\binom{j+2\ell}{\ell}}
+      {(j+2\ell)(j+2\ell-1)} .
+\]
+Below frequency $q^2-2q$ the only positive frequencies surviving
+the weighted grid average are $q,2q$. They give the terms
+$-4(1+\delta)\eta L_j(r)\cos(j\theta)/c^2$ in $D$.
+The ratio of consecutive terms of $L_j$ for these two frequencies
+is at most $(cr/2)^2\,4(j+1)=O(r^2/q)$ by the binomial formula.
+Thus the leading magnitudes are $(1+\delta)a r^q$ and
+$(1+\delta)b r^{2q}$, each with relative error $O(r^2/q)$.
+For frequencies $jq$ use $1-\cos(jq\theta)\le j^2(1-z)$.
+The total difference from higher frequencies is at most
+\[
+  C c^{-2}(1-z)\sum_{l\ge q^2-2q}l^2(cr)^l
+   =o(a r^{q+2})(1-z),
+\]
+uniformly for $0<r\le1$. This follows by bounding the absolute sum
+of the Fourier coefficients of each $\cos^l$ by one. These estimates
+give \eqref{angleD}.
+
+\paragraph{Very small multipliers.}
+For $0<\beta\le q^{-10}$ every optimum lies on a vertex ray.
+To see this, take the nearest vertex to be $v_0$ with
+$0\le\theta\le\pi/q$ by symmetry. The polygon gives
+$r\le\cos(\pi/q)/\cos(\pi/q-\theta)$, so
+$1-r\ge C_1\theta/q$ for an absolute $C_1>0$, by the cosine
+difference formula. Hence $1-z\le C_2 q^2(1-r)$.
+By \eqref{radD}, $D_\Ax(1)-D_\Ax(r)\ge(1-r)/2$ for large $q$.
+Together with \eqref{angleD} this gives
+$D(v_0)-D(x)\ge(1-r)/4$. Comparing with the point mass at $v_0$
+gives $1-r\le4\beta\log q$. The angle bound also gives
+$\theta^2\le C(1-r)$, so $|x-v_0|\le C\sqrt{\beta\log q}<q^{-3}$.
+
+On the ball $|x-v_0|\le q^{-3}$, $\nabla D(v_0)$ is a positive
+multiple of $v_0$ of length at least one, and
+$|\nabla D(x)-\nabla D(v_0)|\le C q^{-3}$. Thus the scalar product
+of $\nabla D(x)$ with $v_0-v_j$ is at least $C_3/q^2$ for every
+$j\ne0$ and some $C_3>0$. The exponential law in \eqref{station}
+assigns the other vertices total mass at most
+$q\exp(-C_3/(\beta q^2))$. Its covariance is $\nabla^2 K(h)$,
+whose norm is at most four times that mass. Consequently the map
+$x\mapsto\nabla K(\nabla D(x)/\beta)$ has derivative norm bounded by
+$Cq\exp(-C_3/(\beta q^2))/\beta<1$ throughout the ball. There is
+at most one fixed point there. Reflection therefore fixes the
+optimal mean, as claimed.
+
+\paragraph{The remaining multipliers.}
+First take $\delta=0$, $q^{-10}\le\beta<1$. At an optimum let
+$t$ be defined by $m(t)=r$. The axial competitor is better for $z<1$
+if
+\begin{equation}\label{criterion}
+ \beta\, 2B_q(t)/M(t v_0)>a r^q(1+C r^2).
+\end{equation}
+For small $r$, \eqref{station} gives $\beta=1+O(r^2)$ uniformly.
+Indeed $\nabla K(h)=h/2+O(|h|^3)$ near zero and small $r$
+forces small $|h|$ by monotonicity of the directional derivative
+on each ray, with the same expansion on every ray. Also
+$\nabla D(x)=2x+O(c^2r^3)$.
+
+On $0<t\le 8$, $M(t v_0)\le e^{t^2/2}$ by symmetry and
+$\cosh t\le e^{t^2/2}$, and $B_q(t)\ge(t/2)^q/q!$. Thus the left
+side of \eqref{criterion} divided by $a r^q$ is at least
+\[
+       \beta (1+d r^2)^q e^{-t^2/2}.
+\]
+For $r$ in a fixed small neighborhood of zero this exceeds
+$1+C r^2$ by the estimate for $\beta$, $t=O(r)$ and the binomial
+inequality. Away from that neighborhood it does so because
+$\beta\ge q^{-10}$.
+
+For $t\ge8$, the ratio $B_q(t)/B_0(t)$ is increasing. Indeed the
+displayed series satisfy the differential equations
+$t^2 B_j''+t B_j'=(t^2+j^2)B_j$, so
+$(t(B_q' B_0-B_q B_0'))'=q^2 B_q B_0/t>0$ and the expression
+being differentiated vanishes at zero. Also
+$B_0(t)\ge C_4 e^t/\sqrt t$ by integrating $e^{t\cos u}$ near zero,
+and $M(t v_0)\le e^t$. It remains to note that $t$ is at most
+polynomial in $q$ here. In \eqref{station}, $|h|\le3q^{10}$.
+Every vertex gets mass at least $e^{-6q^{10}}/q$, so
+$1-r\ge e^{-6q^{10}}$ by subtracting this common uniform part.
+On the axis $1-m(t)\le 2q e^{-C_5 t/q^2}$ by the angular gap
+to the next vertex. Hence $t=O(q^{12})$. Since
+$B_q(8)\ge4^q/q!$, the left side in \eqref{criterion} is at least
+a positive constant times $a\,4^q q^{-16}$. This proves
+\eqref{criterion} throughout the indicated range.
+
+We record the consequence for perturbations. Fix a sufficiently
+large even $q$. For any fixed $\epsilon>0$, if $\delta>0$ is
+sufficiently small, all optima with $r\ge\epsilon$ are axial.
+Indeed in the last estimates the small-$r$ bound on $\beta$ was
+uniform also for $\delta>0$. For fixed $q$ the strict margin in
+the bounds on $r\ge\epsilon$ permits the additional factor
+$1+\delta$ in \eqref{angleD}. The very small multipliers were
+already covered uniformly. Lemma \ref{rad} gives uniqueness up
+to rotation whenever all optima are axial.
+
+\section{The change of direction near zero}
+We give details of the angular expansion, since a tie between two
+different optimal radii could produce a linear segment in the
+information curve. In a neighborhood of zero both $I$ and $D$
+are analytic in $(s,z)$ for $-1\le z\le1$. For $I$ this follows
+first in Cartesian coordinates from the inverse function theorem
+at $\nabla^2 K(0)=\tfrac12\mathrm{Id}$. In either Taylor series
+the invariance under the polygon group retains only
+$r^{2l+jq}\cos(jq\theta)=s^{l+jp}T_j(z)$ with $T_j$ the Chebyshev
+polynomial. This follows by expanding in $x_1+i x_2$ and its
+conjugate. The series converges on a neighborhood after reducing
+the radius, since the coefficients of $T_j$ grow at most exponentially.
+
+We need the following bounds on derivatives at $s=0$. Subscripts
+denote partial derivatives. The coefficients in $O_q$ are allowed
+to depend on the fixed $q$.
+\begin{align}
+ I(s,z)&=s+s^2/4+O_q(s^3),&
+ D(s,z)&=s+c^2 s^2/8+O_q(s^3), \label{local1}\\
+ s^{-p} I_z(s,z)&=-a+O(q a)s+O_q(s^2),&
+ s^{-p}D_z(s,z)&=-(1+\delta)a+O(q a)s+O_q(s^2),\label{local2}\\
+ s^{-q}I_{zz}(s,z)&=O(q^2a^2)+O_q(s),&
+ s^{-q}D_{zz}(s,z)&=-4(1+\delta)b+O_q(s).\label{local3}
+\end{align}
+All bounds hold uniformly in $z$ and $\delta$. For $D$ these follow
+from the series in the preceding section, since $T_2(z)=2z^2-1$.
+For $I$ we verify the effect of taking the Legendre transform.
+
+Write $K(h)=K_0(|h|)+E(h)$ with $K_0(t)=\log B_0(t)$.
+With $\psi$ the direction of $h$, the first angular term of $E$ is
+$L(t)\cos(q\psi)$, where
+\[
+ L(t)=2B_q(t)/B_0(t)=a(t/2)^q(1+O(t^2)).
+\]
+The remaining terms start at degree $2q$. At that degree they are
+the leading terms of
+\[
+ 2 B_{2q}(t)\cos(2q\psi)/B_0(t)-\tfrac12 L(t)^2\cos^2(q\psi).
+\]
+In powers of $t/2$ their coefficients are $O(a^2)$, using
+$(q!)^2\le(2q)!$.
+
+Take $h_0=t v(\theta)$ with $K_0'(t)=r$, so
+$t/2=r(1+r^2/2+O(r^4))$. The radial transform of $K_0$ is
+$s+s^2/4+O(s^3)$. Let $H$ be the Cartesian Hessian of
+$K_0(|h|)$ at $h_0$. Through degree $2q$ the correction to this
+transform is
+\begin{equation}\label{correction}
+ -E(h_0)+\tfrac12\nabla E(h_0)^{\mathsf T}H^{-1}\nabla E(h_0).
+\end{equation}
+Indeed the maximizing parameter moves by
+$-H^{-1}\nabla E(h_0)+O_q(r^{2q-3})$, by Taylor expansion of
+$\nabla K(h)=x$ and $\nabla^j E=O_q(r^{q-j})$ near $h_0$ for
+$j=1,2$. The error in the value after the quadratic correction is
+$O_q(r^{3q-4})$, of degree greater than $2q$.
+
+The linear term in $z$ from $-L(t)z$ gives \eqref{local2}, since
+the relative coefficient of $r^2$ in $L(t)/(a r^q)$ is
+$q/2-q/(q+1)$. In the quadratic correction one only needs the
+first harmonic. Its contribution is
+\[
+ \tfrac12\left(\frac{L'(t)^2}{K_0''(t)}z^2+
+       \frac{q^2 L(t)^2}{t K_0'(t)}(1-z^2)\right).
+\]
+The two coefficients in parentheses agree at degree $2q-2$.
+Indeed, writing $y=t/2$ gives $K_0'=y-y^3/2+O(y^5)$,
+$K_0''=1/2-3y^2/4+O(y^4)$ and
+$L=a y^q(1-qy^2/(q+1)+O_q(y^4))$. Subtracting the second
+coefficient from the first and including the outer factor $1/2$
+gives a coefficient of $y^{2q}z^2$ equal to
+$q^2 a^2(1-4/(q+1))/4$. The cancellation at degree $2q-2$
+means that replacing $y$ by $r+O(r^3)$ adds nothing to this
+coefficient. Adding the term from $-E$ gives the full coefficient
+of $r^{2q}z^2$ in $I$ as
+\[
+  \frac{q^2a^2}{4}\left(1-\frac4{q+1}\right)
+           +\frac{a^2}{2}-\frac4{(2q)!}.
+\]
+This proves \eqref{local3}.
+
+\paragraph{One optimal orbit.}
+Set $J=D-\beta I$. For fixed sufficiently large $q$, near $s=0$
+and $\beta=1$ the bounds above give $J_{ss}<-1/4$. For $\beta<1$
+sufficiently close to one, each $z$ has a unique small positive
+maximizing $s=s(z)$ in this neighborhood, since $J_s(0,z)=1-\beta$.
+No global maxima lie outside the neighborhood when $\beta$ is
+sufficiently close to one. In fact $I-D$ is bounded below by a
+positive constant times $r^4$ and $I\le\log q$. These statements
+are uniform over $\delta\in[0,1]$.
+
+Consider the value $V(z)=J(s(z),z)$. At an interior critical point,
+$J_z=0$. Write $J_z=s^p A(s,z)$. Then $J_{sz}=s^p A_s$ there,
+and $|A_s|\le C q a$ by \eqref{local2}, reducing the neighborhood
+after fixing $q$. Consequently
+\[
+ V''(z)=J_{zz}-J_{sz}^2/J_{ss}
+ \ \le\ s^q\big(-4(1+\delta)b+O(q^2a^2)+O_q(s)\big)<0 .
+\]
+Here $q$ is first chosen large enough that $b/(q^2 a^2)$ dominates
+the absolute constants. Then $s$ is taken small enough.
+Every interior critical point is thus a strict local maximum.
+Two distinct global maxima on $[-1,1]$ would force an interior
+minimum between them, which is impossible. Hence there is a unique
+optimal pair $(s,z)$ in this range of multipliers.
+
+For the other $0<\beta<1$, bounded away from one by the neighborhood
+just chosen, every optimal radius is bounded away from zero uniformly
+in $\delta$. This follows from \eqref{station} and
+$\beta=1+O(r^2)$ at small positive $r$. Fix $\delta>0$ small enough
+to apply the preceding section with this radius bound. We now have
+one optimal orbit for every positive multiplier. Finally, for this
+fixed $\delta$ and $\beta$ sufficiently close to one from below,
+\eqref{local2} gives $A=(\beta-1-\delta)a+O_q(s)<0$ at every
+$s(z)$. Thus $V$ decreases strictly and the optimal $z$ is $-1$.
+
+\section{The information curve and the two failures}
+For any bottleneck $T-X-Y$, average over its posteriors $P$.
+The input rate is $\E\KL(P\Vert U)$ and the scaled relevance is
+$(4/c^2)I(Y;T)=\E D(\E_P X)$. For any $\beta>0$ we have proved
+that every maximizing posterior for their difference with multiplier
+$\beta$ has the same rate $R_\beta$. Rotating one such posterior
+through all $q$ rotations, with equal weights, gives barycenter $U$.
+This defines a valid bottleneck by Bayes' formula, with at most
+$q$ outputs, which attains the supporting line of slope $\beta$
+for the scaled curve at $R_\beta$.
+
+The rate $R_\beta$ is continuous for $\beta>0$ by compactness of
+the posterior simplex and uniqueness of the rate of every maximizer.
+It is zero at one and tends to $\log q$ at zero, since
+$D(v_0)-D(x)\ge(1-r)/4$ and means of norm one require point masses.
+Thus every interior rate is attained. At a given such rate the
+supporting line touches at no other abscissa. Equality would require
+both full use of the rate budget, since $\beta>0$, and maximizing
+posteriors throughout. The finite cardinality constraint gives
+attainment by compactness, allowing zero probabilities before
+removing unused outputs. Applying the strict supporting inequality
+at an interior convex combination of any two distinct rates proves
+strict concavity on the closed interval.
+
+Choose a multiplier just below one giving $z=-1$. Rotate and
+reflect to take the mean direction $\pi/q$. The unique minimizing
+posterior $P$ with that mean satisfies $P_j=P_{1-j}$ modulo $q$
+by reflection. In particular $\sum_j(-1)^jP_j=0$ since $q$ is
+even. Let $P^{(k)}_j=P_{j-k}$ be its rotations. They are distinct
+because their means are nonzero and distinct. Yet
+\[
+       \sum_{k=0}^{q-1}(-1)^k P^{(k)}=0 .
+\]
+Hence the uniform mixing weights and the weights
+$(1+\tfrac12(-1)^k)/q$ give the same input law. Both are positive,
+both attain the same point on the curve, and their multisets differ.
+The posterior channel itself maps these two output laws to $U$.
+This disproves both assertions for canonical bottlenecks.
+\hfill$\square$
+
+\paragraph{Source.} H. Charvin, N. Catenacci Volpi and D. Polani,
+\href{https://doi.org/10.3390/e25091355}{\emph{Exact and Soft
+Successive Refinement of the Information Bottleneck}}, Entropy 25
+(2023), 1355, Appendix D, Conjecture 1.
+\end{document}
