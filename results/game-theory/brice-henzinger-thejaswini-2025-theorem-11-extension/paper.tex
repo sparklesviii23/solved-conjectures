@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Pure entropic equilibria with signed terminal rewards}\\[5pt]
+Brice--Henzinger--Thejaswini, conjecture after Theorem 11 \quad / \quad 151
+\end{center}
+
+\paragraph{Claim.}
+In a finite simple quantitative stochastic game as in [1], there is a
+pure finite-memory entropic risk-sensitive Nash equilibrium for any
+base $\beta>1$ and risk vector $\rho\in\mathbb R^\Pi$. Terminal rewards
+are arbitrary real numbers. Play is turn-based with public vertices,
+fixed chance probabilities, and zero reward on every infinite play.
+Players may deviate with arbitrary history-dependent randomized strategies.
+
+\paragraph{Reduction.}
+Put
+\[
+ u_i(x)=
+ \begin{cases}
+ (1-\beta^{-\rho_i x})/\rho_i,&\rho_i\ne0,\\
+ x,&\rho_i=0.
+ \end{cases}
+\]
+For nonzero $\rho_i$ the criterion in [1] is
+$-\rho_i^{-1}\log_\beta(1-\rho_i\,\mathbb E u_i(X_i))$.
+It is strictly increasing in $\mathbb E u_i(X_i)$ for either sign of
+$\rho_i$. Thus it suffices to compare expectations of transformed
+terminal rewards $g_i(t)=u_i(\mu_i(t))$. The transformed infinite reward
+is still zero.
+
+\paragraph{Two opposing strategies.}
+For each $i$ consider the zero-sum game where $i$ maximizes this expectation
+and one opponent controls all other players and minimizes it.
+There are positional pure strategies $s_i$ for the maximizer and $c^i$
+for the opponent, and a vector $v_i$ on the vertices, with
+\[
+  \mathbb E_x^{s_i,c}g_i\ \ge\ v_i(x)\ \ge\
+  \mathbb E_x^{s,c^i}g_i
+  \qquad\text{for all vertices $x$ and all strategies $s,c$.}       \tag{1}
+\]
+Here and below the notation $g_i$ on a play includes the zero convention.
+
+For a proof replace a terminal reward at time $T$ by
+$\delta^Tg_i(t)$ for $0<\delta<1$. Set terminal coordinates equal
+to their rewards. At each remaining vertex use $\delta$ times the maximum,
+minimum or chance average of successor values, according to its type.
+This is a sup-norm contraction. Choose pure positional extremizers at
+its fixed point $w$. When the maximizing choices are used,
+$\delta^{k\wedge T}w(X_{k\wedge T})$ is a submartingale against any
+opponent, with $X_k$ here the current vertex. The minimizing choices
+give the reverse inequality. Bounded convergence gives a saddle pair
+from every vertex, since the expression tends to zero on infinite plays.
+
+Along a sequence $\delta\uparrow1$ take a subsequence on which the
+positional pair is constant, using finiteness. For any fixed strategy
+of either adversary the discounted reward converges pointwise to the
+undiscounted reward, even on nonterminating paths, and is uniformly
+bounded. The path law for a fixed pair is independent of $\delta$.
+Pass to the limit in both saddle inequalities to obtain (1), with $v_i$
+the undiscounted value of the constant pair. The subsequence was fixed
+before testing the arbitrary adversary. No uniform bound on the stopping
+time is required. In particular at a vertex $x$ of player $i$,
+\[
+                 v_i(y)\le v_i(x) \quad (xy\in E),                \tag{2}
+\]
+by passing to the limit in the discounted maximum equation.
+
+\paragraph{Profile.}
+Initially each player $j$ follows $s_j$. Chance is never treated as a
+deviator. At the first controlled edge inconsistent with these prescriptions
+record its owner $i$. Thereafter every $j\ne i$ plays the part of $c^i$
+at its own vertices, permanently. The recorded player can continue to
+use $s_i$. This is a pure strategy profile. The public history suffices
+to implement the rule with finite memory, storing the preceding vertex
+as needed to check an edge.
+
+At every history without a recorded deviation ending at $x$, compliance
+gives player $i$ expected transformed payoff at least $v_i(x)$ by (1).
+If $i$ instead takes an inconsistent edge $xy$, the conditional payoff
+from then on is at most $v_i(y)$ by (1), hence at most $v_i(x)$ by (2).
+
+To compare entire strategies, couple the proposed play and a unilateral
+deviation by using identical chance outcomes until the first inconsistent
+edge. Draw the deviator's choices using randomness independent of future
+chance moves. Conditional on the common prefix and the first inconsistent
+choice, the proposed play continues from $x$ with its ordinary compliance
+law. The two bounds just proved therefore compare the conditional
+expectations. On the event of no inconsistent edge the plays agree,
+including when they are infinite. Summing over the countably many first
+departures proves that no deviation improves the expectation, and hence
+none improves the entropic criterion. This proves the claim.
+
+\paragraph{Scope.}
+The construction need not be stationary or subgame perfect. Finiteness of
+the input graph matters. If arbitrary countable graphs are allowed, even
+one player on a ray $x_1,x_2,\ldots$ can choose at $x_k$ between advancing
+and stopping for $1-1/(k+1)$. Every strategy has expected transformed
+reward strictly below $u_1(1)$, yet stopping sufficiently late approaches
+that value. Thus that broader interpretation has a negative answer.
+
+\medskip\noindent [1] L. Brice, T. A. Henzinger and K. S. Thejaswini,
+\emph{Finding Equilibria: Simpler for Pessimists, Simplest for Optimists},
+MFCS 2025, 30:1--30:18, Definitions 2, 6, 7 and text after Theorem 11.
+\url{https://doi.org/10.4230/LIPIcs.MFCS.2025.30}.
+\end{document}
