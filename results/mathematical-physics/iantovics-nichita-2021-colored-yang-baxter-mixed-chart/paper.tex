@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Bd}{\mathsf{B}_d}\newcommand{\Be}{\mathsf{B}_e}\newcommand{\Nn}{\mathsf N}
+\title{Mixed-chart solutions of the Iantovics--Nichita colored Yang--Baxter system (5)--(9):\\ the complete one-colour invertible classification}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 14, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The companion note in \texttt{yang-baxter-2021} solves Eqs.~(5)--(9) of Iantovics--Nichita (Axioms 2021) on the rational, jointly meromorphic and single-chart branches. It leaves the unrestricted discontinuous mixed-chart case open. Here we settle that case for a single colour and invertible operators. The coefficient functions may be arbitrary, with no regularity, on any abelian group of spectral parameters. Every solution is of one of four explicit kinds. The data are: a subgroup $S$; a translation-invariant total preorder on $S$ whose zero class is a subgroup $H$; a homomorphism from $H$ to the affine group fixing a point $\kappa$; and the constant nilpotent operator off $S$. Over a field of positive characteristic the preorder is trivial. The theorem is checked by exhaustive enumeration over $\mathbb Z/n$ and $\mathrm{GF}(p)$ for 13 pairs, and on windows of $\mathbb Z$ and $\mathbb Z^2$.
+\end{abstract}
+
+\section{Setting}
+We use the coordinates of the companion note: $(d,e,k)=(\alpha-\gamma,\beta-\gamma,\alpha)$, and each triple is identified with the lower-triangular matrix $M=\begin{pmatrix}d&0\\k&e\end{pmatrix}$ up to a nonzero scalar. For slots $U_1=U(x)$, $U_2=U(y)$, $U_3=U(x+y)$ the five equations are equivalent to the following rule. If $P=M_2M_1\ne0$, then $U_3\propto P$. If $P=0$, then $L(U_3)=d_2(k_1e_3-e_1k_3)+d_3e_1k_2=0$. Here $(G,+)$ is any abelian group (for example $(\mathbb F,+)$), there is one colour, and $U:G\to\mathbb P^2(\mathbb F)$ is arbitrary. The operator $R$ is invertible if and only if $\gamma(\alpha+\beta-\gamma)=(k-d)(k+e)\ne0$. We call such triples \emph{allowed}.
+
+Allowed classes split into four types: $\mathsf A$ ($de\ne0$), $\Bd(\kappa)=(1,0,\kappa)$ with $\kappa\notin\{0,1\}$, $\Be(\kappa)=(0,1,\kappa)$ with $\kappa\notin\{0,-1\}$, and $\Nn=(0,0,1)$. The products $M_2M_1$ are: $\Bd\Bd=M_2$, $\Be\Be=M_1$, $\Bd(\kappa_2)\Be(\kappa_1)=0$, $\Be(\kappa_2)\Bd(\kappa_1)=\Nn$ or $0$ (zero if and only if $\kappa_1+\kappa_2=0$), $\Nn\Nn=0$, $\Bd\Nn=0$, $\Nn\Be=0$, $\Nn\Bd=\Be\Nn=\Nn$, $\mathsf A\Nn\propto\Nn\mathsf A\propto\Nn$, and $\mathsf A$ times $\Bd$ (resp.\ $\Be$) is of type $\Bd$ (resp.\ $\Be$). The zero products impose, respectively:
+(z1) $\Bd(\kappa_2)\Be(\kappa_1)$: $\kappa_1e_3-k_3+\kappa_2d_3=0$;
+(z2) $\Be\Bd$ with $\kappa_1+\kappa_2=0$: no condition;
+(z3) $\Nn\Nn$: no condition;
+(z4) $\Bd\Nn$: $e_3=0$;
+(z5) $\Nn\Be$: $d_3=0$.
+For $\kappa\in\mathbb F$ let $\mathrm{Aff}_\kappa$ be the classes $\begin{pmatrix}a&0\\b&c\end{pmatrix}$ with $b=\kappa(a-c)$. Under $z\mapsto(cz+b)/a$ these are the affine maps fixing $\kappa$.
+
+\begin{definition}
+A \emph{cone} on a subgroup $S\le G$ is a subset $D^+\subseteq S$ with $D^++D^+\subseteq D^+$ and $D^+\cup(-D^+)=S$. Its zero class $H=D^+\cap(-D^+)$ is a subgroup, and $S/H$ is totally ordered by $D^+/H$, hence torsion-free.
+\end{definition}
+
+\section{Classification}
+\begin{theorem}\label{t:main}
+Let $U:G\to\{\text{allowed classes}\}$ be arbitrary. Then $U$ solves (5)--(9) for all $x,y\in G$ if and only if it is one of the following.
+\begin{itemize}
+\item[(N)] $U\equiv\Nn$.
+\item[(I)] Data: a subgroup $S$, a cone $D^+$ on $S$ with zero class $H$, and a homomorphism $\varphi:H\to\mathrm{Aff}$ with allowed values. If $D^+\neq H$, also a $\kappa\notin\{0,1\}$ with $\varphi(H)\subseteq\mathrm{Aff}_\kappa$. Then $U=\varphi$ on $H$, $U=\Bd(\kappa)$ on $D^+\setminus H$, $U=\Be(-\kappa)$ on $(-D^+)\setminus H$, and $U=\Nn$ on $G\setminus S$.
+\item[(II)] Data: a subgroup $S$, a cone $D^+$ on $S$, and $\kappa\notin\{0,1\}$. Then $U=\Bd(\kappa)$ on $D^+$, $U=\Be(-\kappa)$ on $S\setminus D^+$, and $U=\Nn$ off $S$.
+\item[(III)] Data: a subgroup $S$, a cone $D^+$ on $S$, and $\kappa\notin\{0,-1\}$. Then $U=\Be(\kappa)$ on $D^+$, $U=\Bd(-\kappa)$ on $S\setminus D^+$, and $U=\Nn$ off $S$.
+\end{itemize}
+The kinds are distinguished by $U(0)$, which is $\Nn$, $I$, $\Bd(\kappa)$ or $\Be(\kappa)$ respectively.
+\end{theorem}
+\begin{proof}
+\emph{Value at $0$.} With $x=y=0$: if $U(0)$ is of type $\mathsf A$, then $U(0)\propto U(0)^2$, so $U(0)=I$. Types $\Bd,\Be,\Nn$ are consistent at $0$.
+
+\emph{Case $U(0)=\Nn$.} If $U(x)$ were of type $\mathsf A$, $\Bd$ or $\Be$, one of $\Nn U(x)$, $U(x)\Nn$ would be a nonzero multiple of $\Nn$. This forces $U(x)=\Nn$, a contradiction. Hence (N).
+
+\emph{Case $U(0)=\Bd(\kappa_0)$.} $\Bd\mathsf A$ is nonzero of type $\Bd$, so no $\mathsf A$ occurs. A $\Bd(\kappa)$ value satisfies $U(x)=\Bd(\kappa_0)U(x)=\Bd(\kappa_0)$. For a $\Be(\kappa)$ value, $U(x)\Bd(\kappa_0)$ must vanish, so $\kappa=-\kappa_0$; (z1) then holds. Put $D^+=U^{-1}(\Bd)$, $E=U^{-1}(\Be)$, $N=U^{-1}(\Nn)$. The table gives $D^++D^+\subseteq D^+$, $E+E\subseteq E$, $D^++N\subseteq N$ and $E+N\subseteq N$. By (z1), $(D^++E)\cap N=\emptyset$, since $\Nn$ violates $-\kappa_0e_3-k_3+\kappa_0d_3=0$. From $0\in D^+$: $z\in N\Rightarrow-z\in N$, and $x\in E\Rightarrow-x\in D^+$. Hence $S=D^+\cup E$ is a subgroup, $N=G\setminus S$, and $D^+$ is a cone on $S$. This is (II). Case $U(0)=\Be(\kappa_0)$ is symmetric and gives (III).
+
+\emph{Case $U(0)=I$.} Let $H=U^{-1}(\mathsf A)$. For $x\notin H$, the products $U(-x)U(x)$ and $U(x)U(-x)$ must both vanish: a nonzero product would be $\propto I$, which needs two type-$\mathsf A$ factors. Since $U(0)=I$ has $d_3=e_3=1$, (z4) and (z5) cannot hold, and (z1) requires $\kappa_1+\kappa_2=0$. So the non-$\mathsf A$ values pair as $\{\Bd(\kappa),\Be(-\kappa)\}$ or $\{\Nn,\Nn\}$. If $x,y\in H$, then $U(x+y)=U(y)U(x)$ is of type $\mathsf A$, so $H$ is a subgroup and $\varphi=U|_H$ is a homomorphism into $\mathrm{Aff}$. Two values $\Bd(\kappa),\Bd(\kappa')$ at $x,y$ give $U(x+y)=U(y)=U(x)$ by commutativity, so all $\Bd$ values coincide. Then $\varphi(h)\Bd(\kappa)\propto\Bd(\kappa)$ is exactly $\varphi(h)\in\mathrm{Aff}_\kappa$, and then $\Be(-\kappa)\varphi(h)\propto\Be(-\kappa)$ holds automatically. Rule (z1) for $\Bd(\kappa)\Be(-\kappa)$ reads $k_3=\kappa(d_3-e_3)$. It holds for $\mathrm{Aff}_\kappa$, $\Bd(\kappa)$ and $\Be(-\kappa)$, and fails for $\Nn$. With $D=U^{-1}(\Bd)$, $E=-D$ and $N=U^{-1}(\Nn)$ we get: $H+D\subseteq D$, $D+D\subseteq D$, $D+E\subseteq H\cup D\cup E$, and $(H\cup D\cup E)+N\subseteq N$ (by (z4), (z5) and the nonzero products with $\Nn$). Hence $S=H\cup D\cup E$ is a subgroup, $D^+=H\cup D$ is a cone with zero class $H$, and $N=G\setminus S$. This is (I).
+
+\emph{Sufficiency.} In each kind, the type of $U(x+y)$ given by the data agrees with every nonzero product in the table. Every zero product meets (z1)--(z5): (z1) by the $\mathrm{Aff}_\kappa$ condition and the opposite labels $\pm\kappa$; (z4) and (z5) because $S$ is a subgroup and sums with $N$ stay in $N$; (z2) and (z3) impose nothing. Cones make the type of $x+y$ in $S$ consistent: $D^+\setminus H$ plus $D^+$ stays in $D^+\setminus H$, by the total preorder.
+\end{proof}
+\begin{corollary}
+If $G=(\mathbb F,+)$ with $\operatorname{char}\mathbb F=p>0$, every cone is trivial ($D^+=S=H$). The solutions are then: $\varphi$ on a subgroup $H$ and $\Nn$ elsewhere; $\Bd(\kappa)$ or $\Be(\kappa)$ on a subgroup and $\Nn$ elsewhere; or $U\equiv\Nn$. In characteristic $0$, nontrivial cones exist, for example $D^+=\{x:\ \lambda(x)\ge0\}$ for a $\mathbb Q$-linear $\lambda:\mathbb F\to\mathbb R$, and lexicographic cones.
+\end{corollary}
+\begin{remark}
+The example at the end of \S3 of the companion note is kind (I) with $S=H$. The partition propositions there are the single-chart cases. The classification above uses no measurability, continuity or choice of chart.
+\end{remark}
+
+\section{Scope}
+This settles the one-colour invertible case. Still open: several colours with mixed charts, where one expects groupoid analogues of cones, and non-invertible values (zero products with $\gamma(\alpha+\beta-\gamma)=0$).
+
+\begin{thebibliography}{9}
+\bibitem{IN} L.~B.~Iantovics, F.~F.~Nichita, On the colored and the set-theoretical Yang--Baxter equations, Axioms 10 (2021), 146, doi:10.3390/axioms10030146.
+\end{thebibliography}
+\end{document}
