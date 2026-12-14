@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Fan-hemicontinuity of the norm gradient in reflexive Banach spaces:\\ a characterization, a sufficient condition and the $L^p$ counterexample\\
+\large A note on M.~Bogdan, Topol.\ Methods Nonlinear Anal.\ 66 (2025), doi:10.12775/TMNA.2024.061}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 14, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let $X$ be a smooth reflexive Banach space and $j=\nabla\|\cdot\|$ on $X\setminus\{0\}$. Call $K$ scalarly-positive if $\ip{j(u)}{v}\ge0$ for all $u,v\in K$. In a Hilbert space this is Bogdan's condition $\ip{u}{v}\ge0$. We prove that $j$ is Fan-hemicontinuous on every closed convex scalarly-positive $K\subset X\setminus\{0\}$ if and only if every weak limit $\varphi$ of $j(x_n)$, along a weakly convergent sequence $x_n\rightharpoonup x$ in such a $K$, satisfies $\ip{\varphi}{y}\le\ip{j(x)}{y}$ for all $y\in K$. The condition holds whenever $X$ has a weakly sequentially continuous duality map in the sense of Browder. This covers Hilbert spaces, $\ell^p$ and finite-dimensional spaces. For every $p\in(1,\infty)\setminus\{2\}$ we construct closed convex scalarly-positive sets in $L^p(0,1)$ on which $j$ is not Fan-hemicontinuous. We also show that the symmetric positivity condition of Definition~3.1 in Bogdan (2025) does not suffice in $\ell^3$.
+\end{abstract}
+
+\section{Setting}
+$X$ is a real reflexive Banach space whose norm is G\^ateaux differentiable on $X\setminus\{0\}$, and $j(x)=\nabla\|x\|$. Then $\|j(x)\|=1$, $\ip{j(x)}{x}=\|x\|$ and $j(tx)=j(x)$ for $t>0$. For a gauge $\mu$ (continuous, strictly increasing, $\mu(0)=0$) the duality map is $J_\mu(x)=\mu(\|x\|)j(x)$.
+An operator $F:K\to X^*$ is \emph{Fan-hemicontinuous} (FH) if for each $y\in K$ and $(x_n)\subset K$ with $x_n\rightharpoonup x\in K$, $\liminf_n\ip{F x_n}{x_n-y}\ge\ip{Fx}{x-y}$ \cite{B25}.
+\begin{definition}
+$K\subseteq X$ is \emph{scalarly-positive} if $\ip{j(u)}{v}\ge0$ for all $u,v\in K\setminus\{0\}$. Property~(P) of $X$: $j$ is FH on every nonempty closed convex scalarly-positive $K$ with $0\notin K$.
+\end{definition}
+For $u\in X\setminus\{0\}$ we have $\ip{j(u)}{u-y}=\|u\|-\ip{j(u)}{y}$. In a Hilbert space the definition is $\ip{u}{v}\ge0$, which is \cite[Definition 3]{B22}.
+
+\section{Two lemmas}
+\begin{lemma}[Balls]\label{l:ball}
+If $e\ne0$, $0\le r<\|e\|/3$, and $u,v\in\bar B(e,r)$, then $\ip{j(u)}{v}>0$. Thus $\bar B(e,r)$ is closed, convex, scalarly-positive and does not contain $0$.
+\end{lemma}
+\begin{proof}
+$\ip{j(u)}{v}=\|u\|+\ip{j(u)}{v-u}\ge\|u\|-\|v-u\|\ge(\|e\|-r)-2r>0$.
+\end{proof}
+\begin{lemma}[Cones]\label{l:cone}
+If $K$ is closed, convex and scalarly-positive with $0\notin K$, and $S\ge1$, then $K_S=\{tu:u\in K,\ 1\le t\le S\}$ has the same properties.
+\end{lemma}
+\begin{proof}
+Positivity: $\ip{j(tu)}{sv}=s\ip{j(u)}{v}\ge0$. Convexity: $\lambda t_1u_1+(1-\lambda)t_2u_2=T w$ with $T=\lambda t_1+(1-\lambda)t_2\in[1,S]$ and $w\in K$ a convex combination of $u_1,u_2$. Closedness: if $t_ku_k\to z$, pass to $t_k\to t\in[1,S]$; then $u_k\to z/t\in K$. Finally $0=tu$ with $t\ge1$ forces $u=0\notin K$.
+\end{proof}
+
+\section{Exact characterization}
+\begin{theorem}\label{t:char}
+For a smooth reflexive $X$ the following are equivalent.
+\begin{enumerate}
+\item[(i)] $X$ has property (P).
+\item[(ii)] For every closed convex scalarly-positive $K\subset X\setminus\{0\}$, every $(x_n)\subset K$ with $x_n\rightharpoonup x$ and $j(x_n)\rightharpoonup\varphi$, and every $y\in K$, we have $\ip{\varphi}{y}\le\ip{j(x)}{y}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(ii)$\Rightarrow$(i). Fix $K$, $y$ and $x_n\rightharpoonup x$ in $K$. Choose a subsequence realizing $\liminf\ip{j(x_n)}{x_n-y}$. Since $X^*$ is reflexive, a further subsequence has $\|x_n\|\to a$ and $j(x_n)\rightharpoonup\varphi$. Weak lower semicontinuity gives $a\ge b:=\|x\|$. Hence the limit inferior equals $a-\ip{\varphi}{y}\ge b-\ip{j(x)}{y}=\ip{j(x)}{x-y}$.
+
+(i)$\Rightarrow$(ii). Let $K,x_n,x,\varphi,y$ be as in (ii), and pass to a subsequence with $\|x_n\|\to a$. For $S\ge1$ the set $K_S$ of Lemma~\ref{l:cone} contains $x_n$, $x$ and $Sy$. By (P), FH on $K_S$ at the point $Sy$ gives $a-S\ip{\varphi}{y}\ge b-S\ip{j(x)}{y}$. Divide by $S$ and let $S\to\infty$.
+\end{proof}
+\begin{corollary}[Local necessary condition]\label{c:local}
+If $X$ has (P), $x\neq0$, $0<r<\|x\|/3$, $(x_n)\subset\bar B(x,r)$, $x_n\rightharpoonup x$ and $j(x_n)\rightharpoonup\varphi$, then $\ip{\varphi-j(x)}{x}+r\|\varphi-j(x)\|\le0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t:char} to $K=\bar B(x,r)$, which is admissible by Lemma~\ref{l:ball}, and take the supremum over $y\in K$.
+\end{proof}
+
+\section{A sufficient condition}
+\begin{theorem}\label{t:browder}
+If some duality map $J_\mu$ of $X$ is sequentially weak-to-weak continuous, then $X$ has (P).
+\end{theorem}
+\begin{proof}
+We verify (ii). Let $x_n\rightharpoonup x\ne0$ in $K$ with $\|x_n\|\to a\ge b=\|x\|>0$ and $j(x_n)\rightharpoonup\varphi$. Then $j(x_n)=J_\mu(x_n)/\mu(\|x_n\|)\rightharpoonup\lambda j(x)$ with $\lambda=\mu(b)/\mu(a)\in(0,1]$, so $\varphi=\lambda j(x)$. For $y\in K$, $c=\ip{j(x)}{y}\ge0$ gives $\ip{\varphi}{y}=\lambda c\le c$.
+\end{proof}
+\begin{corollary}
+Property (P) holds in every Hilbert space ($J=I$), in $\ell^p$ for $1<p<\infty$ ($J_p$ is weakly sequentially continuous \cite{B25,Browder}), and in every finite-dimensional smooth space ($j$ is continuous).
+\end{corollary}
+For Hilbert spaces this recovers \cite{B22}. For $\ell^p$ it gives Theorem~3.3 of \cite{B25} under the one-sided positivity of Definition~1.
+
+\section{Failure in $L^p$, $p\ne2$}
+\begin{theorem}\label{t:Lp}
+Let $1<p<\infty$, $p\ne2$, and $X=L^p(0,1)$. There is a closed convex scalarly-positive $K\subset X\setminus\{0\}$ on which $j=\nabla\|\cdot\|_p$ is not Fan-hemicontinuous.
+\end{theorem}
+\begin{proof}
+Put $s=p-1$, $c=\tfrac12$, $m=\tfrac12((1+c)^s+(1-c)^s)$ and $\gamma=\tfrac12((1+c)^p+(1-c)^p)$. Then $\gamma>1$, and $m\ne1$ because $t\mapsto t^s$ is strictly convex or strictly concave. Put $\tau=1-2(s/p)(\gamma-1)/(m-1)$. For $\mu=2^{-k}$ let $E=[0,\mu)$, $r_n(t)=(-1)^{\lfloor 2^nt\rfloor}$, and
+\[x=1,\qquad x_n=1+c\,r_n\mathbf 1_E,\qquad y=1-\tau\mathbf 1_E.\]
+For $n>k$ the function $r_n$ equals $\pm1$ on halves of $E$. Rademacher functions are weakly null, so $x_n\rightharpoonup x$. For positive $u$, $j(u)=u^{s}/\|u\|_p^{s}$. For $n>k$ the exact values are
+$\|x_n\|_p^p=1+\mu(\gamma-1)=:A^p$,
+$\ip{j(x_n)}{y}=A^{-s}(1+\mu(m-1)-\tau\mu m)$ and $\ip{j(x)}{y}=1-\tau\mu$.
+Let $D(\mu)=\ip{j(x_n)}{y}-\ip{j(x)}{y}$. Then $D(0)=0$ and
+\[D'(0)=(1-\tau)(m-1)-\tfrac sp(\gamma-1)=\tfrac sp(\gamma-1)>0,\]
+so $D(\mu)>0$ for all small $\mu$. Also $\|x_n-x\|_p=c\mu^{1/p}$ and $\|y-x\|_p=|\tau|\mu^{1/p}$. Fix $\mu$ with $D(\mu)>0$ and $\max(c,|\tau|)\mu^{1/p}<\tfrac13$. By Lemma~\ref{l:ball}, $K_0=\overline{\operatorname{conv}}\{x_n,x,y\}\subset\bar B(x,\tfrac13)$ is admissible. By Lemma~\ref{l:cone}, $K=(K_0)_S$ is admissible for $S\ge1$. Take $S>\max(1,(A-1)/D(\mu))$. The sequence $\ip{j(x_n)}{x_n-Sy}=A-S\ip{j(x_n)}{y}$ is constant for $n>k$ and is smaller than $\ip{j(x)}{x-Sy}=1-S\ip{j(x)}{y}$. Hence FH fails on $K$.
+\end{proof}
+\begin{remark}
+The construction uses only a sequence of nested partitions that halve the measure of $E$. Hence it applies to $L^p(\nu)$ whenever $\nu$ has an atomless set of positive finite measure. Theorem~\ref{t:Lp} confirms the negative statement in the abstract of \cite{B25}. The text of \cite{B25} (Remark~3.4) notes that its method does not apply in $L^p$; Theorem~\ref{t:Lp} supplies a counterexample. The file \texttt{replay.py} certifies explicit instances for $p\in\{5/4,3/2,3,4,7\}$ with interval arithmetic.
+\end{remark}
+
+\section{The symmetric positivity of Definition 3.1 in \cite{B25}}
+Definition~3.1 of \cite{B25} calls $K\subset\ell^p$ $p$-scalarly-positive if $\ip{J_p x}{y}+\ip{J_p y}{x}\ge0$ for $x,y\in K$. In $\ell^p$, $\ip{\nabla\|x\|_p}{y}=\ip{J_px}{y}/\|x\|_p^{p-1}$, so only the first summand enters the FH inequality.
+\begin{theorem}\label{t:sym}
+In $\ell^3$ let $x=(1,\tfrac1{10},0,\dots)$, $y=(-1,10,0,\dots)$, $x_n=x+\tfrac12e_n$ ($n\ge3$) and $K=\overline{\operatorname{conv}}\{x,y,x_n:n\ge3\}$. Then $K$ is closed, convex, $0\notin K$, $K$ is $3$-scalarly-positive in the sense of \cite[Definition 3.1]{B25}, and $\nabla\|\cdot\|_3$ is not FH on $K$.
+\end{theorem}
+\begin{proof}
+Every $u\in K$ has $(u_1,u_2)$ on the segment from $(1,\tfrac1{10})$ to $(-1,10)$, which avoids $0$, and $u_i\ge0$ for $i\ge3$. The symmetric form is $\sum_i(\operatorname{sgn}(u_i)u_i^2v_i+\operatorname{sgn}(v_i)v_i^2u_i)$. The tail terms are nonnegative. The first two terms are nonnegative on the segment; \texttt{replay.py} certifies this by interval branch-and-bound, and the minimum is about $1.41$. Now $\ip{J_3x_n}{y}=-1+\tfrac1{100}\cdot10=-\kappa$ with $\kappa=\tfrac9{10}$, $b=\|x\|_3=(1.001)^{1/3}$ and $a=\|x_n\|_3=(1.126)^{1/3}$. Therefore $\ip{\nabla\|x_n\|_3}{x_n-y}=a+\kappa/a^2$ for all $n$, and $\ip{\nabla\|x\|_3}{x-y}=b+\kappa/b^2$. Since $g(t)=t+\kappa/t^2$ is decreasing for $t^3<2\kappa=1.8$ and $b<a$, we get $g(a)<g(b)$. Also $x_n\rightharpoonup x$.
+\end{proof}
+So Theorem~3.3 of \cite{B25} holds under the one-sided condition of Definition~1, which implies Definition~3.1, but not under Definition~3.1 alone.
+
+\section{Relation to classical geometric properties}
+\begin{itemize}
+\item Kadec--Klee and uniform convexity do not imply (P): $L^p$, $p\ne2$, is uniformly convex and fails (P).
+\item Schur property: a reflexive Schur space is finite-dimensional, so it has (P).
+\item Browder's property (a weakly sequentially continuous duality map) implies (P) by Theorem~\ref{t:browder}. It implies Opial's property (Gossez--Lami Dozo); $L^p$, $p\ne2$, has neither.
+\end{itemize}
+\textbf{Open.} Is (P) equivalent to Browder's property, or to Opial's property, for smooth reflexive spaces? Theorem~\ref{t:char} gives an intrinsic equivalent, and Corollary~\ref{c:local} a testable necessary condition.
+
+\begin{thebibliography}{9}
+\bibitem{B22} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in Hilbert space, Math.\ Slovaca 72 (2022), 1567--1572, doi:10.1515/ms-2022-0107.
+\bibitem{B25} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in several reflexive Banach spaces, Topol.\ Methods Nonlinear Anal.\ 66 (2025), 71--89, doi:10.12775/TMNA.2024.061.
+\bibitem{Browder} F.~E.~Browder, Fixed point theorems for nonlinear semicontractive mappings in Banach spaces, Arch.\ Rational Mech.\ Anal.\ 21 (1966), 259--269.
+\bibitem{GLD} J.-P.~Gossez, E.~Lami Dozo, Some geometric properties related to the fixed point theory for nonexpansive mappings, Pacific J.\ Math.\ 40 (1972), 565--573.
+\bibitem{S} D.~Steck, Brezis pseudomonotonicity is strictly weaker than Ky Fan hemicontinuity, J.\ Optim.\ Theory Appl.\ 181 (2019), 318--323.
+\end{thebibliography}
+\end{document}
