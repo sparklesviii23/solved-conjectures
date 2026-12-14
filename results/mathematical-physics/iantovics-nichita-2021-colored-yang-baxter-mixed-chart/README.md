@@ -27,10 +27,18 @@ The proof is in `paper.pdf`.
 python replay.py
 ```
 
+
+## Several colours: data and an obstruction (open)
+
+`several_colours_search.py` enumerates all invertible solutions for several colours. Counts with trivial spectral group: 49 (2 colours, GF(3)), 251 (2 colours, GF(5)), 605 (2 colours, GF(7)), 1006 (3 colours, GF(3)). With Z/2 and 2 colours: 214 (GF(3)) and 1292 (GF(5)).
+
+The one-colour proof does not extend directly. With one colour, commutativity of the spectral group forces the non-nilpotent values onto a subgroup. With several colours this fails. Over GF(3) with colours 0, 1, 2, all unit loops equal to the identity is consistent with the following values: 0→2 and 1→2 of type (1, 0, 2), 2→0 and 2→1 of type (0, 1, 1), and 0↔1 nilpotent (0, 0, 1). The composite 0→2→1 is a zero product with no constraint. So the non-nilpotent arrows need not form a subgroupoid. A classification for several colours needs a new combinatorial structure. It remains open.
+
 ## Files
 
 - `paper.pdf`, `paper.tex`: statement and proof.
 - `replay.py`: dependency-free exhaustive and window checks.
+- `several_colours_search.py`: exhaustive search for several colours (exploration only).
 - `verification.txt`: output.
 
 ## Credit
