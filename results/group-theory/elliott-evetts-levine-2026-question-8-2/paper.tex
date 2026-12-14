@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A logarithmic factor in automorphic growth}\\[6pt]
+Elliott--Evetts--Levine, Question 8.2 \quad / \quad 141
+\end{center}
+
+\paragraph{Theorem.}
+For the direct product $G=H_3(\mathbb Z)\times\mathbb Z$ of
+the integral Heisenberg group and an infinite cyclic group,
+the number of automorphism orbits meeting the radius-$n$ word
+ball satisfies
+\[
+                        \alpha_G(n)=\Theta(n^2\log n).
+\]
+Thus $\alpha_G$ is polynomially bounded and is not equivalent
+to any nonzero polynomial.
+
+\paragraph{Coordinates.}
+Use generators $x,y,z,w$ with $[x,y]=z$, $z,w$ central and no
+further relations. Each element has a unique form $x^a y^b z^k w^s$,
+as seen in the unitriangular matrix model with the extra cyclic
+coordinate. The center is $\langle z,w\rangle$ and the commutator
+subgroup is $\langle z\rangle$. Both are characteristic. In the
+symmetric word ball of radius $n$ we have $|a|,|b|,|s|\le n$
+and $|k|\le n^2+n$ by collection.
+
+Every unimodular change of the basis modulo the center lifts to
+an automorphism. For example, swapping $x,y$, inverting $x$, and
+replacing $x$ by $xy$ lift the elementary changes with $z$
+sent to the commutator of the new pair and $w$ fixed.
+The inverses are elementary changes as well.
+Independent central shifts $x\mapsto xz^r w^t$ and
+$w\mapsto wz^h$ are also available, with all unmentioned
+generators fixed in each shift.
+
+\paragraph{Noncentral orbits.}
+For $(a,b)\ne(0,0)$ the positive integer $d=\gcd(a,b)$
+is invariant. Use a basis change to reduce to $x^d z^k w^s$
+with possibly new central coordinates. The shifts on $x$ reduce
+$s$ modulo $d$ and change $k$ by multiples of $d$.
+The shift on $w$ changes $k$ by multiples of $s$.
+Thus representatives may be taken in the range
+\[
+                 0\le s<d,\qquad 0\le k<\gcd(d,s).
+\]
+The convention is $\gcd(d,0)=d$. These reductions need not
+stay in the ball.
+
+There are at most four such representatives per orbit.
+Indeed an automorphism carrying one to another must fix the
+image of $x$ modulo the center, since it fixes $d$ times that
+image in the torsion-free quotient. Therefore it has
+\[
+ x\mapsto x z^r w^t,\qquad z\mapsto z^\epsilon,\qquad
+ w\mapsto z^h w^\sigma,\qquad \epsilon,\sigma\in\{1,-1\}.
+\]
+The last two forms follow from the characteristic subgroups.
+Consequently $s'\equiv\sigma s\bmod d$ and
+$k'\equiv\epsilon k\bmod\gcd(d,s)$. This proves the claimed bound.
+In fact both signs can be chosen independently by inverting $y$
+and $w$.
+
+Every displayed representative has length at most $3d$,
+and an orbit meeting the radius-$n$ ball has $d\le n$.
+Hence the noncentral count lies between
+$S(\lfloor n/3\rfloor)/4$ and $S(n)$, where
+\[
+                   S(N)=\sum_{d=1}^N\sum_{s=0}^{d-1}\gcd(d,s).
+\]
+
+\paragraph{Evaluation.}
+Group the summands by $g=\gcd(d,s)$ and put $q=d/g$.
+For each such pair $g,q$ there are $\varphi(q)$ choices
+of $s$, including one for $q=1$. It follows that
+\[
+ S(N)=\sum_{g\le N}g\sum_{q\le N/g}\varphi(q)
+     =\Theta\left(N^2\sum_{g\le N}\frac1g\right)
+     =\Theta(N^2\log N).
+\]
+For completeness, $\sum_{q\le X}\varphi(q)=\Theta(X^2)$
+uniformly for real $X\ge1$. Among ordered pairs of integers
+in $[1,\lfloor X\rfloor]$, at most a fraction
+$\sum_{j\ge2}j^{-2}\le1/4+\int_2^\infty t^{-2}dt=3/4$
+share a common divisor greater than one. At least half the
+coprime pairs have first coordinate at most the second, and
+these are counted by the sum. The upper bound is immediate.
+
+\paragraph{Central orbits.}
+For $z^k w^s$ with $s\ne0$, the shift of $w$ leaves at most
+$|s|$ possibilities for fixed $s$. This contributes $O(n^2)$
+orbits. For $s=0$ the collection bound on $k$ also gives $O(n^2)$.
+This completes the estimate. A change of finite generating set
+rescales radii by bounded factors. The function grows strictly
+faster than $n^2$ and strictly slower than $n^3$, even after
+constant rescalings, so it is inequivalent to every polynomial.
+\hfill$\square$
+
+\medskip\noindent\small
+Source: L. Elliott, A. Evetts and A. Levine,
+\emph{Counting automorphic orbits in finitely generated groups},
+\href{https://arxiv.org/abs/2604.18104}{Question 8.2}.
+\end{document}
