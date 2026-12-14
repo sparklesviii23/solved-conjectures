@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Equivalence of unary nondeterministic\\[2pt]
+probabilistic automata is undecidable}\\[5pt]
+van Heerdt et al., Section 5 \quad / \quad 148
+\end{center}
+
+\paragraph{Theorem.}
+Consider the iteration
+\[
+ v_0(s)=\gamma(s),\qquad
+ v_{t+1}(s)=\max_{d\in D_s}\sum_q d(q)v_t(q)
+\]
+with finitely many states and finite nonempty sets of rational
+probability rows. Equality of the values of two states for every
+$t\ge0$ is undecidable, even for $\gamma$ in $\{0,1\}$.
+The same is true with minimum throughout.
+
+\section*{Counter programs}
+Use a deterministic finite program with finitely many counters
+in $\mathbb N$, initially zero. One instruction increments a
+counter and jumps. A test jumps to one destination at zero, and
+otherwise decrements the counter and jumps to a second destination.
+A halt instruction is absorbing.
+
+Halting in this model is undecidable by simulation of a Turing
+machine. In detail, use two counters for the stacks to the left
+and right of the current square, storing the current symbol and
+control state in finite control. Stack symbols, including blank,
+are nonzero digits less than a fixed base $b$, with the top digit
+least significant and zero encoding the empty stack. A push of
+digit $j$ replaces $x$ by $bx+j$. A pop returns the remainder
+modulo $b$ and leaves the quotient, reading blank on the empty
+stack. A zeroed scratch counter suffices: for multiplication,
+decrement the source once per $b$ increments of the scratch
+counter, then transfer back and add $j$. For division count
+decrements modulo $b$ in finite control, incrementing the scratch
+counter once per complete group and transferring back the quotient.
+Tests for emptiness that must preserve a positive value restore
+the one unit. Unconditional jumps can use a separate counter
+kept zero. Each tape step therefore takes finitely many instructions,
+and a fixed input can be put on the tape by an initial program.
+This reduces the ordinary halting problem to the stated one.
+
+\section*{One step as a difference of two maxima}
+Encode a configuration by the vector $x$ of counter values and
+one indicator $q_i$ for each instruction, exactly one equal to one.
+An increment at $i$ has firing amount $q_i$.
+For a test at $i$ on a counter $x_j$ set
+\[
+              z_i=\max(0,q_i-x_j),\qquad d_i=q_i-z_i .
+\]
+These are the zero and decrement firing amounts, respectively,
+including zero for both at inactive instructions. This is exact
+because the counters are nonnegative integers. The halt instruction
+sends its indicator to itself.
+
+Each new instruction indicator is the sum of incoming firing
+amounts. Each new counter is its old value plus increments minus
+decrements. Thus each coordinate of the update $F$ is an integer
+linear form plus a signed sum of maxima of integer linear forms.
+It can be written effectively as
+\[
+                 F_i(x)=\max_{a\in A_i}a x-\max_{b\in B_i}b x
+\]
+for finite nonempty lists of integer rows. Indeed, collect positive
+and negative terms separately and distribute sums of maxima by
+choosing one row in each summand. A zero sum uses the zero row.
+All these formulas are positively homogeneous.
+
+\section*{Stochastic rows}
+Use a pair of states $i^+,i^-$ per coordinate and one state
+$\bot$ of constant value zero, with its single self-loop.
+Write $\Delta v=(v(i^+)-v(i^-))_i$.
+For each signed row $a$, form the row $\widetilde a$ with pairs
+$(a_j,-a_j)$, so $\widetilde a v=a\Delta v$ on the paired states.
+For each $i$ choose a nonnegative integer row $c_i$ large enough
+coordinate by coordinate that every row in
+\[
+ \{\widetilde a+c_i:a\in A_i\},\qquad
+ \{\widetilde b+c_i:b\in B_i\}
+\]
+is nonnegative. It is essential that the \emph{same} shift is
+used for the two lists. Take one positive integer $L$ at least
+as large as every resulting row sum over all coordinates.
+Divide each row by $L$ and assign its unused probability mass to
+$\bot$. These are the choices at $i^+$ and $i^-$, respectively.
+All choices use the one input letter.
+
+Because the added linear term is common to the two maxima,
+the stochastic update satisfies
+\[
+                 \Delta v_{t+1}=L^{-1} F(\Delta v_t).
+\]
+Set only the positive state of the initial instruction to terminal
+weight one, with all others zero. By homogeneity and induction,
+$\Delta v_t=L^{-t}x(t)$ for the configuration after $t$ program
+steps. Each state value itself lies in $[0,1]$ by stochasticity.
+
+\section*{Decision problem}
+For the halt indicator $h$, the two states $h^+,h^-$ agree at all
+times exactly when the program never halts. Equality for two
+automata would decide this property by taking two copies of the
+same automaton, with the two designated initial states.
+All data in this construction are finite and rational.
+Finally replace each terminal value by its complement and
+maximum by minimum. Stochastic rows preserve constants, so the
+new values are exactly $1-v_t$. Equality is unchanged.
+\hfill$\square$
+
+\medskip\noindent\small\raggedright
+Source: G. van Heerdt, J. Hsu, J. Ouaknine and A. Silva,
+\emph{Convex language semantics for nondeterministic probabilistic
+automata}, \href{https://doi.org/10.1016/j.tcs.2025.115191}{Section 5}.
+\end{document}
