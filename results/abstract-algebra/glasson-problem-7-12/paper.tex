@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Finite relatedness can fail under direct products\\[2pt]
+of two finite semigroups}\\[6pt]
+Glasson, Problem 7.12 \quad / \quad 145
+\end{center}
+
+\paragraph{Theorem.}
+There is a finite monoid $S$ of order $912$ such that $S$ and its
+opposite are finitely related as semigroups, but
+$S\times S^{\mathrm{op}}$ is not finitely related.
+We use nonempty words for semigroup terms.
+
+\section{Local interpolation}
+For a finite semigroup $D$, call an operation $k$-local if on
+every list of at most $k$ input tuples it agrees with a single
+word, possibly depending on the list. This is equivalent to
+preserving every subsemigroup of $D^j$ for $1\le j\le k$.
+Indeed, for a list of $j$ inputs take the subsemigroup generated
+by the columns of the input matrix. Membership of the output
+column is precisely word interpolation. The converse follows by
+applying such a word to columns in any subsemigroup.
+Relations preserved by multiplication are exactly subsemigroups
+and the empty relations. Therefore finite relatedness is equivalent
+to some fixed $k$ forcing every $k$-local operation of every positive
+arity to be a word operation.
+
+\section{Two quotients}
+Start with the free monoid on $a,b$ and collapse to a zero all words
+having more than five copies of either letter. All remaining words
+have length at most ten. In a word having five copies of each letter
+write $a_i,b_i$ for their occurrences in order.
+Fix $h=1$ or $4$. Retain the comparisons of all pairs of occurrences
+except for the following possible omission:
+\[
+  \text{omit the comparison of }a_3,b_3
+  \quad\text{if }[a_h,a_{h+1}]\ \text{and }[b_h,b_{h+1}]
+                  \text{ are disjoint}.
+\]
+Intervals here are intervals of positions in the word.
+Disjointness itself is determined by the retained comparisons.
+Identify full words with identical retained data. Make no further
+identifications. This is a congruence since multiplying any full word
+on either side by any nonidentity gives zero. Denote the quotient by
+$S_h$. Reversal identifies $S_4$ with the opposite of $S_1$.
+
+Before this last quotient the order including zero is
+$1+\sum_{i,j=0}^5\binom{i+j}{i}=924$. The comparison omission merges
+a pair only when the third occurrences are consecutive. In such
+a word both first pairs must precede the two middle occurrences,
+and both last pairs must follow. On the disjoint side there are
+two orders of the two consecutive letter blocks. On the other
+side there are $\binom42=6$ shuffles. Thus twelve pairs merge,
+leaving $912$ elements.
+
+\paragraph{Word data.}
+For a word on variables, record each multiplicity up to five,
+using a common overflow symbol for six or more.
+Call a variable light if it occurs one to five times.
+For every pair of light variables record its two-letter projection,
+using the comparison rule of $S_h$ when both counts are five.
+These data determine the term operation, and are necessary for
+equality of term operations.
+
+Indeed, testing one letter at $a$ and the others at the identity
+gives its count, and testing two letters at $a,b$ gives their
+projection class. Conversely an overflow variable assigned a
+nonidentity forces zero. Ignore variables assigned the identity
+and those absent. Any remaining zero assignment forces zero.
+When two active variables each occur five times, nonzero output
+requires just these two active variables, each assigned a distinct
+single letter, by the length and multiplicity bounds. The projection
+rule is invariant under exchange of $a,b$. In all other cases
+with at most one active variable occurring five times, the retained
+pair projections specify the entire active word, since they order
+every pair of its labelled occurrences. These observations prove
+sufficiency, including the case of no active variables.
+
+\section{Finite relatedness of each factor}
+Fix $h$. We prove that $64$-locality suffices. Let $f$ be such
+an operation of arity $n$. Use the one-letter tests just described
+to prescribe multiplicities. Call a variable present if its count
+is positive or overflow. For any set of variables $U$, test by
+setting precisely $U$ to zero and the rest to the identity.
+The result is zero or one and behaves multiplicatively under
+unions of sets, by interpolation on the two tests and their union.
+The singleton results agree with the prescribed presence by
+two-test interpolation. Thus a test on $U$ gives one precisely
+when $U$ contains no present variable. There is at least one
+present variable, by the all-zero test.
+
+On light variables prescribe the pair data from the two-letter
+tests. For any set of at most three light variables the single and
+pair tests are simultaneously realized by one word.
+In particular they define consistent directed comparisons on
+the following graph of labelled occurrences. Compare occurrences
+of the same variable in their natural order. Between distinct
+variables use every recorded comparison, with the possible
+omission on two third occurrences as above.
+
+Every occurrence other than a third occurrence of a variable
+of count five is adjacent to all others. On the remaining vertices
+the comparison graph is an interval graph. In detail, order all
+the endpoints at indices $h,h+1$ for the variables of count five.
+These comparisons are complete and transitive since any three
+occur in data on at most three variables. In that linear order
+take the corresponding intervals. Their intersections give
+exactly the comparisons retained between the third occurrences.
+This graph has no induced cycle of length greater than three:
+on any such cycle the interval with earliest right endpoint has
+two neighbors containing that endpoint. Adding universal vertices
+preserves the same property.
+
+There is no directed triangle by the same three-variable tests.
+A shortest directed cycle of length at least four would have
+a chord, giving a shorter directed cycle in one of the two directions.
+Hence the comparisons admit a linear extension. Read it as a word,
+and append six copies of each overflow variable. Call the resulting
+nonempty word $w$. It realizes all prescribed data.
+
+It remains to check $f=w$ on an arbitrary tuple. Include this tuple
+and the zero test on the set of all absent variables in an
+interpolation list. The latter test rules out every absent variable
+in an interpolating word. If an overflow variable has nonidentity
+value, include its one-letter test, forcing output zero.
+If more than ten present variables have nonidentity values,
+include one-letter tests for eleven of them, again forcing zero.
+Otherwise there are at most ten active light variables and every
+overflow variable has identity value. Include their single and
+pair tests. The list has size at most $2+10+\binom{10}2=57$.
+On these active variables an interpolating word and $w$ have
+the same data, hence the same value by the word-data argument.
+This proves the claim for both $S_1$ and $S_4$.
+
+\section{The product}
+Fix any locality bound $k$. Choose an even $n\ge4$ with
+$n>|S_1\times S_4|^k$ and index variables by $\mathbb Z/n$.
+Use the directed edges $i\to i+1$ of the cycle.
+On every proper subset $U$ of variables form a word as follows.
+\begin{enumerate}
+\item In the prefix take the blocks $x_i x_{i+1} x_i x_{i+1}$
+for even $i$, in increasing order, deleting letters outside $U$.
+\item In the middle use each variable of $U$ once, in any linear
+order extending the directed edges internal to $U$.
+\item In the suffix take the same type of blocks for odd $i$,
+including the wraparound pair, again deleting letters outside $U$.
+\end{enumerate}
+The order exists since the induced directed graph on a proper
+subset is acyclic. Use the empty word only to denote evaluation
+at the identity when $U$ is empty.
+Each variable in $U$ occurs five times. The intervals for the
+first two occurrences meet precisely along the first matching,
+and those for the last two along the second matching.
+Thus both factors retain only middle comparisons already forced
+by cycle edges. In particular restriction of a word on $U$ to a
+smaller set gives the same operation as the prescribed word there,
+in both factors, regardless of the choice of middle order.
+
+For $h=1,4$ define an operation $f_h$ on $S_h$ by using this
+word on the subset of variables with nonidentity input. When all
+are nonidentity define its value to be zero. Let $f$ on the
+product act by the respective $f_h$ on the two coordinates.
+For each identification $x_i=x_j$ with $i\ne j$, a single word
+represents $f$ on the resulting diagonal: use the word on all
+other variables and append $x_j^{10}$. In each coordinate where
+the repeated value is one, restriction gives the prescribed result.
+In a coordinate with nonidentity repeated value the tenth power
+is zero. The definition of $f_h$ gives zero there too, since
+two copies of the same nonidentity, each used five times, force
+a letter overflow or a zero factor.
+
+In any list of at most $k$ input tuples two variable columns
+coincide by the choice of $n$. The corresponding diagonal word
+interpolates the list. Thus $f$ is $k$-local.
+But a word realizing $f$ would have exactly five copies of each
+variable, by the one-letter tests. On each pair $i,i+1$ the
+factor for the corresponding matching retains the comparison of
+the third occurrences. It forces the third $x_i$ before the
+third $x_{i+1}$, cyclically for every $i$. No linear order can
+satisfy this. This excludes every finite locality bound.
+\hfill$\square$
+
+\medskip\noindent\small
+Source: D. Glasson, \emph{Finitely Related Semigroups and Associated
+Structures}, \href{https://doi.org/10.25439/rmt.28478171}{Problem 7.12,
+p.~122}.
+\end{document}
