@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\title{Infinitely many connected graphs with average mixing matrix of rank two}
+\author{Coutinho--Guo, Open Problem 4.1 \quad / \quad 103}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+For each integer $r\ge4$ there is a connected simple graph on
+$2^{32r+1}$ vertices with simple adjacency spectrum and average
+mixing matrix of rank two. In particular the proposed finiteness
+does not hold.
+
+\section*{1. Two layers}
+Set $m=16r$, $V=\F_2^{2m}$. For a function $a$ on $V$ write
+$\widehat a(s)=\sum_{x\in V}a(x)(-1)^{s\cdot x}$. A function on
+a subset is extended by zero when taking this sum. Use two copies
+of $V$ as vertices. Three indicator functions $a,b,c$ specify
+adjacency: for vertices with vector labels $x,y$ use $a(x+y)$
+in the first copy, $b(x+y)$ in the second and $c(x+y)$ across
+the two copies. We impose $a(0)=b(0)=0$.
+
+The normalized Walsh characters in the two layers give orthogonal
+two-dimensional invariant spaces. Indeed convolution with $a$ on
+a character of frequency $s$ multiplies it by $\widehat a(s)$,
+and likewise for $b,c$. The blocks and three associated integers are
+\[
+  L_s=\begin{pmatrix}\widehat a(s)&\widehat c(s)\\
+               \widehat c(s)&\widehat b(s)\end{pmatrix},\qquad
+  S_s=\widehat a(s)+\widehat b(s),\quad
+  D_s=\widehat a(s)-\widehat b(s),\quad C_s=\widehat c(s).
+\]
+We construct these indicators so that
+\begin{enumerate}
+\item $D_s,C_s$ are odd and $4C_s^2<2|D_s|$,
+\item $(S_s,|D_s|,|C_s|)$ determines $s$.
+\end{enumerate}
+Indeed, then $D_s^2+4C_s^2$ lies strictly between consecutive
+squares. The characteristic polynomial of $L_s$ is irreducible
+over the rationals. A shared eigenvalue would force two such monic
+quadratics to coincide. From their discriminant one recovers
+$|D_s|$ by taking the integer part of its square root, then $|C_s|$.
+The trace gives $S_s$. Thus there are no shared eigenvalues, and
+each block has two different eigenvalues.
+
+For a real orthonormal eigenbasis $(v_j)$ of a simple-spectrum
+adjacency matrix, time averaging the squared absolute entries of
+$\exp(itA)$ removes all terms at nonzero frequency differences.
+Hence
+\[
+       \overline M=\sum_j (v_j\circ v_j)(v_j\circ v_j)^\top ,
+\]
+where $\circ$ denotes coordinatewise multiplication. Each squared
+eigenvector is constant on each layer, giving rank at most two.
+The two squared eigenvectors from one block are independent:
+their layer weights are proportional to $(u^2,v^2)$ and
+$(v^2,u^2)$ with $u^2+v^2=1$. Equality $u^2=v^2$ would give a
+block eigenvector proportional to $(1,\pm1)$ and force $D_s=0$.
+This proves rank two once the construction is verified.
+
+\section*{2. Coordinates and signs}
+Number the coordinates from one. Write $W_i$ for the span of the
+first $2i$ basis vectors. The first four coordinates form the initial
+group. Name the remaining coordinates in the following order. For
+each $i=2,\ldots,15r-1$ append $t_i,d_i$ and, if $i\le2r+1$,
+also append $c_i$. These names denote coordinate indices. There
+are $4+2(15r-2)+2r=32r$ coordinates. Every index appended at
+stage $i$ exceeds $2i$ because at least $4+2(i-2)$ coordinates
+precede that stage. For each such index $q$ use the affine set
+\[
+                            P_{q,i}=e_q+W_i .
+\]
+These sets are disjoint from one another and from $W_2$, by their
+largest nonzero coordinate. The $c_i$ sets are inside the subspace
+$R$ on the first $6r+4$ coordinates, which includes the initial
+group and all stages through $2r+1$.
+
+For a matching of coordinate pairs use the sign function
+$(-1)^{\sum_{\{u,v\}} x_u x_v}$, with the sum over its pairs.
+Write $g$ for the sign using consecutive pairs $(1,2),(3,4),\ldots$.
+Use $f$ for the sign of the perfect matching
+\[
+ (1,3),\quad (2j,2j+3)\ (1\le j\le m-2),\quad(2m-2,2m).
+\]
+On a translated $W_i$, $2\le i<m$, the exponent for $f$ has
+$i-1$ whole pairs and two free coordinates, apart from an affine
+linear term. In fact the whole pairs are $(1,3)$ and those with
+$j\le i-2$. In contrast, $g$ has $i$ whole pairs there.
+
+We record the Walsh sums used below. On one pair,
+\[
+    \sum_{x,y\in\F_2}(-1)^{xy+ux+vy}=2(-1)^{uv}.
+\]
+An unpaired coordinate sums to zero or two. Multiplication over
+pairs gives $|\widehat f(s)|=2^m$. On $P_{q,i}$ the sum for $g$
+has the form
+\[
+     G_{q,i}(s)=2^i(-1)^{s_q+\sum_{j=1}^i s_{2j-1}s_{2j}}.
+                                                               \tag{1}
+\]
+The corresponding sum $F_{q,i}(s)$ for $f$ is zero or
+$\pm 2^{i+1}$. Its value depends only on the first $2i$ frequency
+bits and $s_q$. In particular changing $s_q$ can only flip its
+sign. The analogous sum for $f$ on $W_2$ is zero or $\pm8$.
+
+\section*{3. The indicators}
+Begin with $a=(1+f)/2$, $b=(1-f)/2$ on $V$. Begin $c$ with
+$(1+g)/2$ on $R$ and zero outside $R$. Make these replacements:
+\begin{itemize}
+\item On $P_{t_i,i}$ set $a=b=(1+g)/2$.
+\item On $P_{d_i,i}$ set $a=(1+g)/2$, $b=(1-g)/2$.
+\item On $P_{c_i,i}$ replace $c$ by $(1-g)/2$.
+\item On $W_2$ identify a vector with $x_1+2x_2+4x_3+8x_4$.
+Set $a,b,c$ to the indicators of the respective sets
+\[
+ \begin{split}
+ A_0&=\{5,7,10,13,14\},\\
+ B_0&=\{2,4,5,6,7,8,9,10,14,15\},\\
+ C_0&=\{0,1,4,7,9,11,15\}.
+ \end{split}
+\]
+\end{itemize}
+These rules are consistent and eliminate both loops. Also $c(0)=1$,
+so one can change layers at any vector. The union of the supports
+of $a,b$ misses at most $16+\sum_{i=2}^{15r-1}2^{2i}<|V|/2$
+vectors. It spans $V$ since a proper subspace has at most half the
+vectors. Every generator in this union is usable by changing
+layers if necessary, proving connectivity.
+
+\section*{4. Separation by size and by residues}
+Use $s_0$ for the four initial frequency bits, also read as an
+integer. In the following formulas put
+\[
+ A'=\widehat{1_{A_0}}(s_0),\quad B'=\widehat{1_{B_0}}(s_0),
+ \quad C'=\widehat{1_{C_0}}(s_0),\quad
+ J=\widehat{((1+g)/2)|_{W_2}}(s_0).
+\]
+Here the restriction in a transform means zero extension. Reading
+the replacements as changes to the initial indicators gives
+\begin{align*}
+ S_s&=2^{2m}1_{s=0}+A'+B'-16\,1_{s_0=0}
+                  +\sum_i G_{t_i,i}(s),\\
+ D_s&=\widehat f(s)+A'-B'-\widehat{f|_{W_2}}(s)
+         +\sum_i\big(G_{d_i,i}(s)-F_{d_i,i}(s)-F_{t_i,i}(s)\big),\\
+ C_s&=\widehat{((1+g)/2)|_R}(s)+C'-J-\sum_{i\le2r+1}G_{c_i,i}(s).
+\end{align*}
+All sums begin at two. The first term of $C_s$ is divisible by
+$2^{3r+1}$ because $R$ has $6r+4$ coordinates in consecutive pairs.
+The initial $A'-B'$ and $C'-J$ are odd by the cardinalities
+$5,10,7$ and $10$. Thus $D_s,C_s$ are odd. Moreover
+\[
+ |D_s|\ge 2^{16r}-23-5\sum_{i=2}^{15r-1}2^i>2^{16r-1},\qquad
+ |C_s|\le 2^{6r+4}.
+\]
+It follows that $4C_s^2\le2^{12r+10}<2^{16r}<2|D_s|$ for $r\ge4$.
+
+For an integer $v$ let $[v]$ be the smaller of the two residues of
+$v,-v$ in $\{0,\ldots,7\}$. The following three rows distinguish
+the sixteen initial frequencies. The entries are given by the
+four-bit sums above, using $(-1)^{s_0\cdot x}$ for each set element.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+s_0&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+(A'+B')\bmod 8&7&1&5&3&3&5&1&7&7&5&1&3&3&1&5&7\\
+{[A'-B']}&3&3&1&1&1&1&3&3&1&3&1&3&3&1&3&1\\
+{[C'-J]}&3&3&1&3&1&3&1&1&1&1&1&3&1&3&3&3
+\end{array}
+\]
+Modulo eight each of $S_s,D_s,C_s$ equals its corresponding initial
+expression plus four, since the stage-two $G$ term contributes
+$\pm4$ and the other corrections are divisible by eight. Adding
+four commutes with negation modulo eight. Hence equality of
+$(S_s,|D_s|,|C_s|)$ for two frequencies forces equality of the
+three initial rows and thus of $s_0$. With these bits known both
+signed quantities $D_s,C_s$ have fixed odd residues modulo four.
+Opposite signs would give different residues, so the two frequencies
+actually have the same signed triple.
+
+Proceed in stage order. Suppose all preceding bits agree. Work
+modulo $2^{i+2}$ for stage $i$. Earlier terms agree exactly since
+they involve only bits already recovered. Every later $G$ term
+is either zero modulo $2^{i+2}$ or equals $2^{i+1}$ modulo
+$2^{i+2}$ independently of its sign. Every later $F$ term
+vanishes modulo $2^{i+2}$. The large initial terms on $V$ vanish
+at all these moduli. The initial term on $R$ vanishes for every
+stage requiring a $c_i$ bit since $3r+1\ge 2r+3$.
+
+Now (1) shows that changing $s_{t_i}$ changes the trace by
+$2^{i+1}$ modulo $2^{i+2}$. In the difference $D_s$, each
+stage-$i$ term $F$ is unchanged at that modulus: its absolute
+value is fixed by the preceding bits and a sign change is
+invisible there. Thus changing $s_{d_i}$ changes $D_s$ by
+$2^{i+1}$ modulo $2^{i+2}$. The same reasoning with $C_s$ recovers
+$s_{c_i}$ whenever present. Every bit agrees. This proves the
+required separation and completes the proof. \hfill$\square$
+
+\smallskip\noindent\textbf{Question.} G. Coutinho and K. Guo,
+\href{https://doi.org/10.1515/spma-2024-0025}{Selected open problems
+in continuous-time quantum walks}, Open Problem 4.1. Index V3097.
+\end{document}
