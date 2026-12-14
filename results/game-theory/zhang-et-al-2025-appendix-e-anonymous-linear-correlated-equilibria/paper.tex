@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ER}{\exists\mathbb R}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\title{Welfare maximization over anonymous linear correlated equilibria}
+\author{Zhang et al., Appendix E \quad / \quad 92}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Result.}
+For a fixed number of players the decision problem of attaining
+welfare at least $v$ belongs to $\ER$. It is $\ER$-complete for every
+fixed $n\ge4$, with $\ER$-hardness even for approximation of the
+value to additive error $1/10$ with payoffs in $[0,1]$. At three
+players the same approximation is NP-hard. At two players,
+inverse-polynomial additive approximation is NP-hard. These last
+two lower bounds leave open the precise complexity class at those
+player counts. With one player a best pure action suffices.
+
+\paragraph{Finite formulation.}
+Use multilinear payoffs on a product of simplices. A feasible
+distribution on mixed profiles $x$ must satisfy
+$\E u_i(x)\ge \E u_i(\phi_i(x),x_{-i})$ for each linear deviation
+with values in the player's simplex. Affine maps on the product are
+equivalent here since a constant can be written using the sum of
+one block of coordinates.
+
+Every such deviation is a convex combination of maps reading one
+block $x_j$ and applying a stochastic matrix. Indeed write each output
+coordinate as a constant plus one linear term per block. Subtract
+the minimum of each term on its simplex, transferring this minimum
+to the constant. The new constant is nonnegative since all minima
+can occur simultaneously. Each block's contribution summed over
+output coordinates is constant in that block, since the total is
+one and the blocks vary independently. Normalize every contribution
+of positive mass, including the constant. The resulting block maps
+are simplex valued and are determined by their values on the vertices.
+A constant map can read any one block.
+
+Write $s=\sum_i |A_i|$ and introduce the $s^2$ moments
+\[
+ M_{ia,jb}=\E[x_{jb} u_i(a,x_{-i})],\qquad U_i=\sum_a M_{ia,ia}.
+\]
+Thus $U_i=\E u_i(x)$. The exact constraints are
+\[
+                 \sum_{b\in A_j}\max_{a\in A_i}M_{ia,jb}\le U_i
+                 \qquad(i,j).
+\]
+Indeed each column of the stochastic matrix can optimize independently.
+Use a variable above each maximum and impose the sum bound on those
+variables. Threshold welfare adds $\sum_i U_i\ge v$.
+
+The moment set is the convex hull of a compact set. By
+Carath\'eodory's theorem, $s^2+1$ mixed profiles suffice. Write the
+moments as weighted sums using that many profiles, and require
+simplex constraints on the profiles and weights. This gives
+$O(s^3)$ variables and constraints, degree at most $n+1$ and
+polynomial encoding size for fixed $n$. An optimum exists by
+compactness and feasibility (a point mass on a Nash equilibrium
+suffices). This proves membership for the exact threshold.
+
+For input game bit size $L$ and a desired error $2^{-b}$,
+bisect $[-n2^L,n2^L]$ using the decision procedure. The thresholds
+have $O(L+b+\log n)$ bits and $O(L+b+\log n)$ tests suffice.
+The existential decision bound of Renegar [2], after clearing
+denominators, gives a total bit bound
+\[
+           (L+b+1)^{O(1)}((n+1)s)^{O(s^3)}
+\]
+for fixed $n$. This algorithm approximates the optimum over exact
+equilibria. It does not relax the deviation inequalities.
+
+\paragraph{Two players.}
+Take an instance of CLIQUE on $m$ vertices, with $2\le k\le m$.
+Both players have one ordinary action per vertex. On ordinary pairs
+each gets one for matching and zero otherwise. The row player has
+additional tests. Against a column distribution $y$, the test
+payoffs are
+\[
+       2y_j-1/k\quad(j\text{ a vertex}),\qquad
+       y_j+y_\ell\quad(\{j,\ell\}\text{ a nonedge},\ j\ne\ell).
+\]
+The column player receives $-3$ against any test regardless of action.
+If a $k$-clique exists, both players uniform on that clique form a
+Nash equilibrium of welfare $2/k$. No test pays more than $1/k$
+there.
+
+For an arbitrary feasible distribution write $x$ for the vector of
+ordinary row probabilities, $p=1-\sum_j x_j$ for test mass, and
+$P=\E p$. A deviation replacing only action $j$ by its first test
+gives $\E x_j y_j\le\E x_j/k$. Replacing $j$ by the nonedge test
+gives $\E x_j y_\ell=0$ on every ordered nonedge. Hence
+\[
+        \E(x\cdot y)\le(1-P)/k,\qquad
+        W\le 2\E(x\cdot y)-P\le 2/k-P ,
+\]
+where $W$ denotes welfare and each test gives total payoff at most
+$-1$. The row player can copy $y$ on ordinary actions. The column
+player can copy $x$, assigning the residual $p$ to vertex one.
+These two deviations give
+\[
+ \E\|y\|_2^2\le \E(x\cdot y)+2P,\qquad
+ \E\|x\|_2^2\le\E(x\cdot y).
+\]
+For the latter bound the test penalty cancels and the residual adds
+a nonnegative term. Thus $\E\|x-y\|_2^2\le2P$.
+
+Without a $k$-clique, the vector $z_j=\min(x_j,y_j)$ is supported
+on at most $k-1$ vertices almost surely. Indeed a nonedge in its
+support would contradict the zero moment. Cauchy--Schwarz gives
+\[
+ 1-\sqrt{2mP}\le1-\E\|x-y\|_1\le\E\|z\|_1
+      \le\sqrt{(k-1)\E(x\cdot y)}\le \sqrt{1-1/k}.
+\]
+It follows that $P\ge1/(8mk^2)$. Rescaling both payoffs by
+$u\mapsto(u+3)/5$ puts them in $[0,1]$ and preserves a welfare
+gap at least $1/(40mk^2)$. Thus additive error $1/(100mk^2)$
+suffices to decide CLIQUE.
+
+\paragraph{A common construction for three and four players.}
+There are two or three data players and one monitor. Each data
+player has the same ordinary actions and a quit action. Write
+$X,Y$ (and $Z$ if present) for their ordinary subvectors, and
+$t(X)=\sum_j X_j$. The monitor has a base action and tests. A
+data player earns $-1$ on an ordinary action against any test, zero
+otherwise. The monitor earns $t(X)$ on the base action and $t(X)+h$
+on a test. Each test function $h$ below is multilinear across
+distinct data players, allowing terms that ignore some players.
+It vanishes when they all quit. Scale any test term by a positive
+rational as necessary so that $|h|\le1$ on pure profiles, hence
+also on mixed ones. The pure tables and these scalings have
+polynomial size. The base term is unchanged.
+
+At any feasible distribution, constant deviation to quit shows
+$\E[p\,t(X)]=0$ and likewise for every data player, where $p$ is
+the monitor's total test probability. Thus wherever a test has
+positive mass, all data players quit almost surely. All realized
+test increments have expectation zero, data players earn zero, and
+welfare is $\E t(X)$. For any test and any data coordinate $U_j$,
+the monitor can use that test with probability $U_j$ and otherwise
+use the base. Consequently
+\[
+                        \E[U_j h]\le0.                       \tag{2}
+\]
+Include tests $\pm(X_j-Y_j)$ for each $j$. Applying (2) with
+$U_j=X_j,Y_j$ and taking differences yields
+$\E(X_j-Y_j)^2=0$. Do the same for $Z$ if present. All data
+subvectors therefore coincide almost surely. In the converse
+direction, if equal ordinary probability vectors of mass one make
+every test increment nonpositive, those vectors and the base action
+give a Nash equilibrium of welfare one. All players quitting with
+the monitor using the base gives welfare zero.
+
+\paragraph{Three players.}
+For the same graph as above, add tests $X_jY_\ell$ on nonedges and
+\[
+                   X\cdot Y-t(X)t(Y)/k.
+\]
+A constant deviation to each nonedge test forces the common support
+to be a clique almost surely. Without a $k$-clique, the last test is
+at least $t(X)^2(1/(k-1)-1/k)$ almost surely. The constant deviation
+therefore forces $t(X)=0$ almost surely. With a $k$-clique, use
+its uniform distribution for welfare one.
+
+\paragraph{Four players.}
+Reduce from ETR-INV [3]. This asks for variables in $[1/2,2]$
+satisfying equations of the forms $v_i=1$, $v_i+v_j=v_\ell$,
+$v_iv_j=1$. For $r\ge1$ variables, use $2r$ ordinary coordinates
+$z=(a_1,b_1,\dots,a_r,b_r)$, where on the unit simplex
+\[
+         a_i+b_i=1/r,\qquad v_i=1/2+(3r/2)a_i.
+\]
+This covers exactly the required box. Include the pair-sum
+equations and all substituted equations. Homogenize them to degree
+two with $t(z)$, multiplying degree-$d$ terms by $t(z)^{2-d}$.
+The resulting quadratic forms $f(z)=z^\top Fz$ have a common
+nonnegative nonzero zero exactly when the input is feasible,
+by normalization.
+
+For each form and each coordinate $j$ include the monitor test
+\[
+                    h_j(X,Y,Z)=(X^\top F Y)(FZ)_j .
+\]
+These expressions use distinct players for the three factors in
+each monomial. Remove positive scaling factors from (2) and sum
+the inequalities for $U_j=X_j$. Since $X=Y=Z$ almost surely,
+\[
+           0\ge \E\sum_j X_j h_j(X,Y,Z)=\E f(X)^2.
+\]
+Thus every form vanishes almost surely. In a no instance welfare
+must be zero. In a yes instance a normalized solution makes all
+the test increments zero and gives welfare one.
+
+For three and four players the common rescaling $u\mapsto(u+1)/3$
+puts payoffs in $[0,1]$ and gives a welfare gap $1/3$. Additional
+players with one action and zero payoff add only constant signals,
+which were already available. This proves all the stated lower
+bounds. \hfill$\square$
+
+\small
+\paragraph{Sources.}
+[1] B. H. Zhang et al.,
+\href{https://arxiv.org/abs/2502.18605}{Expected Variational Inequalities},
+Appendix E, following Proposition E.4. Index V0786.
+
+\noindent [2] J. Renegar, \emph{On the computational complexity and
+geometry of the first-order theory of the reals}, 1992. See also
+\href{https://www1.cs.columbia.edu/~rocco/Public/dds-khintchine-journal.pdf}{the decision bound in Theorem 7.8}.
+
+\noindent [3] M. Abrahamsen, A. Adamaszek and T. Miltzow,
+\href{https://doi.org/10.1145/3486220}{The Art Gallery Problem is
+$\exists\mathbb R$-complete}, Definition 14 and Theorem 16.
+\end{document}
