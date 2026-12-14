@@ -56,8 +56,26 @@ If $G=(\mathbb F,+)$ with $\operatorname{char}\mathbb F=p>0$, every cone is triv
 The example at the end of \S3 of the companion note is kind (I) with $S=H$. The partition propositions there are the single-chart cases. The classification above uses no measurability, continuity or choice of chart.
 \end{remark}
 
+\section{Several colours: the unital case}
+Let $X$ be any set of colours. Arrows are triples $(x,u,v)$ with $x\in G$, composed by $(x,u,v),(y,v,w)\mapsto(x+y,u,w)$. Put $P=X\times G$ and attach to points $p=(u,g)$, $q=(v,h)$ the arrow $[p,q]=(h-g,u,v)$. Then $[q,r]\circ[p,q]=[p,r]$, and $G$ acts on $P$ by translation. Write $m(p,q)$ for the value on $[p,q]$; it is $G$-invariant. Call $U$ \emph{unital} if every unit loop $(0,u,u)$ has value $I$.
+\begin{theorem}\label{t:unital}
+A unital $U$ with allowed values solves (5)--(9) if and only if there exist data (a)--(c) with (d) below.
+\begin{itemize}
+\item[(a)] A $G$-invariant preorder $\preceq$ on $P$ whose up-sets are chains: $q\preceq p$ and $q\preceq r$ imply that $p,r$ are comparable. Write $\sim$ for equivalence, $\prec$ for strict, $\parallel$ for incomparable.
+\item[(b)] A $G$-invariant functor $\varphi$ from the equivalence groupoid of $\sim$ to the lower-triangular invertible classes, with allowed values.
+\item[(c)] $G$-invariant labels $\kappa(p,q)\notin\{0,1\}$ for $p\prec q$, with $\kappa(p,r)=\kappa(q,r)$ if $p\prec q\prec r$ or $p\sim q\prec r$, and $\kappa(p,r)=\varphi(q,r)\cdot\kappa(p,q)$ if $p\prec q\sim r$. Here $\begin{pmatrix}a&0\\b&c\end{pmatrix}$ acts by $z\mapsto(cz+b)/a$.
+\item[(d)] $m(p,q)=\varphi(p,q)$ if $p\sim q$; $m(p,q)=\Bd(\kappa(p,q))$ if $p\prec q$; $m(p,q)=\Be(-\kappa(q,p))$ if $q\prec p$; and $m(p,q)=\Nn$ if $p\parallel q$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\emph{Necessity.} Let $R$ be the set of pairs of type $\mathsf A$ or $\Bd$, that is, with $d\ne0$. If $(p,q),(q,r)\in R$, then $d_2d_1\ne0$, so the product is nonzero and $(p,r)\in R$. Units lie in $R$, so $R$ is a preorder. The loop $m(q,p)m(p,q)$ is either $\propto I$, forcing two type-$\mathsf A$ factors, or zero. Zero products with result $I$ allow only $\{\Bd(\kappa),\Be(-\kappa)\}$ and $\{\Nn,\Nn\}$: (z4) and (z5) need $e_3=0$ or $d_3=0$, and (z1) at $I$ reads $\kappa_1+\kappa_2=0$. This gives (d) and identifies $\sim,\prec,\parallel$ with the types. If $q\prec p$ and $q\prec r$, the arrows $[p,q]$ (type $\Be$) and $[q,r]$ (type $\Bd$) have zero product, and (z1) excludes $\Nn$ for $[p,r]$. So up-sets are chains. Nonzero products give the functor $\varphi$. Using $\Bd\Bd=M_2$, $\mathsf A\Bd\propto\Bd(\varphi\cdot\kappa)$ and $\Bd\mathsf A\propto\Bd$, they also give the label rules in (c).
+
+\emph{Sufficiency.} Check every composable pair $[p,q],[q,r]$ by type. Nonzero products ($\mathsf A$ with anything; $\Bd\Bd$; $\Be\Be$; $\Nn$ after $\Bd$; $\Nn$ before $\Be$) reproduce the value in (d) by (b), (c) and the preorder. For the last two, the chain condition shows $p\parallel r$. The zero products: $\Be$ then $\Bd$ ($q\prec p$, $q\prec r$) satisfies (z1) because $p,r$ are comparable or equivalent, and each case reduces to (c). $\Bd$ then $\Be$ ($p\prec q\succ r$) is zero when the labels agree, which holds whenever $p,r$ are comparable. Otherwise the product is $\Nn$ and $p\parallel r$. $\Nn$ then $\Bd$ gives $p\prec r$ or $p\parallel r$, so $e_3=0$ (z4). $\Be$ then $\Nn$ gives $r\prec p$ or $p\parallel r$, so $d_3=0$ (z5). $\Nn$ then $\Nn$ is free.
+\end{proof}
+For one colour, $G$-invariance makes the comparable set a subgroup $S$ and the order total on $S$. Theorem~\ref{t:main}(I) is the special case. With several colours, points below a common point may be incomparable, and their labels may differ. This is the obstruction recorded in the README. \texttt{unital\_several\_colours.py} compares the solutions with the structures of Theorem~\ref{t:unital} over every unital assignment. The two sets agree exactly for $(p,n,|X|)=(3,1,2),(5,1,2),(7,1,2),(3,1,3),(3,2,2)$.
+
 \section{Scope}
-This settles the one-colour invertible case. Still open: several colours with mixed charts, where one expects groupoid analogues of cones, and non-invertible values (zero products with $\gamma(\alpha+\beta-\gamma)=0$).
+This settles the one-colour invertible case and the unital invertible case for any number of colours. Still open: several colours with non-identity unit loops, and non-invertible values.
 
 \begin{thebibliography}{9}
 \bibitem{IN} L.~B.~Iantovics, F.~F.~Nichita, On the colored and the set-theoretical Yang--Baxter equations, Axioms 10 (2021), 146, doi:10.3390/axioms10030146.

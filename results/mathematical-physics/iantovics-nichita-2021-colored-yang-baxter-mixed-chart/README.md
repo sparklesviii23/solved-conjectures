@@ -1,11 +1,11 @@
 # Iantovics & Nichita (2021), Eqs. (5)–(9): mixed-chart solutions of the colored Yang–Baxter system (one colour, invertible)
 
-- **Status:** Partially Solved — See Scope. The one-colour invertible mixed-chart case is solved completely.
+- **Status:** Partially Solved — See Scope. Solved completely for one colour, and for any number of colours when the unit loops are the identity (invertible values).
 - **Original Paper:** "On the Colored and the Set-Theoretical Yang–Baxter Equations". László Barna Iantovics (Laszlo Barna Iantovics) and Florin Felix Nichita. *Axioms* 2021, 10(3), 146, Section 2, Eqs. (5)–(9). DOI: [https://doi.org/10.3390/axioms10030146](https://doi.org/10.3390/axioms10030146).
 - **Original Open Question:** Classify the solutions of Eqs. (5)–(9). The rational and jointly meromorphic branches are solved in [yang-baxter-2021](../yang-baxter-2021/README.md). The unrestricted discontinuous mixed-chart case remained open.
 - **Result Summary:** For one colour and invertible operators, all solutions with arbitrary (also discontinuous) coefficient functions are classified. Every solution is built from a subgroup S, a total preorder (cone) on S with zero class H, an affine homomorphism on H fixing a point κ, and the constant nilpotent operator off S. Over fields of positive characteristic the preorder is trivial.
 - **Keywords:** László Barna Iantovics, Laszlo Barna Iantovics, Florin Felix Nichita, Iantovics Nichita, On the Colored and the Set-Theoretical Yang–Baxter Equations, 10.3390/axioms10030146, Axioms 2021, colored Yang–Baxter equation, Eqs. (5)–(9), mixed chart, discontinuous solutions, functional equation, affine group, ordered abelian group, cone, total preorder, UMFST, George Emil Palade University of Medicine Pharmacy Science and Technology of Târgu Mureș, Targu Mures.
-- **Remaining open subcases:** several colours with mixed charts, and non-invertible values (γ(α+β−γ) = 0).
+- **Remaining open subcases:** several colours where some unit loop is not the identity, and non-invertible values (γ(α+β−γ) = 0).
 
 ## Theorem (one colour, invertible, arbitrary functions)
 
@@ -17,6 +17,18 @@ Use the coordinates (d, e, k) = (α − γ, β − γ, α) of the companion note
 - **(III)** U(0) = (0, 1, κ). This is the mirror of (II).
 
 The proof is in `paper.pdf`.
+
+
+## Theorem (several colours, unital, invertible)
+
+Put the points P = colours × G, and let [p, q] be the arrow from p to q. A unital U solves Eqs. (5)–(9) if and only if there are data (a)–(c) that produce U as in (d):
+
+- (a) a G-invariant preorder on P whose up-sets are chains;
+- (b) a functor φ on equivalent pairs, with values in the affine group;
+- (c) labels κ(p, q) ∉ {0, 1} for p ≺ q. The labels are constant along chains and transported by φ.
+- (d) U = φ on equivalent pairs, (1, 0, κ) upward, (0, 1, −κ) downward, and (0, 0, 1) on incomparable pairs.
+
+`unital_several_colours.py` checks both directions against every unital assignment for five (field, group, colours) cases, with zero mismatches.
 
 ## Verification
 
@@ -39,6 +51,7 @@ The one-colour proof does not extend directly. With one colour, commutativity of
 - `paper.pdf`, `paper.tex`: statement and proof.
 - `replay.py`: dependency-free exhaustive and window checks.
 - `several_colours_search.py`: exhaustive search for several colours (exploration only).
+- `unital_several_colours.py`: exhaustive two-way check of the unital several-colour theorem.
 - `verification.txt`: output.
 
 ## Credit
