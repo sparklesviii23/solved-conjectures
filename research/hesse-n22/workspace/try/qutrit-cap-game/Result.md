@@ -8,6 +8,8 @@ $$
 
 This would allow arbitrary positive rescaling of the costs after the triple has been selected. It fails even at $v=0.784$, including when repeated labels and mixtures of bases on the selected triple are allowed. The actual sum test for N22 passes on the example.
 
+The [earlier directional obstruction](../qutrit-directional-columns/Result.md) uses the same geometry with different parameters and gives a lower bound of $1/14$ on the largest loss. Here the exact optimum exceeds $0.07202$, and the matching upper bound uses a single basis.
+
 ## Exact instance
 
 With $\omega=\exp(2\pi i/3)$ and $a=25/81,\ s=37/50,\ h=1-s$ choose the axis $e_0$ and the six rays
