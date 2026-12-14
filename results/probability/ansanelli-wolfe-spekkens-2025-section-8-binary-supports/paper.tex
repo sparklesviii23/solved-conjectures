@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Equal binary supports with different probability models\\
+for two latent-variable causal graphs}
+\author{Ansanelli, Wolfe and Spekkens, Section 8 \quad / \quad 113}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+There are two graphs on four binary observed variables with identical
+sets of possible supports and different sets of compatible probability
+laws. The larger graph adds just one independent latent parent.
+
+\paragraph{The graphs.}
+Write observed events in order $(B,A,C,D)$. In both graphs the
+observed arrows are $B\to A$, $B\to C$, $A\to D$, $C\to D$.
+In $G$ the independent latent roots $U,V$ have child sets
+$\{B,A,D\}$ and $\{B,C\}$ respectively. In $H$ add an independent
+root $W$ with children $\{C,D\}$. In functional notation,
+\[
+ B=B(U,V),\qquad A=A_B(U),\qquad
+ C=C_B(V,W),\qquad D=D_{A,C}(U,W)
+\]
+for $H$, with $W$ omitted for $G$. Private randomization can be
+absorbed in independent components of a latent parent of each
+vertex, ignored by the other children. In particular $G$ is
+contained in $H$.
+
+\section*{Reproducing every support of $H$ in $G$}
+For support arguments one may take finite latent alphabets. Indeed,
+sample a finite list independently from each root law. Almost surely
+no combination from the lists produces a forbidden event, since
+each combination has the original product law. With positive
+probability every required event occurs among the triples of equal
+list index, by taking lists sufficiently long. Fix such lists with
+uniform probabilities.
+
+Write $S_b$ for the triples $(a,c,d)$ occurring with $B=b$, and
+$K_b$ for their projection on $C$. If only one value of $B$ occurs,
+then $A$ and $C$ are independent, since they use disjoint sources
+at that value. The support on $(A,C)$ is a rectangle. Any such
+rectangle with arbitrary nonempty lists of $D$ values at its points
+is realizable in $G$, by independent $A,C$ and a response table for
+$D$ with private randomness.
+
+Now assume both layers occur. In each construction below fix a
+single law of $V$ and its responses $C_0,C_1$ for the entire support.
+Give $U$ one type for each target event, all with positive probability.
+It suffices to realize the target for at least one $V$ type while
+staying in the support for every $V$ type. The functions of $U$
+can be specified separately for each target.
+
+\paragraph{Both $K_b$ are singletons.}
+Take $C_b$ equal to its sole value. For each type of $U$ choose
+$B,A,D$ to give its target directly.
+
+\paragraph{Both $K_b$ have two values.}
+Use a fair bit $V$ and $C_0=C_1=V$. For a target $(b,a,c,d)$,
+select $B=b$ when $V=c$, giving the target. For $V=1-c$ select
+$B=1-b$ and any allowed event with that value of $C$.
+The two $A$ responses can be set independently by $B$. The two
+$D$ responses have different $C$ inputs.
+
+\paragraph{One singleton.}
+Relabel $B$ so $K_0=\{s\}$ and $K_1=\{0,1\}$. Use $C_0=s$,
+$C_1=V$ with $V$ fair. A layer-zero target is immediate by choosing
+$B=0$ throughout that type. For a layer-one target $(1,a,c,d)$,
+if $(a,1-c,d')\in S_1$ for some $d'$, take $B=1$ throughout and
+use those two $D$ responses. Otherwise choose $B=1$ for $V=c$
+and $B=0$ for $V=1-c$. A layer-zero event $(0,a',s,d')$
+works for this second value provided
+\[
+                       (a',s)\ne(a,c)\quad\text{or}\quad d'=d .
+\]
+This is the only consistency requirement on the $D$ table.
+
+Suppose no such event exists. Then $c=s$, all layer-zero events
+have $A=a$, and none have $D=d$. In a realization in $H$, fix
+$u,v,w$ giving the target. Since $K_1$ has two values there are
+$v',w'$ with $C_1(v',w')=1-c$. We must have $B(u,v')=0$:
+otherwise $A_1(u)=a$ together with this value of $C_1$ would give
+the missing layer-one pair. Now use $u,v',w$. Layer zero forces
+$A=a$ and $C=s=c$. The response $D_{a,c}(u,w)$ is still $d$,
+a contradiction. This completes the support construction.
+
+\section*{A separating law}
+In $H$ take independent fair $U,V$ and $\Pr(W=1)=7/8$.
+Use
+\[
+ B=1-UV,\qquad A=U,\qquad C_0=W,\qquad C_1=1-VW,\qquad D=W .
+\]
+The only positive probabilities, in units of $1/32$, are
+\[
+\begin{array}{c|rrrrrrr}
+ BACD&0100&0111&1001&1010&1011&1110&1111\\ \hline
+ 32P&1&7&7&2&7&1&7
+\end{array}
+\]
+
+In any realization in $G$ on this support, $C_1(V)=0$ implies
+$C_0(V)=0$ almost surely. Indeed the event $1110$ guarantees
+positive probability of $U$ types with $A_1(U)=1$ and
+$D_{1,1}(U)=0$. An independent $V$ type with $C_1=0$ and $C_0=1$
+could not combine with such a type. Choosing $B=1$ would violate
+$B=A=1\Rightarrow C=1$, and choosing $B=0$ would force
+$A=C=1$ and $D=0$, forbidden in that layer.
+
+Every combination of $A_1(U)=1$ and $C_1(V)=0$ must therefore
+produce $0100$. Independence of $U,V$ gives
+\[
+ P(0100)\ \ge\ \Pr(A_1=1)\Pr(C_1=0)
+       \ \ge\ \Pr(B=1,A=1)P(1001).
+\]
+But $1/32<(8/32)(7/32)$. Thus $G$ cannot realize the displayed law,
+although it can realize its support.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.}
+M. M. Ansanelli, E. Wolfe and R. W. Spekkens,
+\href{https://arxiv.org/abs/2502.07891v3}{\emph{The observational
+partial order of causal structures with latent variables}},
+Section 8, fixed-cardinality question.
+\end{document}
