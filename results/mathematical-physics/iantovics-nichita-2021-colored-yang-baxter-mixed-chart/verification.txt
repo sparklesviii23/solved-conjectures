@@ -1,4 +1,4 @@
-$ python replay.py   (Python 3.15.2, no dependencies)
+$ python replay.py
 PASS Z/1, GF(3): 4 solutions by exhaustive search = 4 predicted
 PASS Z/2, GF(3): 9 solutions by exhaustive search = 9 predicted
 PASS Z/3, GF(3): 7 solutions by exhaustive search = 7 predicted
@@ -30,4 +30,27 @@ $ python unital_several_colours.py p n C
 3 1 3 unital solutions 44 structures 44 mismatches 0
 3 2 2 unital solutions 41 structures 41 mismatches 0
 
-$ tectonic paper.tex  -> paper.pdf (75255 bytes), 2026-12-14T19:24Z
+$ python general_characterization.py
+PASS GF(2): residual rule == type/label rule on all 512 value triples
+PASS GF(3): residual rule == type/label rule on all 2744 value triples
+PASS GF(5): residual rule == type/label rule on all 32768 value triples
+PASS GF(7): residual rule == type/label rule on all 195112 value triples
+PASS GF(3): residual rule == type/label rule on all 2744 value triples
+PASS GF(3), Z/1, 2 colours: 1302 solutions = 1302 characterized assignments (exhaustive)
+PASS GF(2): residual rule == type/label rule on all 512 value triples
+PASS GF(2), Z/2, 1 colours: 26 solutions = 26 characterized assignments (exhaustive)
+PASS GF(3): residual rule == type/label rule on all 2744 value triples
+PASS GF(3), Z/3, 1 colours: 126 solutions = 126 characterized assignments (exhaustive)
+ALL CHECKS PASSED
+
+$ python symbolic_table.py   (SymPy)
+PASS Bd(k1) then Be(k2): residuals are (k1+k2)*(-d3) and (k1+k2)*e3
+PASS   ... so: free if k1 + k2 = 0, otherwise d3 = e3 = 0 (U3 is N or 0)
+PASS Be(k1) then Bd(k2): single residual k1 e3 - k3 + k2 d3  (z1)
+PASS N then N: no residual (free)
+PASS N then Bd(k2): single residual e3  (z4)
+PASS Be(k1) then N: single residual d3  (z5)
+PASS zero value in any slot: no residual
+ALL CHECKS PASSED
+
+$ tectonic paper.tex  -> paper.pdf (81291 bytes), 2026-12-14T19:28Z

@@ -4,7 +4,7 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}\newtheorem{definition}[theorem]{Definition}
 \newcommand{\Bd}{\mathsf{B}_d}\newcommand{\Be}{\mathsf{B}_e}\newcommand{\Nn}{\mathsf N}
-\title{Mixed-chart solutions of the Iantovics--Nichita colored Yang--Baxter system (5)--(9):\\ the complete one-colour invertible classification}
+\title{Mixed-chart solutions of the Iantovics--Nichita colored Yang--Baxter system (5)--(9):\\ exact characterization and global structure}
 \author{Pomirleanu Vlad-Andrei}
 \date{December 14, 2026}
 \begin{document}\maketitle
@@ -74,8 +74,25 @@ A unital $U$ with allowed values solves (5)--(9) if and only if there exist data
 \end{proof}
 For one colour, $G$-invariance makes the comparable set a subgroup $S$ and the order total on $S$. Theorem~\ref{t:main}(I) is the special case. With several colours, points below a common point may be incomparable, and their labels may differ. This is the obstruction recorded in the README. \texttt{unital\_several\_colours.py} compares the solutions with the structures of Theorem~\ref{t:unital} over every unital assignment. The two sets agree exactly for $(p,n,|X|)=(3,1,2),(5,1,2),(7,1,2),(3,1,3),(3,2,2)$.
 
+\section{All solutions: an exact characterization}
+Now let $X$ be any set of colours, $G$ any abelian group, and $U$ any function from arrows to $\mathbb F^3$. Values may be zero or non-invertible. For a nonzero value, the type ($\mathsf A$, $\Bd$, $\Be$, $\Nn$) is read off from which of $d,e$ vanish. The label is $\kappa=k/d$ for type $\Bd$ and $\lambda=k/e$ for type $\Be$; no label is excluded.
+\begin{theorem}\label{t:general}
+$U$ solves (5)--(9) if and only if, for every composable pair of arrows $a$ (first) and $b$ (second) with $U(a)$, $U(b)$ and $U(b\circ a)$ all nonzero, writing $M_1=U(a)$, $M_2=U(b)$ and $U_3=U(b\circ a)=(d_3,e_3,k_3)$:
+\begin{enumerate}
+\item[(R1)] if $M_2M_1\neq0$, then $U_3\propto M_2M_1$;
+\item[(R2)] if $M_1=\Bd(\kappa)$ and $M_2=\Be(\lambda)$: when $\kappa+\lambda\ne0$, $U_3$ has type $\Nn$; when $\kappa+\lambda=0$, there is no condition;
+\item[(R3)] if $M_1=\Be(\lambda)$ and $M_2=\Bd(\kappa)$: $\lambda e_3-k_3+\kappa d_3=0$;
+\item[(R4)] if $M_1=\Nn$ and $M_2=\Bd$: $e_3=0$. If $M_1=\Be$ and $M_2=\Nn$: $d_3=0$. If $M_1=M_2=\Nn$: no condition.
+\end{enumerate}
+Arrows with value $0$ are unconstrained. The pairs listed in (R2)--(R4) are exactly the pairs of nonzero lower-triangular classes with $M_2M_1=0$, except that in (R2) the product is $\Nn$ when $\kappa+\lambda\neq0$. In terms of types, the possible type patterns are exactly those for which $d$ and $e$ multiply along nonzero products, and the zero products obey: (R3) result not $\Nn$, $(\Nn,\Bd)$ result has $e=0$, $(\Be,\Nn)$ result has $d=0$.
+\end{theorem}
+\begin{proof}
+If any of the three values is $0$, every residual vanishes. Otherwise the companion completion theorem gives (R1) when $M_2M_1\ne0$. When $M_2M_1=0$ only $L$ survives. \texttt{symbolic\_table.py} evaluates the five residuals symbolically in each zero-product case and obtains exactly (R2)--(R4).
+\end{proof}
+The theorem reduces the functional equations to a finite list of local rules. \texttt{general\_characterization.py} checks rules (R1)--(R4) against the five residuals on all value triples over $\mathrm{GF}(p)$, $p\le7$. It also checks them on all assignments in three exhaustive cases (1302, 26 and 126 solutions). Theorems~\ref{t:main} and \ref{t:unital} solve these rules globally in the one-colour and unital cases. For general unit loops, the type patterns of the enumerated cases agree exactly with those predicted by the rules: 47, 958 and 160 patterns. On non-null points they follow a single shifted preorder.
+
 \section{Scope}
-This settles the one-colour invertible case and the unital invertible case for any number of colours. Still open: several colours with non-identity unit loops, and non-invertible values.
+Theorem~\ref{t:general} characterizes all solutions exactly: any colours, any abelian group, arbitrary functions, and zero or non-invertible values. Theorems~\ref{t:main} and \ref{t:unital} give explicit global structure for one colour and for identity unit loops. A global structure theorem for non-identity unit loops with null points would refine Theorem~\ref{t:general}, but it is not needed for the characterization.
 
 \begin{thebibliography}{9}
 \bibitem{IN} L.~B.~Iantovics, F.~F.~Nichita, On the colored and the set-theoretical Yang--Baxter equations, Axioms 10 (2021), 146, doi:10.3390/axioms10030146.

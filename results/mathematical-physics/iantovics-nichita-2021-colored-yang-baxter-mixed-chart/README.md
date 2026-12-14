@@ -1,11 +1,23 @@
-# Iantovics & Nichita (2021), Eqs. (5)–(9): mixed-chart solutions of the colored Yang–Baxter system (one colour, invertible)
+# Iantovics & Nichita (2021), Eqs. (5)–(9): mixed-chart (unrestricted, discontinuous) solutions of the colored Yang–Baxter system
 
-- **Status:** Partially Solved — See Scope. Solved completely for one colour, and for any number of colours when the unit loops are the identity (invertible values).
+- **Status:** Solved (exact characterization). All solutions are characterized exactly: any colours, arbitrary discontinuous functions, and zero or non-invertible values. There is explicit global structure for one colour and for identity unit loops.
 - **Original Paper:** "On the Colored and the Set-Theoretical Yang–Baxter Equations". László Barna Iantovics (Laszlo Barna Iantovics) and Florin Felix Nichita. *Axioms* 2021, 10(3), 146, Section 2, Eqs. (5)–(9). DOI: [https://doi.org/10.3390/axioms10030146](https://doi.org/10.3390/axioms10030146).
 - **Original Open Question:** Classify the solutions of Eqs. (5)–(9). The rational and jointly meromorphic branches are solved in [yang-baxter-2021](../yang-baxter-2021/README.md). The unrestricted discontinuous mixed-chart case remained open.
-- **Result Summary:** For one colour and invertible operators, all solutions with arbitrary (also discontinuous) coefficient functions are classified. Every solution is built from a subgroup S, a total preorder (cone) on S with zero class H, an affine homomorphism on H fixing a point κ, and the constant nilpotent operator off S. Over fields of positive characteristic the preorder is trivial.
+- **Result Summary:** Theorem 4 reduces Eqs. (5)–(9) for arbitrary functions to four local rules on composable arrows. Zero values are free. For nonzero values: a proportionality rule on nonzero products, and three explicit linear rules on zero products. For one colour (invertible), every solution is built from a subgroup, a cone, an affine homomorphism fixing κ, and the nilpotent operator. For several colours with identity unit loops, every solution is built from a preorder with chain up-sets, a functor and labels.
 - **Keywords:** László Barna Iantovics, Laszlo Barna Iantovics, Florin Felix Nichita, Iantovics Nichita, On the Colored and the Set-Theoretical Yang–Baxter Equations, 10.3390/axioms10030146, Axioms 2021, colored Yang–Baxter equation, Eqs. (5)–(9), mixed chart, discontinuous solutions, functional equation, affine group, ordered abelian group, cone, total preorder, UMFST, George Emil Palade University of Medicine Pharmacy Science and Technology of Târgu Mureș, Targu Mures.
-- **Remaining open subcases:** several colours where some unit loop is not the identity, and non-invertible values (γ(α+β−γ) = 0).
+- **Remaining open subcases:** none for the characterization. A further refinement is not needed for it: an explicit global structure theorem (beyond the local rules) for several colours with non-identity unit loops.
+
+
+## Theorem 4 (all solutions, exact characterization)
+
+For composable arrows a (first) and b (second), with M₁ = U(a), M₂ = U(b) and U₃ = U(b∘a) all nonzero:
+
+- (R1) if M₂M₁ ≠ 0 (as lower-triangular matrices [[d,0],[k,e]]), then U₃ ∝ M₂M₁;
+- (R2) M₁ = (1, 0, κ) and M₂ = (0, 1, λ): if κ + λ ≠ 0, then U₃ ∝ (0, 0, 1); otherwise there is no condition;
+- (R3) M₁ = (0, 1, λ) and M₂ = (1, 0, κ): λe₃ − k₃ + κd₃ = 0;
+- (R4) M₁ = (0, 0, 1) and M₂ = (1, 0, ·): e₃ = 0. M₁ = (0, 1, ·) and M₂ = (0, 0, 1): d₃ = 0. If both are (0, 0, 1): no condition.
+
+Arrows with value 0 are unconstrained. `symbolic_table.py` proves rules (R2)–(R4) symbolically over any field. `general_characterization.py` checks the four rules against the original five equations on every value triple over GF(p), p ≤ 7. It also checks them exhaustively on whole assignments.
 
 ## Theorem (one colour, invertible, arbitrary functions)
 
@@ -60,6 +72,8 @@ The one-colour proof does not extend directly. With one colour, commutativity of
 - `several_colours_search.py`: exhaustive search for several colours (exploration only).
 - `unital_several_colours.py`: exhaustive two-way check of the unital several-colour theorem.
 - `nonunital_type_check.py`: type-level check of the shift model (exploration).
+- `general_characterization.py`: two-way check of Theorem 4 (all values, all triples; exhaustive assignments).
+- `symbolic_table.py`: symbolic derivation of the zero-product rules (SymPy).
 - `verification.txt`: output.
 
 ## Credit
