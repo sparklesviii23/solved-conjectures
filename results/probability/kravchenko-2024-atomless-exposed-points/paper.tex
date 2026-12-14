@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pth}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\title{An exposed coherent distribution must have an atom}
+\author{Kravchenko, Section 1 \quad / \quad 110}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Fix $0<p<1$. If a law of two conditional expectations of the
+same Bernoulli$(p)$ variable uniquely maximizes a continuous linear
+score $\nu\mapsto\int f\,d\nu$ among such laws, it has a point mass.
+In fact the argument works for a bounded Borel score whenever the
+maximum is attained.
+\end{theorem}
+
+The proof uses paths of observations that alternately share the
+first and the second coordinate. A path need not have an invariant
+probability law under the shift. We keep the change of mass under
+each shift. This allows both path endpoints and recurrence to be
+treated without an assumption of stationarity.
+
+\section{Calibrated measures and the fixed mean}
+Call a finite positive measure $m$ on triples $(x,y,b)$ in
+$[0,1]^2\times\{0,1\}$ calibrated if
+\[
+  \int (b-x)u(x)\,dm=\int (b-y)v(y)\,dm=0
+\]
+for all bounded Borel $u,v$. A calibrated probability with
+$\int b\,dm=p$ projects onto an element of $C_p$ by taking the
+two coordinate sigma-fields. Conversely the joint law of two
+forecasts and the bit is calibrated by iterated expectation.
+
+Suppose a unique maximizing projection is atomless and take a
+calibrated probability $m$ realizing it. Let $F(t)$ be the supremum
+of the score over calibrated probabilities with bit mean $t$.
+It is finite and concave on $[0,1]$ by mixing measures, with all
+means available. Choose a supporting slope $\lambda$ at $p$ and set
+\[
+       g(x,y,b)= f(x,y)-F(p)-\lambda(b-p).
+\]
+Its integral is nonpositive on every finite calibrated measure
+and zero on $m$. A calibrated probability with zero integral of
+$g$ will be called optimal for this supporting line. At mean $p$
+it gives a maximizing projection.
+
+\paragraph{An exclusion.}
+No nonzero calibrated submeasure of $m$ can be an integral of
+nonzero calibrated measures with countable support. Indeed decompose
+$m$ into that integral and its positive remainder, also calibrated.
+Normalize each nonzero component to a probability, using its mass
+as mixing weight. Almost every component must be optimal for the
+supporting line. If any optimal countably supported component has
+mean $p$, this contradicts uniqueness of the atomless projection.
+Otherwise take one such component with mean strictly on one side
+of $p$. There must be an optimal component with mean on the other
+side, since the average is $p$ (choose the first from a side of
+positive mixing weight). A mixture of the two gives a maximizer
+with an atom at mean $p$, again impossible.
+
+\section{Paths and their change of measure}
+Regard the two copies of $[0,1]$ as disjoint vertex sets. Orient
+a triple from $x$ to $y$ when $b=1$ and from $y$ to $x$ when
+$b=0$. Let $O$ and $I$ be the tail and head marginals of this
+edge measure. At a first-side vertex $x$, the outgoing and incoming
+fractions of the incident mass are $x,1-x$. At a second-side
+vertex $y$ they are $1-y,y$. Thus on the two open intervals
+\[
+     O=k I,\qquad
+     k(x)=x/(1-x)\quad\text{or}\quad k(y)=(1-y)/y,
+\]
+respectively. At an endpoint only one orientation has mass.
+
+Construct a law $\Pth$ on paths with a distinguished edge $e_0$
+of law $m$. From its head continue with the conditional outgoing
+edge given that tail vertex. From its tail continue backward with
+the conditional incoming edge given that head vertex. Repeat with
+independent choices given the current vertex, stopping at boundary
+vertices. These kernels exist on the standard Borel spaces here.
+The two vertex marginals are equivalent in the interior, so the
+conditional choices are defined almost surely at every step.
+Paths have consecutive integer indices containing zero. Missing
+indices may be encoded by a cemetery symbol.
+
+The partial shift $T$ moves the distinguished position to the
+next edge, when present. Its inverse moves to the previous one.
+At a vertex joining $e_{i-1}$ to $e_i$ write $k_i$ for its ratio
+above. Set $w_0=1$, $w_i/w_{i-1}=k_i$ whenever both edges exist.
+For $D_i$ the event that position $i$ exists, we have
+\begin{equation}\label{transport}
+ (T^i)_*(w_i\,\Pth|_{D_i})=\Pth|_{D_{-i}}.
+\end{equation}
+For $i=1$, at the joining vertex the two conditional edges are
+drawn from the incoming and outgoing kernels. Centering at the
+earlier edge uses marginal $I$ there, while centering at the later
+edge uses $O$. The factor $k_1$ changes the former to the latter.
+All other path conditionals agree by construction. This verifies
+the identity on cylinders and hence on the path space. Inversion
+and iteration prove it for every integer. In particular shifts
+preserve null sets on their domains.
+
+\paragraph{Recurrence.}
+There is no positive-measure set $E$ whose translates
+$T^i(E\cap D_i)$ have uniformly bounded multiplicity, say $K$.
+Otherwise, by \eqref{transport} projected to the central edge,
+\[
+  \int_E \left(\sum_{i:e_i\ {\rm exists}} w_i\,\delta_{e_i}\right)
+                 d\Pth\ \le K m .
+\]
+Thus almost every path in $E$ gives a finite nonzero countably
+supported measure in parentheses. It is calibrated: at each join
+the two incident contributions have the prescribed ratio, and a
+terminal vertex has the prescribed single bit. Absolute summability
+allows one to sum over repeated visits. Dividing by $K$ contradicts
+the exclusion in Section 1.
+
+The sets with a first or last edge at position zero have disjoint
+translates. Therefore paths are almost surely bi-infinite. In
+particular no positive set can be wandering for $T^2$, since its
+even translates would be disjoint and so would its odd translates.
+It follows that any finite measurable $Z$ with $Z\circ T^2\le Z$
+almost surely satisfies equality almost surely. For each rational
+$r$ the set $\{Z>r>Z\circ T^2\}$ has disjoint even translates,
+after removing a shift-invariant null set of exceptions.
+
+\paragraph{Both signs occur.}
+Write $e_i=(x_i,y_i,b_i)$ and set
+\[
+        h_i=1/w_{i-1}-1/w_{i+1}.
+\]
+The sign of $h_i$ is that of $x_i-y_i$ for either orientation:
+multiply by $w_i$ and use $k_i-1/k_{i+1}$.
+On any invariant event, the law of $e_0$ restricted to that event
+is a calibrated submeasure by \eqref{transport} at $i=1$.
+Indeed its outgoing vertex marginal is $k$ times its incoming one.
+Thus on the event that all $h_i\ge0$, the integral of $x_0-y_0$
+vanishes, so the projected law lies on the diagonal. Such a
+calibrated measure is a mixture of the laws at $(x,x)$ with bit
+probability $x$, contrary to the exclusion unless the event is null.
+The same applies to all $h_i\le0$. Both signs therefore occur
+on almost every path. There is also almost surely a positive $h_i$
+followed by a negative $h_j$: a last negative index, if present,
+would give a wandering set when shifted to zero.
+
+\section{Finite changes on a path}
+Choose indices $i,j$ with $h_i>0$ and $h_j<0$, in either order.
+Set $l_i=1/h_i$, $l_j=-1/h_j$, and all other $l_n=0$. Define
+\[
+ z_n=\sum_{s<n}h_s l_s,\qquad d_n=z_n+l_n/w_{n-1},\qquad
+ \rho=\sum_n\big[w_n d_n\,\delta_{e_n}
+                      +l_n\,\delta_{\bar e_n}\big],
+\]
+where $\bar e_n=(x_n,y_n,1-b_n)$. This signed change has finite
+support because the jumps in $z_n$ sum to zero. It satisfies both
+calibration equations. At the join just before $e_n$ the required
+balance is
+\[
+      w_n d_n+l_{n-1}=k_n(w_{n-1}d_{n-1}+l_n).
+\]
+It follows from $d_n-d_{n-1}=l_n/w_{n-1}-l_{n-1}/w_n$.
+If $i<j$ then $z_n\ge0$ throughout, so $\rho$ is a nonzero
+positive calibrated measure. Also allow a single change at an
+index $n$ with $h_n=0$: take $l_n=1$ and all other $l$ zero.
+The same formulas apply with all $z$ zero, and this change is
+positive and calibrated.
+
+\paragraph{Localization.}
+Each negative contribution can occur only at an original edge,
+with magnitude at most $w_n$ because $z_n\ge-1$.
+For fixed $i,j$, integrate these changes over a measurable set
+$E$ of paths with the indicated signs and bounded total change
+$\sum_n(w_n|d_n|+l_n)$. By \eqref{transport} the integrated
+negative part is bounded by $(|i-j|+1)m$.
+Consequently
+\begin{equation}\label{variation}
+       m+\epsilon\int_E \rho\,d\Pth
+\end{equation}
+is a finite positive calibrated measure for sufficiently small
+$\epsilon>0$. If $\int g\,d\rho$ were positive on a set of positive
+probability, one could restrict to a set with bounded total change
+and obtain a positive integral of $g$ in \eqref{variation}.
+Therefore $\int g\,d\rho\le0$ almost surely for every such pair or single change.
+All choices can be treated simultaneously because there are countably
+many.
+
+\begin{lemma}\label{ties}
+Let $G(x,y,b)=f_0(x,y)+\alpha b$ be bounded and measurable.
+If every pair or single change above has nonpositive integral of $G$
+almost surely, all those integrals are zero almost surely.
+\end{lemma}
+\begin{proof}
+Use $G_n=G(e_n)$, $\bar G_n=G(\bar e_n)$, and define two-sided
+partial sums by $P_0=0$ and $P_{n+1}-P_n=w_n G_n$.
+Summation by parts gives
+\[
+    \int G\,d\rho
+      =\sum_n l_n(k_n G_n+\bar G_n-h_n P_{n+1}).
+\]
+For $h_n\ne0$ put
+$Q_n=(k_n G_n+\bar G_n)/h_n-P_{n+1}$.
+The pair inequality is $Q_i\le Q_j$ for every positive $h_i$
+and negative $h_j$. Thus
+\[
+      D=\sup_{h_i>0} Q_i\quad\text{is finite},\qquad
+      k_n G_n+\bar G_n\le h_n(D+P_{n+1})\quad(h_n\ne0).
+\]
+For a zero $h_n$ we also need $k_n G_n+\bar G_n\le0$.
+This follows immediately from the single change at that index.
+
+The choice of $D$ is measurable and transforms consistently under
+the shift. On moving the origin to index one the new weights are
+$w_{n+1}/w_1$, the new $h$ values are $w_1 h_{n+1}$ and the new
+partial sums are $(P_{n+1}-P_1)/w_1$. Thus the new supremum is
+$(D+P_1)/w_1$. It follows that
+\[
+  Z_n=(D+P_n)(1/w_{n-1}+1/w_n)
+       \quad\text{satisfies}\quad Z_n=Z_0\circ T^n .
+\]
+This is a finite measurable process. The preceding inequalities give
+\[
+ Z_{n+1}-Z_n=(1+k_n)G_n-h_n(D+P_{n+1})
+      \le G_n-\bar G_n=\alpha(2b_n-1).
+\]
+The right sides cancel in consecutive pairs as the bits alternate.
+Hence $Z_0\circ T^2\le Z_0$. Recurrence gives equality almost surely.
+Each of the two consecutive inequalities must then be an equality,
+and the same holds at all indices by nonsingularity.
+Substitution in the summation by parts formula leaves
+$D\sum_n h_n l_n=0$.
+\end{proof}
+
+\section{Restoring the mean}
+Apply Lemma \ref{ties} first with $G=g$. Thus almost surely every
+pair or single change has zero integral of $g$. Take one positive
+pair change with $i<j$, which exists by Section 2. After normalization
+it gives a finitely supported probability $\sigma$ optimal for the
+supporting line. Its mean $p_*$ cannot equal $p$, by the assumed
+uniqueness. Set $\xi=\operatorname{sign}(p_*-p)$.
+
+There cannot be \emph{any} calibrated probability optimal for the
+supporting line with mean strictly on the other side of $p$ from
+$p_*$. Mixing it with $\sigma$ would give an optimizer at $p$
+with a point mass. It follows that for each of the changes
+\[
+                   \int \xi(b-p)\,d\rho\ge0
+                   \quad\text{almost surely}.
+\]
+Indeed, if a strict negative value occurred on a set of positive
+probability, localize as in \eqref{variation}. The resulting positive
+measure still has zero integral of $g$, and after normalization its
+mean lies strictly on the forbidden side.
+
+Apply Lemma \ref{ties} a second time with $G=-\xi(b-p)$.
+All changes must have zero integral of $b-p$ almost surely.
+In particular one can now take a positive finite pair change of
+zero integral for both $g$ and $b-p$. Its normalization is a
+maximizer at the required mean with finite support. This final
+contradiction proves the theorem.
+\hfill$\square$
+
+\paragraph{Source and scope.}
+Egor Kravchenko, \href{https://arxiv.org/abs/2405.04375}
+{\emph{Coherent distributions: Hilbert space approach and duality}},
+Section 1, the question before Theorem 1.1. The conclusion concerns
+exposed points. It does not assert that every exposed law is purely
+atomic or that every extreme law has an atom.
+\end{document}
