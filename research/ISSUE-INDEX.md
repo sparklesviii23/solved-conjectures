@@ -60,5 +60,7 @@ Where multiple catalog entries share one proof project, their individual landing
 | 1031 | [Lemke square and order-eight Lemke graph products](../results/graph-theory/lemke-square/README.md) | [#60](https://github.com/sparklesviii23/solved-conjectures/issues/60) | Completed at the stated finite scope |
 | 1032 | [Doppelgangers and Lemke graphs: Conjectures 7–9](../results/graph-theory/doppelgangers-and-lemke-graphs/README.md) | [#61](https://github.com/sparklesviii23/solved-conjectures/issues/61) | 7 and 8 proved; 9 disproved and corrected |
 | 1033 | [Bermond’s Lobster Conjecture: maximum degree four](../results/graph-theory/bermond-degree-four/README.md) | [#59](https://github.com/sparklesviii23/solved-conjectures/issues/59) | Maximum degree four proved; higher degrees open |
+| 1034 | [Single-lamination log-concavity in a polygon](../results/combinatorics/single-lamination-log-concavity/README.md) | [#63](https://github.com/sparklesviii23/solved-conjectures/issues/63) | Written proof for the polygon case |
+| 1035 | [Cut complexes of circular and Möbius ladders: Question 9.2](../results/graph-theory/ladder-cut-complexes-question-9-2/README.md) | [#64](https://github.com/sparklesviii23/solved-conjectures/issues/64) | Both parts answered for at least five rungs |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).
