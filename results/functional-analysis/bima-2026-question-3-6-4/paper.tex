@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathcal F_p}
+\newcommand{\spn}{\overline{\operatorname{span}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Closed intersections in Lipschitz free $p$-spaces}\\[4pt]
+B\'ima, Question 3.6.4 \quad / \quad 157
+\end{center}
+
+\paragraph{Theorem.}
+Let $(M,d,0)$ be a complete pointed metric space, $0<p\le1$, and
+$F(A)=\spn\{\delta_x:x\in A\}\subseteq\F(M)$.
+For every nonempty family of closed sets $K_\alpha$,
+\[
+                 \bigcap_\alpha F(K_\alpha)
+                      = F\left(\bigcap_\alpha K_\alpha\right).
+\]
+In particular this answers the decreasing-sequence question.
+Adjoining $0$ to each set does not affect either side, since $\delta_0=0$.
+Assume this has been done and put $K=\bigcap_\alpha K_\alpha$.
+
+\paragraph{Cutoff operators.}
+Use the defining property that a Lipschitz map from $M$ into a $p$-Banach
+space, vanishing at $0$, induces a bounded linear map on $\F(M)$ with
+the same norm as its Lipschitz constant. Also
+$\|\delta_x-\delta_y\|=d(x,y)$.
+If $h$ is bounded and Lipschitz with bounded support, multiplication
+$T_h\delta_x=h(x)\delta_x$ is bounded. Indeed suppose $h(x)\ne0$
+and $d(x,0)\le R$ on the support. Write the difference as
+\[
+  h(y)(\delta_x-\delta_y)+(h(x)-h(y))\delta_x .
+\]
+The $p$-triangle inequality gives an operator norm bound
+$(\|h\|_\infty^p+(R\operatorname{Lip}h)^p)^{1/p}$, by interchanging
+points if necessary. Multiplication preserves every $F(A)$ and sends
+it into $F(A\cap\operatorname{supp}h)$, by the generators and closure.
+Products of such operators correspond to products of the functions.
+
+\paragraph{Approximation on successively smaller neighborhoods.}
+Fix $u\in\bigcap_\alpha F(K_\alpha)$ and $\varepsilon>0$.
+First one may approximate $u$ within
+any prescribed positive error by a vector in all the same spaces
+supported in a bounded ball. Use a multiplier equal to one on the
+ball of radius $R$, zero beyond $2R$ and linear in the distance to
+zero in between. The bound above is uniform in $R$ and these operators
+converge strongly to the identity on the dense finite span, hence
+everywhere. Apply this preliminary approximation with error less than
+$\varepsilon$, relabel the bounded vector $u_0$, and let $C_0$ be its
+closed supporting ball of radius $R_0$.
+
+At step $j\ge1$ put $r_j=2^{-j}$ and choose a finite
+set $P_j$ containing $0$ so that multiplication by
+\[
+                h_j(x)=\max\{0,1-d(x,P_j)/r_j\}
+\]
+gives $u_j=T_{h_j}u_{j-1}$ with
+$\|u_j-u_{j-1}\|^p<2^{-j}\varepsilon^p$.
+
+At every step $u_{j-1}\in F(C_0)$, so approximate it by a finite
+combination $v$ on $C_0$ and use its points together with $0$ for $P_j$.
+Then $T_{h_j}v=v$ and $\|T_{h_j}\|^p\le 1+((R_0+r_j)/r_j)^p$.
+This bound was known before choosing the approximation, so
+$\|u_j-u_{j-1}\|^p\le(1+\|T_{h_j}\|^p)\|u_{j-1}-v\|^p$ gives
+the stated choice.
+
+The limit $u_*$ exists by completeness, belongs to every $F(K_\alpha)$,
+and satisfies $\|u_*-u\|^p\le2\varepsilon^p$.
+It also belongs to each $F(C_j)$ where
+\[
+ C_j=C_{j-1}\cap\{x:d(x,P_j)\le r_j\}.
+\]
+Put $C=\bigcap_j C_j$. Any sequence $x_j\in C_j$ has a convergent
+subsequence with limit in $C$. Indeed each tail from index $l$ lies
+in finitely many closed $r_l$-balls. Diagonal extraction gives a Cauchy
+subsequence and the sets are closed in the complete space.
+This also gives compactness of $C$. No assertion about membership
+in $F(C)$ has been used.
+
+\paragraph{Removal outside $K$.}
+Fix $a>0$. The compact set $C\cap\{d(x,K)\ge a\}$ is covered by
+finitely many open sets of the form $\{d(x,K_\alpha)>b\}$, with
+$b>0$ possibly different for each. Denote their union by $O$.
+For all sufficiently large $j$,
+\[
+                      C_j\cap\{d(x,K)\ge a\}\subseteq O ,
+\]
+since otherwise the subsequence property gives a point in the compact
+set outside $O$. Choose a bounded-support Lipschitz function $\psi$
+equal to one on $C_0$. For each of the finitely many sets use
+$h=\psi\max(0,1-d(x,K_\alpha)/b)$. This multiplier fixes $u_*$
+because $T_\psi u_*=u_*$ and $h=\psi$ on $K_\alpha$.
+The product of these multipliers, with $T_\psi$ included also for
+an empty cover, fixes $u_*$ and vanishes on $O$. Applying the product
+to approximations in $F(C_j)$ proves
+\[
+                       u_*\in F(\{x:d(x,K)<a\}).                 \tag{1}
+\]
+Indeed the image of each generator at distance at least $a$ is zero.
+
+\paragraph{Uniform quotient bound.}
+Write $Q:\F(M)\to \F(M)/F(K)$ for the quotient map. This quotient
+is a $p$-Banach space and $\|Q\delta_x\|\le d(x,K)$.
+Let $\chi_a$ be one at distances at most $a$ from $K$, zero at
+distances at least $2a$, and linear in between. Even when $K$ is
+unbounded the maps
+\[
+                      x\longmapsto\chi_a(x)Q\delta_x
+\]
+have Lipschitz constants at most $(1+2^p)^{1/p}$, by the same
+two-term estimate using $d(x,K)\le2a$ at a nonzero factor.
+Their linearizations $S_a$ converge strongly to zero as $a\downarrow0$,
+first on generators and then by uniform boundedness on the entire
+space. But (1) gives $S_a u_*=Q u_*$ for every $a$. Hence
+$Q u_*=0$. Letting $\varepsilon\downarrow0$ gives $u\in F(K)$.
+The reverse inclusion follows by monotonicity.
+
+\medskip\noindent J. B\'ima, \emph{Lipschitz Structure of Banach Spaces},
+Question 3.6.4, p. 89.
+\url{https://dspace.cuni.cz/handle/20.500.11956/207701}.
+\end{document}
