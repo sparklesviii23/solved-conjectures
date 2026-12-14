@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Pseudomonotonicity under composition with a bounded linear operator\\
+\large A note related to M.~Bogdan, Math.\ Slovaca (2022), doi:10.1515/ms-2022-0107}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 14, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a bounded linear operator $L$ and a pseudomonotone operator $T$ in the sense of Br\'ezis, the composition $L^{*}\circ T\circ L$ is always pseudomonotone, and the same holds for Ky Fan hemicontinuity. For the one-sided compositions in an infinite-dimensional real Hilbert space $H$ we give exact descriptions. The operator $L\circ T$ is pseudomonotone for every bounded pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda>0$ and $C$ compact, or $L=0$. The operator $T\circ L$ is pseudomonotone for every bounded continuous pseudomonotone $T$ if and only if $L=\lambda I+C$ with $\lambda\ge 0$ and $C$ compact. Without continuity of $T$, the same description holds for $\lambda>0$; the case of a nonzero compact $L$ remains open.
+\end{abstract}
+
+\section{Definitions}
+Let $X$ be a real Banach space and $K\subseteq X$ nonempty and convex. Following Bogdan, an operator $F:K\to X^{*}$ is
+\emph{pseudomonotone} if, whenever $(x_n)\subset K$, $x_n\rightharpoonup x\in K$ and $\limsup_n\ip{F x_n}{x_n-x}\le 0$, then
+$\liminf_n \ip{F x_n}{x_n-y}\ge \ip{Fx}{x-y}$ for all $y\in K$. It is \emph{Fan-hemicontinuous} if for every $y\in K$ the map $x\mapsto \ip{Fx}{x-y}$ is weakly sequentially lower semicontinuous on $K$. A map is \emph{bounded} if it maps bounded sets to bounded sets. In a Hilbert space we identify $H^{*}=H$; $\mathcal K(H)$ denotes the compact operators.
+
+\section{The two-sided composition}
+\begin{theorem}\label{t:two}
+Let $X,Y$ be real Banach spaces, $L:Y\to X$ bounded linear, $K\subseteq X$ convex, $D\subseteq Y$ convex with $L(D)\subseteq K$, and $F:K\to X^{*}$. If $F$ is pseudomonotone (respectively Fan-hemicontinuous), then $G=L^{*}\circ F\circ L:D\to Y^{*}$ is pseudomonotone (respectively Fan-hemicontinuous).
+\end{theorem}
+\begin{proof}
+For $u,w\in D$ we have $\ip{G u}{u-w}=\ip{F(Lu)}{Lu-Lw}$. A bounded linear map is weak-to-weak continuous, so $u_n\rightharpoonup u$ in $D$ gives $Lu_n\rightharpoonup Lu$ in $K$. The hypothesis $\limsup\ip{Gu_n}{u_n-u}\le 0$ is the hypothesis for $F$ along $x_n=Lu_n$, and the conclusion for $F$ at the points $y=Lw\in K$ is the conclusion for $G$. The Fan case is identical without the hypothesis.
+\end{proof}
+The same argument applies verbatim to nets, so topological pseudomonotonicity is preserved too. This observation is elementary; it underlies the standard device of restricting a pseudomonotone operator to a subspace with a stronger norm.
+
+\section{Linear operators in Hilbert space}
+\begin{lemma}\label{l:lin}
+Let $A\in B(H)$ and $q(z)=\ip{Az}{z}$. If some weakly null sequence $(z_n)$ satisfies $q(z_n)\to -c<0$, then $A$ is not pseudomonotone on $H$. If $\liminf q(z_n)\ge0$ for every weakly null sequence, then $A$ is pseudomonotone on $H$.
+\end{lemma}
+\begin{proof}
+For $x_n=x+z_n$ with $z_n\rightharpoonup0$ we have the exact expansion
+$\ip{Ax_n}{x_n-y}=\ip{Ax}{x-y}+\ip{Ax}{z_n}+\ip{Az_n}{x-y}+q(z_n)$, and the middle two terms tend to $0$.
+If $q(z_n)\to-c<0$, take $x=y=0$: the hypothesis holds and the conclusion $-c\ge0$ fails. Conversely, the hypothesis reads $\limsup q(z_n)\le0$ and the conclusion reads $\liminf q(z_n)\ge 0$.
+\end{proof}
+
+\begin{lemma}\label{l:scalar}
+Let $H$ be infinite-dimensional and $M\in B(H)\setminus(\mathbb R I+\mathcal K(H))$. There is an orthogonal projection $P$ and a weakly null sequence $(z_n)$ with $\ip{MPz_n}{z_n}\le -1$ for all $n$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} We claim there is $\varepsilon>0$ such that every closed subspace $V$ of finite codimension contains a unit vector $v$ with $\operatorname{dist}(Mv,\mathbb R v)>\varepsilon$. Otherwise, for each $\varepsilon>0$ there is such a $V$ with $\|Mv-\mu(v)v\|\le\varepsilon$ for all unit $v\in V$, where $\mu(v)=\ip{Mv}{v}$. For orthonormal $u,v\in V$, apply this to $(u+v)/\sqrt2$: with $\mu'=\mu((u+v)/\sqrt2)$ we get $\|(\mu(u)-\mu')u+(\mu(v)-\mu')v\|\le(2+\sqrt2)\varepsilon$, hence $|\mu(u)-\mu(v)|\le 7\varepsilon$. For arbitrary unit $u,v\in V$ choose a unit $w\in V$ orthogonal to both; then $|\mu(u)-\mu(v)|\le14\varepsilon$. Fix a unit $v_0\in V$ and $\lambda_\varepsilon=\mu(v_0)$. Then $\|(M-\lambda_\varepsilon I)P_V\|\le15\varepsilon$, while $(M-\lambda_\varepsilon I)(I-P_V)$ has finite rank. Thus $\operatorname{dist}(M-\lambda_\varepsilon I,\mathcal K(H))\le15\varepsilon$. Since $|\lambda_\varepsilon|\le\|M\|$, a limit point $\lambda$ of $\lambda_\varepsilon$ as $\varepsilon\to0$ gives $M-\lambda I\in\mathcal K(H)$, a contradiction.
+
+\emph{Step 2.} Choose unit vectors $e_n$ inductively. Let $V_n$ be the orthogonal complement of the finite set $\{e_k,w_k,M^{*}e_k,M^{*}w_k:k<n\}$, take $e_n\in V_n$ as in Step 1, and write $Me_n=\alpha_n e_n+\beta_n w_n$ with $w_n\perp e_n$ a unit vector and $\beta_n>\varepsilon$. Then $\{e_n,w_n\}$ is orthonormal: for $k<n$, $e_n\perp e_k,w_k$ by construction, and $\ip{w_n}{e_k}$, $\ip{w_n}{w_k}$ are multiples of $\ip{Me_n}{e_k}=\ip{e_n}{M^{*}e_k}=0$ and $\ip{Me_n}{w_k}=\ip{e_n}{M^{*}w_k}=0$.
+Let $P$ be the orthogonal projection onto $\overline{\operatorname{span}}\{e_n\}$ and $z_n=e_n+t w_n$ with $t=-(\|M\|+1)/\varepsilon$. Then $(z_n)$ is weakly null, $MPz_n=Me_n$, and $\ip{MPz_n}{z_n}=\alpha_n+t\beta_n\le\|M\|-(\|M\|+1)=-1$.
+\end{proof}
+
+\begin{lemma}\label{l:weak}
+Let $T:H\to H$ be bounded and pseudomonotone, and let $x_n\rightharpoonup x$ with $\limsup\ip{Tx_n}{x_n-x}\le0$. Then $\ip{Tx_n}{x_n-x}\to0$ and $Tx_n\rightharpoonup Tx$.
+\end{lemma}
+\begin{proof}
+With $y=x$ the conclusion gives $\liminf\ip{Tx_n}{x_n-x}\ge0$. Let $\eta$ be a weak cluster point of the bounded sequence $(Tx_n)$ along a subsequence. The hypothesis passes to subsequences, so for every $y\in H$ we get $\ip{\eta}{x-y}=\lim\ip{Tx_{n_k}}{x_{n_k}-y}\ge\ip{Tx}{x-y}$. Since $y$ is arbitrary, $\eta=Tx$.
+\end{proof}
+
+\section{One-sided compositions}
+Let $H$ be an infinite-dimensional real Hilbert space and $L\in B(H)$.
+\begin{theorem}\label{t:left}
+$L\circ T$ is pseudomonotone for every bounded pseudomonotone $T:H\to H$ if and only if $L=\lambda I+C$ with $\lambda>0$ and $C\in\mathcal K(H)$, or $L=0$. The same holds if $T$ ranges only over bounded continuous pseudomonotone operators.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency.} The case $L=0$ is clear. Let $L=\lambda I+C$ with $\lambda>0$, and let $x_n\rightharpoonup x$ with $\limsup\ip{LTx_n}{x_n-x}\le0$. The sequence $(Tx_n)$ is bounded, so every subsequence of $(CTx_n)$ has a norm-convergent subsequence, hence $\ip{CTx_n}{x_n-x}\to0$. Therefore $\limsup\ip{Tx_n}{x_n-x}\le0$. By Lemma~\ref{l:weak}, $Tx_n\rightharpoonup Tx$, so $CTx_n\to CTx$ in norm and $\ip{CTx_n}{x_n-y}\to\ip{CTx}{x-y}$. Pseudomonotonicity of $T$ then gives $\liminf\ip{LTx_n}{x_n-y}\ge\lambda\ip{Tx}{x-y}+\ip{CTx}{x-y}$.
+
+\emph{Necessity.} Each test operator below is bounded, continuous and pseudomonotone. (i) If $L\notin\mathbb R I+\mathcal K(H)$, take $T=P$ from Lemma~\ref{l:scalar} with $M=L$; $P$ is monotone, and $LP$ fails Lemma~\ref{l:lin}. (ii) If $L=\lambda I+C$ with $\lambda<0$, take $T=I$ and an orthonormal sequence $z_n$; then $\ip{Lz_n}{z_n}\to\lambda<0$. (iii) If $L=C\ne0$ is compact, take $T(x)=\|x\|x$, the gradient of the convex function $\|x\|^3/3$. Pick $x$ with $Cx\neq0$, an orthonormal sequence $z_n\perp x$, and $x_n=x+z_n$. Then $\|x_n\|=a:=\sqrt{\|x\|^2+1}>b:=\|x\|$ and $Cx_n\to Cx$. The hypothesis holds because $\ip{a\,Cx_n}{z_n}\to0$. For $y=x+Cx/\|Cx\|^2$ the left side of the conclusion tends to $a\ip{Cx}{x-y}=-a$, while the right side is $-b>-a$.
+\end{proof}
+
+\begin{theorem}\label{t:right}
+$T\circ L$ is pseudomonotone for every bounded continuous pseudomonotone $T:H\to H$ if and only if $L=\lambda I+C$ with $\lambda\ge0$ and $C\in\mathcal K(H)$. For $\lambda>0$, $T\circ L$ is pseudomonotone for every bounded pseudomonotone $T$, continuous or not.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency, $\lambda>0$.} Let $x_n\rightharpoonup x$ and $u_n=Lx_n\rightharpoonup u=Lx$. Since $\lambda(x_n-y)=L(x_n-y)-C(x_n-y)$,
+\[\ip{T(u_n)}{x_n-y}=\lambda^{-1}\ip{T(u_n)}{u_n-Ly}-\lambda^{-1}\ip{T(u_n)}{C(x_n-y)}.\]
+With $y=x$ the last term tends to $0$, because $T(u_n)$ is bounded and $C(x_n-x)\to0$ in norm. So the hypothesis for $T\circ L$ gives the hypothesis for $T$ along $u_n$. By Lemma~\ref{l:weak}, $T(u_n)\rightharpoonup T(u)$, so the last term tends to $\lambda^{-1}\ip{Tu}{C(x-y)}$. Pseudomonotonicity of $T$ gives $\liminf\ip{T(u_n)}{u_n-Ly}\ge\ip{Tu}{u-Ly}$. Combining, the limit inferior is at least $\lambda^{-1}\ip{Tu}{L(x-y)-C(x-y)}=\ip{Tu}{x-y}$.
+
+\emph{Sufficiency, $\lambda=0$, continuous $T$.} Here $Cx_n\to Cx$ in norm, so $T(Cx_n)\to T(Cx)$ in norm and $\ip{T(Cx_n)}{x_n-y}\to\ip{T(Cx)}{x-y}$.
+
+\emph{Necessity.} For an orthogonal projection $P$, $\ip{PLz}{z}=\ip{L^{*}Pz}{z}$. If $L\notin\mathbb RI+\mathcal K(H)$, then $L^{*}\notin\mathbb RI+\mathcal K(H)$, and Lemma~\ref{l:scalar} with $M=L^{*}$ gives $P$ such that $P\circ L$ fails Lemma~\ref{l:lin}. If $L=\lambda I+C$ with $\lambda<0$, then $T=I$ fails as in Theorem~\ref{t:left}.
+\end{proof}
+
+\begin{remark}[Open subcase]
+For a nonzero compact $L$ and a bounded pseudomonotone $T$ that is not norm-continuous, the pseudomonotonicity of $T\circ L$ is not settled here. Bounded pseudomonotone operators on $H$ are demicontinuous by Lemma~\ref{l:weak}, so the question reduces to the interaction between a demicontinuity defect of $T$ on $\overline{L(H)}$ and weakly null sequences.
+\end{remark}
+
+\begin{remark}
+In finite dimension, weak and strong convergence agree, so every continuous $T$ is pseudomonotone and all three compositions preserve the class of continuous operators. The restrictions above come from infinite dimension only.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{B22} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in Hilbert space, Math.\ Slovaca 72 (2022), 1567--1572, doi:10.1515/ms-2022-0107.
+\bibitem{B25} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in several reflexive Banach spaces, Topol.\ Methods Nonlinear Anal.\ 66 (2025), 71--89, doi:10.12775/TMNA.2024.061.
+\bibitem{Br} H.~Br\'ezis, \'Equations et in\'equations non lin\'eaires dans les espaces vectoriels en dualit\'e, Ann.\ Inst.\ Fourier 18 (1968), 115--175.
+\bibitem{S} D.~Steck, Brezis pseudomonotonicity is strictly weaker than Ky Fan hemicontinuity, J.\ Optim.\ Theory Appl.\ 181 (2019), 318--323.
+\end{thebibliography}
+\end{document}

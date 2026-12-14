@@ -16,6 +16,7 @@ This index lists open questions from papers by UMFST authors. Each entry gives t
 
 <!-- UMFST-INDEX-START -->
 - **On the Colored and the Set-Theoretical Yang–Baxter Equations** — László Barna Iantovics (Laszlo Barna Iantovics), Florin Felix Nichita — *Axioms* 2021, 10(3), 146, §2 Eqs. (5)–(9) — DOI [10.3390/axioms10030146](https://doi.org/10.3390/axioms10030146). **Status:** Solved on rational and jointly meromorphic branches; unrestricted discontinuous mixed-chart case remains open. Folder: [results/mathematical-physics/yang-baxter-2021](results/mathematical-physics/yang-baxter-2021/README.md).
+- **Fan-Hemicontinuity for the Gradient of the Norm in Hilbert Space** — Marcel Bogdan — *Mathematica Slovaca* 72 (2022) — DOI [10.1515/ms-2022-0107](https://doi.org/10.1515/ms-2022-0107). Question: pseudomonotonicity under composition with a linear operator (L*∘T∘L, L∘T, T∘L). **Status:** Partially Solved — L*∘T∘L always preserved; exact conditions for L∘T and T∘L in Hilbert space; one subcase open. Folder: [results/functional-analysis/bogdan-2022-pseudomonotonicity-linear-composition](results/functional-analysis/bogdan-2022-pseudomonotonicity-linear-composition/README.md).
 <!-- UMFST-INDEX-END -->
 
 <a id="additional-checked-results"></a>
