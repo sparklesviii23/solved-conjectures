@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\D}{\mathbb D}
+\title{Strict option inequalities imply a dyadic value}
+\author{Kant--Larsson, Problem 5.21 \quad / \quad 91}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $G$ be a short normal-play partizan game. Suppose every Left
+option of $G$ is strictly less than $G$, and every Right option is
+strictly greater. Then $G$ equals a dyadic rational in the game order.
+The conditions are imposed only at $G$.
+
+\paragraph{Numerical bounds.}
+Use the usual canonical games for the dyadics $\D=\mathbb Z[1/2]$.
+Recall the comparison rule
+\[
+ X\le Y\quad\Longleftrightarrow\quad
+ \text{no } X^L\ge Y \text{ and no } Y^R\le X .
+\]
+In particular $X^L\not\ge X$ and $X^R\not\le X$.
+All short games are bounded above and below by integers, by induction
+on height using the comparison rule with sufficiently large positive
+and negative integers. Define
+\[
+ a(X)=\sup\{d\in\D:d\le X\},\qquad
+ b(X)=\inf\{d\in\D:X\le d\}.
+\]
+Both functions are order preserving and $a(X)\le b(X)$ by
+transitivity. Also $a(X^L)\le b(X)$ and $a(X)\le b(X^R)$.
+For example, if $a(X^L)>b(X)$, some dyadic strictly between them
+satisfies $X^L\ge d\ge X$, which is impossible.
+
+We need the following elementary formula whenever $X$ is not equal
+to a dyadic:
+\[
+ a(X)=\min_{X^R} b(X^R),\qquad
+ b(X)=\max_{X^L} a(X^L).                                      \tag{1}
+\]
+To see this, call a dyadic $d$ admissible if no $X^L\ge d$ and
+no $X^R\le d$. If any exists, choose one of least canonical birthday.
+Its canonical options are simpler. A left option $e<d$ cannot be
+admissible, and no $X^R\le e$, so some $X^L\ge e$. Thus $e\not\ge X$.
+Dually every right option of $d$ is not at most $X$. The comparison
+rule in both directions gives $X=d$.
+
+Consequently, for a nondyadic game and any dyadic $d$, either some
+$X^L\ge d$ or some $X^R\le d$. Both option sets are nonempty, by
+taking $d$ sufficiently large and sufficiently small. If
+$d<\min_{X^R} b(X^R)$, no $X^R\le d$, so some $X^L\ge d$.
+No $d^L$ can then be at least $X$, since that would imply
+$X^L\ge d>d^L\ge X$. Hence $d\le X$. This proves the first formula
+by density and the preceding bounds. Reversing the order proves
+the second. In particular both endpoints are dyadic by induction.
+The proof of (1) requires no option inequalities at $X$.
+
+\paragraph{One-sided descent.}
+Assume only that $G^R>G$ for all immediate Right options. Among
+$G$ and its followers, choose $H$ of least height with
+\[
+                  H\ge G,\qquad a(H)=a(G).
+\]
+The game $G$ itself qualifies. We claim that $H$ equals a dyadic.
+Otherwise (1) gives a Right option $R$ of $H$ with
+$b(R)=a(H)$. We have $R\not\le G$, since $R\le G\le H$ is impossible.
+By comparison, at least one of the following must occur:
+\begin{itemize}
+\item Some $G^R\le R$. Then $R\ge G^R>G$, whence
+$a(G)\le a(R)\le b(R)=a(G)$. Thus $R$ contradicts minimality.
+\item Some Left option $L$ of $R$ satisfies $L\ge G$. Then
+$a(G)\le a(L)\le b(R)=a(G)$. This time $L$ contradicts minimality.
+\end{itemize}
+Therefore $H$ equals the dyadic $a(H)=a(G)$, proving $G\le a(G)$.
+Apply the same argument to $-G$ using the hypothesis on the Left
+options of $G$. Since $a(-G)=-b(G)$, it gives $b(G)\le G$.
+Now
+\[
+                   b(G)\le G\le a(G)\le b(G).
+\]
+This proves the assertion. \hfill$\square$
+
+\smallskip\noindent\textbf{Source.} P. Kant and U. Larsson,
+\href{https://arxiv.org/abs/2507.04717v1}{A number game reconciliation},
+Problem 5.21 and Conjecture 6.6. Index V4308.
+\end{document}
