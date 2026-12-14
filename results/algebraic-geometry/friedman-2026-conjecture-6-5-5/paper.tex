@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ED}{\operatorname{ED}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Euclidean distance degree of Schubert varieties\\of lines in projection coordinates}
+\author{Friedman, Conjecture 6.5.5 \quad / \quad 122}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Set $m=n-j+1$, $k=j-i$ and $N=m+k$. For $m\ge1$ and $k\ge2$,
+the affine projection model of $S_{ij}$ has
+\[
+ \ED(M_{ij})=2m^2k-m(N-1).
+\]
+Here the data matrix is general symmetric, as in \cite[Sections 6.2
+and 6.5]{F}. All forms are complex bilinear. Throughout, $\chi$
+denotes Euler characteristic with compact supports, used additively
+and with integration over constructible fibers.
+
+\section{Incidence space and a linear function}
+The Pl\"ucker conditions say that the plane $U$ is contained in the
+last $N$ coordinates and meets the last $m$ coordinates in at least
+a line. Indeed, the first condition removes the rows before $i$ in
+a basis matrix for $U$, and the second says that its rows before
+$j$ have rank at most one. Work in $V=\C^N$ with $x\cdot y=x^Ty$
+and write $B$ for the last $m$-space. Only the principal $N$-block
+of the data matrix matters. On nondegenerate planes the assignment
+$U\mapsto P_U$, the orthogonal projection, is an isomorphism to
+the symmetric projection model, with inverse given by the image.
+Consider
+\[
+ Y=\{([x],U):[x]\in\PP B,\quad x\in U\in\Gr(2,V),\quad
+                      U\text{ nondegenerate}\}.
+\]
+It is open in a projective bundle over $\PP B$, smooth of dimension
+$D=N+m-3$. The map to $M_{ij}$ is proper by the closed incidence
+condition in $\PP B\times M_{ij}$. It is an isomorphism off $U\subset B$.
+In particular its image there is smooth.
+
+Let $h=\tr(P_U Q)$. For general $Q$ there are no critical points on
+the exceptional set in $Y$. Indeed this set, if present, has
+dimension $2(m-2)+1=D-k$. The tangent kernel of the projection
+there is one-dimensional, the tangent to the line choices in $U$.
+Thus criticality imposes $D-1$ linear conditions on $Q$ at each such
+point, and $k\ge2$. On the target, general linear functions also
+have no critical point on any prescribed lower-dimensional part of
+the smooth locus, by the same dimension argument. On the isomorphic
+open part the critical points are finite and nondegenerate for
+general $Q$. In fact the incidence $dh=0$ there is a vector bundle
+over the open part, of dimension equal to the parameter space
+dimension. Generic smoothness for its projection to the parameters
+gives reduced zero-dimensional fibers or empty fibers. The trace
+pairing on symmetric matrices is nondegenerate, so all linear
+functions used in these arguments are available.
+
+For general $t\in\C$ it follows that
+\begin{equation}\label{morse}
+ \ED(M_{ij})=(-1)^D\chi(Y\setminus\{h=t\}).
+\end{equation}
+Here is the justification at infinity. Take the closure of the
+incidence in $\PP B$ times the projective completion of the affine
+matrix space, and a smooth projective resolution that is unchanged
+over $Y$ and has normal crossings boundary. The boundary maps into
+the hyperplane at infinity $z_0=0$ since the affine incidence is
+closed. On each boundary stratum the homogeneous matrix forms
+$L_Q=\tr(PQ)$ have no common zero. By Bertini a general $L_Q=0$
+meets every stratum transversely or misses it. Thus the proper
+family $L_Q=t z_0$ over the finite $t$-line is smooth as a family
+near its boundary, whose fibers are fixed. Its only changes in
+Euler characteristic are at the interior Morse points. By the
+complex Morse lemma each contributes $(-1)^D$ to the special fiber
+minus a nearby regular fiber, since the local regular fiber retracts
+to a sphere of real dimension $D-1$. This can be applied in disjoint
+balls, using proper submersion away from them. Subtract the fixed
+boundary and integrate over the affine line, which has Euler
+characteristic one. This proves \eqref{morse}.
+
+\section{A pencil on each fiber}
+Diagonalize $Q$ by an orthogonal change of basis, with distinct
+eigenvalues $d_1,\ldots,d_N$. In these coordinates $B$ is a general
+$m$-space. This follows from transitivity of the orthogonal group on
+nondegenerate $m$-spaces, an open dense set. Equivalently, one can
+first vary $B$ and $Q$ independently and then change coordinates.
+Take $t$ general, in particular distinct from all $d_i+d_j$.
+For $x\in B$ write
+\[
+ a=x^Tx,\qquad b=x^TQx,\qquad c=x^TQ^2x,\qquad
+ q_\lambda=b+(\lambda-t)a.
+\]
+Let $J=\chi\{[x]\in\PP B:a=0,\ b\ne0,\ c-tb\ne0\}$.
+
+First let $a\ne0$. Write $U=\langle x,y\rangle$ for
+$[y]\in\PP(x^\perp)$. Nondegeneracy and $h\ne t$ mean
+\[
+ y^Ty\ne0,\qquad y^T(Q-(t-b/a)I)y\ne0.
+\]
+For a quadratic form of rank $r$ on a vector space of dimension
+$l$, the Euler characteristic of its projective zero locus is
+$l-1+(1+(-1)^r)/2$. This follows by removing the vertex of the
+cone over the smooth quadric, or by the usual cell decomposition.
+The formula includes $r=0$.
+
+Use the pencil of restrictions $(Q-\lambda I)|_{x^\perp}$, including
+the identity at infinity, and let $Z_\lambda$ be its projective
+zero locus. Each projective point lies in one pencil member unless
+in the base, when it lies in all. Hence $\int_{\PP^1}\chi(Z_\lambda)
+\,d\chi=l+\chi(\text{base})$ with $l=N-1$. Inclusion-exclusion
+for the two excluded quadrics shows that the desired complement
+has Euler characteristic
+\[
+ \int_{\C\setminus\{t-b/a\}}\chi(Z_\lambda)\,d\chi .
+\]
+The parameter set has Euler characteristic zero. Subtracting the
+full-rank value in the integrand leaves $(-1)^N$ times the indicator
+of odd corank.
+
+Define the polynomial in $\lambda$
+\[
+ F(x,\lambda)=\sum_{i=1}^N x_i^2\prod_{j\ne i}(\lambda-d_j).
+\]
+Away from the eigenvalues the corank is one if $F=0$ and zero
+otherwise: a kernel vector must be proportional to
+$(\lambda I-Q)^{-1}x$ and orthogonal to $x$.
+At $\lambda=d_i$, a kernel vector $y$ satisfies
+$(d_i I-Q)y\in\C x$ and $y\perp x$. Thus the corank is zero
+if $x_i\ne0$. For $x_i=0$ it is one unless
+\[
+ f_i(x)=\sum_{j\ne i} x_j^2/(d_i-d_j)=0,
+\]
+when it is two. So odd corank means $F=0$ with the sets
+$S_i=\{\lambda=d_i,\ x_i=0,\ f_i=0\}$ removed.
+Write $S=\bigcup S_i$ and put
+\[
+ I=\chi\{([x],\lambda)\in\PP B\times\C:F=0,\ a\ne0,\
+                 q_\lambda\ne0,\ ([x],\lambda)\notin S\}.
+\]
+
+Next let $a=0$. Choose $y$ with $x^Ty=1$ modulo addition of $x$,
+an affine space of dimension $N-2$. Inverting the two by two
+Gram matrix gives $h=2x^TQy-b\,y^Ty$. For $b=0$ the linear part
+on this affine space is nonzero, since $x$ cannot be an isotropic
+eigenvector of $Q$. The complement of a linear level has Euler
+characteristic zero. For $b\ne0$, translating by $Qx/b$ gives
+a nondegenerate quadratic form on $x^\perp/\C x$ with critical
+value $c/b$. The complement of the critical level has Euler
+characteristic zero. For any other level the complement has Euler
+characteristic $(-1)^{N-2}$ by the affine quadric formula. Hence
+\begin{equation}\label{reduction}
+ \ED(M_{ij})=(-1)^{m-3}(I+J).
+\end{equation}
+
+\section{Four complete intersections}
+Use the compact product $\PP^1\times\PP B$, with bidegrees in this
+order. Inclusion-exclusion for $a\ne0,\ q_\lambda\ne0$ gives the four
+rows of the table. In all four take the equation $F=0$ on the affine
+chart, subject to the given constraints. The last column lists the
+equations of the boundary in $\PP B$.
+\[
+\begin{array}{c|c|c|c}
+\text{sign}&\text{constraints}&\text{bidegrees including final equation}
+ &\lambda=\infty\\ \hline
+ +&\text{none}&(N-1,2)&a=0\\
+ -&q_\lambda=0&(1,2),(N-3,2)&a=c-tb=0\\
+ -&a=0&(0,2),(N-2,2)&a=b=0\\
+ +&a=b=0&(0,2),(0,2),(N-3,2)&a=b=c=0
+\end{array}                                                    \tag{1}
+\]
+Indeed, if $s_1,s_2$ are the first two elementary symmetric
+functions of the eigenvalues, the three leading coefficients of $F$
+are
+\[
+ a,\quad b-s_1a,\quad c-s_1b+s_2a .
+\]
+In the second row replace $F$ before homogenizing by
+$F-(\lambda^{N-2}+(t-s_1)\lambda^{N-3})q_\lambda$.
+This has degree at most $N-3$ and its leading coefficient modulo
+$a$ is $c-tb$. In the third and fourth rows just drop the zero
+leading terms on the constrained space. In all cases the last
+equation is a section of the stated bidegree on the base cut out
+by the preceding constraints. The signed Euler sum of the boundary
+column is $J$.
+
+\paragraph{Singularities.}
+The constrained spaces before the final equation are smooth.
+The resulting complete intersections are smooth at infinity.
+In the affine chart their only singularities are $S_i$ subject to
+the respective constraints. These centers are disjoint and smooth,
+and the transverse equation is an ordinary quadratic singularity
+in three variables.
+
+Here are details verifying these assertions. First work on $\PP V$.
+For several diagonal quadrics, if any $r$ columns of the $r$-row
+coefficient matrix are independent (and smaller subsets are
+independent), every common projective zero has gradients of rank
+$r$. Indeed the nonzero coordinates must support a dependence
+of the columns, and the gradients scale those columns by the
+coordinates. This also handles empty intersections.
+For $a,b,c$ this is the Vandermonde test. For $a,c-tb$ the
+numbers $d_j^2-td_j$ are distinct. These tests give smooth
+boundary intersections and hence smoothness there. The constraint
+$q_\lambda=0$ alone is smooth, since a point where its derivative
+in $\lambda$ vanishes must have $a=b=0$ and these two gradients
+are independent.
+
+For $\lambda$ off the spectrum one may divide $F$ by
+$\prod(\lambda-d_i)$. For the rows with fixed constraints the
+coefficient functions are sublists of
+$1,d,1/(\lambda-d)$, specifically the last function by itself,
+the first and last, or all three. Multiplying by $\lambda-d$
+gives the requisite independence on distinct $d$'s. With the
+constraint $q_\lambda=0$, the two functions become
+$(d+\lambda-t)(\lambda-d)$ and $1$. Their two-column determinants
+are nonzero by the choice of $t$.
+
+At $\lambda=d_i$, divide $F$ locally by
+$\prod_{j\ne i}(\lambda-d_j)$ to get
+\[
+ x_i^2+(\lambda-d_i)\sum_{j\ne i}x_j^2/(\lambda-d_j).
+\]
+On $x_i=0$ the same independence tests apply to the remaining
+coordinates, now using $d_i$ as the spectral parameter.
+In particular the constraints there are smooth and the additional
+equation $f_i=0$ is transverse when present. On the constrained
+space, at a point of the center one can therefore use $x_i$,
+$\lambda-d_i$ and the displayed sum as three local coordinates
+in an affine projective chart. The equation is $u^2+vw=0$ in
+these coordinates. Off the center the $\lambda$ derivative in
+this formula is nonzero at $x_i=0,\lambda=d_i$.
+
+Finally intersect with a general $\PP B$ by successive general
+linear cuts on the $x$ factor. The pulled back hyperplanes are
+base point free. Bertini on each of the finitely many smooth loci,
+boundary intersections and centers preserves smoothness and
+transversality, with empty sections allowed. In particular
+the three local coordinates normal to a center remain independent
+after cutting. In each row with $r$ equations, the center over
+each $d_i$ in the cut space is a smooth intersection of $r$
+quadrics in $\PP(B\cap\{x_i=0\})=\PP^{m-2}$, namely $f_i$ and
+the constraints at $d_i$. For $m=1$ all centers are empty.
+
+\paragraph{Euler correction at the centers.}
+Let $H_r(l)$ denote the Euler characteristic of an intersection of
+$r$ general quadrics in $\PP^{l-1}$, taken as zero if $l\le r$.
+For a row with $r$ equations let $V_r$ denote its smooth complete
+intersection value, keeping the indicated bidegrees. The Euler
+characteristic of its actual compact intersection with all centers
+removed is
+\begin{equation}\label{correction}
+ V_r-N\big(2H_r(m-1)-H_{r+1}(m-1)\big).
+\end{equation}
+To verify this, perturb only the final equation by $\epsilon G$
+for a general section of its bidegree. This system has no base
+points since $N\ge3$. A general nearby fiber is smooth. On each
+center $G$ cuts a general quadric, since restriction at a fixed
+parameter permits all quadrics. Outside the centers the local
+nearby Euler value is one. Where $G$ does not vanish on a center,
+the transverse Milnor fiber of $u^2+vw$ has Euler characteristic
+two, since it retracts to a two-sphere. Dividing by the nonzero
+$G$ does not change this calculation, by the Morse lemma with
+parameters. Where $G$ vanishes on a center it is a coordinate
+along the center, by transversality. Using $z=G$ together with
+the transverse coordinates gives the nearby equation
+$u^2+vw+\epsilon z=0$. Its local fiber is contractible by scaling
+$u,v,w$ by a factor $s\in[0,1]$ and $z$ by $s^2$ in a small
+coordinate ball. Thus its Euler value is one.
+
+By the proper nearby-cycle Euler formula, the Euler characteristic
+of the nearby fiber is the integral of these local values on the
+central fiber. Here the family is projective over the parameter
+disk. Equivalently this formula follows by proper base change for
+nearby cycles and additivity over a stratification on which the
+stalk Euler characteristics are constant. Consequently the nearby
+value exceeds the central value by
+$N(H_r(m-1)-H_{r+1}(m-1))$. Removing the centers themselves costs
+a further $NH_r(m-1)$, proving \eqref{correction}.
+
+\section{Evaluation}
+Use $[z^j]$ for coefficient extraction. Put $u=2z/(1+2z)$ and define
+\[
+ H_r(l)=[z^{l-1}](1+z)^l u^r,\qquad
+ A_r(m)=[z^{m-1}](1+z)^m\frac{u^{r-1}}{(1+2z)^2}.
+\]
+The first formula follows from adjunction and Chern--Gauss--Bonnet.
+For $l=0$ use zero. For a smooth intersection of $r$ divisors
+of bidegrees $(p_j,2)$ on the product, the same computation gives
+\[
+ [w z^{m-1}](1+w)^2(1+z)^m
+       \prod_{j=1}^r\frac{2z+p_j w}{1+2z+p_j w}
+ =2H_r(m)+\left(\sum_j p_j\right)A_r(m),
+\]
+since $w^2=0$ on $\PP^1$. These formulas include intersections of
+negative expected dimension by a zero coefficient.
+
+Write $V_*$ for the signed sum of smooth values in (1), and $S_*$
+for the signed sum of the corrections subtracted in
+\eqref{correction}. Then
+\begin{align*}
+ V_*={}&2\big(H_1(m)-2H_2(m)+H_3(m)\big)\\
+       &+(N-1)A_1(m)-2(N-2)A_2(m)+(N-3)A_3(m),\\
+ S_*={}&N\big(2H_1(m-1)-5H_2(m-1)+4H_3(m-1)-H_4(m-1)\big).
+\end{align*}
+Subtracting the boundary in (1) gives $I=V_*-S_*-J$. In
+particular the isotropic contribution in \eqref{reduction}
+cancels the boundary exactly.
+
+For clarity, $V_*-S_*$ is the coefficient of $z^{m-1}$ in
+\[
+ (1+z)^m (1-u)^2\big((N-1)+(6-2N)u-3u^2\big).
+\]
+Indeed $(1+2z)^{-1}=1-u$, $z/(1+z)=u/(2-u)$, and
+$2u-5u^2+4u^3-u^4=u(1-u)^2(2-u)$.
+Substitute $z=y/(1-y)$ in the coefficient residue. For any power
+series $G$, this changes $[z^{m-1}](1+z)^m G(z)$ into
+$[y^{m-1}](1-y)^{-2}G(y/(1-y))$. Thus
+\[
+ V_*-S_*=[y^{m-1}]\left(\frac{N-1}{(1+y)^2}
+ +\frac{(12-4N)y}{(1+y)^3}-\frac{12y^2}{(1+y)^4}\right).
+\]
+Multiplying by $(-1)^{m-3}$ as in \eqref{reduction} gives
+\[
+ m(N-1)+(4N-12)\binom m2-12\binom m3
+ =2m^2k-m(N-1).
+\]
+This proves the formula for the full stated range. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{F} H. Friedman, \emph{Metric Algebraic Geometry of
+Grassmannians}, UC Berkeley, 2026,
+\href{https://www.hannahyfriedman.com/metric_algebraic_geometry_of_grassmannians.pdf}
+{Conjecture 6.5.5, p.~102}.
+\end{thebibliography}
+\end{document}
