@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\dell}{\operatorname{dell}}
+\newcommand{\fd}{\operatorname{Findim}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Delooping and big finitistic dimension\\[2pt]
+for left serial algebras}\\[5pt]
+Guo, Question 4.9 \quad / \quad 144
+\end{center}
+
+\paragraph{Theorem.}
+If the indecomposable projective left modules of a finite-dimensional
+algebra $A$ over an algebraically closed field are uniserial, then
+\[
+           0\le\dell(A^{\mathrm{op}})-\fd(A)\le1.
+\]
+Use right modules for both invariants, and allow arbitrary modules
+for the big finitistic dimension. The answer to the unboundedness
+question is therefore negative.
+
+\section{Paths and right syzygies}
+Put $B=A^{\mathrm{op}}$. Its indecomposable projective right
+modules are uniserial. We can replace $B$ by its basic algebra,
+since the Morita equivalences on both sides preserve projective
+covers, direct summands, simple modules and projective dimensions,
+also for the large module categories.
+
+Use the ordinary bound quiver presentation of this basic algebra,
+with multiplication of paths from left to right. There is at most
+one arrow out of any vertex $v$, since the top of the radical of
+$e_vB$ has length at most one. Call its partial successor $f(v)$
+and let $c_v$ be the length of $e_vB$. The paths starting at $v$
+of lengths $0,\ldots,c_v-1$ form a basis, and all longer paths
+are zero in the algebra. Indeed each nonzero radical layer is
+one-dimensional and spanned by the unique path of its length.
+Thus the relations can be taken to be monomial, even if the
+underlying quiver has cycles.
+
+Set $R(v)=f^{c_v}(v)$ when this directed walk exists in the
+quiver, ignoring zero relations. Otherwise leave $R(v)$ undefined.
+A periodic vertex is one on a cycle of this partial map.
+Along any directed walk write $v_i$ for the vertex at position
+$i$ and $r(i)=i+c_{v_i}$. These integer \emph{positions}
+distinguish different visits to the same vertex. The function
+$r$ is nondecreasing since $c_{v_i}\le1+c_{v_{i+1}}$ at each
+arrow, by taking a suffix of a nonzero path.
+
+Write $[a,b)$ for the right uniserial module
+$e_{v_a}B/\rad^{b-a}(e_{v_a}B)$ when $a<b\le r(a)$.
+For a nonprojective such module,
+\[
+                     \Omega[a,b)=[b,r(a)).
+\]
+This follows by taking the radical power in its projective cover.
+Only the starting vertex and length are needed to define a module.
+An endpoint beyond a sink is never required for a nonprojective
+interval, since its length is strictly smaller than $c_{v_a}$.
+
+Consequently, if $\Omega^n S$ for a simple right $B$-module $S$
+is nonprojective and nonzero, its resolution through that step
+has consecutive intervals
+\[
+ [x_i,x_{i+1})\quad(0\le i\le n),\qquad
+ x_0=0,\quad x_1=1,\quad x_{i+2}=r(x_i)\quad(0\le i<n).
+\]
+The positions are strictly increasing on a directed walk through
+$x_{n+1}$, and $x_{n+1}<r(x_n)$.
+
+If the two vertices at $x_n,x_{n+1}$ are periodic under $R$,
+the last interval has right syzygy predecessors of every order.
+Indeed the two vertices are on a common directed $f$-cycle.
+Unroll it in both directions. On the positions of periodic vertices
+$r$ is a strictly increasing bijection: on the vertices themselves
+$R$ permutes the periodic set, and lifting a predecessor to a
+specified endpoint fixes the position uniquely, by subtracting
+its projective length. For periodic endpoints $a<b<r(a)$ choose
+the periodic position $y$ with $r(y)=b$. Then $y<a<r(y)$,
+and $[y,a)$ has syzygy $[a,b)$. This can be iterated.
+In particular $\dell_B(S)\le n$ in this case.
+The delooping levels of simples are finite in any event: their
+syzygies either terminate or repeat a state among the finitely
+many nonprojective intervals specified by start vertex and length.
+
+\section{Left ideals and paths read backwards}
+For a nonzero positive-length path $p$ from position $a$ to $b$,
+consider the \emph{left} ideal $Bp$. Its projective cover is
+$Be_{v_a}\to Bp$ by right multiplication by $p$.
+The kernel is the direct sum of $Bq$ over minimal nonzero paths
+$q$ ending at $v_a$ which annihilate $p$. Here minimal means no
+proper suffix annihilates $p$. This follows from the path basis:
+every killed path has one such shortest suffix, and different
+shortest suffixes give disjoint sets of basis paths.
+
+Extend the walk backwards along a chosen $q$, starting at $l<a$.
+The test for such a summand is precisely
+\[
+                     a<r(l)\le b<r(l+1).                 \tag{1}
+\]
+The first inequality keeps $q$ nonzero. The second kills $qp$.
+The last keeps the product with the suffix starting at $l+1$
+nonzero, and hence also the products with all shorter suffixes.
+
+\paragraph{Finite dimension at a nonperiodic endpoint.}
+Suppose $p$ is a single arrow ending at a vertex not periodic
+under $R$. Then $\pd_B({}_B Bp)$ is finite.
+For two successive left steps $(a,b)\to(l,a)\to(h,l)$
+in (1), every integer $j\in(h,l]$ satisfies
+\[
+                      a<r(h+1)\le r(j)\le r(l)\le b .
+\]
+Thus $r$ takes $(h,l]$ into $(a,b]$ along the extended walk.
+A chain of $2s$ steps would give an $R^s$-predecessor
+of the endpoint, since $(a,b]$ for the original arrow is a singleton.
+On a finite partial functional graph a nonperiodic vertex has
+bounded predecessor depth: repetition in a predecessor walk would
+force the endpoint to be periodic. The direct-sum description of
+successive syzygies therefore bounds the projective dimension.
+
+\paragraph{A long chain.}
+Take the displayed resolution of $S$ and $1\le i\le n+1$.
+Let $p$ be the arrow ending at position $x_i$ on that walk.
+Then $Bp$ admits a chain of at least $i-1$ left steps.
+To see this, start with $a=x_i-1,\ b=x_i$.
+At a general stage $j$ descending from $i$ to $2$ the invariant is
+\[
+              x_{j-1}\le a<x_j\le b<r(x_{j-1}).
+\]
+Initially the last inequality holds by nonprojectivity.
+Since $r(x_{j-2})=x_j\le b$, choose the largest
+$l\in[x_{j-2},x_{j-1})$ with $r(l)\le b$.
+Then $r(l)\ge x_j>a$ and $r(l+1)>b$, so (1) holds.
+The new pair $(l,a)$ satisfies the same invariant for $j-1$
+because $a<x_j=r(x_{j-2})$. This constructs all $i-1$ steps.
+
+When $v_{x_i}$ is nonperiodic, these two facts give a finite
+projective dimension at least $i-1$ for $Bp$. The left module
+$Be_{v_{x_i}}/Bp$ has projective dimension one more, since
+$Bp$ is nonzero and contained in the radical of that projective.
+Left $B$-modules are right $A$-modules. It follows that
+\[
+                       \fd(A)\ge i.                      \tag{2}
+\]
+
+\section{Comparison}
+Let $d=\dell_B(S)$. If $d\ge2$, take $n=d-1$.
+Then $\Omega^n S$ is nonzero and nonprojective, since zero in the
+stable category would already meet the delooping condition.
+Both endpoints cannot be periodic by the first section.
+Apply (2) to a nonperiodic endpoint with $i=n$ or $i=n+1$.
+Thus $\fd(A)\ge d-1$. This inequality is immediate also for
+$d\le1$. Taking the maximum over simples gives the upper bound
+on the difference.
+
+For the other direction, let a possibly infinite right $A$-module
+$M$ have finite projective dimension $t>0$. A minimal projective
+resolution exists because $A$ is artinian. Tensoring it with
+$A/\rad A$ annihilates its differentials and the last nonzero
+projective has nonzero top, since $\rad A$ is nilpotent.
+Hence $\Tor_t^A(M,S)\ne0$ for a simple left $A$-module $S$.
+If $d=\dell_B(S)<t$, dimension shifting gives a nonzero
+$\Tor_{t-d}^A(M,\Omega^d S)$. As positive Tor vanishes on
+projectives, this is a summand of
+$\Tor_{t-d}^A(M,\Omega^{d+1}Y)=\Tor_{t+1}^A(M,Y)=0$
+for the delooping witness $Y$. This contradiction proves
+$t\le\dell(B)$, as required. \hfill$\square$
+
+\medskip\noindent\small
+Source: R. Guo, \emph{Developments in the finitistic dimension
+conjecture}, Question 4.30, and \emph{Homological Invariants of
+Left and Right Serial Quiver Algebras},
+\href{https://arxiv.org/abs/2506.02307}{Question 4.9}.
+\end{document}
