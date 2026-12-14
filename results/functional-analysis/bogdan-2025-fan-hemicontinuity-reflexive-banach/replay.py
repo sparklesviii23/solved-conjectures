@@ -115,4 +115,21 @@ for pnum in [Fr(3,2), Fr(2), Fr(3)]:
                 good &= (L - R).a >= -mpmath.mpf(10)**-50
 check("Browder mechanism inequality a - (b/a)^(p-1) c >= b - c on test grid", good)
 
+
+# ---------------------------------------------------------------------------
+# Part 4. Opial (and Kadec-Klee, uniform convexity) do not imply (P): X = l^2 (+)_2 l^4,
+#   ||(u,w)|| = sqrt(||u||_2^2 + ||w||_4^2),  grad = (u/N, w^3/(||w||_4^2 N)).
+#   x = (e1, s e1), x_n = (e1, s e1 + d e_n), y = (e1, (1-t) s e1), s = d = 1/10, t = 3.
+# ---------------------------------------------------------------------------
+s_, d_, t_ = iv.mpf(1)/10, iv.mpf(1)/10, iv.mpf(3)
+av = (s_**4 + d_**4)**(iv.mpf(1)/4)          # ||s e1 + d e_n||_4
+A_ = iv.sqrt(1 + av**2); B_ = iv.sqrt(1 + s_**2)
+# <grad||x_n||, y> is the same for every n >= 2 (y has no e_n component)
+gy_n = 1/A_ + (1 - t_)*s_*s_**3/(av**2*A_)
+gy = 1/B_ + (1 - t_)*s_*s_/B_                 # grad||x|| = (e1/B, s e1/B)
+lhs4 = A_ - gy_n; rhs4 = B_ - gy
+check("l2+l4: FH fails: <grad||x_n||, x_n - y> < <grad||x||, x - y> for all n", lt(lhs4, rhs4))
+check("l2+l4: x_n and y lie in the ball B(x, ||x||/3) (scalarly positive by Lemma 1)",
+      lt(d_, B_/3) and lt(t_*s_, B_/3))
+
 print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")

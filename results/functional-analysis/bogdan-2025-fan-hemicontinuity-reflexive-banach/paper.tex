@@ -96,12 +96,22 @@ Every $u\in K$ has $(u_1,u_2)$ on the segment from $(1,\tfrac1{10})$ to $(-1,10)
 So Theorem~3.3 of \cite{B25} holds under the one-sided condition of Definition~1, which implies Definition~3.1, but not under Definition~3.1 alone.
 
 \section{Relation to classical geometric properties}
+\begin{theorem}[Opial is not enough]\label{t:opial}
+Let $X=\ell^2\oplus_2\ell^4$ with $\|(u,w)\|=(\|u\|_2^2+\|w\|_4^2)^{1/2}$. Then $X$ is smooth, uniformly convex (so Kadec--Klee) and has Opial's property, but $X$ does not have (P).
+\end{theorem}
+\begin{proof}
+An $\ell^2$-sum of two uniformly convex spaces is uniformly convex. For Opial, let $z_n=(a_n,b_n)\rightharpoonup0$ and $w=(w_1,w_2)\neq0$, and pass to a subsequence with $\|a_n\|_2\to\alpha$ and $\|b_n\|_4\to\beta$. In $\ell^p$, $\lim\|v+c_n\|_p^p=\|v\|_p^p+\lim\|c_n\|_p^p$ for weakly null $(c_n)$. Hence $\lim\|w+z_n\|^2=\|w_1\|^2+\alpha^2+(\|w_2\|_4^4+\beta^4)^{1/2}>\alpha^2+\beta^2=\lim\|z_n\|^2$.
+For the failure, $\nabla\|(u,w)\|=(u,\ w^3/\|w\|_4^2)/\|(u,w)\|$ (signed cubes). Take $s=\delta=\tfrac1{10}$, $t=3$, $x=(e_1,se_1)$, $x_n=(e_1,se_1+\delta e_n)$ and $y=(e_1,(1-t)se_1)$. Then $\|x_n-x\|=\delta$ and $\|y-x\|=ts$ are below $\|x\|/3$. By Lemma~\ref{l:ball}, $K=\overline{\operatorname{conv}}\{x,y,x_n\}$ is admissible, and $x_n\rightharpoonup x$. With $a=(s^4+\delta^4)^{1/4}$, $A=\sqrt{1+a^2}$ and $B=\sqrt{1+s^2}$, for every $n$
+\[\ip{\nabla\|x_n\|}{x_n-y}=A-\tfrac1A-\tfrac{(1-t)s^4}{a^2A}\approx0.02809<0.02985\approx B-\tfrac1B-\tfrac{(1-t)s^2}{B}=\ip{\nabla\|x\|}{x-y}.\]
+\texttt{replay.py} certifies this inequality with interval arithmetic.
+\end{proof}
+By Theorem~\ref{t:browder}, $\ell^2\oplus_2\ell^4$ therefore has no weakly sequentially continuous duality map. The mechanism is the one in $L^p$: a perturbation in the $\ell^4$ block scales that block of $\nabla\|\cdot\|$ by a factor different from the factor on the $\ell^2$ block.
 \begin{itemize}
-\item Kadec--Klee and uniform convexity do not imply (P): $L^p$, $p\ne2$, is uniformly convex and fails (P).
+\item Kadec--Klee, uniform convexity and Opial's property do not imply (P), by $L^p$ and Theorem~\ref{t:opial}.
 \item Schur property: a reflexive Schur space is finite-dimensional, so it has (P).
-\item Browder's property (a weakly sequentially continuous duality map) implies (P) by Theorem~\ref{t:browder}. It implies Opial's property (Gossez--Lami Dozo); $L^p$, $p\ne2$, has neither.
+\item Browder's property implies (P) by Theorem~\ref{t:browder}.
 \end{itemize}
-\textbf{Open.} Is (P) equivalent to Browder's property, or to Opial's property, for smooth reflexive spaces? Theorem~\ref{t:char} gives an intrinsic equivalent, and Corollary~\ref{c:local} a testable necessary condition.
+\textbf{Open.} Is (P) equivalent to Browder's property for smooth reflexive spaces? Theorem~\ref{t:char} gives an intrinsic equivalent, and Corollary~\ref{c:local} a testable necessary condition.
 
 \begin{thebibliography}{9}
 \bibitem{B22} M.~Bogdan, Fan-hemicontinuity for the gradient of the norm in Hilbert space, Math.\ Slovaca 72 (2022), 1567--1572, doi:10.1515/ms-2022-0107.
