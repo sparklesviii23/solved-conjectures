@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Verifying the core and strict core in subcubic friendship graphs}
+\author{Simola, Section 5.5 \quad / \quad 95}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+For friend-oriented preferences on undirected graphs of maximum degree
+three, both core stability and strict core stability of a given
+partition are coNP-complete.
+
+\paragraph{Preferences.}
+An agent compares the number of friends first, then prefers fewer
+enemies. At equal friend counts this means preferring the smaller
+coalition. Call a coalition a strong improvement if all members
+strictly prefer it to their assigned blocks. Call it a weak improvement
+if all members weakly prefer it and at least one strictly prefers it.
+Such coalitions certify failure of core and strict core stability,
+respectively, in polynomial time.
+
+We reduce from Vertex Cover on a simple graph $G=(V,E)$ with
+$n=|V|\ge1$, $m=|E|$ and budget $0\le k\le n$. A cover within budget
+will give a strong improvement. Conversely even a weak improvement
+will imply a cover within budget.
+
+\paragraph{Construction.}
+For $d\ge3$ form a chain of $d-2$ disjoint triangles. Join each
+consecutive pair by a single edge, never using a vertex twice for
+these extra edges. Each triangle is a separate block of the assigned
+partition. There are $3(d-2)-2(d-3)=d$ vertices left for one external
+edge each. Call them ports. In any weakly preferred coalition of size
+at least four, presence of any triangle vertex forces all three of
+its neighbors, since its block gives two friends in size three.
+Thus any use of a chain forces the whole chain and every adjacent
+external vertex.
+
+Set
+\[
+ D=n+m+4,\qquad t_v=D-\deg_G(v),\qquad h=\sum_{v\in V}t_v .
+\]
+Use one chain $I_v$ with $D$ ports per vertex, and one root chain
+$R$ with $d_R=m+2h+2$ ports. Every edge to a chain below uses a
+fresh port. The remaining blocks and friendships are as follows.
+\begin{enumerate}
+\item For each edge $e$ choose an ordering $(u,v)$ of its endpoints.
+Make a two-agent block $a_e,b_e$ with the friendship $a_eb_e$.
+Connect $a_e$ to $R$ and $I_u$, and $b_e$ to $I_v$.
+\item For each vertex $v$ make $t_v$ two-agent blocks $p,q$, each
+with the friendship $pq$. In each pair connect $p$ to $I_v$ and
+$R$, and $q$ to $R$. In particular $t_v\ge1$.
+\item Make a cycle of length $B$ as one block. Connect two consecutive
+cycle vertices $g_1,g_2$ to $R$, one edge each.
+\end{enumerate}
+These are all the friendships. Both the port counts and the maximum
+degree of three follow directly from the construction. Write
+\[
+ W=3(D-2),\quad K=3(d_R-2)+m+2h+2,\qquad B=K+kW+m+1.
+\]
+Thus $B>3$, $W>m+1$, and the instance has polynomial size.
+
+\paragraph{From a cover.}
+Given a cover $C$ of size at most $k$, include the root, all
+$a_e$, every $p,q$ and both $g_1,g_2$. These are $K$ agents.
+Include all chains $I_v$ for $v\in C$. For an ordered edge
+$e=(u,v)$ include $b_e$ exactly when $v\in C$. The total size is
+at most $K+kW+m=B-1$.
+
+Every included triangle vertex has all three friends. Every $a_e$
+has its root neighbor and at least one of its other two neighbors,
+since the edge is covered. Every included $b_e$ has both friends.
+Each $p,q$ has its partner and a root friend. All these agents
+strictly gain friends. Each $g_i$ retains two friends in a smaller
+coalition. Thus this is a strong improvement.
+
+\paragraph{From a weak improvement.}
+First exclude sizes at most three. No singleton works because every
+agent starts with a friend. In a pair only agents from two-agent
+blocks can weakly gain, and none can strictly gain. At size three
+every member needs at least two friends. The only triangles are the
+assigned triangles. Indeed the links between triangle vertices
+outside their triangles form a matching. No other vertex links
+twice into a single chain triangle, and no two adjacent vertices
+outside the chains share a port. The remaining graph outside the
+chains is a collection of pairs and a cycle of length greater than
+three. An assigned triangle gives no strict gain.
+
+Let the improvement have size $s\ge4$. Each agent from a two-agent
+block needs at least two friends. If the root is absent, any included
+$I_v$ forces some $p$ from the second construction step. Without the
+root, that $p$ needs $q$, but $q$ can then have only one friend.
+Thus all vertex chains are absent too. The pair agents alone have
+at most one friend each, and a nonempty selection from the cycle
+with two friends per member must be the full cycle. That block
+gives no strict gain. This proves that the root is required.
+
+The root forces the $K$ specified agents. In particular $g_1,g_2$
+belong to the coalition. If $s>B$, they need three friends, forcing
+a cycle vertex other than $g_1,g_2$ to join. Such a vertex has
+degree two and cannot accept a larger coalition. Hence $s\le B$,
+allowing equality for the weak comparison.
+
+Let $C$ index the included vertex chains. For an ordered edge
+$e=(u,v)$, $a_e$ needs a second friend beyond the root. This is
+either a port of $I_u$ or $b_e$. In the latter case $b_e$ needs
+its neighbor in $I_v$ as well. Hence $C$ covers every edge.
+Finally
+\[
+             K+W|C|\le s\le K+kW+m+1 < K+(k+1)W.
+\]
+It follows that $|C|\le k$. This proves both reductions.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Question.} S. H. E. Simola,
+\emph{Algorithmic Complexity of Matching and Games}, \S5.5,
+first open question, p.~181. Index V0236.
+\end{document}
