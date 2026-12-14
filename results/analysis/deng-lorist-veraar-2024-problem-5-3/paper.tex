@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\T}{\mathbb T}
+\title{The conjugate endpoint for lower Fourier\\interval decompositions}
+\author{Deng--Lorist--Veraar, Problem 5.3 \quad / \quad 128}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $1<p<2$ and $p'=p/(p-1)$. With normalized measure $m$ on
+$\T=\mathbb R/\mathbb Z$, every disjoint family of integer intervals
+satisfies
+\[
+  \left(\sum_I\|D_I f\|_{L^p(\T)}^{p'}\right)^{1/p'}
+       \le C_p\|f\|_{L^p(\T)}
+\]
+for scalar trigonometric polynomials $f$. Here $D_I$ is the
+Fourier projection onto $I$. The constant depends only on $p$.
+The exponent $p'$ cannot be reduced.
+
+\paragraph{Two estimates on a weighted space.}
+For a finite family take any positive numbers $a_I$ with
+$\sum_I a_I=1$. Give the disjoint union of copies of the circle,
+one per interval, measure $a_I^2\,dm$ on copy $I$. Denote this
+measure by $\nu$. On this space use the linear operator
+\[
+                    Tf(I,x)=a_I^{-1} D_I f(x).
+\]
+Each $D_I$ has weak type $(1,1)$ with an absolute constant $K$.
+Indeed, for $I=[l,r]\cap\mathbb Z$ it is the difference of the
+projections onto $[l,\infty)$ and $[r+1,\infty)$. These are
+modulations of the nonnegative-frequency projection, which is
+$(1+iH+P_0)/2$ for the periodic Hilbert transform with symbol
+$-i\,\mathrm{sgn}(n)$ and the mean projection $P_0$.
+The classical weak $(1,1)$ theorem for the Hilbert transform
+and the union bound give the assertion. Half-lines follow in
+the same way, or one can intersect all intervals with the
+frequency range of the polynomial.
+
+For every $\lambda>0$ this gives
+\[
+ \nu\{|Tf|>\lambda\}
+ \le\sum_I a_I^2\frac{K\|f\|_1}{a_I\lambda}
+ =\frac{K\|f\|_1}{\lambda}.
+\]
+At the other endpoint, disjointness and Parseval give
+\[
+ \|Tf\|_{L^2(\nu)}^2=\sum_I\|D_I f\|_2^2\le\|f\|_2^2 .
+\]
+Thus both constants are independent of every weight and of
+the number and lengths of the intervals.
+
+\paragraph{Interpolation and optimization.}
+Marcinkiewicz interpolation between these two estimates gives
+\begin{equation}\label{weighted}
+ \sum_I a_I^{2-p}\|D_I f\|_p^p\le C_p^p\|f\|_p^p.
+\end{equation}
+For an explicit justification, split $f$ at height $\lambda$.
+The measure of $|Tf|>\lambda$ is at most
+\[
+ \frac{2K}{\lambda}\int_{|f|>\lambda}|f|\,dm+
+ \frac4{\lambda^2}\int_{|f|\le\lambda}|f|^2\,dm .
+\]
+Multiply by $p\lambda^{p-1}$, integrate over positive $\lambda$,
+and use Tonelli. The two constants are $2Kp/(p-1)$ and
+$4p/(2-p)$, respectively. Finite intervals suffice here, so all
+the projections of the truncated inputs are well defined.
+
+The vectors $(a_I^{2-p})_I$ range over the positive part of the
+unit sphere of $\ell^{1/(2-p)}$, with zero coordinates allowed
+by limits. Thus the supremum of the left side of \eqref{weighted}
+is
+\[
+ \left(\sum_I(\|D_I f\|_p^p)^{1/(p-1)}\right)^{p-1}
+       =\left(\sum_I\|D_I f\|_p^{p'}\right)^{p/p'} .
+\]
+Taking $p$th roots proves the estimate. Only finitely many
+intervals meet the frequency support of the given polynomial.
+Density also gives the corresponding bounded operator on $L^p$.
+
+\paragraph{Sharpness.}
+Partition into singletons and let
+$f(x)=\sum_{j=1}^N e^{2\pi i jx}$. The left side for outer
+exponent $q$ is $N^{1/q}$. The geometric sum gives
+$|f(x)|\le\min(N,1/(2|x|))$ for $0<|x|\le1/2$. Integrating
+on the two sides of $1/(2N)$ gives $\|f\|_p\le C'_p N^{1-1/p}$.
+Consequently $q\ge p'$ is necessary. \hfill$\square$
+
+\paragraph{Source.}
+C. Deng, E. Lorist and M. Veraar,
+\emph{Strongly Kreiss bounded operators in UMD Banach spaces},
+\href{https://doi.org/10.1007/s00233-024-10441-x}{Problem 5.3}.
+\end{document}
