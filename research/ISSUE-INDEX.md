@@ -65,6 +65,6 @@ Where multiple catalog entries share one proof project, their individual landing
 | — | [Bermond’s Lobster Conjecture](bermond-lobster/README.md) | [#71](https://github.com/sparklesviii23/solved-conjectures/issues/71) | Open; scoped results and replay files |
 | — | [Four-color caterpillar reconstruction: Bingham et al., Conjecture 6.1](caterpillar-reconstruction/README.md) | [#70](https://github.com/sparklesviii23/solved-conjectures/issues/70) | Open; scoped results and replay files |
 | — | [Isbell’s conjecture for Gordon’s game](gordon-game/README.md) | [#69](https://github.com/sparklesviii23/solved-conjectures/issues/69) | Open; scoped results and replay files |
-| 77 | [r-descents for all pairs of length-three patterns](../results/combinatorics/erz-r-descents/README.md) | [#72](https://github.com/sparklesviii23/solved-conjectures/issues/72) | All 15 length-three pairs covered; general problem not settled here |
+| 77 | [r-descents for all pairs of length-three patterns](../results/combinatorics/erz-r-descents/README.md) | [#72](https://github.com/sparklesviii23/solved-conjectures/issues/72) | All 15 length-three pairs covered; four singleton classes also covered; general problem not settled here |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).
