@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\title{Perfect transfer at time $\pi/(2p)$ with\\a cyclic Sylow $2$-subgroup of order four}
+\author{\'Arnad\'ottir, Section 7.2 \quad / \quad 132}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+For each odd prime $p$ there is a connected normal Cayley graph
+on $4p^3$ vertices with cyclic Sylow $2$-subgroup and minimum
+perfect transfer time $\pi/(2p)$. Thus the proposed minimum
+$\pi/2$ in \cite[Section 7.2]{A} need not hold.
+
+\section{Group and graph}
+Use $V=\F_p^2$ and $\omega(v,w)=v_1w_2-v_2w_1$.
+For $m=2,4$ let $G_m=V\times\F_p\times\mathbb Z/m$ with product
+\[
+ (v,c,a)(w,d,b)=
+ (v+(-1)^a w,\ c+d+(-1)^a\omega(v,w)/2,\ a+b).
+\]
+Here division by two is in $\F_p$. This is a semidirect product:
+on the first two factors the alternating bilinear term is a
+two-cocycle by bilinearity, and $(v,c)\mapsto(-v,c)$ is an
+automorphism of order two. In $G=G_4$ the last factor is cyclic
+of order four and is a Sylow $2$-subgroup. Reduction of the last
+coordinate gives $\pi:G\to H=G_2$ with central kernel
+$\{1,z\}$, where $z=(0,0,2)$.
+
+In $H$ put
+\[
+ K=\{(v,c,0)\},\quad Z=\{(0,c,0)\},\quad
+ O=H\setminus K,\quad S=\{(v,0,1)\},\quad D=Z\cup(O\setminus S).
+\]
+The free letters $v,c$ range over $V,\F_p$.
+The set $Z$ is central. Since $(v,c,1)^2=(0,2c,0)$ and $K$
+has odd order, $S$ is the set of all involutions in $H$.
+Thus $D$ is inverse-closed and conjugacy-invariant, and contains
+the identity. Take the simple Cayley graph on $G$ with connection
+set
+\[
+                         \pi^{-1}(D)\setminus\{1\}.
+\]
+It is normal, loopless and undirected. Its degree is
+$2(p+p^2(p-1))-1$. The image of the connection set generates
+$H$, since $Z$ and the elements $(v,c,1)$ for $c\ne0$ give
+the whole outside coset by multiplication. The connection set
+also contains $z$, so the graph is connected.
+
+\section{A quotient calculation}
+Use the same letter for a subset of $H$ and the sum of its
+right translations on functions on $H$. Write $I$ for the
+identity operator. The symmetric matrix $B=D=Z+O-S$ includes
+the identity once. The following two identities hold:
+\[
+                       SZ=O,\qquad S^2=p^2 I+p(K-Z).
+\]
+The first follows from unique factorization of $(v,c,1)$ as
+$(v,0,1)(0,c,0)$. For the second, the product of $(v,0,1)$
+and $(w,0,1)$ has vector coordinate $u=v-w$ and central
+coordinate $\omega(v,u)/2$. For $u=0$ all $p^2$ choices give
+the identity. For $u\ne0$ each central value has $p$ preimages
+by nondegeneracy of $\omega$.
+
+The operators $Z/p$ and $K/p^3$ are the orthogonal projections
+onto the respective fixed spaces. They commute with $S$ since
+the subgroups are normal. Split into three orthogonal spaces.
+\begin{itemize}
+\item Off the $Z$-fixed space, $K=Z=O=0$, so $B=-S$ and
+$S^2=p^2 I$. The eigenvalues there belong to $\{p,-p\}$.
+\item On the $Z$-fixed space perpendicular to the $K$-fixed
+space, $Z=pI$ and $K=0$. Thus $S^2=0$, and $S=0$ by symmetry.
+It follows that $B=pI$ there. The dimension is $2p^2-2>0$.
+\item On the $K$-fixed space, functions are constant on the two
+cosets of $K$. Every member of $S$ exchanges these cosets.
+Hence $S$ has eigenvalues $\pm p^2$ there and
+$B=pI+(p-1)S$ has eigenvalues $p\pm(p-1)p^2$.
+\end{itemize}
+In particular every eigenvalue of $B$ is an odd multiple of $p$,
+and $p$ itself occurs.
+
+\section{Transfer and minimality}
+Each fiber of $\pi$ is a pair. With any ordering inside each
+pair the adjacency matrix is
+\[
+                         A=B\otimes J_2-I,
+\]
+where $J_2$ is the all-ones matrix. Indeed a permitted quotient
+difference allows both lifts, with the diagonal then removed.
+On functions antisymmetric in each pair $A=-I$. On pair-constant
+functions $A$ acts as $2B-I$. At $t=\pi/(2p)$, the unitary
+$e^{itA}$ therefore acts by $e^{-it}$ on the first space and
+$-e^{-it}$ on the second. It equals $-e^{-it}$ times the
+permutation exchanging the two vertices of every pair. The
+opposite sign convention for evolution gives the conjugate phase.
+
+For necessity, the antisymmetric part of a coordinate vector stays
+supported on its own pair and never vanishes. Thus any transfer
+to a distinct vertex must be to its mate, with phase $-e^{-it}$.
+The pair-constant part of every coordinate vector has nonzero
+projection onto the $B$-eigenspace for $p$. Indeed $B$ commutes
+with the transitive left translations of $H$, so that spectral
+projection has constant positive diagonal, its rank divided by
+$|H|$. Comparison on this eigenspace forces
+$e^{it(2p-1)}=-e^{-it}$, or $e^{2ipt}=-1$.
+The least possible positive time is exactly the one attained
+above. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{A} A. S. \'Arnad\'ottir,
+\emph{State Transfer \& Strong Cospectrality in Cayley Graphs},
+University of Waterloo, 2022,
+\href{https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/ac8e8558-6e66-4ed3-902d-39de37164fb4/content}
+{Section 7.2, p.~113}.
+\end{thebibliography}
+\end{document}
