@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Bipartite chord diagrams with one terminal chord\\and plane bipolar orientations}
+\author{Nabergall, Conjecture 8.10 \quad / \quad 133}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+For $m\ge2$ the number of pairings of $2m$ ordered positions
+whose crossing graph is bipartite and has one terminal chord is
+\[
+           \sum_{j=1}^{m-1}
+            \frac{\binom m{j-1}\binom mj\binom m{j+1}}
+                 {\binom m1\binom m2}.
+\]
+Each crossing is directed from the earlier opening to the later
+opening. A terminal chord has no outgoing crossing.
+
+\section{Colored diagrams}
+Each component of the crossing graph has a terminal chord, since
+the orientation is acyclic. With exactly one terminal chord the
+graph is connected, so a bipartite graph here has precisely two
+proper colorings with colors red and blue.
+
+We use the tree-rooted map correspondence. A map here is connected
+and embedded on an oriented sphere, up to orientation-preserving
+equivalence, with a distinguished dart (an edge end, directed
+away from its vertex). Loops and parallel edges are allowed.
+For a spanning tree, walk around a thin disk neighborhood of
+the tree starting at the root dart. Record both ends of each
+edge in encounter order. Cross a tree edge to its other end
+before continuing around the vertex there. At a nontree edge
+stay at the same vertex and advance to its next dart. In permutation
+notation, if $\sigma$ is cyclic succession at vertices and
+$\alpha$ exchanges the two darts of each edge, the next dart
+after $h$ is $\sigma\alpha(h)$ on tree edges and $\sigma(h)$
+otherwise. This is a single tour because the tree neighborhood
+is a disk. Color tree pairs red and the others blue.
+
+The red pairs can be joined disjointly inside the disk by cuts
+across the tree edges. The remaining edges join the blue pairs
+disjointly outside. Conversely, place the ordered endpoints on
+an oriented circle starting at a marked position, draw the
+noncrossing red chords inside and the noncrossing blue chords
+outside. The red cuts divide the disk into regions. Put one vertex
+in each region. Across each red cut join the two neighboring
+regions, giving the tree dual to the cuts. Attach each blue end
+to the vertex of its incident region, respecting boundary order.
+The marked first end specifies the root dart. These constructions
+are inverse, since cutting across the tree bands recovers the
+vertex regions and their cyclic orders. A rooted map has no
+nonidentity dart permutation preserving its structure: the root
+and the two permutations $\sigma,\alpha$ determine all darts.
+
+\section{Which trees contribute}
+For a rooted map $M$ with at least one edge, let $b(M)$ count
+spanning trees whose tour has just one terminal chord. We show
+\begin{equation}\label{tutte}
+               b(M)=[x]T_M(x,y)+[y]T_M(x,y),
+\end{equation}
+where the brackets denote the coefficients of the single monomials
+$x$ and $y$ in the Tutte polynomial of the underlying multigraph.
+
+For a tree edge its crossing chords are exactly the nontree edges
+joining the components of its fundamental cut. This follows by
+splitting the tour circle at the two ends of the tree edge.
+For a nontree edge the crossing tree edges therefore form the
+tree path between its endpoints. In particular a chord has no
+crossing exactly when its edge is a bridge or loop. The root
+chord opens first, so it is terminal exactly in these two cases.
+If there is another edge, the last opening also gives a terminal
+chord. Thus $b(M)=0$ for a root loop or bridge with $m>1$,
+as on the right of \eqref{tutte} by the Tutte factors $y$ or
+$x$ and the zero constant term for a nonempty edge set.
+For a single edge both sides are one.
+
+Otherwise split trees according to whether the root edge belongs
+to the tree. When it belongs, contract it. When it does not,
+delete it. These operations give the usual bijections with trees
+of the two minors. In each tour just the two root-edge darts
+disappear: contraction joins the two vertex rotations where
+the tree walk crossed, and deletion removes the two skipped
+darts. The new first dart is fixed in each case by the old root
+and the operation, namely $\sigma\alpha(h)$ or $\sigma(h)$.
+All remaining crossing orders stay the same. Since the erased
+chord was first to open, its removal changes no other chord's
+terminal status. This gives the deletion-contraction recurrence,
+and induction proves \eqref{tutte}.
+
+For connected maps with at least two edges the coefficients of
+$x$ and $y$ are equal. For two edges they are both one for a
+parallel pair and both zero otherwise. For larger maps this
+follows by deletion-contraction at an ordinary edge, or by the
+loop and bridge factors if present. Denote the common coefficient
+by $\beta(M)$. Thus dividing the colored count by two gives
+$\sum_M\beta(M)$ over rooted maps with $m$ edges.
+
+\section{Orientations}
+Recall why $\beta(M)$ counts acyclic orientations with unique
+source the root tail $s$ and unique sink the root head $t$.
+A loop makes both counts zero. Otherwise the root edge joins
+distinct vertices. Put real coordinates on vertices, fixing
+$x_s=0,x_t=1$, and take the arrangement $x_i=x_j$ for edges
+other than the vacuous constraints from $st$. Its regions
+correspond to acyclic orientations directing $s$ to $t$ on the
+root, by orienting toward larger coordinate. Each such orientation
+has a topological ordering and hence a realization with these two
+fixed values. The inequalities define a convex region.
+It is bounded exactly if all vertices are reachable from $s$
+and can reach $t$. Indeed these conditions trap every coordinate
+between zero and one. Otherwise there is an additional source
+or sink whose coordinate can move without bound.
+
+For $v$ vertices the arrangement is essential in dimension $v-2$
+by connectivity. Its characteristic polynomial is
+$\chi_M(z)/(z(z-1))$, by counting proper colorings with the two
+colors fixed over large finite fields, or by inclusion-exclusion.
+Here $\chi_M$ denotes the graph chromatic polynomial.
+Zaslavsky's bounded-region theorem now gives
+$(-1)^{v-2}\chi_M'(1)$ bounded regions. By
+$\chi_M(z)=(-1)^{v-1}zT_M(1-z,0)$ and the vanishing constant
+term, this is $[x]T_M=\beta(M)$.
+
+Delete the directed root from such an orientation and mark the
+merged incident face as outer. Since $m\ge2$, there is another
+directed $s$ to $t$ path: every other edge lies on one.
+Deletion therefore leaves a plane bipolar orientation with $m-1$
+edges, that is, an acyclic plane map with unique source and sink
+on its outer face. Conversely insert a directed edge from source
+to sink across the outer face and root at its source end.
+The poles each occur just once on that face: deleting the source
+leaves all remaining vertices connected to the sink, and dually
+for the sink, so neither pole is a cut vertex. This makes the
+insertion unique, including the single-edge case. The two
+operations are inverse.
+
+\section{Enumeration}
+By Baxter's formula, with a bijective proof in \cite[formula (1)
+and Theorem 1]{FPS}, the number of plane bipolar orientations with
+$i$ nonpole vertices and $l$ inner faces is
+\[
+          \frac{2(i+l)!(i+l+1)!(i+l+2)!}
+          {i!(i+1)!(i+2)!\,l!(l+1)!(l+2)!}.
+\]
+Euler's formula gives $i+l=m-2$. Taking $j=i+1$, so that
+$l=m-1-j$, turns this summand into the binomial quotient in
+the theorem. Summation gives the desired count. \hfill$\square$
+
+\begin{thebibliography}{2}
+\bibitem{N} L. Nabergall, \emph{The combinatorics of a tree-like
+functional equation for connected chord diagrams},
+\href{https://doi.org/10.5070/C63362791}{Conjecture 8.10}.
+\bibitem{FPS} \'E. Fusy, D. Poulalhon and G. Schaeffer,
+\href{https://monge.univ-eiffel.fr/~fusy/Articles/FuPoSc09.pdf}
+{\emph{Bijective counting of plane bipolar orientations and Schnyder woods}},
+formula (1) and Theorem 1.
+\end{thebibliography}
+\end{document}
