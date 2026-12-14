@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Complete pivoting on products of planar rotations}
+\author{Peca-Medlin distribution question \quad / \quad 82}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $B=\bigotimes_{i=1}^n R(\theta_i)$ for $n\ge1$, where
+\[
+ R(\theta)=\begin{pmatrix}\cos\theta&\sin\theta\\
+                 -\sin\theta&\cos\theta\end{pmatrix}.
+\]
+Perform Gaussian elimination in exact arithmetic, choosing any entry
+of maximum modulus in the current active matrix at each step. Let
+$\rho_{\rm CP}$ be the largest modulus seen in these matrices, including
+the input, divided by the largest input modulus. Put
+\[
+ t_i=\frac{\min(|\cos\theta_i|,|\sin\theta_i|)}
+             {\max(|\cos\theta_i|,|\sin\theta_i|)}.
+\]
+If all $t_i$ are distinct and in $(0,1)$, every choice among tied maxima gives
+\[
+                     \rho_{\rm CP}(B)=\prod_i(1+t_i^2).
+\]
+In particular, for independent uniform angles on $[0,2\pi)$ the asserted
+law holds with independent factors $1+Y_i^2$, where $Y_i$ has the law
+of $|X|$ conditional on $|X|\le1$ for standard Cauchy $X$.
+
+\paragraph{Normalization.}
+Work with the remaining row and column labels after each pivot. Row
+and column permutations and sign changes give a bijection of legal
+pivot paths preserving absolute values, since the rank-one elimination
+update commutes with these changes on surviving labels. A global scalar
+cancels from the growth ratio. After dividing each factor by its largest
+entry modulus, put a largest entry at the upper left and make both
+diagonal entries and the upper right entry positive by signs.
+Orthogonality forces the form
+\[
+                    C(t)=\begin{pmatrix}1&t\\-t&1\end{pmatrix}.
+\]
+Permuting tensor factors just permutes the row and column labels.
+The normalized input has maximum modulus one.
+
+\paragraph{Induction.}
+For a product of the $C(t_i)$ with largest parameter $t$, we prove
+three facts on every legal path. All maxima are diagonal in the original
+normalized labels. The maximum immediately after any single pivot is
+at most $1+t^2$ times the preceding maximum, with the empty maximum
+set to zero. The peak over the path is $\prod_i(1+t_i^2)$.
+For one factor either diagonal pivot leaves scalar $1+t^2$.
+\newpage
+Put the largest parameter first. At a pair boundary the active matrix
+has form
+\[
+                   C(t)\otimes A=\begin{pmatrix}A&tA\\-tA&A\end{pmatrix},
+\]
+where $A$ is a stage of complete pivoting on the product of the smaller
+factors. This holds initially. Write $M=\max|A_{ij}|$. By induction
+and $t<1$ a pivot must be at a diagonal maximum $a=A_{ii}$ in one of
+the two diagonal blocks. Swapping the two block labels and changing
+signs if needed lets us take the first block. Put
+\[
+              P=A_{:i}A_{i:}/a,\qquad D=A-P .
+\]
+Then $D$ has zero row and column $i$, and on their removal equals
+the next active matrix $A'$ of the smaller problem. Its maximum is
+at most $(1+u^2)M$ where $u<t$ is the largest smaller parameter.
+
+After the first scalar pivot, the four blocks before dropping the
+zero pivot row and column in the first block are
+\[
+                       \begin{pmatrix}D&tD\\-tD&A+t^2P\end{pmatrix}.
+\]
+The first three blocks have entries strictly below $(1+t^2)M$ in
+modulus. In the last block $|P_{jk}|\le M$, strictly unless $j=k=i$,
+because all off-diagonal entries of $A$ have modulus below $M$.
+Thus the unique next maximum is the second copy of position $i$,
+with entry $(1+t^2)a$.
+
+Eliminating the two copies together takes the Schur complement of
+$aC(t)$. In labels grouped by the index of $A$, its update from
+block $jk$ subtracts
+\[
+      A_{ji}C(t)\,(aC(t))^{-1} A_{ik}C(t)
+          = P_{jk}C(t).
+\]
+This is the same elimination as the two successive scalar pivots,
+since in either calculation the pivot columns are canceled by the
+unique linear combination of the two pivot rows. The remaining matrix
+is $C(t)\otimes A'$. Its maximum is below the preceding peak of the
+pair. The induction therefore controls all individual steps. The
+pair peaks are $1+t^2$ times the successive nonempty maxima on the
+smaller path. Their largest value gives the product claimed.
+
+\paragraph{Law.}
+Folding a uniform angle to its distance from the nearest multiple of
+$\pi/2$ gives a uniform angle on $[0,\pi/4]$. Its tangent has density
+$4/(\pi(1+y^2))$ there in tangent coordinates $0<y<1$, exactly the
+stated conditional density. Independence is preserved. Endpoints
+and coincidences have probability zero. \hfill$\square$
+
+\smallskip\noindent\textbf{Source.} J. Peca-Medlin,
+\href{https://doi.org/10.1080/03081087.2026.2660796}{Complete pivoting growth of butterfly matrices and butterfly Hadamard matrices},
+Linear and Multilinear Algebra 74 (2026), 934--958. Index V3990,
+simple scalar Haar model.
+\end{document}
