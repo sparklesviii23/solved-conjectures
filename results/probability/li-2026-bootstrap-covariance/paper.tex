@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}[1]{\left\|#1\right\|}
+\newcommand{\lp}[2]{\left(\E\op{#1}^{#2}\right)^{1/#2}}
+\newcommand{\hs}{\mathrm{HS}}
+\title{Iterated bootstrap risk for smooth functionals\\of a Gaussian covariance operator}
+\author{Minghao Li, bootstrap chain question \quad / \quad 83}
+\date{}
+\begin{document}\setlength{\emergencystretch}{2em}
+\maketitle
+\paragraph{Model and theorem.}
+Let $X$ be centered Gaussian in a separable real Banach space $E$.
+Set $\Sigma=\E X\otimes X$, with $(x\otimes y)u=u(y)x$ for $u\in E^*$.
+Use the operator norm on bounded symmetric maps $E^*\to E$.
+Assume $0<\op\Sigma\le1$ and
+$r=\E\op X^2/\op\Sigma\le n$. For $n$ independent copies set
+$\widehat\Sigma=n^{-1}\sum_i X_i\otimes X_i$. On Gaussian covariances
+write $Tg(A)=\E_A g(\widehat\Sigma)$, where the subscript gives the
+population covariance. Put
+\[
+ s>2,\quad m=\lceil s\rceil-1,\qquad
+ f_m=\sum_{j=0}^m(I-T)^j f .
+\]
+Suppose $f$ is real valued on the operator space, with derivatives
+through order $m$ bounded by one and $m$th derivative H\"older of order
+$s-m$ with constant at most one. At integer $s$ a bounded derivative
+of order $s$ also suffices. Then
+\[
+       \E_\Sigma |f_m(\widehat\Sigma)-f(\Sigma)|^2
+       \le C_s\max\{n^{-1},(r/n)^s\}.
+\]
+The constants are independent of dimension and of the Banach space.
+We prove the stronger formulation with $\op\Sigma\le1$ and
+$\E\op X^2\le r\le n$, for any such upper bound $r\ge1$.
+This will facilitate approximation.
+
+\paragraph{Gaussian matrices.}
+First take $X=S_0g$ for a linear map from a finite Euclidean space to
+$E$ and a standard Gaussian vector $g$. For such maps write
+$b(S)=(\E\op{Sg}^2)^{1/2}$, so $\op{S_0}\le1$ and $b(S_0)\le\sqrt r$.
+Here $\op{SS^*}=\op S^2$ by duality.
+For independent standard Gaussian matrices $G_j$ define
+\[
+ S_j=S_{j-1}G_j/\sqrt n,\qquad A_j=S_j S_j^* .
+\]
+The first matrix has $n$ columns and the required input dimension
+as row count. The others are $n$ by $n$. Then $A_0=\Sigma$,
+$A_1$ has the sample law and $\E[f(A_{j+l})\mid S_j]=T^l f(A_j)$.
+\newpage
+\paragraph{Two moment estimates.}
+For fixed $q\ge2$ write $|Y|_q=(\E\op Y^q)^{1/q}$.
+For deterministic maps $U,V$ from Euclidean spaces to Banach spaces
+and a standard rectangular Gaussian matrix $G$ of compatible size,
+\begin{equation}
+ |UGV^*|_q\le C_q\big(\op U b(V)+\op V b(U)\big).
+\end{equation}
+Indeed use the Gaussian process $a^T G b$ indexed by the images
+$a,b$ of the two dual unit balls under $U^*,V^*$. Its supremum is
+the operator norm by symmetry. Its squared increment is bounded by
+$2\op V^2\op{a-a'}^2+2\op U^2\op{b-b'}^2$ by splitting the difference
+of the rank-one matrices. Sudakov--Fernique comparison with
+$\sqrt2(\op V\langle g,a\rangle+\op U\langle h,b\rangle)$ for
+independent standard vectors gives (1) in expectation. Gaussian
+moment comparison gives the stated $L^q$ version. The index sets
+can be replaced by their compact closures in finite dimensions.
+
+For each fixed $j,q$,
+\begin{equation}
+ |S_j|_q\le C_{j,q},\qquad |b(S_j)|_q\le C_{j,q}\sqrt r.
+\end{equation}
+Indeed, condition on $S=S_{j-1}$. Apply (1) with $V=I_n$ to bound the
+conditional $L^q$ norm of $\op{S_j}$ by
+$C_q(\op S+b(S)/\sqrt n)$. For the second estimate, introduce a fresh
+standard $n$-vector $h$. By Jensen, the conditional $q$th moment of
+$b(S_j)$ is at most that of $\op{SG_j h/\sqrt n}$. Given $h$ the
+vector $G_j h$ has law $\op h g$. Gaussian moment comparison and
+$|\op h/\sqrt n|_q\le C_q$ give the bound $C_q b(S)^q$.
+Induction using $r\le n$ proves (2).
+
+We also need
+\begin{equation}
+                  |A_j-\Sigma|_q\le C_{j,q}\sqrt{r/n}.
+\end{equation}
+For a single step from a fixed $S$, subtract an independent copy of
+the new covariance in place of its expectation, by Jensen.
+Rotating the two Gaussian matrices to their normalized sum and
+difference gives the difference of covariances in the form
+\[
+ n^{-1}S(GH^*+HG^*)S^*
+\]
+for independent standard matrices $G,H$. For the first term condition
+on $H$ and use (1) with $U=S,V=SH/\sqrt n$, including an outside
+factor $n^{-1/2}$. The one-step estimates just proved bound its
+$L^q$ norm by
+$C_q(\op S b(S)/\sqrt n+b(S)^2/n)$. The other term has the same law.
+Apply this conditionally at each step, use (2) at $2q$ and sum the
+increments. This gives (3).
+\newpage
+\paragraph{Variance.}
+For fixed $j\ge1$, the Gaussian Poincar\'e inequality gives
+$\Var f(A_j)\le C_j/n$. Here are the derivative bounds.
+Perturb $G_i$ along a matrix $H$ of Hilbert--Schmidt norm one.
+The derivative of $S_j$ has operator norm at most
+\[
+ n^{-1/2}\op{S_{i-1}}\prod_{\ell=i+1}^j\op{G_\ell/\sqrt n}.
+\]
+The derivative of $f(A_j)$ is bounded in absolute value by this
+quantity times $2\op{S_j}$. Taking the supremum over $H$ gives the
+Euclidean gradient norm for block $i$. Its squared expectation is
+$O_j(1/n)$ by H\"older, (2) and (1) for the square Gaussian factors.
+Sum over the $j$ blocks. All functions involved have the required
+square integrability by (2). Now $T^l f(A_1)$ is a conditional
+expectation of $f(A_{l+1})$, so its variance is at most $C_l/n$.
+Expanding $f_m$ into these terms and using the triangle inequality
+for centered variables yields $\Var f_m(A_1)\le C_s/n$.
+
+\paragraph{Bias on polynomials.}
+The identity $T f_m=f-(I-T)^{m+1}f$ reduces the bias to a difference
+at $\Sigma$. The following finite formula controls the iterates.
+Fix a bounded $d$-linear form $L$ on the symmetric operator space,
+$1\le d\le m$. Define a $2d$-linear form $H$ by feeding $L$ consecutive
+pairs of arguments, each as $(x\otimes y+y\otimes x)/2$.
+For any pairing $\pi$ of the $2d$ slots, define $M_\pi(A)$ to be the
+expected value of $H$ when the slots of each pair receive the same
+centered Gaussian vector of covariance $A$, independently across pairs.
+For the consecutive pairing this gives $L(A,\ldots,A)$ by multilinearity.
+For every pairing,
+\[
+              |M_\pi(\Sigma)|\le \op L\,(\E\op X^2)^d\le\op L r^d .
+\]
+For two pairings let $c(\pi,\tau)$ count connected components of their
+union, counting a shared pair as one component. Then
+\begin{equation}
+             T M_\pi=\sum_\tau n^{c(\pi,\tau)-d} M_\tau .
+\end{equation}
+To verify this identity, expand each paired covariance of the sample
+as $n^{-1}\sum_i X_i\otimes X_i$. Equivalently, given the samples
+use an independent Gaussian linear combination $n^{-1/2}\sum_i g_i X_i$
+for each pair and integrate the scalar coefficients first.
+This assigns a sample index to each pair of $\pi$, with factor $n^{-d}$.
+\newpage
+Apply Wick's formula to the sample vectors in the slots, componentwise
+in their finite-dimensional span. A pairing $\tau$ contributes only
+when each of its pairs has equal sample indices, and its contraction
+is then $M_\tau(A)$. The assignments compatible with both pairings
+have one free index per component, giving (4).
+
+The diagonal coefficient in (4) is one. All other coefficients are
+at most $1/n$ since $c(\pi,\tau)\le d-1$ for distinct pairings.
+Thus each application of $I-T$ to a formal combination of these
+functions multiplies the coefficient $\ell^1$ norm by at most
+$((2d-1)!!-1)/n$. This estimate needs no linear independence.
+Consequently
+\[
+       |(I-T)^{m+1}M_\pi(\Sigma)|
+       \le C_s\op L\,n^{-(m+1)}r^d\le C_s\op L/n .
+\]
+All polynomial expectations here are finite by (2).
+
+\paragraph{Taylor remainder.}
+Expand $f$ at the fixed point $\Sigma$ through degree $m$.
+After expanding the shifts, each positive degree $d$ term has the
+form $L(A,\ldots,A)$ with $\op L\le C_s$ because $\op\Sigma\le1$.
+The constant is annihilated. For the remainder $R$,
+$|R(A)|\le C_s\op{A-\Sigma}^s$ by Taylor's formula.
+Expand $(I-T)^{m+1}R$ by the binomial theorem and use (3) at $q=s$
+on every $A_j$ through $j=m+1$. The total absolute bias is at most
+$C_s(n^{-1}+(r/n)^{s/2})$. Squaring and adding the variance proves
+the bound for finite-dimensional Gaussian inputs.
+
+\paragraph{Passage to a separable space.}
+Choose a countable norming family in the dual unit ball and let $X^{(h)}$
+be the conditional expectation of $X$ given the first $h$ evaluations.
+Gaussian regression makes this a finite-rank Gaussian vector, using a
+basis of the evaluations if necessary. Jensen gives both
+$\E\op{X^{(h)}}^2\le r$ and variance at most one under each unit
+functional. The evaluations generate the Borel sigma field by separability,
+so these approximants converge in every finite $L^q$ by conditional
+expectation convergence and Gaussian integrability. This argument also
+follows by approximation with simple functions.
+
+Use independent copies of this coupling for the initial samples and
+the same subsequent Gaussian matrices in both chains. For fixed $n,m$
+the sample maps and their finite products then converge in every finite
+$L^q$, hence so do their covariance operators and the population
+covariances. Since $f$ is Lipschitz, conditional averaging over the
+subsequent matrices gives $L^2$ convergence of each term defining
+the estimator. Passing the uniform risk bound to the limit finishes
+the proof. \hfill$\square$
+
+\smallskip\noindent\textbf{Question.} M. Li,
+\href{https://repository.gatech.edu/bitstreams/c6edbca5-3ec1-47b0-aeb7-c56acbdac507/download}{Functional Estimation in High-Dimensional and Infinite-Dimensional Models},
+Georgia Tech dissertation (2026), Chapter 1, printed p. 9. Index V4791.
+\end{document}
