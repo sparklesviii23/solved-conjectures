@@ -62,5 +62,8 @@ Where multiple catalog entries share one proof project, their individual landing
 | 1033 | [Bermond’s Lobster Conjecture: maximum degree four](../results/graph-theory/bermond-degree-four/README.md) | [#59](https://github.com/sparklesviii23/solved-conjectures/issues/59) | Maximum degree four proved; higher degrees open |
 | 1034 | [Single-lamination log-concavity in a polygon](../results/combinatorics/single-lamination-log-concavity/README.md) | [#63](https://github.com/sparklesviii23/solved-conjectures/issues/63) | Written proof for the polygon case |
 | 1035 | [Cut complexes of circular and Möbius ladders: Question 9.2](../results/graph-theory/ladder-cut-complexes-question-9-2/README.md) | [#64](https://github.com/sparklesviii23/solved-conjectures/issues/64) | Both parts answered for at least five rungs |
+| — | [Bermond’s Lobster Conjecture](bermond-lobster/README.md) | [#71](https://github.com/sparklesviii23/solved-conjectures/issues/71) | Open; scoped results and replay files |
+| — | [Four-color caterpillar reconstruction: Bingham et al., Conjecture 6.1](caterpillar-reconstruction/README.md) | [#70](https://github.com/sparklesviii23/solved-conjectures/issues/70) | Open; scoped results and replay files |
+| — | [Isbell’s conjecture for Gordon’s game](gordon-game/README.md) | [#69](https://github.com/sparklesviii23/solved-conjectures/issues/69) | Open; scoped results and replay files |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).

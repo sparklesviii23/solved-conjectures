@@ -1,0 +1,137 @@
+# Evidence and replay index
+
+This research folder contains written arguments, exact checks and regression tests for restricted results. A regression test does not prove a statement for all sizes. Read the corresponding note for its assumptions, dependencies and the scope of its check. Run Python with assertions enabled. Some scripts use SymPy or other packages from their import lists. Use current Node.js for the JavaScript scripts.
+
+## Written arguments and check notes
+
+- [The cube-root congruence forces a large power of three in a disagreement](evidence/dec14-caterpillar-adic.md)
+- [Alternating long-gap positions in the binary spacing problem](evidence/dec14-caterpillar-alternating.md)
+- [An isolated direct change determines two completely arbitrary wings](evidence/dec14-caterpillar-anchor.md)
+- [Two signatures for unbounded spines](evidence/dec14-caterpillar-binary.md)
+- [Arbitrary leaf blocks with sufficiently long intervening paths](evidence/dec14-caterpillar-blocks.md)
+- [One dominant bare bridge: isolation and two-limb reconstruction](evidence/dec14-caterpillar-bridge.md)
+- [Arbitrary repeated clusters, with a fixed local separation and no bound on their number](evidence/dec14-caterpillar-clusters.md)
+- [A collision needs two independent small relations](evidence/dec14-caterpillar-codim.md)
+- [Complete recovery of the intervening word from its four-color spectral matrix](evidence/dec14-caterpillar-complete.md)
+- [First asymmetric mark: local obstructions and varying clusters](evidence/dec14-caterpillar-contacts.md)
+- [A diagonal-gauge inverse for arbitrary binary corridors](evidence/dec14-caterpillar-corridor.md)
+- [Long occupied and empty runs against arbitrary binary rivals](evidence/dec14-caterpillar-cut.md)
+- [An indexed parity signature from the cyclic sum of the three-color palettes](evidence/dec14-caterpillar-cyclic.md)
+- [Removing the rival hypotheses for widely separated missing leaves](evidence/dec14-caterpillar-dark.md)
+- [Isolated bare sites: a local reconstruction criterion with no count threshold](evidence/dec14-caterpillar-dcut.md)
+- [Simultaneous residue restrictions at the first corridor disagreement](evidence/dec14-caterpillar-dif.md)
+- [Dense binary caterpillars: separating missing leaves by their positions](evidence/dec14-caterpillar-dual.md)
+- [A bounded local reduction for arbitrary short clusters among two long phases](evidence/dec14-caterpillar-duobudget.md)
+- [Allowing either endpoint phase in the two-phase theorem](evidence/dec14-caterpillar-duoends.md)
+- [Grouped inverse for two alternating transfer matrices](evidence/dec14-caterpillar-duoinverse.md)
+- [Two alternating phases of arbitrary long lengths](evidence/dec14-caterpillar-duophase.md)
+- [Simultaneous grouping on four and three colors for the two long phases](evidence/dec14-caterpillar-duotriple.md)
+- [One exposed end suffices, with arbitrary repeated interior lengths](evidence/dec14-caterpillar-edgecone.md)
+- [A fast-plane inverse at zero for corridors without 2](evidence/dec14-caterpillar-fast.md)
+- [Filled joins: arbitrary adjacent positive pendant counts](evidence/dec14-caterpillar-filled.md)
+- [Exact finite reduction for bounded numbers of pendant-bearing sites](evidence/dec14-caterpillar-finite.md)
+- [Bingham et al. Conjecture 6.1: all caterpillars with ≤5 nonleaves](evidence/dec14-caterpillar-five.md)
+- [A visible site next to any repeated signature suffices](evidence/dec14-caterpillar-flagpair.md)
+- [Small-relation rank via observable site flags](evidence/dec14-caterpillar-flags.md)
+- [Fourth-order identities and extra low-distance digits](evidence/dec14-caterpillar-fourth.md)
+- [An inverse for dilated spine gaps via two Taylor coefficients](evidence/dec14-caterpillar-frobenius.md)
+- [Endpoint recovery in arbitrary corridors; full recovery with at most one large letter](evidence/dec14-caterpillar-gauge.md)
+- [An unbounded-spine result against every rival: one large endpoint](evidence/dec14-caterpillar-giant.md)
+- [Vanishing order of the diagonal gauge at a cube root](evidence/dec14-caterpillar-gomega.md)
+- [Full integer inventory of an arbitrary diagonal-gauge corridor](evidence/dec14-caterpillar-inventory.md)
+- [Two dominant modes and a linear minimum-spacing reconstruction theorem](evidence/dec14-caterpillar-jensen.md)
+- [All sufficiently large inter-pendant spacings, without a common scale](evidence/dec14-caterpillar-lattice.md)
+- [Spectral row slopes for a zero immediately after the first letter](evidence/dec14-caterpillar-lowslope.md)
+- [Sparse concentrated hairs: a ternary marked-path inverse and a linear-scale theorem](evidence/dec14-caterpillar-mark3.md)
+- [One dissenting bipartition sign in the contact alphabet](evidence/dec14-caterpillar-nearalt.md)
+- [Odd separations and the missing binary contact case](evidence/dec14-caterpillar-odd.md)
+- [One completely unrestricted degree among arbitrary multiples](evidence/dec14-caterpillar-onepole.md)
+- [Long common terminal stretches: uniform separation by four colors alone](evidence/dec14-caterpillar-period.md)
+- [Detecting the sizes of arbitrary leaf blocks with linear spacings](evidence/dec14-caterpillar-perron.md)
+- [A single phase change between arbitrary clusters](evidence/dec14-caterpillar-phasecut.md)
+- [Two changes of phase, and recovery of both ends for any number](evidence/dec14-caterpillar-phasepair.md)
+- [The location of the first mismatch: an exact two-ended congruence](evidence/dec14-caterpillar-plucker.md)
+- [Fourth moments for the adjacent swap obstruction](evidence/dec14-caterpillar-quartic.md)
+- [A modulo-27 ordinal signature and long runs with one singleton end](evidence/dec14-caterpillar-rank27.md)
+- [Recovering the order of nonparallel run directions](evidence/dec14-caterpillar-rays.md)
+- [The normalized switch expansion and asymmetric return words](evidence/dec14-caterpillar-returnasym.md)
+- [Same-endpoint returns: no mixed first-order orientations](evidence/dec14-caterpillar-returnequal.md)
+- [The mixed orientation classes for equal ends](evidence/dec14-caterpillar-returnmix.md)
+- [Arbitrary two-site returns between two long phases: mixed endpoints](evidence/dec14-caterpillar-returns.md)
+- [A reversal theorem from the two forward and two reverse prime tests](evidence/dec14-caterpillar-reversal.md)
+- [Rigidity of oriented fragments and a single reversal](evidence/dec14-caterpillar-root.md)
+- [A one-sided local contact criterion](evidence/dec14-caterpillar-runs.md)
+- [A finite trade normal form for long and short runs of marks](evidence/dec14-caterpillar-runtrade.md)
+- [Four-color scalar alone: independent gaps and arbitrary blocks](evidence/dec14-caterpillar-scalar.md)
+- [Uniformly scaling an arbitrary caterpillar profile](evidence/dec14-caterpillar-scale.md)
+- [The 013 gauge and corridors with isolated positive letters](evidence/dec14-caterpillar-sep3.md)
+- [No collision without a near equality of independent-set sums of different sizes](evidence/dec14-caterpillar-separation.md)
+- [Two spacing lengths, one of them equal to one](evidence/dec14-caterpillar-short.md)
+- [Two large classes of subcubic caterpillars, without an order bound](evidence/dec14-caterpillar-spaced.md)
+- [A local obstruction from fourth moments: moving any pendant star across one edge](evidence/dec14-caterpillar-star-edge.md)
+- [Diagonal probes distinguish every word up to reversal](evidence/dec14-caterpillar-sym.md)
+- [Symmetric endpoint runs: lowering a two-base resonance to one local trade](evidence/dec14-caterpillar-symtrade.md)
+- [One long bare end, against all caterpillars](evidence/dec14-caterpillar-tail.md)
+- [Any collision requires at least three independent small relations](evidence/dec14-caterpillar-three.md)
+- [A leading 2 at a diagonal-gauge corridor](evidence/dec14-caterpillar-twohead.md)
+- [The two integral branches force all interior prefix letters to be multiples of three](evidence/dec14-caterpillar-twoprime.md)
+- [Arbitrarily long near-uniform spines, and a four-color inverse problem on weighted paths](evidence/dec14-caterpillar-uniform.md)
+- [Removing the endpoint restriction from the ternary marked inverse](evidence/dec14-caterpillar-unpadded.md)
+- [Recovering arbitrary singleton exceptions against unrestricted rivals](evidence/dec14-caterpillar-vinventory.md)
+- [Arbitrary isolated defects in the one-leaf phase: order reconstruction](evidence/dec14-caterpillar-vinverse.md)
+- [Isolated missing or extra leaves in arbitrary order](evidence/dec14-caterpillar-vmark.md)
+- [Resolving sparse clusters by winding at the negative real palette](evidence/dec14-caterpillar-winding.md)
+
+## Code
+
+Change to the `evidence` folder before running a command. Some exact replays can take several minutes.
+
+- [dec14-caterpillar-binary.py](evidence/dec14-caterpillar-binary.py): `python3 dec14-caterpillar-binary.py`.
+- [dec14-caterpillar-blocks.py](evidence/dec14-caterpillar-blocks.py): `python3 dec14-caterpillar-blocks.py`.
+- [dec14-caterpillar-bridge.py](evidence/dec14-caterpillar-bridge.py): `python3 dec14-caterpillar-bridge.py`.
+- [dec14-caterpillar-clusters.py](evidence/dec14-caterpillar-clusters.py): `python3 dec14-caterpillar-clusters.py`.
+- [dec14-caterpillar-complete.py](evidence/dec14-caterpillar-complete.py): `python3 dec14-caterpillar-complete.py`.
+- [dec14-caterpillar-contacts.py](evidence/dec14-caterpillar-contacts.py): `python3 dec14-caterpillar-contacts.py`.
+- [dec14-caterpillar-corridor.py](evidence/dec14-caterpillar-corridor.py): `python3 dec14-caterpillar-corridor.py`.
+- [dec14-caterpillar-cut.py](evidence/dec14-caterpillar-cut.py): `python3 dec14-caterpillar-cut.py`.
+- [dec14-caterpillar-cyclic.py](evidence/dec14-caterpillar-cyclic.py): `python3 dec14-caterpillar-cyclic.py`.
+- [dec14-caterpillar-dark.py](evidence/dec14-caterpillar-dark.py): `python3 dec14-caterpillar-dark.py`.
+- [dec14-caterpillar-dcut.py](evidence/dec14-caterpillar-dcut.py): `python3 dec14-caterpillar-dcut.py`.
+- [dec14-caterpillar-dual.py](evidence/dec14-caterpillar-dual.py): `python3 dec14-caterpillar-dual.py`.
+- [dec14-caterpillar-duophase.py](evidence/dec14-caterpillar-duophase.py): `python3 dec14-caterpillar-duophase.py`.
+- [dec14-caterpillar-duotriple.py](evidence/dec14-caterpillar-duotriple.py): `python3 dec14-caterpillar-duotriple.py`.
+- [dec14-caterpillar-filled.py](evidence/dec14-caterpillar-filled.py): `python3 dec14-caterpillar-filled.py`.
+- [dec14-caterpillar-finite.py](evidence/dec14-caterpillar-finite.py): `python3 dec14-caterpillar-finite.py`.
+- [dec14-caterpillar-five.py](evidence/dec14-caterpillar-five.py): `python3 dec14-caterpillar-five.py`.
+- [dec14-caterpillar-fourth.py](evidence/dec14-caterpillar-fourth.py): `python3 dec14-caterpillar-fourth.py`.
+- [dec14-caterpillar-frobenius.py](evidence/dec14-caterpillar-frobenius.py): `python3 dec14-caterpillar-frobenius.py`.
+- [dec14-caterpillar-inventory.py](evidence/dec14-caterpillar-inventory.py): `python3 dec14-caterpillar-inventory.py`.
+- [dec14-caterpillar-jensen.py](evidence/dec14-caterpillar-jensen.py): `python3 dec14-caterpillar-jensen.py`.
+- [dec14-caterpillar-lattice.py](evidence/dec14-caterpillar-lattice.py): `python3 dec14-caterpillar-lattice.py`.
+- [dec14-caterpillar-mark3.py](evidence/dec14-caterpillar-mark3.py): `python3 dec14-caterpillar-mark3.py`.
+- [dec14-caterpillar-nearalt.py](evidence/dec14-caterpillar-nearalt.py): `python3 dec14-caterpillar-nearalt.py`.
+- [dec14-caterpillar-odd.py](evidence/dec14-caterpillar-odd.py): `python3 dec14-caterpillar-odd.py`.
+- [dec14-caterpillar-onepole.py](evidence/dec14-caterpillar-onepole.py): `python3 dec14-caterpillar-onepole.py`.
+- [dec14-caterpillar-perron.py](evidence/dec14-caterpillar-perron.py): `python3 dec14-caterpillar-perron.py`.
+- [dec14-caterpillar-quartic.py](evidence/dec14-caterpillar-quartic.py): `python3 dec14-caterpillar-quartic.py`.
+- [dec14-caterpillar-rank27.py](evidence/dec14-caterpillar-rank27.py): `python3 dec14-caterpillar-rank27.py`.
+- [dec14-caterpillar-returnasym.py](evidence/dec14-caterpillar-returnasym.py): `python3 dec14-caterpillar-returnasym.py`.
+- [dec14-caterpillar-returnequal.py](evidence/dec14-caterpillar-returnequal.py): `python3 dec14-caterpillar-returnequal.py`.
+- [dec14-caterpillar-returns.py](evidence/dec14-caterpillar-returns.py): `python3 dec14-caterpillar-returns.py`.
+- [dec14-caterpillar-reversal.py](evidence/dec14-caterpillar-reversal.py): `python3 dec14-caterpillar-reversal.py`.
+- [dec14-caterpillar-runs.py](evidence/dec14-caterpillar-runs.py): `python3 dec14-caterpillar-runs.py`.
+- [dec14-caterpillar-runtrade.py](evidence/dec14-caterpillar-runtrade.py): `python3 dec14-caterpillar-runtrade.py`.
+- [dec14-caterpillar-scalar.py](evidence/dec14-caterpillar-scalar.py): `python3 dec14-caterpillar-scalar.py`.
+- [dec14-caterpillar-scale.py](evidence/dec14-caterpillar-scale.py): `python3 dec14-caterpillar-scale.py`.
+- [dec14-caterpillar-sep3.py](evidence/dec14-caterpillar-sep3.py): `python3 dec14-caterpillar-sep3.py`.
+- [dec14-caterpillar-separation.py](evidence/dec14-caterpillar-separation.py): `python3 dec14-caterpillar-separation.py`.
+- [dec14-caterpillar-short.py](evidence/dec14-caterpillar-short.py): `python3 dec14-caterpillar-short.py`.
+- [dec14-caterpillar-spaced.py](evidence/dec14-caterpillar-spaced.py): `python3 dec14-caterpillar-spaced.py`.
+- [dec14-caterpillar-star-edge.py](evidence/dec14-caterpillar-star-edge.py): `python3 dec14-caterpillar-star-edge.py`.
+- [dec14-caterpillar-symtrade.py](evidence/dec14-caterpillar-symtrade.py): `python3 dec14-caterpillar-symtrade.py`.
+- [dec14-caterpillar-three.py](evidence/dec14-caterpillar-three.py): `python3 dec14-caterpillar-three.py`.
+- [dec14-caterpillar-twoprime.py](evidence/dec14-caterpillar-twoprime.py): `python3 dec14-caterpillar-twoprime.py`.
+- [dec14-caterpillar-uniform.py](evidence/dec14-caterpillar-uniform.py): `python3 dec14-caterpillar-uniform.py`.
+- [dec14-caterpillar-unpadded.py](evidence/dec14-caterpillar-unpadded.py): `python3 dec14-caterpillar-unpadded.py`.
+- [dec14-caterpillar-vinverse.py](evidence/dec14-caterpillar-vinverse.py): `python3 dec14-caterpillar-vinverse.py`.
+- [dec14-caterpillar-vmark.py](evidence/dec14-caterpillar-vmark.py): `python3 dec14-caterpillar-vmark.py`.

@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**70 numbered research results and scoped findings** · **16 work-in-progress entries**
+**70 numbered research results and scoped findings** · **19 work-in-progress entries**
 
 [AutoPrize challenge proofs](challenge-proofs/autoprize/README.md): 965 accepted Lean proofs of standalone challenge models, counted separately from the research ledger.
 
@@ -171,6 +171,9 @@ Problems under active attack. Status changes only when a full entry lands in `re
 | ☐ | Line Barbell | Graph theory | [Problem source](https://arxiv.org/pdf/2303.11405) | In progress | Research in progress. No general proof or disproof verified for the source statement. |
 | ⬜ | [Stanley’s single-vertex switching reconstruction conjecture](research/stanley-switching/README.md) | Graph theory | [Stanley, 1985](https://math.mit.edu/~rstan/pubs/pubfiles/63.pdf) | Open | [Statement and chronological updates](research/stanley-switching/README.md) · [Two exact 16-vertex classes](results/graph-theory/stanley-two-switching-classes/) · [All-orders mixed small-orbit theorem](results/graph-theory/stanley-two-switching-classes/mixed-small-orbits/). |
 | ⬜ | [Lee–Yang covering conjecture](research/lee-yang-covering/README.md) | Mathematical physics | [Watanabe, Conjecture 1](https://arxiv.org/abs/2612.02542v1) | Open in general | Restricted Petersen, matched-pentagon, and other cover theorems; [exact replays](research/lee-yang-covering/REPLAY.md). |
+| ⬜ | [Bermond’s Lobster Conjecture](research/bermond-lobster/README.md) | Graph theory | [Bermond’s problem as stated in Krop’s work](https://arxiv.org/abs/1402.3994) | Open | [Scoped proofs and progress](research/bermond-lobster/UPDATES.md) · [Issue #71](https://github.com/sparklesviii23/solved-conjectures/issues/71) |
+| ⬜ | [Four-color caterpillar reconstruction: Bingham et al., Conjecture 6.1](research/caterpillar-reconstruction/README.md) | Graph theory | [Bingham et al., Section 6](https://arxiv.org/html/2610.31785v1#S6) | Open | [Scoped proofs and progress](research/caterpillar-reconstruction/UPDATES.md) · [Issue #70](https://github.com/sparklesviii23/solved-conjectures/issues/70) |
+| ⬜ | [Isbell’s conjecture for Gordon’s game](research/gordon-game/README.md) | Combinatorial games | [Niu, Conjecture 1](https://arxiv.org/abs/2612.15582) | Open | [Scoped proofs and progress](research/gordon-game/UPDATES.md) · [Issue #69](https://github.com/sparklesviii23/solved-conjectures/issues/69) |
 
 ## How a result is certified
 
