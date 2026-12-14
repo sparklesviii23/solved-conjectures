@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A complete orientation rule for tiered FCI}\\[4pt]
+Bang--Didelez, Section 7 \quad / \quad 155
+\end{center}
+
+\paragraph{Claim.}
+In the finite, faithful, no-selection setting of [1], the following
+graphical closure orients precisely the invariant marks in the class of
+maximal ancestral graphs (MAGs) with the observed independences and no
+ancestry from a later to an earlier tier. A single separating set per
+nonedge suffices. The construction permits bidirected edges across tiers.
+It answers the sufficiency question; it does not assert that the existing
+local rules are insufficient or that the extension is minimal.
+
+\paragraph{Data and patterns.}
+Use the observed skeleton, putting an edge between two vertices if and
+only if no set of other observed vertices separates them. For every
+nonedge $xy$ fix one separating set $S_{xy}$. In a MAG this skeleton
+is correct by maximality and the length-one path test.
+At each endpoint of an edge there are two possible marks, tail and
+arrowhead. A circle just leaves this choice unspecified. A pattern
+is a set of specified endpoint marks, at most one per endpoint.
+A barred pattern means that these marks cannot all occur.
+Whenever instructions for forming a pattern give conflicting marks,
+discard that combination.
+
+\paragraph{Initial graphical rules.}
+Bar all instances of the following patterns on the skeleton.
+\begin{enumerate}
+\item Two tails on one edge. A tail at the later vertex of a cross-tier
+edge. A directed cycle. A directed path from $u$ to $v$ together with
+an arrowhead at $u$ on $uv$. For directed edges in these patterns
+specify both marks.
+\item For each nonedge $xy$ and each simple skeleton path from $x$ to
+$y$, form patterns by choosing at every internal vertex one of the
+following witnesses, taking the union along the path.
+\begin{itemize}
+\item If the vertex lies outside $S_{xy}$, a tail on either incident
+path edge at that vertex.
+\item Two arrowheads there on the path, together with a directed path
+from that vertex to a member of $S_{xy}$. Length zero is allowed
+when the vertex belongs to the set.
+\end{itemize}
+Bar each resulting pattern.
+\end{enumerate}
+The second rule uses precisely witnesses to an $m$-connecting path.
+Directed witness paths can be taken simple. These rules only use
+observed vertices. Previously proved sound marks, for example those
+already obtained by tFCI, can be retained by barring their opposites.
+
+\paragraph{Elimination and orientation.}
+For an endpoint $e$, write $e_T,e_H$ for its tail and arrowhead.
+Use the following two rules, with $P,Q$ free of marks at $e$:
+\[
+ \frac{\text{bar }P\cup\{e_T\}\qquad \text{bar }Q\cup\{e_H\}}
+      {\text{bar }P\cup Q}
+ \qquad
+ \frac{\text{bar }\{e_T\}}{\text{orient }e_H}
+ \qquad
+ \frac{\text{bar }\{e_H\}}{\text{orient }e_T}.
+\]
+Only consistent unions are needed. A barred subpattern makes its
+supersets redundant. One can saturate the rules or leave one test
+endpoint until last and eliminate all other endpoints in any order.
+In the latter version, after adding all conclusions for one endpoint,
+drop the patterns mentioning it and repeat from the initial data for
+each test endpoint. There are at most $3^{2|E|}$ distinct patterns
+for skeleton edge set $E$.
+
+\paragraph{Why one separator suffices.}
+A full assignment avoiding the first list is an ancestral directed
+and bidirected graph. Its directed edges never decrease the tier, so
+neither can a directed path. Avoiding the second list says exactly
+that $S_{xy}$ separates every designated pair. Thus this graph is
+maximal, even before checking its other independences.
+
+Compare it to any true compatible MAG, which exists by hypothesis.
+They have the same skeleton and the same chosen separators.
+Every unshielded triple $x,b,y$ is a collider precisely when
+$b\notin S_{xy}$, by considering its two-edge path. Now suppose that
+\[
+                   x,q_1,\ldots,q_k,b,y
+\]
+is a discriminating path for $b$ in both graphs. Thus $x,y$ are
+nonadjacent and each $q_i$ is a collider along the path and a parent of
+$y$. Successively consider the shorter paths
+$x,q_1,\ldots,q_i,y$ using $q_i\to y$. The first forces
+$q_1\in S_{xy}$. Once the previous $q_j$ are in the separator, they
+are active colliders on the next shorter path, so its last noncollider
+$q_i$ must also be in the separator. Hence all the $q_i$ are active
+on the full path and $b$ is a collider precisely when $b\notin S_{xy}$.
+The two graphs agree on this test. By the Spirtes--Richardson criterion
+[2, Theorem 3.1] these MAGs are Markov equivalent. Conversely, every
+compatible MAG avoids every initial barred pattern. Thus no test of
+the remaining conditional independences is required.
+
+\paragraph{Completeness.}
+The elimination rule is sound since either choice at $e$ would complete
+a barred pattern if its conclusion occurred. More precisely, the reduced
+list after eliminating $e$ describes the projection of all allowed
+assignments. To see the reverse inclusion, take an assignment avoiding
+the reduced list. If neither choice at $e$ extended it, one original
+pattern would block the tail and one would block the arrowhead.
+A pattern independent of $e$ would already have survived. The union
+of the two remainders would therefore be a compatible barred pattern
+in the reduced list, a contradiction. Induction proves the projection
+claim for every elimination order. At a single remaining endpoint the
+empty pattern cannot be barred by consistency. A mark is impossible
+exactly when its singleton is barred. Otherwise it extends to an allowed
+MAG. This proves both orientation completeness and the validity of
+every circle left by the closure.
+
+\medskip\noindent [1] C. W. Bang and V. Didelez,
+\emph{Constraint-based causal discovery with tiered background knowledge
+and latent variables in single or overlapping datasets}, CLeaR 2025,
+Sections 4 and 7. \url{https://proceedings.mlr.press/v275/bang25a.html}.
+
+\smallskip\noindent [2] Z. Hu and R. Evans,
+\emph{Faster algorithms for Markov equivalence}, UAI 2020, Theorem 3.1.
+\url{https://proceedings.mlr.press/v124/hu20a/hu20a.pdf}.
+\end{document}
