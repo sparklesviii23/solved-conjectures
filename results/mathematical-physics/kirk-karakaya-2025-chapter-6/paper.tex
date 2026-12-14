@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\re}{\operatorname{Re}}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries Spectral extrema of multiple quantum backflow operators}\\[6pt]
+Kirk-Karakaya, Chapter 6 \quad / \quad 146
+\end{center}
+
+\paragraph{Theorem.}
+Let $I$ be the union of the $M\ge1$ bounded intervals with
+endpoints $t_1<\cdots<t_{2M}$ in consecutive pairs. On positive
+momentum space $L^2(0,\infty;dp)$ take the backflow operator of
+[1, (2.25)]:
+\[
+ B_T(p,q)=-\frac1{2\pi\ii}
+   \sum_{j=1}^M\frac{e^{\ii t_{2j}(p^2-q^2)}
+                       -e^{\ii t_{2j-1}(p^2-q^2)}}{p-q}.
+\]
+Time and momentum are scaled so $tp^2$ is the dimensionless
+free evolution phase. The expectation of $B_T$ in a unit state
+is a sum of probability differences. Then
+\[
+  \sigma_{\ess}(B_T)\subseteq[-1,0].
+\]
+There are infinitely many eigenvalues above zero. If $M\ge2$,
+there are also infinitely many below $-1$. These eigenvalues have
+finite multiplicity, and the two spectral extrema for $M\ge2$
+are eigenvalues.
+
+\section{An order inequality modulo compact operators}
+It is convenient to consider the flux $A_I=-B_T$.
+Use the unitary change of variables
+$\phi(p)\mapsto e^{r/2}\phi(e^r)$ with $r=\log p$.
+Write $D=-\ii\,d/dr$ with Fourier convention $e^{-\ii r\xi}$,
+$M_t$ for multiplication by $e^{\ii t e^{2r}}$, and
+\[
+      K=k(D),\qquad k(\xi)=\frac{1-\tanh(\pi\xi)}2,\qquad
+      K_t=M_t K M_t^*.
+\]
+These are positive contractions. For one interval the transformed
+flux is $K_b-K_a$ when $a<b$. Indeed the transformed Cauchy
+kernel before multiplication by the phases is
+\[
+            \frac{1}{2\pi\ii}\pv\frac1{2\sinh((r-s)/2)} .
+\]
+Its convolution multiplier is $-\tfrac12\tanh(\pi\xi)$.
+To check the formula, integrate the odd kernel without the prefactor
+against the Fourier exponential, expanding on the positive half-line.
+The result is
+$-2\ii\sum_{j\ge0}\xi/((j+1/2)^2+\xi^2)
+=-\ii\pi\tanh(\pi\xi)$ by the logarithmic derivative of the
+Euler product for $\cosh(\pi\xi)$.
+The identity halves cancel in the difference. These computations
+first hold on compactly supported smooth functions and then by
+bounded extension.
+
+\begin{lemma}
+For $a<b$ and any bounded weakly null sequence $u_l$ in $L^2(\R)$,
+\[
+                 \liminf_l\langle u_l,(K_b-K_a)u_l\rangle\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+Choose a smooth real cutoff $0\le\chi\le1$ equal to zero on
+$(-\infty,0]$ and one on $[1,\infty)$. Two compactness facts suffice.
+
+First, $(1-\chi)(K_b-K_a)$ is Hilbert--Schmidt. For $r\le1$,
+$|r-s|\le1$, subtraction of the phases bounds the kernel
+in absolute value by $C e^{2r}$. For $|r-s|>1$ it is bounded by
+\[
+        C e^{-|r-s|/2}\min(1,e^{2\max(r,s)}).
+\]
+The squares are integrable: for the latter bound split at $s=1$
+and at $s=r$, integrating first in the smaller variable when
+both are at most one. Taking adjoints gives compactness on the
+other side as well.
+
+Second, $(1-K_b)\chi K_a$ is compact. Up to unitary factors
+this is
+\[
+        (1-K)\,m\,K,\qquad
+        m(r)=\chi(r)\exp(-\ii(b-a)e^{2r}).
+\]
+Its Fourier kernel is a constant multiple of
+$(1-k(\xi))\widehat m(\xi-\eta)k(\eta)$.
+For clarity, the oscillatory transform of $m$ satisfies
+\[
+ |\widehat m(\omega)|\le
+ \begin{cases}
+ C_N(1+\omega)^{-N},&\omega\ge0,\quad\text{for every }N,\\
+ C\log(2+|\omega|),&\omega<0 .
+ \end{cases}                                                     \tag{1}
+\]
+In fact the derivative of the phase $(b-a)e^{2r}+\omega r$
+is $2(b-a)e^{2r}+\omega$. For $\omega\ge0$, integrate by parts
+$N+1$ times. On $r\ge0$ the resulting amplitude is bounded by
+$C_N(\omega+e^{2r})^{-N-1}$, since each derivative of the
+exponential part of the phase is $O(e^{2r})$. Boundary terms
+vanish. For negative $\omega$ estimate the integral up to
+$r_0=1+\tfrac12\log(1+|\omega|/(b-a))$ by its length and
+integrate by parts once on the remaining tail. These improper
+integrals converge locally uniformly in $\omega$ by the same
+tail estimate. Truncation therefore identifies them with the
+distributional transform, tested first on compact frequency sets.
+
+The integral of $(1-k(\eta+\omega))^2k(\eta)^2$ over $\eta$
+is $O(1+\omega)$ for $\omega\ge0$ and
+$O((1+|\omega|)e^{-c|\omega|})$ for $\omega<0$, for some $c>0$.
+This follows by splitting at $0,-\omega$ and using exponential
+decay of $k$ at $+\infty$ and of $1-k$ at $-\infty$.
+Together with (1) this proves square integrability of the kernel.
+One can first test the kernel on smooth compact Fourier supports
+and then use density.
+
+The commutator $[\chi,K_a]$ is also Hilbert--Schmidt. The kernel
+has the factor $\chi(r)-\chi(s)$, and
+$\int |\chi(s+h)-\chi(s)|^2\,ds\le h^2\|\chi'\|_2^2$
+cancels the squared singularity at zero. Thus
+$(1-K_b)K_a\chi$ is compact.
+Put $v_l=\chi u_l$. The first compactness fact allows us to
+replace $u_l$ by $v_l$ in the difference form up to $o(1)$.
+The second and the commutator give
+\begin{align*}
+ \langle v_l,K_a v_l\rangle
+ &=\re\langle K_b v_l,K_a v_l\rangle+o(1)\\
+ &\le\tfrac12\left(\langle v_l,K_b v_l\rangle+
+                   \langle v_l,K_a v_l\rangle\right)+o(1),
+\end{align*}
+using $K_t^2\le K_t$. This proves the assertion.
+\end{proof}
+
+Sum the lemma over the selected intervals for a lower bound on
+$A_I$. For the upper bound use
+\[
+ 1-A_I=K_{t_1}+\sum_{j=1}^{M-1}(K_{t_{2j+1}}-K_{t_{2j}})
+                         +(1-K_{t_{2M}}).
+\]
+The weakly null Weyl criterion now gives
+$\sigma_{\ess}(A_I)\subseteq[0,1]$.
+
+\section{An approximation property on bounded components}
+For $g\in C_c^\infty(0,\infty)$ put
+\[
+ (F_g(t),H_g(t))=\frac1{\sqrt{2\pi}}\int_0^\infty
+         e^{-\ii t E} g(E)\,(1,\sqrt E)\,dE .
+\]
+We need simultaneous approximation of these functions in two
+copies of $L^2$. The support restriction in the next lemma concerns
+the target, while the error is measured on the entire indicated set.
+
+\begin{lemma}
+Let $J$ be a finite union of intervals, possibly including rays,
+separated by open gaps of positive length. Let $J_0$ be a bounded
+component of $J$. The closure in $L^2(J)^2$ of the restricted pairs
+$(F_g,H_g)$ contains every pair supported on $J_0$.
+\end{lemma}
+\begin{proof}
+Use bilinear annihilators, absorbing complex conjugates in their
+notation. Extend an annihilator $(u,v)$ by zero off $J$.
+With the negative exponential convention it satisfies
+\[
+               \widehat u(E)+\sqrt E\,\widehat v(E)=0
+                   \quad\text{a.e. on }E>0.                       \tag{2}
+\]
+This follows by testing every $g$ and using Plancherel locally
+in the frequency variable.
+
+We first show that splitting at any open gap preserves (2)
+on each side separately. Translate time so the gap contains
+$(-\delta,\delta)$ for some $\delta>0$. Translation multiplies
+both transforms by the same phase. Write $u_-,v_-$ for the left
+pieces, $u_+,v_+$ for the right pieces. On the right half-plane
+$\re z>0$ use the square root positive on the real axis. Define
+\[
+ L(z)=
+ \begin{cases}
+ \widehat u_-(z)+\sqrt z\,\widehat v_-(z),&\operatorname{Im} z>0,\\
+ -\widehat u_+(z)-\sqrt z\,\widehat v_+(z),&\operatorname{Im} z<0.
+ \end{cases}
+\]
+Both expressions are holomorphic on their stated domains by
+exponential decay. They glue across the positive real axis.
+Indeed their traces converge in local $L^2$ to equal functions
+by Plancherel, dominated convergence for the damped time functions,
+and (2). Integration by parts above and below a strip of width
+$2\epsilon$ gives distributional $\bar\partial L=0$ on taking
+$\epsilon\downarrow0$, since the boundary terms cancel.
+The locally integrable function therefore has a holomorphic
+representative, by the distributional Cauchy--Riemann theorem.
+
+By Cauchy--Schwarz, for $y\ne0$,
+\[
+        |L(x+\ii y)|\le C(1+|x+\ii y|^{1/2})
+                         |y|^{-1/2}e^{-\delta |y|}.
+\]
+For $x\ge1$ and $|y|\le1$ the mean value bound in a disk of
+radius $1/2$ removes the factor $|y|^{-1/2}$ at the cost of a
+constant, since it is locally integrable uniformly over such disks.
+Hence $D_0(z)=L(z)/(1+z)^2$ is uniformly bounded by
+$C'e^{-\delta |y|}$ for $x\ge1$.
+For any real $\lambda>0$ shift the line of integration in
+\[
+             \int_{1-\ii\infty}^{1+\ii\infty}
+                    D_0(z)e^{-\lambda z}\,dz
+\]
+to the right. The horizontal sides vanish by this bound, and
+the shifted integral tends to zero as its real part tends to
+infinity. Thus the Fourier transform of $y\mapsto D_0(1+\ii y)$
+vanishes on the positive real axis. It is analytic in the strip
+$|\operatorname{Im}\lambda|<\delta$ by exponential decay,
+so it vanishes everywhere on the real line. Fourier uniqueness
+gives $L=0$. Taking the traces proves (2) separately on the two
+sides of the gap.
+
+Split at the gaps bordering $J_0$ when present. Equation (2)
+now holds for the two pieces supported on $J_0$ alone.
+Their transforms $U,V$ are entire by bounded support. Squaring
+gives $U(z)^2=zV(z)^2$ identically. If nonzero, the two sides
+would have orders of opposite parity at zero. Thus both vanish.
+Every annihilator vanishes on $J_0$, proving the lemma.
+\end{proof}
+
+\section{Strict spectral bounds}
+Set $\phi(p)=\sqrt2\,p\,g(p^2)$. Changing variables $E=p^2$
+and taking the real part gives
+\[
+ \langle\phi,A_I\phi\rangle=\re\int_I\overline{F_g(t)}H_g(t)\,dt,
+ \qquad
+ \|\phi\|^2=\int_0^\infty\sqrt E\,|g(E)|^2\,dE
+           =\re\int_\R\overline{F_g(t)}H_g(t)\,dt .
+\]
+Indeed the symmetrized time integral contributes the factor
+$p+q$ before integration in time, yielding the prescribed
+denominator $p-q$. Thus the form of $1-A_I$ is the same flux
+integral over the complement.
+
+Use Lemma 2 first on $J=I$ and then, for $M\ge2$, on
+$J=\R\setminus I$, taking a bounded gap as $J_0$ in the latter
+case. Endpoints of measure zero do not matter. For any $k$
+choose orthonormal $h_1,\ldots,h_k$ supported on $J_0$.
+Approximate the $k$ pairs $(h_l,-h_l)$ in $L^2(J)^2$.
+The Hermitian matrix of the symmetrized flux on the approximating
+states converges entrywise to $-I_k$. Thus for sufficiently
+accurate approximation the states are independent and span
+a strictly negative subspace for the indicated form.
+Since $k$ is arbitrary, $A_I$ has infinite-dimensional spectral
+subspace below zero, and $1-A_I$ does too when $M\ge2$.
+Together with the essential bounds and bounded self-adjointness,
+this proves the theorem, including attainment of the outer
+extrema for multiple intervals. \hfill$\square$
+
+\section*{Separate check of signs and units}
+In the scaled variables take $g(E)=(1-4E/5)e^{-E}$.
+The flux formulas persist by truncation in both $L^2$ norms.
+Dropping the common positive factor $\Gamma(3/2)/(2\pi)$ from the
+flux gives $\re(\overline F H)$ with $z=1+\ii t$,
+\[
+          F=z^{-1}-(4/5)z^{-2},\qquad
+          H=z^{-3/2}-(6/5)z^{-5/2}.
+\]
+At zero these are $1/5,-1/5$. Their time derivative moduli are at
+most $13/5,9/2$, respectively. For $|t|\le10^{-3}$ the product
+has real part less than $-3/100$. For $|t|\ge10^4$ the modulus
+is at most $4|t|^{-5/2}$. The central gap plus both tails
+therefore has strictly negative integrated flux. This tests overflow
+for $I=[-10^4,-10^{-3}]\cup[10^{-3},10^4]$.
+Replacing $g(E)$ by $g(10^7 E)$ dilates time by $10^7$ and multiplies
+flux by a positive constant, giving negative flux throughout $I$.
+The accompanying check uses rational bounds with no time grid.
+Normalization of either state does not change the signs.
+
+\medskip\noindent\small\raggedright
+[1] H. J. Kirk-Karakaya,
+\href{https://etheses.whiterose.ac.uk/id/eprint/38105/8/Kirk-Karakaya_203026398_CorrectedThesisClean2.pdf}{\emph{The Quantum Backflow Phenomenon}},
+University of York, 2025, equation (2.25) and Chapter 6, p.~104.
+\end{document}
