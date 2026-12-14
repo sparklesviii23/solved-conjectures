@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\Large\bfseries Prescribed distance laws in measured metric spaces}\\[5pt]
+Aldous--Blanc--Curien, Problem 1.7 \quad / \quad 150
+\end{center}
+
+\begin{theorem}
+Let $\theta$ be a Borel probability on $[0,\infty)$ such that
+$\theta((0,r))>0$ for every $r>0$. There is a complete separable metric
+space with a Borel probability measure such that the distance of two
+independent samples has law $\theta$.
+\end{theorem}
+
+This includes every density in Problem 1.7 of [1]. The space will be a
+countable union of small spaces, with completion if needed. One function
+on each small space specifies all distances to earlier spaces. The key is
+to prescribe the law of this function \emph{after} fixing the internal
+distance law.
+
+\begin{lemma}
+For each $a>0$ there are $0<b<a$, a probability $\gamma$ on $(0,a)$
+and a finite constant $C$ such that $\gamma\le C\theta$ as measures and
+the following holds. For every probability $\nu$ supported on a closed
+interval of length at most $b$, there is a compact metric probability
+space of diameter at most $a$ with distance law $\gamma$ and a
+$1$-Lipschitz real function $H$ of law $\nu$ taking values in that interval.
+\end{lemma}
+
+\begin{proof}
+Choose support points $r_n>0$ of $\theta$ with $2r_1<a$ and
+$4r_{n+1}<r_n$ for $n\ge1$. Put $b=r_1/2$ and let
+$I_n=[r_n-r_{n+1}/4,r_n+r_{n+1}/4]$. Write $\lambda_n$ for the
+conditional law of $\theta$ on $I_n$. Thus $I_n$ is contained in
+$[r_n/2,2r_n]$, has length $r_{n+1}/2$, and has positive mass.
+
+Use independent real variables $H,W_1,W_2,\ldots$ of laws
+$\nu,\lambda_1,\lambda_2,\ldots$. At level $n$ record a label consisting
+of interval indices for $H,W_1,\ldots,W_{n-1}$, using finite partitions
+of their specified intervals into pieces of length at most $r_{n+1}/2$.
+Append to the label a fresh independent finite-valued variable, to be
+chosen below. Fix a total order on the labels at each level.
+The number of possible interval-index tuples at level $n$ is bounded
+by a finite $B_n$ independent of $\nu$, by using equal subdivisions
+of the given lengths with endpoints assigned to one piece.
+
+Put $q_0=1$. Fix positive $q_n$ recursively with
+\[
+ q_n\le \min\{q_{n-1}/(2B_n),\ \theta(I_{n+1})\}.
+\]
+These choices do not use $\nu$. For two independent records, the chance
+of agreement through level $n$ can be made exactly $q_n$. Indeed, given
+agreement through $n-1$, condition further on the common prefix.
+The next interval-index tuples are conditionally independent and identically
+distributed, so their collision probability is at least $1/B_n$.
+Before the fresh variable is appended the unconditional probability of
+continuing agreement is therefore $s_n\ge q_{n-1}/B_n$. Choose the fresh
+variable with collision probability $q_n/s_n$. Every number in $(0,1]$
+is possible, by continuous interpolation between the uniform law on
+sufficiently many symbols and a point mass. This completes the recursion.
+
+For two records first differing at level $n$, use as their distance the
+value of $W_n$ on the record with smaller label at that level. Use zero
+if there is no difference. For first difference at level $n$, the change
+in $H$ and in each $W_i$ with $i<n$ is at most $r_n/2$. This follows
+from the preceding common label, using the full interval length for
+$W_{n-1}$, or for $H$ when $n=1$. In particular $H$ is $1$-Lipschitz.
+Records agreeing forever have identical real coordinates.
+
+To verify the triangle inequality, consider the first level $n$ at which
+the three labels are not all equal. If they are distinct, the distances
+all lie in $I_n$, where the largest value is less than twice the least.
+If two labels agree, the distance within that pair is at most $2r_{n+1}$,
+less than either other distance. The two other distances are equal or
+their difference in absolute value is the change in $W_n$ within the pair.
+That change is bounded by the distance within the pair by the preceding
+observation. This also covers zero distance.
+
+Pass to the metric quotient and its completion. Each prefix of length
+$n$ has diameter at most $2r_{n+1}$, so the space is totally bounded
+and the completion is compact. The map into the completion is measurable:
+the distance to each fixed record is measurable by the first-difference
+rule, and countably many such centers give a base of balls with rational
+radii. Use the image probability and extend $H$ by continuity.
+The first difference at level $n$ and the selection of the smaller label
+do not involve either copy of $W_n$. Thus the distance law is
+\[
+ \gamma=\sum_{n\ge1}(q_{n-1}-q_n)\lambda_n .
+\]
+There is no remaining mass since $q_n\to0$. The intervals are disjoint,
+and for $n\ge2$ the coefficient is at most $\theta(I_n)$. Hence
+$C=1/\theta(I_1)$ suffices. In particular neither $\gamma$ nor $C$
+depends on the requested external law $\nu$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Partition each dyadic interval $[a,2a)$, $a=2^j$, $j\in\mathbb Z$,
+into finitely many half-open intervals of length at most the $b$
+in the lemma for $a$. Keep the positive-mass intervals $J_i$ and
+enumerate them with distinct positive integers $i$. Use $\prec$ for
+their spatial order from left to right, regardless of enumeration.
+For each interval let $a_i,\gamma_i,C_i$ be the corresponding dyadic
+left endpoint and lemma data. Write $p_i=\theta(J_i)$ and $p_0=\theta(\{0\})$.
+
+Choose $0<t_i<(p_i/4)^2$ so small that $t_i C_i\le 2^{-i-1}$.
+Reserve $\sum_i t_i\gamma_i$ for distances inside individual spaces.
+The remainder $\rho=\theta-\sum_i t_i\gamma_i$ dominates $\theta/2$
+and has unchanged mass $p_0$ at zero. Put
+\[
+ u_i=\rho(J_i)+t_i,\quad
+ M_i=\sqrt{p_0+\sum_{j\prec i}u_j},\qquad
+ m_i=\sqrt{M_i^2+u_i}-M_i .
+\]
+Here $\sum_i u_i=1-p_0$. The intervals of lengths $m_i$ starting at
+$M_i$ fill $[\sqrt{p_0},1]$ up to null sets. Indeed, before taking
+square roots the corresponding intervals are disjoint up to endpoints
+and their lengths sum to $1-p_0$; the square root is absolutely continuous
+on $[0,1]$. Consequently $\sum_i m_i=1-\sqrt{p_0}$ and
+$\sqrt{p_0}+\sum_{j\prec i}m_j=M_i$, even when there is no first interval.
+Also $m_i=u_i/(\sqrt{M_i^2+u_i}+M_i)\ge p_i/4$.
+
+Split $m_i$ into finitely many positive weights with squared sum $t_i$.
+This is possible since $0<t_i<m_i^2$, by the same probability-vector
+interpolation as in the lemma, omitting zero weights. For each weight
+take a separate copy of the lemma's space with
+$\nu_i=\rho|_{J_i}/\rho(J_i)$ and $H$ valued in the closure of $J_i$.
+Give it its specified weight times its probability measure.
+Order these copies by $\prec$ and break ties arbitrarily within each
+interval. If $p_0>0$, put a singleton of weight $\sqrt{p_0}$ before
+all of them.
+
+Retain each internal metric. Between different copies use the value of
+$H$ at the point in the later copy, also for pairs with the singleton.
+This distance is positive. For three distinct copies the two distances
+to the last point agree and the third is at most twice their value,
+by the dyadic bounds. For two points in one copy and a third in another,
+the internal distance is at most the dyadic left endpoint of its copy,
+hence at most either external distance. The external distances agree
+if the pair is earlier; otherwise their absolute difference is at most
+the internal distance by the Lipschitz condition. This proves the metric
+axioms. The countable union is separable. Take its completion and the
+sum of the image measures under the isometric inclusions.
+
+The event that both draws belong to one copy in interval $J_i$ contributes
+$t_i\gamma_i$. For draws in distinct copies whose later copy belongs to
+$J_i$, the probability is
+\[
+ 2M_i m_i + m_i^2-t_i = \rho(J_i).
+\]
+Every such choice of copies gives conditional distance law $\nu_i$.
+Together with the singleton contribution $p_0\delta_0$ these terms give
+exactly $\theta$. All choices of spaces and measures precede the draws.
+\end{proof}
+
+\noindent [1] D. Aldous, G. Blanc and N. Curien,
+\emph{The distance problem on measured metric spaces},
+Ann. Fac. Sci. Toulouse Math. (6) 34 (2025), 1345--1365,
+Problem 1.7, p. 1347. \url{https://doi.org/10.5802/afst.1835}.
+\end{document}
