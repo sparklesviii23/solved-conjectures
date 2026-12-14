@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Infinite expected coding volume for perfect matchings\\[2pt]
+on the 3-regular tree}\\[6pt]
+Galicza--Pete, Question 8.13(d) \quad / \quad 147
+\end{center}
+
+\paragraph{Theorem.}
+Let an automorphism-equivariant measurable function of iid vertex
+labels on the infinite 3-regular tree give a perfect matching almost
+surely. If the partner of the root $o$ is determined by the labels
+in a ball of almost surely finite coding radius $R$, then for some
+$c>0$ and all sufficiently large integers $r$,
+\[
+                 \mathbb P(R\ge r)\ge c\,2^{-r}.
+\]
+In particular $\mathbb E|B_R(o)|=\infty$.
+
+\paragraph{A label with positive influence.}
+Let $X$ be the labeling, $M(X)$ the output, and $X^{(v)}$ the
+labeling obtained by replacing only the label at $v$ by a fresh
+independent sample. Write $M_o$ for the partner of $o$. By invariance
+under permutations of the three branches at $o$, $M_o$ is uniform
+on its three neighbors.
+
+There must be a fixed vertex $v$ with
+\[
+           \delta=\mathbb P(M_o(X)\ne M_o(X^{(v)}))>0.
+\]
+Otherwise resampling any finite set, one label at a time, would
+leave $M_o$ unchanged almost surely, since each intermediate
+labeling has the iid law. The value after this resampling is
+independent of the original labels on that finite set. Thus $M_o$
+would be independent of all finite coordinate events and hence of
+the entire label sigma field. Being measurable in it, $M_o$ would
+be constant almost surely, a contradiction.
+
+\paragraph{Propagation.}
+Fix this $v$ and compare the two perfect matchings. Every vertex
+in their symmetric difference has degree two in that difference:
+one edge comes from each matching. A nonempty component is therefore
+a doubly infinite simple path, since the base tree has no cycles.
+On the event of probability $\delta$ above one such path contains $o$.
+For every $r>d(v,o)$ it meets the sphere $S_r(v)$, since distances
+to $v$ tend to infinity along either ray and change by one at each
+step. At each vertex of the path the partners differ.
+
+For any fixed $w\in S_r(v)$, a coding ball of radius strictly
+less than $r$ about $w$ excludes the resampled label. Therefore
+\[
+             \mathbb P(M_w(X)\ne M_w(X^{(v)}))
+                    \le \mathbb P(R\ge r).
+\]
+Here one transports the root coding rule to $w$ by any fixed tree
+automorphism taking $o$ to $w$. The transported radius has the
+same law. With the convention of almost sure determination by
+a finite block, the two completions have the same conditional
+iid law given the block, so null exceptional completions do not
+affect the inequality.
+
+The union bound on this sphere now gives
+\[
+             \delta\le |S_r(v)|\,\mathbb P(R\ge r)
+                      =3\cdot 2^{r-1}\mathbb P(R\ge r).
+\]
+Take $c=2\delta/3$. Finally Tonelli's theorem gives
+\[
+       \mathbb E|B_R(o)|=1+\sum_{r\ge1}3\cdot 2^{r-1}
+                              \mathbb P(R\ge r).
+\]
+Each summand beyond the fixed distance $d(v,o)$ is at least
+$\delta$, proving divergence. \hfill$\square$
+
+\medskip\noindent\small
+Source: P. Galicza and G. Pete, \emph{Sparse reconstruction in spin
+systems II: Ising and other factor of IID measures},
+\href{https://arxiv.org/abs/2406.09232}{Question 8.13(d)}.
+\end{document}
