@@ -1,5 +1,7 @@
 # Unrestricted qutrit searches above .763
 
+**Update.** [The exact 0.76302 certificate](Visibility.md) supersedes the old floor. The higher-visibility rejections below remain unchanged.
+
 **Negative results.** The baseline fit at .764 and the coupled symmetric tensor fit at .764 retained negative numerical objectives. The .7635 run had a small positive floating estimate at iteration 51. A larger late objective at iteration 60 still failed exact verification after packing. The target was about .000066 and the two charges together about .08869. A weighted least-squares projection reduced some coefficient errors but left substantial residuals. Changing the visibility in the existing .763 data alone also fails at .7630001. None of these rejections bounds the actual visibility from above.
 
 ## New positive test
