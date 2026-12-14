@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\an}{\operatorname{an}}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\col}{^{\mathsf T}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{A graph criterion for conditional independence in\\
+unit-variance continuous Lyapunov models}
+\author{Améndola, Boege, Hollering and Misra, Problem 5.5 \quad / \quad 109}
+\date{}
+\begin{document}
+\maketitle
+
+Let the strict edges form a directed acyclic graph in topological
+order. A strict edge $i\to j$ allows $A_{ji}$ to be nonzero.
+All diagonal entries are free. Fix $C=2\operatorname{diag}(\gamma_j)$
+with each $\gamma_j>0$. Consider centered Gaussian laws with
+\[
+  A\Sigma+\Sigma A\col+C=0,\qquad
+  \Sigma_{jj}=1,\qquad A\ \text{Hurwitz}.
+\]
+Allowed edges may be zero. The aim is to determine which conditional
+independences hold for every such law without changing $C$.
+
+\section{The rule}
+Write $\an(j)$ for the ancestors of $j$, including $j$, and
+$\pa(j)$ for its strict parents. Ignore self-loops in all path tests.
+Use these two conditions:
+\begin{itemize}
+\item $H(u)$ holds when all vertices of $\an(u)$ have the same
+$\gamma$ and each has just one directed path to $u$, counting the
+length-zero path.
+\item $T(u,p)$ holds when $u\in\an(p)$ and every directed path
+from any vertex of $\an(u)$ to $p$ passes through $u$.
+\end{itemize}
+
+Compute a Boolean value $\D(i,j\mid S)$ for distinct $i,j$ outside
+$S$. Order the endpoints so $i<j$. Use the following recursion.
+\begin{enumerate}
+\item If the largest vertex of $\{i,j\}\cup S$ is $k\in S$, put
+$S'=S\setminus\{k\}$. Return
+\[
+ \D(i,j\mid S')\quad\text{or}\quad
+  \big(\D(i,k\mid S')\ \text{and}\ \D(j,k\mid S')\big).
+\]
+\item Otherwise $j$ is largest. Form
+\[
+ L=\{i\}\cup\{u\in S:\D(i,u\mid S\setminus\{u\})\}.
+\]
+For each $p\in\pa(j)$ test the following.
+\begin{enumerate}
+\item If $p=i$, or if $p\notin S\cup\{i\}$ and
+$\D(i,p\mid S)$, return true.
+\item Form $B=\{u\in L:\an(u)\cap\an(p)\ne\varnothing\}$.
+For each $u\in B$ having no strict descendant in $B$, return true
+if either $H(u)$ or $T(u,p)$ fails.
+\end{enumerate}
+If no test returns true, return false.
+\end{enumerate}
+The largest relevant vertex decreases, or it stays fixed and the
+conditioning set shrinks. Thus the rule terminates.
+
+\begin{theorem}
+The universal conditional independence $X_i\perp X_j\mid X_S$
+holds exactly when $\D(i,j\mid S)$ is false. For sets of endpoints,
+apply this test to every cross pair with the same $S$. Universal
+conditional independence implies d-separation. The converse fails,
+even for equal diagonal entries of $C$.
+\end{theorem}
+
+\section{Parameters and resolvents}
+Write $A_{jj}=-\lambda_j$. We first show that the strict edge
+coefficients range freely over a Euclidean space and determine
+$\lambda$ and $\Sigma$ real analytically. Use a leading block with
+drift $A_0$, covariance $\Sigma_0$ and noise $C_0$. Append a row
+$w\col$ on its allowed parents, rate $\lambda$ and noise $2\gamma$.
+Writing $x$ for the cross column of covariances, the equations are
+\begin{equation}\label{extension}
+ x=(\lambda\Id-A_0)^{-1}\Sigma_0 w,\qquad
+ \lambda=\gamma+w\col x .
+\end{equation}
+For fixed positive $\lambda$ the variance of the appended coordinate
+before imposing unit variance is
+\[
+ \frac{\gamma}{\lambda}
+  +\frac1{2\pi}\int_{\mathbb R}
+ \frac{\|C_0^{1/2}(-i\omega\Id-A_0\col)^{-1} w\|^2}
+      {\lambda^2+\omega^2}\,d\omega .
+\]
+Indeed the covariance is the integral of
+$e^{At}C e^{A\col t}$ over $t\ge0$, by differentiation. Apply
+Plancherel to the last row of $e^{At} C^{1/2}$ extended by zero to
+negative times and use the triangular inverse.
+The variance decreases from infinity to zero with derivative strictly
+negative. It is also $(\gamma+w\col x)/\lambda$ by the diagonal
+equation. This proves unique positive solvability and analyticity by
+the implicit function theorem, starting at the roots. All these
+covariances are positive definite by the integral and $C>0$.
+
+For a nonzero direction $d$ on the parents set
+$f_d(z)=d\col(z\Id-A_0)^{-1}\Sigma_0 d$.
+The variance formula gives $f_d(\lambda)>0$ for $\lambda>0$.
+In particular \emph{any} $\lambda>\gamma$ can be used by taking
+$w=d\sqrt{(\lambda-\gamma)/f_d(\lambda)}$.
+Thus nonroot rates can be chosen distinct from all other rates
+and all fixed noise parameters, in topological order. Root rates
+may coincide. Any nonidentically zero analytic expression in the
+edge coefficients is nonzero on a dense open set. Finitely many such
+requirements can therefore be imposed at once. We use \emph{generically}
+in this sense. An earlier block is unaffected by adjoining later
+vertices and can always be extended by zero edges.
+
+Put $Z(z)=(z\Id-A)^{-1}\Sigma$. Indices without a common
+ancestor have zero covariance by the integral formula, since the
+rows of $e^{At}$ are supported on the corresponding ancestors.
+Their entry of $Z$ is also zero. For a nonroot $u$ with a rate
+distinct from all others, let $v,h$ be right and left eigenvectors
+for $-\lambda_u$, normalized by $v_u=h_u=1$. They are supported,
+respectively, on descendants and ancestors of $u$, by triangular
+substitution. Thus $h\col v=1$ and the residue of $Z$ at
+$-\lambda_u$ is $v h\col\Sigma$. Assertions about a nonzero residue
+can be checked generically: clearing the rate differences in the
+triangular substitutions gives analytic numerators. The Lyapunov
+equation gives
+\begin{equation}\label{left}
+               \Sigma h=(\lambda_u\Id-A)^{-1} C h .
+\end{equation}
+
+\begin{lemma}\label{bypass}
+Suppose $u,p$ have a common ancestor and $T(u,p)$ fails.
+Then $u$ is a nonroot and $Z_{up}$ generically has a pole at
+$-\lambda_u$.
+\end{lemma}
+\begin{proof}
+There are directed paths from some $t$ to $u$ and $p$ disjoint
+after $t$, with $t\ne u$. Indeed choose a common ancestor with a
+path to $p$ avoiding $u$ and take the last common vertex on the
+two paths. Keep only the edges of these paths, nonzero, choosing
+nonroot rates on them distinct and avoiding all fixed root rates.
+The path to $p$ may have length zero. The left eigenvector at $u$
+is nonzero at $t$ by substitution along the path. On the right
+of \eqref{left} only $t$ in the support of $h$ can reach $p$,
+and its contribution is nonzero by the unique path. This witnesses
+a nonzero residue. The argument with analytic numerators then applies.
+\end{proof}
+
+\section{When a rate disappears}
+\begin{lemma}\label{own}
+If $H(u)$ holds, then on the ancestral block $E=\an(u)$,
+\[
+           A_{EE}\Sigma_{E u}=-\gamma_u\Sigma_{E u}.
+\]
+In particular $Z_{uu}(z)=1/(z+\gamma_u)$. If $H(u)$ fails, then
+$u$ is a nonroot and $Z_{uu}$ generically has a pole at $-\lambda_u$.
+\end{lemma}
+\begin{proof}
+Induct in topological order. Roots satisfy the first assertion.
+When $H(u)$ holds, the ancestral blocks of the parents are disjoint
+with no edges between them. Each satisfies the first assertion
+at its parent with the same $\gamma=\gamma_u$. Thus on their union
+$A_0\Sigma_0 w=-\gamma\Sigma_0 w$. Equation \eqref{extension}
+gives $x=\Sigma_0 w/(\lambda+\gamma)$, so $A_0x=-\gamma x$ and
+$w\col x-\lambda=-\gamma$. This proves the claimed eigenvector
+identity.
+
+For the other assertion take a leading block before $u$.
+If there is a choice of that block and a parent direction $d$ for
+which $f_d(z)$ is not a constant multiple of $1/(z+\gamma_u)$,
+then $Z_{uu}$ can have the asserted pole. In fact, abbreviate
+$\gamma=\gamma_u$, $\lambda=\lambda_u$, $f=f_d$ and scale $w$
+as above. Block inversion and the resolvent identity give
+\[
+ Z_{uu}(z)=\frac{1}{z+\lambda}
+  \left(1+\frac{\lambda-\gamma}{f(\lambda)}
+                \frac{f(z)-f(\lambda)}{\lambda-z}\right).
+\]
+If the numerator in parentheses vanished at $-\lambda$ for all
+$\lambda>\gamma$ avoiding the earlier rates, then
+$(\lambda+\gamma)f(\lambda)=(\gamma-\lambda)f(-\lambda)$.
+The rational function $(z+\gamma)f(z)$ would be even. All its
+possible poles are strictly negative and it is bounded at infinity.
+It would therefore be constant, a contradiction.
+
+It remains to find $d$. If a parent fails $H$, its coordinate
+direction works by induction, choosing its nonroot rate distinct
+from $\gamma_u$. A parent satisfying $H$ with a different noise
+parameter works by the first assertion. Otherwise all parents
+satisfy $H$ with the same parameter as $u$. Failure at $u$ then
+requires two distinct parents $a,b$ with a common ancestor. Order
+them so $a$ is not an ancestor of $b$. Lemma \ref{bypass} gives a
+pole at $-\lambda_a$ in $Z_{ab}$, while $Z_{ba}$ cannot have that
+pole because row $b$ of the resolvent uses only its ancestors.
+The diagonal terms have only the common fixed rate. Hence
+$d=e_a+e_b$ works. This completes the induction.
+\end{proof}
+
+\begin{lemma}\label{pair}
+Let $u,p$ have a common ancestor.
+If either $H(u)$ or $T(u,p)$ fails, $Z_{up}$ generically has a
+pole at $-\lambda_u$ and $u$ is a nonroot. If both hold, then
+\[
+         Z_{kp}(z)=\frac{\Sigma_{kp}}{z+\gamma_u}
+                   \qquad(k\in\an(u)).
+\]
+\end{lemma}
+\begin{proof}
+Failure of $T$ was proved in Lemma \ref{bypass}. When $T$ holds
+and $H$ fails, choose the ancestral block of $u$ with a nonzero
+residue in $Z_{uu}$ by Lemma \ref{own}. Keep beyond this block
+only a single path from $u$ to $p$, with nonzero edges. By
+\eqref{left} the nonzero component $(\Sigma h)_u$ propagates to
+$p$, each step multiplying by the edge coefficient divided by
+$\lambda_u$ plus the new rate. Choose the added rates to preserve
+simplicity at $u$. This includes the case $p=u$.
+
+Finally suppose both conditions hold. Put $E=\an(u)$.
+By Lemma \ref{own}, $\Sigma_{Eu}$ is an eigenvector on $E$.
+Every vertex on a path from $u$ to $p$ has a covariance column
+restricted to $E$ proportional to $\Sigma_{Eu}$. To see this,
+proceed in order. For a strict descendant $l$ on such a path the
+block equation reads
+\[
+ (\lambda_l\Id-A_{EE})\Sigma_{El}
+      =\sum_{b\in\pa(l)} A_{lb}\Sigma_{Eb}.
+\]
+Each parent having a common ancestor with $E$ is either $u$ or
+a descendant of $u$ on a path to $p$: a path from $E$ to that
+parent avoiding $u$ would contradict $T$. The other parents give
+zero columns. The right side therefore lies in the claimed line,
+which is preserved by the inverse on the left. Apply the resolvent
+on $E$ to the resulting column at $p$ to get the formula.
+\end{proof}
+
+\section{Proof of the recursion}
+We show that true means a nonzero conditional covariance is possible.
+For Gaussians this is exactly failure of universal conditional
+independence. Covariances conditional on $S$ are the entries of
+the Schur complement of $\Sigma_{SS}$, so they are analytic functions
+of the strict edges. We can discard every vertex later than all
+queried vertices. Induct in the order of the recursion.
+
+If $k$ is last and conditioned on, use the identity
+\[
+ \Sigma_{ij\mid S}=\Sigma_{ij\mid S'}
+   -\frac{\Sigma_{ik\mid S'}\Sigma_{jk\mid S'}}
+               {\Sigma_{kk\mid S'}}.
+\]
+If the first term can be nonzero, isolate $k$ by setting all its
+incoming edges to zero to keep that witness. If the first term
+vanishes identically, the product can be nonzero precisely when
+each factor can be nonzero, by analyticity. This proves step 1.
+
+Suppose $j$ is last. In the block before $j$ let
+\[
+ r\col=e_i\col-\Sigma_{iS}\Sigma_{SS}^{-1} E_S\col ,
+\]
+where $E_S$ has the coordinate vectors in $S$ as columns.
+Then $r\col X$ is the regression residual of $X_i$ on $X_S$.
+Its generic coefficient support is exactly $L$: the regression
+coefficient at $u\in S$ is
+$\Sigma_{iu\mid S\setminus\{u\}}/\Sigma_{uu\mid S\setminus\{u\}}$.
+By \eqref{extension} a nonzero conditional covariance with $j$
+is possible exactly when for some parent $p$ the rational function
+\[
+                      r\col Z(z)e_p
+\]
+of the earlier block is not identically zero for some parameters.
+Indeed one may then choose a positive $z>\gamma_j$ away from its
+zeros and use a scaled coordinate direction at $p$. Conversely all
+parent contributions enter linearly for a fixed rate.
+
+Its coefficient of $1/z$ at infinity is $r\col\Sigma e_p$,
+a positive residual variance for $p=i$, zero for $p\in S$,
+and $\Sigma_{ip\mid S}$ otherwise. This proves the first parent
+test. Suppose that coefficient vanishes identically.
+
+Only $B$ contributes, by the common-ancestor condition. For a
+maximal $u$ in $B$ failing either test in Lemma \ref{pair}, the
+residue at $-\lambda_u$ is generically nonzero. Indeed it is
+$(r\col v)(h\col\Sigma e_p)$. The second factor is generically
+nonzero by that lemma. The first is $r_u$, since any strict
+descendant of $u$ in $L$ would share an ancestor with $p$ and so
+contradict maximality. This proves sufficiency of the second test.
+
+If no such $u$ exists, every vertex in $B$ is an ancestor of a
+maximal one and therefore an ancestor of $p$. Lemma \ref{pair}
+gives $Z_{kp}=\Sigma_{kp}/(z+\gamma_k)$ for all $k\in B$, since
+$H$ at the maximal vertex gives the same noise parameter throughout
+its ancestry. Partition $B$ by equality of $\gamma_k$. Different
+parts have no common ancestor by that same condition. No vertex
+in $B$ shares an ancestor with any vertex of $L\setminus B$,
+since the former is ancestral to $p$. Thus each part is uncorrelated
+with all other vertices of $L$ outside it.
+
+For a part $F$ not containing $i$, all its vertices are in $S$.
+Regression orthogonality gives $r_F\col\Sigma_{FF}=0$, so $r_F=0$.
+Consequently at most one common denominator remains in
+$r\col Z(z)e_p$. Its numerator is $r\col\Sigma e_p=0$ by the first
+test. This proves necessity and completes the recursion. The
+assertion about sets follows from the Gaussian conditional covariance
+matrix.
+
+\clearpage
+\section{Comparison with d-separation}
+An active path has no conditioned noncollider and every collider
+has itself or a descendant in the conditioning set. We prove that
+an active path forces $\D$ true. A vertex later than all queried
+vertices cannot be needed: the latest such vertex on a path would
+be a collider without a conditioned descendant, and later vertices
+cannot be ancestors of the conditioning set.
+
+If $j$ is latest and is an endpoint, the path ends with an arrow
+$p\to j$. Either $p=i$, or $p$ is an unconditioned noncollider
+and the path to $p$ is active in the preceding block. Induction
+and step 2(a) apply. If the latest vertex $k$ is conditioned on,
+remove it from $S$ to obtain $S'$. If the path remains active,
+step 1 applies directly. Otherwise some collider on the path is
+activated only by $k$, possibly the collider $k$ itself. From
+each endpoint take the first such collider and follow a directed
+path from it to $k$. This gives an active path from that endpoint
+to $k$ given $S'$. Indeed the directed part avoids $S'$, and
+all earlier colliders on the prefix are activated by $S'$. If
+the directed part meets the prefix earlier, join at the first
+such intersection along the prefix. The joining vertex has an
+outgoing edge on the directed part and is outside $S'$.
+Induction on the two paths now gives the second clause of step 1.
+
+For strictness take $1\to2$ and $1\to3$, with nonzero edge
+coefficients. The Lyapunov equations give
+\[
+ \Sigma_{23\mid 1}=\frac{2\gamma_1}{\lambda_2+\lambda_3}
+                          \Sigma_{12}\Sigma_{13}\ne0
+\]
+despite d-separation. For comparison, in $1\to2\to3$ the equations
+give
+\[
+ \Sigma_{13\mid 2}
+  =\frac{A_{32}\Sigma_{12}(\gamma_2-\gamma_1)}
+         {(\lambda_3+\gamma_1)(\lambda_3+\lambda_2)} .
+\]
+Thus equality of the first two noise parameters matters. The
+criterion uses only the equality pattern of the diagonal of $C$.
+\hfill$\square$
+
+\paragraph{Source and computation.}
+C. Améndola, T. Boege, B. Hollering and P. Misra,
+\href{https://arxiv.org/abs/2510.04985}{\emph{Structural Identifiability
+of Graphical Continuous Lyapunov Models}}, Section 5.2, Problem 5.5.
+The file \texttt{verify.py} implements the recursion and compares
+its answers with finite-field evaluations of the Lyapunov equations.
+Those checks are separate from the proof for real positive definite
+matrices.
+\end{document}
