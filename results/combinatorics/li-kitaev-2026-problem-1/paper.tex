@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,hyperref}
+\title{King permutations that avoid a monotone triple}
+\date{}\author{Li--Kitaev, Problem 1 \quad / \quad 1040}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} For each $n\ge0$, let $k_n$ count permutations of
+$[n]$ with no decreasing subsequence of length three and no adjacent values
+that differ by one. Include the empty permutation. Then
+\[
+ K(x)=\sum_{n\ge0}k_nx^n=\frac{A(x)}{1+x^2A(x)},\qquad
+ A(x)=C\left(\frac{x}{1+x}\right),\quad
+ C(t)=\sum_{j\ge0}\frac{\binom{2j}{j}}{j+1}t^j.
+\]
+Complementing every value $v$ to $n+1-v$ preserves absolute differences
+and exchanges increasing and decreasing triples. Thus the same count
+applies to avoidance of 123.
+
+\paragraph{All 321 avoiders.}
+By the Robinson--Schensted correspondence and Schensted's subsequence
+theorem, these permutations correspond to pairs of standard tableaux
+of the same shape with at most two rows. Read each
+tableau in label order and record a step up for row one and down for
+row two. The path stays nonnegative by the column condition. Conversely
+these steps determine the tableau by insertion at the end of each row.
+The two paths end at the same height. Follow the first path and retrace
+the second. Splitting at the midpoint reverses this construction.
+The resulting nonnegative bridges of length $2j$ number
+$\binom{2j}{j}-\binom{2j}{j+1}$, by reflection up to the first visit to
+$-1$ for each bad bridge. This gives $C$.
+
+\paragraph{Remove rising pairs.}
+Call an adjacent pair $v,v+1$ a rise of size one. Partition a 321 avoider
+into maximal runs joined by such rises. Each run occupies an interval
+of values. Replace the runs by their ranks in value order. The result
+avoids 321 by selection of representatives. It has no rise of size one,
+since two such intervals in adjacent positions would form a single run.
+Conversely expand each rank to an increasing interval of any positive
+length, assigning the intervals in rank order. A decreasing triple could
+use at most one entry per interval, so none can occur. The runs are maximal
+by the rank condition. Thus if $A$ counts avoiders without rises of size one,
+$C(t)=A(t/(1-t))$. Formal inversion gives the stated $A$.
+
+\paragraph{Remove falling pairs.}
+Suppose $v+1,v$ occur consecutively. Every earlier value must be below
+$v$ and every later value above $v+1$, since otherwise a decreasing
+triple results. Hence the pair separates two intervals of values.
+Split at the first such pair. The left part is a king permutation counted
+by $K$. The right part, after relabeling in order, is counted by $A$.
+Conversely take any such parts and place the pair between them, using
+the smallest values on the left and the largest on the right. A decreasing
+triple cannot cross a boundary. At either boundary the increase is at
+least two, so no forbidden rise or earlier falling pair appears.
+This gives $A=K+x^2KA$, including empty parts, as required.
+
+\paragraph{Coefficient rule.}
+The binomial expansion gives $a_0=1$ and, for $n>0$,
+\[
+ a_n=\sum_{j=1}^n(-1)^{n-j}\binom{n-1}{j-1}\frac{\binom{2j}{j}}{j+1},
+ \qquad k_n=a_n-\sum_{i=0}^{n-2}k_i a_{n-2-i}.
+\]
+Here $a_n=[x^n]A(x)$ and $k_0=1$. Empty sums are zero.
+
+\noindent\textbf{Question.} D. Li and S. Kitaev,
+\href{https://math.colgate.edu/~integers/aa59/aa59.pdf}{King Permutations and Partially Ordered Patterns},
+Integers 26 (2026), A59, Problem 1.
+\end{document}

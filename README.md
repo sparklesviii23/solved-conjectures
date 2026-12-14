@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**70 numbered research results and scoped findings** · **19 work-in-progress entries**
+**75 numbered research results and scoped findings** · **19 work-in-progress entries**
 
 [AutoPrize challenge proofs](challenge-proofs/autoprize/README.md): 965 accepted Lean proofs of standalone challenge models, counted separately from the research ledger.
 
@@ -98,6 +98,7 @@ Entries state the exact scope and evidence for each result. The newer written pr
 | ✅ | 1037 | [Locally colored forest–tree inequalities](results/combinatorics/kim-park-colored-forests/README.md) · [Kim–Park, Conjecture 4.2](https://arxiv.org/html/2612.15972v1#S4) | Both inequalities proved for all palette sizes and orders in the conjecture; no injections | ● | Finite bridge in proof | `propext`, `Lean.ofReduceBool`, `Quot.sound` (finite recurrence and arithmetic only) | [Proof](results/combinatorics/kim-park-colored-forests/kimpark42_proof.md) · [Lean](results/combinatorics/kim-park-colored-forests/ColoredBridge.lean) · [Replay](results/combinatorics/kim-park-colored-forests/kimpark42_bridge.py) |
 | ✅ | 1038 | [Total 3-cut complexes of cycle products](results/graph-theory/total-3-cut-cycle-products/README.md) · [Agarwal et al., Question 7.1](https://arxiv.org/html/2612.18071v1#S7.SS2) | Exact homotopy type for the cut parameter 3 only; higher parameters remain open | ● | Regression only | `propext`, `Classical.choice`, `Quot.sound` (rank arithmetic only) | [Proof](results/graph-theory/total-3-cut-cycle-products/dec14-total-proof.md) · [Lean](results/graph-theory/total-3-cut-cycle-products/RankArithmetic.lean) · [Replay](results/graph-theory/total-3-cut-cycle-products/dec14-total-verify.py) |
 | ✅ | 1039 | [Shellability of ladder cut complexes](results/graph-theory/ladder-shellability/README.md) · [Agarwal et al., Question 9.3](https://arxiv.org/html/2612.16996v1#S9.SS3) | Shellings for both ladder types throughout the stated range | ● | Finite-state certificates in proof | `propext`, `Lean.ofReduceBool`, `Quot.sound` (generic bound and two rooted-strip tables only) | [Proof and replay](results/graph-theory/ladder-shellability/README.md) · [Lean](results/graph-theory/ladder-shellability/RootedTable.lean) |
+| ✅ | 1040 | [Li–Kitaev (2026), Problem 1](results/combinatorics/li-kitaev-2026-problem-1/problem.md) · [Source](https://math.colgate.edu/~integers/aa59/aa59.pdf#page=16) | Generating function for king permutations that avoid 321 or, separately, 123 | ● | Examples through length 11 | ○ | [Readme](results/combinatorics/li-kitaev-2026-problem-1/README.md) · [Proof](results/combinatorics/li-kitaev-2026-problem-1/paper.pdf) · [Check](results/combinatorics/li-kitaev-2026-problem-1/verify.py) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 
