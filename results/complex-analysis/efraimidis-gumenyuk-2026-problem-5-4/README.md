@@ -1,4 +1,4 @@
-# 1041 · Efraimidis–Gumenyuk (2026), Problem 5.4
+# 76 · Efraimidis–Gumenyuk (2026), Problem 5.4
 
 [Question](problem.md) · [Written proof](paper.pdf) · [Source file](paper.tex)
 

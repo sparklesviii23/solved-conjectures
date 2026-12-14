@@ -1,4 +1,4 @@
-# 1040 · Li–Kitaev, Problem 1
+# 75 · Li–Kitaev, Problem 1
 
 [Question](problem.md) · [Written proof](paper.pdf) · [Source file](paper.tex) · [Check](verify.py)
 
