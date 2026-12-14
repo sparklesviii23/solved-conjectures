@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dm}{\,dm}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{A radial symbol criterion for generalized Hilbert operators\\
+on Hardy spaces above exponent two}
+\author{Norrbo, Peláez and Wu, Section 1 \quad / \quad 116}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $2<p<\infty$, $p'=p/(p-1)$, $q=p/(p-2)$.
+Use normalized arc measure $m$ on $\T$ and let $g$ be analytic on
+$\D$. The operator initially defined on polynomials by
+\[
+           \HH_g f(z)=\int_0^1 f(t)g'(tz)\,dt
+\]
+extends boundedly on $H^p$ if and only if
+\begin{equation}\label{test}
+ \mathcal A=\sup_{\substack{h\ge0\\\|h\|_{L^q(\T)}\le1}}
+ \left(\int_0^1
+ \left[(1-r)^{2/p'}\int_\T |g'(r\zeta)|^2 h(\zeta)\dm(\zeta)\right]^q
+                  \frac{dr}{1-r}\right)^{1/q}<\infty .
+\end{equation}
+In fact $\|\HH_g\|^2\asymp_p\mathcal A$. All tests involve only
+the symbol and nonnegative weights. The proof also gives a version
+using finite blocks of Taylor coefficients.
+
+\section{Smooth blocks}
+Write $G=g'$. Put $N_j=2^j$ for $j\ge0$ and choose a fixed
+smooth function $\chi$ on the real line equal to one on $[-1,1]$,
+zero outside $(-2,2)$, even and decreasing in the weak sense on
+the positive axis. Take multipliers
+\[
+ \psi_0(n)=\chi(n),\qquad
+ \psi_j(n)=\chi(n/N_j)-\chi(2n/N_j)\quad (j\ge1)
+\]
+and write $\Delta_j G$ for the resulting Taylor block.
+These form a partition of unity. Define $B_j=N_j^{-1/p'}\Delta_j G$
+and, for finitely supported scalar sequences, set
+\begin{equation}\label{block}
+ K=\sup_{\|a\|_{\ell^p}\le1}
+ \norm{\left(\sum_j |a_j B_j|^2\right)^{1/2}}_{L^p(\T)} .
+\end{equation}
+By duality in $L^{p/2}$ and $\ell^{p/2}$,
+\begin{equation}\label{dual}
+ K^2=\sup_{\substack{h\ge0\\\|h\|_q\le1}}
+           \norm{\left(\int_\T |B_j|^2 h\dm\right)_j}_{\ell^q}.
+\end{equation}
+
+\paragraph{Multiplier estimates.}
+Use $M$ for the Hardy--Littlewood maximal operator on the circle.
+A multiplier $T_j$ supported on $|n|\le C N_j$ with successive
+finite differences of orders $l=0,1,2$ bounded by $C N_j^{-l}$
+has convolution kernel bounded by
+$C' N_j(1+N_j|\theta|)^{-2}$ for $|\theta|\le\pi$.
+Sum directly near zero and twice by parts elsewhere.
+Its absolute kernel has bounded integral. Cauchy--Schwarz and
+integration on successively doubled arcs therefore give
+\begin{equation}\label{weighted}
+ \int_\T |T_j u|^2 h\dm\ \le C'\int_\T |u|^2 Mh\dm
+ \qquad(h\ge0).
+\end{equation}
+Indeed convolution of $h$ with the reflected absolute kernel is
+bounded by $C'Mh$. Since $1<q<\infty$, maximal-function boundedness
+and duality give
+\begin{equation}\label{vector}
+ \norm{\left(\sum_j |T_j u_j|^2\right)^{1/2}}_p
+ \lesssim_p \norm{\left(\sum_j |u_j|^2\right)^{1/2}}_p .
+\end{equation}
+Here and below the fixed smooth cutoffs are absorbed into constants.
+An extra common factor in the difference bounds multiplies the
+right of \eqref{weighted} by its square.
+
+We also use the smooth Littlewood--Paley synthesis estimate
+\begin{equation}\label{synth}
+ \norm{\sum_j u_j}_p\lesssim_p
+     \norm{\left(\sum_j |u_j|^2\right)^{1/2}}_p
+\end{equation}
+for finite sums of blocks in the supports of $\psi_j$.
+For clarity, take smooth enlarged cutoffs $\eta_j=1$ on those
+supports, with support in $N_j/4\le |n|\le4N_j$ for $j>0$
+and a fixed low cutoff for $j=0$. Signed sums of the $\eta_j$
+are uniformly bounded on $L^2$ by finite overlap. Their kernels
+have derivative bounded by $C|\theta|^{-2}$ away from zero:
+sum $C N_j^2(1+N_j|\theta|)^{-3}$, obtained by three summations
+by parts. This gives a uniform weak $(1,1)$ estimate by the
+usual interval decomposition. Explicitly, at height $\lambda$
+above the mean absolute value, use maximal dyadic arcs with
+average above $\lambda$. Replace the function by its average on
+each arc. The replacement has squared $L^2$ norm at most
+$2\lambda\|f\|_1$. The discarded pieces have mean zero per arc,
+and outside the tripled arcs the kernel derivative bound gives
+integrated output at most a constant times their total $L^1$
+norm, by subtracting the kernel at each arc center. The tripled
+arcs have total measure at most $3\|f\|_1/\lambda$.
+Interpolation gives uniform bounds on $L^{p'}$. Random signs
+and the Khintchine inequality now bound the square function of
+the enlarged blocks in $L^{p'}$. Duality and pointwise
+Cauchy--Schwarz give \eqref{synth}.
+
+\section{Necessity of the block condition}
+Let $r_j=1-1/N_j$ and
+\[
+          f_j(z)=\frac{N_j^{-1/p'}}{1-r_j z}.
+\]
+For every finite sequence and all signs,
+\begin{equation}\label{packets}
+ \norm{\sum_j \epsilon_j a_j f_j}_{H^p}\lesssim_p \|a\|_{\ell^p}.
+\end{equation}
+Indeed on angular annuli $|\theta|\asymp2^{-l}$, $l\ge0$
+(including the outer arc in $l=0$), the contribution of the
+$j$th kernel after multiplication by $2^{-l/p}$ is bounded by
+$C2^{-(l-j)/p}$ if $j\le l$, and by $C2^{-(j-l)/p'}$ otherwise.
+This follows from $|1-r_j e^{i\theta}|\gtrsim 2^{-j}+|\theta|$.
+The two geometric tails are summable, proving \eqref{packets}
+by discrete convolution.
+
+Let $m_j(n)=\int_0^1 f_j(t)t^n\,dt$. On the block
+$n\asymp N_j$ we have
+\[
+    m_j(n)\gtrsim N_j^{-1/p'},\qquad
+    |\nabla^l m_j(n)|\lesssim N_j^{-1/p'-l}\quad(0\le l\le2),
+\]
+where $\nabla$ is the forward difference.
+For the lower bound integrate over $1-t\le 1/(2N_j)$.
+For the upper bounds use $f_j(t)\le N_j^{1/p}$ and insert
+$(1-t)^l$ in the moment integral. These estimates hold on
+slightly enlarged annuli. Finitely many small blocks can be checked
+directly. Thus the multipliers $\psi_j(n)N_j^{-1/p'}/m_j(n)$
+on nonnegative frequencies, zero elsewhere, satisfy the hypotheses
+of \eqref{vector}, by the difference rule for a reciprocal.
+
+Suppose $\HH_g$ is bounded. Its value on $f_j$ has coefficients
+$\widehat G(n)m_j(n)$ by polynomial approximation of $f_j$ uniform
+on the closed disk. Applying the last multipliers to $a_j\HH_g f_j$
+recovers $a_j B_j$. By \eqref{vector} and random independent signs,
+\[
+ \norm{\left(\sum_j |a_j B_j|^2\right)^{1/2}}_p
+ \lesssim_p
+ \left(\mathbb E\norm{\HH_g\sum_j \epsilon_j a_j f_j}_p^p\right)^{1/p}
+ \lesssim_p \|\HH_g\|\|a\|_{\ell^p}.
+\]
+The first inequality also follows from the second moment and
+$p>2$. Hence $K\lesssim_p\|\HH_g\|$.
+
+\section{Sufficiency}
+For a polynomial $f$ put
+\[
+ I_l=[1-2^{-l},1-2^{-l-1}),\qquad
+ b_l=\left(\int_{I_l}|f(t)|^p\,dt\right)^{1/p},\qquad
+ m_f(n)=\int_0^1 f(t)t^n\,dt.
+\]
+We have $\|b\|_{\ell^p}\lesssim_p\|f\|_{H^p}$. Indeed for $t\in I_l$
+the Poisson integral of the boundary modulus at $t$ is bounded
+by $C M(|f|)(e^{i\theta})$ on the angular arc
+$2^{-l-1}\le\theta\le 2^{-l}$. This follows by doubling arcs
+around $e^{i\theta}$, since $\theta\le2(1-t)$.
+These disjoint arcs have lengths comparable to $|I_l|$.
+Integrate and use the maximal inequality.
+
+For $n$ on the enlarged positive annulus of scale $N_j$ and
+$k=0,1,2$,
+\[
+  N_j^{1/p'+k}|\nabla^k m_f(n)|\lesssim_p
+  d_j:=\sum_{l\ge0} b_l
+       (2^{j-l})^{1/p'} e^{-c_0 2^{j-l}}
+\]
+with a fixed small $c_0>0$. To see this, integrate
+$|f(t)|t^n(1-t)^k$ on each $I_l$ using Hölder's inequality and
+absorb the extra power of $2^{j-l}$ into the exponential.
+The low block obeys the same bound after a constant adjustment.
+The sequence kernel has summable tails in both directions, so
+$\|d\|_{\ell^p}\lesssim_p\|f\|_{H^p}$.
+
+For $f\ne0$, use multipliers
+$\eta_j(n) N_j^{1/p'}m_f(n)/d_j$ on nonnegative frequencies
+and zero elsewhere. They obey \eqref{vector} and carry $d_jB_j$
+to $\Delta_j\HH_g f$. Applying \eqref{synth}, \eqref{vector}
+and \eqref{block} to any finite collection of blocks bounds
+the norm of their sum by a constant times $K$ times the
+$\ell^p$ norm of the corresponding $d_j$. In particular the
+partial sums are Cauchy in $H^p$. Their coefficients converge
+to those of $\HH_g f$ by the partition of unity. This proves
+boundedness on polynomials and the extension by density, with
+$\|\HH_g\|\lesssim_p K$.
+
+\section{From blocks to the radial test}
+For $j\ge1$ and $r\in I_j$, the multiplier
+$\psi_j(n)r^{-n}$ on nonnegative frequencies carries $G(r\,\cdot)$
+to $\Delta_j G$ and satisfies the difference bounds of
+\eqref{weighted}. Indeed $|\log r|\lesssim1/N_j$ there.
+For $j=0$ use just $1/4\le r<1/2$. Consequently
+\[
+ \int |B_j|^2 h\dm\lesssim_p
+  (1-r)^{2/p'}\int |G(r\,\cdot)|^2 Mh\dm .
+\]
+Raise to the $q$th power and integrate on the indicated intervals
+with $dr/(1-r)$. Each interval has measure bounded below. Sum
+and use \eqref{dual} and $\|Mh\|_q\lesssim_q\|h\|_q$.
+This gives $K^2\lesssim_p\mathcal A$.
+
+Conversely, for $r\in I_j$, the multiplier
+$\eta_l(n)r^n$ on nonnegative frequencies satisfies those same
+difference bounds at scale $N_l$ with extra factor
+$C\exp(-c_1 2^{l-j})$. This follows by the product difference
+rule, using $\nabla^k r^n=(r-1)^k r^n$ and $n\gtrsim N_l$ on
+the nonzero annuli. Fixed low frequencies are absorbed in the
+constant, with $0^0=1$ at $r=0$. Apply \eqref{weighted} to the
+blocks $B_l$ and use the triangle inequality in $L^2(h\,dm)$.
+This gives
+\[
+ (1-r)^{1/p'}\norm{G(r\,\cdot)}_{L^2(h\,dm)}
+ \lesssim_p \sum_{l\ge0} 2^{(l-j)/p'} e^{-c_1 2^{l-j}}
+             \norm{B_l}_{L^2(Mh\,dm)} .
+\]
+The block expansion converges uniformly at each radius below one.
+The kernel on the right is summable. Take the $\ell^{2q}$ norm
+over $j$ and use \eqref{dual}. Since each $I_j$ has measure
+$\log 2$ for $dr/(1-r)$, this proves
+$\mathcal A\lesssim_p K^2$. Both directions of the theorem follow.
+\hfill$\square$
+
+\paragraph{Source and conventions.}
+D. Norrbo, J. Á. Peláez and F. Wu,
+\href{https://arxiv.org/abs/2608.19086}{\emph{The Boundedness
+Problem for Generalized Hilbert Operators on Hardy Spaces}},
+Section 1. The proof uses the classical Hardy--Littlewood maximal
+inequality, Marcinkiewicz interpolation, Khintchine's inequality
+and the standard boundary norm of $H^p$. The same argument for
+a kernel $G(tz)$ uses $G$ in place of $g'$ throughout.
+\end{document}
