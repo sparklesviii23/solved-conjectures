@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\cav}{\operatorname{cav}}
+\title{An equality criterion for Markovian persuasion}
+\author{Shaiderman, Section 3.2.1 \quad / \quad 108}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $M$ be the transition matrix of an exogenous finite irreducible
+Markov chain. Write $\pi$ for its invariant law, $e_i$ for the
+point masses and $u$ for the nonnegative upper semicontinuous
+sender payoff on the belief simplex. Let $v_\delta(q)$ be the
+persuasion value with initial law $q$ and weights
+$(1-\delta)\delta^{n-1}$, $0\le\delta<1$. Set
+\[
+ \Phi(\delta)=v_\delta(\pi),\qquad
+ \Psi(\delta)=\sum_i\pi_i v_\delta(e_i),\qquad L(p)=\sum_i p_i u(e_i).
+\]
+Then
+\[
+ \Phi(\delta)-\Psi(\delta)
+ \ \ge\ (1-\delta)\big((\cav u)(\pi)-L(\pi)\big).
+\]
+Equality of $\Phi$ and $\Psi$ at even one discount below one is
+equivalent to $u(p)\le L(p)$ for every belief $p$. In that case
+full revelation is optimal for every prior and every discount below
+one. Otherwise $\Phi(\delta)>\Psi(\delta)$ throughout that interval.
+
+\paragraph{Concavity and continuation.}
+For a function $f$ write $(\cav f)(q)$ for the supremum of
+$\sum_j t_j f(p_j)$ over finite probability mixtures with
+$\sum_j t_jp_j=q$. This is concave by combining mixtures. Such a
+split is feasible: in state $i$ with $q_i>0$ send message $j$ with
+probability $t_j(p_j)_i/q_i$. Conversely, the posterior mean is
+$q$. If the alphabet is limited to the number of states, fixing
+the candidate posteriors and maximizing over the weights gives a
+basic feasible solution with at most that many positive weights.
+
+With the receiver myopic and the current state observed by the
+sender, the next public prior after posterior $p$ is $pM$.
+Finite-horizon backward induction, starting at zero continuation,
+therefore iterates
+\[
+       W\ \longmapsto\
+       \cav\big[p\mapsto (1-\delta)u(p)+\delta W(pM)\big].
+\]
+The sender can choose continuations separately after each signal.
+Private past information adds at most private randomization
+conditional on the current state by the Markov property.
+For arbitrary signal spaces the same upper bound follows by Jensen
+for the concave majorant (the concave envelope of a bounded upper
+semicontinuous function on the finite simplex is upper semicontinuous,
+by compactness of the mixtures with bounded support).
+The omitted tail is bounded by $\delta^N\max u$ after $N$ stages.
+Thus $v_\delta$ is concave and satisfies the same recursion, since
+taking the envelope does not increase uniform errors.
+
+\paragraph{The comparison.}
+At a point mass there is no nontrivial split, so
+\[
+ v_\delta(e_i)=(1-\delta)u(e_i)+\delta v_\delta(e_i M).
+\]
+For each posterior $p$, concavity gives
+$v_\delta(pM)\ge\sum_i p_i v_\delta(e_i M)$.
+Substitute this into the recursion and take the supremum over
+splits of any $q$. The continuation lower bound is affine in $p$,
+and hence
+\[
+ v_\delta(q)\ge (1-\delta)(\cav u)(q)+\delta\sum_i q_i v_\delta(e_i M).
+\]
+Subtract the point-mass identity averaged with weights $q_i$.
+Taking $q=\pi$ proves the stated inequality.
+
+If $u(p)>L(p)$ anywhere, take
+$\tau=\min_{i:p_i>0}\pi_i/p_i>0$, using irreducibility.
+The split of $\pi$ with mass $\tau$ at $p$ and masses
+$\pi_i-\tau p_i$ at $e_i$ earns
+$L(\pi)+\tau(u(p)-L(p))>L(\pi)$ in the single stage.
+Thus the displayed lower bound on the gap is strictly positive
+for every $\delta<1$.
+
+Conversely, if $u\le L$, the expected stage payoff at time $n$ is
+at most $L(qM^{n-1})$, since this is the expectation of the affine
+function of the posterior. Full revelation attains it at every
+stage. Its discounted sum is affine in $q$, giving $\Phi=\Psi$
+at every discount. In particular a transition from strict inequality
+to equality at an interior discount is impossible.
+\hfill$\square$
+
+\paragraph{Sharpness of the comparison.}
+Take every row of $M$ equal to $\pi$ with full support.
+Following every possible posterior, the next prior is $\pi$.
+The continuation comparison is then an equality, and the bound is
+exact for any $u$. A strict example uses two states and
+$u(p)=4p_1p_2$. A receiver who estimates the state indicator under
+squared loss selects $p_1$, and the sender can receive $4a(1-a)$
+at action $a\in[0,1]$.
+
+\paragraph{Source.} Dimitry Shaiderman,
+\href{https://arxiv.org/abs/2512.06794}{\emph{On the Monotonicity
+and Rate of Convergence of the Markovian Persuasion Value}},
+Section 3.2.1, Corollary 1 and the related question.
+\end{document}
