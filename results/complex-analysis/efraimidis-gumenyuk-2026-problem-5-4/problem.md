@@ -1,4 +1,6 @@
-# Efraimidis–Gumenyuk (2026), Problem 5.4
+# Hyperbolic convexity of holomorphic level sets in the unit disk
+
+**Efraimidis–Gumenyuk (2026), Problem 5.4**
 
 Use the disk distance $k(0,z)=2\operatorname{artanh}|z|$. For a fixed real number $\mu$, characterize the strictly increasing functions $\Phi:[0,\infty)\to\mathbb R$ for which
 

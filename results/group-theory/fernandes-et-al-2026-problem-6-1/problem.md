@@ -1,4 +1,6 @@
-# Fernandes et al. (2026), Problem 6.1
+# Power maps on finite groups with isomorphic functional digraphs
+
+**Fernandes et al. (2026), Problem 6.1**
 
 Do there exist two finite groups $G,H$ such that each integer $t$ admits a bijection $f_t:G\to H$ with $f_t(g^t)=f_t(g)^t$ for every $g$, but no one bijection has this property for all integers $t$?
 

@@ -1,6 +1,10 @@
-# 79 · Gunawan et al. (2026), Conjecture 1, iid case
+# 79 · Uniform permuton limit for Gaussian elimination with partial pivoting
+
+**Gunawan et al. (2026), Conjecture 1, iid case**
 
 [Question](problem.md) · [Written proof](paper.pdf) · [Source file](paper.tex) · [Check](verify.py)
+
+For a random matrix with independent and identically distributed (iid) real entries, the row permutation from Gaussian elimination with partial pivoting (GEPP) converges to the uniform permuton. Ties use the first current row.
 
 The limiting measure is uniform for independent real entries with a fixed common law that is not concentrated at one point. This includes discrete laws. The Wigner case remains outside the proof.
 

@@ -1,6 +1,10 @@
-# 75 · Li–Kitaev, Problem 1
+# 75 · Counting king permutations that avoid 123 or 321
+
+**Li–Kitaev (2026), Problem 1**
 
 [Question](problem.md) · [Written proof](paper.pdf) · [Source file](paper.tex) · [Check](verify.py)
+
+The generating function counts permutations with no adjacent consecutive values and no decreasing subsequence of length three. Complementing the values gives the count for the increasing pattern.
 
 Let $C(t)$ be the Catalan series with constant term 1. Put $A(x)=C(x/(1+x))$. The number of king permutations of length $n$ that avoid 321 is
 

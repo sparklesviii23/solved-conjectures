@@ -1,4 +1,6 @@
-# Li–Kitaev, Problem 1
+# Counting king permutations that avoid 123 or 321
+
+**Li–Kitaev (2026), Problem 1**
 
 For each integer $n\ge 0$, count the permutations of $1,\ldots,n$ that have no decreasing subsequence of length three and satisfy $|\pi_{i+1}-\pi_i|>1$ at every adjacent pair. Count the empty permutation once. The same question applies to increasing subsequences of length three.
 

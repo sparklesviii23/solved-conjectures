@@ -1,6 +1,10 @@
-# 78 · Fernandes et al. (2026), Problem 6.1
+# 78 · Power maps on finite groups with isomorphic functional digraphs
+
+**Fernandes et al. (2026), Problem 6.1**
 
 [Question](problem.md) · [Written proof](paper.pdf) · [Source file](paper.tex) · [Check](verify.py)
+
+The question asks whether a separate bijection for each integer power can exist when no bijection preserves all powers. This separates the group relations $\sim_5$ and $\sim_2$.
 
 Yes. For each positive integer $m$, the proof gives a pair of groups of order $225\cdot31^{8m}$ and exponent $465$. For each integer power, the two maps have the same cycle and preimage counts. A single bijection for all powers would preserve a graph that is connected for only one group.
 
