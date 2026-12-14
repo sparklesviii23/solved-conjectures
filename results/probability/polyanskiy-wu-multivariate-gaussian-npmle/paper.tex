@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}[1]{\left\|#1\right\|}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A polylogarithmic support bound for the multivariate Gaussian mixture NPMLE}
+\author{Polyanskiy--Wu, Section 5.6 \quad / \quad 86}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Fix $d\ge1$. Suppose $X_1,\ldots,X_n$ are independent with common
+law $\pi*N(0,I_d)$ for a fixed subgaussian probability measure $\pi$
+on $\R^d$. Maximize likelihood over all probability measures on $\R^d$
+as mixing laws, keeping the noise covariance $I_d$ fixed.
+With probability tending to one every maximizer has at most
+$C(\log n)^{20d^2}$ support points. The constant may depend on $d$
+and the tail bound.
+\end{theorem}
+
+\paragraph{Idea.}
+View the maximum log likelihood, after removing a Gaussian term, as
+a convex function of the entire data array. Its Hessian dominates the
+one with a maximizing law held fixed. The difference controls changes
+of the mixing weights. Most of the difference lies in a space of small
+dimension because the fitted spatial score admits local polynomial
+approximation. We prove this using integration by parts with a moving
+projection. The remaining argument is deterministic. Translation of an
+exponential sum is a matrix exponential on its sampled values.
+A low-rank perturbation estimate bounds how many independent such
+translations the fitted support can admit. No lower bound on separation
+or on the fitted weights is used.
+
+\section{Profile curvature}
+Write $L=\log n$, and let $x=(x_1,\ldots,x_n)$ denote a data array.
+For a probability measure $Q$ put
+\[
+ b_\theta(u)=\exp(\theta\cdot u-|\theta|^2/2),\quad
+ h_Q(u)=\int b_\theta(u)\dd Q(\theta),\quad
+ \ell_Q(x)=\sum_i\log h_Q(x_i),\quad V(x)=\sup_Q\ell_Q(x).
+\]
+Projection of any mixing point
+outside the closed convex hull of the data onto this hull strictly
+decreases its distance to every observation. Consequently all maximizing
+laws are supported in the hull and compactness gives existence.
+Each $\ell_Q$ is convex by H\"older's inequality and
+$0\le V(x)\le\sum_i |x_i|^2/2$. By Alexandrov's theorem the finite
+convex function $V$ has a second-order expansion almost everywhere.
+The data have a density, so we work at such arrays.
+For every maximizing $Q$ we have
+\[
+ \nabla V=\nabla\ell_Q=(g(x_i))_i,\quad
+ g=\nabla\log h_Q,\qquad
+ D=\nabla^2 V-\nabla^2\ell_Q\succeq0.
+\]
+At points of differentiability each $g(x_i)$ is a weighted mean of
+support points. In particular its norm is at most $\max_i|x_i|$.
+
+Fix any $m$ distinct points $\theta_j$ of $\supp Q$. Define the
+$n$ by $m$ matrix $B$ and diagonal matrices
+\[
+ B_{ij}=b_{\theta_j}(x_i)/h_Q(x_i),\quad
+ \Theta_a=\diag(\theta_{ja})_{j=1}^m,\quad
+ M_a=\diag(g_a(x_i))_{i=1}^n \quad(1\le a\le d).
+\]
+Each column sums to $n$: differentiation toward a point mass gives
+a sum at most $n$, with equality on the support by continuity and
+averaging. Stack the $d$ matrices $C_a=B\Theta_a-M_aB$ to form $C$,
+ordering data coordinates by component. For every $v\in\R^m$ with
+$\sum_j v_j=0$ and every data direction $w$,
+\begin{equation}
+                   |w^T C v|^2\le(w^T D w)\op{Bv}^2. \label{eq:mixed}
+\end{equation}
+In fact first use a signed perturbation $\nu$ of mass zero with bounded
+density relative to $Q$. The function
+$V(x+tw)-\ell_{Q+u\nu}(x+tw)$ has a minimum at $(0,0)$ and admits
+a second-order expansion. Its diagonal second derivatives are
+$w^TDw$ and $\sum_i(h_\nu(x_i)/h_Q(x_i))^2$. The mixed entry is
+the negative directional derivative of $\sum_i h_\nu(x_i)/h_Q(x_i)$,
+holding both measures fixed. Positivity gives the determinant
+inequality. Approximate each point mass at $\theta_j$ by normalized
+restrictions of $Q$ to shrinking balls. Their combination with
+coefficients $v_j$ is admissible in both signs for small $u$.
+Passing to the limit gives \eqref{eq:mixed}.
+
+In particular $B$ is injective. If $Bv=0$ then the column sums give
+$\sum v_j=0$ and \eqref{eq:mixed} implies $B\Theta_a v=0$ for each
+$a$. The kernel is invariant under every polynomial in these diagonals.
+A linear functional separating the finite set of points, followed by
+univariate interpolation, gives each coordinate projection. No column
+is zero, so the kernel is zero. This also excludes infinite support
+at the arrays under consideration. Put $Y=B\R^m\subset\R^n$ and
+define the commuting operators $D_a$ on $Y$ by $D_a B=B\Theta_a$.
+Their simultaneous eigenbasis need not be well conditioned.
+
+\section{A projection estimate}
+We use Euclidean operator norms throughout. Fix a box
+$\mathcal B=[-R\sqrt L,R\sqrt L]^d$ with $R$ large enough that all
+data belong to its interior with probability tending to one.
+This follows from the tail assumption. Constants may depend on $R,d$.
+Let $p$ be the joint density of the data. In this box each coordinate
+of $\nabla\log p$ is $O(\sqrt L)$. To see this for one observation,
+the denominator $h_\pi(u)$ is at least $e^{-C\sqrt L}$ times a
+positive constant by restricting to a fixed ball of positive mass.
+In the numerator for $\nabla h_\pi$, rates $|\theta|>4R\sqrt{dL}$
+contribute at most $\sup_{|\theta|>4R\sqrt{dL}}|\theta|e^{-|\theta|^2/4}$.
+The remaining weighted mean is bounded by $4R\sqrt{dL}$.
+Subtracting $u$ accounts for the Gaussian density factor.
+
+\begin{lemma}\label{lem:projection}
+For any fixed $A>0$, with probability tending to one there is an
+orthogonal projection $P$ on $\R^n$ of corank
+$r\le C_A L^{3d+3}$ such that, writing $\mathcal P$ for $d$ copies
+of $P$ on data coordinates, simultaneously for all maximizing $Q$,
+\[
+           \tr(\mathcal P D)\le n^{-A},\qquad \tr D\le n^{10}.
+\]
+\end{lemma}
+\begin{proof}
+We detail the construction and the integration by parts. Partition
+$\mathcal B$ into $O(L^d)$ equal cubes of side comparable to
+$\gamma/\sqrt L$, with $\gamma>0$ sufficiently small depending only
+on $R,d$. Call a cube dense if it contains at least
+$\lceil L^{2d+3}\rceil$ observations. In a dense cube use coordinates
+rescaled to $[-1,1]^d$ and the product Chebyshev polynomials with
+coordinate degrees at most $b=\lceil K L\rceil$, where $K$ is a fixed
+large constant to be specified. Form the evaluation matrix $U$ on
+the observations in that cube. On its rows use the projection
+$I-U(U^TU)^{-1}U^T$. On all observations of nondense cubes use zero.
+These blocks define $P$ whenever the indicated inverses exist.
+Counting discarded rows and columns gives the stated corank bound.
+
+\paragraph{Conditioning of the evaluation matrices.}
+With probability tending to one every dense cube has smallest singular
+value of $U$ at least $n^{-1}$. Conditional on the assignments of
+observations to cubes, the points in each cube are independent and
+their rescaled densities are bounded below by a fixed positive
+constant, by the bound on the log density gradient. Divide each
+coordinate into $\lceil C_d b^2\rceil$ equal intervals. With failure
+probability at most $O(b^{2d})\exp(-c L^{2d+3}/b^{2d})$ per dense
+cube, each small box is occupied. A polynomial of the given degrees
+then has sampled supremum at least half its cube supremum, by the
+univariate Markov polynomial inequality in each coordinate and a
+large enough $C_d$. Each Chebyshev coefficient has modulus at most
+$2^d$ times the cube supremum by cosine orthogonality. Thus the
+smallest singular value is at least $c_d(b+1)^{-d/2}$, as needed.
+
+\paragraph{A cutoff.}
+Use a Lipschitz cutoff $0\le\chi\le1$ supported inside the configuration
+box. Set it to zero within $n^{-5}$ of any cube face for any observation
+and to one beyond $2n^{-5}$, interpolating linearly in the minimum
+distance. Multiply by a cutoff in the minimum dense-cube singular
+value, zero below $1/(2n)$ and one above $1/n$, with linear transition.
+An empty minimum imposes no restriction. Then $\chi=1$ with probability
+tending to one: each one-dimensional marginal density is bounded by
+the maximum of a standard Gaussian density, and there are $O(L)$
+faces per axis. The products $\chi\mathcal P$ extend by zero through
+the discarded regions and are compactly supported Lipschitz matrices.
+On each fixed assignment region where the cutoff is positive,
+$U$ has entries bounded by one and entry derivatives at most
+$C b^2\sqrt L$ by Markov's inequality. Its inverse Gram matrix has
+norm at most $4n^2$. Differentiating the projection and using the
+Lipschitz bound for singular values gives polynomial bounds in $n$
+for all first derivatives of $\chi$ and $\mathcal P$ there.
+For definiteness the entries of $\nabla(\chi\mathcal P)$ are bounded
+by $n^{20}$ for large $n$, independently of fixed $K$.
+
+\paragraph{Local approximation.}
+Uniformly over probability laws supported in $\mathcal B$, every
+component of $g$ on each cube has a polynomial approximant of the
+above degrees with error at most $n^{-A-40}$ in value and first
+derivatives for sufficiently large fixed $K=K(A,R,d)$.
+Indeed at a real center $u_0$ divide the defining integrals by
+$h_Q(u_0)$. For complex increments with each coordinate of modulus
+at most four cube side lengths, $|\exp(\theta\cdot z)-1|\le1/2$
+by choice of $\gamma$. The denominator stays away from zero and
+the numerator is $O(\sqrt L)$. Truncation of the Taylor series on
+this polydisk gives the assertion by Cauchy's estimates, since the
+real half-side is at most one eighth of each radius.
+
+\paragraph{Integration by parts.}
+Let indices $i,j$ now run over the $nd$ scalar data coordinates.
+At each array with $\chi>0$ and a second-order expansion, let $G$ be
+the stacked values of these approximants to the fitted score. In
+differentiating $G$ in the following identity keep the polynomial
+coefficients fixed. Since $\mathcal P G=0$ on a neighborhood with
+the same assignment and full column ranks, we have
+\begin{equation}
+ \sum_{ij}\big[\partial_j(p\chi\mathcal P_{ji})G_i+
+          p\chi\mathcal P_{ji}\partial_jG_i\big]=0
+ \quad\text{a.e.} \label{eq:cancel}
+\end{equation}
+The identity holds for all coefficient choices at every differentiability
+point of the cutoff. Thus coefficients may be chosen at the current
+array without differentiating a fitted law.
+
+The distributional Hessian of a finite convex function is a positive
+semidefinite matrix measure whose absolutely continuous part has the
+Alexandrov Hessian as density. Therefore
+\[
+ \int p\chi\tr(\mathcal P\nabla^2 V)\dd x
+ \le -\int\sum_{ij}\partial_j(p\chi\mathcal P_{ji})\partial_i V\dd x .
+\]
+This follows by retaining the nonnegative singular contribution on the
+right. Compactly supported Lipschitz tests follow by mollification,
+using local boundedness of the gradient and local finiteness of the
+Hessian measure. Subtract the integral of
+$p\chi\tr(\mathcal P\nabla^2\ell_Q)$, with the fitted law held fixed
+in the spatial Hessian. By \eqref{eq:cancel}, the combined integrand
+on the right is bounded above by $p n^{-A-5}$: replace $\partial_i V$
+by $G_i$ and $(\nabla^2\ell_Q)_{ij}$ by $\partial_j G_i$.
+The errors are at most $n^{-A-40}$ per entry, with the polynomial
+bounds above and $O(n^2)$ terms.
+
+For clarity, this comparison needs no measurable choice of $Q$.
+The nonnegative quantity $\chi\tr(\mathcal P D)$ for every fit is
+bounded pointwise almost everywhere by the same measurable function
+\[
+ \chi\tr(\mathcal P\nabla^2 V)+
+ p^{-1}\sum_{ij}\partial_j(p\chi\mathcal P_{ji})\partial_i V+n^{-A-5}.
+\]
+Its integral against $p$ is at most $n^{-A-5}$. Markov's inequality
+proves the first assertion. For the second, use $\tr D\le\tr\nabla^2 V$
+and the same integration by parts with the identity matrix and a cutoff
+equal to one on the box, vanishing outside the box enlarged by one
+in each coordinate, with bounded coordinate derivatives. Both the
+score of the data density and $\nabla V$ have entries $O(\sqrt L)$
+there, so the expectation of the cut-off trace is $O(nL)$.
+This proves the lemma.
+\end{proof}
+
+\section{Translation on the sampled space}
+We first record a matrix estimate. All norms in its proof use the
+complexified Euclidean spaces.
+\begin{lemma}\label{lem:res}
+Let $D_*=M+E+R_*$ act on a finite-dimensional Euclidean space.
+Suppose the spectrum of $D_*$ lies in $|z|\le H$, $\op M\le H$,
+$\op E\le1$, $H\ge1$, $\rank R_*\le b$ and $\op{R_*}\le n^{10}$.
+For $n\ge2$,
+\[
+                  \op{D_*^j}\le \exp(C(b+1)\log n)(4H)^j
+                     \quad(j\ge0).
+\]
+\end{lemma}
+\begin{proof}
+Put $A_*=M+E$. For $|z|>3H$,
+$\op{(zI-A_*)^{-1}}\le1/H$. The function
+\[
+        f(z)=\frac{\det(zI-D_*)}{\det(zI-A_*)}
+            =\det(I-R_*(zI-A_*)^{-1})
+\]
+is nonvanishing there and equals one at infinity. All but at most
+$b$ singular values of the last matrix are at most one by the
+min-max principle on the kernel of the perturbation.
+The product of its singular values exceeding one is therefore
+at most $(1+n^{10})^b$. Consequently $\log|f|\le B$ with
+$B=(b+1)\log(1+n^{10})$. Apply the disk Harnack inequality to
+$B-\log|f(3H/w)|$ at $|w|=3/4$, with value $B$ at zero.
+It follows that $|f(z)|\ge e^{-6B}$ for $|z|=4H$.
+The reciprocal smallest singular value is the product of the other
+singular values divided by $|f|$, hence at most $e^{7B}$ there.
+The resolvent of $D_*$ has norm at most $e^{7B}/H$ on this circle.
+Cauchy's integral formula for matrix powers proves the estimate.
+\end{proof}
+
+\paragraph{Applying the projection bound.}
+Choose a constant $H_0\ge1$ so that for $|s|\le R\sqrt{dL}$ both
+$|s\cdot\theta_j|$ and $|s\cdot g(x_i)|$ are at most $H=H_0 L$,
+for example $H_0=1+dR^2$. Fix $A>12H_0+100$ in Lemma 1.
+Work on its good event and in the data box.
+
+The subspace $Y_0=\{Bv:\sum v_j=0\}$ has codimension one in $Y$.
+By \eqref{eq:mixed}, summing over an orthonormal basis of the range
+of $\mathcal P$, on $Y_0$ we have
+\[
+ \op{P(D_a-M_a)y}\le n^{-A/2}\op y,\qquad
+ \op{(D_a-M_a)y}\le n^5\op y.
+\]
+For the second bound sum over the full space. The full operator
+$D_a:Y\to Y$ has norm at most $n^7$ for large $n$. Indeed for $y=Bv$
+the scalar $c=\sum_j v_j=n^{-1}\sum_i y_i$ has modulus at most
+$\op y/\sqrt n$. Subtract $c$ times the first column of $B$ to reach
+$Y_0$. That column has norm at most $n$ and is an eigenvector with
+eigenvalue of modulus at most $R\sqrt L$.
+
+Let $P_0$ denote orthogonal projection in $Y$ onto $Y_0$. As maps
+from $Y$ to $\R^n$ we can therefore write
+\[
+ D_a=M_a|_Y+R_a+E_a,\qquad
+ E_a=P(D_a-M_a)P_0,\qquad
+ \op{E_a}\le n^{-A/2},\quad \rank R_a\le r+1,\quad \op{R_a}\le n^8 .
+\]
+Indeed on $Y_0$ the remainder has range in $\ker P$, and the
+complement adds at most one dimension. For a vector $s$ as above
+denote by $D(s),M(s),R(s),E(s)$ the sums of the corresponding maps
+with coefficients $s_a$. Compress the right side orthogonally to $Y$.
+The left side is unchanged. Its eigenvalues are $s\cdot\theta_j$.
+Lemma 2 applies with $b=d(r+1)$, since the rank cannot increase
+under compression, $\op{R(s)}\le n^{10}$ and
+$\op{E(s)}\le n^{-A/3}$. Thus the Taylor series for $e^{D(s)}$
+can be truncated after
+\[
+                         k=\lceil L^{3d+5}\rceil
+\]
+with operator error at most $n^{-A}$ uniformly in $s$, for sufficiently
+large $n$. In fact the tail is bounded by
+$\exp(C(b+1)L)\sum_{j>k}(4H)^j/j!$ with $b=O_A(L^{3d+3})$.
+The same error bound holds for the diagonal $e^{M(s)}$.
+
+\paragraph{Dimension bound.}
+Suppose $m>1+d(r+1)\binom{k+d}{d}$. There is a unit vector $y=Bv$
+in $Y$ with
+\[
+ \sum_j v_j b_{\theta_j}(0)=0,\qquad
+ R_a D_1^{\alpha_1}\cdots D_d^{\alpha_d}y=0
+       \quad(1\le a\le d,\ |\alpha|\le k).
+\]
+Indeed the first condition is linear on $Y$ by injectivity and each
+remaining map has rank at most $r+1$. Since the $D_a$ commute,
+$R(s)D(s)^j y=0$ through degree $k$ for every $s$.
+Here use the original uncompressed identity into $\R^n$. It gives
+\[
+ D(s)^{j+1}y=M(s)D(s)^j y+E(s)D(s)^j y\qquad (0\le j<k).
+\]
+By induction $\op{D(s)^j y}\le(H+1)^j$, and subtracting the diagonal
+recursion for $1\le j\le k$ gives
+\[
+ \op{D(s)^j y-M(s)^j y}\le j n^{-A/3}(H+1)^{j-1}.
+\]
+Summing the series and using both tail estimates yields
+\[
+        \op{e^{D(s)}y-e^{M(s)}y}\le n^{-A/3}e^{H+1}+2n^{-A}.
+\]
+For each $i$ take $s=-x_i$. The $i$th component on the first side
+before subtraction is exactly
+\[
+        \sum_j B_{ij}v_j e^{-x_i\cdot\theta_j}
+          =\frac{\sum_j v_j b_{\theta_j}(0)}{h_Q(x_i)}=0 .
+\]
+The corresponding component of the diagonal exponential is
+$e^{-x_i\cdot g(x_i)}y_i$ with multiplier at least $e^{-H}$.
+Consequently every $|y_i|<n^{-1}$ for large $n$ by our choice of $A$.
+This contradicts $\op y=1$. Hence
+\[
+     m\le 1+d(r+1)\binom{k+d}{d}
+        = O(L^{3d^2+8d+3})=O(L^{20d^2}).
+\]
+The good event holds for all maximizing laws, and the argument applies
+to every finite subset of any such support. This proves the theorem.
+\hfill$\square$
+
+\paragraph{Question and background.}
+Y. Polyanskiy and Y. Wu,
+\href{https://arxiv.org/abs/2008.08244v2}{Self-regularizing Property of Nonparametric Maximum Likelihood Estimator in Mixture Models},
+Section 5.6, multivariate models. Index V1099.
+The convex analysis facts used above are Alexandrov's almost-everywhere
+second differentiability theorem and the identification of the density
+of the distributional Hessian with that second derivative, as in
+L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine Properties
+of Functions}, chapter on differentiability of convex functions.
+\end{document}
