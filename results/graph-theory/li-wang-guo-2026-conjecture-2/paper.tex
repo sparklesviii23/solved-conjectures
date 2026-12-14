@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Laplacian spectral radius with a fixed induced subgraph}\\[6pt]
+Li--Wang--Guo, Conjecture 2 \quad / \quad 135
+\end{center}
+
+\paragraph{Theorem.}
+Let $G$ be a finite simple graph and $H$ a nonempty induced
+subgraph. Write $t=|E(G)|-|E(H)|$. For some $v\in V(H)$,
+\[
+           \mu(G)\le \mu(H_v^t),
+\]
+where $\mu$ is the largest eigenvalue of the Laplacian
+and $H_v^t$ is obtained by attaching $t$ new leaves at $v$.
+
+\paragraph{Proof.}
+If $t=0$, the extra vertices are isolated. Assume $t>0$.
+Let $B$ be the oriented vertex by edge incidence matrix of $G$.
+Choose an arbitrary orientation, with entries $+1$ at the tail and $-1$ at the head.
+Then $BB^T=D-A$, with $D$ the degree matrix and $A$ the
+adjacency matrix. The squared Euclidean operator norm of $B$
+equals $\mu(G)$. Choose a real unit vector on the edges attaining
+this squared norm.
+
+Split the input into $x$ on $E(H)$ and $y$ on the $t$ other
+edges. Write $u=B_H x$ extended by zeros outside $H$,
+using the same orientations in $H$.
+Write $b_i$ for the column of the $i$th other edge.
+Choose $v\in V(H)$ maximizing $|u_v|$. Since $H$ is induced,
+each other edge has at most one endpoint in $H$. Thus
+$|u^Tb_i|\le |u_v|$. Simplicity gives
+$\|b_i\|^2=2$ and $|b_i^Tb_j|\le1$ for $i\ne j$,
+since distinct edges share at most one endpoint. Consequently
+\begin{align*}
+ \mu(G)
+ &=\left\|u+\sum_{i=1}^t y_i b_i\right\|^2\\
+ &\le\|u\|^2+2|u_v|\sum_i|y_i|+
+              2\sum_i y_i^2+2\sum_{i<j}|y_i y_j|\\
+ &=\|u\|^2+2|u_v|\|y\|_1+\|y\|_2^2+\|y\|_1^2 .
+\end{align*}
+
+On $H_v^t$ retain $x$ on the old edges and give the new edges
+weights $|y_i|$. Orient all new edges with the same incidence sign at $v$, chosen to agree with the sign of $u_v$ (either choice if zero).
+The contribution at $v$ now has absolute value
+$|u_v|+\|y\|_1$. Each new leaf contributes $y_i^2$ to the
+squared norm, and all other old coordinates stay fixed.
+Thus the squared output norm equals the last displayed upper
+bound. The input still has norm one, so this value is at most
+$\mu(H_v^t)$. \hfill$\square$
+
+\paragraph{Source.}
+W.-J. Li, Z. Wang and J.-M. Guo,
+\emph{The (Signless) Laplacian Spectral Radius with a Fixed
+Induced Subgraph of a Graph}, Electron. J. Combin. (2026),
+\href{https://doi.org/10.37236/12935}{Conjecture 2, p.~3}.
+\end{document}
