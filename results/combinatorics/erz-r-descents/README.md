@@ -8,11 +8,12 @@ An \(r\)-descent is a drop greater than \(r\) between adjacent entries. For exam
 - [First two cases and generating functions](proof.md)
 - [Exact replay for all pairs](verify_all.py)
 - [Follow-on: four singleton classes](singletons.md) · [replay](verify_singletons.py)
+- [Follow-on: the singleton class 321](singleton-321.md) · [replay](verify_321.js)
 - [Update log](UPDATES.md)
 - [Research thread #72](https://github.com/sparklesviii23/solved-conjectures/issues/72)
 
 Run `python3 verify_all.py` with Python 3. No external packages are necessary. The replay compares 825 distributions through length nine. The written proof applies at every length.
 
-The follow-on also gives exact distributions for the singleton classes 132, 213, 231 and 312. The singleton classes 123 and 321 and other pattern sets are outside this entry, as is the separate log-concavity conjecture. No Lean formalization, external review, or priority claim is included.
+The follow-on also gives exact distributions for the singleton classes 132, 213, 231 and 312. A second follow-on gives an exact recurrence for the singleton 321. The singleton 123 and other pattern sets are outside this entry, as is the separate log-concavity conjecture. No Lean formalization, external review, or priority claim is included.
 
 Repository contribution: sparklesviii.
