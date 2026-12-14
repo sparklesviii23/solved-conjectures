@@ -1,0 +1,580 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,array,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\C}{\mathbb C}\newcommand{\E}{\mathbb E}
+\newcommand{\Rr}{\rho}
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\emergencystretch=3em\allowdisplaybreaks
+\title{Projective simulation of all qutrit and ququart measurements\\ at visibilities $141/200$ and $3/5$: self-contained proofs}
+\author{sparklesviii23}
+\date{Draft of 7 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A measurement on $\C^d$ is projectively simulable if it can be obtained by choosing a projective measurement at random and relabelling its outcomes. We prove that every finite measurement becomes projectively simulable after depolarisation to visibility $141/200=0.705$ in dimension three and $3/5$ in dimension four. In the notation of problem N22 of the Open Quantum Problems catalogue, $v_3\ge141/200$ and $v_4\ge3/5$. No assumption is made on ranks, symmetry or the number of outcomes. The arguments are written out in full. Their only computer-assisted parts are finitely many polynomial inequalities with rational coefficients. They are described explicitly and checked in exact arithmetic by short standard-library Python programs.
+\end{abstract}
+
+\section{Statement, and what the computer does}
+
+For $0\le v\le1$ let $D_v(X)=vX+(1-v)\tr(X)\,I/d$ on $d\times d$ matrices. A \emph{labelled basis} is an orthonormal basis of $\C^d$ with rank-one projectors $U_1,\dots,U_d$ and labels $\ell_1,\dots,\ell_d\in\{1,\dots,n\}$, repetitions allowed. It defines the $n$-outcome measurement $F_a=\sum_{r:\ell_r=a}U_r$. An $n$-outcome measurement is \emph{projectively simulable}~\cite{Oszmaniec2017} if it is a convex combination of measurements of this form.
+
+\begin{theorem}\label{thm:main}
+For every finite POVM $E=(E_a)_{a=1}^n$ on $\C^3$, the POVM $D_v(E)=(D_v(E_a))_a$ is projectively simulable at $v=141/200$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main4}
+For every finite POVM $E$ on $\C^4$, the POVM $D_v(E)$ is projectively simulable at $v=3/5$.
+\end{theorem}
+
+If $D_v(E)$ is projectively simulable, so is $D_{v'}(E)$ for $v'<v$. Indeed $D_{v'}(E)$ is a mixture of $D_v(E)$ and $D_0(E)=(\tr(E_a)I/d)_a$, and the latter reports a random label.
+
+Section~\ref{sec:contact} applies to both dimensions. Sections~\ref{sec:binary}--\ref{sec:tables} prove Theorem~\ref{thm:main}, and Section~\ref{sec:four} proves Theorem~\ref{thm:main4}, using Theorem~\ref{thm:main} as an ingredient. The proof in dimension three has five steps.
+\begin{enumerate}
+\item Section~\ref{sec:contact}: a failure of the theorem produces a \emph{contact tuple}, at most nine rays with positive costs, on which every labelled basis has negative surplus.
+\item Section~\ref{sec:binary}: failure of the simplest strategies already restricts the tuple.
+\item Section~\ref{sec:strategies}: two explicit random strategies, whose surplus is computed exactly or bounded below.
+\item Section~\ref{sec:small}: one of them has positive surplus if the smallest cost trace $m$ is at most $7/20$.
+\item Section~\ref{sec:tables}: for $7/20\le m\le1$ a weighted sum of the strategies has positive surplus. The weights come from ten finite tables.
+\end{enumerate}
+Dimension four follows the same plan, with one more strategy. In each dimension the computer checks three things in exact rational arithmetic. In dimension three they are positivity of the ternary simulator (Lemma~\ref{lem:starpos}), two one-variable polynomial inequalities (Lemma~\ref{lem:majorant}), and the table inequalities of Section~\ref{sec:tables}. Section~\ref{sec:replay} says how to rerun it and what it does not prove.
+
+\section{Reduction to contact tuples}\label{sec:contact}
+
+\begin{definition}\label{def:contact}
+Let $0<v<1$ and $\alpha=(1-v)/d$. A \emph{contact tuple} in $\C^d$ consists of rank-one projectors $P_1,\dots,P_n$ on $\C^d$ with $n\le d^2$, weights $p_i>0$, and positive semidefinite matrices $A_i$ (the \emph{costs}) such that
+\[
+ \textstyle\sum_i p_iP_i=I/d,\qquad A_iP_i=0,\qquad s_i:=\tr A_i>0,\qquad \sum_i p_is_i=1 .
+\]
+The \emph{surplus} of a labelled basis $(U_r,\ell_r)$ is $\sum_{r=1}^d\bigl[\alpha s_{\ell_r}-\tr(A_{\ell_r}U_r)\bigr]$. The tuple \emph{fails} if every labelled basis has strictly negative surplus.
+\end{definition}
+
+The surplus is linear in the effects. A finite positive measure on labelled bases with total effects $M_i$ has surplus $\sum_i[\alpha s_i\tr M_i-\tr(A_iM_i)]$. On a failing tuple this is at most $0$, with equality only for the zero measure. We call such a measure a \emph{strategy}. So a single strategy with positive surplus shows that the tuple does not fail. Taking traces gives $\sum_ip_i=1$, and $d\,p_iP_i\preceq I$ gives $p_i\le1/d$.
+
+\begin{lemma}\label{lem:contact}
+If $D_v(E)$ is not projectively simulable for some finite POVM $E$ on $\C^d$, then a failing contact tuple in $\C^d$ exists.
+\end{lemma}
+\begin{proof}
+Let $E$ have $n_0$ outcomes. Labelled bases form a compact set, so their convex hull $\Pi$ is compact, and a Hermitian tuple $(W_a)$ separates strictly:
+\[
+ \max_{F\in\Pi}\sum_a\tr(W_aF_a)<\sum_a\tr(W_aD_v(E_a))=\sum_a\tr(D_v(W_a)E_a).
+\]
+Let $G$ maximise $\sum_a\tr(D_v(W_a)G_a)$ over all $n_0$-outcome POVMs. The dual problem is to minimise $\tr Y$ subject to $Y\succeq D_v(W_a)$ for all $a$. Both problems are strictly feasible, so the optimal values agree and are attained. For an optimal $Y$ put $A_a=Y-D_v(W_a)\succeq0$. Then $\sum_a\tr(A_aG_a)=0$, hence $A_aG_a=0$ for each $a$.
+
+Let $(U_r,\ell_r)$ be a labelled basis. Since $\tr A_a=\tr Y-\tr W_a$ and $d\alpha=1-v$,
+\begin{equation}\label{eq:score}
+ \sum_r\bigl[\alpha\tr A_{\ell_r}-\tr(A_{\ell_r}U_r)\bigr]=v\Bigl[\sum_r\tr(W_{\ell_r}U_r)-\tr Y\Bigr]<0,
+\end{equation}
+because $\sum_r\tr(W_{\ell_r}U_r)\le\max_\Pi<\sum_a\tr(D_v(W_a)E_a)\le\tr Y$.
+
+Decompose each nonzero $G_a$ spectrally into rays, and give each ray the cost $A_a$ of its outcome, which annihilates it. The rays $R_k$ satisfy $\sum_kg_kR_k=I$ for some $g_k>0$. The set of all $g\ge0$ with $\sum_kg_kR_k=I$ is a nonempty compact polytope cut out by $d^2$ real linear equations, so it has a vertex with at most $d^2$ positive entries. Keep those rays and put $p_i=g_i/d$. A labelled basis on the new labels is also one on the old labels with the same score, so \eqref{eq:score} persists. If some $s_i$ were $0$, then $A_i=0$, and giving all columns the label $i$ would have surplus $0$, a contradiction. Finally, rescale all costs by one positive factor so that $\sum_ip_is_i=1$.
+\end{proof}
+
+It remains to prove that no contact tuple fails. From here to the end of Section~\ref{sec:tables} we take $d=3$, $v=\frac{141}{200}$ and $\alpha=\frac{1-v}3=\frac{59}{600}$. We fix a contact tuple and \emph{assume that it fails}. We write
+\[
+ x_{ij}=\tr(P_iP_j),\qquad a_{ij}=\tr(A_iP_j),\qquad m=\min_is_i\in(0,1].
+\]
+Multiplying $\sum_jp_jP_j=I/3$ by $P_i$ or by $A_i$ and taking traces gives the \emph{row sums}
+\begin{equation}\label{eq:rows}
+ \sum_{j\ne i}p_j=1-p_i,\quad \sum_{j\ne i}p_jx_{ij}=\tfrac13-p_i,\quad \sum_{j\ne i}p_j\frac{a_{ij}}{s_i}=\tfrac13,\quad \sum_{j\ne i}p_js_j=1-p_is_i .
+\end{equation}
+
+We also use one standard fact about three-outcome measurements.
+
+\begin{lemma}\label{lem:ternary}
+Let $F_1,F_2,F_3\succeq0$ on $\C^3$ satisfy $F_1+F_2+F_3=I$ and $\tr F_j=1$. Then $(F_1,F_2,F_3)$ is a convex combination of orthonormal bases with the labels $1,2,3$ each used once.
+\end{lemma}
+\begin{proof}
+The set of such triples is compact and convex, so it suffices to treat an extreme point. If all three ranks were at least $2$, the Hermitian triples $(H_j)$ with $H_j$ supported on the range of $F_j$ would form a real space of dimension at least $12$. The conditions $\sum_jH_j=0$ and $\tr H_j=0$ are at most $9+2=11$ independent equations, so there would be a nonzero solution, and $F\pm\varepsilon H$ would contradict extremality. Hence some $F_j$, say $F_1$, has rank one and trace one, so it is a projector. The other two sum to $I-F_1$, so they act on a two-dimensional space, commute, and have trace one. Diagonalising them together writes $(F_2,F_3)$ as a mixture of the two labellings of one orthonormal basis of that plane.
+\end{proof}
+
+\section{Consequences of binary failure}\label{sec:binary}
+
+\begin{lemma}\label{lem:binary}
+For $i\ne j$ put $K_{ij}=(1-2\alpha)s_i-\alpha s_j$ and $\Rr=\frac3{1-v}-2$. On a failing tuple:
+\begin{enumerate}
+\item[(a)] $a_{ij}<K_{ij}$, and consequently $s_j<\Rr\,s_i$;
+\item[(b)] $a_{ij}\le s_i(1-x_{ij})$;
+\item[(c)] $a_{ij}+a_{ji}\le v(s_i+s_j)\sqrt{1-x_{ij}}$;
+\item[(d)] $a_{ij}\le K_{ij}-x_{ij}K_{ij}^2/(K_{ij}+a_{ji})$;
+\item[(e)] $\dfrac{1-v}{v(2-3p_i)}\le s_i\le\dfrac{1+2v}{1-v+3vp_i}$ \ and \ $p_is_i+(1-p_i)m\le1$;
+\item[(f)] $9p_ip_jx_{ij}\le(1-3p_i)(1-3p_j)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\phi$ be any ray. Give the column $\phi$ the label $j$ and the two perpendicular columns the label $i$. Failure says
+\begin{equation}\label{eq:lmax}
+ \tr\bigl((A_i-A_j)\phi\bigr)<K_{ij}\quad\text{for every ray }\phi .
+\end{equation}
+With $\phi=P_j$ this is $a_{ij}<K_{ij}$. Since $a_{ij}\ge0$ we get $\alpha s_j<(1-2\alpha)s_i$, which is (a), because $(1-2\alpha)/\alpha=\Rr$. Part (b) follows from $A_i\preceq s_i(I-P_i)$.
+
+(c) Let $B_i=A_i-\alpha s_iI$, so $\tr B_i=vs_i$. Give the columns of a projector $Q$ the label $i$ and the remaining columns the label $j$. Failure says $\tr B_j+\tr((B_i-B_j)Q)>0$. Taking for $Q$ the negative spectral projector of $B_i-B_j$ shows that its negative part has trace below $vs_j$. Exchanging the labels bounds the positive part by $vs_i$, so $\|B_i-B_j\|_1<v(s_i+s_j)$. Now $\tr((B_i-B_j)(P_j-P_i))=a_{ij}+a_{ji}$, and $P_j-P_i$ has operator norm $\sqrt{1-x_{ij}}$.
+
+(d) If $x:=x_{ij}=1$ then $a_{ij}=0$ by (b) and the claim holds. Let $x<1$, and write $a=a_{ij}$, $b=a_{ji}$, $K=K_{ij}$. On the plane spanned by $P_i$ and $P_j$ the compression of $A_i$ annihilates $P_i$, so it equals $\frac{a}{1-x}$ times the projector onto the line in the plane perpendicular to $P_i$. Likewise for $A_j$, and the two lines have squared overlap $x$. The compression of $A_i-A_j$ therefore has trace $\frac{a-b}{1-x}$ and determinant $-\frac{ab}{(1-x)^2}(1-x)$. By \eqref{eq:lmax} its eigenvalues are at most $K$, so $K^2-K\frac{a-b}{1-x}-\frac{ab}{1-x}\ge0$. This rearranges to (d), since $K>a\ge0$.
+
+(e) Multiply (a) by $p_j$ and sum over $j\ne i$, using \eqref{eq:rows}: $\frac{s_i}3\le(1-2\alpha)s_i(1-p_i)-\alpha(1-p_is_i)$. Since $1-3\alpha=v$ this is the lower bound. Multiply $0\le a_{ij}<K_{ij}$ by $p_i$ and sum over $i\ne j$: $0\le(1-2\alpha)(1-p_js_j)-\alpha s_j(1-p_j)$, which is the upper bound for $s_j$. The last inequality is $\sum_kp_ks_k=1$ with $s_k\ge m$ for $k\ne i$.
+
+(f) From $3p_iP_i+3p_jP_j\preceq I$ on the plane of the two rays, the determinant of $I-3p_iP_i-3p_jP_j$ there is nonnegative: $(1-3p_i)(1-3p_j)-9p_ip_jx_{ij}\ge0$.
+\end{proof}
+
+\section{Two strategies}\label{sec:strategies}
+
+\subsection{A ternary simulator with repeated labels removed}
+
+For rays $X,Y,Z$ write $x_{XY}=\tr(XY)$ and so on, and $[B]_0=B-\tr(B)I/3$. Put
+\[
+ f_X=(x_{XY}-\tfrac13)(x_{XZ}-\tfrac13),\qquad T_X=cX+e(YZ+ZY)+f\,x_{YZ}X+g(YXZ+ZXY),
+\]
+and define $f_Y,f_Z,T_Y,T_Z$ by the cyclic shift $X\to Y\to Z\to X$. With real constants $a,b,c,e,f,g,L,H,J,K$ let
+\begin{align*}
+ h&=\tfrac13+a(x_{XY}+x_{YZ}+x_{ZX}-1)+b\bigl(\operatorname{Re}\tr(XYZ)-\tfrac19\bigr)+H(f_X+f_Y+f_Z),\\
+ F_X&=hI+\Bigl[T_X-\tfrac13(T_X+T_Y+T_Z)+L\bigl((x_{XY}+x_{XZ})X-x_{YZ}(Y+Z)\bigr)\\
+ &\qquad\quad+J\bigl(f_XX-\tfrac12(f_YY+f_ZZ)\bigr)+K\bigl((f_Y+f_Z)X-f_X(Y+Z)\bigr)\Bigr]_0,
+\end{align*}
+and define $F_Y,F_Z$ by the same cyclic shift. The constants are $\frac{4999}{5000}\cdot10^{-8}$ times the integers
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+$a$&$b$&$c$&$e$&$f$\\
+$-39484007$&$65411504$&$191165285$&$104584802$&$-71461703$\\\midrule
+$g$&$L$&$H$&$J$&$K$\\
+$-33399296$&$1844476$&$15505843$&$7471360$&$50764902$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[computer-assisted]\label{lem:starpos}
+$F_X$, $F_Y$ and $F_Z$ are positive definite for all rays $X,Y,Z$ in $\C^3$.
+\end{lemma}
+\begin{proof}
+By cyclic symmetry it suffices to treat $F_X$. Choose an eigenbasis of $Y+Z$. Its eigenvalues are $1+t,1-t,0$ with $t=\sqrt{x_{YZ}}$. The ray $X$ has squared coordinates $(r,(1-r)s,(1-r)(1-s))$ there, and conjugating by a diagonal unitary leaves one relevant relative phase, which enters through $\omega=\cos^2\theta\in[0,1]$. Every off-diagonal entry of $F_X$ carries the factor $\sqrt{q_iq_j}$, where $q$ denotes the squared coordinates, and these roots pair up in every principal minor. The leading principal minor of order $k=1,2,3$ is therefore a polynomial in $(t,r,s,\omega)\in[0,1]^4$, of degree at most $(4k,3k,3k,k)$. The verifier (function \texttt{certify\_box} in \texttt{star\_base.py}) computes its Bernstein coefficients exactly, rounds them down, and subdivides the cube until all coefficients are positive on every box. This takes $17$, $42$ and $75$ boxes for $k=1,2,3$. Sylvester's criterion gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+(i) $F_X+F_Y+F_Z=3hI$ and $\tr F_X=\tr F_Y=\tr F_Z=3h$.
+(ii) If $X,Y,Z$ are drawn independently, each equal to $P_i$ with probability $p_i$, and each slot reports the label of its ray, then the total effect of label $i$ is $D_w(3p_iP_i)$ with
+\[
+ w=\tfrac23c-\tfrac49e+\tfrac29f+\tfrac23L=0.66297\ldots
+\]
+\end{lemma}
+\begin{proof}
+(i) All brackets are traceless. The terms $T_X-\frac13(T_X+T_Y+T_Z)$ sum to zero over the slots. In the cyclic sum of the $L$-terms the coefficient of $X$ is $(x_{XY}+x_{XZ})-x_{ZX}-x_{XY}=0$. In the $J$- and $K$-terms it is $f_X-\frac12f_X-\frac12f_X=0$ and $(f_Y+f_Z)-f_Y-f_Z=0$.
+
+(ii) Condition on $X$, so that $Y$ and $Z$ are independent with mean $I/3$. Then $\E[x_{XY}]=\E[x_{YZ}]=\frac13$ and $\E\tr(XYZ)=\frac19$. Each product $f_X$, $f_YY$, $f_ZZ$, $f_YX$, $f_ZX$, $f_XY$, $f_XZ$ contains a factor $x-\frac13$ in a ray that appears nowhere else in the product and is not $X$, so its conditional mean is zero. The same holds for $f_Y$ and $f_Z$. Hence $\E[h\mid X]=\frac13$, and the $J$- and $K$-terms vanish in mean. Up to multiples of $I$, the conditional means of $T_X,T_Y,T_Z$ are
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $c$ & $e$ & $f$ & $g$\\\midrule
+$T_X$ & $X$ & $0$ & $\frac13X$ & $\frac29X$\\
+$T_Y$ and $T_Z$, each & $0$ & $\frac23X$ & $0$ & $\frac29X$\\\bottomrule
+\end{tabular}
+\end{center}
+so $T_X-\frac13(T_X+T_Y+T_Z)$ contributes $(\frac23c-\frac49e+\frac29f)[X]_0$. The $L$-term has mean $\frac23X$ up to a multiple of $I$ and contributes $\frac23L[X]_0$. Thus $\E[F_X\mid X]=\frac13I+w[X]_0$. Label $i$ is reported by each of three slots with probability $p_i$, so its total effect is $3p_i(\frac13I+w[P_i]_0)=D_w(3p_iP_i)$.
+\end{proof}
+
+By Lemmas~\ref{lem:ternary}, \ref{lem:starpos} and~\ref{lem:star}(i), for each fixed triple $(F_X,F_Y,F_Z)$ is $3h$ times a mixture of labelled bases, and $h>0$. So we may keep or delete triples of labels as we like and always obtain a strategy. We delete every triple in which a label occurs more than once.
+
+\begin{proposition}\label{prop:distinct}
+Let $h(x)$, $b_X(x)$, $b_Y(x)$, $b_Z$ and $d(x)$ be defined, with $\phi=(x-\frac13)^2$ and $\psi=\frac23(x-\frac13)$, by
+\begin{align*}
+ h&=\tfrac13+2ax+b(x-\tfrac19)+H(\phi+2\psi), & b_X&=\tfrac23(c+f)+2Lx+J\phi+2K\psi,\\
+ b_Y&=\tfrac23(2e-c)-2L+\tfrac23(2g-f)x-2K\phi-J\psi, & b_Z&=-\tfrac23(e+g),\\
+ d&=h-\tfrac13(b_X+b_Y+2x\,b_Z), & h_*&=\tfrac13+2a+\tfrac89b+\tfrac43H .
+\end{align*}
+The strategy that uses only triples of distinct labels has surplus
+\begin{equation}\label{eq:G0}
+ G=(w-v)+3vh_*\sum_is_ip_i^3+3\sum_{i<j}p_ip_j\,(p_jH_{ij}+p_iH_{ji}),
+\end{equation}
+where, with all functions evaluated at $x=x_{ij}$,
+\begin{equation}\label{eq:H}
+ H_{ij}=s_i\bigl(d-(1-v)h\bigr)+s_j\bigl((1+2v)h-d\bigr)+b_Ya_{ij}-b_Xa_{ji}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{All triples.} By Lemma~\ref{lem:star}(ii) label $i$ has effect $3wp_iP_i+(1-w)p_iI$, of trace $3p_i$, and $\tr(A_iP_i)=0$. The surplus is $\sum_ip_is_i[(1-v)-(1-w)]=w-v$.
+
+\emph{Three equal labels $i$.} This has probability $p_i^3$ and effect $3h_*I$, where $h_*$ is the value of $h$ for $X=Y=Z$. Its surplus is $9\alpha h_*s_i-3h_*s_i=-3vh_*s_i$.
+
+\emph{Labels $i,j,j$ with $i\ne j$.} There are three positions for $i$, so the total probability is $3p_ip_j^2$. Substituting $Y=Z=P_j$ and $X=P_i$ in the definitions gives
+$F_X=dI+b_XP_i+b_YP_j+b_Z(P_iP_j+P_jP_i)$ with the displayed functions. Label $j$ receives $3hI-F_X$. Since $A_iP_i=0=A_jP_j$, we have $\tr(A_iF_X)=ds_i+b_Ya_{ij}$ and $\tr(A_jF_X)=ds_j+b_Xa_{ji}$. The surplus of this triple is
+\[
+ 3\alpha hs_i-ds_i-b_Ya_{ij}+6\alpha hs_j-3hs_j+ds_j+b_Xa_{ji}=-H_{ij}.
+\]
+Subtracting the surplus of all deleted triples from $w-v$ gives \eqref{eq:G0}.
+\end{proof}
+
+\subsection{Polar pairs with the third column sent to a cheap label}
+
+Let $\ell(x)=\frac12(1-\sqrt{1-x})$, and let $\beta$ be a label with $s_\beta=m$.
+
+\begin{proposition}\label{prop:pair}
+Draw an ordered pair $(i,j)$ with probability $\frac32p_ip_j(1-x_{ij})$. Let $u_i,u_j$ be the polar orthonormalisation of unit vectors spanning $P_i$ and $P_j$ in their common plane. Report $i$ on $u_i$, $j$ on $u_j$ and $\beta$ on the normal line $N_{ij}$ of the plane. This is a strategy of total mass one. The label $i$ is drawn first with probability $p_i$. Its surplus is
+\begin{equation}\label{eq:L}
+ \Lambda=2\alpha-\tfrac v3m-3\sum_{i<j}p_ip_j\,\ell(x_{ij})(a_{ij}+a_{ji}),
+\end{equation}
+and its surplus conditional on the first label $i$ is at least
+\begin{equation}\label{eq:Li}
+ \Lambda_i=\alpha s_i-\bigl(\tfrac12-\alpha\bigr)m+\tfrac32\sum_{j\ne i}p_j\bigl[\alpha(1-x_{ij})s_j-\ell(x_{ij})(a_{ij}+a_{ji})\bigr].
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:rows}, $\sum_jp_j(1-x_{ij})=\frac23$, so the first label has law $(p_i)$, and by symmetry so does the second. Parallel rays have probability zero.
+
+Let $\psi_i,\psi_j$ be unit vectors, and choose the phase so that their inner product is $\sqrt x$, with $x=x_{ij}$. Their Gram matrix has eigenvalues $1\pm\sqrt x$, and the polar basis has $\langle\psi_i,u_i\rangle=\frac12(\sqrt{1+\sqrt x}+\sqrt{1-\sqrt x})$. The square of this is $\frac12(1+\sqrt{1-x})=1-\ell(x)$. As in the proof of Lemma~\ref{lem:binary}(d), $A_i$ acts on the plane as $\frac{a_{ij}}{1-x}$ times the projector perpendicular to $P_i$. Hence $\tr(A_iu_iu_i^*)=\ell(x)\frac{a_{ij}}{1-x}$, and similarly for $j$.
+
+The projector onto the plane is $(P_i+P_j-P_iP_j-P_jP_i)/(1-x)$, so $(1-x)N_{ij}=(1-x)I-P_i-P_j+P_iP_j+P_jP_i$. Summing over $j$,
+\[
+ \E[N_{ij}\mid i]=\tfrac32\sum_jp_j(1-x_{ij})N_{ij}=\tfrac32\bigl(\tfrac23I-P_i-\tfrac13I+\tfrac23P_i\bigr)=\tfrac12(I-P_i),
+\]
+and averaging over $i$ gives $\E N_{ij}=\frac13I$. The normal column therefore contributes $\alpha m-\frac m3=-\frac v3m$ in total. Conditional on $i$ it contributes $\alpha m-\frac12(m-a_{\beta i})\ge-(\frac12-\alpha)m$. Adding the trace terms and the costs of the two plane columns gives \eqref{eq:L} and \eqref{eq:Li}.
+\end{proof}
+
+\section{Small minimum trace: \texorpdfstring{$m\le7/20$}{m at most 7/20}}\label{sec:small}
+
+\begin{lemma}[computer-assisted]\label{lem:majorant}
+Let $B=\frac{33}{250}$ and $C=\frac{801}{50000}$. If $0\le x\le1$ and $0\le y\le\min(1-x,\,v\sqrt{1-x})$, then $\ell(x)\,y\le Bx+Cy$.
+\end{lemma}
+\begin{proof}
+Both sides are affine in $y$, and the claim holds at $y=0$. At the upper end put $u=\sqrt{1-x}$. For $u\le v$ the upper end is $y=u^2$, and the claim is $B+(C-B-\frac12)u^2+\frac12u^3\ge0$ on $[0,v]$. For $u\ge v$ it is $y=vu$, and the claim is $B+v(C-\frac12)u+(\frac v2-B)u^2\ge0$ on $[v,1]$. The verifier checks both by exact subdivision (function \texttt{polar\_majorant}).
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+A contact tuple with $m\le\frac7{20}$ does not fail.
+\end{proposition}
+\begin{proof}
+Suppose it fails. Put $y_{ij}=\frac{a_{ij}+a_{ji}}{s_i+s_j}$ and $\omega_{ij}=\frac12p_ip_j(s_i+s_j)$ for ordered pairs $i\ne j$, and $S=\sum_ip_i^2s_i$. By Lemma~\ref{lem:binary}(b),(c) the pair $(x_{ij},y_{ij})$ satisfies the hypothesis of Lemma~\ref{lem:majorant}. By \eqref{eq:rows}, $\sum\omega_{ij}x_{ij}=\frac13-S$ and $\sum\omega_{ij}y_{ij}=\frac13$. The last sum in \eqref{eq:L} equals $3\sum_{i\ne j}\omega_{ij}\ell(x_{ij})y_{ij}$, so
+\begin{equation}\label{eq:Lsmall}
+ \Lambda\ge2\alpha-\tfrac v3m-B-C+3BS .
+\end{equation}
+Let $r=\sqrt\Rr$. By Lemma~\ref{lem:binary}(a), $m\le s_i\le r^2m$. The function $(s+mr)^2/s$ is convex in $s$ and equals $m(1+r)^2$ at both ends of this interval. By Cauchy--Schwarz, and since there are at most nine labels,
+\[
+ (1+mr)^2=\Bigl(\sum_ip_i\sqrt{s_i}\cdot\frac{s_i+mr}{\sqrt{s_i}}\Bigr)^2\le S\sum_i\frac{(s_i+mr)^2}{s_i}\le9S\,m(1+r)^2 .
+\]
+Since $(1+mr)^2\ge4mr$, we get $S\ge\frac{4r}{9(1+r)^2}$. The right side decreases for $r>1$, so a rational upper bound for $r$ may be inserted. With it the verifier checks that the right side of \eqref{eq:Lsmall} is positive at $m=\frac7{20}$. Its value there is about $1.9\cdot10^{-4}$, and it is larger for smaller $m$. So $\Lambda>0$, a contradiction.
+\end{proof}
+
+\section{The remaining range: ten tables}\label{sec:tables}
+
+Let $[m_-,m_+]$ be one of the ten intervals in Table~\ref{tab:bands}, and suppose that the failing tuple has $m\in[m_-,m_+]$.
+
+\subsection{What a table certifies}
+
+A \emph{middle} table gives grids $0=\pi_0<\dots<\pi_M=\frac13$ for $p$ and $\sigma_0<\dots<\sigma_N$ for $s$, with $\sigma_0\le m_-$ and $\sigma_N\ge\Rr m_+$. It also gives rational values of five functions $\varphi,\chi,\zeta,\xi$ and $\lambda\ge0$ at grid nodes, and three rational numbers $\mu\le0$, $\nu$ and $\eta\ge0$. The functions are extended to each grid cell by bilinear interpolation. We write $\varphi_i=\varphi(p_i,s_i)$ and so on.
+
+\begin{proposition}\label{prop:sum}
+Suppose that for every pair $i\ne j$ of the failing tuple, with $x=x_{ij}$, $y=a_{ij}/s_i$ and $z=a_{ji}/s_j$,
+\begin{equation}\label{eq:pair}
+\begin{aligned}
+ &p_jH_{ij}+p_iH_{ji}+\tfrac\alpha2(\lambda_is_j+\lambda_js_i)(1-x)-\bigl(\eta+\tfrac{\lambda_i+\lambda_j}2\bigr)\ell(x)(s_iy+s_jz)\\
+ &\qquad\ge \varphi_i+\varphi_j+(\chi_i+\chi_j)x+\zeta_iy+\zeta_jz+\xi_is_j+\xi_js_i ,
+\end{aligned}
+\end{equation}
+and that for every $i$, with $p=p_i$, $s=s_i$ and all functions evaluated at $(p_i,s_i)$,
+\begin{equation}\label{eq:row}
+\begin{aligned}
+ &p\Bigl[(w-v)s+3vh_*sp^2+3\bigl(\varphi(1-p)+\chi(\tfrac13-p)+\tfrac13\zeta+\xi(1-ps)\bigr)\\
+ &\quad+\lambda\bigl(\alpha s-(\tfrac12-\alpha)m_+\bigr)+\eta\bigl(2\alpha-\tfrac v3m_+\bigr)-\nu(s-1)-10^{-12}\Bigr]-\mu(1-9p)\ge0 .
+\end{aligned}
+\end{equation}
+Then $G+\eta\Lambda+\sum_ip_i\lambda_i\Lambda_i\ge10^{-12}$, so the tuple does not fail.
+\end{proposition}
+\begin{proof}
+Insert \eqref{eq:G0}, \eqref{eq:L} and \eqref{eq:Li}. The terms that involve two different labels are $3\sum_{i<j}p_ip_j$ times the left side of \eqref{eq:pair}. Bound them below by the right side, and collect for each $i$ the terms containing $\varphi_i,\chi_i,\zeta_i,\xi_i$. By the row sums \eqref{eq:rows} this gives $3\sum_ip_i[\varphi_i(1-p_i)+\chi_i(\frac13-p_i)+\frac13\zeta_i+\xi_i(1-p_is_i)]$. Replacing $m$ by $m_+$ in the remaining terms only lowers them, since $\lambda_i,\eta\ge0$. So the total is at least the sum over $i$ of the left side of \eqref{eq:row} with the terms in $\nu$, $10^{-12}$ and $\mu$ removed. These terms sum to $-\nu(\sum_ip_is_i-1)=0$, to $-10^{-12}$, and to $-\mu(n-9)\le0$, because $\mu\le0$ and $n\le9$. Hence the total is at least $10^{-12}$.
+
+The total is the surplus of a strategy, or a lower bound for it: $\Lambda$ and $\Lambda_i$ bound surpluses of strategies from below, and all multipliers are nonnegative. On a failing tuple it would be at most $0$.
+\end{proof}
+
+An \emph{upper} table has $\lambda=0$ and $\eta=0$ and one extra number $\kappa\ge0$. In \eqref{eq:row} the term
+\begin{equation}\label{eq:kappa}
+ \kappa\,p\bigl[s(B+C-3Bp)-2\alpha+\tfrac v3m_+\bigr],\qquad B=\tfrac{33}{250},\ C=\tfrac{801}{50000}\ \text{as in Lemma~\ref{lem:majorant}},
+\end{equation}
+is subtracted from the left side. By \eqref{eq:Lsmall} and $\Lambda\le0$, the sum of \eqref{eq:kappa} over $i$ is nonnegative on a failing tuple, so the conclusion $G\ge10^{-12}$ is unchanged.
+
+\subsection{From the continuum to finitely many checks}
+
+\paragraph{Rows.} By Lemma~\ref{lem:binary}(a),(e), every $(p_i,s_i)$ lies in the region
+\[
+ 0\le p\le\tfrac13,\qquad \frac{1-v}{v(2-3p)}\le s\le\min\Bigl\{\frac{1+2v}{1-v+3vp},\ m_-+\frac{1-m_-}p\Bigr\},\qquad s\le\Rr m_+ .
+\]
+The last bound in the minimum is Lemma~\ref{lem:binary}(e) solved for $s$; it decreases in $m$, so $m_-$ may be used. The verifier lists every grid cell that meets this region (\texttt{required\_cells}). On a cell the left side of \eqref{eq:row} is a polynomial of degree at most $3$ in $p$ and $2$ in $s$. Its tensor Bernstein coefficients are computed exactly and must all be nonnegative.
+
+\paragraph{Pairs: interpolation.} Fix $(x,y,z)$ and consider the difference $\Delta$ of the two sides of \eqref{eq:pair} as a function of $(p_i,s_i,p_j,s_j)$ in a product of two cells, with $a_{ij}=s_iy$ and $a_{ji}=s_jz$. By \eqref{eq:H} it is affine in each of the four variables separately, except for the terms $-\frac12\ell(x)\,y\,s_i\lambda_i$ and $-\frac12\ell(x)\,z\,s_j\lambda_j$. The verifier checks that in every listed cell $\lambda$ is nondecreasing in $s$ at both ends of the $p$-interval, hence throughout the cell. Then $s\mapsto s\lambda(p,s)$ is convex and lies below its linear interpolation, and it is affine in $p$. As $-\frac12\ell(x)y\le0$, replacing $s_i\lambda_i$ by the bilinear interpolation of its corner values only lowers $\Delta$, and likewise for $j$. So $\Delta$ is bounded below by a convex combination of its values at the $4\times4$ corner pairs, and it suffices to prove $\Delta\ge0$ \emph{at pairs of grid nodes}, for all $(x,y,z)$ that can occur for labels in the cells around those nodes.
+
+\paragraph{Pairs: the domain of $(x,y,z)$.} Let the cells around the first node lie in $p\ge p_-$, $s\in[s_-,s_+]$, and those around the second in $p\ge q_-$, $s\in[t_-,t_+]$. Put $c_1=1-2\alpha-\alpha t_-/s_+$, $c_2=1-2\alpha-\alpha s_-/t_+$, $r_1=s_-/t_+$, $r_2=t_-/s_+$ and $r=\min(1,r_1,r_2)$. For labels $i,j$ in these cells:
+\begin{itemize}
+\item $K_{ij}/s_i\le c_1$ and $K_{ji}/s_j\le c_2$. If $c_1<0$ or $c_2<0$, or if $p_-s_-+q_-t_-+(1-p_--q_-)m_->1$, no such pair exists and nothing is checked.
+\item $0\le x\le\min\{1,\frac{(1-3p_-)(1-3q_-)}{9p_-q_-}\}$ by Lemma~\ref{lem:binary}(f). If $p_-q_-=0$ the bound is $1$.
+\item $0\le y\le1-x$ and $y\le c_1-\frac{c_1^2}{c_1+c_2/r_1}x$. The second bound is Lemma~\ref{lem:binary}(d) divided by $s_i$, since $K-xK^2/(K+b)$ is nondecreasing in $K\ge0$ and in $b\ge0$ for $0\le x\le1$. The same holds for $z$ with $1$ and $2$ exchanged.
+\item $y+z\le(1+r)\,v\,\frac{1+\tau^2-x}{2\tau}+(1-r)(1-x)$ for $\tau\in\{\frac12,\frac{13}{20},\frac45,\frac{19}{20}\}$.
+\end{itemize}
+To prove the last bound let $u=\sqrt{1-x}$ and, by symmetry, $q=s_j/s_i\le1$, so that $q\ge r$. Lemma~\ref{lem:binary}(c) says $y+qz\le(1+q)vu$, hence $y+z\le(1+q)vu+(1-q)(1-x)$. If $vu\le1-x$, the right side is nonincreasing in $q$ and $q$ may be replaced by $r$. If $vu>1-x$, then $y+z\le2(1-x)\le(1+r)vu+(1-r)(1-x)$. Finally $u\le\frac{u^2+\tau^2}{2\tau}$.
+
+\paragraph{Pairs: one variable.} For fixed $x$ the domain is a convex polygon in $(y,z)$, and $\Delta$ is affine in $(y,z)$, so it suffices to check the vertices. Each vertex is an intersection of two sides, hence an affine function of $x$, and it is a vertex for $x$ in a rational interval, which the verifier computes. Along a vertex $\Delta=P(x)-\ell(x)Q(x)$ with $\deg P\le3$ and $\deg Q\le1$. With $u=\sqrt{1-x}$ this is a polynomial of degree at most $6$ in $u$. The verifier encloses the $u$-interval outward by rationals and proves nonnegativity by exact Bernstein subdivision (\texttt{check\_polar}). For upper tables the $\ell$-term is absent, only the sides $0\le y\le\min(c_1,1-x)$ and $0\le z\le\min(c_2,1-x)$ are used, and the polynomials are cubics in $x$.
+
+\subsection{The ten intervals}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrr@{\qquad}llrr@{}}\toprule
+interval for $m$ & type & cells & checks & interval for $m$ & type & cells & checks\\\midrule
+$[\frac7{20},\frac{73}{200}]$ & middle & 70 & 43\,933 & $[\frac{111}{250},\frac{469}{1000}]$ & middle & 68 & 41\,439\\[2pt]
+$[\frac{91}{250},\frac{191}{500}]$ & middle & 77 & 51\,328 & $[\frac{93}{200},\frac{11}{20}]$ & middle & 65 & 39\,195\\[2pt]
+$[\frac{19}{50},\frac{399}{1000}]$ & middle & 77 & 50\,996 & $[\frac{11}{20},\frac35]$ & upper & 53 & 24\,884\\[2pt]
+$[\frac{79}{200},\frac{17}{40}]$ & middle & 69 & 42\,765 & $[\frac35,\frac{69}{100}]$ & upper & 50 & 22\,676\\[2pt]
+$[\frac{423}{1000},\frac{56}{125}]$ & middle & 68 & 41\,956 & $[\frac{137}{200},1]$ & upper & 38 & 14\,972\\\bottomrule
+\end{tabular}
+\caption{The certified intervals, with the number of grid cells and of one-variable polynomial checks reported by the verifier. Their union is $[\frac7{20},1]$.}\label{tab:bands}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that $D_v(E)$ is not projectively simulable. Lemma~\ref{lem:contact} gives a failing contact tuple, with $m\in(0,1]$. If $m\le\frac7{20}$ this contradicts Proposition~\ref{prop:small}. Otherwise $m$ lies in an interval of Table~\ref{tab:bands}. The verifier's checks establish \eqref{eq:pair} and \eqref{eq:row}, the latter with \eqref{eq:kappa} for upper tables, and Proposition~\ref{prop:sum} gives a contradiction.
+\end{proof}
+
+\section{Dimension four}\label{sec:four}
+
+In this section $d=4$, $v=\frac35$, $\alpha=\frac{1-v}4=\frac1{10}$ and $k=\frac13-\alpha=\frac7{30}$. We fix a contact tuple in $\C^4$ and assume that it fails. It has at most $16$ labels, $\sum_ip_iP_i=I/4$ and $p_i\le\frac14$. As before $x_{ij}=\tr(P_iP_j)$, $a_{ij}=\tr(A_iP_j)$ and $m=\min_is_i$, and $\beta$ is a label with $s_\beta=m$. The row sums \eqref{eq:rows} hold with $\frac13$ replaced by $\frac14$.
+
+\subsection{Consequences of binary failure}
+
+\begin{lemma}\label{lem:binary4}
+For $i\ne j$ put $K_{ij}=(1-3\alpha)s_i-\alpha s_j$. On a failing tuple in $\C^4$:
+(a) $a_{ij}<K_{ij}$, hence $s_j<7s_i$;\;
+(b) $a_{ij}\le s_i(1-x_{ij})$;\;
+(c) $a_{ij}+a_{ji}\le v(s_i+s_j)\sqrt{1-x_{ij}}$;\;
+(d) $a_{ij}\le K_{ij}-x_{ij}K_{ij}^2/(K_{ij}+a_{ji})$;\;
+(e) $\frac{1-v}{v(3-4p_i)}\le s_i\le\frac{1+3v}{1-v+4vp_i}$ and $p_is_i+(1-p_i)m\le1$;\;
+(f) $16p_ip_jx_{ij}\le(1-4p_i)(1-4p_j)$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:binary} applies with these changes. Three perpendicular columns receive the label $i$, so \eqref{eq:lmax} holds with the new $K_{ij}$, and $(1-3\alpha)/\alpha=7$. In (c), $\tr B_i=(1-4\alpha)s_i=vs_i$. Part (d) only uses the plane of the two rays. In (e) the two averaged inequalities read $\frac{s_i}4\le(1-3\alpha)s_i(1-p_i)-\alpha(1-p_is_i)$ and $0\le(1-3\alpha)(1-p_js_j)-\alpha s_j(1-p_j)$. Part (f) uses $4p_iP_i+4p_jP_j\preceq I$.
+\end{proof}
+
+\subsection{A planted ray and the qutrit theorem}
+
+Put $\Theta=4\sum_{i\ne j}p_ip_jx_{ij}a_{ji}$.
+
+\begin{proposition}\label{prop:plant}
+For every label $i$ there is a strategy of mass one with surplus
+\begin{equation}\label{eq:plant}
+ \Gamma_i=\alpha s_i+4\sum_{j\ne i}p_j\bigl(\tfrac1{10}-\tfrac45x_{ij}\bigr)a_{ji},\qquad\text{and}\qquad \sum_ip_i\Gamma_i=\tfrac45\bigl(\tfrac14-\Theta\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $P_i$ as one column and report $i$ on it. Let $Q=I-P_i$. The operators $4p_jQP_jQ$ form a POVM on the three-dimensional range of $Q$, since they sum to $4Q(I/4)Q=Q$. By Theorem~\ref{thm:main} and monotonicity in the visibility, this POVM is projectively simulable on that space at visibility $\frac7{10}$. Use the simulation for the other three columns. Label $j$ then receives $M_j=4p_j\bigl[\frac7{10}QP_jQ+\frac1{10}(1-x_{ij})Q\bigr]$, in addition to $P_i$ if $j=i$. Since $A_jP_j=0$ we have $\tr(A_jQP_jQ)=\tr(A_jP_iP_jP_i)=x_{ij}a_{ji}$, and $\tr(A_jQ)=s_j-a_{ji}$. So label $j$ contributes
+\[
+ 4p_j\bigl[\alpha(1-x_{ij})s_j-\tfrac7{10}x_{ij}a_{ji}-\tfrac1{10}(1-x_{ij})(s_j-a_{ji})\bigr]=4p_j\bigl(\tfrac1{10}-\tfrac45x_{ij}\bigr)a_{ji},
+\]
+because $\alpha=\frac1{10}$. The planted column contributes $\alpha s_i$. For the average use $\sum_{i,j}p_ip_ja_{ji}=\frac14\sum_jp_js_j=\frac14$.
+\end{proof}
+
+\subsection{A ternary simulator with a spare line}
+
+Let $X,Y,Z$ be rays in $\C^4$ spanned by unit vectors, $T$ a three-dimensional subspace containing them, $N$ the projector onto $T^\perp$, and $D$ the Gram determinant of the three unit vectors. If $D\ne0$ then $T$ is their span, and if $D=0$ any choice of $T$ is allowed. Define $T_X$ as in Section~\ref{sec:strategies}, but now put
+\begin{align*}
+ f_X&=(x_{XY}-\tfrac14)(x_{XZ}-\tfrac14),\\
+ h&=\tfrac13+a(x_{XY}+x_{YZ}+x_{ZX}-\tfrac34)+b\bigl(\operatorname{Re}\tr(XYZ)-\tfrac1{16}\bigr)+H(f_X+f_Y+f_Z),\\
+ B_X&=T_X-\tfrac13(T_X+T_Y+T_Z)+L\bigl((x_{XY}+x_{XZ})X-x_{YZ}(Y+Z)\bigr)\\
+ &\qquad+J\bigl(f_XX-\tfrac12(f_YY+f_ZZ)\bigr)+K\bigl((f_Y+f_Z)X-f_X(Y+Z)\bigr),\\
+ F_X&=\bigl(h-\tfrac13\tr B_X\bigr)I_4+B_X ,
+\end{align*}
+and cyclically. On $T$ this is an operator of trace $3h$, and on $T^\perp$ it is the scalar $l_X=h-\frac13\tr B_X$. The constants are $\frac{4999}{5000}\cdot10^{-8}$ times the integers
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+$a$&$b$&$c$&$e$&$f$\\
+$-30935636$&$50435606$&$157816322$&$83390998$&$-64966840$\\\midrule
+$g$&$L$&$H$&$J$&$K$\\
+$-27151245$&$1102754$&$26037970$&$23658805$&$70214693$\\\bottomrule
+\end{tabular}
+\end{center}
+and $\kappa=58258998\cdot10^{-8}$.
+
+\begin{lemma}[computer-assisted]\label{lem:starpos4}
+For all rays $X,Y,Z$ in $\C^4$ the operators $F_X,F_Y,F_Z$ are positive definite on $T$, and $l_X,l_Y,l_Z>\kappa D$.
+\end{lemma}
+\begin{proof}
+The chart in the proof of Lemma~\ref{lem:starpos} applies inside $T$. The three leading minors are polynomials of the same degrees. In that chart $D=(1-t^2)(1-r)(1-s)$, so $l_X-\kappa D$ is also a polynomial in $(t,r,s,\omega)$. The verifier proves positivity on $[0,1]^4$ by the same subdivision, with $30$, $33$ and $63$ boxes for the minors and $3$ boxes for $l_X-\kappa D$.
+\end{proof}
+
+\begin{lemma}\label{lem:star4}
+Let $X,Y,Z$ be drawn independently with law $(p_i)$. Put $g=\frac98\kappa$.
+\begin{enumerate}
+\item[(i)] $F_X+F_Y+F_Z=3hI_4$, so $l_X+l_Y+l_Z=3h$.
+\item[(ii)] $\E[F_X\mid X]=\frac13I+w_1(X-\frac14I)$ with $w_1=\frac23c-\frac13e+\frac16f+\frac12L$.
+\item[(iii)] $\E[DN\mid X]=\frac18(I-X)$, hence $\E[DN]=\frac3{32}I$ and $\E D=\frac38$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The operators $B_X$, $B_Y$ and $B_Z$ sum to zero, as in Lemma~\ref{lem:star}(i).
+
+(ii) Condition on $X$. Now $Y$ and $Z$ have mean $I/4$. All terms with $H$, $J$ and $K$ vanish in mean as before, and $\E[h\mid X]=\frac13$. Up to multiples of $I$, the mean of $T_X$ is $(c+\frac14f+\frac18g)X$ and that of each of $T_Y,T_Z$ is $(\frac12e+\frac18g)X$. The mean of the $L$-term is $\frac12LX$. So $\E[B_X\mid X]=w_1X+\text{const}\cdot I$. The conditional means of $\tr T_X$, $\tr T_Y$ and $\tr T_Z$ are equal, since each is $c+\frac12e+\frac14f+\frac18g$, and the traces of the $L$-, $J$- and $K$-terms have conditional mean zero. Thus $\E[\tr B_X\mid X]=0$, which fixes the constant as $-\frac14w_1$ and gives (ii).
+
+(iii) Choose coordinates with $X=e_1e_1^*$, and let $y,z$ be unit vectors of $Y,Z$. The vector $n$ with $n_1=0$ and $(\bar n_2,\bar n_3,\bar n_4)=(y_3z_4-y_4z_3,\;y_4z_2-y_2z_4,\;y_2z_3-y_3z_2)$ is orthogonal to $e_1,y,z$, and its squared length is $D$, so $nn^*=DN$. Since $\E[yy^*]=\E[zz^*]=\frac14I$ and $y,z$ are independent, $\E|n_q|^2=\frac2{16}$ for $q=2,3,4$ and $\E[n_q\bar n_{q'}]=0$ for $q\ne q'$. The rest follows by averaging over $X$ and taking traces.
+\end{proof}
+
+Here is the strategy. For a triple of labels with rays $X,Y,Z$, Lemma~\ref{lem:ternary} on $T$ writes the restrictions of $F_X,F_Y,F_Z$ as $3h$ times a mixture of labelled bases of $T$. Complete each basis by the spare line $T^\perp$. On it, report the label of the slot $X$, $Y$ or $Z$ with probabilities $\frac{l_X-\kappa D}{3h}$, $\frac{l_Y-\kappa D}{3h}$, $\frac{l_Z-\kappa D}{3h}$, and follow a separate \emph{spare rule} with the remaining probability $\frac{3\kappa D}{3h}$. Triples in which a label occurs more than once are deleted. They have $D=0$, so the spare rule never acts on them.
+
+The spare rule acts on triples weighted by $D$. Its total mass is $3\kappa\E D=g$. By Lemma~\ref{lem:star4}(iii), under the probability law proportional to $D$ the first label has law $(p_i)$, $\E N=\frac14I$, and $\E[N\mid i]=\frac13(I-P_i)$ given the first label $i$. Reporting a label $j$ therefore costs on average
+\begin{equation}\label{eq:sparecost}
+ \E\bigl[\tr(A_jN)-\alpha s_j\mid i\bigr]=ks_j-\tfrac13a_{ji}.
+\end{equation}
+We use three spare rules.
+\begin{itemize}
+\item[(0)] Always report $\beta$.
+\item[(1)] Given the first label $i$, report $j\ne i$ with probability $4p_jx_{ij}$. These probabilities add up to $1-4p_i$. With the remaining probability $4p_i$ report $\beta$.
+\item[(2)] As (1), but with the remaining probability report a fresh label drawn with law $(p_j)$.
+\end{itemize}
+
+\begin{proposition}\label{prop:star4}
+Let $\phi=(x-\frac14)^2$ and $\psi=\frac34(x-\frac14)$, and define $b_X$, $b_Y$, $b_Z$ and $d$ by the formulas of Proposition~\ref{prop:distinct} with these $\phi,\psi$, with the constants of this section and with $h=\frac13+a(2x+\frac14)+b(x-\frac1{16})+H(\phi+2\psi)$. Put $h_*=\frac13+\frac94a+\frac{15}{16}b+\frac{27}{16}H$ and $w=\frac34w_1+\frac3{32}\kappa=0.55804\ldots$. With spare rule $r$ the strategy has surplus
+\begin{equation}\label{eq:G4}
+ G_r=(w-v)+3vh_*\sum_is_ip_i^3+3\sum_{i<j}p_ip_j(p_jH_{ij}+p_iH_{ji})+g\,\Sigma_r ,
+\end{equation}
+where $H_{ij}=s_i\bigl(d-\alpha(3h+d)\bigr)+s_j\bigl(3h-d-\alpha(9h-d)\bigr)+b_Ya_{ij}-b_Xa_{ji}$ at $x=x_{ij}$, and
+\begin{align*}
+ \Sigma_0&=\tfrac v4(1-m),\\
+ \Sigma_1&=\tfrac13(\Theta-\tfrac14)+4k\sum_ip_i^2(s_i-m)+\tfrac43\sum_ip_i^2a_{\beta i},\\
+ \Sigma_2&=\tfrac13(\Theta-\tfrac14)+4k\sum_ip_i^2(s_i-1)+\tfrac43\sum_ip_i^2\sum_jp_ja_{ji}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+First let the spare rule report a fresh label with law $(p_j)$, and keep all triples. By Lemma~\ref{lem:star4}, label $i$ receives
+\[
+ 3p_i\bigl[\tfrac13I+w_1(P_i-\tfrac14I)-\tfrac\kappa8(I-P_i)\bigr]+p_i\cdot3\kappa\cdot\tfrac3{32}I=D_w(4p_iP_i).
+\]
+Its trace is $4p_i$ and its cost is $(1-w)p_is_i$, so the surplus is $w-v$.
+
+Deleting triples changes this as in Proposition~\ref{prop:distinct}. Three equal labels $i$ have effect $3h_*I_4$ and surplus $12\alpha h_*s_i-3h_*s_i=-3vh_*s_i$. For labels $i,j,j$ we have $F_X=dI_4+b_XP_i+b_YP_j+b_Z(P_iP_j+P_jP_i)$, of trace $3h+d$ on $\C^4$, and label $j$ receives $3hI_4-F_X$, of trace $9h-d$. The surplus is $-H_{ij}$.
+
+Finally, replace the fresh label by rule $r$. A fresh label costs $\sum_jp_js_j(\frac14-\alpha)=\frac v4$ on average, so the gain is $g$ times $\Sigma_r=\frac v4-(\text{mean cost of rule }r)$. For rule (0) the mean cost is $\frac m4-\alpha m=\frac v4m$. For rules (1) and (2), by \eqref{eq:sparecost}, the reports $j\ne i$ cost
+\[
+ \sum_{i\ne j}4p_ip_jx_{ij}\bigl(ks_j-\tfrac13a_{ji}\bigr)=k\Bigl(1-4\sum_jp_j^2s_j\Bigr)-\tfrac13\Theta .
+\]
+The remaining probability costs $\sum_i4p_i^2(km-\frac13a_{\beta i})$ for rule (1) and $\sum_i4p_i^2(k-\frac13\sum_jp_ja_{ji})$ for rule (2). Since $\frac v4-k=-\frac1{12}$, this gives $\Sigma_1$ and $\Sigma_2$.
+\end{proof}
+
+\subsection{Small minimum trace: \texorpdfstring{$m\le43/100$}{m at most 43/100}}
+
+\begin{proposition}\label{prop:small4}
+A contact tuple in $\C^4$ with $m\le\frac{43}{100}$ does not fail at $v=\frac35$.
+\end{proposition}
+\begin{proof}
+Draw $(i,j)$ with probability $\frac43p_ip_j(1-x_{ij})$, use the polar basis of the two rays on their plane with labels $i,j$, and report $\beta$ on both columns perpendicular to the plane. As in Proposition~\ref{prop:pair}, each label has law $(p_i)$, and the two plane columns cost $\ell(x_{ij})\frac{a_{ij}+a_{ji}}{1-x_{ij}}$. The mean projector onto the plane is $\frac43(\frac14I+\frac14I-\frac2{16}I)=\frac12I$. The two perpendicular columns therefore contribute $2\alpha m-\frac12m=-\frac v2m$. With $y_{ij}$, $\omega_{ij}$ and $S$ as in Section~\ref{sec:small}, the surplus is
+\[
+ 2\alpha-\tfrac v2m-\tfrac83\sum_{i\ne j}\omega_{ij}\ell(x_{ij})y_{ij},\qquad \sum_{i\ne j}\omega_{ij}x_{ij}=\tfrac14-S,\quad\sum_{i\ne j}\omega_{ij}y_{ij}=\tfrac14 .
+\]
+For $0\le y\le\min(1-x,v\sqrt{1-x})$ one has $\ell(x)y\le\frac{23}{200}x+\frac7{500}y$. This reduces to two polynomials in $u=\sqrt{1-x}$ as in Lemma~\ref{lem:majorant}, and the verifier checks them (\texttt{small\_tail}). With $r=\sqrt7$ and at most $16$ labels, the Cauchy--Schwarz argument of Proposition~\ref{prop:small} gives $S\ge\frac{4r}{16(1+r)^2}$. Inserting a rational upper bound for $r$, the verifier finds that at $m=\frac{43}{100}$ the surplus is at least $\frac{173013}{664665800}>0$, and the bound is larger for smaller $m$.
+\end{proof}
+
+\subsection{The remaining range: sixteen tables}
+
+A table for an interval $[m_-,m_+]$ gives grids for $p\in[0,\frac14]$ and for $s$, with the first $s$-knot at most $m_-$ and the last at least $7m_+$. It gives bilinearly interpolated functions $\varphi,\chi,\zeta,\xi$ and $\lambda\ge0$, and numbers $\mu\le0$, $\nu$, $\gamma\ge0$ and $\theta\in[0,1]$, together with a rule $r\in\{1,2\}$. Rule (0) is used with weight $1-\theta$ and rule $r$ with weight $\theta$. Put $\epsilon=1$ if $r=2$ and $\epsilon=0$ if $r=1$, and
+\[
+ q(p,s)=\begin{cases}-\frac1{12}+4kp(s-m_+)+\frac43\bigl[\frac{m_-}{64}-(\frac1{16}-p)_+\bigl((1-3\alpha)m_+-\alpha s\bigr)\bigr]&(r=1),\\[2pt]-\frac1{12}+4kp(s-1)&(r=2).\end{cases}
+\]
+
+\begin{proposition}\label{prop:sum4}
+Suppose that $m\in[m_-,m_+]$ and that for all $i\ne j$, with $x=x_{ij}$, $y=a_{ij}/s_i$ and $z=a_{ji}/s_j$,
+\begin{equation}\label{eq:pair4}
+\begin{aligned}
+ &p_jH_{ij}+p_iH_{ji}+\tfrac43\bigl(\tfrac1{10}-\tfrac45x\bigr)(\lambda_js_iy+\lambda_is_jz)-\tfrac43\gamma x(s_iy+s_jz)\\
+ &\quad+\tfrac49g\theta\bigl[x(s_iy+s_jz)+\epsilon(p_js_iy+p_is_jz)\bigr]\\
+ &\qquad\ge\varphi_i+\varphi_j+(\chi_i+\chi_j)x+\zeta_iy+\zeta_jz+\xi_is_j+\xi_js_i ,
+\end{aligned}
+\end{equation}
+and that for all $i$, at $p=p_i$ and $s=s_i$,
+\begin{equation}\label{eq:row4}
+\begin{aligned}
+ &p\Bigl[\tfrac\gamma4+(w-v)s+3vh_*sp^2+g\bigl((1-\theta)\tfrac v4(1-m_+)+\theta\,q(p,s)\bigr)+\lambda\alpha s\\
+ &\quad+3\bigl(\varphi(1-p)+\chi(\tfrac14-p)+\tfrac14\zeta+\xi(1-ps)\bigr)-\nu(s-1)-10^{-11}\Bigr]-\mu(1-16p)\ge0 .
+\end{aligned}
+\end{equation}
+Then $(1-\theta)G_0+\theta G_r+\gamma(\frac14-\Theta)+\sum_ip_i\lambda_i\Gamma_i\ge10^{-11}$, so the tuple does not fail.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:plant}, $\gamma(\frac14-\Theta)=\frac54\gamma\sum_ip_i\Gamma_i$, so the left side is a surplus of a strategy and must be at most $0$ on a failing tuple. Insert \eqref{eq:plant} and \eqref{eq:G4}. Since $\Theta=4\sum_{i<j}p_ip_jx_{ij}(a_{ij}+a_{ji})$, the terms with two different labels are $3\sum_{i<j}p_ip_j$ times the left side of \eqref{eq:pair4}. For $r=2$ the term with $\epsilon$ comes from $\frac43\sum_ip_i^2\sum_jp_ja_{ji}$. The right side of \eqref{eq:pair4} is summed with the row sums, as in Proposition~\ref{prop:sum}.
+
+For $r=1$ the term $\frac43\sum_ip_i^2a_{\beta i}$ is bounded using $\sum_ip_ia_{\beta i}=\frac m4$ and, by Lemma~\ref{lem:binary4}(a), $0\le a_{\beta i}\le(1-3\alpha)m_+-\alpha s_i$. For $i=\beta$ this holds because $a_{\beta\beta}=0$ and the right side is nonnegative. Thus
+\[
+ \sum_ip_i^2a_{\beta i}=\tfrac1{16}\sum_ip_ia_{\beta i}-\sum_ip_i(\tfrac1{16}-p_i)a_{\beta i}\ge\tfrac{m_-}{64}-\sum_ip_i(\tfrac1{16}-p_i)_+\bigl((1-3\alpha)m_+-\alpha s_i\bigr).
+\]
+In the other single-label terms $m$ is replaced by $m_+$, which lowers them. Summing \eqref{eq:row4} over $i$, the $\nu$-terms cancel and the $\mu$-terms add up to $-\mu(n-16)\le0$. This gives the claim.
+\end{proof}
+
+The finite checks are organised as in Section~\ref{sec:tables}, with the following differences.
+\begin{itemize}
+\item \emph{Rows.} The region is $0\le p\le\frac14$, $\frac{1-v}{v(3-4p)}\le s\le\min\{\frac{1+3v}{1-v+4vp},m_-+\frac{1-m_-}p\}$ and $s\le7m_+$. If $r=1$ is used, $\frac1{16}$ is a grid point for $p$, so \eqref{eq:row4} is a polynomial of degree at most $(3,2)$ on every cell.
+\item \emph{Pairs: interpolation.} For fixed $(x,y,z)$ the difference of the two sides of \eqref{eq:pair4} is affine in each of $p_i,s_i,p_j,s_j$ separately, with no exceptional term. So the node inequalities suffice, and no monotonicity of $\lambda$ is needed.
+\item \emph{Pairs: domain.} Here $c_1=1-3\alpha-\alpha t_-/s_+$ and $c_2=1-3\alpha-\alpha s_-/t_+$, and $x\le\frac{(1-4p_-)(1-4q_-)}{16p_-q_-}$. Tables with $\theta=0$ use only the sides $0\le y\le\min(c_1,1-x)$ and $0\le z\le\min(c_2,1-x)$. The other tables also use the sides from Lemma~\ref{lem:binary4}(d) and the bound on $y+z$ with $\tau=\frac45$.
+\item \emph{Pairs: one variable.} There is no square root, and every vertex gives a polynomial of degree at most $3$ in $x$. It is checked by exact Bernstein subdivision (\texttt{root\_check}).
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcrr@{\qquad}lcrr@{}}\toprule
+interval for $m$ & $\theta$ & cells & checks & interval for $m$ & $\theta$ & cells & checks\\\midrule
+$[\frac{43}{100},\frac{51}{100}]$ & $0$ & 48 & 14\,812 & $[\frac{41}{50},\frac{21}{25}]$ & $0.67$ & 34 & 11\,344\\[2pt]
+$[\frac{1}{2},\frac{61}{100}]$ & $0$ & 47 & 14\,237 & $[\frac{419}{500},\frac{43}{50}]$ & $0.71$ & 32 & 10\,574\\[2pt]
+$[\frac{59}{100},\frac{69}{100}]$ & $0$ & 45 & 13\,188 & $[\frac{107}{125},\frac{439}{500}]$ & $0.84$ & 58 & 28\,330\\[2pt]
+$[\frac{17}{25},\frac{37}{50}]$ & $0$ & 42 & 11\,870 & $[\frac{7}{8},\frac{179}{200}]$ & $0.88$ & 55 & 26\,181\\[2pt]
+$[\frac{147}{200},\frac{153}{200}]$ & $0$ & 39 & 10\,772 & $[\frac{891}{1000},\frac{911}{1000}]$ & $0.91$ & 51 & 23\,835\\[2pt]
+$[\frac{19}{25},\frac{39}{50}]$ & $0$ & 38 & 10\,316 & $[\frac{227}{250},\frac{929}{1000}]$ & $0.95$ & 47 & 21\,390\\[2pt]
+$[\frac{77}{100},\frac{161}{200}]$ & $0.6$ & 32 & 9\,791 & $[\frac{927}{1000},\frac{947}{1000}]$ & $0.98$ & 42 & 18\,589\\[2pt]
+$[\frac{401}{500},\frac{823}{1000}]$ & $0.63$ & 34 & 11\,591 & $[\frac{47}{50},1]$ & $1$ & 17 & 4\,895\\\bottomrule
+\end{tabular}
+\caption{The sixteen certified intervals in dimension four. Their union is $[\frac{43}{100},1]$. The last interval uses rule $r=2$, and the others with $\theta>0$ use $r=1$.}\label{tab:bands4}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main4}]
+Suppose that $D_v(E)$ is not projectively simulable at $v=\frac35$. Lemma~\ref{lem:contact} gives a failing contact tuple in $\C^4$. If $m\le\frac{43}{100}$ this contradicts Proposition~\ref{prop:small4}. Otherwise $m$ lies in an interval of Table~\ref{tab:bands4}, the verifier's checks establish \eqref{eq:pair4} and \eqref{eq:row4}, and Proposition~\ref{prop:sum4} gives a contradiction.
+\end{proof}
+
+\section{Replaying the computation}\label{sec:replay}
+
+There are two verifiers. Each is a single zip archive of Python source and integer tables and uses only the standard library and its \texttt{Fraction} type. From any directory,
+\begin{verbatim}
+python3 -IS /path/to/verify_conditional_pair.pyz     # dimension three
+python3 -IS /path/to/verify_transfer.pyz             # dimension four
+\end{verbatim}
+On 7 December 2026 they took 29 and 27 seconds on a Mac and ended with
+\begin{verbatim}
+Unrestricted qutrit projective simulability certified at 141/200
+Unrestricted ququart projective simulability certified at 3/5.
+\end{verbatim}
+The SHA-256 digests are
+\begin{center}\small
+\texttt{75e4f4487f2c825d7901c4578b9f6b2c8485facfe2d04408b9b0158ecd1e0b8e} (dimension three),\\
+\texttt{7b6fd81a2abd793f10f608c106e6f81a87ab9b4a9445f5d76f0653c72f11ff44} (dimension four).
+\end{center}
+The correspondence with this text is as follows.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+In the text & In the archive\\\midrule
+\multicolumn{2}{@{}l}{\emph{Dimension three,} \texttt{verify\_conditional\_pair.pyz}}\\
+Constants, Lemma~\ref{lem:starpos} & \texttt{star\_base.py}: \texttt{STAR}, \texttt{minors}, \texttt{certify\_box}\\
+$w$, $h_*$ and the functions in \eqref{eq:H} & \texttt{pairs.py}, \texttt{previous.py}: \texttt{polynomials}\\
+Lemma~\ref{lem:majorant}, Proposition~\ref{prop:small} & \texttt{previous.py}: \texttt{polar\_majorant}; \texttt{\_\_main\_\_.py}\\
+Middle and upper tables & \texttt{conditional.py}, \texttt{previous.py}: \texttt{verify}; data in \texttt{middle/}, \texttt{upper/}\\\midrule
+\multicolumn{2}{@{}l}{\emph{Dimension four,} \texttt{verify\_transfer.pyz}}\\
+Constants, Lemma~\ref{lem:starpos4} & \texttt{star\_reference.py}: \texttt{QUQUART}, \texttt{minors}, \texttt{certify\_box}\\
+$w$, $h_*$, $g$ and the functions in $H_{ij}$ & \texttt{transfer.py}: \texttt{poly4}\\
+Proposition~\ref{prop:small4} & \texttt{transfer.py}: \texttt{small\_tail}\\
+Tables & \texttt{transfer.py}: \texttt{row\_check}, \texttt{pair\_check}; data in \texttt{profiles/}\\
+$\theta$, $1-\theta$, $\gamma$, and $r=1,2$ & data fields \texttt{eta}, \texttt{beta}, \texttt{global}, and \texttt{cheap}, \texttt{direct}\\\bottomrule
+\end{tabular}
+\end{center}
+The calls to \texttt{check} also print the weaker bounds $2703/4000$ and $5669/10000$ from an earlier argument. Only the positivity boxes from these calls are used here. The second archive also contains its own proof of $v_3\ge\frac7{10}$, which Theorem~\ref{thm:main} makes unnecessary. The code has options for further spare rules (a parameter \texttt{omega} and a rule that minimises the cost) that no table uses.
+
+\paragraph{What the programs do not prove.} They prove the polynomial inequalities. The reductions in Sections~\ref{sec:contact}--\ref{sec:four} are the hand arguments given above. They have not been formalised in a proof assistant or peer reviewed.
+
+\paragraph{An independent test of the text.} The scripts \texttt{check\_lemmas.py} and \texttt{check\_ququart.py} next to this document were written from the formulas above and share no code with the verifiers. They test in floating point the identities and inequalities of Sections~\ref{sec:contact}--\ref{sec:four} on random contact tuples, the positivity of the simulators on several thousand random triples, and, with their own interpolation, the row and pair inequalities of all $26$ tables at more than $40\,000$ random admissible points of each kind in each dimension. All tests pass. This guards against errors of transcription and is not part of the proof.
+
+\section{Scope}
+
+The bounds are not expected to be sharp. The conjectured values~\cite{Cobucci2025} are $v_3=\frac16(1+4\cos\frac\pi9)\approx0.7931$, the threshold of the Hesse measurement, and $v_4\approx0.7823$, the threshold of the flagged Hesse measurement. The catalogue entry~\cite{N22} gives the references for the matching upper bounds. Whether $v_3\ge\frac34$ is open. The author's archive contains a verifier for $v_3\ge35401/50000=0.70802$, which refines Sections~\ref{sec:strategies}--\ref{sec:tables}. Its write-up is not part of this draft.
+
+\paragraph{Use of AI tools.} The research behind these results used AI assistants under the author's direction, as disclosed in issue 89 of the catalogue's repository~\cite{N22}. This text was drafted with Claude (Anthropic) from the author's notes and the verifiers' source code.
+
+\begin{thebibliography}{9}\small
+\bibitem{Oszmaniec2017} M.~Oszmaniec, L.~Guerini, P.~Wittek, A.~Ac\'in, Simulating positive-operator-valued measures with projective measurements, \emph{Phys.\ Rev.\ Lett.}\ \textbf{119}, 190501 (2017), arXiv:1609.06139.
+\bibitem{Cobucci2025} G.~Cobucci, R.~Brinster, S.~Khandelwal, H.~Kampermann, D.~Bru\ss, N.~Wyderka, A.~Tavakoli, Maximally non-projective measurements are not always symmetric informationally complete, \emph{Phys.\ Rev.\ Lett.}\ \textbf{136}, 060201 (2026), arXiv:2508.03652.
+\bibitem{N22} Open Quantum Problems, problem N22, \url{https://openquantumproblems.com/p/N22}; contribution in \url{https://github.com/jpbruneton/open_quantum_problems/issues/89}.
+\end{thebibliography}
+\end{document}
