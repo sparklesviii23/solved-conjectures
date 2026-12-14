@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prb}{\operatorname{Pr}}
+\newcommand{\G}{\mathcal G}
+\title{Recognizing strong informational substitutes\\under the quadratic score is coNP-hard}
+\author{Chen, Research Goals 3--4 \quad / \quad 124}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+For a finite rational joint law of a state $E$ and signals $A,B$,
+put $V(X)=\E\|\Prb(E=\cdot\mid X)\|_2^2$. It is coNP-hard to decide
+whether
+\[
+ V(B,A')-V(A')\ge V(A,B)-V(A)
+\]
+holds for every garbling of $A$ retaining $A\wedge B$, and likewise
+with $A,B$ exchanged. This holds with connected support graph, so
+$A\wedge B$ is constant. The reduction is polynomial in the bit model.
+
+\section{Posterior form of the test}
+Call the values of $A$ rows and those of $B$ columns. Associate a
+vector $z_{ib}$ to each supported cell and set
+$a_i=\E[z_{iB}\mid A=i]$. Initially the vectors may be arbitrary
+rational vectors. They will be encoded as state laws at the end.
+Write $\Var Z=\E\|Z\|^2-\|\E Z\|^2$. For a probability vector $x$
+on rows let $\E_x$ use row probabilities $x_i$ and the original
+conditional column laws. Put
+\begin{equation}\label{gap}
+ D_A(x)=\Var_x a_A-\E_x\Var_x(z_{AB}\mid B).
+\end{equation}
+For vectors of conditional state probabilities, the difference
+between the left and right sides of the test is the average of
+$D_A(x)$ over the output posteriors $x=\Prb(A=\cdot\mid A')$.
+This follows by expanding the two variances, since the garbling
+uses only $A$. With all row priors $\pi_i$ positive, any $x$ can
+occur with a small probability $\eta>0$. Use a common output with
+probability $\eta x_i/\pi_i$ at row $i$ and reveal the row otherwise.
+Point masses have gap zero. For constant common information the
+test is therefore equivalent to $D_A(x)\ge0$ for every $x$.
+There is an identical column test $D_B$.
+
+\section{A graph inequality}
+Reduce from CLIQUE on a simple graph with $n_0\ge2$ vertices and
+target $2\le k_0\le n_0$. Add $9n_0$ mutually adjacent vertices
+adjacent to every old vertex. Write $n=10n_0$, $k=9n_0+k_0$.
+There is a clique of size $k$ exactly when the original instance
+has a clique of size $k_0$. Set $M=10^6n^5$. For a probability
+vector $x$ on the padded graph put
+\[
+ P=\sum_{i<j}x_ix_j,\quad
+ W=\sum_{\{i,j\}\ \mathrm{nonedge}}x_ix_j,\quad
+ F=4\sum_{i<j}\frac{x_ix_j}{x_i+x_j},
+\]
+using zero for a zero denominator. We claim that
+\begin{equation}\label{graph}
+     (2k-1)P+MW-F\ge0\quad\text{for all }x
+\end{equation}
+if and only if there is no $k$-clique. On a uniform $k$-clique
+$W=0$ and $F=2kP$, so the expression is $-P<0$.
+
+For the converse, a probability vector supported on $r$ vertices
+satisfies
+\[
+ F=r-1-\sum_{i<j\ \mathrm{in\ support}}
+           \frac{(x_i-x_j)^2}{x_i+x_j}
+ \le r-1-(r\sum_i x_i^2-1)=2rP .
+\]
+Here each denominator is at most one. Also $F\le n-1$.
+If $p=\max x_i\ge9/10$, pairs involving a largest coordinate
+contribute at most $4(1-p)$ to $F$. Other pairs contribute at
+most $(n-2)(1-p)$ since $4uv/(u+v)\le u+v$.
+But $P\ge p(1-p)$ and $(2k-1)p\ge n+2$.
+
+Now suppose $p<9/10$, so $P>1/20$. Keep coordinates at least
+$h=1/(1000 n^2)$. If two kept vertices form a nonedge, then
+$MW\ge Mh^2=n$. Otherwise the kept vertices form a clique of
+size $r\le k-1$. The discarded mass $t$ is at most $1/(1000n)$.
+Pairs involving discarded vertices contribute at most $4nt$
+to $F$. Applying the support bound to the normalized kept
+coordinates, and using homogeneity, gives
+\[
+ F\le\frac{2(k-1)P}{1-t}+4nt
+ \le 2(k-1)P+\frac{nt}{1-t}+4nt
+ <2(k-1)P+1/20 .
+\]
+This proves \eqref{graph} in every case.
+
+\section{Encoding the graph in rows}
+Initially use one row per vertex. Put $s=1/(2n)$.
+Each row $i$ uses the following columns:
+\begin{itemize}
+\item one common column of probability $s$ with cell vector $z_i$,
+\item a column for each unordered pair containing $i$, each of
+probability $s$. Its two vectors are $+e$ and $-e$ in a fixed unit
+direction, positive at the smaller endpoint,
+\item a private column of probability $1/2$.
+\end{itemize}
+The probabilities sum to one. Prescribe the row means $a_i=L e_i$
+for orthonormal coordinate vectors and $L=M+2n$. The private
+vector is twice the desired mean minus twice the weighted sum
+in all other columns of that row.
+
+For $i\ne j$ set $w_{ij}=2k-1+M{\bf1}_{\{i,j\}\ \mathrm{nonedge}}$.
+Choose rational common-column vectors with
+\[
+ \|z_i\|^2=2nL^2,\qquad z_i\cdot z_j=w_{ij}/2 .
+\]
+For each pair allocate a new block of coordinates and give its two
+endpoints the same vector of squared norm $w_{ij}/2$, with zeros
+elsewhere in that block. Pad each row in fresh coordinates to
+reach $2nL^2$, possible since $\sum_{j\ne i}w_{ij}/2<2nL^2$.
+For any required nonnegative half-integer $u$, expand $4u$ in
+binary. Each even power of two in this expansion, meaning
+$2^{2l}$, is one square. Each $2^{2l+1}$ is two such squares.
+Divide the coordinates by two. This constructs all blocks with
+polynomial dimension and bit size.
+
+Now $\|a_i-a_j\|^2-s\|z_i-z_j\|^2=s w_{ij}$.
+For any weights $x$, variance equals the sum of pairwise squared
+distances weighted by $x_ix_j$ over $i<j$. Thus the row variance
+minus the common-column contribution is $s\sum_{i<j}w_{ij}x_ix_j$.
+Private columns cost zero. A pair column has mass $s(x_i+x_j)$
+and conditional variance $4x_ix_j/(x_i+x_j)^2$ when that mass
+is positive. It follows that
+\begin{equation}\label{encoding}
+                D_A(x)=s\big((2k-1)P+MW-F\big).
+\end{equation}
+
+\section{Enforcing the reverse test}
+It remains to protect the column inequality without changing the
+row test on old posteriors. Let $p_b$ be the original probability
+of column $b$ with uniform original row prior. Give the original
+rows total prior $1/3$, split equally. For each original column
+$b$ add one row $d_b$ of prior $2p_b/3$. It uses column $b$ and
+a new private column $b'$ with probability $1/2$ each.
+Give the added rows zero in all old vector coordinates.
+In new, orthogonal coordinates put $T e_b$ throughout row $d_b$
+and zero throughout the original rows. Here $T=8C$ where $C\ge1$
+is a rational upper bound for the norms of the old cell vectors,
+for example one plus the largest sum of absolute coordinates.
+The support graph is connected by the original common column and
+the attachment of each new row to an original column.
+
+For the column test, the means in the new coordinates are
+$(T/2)e_b$ at $b$ and $Te_b$ at $b'$. Distinct column means
+therefore have squared distance at least $T^2/4$ in these
+coordinates. There is no new-coordinate variance conditional
+on the row. For any column posterior $y$, the contribution is
+at least $(T^2/4)\sum_{b<c} y_b y_c$, now indexing all columns.
+The old-coordinate conditional variance loss is at most
+$4C^2\sum_{b<c} y_b y_c$. Indeed apply the diameter bound $2C$
+at each row, and average using concavity of
+$\sum_{b<c}y_b y_c=(1-\|y\|^2)/2$. The column test always holds.
+
+For a general row posterior let $r$ be the mass on old rows and
+$q_b$ the mass on $d_b$, with $q=1-r$. If the old test is
+nonnegative, the old-coordinate gap is at least
+$-C^2\min(r,q)$. To see this, condition first on the choice between
+old and added rows. The within-old terms give $r$ times the gap
+for the normalized old posterior, interpreted as zero if $r=0$.
+The between-group term for the row means is nonnegative. At any
+column with unnormalized old and added masses $u,v$, the extra
+conditional variance loss is at most $C^2uv/(u+v)$, since the
+added vectors are zero. Summing proves the bound.
+
+For the new coordinates, the law of total variance gives the gap
+exactly as
+\[
+ T^2\sum_b\Var\big(\Prb(A=d_b\mid B)\big)
+\]
+under the row posterior. For $q_b\le1/2$ the private column $b'$
+contributes $(q_b/2)(1-q_b)^2\ge q_b/8$ to the corresponding
+variance. If every $q_b\le1/2$ this gives at least $T^2 q/8$.
+If some $q_b>1/2$, the probability of columns other than $b,b'$
+is at least $r/2$, since each old row assigns at most $1/2$ to
+$b$. The conditional probability of $d_b$ is zero there, giving
+at least $T^2 r/8$. Either bound covers the old-coordinate loss.
+Conversely a negative old gap persists on its original posterior
+because the new coordinates then vanish.
+
+\section{State probabilities and conclusion}
+Let the combined vectors be $v$ of dimension $l$. For each supported
+cell use the state distribution
+\[
+ \frac{\mathbf 1}{2l}+\epsilon(v,-v),\qquad
+ \epsilon=\frac{1}{4l(1+T+C)} .
+\]
+All entries are positive and sum to one. Every variance difference
+is multiplied by the same positive factor $2\epsilon^2$.
+All numbers and the explicit joint probability table have polynomial
+bit size and are constructible in polynomial time.
+By \eqref{graph} and \eqref{encoding} the resulting instance
+passes both tests precisely on no-instances of CLIQUE. This proves
+coNP-hardness. No assumption of membership in coNP is needed.
+\hfill$\square$
+
+\paragraph{Problem.}
+Y. Chen, \emph{Operational Characterizations of Informational
+Substitutes and Complements},
+\href{https://github.com/aieconcs/econcs-bench/blob/main/informational-substitutes-complements/PROBLEM.md}
+{EC 2026, Research Goals 3--4}, quadratic decision formulation.
+\end{document}
