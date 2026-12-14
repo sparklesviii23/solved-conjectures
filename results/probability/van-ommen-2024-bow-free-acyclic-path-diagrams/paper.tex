@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\C}{\mathbb C}
+\title{A signed trek criterion for algebraic equivalence\\of bow-free acyclic path diagrams}
+\author{Van Ommen, Section 6 \quad / \quad 126}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Graphical test}
+Let $G,H$ be bow-free acyclic path diagrams on the same labeled
+vertices. Skeleton means the undirected graph obtained by forgetting
+edge types and directions. A missing pair is a pair of distinct
+vertices with no edge of either type.
+
+For each missing pair $a,b$ of $H$, make the following finite tree.
+Start with a central edge between nodes labeled $a,b$. At each
+node labeled $v$ attach a separate child for each directed parent
+$p$ of $v$ in $H$, labeled $p$. Repeat the rule recursively, using
+fresh copies even when a label already occurs. Acyclicity ensures
+termination. Every node has one incident edge toward the center
+(the central edge for its endpoints) and one for each parent.
+
+Use the following choices on the tree.
+\begin{enumerate}
+\item At a node labeled $v$, assign the labels in
+$\{v\}\cup\pa_H(v)$ bijectively to its incident edges. Use as
+reference the assignment of $v$ toward the center and $p$ toward
+the child labeled $p$. Take the sign of the permutation relative
+to this assignment. The sign of a system is the product over nodes.
+\item On each tree edge, join the two assigned endpoint labels
+by a trek in $G$. A trek consists of two directed paths in $G$,
+one ending at each assigned label. Their starting vertices either
+coincide or are joined by a bidirected edge. Paths of length zero
+are allowed. The two sides are distinguished by the tree endpoints.
+Record one top mark for the common start vertex or for the
+bidirected edge, respectively.
+\item At each tree node require that the directed paths on its
+side of all incident edges are pairwise vertex-disjoint. There is
+no disjointness requirement between different nodes, even copies
+with the same label.
+\end{enumerate}
+Group the resulting systems by the total multiplicity of each
+directed edge of $G$ on all paths and each top mark. The test
+for $a,b$ passes when in every group the numbers of positive
+and negative systems are equal. Empty groups pass.
+
+\paragraph{Theorem.}
+The two algebraic covariance models are equal if and only if the
+skeletons are the same and all these tests pass. Only the trees
+from $H$ and treks from $G$ are needed. The test uses finite
+graph data. No efficiency bound is asserted.
+
+\section{Covariance equations for one diagram}
+For a diagram $H$, write $\Lambda_{pv}$ for the parameter of
+$p\to v$ and $\Omega_{uv}$ for the symmetric error parameter
+of a bidirected edge or a diagonal entry. Write $X_H$ for the
+Zariski closure of the image
+\[
+           \Sigma=(I-\Lambda)^{-T}\Omega(I-\Lambda)^{-1}.
+\]
+It suffices to work over $\C$ with unrestricted free entries,
+since positive definite real error parameters contain a real
+open set in the allowed space. The map is polynomial by
+acyclicity, and the closure is irreducible.
+
+For any symmetric input $\Sigma$ define polynomial vectors $R_v$
+in topological order in $H$. Write $P=\pa_H(v)$, order the
+positions as $v$ followed by the members of $P$ in a fixed order,
+and set
+\begin{equation}\label{recursive}
+ R_v=\sum_{\pi\in\operatorname{Sym}(\{v\}\cup P)}
+ \sgn(\pi)\,e_{\pi(v)}
+       \prod_{p\in P} (R_p^T\Sigma e_{\pi(p)}).
+\end{equation}
+For $P=\varnothing$ this is $e_v$. The coefficient $D_v$ of $e_v$
+is $\det(R_p^T\Sigma e_q)_{p,q\in P}$. Also
+$R_p^T\Sigma R_v=0$ for every $p\in P$, by expansion of a
+determinant with two identical rows. At $\Sigma=I$ all $R_v=e_v$
+and $D_v=1$, by induction. On the open set $\mathcal U$ where
+every $D_v\ne0$, the normalized column $r_v=R_v/D_v$ is the
+unique vector supported on $\{v\}\cup P$ with coefficient one
+at $v$ and satisfying these parent orthogonality equations.
+
+For a covariance from $H$ in $\mathcal U$, the columns of
+$I-\Lambda$ are exactly $r_v$. Indeed their pairwise covariance
+under $\Sigma$ is $\Omega$, zero between a parent and its child
+by bow-freeness. Induction and uniqueness give the assertion.
+It follows that
+\begin{equation}\label{constraint}
+             R_a^T\Sigma R_b=0
+       \qquad\text{for each missing pair }a,b
+\end{equation}
+on the entire closure, by polynomiality and density.
+Conversely, on $\mathcal U$ these equations suffice. Form the
+matrix $R$ with columns $r_v$. It is unit triangular in topological
+order, and $R^T\Sigma R$ has precisely the required zeros by the
+parent equations and \eqref{constraint}. Taking $I-\Lambda=R$
+and $\Omega=R^T\Sigma R$ recovers $\Sigma$.
+
+This also gives an isomorphism near $I$ with an open subset of
+the parameter space: the inverse just constructed is regular
+on $\mathcal U$, and in parameter space the restriction is to
+the preimage of that open set. Hence
+$\dim X_H=|V|+|E(H)|$. At $(\Lambda,\Omega)=(0,I)$ the derivative
+is $\dot\Omega+\dot\Lambda+\dot\Lambda^T$, so the tangent space
+at $I$ consists of symmetric matrices supported on the diagonal
+and the skeleton. Equality of closures therefore forces identical
+skeletons. With identical skeletons inclusion suffices, by equal
+dimension and irreducibility. To check $X_G\subseteq X_H$ it
+suffices to check \eqref{constraint} on the parameterization of
+$G$, since $X_G$ also contains $I$ and meets $\mathcal U$ densely.
+
+\section{Turning the equations into graph counts}
+Expand \eqref{constraint} recursively using \eqref{recursive}.
+Each occurrence of a vector $R_v$ gives one node of the tree.
+Its permutation sends $v$ to the endpoint assigned toward the
+center and $p$ to the endpoint assigned toward the child $p$.
+The factors on tree edges are then covariance entries between
+the two labels assigned to that edge. The sign is exactly the
+product of the local signs.
+
+In the parameterization of $G$, an entry $\Sigma_{ij}$ is the
+sum of all the indicated treks between $i$ and $j$, with one
+arrow factor per path step and one error factor for the top.
+Indeed $(I-\Lambda_G)^{-1}$ is the finite sum of powers of
+$\Lambda_G$, enumerating directed paths. The two factors of
+this inverse on the sides of $\Omega_G$ yield the two paths.
+Distinct top vertices use the same symmetric error parameter
+in either order, with paths still assigned to the two endpoints.
+Thus before imposing disjointness the signed count in a group
+is the coefficient of the monomial specified by its multiplicities.
+
+\paragraph{Cancellation.}
+Fix orders on tree nodes and incident edges, and a topological
+order of $G$. In a system violating disjointness take the first
+offending tree node. Take the earliest vertex of $G$ shared by
+two of its incident paths, and the first pair of incident edges
+sharing that vertex. Exchange the two path tails from this vertex
+to their terminal labels. The resulting directed paths remain
+paths by acyclicity. Exchange the corresponding two assignments at
+this node only. The starting vertices, top marks and total arrow
+counts are unchanged. This transposition reverses the sign.
+At the selected node all prefixes up to the chosen vertex stay
+fixed, and no new earlier intersection can be created since the
+exchanged tails go strictly forward. The same paths still meet at
+that vertex. Other nodes retain their own paths. Thus the same
+choice is made on repetition, giving a sign-reversing involution.
+It cancels precisely the discarded systems in pairs.
+
+The remaining counts therefore give all coefficients of the
+tested polynomials. The arrow and error parameters of $G$ are
+independent, so their vanishing is equivalent to the stated
+balance of each group. Together with the skeleton argument
+this proves the theorem. \hfill$\square$
+
+\paragraph{Source.}
+T. van Ommen, \emph{Efficiently Deciding Algebraic Equivalence of
+Bow-Free Acyclic Path Diagrams},
+\href{https://arxiv.org/abs/2406.09049}{Sections 4.1.1 and 6}.
+\end{document}
