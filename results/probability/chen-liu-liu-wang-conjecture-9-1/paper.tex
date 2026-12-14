@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\title{A sum law lost under quantile averaging}
+\author{Chen--Liu--Liu--Wang, Conjecture 9.1 \quad / \quad 99}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Result.}
+The proposed inclusion of aggregation sets fails for two strictly
+decreasing densities. The same example refutes versions (i)--(iii)
+of the conjecture. The main inclusion also fails in every larger
+dimension if the doubly stochastic matrix is free to vary.
+
+\paragraph{The original sum.}
+For $0\le u\le1$ let
+\[
+             Q(u)=u-\frac{u(1-u)}{100}.
+\]
+It increases from zero to one, with derivative $(99+2u)/100$.
+For any $c>0$ the law with quantile $cQ$ has strictly decreasing
+density on its support, since the density at $cQ(u)$ is
+$1/(cQ'(u))$. Also $0\le u-Q(u)\le1/400$.
+
+Let $U$ be uniform on $[0,1]$ and $B$ an independent fair bit.
+Put $V=(1-U+B)/2$. Conditional on $B$, this is uniform on the
+lower or upper half of the unit interval, so $V$ is uniform.
+Take marginals with quantiles $Q$ and $2Q$. They admit the coupling
+\[
+                S=Q(U)+2Q(V),\qquad 0\le 1+B-S\le3/400,
+\]
+because $U+2V=1+B$. Thus $\dist(S,\Z)\le3/400$ almost surely.
+
+\paragraph{The averaged quantiles.}
+Let every entry of the two by two mixing matrix be $1/2$. Both
+new quantiles are $3Q/2$. Any coupling of these marginals can be
+written as $(3Q(U_1)/2,3Q(U_2)/2)$ with uniform $U_1,U_2$,
+since the quantile is strictly increasing and continuous. Put
+$W_i=3U_i/2$ and let $\{x\}=x-\lfloor x\rfloor$. Each $W_i$ is
+uniform on $[0,3/2]$. In particular
+\[
+ \Pr\bigl(1/20<\{W_i\}<9/20\bigr)
+          =\frac{2(9/20-1/20)}{3/2}=\frac8{15}.
+\]
+Both events hold together with probability at least $1/15$, for
+every dependence structure. On this intersection the two fractional
+parts sum to a number in $(1/10,9/10)$. Writing $S'$ for the new
+sum, we have
+\[
+     \dist(S',\Z)\ \ge\ \dist(W_1+W_2,\Z)-3/400
+                       \ >\ 37/400 .
+\]
+This excludes the original law for every coupling of the averaged
+marginals.
+
+\paragraph{Scope.}
+The original scales of the common law with quantile $3Q/2$ are
+$(2/3,4/3)$ and the new scales are $(1,1)$. The latter are
+majorized by the former, the mixing is full averaging, and the
+original scales equal $2\lambda$ for $\lambda=(1/3,2/3)$.
+Thus the same two-variable example covers all three weaker
+assertions. Omitting the perturbation, namely taking $Q(u)=u$,
+also gives a uniform example at $n=2$.
+
+For $n>2$ append $n-2$ laws with quantile $Q/(100(n-2))$,
+and extend the two by two matrix by an identity block.
+The added sum always lies in $[0,1/100]$. In the original coupling
+the distance to the integers is at most $7/400$, whereas after
+mixing it exceeds $33/400$ with probability at least $1/15$.
+This last extension only concerns the main assertion for arbitrary
+doubly stochastic matrices. \hfill$\square$
+
+\smallskip\noindent\textbf{Source.} Y. Chen, P. Liu, Y. Liu and R. Wang,
+\href{https://sas.uwaterloo.ca/~wang/papers/2021Chen-Liu-Liu-Wang-MF.pdf}{Ordering
+and Inequalities for Mixtures on Risk Aggregation}, Conjecture 9.1.
+Index V0730.
+\end{document}
