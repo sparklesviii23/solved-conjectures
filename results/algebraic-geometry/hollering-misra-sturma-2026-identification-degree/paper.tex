@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\ID}{\operatorname{ID}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Worst-case identification degree of acyclic mixed graphs}
+\author{Hollering--Misra--Sturma, Section 8 \quad / \quad 127}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Use the sequential polynomial identities of \cite{H} as specified
+below. Among rationally identifiable acyclic mixed graphs on $n$
+vertices, allowing bows, the largest identification degree is
+$2^{\Theta(n^2)}$. Among bow-free acyclic graphs it is $\Theta(n)$.
+More precisely:
+\begin{itemize}
+\item With $c$ missing bidirected pairs, the degree is at most
+$3^{c+1}$ whenever the model is rationally identifiable.
+\item For every $g\ge1$ there is a rationally identifiable graph
+on $12g-4$ vertices with degree at least $2^{g^2}$. Its directed
+part has no directed path of length two.
+\item In the bow-free case the upper bound is $2d+1$ for maximum
+indegree $d\ge1$, and there are examples of degree $d+1$ on
+$d+1$ vertices.
+\end{itemize}
+
+\section{Setup and upper bound}
+Write $\Lambda_{ij}$ for the coefficient of $i\to j$. The error
+covariance $\Omega$ has a free diagonal and one free off-diagonal
+entry for each bidirected edge. A bow is a pair carrying both kinds
+of edge. Write $Z=I-\Lambda$, with columns $z_i$. Then
+\[
+          \Sigma=Z^{-T}\Omega Z^{-1},\qquad \Omega=Z^T\Sigma Z .
+\]
+Acyclicity makes $Z^{-1}$ polynomial. The full list of free arrow
+and error parameters is ordered arbitrarily. For each parameter
+$q$ use an identity
+\[
+       q\,a(\Sigma,\theta_{<q})-b(\Sigma,\theta_{<q})=0
+\]
+on the model graph, where $\theta_{<q}$ denotes earlier parameters
+and $a$ is not identically zero there. The cost is total polynomial
+degree before substitution. The minimum possible maximum cost
+is $\ID_G$. Auxiliary unknowns are not included. Work over
+$\C$ for lower bounds, since allowed real parameters with positive
+definite errors are Zariski dense. All constructions are in
+characteristic zero.
+
+The graph in $(\Sigma,\Lambda)$ is cut out by
+$z_i^T\Sigma z_j=0$ at the $c$ missing bidirected pairs. The
+polynomial coordinate change $(\Sigma,\Lambda)\leftrightarrow
+(\Omega,\Lambda)$ makes these coordinate equations. Adjoining
+any one parameter $q$ as another coordinate needs one more
+equation of degree at most three. Thus the resulting irreducible
+graph has degree at most $B=3^{c+1}$ by the affine B\'ezout bound.
+
+Here is why this degree bound suffices even for an image with
+polynomial relations. Suppose $q$ is rational in $\Sigma$.
+Take a transcendence basis $l$ of the covariance function field
+from the covariance entries. Over $\C(l)$ the field extension
+is finite separable of degree $e$. Choose a linear combination
+$U$ of covariance entries generating that extension, by the
+primitive element theorem. For an indeterminate $t$, the element
+$U+tq$ still has degree $e$, since different embeddings already
+differ on $U$. Over $\C(t)$ the closure of the projection to
+$(l,U+tq)$ is a hypersurface of degree at most $B$ by the degree
+bound for linear projections. This bound follows by slicing the
+image by general linear spaces and lifting the slice, with extra
+general hyperplanes in the source if the fibers have positive
+dimension. Take its irreducible equation $P(t,l,s)$, clearing
+denominators in $t$ and removing any common factor in $t$. It has
+degree at most $B$ in $(l,s)$ and degree $e$ in $s$.
+
+At $t=0$ the specialization is a nonzero polynomial and vanishes
+at $s=U$. Its $s$-degree must therefore still be $e$. Separability
+gives $P_s(0,l,U)\ne0$ in the function field. Differentiation gives
+\[
+             P_s(0,l,U)q+P_t(0,l,U)=0,
+\]
+an identity of total degree at most $B$. Each parameter can be
+handled without earlier parameters. If rational coefficients are
+required, the identities of bounded degree form a linear system
+over the rationals after substitution, and identically vanishing
+coefficients of $q$ form a proper linear subspace. Thus a rational
+choice exists. This proves the first bound.
+
+\section{The four groups}
+Fix $g\ge1$. There are four groups indexed cyclically by
+$a=0,1,2,3$ modulo four. In each group put $2g-1$ exogenous
+vertices $X_{a,k}$, $2\le k\le2g$, and $g$ vertices $Y_{a,i}$,
+$1\le i\le g$. The only arrows go to $Y_{a,i}$ from the vertices
+$X_{a,k}$ with
+\[
+                       k\in S_i=\{i+1,\ldots,i+g\}.
+\]
+Initially allow all bidirected edges except the pairs
+$Y_{a,i},Y_{a+1,j}$ for all $a,i,j$. Call this the base graph.
+The final graph omits one further bidirected edge,
+between $Y_{0,1}$ and $Y_{2,1}$.
+
+Use negative arrow coefficients $u_{a,ki}$, so the residual
+columns of the $Y$ vertices are
+\[
+      z_{a,i}=e_{Y_{a,i}}+\sum_{k\in S_i}u_{a,ki}e_{X_{a,k}} .
+\]
+Collect them in the matrix $Z_a$ with $g$ columns in group $a$.
+Let $M_{ab}$ be the covariance block between distinct groups
+$a,b$, in that order. The base system is exactly
+\begin{equation}\label{base}
+                   Z_a^T M_{a,a+1} Z_{a+1}=0
+              \qquad(a=0,1,2,3).
+\end{equation}
+These four blocks are free data on different unordered
+pairs of groups. They are square of size $3g-1$ in this construction.
+The opposite-group blocks are unused. The base has $4g^2$ scalar
+equations and the same number of unknowns.
+
+Reserve as variables $c_*$ the $(g+1)^2$ entries in the block
+$M_{02}$ between the supports of $z_{0,1}$ and $z_{2,1}$.
+Let $s$ denote all other covariance entries, and let $m$ be
+their number. None of the reserved entries occurs in \eqref{base}.
+In $(s,u)$ the base incidence is an affine space of dimension $m$:
+each equation solves for its own $Y,Y$ covariance with coefficient
+one, and no other such covariance occurs in that equation.
+
+\section{Many simple base solutions}
+We show that projection to $s$ is dominant and generically finite
+of degree $D\ge2^{g^2}$. In each oriented block $M_{a,a+1}$ make
+the following specialization with parameter $\tau\ne0$, listing
+the first and second groups' types:
+\begin{align*}
+ M(X_k,X_l)&={\bf1}_{k=l},&
+ M(X_k,Y_j)&=\tau^{(k-2j)^2},\\
+ M(Y_i,X_l)&=0,&
+ M(Y_i,Y_j)&=-\tau^{2(i-j)^2}.
+\end{align*}
+Complete the symmetric matrix by transposition. The specialization
+is only used over the complex numbers. Substitute
+$u_{a,ki}=\tau^{(k-2i)^2}v_{a,ki}$ into the $(i,j)$ equation of
+\eqref{base} and divide by $\tau^{2(i-j)^2}$. The resulting
+equation is
+\[
+ -1+\sum_{k\in S_i}\tau^{2(k-i-j)^2}v_{a,ki}
+ +\sum_{k\in S_i\cap S_j}\tau^{2(k-i-j)^2}v_{a,ki}v_{a+1,kj}=0,
+\]
+by completing the square in the exponents. At zero only $k=i+j$
+survives. For each ordered $(i,j)$ the four variables
+\[
+ v_{0,i+j,i},\quad v_{1,i+j,j},\quad
+ v_{2,i+j,i},\quad v_{3,i+j,j}
+\]
+form one independent system $w_a(1+w_{a+1})=1$ cyclically.
+These $g^2$ systems partition all variables, since $k-i$ ranges
+from $1$ to $g$ for a fixed $i$. They each have two simple
+solutions with all four variables equal to a root $w$ of
+$w^2+w-1=0$. Indeed the Jacobian determinant is
+$(1+w)^4-w^4=3(1+2w)\ne0$ at these solutions.
+
+The analytic implicit function theorem preserves all $2^{g^2}$
+distinct simple solutions for sufficiently small nonzero $\tau$,
+where the scalings are invertible. They persist over a Euclidean
+open set of base data. The incidence and the data space have
+equal dimension, so this gives dominance, generic finiteness,
+and the asserted degree bound by intersecting with the generic
+finite \'etale locus.
+
+\section{How two solutions can differ}
+We need more than a large fiber. In this section all statements
+about a general base hold simultaneously for every two distinct
+solutions over that base. Primes denote the second solution.
+
+\paragraph{Independence in every group.}
+Let $\Delta_a$ be the $(2g-1)\times g$ matrix of differences of
+the $u$ entries in a group, with zeros outside their supports.
+Put $f_a=g-\rk\Delta_a$. The intersection of the column spans
+of $Z_a,Z'_a$ has dimension $f_a$, since both have identity
+$Y$-block. For a fixed pair of choices of $u,u'$, the two systems
+on the data block $M_{ab}$ of neighbors impose
+$2g^2-f_a f_b$ independent linear conditions. Their coefficient
+spaces are the tensor products of the two column spans at
+the endpoints. The intersection of two such tensor products
+is the product of the intersections, as is seen by choosing
+bases adapted to the two subspaces in each factor.
+
+The locus of differences with deficiency $f$ in one group has
+codimension at least $f^2$ in its $g^2$ allowed entries. Indeed
+choose $g-f$ independent columns in finitely many ways. They
+have $g(g-f)$ parameters. Each remaining column has at most
+$g-f$ parameters in their span, for a total of at most
+$g^2-f^2$. If $0<f<g$ the inequality is strict. For equality,
+a general choice of the independent columns would have its
+span contained in the allowed coordinate space of each remaining
+column. This is impossible since their supports $S_i$ are
+distinct and of equal size. More explicitly, on the dense open
+set of independent choices with a nonzero entry outside a fixed
+remaining support, that remaining column loses at least one
+parameter. On the complementary proper closed set the independent
+choices already lose at least one.
+
+Combining the parameter counts, the dimension of the pair
+incidence in $(s,u,u')$ with given deficiencies is at most
+\[
+ m-\sum_a f_a^2+\sum_a f_af_{a+1}
+     =m-\tfrac12\sum_a(f_a-f_{a+1})^2,
+\]
+with strict inequality if a deficiency is intermediate. For
+distinct solutions the case $f_a=g$ for all $a$ is impossible.
+All cases except $f_a=0$ for every $a$ therefore project into a
+proper closed subset after taking closure. Thus the $2g$ columns
+of $Z_a,Z'_a$ together are independent in every group for a
+general base. Also no individual allowed entry of $\Delta_a$
+vanishes: imposing that further equation in the full-rank case
+reduces the dimension by at least one, since the rank of the
+linear data constraints is constant there.
+
+\section{One more equation and the degree obstruction}
+Work over an algebraic closure of the function field of the
+base data $s$. Each of its $D$ solutions indexed by $\nu$ cuts
+out, in the reserved covariance variables $c_*$, one hyperplane
+\[
+             L_\nu(c_*)=z_{0,1}^T M_{02}z_{2,1}=0
+\]
+using the indicated solution. These are precisely the extra
+equations of the final graph. Any two normals are independent,
+and any three are independent as well. Indeed each normal is a
+simple tensor. For two distinct solutions both pairs of factors
+are independent by the preceding section. A combination involving
+both tensors with nonzero coefficients therefore has rank two,
+so cannot equal a third simple tensor.
+
+The final incidence is irreducible by the polynomial coordinate
+change of Section 1. It dominates the base data space, since for
+every base solution one can impose its hyperplane in the reserved
+entries. At a general point of any one such hyperplane all other
+solutions are excluded. Thus projection of the final incidence
+to the covariance image is generically one-to-one. In characteristic
+zero this gives a rational inverse onto the incidence, and the
+error parameters follow from $Z^T\Sigma Z$. The graph is therefore
+rationally identifiable.
+
+\paragraph{Separation on intersections.}
+Call an error parameter elementary if both its indices are
+exogenous, including an exogenous variance. It is just the
+corresponding covariance entry. We claim that every other free
+parameter $q$ takes different values as a polynomial function on
+$L_\nu=L_\mu=0$ on the two branches $\nu\ne\mu$. For an arrow
+this was proved above. An error parameter involving a $Y$ is a
+bilinear evaluation using its residual column, with an exogenous
+coordinate vector for an $X$ endpoint.
+
+To justify the claim for errors, fix two choices of the arrows
+with the full-rank differences just established. Vary all covariance
+entries subject to their two base systems and the two extra
+equations. These are independent linear conditions block by block.
+In a block between groups $a,b$ the constrained coefficient
+tensors are
+\[
+ z_{a,i}\otimes z_{b,j},\qquad z'_{a,i}\otimes z'_{b,j}
+\]
+for the missing bidirected pairs. The list includes all $i,j$
+in neighboring groups, only $(1,1)$ for groups $0,2$, and none
+for groups $1,3$.
+\begin{itemize}
+\item For a free $Y,Y$ pair in distinct groups the difference
+of its two tensors is outside this span by independence of the
+combined residual columns in each factor.
+\item For an exogenous coordinate $e$ in one group and $Y_{b,j}$
+in another, the difference is $e\otimes(z_{b,j}-z'_{b,j})$,
+up to order. A functional selecting $z_{b,j}$ among the combined
+columns would put $e$ in the span of the unprimed residuals of
+the other group if this difference were constrained. Their
+identity $Y$-block excludes every nonzero purely exogenous vector.
+\item Within a group the symmetric covariance block is entirely
+free. The symmetric products for a $Y,Y$ pair, including a variance,
+differ by independence of the combined columns. For an $X,Y$
+pair the difference is the symmetric product of two nonzero
+vectors and is nonzero.
+\end{itemize}
+Thus equality of the two error values imposes an additional
+independent equation. In the full-rank pair incidence with the
+reserved variables restored and the two extra equations imposed,
+the dimension before this last equality is $m+\dim(c_*)-2$.
+Imposing it lowers the dimension by one. Since there are only
+finitely many pairs above a general $s$ and their intersections
+all have dimension $\dim(c_*)-2$, the equality cannot hold on
+an entire such intersection over general $s$. This proves the
+claim simultaneously for the finitely many free parameters.
+
+\paragraph{Every possible order.}
+Take the first parameter $q$ in the chosen order that is not
+elementary. Substitute covariance entries for all earlier
+parameters in its identifying identity. This does not raise
+degree. Over the generic base the identity now reads
+\[
+             q_\nu(c_*) A(c_*)=B(c_*)\quad\text{on }L_\nu=0
+\]
+for every $\nu$, with the same $A,B$ on every branch. At least
+one branch has a nonzero restriction of $A$ because the coefficient
+is generically nonzero on the incidence. Fix that branch $\nu$.
+On its intersection with each other branch $\mu$ the displayed
+identities give $(q_\nu-q_\mu)A=0$. The intersection is a linear
+space, hence irreducible, and the difference is nonzero there
+as a polynomial by the preceding claim. Thus $A$ vanishes on
+each such intersection.
+
+On $L_\nu=0$ the other $D-1$ linear forms remain nonzero and
+pairwise nonproportional by the three-normal property. Their
+product divides the nonzero restricted polynomial $A$ in the
+coordinate ring of that hyperplane. Therefore $\deg A\ge D-1$.
+Before substitution the term multiplying $q$ had at least that
+degree, and $b$ does not involve $q$. The identity has total
+degree at least $D\ge2^{g^2}$, in every order.
+
+For intermediate numbers of vertices add isolated vertices.
+Their only new parameters are variances equal to observed entries.
+All cross covariances with them vanish. Treat their variances as
+extra independent constants over the base field in the same proof.
+Taking $g=\lfloor(n+4)/12\rfloor$ for $n\ge8$, and using
+$c\le\binom n2$ in the general upper bound, proves the first
+asymptotic assertion.
+
+\section{Bow-free graphs}
+In a topological order, suppose the arrows into earlier vertices
+are known. For $v$ with parents $P$, bow-freeness gives
+\[
+  \sum_{j\in P}(z_i^T\Sigma e_j)\Lambda_{jv}
+       = z_i^T\Sigma e_v\qquad (i\in P).
+\]
+The coefficient matrix is the identity at $\Sigma=I,\Lambda=0$,
+so is generically invertible. Its entries and the right side
+have degree at most two in the available variables. Cramer's
+rule gives identities of degree at most $2|P|+1$. Once all arrows
+are known, each free error entry has an identity of degree at
+most three. This proves the upper bound for $d\ge1$. With no
+arrows the degree is one.
+
+For a lower bound take $d$ exogenous vertices with all mutual
+bidirected edges, and a child of all of them with no bidirected
+edges to them. Write the observed covariance as
+\[
+              \begin{pmatrix}S&b\\ b^T&c_0\end{pmatrix}.
+\]
+It is generically unrestricted. The exogenous parameters are $S$,
+the arrows are $S^{-1}b$, and the child variance is
+$c_0-b^TS^{-1}b$. Every one of these last $d+1$ functions has
+reduced denominator $\det S$. Indeed the singular symmetric
+matrices form an irreducible hypersurface, being the closure of
+$TT^T$ for $T$ of size $d$ by $d-1$. The determinant has a
+simple zero at a diagonal matrix with just one zero. For the
+$i$th arrow take this zero at $i$ and $b=e_i$. The corresponding
+adjugate numerator is nonzero, as is the child variance numerator
+there. This proves the denominator assertion for each function.
+The first of these parameters in any order can have only entries
+of $S$ before it. Its coefficient must therefore have degree at
+least $d$ by divisibility. Clearing the displayed denominators
+also gives the matching degree $d+1$. This proves the last
+assertion. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{H} B. Hollering, P. Misra and N. Sturma,
+\emph{Efficient Symbolic Computations for Identifying Causal Effects},
+\href{https://arxiv.org/abs/2604.20516}{Definitions 2.8--2.10,
+Remark 5.3 and Section 8}.
+\end{thebibliography}
+\end{document}
