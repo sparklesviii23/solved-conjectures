@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Testing one Schur component of a Gram matrix\\by binary restrictions}
+\author{Harris, Section 5.4.3 \quad / \quad 123}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The coefficient test}
+Let $H_e$ be the real forms of degree $e$ in $n$ variables.
+Use the coefficient pairing
+\[
+ \ip p q_e=\sum_{|\alpha|=e}
+       \frac{p_\alpha q_\alpha}{\binom e\alpha}.
+\]
+It makes the scaled monomials orthonormal. Write $D=\dim H_d$
+and $J=\{1,\ldots,\lfloor d/2\rfloor\}$. For $f\in H_d$ put
+\[
+ f_r(u,v)=\binom dr^{-1}[z^r]f(u+zv).
+\]
+For a list $\mathcal F=(f_1,\ldots,f_s)$ of forms (using
+$(f_i)_r$ for the coefficient above) define
+\[
+ T_h(\mathcal F;u,v)=
+ \sum_{i=1}^s\sum_{r=0}^{2h}(-1)^r\binom{2h}r
+       (f_i)_r(u,v)(f_i)_{2h-r}(u,v)\qquad(h\in J).
+\]
+These expressions involve only restrictions to the span of $u,v$.
+An identity $T_h=0$ can be checked on the finite grid
+$u,v\in\{0,\ldots,2d\}^n$ by polynomial interpolation.
+
+\paragraph{Theorem.}
+Let $j\in J$ and let $b_j$ be the dimension of the Schur module
+of type $(2d-2j,2j)$ on $n$ variables. For $p\in H_{2d}$ the
+following are equivalent.
+\begin{enumerate}
+\item $G[p]+A\succeq0$ for some $A\in N_j$ in the notation of
+\cite{H}.
+\item For every list $\mathcal F$ with $s\le D$,
+$s(s+1)/2\le b_j+1$ and $T_j(\mathcal F)=0$ identically,
+\[
+                 \sum_{i=1}^s\ip p{f_i^2}_{2d}\ \ge\ 0 .
+\]
+\item There is a decomposition $p=\sum_{i=1}^s f_i^2$ with
+$T_h(\mathcal F)=0$ for every $h\in J\setminus\{j\}$. One may
+require $s\le D$ and $s(s+1)/2\le D(D+1)/2-b_j$.
+\end{enumerate}
+The empty decomposition is allowed for zero. Condition 2 uses a
+single identity on the tests, independently of the input. A
+failure gives an explicit separating inequality. The last section
+also gives a fixed countable list of linear coefficient tests.
+
+\section{Identifying the summands}
+Let $\mu:\Sym^2 H_d\to H_{2d}$ be multiplication, with the
+Frobenius pairing on symmetric matrices in the orthonormal basis.
+Its adjoint is $G$, since
+\[
+ G[p]_{\alpha\beta}=
+ \frac{\sqrt{\binom d\alpha\binom d\beta}}{\binom{2d}{\alpha+\beta}}
+  p_{\alpha+\beta}.
+\]
+Vandermonde's identity gives $\mu G=1$. By the multiplicity-free
+decomposition of the symmetric square of a symmetric power
+\cite[(5.9), (5.22)]{H},
+\[
+ \Sym^2 H_d=G(H_{2d})\oplus\bigoplus_{h\in J}N_h.
+\]
+These summands are orthogonal. Indeed after complexification the
+scaled pairing, extended as a Hermitian product, is the one induced
+from tensor powers of the standard unitary space. The summands
+are inequivalent irreducible unitary group modules, so orthogonality
+follows by Schur's lemma. Equivalently, the orthogonal projection
+onto each invariant summand commutes with the unitary group and
+hence with its complexification. Absent modules for $n=1$ are zero.
+
+View a symmetric tensor as a symmetric polynomial in two vector
+arguments $x,y$, of degree $d$ in each. For $u,v\in\R^n$ let
+\[
+ W_h(u,v)=(u\cdot x)^{d-2h}(u\cdot y)^{d-2h}
+ \big((u\cdot x)(v\cdot y)-(v\cdot x)(u\cdot y)\big)^{2h}.
+\]
+These tensors span $N_h$. To see this for $n\ge2$, take
+$u=e_1,v=e_2$. The polynomial has weight $(2d-2h,2h)$ and is
+annihilated by all raising operators
+$x_i\partial_{x_l}+y_i\partial_{y_l}$ for $i<l$.
+Indeed the only nontrivial check replaces the second row in
+the determinant by the first. It is a nonzero highest weight
+vector of that type. The decomposition above has just one copy,
+so its orbit spans that copy. The orbit permits every independent
+pair $u,v$, and dependent pairs give zero. This argument also
+follows over the reals by complexifying the real invariant span.
+
+The pairing of $f$ with $(u\cdot x)^{d-r}(v\cdot x)^r$ equals
+$f_r(u,v)$ by expanding the reproducing identity
+$\ip f{((u+zv)\cdot x)^d}_d=f(u+zv)$.
+Consequently, for the tensor $M=\sum_i f_i\otimes f_i$,
+\begin{equation}\label{identity}
+            \ip M{W_h(u,v)}=T_h(\mathcal F;u,v).
+\end{equation}
+Thus the identity detects the absence of the entire $N_h$
+component, even when the restrictions vary through many planes.
+
+\section{Complementary cones}
+For $S\subseteq J$ write $L_S=\bigoplus_{h\in S}N_h$ and
+\[
+ K_S=\{p:G[p]+A\succeq0\text{ for some }A\in L_S\}.
+\]
+Under the given coefficient pairing one has
+\begin{equation}\label{dual}
+                     K_S^*=K_{J\setminus S}.
+\end{equation}
+First the cone $\mathcal P+L_S$ is closed, where $\mathcal P$
+is the positive semidefinite cone. In fact no nonzero positive
+semidefinite matrix belongs to $\ker\mu$, since its sum of
+squares cannot vanish identically. If $M_i+A_i$ converges with
+$M_i\succeq0,\ A_i\in L_S$ and $M_i$ unbounded, take a subsequence
+with norms tending to infinity. After dividing by those norms
+and taking a further subsequence one gets a norm-one positive
+semidefinite matrix in $L_S$, a contradiction. Boundedness gives
+a convergent subsequence of both terms. Hence $K_S$ is closed too.
+
+If $G[p]$ lies outside $\mathcal P+L_S$, separation gives a matrix
+$M\succeq0$ orthogonal to $L_S$ with $\ip M{G[p]}<0$.
+Conversely such a matrix rules out membership.
+By orthogonality the possible images $\mu M$ of the tests are
+precisely $K_{J\setminus S}$, and the tested scalar equals
+$\ip{\mu M}p_{2d}$. This proves \eqref{dual} by closedness.
+For example, at $d=4,5$ the two single-component cones are dual.
+
+For $S=\{j\}$ factor each positive semidefinite test matrix as
+a sum of rank-one tensors. By \eqref{identity}, orthogonality
+to $L_S$ is exactly the identity in condition 2. A feasible
+primal matrix has $\mu M=p$ and vanishing projections on all
+$N_h$ except possibly $N_j$, exactly condition 3 before its
+rank bound. This proves the equivalences without the bounds.
+
+\paragraph{Number of squares.}
+In the separation test normalize $\tr M=1$. If there is a
+negative test, a minimum is attained at an extreme point of this
+compact slice. A rank-$s$ point permits symmetric perturbations
+on its range of dimension $s(s+1)/2$. If this exceeds $b_j+1$,
+some nonzero perturbation preserves orthogonality and trace.
+Both sufficiently small signs preserve positivity on the range
+and leave the kernel fixed, contradicting extremality. For the
+primal slice $(G[p]+N_j)\cap\mathcal P$, compactness follows
+by the same normalization argument as for closedness. There
+are $D(D+1)/2-b_j$ affine constraints. Applying the same
+perturbation argument to an extreme point gives the other
+bound. Rank $s$ gives $s$ squares by spectral factorization.
+
+\section{A version with fixed inequalities}
+One can generate linear tests without solving for any Gram matrix
+of the input. Use ordinary monomial coefficients for the test
+forms and write $C$ for a symmetric array in this basis. Replace
+each product $(f_i)_r(f_i)_{2j-r}$ summed over $i$ in $T_j$ by
+its linear expression in $C_{\alpha\beta}$, that is, by pairing
+the two coefficient functionals with $C$. Impose the resulting
+rational homogeneous equations on the finite grid above.
+Enumerate integer symmetric arrays satisfying these equations
+and having positive leading principal minors. For each array use
+the inequality
+\[
+ \sum_{\alpha,\beta}
+ C_{\alpha\beta}\,\frac{p_{\alpha+\beta}}{\binom{2d}{\alpha+\beta}}
+ \ \ge\ 0 .
+\]
+All these inequalities together are equivalent to condition 1.
+Indeed the change from scaled to ordinary coordinates is a
+congruence, and these arrays represent positive definite tests.
+The rational linear space of the grid equations contains a
+positive definite array: sum the coefficient outer products of
+$(u\cdot x)^d$ for $u\in\{0,\ldots,d\}^n$. They span by
+interpolation and each gives $T_j=0$ by the binomial identity.
+Thus a positive semidefinite test with a negative pairing can first be perturbed
+to a positive definite test retaining the strict negative pairing,
+then approximated inside the rational linear space by rational
+arrays. Clearing denominators by a positive factor yields a
+listed violation. The list is an exact characterization, with
+no assertion that a finite prefix is sufficient. Condition 2
+itself is a finite real polynomial test with quantifiers.
+
+\paragraph{Example.}
+For $n\ge2$, $p=x_1^{2d-2}x_2^2$ admits the first component
+but no other individual component. Every summand in a sum of
+squares for $p$ must be divisible by $x_1^{d-1}x_2$, by successive
+restriction to the two coordinate hyperplanes and division.
+Hence it is a scalar multiple of $x_1^{d-1}x_2$. Its squared
+rank-one tensor has $T_h=0$ for $h\ge2$ by \eqref{identity}
+since each determinant factor requires a variable other than
+the first. For $h=1$, evaluation at $e_1,e_2$ gives $-2/d^2$
+for the single square. The same value holds for every decomposition
+since the squared scalars sum to one. Condition 3 proves the claim.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{H} M. Harris,
+\emph{Computational Tradeoffs and Symmetry in Polynomial Nonnegativity},
+MIT, 2025,
+\href{https://dspace.mit.edu/server/api/core/bitstreams/8d162f8a-f7fa-4660-9654-6d0e7d0efe19/content}
+{Section 5.4.3, p.~120}.
+\end{thebibliography}
+\end{document}
