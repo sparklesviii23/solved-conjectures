@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{Separate and simultaneous power maps\\in groups of square-free exponent}
+\author{Fernandes et al., Problem 6.1 \quad / \quad 78}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Result.} For each $m\ge1$ there are two groups of order
+$225\cdot31^{8m}$ and exponent $3\cdot5\cdot31$ whose $t$-th power
+maps are conjugate by a bijection for every integer $t$, but no bijection
+conjugates all the maps at once.
+
+\paragraph{Construction.}
+Use two simple bipartite graphs with four rows and four columns.
+Take an eight-cycle in the first case and two disjoint four-cycles in
+the second. Every row and column has degree two.
+Put $P=\F_3^2$, $Q=\F_5^2$, $A=P\times Q$. Label the rows by the four
+lines of $P$ and the columns by four distinct lines of $Q$.
+The two unused lines of $Q$ can be viewed as empty columns.
+For a row $i$ and column $j$ choose linear forms $\ell_i$ and $k_j$
+with the indicated lines as kernels. Put $R=31^m$.
+For each edge $ij$ take a copy of the additive group of $\F_R$.
+On it let $(p,q)$ act by multiplication by
+\[
+                  \zeta_3^{\ell_i(p)}\zeta_5^{k_j(q)}
+\]
+where $\zeta_3,\zeta_5\in\F_{31}^{\times}$ have the indicated prime orders.
+They exist since the multiplicative group is cyclic of order 30.
+Take $G=V\rtimes A$ with $V$ the sum of these eight coordinates, once
+for each graph. The group order follows. Raising any element to the
+15th power lands in $V$, so the exponent divides 465 and equality follows
+from the three subgroups of prime order.
+
+For $a\in A$ write $E(a)$ for the edges fixed by $a$ and $D(a)=|E(a)|$.
+A zero component imposes no restriction. A nonzero $P$ component restricts
+to its row and a nonzero $Q$ component to its column, since the two
+scalar orders are coprime. Thus the fixed space has size $R^{D(a)}$.
+
+\paragraph{Why a single bijection is impossible.}
+A bijection preserving all powers in both directions preserves element
+orders and the relation of being powers of a common element. Its inverse
+automatically preserves powers. For elements of distinct prime orders
+the relation is equivalent to commutation, since commuting elements of
+coprime orders generate a cyclic group.
+\newpage
+The elements of order 31 are exactly the nonzero vectors in $V$.
+Such a vector commutes with some element of order 3 exactly when its
+support lies in a single row. Indeed the projection of that element
+must have order 3, and conversely a nonzero row label vector acts
+trivially on the row. The same holds for order 5 and a column.
+Retain the vectors that satisfy both conditions. They are precisely
+the nonzero vectors supported on one edge.
+
+Join two distinct retained vectors if there is an element of order 3
+commuting with both, or an element of order 5 commuting with both.
+They are joined precisely when their edges share a row or column.
+Thus each edge gives a clique of $R-1$ vertices, and the cliques are
+linked according to edge incidence. This graph is connected for the
+eight-cycle and has two components for the two four-cycles. A simultaneous
+bijection would preserve it, a contradiction.
+
+\paragraph{One power at a time.}
+Fix $t\in\mathbb Z$. Call a prime among $3,5,31$ killed if it divides
+$t$, and retained otherwise. This includes $t=0$, which kills all three.
+Call an element retained or killed if its order uses only primes of
+that type. The identity qualifies for both. Every element has a unique
+expression $hk$ with $h$ retained, $k$ killed and $hk=khk^0=kh$.
+Indeed the Chinese remainder theorem extracts the two factors by
+powers with complementary exponents equal to zero or one modulo each
+prime. Conversely the same powers recover any such commuting pair.
+
+The map sends $hk$ to $h^t$. It permutes retained elements. Write
+$N(h)$ for the number of killed elements commuting with $h$.
+Each retained $h$ has $N(h)-1$ nonidentity choices of $k$ giving leaves
+attached to $h^t$. The number $N(h)$ is constant on generators of
+$\langle h\rangle$, and the cycle length of $h$ depends only on its
+order (it is one for the identity). Therefore equality of the histograms
+of $(\operatorname{ord}h,N(h))$ on retained elements suffices.
+Match cycles of each type, then match the leaves at corresponding
+vertices. This argument also applies to negative $t$.
+
+\paragraph{Counting.}
+Write $A=A_0\times A_1$ for the retained and killed factors of $A$.
+For a retained element projecting to $a\in A_0$, conjugation by translations
+removes its vector part off $E(a)$, since $1-a$ acts invertibly there.
+Each resulting representative $(v,a)$, supported on $E(a)$, accounts for
+$R^{8-D(a)}$ elements with the same order and count. Its order is
+$\operatorname{ord}(a)$ times 31 if $v\ne0$, and $\operatorname{ord}(a)$
+otherwise. Thus $v$ must be zero if 31 is killed.
+\newpage
+For $(w,b)$ with $b\in A_1$, commutation with $(v,a)$ means
+$(1-a)w=(1-b)v$. The sides have disjoint support, so both vanish.
+If 31 is killed, $w$ is arbitrary on $E(a)$ and zero elsewhere.
+Thus $N(h)=|A_1|R^{D(a)}$. The distribution of $D(a)$ by order
+is identical for both graphs. It uses only the row and column sizes,
+the number of edges and the number of empty cells. Each line in $P$
+has two nonzero choices and each in $Q$ has four.
+
+Suppose 31 is retained. The killed condition on $(w,b)$ says precisely
+that $w$ vanishes on $E(b)$, by the same translation argument. Therefore
+\[
+ N(h)=\sum_{\substack{b\in A_1\\\mathrm{supp}(v)\subseteq E(b)}}
+       R^{D(a)-|E(a)\cap E(b)|}.
+\]
+It remains to compare this sum over the possible supports. Each support
+of size $s$ gives $(R-1)^s$ vectors.
+\begin{itemize}
+\item If neither 3 nor 5 is killed, $N(h)=1$ and the counts depend
+only on $D(a)$ and the order of $a$.
+\item If exactly one is killed, the nonzero $b$ restrict to lines of
+one type, say rows. They partition $E(a)$ into blocks with the same
+multiplicity of nonzero choices per line. For $a=0$ the block sizes
+are the row sizes. For $a\ne0$ they are zeros and ones in its column.
+The multiset of sizes agrees for corresponding columns. Match the blocks
+by size and the edges within them. This preserves the sum for every
+support, including the empty support. When columns are the killed type,
+use the same argument with rows and columns exchanged, including the
+two empty columns.
+\item If both are killed, $a=0$. For empty support the sum depends only
+on the distribution of $D(b)$. A singleton lies in one row and one
+column of size two and one occupied cell. A pair can lie in one row
+or one column, never both. There are four pairs of each kind. All other
+supports of size at least two lie in no row, column or cell and permit
+only $b=0$. These counts agree in both graphs.
+\end{itemize}
+This proves equality of the histograms and completes the construction.
+
+\smallskip\noindent\textbf{Sources.}
+A. Fernandes, C. Qureshi, L. Reis and S. Ribas,
+\href{https://arxiv.org/abs/2609.20516v1}{On a class of combinatorial group invariants},
+Problem 6.1. The
+\href{https://github.com/yachi/lean-playground/tree/main/LeanPlayground/PowerMaps}{PowerMaps project}
+reports a different solution of order 288.
+\end{document}
