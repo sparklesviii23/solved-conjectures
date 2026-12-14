@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ar}{\operatorname{artanh}}
+\newcommand{\ac}{\operatorname{arcosh}}
+\title{A scalar test for convexity of radial difference sets}
+\author{Efraimidis--Gumenyuk, Problem 5.4 \quad / \quad 1041}
+\date{}
+\begin{document}
+\maketitle
+Write $R(z)=k_{\D}(0,z)=2\ar|z|$. Fix $\mu\in\mathbb R$ and a strictly
+increasing $\Phi:[0,\infty)\to\mathbb R$. The property in question is that
+\[
+ \{z\in\D:\Phi(R(z))-\Phi(R(f(z)))<\mu\}
+\]
+contains the full geodesic segment between any two of its points for every
+holomorphic $f:\D\to\D$. This convention includes the empty set.
+
+\begin{theorem}
+The property holds exactly when the following scalar test holds.
+Use all six real numbers $u,v,L,t,a,b$ subject to
+\[
+ u,v\ge0,\quad |u-v|\le L\le u+v,\quad 0<t<L,\quad
+ -1<a,b<1,\quad |d|\le1,\qquad
+ d=\frac{b-a}{(1-ab)\tanh(L/2)} .
+\]
+Set
+\[
+ p=\tanh(t/2),\quad q=\tanh((L-t)/2),\quad
+ h=\frac{d+q}{1+dq},\quad M=\frac{a+ph}{1+aph}.\]
+\[
+ \qquad
+ w=\ac\frac{\sinh(L-t)\cosh u+\sinh t\cosh v}{\sinh L}.
+\]
+Write $P(x,y)$ for $\Phi(x)-\Phi(2\ar|y|)<\mu$. The test is
+\[
+                 P(u,a)\ \text{and}\ P(v,b)\quad\Longrightarrow\quad P(w,M).
+\]
+\end{theorem}
+Only six evaluations of $\Phi$ occur per tuple. No inverse of $\Phi$ or
+limit at a jump is needed.
+
+\paragraph{Geometry.}
+The numbers $u,v$ are possible endpoint distances from zero for a segment
+of length $L$. Indeed at fixed radii the angular separation varies
+continuously from zero to $\pi$, giving the two extreme lengths in the
+triangle inequalities. This also covers a zero radius.
+Write a unit speed parametrization as
+$\gamma(s)=T(\tanh(s/2))$ for a disk automorphism $T$.
+Then $X(s)=\cosh R(\gamma(s))$ satisfies $X''=X$.
+In fact for $T(z)=e^{i\theta}(z+c)/(1+\bar c z)$,
+substitution into $(1+|T|^2)/(1-|T|^2)$ gives
+\[
+ X(s)=\frac{(1+|c|^2)\cosh s+2\Re(c)\sinh s}{1-|c|^2}.
+\]
+Interpolation at $0,L$ now gives $R(\gamma(t))=w$.
+\newpage
+\paragraph{A sharp real bound.}
+Let $g:\D\to\D$ be holomorphic and real on the real diameter.
+Suppose $g(0)=a$ and $g(r)=b$ with $r=\tanh(L/2)$.
+By Schwarz's lemma
+\[
+ H(z)=\frac{g(z)-a}{z(1-ag(z))}
+\]
+extends across zero, has modulus at most one, and satisfies $H(r)=d$.
+Schwarz--Pick between $p$ and $r$ gives
+$(H(p)-d)/(1-dH(p))\le q$ if $|d|<1$.
+If $|d|=1$, the maximum principle makes $H$ constant.
+In both cases $H(p)\le h$, so $g(p)\le M$ by monotonicity.
+The bound is attained. Put
+\[
+ B(z)=\frac{r-z}{1-rz},\qquad H_*(z)=\frac{d+B(z)}{1+dB(z)},
+ \qquad g_*(z)=\frac{a+zH_*(z)}{1+azH_*(z)} .
+\]
+For $d=\pm1$ use $H_*\equiv d$. These formulas give a disk self-map
+$g_*$ with the required endpoint values, since $B(r)=0$, and $g_*(p)=M$
+since $B(p)=q$.
+
+\begin{proof}[Proof of Theorem 1]
+For necessity choose the segment above and take $f=g_*\circ T^{-1}$.
+The two premises place its endpoints in the set. Convexity at time $t$
+is precisely the conclusion. Thus any failed test gives a witness.
+
+For sufficiency take any segment with endpoints in the set.
+Rotate $f\circ T$ in the range to obtain $F$ with $F(p)=|f(\gamma(t))|$.
+The function
+\[
+             g(z)=\tfrac12(F(z)+\overline{F(\bar z)})
+\]
+is holomorphic into the disk by convexity of the Euclidean disk.
+On the diameter it equals $\Re F$. Its endpoint moduli can only decrease,
+so $a=g(0)$ and $b=g(r)$ satisfy both premises by monotonicity of $\Phi$.
+The real bound gives $|d|\le1$ and
+$0\le |f(\gamma(t))|=g(p)\le M$.
+The test gives $P(w,M)$, hence the desired strict inequality at time $t$.
+This works at every interior point.
+\end{proof}
+
+\paragraph{An explicit choice.}
+The test classifies by inequalities. The next result gives direct formulas
+that work on intervals of thresholds, including one formula for both signs.
+\begin{theorem}
+Let $B>-1$ and $\Phi_B(x)=\log(\cosh x+B)$. If
+$B(e^{-\mu}-1)\le0$, the property holds.
+In particular $\Phi_0$ works for all real $\mu$.
+\end{theorem}
+\newpage
+\begin{proof}
+Fix an interior point and use the same symmetrization as above.
+It suffices to prove the assertion for the resulting real map $g$ along
+the diameter, keeping $X$ for the original domain segment.
+Write
+\[
+ S(s)=2\ar g(\tanh(s/2)),\qquad Y(s)=\cosh S(s).
+\]
+At every $s$ one has
+\[
+             |S'|\le1,\qquad |S''|\le 1-(S')^2.
+\]
+To see this, fix $s_0$, put $x=\tanh(s_0/2)$ and $y=g(x)$.
+Conjugate in source and target to form
+\[
+ G(z)=\frac{g((x+z)/(1+xz))-y}{1-yg((x+z)/(1+xz))}.
+\]
+Then $G(0)=0$ and $G(z)=\alpha z+\beta z^2+O(z^3)$ with real coefficients.
+Schwarz's lemma and Schwarz--Pick applied to $G(z)/z$ at zero give
+$|\alpha|\le1$ and $|\beta|\le1-\alpha^2$, including the constant
+boundary case. The addition formula gives
+\[
+ S(s_0+\tau)-S(s_0)=2\ar G(\tanh(\tau/2))
+ =\alpha\tau+\tfrac12\beta\tau^2+O(\tau^3).
+\]
+This proves the derivative bounds. Consequently
+\[
+ Y''=\cosh S\,(S')^2+\sinh S\,S''
+ \le Y(S')^2+|\sinh S|(1-(S')^2)\le Y.
+\]
+Put $c=e^{-\mu}$. The strict inequality for the real map is equivalent to
+$U=Y-cX-B(c-1)>0$. Since $X''=X$,
+\[
+                 U''-U\le B(c-1)\le0.
+\]
+At both endpoints $U$ is positive. Subtract the solution of $V''=V$
+with the same endpoint values. The difference cannot have a negative
+interior minimum, as there $(U-V)''-(U-V)>0$. Thus $U\ge V>0$ by the
+positive hyperbolic sine interpolation weights on the first page.
+At the chosen point symmetrization preserved the modulus, which proves
+the assertion for the original map.
+\end{proof}
+All these functions are strictly increasing on $[0,\infty)$.
+The choice $\log\cosh x$ has derivative zero at zero, unlike a positive
+multiple of $x$. Its second derivative at zero is 1 and its limiting
+slope is 1. For $\log\cosh(x/2)$ the corresponding numbers are $1/4$
+and $1/2$, so even affine rescaling of the output cannot identify them.
+
+\smallskip\noindent\textbf{Source.} I. Efraimidis and P. Gumenyuk,
+\href{https://doi.org/10.4171/RMI/1570}{Hyperbolic convexity of holomorphic level sets},
+Rev. Mat. Iberoam. 42 (2026), 647--664, Problem 5.4.
+\end{document}
