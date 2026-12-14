@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{An invariant strictly convex norm for commuting isometries}
+\author{Doucha, Question 7.1 \quad / \quad 96}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $G$ be an abelian group of surjective linear isometries of a
+separable real or complex Banach space $X$. There is an equivalent
+strictly convex norm on $X$ invariant under $G$. In particular, taking
+$G=\{T^n:n\in\mathbb Z\}$ gives a negative answer to Question 7.1.
+
+\paragraph{A midpoint property.}
+For $z\in X$ let $C_z$ be the norm-closed absolutely convex hull
+of $Gz$. We show
+\[
+            x,y\in C_z,\qquad x+y=2z\quad\Longrightarrow\quad x=y.
+                                                               \tag{1}
+\]
+Choose operators $A_j,B_j$, each a finite linear combination of
+elements of $G$ with sum of absolute coefficients at most one, such
+that $A_jz\to x$ and $B_jz\to y$. They are contractions and commute.
+Write $P_j=(A_j+B_j)/2$. Then $P_jz\to z$.
+
+For any commuting contractions $A,B$ and $P=(A+B)/2$, set
+$p_i=2^{-m}\binom mi$ for $0\le i\le m$ and $p_{-1}=p_{m+1}=0$.
+Commutativity and the binomial theorem give
+\[
+ (A-B)P^m=\sum_{i=0}^{m+1}(p_{i-1}-p_i)A^i B^{m+1-i}.
+\]
+The coefficient sequence $p_i$ first increases and then decreases.
+Thus
+\[
+        \norm{(A-B)P^m}\le \sum_{i=0}^{m+1}|p_{i-1}-p_i|
+                 =2\max_i p_i \longrightarrow0.
+\]
+The limit is the usual central binomial estimate, also immediate
+for even $m=2h$ from $\max p_i=\prod_{l=1}^h(1-1/(2l))$
+and for odd $m$ by averaging adjacent probabilities.
+
+For each fixed $m$, telescoping gives
+$\norm{z-P_j^m z}\le m\norm{z-P_jz}$. Consequently
+\[
+   \norm{(A_j-B_j)z}\le 2m\norm{z-P_jz}+2(\max_i p_i)\norm z .
+\]
+First let $j\to\infty$ and then $m\to\infty$. This gives
+$\norm{x-y}=0$, proving (1).
+
+\paragraph{Invariant seminorms.}
+For $f$ in the dual unit ball define
+\[
+                  q_f(x)=\sup_{g\in G}|f(gx)|.
+\]
+This is a $G$-invariant seminorm bounded by $\norm x$. If
+$x\ne y$ and $z=(x+y)/2$, one endpoint, say $x$, lies outside
+$C_z$ by (1). Hahn--Banach separation, using that $C_z$ is balanced,
+gives a dual unit functional $f$ with
+\[
+                 q_f(x)\ge |f(x)|>\sup_{w\in C_z}|f(w)|=q_f(z).
+\]
+In the complex case use the real part of a complex linear
+functional for separation and then balancedness. Thus the open sets
+\[
+  \{(x,y):\max(q_f(x),q_f(y))>q_f((x+y)/2)\}
+\]
+cover the complement of the diagonal. This subspace of $X\times X$
+is second countable by separability. Take a countable subcover
+with functionals $f_j$, padding with zeros if finite.
+
+\paragraph{The norm.}
+Set
+\[
+             N(x)^2=\norm x^2+\sum_{j=1}^\infty 2^{-j} q_{f_j}(x)^2 .
+\]
+The triangle inequality follows from that of $\ell_2$ applied to
+the nonnegative component seminorms. The norm is invariant and
+$\norm x\le N(x)\le\sqrt2\,\norm x$.
+For any seminorm $q$ and $z=(x+y)/2$,
+\[
+       q(z)^2\le ((q(x)+q(y))/2)^2\le (q(x)^2+q(y)^2)/2.
+\]
+Equality throughout forces $q(x)=q(y)=q(z)$. For a distinct pair
+the chosen subcover makes at least one of the corresponding
+inequalities strict. Summing yields
+$N(z)^2<(N(x)^2+N(y)^2)/2$, proving strict convexity.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Question.} M. Doucha,
+\href{https://arxiv.org/abs/2508.16182}{Invariant strictly convex
+renormings}, Question 7.1. Index V1849.
+\end{document}
