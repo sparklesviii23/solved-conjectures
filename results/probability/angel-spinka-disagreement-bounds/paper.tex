@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{lemma}{Lemma}
+\title{A pointwise lower bound for disagreement in multiple couplings}
+\author{Angel--Spinka question \quad / \quad 80}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} Let $f:[0,1]\to[0,1]$. Suppose that for every
+finite collection of probability laws $P_i$ on a common finite set there
+are jointly defined random variables $X_i\sim P_i$ with
+$\Prob(X_i\ne X_j)\le f(\|P_i-P_j\|_{\rm TV})$ for all distinct indices.
+Here total variation is half the $\ell^1$ distance. Then
+\[
+                        f(t)\ge\frac{2t}{1+t}\quad(0\le t\le1).
+\]
+In particular this holds if the coupling condition is imposed on all
+measurable spaces. No regularity of $f$ is required.
+
+\paragraph{Pairs of sets.}
+Fix a rational $0<a<1$. Let $n$ tend to infinity through multiples of
+the square of its denominator. Set $k=an$, $s=a^2n$ and
+$\Omega=\binom{[n]}k$. Draw $A$ uniformly in $\Omega$, then $B$ uniformly
+among the sets in $\Omega$ with $|A\cap B|=s$. Both marginals are uniform.
+We need the following estimate uniform over the choice of a function.
+
+\begin{lemma}
+For $Tg(A)=\E[g(B)\mid A]$, with uniform inner product on real functions
+on $\Omega$, the operator norm on mean-zero functions is $o(1)$.
+\end{lemma}
+\begin{proof}
+Complementing both sets replaces $a$ by $1-a$ and $s$ by
+$(1-a)^2n$, so we may assume $k\le n/2$.
+Put $N=|\Omega|$ and $D=\binom{k}{s}\binom{n-k}{k-s}$. The matrix $T$
+is symmetric with $D$ entries of value $1/D$ in each row. Thus
+$\mathrm{tr}(T^2)=N/D$. For a uniform independent second set, its
+intersection size $J$ with $A$ has mean $s$ and variance at most $k$
+by negative correlation of the inclusion indicators. The mass at $s$
+is maximal. Indeed the ratio of successive masses at $j+1$ and $j$ is
+\[
+             \frac{(k-j)^2}{(j+1)(n-2k+j+1)}.
+\]
+It decreases, exceeds one at $s-1$ and is below one at $s$, since
+$k^2=ns$. Chebyshev's inequality puts at least $3/4$ of the mass within
+$2\sqrt n$ of $s$. Thus $D/N=\Prob(J=s)\ge c/\sqrt n$.
+\newpage
+We give the multiplicity argument to explain why this trace bound
+suffices. For $0\le j\le k$ let $U_j$ be the span of
+$e_F(A)=\ind_{\{F\subseteq A\}}$ over $j$-sets $F$.
+These spaces are nested by summing over one-element extensions, and
+$U_k$ is the whole space. Also $\dim U_j=\binom nj$.
+To see this, on functions on $i$-sets let $L_i$ sum over the $i$-subsets
+of each $(i+1)$-set. With counting inner products,
+\[
+ L_i^*L_i-L_{i-1}L_{i-1}^*=(n-2i)I
+\]
+where the second term is zero for $i=0$. Off-diagonal entries cancel
+since sets differing by one exchange have one common upper and one
+common lower neighbor. The diagonal counts are $n-i$ and $i$.
+Thus $L_i$ is injective for $i<n/2$. The composite from level $j$ to
+level $k$ sends point masses to $(k-j)!\,e_F$, proving the dimension.
+
+By symmetry $Te_F(A)$ is a function only of $|A\cap F|$. Expand this
+function on $\{0,\dots,j\}$ in the triangular basis $\binom{x}{h}$,
+$0\le h\le j$. The term $\binom{|A\cap F|}{h}$ is the sum of $e_H(A)$
+over the $h$-subsets of $F$. Thus $T$ preserves $U_j$ and acts modulo
+$U_{j-1}$ by a scalar depending only on $j$. By symmetry of the matrix
+it acts by this scalar on $U_j\cap U_{j-1}^\perp$.
+
+For $j=1$ the dimension of this difference is $n-1$. For $2\le j\le k$
+it is
+\[
+ \binom nj-\binom n{j-1}=\binom nj\frac{n-2j+1}{n-j+1}
+ \ \ge\ \binom n2/n.
+\]
+Consequently each scalar outside the constant space has square at most
+$2\,\mathrm{tr}(T^2)/(n-1)=O(n^{-1/2})$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}
+Uniformly over all deterministic selectors $g(A)\in A$,
+\[
+                    \Prob(g(A)=g(B))\le\frac{a}{2-a}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Write $p_i=\Prob(g(A)=i)$ and $h_i=\ind_{\{g=i\}}$.
+By Lemma 1, with $\lambda$ the mean-zero norm,
+\[
+ \sum_i\langle h_i,Th_i\rangle
+ \le\sum_i p_i^2+\lambda\sum_i p_i(1-p_i)
+ \le\sum_i p_i^2+\lambda .
+\]
+The error is uniform even though the number of labels grows.
+\newpage
+Sort the $p_i$ in decreasing order. Their first $j$ terms sum to at most
+the probability that $A$ meets a prescribed set of $j$ labels. This is
+exactly $\sum_{i\le j}q_i$ for $q_i=\Prob(\min A=i)$.
+The $q_i$ decrease and both totals equal one. Hence
+$\sum p_i^2\le\sum q_i^2$ by summation by parts applied to
+$(q_i-p_i)(q_i+p_i)$. For each fixed $i$,
+\[
+ q_i=\frac{\binom{n-i}{k-1}}{\binom nk}\ \longrightarrow\
+ a(1-a)^{i-1}.
+\]
+The tail beyond $j$ sums to at most $(1-a)^j$, by exposing the first
+$j$ labels without replacement. Thus the sum of squares tends to
+$a^2/(1-(1-a)^2)=a/(2-a)$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+At zero the assertion is automatic. At one use two disjoint point masses.
+Fix $0<t<1$. Choose any rational $0<a<1-t$ and put
+$\theta=t/(1-a)$. For every $A\in\Omega$ introduce the law
+\[
+            P_A=(1-\theta)\delta_*+\theta\,\mathrm{Unif}(A)
+\]
+on $[n]\cup\{*\}$, with one common extra symbol. For every sampled pair
+the distance is exactly $\theta(1-s/k)=t$.
+
+Take the joint coupling supplied by the hypothesis, independently of
+the random choice of indices $A,B$. In each realization replace each
+star output for set $A$ by $\min A$. With probability one this gives
+a selector on the entire finite family. An agreement of original
+outputs either survives as a selector agreement or has both outputs
+equal to the star. The latter event has probability at most $1-\theta$.
+Averaging Lemma 2 over realizations therefore gives
+\[
+       1-f(t)\le\Prob(X_A=X_B)\le 1-\theta+\frac{a}{2-a}+o(1).
+\]
+First send $n$ to infinity for fixed $a$, then let rational $a$ increase
+to $1-t$. Since $\theta\to1$, the right side tends to $(1-t)/(1+t)$.
+Throughout, the only value of the proposed bound used was $f(t)$.
+\end{proof}
+
+\noindent\textbf{Question.} O. Angel and Y. Spinka,
+\href{https://arxiv.org/abs/1903.00632v2}{Pairwise optimal coupling of multiple random variables},
+Section 4. This note treats the pointwise disagreement question
+as stated in index entry V0696.
+\end{document}
