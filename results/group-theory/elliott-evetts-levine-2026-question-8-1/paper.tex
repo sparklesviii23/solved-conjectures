@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Aut}{\operatorname{Aut}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Intermediate automorphic growth of the first Grigorchuk group}\\[5pt]
+Elliott--Evetts--Levine, Question 8.1 \quad / \quad 140
+\end{center}
+
+\paragraph{Theorem.}
+For the first Grigorchuk group $G$ there are constants
+$c,\varepsilon>0$ such that
+\[
+           \exp(c n^\varepsilon)\le\alpha_G(n)\le\exp(o(n))
+\]
+for all sufficiently large $n$. Here $\alpha_G(n)$ counts the
+automorphism orbits meeting the word ball. This answers Question 8.1
+affirmatively. The standard tree facts needed in the argument
+are proved below to specify the role of the full automorphism group.
+
+\section{Sections and growth}
+Use the rooted tree of finite binary words and its boundary of
+infinite binary words. Let $a$ interchange the first bit and
+leave the suffix unchanged. With $(u,v)$ denoting the actions
+on the two subtrees without a root interchange, define
+\[
+ b=(a,c),\qquad c=(a,d),\qquad d=(1,b),\qquad G=\langle a,b,c,d\rangle .
+\]
+These recursions define actions by induction on word length.
+The same induction gives $b^2=c^2=d^2=bcd=1$.
+All sections lie in $G$. On either first-level subtree the projection
+of the first-level stabilizer contains all generators by using
+$b,c,d$ and their conjugates by $a$. Thus it is onto $G$.
+Iteration shows that the stabilizer of each vertex induces $G$
+on its subtree. In particular every level is transitive.
+
+Give $a,b,c,d$ respective weights $3,5,4,3$.
+A shortest weighted expression alternates $a$ with letters in
+$\{b,c,d\}$ because the latter letters form a Klein four group
+with the identity and two such letters reduce in weight.
+The section words of $b,c,d$ have combined weights $7,6,5$.
+Each is at most $7/8$ of the corresponding letter weight plus
+a paired $a$ weight, with the factor applied to the sum.
+The sections of $a$ are trivial. Concatenation may interchange
+the two section words and cannot increase the sum of their
+lengths beyond the sum of these bounds. At most one letter
+from $\{b,c,d\}$ is unpaired. The sum of the two section lengths
+for an element of weighted length at most $n$ is at most
+$7n/8+7$.
+
+Let $B(n)$ be the weighted ball size and $\lambda=\limsup
+n^{-1}\log B(n)$, which is finite. For any $\delta>0$,
+$B(i)\le C_\delta\exp((\lambda+\delta)i)$ for every $i$.
+The root permutation and two sections determine the element. Hence
+\[
+ B(n)\le 2\sum_{i+j\le 7n/8+7} B(i)B(j)
+ \le O_\delta((n+1)^2)\exp((\lambda+\delta)(7n/8+7)).
+\]
+It follows that $\lambda\le7\lambda/8$, so $\lambda=0$.
+Ordinary word balls are contained in weighted balls of five times
+the radius. This proves the upper bound.
+
+\section{Independent actions on subtrees}
+Let $x=(ab)^2=(ca,ac)$, using rightmost action first,
+and let $K$ be its normal closure. It lies in the first-level
+stabilizer. It has finite index: in the quotient $b$ commutes
+with $a$ and is central, $c=bd$, and $(ad)^4=1$ already in $G$
+since $(ad)^2=(b,b)$. The quotient thus has order at most 16.
+
+With $[g,h]=g^{-1}h^{-1}gh$ one has
+\[
+ [x,d]=(1,[ac,b])=(1,cxc)\in K.
+\]
+Conjugate using an element with section $c$ on the right, and
+then use arbitrary sections and $a$. Normality now gives
+$(K,1),(1,K)\le K$. In particular the subgroup
+$K_v$ acting by $K$ inside a vertex $v$ and trivially elsewhere
+exists for every $v$. The group $K$ is nonabelian since $x$ moves
+a level-two vertex and conjugates its nontrivial copy of $K$
+to a disjoint subtree.
+
+For each level $j$, the direct product $H_j$ of these copies
+has finite index in $G$. Indeed the level stabilizer has finite
+index and embeds by sections in $G^{2^j}$ with image containing
+$K^{2^j}$. Conjugation by $g\in G$ maps $K_v$ onto $K_{g(v)}$
+by normality of $K$ and the section description.
+
+\section{Why abstract automorphisms respect the tree}
+A cylinder $[v]$ is the boundary set of words with prefix $v$.
+Every finite-index subgroup $H$ of $G$ has noncommuting elements
+supported inside each cylinder. To see this, take the kernel $N$
+of the action on the finite coset space $G/H$. Inside the cylinder
+choose more disjoint deeper cylinders than $|G/N|^2$. Place a
+fixed noncommuting pair of $K$ in each. Two pairs have identical
+respective images in $G/N$. The two quotients of corresponding
+elements lie in $N$ and still fail to commute on the first of
+those two cylinders.
+
+For a subgroup let its support mean the union of the boundary
+points moved by its elements. This is open.
+Commuting normal subgroups $A,B$ of $H$ have disjoint supports.
+Otherwise take $g\in A$ and $h\in B$ moving the same point.
+There is a small cylinder $U$ about it disjoint from $gU$ and
+from $hU$. Take noncommuting $p,q\in H$ supported in $U$.
+The element $gpg^{-1}p^{-1}$ lies in $A$, equals $p^{-1}$ on $U$
+and acts trivially outside $U\cup gU$. Its commutator with $q$
+is a nonidentity member of $A$ supported in $U$. It cannot commute
+with $h$, a contradiction.
+
+Fix an arbitrary abstract automorphism $\theta$ of $G$.
+The supports of $\theta(K_v)$ on a fixed level $j$ are pairwise
+disjoint nonempty open sets by the preceding argument with
+$H=\theta(H_j)$. Their union is the support of $H$.
+It is the whole boundary: $H$ contains a finite-index normal
+subgroup with nonempty open invariant support, and every boundary
+orbit is dense by level transitivity. Thus these sets partition
+the boundary. They refine according to the tree since
+$K_{vi}\le K_v$. The partitions are permuted by $G$ since
+$\theta$ is onto.
+
+There is only one unordered partition of the boundary into two
+nonempty open sets permuted by $G$. Indeed the ray $111\cdots$
+is fixed by $b,c,d$. They must each fix both sets.
+The action on the two sets is transitive by density, so $a$
+interchanges them. The resulting permutation action therefore
+agrees with that on the first bit. On the dense orbit of this ray
+the sets agree with first-bit cylinders after choosing their order,
+and both sets are also closed. Apply the same argument recursively
+in each cylinder using surjectivity of the vertex stabilizer
+on its subtree. It follows that
+\[
+              \operatorname{supp}(\theta(K_v))=[\sigma(v)]
+\]
+for a rooted tree automorphism $\sigma$. Conjugating these
+subgroups by $\theta(g)$ gives
+$\theta(g)\sigma(v)=\sigma(g(v))$ for every vertex.
+Consequently $\theta(g)=\sigma g\sigma^{-1}$.
+
+\section{Counting types}
+Start with two members $1,x$ of $K$ in different tree conjugacy
+classes. At each step take $(u,v)$ for each unordered pair
+with repetition from the preceding list. All such elements
+belong to $K$. Two elements of this form can be conjugate
+in the rooted tree group only if their unordered section
+conjugacy classes agree, as follows by restricting a conjugator
+to the two subtrees. Thus the list sizes satisfy
+\[
+          M_0=2,\qquad M_{j+1}=M_j(M_j+1)/2.
+\]
+In particular $\log(M_j/2)\ge2^{j-1}\log(3/2)$ for $j\ge1$.
+By the support argument these are distinct automorphic orbits.
+
+As $K$ has finite index, it has a finite generating set by Schreier's
+lemma. In this word metric the homomorphisms $u\mapsto(u,1)$
+and $u\mapsto(1,u)$ are Lipschitz with a common constant $L\ge1$,
+by bounding generator images. Thus every element of list $j$ has
+$G$-length at most $C(2L)^j$, absorbing the change of generators
+in $C$. Taking $j=\lfloor\log_{2L}(n/C)\rfloor$ proves the lower
+bound with $\varepsilon=\log_{2L}2$. Both bounds persist under a
+change of finite generators. \hfill$\square$
+
+\medskip\noindent\small
+Source: L. Elliott, A. Evetts and A. Levine,
+\emph{Counting automorphic orbits in finitely generated groups},
+\href{https://arxiv.org/abs/2604.18104}{Question 8.1}.
+\end{document}
