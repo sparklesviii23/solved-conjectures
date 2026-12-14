@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}\newtheorem{definition}[theorem]{Definition}
+\title{A coalgebraic interpretation of the spectral-dependent Yang--Baxter equation (13) of Iantovics and Nichita}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 14, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Section 6 of Iantovics and Nichita (Axioms 2021) asks how to interpret the spectral-dependent Yang--Baxter equation (13) in the representative coalgebra $C_\alpha$ spanned by $c,s$ with $\Delta(c)=c\otimes c+\alpha\, s\otimes s$ and $\Delta(s)=c\otimes s+s\otimes c$. The dual algebra $C_\alpha^{*}$ is $k[Y]/(Y^2-\alpha)$. Pseudo-trigonometric pairs $(c(z),s(z))$ are the same as monoid maps $z\mapsto \mathrm{ev}_z$ into $C_\alpha^{*}$. For $Y_1,Y_2$ with $Y_i^2=\alpha$ we prove the identity
+$\mathrm{LHS}(13)-\mathrm{RHS}(13)=s(z)s(w)s(z+w)\,\Omega$, where $\Omega=Y_1Y_2Y_1-Y_2Y_1Y_2+\alpha(Y_1-Y_2)$. Hence, for every nondegenerate pair, (13) holds exactly in representations of the six-dimensional algebra $C_\alpha^{*}\star C_\alpha^{*}/(\Omega)$. This algebra is the $0$-Hecke algebra $H_3(0)$ for $\alpha\ne0$ and the nil-Coxeter algebra of $S_3$ for $\alpha=0$. The commutation hypothesis (12) of the paper's Theorem 5 is sufficient but not necessary, and an explicit $4\times4$ example shows this.
+\end{abstract}
+
+\section{The coalgebra and its dual}
+Let $k$ be a field, $\alpha\in k$, and $C_\alpha$ the coalgebra with basis $c,s$, $\Delta(c)=c\otimes c+\alpha s\otimes s$, $\Delta(s)=c\otimes s+s\otimes c$, $\varepsilon(c)=1$, $\varepsilon(s)=0$ \cite[\S6]{IN}. Its dual algebra under convolution $f*g=(f\otimes g)\circ\Delta$ has unit $\varepsilon=c^{*}$, and $Y:=s^{*}$ satisfies $Y*Y=\alpha\varepsilon$. Thus $C_\alpha^{*}\cong k[Y]/(Y^2-\alpha)$.
+
+Let $(G,+)$ be a commutative monoid, for example $(\mathbb C,+)$. For functions $c,s:G\to k$, put $\mathrm{ev}_z=c(z)\varepsilon+s(z)Y\in C_\alpha^{*}$. Then $z\mapsto\mathrm{ev}_z$ is a monoid map into $(C_\alpha^{*},*)$ exactly when
+\[c(z+w)=c(z)c(w)+\alpha s(z)s(w),\quad s(z+w)=s(z)c(w)+c(z)s(w),\quad c(0)=1,\ s(0)=0 .\]
+These are the identities of Theorem 6(i) in \cite{IN}. Equivalently, $c\mapsto c(\cdot)$, $s\mapsto s(\cdot)$ is a coalgebra map from $C_\alpha$ to the representative functions on $G$, with $\Delta f(z,w)=f(z+w)$. If $\rho:C_\alpha^{*}\to A$ is an algebra map with $\rho(Y)=J$, then $R(z)=\rho(\mathrm{ev}_z)=c(z)I+s(z)J$. This is formula (14) of \cite{IN}. For $\alpha=\beta^2$ and $(c,s)=(\cosh\beta z,\beta^{-1}\sinh\beta z)$ it is $e^{zJ}$.
+
+\section{The obstruction element}
+Let $A$ be any $k$-algebra and $Y_1,Y_2\in A$ with $Y_1^2=Y_2^2=\alpha$. Put $R_i(z)=c(z)+s(z)Y_i$. Equation (13) of \cite{IN} is
+\begin{equation}\tag{13}
+R_1(z)R_2(z+w)R_1(w)=R_2(w)R_1(z+w)R_2(z),
+\end{equation}
+with $Y_1=J\otimes I'$ and $Y_2=I'\otimes J$.
+\begin{theorem}\label{t:main}
+For every pair $(c,s)$ satisfying the addition law, and all $z,w\in G$,
+\[R_1(z)R_2(z+w)R_1(w)-R_2(w)R_1(z+w)R_2(z)=s(z)\,s(w)\,s(z+w)\,\Omega,\qquad \Omega=Y_1Y_2Y_1-Y_2Y_1Y_2+\alpha(Y_1-Y_2).\]
+\end{theorem}
+\begin{proof}
+Expand both products in the alternating words $1,Y_1,Y_2,Y_1Y_2,Y_2Y_1,Y_1Y_2Y_1,Y_2Y_1Y_2$, using $Y_i^2=\alpha$. The coefficients of $1$, $Y_1Y_2$ and $Y_2Y_1$ agree. The coefficient of $Y_1$ in the difference is $c(z+w)s(z+w)-c(z)c(w)s(z+w)=\alpha s(z)s(w)s(z+w)$, by the addition law for $c$. The coefficient of $Y_2$ is its negative, and the coefficients of $Y_1Y_2Y_1$ and $Y_2Y_1Y_2$ are $\pm s(z)s(w)s(z+w)$. \texttt{replay.py} checks the full expansion symbolically.
+\end{proof}
+\begin{corollary}[Exact form of (13)]\label{c:exact}
+Call $(c,s)$ \emph{nondegenerate} if $s(z)s(w)s(z+w)\ne0$ for some $z,w$. This holds for all nonzero continuous solutions on $\mathbb C$, including $\beta^{-1}\sinh\beta z$ and $s(z)=z$. For a nondegenerate pair, (13) holds for all $z,w$ if and only if $\Omega=0$, that is
+\[J_{12}J_{23}J_{12}+\alpha J_{12}=J_{23}J_{12}J_{23}+\alpha J_{23}.\]
+For a degenerate pair, (13) holds for every $J$ with $J^2=\alpha I$.
+\end{corollary}
+
+\section{The universal algebra}
+Let $\mathcal B_\alpha=k\langle Y_1,Y_2\rangle/(Y_1^2-\alpha,\ Y_2^2-\alpha,\ \Omega)$, the quotient of the free product $C_\alpha^{*}\star C_\alpha^{*}$ by $\Omega$.
+\begin{theorem}\label{t:univ}
+(a) If $\alpha=\beta^2$ with $0\ne\beta\in k$, then $P_i=\tfrac12(1+\beta^{-1}Y_i)$ are idempotents, $\Omega=8\beta^3(P_1P_2P_1-P_2P_1P_2)$, and $\mathcal B_\alpha$ is the $0$-Hecke algebra $H_3(0)$: $P_i^2=P_i$, $P_1P_2P_1=P_2P_1P_2$.
+(b) If $\alpha=0$, then $\mathcal B_0$ is the nil-Coxeter algebra of $S_3$: $Y_i^2=0$, $Y_1Y_2Y_1=Y_2Y_1Y_2$.
+(c) In both cases $\dim\mathcal B_\alpha=6$, with basis $1,g_1,g_2,g_1g_2,g_2g_1,g_1g_2g_1$.
+\end{theorem}
+\begin{proof}
+(a) and (b) are direct substitutions. For (c), the braid relation gives $g_1g_2g_1g_2=g_1(g_2g_1g_2)=g_1^2g_2g_1$, which is $g_1g_2g_1$ in case (a) and $0$ in case (b). So the six words span. The regular representation on $k[S_3]$ satisfies the relations. In case (a) it is $g_i\cdot w=ws_i$ if $\ell(ws_i)>\ell(w)$ and $w$ otherwise; in case (b), $0$ otherwise. In this representation the six words are linearly independent.
+\end{proof}
+\begin{corollary}[Coalgebraic interpretation of (13)]
+Let $(c,s)$ be nondegenerate, viewed as a monoid map $G\to C_\alpha^{*}$. Let $\rho_1,\rho_2:C_\alpha^{*}\to A$ be algebra maps with $\rho_1(Y)=J\otimes I'$ and $\rho_2(Y)=I'\otimes J$. Then (13) holds for $R=\rho(\mathrm{ev})$ if and only if $\rho_1,\rho_2$ factor through one representation of $\mathcal B_\alpha$, that is $H_3(0)$ or the nil-Coxeter algebra. Dually, the matrix coefficients of such a representation are elements of the six-dimensional coalgebra $\mathcal B_\alpha^{*}$. The two inclusions $C_\alpha^{*}\to\mathcal B_\alpha$ give coalgebra surjections $\mathcal B_\alpha^{*}\to C_\alpha$.
+\end{corollary}
+\begin{remark}
+Hypothesis (12) of \cite[Theorem 5]{IN}, $[J_{12},J_{23}]=0$, gives $J_{12}J_{23}J_{12}=\alpha J_{23}$ and $J_{23}J_{12}J_{23}=\alpha J_{12}$, so $\Omega=0$. It corresponds to the four-dimensional commutative quotient $C_\alpha^{*}\otimes C_\alpha^{*}$ of $\mathcal B_\alpha$. Condition (12) is not necessary. On $V=k^2$ take $p=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $p'=\begin{pmatrix}0&0\\1&1\end{pmatrix}$, $P=p\otimes p'$ and $J=\beta(2P-I)$. Then $J^2=\beta^2I$ and $[J_{12},J_{23}]\neq0$, but $\Omega=0$, so $R(z)=e^{zJ}$ solves (13). \texttt{replay.py} checks this example and a control example with $\Omega\ne0$, where (13) fails.
+\end{remark}
+\begin{remark}
+Theorem 10 and Remark 13 of \cite{IN} present a second coalgebra, with $A^3=I$. That coalgebra is not treated here.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{IN} L.~B.~Iantovics, F.~F.~Nichita, On the colored and the set-theoretical Yang--Baxter equations, Axioms 10 (2021), 146, doi:10.3390/axioms10030146.
+\bibitem{N} P.~N.~Norton, $0$-Hecke algebras, J.\ Austral.\ Math.\ Soc.\ Ser.\ A 27 (1979), 337--357.
+\bibitem{FS} S.~Fomin, R.~P.~Stanley, Schubert polynomials and the nil-Coxeter algebra, Adv.\ Math.\ 103 (1994), 196--207.
+\bibitem{M} S.~Majid, Foundations of Quantum Group Theory, Cambridge University Press, 1995.
+\end{thebibliography}
+\end{document}
