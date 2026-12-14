@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The trace span of words in two generic matrices\\of size two}
+\author{De Lazzari--Motwani--Seynnaeve, Conjecture 3.8 \quad / \quad 125}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $W_{a,b}$ be the complex linear span of traces of words with
+$a$ copies of the generic $2\times2$ matrix $A$ and $b$ copies of a
+second independent generic matrix $B$. For $d=a+b\ge1$ put
+$W_d=\bigoplus_{a+b=d}W_{a,b}$. Then
+\[
+ \dim W_d=
+ \begin{cases}
+ (d^4-4d^2+192d+192)/192& d\text{ even},\\
+ (d^4-10d^2+192d+201)/192& d\text{ odd}.
+ \end{cases}
+\]
+The direct sum is justified by the distinct bidegrees. This gives
+the proposed dimension of the span of uniform matrix product states
+by \cite[Observation 3.1]{S}.
+
+\section{The five scalar parameters}
+Write $A=xI+U,\ B=yI+V$ with $U,V$ traceless. By Cayley--Hamilton
+and polarization there are scalar polynomials $p,q,r$ such that
+\[
+ U^2=pI,\quad V^2=qI,\quad UV+VU=2rI .
+\]
+The ring $R=\C[x,y,p,q,r]$ is polynomial in the indicated
+generators. Indeed $x,y$ are free scalar parts, and for arbitrary
+$p\ne0,q,r$ one may take
+\[
+ U=\begin{pmatrix}u&0\\0&-u\end{pmatrix},\qquad
+ V=\begin{pmatrix}r/u&1\\q-r^2/p&-r/u\end{pmatrix},
+ \qquad u^2=p .
+\]
+The bidegrees of these five parameters are $(1,0),(0,1),(2,0)$,
+$(0,2),(1,1)$, respectively. Write $R_{a,b}$ for the indicated
+piece, zero if an index is negative.
+
+Set $C=[A,B]=UV-VU$ and $\Delta=4(r^2-pq)$. The relations give
+\[
+ CU=-UC,\qquad CV=-VC,\qquad C^2=\Delta I .
+\]
+Every word is an $R$-linear combination of $I,U,V,C$. In fact
+one can move $V$ past $U$ by $VU=2rI-UV$, reduce squares, and
+use $UV=rI+C/2$. These reductions preserve bidegree.
+
+\section{An exact description of each weight}
+We claim
+\begin{equation}\label{weight}
+ W_{a,b}=\C\,\tr(A^a B^b)\ \oplus\ \Delta R_{a-2,b-2}.
+\end{equation}
+An adjacent swap changes the trace by $\pm\tr(CZ)$, by cyclicity,
+where $Z$ is the product of the other letters in cyclic order.
+The traces of $C,CU,CV$ vanish, and $\tr(C^2)=2\Delta$.
+Thus every such difference lies in $\Delta R_{a-2,b-2}$ by the
+reduction above. Sorting the word gives the inclusion from left
+to right. The first line is independent of the second summand
+by specializing $A,B$ to scalar matrices.
+
+For the converse it is essential to obtain ordinary linear
+combinations of words. Suppose $H=fC$ is already such a combination
+for a bihomogeneous scalar polynomial $f$. Then
+\[
+ \frac{AH+HA}{2}=xH,\qquad
+ \frac{[A,[A,H]]}{4}=pH ,
+\]
+using anticommutation with $U$. The corresponding expressions
+with $B$ give $yH,qH$. Also
+\[
+ \frac{[A,[B,H]]}{4}=rH,
+\]
+because $[B,H]=2VH$ and $[U,VH]=(UV+VU)H$.
+Each operation appends the correct numbers of letters. Starting
+at $C=AB-BA$ proves by induction that $fC$ is a linear combination
+of words of its own bidegree for every monomial $f$ of $R$.
+Multiplying once more by $C$ and taking the trace yields
+$2\Delta f$. This proves \eqref{weight}.
+
+\section{Counting}
+Since $\Delta$ is nonzero, fixing the exponent $j$ of $r$ in
+\eqref{weight} gives the weight formula
+\[
+ \dim W_{a,b}=1+
+ \sum_{j=0}^{\min(a,b)-2}
+      \left\lfloor\frac{a-j}{2}\right\rfloor
+      \left\lfloor\frac{b-j}{2}\right\rfloor ,
+\]
+with empty sums zero. Indeed each floor counts possible exponents
+of the corresponding pure quadratic generator. The exponents of
+$x,y$ are then forced. This is symmetric in the two weights.
+
+For the total dimension, the generators have two weights one and
+three weights two. Thus
+\[
+ \dim W_d=d+1+[z^{d-4}]\frac1{(1-z)^2(1-z^2)^3}.
+\]
+Write $d=2l+e$ with $e\in\{0,1\}$. In total quadratic exponent
+$j$ the coefficient counts $\binom{j+2}2(2l+e-3-2j)$ monomials.
+Summing for $0\le j\le l-2$ gives
+\[
+ \dim W_d=d+1+(2l+e-3)\binom{l+1}3-6\binom{l+1}4,
+\]
+by $j\binom{j+2}2=3\binom{j+2}3$. The formula is valid also
+for $l<2$ with the usual zero binomials. Expansion gives the
+two stated polynomials. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{S} C. De Lazzari, H. J. Motwani and T. Seynnaeve,
+\emph{The Linear Span of Uniform Matrix Product States},
+SIGMA 18 (2022), 099,
+\href{https://doi.org/10.3842/SIGMA.2022.099}{Conjecture 3.8}.
+\end{thebibliography}
+\end{document}
