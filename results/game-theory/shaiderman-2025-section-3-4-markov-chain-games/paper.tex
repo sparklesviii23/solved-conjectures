@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\osc}{\operatorname{osc}}
+\title{A linear discount bound for zero-sum Markov-chain games}
+\author{Shaiderman, Section 3.4 \quad / \quad 98}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.}
+Let $M$ be an irreducible aperiodic transition matrix on $d\ge2$
+states, with stationary distribution $\pi$. Set
+\[
+ \tau=\min\{t\ge1:\max_i\|M^t(i,\cdot)-\pi\|_{\TV}\le1/4\},
+ \qquad l=\lceil\log_2(4d)\rceil .
+\]
+Use total variation equal to half the $\ell_1$ distance. For all
+finite zero-sum games of the stated information structure, with
+exogenous transition $M$ and payoffs in $[0,1]$, the normalized
+discounted values converge uniformly to a constant $V_\infty$.
+For $0<\delta<1$,
+\[
+ \frac{1-\delta^\tau}{8}
+ \ \le\ \sup_{\text{games with }M}\ \sup_q
+           |V_\delta(q)-V_\infty|
+ \ \le\ \min\{1,(l+1)(1-\delta)\tau\}.                         \tag{1}
+\]
+Thus at fixed state count the sharp order is
+$\min\{1,(1-\delta)\tau\}$, since $1-\delta^\tau\ge
+1-\exp(-(1-\delta)\tau)$. No logarithmic loss in the discount
+parameter is required. The bounds leave a factor of order $\log d$
+when the state count varies. A different payoff range multiplies
+the bounds by its length. With one state the error is zero.
+
+\paragraph{Public beliefs.}
+Player 1 observes the state and maximizes. Actions are simultaneous
+and then public. Only player 1 observes the payoff. Write $q$ for
+the current public law and $a$ for a prescription, that is, a
+distribution on player 1's actions for each state. Let $r(q,a)$
+be the minimum current expected reward over responses of player 2.
+Let $K_{q,a}$ be the law of the next public belief obtained by
+conditioning the state on the observed first action, then applying
+$M$. The simultaneous second action conveys no state information.
+In particular $\int p\,dK_{q,a}(p)=qM$.
+
+With weights $(1-\delta)\delta^t$ starting at zero, $V_\delta$ is
+the fixed point of the monotone sup-norm contraction
+\[
+  (T_\delta v)(q)=\sup_a
+      \left\{(1-\delta)r(q,a)+\delta\int v(p)\,dK_{q,a}(p)\right\}.
+\]
+Indeed in a finite truncation fix the informed strategy first.
+The best response can minimize the current payoff and optimize
+in each public continuation. For an upper bound each continuation
+pays at most its value. Private past observations can be simulated
+conditional on the new state and public history since future states
+use only the current state. Conversely, after a prescribed first
+move player 1 can play an optimal continuation for each observed
+action pair. This proves the recursion by backward induction.
+The omitted discounted tail is uniformly bounded by its mass.
+The value is concave in the prior: for a mixture the informed player
+can sample the component conditional on the initial state and use
+its strategy against any fixed opponent.
+
+\paragraph{A causal comparison.}
+For two initial laws $q,q'$ let $X$ be the real chain with law $q$.
+Player 1 samples a fictitious $Y_0$ using a maximal coupling
+conditional on $X_0$, so $Y_0$ has law $q'$ and mismatch probability
+$\|q-q'\|_{\TV}$. Until the chains meet, use independent transitions,
+then use the same transitions. This is feasible online: after a
+meeting copy the observed state, otherwise sample a transition for
+$Y$ independently. Play a strategy for prior $q'$ on the fictitious
+states and actual public actions, computing fictitious payoffs as
+needed. Against any opponent the fictitious play has exactly its
+ordinary law under $q'$, because the opponent observes only the
+actions and the fictitious transitions have kernel $M$ conditional
+on the joint past. The real and fictitious rewards differ by at
+most one before meeting and coincide thereafter.
+
+Two independent chains from any states have probability at least
+$1/(4d)$ of agreeing after $\tau$ steps. Indeed the endpoint laws
+$p,p'$ have total variation distance at most $1/2$, so
+\[
+           \sum_i p_i p'_i\ge\sum_i\min(p_i,p'_i)^2
+                  \ge (1-\|p-p'\|_{\TV})^2/d.
+\]
+Meeting by that time is at least as likely, and joining the chains
+at their first meeting does not change its time. Repeating in
+blocks bounds the mean time to meet after an initial mismatch by
+$4d\tau$. Compare near-optimal strategies in both directions to get
+\[
+         |V_\delta(q)-V_\delta(q')|
+           \le (1-\delta)4d\tau\,\|q-q'\|_{\TV}.               \tag{2}
+\]
+
+\paragraph{Reducing the state-count factor.}
+The informed player can hide the state by using a constant action
+for $h$ stages. For an upper bound, use concavity at the public
+belief after those stages, whose expectation is $qM^h$. Thus
+\[
+    \delta^h V_\delta(qM^h)\le V_\delta(q)
+    \le 1-\delta^h+\delta^h V_\delta(qM^h).
+\]
+The contraction coefficient of $M^\tau$ in total variation is at
+most $1/2$. This follows by coupling equal initial states identically
+and using the pairwise row distance bound for unmatched states.
+Consequently any two laws after $h=l\tau$ steps are within $2^{-l}$.
+Applying (2) to these laws gives
+\[
+ \osc V_\delta\le 1-\delta^h+\delta^h(1-\delta)4d\tau\,2^{-l}
+                         \le (l+1)(1-\delta)\tau .             \tag{3}
+\]
+
+\paragraph{Locating the limit.}
+Let $m_\delta=\inf V_\delta$ and $b_\delta=\sup V_\delta$.
+For $\delta<\beta<1$ put
+$c=\delta(1-\beta)/(\beta(1-\delta))$. For any constant $a$ the
+fixed point equation gives
+\[
+ T_\beta(c V_\delta+(1-c)a)-(c V_\delta+(1-c)a)
+              =(1-\beta)(1-c)(V_\delta-a).
+\]
+Taking $a=m_\delta,b_\delta$ and iterating the contraction sandwiches
+$V_\beta$ in $[m_\delta,b_\delta]$. These nested intervals shrink
+to a point by (3), proving the upper bound in (1).
+
+\paragraph{Lower bound for each kernel.}
+Give player 1 a single action. Player 2 can choose any subset $S$
+of states. In state $i$ let the payoff be
+$(1+\pi(S)-\mathbf 1_{\{i\in S\}})/2$. No information ever reaches
+player 2, so the minimized expected reward at time $t$ is
+$(1-\|qM^t-\pi\|_{\TV})/2$. The limiting value is $1/2$ by mixing.
+Some initial state has distance greater than $1/4$ at time $\tau-1$,
+also when $\tau=1$ since $d\ge2$. Distance from stationarity is
+nonincreasing, so the first $\tau$ rewards alone account for an
+error at least $(1-\delta^\tau)/8$. This proves (1).
+\hfill$\square$
+
+\smallskip\noindent\textbf{Question.} D. Shaiderman,
+\href{https://arxiv.org/abs/2512.06794}{On the Monotonicity and Rate
+of Convergence of the Markovian Persuasion Value}, \S3.4, Theorem 5.
+Index V0790.
+\end{document}
