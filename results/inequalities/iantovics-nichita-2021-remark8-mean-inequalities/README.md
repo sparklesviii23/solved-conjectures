@@ -5,7 +5,7 @@
 - **Original Open Question:** "It is an open problem to generalize the above inequalities" (Remark 8). The proposed generalization is log₃(3^∛(ab) + 3^∛(bc) + 3^∛(ca) − 3^∛a − 3^∛b − 3^∛c + 1) ≤ ∛(abc) ≤ (a+b+c)/3 ≤ log_∛3(∛3^a + ∛3^b + ∛3^c) − 3 for all a, b, c > 0.
 - **Result Summary:** The three-variable lower bound fails at (1/8, 8, 8). The first inequality of Theorem 4 fails at a = b = 1. Both lower bounds become sharp and true on [1, ∞)ⁿ for every n, with constant ±B in place of ±1 and equality if and only if min aᵢ = 1. The right-hand inequalities hold for every n ≥ 2, with equality if and only if all variables are equal.
 - **Keywords:** László Barna Iantovics, Laszlo Barna Iantovics, Florin Felix Nichita, Iantovics Nichita, On the Colored and the Set-Theoretical Yang–Baxter Equations, 10.3390/axioms10030146, Axioms 2021, Theorem 4, Remark 8, exponential mean inequality, geometric mean, arithmetic mean, log-sum-exp, inclusion–exclusion inequality, mixed difference, absolutely monotone function, Touchard polynomials, counterexample, UMFST, George Emil Palade University of Medicine Pharmacy Science and Technology of Târgu Mureș, Targu Mures.
-- **Remaining open subcase:** the exact region of (0, ∞)³ where the printed Remark 8 bound holds. It contains [1, ∞)³ and excludes (1/8, 8, 8).
+- **Remaining open subcase:** none of the three requested items. A further question outside the source problem remains: the exact validity region of the printed (false) bound in (0, ∞)³. That region contains [1, ∞)³, excludes (1/8, 8, 8), and also contains some points with all cube roots below 1.
 
 ## Results
 
