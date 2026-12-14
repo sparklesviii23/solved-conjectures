@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\pos}{\operatorname{Pos}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Triangle-free chord diagrams with one terminal chord}\\[5pt]
+Nabergall, Conjecture 8.9 \quad / \quad 139
+\end{center}
+
+\paragraph{Theorem.}
+Let $c_m$ count pairings of $2m$ linearly ordered positions
+with no three pairwise crossing chords and exactly one chord
+that crosses no later-opening chord. For all $m\ge3$,
+\[
+ c_m=\frac{24}{D_m}\sum_{j=0}^{m-1}
+ \binom{m-1}{j+2}\binom{m+1}{j}\binom{m+j+1}{j+1},
+ \qquad D_m=(m-2)(m-1)^2m(m+1).
+\]
+
+\section{The largest entry of a tableau}
+At each gap list the currently open chords in decreasing order of
+their closing positions. Form the row-insertion tableau of the word
+of their opening positions in that order. By the Schensted theorem
+its number of rows is the longest decreasing subsequence length.
+Such a subsequence consists of pairwise crossing chords since
+they all span the gap. Conversely a pairwise crossing triple
+spans a common gap and yields such a subsequence.
+Thus at most two rows are allowed.
+
+On opening a chord, add its label as a new largest entry in an
+outer corner. Indeed, deleting the largest entry of an insertion
+tableau gives the tableau of the word without that letter.
+This also follows from row bumping, since the largest letter
+never affects the route of smaller letters after it is displaced.
+On closing a chord, perform reverse row insertion at a removable
+corner, ejecting its opening label. This inverts insertion of the
+last letter of the current word. Conversely a sequence of legal
+shape moves starting and ending empty reconstructs the pairing
+by these rules. To see the inverse, read the reconstructed moves
+backwards. A reversed close inserts the ejected label and a reversed
+open deletes the largest label. These give exactly the tableaux
+of the ordered words above.
+
+A close is terminal exactly when it ejects the current largest label.
+The final close always does. Before that close, a deletion in the top
+row is allowed only if the largest entry lies in the second row.
+It then stays in that row. A deletion in the second row is always
+allowed: it ejects a smaller top-row entry and the maximum ends in
+the top row. A new entry puts the maximum in its own row.
+
+\section{The boundary terms}
+Start after the first opening and stop before the last closing.
+Give each additional opening weight $z$, and each close weight one.
+Write $u^i v^j$ for the current two row lengths $i\ge j\ge0$.
+Let $A,B$ count paths with no terminal close so far, according as
+the maximum is in row one or two. Put $G=A+B$, $G_0(u)=G(u,0)$,
+and let $T$ be the diagonal terms $i=j$ of $G$. No path here
+can return to the empty tableau. Thus the diagonal is wholly in $B$.
+Coefficients of $z$ are polynomials in $u,v$. The desired count is
+\[
+                   c_m=[z^{m-1}u^1v^0]G .
+\]
+The rules just proved give
+\begin{align*}
+ A&=u+zuG+v^{-1}(G-G_0),\\
+ B&=zv(G-T)+u^{-1}(B-T).
+\end{align*}
+For the second equation a bottom addition and a top deletion both
+require a strict inequality of row lengths.
+Elimination gives
+\[
+ K G=(1-1/u)(u-G_0/v)-(zv+1/u)T,\qquad
+ K=(1-1/u)(1-1/v)-z(u+v-1).
+\]
+Multiply by $u$, subtract the version with $u,v$ interchanged and
+multiply by $uv$. The diagonal term cancels, giving
+\begin{align*}
+ uvK\big(uG(u,v)-vG(v,u)\big)
+ &=uv(u-v)(u+v-1)-J(u)+J(v),\\
+ J(u)&=u(u-1)G_0(u).
+\end{align*}
+
+\section{Five substitutions}
+Set $u=1+a,\ v=1+b$, and write
+\[
+ s=1+a+b,\quad P=\frac{(1+a)(1+b)s}{ab},\quad
+ Q(a,b)=(1+a)G(1+a,1+b)-(1+b)G(1+b,1+a).
+\]
+Then $uvK=ab(1-zP)$. Use the following cyclic list:
+\[
+             a,\quad b,\quad (1+b)/a,\quad s/(ab),\quad (1+a)/b .
+\]
+Write $\sum_{(x,y)}$ for the five consecutive ordered pairs, including
+the wraparound pair. Successive pairs obey $(x,y)\mapsto(y,(1+y)/x)$,
+which preserves $P$. Sum the preceding equation over the list.
+The $J$ terms telescope, so
+\[
+  \sum_{(x,y)}xy Q(x,y)=\frac{R}{1-zP},
+  \qquad R=\sum_{(x,y)}(1+x)(1+y)(x-y)(1+x+y).
+\]
+On the left only $abQ(a,b)$ has monomials with both exponents
+strictly positive. For the next two pairs the powers of $a$
+are nonpositive, and for the last two the powers of $b$ are
+nonpositive. The polynomial property of $Q$ at each order justifies
+this extraction. Thus $[z^{m-1}]abQ$ is the strictly positive
+part in both variables of $RP^{m-1}$.
+
+After dividing that part by $ab$, take $[u^2v^0]$ with
+$a=u-1,\ b=v-1$. The second term of $Q$ has a factor $v$ and
+does not contribute. A monomial $a^i b^j$ before the division
+receives weight $(-1)^{i+j}\binom{i-1}{2}$ for $i\ge3,\ j\ge1$,
+and zero otherwise. Equivalently, using the expansions at infinity,
+\[
+              c_m=\CT_{a,b}\frac{RP^{m-1}}{(1+a)^3(1+b)}.        \tag{1}
+\]
+Here and below $\CT$ takes the coefficient with both exponents zero.
+
+\section{A finite polynomial certificate}
+Direct expansion gives $R=PS$ where
+\[
+ S=-\frac{(a-b)(a-b^2+1)(a^2-b-1)(ab-a-1)(ab-b-1)}{a^3b^3}.
+\]
+Put
+\[
+ W=\frac{P^m}{(1+a)^3(1+b)s},\quad
+ L=D_m S s-24 b^3(1+a)^2(1+b)^2,\quad
+ E_a=a\partial_a,\quad E_b=b\partial_b.
+\]
+For $m\ge3$ the weight $W$ is a Laurent polynomial.
+The appendix specifies two explicit Laurent polynomials $U,V$.
+They certify the identity
+\begin{align*}
+ m(m+2)(m+3)L
+  ={}&(1+a)s(E_a U-mU)+(m-2)a s U+ma(1+a)U\\
+     &+(1+b)s(E_b V-mV)+mb s V+mb(1+b)V .             \tag{2}
+\end{align*}
+This is an integer polynomial calculation with $m$ indeterminate.
+For a direct verification, multiply each table term $a^i b^j m^h$
+by the row coefficient and the following factor, then collect:
+\[
+ \begin{array}{ll}
+ U:&(i-m)(1+a)s+(m-2)a s+ma(1+a),\\
+ V:&(j-m)(1+b)s+mb s+mb(1+b).
+ \end{array}
+\]
+The sum minus the expanded left side has all coefficients zero.
+The accompanying \texttt{verify.py} performs precisely this check
+and the orbit factorizations by integer arithmetic.
+
+Multiplication of (2) by $W$ turns the right side into
+\[
+            E_a\big(W(1+a)sU\big)+E_b\big(W(1+b)sV\big).
+\]
+Both terms have zero constant term. Since $m(m+2)(m+3)\ne0$,
+equation (1) now yields
+\begin{align*}
+ D_m c_m
+ &=24\CT_{a,b}\frac{P^m b^3(1+b)}{(1+a)s}\\
+ &=24[a^m b^{m-3}](1+a)^{m-1}(1+b)^{m+1}(1+a+b)^{m-1}.
+\end{align*}
+Choose $b^j$ from the middle factor, and $b^{m-3-j}$ from the last.
+The remaining power of $1+a$ is $m+1+j$. Taking the coefficient
+of $a^m$ gives exactly the sum in the theorem. \hfill$\square$
+
+\medskip\noindent\small
+Source: Lukas Nabergall, \emph{The combinatorics of a tree-like
+functional equation for connected chord diagrams},
+\href{https://escholarship.org/uc/item/1qg5647z}{Conjecture 8.9}.
+The tableau argument uses the classical Schensted decreasing-subsequence
+theorem for words with distinct letters.
+
+\newpage
+\section*{Appendix. Coefficients for (2)}
+The entry in column $h$ of row $(i,j)$ is the coefficient of $a^i b^j m^h$.
+Unlisted entries are zero.
+
+\noindent\textbf{Coefficients of $U$}\par\smallskip
+\begin{center}\small\begin{tabular}{rr|rrrrrrrr}$i$&$j$&0&1&2&3&4&5&6&7\\\hline
+-3&-3&-149040&-84240&-19260&-4218&-852&-138&-12&0\\
+-3&-2&-315360&-106260&-23764&-5003&-928&-122&-4&1\\
+-3&-1&-139392&78198&18451&4253&949&191&28&2\\
+-3&0&26928&52074&11523&2376&426&54&3&0\\
+-3&1&27000&-93288&-21334&-4643&-925&-167&-25&-2\\
+-3&2&105528&11856&2710&617&181&44&1&-1\\
+-3&3&78528&57000&12612&2598&507&90&9&0\\
+-2&-3&-155520&-88560&-20694&-4699&-1026&-196&-24&-1\\
+-2&-2&-227088&-87060&-19880&-4349&-884&-140&-8&1\\
+-2&-1&-8352&63660&15236&3585&824&180&32&3\\
+-2&0&63216&26280&5610&1079&156&2&-6&-1\\
+-2&1&41688&-33960&-8174&-1945&-452&-94&-14&-1\\
+-2&2&44568&11700&2936&683&101&23&11&2\\
+-2&3&2880&2460&936&313&33&-2&3&1\\
+-1&-3&-6480&-4320&-1440&-474&-159&-63&-21&-3\\
+-1&-2&-6768&-2400&-796&-270&-100&-30&-4&0\\
+-1&-1&2664&3840&1276&422&148&56&16&2\\
+-1&0&2952&0&0&12&10&-10&-10&-2\\
+-1&1&1440&-960&-316&-106&-42&-14&-2&0\\
+-1&2&1440&384&40&154&45&2&-1&0\\
+-1&3&0&-96&-156&72&41&1&-5&-1\\
+0&-3&0&0&-18&3&30&0&-12&-3\\
+0&-2&0&-12&20&23&-25&-13&5&2\\
+0&-1&0&12&-2&-26&-5&13&7&1\\
+0&0&0&0&-18&-3&25&5&-7&-2\\
+0&1&0&0&12&4&-15&-5&3&1\\
+0&2&-48&240&-174&-5&5&5&1&0\\
+0&3&-48&216&-96&0&0&0&0&0\\
+1&-3&0&0&-12&-4&15&5&-3&-1\\
+1&-2&0&-24&28&42&-35&-21&7&3\\
+1&-1&0&24&-4&-34&5&11&-1&-1\\
+1&0&0&0&-12&-4&15&5&-3&-1\\
+1&1&0&0&12&4&-15&-5&3&1\\
+1&2&-288&240&-48&0&0&0&0&0\\
+1&3&-288&96&-24&0&0&0&0&0\\
+2&-2&0&-12&8&19&-10&-8&2&1\\
+2&-1&0&12&-8&-19&10&8&-2&-1\\
+2&2&-144&72&0&0&0&0&0&0\\
+2&3&-144&0&0&0&0&0&0&0\\
+\end{tabular}\end{center}
+\newpage
+\noindent\textbf{Coefficients of $V$}\par\smallskip
+\begin{center}\small\begin{tabular}{rr|rrrrrrrr}$i$&$j$&0&1&2&3&4&5&6&7\\\hline
+-3&-3&149040&84240&19260&4218&852&138&12&0\\
+-3&-2&249480&140490&31755&6816&1326&198&15&0\\
+-3&-1&-80784&-45918&-10677&-2394&-504&-108&-15&0\\
+-3&0&-218016&-121884&-26934&-5544&-984&-156&-18&0\\
+-3&1&81000&46152&10722&2409&573&111&9&0\\
+-3&2&117792&65868&14484&2961&579&99&9&0\\
+-2&-3&352080&84240&19260&4218&852&138&12&0\\
+-2&-2&487368&114570&25635&5400&1008&138&9&0\\
+-2&-1&-261072&-64170&-14973&-3387&-729&-147&-18&0\\
+-2&0&-391824&-90288&-19494&-3849&-633&-87&-9&0\\
+-2&1&218376&53736&12474&2829&633&111&9&0\\
+-2&2&199200&46800&10302&2121&387&51&3&0\\
+-1&-3&209520&0&0&0&0&0&0&0\\
+-1&-2&143280&0&0&0&0&0&0&0\\
+-1&-1&-255816&0&0&0&0&0&0&0\\
+-1&0&-55944&0&0&0&0&0&0&0\\
+-1&1&168192&0&0&0&0&0&0&0\\
+-1&2&5760&1992&744&216&24&0&0&0\\
+0&-3&6480&0&0&0&0&0&0&0\\
+0&-2&432&0&0&0&0&0&0&0\\
+0&-1&-8856&0&0&0&0&0&0&0\\
+0&0&2952&0&0&0&0&0&0&0\\
+0&1&4320&0&0&0&0&0&0&0\\
+0&2&0&-168&-90&81&21&-9&-3&0\\
+0&3&0&-48&-24&0&0&0&0&0\\
+1&2&96&48&-120&0&0&0&0&0\\
+1&3&0&-96&-48&0&0&0&0&0\\
+2&2&0&120&-48&0&0&0&0&0\\
+2&3&0&-48&-24&0&0&0&0&0\\
+3&2&0&72&0&0&0&0&0&0\\
+\end{tabular}\end{center}
+\end{document}
