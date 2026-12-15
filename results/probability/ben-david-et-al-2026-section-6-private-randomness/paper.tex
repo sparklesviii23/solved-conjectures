@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries Private random bits in proper positive-only learning}\\[5pt]
+Ben-David, Mansouri, Mehrotra and Zampetakis, Section 6
+\end{center}
+
+\paragraph{Model and result.}
+Let $\HH\subseteq 2^X$ and let $d^\star$ be the VC dimension of
+$\{\{h\in\HH:x\in h\}:x\in X\}$ on $\HH$.
+The input is an unordered multiset of $n$ independent draws from
+$\mu(\cdot\mid h^\star)$, for a probability $\mu$ and a target
+$h^\star\in\HH$ with $\mu(h^\star)>0$. A proper output $h\in\HH$
+fails if $\mu(h\triangle h^\star)>\eps$.
+Write $b_{\HH}(\eps,\delta)$ for the least worst-case number of
+private fair bits giving failure probability at most $\delta$ for
+some finite $n$ independent of $\mu,h^\star$. A rule with at most
+$b$ bits amounts to a list of $2^b$ outputs for each multiset,
+with repetitions allowed and a uniform choice of position.
+
+For $0<\eps,\delta<1$ and integers $D\ge2$, the worst case over
+properly learnable classes of dual VC dimension at most $D$ satisfies
+\[
+ \boxed{\quad
+ \log_2\frac{D}{256\eps\delta}\ \le\
+ \sup_{\HH:\,d^\star\le D} b_{\HH}(\eps,\delta)
+ \ \le\ \left\lceil\log_2\frac{4D}{\eps\delta}\right\rceil .
+ \quad}
+\]
+For $d^\star\le1$ no bits are needed. Section~\ref{individual}
+gives an exact combinatorial criterion for an individual class.
+
+Use the usual distribution-free learning conventions: finite
+sample rules may depend on the class, with no computation bound,
+and the sampling events, choices and VC uniform-convergence events
+are measurable. For a countable domain with the discrete sigma
+algebra the finite-list rules here require no selection conditions.
+The upper bound only needs proper learning at each accuracy and
+confidence with some finite sample size and finite bit budget.
+The same proof allows general randomized starting rules under the
+usual measurability convention for the dual sampling argument below.
+All lower-bound examples are countable with finite witnesses.
+
+\section{Lists with few false positives}
+
+For each nonempty finite $S$ contained in some concept define
+\[
+ \cl(S)=\bigcap\{h\in\HH:S\subseteq h\}.
+\]
+\begin{lemma}\label{lists}
+For a properly learnable class and any such $S$ there is, for each
+integer $m\ge1$, a list of $m$ concepts containing $S$ such that
+each $x\notin\cl(S)$ belongs to at most $d^\star$ list positions.
+\end{lemma}
+\begin{proof}
+First obtain a law on concepts containing $S$ with each outside point
+included with probability at most an arbitrarily small $\eta>0$.
+Run a proper rule on uniform draws from $S$ at accuracy less than
+$1/(2|S|)$ and failure probability at most $\rho$. With the uniform
+law on $S$, the output contains $S$ with probability at least
+$1-\rho$. For each $x\notin\cl(S)$ take a target containing $S$
+and omitting $x$. Give half the population mass to $x$ and half to
+the uniform law on $S$. The input law is unchanged and accepting
+$x$ forces failure. Conditioning the output on containing $S$
+thus gives the desired bound $\rho/(1-\rho)\le\eta$.
+
+Put $d=d^\star$. If $m\le d$ there is nothing to show.
+Draw $m$ times from the law just obtained. We bound the probability
+that some $d+1$ fixed positions belong to a common outside range.
+Enlarge the list of these $d+1$ draws by $N$ independent draws.
+If a witnessing range exists, with conditional probability at least
+$1-N\eta$ it misses the extra draws, by using one witness from
+the first sample. For finite output support all range traces form
+a finite family, so this choice is immediate. More generally the
+same inequality follows by taking sections of the event that
+\emph{some} witness misses the extra draws.
+By exchangeability and the Sauer--Shelah bound, the probability
+that the first $d+1$ positions are exactly a range trace on the
+enlarged list is at most
+\[
+ \frac{\sum_{j=0}^d\binom{N+d+1}{j}}{\binom{N+d+1}{d+1}} .
+\]
+Repeated concepts do not increase the VC dimension on positions.
+Choose $N$ so large that twice this ratio times $\binom{m}{d+1}$
+is less than one, and choose $\eta\le1/(2N)$. A union bound gives
+a list with the stated property.
+\end{proof}
+
+The primal VC dimension is finite. For example, if it were infinite,
+use a shattered set of $4n$ points, uniform population and a
+uniformly random positive half. After observing $t\le n$ distinct
+positives, the remaining positive set is a uniform $(2n-t)$-subset
+of the unseen points. Even the best expected prediction incurs at
+least $(2n-t)/(4n)\ge1/4$ error. This contradicts learning with
+$\eps=\delta=1/10$. The primal and dual dimensions are finite
+together: shattering $2^j$ points lets one select $j$ concepts
+encoding all binary strings on those points and hence shattered
+in the dual. The reverse implication uses the transposed incidence
+matrix.
+
+Take a finite sample large enough that with probability at least
+$1-\delta/2$, every concept containing its support misses at most
+$\eps/2$ of the conditional positive mass. This is the usual VC
+uniform convergence bound applied to the conditional law.
+Use Lemma~\ref{lists} with $m$ the least power of two at least
+$4D/(\eps\delta)$. The expected false-positive population mass,
+conditional on each realized sample, is at most $D/m$ since
+$\cl(S)\subseteq h^\star$. Markov's inequality and the positive
+sample bound give the required guarantee. This also proves
+sufficiency of the list property for any class of finite VC dimension.
+
+If $d^\star\le1$, use a list of three. If all three concepts have
+a point outside the closure, their three nonempty sets of extra
+points are pairwise disjoint. The first two concepts are shattered
+by a point of $S$ and one extra point from each of the three
+concepts, a contradiction. Hence $\cl(S)\in\HH$, and it can be
+returned deterministically. More generally any finite-VC class
+containing these closures has a deterministic rule.
+
+\section{A class built from vertex cuts}
+
+Fix an integer $r\ge1$. Start with a root $o$ and countably many
+children of $o$. At each subsequent stage, for every pair of
+existing nonroot vertices, allow countably many new children with
+exactly those two parents. A repeated parent is allowed and gives
+a single incoming edge. All edges point from an older to a newer
+stage. Each vertex has finitely many ancestors.
+
+The domain consists of a special point $*$ and all sets $S$ of at
+most $r$ nonroot vertices. For each nonroot vertex $v$ take the
+concept
+\[
+ h_v=\{*\}\cup\{S:v\text{ is unreachable from }o
+                       \text{ after deletion of }S\}.
+\]
+Deleting $v$ itself makes it unreachable.
+
+\begin{lemma}\label{vc}
+The dual VC dimension lies between $r$ and $64r$.
+\end{lemma}
+\begin{proof}
+Any $r$ original children are shattered by direct deletion.
+We include a separator count for the upper bound.
+
+In a finite directed graph with specified sources and a sink,
+consider the source-reachable sets after deleting at most $b$ arcs
+to separate the sources from the sink. For a reachable set $R$
+one can just delete the outgoing boundary $\partial R$, since
+all paths witnessing reachability may stay in $R$. Call $R$
+important if no strictly larger reachable set has boundary at
+most $|\partial R|$. There are at most $4^b$ important sets within
+budget.
+
+To see this, write $\lambda$ for minimum cut size. If
+$\lambda>b$ there is no solution, and if $\lambda=0$ only the
+original reachable set can be important. Otherwise take a largest
+reachable minimum-cut side $R_0$. Every important side $R$ contains
+it. Indeed the outgoing boundary size is submodular by summing
+the individual arc inequalities, the intersection is a source
+side of cost at least $\lambda$, and the union is reachable.
+So the union costs at most $|\partial R|$. The same argument
+gives uniqueness of the largest minimum side.
+
+Choose an outgoing arc of $R_0$. If it crosses the important
+side, delete it and reduce the budget by one. The side stays
+important, since any dominating side after deletion would cost at
+most one more in the original graph and would remain reachable.
+The new minimum is at least $\lambda-1$. Otherwise its head
+belongs to the important side. Add $R_0$ and the head to the
+sources, omitting this branch if the head is the sink. The
+minimum increases by at least one: the new sources themselves
+are reachable from the original sources inside this set, so a new
+minimum of cost $\lambda$ would contradict maximality of $R_0$.
+The same internal paths ensure that importance is preserved.
+The measure $2b-\lambda$ decreases by at least one in each branch.
+This gives at most $2^{2b}$ leaves, proving the count.
+
+Now suppose $m>r$ nonroot vertices are shattered. Restrict to
+these terminals and all their ancestors. For each $r$-subset of
+the terminals there is a cut of at most $r$ vertices leaving exactly
+this subset reachable. The special point cannot realize such a
+pattern. Replace each nonroot vertex by an input and output joined
+by a single arc, place the old arcs between the corresponding
+outputs and inputs, and give old arcs $2r+1$ parallel copies to
+prevent their deletion. Link every terminal output to a new sink
+by its own single arc. The $r$ vertex deletions and deletion of the
+$r$ reachable terminal links now separate the sink. Enlarge the
+reachable side to an important one without increasing cost. The
+$r$ specified terminal links still cross its boundary.
+A side of cost at most $2r$ can account for at most
+$\binom{2r}{r}$ such subsets, so
+\[
+ (m/r)^r\le\binom mr\le 4^{2r}\binom{2r}{r}\le 64^r .
+\]
+This proves the upper bound.
+\end{proof}
+
+\paragraph{Proper learnability.}
+Consider a nonempty finite realizable sample support, ignoring
+the special point when listing its cuts $S_1,\ldots,S_l$.
+If there are no cuts, choose $m$ different original children.
+Any negative example can block at most $r$ of them.
+Otherwise let $W$ consist of the vertices of $\bigcup_j S_j$
+that are unreachable under every one of these cuts.
+Every consistent vertex is either in $W$ or has all parents
+consistent, since it is absent from every cut. A child of $o$
+cannot be consistent in this latter case. By induction on stages
+$W$ is nonempty and any cut blocking all of $W$ blocks every
+consistent vertex.
+
+Construct $m$ binary trees with common leaves $W$, combining
+vertices through fresh children. Use a fresh unary child even for
+a single leaf, and let the new vertices be disjoint across the
+trees. All $m$ final vertices are consistent. A cut outside the
+sample closure leaves some consistent vertex reachable, hence
+some member of $W$ reachable. It then leaves each final vertex
+reachable unless it deletes a fresh vertex of that tree.
+At most $r$ trees can be affected. These lists and
+Lemma~\ref{vc} prove proper learnability by the preceding upper
+bound argument.
+
+\paragraph{A lower bound for every sample size.}
+On the input consisting entirely of $*$, a $b$-bit learner has
+$m=2^b$ output positions. Put $t=\lceil1/\eps\rceil-1$, so
+$t\eps<1$ and $t\ge1/(2\eps)$.
+Select $\min(m,rt)$ of these positions and group their vertices
+in at most $t$ sets of size at most $r$. Repetitions may be removed
+within each set. Choose a new original child $w$ outside all the
+sets. Each set is a negative example for $h_w$ and a positive
+example for every output vertex it contains. Give each distinct
+such example mass strictly above $\eps$ with the total below one,
+and put the remaining mass on $*$. This makes the all-$*$ input
+certain, for every sample size. Failure has probability at least
+$\min(1,rt/m)$, so
+\[
+             2^b\ge rt/\delta\ge r/(2\eps\delta).
+\]
+For $D\ge64$ take $r=\lfloor D/64\rfloor\ge D/128$.
+For $2\le D<64$ use only the original children with $r=1$,
+without further stages. This gives the concepts consisting of
+$*$ and one private point each. Its dual VC dimension is two.
+A realizable sample showing a private point determines the target,
+and on an all-$*$ sample the list of distinct children works as
+above. The same lower bound with $r=1$ applies. This proves the
+claimed worst-case bounds.
+
+\section{An individual class}\label{individual}
+
+The dual dimension alone cannot prescribe the cost for every
+class. For example, power sets of finite domains have arbitrarily
+large dual dimension and the sample support itself is a proper
+deterministic answer with a sufficient uniform sample bound.
+
+Here is an exact alternative in terms of incidence and counting.
+It need not be an efficient decision procedure. For positive
+integers $n,m$, assign a length-$m$ list of concepts to each
+realizable unordered $n$-multiset. Use the same assignment in
+all of the following tests.
+\begin{itemize}
+\item Choose a target $h^\star$, a list of $L\ge n$ points of
+$h^\star$, a finite nonempty list of points outside $h^\star$,
+and a rational $0<\lambda\le1$. Repeated points are allowed.
+When $\lambda=1$ omit the negative list.
+\item For every $n$-subset of positive positions and every output
+position for the corresponding multiset, count a failure if
+\[
+ \lambda\,\frac{\#\text{positive entries missed}}L
+ +(1-\lambda)\frac{\#\text{negative entries accepted}}
+                         {\#\text{negative entries}}
+ >\eps ,
+\]
+using the full lists for testing and omitting the second term
+when $\lambda=1$.
+\item Require the fraction of failures among the
+$m\binom Ln$ choices to be at most
+$\delta+\binom n2/L$.
+\end{itemize}
+Then $b_{\HH}(\eps,\delta)$ is the least $b\ge0$ for which an
+assignment with $m=2^b$ passes for some $n$, with value infinity
+if none exists. Use measurable assignments in the probabilistic
+model.
+
+For necessity, take the indicated mixture of empirical laws.
+Sampling the positive positions with replacement differs from
+sampling without replacement by at most the collision probability
+$\binom n2/L$. For sufficiency, take any population and draw
+independent positive and negative lists of length $L$ from its
+conditional laws. Use rational mixture weights tending to its
+positive mass, taking one if that mass is one. In expectation the
+average over positive subsets is the same as using the first $n$
+positions, by exchangeability. Couple all lengths by infinite
+sequences and keep the output position fixed for this comparison.
+Conditional on the first $n$ positives and the output position,
+the remaining entries give convergence of the two test proportions
+to the true conditional errors by the strong law. Each strict
+population failure is therefore eventually counted. Fatou's lemma
+and $L\to\infty$ give failure probability at most $\delta$.
+There is no order information in the assigned lists.
+
+\medskip\noindent\textbf{Question.} S. Ben-David, F. Mansouri,
+A. Mehrotra and M. Zampetakis,
+\href{https://arxiv.org/abs/2606.28309}{\emph{Surprises in Proper
+Positive-Only Learning}}, Sections 2 and 6. Catalog V0905.
+\end{document}
