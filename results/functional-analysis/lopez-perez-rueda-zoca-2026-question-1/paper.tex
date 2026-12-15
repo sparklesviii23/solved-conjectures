@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\title{An equivalent norm with radius-one slices in every space failing the Radon--Nikod\'ym property}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Question 1 of L\'opez-P\'erez and Rueda Zoca \cite{LR} has an affirmative answer. If the convex point of continuity property holds, small weakly open sets allow the independent choice of finitely many averages of a vector measure. Infinitely many alternatives for each average make it possible to center the associated functionals in the whole dual. If the convex point of continuity property fails, a different construction works even for relatively weakly open sets.
+\end{abstract}
+
+Use the real scalar field and the definitions in \cite{LR}. The Radon--Nikod\'ym property (RNP) means that every nonempty bounded subset has slices of arbitrarily small diameter. A slice of a bounded set $C$ is
+\[
+ \{x\in C:g(x)>\sup_C g-\alpha\},\qquad g\in X^*,\quad\alpha>0 .
+\]
+The convex point of continuity property (CPCP) means that every nonempty bounded convex subset has nonempty relatively weakly open subsets of arbitrarily small diameter.
+
+\begin{theorem}
+A real Banach space $X$ fails the RNP if and only if there is an equivalent norm $N$ on $X$ such that each slice $S$ of its closed unit ball satisfies
+\[
+ \inf_{a\in X}\sup_{v\in S}N(v-a)=1 .
+\]
+\end{theorem}
+
+Radius is bounded by diameter. This and invariance of dentability under equivalent norms prove the reverse implication. If CPCP fails, the appendix gives the forward implication with a stronger conclusion. Hence throughout the main construction assume that $X$ has CPCP and fails the RNP. The original norm is $\|\cdot\|$.
+
+\section{An operator with large values on arbitrarily small sets}
+
+Take a bounded set $C$ all of whose slices have diameter at least $d>0$. Each $x\in C$ belongs to the closed convex hull of $\{y\in C:\|y-x\|\ge d/3\}$. Otherwise separation gives a slice in the ball of radius $d/3$ about $x$. Beginning at any $x\in C$, approximate each node at depth $n\ge0$ by a finite convex combination of such distant children to within $d2^{-n-7}$. Use its positive weights as conditional probabilities.
+
+On the probability space $(\Omega,\mu)$ of branches with its cylinder sigma field, let $\mathcal F_n$ be the level-$n$ partition and $w_n$ the corresponding node values. For fixed $n$, the averages of $w_k$ on $\mathcal F_n$ converge uniformly as $k\to\infty$ by the summable error bounds. Their limit $z_n$ differs from $w_n$ by at most $d/64$. The $z_n$ form a bounded martingale, with
+\[
+                   \|z_{n+1}-z_n\|\ge d/4 .
+\]
+There is a bounded operator $T:L^1(\mu)\to X$ taking the normalized indicator of each level atom to the value of $z_n$ on it. Indeed these rules are consistent, bounded by $\sup_n\|z_n\|_\infty$ on level step functions, and those functions are dense. Write $Y=\overline{T(L^1)}$, which is separable. For measurable $A$ of positive measure put $x_A=T(\ind_A/\mu(A))$. Use the notation $D_f=T^*f\in L^\infty(\mu)$, so $f(x_A)$ is the average of $D_f$ on $A$.
+
+Fix increasing finite dimensional subspaces $E_m$ with dense union in $Y$.
+\begin{lemma}
+For each positive measure $A$ and each $m$ there is $f\in B_{X^*}$ vanishing on $E_m$ with $|D_f|>d/48$ on a positive measure subset of $A$. Moreover,
+\[
+           \sup_{f\in B_{X^*},\ f|_{E_m}=0}\|D_f\|_1\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose for some $m,A$ that all these densities have absolute value at most $d/48$ on $A$ almost everywhere. For a level atom $B$, quotient duality gives
+\[
+ \operatorname{dist}(x_B,E_m)
+ \le d/48+\|T\|\,\mu(B\setminus A)/\mu(B).
+\]
+This estimate concerns scalar averages, so no common exceptional set over all $f$ is required. Along almost every branch in $A$, the last fraction tends to zero by scalar martingale convergence. Take finitely many norm-one functionals $H$ norming $E_m$ within a factor two by compactness of its unit sphere and Hahn--Banach. Then
+\[
+ \|v\|\le3\operatorname{dist}(v,E_m)+2\max_{h\in H}|h(v)|
+\]
+by taking a nearest point in $E_m$. For $E_m=0$ the last term can be omitted. Apply this to $v=z_{n+1}-z_n$. Each scalar martingale $h(z_n)$ converges almost surely since it is bounded. On almost every branch in $A$ the limit superior of the right side is at most $6d/48<d/4$, a contradiction.
+
+For the second assertion, otherwise take $f_m$ along a subsequence of indices tending to infinity with $\|D_{f_m}\|_1$ bounded below by a positive constant. Write $u_m=D_{f_m}$. Then $u_m\to0$ weak-star in $L^\infty$, since $f_m$ tends to zero on $Y$. By separability of $L^1$, pass to a subsequence with $|u_m|\to u$ and $\operatorname{sgn}u_m\to v$ weak-star. Here $u\ge0$, $\int u>0$ and $|v|\le1$. Choose a positive measure set $A$ on which $u\ge c>0$.
+
+Consider the bounded convex set $C_A$ of all $Th$ with $h\ge0$ supported in $A$ and $\int h=1$. At any such $h$, set
+\[
+ h_m^\pm=h\left(1\pm(\operatorname{sgn}u_m-v)/2\right).
+\]
+These functions are nonnegative, their integrals tend to one, and their images after normalization converge weakly to $Th$ because $hD_g\in L^1$ for each $g\in X^*$. But
+\[
+ f_m(T h_m^+-T h_m^-)
+ =\int h|u_m|-\int hv u_m\longrightarrow\int hu\ge c .
+\]
+Normalization changes this by $o(1)$. Thus each nonempty relatively weakly open subset of $C_A$ has diameter at least $c$, contrary to CPCP.
+\end{proof}
+\section{Independent choices of averages}
+
+\begin{lemma}
+For each positive measure $A$ and $\epsilon>0$ there are finitely many positive measure subsets $A_i\subseteq A$ and positive weights $\lambda_i$ summing to one such that
+\[
+       \left\|x_A-\sum_i\lambda_i x_{B_i}\right\|<\epsilon
+\]
+for \emph{every} choice of positive measure $B_i\subseteq A_i$. No disjointness is required.
+\end{lemma}
+
+\begin{proof}
+In $C_A$ from the preceding proof, take the union of the relatively weakly open sets of diameter less than $\epsilon/2$. This union meets every slice. Indeed, apply CPCP to the slice itself, which is convex and relatively weakly open. By separation the closed convex hull of the union contains $C_A$. Approximate $x_A$ within $\epsilon/2$ by a finite convex combination of elements $Th$ in this union.
+
+For each of those elements choose a basic relative weak neighborhood of it of diameter less than $\epsilon/2$. Membership near $Th$ requires only finitely many scalar averages against $D_{g_1},\ldots,D_{g_r}$ to stay within prescribed tolerances. Partition $A$ into finitely many sets on each of which all these densities have essential oscillation smaller than the corresponding tolerances, using finite bins in their bounded ranges. Replace $h$ on each set of positive $h$-mass by that mass times the normalized indicator of any positive measure subset of the set. The resulting density still has mass one and its image belongs to the chosen neighborhood. Omit the sets of zero $h$-mass. Multiply the masses by the original convex coefficients and combine the lists. The triangle inequality gives the assertion.
+\end{proof}
+
+\section{A tree with infinitely many alternatives}
+
+Use $\epsilon_k=2^{-k-4}$ at depth $k\ge0$. At each node $s$ store a positive measure set $B_s$, its average $x_s=x_{B_s}$ and the list $A_{s,i},\lambda_{s,i}$ supplied by Lemma 2 for $B_s,\epsilon_{|s|}$, where $|s|$ is depth. Start with $B_\varnothing=\Omega$. For each index $i$ at $s$ construct infinitely many children $t=(s,i,j)$, $j=1,2,\ldots$, with $B_t\subseteq A_{s,i}$. Each nonroot node $t$ will have a functional $f_t$ with $\|f_t\|\le M=48/d$ and
+\[
+ \begin{split}
+  1\le f_t(x_v)\le1+\epsilon_{|t|}&\quad\text{if $t$ is a prefix of $v$ (including $v=t$)},\\
+  |f_t(x_v)|\le 1/4&\quad\text{otherwise}.
+ \end{split}                                                     \tag{*}
+\]
+Here a prefix follows the successive pairs $(i,j)$ from the root. Also $f_t(y)\to0$ for every $y\in Y$ as the creation index of $t$ tends to infinity.
+
+Construct one child at a time in a fair order, for example by increasing sum of all the $i+j$ along its path. Every finite bound on that sum permits only finitely many nodes and parents come first. At step $r\ge1$ create $t=(s,i,j)$. Each earlier nonroot node $v$ already has an exceptional set
+\[
+                       L_v=\{|D_{f_v}|>1/4\}.
+\]
+Remove from $A_{s,i}$ all such $L_v$ for which $v$ is not a prefix of $s$. This leaves a set of positive measure. In detail, the induction requires that $B_s$ already avoids all of these sets from before the creation of $s$. Each $L_v$ created at step $q$ after $s$ has measure less than $2^{-q-2}\mu(A_{s,i})$, by the rule below. The sum of those losses is less than half the measure of $A_{s,i}$.
+
+Let $m_0>0$ be the minimum measure of all the sets $B_v$ and $A_{v,l}$ stored before step $r$. By Lemma 1, choose $m\ge r$ so large that for all unit-ball functionals annihilating $E_m$,
+\[
+                 4M\|D_f\|_1<2^{-r-2}m_0 .
+\]
+On the remainder of $A_{s,i}$ use the first part of Lemma 1 to find such an $f$ that, after a possible sign change, has $D_f>1/M$ on a set of positive measure. Subdivide that range into intervals $[a,(1+\epsilon_{|t|})a]$ starting at $1/M$ and take a positive measure subset $B_t$ for one interval. Set $f_t=f/a$. Then $1\le D_{f_t}\le1+\epsilon_{|t|}$ on $B_t$. Moreover
+\[
+        \mu(L_t)\le4\|D_{f_t}\|_1<2^{-r-2}m_0 .
+\]
+This is the promised rule, and it also gives $|f_t(x_v)|\le1/4$ on all previously stored averages by integration. Store the new list from Lemma 2 now. All exclusions can be made up to null sets. Future descendants stay in $B_t$ and all other future nodes avoid $L_t$. This proves $(*)$. The annihilation of $E_m$ and the uniform norm bound give the asserted convergence on $Y$.
+
+For each fixed $s,i$, take a weak-star cluster point $\ell_{s,i}$ of the sequence $f_{(s,i,j)}$ as $j\to\infty$ in $MB_{X^*}$, using compactness. It annihilates $Y$. Put
+\[
+                    h_t=f_t-\ell_{s,i}\qquad(t=(s,i,j)).
+\]
+Thus $\|h_t\|\le2M$ and $(*)$ holds unchanged for $h_t$. For any finite list of vectors of $X$, any positive tolerance and any fixed $s,i$, one can choose $j$ arbitrarily far out with $|h_t|$ below that tolerance on every listed vector. This only uses a cluster point of the tails. A convergent subsequence in the full dual is unnecessary.
+\section{The norm and the radius of a slice}
+
+Fix $\eta=1/(16M)$. For any $\|b\|\le\eta$, form a subtree $P$ starting at the root and retaining exactly one child for each $i$ at each retained node. Require
+\[
+                        |h_t(b)|<\epsilon_{|t|}
+\]
+for each retained nonroot node $t$. Such choices are possible by the cluster point property. Give the retained children the probabilities $\lambda_{s,i}$ at each parent. The resulting tree branches finitely at every node.
+
+For $s\in P$ let $y_s(P)$ be the limit of conditional means of $x_v$ over deeper levels of $P$ below $s$. By Lemma 2, the successive mean differences from depth $k$ to $k+1$ have norm at most $\epsilon_k$. Consequently
+\[
+ \|y_s(P)-x_s\|\le e_{|s|},\qquad e_k=\sum_{l\ge k}\epsilon_l,
+ \qquad y_s(P)=\sum_i\lambda_{s,i}y_{t_i}(P),
+\]
+where $t_i$ are the retained children of $s$. Each $y_s(P)$ belongs to $Y$ and has norm at most $\|T\|$.
+
+Let $\BB$ be the closed convex hull of
+\[
+             b+\sigma y_s(P),\qquad \sigma\in\{1,-1\},
+\]
+over all allowed $b$, all subtrees $P$ as above for $b$ and all $s\in P$. This is a bounded symmetric set since the same subtrees work for $-b$. The midpoint over the two signs gives $b$, so $\eta B_X\subseteq\BB$. Hence $\BB$ is the closed unit ball of an equivalent norm $N$.
+
+For every nonroot node $t$, whether retained or not, one has
+\[
+                     |h_t(v)|\le (1+2\epsilon_{|t|})N(v)
+                     \qquad(v\in X).                         \tag{**}
+\]
+To see this, test a generator. If $t\in P$, its value on $b$ is small by construction and the absolute value on every average is at most $1+\epsilon_{|t|}$ by $(*)$. If $t\notin P$, no node of $P$ has prefix $t$. Hence the bound on its absolute value on all the averages is $1/4$, and $|h_t(b)|\le2M\eta=1/8$. Both estimates pass to the limits defining the $y_s(P)$ and to the closed convex hull.
+
+Fix a slice $\{v\in\BB:g(v)>\beta\}$ and $a\in X$. Some generator $b+\sigma y_s(P)$ satisfies the strict inequality with margin $\delta>0$. For any $k>|s|$, the exact mean identity gives a descendant $u$ at depth $k$ with
+\[
+                      g(b+\sigma y_u(P))\ge\beta+\delta .
+\]
+Keep the subtree down to $u$ and change its continuation there. For each $i$ select one new child $t_i$ with both $|h_{t_i}(b)|$ and $|h_{t_i}(a)|$ less than $\epsilon_{k+1}$. Complete the subtree $P'$ with the usual condition on $b$. Since both means at $u$ lie within $e_k$ of $x_u$,
+\[
+                     g(b+\sigma y_u(P'))\ge\beta+\delta-2\|g\|e_k .
+\]
+For every sufficiently large $k$ the right side exceeds $\beta$. Some child $t=t_i$ then gives a generator $v_k=b+\sigma y_t(P')$ in the slice. Every average below $t$ has $h_t$-value at least one. Equations $(*)$ and $(**)$ give
+\[
+       N(v_k-a)\ge\frac{\sigma h_t(v_k-a)}{1+2\epsilon_{k+1}}
+                  \ge\frac{1-2\epsilon_{k+1}}{1+2\epsilon_{k+1}} .
+\]
+The right side tends to one. The center $a$ was arbitrary and zero gives the upper bound. This completes the proof in the CPCP case. \hfill$\square$
+
+\appendix
+\section*{Appendix. The alternative when CPCP fails}
+
+For completeness the weakly open set argument of entry 302 is included below. It answers Question 2 of \cite{LR}, and applies in particular to slices.
+\begin{theorem}
+A Banach space $X$ fails CPCP if and only if it has an equivalent norm for which every nonempty relatively weakly open subset of the closed unit ball has radius one.
+\end{theorem}
+
+One implication follows at once, since radius is at most diameter and CPCP is invariant under equivalent norms. For the other, fix the original norm $\|\cdot\|$ on a space failing CPCP. There is a bounded convex set $C$ and a number $d>0$ such that every nonempty relatively weakly open subset of $C$ has diameter at least $d$. The same is true of $D=C-C$. Indeed, given $u-v$ in such an open set in $D$, hold $v$ fixed and vary $u$ in $C$. The set $D$ is bounded, symmetric and convex and contains zero. Put $\rho=d/16$.
+
+\section{Finite choices at a node}
+
+\begin{lemma}
+Let $E\subset X$ be finite dimensional, $x\in D\cap E$, and $V$ a convex weak neighborhood of $x$. Given $n\ge1$ and $\tau>0$, there is a finite list of points $y\in D\cap V$ with associated functionals $f_y$ such that
+\begin{align*}
+ &\operatorname{dist}(y,E)=\rho,\qquad
+ f_y|_E=0,\qquad \|f_y\|=1/\rho,\qquad f_y(y)=1,\\
+ &|f_y(y')|\le1\quad\text{for all points }y'\text{ on this list}.
+\end{align*}
+For every $g_1,\ldots,g_n\in B_{X^*}$ some point on the list satisfies
+$|g_i(y-x)|<\tau$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Every weak neighborhood of $x$ contains a point of $D$ at distance greater than $\rho$ from $E$. Otherwise shrink the neighborhood to a weakly open one on which $|h(z-x)|<\rho$ for a finite set of norm-one functionals that norms $E$ within a factor two. Such a set follows from compactness of the unit sphere of $E$ and Hahn--Banach. For $z$ in the neighborhood and in $D$, take $e\in E$ with $\|z-e\|\le\rho$ by finite dimensionality. Then $\|e-x\|\le4\rho$ and $\|z-x\|\le5\rho$. This also holds if $E=\{0\}$. The resulting diameter bound $10\rho<d$ is impossible.
+
+Impose the given $n$ strict inequalities inside $V$ and choose a point at distance greater than $\rho$. On the segment from $x$ to this point take $y$ at distance exactly $\rho$. The strict inequalities remain valid. For this fixed $y$ they hold on a relatively weak-star open neighborhood of the tuple in $(B_{X^*})^n$. Compactness gives a finite subcover. At each selected point take a norming functional in the quotient $X/E$ and divide by $\rho$. The distance equality for every point on the list gives the cross bounds.
+\end{proof}
+
+\section{Trees of weak approximations}
+
+Construct one finite rooted tree at each stage $n=1,2,\ldots$. Its root $p_n$ is a rational absolutely convex combination of earlier node values, allowing zero. This means a finite sum with rational coefficients whose absolute values sum to at most one. Arrange that each such combination is used infinitely often after it becomes available. For instance, work in rounds. In round $r$ take zero and all combinations of the first $r$ available nodes with coefficient denominators at most $r$ and the stated sum bound, using the list available at the start of the round. Use one stage per entry. Denote the union of all permitted combinations by $P$ and its norm closure by $K$. Thus $P\subset D$ and $K$ is bounded, closed, convex and symmetric.
+
+The tree at stage $n$ has depth $n$. Generate the children of one node at a time in order of increasing depth, with any fixed order at a given depth. Use Lemma 3 with $x$ the current node value, $E$ the span of \emph{all} values generated so far, including previous stages, and $\tau=n^{-3}$. Take as $V$ the conditions
+\[
+ |f(y-x)|<\tau
+\]
+for every functional previously generated, including earlier lists at this stage. All the children of the current node come from a single application of the lemma. Store their functionals before proceeding to the next node. At each step the span and the list of conditions are finite. Every node value stays in $D$.
+
+For a root-to-leaf path $\pi$ let $y_\pi$ be the final value and let $f_{\pi,j}$ be the functional generated at its node at depth $j$. Set
+\[
+ u_\pi=\frac1n\sum_{j=1}^n f_{\pi,j},\qquad \|u_\pi\|\le1/\rho .
+\]
+Several estimates will be used. First, for any $n$ members of $B_{X^*}$ there is a path with
+\begin{equation}
+ |g_i(y_\pi-p_n)|\le n^{-2}\quad(1\le i\le n).
+\end{equation}
+Apply the last assertion of the lemma at each step with the same tuple. Every path also satisfies this bound for every previously generated functional from an earlier stage, by the conditions defining $V$. Since each functional along the path starts with value one at its node and changes by at most $\tau$ at each later step,
+\begin{equation}
+ |u_\pi(y_\pi)-1|\le n^{-2}.
+\end{equation}
+
+Suppose that $\sigma$ is a different path in the same tree and first differs from $\pi$ at depth $j$. Then
+\begin{equation}
+ |u_\sigma(y_\pi)|\le \frac{j}{n}+n^{-2},\qquad
+ \|u_\sigma-u_\pi\|\le \frac{2(n-j+1)}{n\rho}.
+\end{equation}
+For the first estimate, the $j-1$ shared functionals start at one and the $j$th has absolute value at most one on the sibling by Lemma 3. For a depth $k>j$ the two nodes have different parents. If the functional at depth $k$ on $\sigma$ was generated first, it vanishes on the parent on $\pi$ and changes by less than $\tau$ at the step to its child. If generated second, it vanishes on the child on $\pi$ itself. At all further steps the change is less than $\tau$. Hence each of these later functionals has absolute value at most $n\tau$ at $y_\pi$. Averaging gives the first estimate. Cancellation on the common prefix gives the second.
+\section{Centering the functionals}
+
+Let $Y$ be the closed linear span of all node values. For each fixed $p\in P$ choose a net of paths in trees rooted at $p$ with stage indices tending to infinity and $y_\pi\to p$ weakly. Such a net exists by (1) and the repeated choice of $p$. More explicitly, index the choices by finite subsets of $B_{X^*}$ and positive lower bounds on the stage, ordered by inclusion and increasing lower bound. Take a stage also at least the size of the finite set and pad the tuple with zeros.
+
+Pass to a subnet along which $u_\pi$ converges weak-star to some $\ell_p\in X^*$. This is possible by weak-star compactness. Each fixed node value is annihilated at every later stage, so $\ell_p|_Y=0$. Fix this one choice of $\ell_p$ for the root $p$. For \emph{all} paths of \emph{all} stages define
+\[
+ h_\pi=u_\pi-\ell_{p_n},\qquad \|h_\pi\|\le2/\rho .
+\]
+On $Y$ this does not change any value. Differences between functionals within a stage are unchanged as well. The chosen subnet at each $p$ satisfies simultaneously
+\begin{equation}
+ n\to\infty,\qquad y_\pi\longrightarrow p\ \text{weakly},\qquad
+ h_\pi(a)\longrightarrow0\quad\text{for every }a\in X .
+\end{equation}
+The last assertion is needed for arbitrary centers, including those outside $Y$.
+
+\section{The unit ball}
+
+Set $\eta=\rho/16$ and take the norm closure
+\[
+ \BB=\overline{\left\{b+z:\ \|b\|\le\eta,\quad z\in K,\quad
+                       \sup_{\sigma}|h_\sigma(b+z)|\le1\right\}},
+\]
+where the supremum is over paths in every stage. This is a bounded symmetric convex set containing $\eta B_X$, since $(2/\rho)\eta=1/8$. Thus it is the closed unit ball of an equivalent norm $|\!|\!|\cdot|\!|\!|$. The inequalities persist under closure, so
+\begin{equation}
+ |\!|\!|x|\!|\!|\ge |h_\sigma(x)|\qquad(\text{every }\sigma).
+\end{equation}
+
+Let $U$ be relatively weakly open and nonempty in $\BB$. There are $\|b\|\le\eta$, $p\in P$ and $\gamma>0$ with
+\[
+ b+p\in U,\qquad \sup_\sigma|h_\sigma(b+p)|\le1-\gamma .
+\]
+Indeed, first take a point in the defining set lying in $U$, then scale both summands by a factor slightly below one. Approximate the scaled second summand in $K$ by an element of $P$. The uniform bound on the functionals preserves strict slack, and the approximation can be taken inside the ambient weakly open set defining $U$.
+
+Use the subnet in (4) for this $p$. For a path $\pi$ on the subnet, put $v=b+y_\pi$. Consider the constraints on $v$.
+\begin{itemize}
+\item For any earlier stage, $|h_\sigma(v)|\le1-\gamma+n^{-2}$, by the earlier-stage bounds following (1) and $\ell_{p_m}|_Y=0$ at each stage $m$.
+\item For any later stage, $h_\sigma(y_\pi)=0$, so $|h_\sigma(v)|\le1/8$.
+\item At the current stage the constraint for $\pi$ gives $|h_\pi(v)|\le1+n^{-2}+|h_\pi(b)|$ by (2). For any other path $\sigma$ first differing at $j$, (3) gives
+\begin{align*}
+ |h_\sigma(v)|
+ &\le \frac{j}{n}+n^{-2}+|h_\pi(b)|+
+                  \frac{n-j+1}{8n}\\
+ &\le 1+n^{-2}+|h_\pi(b)|+\frac{1}{8n}.
+\end{align*}
+\end{itemize}
+
+Consequently, with $s_\pi=1+n^{-2}+|h_\pi(b)|+1/(8n)$, one has $v/s_\pi\in\BB$. In fact $b/s_\pi$ has norm at most $\eta$ and $y_\pi/s_\pi\in K$, and the displayed bounds check all the inequalities. By (4), $s_\pi\to1$ and $v/s_\pi\to b+p$ weakly. Eventually $v/s_\pi\in U$.
+
+For an arbitrary $a\in X$, (2), (4) and (5) now give
+\[
+ |\!|\!|v/s_\pi-a|\!|\!|
+ \ \ge\ h_\pi(v/s_\pi-a)
+ =\frac{u_\pi(y_\pi)+h_\pi(b)}{s_\pi}-h_\pi(a)
+ \ \longrightarrow\ 1
+\]
+where the limit refers to the lower bound. Thus every center has supremal distance at least one from $U$. The center zero gives the reverse bound. This proves the theorem. \hfill$\square$
+\begin{thebibliography}{1}
+\bibitem{LR} G. L\'opez-P\'erez and A. Rueda Zoca.
+\emph{Strongly regular Banach spaces with big weakly open subsets in the unit ball}.
+\href{https://arxiv.org/abs/2607.12471v1}{arXiv:2607.12471v1} (2026), definitions on pp.~1--3, Questions 1 and 2 on p.~4, real scalars on p.~6.
+\end{thebibliography}
+\end{document}
