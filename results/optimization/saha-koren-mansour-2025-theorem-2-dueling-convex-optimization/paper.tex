@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\begin{document}
+\begin{center}
+{\Large\bfseries Returning a point from noisy convex comparisons}\\[5pt]
+A note on Saha, Koren and Mansour, Theorem 2 and Section 5
+\end{center}
+
+\paragraph{Result.}
+For fixed positive dimension and fixed class constants the worst-case
+number of comparisons to \emph{return} an $\eps$-optimal point with
+probability $1-\delta$ is
+\[
+           \Theta\big(\eps^{-2p}\log(1/\delta)\big),
+       \qquad 0<\delta\le1/4,\quad\eps\downarrow0 .
+\]
+The constants below can be large in dimension. No optimal dependence
+on dimension is asserted. The upper bound uses only queries in the
+feasible set and needs no smoothness.
+
+Use Section 2's bounded convex domain $\D$ of diameter at most $D$,
+convex $G$-Lipschitz objective $f$ on $\D$, and fresh signs with
+conditional mean $\rho(f(x)-f(y))$ given the past and the query.
+The transfer is unknown, differentiable, nondecreasing, vanishes at
+zero, and $\rho'(z)\ge cp|z|^{p-1}$ for $|z|<r$, with $c,r>0$
+and integer $p\ge1$. The bounds $D,G,c,r,p$ can be used for tuning.
+In particular for $0\le a\le b\le r$,
+\[
+                 \rho(b)-\rho(a)\ge c(b^p-a^p).
+\]
+This follows by monotonicity of $\rho(z)-cz^p$ there. The negative
+side has the corresponding bound. The link need not be odd.
+Only comparisons are counted. The geometry of $\D$ is available.
+Use its affine hull of dimension $d$. A singleton or $GD=0$ is
+trivial. Write $f_*=\inf_\D f$ and assume $0<\eps\le GD$.
+
+\section*{1. A segment that supplies a scale}
+Take a simplex in $\D$ with at least half the supremal volume,
+vertices $v_i$ and centroid $o$. By replacing a vertex, the
+barycentric coordinates of each $x\in\D$ have magnitude at most two.
+Put
+\[
+ \theta=\min(1/4,r/(16GD)),\quad h=\theta/[2(d+1)],\quad
+ a_i=o+\theta(v_i-o),\quad P_0=\operatorname{conv}\{a_i\}.
+\]
+Then $o-h(x-o)\in P_0$. Indeed the corresponding coefficients
+are $(1+h/\theta)/(d+1)-(h/\theta)\lambda_i(x)\ge0$, with
+$\lambda_i$ the original coordinates. Thus for
+$A_0=\max_i(f(a_i)-f(o))$,
+\[
+               0\le f(o)-f_*\le A_0/h.
+\]
+At the end compare the candidate to $o$ once more. Until that
+step it suffices to analyze the case $f(o)-f_*>\eps/2$.
+Here $A_0>h\eps/2$. Select an $a_i$ with largest estimated
+mean against $o$. If each estimate has error at most
+$c(h\eps/4)^p/64$, its gap is at least $A_0/2$, by the
+transfer inequality. All these differences are in $(-r,r)$.
+
+Use $F(t)=f(o+t(a_i-o))$ for $0\le t\le5/2$. This ray stays
+in $\D$ and its total oscillation is below $r/2$. Initially
+$I=[0,1]$. At stage $j$ the current interval $I=[u,u+l]$
+has length $l=2^{-j}$ and increase $B=F(u+l)-F(u)$ at least
+$b_j=2^j h\eps/4$. Test the increase $E$ on the interval
+$[u+9l/8,u+5l/4]$. Estimate $\rho(E),\rho(B)$ to error
+$c b_j^p/64$. If the former estimate exceeds the latter by
+more than $c b_j^p/4$, then $E>B$. Take the interval of
+length $l/2$ immediately following the test interval for the
+next $I$. Secant slopes of a convex function are ordered,
+so its increase exceeds $4B$. All intervals fit by the
+geometric series $\sum_{j\ge0}(5/4)2^{-j}=5/2$.
+The test must eventually stop since $B<r/2$.
+
+At stopping $E\le2B$, since $E>2B$ would force a transfer
+difference at least $c B^p$. Rescale the intervening segment
+$[u+l,u+9l/8]$ to $[0,1]$ and denote its function by $g$.
+For $L=B/8$, all $0\le v<w\le1$ satisfy
+\[
+           L(w-v)\le g(w)-g(v)\le16L(w-v).
+\]
+The preceding and following secants give these inequalities.
+No estimate of $L$ is required. We have $L\ge h\eps/32$,
+$A_0\le16L$, and all points of $P_0$ have excess at most
+$A L$, where $A=64(1+1/h)$.
+
+\section*{2. A comparison test and a new polytope}
+At round $k\ge0$ write $t=L2^{-k}$ for analysis only.
+The two calibration gaps from $g(0)$ to $g(2^{-k}/64)$ and
+$g(2^{-k})$ belong respectively to $[t/64,t/4]$ and $[t,16t]$.
+Their actual values are below $r$. Their means differ by
+at least $3ct^p/4$. On a finite grid to be specified, estimate
+the means for all ordered pairs and for these two calibration
+gaps at the same precision. Double the batch size until the
+estimated calibration means differ in the prescribed direction
+by more than six error radii. Use the midpoint of the two
+estimates as threshold.
+
+Reject a grid point if for some other point the estimated mean
+for the first minus the second exceeds the threshold.
+When the error bounds hold, any difference at most $t/64$
+passes that comparison, and any difference larger than $16t$
+fails it. This follows by monotonicity and the three-radius
+margin on each side. In particular every grid point within
+$t/64$ of the global infimum survives. Every survivor is within
+$16t$ of the grid minimum.
+
+\paragraph{The grid.}
+At the start of the round the current full-dimensional polytope
+$P$ has excess at most $At$ throughout. For $k>0$ the set
+$K_{t/128}=\{x\in\D:f(x)-f_*\le t/128\}$ lies in $2P-P$,
+where $2P-P=\{2y-z:y,z\in P\}$. In the initial round use
+$P_0$ and the whole domain instead.
+
+Make a maximum-volume simplex in $P$ the standard simplex
+with vertices $0,e_1,\dots,e_d$ by an affine change. Again
+by vertex replacement $P\subset[-1,1]^d$. Write $z$ for
+the centroid of this simplex. It contains the cube of radius
+$s=1/[d(d+1)]$ about $z$ in the maximum norm. In the first
+round every $x\in\D$ has transformed coordinates bounded by
+$M=1+2/h$, by the reflection property at $o$. In later rounds
+the bound three suffices on $2P-P$.
+Use the lattice of mesh $\lambda s$ in $[-M-1,M+1]^d$,
+retaining points in $\D$, where $\lambda=1/(512A)$.
+Its size is bounded by
+\[
+               J=\left(3+\frac{2M+2}{\lambda s}\right)^d.
+\]
+
+For each $x\in K_{t/128}$ and $a=\lambda,2\lambda$, the
+point $z_a=(1-a)x+az$ lies in a lattice cell all of whose
+corners lie in $(1-a)x+aP$. Indeed all corners are within
+$\lambda s$ of $z_a$. Their excess is at most
+$t/128+2\lambda At<t/64$. They survive, so their convex
+hull contains $z_a$. The new polytope $P'$ is the convex
+hull of all survivors. It is full-dimensional, and
+\[
+                  x=2z_\lambda-z_{2\lambda}\in2P'-P'.
+\]
+There are such $x$ by the definition of infimum. Some grid
+point has excess at most $t/64$, so every point of $P'$
+has excess at most $17t$. This implies the induction
+conditions at scale $t/2$ since $A\ge34$. Store any
+survivor as the current candidate.
+
+\section*{3. A deterministic budget, with no accuracy logarithm}
+Let $Q=\lceil J^2+d+6\rceil$, $b=h\eps/128$, and let $N$ be
+the smallest power of two at least
+\[
+           8192(cb^p)^{-2}\log(128Q/\delta).
+\]
+Use at most $U=64QN$ signs, reserving $N$ for the final
+comparison. For a fresh batch of size $n$ use radius
+\[
+                   R(n)=\sqrt{(2/n)\log(2U/(\delta n))}.
+\]
+Conditionally on the past, Hoeffding's inequality bounds the
+failure probability by $\delta n/U$. Summing these bounds in
+expectation over the batches gives total failure at most $\delta$,
+also for the adaptive stopping rule.
+
+Use size $N$ for initial selection, $N/2^j$ for each of the
+two tests at segment stage $j$, and fresh sizes $1,2,4,\dots$
+in each grid round. Halt at the budget, before any impossible
+operation, or if an expected nonempty or full-dimensional set
+fails the specified check. Always keep the last completed
+candidate, initially $o$. These conventions cover arbitrary data.
+For integers $i\ge0$ with $2^i b\le r$,
+\[
+            R(N/2^i)\le c(2^i b)^p/64.
+\]
+Indeed $cr^p\le1$ implies $2^i\le N$, and
+$\log(128Q/\delta)+i\log2\le2^i\log(128Q/\delta)$.
+This proves the required accuracies for the initial and
+segment tests on the simultaneous event.
+
+Still assuming the center has excess above $\eps/2$, let $k_*$
+be the first $k$ with $L2^{-k}\le\eps/34$. This index is
+only for the proof. Its scale is at least $b$, by minimality
+or by the lower bound on $L$ when $k_*=0$. At round $k\le k_*$
+take $i=k_*-k$. The separation test succeeds by batch size
+$N/2^i$, since $t\ge2^i b$ and $t<r$. Thus all rounds through
+$k_*$ cost at most $\sum_{i\ge0}2QN/2^i=4QN$ signs. Initial
+and segment tests cost at most $(d+1)N+4N$. The budget suffices.
+The candidate after $k_*$ has excess at most $\eps/2$, as does
+any later completed candidate by the induction. There is no
+need to recognize $k_*$.
+
+Finally choose between the stored point and $o$ by the sign
+of their estimated comparison mean with $N$ samples. This
+can cost at most $\eps/2$ in objective value relative to the
+better one, since a gap larger than $\eps/2$ has mean magnitude
+at least $c\min(r,\eps/2)^p>R(N)$. This also handles the
+case in which the center was good from the start. The resulting
+point satisfies the claimed guarantee.
+
+\section*{4. Lower bound, including queries outside the domain}
+Take the interval in the first coordinate written
+as $[-1,1]$, or its product with a fixed box in the other
+coordinates. Rescaling gives any fixed positive diameter.
+Use a link equal to $c\,\operatorname{sgn}(z)|z|^p$ on $[-r,r]$,
+extended differentiably, monotonically and oddly to constant
+tails of magnitude below one. This is possible since $cr^p<1$:
+equality would contradict differentiability at $r$ with the
+positive left derivative. For example decrease the derivative
+linearly to zero over a sufficiently short interval.
+For $\eta=\pm1$ consider $f_\eta(x)=2\eta\eps x_1$ on the box.
+These functions satisfy any fixed positive Lipschitz bound for
+small $\eps$, and are smooth. Their $\eps$-optimal sets have
+opposite first-coordinate signs. For queries restricted to a
+fixed bounded dilation all mean magnitudes are $O(\eps^p)$.
+
+For the literal query space $\mathbb R^d$ of Section 2, the
+Lipschitz and smoothness restrictions are on the domain.
+Extend the objectives convexly by setting, with $s=x_1$,
+\[
+ f_{\eta,M,a}(x)=2\eta\eps s+M W_a(s),\qquad
+ W_a(s)=(s-2)_+^2+(-2-a-s)_+^2.
+\]
+Here $a$ is uniform in $(0,1)$, common in law to the two signs.
+Each extension agrees with its objective on the box.
+
+Fix any randomized learner with a finite comparison cap $T$,
+and condition on its entire random seed. The decision tree
+has finitely many query pairs. For almost every $a$, two
+distinct first coordinates at any node have different wall
+values unless both are in $[-2-a,2]$. Indeed equality on
+opposite outer branches specifies at most one $a$. Thus as
+$M$ goes to infinity each comparison with unequal wall values
+has the same limiting law for both signs. With equal wall
+values it either has zero mean or both arguments are in the
+bounded interval. The error probabilities of the sign test
+given by the output therefore converge to those in this
+limiting experiment, first on the finite tree and then by
+bounded convergence over $a$ and the seed.
+
+In the limit the conditional relative entropy at each node
+is at most $C\eps^{2p}$. For equal walls the mean magnitudes
+are at most $c(10\eps)^p$ for small $\eps$, and the relative
+entropy of signs with opposite means $\pm u$, $|u|\le1/2$,
+is $u\log((1+u)/(1-u))\le4u^2$. The other nodes contribute
+zero. By the chain rule, including the seed and $a$, the
+total is at most $CT\eps^{2p}$. A uniform guarantee at every
+finite $M,a$ would give both limiting testing errors at most
+$\delta$. By data processing this requires relative entropy
+at least $(1-2\delta)\log((1-\delta)/\delta)$. This proves
+the lower bound. No claim is made for a strengthened model
+with arbitrary distant queries and a prescribed global
+smoothness bound outside the domain.
+
+\paragraph{Source.}
+A. Saha, T. Koren and Y. Mansour,
+\href{https://proceedings.mlr.press/v267/saha25a.html}
+{Dueling Convex Optimization with General Preferences},
+Sections 2, 3 and 5, including footnote 3.
+\end{document}
