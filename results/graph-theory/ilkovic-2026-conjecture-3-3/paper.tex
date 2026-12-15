@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Reg}{\mathrm{Reg}_5}
+\title{Squared outdegrees and the regular tournament\\on five vertices}
+\author{On Conjecture 3.3 of Daniel I\v{l}kovi\v{c}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $D$ be a loopless digraph on $n\ge1$ vertices with at most one
+arc in each direction on a pair. Suppose it contains no copy, even
+as a non-induced subdigraph, of the regular tournament $\Reg$.
+Write $n=4q+r$, $0\le r<4$. Then
+\[
+  \sum_v d^+(v)^2\ \le\ T(n):=(4-r)q(n-q)^2+r(q+1)(n-q-1)^2 .
+\]
+Equality holds for the balanced complete four-partite digraph with
+all arcs in both directions across its parts.
+\end{theorem}
+
+A tournament in this example uses at most one vertex per part.
+Thus only the upper bound in \cite[Conjecture 3.3]{I} needs proof.
+The argument uses induction on $n$. Put $T(0)=0$. Two useful facts are
+\begin{equation}\label{round}
+ \frac9{16}n^3-\frac54 n\le T(n)\le\frac9{16}n^3 .
+\end{equation}
+Indeed, the deficit from $9n^3/16$ equals
+$r(4-r)(5n/16-(2-r)/8)$. For parts of total mass one, put
+$f(x)=x(1-x)^2$. Replacing two sizes $x,y$ by their mean increases
+the sum of $f$ by $(4-3(x+y))(x-y)^2/4$. Thus equal sizes maximize
+the sum, subject to rounding when the sizes are integral multiples
+of a common unit.
+
+\section{The quotient and its double edges}
+
+As in the symmetrization of \cite[proof of Theorem 3.2]{I}, take an
+extremizer. For nonadjacent $u,v$, replacing $u$ by a twin of $v$
+preserves the forbidden tournament condition. The sum of the changes
+for this operation and its reverse, both starting at the same digraph,
+is $2\sum_w(A_{wu}-A_{wv})^2$, where $A$ is the adjacency matrix.
+Both changes are nonpositive. Thus nonadjacent vertices have the
+same in-neighbors. Nonadjacency, with equality included, is transitive
+by this property. Within each class retain the outgoing pattern of a
+representative of largest outdegree and use it for all members.
+Each target class was already treated uniformly by every sender.
+The resulting digraph is a blow-up of the induced digraph on the
+representatives. Its score cannot decrease, and it remains $\Reg$-free.
+
+The quotient has at least one arc on every pair. Let $B$ be the
+ordinary graph of pairs having both arcs. We need two restrictions.
+\begin{enumerate}
+\item $B$ contains no $K_{2,3}$. Otherwise orient the edge within
+the pair and the three edges within the triple using available arcs.
+For a cyclic triple, each vertex must send one arc to the pair.
+For a transitive triple the respective numbers are $0,1,2$ in
+decreasing order of internal outdegree. In either case these arcs
+can give the two vertices of the pair respectively two and one
+incoming cross arcs as required. All remaining cross arcs go back.
+This gives a regular tournament.
+\item Against a four-clique of $B$, any outside vertex has at least
+three forced arcs in the same direction. If this fails, it can send
+two arcs and receive two. The four remaining vertices need internal
+outdegrees $1,1,2,2$ in some order, which a directed four-cycle and
+its diagonals can realize. In particular the outside vertex has at
+most one double edge to the clique.
+\end{enumerate}
+
+\section{A weighted arc bound}
+
+For probability weights $x_i$ on the vertices of any $K_{2,3}$-free
+graph $B$, set $b_i=\sum_{j\sim i} x_j$ and
+$\rho=\sum_i x_i(b_i-x_i)$. A quotient with double edges $B$ has
+weighted arc mass $(1+\rho)/2$.
+
+\begin{lemma}\label{arc}
+Always $\rho\le1/2$. If every four-clique has weight at most $5/6$,
+then $\rho\le5/11$.
+\end{lemma}
+\begin{proof}
+Maximize $\rho$ on the simplex, first without the clique constraints.
+Restrict to the support of a maximum. Variation between positive
+coordinates gives $b_i-x_i=\rho$ for each of them. This also applies
+with the constraints when none is tight.
+
+Suppose $\rho>5/11$. Write $d_i$ for the ordinary degree within
+the support. Each other vertex shares at most two neighbors with
+$i$. Hence
+\[
+ d_i\rho+b_i=\sum_{j\sim i} b_j\le d_i x_i+2(1-x_i).
+\]
+Also $x_i\le(1-\rho)/2<3/11$. If $d_i\ge4$, this contradicts
+$(d_i-3)x_i\ge(d_i+1)\rho-2$, since
+$(d_i+1)5/11-2\ge(d_i-3)3/11$.
+Thus all degrees are at most three. For support size $s$ this gives
+$1+s\rho=\sum_i b_i=\sum_i d_i x_i\le3$, so $s\le4$.
+For $s\le3$ we have $\rho\le1-2/s$. For $s=4$ and a missing
+edge $12$, write $z=x_1+x_2$. Then
+\[
+ \rho\le 1-2\sum_i x_i^2-2x_1x_2
+ \le 1-\tfrac32 z^2-(1-z)^2\le 2/5 .
+\]
+Thus only a four-clique can remain, giving $\rho\le1/2$ and
+settling the unconstrained bound. Its full mass would violate
+the constrained bound's hypothesis.
+
+For a constrained maximum with a tight four-clique, put $t=5/6$,
+$y=1-t$ and let $m$ be the largest weight in the clique after
+normalizing its weights to sum to one. Each outside vertex has
+at most one neighbor in the clique, by exclusion of $K_{2,3}$.
+The normalized sum of squares in the clique is at least
+$1/4+4(m-1/4)^2/3$. Apply the unconstrained bound to the remainder.
+Completion of the square gives
+\[
+ \rho\le \tfrac12(t^2+y^2)-\tfrac83 t^2(m-1/4)^2+2mty
+ \le \tfrac12-\tfrac12ty+\tfrac38y^2 < 5/11 .
+\]
+\end{proof}
+\section{No four-clique carries more than $5n/9$ vertices}
+
+Sort the outdegrees in decreasing order, with ties allowed. Let $d$
+be the decreasing step function of these degrees divided by $n$,
+each on an interval of length $1/n$. Put $P(z)=\int_0^z d(s)\,ds$,
+$c=2/3$, and
+\[
+ G(z)=z-z^2/4,\qquad H(z)=z-3z^2/11.
+\]
+We have $P(z)\le G(z)$ everywhere and $P(z)\le H(z)$ for $z\ge c$.
+Indeed a prefix of weight $z$ sends at most $z(1-z)$ outside.
+For its internal arcs apply Lemma~\ref{arc} with the prefix weights
+on the classes normalized by $z$. This includes fractional last
+vertices since the classes are independent. If $z\ge c$, every
+four-clique now has weight at most $(5/9)/c=5/6$.
+
+Here is the integral comparison in detail. On $[a,b]$ take $J=G$
+or $H$ with $P\le J$. With $U=P-J$, integration by parts gives
+\[
+ \int_a^b (d^2-J'^2)
+ =\int_a^b (d+J')\,dU
+ \le (d(b-)+J'(b))U(b)-(d(a+)+J'(a))U(a).
+\]
+The omitted term is nonpositive since $U\le0$ and $d+J'$ decreases.
+If $d(c-)<1/3$, using $G$ on the first interval gives
+$\int_0^1 d^2\le\int_0^c G'^2+(1-c)/9=41/81$.
+Otherwise use $G$ up to $c$ and $H$ thereafter. The coefficient at
+$c-$ is at least one, and at least that at $c+$. Since $P(c)\le H(c)$,
+the sum of boundary terms is at most $-(G(c)-H(c))$. Thus
+\[
+ \frac{\sum_v d^+(v)^2}{n^3}=\int_0^1 d^2
+ \le\int_0^c G'^2+\int_c^1 H'^2-c^2/44
+ =5480/9801 .
+\]
+Both bounds suffice for $n\ge20$ by \eqref{round}.
+
+For clarity, the following finite recurrence completes this case.
+For $1\le j\le n$ put $L_j=\lfloor n^2 G(j/n)\rfloor$, using $H$
+instead if $3j\ge2n$. Let $M(i,u,s)$ be the largest remaining sum of
+squares after $i$ degrees of total $s$, with next degree at most $u$.
+Set $M(n,u,s)=0$ and use
+\[
+ M(i,u,s)=\max_{0\le v\le\min(u,L_{i+1}-s)}
+             (v^2+M(i+1,v,s+v))
+\]
+over integers. For $n=1,\ldots,19$, the values $M(0,n-1,0)$ are
+\[
+\begin{gathered}
+ 0,\ 2,\ 12,\ 31,\ 66,\ 116,\ 185,\ 278,\ 394,\ 544,\\
+ 736,\ 948,\ 1204,\ 1514,\ 1861,\ 2270,\ 2722,\ 3223,\ 3796 .
+\end{gathered}
+\]
+Only $n=6$ exceeds $T(n)$. Enumerating the decreasing sequences of
+six integers in $[0,5]$ under these same limits gives just
+$(5,5,5,4,4,3)$ above $114$. On the first five vertices at most
+two arcs are missing. If the missing arcs are opposite arcs of
+one pair, the two vertices of degree four would be nonadjacent
+and hence in the same class. The three universal vertices and
+this class then form a four-clique of weight at least five vertices,
+contrary to the case assumption. Otherwise, any two prescribed
+arcs on different pairs extend to a regular tournament on five
+vertices. Indeed a regular tournament has pairs of arcs with
+a common tail, a common head, a directed path of length two,
+and disjoint endpoints. Relabel the vertices to suit the
+prescriptions. This excludes the last sequence.
+
+\section{A four-clique carries at least $5n/9$ vertices}
+
+Let $k$ count the vertices in these four classes, and put $h=n-k$.
+If $h=0$ the balancing observation proves the claim. Assume $h>0$.
+Let $x_i$ be the four class sizes divided by $k$, $m=\max x_i$,
+$S=\sum x_i^2$ and $A=\sum f(x_i)$. Partition the remaining vertices
+into $U$, which send arcs to all four classes and receive from at most
+one, and $V$, which receive from all four and send to at most one.
+Here arcs missing in the minority direction may be absent altogether.
+The second restriction in Section 1 justifies this partition.
+Write $a=|U|/h$, $b=|V|/h$.
+
+Write $e_i$ for the fraction of the $h$ outside vertices reached
+from class $i$. For each outside vertex $j$ let $p_j$ be the
+fraction of the $k$ clique vertices it reaches, and $w_j$ its
+outdegree among the outside vertices divided by $h$. Use
+$\mathbb E$ for the uniform average over the $h$ vertices.
+Expansion and the induction hypothesis bound the score by
+\begin{equation}\label{mix}
+ k^3 A+k^2h B+kh^2 C+T(h),
+ \quad B=2\sum_i x_i(1-x_i)e_i+\mathbb E p_j^2,\quad
+ C=\sum_i x_i e_i^2+2\mathbb E p_j w_j .
+\end{equation}
+Define
+\[
+\begin{array}{ll}
+ B_U=1+2m(1-m), & C_U=3/2+m,\\
+ B_V=2(1-S)+m^2, & C_V=1+3m/2 .
+\end{array}
+\]
+We have $B\le a B_U+b B_V$ by counting the contribution of
+one outside vertex. In this calculation $x_i(1-x_i)\le m(1-m)$
+since $x_i\le1-m$ for every part other than one of largest size.
+
+For $C$, write $e_i=b+a_i$ with $a_i\ge0$ and $\sum a_i\le a$.
+Thus $\sum x_i e_i^2\le b^2+m(2ab+a^2)$.
+By Lemma~\ref{arc}, $\mathbb E w_j\le3/4$ and
+$\mathbb E[\mathbf 1_U w_j]\le 3a^2/4+ab$.
+Consequently
+\[
+ C\le m+(1-m)b^2+3m/2+2(1-m)(3a^2/4+ab)
+ =3/2+m+(1-m)(b^2/2-b)\le a C_U+b C_V .
+\]
+It suffices to bound \eqref{mix} for the two indicated pairs
+of coefficients.
+Set $r'=h/k\le4/5$. In estimating the coefficients from above
+we can balance the three smaller parts. For the continuous bound put
+$u=(1-m)/3$, $A_*=f(m)+3f(u)$ and use $S_*=m^2+3u^2$ in $B_V$.
+Write $B_*$ for either resulting $B$ coefficient and $C_*$ for
+its partner. The following bound holds for both choices:
+\[
+ (9/16-A_*)/r'+27/16-B_*+r'(27/16-C_*)\ge1/24 .
+\]
+Indeed if $C_*\le27/16$, use $A_*\le9/16$ and $B_*\le8/5$
+by the displayed quadratics. Otherwise the left side is smallest
+at $r'=4/5$. At this endpoint subtract $1/24$ and put $z=m-1/2$.
+The two expressions, in order, are
+\[
+ -10z^3/9+13z^2/4+z/30+5/576,\qquad
+ -10z^3/9+35z^2/12-z/30+361/2880 .
+\]
+Both are positive since $z\le1/2$ and
+$2z^2-|z|/30+5/576>0$.
+This bounds the total by $9n^3/16-k^2h/24$.
+For $n\ge98$, $k\ge5n/9$ and $h\ge1$ imply
+$k^2h/24\ge5n/4$, as required.
+
+For smaller $n$ the following complete finite check uses the
+integer sizes. It is included to specify the calculation independently
+of software. For $5\le n\le97$, take every integer
+$\max(4,\lceil5n/9\rceil)\le k<n$ and
+$\lceil k/4\rceil\le M\le k-3$. Form a list $L$ consisting of $M$
+and the three integers as equal as possible with sum $k-M$.
+For $h=n-k$ put
+\[
+\begin{aligned}
+ P&=\sum_{\ell\in L}\ell(k-\ell)^2, & Q&=\sum_{\ell\in L}\ell^2,\\
+ R_U&=2h(k^2+2M(k-M))+(3k+2M)h^2,\\
+ R_V&=2h(2k^2-2Q+M^2)+(2k+3M)h^2 .
+\end{aligned}
+\]
+The following loop gives zero violations:
+\begin{verbatim}
+violations = 0
+for n, k, M in the ranges above:
+    compute h, L, P, Q, R_U, R_V as above
+    if P + T(h) + floor(max(R_U, R_V)/2) > T(n):
+        violations = violations + 1
+\end{verbatim}
+Balancing the three smaller integer sizes increases $P$ and
+decreases $Q$. Thus the loop bounds every choice in \eqref{mix};
+the floor is valid since the original score is integral.
+The accompanying script implements both finite checks with
+integer arithmetic. This completes the induction. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{I} D. I\v{l}kovi\v{c}, \emph{$L_2$ Tur\'an Problems for
+Small Tournaments and Stability}, 2026,
+\href{https://arxiv.org/abs/2609.05042v1}{arXiv:2609.05042v1}.
+\end{thebibliography}
+\end{document}
