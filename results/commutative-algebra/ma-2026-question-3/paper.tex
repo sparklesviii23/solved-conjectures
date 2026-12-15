@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=0.93in,vmargin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\F}{\mathbf F}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\Large\bfseries A counterexample to the dimension inequality\\[4pt]
+when both modules have finite projective dimension}\\[8pt]
+Linquan Ma, Question 3 \quad$\cdot$\quad Peskine--Szpiro dimension inequality
+\end{center}
+
+\begin{theorem}
+There is a commutative Noetherian complete local ring $R$ of dimension
+five and there are two nonzero finite $R$-modules $M,N$ such that
+\[
+  \pd_R M=\pd_R N=3,\qquad
+  \dim_R M=\dim_R N=3,\qquad
+  0<\operatorname{length}_R(M\otimes_R N)<\infty .
+\]
+In particular $\dim_R M+\dim_R N=6>5$.
+\end{theorem}
+
+\noindent
+The construction starts with the module and restriction calculation in
+Ma~[3, Section 2.1 and Remark 7]. The change is to use two enlarged
+copies of the singular component and to interchange the two resolutions
+on the second copy. The parameters for one resolution are chosen to cut
+the support of the other down to a point. Sections 3 and 4 include a
+verification of the input in characteristic two.
+
+\section{The common restriction}
+
+Put $k=\F_2$ and let
+\[
+ A=k[[x,y,z,w]]/(xw-yz),\qquad C=A/(x,z)=k[[y,w]].
+\]
+Use homological degrees, with differentials lowering the degree. Write
+$K_D(f_1,\ldots,f_r)$ for the Koszul complex over $D$ and $[1]$ for
+the shift that raises degrees by one.
+
+\begin{lemma}
+There is a finite $A$-module $U$ with support $V(y,z,w)$ and a
+minimal finite free resolution $F$ of $U$ of ranks $(6,18,18,6)$
+in degrees $0,1,2,3$ such that
+\[
+        F\otimes_A C \ \cong\ K_C(0,y,w)^{\oplus 6}
+        \quad\text{as complexes.}                         \tag{1}
+\]
+\end{lemma}
+
+\noindent
+The lemma is proved below. Let $S=A[[s,t]]$ and take the surjection
+\[
+ \pi:S\longrightarrow C,\qquad
+ (x,y,z,w,s,t)\longmapsto (0,y,0,w,y,w).
+\]
+On $S$ consider the two complexes
+\[
+             P=F\otimes_A S,\qquad Q=K_S(x,s,t)^{\oplus6}.
+\]
+The first resolves $U_S=U\otimes_A S$ by flatness.
+The second resolves $V_S=(S/(x,s,t))^{\oplus6}$, since $x$ is a
+nonzerodivisor on $A$ and $s,t$ are new variables. Indeed $x$ is
+coprime to $xw-yz$ in the power series ring before quotienting.
+By (1) their reductions along $\pi$ are isomorphic. Denote the common
+complex by $D$. It has homology $k^6$ in each of degrees zero and one,
+and zero elsewhere, since $y,w$ is a regular sequence in $C$.
+\newpage
+
+\section{Two free resolutions over a fiber product}
+
+Take two copies of $S$ with the same map $\pi$, and set
+\[
+ R=S\times_C S=\{(a,b)\in S^2:\pi(a)=\pi(b)\}.
+\]
+This is local, with maximal ideal consisting of pairs with zero residue.
+The diagonal copy of $S$ makes $R$ a finite module, isomorphic as an
+$S$-module to $S\oplus\ker\pi$ by $(a,b)\mapsto(a,b-a)$.
+Thus $R$ is Noetherian and complete. For completeness, the topology
+from the maximal ideal of $S$ agrees with the local topology on $R$,
+since the quotient by $\m_S R$ is Artinian local.
+The kernels $I_1,I_2$ of the two projections to $S$ satisfy $I_1I_2=0$.
+Consequently
+\[
+    \operatorname{Spec}R=V(I_1)\cup V(I_2),\qquad
+    \dim R=\dim S=5 .
+\]
+
+\paragraph{Patching.}
+Choose bases so that $P$ and $Q$ have identical matrices after
+reduction to $C$. This is possible in each degree by (1), since an
+invertible matrix over $C$ lifts to an invertible matrix over $S$
+by the determinant test in a local ring. Pair the entries of the
+differentials of $P$ and $Q$ in this order to form a complex $T$ of
+finite free $R$-modules. The square of its differential is zero in both
+projections. Equivalently, there is a degreewise exact sequence
+\[
+  0\longrightarrow T\longrightarrow P\oplus Q
+  \xrightarrow{\ \overline p-\overline q\ }D\longrightarrow 0
+\]
+where the displayed map takes the difference of the two reductions.
+For every $i\ge1$ both $H_{i+1}(D)$ and $H_i(P\oplus Q)$ vanish.
+Thus $H_i(T)=0$ for all $i\ge1$, including $i=1$.
+Set $M=H_0(T)$. Interchange $P$ and $Q$ to obtain a resolution of
+a second module $N$. The complexes are minimal since all entries of
+both differentials being paired lie in $\m_S$. Each complex has
+a nonzero free term in degree three and stops there. Both modules
+are nonzero and both projective dimensions are three.
+
+\paragraph{The two supports.}
+Reduction of the free complexes gives the following table by right
+exactness in degree zero.
+\[
+\begin{array}{c|cc}
+     & R/I_1=S & R/I_2=S\\ \hline
+   M\otimes_R(-)&U_S&V_S\\
+   N\otimes_R(-)&V_S&U_S
+\end{array}
+\]
+In $\operatorname{Spec}S$ the supports are $V(y,z,w)$ of dimension
+three and $V(x,s,t)$ of dimension two. In fact their reduced ambient
+equations give the quotients $k[[x,s,t]]$ and $k[[y,z,w]]/(yz)$.
+Their intersection consists only of the closed point.
+For a finite module $L$ one has
+$\Supp(L/I_jL)=\Supp(L)\cap V(I_j)$ by localization and Nakayama's
+lemma. Hence $M,N$ each have dimension three. Their supports intersect
+only at the closed point on both pieces, which cover the spectrum.
+The tensor product therefore has finite length and it is nonzero
+by reduction to the residue field. This proves the theorem given (1).
+\newpage
+\section{The module on the quadric}
+
+Use the dual form of the Dutta--Hochster--McLaughlin example~[1,2,3].
+Let $L$ be the vector space over $k$ with ordered basis
+$a_1,\ldots,a_5,b_1,\ldots,b_4,c_1,\ldots,c_6$. The entries of the
+table are the images of the indicated basis vector. The operators
+$X,Y,Z,W$ give the actions of $x,y,z,w$.
+\[
+\begin{array}{c|cccc}
+ & X&Y&Z&W\\ \hline
+ a_1&b_1&0&b_3&c_1\\
+ a_2&b_2&0&b_4&c_2\\
+ a_3&0&c_1&c_6&c_4\\
+ a_4&c_5&c_2&0&c_5\\
+ a_5&c_6&c_3&0&c_6\\
+ b_i\ (1\le i\le4)&c_i&0&c_{i+2}&0\\
+ c_i\ (1\le i\le6)&0&0&0&0
+\end{array}
+\]
+They commute, $XW=YZ$, and every triple product is zero. This defines
+a finite length $A$-module. Section 4 checks the following two facts:
+\begin{align}
+  (\dim_k\Tor_i^A(L,k))_{i=0}^4&=(5,16,17,6,0), \tag{2}\\
+  (\dim_k\Tor_i^A(L,C))_{i\ge0}&=(5,6,0,0,\ldots). \tag{3}
+\end{align}
+In particular the minimal free resolution of $L$ ends in degree
+three, since its ranks are the dimensions in (2).
+
+Set $U=L\oplus A/(w,y+z)$. The latter summand is the quotient by a
+regular sequence. Indeed $w$ is a nonzerodivisor, and $y+z$ is
+coprime to $yz$ after setting $w=0$ in the ambient power series ring.
+The quotient is $k[[x,z]]/(z^2)$ and its support in $A$ is $V(y,z,w)$.
+Its Koszul resolution restricts to a resolution of $k$ over $C$.
+The sum of the two minimal resolutions therefore gives a complex $F$
+of the stated ranks. In $E=F\otimes_A C$ the homology in degree zero
+is $k^6$, since $L/(x,z)L$ has basis the five classes of the $a_i$
+and $y,w$ act as zero there. Moreover $H_1(E)$ has length six and
+$H_i(E)=0$ for $i\ge2$ by (3).
+
+\paragraph{Why the actual complexes agree.}
+Put $\mathfrak n=(y,w)C$. The image of $d_1:E_1\to E_0=C^6$ is
+$\mathfrak n C^6$. By choosing a minimal generating subset, changing
+basis and subtracting redundant columns, its matrix is
+$[\,yI_6\ \ wI_6\ \ 0\,]$.
+Its kernel is $J\oplus C^6$, where
+$J=\{(-wv,yv,0):v\in C^6\}$ and the last summand is the last
+block of $E_1$. Minimality implies
+\[
+  \operatorname{im}d_2\ \subseteq\
+      (\ker d_1)\cap \mathfrak n E_1=J\oplus \mathfrak n C^6 .
+\]
+The right hand side already has colength six in $\ker d_1$.
+Equality follows from the length of $H_1(E)$. Now
+$E_3\to E_2\to\operatorname{im}d_2$ is a minimal free resolution
+of this image. The complex $K_C(0,y,w)^{\oplus6}$ has the same
+first map and the same image in degree one, after ordering the
+summands. Uniqueness of minimal free resolutions over a local ring,
+applied over the identity of this image, identifies the tails and
+proves (1).
+\newpage
+
+\section{Finite rank calculations}
+
+\paragraph{Computation of (2).}
+Write $K=K_A(x,y,z,w)$ with exterior generators $e_1,\ldots,e_4$.
+Set $\tau=w e_1+y e_3$. In characteristic two,
+$d\tau=xw+yz=0$ in $A$. Adjoin symbols $u^{(j)}$ of degree $2j$
+for $j\ge0$, with $u^{(0)}=1$, and take the complex
+\[
+ \bigoplus_{j\ge0} K u^{(j)},\qquad
+ d(a u^{(j)})=d_K(a)u^{(j)}+(\tau\wedge a)u^{(j-1)} .
+\]
+Omit the second term for $j=0$. The square is zero since
+$\tau\wedge\tau=0$ and $d_K\tau=0$.
+This resolves $k$. Indeed the Koszul complex over the regular
+power series ring resolves $k$ there. The exact sequence of those
+complexes for multiplication by $xw-yz$ gives $H_0(K)=k$,
+$H_1(K)=k\cdot [\tau]$ as a one-dimensional vector space, and no higher
+homology. The connecting homomorphism sends $[\tau]$ to $1$, by
+lifting $\tau$ before quotienting. Filter by $j$, with finitely many
+terms in each degree. On the first homology page the remaining
+differential pairs $1u^{(j)}$ isomorphically with
+$[\tau]u^{(j-1)}$ for every $j>0$. Only $k$ in degree zero survives.
+
+After tensoring with $L$, the matrices have the following sizes and
+ranks over $\F_2$. The map in degree zero is zero.
+\[
+\begin{array}{c|rrrrrr}
+i &0&1&2&3&4&5\\\hline
+\text{dimension of term }i&15&60&105&120&120&120\\
+\rk d_i &0&10&34&54&60&60
+\end{array}
+\]
+Subtracting the ranks of the two incident maps gives (2).
+
+\paragraph{Computation of (3).}
+A free resolution of $C$ starts with $(x\ z)$, followed by alternating
+matrices $\Phi,\Psi$ beginning with $\Phi$, where
+\[
+ \Phi=\begin{pmatrix}-z&w\\ x&-y\end{pmatrix},\qquad
+ \Psi=\begin{pmatrix}y&w\\x&z\end{pmatrix}.
+\]
+The first syzygies follow by lifting $ax+bz$ to a multiple of
+$xw-yz$ and subtracting that multiple of $(w,-y)^{\mathsf T}$.
+The two matrices multiply in either order to $(xw-yz)I_2$ before
+quotienting. Lifting a kernel vector, multiplying by the other matrix
+and cancelling $xw-yz$ proves exactness thereafter.
+On $L$, the three ranks in order are $10,14,16$.
+Thus the first two homology dimensions are $15-10$ and $30-10-14$.
+All later ones are $30-14-16=0$.
+
+\paragraph{How to reproduce the ranks.}
+Use the table in Section 3 on each summand. In the first calculation
+use basis labels $(I,j)$ with $I\subseteq\{1,2,3,4\}$ and
+$|I|+2j=i$. Deleting $r\in I$ acts by the $r$th operator.
+At $j>0$ inserting a missing $1$ or $3$ and decreasing $j$ acts
+by $W$ or $Y$, respectively. For each binary column, cancel the
+highest nonzero entry with the stored column for that position
+until zero or a new pivot occurs. Store each new pivot column.
+The number stored is the rank. The accompanying \texttt{verify.py}
+implements these instructions.
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{3}
+\bibitem{DHM} S. P. Dutta, M. Hochster and J. E. McLaughlin.
+Modules of finite projective dimension with negative intersection
+multiplicities. \emph{Invent. Math.} 79 (1985), 253--291.
+\bibitem{CH} C.-Y. J. Chan and I.-C. Huang.
+Module structure of an injective resolution.
+\emph{Comm. Algebra} 35 (2007), 3713--3750, Section 5.4.
+\bibitem{Ma} L. Ma.
+\href{https://arxiv.org/abs/2608.24018v1}{Counterexamples to Peskine--Szpiro's conjecture on modules of finite projective dimension}
+(2026), Question 3, Sections 2.1--2.3 and Remark 7.
+\end{thebibliography}\endgroup
+\end{document}
