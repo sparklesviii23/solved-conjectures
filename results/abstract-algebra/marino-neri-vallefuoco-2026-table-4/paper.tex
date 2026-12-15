@@ -1,0 +1,874 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\PP}{\mathbb P}
+\title{Four covering-radius questions for one-dimensional\\rank-metric codes over $\F_{q^6}$}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The four parameter pairs in Table 4 of Marino, Neri and Vallefuoco
+can be treated by restriction of the trace pairing. The square case
+of size four reduces to excluding a linear set of rank six with one
+point of weight two and all its other points of weight one. We give
+the argument by degree of the ratio of two basis elements of the
+weight-two space. The proof includes finite calculations over small
+fields. The verification program is part of the proof.
+\end{abstract}
+
+\section{Results and conventions}
+Let $k=\F_q$, $F=\F_{q^6}$, $K=\F_{q^2}$ and $J=\F_{q^3}$.
+All dimensions are over $k$ unless specified. The rank of a word in
+$F^n$ is the dimension of the span of its entries. For an $F$-line
+$C\subset F^n$ of minimum nonzero rank $d$, put
+$\rho(C)=\max_y\min_{c\in C}\rk(y-c)$.
+\begin{theorem}\label{main}
+For every prime power $q$ the sets of possible covering radii are
+\[
+\begin{array}{c|cccc}
+(n,d)&(5,3)&(6,3)&(6,4)&(7,4)\\\hline
+\rho(C)&\{4\}&\{4,5\}&\{4\}&\{5\}.
+\end{array}
+\]
+\end{theorem}
+The question and the known ranges are from \cite[Section 4.3,
+Table 4]{mnv}. We include the reduction to matrices to specify
+exactly which spaces can be chosen.
+
+An invertible $k$-linear coordinate change gives a generator
+$(v_1,\ldots,v_d,0,\ldots,0)$ where the $v_i$ form a basis of a
+space $V\le F$. Put $\delta=n-d$ and $s=6-\delta$. Write $\Tr$
+for the absolute trace to $k$ from $F$, and use orthogonality for
+$(x,y)\mapsto\Tr(xy)$. For subspaces $A,B\le F$, write $AB$ for the
+$k$-span of their products. Define
+\[
+ R(V,T)=\max_b\min_{\lambda\in F}
+       \rk\left(b(x,y)-\Tr(\lambda xy)\right)_{V\times T},
+\]
+where $b$ runs through all $k$-bilinear forms on $V\times T$.
+Then
+\begin{equation}\label{reduction}
+ \rho(C)=\delta+\max_{\dim T=s} R(V,T),\qquad R(V,T)=R(T,V).
+\end{equation}
+Indeed, the last $\delta$ entries of a test word span a space $W$.
+They may be replaced by a basis of a $\delta$-space containing $W$,
+which cannot decrease any distance. For a fixed such $W$, the first
+$d$ entries specify the values of an arbitrary linear map $f:V\to F$
+on a basis. Modulo $W$, the map $f-\lambda\,\mathrm{id}$ is represented
+by $b(x,y)-\Tr(\lambda xy)$ on $V\times W^\perp$ with
+$b(x,y)=\Tr(f(x)y)$. These are all forms by nondegeneracy of trace.
+This proves \eqref{reduction}, also obtained in matrix form in
+\cite[Theorem 4.10]{mnv}. Rescaling either input space by a nonzero
+field scalar does not change $R$.
+
+The bound $R(V,T)\le\min(d,s)-1$ follows by making one row or column
+zero. For $d\le s$, equality holds precisely when one can choose $f$
+with
+\begin{equation}\label{avoid}
+        y f(x)-x f(y)\notin XW,\qquad
+ X=\langle x,y\rangle\le V,\quad \dim X=2,\qquad W=T^\perp.
+\end{equation}
+In fact failure for a pair is equivalent to the existence of $\lambda$
+with $f(x)-\lambda x,f(y)-\lambda y\in W$, by eliminating $\lambda$.
+The test depends only on the plane $X$.
+
+\section{The square of size three}
+Here $d=s=3$. The radius is at least four, since the space of all
+forms has dimension nine and the trace multiples have dimension at
+most six. Taking $V=J$, $W=\beta J$ for $\beta\notin J$ and
+$f(x)=x^q$ gives \eqref{avoid}. The left side is a nonzero member of
+$J$ and $XW\subset\beta J$. This is the subfield case of
+\cite[Proposition 4.17]{mnv}.
+
+For radius four take $V=K+k\beta$ with $\beta\in F\setminus K$.
+Suppose \eqref{avoid} holds. With $X=K$, $KW$ must be a proper
+$K$-space, so it has $K$-dimension two. The three-dimensional
+$k$-space $W$ in this $K$-plane contains a $K$-line: it meets
+$\omega^{-1}W$ nontrivially for any $\omega\in K\setminus k$.
+Scale $W$ and $f$ so $W=K+k\gamma$. For
+$X=\langle x,\beta+c\rangle$, $x\in K^*$, $c\in K$, the product
+$XW$ contains $K+K\beta$. If the $\beta^2$-coefficient of $\gamma$
+in the $K$-basis $1,\beta,\beta^2$ is nonzero, the two remaining
+generators $x\gamma,(\beta+c)\gamma$ can be made independent modulo
+this space by varying $c$. This gives $XW=F$, impossible.
+Thus $W=K+k\mu\beta$ for $\mu\in K^*$, and
+$XW=K+K\beta+k\mu\beta^2$ is a fixed hyperplane. Fix $c=0$.
+The map $x\mapsto \beta f(x)-x f(\beta)$ from $K$ to the quotient
+by this hyperplane has a nonzero kernel. Again \eqref{avoid} fails.
+
+\section{The two rectangular cases}
+\subsection{Three prescribed dimensions and four free ones}
+Let $d=3$, $s=4$. We prove \eqref{avoid} for every $V$ with a
+suitable $W$ of dimension two. When $V$ is a scalar copy of $J$,
+use the subfield construction above and shrink $W$.
+If $KV$ has $K$-dimension two, normalize $V=K+k\beta$ as before.
+Take $W=K$ and $f(x+c\beta)=\beta x^q$ for $x\in K$, $c\in k$.
+For $X=K$ the obstruction in \eqref{avoid} is nonzero in $\beta K$.
+Every other plane has a basis $x,\beta+u$ with $x\in K^*$ and
+$u\in K$. The obstruction has nonzero $\beta^2$-coefficient $x^q$
+whereas $XW=K+K\beta$.
+
+Suppose then that a $k$-basis $v_1,v_2,v_3$ of $V$ is a $K$-basis
+of $F$, and $V$ is not a scalar copy of $J$. We show that $W=K$
+works for $q\ge4$. For $q=2,3$ the finite check in the last section
+allows any $W$.
+
+In coordinates of this basis, extend $f$ to a $K$-linear map on
+$F$. For independent vectors $x,y$ with coordinates in $k$, let
+$p=x\times y$ denote the vector of signed two-row minors. The
+condition in \eqref{avoid} is
+\[
+                 p\cdot(y f(x)-x f(y))\ne0.
+\]
+The product inside the dot is computed in the field and the result
+is expressed in the fixed basis. Its coordinates are linear in $p$
+since it is alternating in $x,y$. The left side is therefore a
+quadratic form in $p$ over $K$.
+
+The space of quadrics so obtained is the full net of conics through
+the three points
+\[
+      P_i=(v_1^{q^{2i}}:v_2^{q^{2i}}:v_3^{q^{2i}}),\qquad i=0,1,2.
+\]
+To see this extend scalars to an algebraic closure and identify
+the separable cubic algebra with three copies of the ground field
+by its three embeddings. Multiplication is now componentwise. The
+normal coordinates $p$ transform by the inverse transpose up to a
+common nonzero factor. In the new coordinates the three points are
+the coordinate points. For a matrix of $f$, an off-diagonal entry
+in position $(i,j)$ contributes up to sign $p_i p_l$, where $l$ is
+the third index. These span the three mixed monomials. Descending
+by dimension gives the claim. In particular every nonzero member
+over $K$ is nonsingular over the algebraic closure: its three mixed
+coefficients are nonzero by cyclic conjugation, and a quadratic
+$Axy+Bxz+Cyz$ with $ABC\ne0$ is smooth, also in characteristic two.
+
+A basis of the net gives a map of $k$-points of the normal plane
+to a plane over $K$. It is injective: in the split coordinates
+none of the three coordinates of a $K$-rational point vanishes
+(they are cyclically permuted by conjugation), and the map is
+projective coordinatewise inversion followed by a linear change.
+The image $\mathcal B$ has $q^2+q+1$ points. A line disjoint from
+it supplies the required quadric.
+
+Suppose every line meets $\mathcal B$. No line is full. Indeed its
+inverse image lies on a smooth conic and contains at most $q+2$
+$k$-points by taking the lines through one of them. A point outside
+$\mathcal B$ on any line shows that the line meets $\mathcal B$ in
+at most $q+1$ points, since the other $q^2$ lines through that point
+need one each. With $i_L=|L\cap\mathcal B|$, counting points,
+incidences and ordered pairs gives
+\[
+                \sum_L(i_L-1)(i_L-q-1)=0.
+\]
+Every term is nonpositive. Thus each secant meets $\mathcal B$ in
+$q+1\ge5$ points. Its conic and the $q$-conjugate of that conic
+share at least five points. By B\'ezout they coincide. Consequently
+each such conic also contains the $q$-conjugates of the three $P_i$.
+These give six distinct points altogether: the projective orbit
+length divides six, cannot divide two by the $K$-basis condition,
+and cannot divide three unless $V$ is a scalar copy of $J$.
+Two distinct secant conics would now have six common points, which
+is impossible. This proves the assertion.
+
+\subsection{Four prescribed dimensions and three free ones}
+Let $d=4$, $s=3$. By transposition in \eqref{reduction}, we now
+have a prescribed two-space $W=V^\perp$ and can choose the three-space
+in \eqref{avoid}. Normalize $W=\langle1,z\rangle$. If $z$ has
+degree two, use $K+k\beta$ as above. If it has degree three, take
+the three-space $J$ and $f(x)=\beta x^q$ for $\beta\notin J$.
+The obstruction is nonzero in $\beta J$ whereas $XW\subset J$.
+
+For degree six write $z^6=\sum_{i=0}^5 c_i z^i$. Choose
+the three-space $\langle1,z,z^2\rangle$ and
+\[
+       f(1)=0,\qquad f(z)=z^3,\qquad f(z^2)=A z^4+B z^5 .
+\]
+Modulo $\langle1,z,z^2,z^3\rangle$, the two products
+$x f(y)-y f(x)$ for pairs $(1,z^2),(z,z^2)$ have determinant
+$A(A-1+B c_5)-B^2c_4$. Choose $B=0$, $A\notin\{0,1\}$ if $q>2$.
+For $q=2$ replace $z$ by $z+1$ if necessary to make $c_4$ or
+$c_5$ nonzero. When both were zero the new fourth coefficient
+is one by the binomial theorem. Set $B=1$ and choose $A$ making
+the determinant nonzero. The only plane with obstruction in the
+four-space is then $\langle1,z\rangle$ itself. Its obstruction is
+$\pm z^3$, outside its product with $W$. This finishes the
+rectangular cases.
+\section{The four by four case and the ratio restriction}
+Now $d=s=4$ and $\dim W=2$. There are at most $q^8$ matrices of
+rank at most one by the outer product description. Their translates
+by the $q^6$ trace multiples cannot cover $q^{16}$ forms. Thus
+$R\ge2$. To prove $R=2$ it remains to exclude \eqref{avoid}.
+
+Suppose it holds. Form the six-dimensional space
+\[
+             U=\{(x,f(x)+w):x\in V,\ w\in W\}\le F^2.
+\]
+It meets the vertical $F$-line in dimension two and each other
+$F$-line in dimension at most one by \eqref{avoid}. On $F^2$ use
+the nondegenerate alternating pairing $\Tr(\det(u,v))$. Each
+$F$-line equals its own orthogonal, so $U^\perp$ has the same
+intersection dimensions with all these lines, by the dimension
+formula. Its vertical space is $V^\perp$. Also
+\[
+       \dim(U\cap aU)=\dim(U^\perp\cap a^{-1}U^\perp)
+                     =\dim(U^\perp\cap aU^\perp)
+\]
+for $a\in F^*$. For $a\notin k$ these intersections must be
+vertical, since two vectors related by such a scalar are independent
+over $k$. Taking $a$ to be the ratio of two basis elements of $W$
+shows that $V^\perp$ contains a pair with the same ratio. Therefore
+$V^\perp$ is a scalar copy of $W$. We can rescale either space in
+\eqref{avoid} independently, changing $f$ accordingly.
+
+\subsection{Ratio of degree two}
+Choose $W=K$ and $V$ a $K$-plane. Then $T=W^\perp$ and $V$ differ
+by a scalar, so rescale to have $V=T$. For any $x\ne0$ in $V$,
+the two linear conditions
+\[
+       \Tr(y f(x)-x f(y))=\Tr(\omega(y f(x)-x f(y)))=0
+\]
+on $y\in V$, where $\omega\in K\setminus k$, have a common kernel
+of dimension at least two. Every solution lies in $Kx$. Otherwise
+$XW=V$, whose annihilator is $K$, and \eqref{avoid} fails.
+Thus the kernel equals $Kx$. In particular
+\[
+           \Tr_{F/K}\big(x(f(\omega x)-\omega f(x))\big)=0.
+\]
+The map $D(x)=f(\omega x)-\omega f(x)$ is conjugate-linear over $K$,
+as follows by using the quadratic equation of $\omega$. The
+sesquilinear form $\Tr_{F/K}(yD(x))$ vanishes on the diagonal, so
+is zero. Indeed evaluate at $x+y$ and $x+\omega y$ and use
+$\omega\ne\omega^q$. Hence $D(x)\in V^\perp=K$ for every $x$,
+contradicting \eqref{avoid} on $Kx$.
+
+\section{Ratio of degree three}
+Write $\tr=\Tr_{J/k}$. A two-space in $J$ is a scalar multiple
+of $\ker\tr$ by trace duality. After scaling, take
+\[
+            W=\ker\tr,\qquad V=J+k\beta .
+\]
+Indeed $W^\perp$ consists of elements with relative trace to $J$
+in $k$ and contains the $J$-line with relative trace zero.
+After scaling $V$ this line becomes $J$ and one can choose any
+representative $\beta\notin J$ by an additional scaling in $J^*$
+and translation by $J$. We first give the argument for $q\ge7$.
+Small fields are treated in the finite calculation below.
+
+Write $f(x)=p(x)+\beta g(x)$ on $J$, with $p,g:J\to J$ linear.
+For every plane $X\le J$ we have $XW=J$: a scalar outside $k$
+cannot stabilize $W$ since it generates $J$. Consequently
+\[
+       x\wedge y\longmapsto xg(y)-yg(x)
+\]
+is an isomorphism $\bigwedge^2 J\to J$, since all bivectors in
+dimension three are decomposable. The alternating form
+$\ell(x,y)=\tr(xg(y)-yg(x))$ has a one-dimensional radical.
+Normalize this radical to $k$ by a change $x\mapsto a x$ of the
+domain with $a\in J^*$ spanning it, and replace $\beta$ by $\beta/a$.
+Indeed the new $\beta$-coefficient on $J$ is $a g(ax)$, which
+pulls $\ell$ back by $a$. By adding an element of $J$ to $\beta$
+or multiplying it by an element of $k^*$ as appropriate, assume
+$\beta^2=L+M\beta$, $L,M\in J$, with $M=0$ in odd characteristic.
+In even characteristic $M$ is nonzero and need not be in $k$ after
+the radical normalization. Subtract a multiplication map from $f$
+to get $p(1)=g(1)=0$. Then $\tr g(x)=0$ for all $x$. Moreover
+$g:J/k\to W$ is an isomorphism, by the bivector property at $1$.
+
+Write $f(\beta)=P+\beta G$, $P,G\in J$, and put
+\[
+ l(x)=\tr(xG-p(x)-M g(x)),\qquad R=l(1)=\tr G,\qquad P_0=\tr P.
+\]
+Every plane outside $J$ has a basis $x,\beta+u$ with
+$x\in J^*$, $u\in J$. The condition that would contradict
+\eqref{avoid} is the simultaneous system
+\begin{align}
+ 0&=l(x)+\ell(x,u),\label{first}\\
+ 0&=P_0-l(u)-\tr(Mg(u))-\tr(u g(u))
+            +\tr\left((u^2+Mu-L)\frac{g(x)}{x}\right).
+                                                    \label{second}
+\end{align}
+Indeed write $x f(\beta+u)-(\beta+u) f(x)=H+\beta Z$. Membership
+in $xW+(\beta+u)W$ is equivalent to $\tr Z=0$ and
+$\tr((H-uZ)/x)=0$. Expansion gives these equations.
+
+\subsection{A constraint from a linear leading coefficient}
+Assume the system has no solution. Put $Q(v)=\tr(v g(v))$, a
+quadratic form on $J/k$. Write $\tau_v\in W$ for the representative
+of $\ell(v,\cdot)$ under the trace pairing. The linear map
+$v\mapsto\tau_v$ is an isomorphism $J/k\to W$.
+For any $v\notin k$ with $Q(v)\ne0$ let $x=s+v$, $s\in k$.
+For a solution $u_0$ of \eqref{first}, all $u=u_0+t$, $t\in k$,
+also solve it. Multiply \eqref{second} by $N(s)=\Nm_{J/k}(s+v)$.
+The leading coefficient in $t$ is
+\[
+                A(s)=\tr(g(v)(s+v)^\#),\quad
+      (s+v)^\#=(s+v^q)(s+v^{q^2}).
+\]
+Since $\tr g(v)=0$, it is linear with slope $-Q(v)$. At its root
+$s_0$ we have $g(v)/(s_0+v)=\eta\tau_v$ for some $\eta\in k^*$:
+the quotient is orthogonal to both $1$ and $v$. The linear
+coefficient in $t$ must vanish there, or a solution would exist.
+After division by $N(s_0)$ it gives
+\begin{equation}\label{rootcond}
+       R=\eta\big(-2s_0 R-2l(v)+\ell(v,M)\big).
+\end{equation}
+Here the term $\tr(t g(u_0))$ vanishes.
+
+If $Q$ is nonzero then $R=0$. To see this suppose $R\ne0$ and
+choose $v$ in $E=\ker l$, a complementary plane to $k$. Using
+$g(v)=(s_0+v)\eta\tau_v$ and \eqref{rootcond} gives
+\begin{equation}\label{polys}
+        2g(v)+\tau_v=\eta\big(2v+\ell(v,M)/R\big)\tau_v .
+\end{equation}
+In even characteristic \eqref{rootcond} gives
+\[
+          \ell(v,M)Q(v)=R\,\tr(v^2\tau_v).
+\]
+Both sides are binary cubics on $E$ and agree on at least $q-1>3$
+directions, so agree identically. The left has a nonzero zero
+and the right has none, since $1,v,v^2$ span $J$ and $\tau_v\ne0$
+annihilates $1,v$. In odd characteristic $M=0$. The linear map
+$2g(v)+\tau_v$ in \eqref{polys} is proportional to the quadratic
+map $v\tau_v$ into $W$ on at least $q-1$ directions. Their
+determinant is a binary cubic and hence identically zero. The
+two coordinates of $v\tau_v$ are relatively prime. Indeed over
+an algebraic closure split $J$ into three components by its
+embeddings. A nonzero $v\in E$ has at least two nonzero components
+since the three coefficients of the trace functional $l$ are
+nonzero conjugates. The same holds for $0\ne\tau_v\in W$ since
+its components sum to zero. Their componentwise product cannot
+vanish. Relative primality implies the two linear coordinates
+must both be zero by the determinant identity, contradicting
+\eqref{polys}. This proves $R=0$ when $Q\ne0$.
+
+\subsection{Excluding a nonzero quadratic form}
+In even characteristic $Q$ is nonzero since its polar form is
+$\ell$. For $Q\ne0$ we now have $R=0$ and \eqref{rootcond} implies
+$2l(v)=\ell(v,M)$, first away from the zero directions of $Q$,
+then everywhere by linearity. Thus $M\in k^*$ in characteristic
+two (the quadratic extension is separable), and $l=0$ in odd
+characteristic.
+
+In even characteristic fix $v$ with $Q(v)\ne0$ and choose a single
+$u_0$ solving \eqref{first} for all $x=s+v$. With $u=u_0+t$ the
+second equation after multiplication by $N(s)$ is
+\[
+             A(s)(t^2+Mt)+C(s)=0,\qquad \deg C\le3.
+\]
+We have $C(s_0)\ne0$. Absence of roots requires the trace to
+$\F_2$ of $C(s)/(M^2 A(s))$ to be one for every $s\ne s_0$,
+by the image of $t\mapsto t^2+t$. With $z=s-s_0$ this trace is
+the trace of $a/z+bz+c$ for some $a\ne0$: divide the polynomials
+and use invariance of trace under squaring to reduce the quadratic
+term. For $q=2^m\ge8$, the exponents $\pm2^i$, $0\le i<m$, are
+distinct and nonzero modulo $q-1$. Expanding the trace as the sum
+of its Frobenius powers therefore gives a nonconstant function
+on $k^*$ by independence of the monomials of degrees $0,\ldots,q-2$.
+This is a contradiction.
+
+In odd characteristic with $Q\ne0$ take $x=1$ first. Since $l=M=0$,
+absence of solutions implies $P_0$ is not represented by $Q$, so it
+is nonzero. A nondegenerate binary quadratic form over a finite field
+represents every nonzero scalar, by the split product or the quadratic
+field norm. Thus $Q$ has rank one and $P_0Q(v)$ is nonsquare when
+$Q(v)\ne0$. Fix such a $v$ and set $u=t\in k$. The first equation
+holds and the second becomes
+\[
+     A(s)t^2+C(s)=0,\qquad C(s)=P_0N(s)-\tr(Lg(v)(s+v)^\#).
+\]
+The quartic $-A C$ has a simple root at $s_0$ since $C(s_0)\ne0$.
+Its leading coefficient $P_0 Q(v)$ is nonsquare. The smooth
+projective model of $y^2=-AC$ has genus at most one by the
+double cover formula, no rational point above infinity, and
+at most one above $s_0$. The Hasse--Weil bound \cite{hw} gives
+at least $q+1-2\sqrt q>2$ rational points. Some point has
+$s\ne s_0$ and supplies $t=y/A(s)$, a contradiction.
+
+\subsection{Excluding the zero quadratic form}
+Only odd characteristic remains. Now $g(v)=-\tau_v/2$ by
+polarization. If $R=0$, the equations at $x=1$ force $l=0$
+and $P_0\ne0$. Take $v\notin k$ and $u=t$ as above. The
+coefficient $A(s)=\tr(v^2g(v))$ is constant and nonzero because
+$1,v,v^2$ span $J$. The cubic $-AC$ has nonzero leading term, so
+the same genus bound gives a point away from infinity.
+
+Finally let $R\ne0$ and again put $E=\ker l$. Choose $v,w\in E$
+with $\ell(v,w)=1$. Set $x=s+v$, $u=-sRw+t$. Equation
+\eqref{first} holds. Write the second equation after multiplication
+by $N$ as $A t^2+B t+C=0$, with $A=-\ell(v,v^2)/2\ne0$ constant.
+Here
+\begin{align*}
+ B&=-R N(s)+sR\ell(v,w(s+v)^\#),\\
+ C&=P_0 N(s)-\tfrac12\ell(v,(s^2 R^2 w^2-L)(s+v)^\#).
+\end{align*}
+The cubic terms of $B$ cancel. The coefficient of $s^4$ in
+$B^2-4AC$ is
+\[
+          R^2\big(\ell(v,vw)^2-\ell(v,v^2)\ell(v,w^2)\big).
+\]
+The expression in parentheses is the negative determinant of
+the form $(a,b)\mapsto \tr(\tau_v ab)$ on $E$, in any basis of
+$\ell$-area one. As $v$ varies it is a nondegenerate binary
+quadratic form. To verify this, multiplication identifies
+$\operatorname{Sym}^2 E$ with $J$: if $e_1,e_2$ is a basis, the
+ratio $e_2/e_1$ has degree three. The two-dimensional family of
+symmetric matrices is thus the annihilator of the tensor representing
+$1$. This tensor has rank two. Otherwise some $e\in E\setminus\{0\}$
+would have $e^2\in k$, impossible since $E\cap k=\{0\}$ and $[J:k]=3$.
+Diagonalize the tensor in odd characteristic. The matrix pencil
+then has equation $aM_{11}+bM_{22}=0$ with $ab\ne0$, on which
+the determinant is nondegenerate.
+
+Choose $v$ making the displayed leading coefficient a nonzero square
+and complete to $v,w$ of area one. A quartic with square leading
+coefficient is either a square over $k$ or defines a geometrically
+irreducible double cover of genus at most one after normalization.
+In the latter case the Hasse--Weil bound gives more than two points,
+and at most two lie over infinity. In either case the discriminant
+is a square, possibly zero, somewhere in $k$. This supplies $t$.
+The degree-three case is complete for $q\ge7$.
+\section{Ratio of degree six}
+Choose a degree-six element $z$ with $W$ a scalar copy of
+$P_1=\langle 1,z\rangle$. Write $P_i=\langle1,z,\ldots,z^i\rangle$
+for $i\le5$. We also regard its members as homogeneous binary
+forms of degree $i$, evaluated at $(1,z)$. In particular the
+constant $1$ in $P_1$ represents the first homogeneous variable.
+Write $L_z$ for the coefficient of $z^5$ on $F=P_5$. By trace
+duality $L_z(a)=\Tr(\rho a)$ for a nonzero $\rho$, so
+$P_3^\perp=\rho P_1$. By the ratio restriction we may therefore
+normalize
+\[
+                        V=P_3,\qquad W=P_1
+\]
+independently. Put
+\[
+ b(x,y)=L_z(y f(x)),\qquad \ell(x,y)=b(x,y)-b(y,x),
+ \qquad B(g,j)=b(zg,j)-b(g,zj)\quad(g,j\in P_2).
+\]
+Here $B$ is nonsingular. Otherwise some $0\ne g\in P_2$ would have
+$f(zg)-zf(g)$ orthogonal to $P_2$ for the pairing $L_z(xy)$, hence
+in $P_2$. This violates \eqref{avoid} on $gP_1$.
+For any plane $X\le P_3$, $\dim XP_1=4$ unless $X=gP_1$.
+Indeed a dependence has the form $x=zy$ with $x,y\in X$, $y\ne0$.
+Then $y\in P_2$. Call these latter planes exceptional.
+
+\subsection{The map on linear factors}
+Let $h,h'\in P_1$ be independent. In $hP_2$ there is a plane $X$
+on which both alternating forms
+\[
+ L_z(y f(x)-x f(y)),\qquad
+ L_z((h'/h)(y f(x)-x f(y)))
+\]
+vanish. These are two linear conditions on a three-dimensional
+exterior square, in which every nonzero vector is decomposable.
+The common kernel of the two functionals on $F$ is $hP_3$, by
+degree and dimension. A nonexceptional $X$ would have $XP_1=hP_3$,
+contrary to \eqref{avoid}. Thus $X=huP_1$ for some linear factor
+$u\in P_1$: divisibility by $h$ follows since both $g$ and $zg$
+are divisible by $h$ as homogeneous cubics. The two vanishings say
+\begin{equation}\label{map}
+                        B(hu,uP_1)=0.
+\end{equation}
+For fixed nonzero $u$, at most one projective $h$ has this property
+by nonsingularity of $B$. As every $h$ occurs, the correspondence
+is a permutation of the $q+1$ directions.
+
+Assume $q\ge4$. For $u=s+t z$ the functional annihilating $uP_1$
+in $P_2$ has row $(t^2,-st,s^2)$. Its inverse image under the
+isomorphism $g\mapsto B(g,\cdot)$ has coordinates quadratic in
+$s,t$ and is divisible by $u$ at each projective $k$-point by
+\eqref{map}. Evaluation at the root $(t,-s)$ of $u$ gives a
+homogeneous quartic in $s,t$ with $q+1>4$ zeros, so this is a
+polynomial identity. Thus the inverse image factors as $u\,P(u)$
+for a linear map $P:P_1\to P_1$. Explicitly the first coefficient
+of the quadratic is divisible by $s$ and the last by $t$. Dividing
+them by $s,t$ gives the two coefficients of $P(u)$, with the
+middle coefficient forced by the identity. The permutation property
+makes $P$ invertible. It has nonzero trace: if
+$P(s,t)=(a s+b t,c s+e t)$, the coefficient matrix of the three
+quadratics in $uP(u)$ has determinant $(a+e)(ae-bc)$, up to sign,
+and must be nonsingular.
+
+This projective map is intrinsic under changing the linear basis.
+Indeed for new basis $h,u$ of $P_1$ use $z'=u/h$, normalize the
+domain by dividing by $h^3$ and the output by dividing by $h$.
+Then $L_{z'}(a)$ is proportional to $L_z(h^4 a)$ since both
+annihilate the new space of degree at most four. The new bilinear
+form is proportional to $b(h^3x,h^3y)$. Consequently the new $B$
+on $g,j$ is a nonzero multiple of $B(h^2g,h^2j)$, by expanding
+$h,u$ in the old basis. Hence \eqref{map} transforms by this
+basis change.
+
+\subsection{A norm constraint}
+Write $\delta_0=\det P$, $a=\operatorname{tr}P$. For every
+nonfixed projective direction $u$ take $h=P(u)$ as first basis
+element and $u$ as second. In these coordinates use $z=u/h$,
+renaming the previous generator. The map has matrix
+\[
+                P=\begin{pmatrix}a&1\\ b_0&0\end{pmatrix},
+                      \qquad b_0=-\delta_0
+\]
+by Cayley--Hamilton. In particular $a b_0\ne0$. Up to a common
+nonzero multiplier the matrix of $B$ in $1,z,z^2$ is
+\begin{equation}\label{matrix}
+ \begin{pmatrix}
+ b_0^2&0&-b_0\\
+ -a b_0&0&0\\
+ a^2-b_0&a&1
+ \end{pmatrix}.
+\end{equation}
+Indeed multiply on the left by the row of coefficients of
+$(s+t z)((a s+t)+b_0 s z)$. The product is a nonzero constant
+times $(t^2,-st,s^2)$, as required by the inverse image calculation.
+We rescale $f$ so that \eqref{matrix} holds exactly.
+
+Let $F_0$ be the constant coefficient of the monic minimal polynomial
+of $z$. We show that
+\begin{equation}\label{normal}
+              F_0=-1/b_0^3,\qquad
+              \Nm_{F/k}(P(u))=\delta_0^3\Nm_{F/k}(u).
+\end{equation}
+The norms in the second identity use the original elements of
+$P_1\subset F$; the equivalence follows from $z=u/P(u)$.
+
+Set $c=a/b_0^2$ and $v=z^3+c$. By the definition of $B$,
+$\ell(z^3,z)=B(z,z^2)+B(z^2,z)=a$ and $\ell(z,1)=b_0^2$.
+Thus $\ell(z,v)=\ell(z,z^2)=0$. Write
+\[
+ D_0=z f(z^2)-z^2 f(z),\qquad D_1=z f(v)-v f(z).
+\]
+Both belong to $P_4$. In fact $D_0\in P_3$, since
+$L_z(zD_0)=B(z,z^2)=0$. Put
+\[
+             A_0=[1]D_0,\quad A_3=[z^3]D_0,\quad A_4=[z^4]D_1.
+\]
+Reducing $z(f(z^2)-zf(z))$ modulo the monic sextic gives
+$A_0=-F_0 B(z,1)=F_0 a b_0$. Also
+\[
+ A_4-A_3=L_z(zD_1-z^2D_0)= B(z^2,z^2)-c B(1,z)=1 .
+\]
+Consider $X_s=\langle z,z^2+s v\rangle$ for $s\ne0$, along with
+$X_\infty=\langle z,v\rangle$. For finite nonzero $s$ its product
+with $P_1$ is spanned by $z,z^2,v,z^3+s z v$. Modulo the first
+three vectors, use coordinates $1,z^4$ and write $D_1=(C,A_4)$.
+Then $D_0=(A_0-c A_3,0)$ and $z^3+s z v=(-c,s)$. At infinity
+the fourth vector is $zv=(0,1)$, so \eqref{avoid} requires $C\ne0$.
+For every $s\ne0$ the determinant for $D_0+sD_1$ and the fourth
+vector must be nonzero, giving
+\[
+             s\big(A_0+c(A_4-A_3)+sC\big)\ne0.
+\]
+Since $C\ne0$, the constant inside the parentheses vanishes.
+This proves \eqref{normal}.
+\subsection{The nonscalar case for $q\ge8$}
+If $P$ is nonscalar, at most two directions are fixed. Thus
+\eqref{normal} holds in more than six directions, giving an identity
+of binary sextics. The six roots of the norm form are distinct and
+form one Frobenius orbit of length six, since $z$ has degree six.
+The projectivity of $P$ permutes them and commutes with Frobenius.
+It thus has order dividing six (a projectivity fixing three distinct
+points is the identity). If $P$ has two distinct eigenvalues
+$\lambda,\mu$, neither eigenline is a root of the norm form since
+these lines have degree at most two. At an eigenvector the identity
+implies $\lambda^6=(\lambda\mu)^3$. Hence $\lambda/\mu$ has order
+three. In the repeated eigenvalue case the nontrivial projectivity
+has order the characteristic, which divides six and cannot be two
+since the trace is nonzero. Thus in either case the projectivity
+has order three.
+
+Take a three-cycle of distinct factors $u,h,v$ in this order and
+put $x=uhv$. The planes $uhP_1,hvP_1,vuP_1$ all contain $x$ and
+are isotropic for $\ell$ by \eqref{map}. Their images in
+$P_3/kx$ span: the three cubics $u^2h,h^2v,v^2u$ are independent
+modulo $x$, by evaluation at the three roots, one at a time.
+Thus $\ell(x,y)=0$ for every $y$.
+
+Here is a plane cubic test that will also be useful below. For
+$0\ne x$ in the radical of $\ell$ and $y$ taken modulo $kx$, use
+coordinates in $P_4$ and form the determinant
+\begin{equation}\label{curve}
+          \det[x,zx,y,zy,x f(y)-y f(x)] .
+\end{equation}
+The last column belongs to $P_4$ by isotropy. This homogeneous
+cubic on $P_3/kx$ vanishes automatically on exceptional planes
+through $x$, and must be nonzero on every other rational point
+by \eqref{avoid}. For $x=uhv$ the only exceptional planes are
+the three just listed, since the quadratic factor must divide $x$.
+
+No plane cubic over $k$ for $q\ge8$ has exactly three rational
+points. Indeed an absolutely irreducible cubic has normalization
+of genus at most one. A smooth one has at least $q+1-2\sqrt q>3$
+points; a singular one has at least $q$ by the genus-zero bound
+and at most two branches over its unique singularity. A line
+component over $k$ gives at least $q+1$ points. Without one,
+a geometrically reducible cubic has three conjugate lines and
+at most one rational point, in their common intersection.
+The zero polynomial is also impossible. This excludes nonscalar
+$P$ for $q\ge8$.
+
+\subsection{The scalar case}
+If $P$ is scalar, the characteristic is odd by the trace condition.
+Rescale $f$ so that
+\[
+                  B=\begin{pmatrix}0&0&2\\0&-1&0\\2&0&0\end{pmatrix}.
+\]
+Indeed $B((s+t z)^2,\cdot)$ is then $2(t^2,-st,s^2)$.
+On $g=g_0+g_1 z+g_2 z^2$ the form has
+$B(g,g)=4g_0g_2-g_1^2$. Thus substitution on binary quadratics
+rescales it by the square of the basis determinant, by the
+discriminant formula and polarization. In any
+ordered linear basis giving a generator $z$, let its monic
+polynomial be $F(Z)=Z^6+F_5Z^5+\cdots+F_0$ (here $F(Z)$ denotes
+a polynomial, distinct from the notation for the field).
+Modulo adding maps into $P_1$ and subtracting multiplication maps,
+one can write
+\begin{equation}\label{fscalar}
+ \begin{split}
+ f(1)&=0,\qquad f(z)=2z^3,\qquad f(z^2)=z^4-F_5z^3,\\
+ f(z^3)&=3z^5+F_5z^4+2F_4z^3+\theta z^2,\qquad \theta\in k .
+ \end{split}
+\end{equation}
+Indeed first set $f(1)=0$. Each row of $B$ prescribes
+$f(z^{i+1})-z f(z^i)$ modulo $P_2$ by pairing with $1,z,z^2$.
+The formulas have just these pairings by reduction of the sextic.
+In $f(z)$ the lower three coefficients can be removed by $P_1$
+changes and a multiplication by a multiple of $z$, correcting the
+value at $1$ in $P_1$. A scalar multiplication removes the remaining
+$z^2$ coefficient in $f(z^2)$ and $P_1$ changes remove the two
+lowest coefficients throughout.
+
+In characteristic three, $1$ is in the radical of $\ell$ by
+\eqref{fscalar}. The cubic \eqref{curve} through $x=1$ must have
+just one rational zero, the plane $P_1$. For $q\ge9$ the same
+point bound shows that it must consist of three conjugate lines
+concurrent there. Its multiplicity there must be three. Choose
+a generator with $F_5\ne0$: replacing $z$ by $(z-c)^{-1}$ works
+for some $c\in k$ since the logarithmic derivative of the separable
+sextic has nonzero numerator of degree at most five. On the line
+$y=z+s z^3$ the determinant, modulo the first two columns, has
+columns $s z^3,z^2+s z^4,-2z^3-s f(z^3)$ in coordinates
+$z^2,z^3,z^4$. Its term in $s^2$ is nonzero since $F_5\ne0$.
+This contradicts multiplicity three.
+
+\subsection{The scalar case in odd characteristic other than three}
+For the moment suppose $q\ge19$. The following pencil yields a
+necessary discriminant condition. For $r\in k$ put $w=z+r$ and
+take $x=w$, $y=1+s w^3$. These pairs are isotropic for $\ell$ by
+\eqref{fscalar}. With $s\ne0$ the product space is spanned by
+$w,w^2,1+s w^3,w^4$. In coordinates in powers of $w$ put
+\[
+       D_0=w f(1)-f(w),\qquad D_1=w f(w^3)-w^3 f(w).
+\]
+The remaining membership test, the coefficient of $w^3$ minus
+$s$ times the constant in $D_0+sD_1$, gives the quadratic
+\[
+ -2+H(r)s+F(-r)s^2,\qquad
+ H(r)=\theta-F_3-2rF_4+5r^2F_5-10r^3 .
+\]
+For example $D_0=-2(w-r)^3$. Before reduction $D_1$ has leading
+term $z^6$, so its reduced value at $z=-r$ is $-F(-r)$;
+the coefficients of $z^4,z^3$ after reduction are respectively
+$F_4-2rF_5+3r^2$ and $\theta-F_3+2rF_4-3r^2F_5+4r^3$.
+Thus \eqref{avoid} requires
+\begin{equation}\label{disc}
+                    H(r)^2+8 F(-r)
+              \quad\text{nonsquare for every }r\in k .
+\end{equation}
+The $H$ coefficient is unchanged by the allowed changes in $f$
+since their contributions to the determinant membership test
+vanish identically.
+
+We record the effect of changing the ordered basis in order to
+use \eqref{disc} in every direction. On the original space $P_1$
+write $N(u)=\Nm_{F/k}(u)$. For independent $h,u$ define
+\[
+                  \mathcal H(h,u)=N(h) H_{u/h}(0)
+\]
+where the subscript means the normalized computation for generator
+$u/h$, with the domain divided by $h^3$, the output by $h$, and
+the map rescaled to give the displayed scalar-case matrix $B$.
+For fixed $h$ this is a homogeneous cubic in $u$, extending to
+proportional arguments with
+\begin{equation}\label{diag}
+                      \mathcal H(h,h)=-10 N(h).
+\end{equation}
+In fact translating the generator by $r$ preserves the normalization
+and gives $H(r)$ by the preceding calculation. Replacing the
+generator by $c z$ rescales the map by $c^2$ since $L_{cz}=c^{-5}L_z$,
+and the linear coefficient of the pencil by $c^3$. This proves
+homogeneity by writing $u$ in a basis starting with $h$.
+
+Upon exchanging $h,u$ the generator becomes $1/z$. The
+normalized map is
+\[
+                        f'(v)=f(z^3v)/(z F_0).
+\]
+To see this, note that
+$L_{1/z}(a)=-F_0 L_z(z^4 a)$ since $L_z(1/z)=-1/F_0$.
+The interchange also contributes a minus sign to the difference
+defining $B$,
+so the matrix before rescaling is $F_0 B$.
+In the inverted pencil the two columns $D_0,D_1$ at $r=0$ become
+\[
+ \frac{z^2 f(z^3)-z^3 f(z^2)}{F_0 z^4},\qquad
+ \frac{z^2 f(1)-f(z^2)}{F_0 z^4}.
+\]
+The coefficient of $z^4$ in the first numerator after reduction
+is $\theta-2F_3$ and the coefficient of $z$ in the second is zero.
+Thus the inverted $H(0)$ is $(2F_3-\theta)/F_0$.
+It follows that
+\begin{align}
+ \mathcal H(h,u)+\mathcal H(u,h)
+     &=-[t^3]\, N(h+t u),\label{sumH}\\
+ \mathcal H(h,u)-\mathcal H(u,h)&=c\,\det(h,u)^3\label{diffH}
+\end{align}
+for a fixed $c\in k$, with the determinant in the original basis.
+For \eqref{sumH}, $[t^3]N(1+t z)=-F_3$. For \eqref{diffH}, the
+difference divided by $N(h)$ is $2H(0)-F_3$. Translation preserves
+this difference since the new third coefficient is
+$F_3-4rF_4+10r^2F_5-20r^3$. Scaling the second basis vector by
+$c'$ multiplies it by $(c')^3$, and interchange reverses the
+difference. These operations generate the basis changes. The
+formulas agree with \eqref{diag} for proportional pairs and exhibit
+$\mathcal H$ as a polynomial of bidegree $(3,3)$.
+
+Fix $h\ne0$. By \eqref{disc}, the binary sextic
+\[
+     \mathcal H(h,u)^2+8N(h)N(u)
+\]
+takes nonsquare values on all directions other than $h$. If it were
+not a scalar times a square over $k$, and had a root of odd
+multiplicity over the algebraic closure, its double cover would
+have geometrically irreducible normalization of genus at most two.
+The Hasse--Weil bound gives $q+1-4\sqrt q>2$ points, with at most
+two above the omitted direction. This is impossible. A form with
+all root multiplicities even is a scalar times a square by unique
+factorization. The scalar must be nonsquare.
+
+Over $K=\F_{q^2}$ write $N=G\bar G$ with conjugate irreducible
+binary cubics, possible because $N$ is an irreducible sextic over
+$k$. Factoring the difference of the two squares over $K$ now
+shows
+\[
+      \mathcal H(h,u)=A(h)G(u)+B(h)\bar G(u),\qquad
+                         A(h)B(h)=-2N(h).
+\]
+Indeed the two cubic factors must be scalar multiples of $G,\bar G$
+in some order. The coefficients $A,B$ are cubic forms in $h$ by
+linear independence and bidegree. All these identities are polynomial
+identities since $q>6$. Consequently $A,B$ are themselves scalar
+multiples of $G,\bar G$ in some order. By \eqref{diag} the expression
+must have the cross form
+\[
+          aG(h)\bar G(u)+b\bar G(h)G(u),\qquad
+                     a+b=-10,\quad ab=-2.
+\]
+The alternative would give a linear relation among $G^2,G\bar G,
+\bar G^2$, which are independent since $G/\bar G$ is nonconstant.
+The coefficient matrix of the antisymmetric part has rank at most
+two, whereas $\det(h,u)^3$ has rank four in the cubic monomial
+bases in characteristic other than three. Thus \eqref{diffH} implies
+$a=b$. This forces $25=-2$, impossible in the present characteristic.
+This completes the large-field proof.
+\section{Finite parts of the proof}\label{finite}
+The file \texttt{finite.cpp} implements the following exhaustive
+reductions. Run \texttt{sh verify.sh} in the directory containing the
+paper. A C++17 compiler and Python 3 suffice. All field operations
+use integers. For $q=4$ the two coordinates use the polynomial
+$X^2+X+1$ over $\F_2$; all other base fields in the check are prime.
+A monic degree-$n$ polynomial is tested for irreducibility by trial
+division by all monic polynomials of degrees $1$ to $\lfloor n/2\rfloor$.
+Subspaces are listed by the free entries in reduced row echelon form.
+
+\paragraph{Rectangular case.}
+For $q=2,3$ scale $V$ to contain $1$. Enumerate the two-spaces
+in $F/k$ and lift each to a basis $1,x,y$ of $V$. This gives
+155 and 1210 spaces, respectively. For each, the program finds
+a two-space $W=\langle 1,w\rangle$ and a map with $f(1)=0$.
+A fixed integer recurrence proposes the values at $x,y$. The
+verification requires an actual successful witness for every $V$,
+so there is no probabilistic inference. For every plane with basis
+$u,v$ in $V$, adjoining $vf(u)-uf(v)$ to $u,v,wu,wv$ must increase
+the rank. All spaces pass.
+
+\paragraph{Ratio of degree three.}
+For $q=2,3,4,5$, use $W=\ker\tr$ and $V=J+k\beta$ with any one
+choice of $\beta$ outside $J$ as justified at the start of Section 5.
+The program chooses a quadratic $X^2-MX-L$ without a root over $J$.
+Here the radical need not be normalized. After subtracting a
+multiplication map take $f(1)=0$. Enumerate $g(1)=0$ up to a common
+nonzero scalar on $f$, retaining the maps for which the three
+bivector images are independent. There are respectively
+$14,195,924,2945$ such projective maps. For each one, the program
+covers every choice of linear functional $l$ and every $P_0\in k$
+by solutions of \eqref{first} and \eqref{second}. The two equations
+themselves are valid before the radical normalization, by their
+derivation. Concretely, let $x$ range over projective representatives
+in $J$ and $u$ over representatives modulo $kx$. For each $l$ satisfying
+\eqref{first} mark the value of $P_0$ given by \eqref{second}.
+A full mask is required for every $l$. Thus \eqref{avoid} is impossible.
+
+\paragraph{Ratio of degree six.}
+In the notation of Section 6, after subtracting multiplication and
+adding maps to $P_1$ one may impose
+\[
+ f(1)=0,\quad f(z),f(z^2)\in\langle z^3,z^4,z^5\rangle,\quad
+ f(z^3)\in\langle z^2,z^3,z^4,z^5\rangle .
+\]
+These normalizations are the same as for \eqref{fscalar} and apply
+to any $B$. Each row of $B$ gives three coefficients of
+$f(z^{i+1})-z f(z^i)$: if the row is $(a_0,a_1,a_2)$ then the
+coefficients of $z^5,z^4,z^3$ are $a_0,a_1+F_5a_0,
+a_2+F_5a_1+F_4a_0$. This follows by reduction of the powers
+$z^6,z^7$. Hence just the $z^2$ coefficient $\theta$ of $f(z^3)$
+is free. For every retained map the program exhibits a plane
+violating \eqref{avoid}, testing membership by equality of ranks.
+
+\begin{itemize}
+\item For $q=2,3$ enumerate all irreducible sextics and every
+invertible $B$ up to scalar. Retain the necessary condition from
+\eqref{map} that $B$ restricted to $uP_1$ is singular for all $u$.
+There are respectively 9 and 116 sextics, and 14 and 51 retained
+projective matrices. All $\theta$ are tested.
+\item For $q=4,5,7$ and nonscalar $P$ choose a nonfixed direction.
+Scale $P$ to have trace one and use the basis of \eqref{matrix}.
+Enumerate all $b_0\ne0$, all monic irreducible sextics with constant
+$-1/b_0^3$, and test \eqref{normal} on every nonfixed direction.
+For $u=x+y z$ its norm is the homogeneous form $y^6 F(-x/y)$,
+with value $x^6$ at $y=0$. There are respectively 70, 56 and 14
+retained pairs of sextic and $b_0$. Every $\theta$ is tested.
+\item For scalar $P$ the remaining orders are $5,7,11,13,17$.
+Translate the generator to make $F_5=0$ (six is invertible), then
+scale to make $F_4$ zero, one or a fixed nonsquare. Enumerate the
+other coefficients with $F_0\ne0$ and all $\theta$. Retain only
+irreducible sextics and maps satisfying \eqref{disc} for every
+$r\in k$. This leaves respectively 40, 56, 46, 16 and 62 maps.
+\end{itemize}
+All the retained degree-six maps fail \eqref{avoid}. These
+enumerations and the large-field arguments cover all prime powers.
+Together with \eqref{reduction} they prove Theorem \ref{main}.
+\qed
+
+\begin{thebibliography}{2}
+\bibitem{mnv} G. Marino, A. Neri and A. Vallefuoco,
+\emph{Covering radius of rank-metric codes via covering lifts and
+clubs}, Section 4.3, Table 4.
+\url{https://arxiv.org/abs/2610.11926}.
+\bibitem{hw} CTNT Summer School, \emph{Curves over finite fields},
+Corollary 3.6 (Hasse--Weil bound).
+\href{https://www.ctnt-summer.math.uconn.edu/wp-content/uploads/sites/1632/2020/06/Notes__Curves_over_Finite_Fields_Final.pdf}{Lecture notes, University of Connecticut}.
+\end{thebibliography}
+\end{document}
