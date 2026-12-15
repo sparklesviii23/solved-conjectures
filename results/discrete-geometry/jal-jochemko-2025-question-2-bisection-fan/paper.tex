@@ -1,0 +1,164 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Bisection fans in dimension three and a counterexample in dimension five}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A centrally symmetric polytope in $\R^5$ has two generic directions with the same bisection cones. Their midpoint is generic and belongs to two more cones. Thus Question 2 of Jal and Jochemko \cite{JJ2} has a negative answer. A separate argument with the upper faces of a lifted polar polytope gives a positive answer to the three-dimensional question in the earlier version \cite{JJ1}.
+\end{abstract}
+
+Let $P$ be a full-dimensional polytope centered at the origin with $P=-P$. For facets $F,G$ write
+\[
+ B(F,G)=\operatorname{cone}(F-G).
+\]
+Here $F-G$ is the convex hull of all differences of vertices, one from each facet. The pattern of $z$ is the set of ordered pairs $(F,G)$ with $z\in B(F,G)$. A point is generic if its pattern is constant in a neighborhood. In a bisection fan two generic points have the same pattern exactly when both are in the interior of a common maximal cone.
+
+\section{A five-dimensional obstruction}
+\begin{theorem}
+There is a centrally symmetric five-dimensional polytope with sixteen facets that admits no bisection fan.
+\end{theorem}
+Let $q_i$ be the rows of $Q$ and put $d_i=1+Q_{i4}$. Set
+\[
+ Q=\begin{pmatrix}
+ 2&1&1&10&1\\
+ -1&-2&-1&11&1\\
+ 1&-2&0&4&1\\
+ 1&-1&-1&5&1\\
+ 0&-2&1&3&-1\\
+ 2&-1&1&6&-1\\
+ -1&0&1&8&-1\\
+ 0&-1&2&9&-1
+ \end{pmatrix},
+ \qquad
+ P=\{x\in\R^5: |q_i x|\le d_i,\ 1\le i\le 8\}.
+\]
+The first five rows have determinant $-147$, so $P$ is bounded. The origin is interior. At $e_4+e_5$ precisely the first four positive inequalities are tight. At $e_4-e_5$ precisely the last four positive inequalities are tight. Each group is independent, since the determinants in the first four columns are $99$ and $-24$. Thus any one member of a group can be kept tight while the others become strict by a small displacement. Central symmetry gives all sixteen facets.
+
+Consider the three directions
+\[
+ z_+=(1,1,0,0,400),\quad z_-=(1,-1,0,0,400),\quad
+ z_0=(z_++z_-)/2 .
+\]
+Use row labels $i,\bar i$ for the normals $q_i,-q_i$, respectively, with right side $d_i$ for both. In neighborhoods of all three points the normals positive on the direction have labels $1,2,3,4,\bar5,\bar6,\bar7,\bar8$. Write $p_i$ for the positive label of index $i$ and $m_i$ for its opposite. Only a pair $(p_i,m_j)$ can occur. Indeed, for $z=t(u-v)$ with $t>0$, $u\in F$, $v\in G$, the normal of $F$ is nonnegative on $z$, and that of $G$ is nonpositive.
+
+\subsection*{A linear test}
+Use the abbreviation $ij$ for $(p_i,m_j)$ and set
+\[
+ R=\begin{pmatrix}Q&-d\\-Q&-d\end{pmatrix},\qquad
+ H(z)=(|Qz|,|Qz|)^{\mathsf T}
+\]
+where $H$ is a column of sixteen entries, in unbarred then barred order. A pair $ij$ occurs if and only if there are $x\in\R^5,t\in\R$ such that
+\[
+ R\binom{x}{t}\le -H(z)
+ \quad\text{with equality in rows }p_i,m_j.                         \tag{1}
+\]
+In fact the inequalities say that $x+z$ and $x-z$ belong to $tP$, with $t>0$ forced by $z\ne0$. The equalities select the two required facets. Conversely, from $z=\lambda(u-v)$ take $x=\lambda(u+v)$ and $t=2\lambda$. Replacing $x$ by $-x$ interchanges $ij$ and $ji$.
+
+\subsection*{Certificates of membership}
+In the next table $A,B$ denote sets of single-digit indices. Let $I$ consist of the rows $p_i$ for $i\in A$ and $m_j$ for $j\in B$, in the order of $R$. Write $D=|\det R_I|$. Each entry under a direction gives the smallest slack outside $I$, multiplied by $D$, for the solution $y=-R_I^{-1}H_I$. Thus the entry can be computed as
+\[
+ \min_{k\notin I}D\big(R_kR_I^{-1}H_I-H_k\big).
+\]
+A positive entry proves membership of every pair in $A\times B$ throughout a neighborhood. The six equalities can still be solved and the other inequalities stay strict.
+\[
+\begin{array}{ccrrrr}
+\toprule
+ A&B&D&z_+&z_-&z_0\\\midrule
+ 1236&78&384&202104&206808&204456\\
+ 1345&56&672&92496&83376&87936\\
+ 135&578&312&39216&34704&36960\\
+ 15&2346&798&302904&297864&300384\\
+ 24&3567&90&144720&144960&144840\\
+ 1234&68&108&-144&-72&72\\
+\bottomrule
+\end{array}
+\]
+The first five rows, with transposes, cover all off-diagonal pairs except $24,78,48$ and their transposes. They also cover $55$. The last row supplies $48$ and hence $84$ at $z_0$. Negative slacks in that row give no exclusion by themselves.
+\subsection*{Certificates of exclusion}
+For $ii$, equality at opposite normals forces $t=|q_i z|/d_i$, whereas feasibility requires $t\ge\max_j |q_j z|/d_j$. Index $5$ is the unique maximizer at all three points. Indeed $d_5=4$, the other denominators are at least $5$, and the absolute numerators lie between $397$ and $403$.
+
+For an off-diagonal exclusion use a row vector $w$ with $wR=0$ and all negative coefficients confined to the two required rows. Feasibility in (1) would imply $wH(z)\le0$. The following vectors are in the same row order as $R$. Each displayed list has eight entries.
+\[
+\begin{array}{c|r@{\quad}r}
+ \text{pair}&w_{1,\ldots,8}&w_{\bar1,\ldots,\bar8}\\\hline
+ 24&(0,-26,0,0,17,0,21,7)&(0,0,0,-41,0,23,0,7)\\
+ 78&(0,0,13,9,5,0,0,-13)&(0,13,0,0,0,6,-23,0)\\
+ 48&(5,4,0,-9,7,2,1,-10)&(0,0,0,0,0,0,0,0)\\
+ 48&(2,3,7,-12,0,5,6,-11)&(0,0,0,0,0,0,0,0)
+\end{array}
+\]
+Direct multiplication gives zero against $R$ and the following products against the three height vectors, in order:
+\[
+ \begin{pmatrix}
+ 3324&2996&3160\\
+ 3916&4032&3974\\
+ 6&-18&-6\\
+ -20&4&-8
+ \end{pmatrix}.
+\]
+Thus $24$ and $78$ are absent at all three points, and $48$ is absent at both endpoints. These strict obstructions persist in neighborhoods.
+
+\begin{proof}[Conclusion of the proof of Theorem 1]
+Every pair has now been decided locally. The two endpoints have the same $51$ pairs. The midpoint has $53$. All three are generic. The interior of a convex cone containing both endpoints in its interior must also contain their midpoint. This contradicts the defining property of a bisection fan.
+\end{proof}
+
+\section{Existence through dimension three}
+\begin{theorem}
+If $1\le d\le 3$, every full-dimensional centrally symmetric polytope centered at the origin in $\R^d$ admits a bisection fan.
+\end{theorem}
+
+Write $P=\{x:u_i\cdot x\le1,\ i\in L\}$ with one inequality per facet. The $u_i$ are the vertices of the polar. Give them heights $h_i(z)=|u_i\cdot z|$. Call a set $S\subset L$ \emph{upper} if some affine function majorizes all these heights and agrees on $S$. This property passes to subsets. The affine function can be written as $u\mapsto t-u\cdot x$. Thus for nonzero scalar products the test (1) says that two indices of opposite signs form an upper pair precisely when the positive facet followed by the negative facet occurs in the pattern.
+
+\begin{lemma}
+At a generic direction all signs are strict. The pattern determines the signs and every upper pair, including pairs of equal sign.
+\end{lemma}
+\begin{proof}
+If all signs are strict, every index belongs to a full-dimensional projected upper cell. Indeed, the upper boundary of the convex hull of $(u_i,h_i)$ projects onto the polar, and each $u_i$ is extreme. This also applies if the heights are affine, with the whole polar as one cell. Each full-dimensional cell contains both signs. Otherwise its affine majorant must be $u\mapsto u\cdot z$ or $u\mapsto -u\cdot z$ throughout space, which fails at vertices of the opposite sign. Thus every positive index occurs first in some pair of the pattern and never second. The converse holds for negative indices. A zero scalar product allows arbitrarily close strict directions on both sides, with different patterns. This rules out zeros at generic directions.
+
+For two positive indices, subtract $u\cdot z$ from an affine majorant tight at both. This gives an affine function nonnegative on the polar, zero at both vertices, and strictly positive at every negative vertex. Thus both lie on a common face containing only positive vertices. Conversely a nonnegative affine function vanishing precisely on such a face, multiplied by a sufficiently large constant and added to $u\cdot z$, gives a majorant tight at both. For two negative indices use $-z$. This proves the claim.
+\end{proof}
+
+For a point $a$ of the polar let
+\[
+ L_a=\{\lambda\ge0:\ \textstyle\sum_i\lambda_i=1,\ \sum_i\lambda_i u_i=a\}.
+\]
+A vector in $L_a$ maximizes $\lambda\cdot h(z)$ if and only if its support is upper. This follows by linear programming duality: the dual minimizes the value at $a$ of an affine majorant. In particular every singleton is upper.
+
+\begin{lemma}
+In dimension at most three, two generic directions $z,z'$ of the same pattern have the same maximizing vectors in $L_a$ for every $a$.
+\end{lemma}
+\begin{proof}
+Suppose $\lambda$ maximizes at $z$ and fails to maximize at $z'$. Choose a maximizer $\mu$ at $z'$. Then $\mu-\lambda$ is an affine dependence with positive scalar product against $h(z')$. There is such a dependence $w$ supported on at most $d+2$ indices, with positive entries only on the support of $\mu$ and negative entries only on the support of $\lambda$. To see this, restrict to the coordinate signs of $\mu-\lambda$ (fixing its zeros), normalize the sum of positive entries to one and maximize the scalar product at a vertex. There are at most $d+2$ equations, counting the normalization, so the support bound follows by linear independence.
+
+Let $N,M$ be the negative and positive supports of $w$, respectively. Since $|N|+|M|\le5$, at least one has size at most two. If $|N|\le2$, it is upper at $z$ and hence also at $z'$ by the previous lemma. Its affine majorant at $z'$ gives $w\cdot h(z')\le0$, a contradiction.
+
+Otherwise $|M|\le2$. This set is upper at $z'$, so it is upper at $z$ and throughout a neighborhood of $z$ by genericity. Consequently $w\cdot h$ is nonnegative there. Yet $N$ is upper at $z$, so $w\cdot h(z)\le0$. This linear function on the common open sign cone vanishes at an interior minimum and must vanish throughout that cone, contradicting $w\cdot h(z')>0$. Interchanging the two directions proves equality.
+\end{proof}
+\begin{proof}[Proof of Theorem 2]
+Use the common refinement of the sign fan of the hyperplanes $u_i\cdot z=0$ and the normal fans of the following finitely many polytopes. For each midpoint $a=(u_i+u_j)/2$ take
+\[
+ K_a=\conv\left\{\sum_k \lambda_k\epsilon_k u_k:
+ \lambda\in\operatorname{vert}(L_a),\quad\epsilon_k\in\{-1,1\}\right\}.
+\]
+Normal fans here use maximizing faces. This is a complete polyhedral fan. The support function of $K_a$ at $z$ is $\max_{\lambda\in L_a}\lambda\cdot h(z)$, since each sign can be chosen independently. In a strict sign cone, the maximizing generators are specified by the maximizing vertices of $L_a$ and sign choices agreeing with $z$ on their supports.
+
+By the lemmas, generic points of the same pattern have identical signs and identical exposed faces of all $K_a$. These data are locally constant there, so the points lie in the interior of the same maximal cone of the refinement. Conversely the signs and exposed faces recover which vertices of $L_a$ maximize: test their generators with the given signs for membership in the exposed face. This determines the whole maximizing face of $L_a$, hence whether the vector placing weight $1/2$ at each of $i,j$ maximizes. That is precisely the upper pair test. Together with the signs it recovers the pattern.
+\end{proof}
+
+The dimension bound in this argument allows a dependence to be tested on a singleton or a pair. It leaves dimension four undecided.
+
+\begin{thebibliography}{2}
+\bibitem{JJ1} A. Jal and K. Jochemko. \emph{Polyhedral combinatorics of bisectors}.
+\href{https://arxiv.org/abs/2308.14372v1}{arXiv:2308.14372v1}, 2023, Question 2.
+\bibitem{JJ2} A. Jal and K. Jochemko. \emph{Polyhedral combinatorics of bisectors}.
+\href{https://arxiv.org/abs/2308.14372v2}{arXiv:2308.14372v2}, 2025, Definition 2.6 and Question 2.
+\end{thebibliography}
+\end{document}
