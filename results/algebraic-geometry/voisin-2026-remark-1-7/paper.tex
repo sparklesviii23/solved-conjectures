@@ -1,0 +1,480 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\title{Vanishing powers of divisor classes on very general abelian varieties}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $g\ge 2k$. On a very general complex abelian variety of dimension $g$,
+vanishing of the $k$-th power of a divisor class in the rational Chow
+ring implies torsion of the line bundle. The argument follows Voisin's
+method for squares. A lemma on independent pairs for a quadratic map
+gives a low-rank lift of the infinitesimal invariant. Flatness then
+controls the full differential. A dimension estimate in the symplectic
+frame bundle rules out positive rank.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Fix $k\ge1$ and $g\ge2k$. Let $A$ be a very general complex abelian
+variety of dimension $g$. If $L$ is a line bundle on $A$ and
+\[
+ c_1(L)^k=0\qquad\text{in }\CH^k(A)_{\Q},
+\]
+then $L^{\otimes m}\simeq\OO_A$ for some integer $m>0$.
+\end{theorem}
+
+The assertion is for every $L$ on the same very general fiber, with any
+fixed polarization type. Here very general excludes a countable union
+of proper closed algebraic subsets of the moduli space. For $k=1$ the
+claim follows from $\CH^1(A)=\Pic(A)$. For $k=2$ this is Voisin's
+theorem \cite[Theorem 1.2(i)]{V} after reduction to $\Pic^0$.
+The question for all $k$ is \cite[Remark 1.7]{V}.
+The proof below uses the infinitesimal invariant and the frame bundle
+approach of \cite[Sections 2 and 3]{V}. The low-rank assertion for
+general $k$ and the passage from this assertion to torsion are
+given here in detail.
+
+\section{A quadratic map and independent pairs}
+Let $V$ be a complex vector space of dimension $g$ and set $W=\Sym^2 V$.
+Write $\mu_v(x)=vx$ for multiplication by $v$ in the symmetric algebra.
+For a subspace $S\subset V$ and $\phi:V\to W$ write
+\[
+ \phi_S:S\longrightarrow\Sym^2(V/S)
+\]
+for restriction followed by projection. This is unchanged on adding
+any $\mu_v$.
+
+\begin{lemma}\label{low}
+Suppose $g\ge 2k$ and $\rk\phi_S<k$ for every $k$-dimensional $S$.
+Then there is a unique $v\in V$ with $\rk(\phi-\mu_v)<k$.
+\end{lemma}
+\begin{proof}
+Put $U=V^*$ and define the quadratic map $Q:U\to U$ by
+$Q(y)(x)=\phi(x)(y,y)$. For $S=T^\perp$ the rank of $\phi_S$ is
+the dimension of the span of $Q(T)$ modulo $T$, by polarization.
+There cannot be $k$ vectors $y_i$ such that the $2k$ vectors
+$y_i,Q(y_i)$ are independent. Otherwise choose a complement $T$
+to the span of the $Q(y_i)$ containing every $y_i$. It has dimension
+$g-k$ and violates the hypothesis.
+
+Let $r<k$ be the maximum number of independent pairs. For any tuple
+attaining it put $D=\langle y_i,Q(y_i):1\le i\le r\rangle$.
+For every $y$, the images of $y,Q(y)$ in $U/D$ are dependent.
+Since $\dim U/D=g-2r\ge2$, there is a linear form $\lambda_D$ on $U$
+such that
+\begin{equation}\label{multiple}
+ Q(y)-\lambda_D(y)y\in D\qquad(y\in U).
+\end{equation}
+In fact, write the quotient coordinates of $y$ as independent linear
+forms $x_i$ and those of $Q(y)$ as quadrics $q_i$. The identities
+$x_i q_j=x_j q_i$ imply $x_i\mid q_i$ and all $q_i/x_i$ agree.
+
+The linear form is independent of the maximizing tuple. For two
+tuples differing at one position the sum $D+D'$ has dimension at
+most $2r+1$, since the $r+1$ pairs together are dependent. Project
+\eqref{multiple} modulo that proper subspace to get
+$\lambda_D=\lambda_{D'}$. To connect any two tuples use an intermediate
+tuple of $r$ general vectors. All successive replacements from either
+given tuple to the intermediate one preserve independence. Indeed
+each condition is a nonempty Zariski open condition on the intermediate
+tuple, as seen by setting it equal to the corresponding given tuple.
+For $r=0$ there is only one tuple.
+
+Let $\lambda$ be this common form. The span $E$ of all
+$Q(y)-\lambda(y)y$ lies in every such $D$. Writing $e=\dim E$,
+choose the $r$ vectors general also modulo $E$. Then
+\[
+ e+\min(r,g-e)\le2r<g.
+\]
+It follows that $e\le r$. The map $y\mapsto\lambda(y)y$ corresponds
+to $\mu_v$ with $\lambda(y)=y(v)$. Polarization shows that the rank
+of $\phi-\mu_v$ is exactly $e$. Uniqueness follows since $\mu_v$
+has rank $g$ for $v\ne0$, whereas the difference of two maps of rank
+at most $k-1$ has rank at most $2k-2$.
+\end{proof}
+
+All parts of this proof work over any algebraically closed field of
+characteristic zero. In an algebraic family the distinguished lift
+is algebraic on a dense open set. Indeed one can choose an arbitrary
+representative over the function field, solve the minors equations
+over its algebraic closure, and use uniqueness and characteristic
+zero to descend the solution to the function field.
+
+\section{The geometric setting}
+Pass to a connected fine level cover $B$ of the moduli space of polarized
+abelian varieties of the chosen type, with universal family. Its dimension
+is $b=g(g+1)/2$. The period description of this moduli space is a
+quotient of Siegel space by an arithmetic symplectic group, with
+torsion-free level chosen sufficiently small \cite{M}.
+The first cohomology local system has monodromy of finite index in the
+integral group preserving the polarization. It is Zariski dense in
+$G=\Sp_{2g,\C}$. Indeed powers of integral symplectic transvections
+give their full one-parameter subgroups in the closure, and the rank-one
+symmetric tensors span the symplectic Lie algebra. These observations
+apply to every polarization type by using the corresponding lattice
+in the rational symplectic space.
+
+\subsection*{Spreading a putative counterexample}
+Choose a countable algebraically closed subfield of $\C$ over which the
+moduli data are defined. A very general moduli point may be assumed
+generic over this field. Suppose it admits a nontorsion $L$ as in
+Theorem~\ref{main}. The fiber, the bundle and the rational equivalence
+after clearing denominators are defined over a finitely generated field
+extension of the chosen field. This uses only finitely many equations,
+cycles and rational functions. Take a smooth irreducible model for that
+extension and spread the data over a nonempty open subset. The map to
+$B$ is dominant by genericity. On shrinking, the line bundle extends
+and its $k$-th power as a divisor class vanishes in the rational Chow
+ring of the total abelian scheme. Indeed close up the cycles and
+functions giving the relation on the generic fiber and remove the images
+of the remaining vertical terms. Equivalently, Chow groups on the
+generic fiber are the direct limit over these opens.
+
+The original complex point, given by the field embedding into $\C$,
+survives such shrinking over the field of definition. By generic
+smoothness the map to $B$ is submersive there. After base change to
+$\C$, take a smooth local algebraic slice through this point whose
+tangent maps isomorphically to $T B$. This can be done by cutting with
+general affine linear equations through the point in an affine chart.
+Restrict to a smooth irreducible open of the slice on which the map to
+$B$ is \'etale. Pullback on the Chow rings of smooth varieties preserves
+the relation. We have obtained a smooth connected variety $M$, dominant
+and generically finite over $B$, and a line bundle $\mathcal L$ on the
+pulled-back abelian scheme $\pi:\A\to M$, such that
+\begin{equation}\label{vanish}
+ c_1(\mathcal L)^k=0\quad\text{in }\CH^k(\A)_{\Q}.
+\end{equation}
+A torsion identity for the associated section on any dense open will
+extend to the original point by separatedness.
+
+On $M$, and on every nonempty Zariski open in it, the image of
+monodromy still has finite index in the group above. One can shrink
+the target to get a finite \'etale cover on an open of the source,
+and deleting proper complex algebraic subsets of a smooth connected
+variety induces a surjection on fundamental groups by general position.
+The topological first Chern class on the fibers is monodromy invariant.
+The invariant alternating forms on the standard symplectic module
+are multiples of the polarization, by irreducibility and the
+polarization identification with its dual. A nonzero such multiple
+has nonvanishing $k$-th power in rational cohomology since $k\le g$.
+Equation \eqref{vanish} rules this out. The integral second cohomology of
+a torus is torsion-free, so $\mathcal L$ defines a section $\nu$ of
+$\Pic^0(\A/M)$.
+
+\subsection*{The first invariant}
+Write $\HH$ for the degree-one de Rham bundle with algebraic flat
+Gauss--Manin connection $\nabla$, $\F$ for its Hodge subbundle of
+holomorphic one-forms, and $\Lambda$ for the integral local system in
+$\HH$. The polarization identifies $\HH/\F$ with $\F^*$. At a point
+$m$, set $A_m=\pi^{-1}(m)$ and
+\[
+ V=\F_m=H^{1,0}(A_m),\qquad V^*=H^{0,1}(A_m),\qquad
+ W=\Omega^1_{M,m}=\Sym^2 V ,
+\]
+where the cotangent notation denotes the fiber. The last identification
+uses a local period chart. Indeed the variation of a Lagrangian
+$V\subset\HH_m$ is a symmetric map $V\to V^*$, and the full Siegel
+space is the open period domain in the Lagrangian Grassmannian.
+Thus the second fundamental form $\F\to(\HH/\F)\otimes\Omega^1_M$
+takes $v$ to $\mu_v$ under these identifications.
+Analytically $\Pic^0(\A/M)=\HH/(\F+\Lambda)$.
+For a local holomorphic lift $s$ of $\nu$ to $\HH$, the class
+\begin{equation}\label{invariant}
+  \overline\phi=[\nabla s\bmod\F]\ \in\
+  (V^*\otimes W)/\{\mu_v:v\in V\}
+\end{equation}
+is independent of the lift. Here a tensor in $V^*\otimes W$ is viewed
+either as $V\to W$ or, by transposition, as $T_mM\to V^*$.
+
+We recall the Chern class description of \eqref{invariant} used in \cite[Sections
+2 and 3.1]{V}. Restrict the absolute cotangent sequence to $A_m$:
+\begin{equation}\label{extension}
+ 0\longrightarrow W\otimes\OO_{A_m}
+ \longrightarrow \Omega^1_{\A}|_{A_m}
+ \longrightarrow V\otimes\OO_{A_m}\longrightarrow0 .
+\end{equation}
+Its connecting map on sections is the Kodaira--Spencer map
+$v\mapsto\mu_v$ up to the sign of the extension convention.
+The restriction of the absolute Hodge Chern class in
+$H^1(A_m,\Omega^1_{\A}|_{A_m})$ maps to zero in
+$H^1(A_m,\Omega^1_{A_m})$ and corresponds in the resulting cokernel
+to \eqref{invariant}, up to a fixed nonzero normalization.
+
+One can see the last identification directly. On a small simply
+connected period chart a lift $s$ is a holomorphic family of additive
+characters of the fixed homology lattice. The multipliers
+$\exp(2\pi i s(\gamma))$ for periods $\gamma$ give a line bundle with
+the specified fiber classes by the exponential sequence. It differs
+from $\mathcal L$ by a pullback from the base, locally trivial after
+shrinking the chart (or use the rigidified relative Picard functor).
+Taking logarithmic differentials of the multipliers gives the base
+one-forms $2\pi i\,d(s(\gamma))$. In $H^1(A_m,\OO_{A_m})$ one projects
+lattice cohomology modulo $H^{1,0}$, yielding exactly the stated class.
+The connecting map can also be read off by differentiating the periods
+of a holomorphic one-form. In particular \eqref{invariant} is algebraic on a dense
+open, by the absolute algebraic Chern class and cohomology and base
+change applied to \eqref{extension}.
+
+\section{What the power relation implies}
+Let $\phi$ represent \eqref{invariant}. The absolute Hodge Chern class has zero
+$k$-th power by \eqref{vanish} and compatibility of the cycle class
+with products. In particular its power vanishes on restriction to
+$H^k(A_m,\Omega^k_{\A}|_{A_m})$. One may equally use the fiberwise
+vanishing theorem \cite[Theorem 2.8]{V} on a dense open.
+
+For precision, filter $\Omega^k_{\A}|_{A_m}$ by the number $p$ of
+base factors from \eqref{extension}. In cohomological degree $l$ the
+first page is
+\[
+ E_1^{p,l-p}=\bigwedge^{k-p}V\otimes
+              \bigwedge^l V^*\otimes\bigwedge^p W .
+\]
+This uses the exterior algebra description of the cohomology of
+$\OO_{A_m}$. The first differential is the derivation given on the
+$V$ factors by $v\mapsto\mu_v\in V^*\otimes W$, multiplying in the
+two exterior algebras. This follows by lifting the factors in a wedge
+locally in \eqref{extension} and taking the first differences.
+There are no higher differentials. Indeed multiplication by an integer
+$h>1$ in the abelian scheme acts on this term by $h^{k-p+l}$, since
+it multiplies fiber one-forms and $H^1(\OO_{A_m})$ by $h$ and fixes
+the base factors. The weights on source and target of $d_a$ differ
+for $a\ge2$ (compare \cite[Remark 2.6]{V}).
+
+The product lies in the last filtration step $p=k,l=k$ and is represented
+there by a nonzero constant times the minors tensor
+$\bigwedge^k\phi\in\bigwedge^k V^*\otimes\bigwedge^k W$. Indeed, wedge
+multiplication on both sides gives the minors with common factor $k!$
+up to sign. By vanishing, this tensor lies in the image of the first
+differential from
+\[
+ V\otimes\bigwedge^{k-1}V^*\otimes\bigwedge^{k-1}W .
+\]
+For every $k$-plane $S\subset V$, apply the projections $V^*\to S^*$
+and $W\to\Sym^2(V/S)$. The entire image of that differential vanishes
+under these projections, since every term has a factor $\mu_v$ and
+$(\mu_v)_S=0$. Hence $\bigwedge^k\phi_S=0$ for every $S$.
+
+Lemma~\ref{low} gives a unique representative of \eqref{invariant} of rank less
+than $k$. On shrinking $M$, it is an algebraic tensor
+\[
+  \alpha:TM\longrightarrow\HH/\F
+\]
+of constant rank $r\le k-1$. There are local holomorphic lifts $s$ of
+$\nu$ with $\nabla s\bmod\F=\alpha$: adjust any lift by a section
+of $\F$ using the injective bundle map $v\mapsto\mu_v$.
+
+\section{The rank of the full differential}
+\begin{lemma}\label{full}
+For each of these lifts, $\ker\nabla s=\ker\alpha$.
+\end{lemma}
+\begin{proof}
+Write $\beta=\nabla s$, $K=\ker\alpha$ and $B_0=\im\alpha\subset V^*$
+at a point. For local vector fields $X,Y$ in the kernel bundle,
+$\beta(X)$ and $\beta(Y)$ are sections of $\F$. Flatness gives
+\[
+ \nabla_X\beta(Y)-\nabla_Y\beta(X)=\beta([X,Y]).
+\]
+Modulo $\F$ the right side belongs to $B_0$. Evaluating on
+$u\in B_0^\perp\subset V$ and writing $x,y\in K\subset W^*$ for
+the values of the fields yields
+\begin{equation}\label{flat}
+ x(u\beta(y))=y(u\beta(x)).
+\end{equation}
+No integrability of the kernel was assumed here.
+
+Let $D=\beta(K)\subset V$, of dimension $h$. If $x\in\ker\beta$
+then $x\in K$, and \eqref{flat} gives
+\[
+ B_0^\perp D\ \subseteq\ (\ker\beta)^\perp\ \subseteq W.
+\]
+The right-hand annihilator has dimension $r+h$ by projection to
+$\HH/\F$. If $h>0$ the product subspace on the left has dimension
+at least $(g-r)+h-1$. To check the bound, choose bases of each factor
+with distinct increasing leading monomials in a common monomial order.
+Multiply the first basis by the least leading member of the second,
+then the greatest leading member of the first by each remaining
+member of the second. The leading monomials strictly increase.
+Since $g\ge2k\ge2r+2$, the lower bound is bigger than $r+h$.
+This contradiction gives $h=0$.
+\end{proof}
+
+In a flat trivialization $s$ is now a holomorphic map of constant rank
+$r$ to $\C^{2g}$. If $r>0$, any small local fiber $Y$ is a smooth
+analytic manifold of dimension $b-r$. Moreover the image of the
+differential is a fixed $r$-plane in flat coordinates along $Y$:
+it is the tangent plane to the local image at the common value,
+by the constant rank theorem. Thus a nonzero flat vector along $Y$
+lies in the algebraic subbundle
+\begin{equation}\label{subbundle}
+ \B=\{\xi\in\HH:\xi\bmod\F\in\im\alpha\}
+ \quad\text{of codimension }g-r.
+\end{equation}
+Only the projected tensor $\alpha$ needs to be algebraic in this step.
+\section{Monodromy and the horizontal fiber}
+We supply the dimension argument for \eqref{subbundle}. It is a special case of the
+flat principal bundle method of Bl\'azquez-Sanz, Casale, Freitag and
+Nagloo \cite{BCFN}, used for rank one in \cite[Proposition 3.16]{V}.
+The proof below includes the needed monodromy and differential steps.
+
+\begin{lemma}\label{curve}
+Choose a countable algebraically closed field $K_0\subset\C$ of definition
+of $M$, its family and its map to the fine moduli space. Let $Z$ be an
+irreducible algebraic variety with a morphism $p:Z\to M$. Suppose the
+closure of $p(Z)$ has positive dimension and contains a point generic
+over $K_0$ in $M$. Then on every nonempty smooth Zariski open $Z^0$
+of $Z$, the pulled-back local system has Zariski dense monodromy in $G$.
+\end{lemma}
+\begin{proof}
+The closure of the image is contained in no proper $K_0$-closed subset
+of $M$. On $Z^0$ choose a complex point where the differential of $p$
+has positive rank and the image is generic over $K_0$. This is possible
+since only countably many proper algebraic subsets need to be avoided.
+Cut out a smooth connected algebraic curve $C$ in $Z^0$ through the
+point, with nonconstant map to $M$, by local algebraic slices and
+restriction to an open. It suffices to prove the assertion on $C$.
+
+Spread the smooth projective completion of $C$, its finitely many
+marked punctures and the map of the open curve to $M$ over an
+irreducible smooth parameter variety $T$ over $K_0$. More explicitly,
+use a finitely generated field of definition over $K_0$ for these
+data, including each puncture, and take a smooth model for that field.
+After shrinking over $K_0$, the projective curves form a smooth proper
+family with connected fibers and disjoint marked sections. On their
+complement the map to $M$ is defined, by spreading the morphism on
+the generic fiber and shrinking again. The original complex curve
+occurs over the point of $T(\C)$ given by the field embedding, which
+lies over the generic point over $K_0$. The total map to $M$ is
+dominant since it is defined over $K_0$ and its image contains a
+generic point over $K_0$.
+
+The punctured family is a differentiable fiber bundle locally on $T$.
+Indeed in the proper submersion proof of Ehresmann's theorem take
+horizontal lifts tangent to the marked sections along them. Such lifts
+exist by local coordinates and a partition of unity, and their local
+transport preserves the punctures. Hence the image of the fundamental
+group of $C$ is normal in that of the open total space, by the homotopy
+sequence of a fibration. The total space has Zariski dense monodromy:
+a dominant map of smooth complex varieties contains, after taking an
+algebraic slice of the source at a point of full differential rank,
+a dominant generically finite restriction. Passing to an open finite
+\'etale cover gives the finite-index argument of Section 2.
+
+Thus the Zariski closure of monodromy on $C$ is normal in $G$.
+Since $\mathfrak{sp}_{2g}$ is simple and $G$ is connected, that closure
+is either all of $G$ or finite. In the finite case, on a connected
+finite cover of $C$ the periods give a single-valued holomorphic map to
+Siegel space. The latter has a bounded realization by the Cayley
+transform. Its coordinates extend across the finitely many punctures
+of the completed cover by removable singularities, and so are constant.
+This contradicts the nonconstant map to moduli, since $M\to B$ is
+\'etale. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{no}
+There is no positive rank $r$ in \eqref{subbundle}.
+\end{proposition}
+\begin{proof}
+Choose the local fiber $Y$ through a point generic over $K_0$ in $M$,
+with $Y$ connected and small. Its dimension $b-r$ is positive.
+Let $P\to M$ be the algebraic symplectic frame bundle of $\HH$, with
+flat algebraic connection form $\theta$ valued in $\Lie=\mathfrak{sp}_{2g}$.
+Use a horizontal frame on a small simply connected neighborhood whose
+first vector on $Y$ is the nonzero flat vector in \eqref{subbundle}. The graph of this
+frame over $Y$ is a horizontal analytic submanifold $\widetilde Y$ of $P$.
+
+Let $Z$ be the irreducible Zariski closure of $\widetilde Y$.
+It is contained in the algebraic locus of frames with first vector
+in $\B$. This locus has codimension $g-r$ in $P$, since in each
+fiber the first-vector map is smooth and onto the nonzero vectors
+by symplectic transitivity. Therefore
+\[
+  \dim Z\le b+\dim G-(g-r).
+\]
+On a smooth open $Z^0$ where $\theta|_{TZ}$ has constant maximal rank
+$d$, the tangent space to $\widetilde Y$ lies in its kernel wherever
+defined. The intersection with this open is nonempty by density, so
+\begin{equation}\label{rankbound}
+ d\le\dim Z-(b-r)\le\dim G-g+2r<\dim G .
+\end{equation}
+
+The image $\theta(T_z Z)$ is a fixed subspace $\mathfrak h\subset\Lie$
+on $Z^0$. Here are details of this step. The image defines an algebraic
+map to the Grassmannian of $d$-planes. For any local holomorphic
+vector field $X$ on $Z^0$ in the kernel of the restricted form, the
+Maurer--Cartan equation
+$d\theta+\tfrac12[\theta,\theta]=0$ and Cartan's formula give
+$\mathcal L_X\theta=0$ on $Z^0$. Thus the derivative of the
+Grassmannian map annihilates this kernel, which is a subbundle.
+The map is constant on an analytic open patch of $\widetilde Y$ in
+$Z^0$. Every such patch is Zariski dense in $Z$ by analytic continuation
+on the connected manifold $\widetilde Y$. This proves constancy.
+The same equation implies that $\mathfrak h$ is a Lie subalgebra:
+the exterior derivative of an $\mathfrak h$-valued form is
+$\mathfrak h$-valued, so brackets of its values belong to $\mathfrak h$.
+
+On $Z^0$ the pulled-back bundle has the tautological frame, with
+connection matrix the restricted form $\theta$. If $\mathfrak h=0$
+the frame is flat and monodromy is trivial. Otherwise parallel transport
+around loops normalizes $\mathfrak h$. Indeed the transport equation
+in this frame is $U'=-\theta(\dot z)U$, so the induced equation
+on the Lie algebra preserves $\mathfrak h$ by bracket closure.
+Its normalizer in $G$ is a proper algebraic subgroup, since a nonzero
+proper subalgebra of a simple Lie algebra cannot be invariant under all
+of $G$. Both alternatives contradict Lemma~\ref{curve} applied to
+$Z\to M$. The image closure contains $Y$ and therefore has positive
+dimension and contains the chosen generic point. This contradiction
+proves the proposition.
+\end{proof}
+
+\section{Conclusion}
+It follows that $r=0$ and Lemma~\ref{full} gives $\nabla s=0$.
+Two such local lifts differ locally by a lattice section plus a flat
+section of $\F$. The latter vanishes by the injectivity of
+$v\mapsto\mu_v$. Thus the flat class of $s$ modulo the integral
+lattice is globally defined. At a base point it is represented by
+$a\in\Lambda\otimes\C$ with
+$(\gamma-1)a\in\Lambda$ for every monodromy element $\gamma$.
+There are finitely many such $\gamma$ for which the maps $\gamma-1$
+have zero common kernel, by Zariski density and finite dimension.
+The stacked linear system has integral matrices and full column rank,
+so $a\in\Lambda\otimes\Q$. A positive multiple of $\nu$ vanishes
+on this open and hence everywhere on the slice. This contradicts
+the nontorsion choice and proves Theorem~\ref{main}. \qed
+
+\begin{thebibliography}{9}
+\bibitem{BCFN} D. Bl\'azquez-Sanz, G. Casale, J. Freitag and J. Nagloo,
+\href{https://annals.math.princeton.edu/articles/22836}{\emph{A differential
+approach to Ax--Schanuel, I}}, Annals of Mathematics.
+\bibitem{M} J. S. Milne,
+\href{https://www.jmilne.org/math/xnotes/svi.pdf}{\emph{Introduction to
+Shimura Varieties}}, Section 6, and
+\href{https://www.jmilne.org/math/xnotes/svh100.pdf}{\emph{Shimura Varieties
+and Moduli}}, Section 4.
+\bibitem{V} C. Voisin,
+\href{https://arxiv.org/abs/2607.07053v3}{\emph{On the Chow ring of very
+general abelian varieties and a question of Pirola}},
+arXiv:2607.07053v3 (2026), Remark 1.7 and Sections 2--3.
+\end{thebibliography}
+\end{document}
