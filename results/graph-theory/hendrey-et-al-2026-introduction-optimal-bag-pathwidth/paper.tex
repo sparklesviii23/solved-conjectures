@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\tw}{\operatorname{tw}}
+\title{Unbounded pathwidth in a forced bag of an optimal tree-decomposition}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A square grid with two additional vertices can force one entire boundary column into a bag. Edges drawn outside the grid on that column can form a tree of arbitrarily large pathwidth. The example answers the question at the end of the introduction of Hendrey, Hickingbotham, Hodor and Wood \cite{source} in the negative.
+\end{abstract}
+
+A tree-decomposition has bags indexed by the nodes of a tree. Every edge has both ends in a bag. The bags containing a given vertex form a nonempty subtree. The width is the largest bag size minus one. Its minimum is the treewidth $\tw$. Restriction to a path as the index tree gives pathwidth $\pw$.
+
+\begin{theorem}
+For all integers $c\ge 0$ and $h\ge 1$ there is a $K_{c+7}$-minor-free graph $G$ of treewidth $n=(3^{h+1}-1)/2$ for which every tree-decomposition of width at most $n+c$ has a bag $B$ with $\pw(G[B])\ge h$.
+\end{theorem}
+
+In particular $c=0$ gives a single proper minor-closed class and an unbounded lower bound over its graphs, even when the choice among optimal decompositions is unrestricted.
+
+\begin{lemma}
+Let $S$ be the first column of an $n$ by $n$ grid. Add $c+2$ new vertices, each adjacent to every vertex of $S$. Extra edges are allowed. Every tree-decomposition of width at most $n+c$ has a bag containing $S$ and at least one of the new vertices.
+\end{lemma}
+\begin{proof}
+For a connected vertex set $X$, let $D(X)$ consist of the nodes whose bags meet $X$. This is a subtree, since the subtrees of adjacent vertices intersect. Recall the Helly property for finitely many subtrees of a tree. Root the tree and select a subtree whose node nearest the root has greatest depth. If the subtrees intersect pairwise, this node belongs to them all, as is seen on the root path to any point of intersection with the selected subtree.
+
+Write $D(v)=D(\{v\})$. Suppose first that the subtrees of the new vertices intersect pairwise. For each row $R_i$ and column $C_j$ take the cross $R_i\cup C_j$. Any two crosses meet. Also, each cross contains a vertex of $S$, so its subtree intersects the subtree of each new vertex. Helly gives a bag containing all $c+2$ new vertices and meeting every cross. A set of fewer than $n$ grid vertices misses both some row and some column and thus misses their union. The bag has size at least $n+c+2$, a contradiction.
+
+Consequently two new vertices $u,v$ have disjoint subtrees. Each $s\in S$ is adjacent to both, so $D(s)$ meets both subtrees. It therefore contains the unique shortest connecting path between them, including its endpoint in $D(u)$. The bag at that endpoint suffices.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Let $F$ be the complete rooted ternary tree of height $h$, with height measured in edges. Identify its $n$ vertices in preorder with the vertices of $S$ from top to bottom. Start with the grid and add the edges of $F$, ignoring duplicates. Then add $c+2$ independent vertices with neighborhood exactly $S$.
+
+After deletion of these $c+2$ vertices the graph is planar. Indeed, the endpoints of two tree edges with distinct ends cannot alternate in preorder. Between a parent and one child lie complete subtrees of earlier children, with no edges to the rest except to that parent. Thus the tree edges can be drawn as nested or disjoint arcs in the exterior half-plane along $S$. In any model of $K_{c+7}$, at most $c+2$ branch sets could meet the deleted vertices. The remaining sets would give a $K_5$ minor in the planar graph, which is impossible.
+
+For the upper bound on treewidth, start a path of bags with $S$. Change one column to the next by replacing its vertices one row at a time. At each replacement insert the new vertex before removing the old one. Full columns cover vertical edges, replacements cover horizontal edges, and each grid vertex occurs on an interval. The first bag covers the tree edges. Attach a separate leaf bag $S\cup\{v\}$ to that first bag for each new vertex $v$. All bags have size at most $n+1$. The lemma now forces a bag of size at least $n+1$ in every optimal decomposition, proving $\tw(G)=n$. It also forces a bag containing $F$ in every decomposition of width at most $n+c$.
+
+Finally $\pw(F)\ge h$. This holds for $h=0$. Given a path-decomposition at height $h\ge1$, restrict it to each of the three child subtrees. By induction each has some bag with at least $h$ vertices of that subtree. Order these three bag indices, allowing ties. A tree path from a vertex of the first subtree in the first bag to a vertex of the last subtree in the last bag avoids the middle subtree. The indices of bags meeting this path form an interval containing the two extreme indices. Hence the middle bag has an additional vertex outside its chosen subtree. This gives at least $h+1$ vertices as required. Restricting any path-decomposition of $G[B]$ to $F$ proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{source} K. Hendrey, R. Hickingbotham, J. Hodor and D. R. Wood.
+\emph{Optimal Tree-Decompositions with Bags of Bounded Pathwidth}.
+\href{https://arxiv.org/abs/2607.27601v1}{arXiv:2607.27601v1} (2026), p.~4.
+\end{thebibliography}
+\end{document}
