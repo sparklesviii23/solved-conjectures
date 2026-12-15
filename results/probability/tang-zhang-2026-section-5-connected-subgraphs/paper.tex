@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Pairwise negative correlation at every connected edge count\\
+\large The fixed-excess question after Theorem 1.6 of Tang and Zhang}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conditional on the graph away from two vertices and their combined
+incidences, connectivity excludes a simple set of sign assignments.
+This bounds the gap between adjacent and disjoint edge probabilities.
+A count of vertex pairs at distance at most two gives the remaining
+inequality for every feasible order and nonnegative excess.
+\end{abstract}
+
+\begin{theorem}
+Let $G$ be uniform among connected spanning subgraphs of $K_n$ with
+exactly $m$ edges, where $n\ge3$ and $n\le m\le N=\binom n2$.
+For any two distinct edges $e,f$ of $K_n$,
+\[
+ \Prb(e,f\in G)\le\Prb(e\in G)\Prb(f\in G).
+\]
+\end{theorem}
+
+\section{Two kinds of edge pairs}
+For $n=3$ the graph is complete. Assume $n\ge4$.
+By symmetry each edge has probability $p=m/N$.
+Write $a$ for the joint probability for two adjacent edges and $b$
+for that of two disjoint edges. Summing covariances of the indicator
+of one edge with the indicators of all edges gives zero, since the total
+count is fixed. There are $2(n-2)$ other edges adjacent to a given edge, so
+\begin{equation}\label{cov}
+ (N-1)(b-p^2)=2(n-2)(b-a)-p(1-p).
+\end{equation}
+
+Fix distinct vertices $u,v$. Let $S$ count vertices adjacent to exactly
+one of $u,v$, and put $D=\deg(u)-\deg(v)$. For $w\ne u,v$ let $X_w$
+be the indicator of $uw$ minus that of $vw$. Then $S=\sum X_w^2$,
+$D=\sum X_w$ and $\E X_w X_z=2(a-b)$ for distinct $w,z$ outside the
+pair. Thus
+\begin{equation}\label{difference}
+ \E(S-D^2)=2(n-2)(n-3)(b-a).
+\end{equation}
+By \eqref{cov} and \eqref{difference} it suffices to prove
+\begin{equation}\label{goal}
+ 0\le \E(S-D^2)\le (n-3)p(1-p).
+\end{equation}
+
+\section{Conditioning on the combined incidences}
+Expose the graph outside $u,v$, the status of $uv$, and for each
+remaining vertex the number of its edges to $\{u,v\}$. This fixes the
+edge count. Each component of the exposed graph outside $u,v$ has at
+least one attachment since the sample is connected.
+Before imposing connectivity, the $S$ unresolved choices can be given
+independent fair signs, one sign for each possible endpoint of its edge.
+Conditioning these signs on connectivity gives precisely the required
+conditional law, as all admissible assignments are equally likely.
+
+If $u,v$ are adjacent or have a common neighbor, every assignment works,
+so the conditional mean of $D^2$ is $S$. Otherwise write $s_j\ge1$
+for the numbers of single attachments in the components and put
+$z=\sum_j(s_j-1)$. Now an assignment fails exactly when the signs in
+each component are constant. The failure probability before conditioning
+is $2^{-z}$, and $z\ge1$ since some assignment must succeed.
+Given failure, the component signs are independent and fair, so the
+conditional second moment of $D$ on failure is $\sum_j s_j^2$.
+The unconditioned second moment is $S=\sum_j s_j$. Solving for the
+conditional moment on success shows that the conditional mean of
+$S-D^2$ in the connected sample is
+\[
+ \frac{\sum_j s_j(s_j-1)}{2^z-1}
+ \le\frac{z(z+1)}{2^z-1}\le2 .
+\]
+The first bound uses $\sum_j(s_j-1)^2\le z^2$, and the second follows
+by retaining the first two positive-degree terms of $(1+1)^z$.
+In particular
+\begin{equation}\label{far}
+ 0\le\E(S-D^2)\le2\Prb\big(\operatorname{dist}_G(u,v)\ge3\big).
+\end{equation}
+
+\section{Counting nearby pairs}
+Every connected graph in the sample has at least $2n-2$ unordered pairs
+at distance at most two. To see this, start with any cycle of length
+$\ell$. If $\ell\ge5$ it gives at least $2\ell$ such pairs, and a
+four-cycle gives six. Add remaining vertices one at a time along an edge
+to the connected set already built. Each adds at least two pairs, one
+to the old endpoint and one to a neighbor of that endpoint in the old
+set. If the cycle is a triangle, start with its three pairs and observe
+that the first added vertex gives three new pairs. Such a vertex exists
+because $n\ge4$. This proves the count in all cases.
+
+By symmetry, and also using the necessity of a missing edge,
+\[
+ 2\Prb\big(\operatorname{dist}_G(u,v)\ge3\big)
+ \le 2\min\{1-4/n,1-p\}.
+\]
+For $n\ge6$ and $p\ge2/(n-3)$ the bound $2(1-p)$ gives \eqref{goal}.
+On $2/(n-1)\le p\le2/(n-3)$ use concavity of $(n-3)p(1-p)$.
+At the left endpoint its excess over $2(1-4/n)$ is
+$8/(n(n-1)^2)$. At the right endpoint its value is
+$2(1-2/(n-3))\ge2(1-4/n)$ for $n\ge6$.
+
+For $n=4$ the distance bound is zero. For $n=5$ and $5\le m\le7$
+one has $2p(1-p)\ge 21/50>2/5$. If $n=5$ and $m\ge8$, at most two
+edges are missing, so every nonadjacent pair has a common neighbor.
+This finishes \eqref{goal}. Equations \eqref{difference} and \eqref{cov}
+give $a\le b\le p^2$ as required.
+\hfill$\square$
+
+\paragraph{Source.} P. Tang and Z. Zhang,
+\emph{Pairwise Negative Correlation for Uniform Spanning Subgraphs of
+the Complete Graph}, 2026, Theorem 1.6 and the final discussion in
+Section 5. The parameter here is $m=n+k$. The proof uses the fixed
+edge count throughout.
+\end{document}
