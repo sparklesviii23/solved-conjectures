@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\hell}{\mathsf h}
+\newcommand{\ENR}{\operatorname{ENR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\Cset}{\mathcal C}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries Square-root empirical Nash-value regret}\\[4pt]
+{\large in uninformed Markov games}\\[5pt]
+Liu, Luo, Zhang and Ratliff, Section 5
+\end{center}
+
+\paragraph{Setting.}
+There are $K\ge1$ episodes of length $H\ge1$ with finite layered
+state and learner action sets $\Sset_h,\A_h$. Write
+\[
+ m=\sum_{h=1}^H|\Sset_h||\A_h|,\quad
+ a=\max_h|\A_h|,\quad B=4m+4 .
+\]
+Time is part of the state. Each episode has an initial state $s_1$
+and a Markov kernel $M$ giving reward $r\in[0,1]$ and next state
+$s'$ conditional on $(s,a')$. Both may depend on the past, but
+the environment cannot see the learner's fresh random choices
+before committing. In the source model, average the reward and
+transition law over the opponent's committed action distribution
+to obtain $M$. The learner observes the trajectory of states, its
+own actions and rewards.
+
+With $M_j$ the kernels of the played episodes, put $V^\star=0$ at
+the terminal layer and recursively set
+\[
+ V^\star(s)=\max_{\pi\in\Delta(\A_h)}\min_{1\le j\le K}
+  \E_{\pi,M_j}[r+V^\star(s')\mid s].
+\]
+The benchmark can depend on the entire history. Write $J_M(\mu,s_1)$
+for expected total reward under the committed Markov policy $\mu$.
+
+\paragraph{Result.}
+For every $0<\delta<1$ there is a learning rule such that with
+probability at least $1-\delta$,
+\[
+ \ENR_K:=\sum_{j=1}^K
+ \big(V^\star(s_{1,j})-J_{M_j}(\mu_j,s_{1,j})\big)
+ \ \le\ 1+6H+HB\sqrt K\left(1+2\log(N^2/\delta)\right),
+ \tag{1}
+\]
+where $\log N\le 2m\log(1+aHK)$. Here $\mu_j$ includes the result
+of any private draw of a Markov policy before the episode.
+A one-state example below forces order $\sqrt K$ at constant
+confidence. The rule is a finite decision procedure without a
+polynomial running-time guarantee.
+
+\section{Comparison pairs}
+
+Round each observed reward down to the grid of step $1/K$. For
+now use $M$ and $J_M$ for the rounded model and its expected return.
+A candidate $c$ consists of a value table $V_c(s)\in[0,H-h+1]$
+on this same grid (zero at termination) and a policy $\pi_c$ with
+probabilities in multiples of $1/(aHK)$. The number $N$ of such
+pairs in $\Cset$ satisfies the stated bound by counting coordinates.
+Call $(s_1,M,c)$ admissible if at every nonterminal state
+\[
+ V_c(s)\ \le\ \E_{\pi_c,M}[r+V_c(s')\mid s]+\rho,
+ \qquad \rho=3/K .
+ \tag{2}
+\]
+These inequalities do not require the state to be visited.
+
+For every realized sequence there is one candidate admissible in
+all episodes. Round $V^\star$ down and round a maximizing
+policy state by state, distributing the remaining grid units among
+the rounded probabilities so each coordinate changes by at most
+$1/(aHK)$. The reward and continuation rounding each cost at most
+$1/K$. The policy change costs at most $1/K$ since the one-step
+return with continuation is in $[0,H]$. This proves (2). The
+candidate may be chosen at the end of the sequence.
+
+\section{A one-episode comparison}
+
+Fix an arbitrary probability distribution on admissible triples,
+with marginal $\lambda$ on $c$. This distribution is a proof
+device. The rule will not need to know it. Let $p$ be any strictly
+positive probability vector on $\Cset$. Given a policy, denote the
+resulting observed trajectory by $Z$, including the initial state.
+Use $q(Z)$ for the conditional distribution of $c$ given $Z$.
+Write $\hell^2(P,Q)=\sum_x(\sqrt{P(x)}-\sqrt{Q(x)})^2$ and set
+\[
+ D=\E\hell^2(q(Z),p)
+   =\hell^2(\mathcal L(c,Z),p\otimes\mathcal L(Z)).
+\]
+
+\begin{lemma}\label{visits}
+There exists a single Markov policy $\mu$, independent of the
+sampled triple, for which
+\[
+ \E[V_c(s_1)-J_M(\mu,s_1)]\le H\rho+4Hm\sqrt D .
+ \tag{3}
+\]
+Here $D$ is calculated under that policy.
+\end{lemma}
+\begin{proof}
+Construct $\mu$ and an auxiliary kernel $Q$ forward through the
+layers. For each triple, simulate the state probabilities from its
+own $s_1$ using $\pi_c$ and the rows of $Q$ already defined.
+Denote the current simulated probability of state $s$ by $w(s)$,
+and put $w(s,a')=w(s)\pi_c(a'|s)$. Define
+\[
+ \mu(a'|s)=\E w(s,a')/\E w(s)
+\]
+when the denominator is positive and choose arbitrarily otherwise.
+Under the actual random triple and this common policy, set $Q(s,a')$
+to the conditional law of $(r,s')$ on visiting $(s,a')$, arbitrary
+at zero probability. This uses only the policy through the current
+layer. At the initial layer the mean simulated state probabilities
+are the actual ones. The policy formula matches the state-action
+probabilities, and the definition of $Q$ then matches the next
+state probabilities. Induction gives
+\[
+ d_z:=\Pr(\text{visit }z)=\E w(z),\qquad z=(s,a').
+ \tag{4}
+\]
+The same calculation matches the mean simulated reward to the
+actual mean reward.
+
+For each $c$ of positive mass, let $Q_c(z)$ be the mixture of
+$M(z)$ conditional on $c$ and on reaching $s$ under $\mu$.
+Use a mixture conditional just on $c$ if $s$ is never reached
+given $c$. Because $\mu$ draws an action from the same distribution
+at $s$ for all triples, $Q_c(z)$ is also the observable outcome
+law given $c$ and a visit to $z$ whenever that event has positive
+probability. Crucially, at a fixed state the mixture of kernels
+uses the same weights for every action. Thus (2) holds for $Q_c$
+and $\pi_c$.
+
+Use (2) in each simulated trajectory under $Q$ and telescope
+the values $V_c$. The expected difference in (3) is bounded by
+\[
+ H\rho+H\sum_z \E\big[w(z)\TV(Q_c(z),Q(z))\big].
+ \tag{5}
+\]
+Indeed each replacement of an expected one-step return costs at
+most $H$ times total variation. The simulated weights depend on
+the initial state as well as $c$. No independence between the
+initial state and $c$ is used.
+
+To bound a summand, first use the triangle inequality and contraction
+under marginalization to obtain
+\[
+ \hell^2(\mathcal L(c,Z),\lambda\otimes\mathcal L(Z))\le4D.
+\]
+Contraction follows from Cauchy--Schwarz on the fibers.
+Keep just $c$, the visit indicator for $z$ and the outcome on
+a visit. If $d_{c,z}$ is the actual visit probability conditional
+on $c$, the visit part gives
+\[
+ \sum_c\lambda_c
+ \big\|\sqrt{d_{c,z}}\sqrt{Q_c(z)}
+          -\sqrt{d_z}\sqrt{Q(z)}\big\|_2^2\le4D.
+\]
+Each norm in the sum dominates
+$|\sqrt{d_{c,z}}-\sqrt{d_z}|$ by the reverse triangle inequality.
+A further triangle inequality and $\TV\le\hell$ give
+\[
+ d_z\sum_c\lambda_c \TV(Q_c(z),Q(z))^2\le16D.
+\]
+By $0\le w(z)\le1$, (4) and Cauchy--Schwarz, the corresponding
+expectation in (5) is at most $4\sqrt D$. This includes the case
+$d_z=0$ since then $w(z)=0$ almost surely. Summing proves (3).
+\end{proof}
+
+\section{An update valid against every admissible triple}
+
+Take $\eta=1/(HB\lceil\sqrt K\rceil)$ and $\beta=(\eta H)^2/2$.
+A pure learner decision consists of a Markov policy $\mu$ and a
+table $u_c(Z)$ indexed by candidates and possible observed
+trajectories, satisfying
+\[
+ u_c(Z)\ge\beta,\qquad \sum_c p_c u_c(Z)=1 .
+\]
+The learner may randomize jointly over the policy and the table.
+Put $X=V_c(s_1)-J_M(\mu,s_1)$. This number depends on the triple
+and policy and need not be observed.
+
+\begin{lemma}\label{update}
+For each $p$ there is a distribution over decisions such that for
+every admissible triple
+\[
+ \E\left[\frac{\exp(\eta X)}{u_c(Z)}\right]
+ \ \le\ 1+2\eta H\rho+B^2(\eta H)^2=:L .
+ \tag{6}
+\]
+The expectation includes the decision and the trajectory.
+\end{lemma}
+
+\begin{proof}
+Use the larger numerator $g(X)=1+\eta X+2(\eta H)^2$.
+It dominates the exponential since $|\eta X|\le1$ by Taylor's
+formula. Fix any distribution on admissible triples and use
+Lemma~\ref{visits}. For this response only, define
+\[
+ A_Z=\sum_c\sqrt{p_c q_c(Z)},\qquad
+ u_c^0(Z)=\frac{\sqrt{q_c(Z)/p_c}}{A_Z},\qquad
+ u_c(Z)=\beta+(1-\beta)u_c^0(Z).
+\]
+On impossible trajectories use $u_c=1$. These tables are feasible.
+On each observed trajectory write $D_Z=2-2A_Z$.
+In the conditional expectation of $g(X)/u_c^0(Z)$ omit zero
+posterior coordinates. The constant term contributes
+$A_Z^2\le1-D_Z/2$. For the linear term the weights change from
+$q_c$ to $A_Z\sqrt{p_cq_c}$. Their $\ell^1$ difference is at most
+\[
+ \sum_c\sqrt{q_c}\,|\sqrt{p_c}-\sqrt{q_c}|
+       +(1-A_Z)A_Z\le2\sqrt{D_Z}.
+\]
+This estimate applies to $\E[X\mid c,Z]$ even when the model within
+a candidate is random. The quadratic term costs at most
+$2(\eta H)^2$. Thus, using (3) and $\E D_Z=D$,
+\begin{align*}
+ \E[g(X)/u_c^0(Z)]
+ &\le 1-D/2+\eta H\rho+(4m+2)\eta H\sqrt D+2(\eta H)^2\\
+ &\le 1+\eta H\rho+
+       \big(2+(4m+2)^2/2\big)(\eta H)^2 .
+\end{align*}
+Smoothing costs a factor at most $1/(1-\beta)$. Since
+$1-\beta\ge1/2$ and $2\beta=(\eta H)^2$, the result is at most
+$1+2\eta H\rho+(5+(4m+2)^2)(\eta H)^2\le L$.
+
+For clarity, the minimax step uses the payoff $\E_Z[g(X)/u_c(Z)]$.
+Both pure decision spaces are compact: the rounded outcomes form
+a finite alphabet, the kernels lie in products of simplices with
+closed conditions (2), and the tables satisfy
+$\beta\le u_c(Z)\le1/p_c$. The payoff is continuous. It is also
+a finite sum of products of a learner function and a triple
+function. Indeed trajectory probabilities and $J_M$ are finite
+polynomials in policy and kernel entries. Expand the products and
+include $1/u_c(Z)$ on the learner side. The two finite-dimensional
+feature images therefore have compact convex hulls with a bilinear
+payoff. Minimax gives one mixed learner decision with payoff at most
+$L$ against \emph{each} admissible triple. Replacing the numerator
+by the exponential proves (6).
+
+This describes a rule using only known quantities. For example,
+the dimension of the feature expansion plus one bounds the
+necessary support by Carath\'eodory's theorem. Feasibility for
+the polynomial majorant against all triples is a real closed field
+formula after clearing the positive denominators. Starting with
+rational $p$, algebraic choices suffice at every finite round.
+No efficient oracle is assumed.
+\end{proof}
+
+\section{Accumulation and confidence}
+
+Start with $p_{1,c}=1/N$. In episode $j$ draw a decision from
+Lemma~\ref{update} for $p_j$, independently of the current
+environment conditional on past information. Use the resulting
+policy throughout. Observe the rounded trajectory $Z_j$ and set
+\[
+ p_{j+1,c}=p_{j,c}u_{j,c}(Z_j).
+\]
+The weights stay positive and sum to one. The learner never tests
+whether a particular model is admissible.
+
+For analysis fix a candidate $c$. Multiply a process starting at
+one by
+\[
+ \frac{\exp(\eta X_{j,c})}{L\,u_{j,c}(Z_j)}
+\]
+in an admissible episode and by one otherwise. Conditional on the
+full past and the environment's current commitment the expected
+factor is at most one by (6). This remains true for adaptive
+opponents, since the current private draw is fresh. Thus the
+terminal expectation is at most one. By Markov's inequality and a
+union bound, with probability at least $1-\delta$ every candidate's
+terminal product is at most $N/\delta$.
+
+On this event take the candidate approximating the final benchmark.
+All its episodes are admissible, so
+$\prod_j u_{j,c}(Z_j)=Np_{K+1,c}\le N$. Consequently
+\[
+ \sum_j X_{j,c}
+ \le \frac{\log(N^2/\delta)}{\eta}
+            +2KH\rho+KB^2\eta H^2 .
+\]
+Here $2KH\rho=6H$.
+Returning to actual rewards can only increase the learner's
+expected return. The rounded initial value costs at most one in
+total. Using $\sqrt K\le\lceil\sqrt K\rceil\le2\sqrt K$ gives (1).
+
+\newpage
+\paragraph{Lower bound.}
+Use one state, one step and two actions per player. Reward is one
+for a match and zero otherwise. The opponent always chooses action
+one with probability $1/2+\gamma$ in one instance and $1/2-\gamma$
+in the other, where $\gamma=1/(16\sqrt K)$. It uses fresh draws.
+The empirical benchmark is the best fixed response. Even observing
+the opponent's draws gives only $K$ Bernoulli samples. The relative
+entropy between the two sample laws is
+\[
+ 2K\gamma\log\frac{1+2\gamma}{1-2\gamma}\le16K\gamma^2=1/16 .
+\]
+Pinsker's inequality and data processing give total variation
+less than $1/4$ also for the learner's committed policies.
+Use the test that selects the plus instance if the sum of the
+committed probabilities of action one exceeds $K/2$.
+On a test error the regret is at least $\gamma K$.
+One instance has test error probability at least $3/8$.
+Thus the square-root exponent cannot be reduced uniformly.
+The direct policy-as-arm baseline has exponentially many arms.
+In (1) only the logarithm of the candidate count is charged.
+
+\medskip\noindent\textbf{Source.} J. Liu, H. Luo, Z. Zhang and
+L. J. Ratliff,
+\href{https://proceedings.mlr.press/v336/liu26b.html}
+{\emph{Online Learning for Uninformed Markov Games: Empirical Nash-Value
+Regret and Non-Stationarity Adaptation}}, COLT 2026, Sections 2
+and 5. Catalog V0881.
+\end{document}
