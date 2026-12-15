@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A quadratic excess for strongly non-nested ordered matchings}
+\author{Bar\'at, Freschi and T\'oth, Conjecture 2.9 (v1) \quad / \quad 293}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+On an ordered vertex set, a crossing block of size $t$ consists of
+the edges $x_i y_i$ for $1\le i\le t$, with
+\[
+   x_1<\cdots<x_t<y_1<\cdots<y_t .
+\]
+A strongly non-nested matching is a sequence of crossing blocks on
+disjoint successive intervals. The intervals can have gaps. This is
+the strong version in [1]. Indeed, edges in different crossing classes
+are separated, and the intervals spanned by the edges in one class
+have a common point.
+
+\begin{theorem}
+For every $h\ge3$ and $n\ge3h$, there is an ordered graph on $n$
+vertices with largest strongly non-nested matching of size $h$ and
+\[
+         hn+\max\{h-2,\ \lfloor h/2\rfloor^2-h\}
+\]
+edges. In particular the proposed bound $(k-1)n$ fails for every
+$k=h+1\ge4$ in this range. The excess has quadratic order in $k$
+for large $k$, matching the order of the additive term in the upper
+bound of [1, Theorem 2.5].
+\end{theorem}
+
+\paragraph{The smallest example in the construction.}
+Take a complete graph on $1,\ldots,6$. Join each of $7,8,9$ to
+each of $1,2,3,6$, and add $47$ (the edge from $4$ to $7$).
+These are the only edges. The count is $15+12+1=28>27$.
+Every crossing block of size $t$ spans at least $t$ of the marks
+$2,4,6$, as proved below. Thus four edges in the strong pattern
+are impossible. The edges
+\[
+            (1,4),\quad (2,5),\quad (3,8),\quad (6,9)
+\]
+do form an ordinary non-nested matching. The two questions differ.
+
+\section*{Two constructions}
+
+Start with $n=3h$. Let the core $1,\ldots,2h$ be complete and
+the last $h$ vertices be independent. Name the last vertices
+$b_j=2h+j$, $1\le j\le h$. Join every $b_j$ to the first $h-1$
+vertices and to $2h$. Use one of the following rules for all other
+edges. In each rule, a row is a core vertex.
+\begin{enumerate}
+\item[(A)] Join row $h$ to all $b_j$. Join each row from $h+1$
+through $2h-2$ only to $b_1$ among the last vertices.
+\item[(B)] For $0\le i<\lfloor h/2\rfloor$, join row $h+2i$
+to $b_1,\ldots,b_{2i+1}$.
+\end{enumerate}
+Before these rules, the count is $\binom{2h}{2}+h^2=3h^2-h$.
+Rule (A) adds $2h-2$ edges. Rule (B) adds the first
+$\lfloor h/2\rfloor$ odd numbers of edges. Choose the larger count.
+
+\section*{The marks}
+
+Mark the $h$ even positions $2,4,\ldots,2h$. We show that the
+closed span $[x_1,y_t]$ of any crossing block has at least $t$ marks.
+It suffices to do this through $t=h+1$, since any larger crossing
+block contains one of size $h+1$. Each edge from the core to the
+last vertices spans $2h$. A block entirely in the core spans at
+least $2t$ consecutive positions, so also has enough marks.
+
+Suppose a block ending beyond $2h$ has too few marks. We can
+assume $2\le t\le h+1$. All left endpoints are in the core.
+The mark count gives
+\[
+      x_1\ge 2h-2t+3,\qquad
+      x_{t-1}\ge 2h-t+1\ge h .
+\]
+At most $2t-2$ core positions are available in the span. Thus
+at least two right endpoints are beyond the core. Write $z$ for
+their number and $p_1<\cdots<p_z$ for the corresponding left
+endpoints, the last $z$ rows of the block. The preceding $t-z$
+left endpoints come before $p_1$ and the $t-z$ core right endpoints
+come after $p_z$. Hence
+\[
+ p_1\ge 2h-2t+3+(t-z),\qquad p_z\le2h-(t-z),
+ \qquad p_z-p_1\le2z-3. \tag{1}
+\]
+Write $q$ for the number of $p_i<h$ and $s=z-q$. We have
+$s\ge2$ by the bound on $x_{t-1}$. The indices $j$ of the partners
+$b_j$ strictly increase along $p_1,\ldots,p_z$.
+
+Under rule (A), two rows from $[h,2h-2]$ cannot have strictly
+increasing partner indices. Thus $s=2$ and $p_z=2h$.
+All the right endpoints must now be beyond the core, so $z=t\le h$.
+If $q=0$, the last two rows are at distance at least two, contrary
+to (1) with $z=2$. If $q>0$, then $p_1\le h-q$. Formula (1) gives
+$h+q\le 2(q+2)-3$, so $q\ge h-1$. This contradicts $q+2=z\le h$.
+
+Under rule (B), successive available rows in $[h,2h]$ are at
+distance at least two. If $q=0$, (1) fails because
+$p_z-p_1\ge2z-2$. If $q>0$, write $p_{q+1}=h+2i$.
+This row precedes at least one other row, so it is one of the
+listed rows in (B). Its partner index is at least $q+1$ and at
+most $2i+1$. Therefore $q\le 2i$. Now
+\[
+ p_z-p_1\ge h+2i+2(s-1)-(h-q)
+          \ge 2q+2s-2=2z-2 ,
+\]
+again contrary to (1).
+
+This proves the mark assertion. Distinct blocks use disjoint
+intervals, so at most $h$ edges are possible. The core itself
+contains a crossing block of size $h$.
+
+\paragraph{Extension.}
+Append one vertex at a time, joining it only to $1,\ldots,h$.
+An edge from $i\le h$ to the current last vertex cannot occur in
+a non-nested matching of size $h+1$. Every other edge would need
+a distinct endpoint before $i$. Thus each step keeps the bound
+and adds $h$ edges. This proves the theorem. \hfill$\square$
+
+\smallskip\noindent
+[1] J. Bar\'at, A. Freschi and G. T\'oth,
+\href{https://arxiv.org/abs/2512.15461v1}{Matchings avoiding ordered patterns},
+\S2.2, Theorem 2.5 and Conjecture 2.9 in version 1. Index V2062.
+The question here concerns the strongly non-nested part only.
+\end{document}
