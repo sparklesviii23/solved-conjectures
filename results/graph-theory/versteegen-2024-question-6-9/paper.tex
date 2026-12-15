@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Equal cop number and independence number}\\[5pt]
+Leo Vincent Versteegen, Question 6.9
+\end{center}
+
+\paragraph{Theorem.}
+For each positive integer $k$ there is a finite connected simple
+graph $G$ with
+\[
+ c(G)=\gamma(G)=\alpha(G)=k,
+\]
+where the three parameters are the cop number, domination number
+and independence number. For $k\ge2$ the construction has $kq^2$
+vertices for any prime $q>2(k-1)$.
+
+\paragraph{Construction.}
+For $k=1$ take a single vertex. Otherwise choose such a prime $q$,
+which is odd. Take $k$ disjoint cliques $C_i$, $0\le i<k$, each
+with vertices $(i,a,b)$ indexed by $(a,b)\in\mathbb F_q^2$.
+For $i\ne j$ put an edge between $(i,a,b)$ and $(j,s,t)$ exactly
+when
+\[
+            b+t=(i+j+1)(a-s)^2\quad\text{in }\mathbb F_q.
+\]
+This condition is symmetric. Each vertex outside $C_j$ has exactly
+$q$ neighbors in $C_j$, one for each $s$. In particular the graph
+is connected.
+
+\paragraph{Common neighbors in one clique.}
+Fix $j$. For any vertex $x=(i,a,b)$ outside $C_j$, its neighbors
+there are the graph of the polynomial
+\[
+             P_x(s)=(i+j+1)(a-s)^2-b .
+\]
+Distinct outside vertices yield distinct polynomials. Indeed the
+leading coefficient is nonzero and determines $i$, because
+$1\le i+j+1\le 2k-2<q$ for $i\ne j$. The linear coefficient
+then determines $a$ since $2$ is invertible. The constant term
+determines $b$. Thus any two distinct outside vertices have
+at most two common neighbors in $C_j$, by the root bound on
+their nonzero difference polynomial.
+
+\paragraph{Evasion.}
+Use $k-1$ cops. After their placement there is a clique $C_j$
+with no cop. Together the cops have at most $(k-1)q<q^2$
+neighbors in it. The robber can start there at distance at least
+two from every cop.
+
+Suppose the robber is at $x$ with this distance guarantee before
+a cop turn. No cop can reach $x$ on that turn. Choose a clique
+$C_j$ with no cop after the turn. If $x\in C_j$, the robber can
+choose any vertex of $C_j$ by moving or staying. Again fewer than
+$q^2$ vertices there are adjacent to a cop. If $x\notin C_j$,
+the robber can choose among $q$ neighbors in $C_j$. Each cop
+occupies a vertex outside $C_j$ distinct from $x$, so at most
+two of these choices are adjacent to that cop. Since
+$2(k-1)<q$, there is a safe choice in this case as well. This
+restores the distance guarantee after each robber turn.
+
+Hence $c(G)\ge k$. For any finite graph, a cop on each vertex
+of a dominating set suffices for capture on the first cop turn,
+and any maximal independent set dominates. Thus
+$c(G)\le\gamma(G)\le\alpha(G)$. The clique partition gives
+$\alpha(G)\le k$, proving all equalities. \hfill$\square$
+
+\smallskip\noindent
+Source. L. V. Versteegen, \emph{Games, Graphs, and Groups},
+Cambridge, 2024, Question 6.9, p.~105.
+\end{document}
