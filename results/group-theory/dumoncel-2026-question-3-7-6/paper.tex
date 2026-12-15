@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\check H}
+\newcommand{\rHH}{\widetilde{\check H}}
+\newcommand{\Lam}{\mathcal L}
+\title{Cancelling a Euclidean factor in the quasi-isometric
+classification of lamplighter groups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quasi-isometry between two finite-lamp lamplighter groups
+times the same Euclidean lattice induces a quasi-isometry of the
+lamplighter groups by restricting to a slice and projecting. In
+asymptotic cones, the Euclidean fibers are recognized by intersections
+of embedded Euclidean spaces. The argument allows shears.
+\end{abstract}
+
+Write $\Lam_E=E\wr\Z=(\bigoplus_{\Z}E)\rtimes\Z$, with the
+integer generator acting by shift. The following answers
+Dumoncel's Question 3.7.6 \cite{D}, with $k=m-1$.
+
+\begin{theorem}\label{main}
+Let $E,F$ be nontrivial finite groups and $k\ge1$. Then
+$\Lam_E\times\Z^k$ and $\Lam_F\times\Z^k$ are quasi-isometric
+if and only if $|E|=a^r$ and $|F|=a^s$ for integers $a\ge2$
+and $r,s\ge1$.
+\end{theorem}
+
+We first prove a topological lemma. The separation argument only
+uses compact parts of the space in the first factor. In particular
+that space need not be locally compact.
+
+\section{An embedded ball contains vertical intervals of fibers}
+
+Use \v{C}ech cohomology with coefficients in $\mathbb F_2$.
+Write $A^+$ for one-point compactification, adding an isolated
+point if $A$ is compact. We use Alexander duality for compact
+subsets of a sphere and the compact-pair exact sequence, with
+relative cohomology identified with reduced cohomology of the
+quotient \cite{S}.
+
+\begin{lemma}\label{sep}
+Let $Z$ be a locally compact second countable metric space with a
+base of clopen sets. Let $B$ be an open ball in $\R^k$, $k\ge1$.
+Suppose $S$ is closed in $Z\times B$ and is disjoint from
+$Z\times\{b\}$ for one $b\in B$. Then $\rHH^k(S^+)=0$.
+Consequently such an $S$ cannot be homeomorphic to a relatively
+closed separator of a connected open subset of $\R^{k+1}$.
+\end{lemma}
+
+\begin{proof}
+Set $Y=(Z\times B)^+$. The inclusion of $S$ extends to a closed
+embedding of $S^+$ in $Y$. The compact space $Z^+$ is
+zero-dimensional: compact open neighborhoods form a base in $Z$,
+and finite unions of them cover any compact subset, giving the
+neighborhoods at infinity. The space $Y$ is the quotient of
+$Z^+\times S^k$ collapsing
+\[
+  (Z^+\times\{\infty\})\cup(\{\infty\}\times S^k)
+\]
+to one point, where $B$ is identified with $\R^k$. Its covering
+dimension is at most $k$. Indeed take the finite clopen partitions
+of $Z^+$ ordered by refinement. Replacing $Z^+$ by the finite
+set of parts and using the part containing infinity as basepoint
+gives finite wedges of $k$-spheres. The quotient maps onto these
+wedges separate points of $Y$, and any finite selection factors
+through a common refinement. By compactness, any finite open
+cover is refined by the pullback of a cover at one such stage.
+Subdividing the finite complex there gives a refinement of order
+at most $k+1$.
+
+It follows that $\HH^k(Y)\to\HH^k(S^+)$ is surjective. Explicitly,
+extend a finite open cover representing a class on the closed
+subset to a cover of $Y$, adding the complement, then refine as
+above. On the nerve of this refinement any $k$-cochain on the
+restricted nerve extends by zero on the additional $k$-simplices
+and is a cocycle since there are no higher simplices. This gives
+the required extension in the direct limit.
+
+That restriction is also zero. Choose the identification
+$B\cong\R^k$ to send $b$ to zero. On $S^+$ the maps
+$(z,v)\mapsto(z,v/(1-t))$ for $0\le t<1$, fixing infinity,
+give a homotopy in $Y$ to the constant map at infinity at $t=1$.
+Continuity at $t=1$ follows because the finite points of $S^+$
+have $v\ne0$, and escape to infinity in the product is preserved
+by these radial expansions. More explicitly, preimages of a
+compact set with $z$ in a compact set $C$ and $|v|\le R$ can
+only have $z\in C$ and $|v|\le R$ throughout the homotopy.
+This proves the vanishing.
+
+For the consequence, suppose $S'$ is closed in a connected open
+set $\Omega\subset\R^{k+1}$ and separates it. In $S^{k+1}$ put
+$K=S^{k+1}\setminus\Omega$ and $L=K\cup S'$. Both are compact.
+Alexander duality gives $\HH^k(K)=0$ and $\HH^k(L)\ne0$ from
+the reduced zeroth homology of their complements. Exactness then
+gives $\HH^k(L,K)\ne0$. But $L/K$ is $(S')^+$, so $S'$ cannot
+be homeomorphic to $S$.
+\end{proof}
+
+\begin{lemma}\label{ball}
+Let $X$ be a metric space with a continuous function $h:X\to\R$
+whose level sets have a base of clopen sets in their relative
+topology. Let $f$ embed a closed $(k+1)$-ball $D$ in $X\times\R^k$.
+If $(x,y)$ is the image of an interior point, its vertical fiber
+contains a neighborhood of $(x,y)$ in that fiber lying in $f(D)$.
+\end{lemma}
+
+\begin{proof}
+Choose an open neighborhood $V$ of $x$ and an open ball $B$ about
+$y$ with $V\times B$ disjoint from the compact set $f(\partial D)$.
+Suppose $(x,b)$ is missed by $f(D)$ for some $b\in B$. Shrink $V$
+so that $V\times\{b\}$ is missed, using compactness of $f(D)$.
+
+Let $\Omega$ be the component of $f^{-1}(V\times B)$ containing
+the given point. It is a connected open subset of the interior
+of $D$. The function $h\circ\pi_X\circ f$ cannot be constant
+on $\Omega$. Otherwise its projection to $X$ is connected in
+a zero-dimensional level set, hence a point. This would embed
+a nonempty open subset of $\R^{k+1}$ into $\R^k$, contrary to
+invariance of domain after inclusion in $\R^{k+1}$.
+
+Choose $c$ strictly between two attained values. Its level set
+in $\Omega$ is a relatively closed separator. Put
+\[
+       Z=V\cap h^{-1}(c)\cap\pi_X f(D).
+\]
+This is an open part of a compact metric subspace of a level set,
+so has the hypotheses of Lemma~\ref{sep}. The image of the
+separator is closed in $Z\times B$: the component is relatively
+closed in the preimage of the cylinder, and $f(D)$ is closed.
+It misses $Z\times\{b\}$. This contradicts Lemma~\ref{sep}.
+Thus $\{x\}\times B\subseteq f(D)$.
+\end{proof}
+
+\begin{proposition}\label{fibers}
+Suppose $X,Y$ have functions as in Lemma~\ref{ball}, and through
+each point of either space pass two embedded arcs meeting only
+there, with the point interior to both. Every homeomorphism
+$X\times\R^k\to Y\times\R^k$ maps vertical fibers onto vertical
+fibers.
+\end{proposition}
+\begin{proof}
+At any point take the products of the two arcs with a closed
+$k$-ball about the second coordinate. These are closed
+$(k+1)$-balls, and their intersection lies in the original vertical
+fiber. By Lemma~\ref{ball} their images contain a common vertical
+neighborhood at the image point. Thus the image of a fiber meets
+each target fiber in a relatively open set. The intersection is
+also relatively closed, since the original fiber is closed. Each
+target fiber met is therefore contained in the image. Applying
+the same argument to the inverse gives equality.
+\end{proof}
+\section{Cones of lamplighter groups}
+
+Use the generating set for $\Lam_E$ in which a step moves the
+cursor one unit or changes the current lamp to any other state.
+Write $(c,p)$ for a finitely supported configuration and its
+cursor. For a pair $(c,p),(d,q)$ put
+\[
+  R_p(c,d)=\max\big(\{0\}\cup\{|z-p|:c(z)\ne d(z)\}\big).
+\]
+The word distance $\delta$ satisfies
+\[
+    \max(|p-q|,R_p(c,d))\ \le\ \delta\
+          \le\ |p-q|+6R_p(c,d)+1.
+ \tag{1}
+\]
+Indeed each differing site must be visited. Conversely one can
+tour the interval of radius $R_p$ from $p$ and back in $4R_p$
+moves, make at most $2R_p+1$ changes, then go to $q$.
+
+Take any asymptotic cone $X$ of this group. That is, choose
+scales $s_i\to\infty$, basepoints and a nonprincipal ultrafilter
+$\omega$. Use sequences at bounded rescaled distance from the
+basepoints and identify sequences at rescaled distance tending
+to zero along $\omega$. The metric is the ultralimit of the
+rescaled distances. Left translations permit identity basepoints.
+The limiting height $h=\lim_\omega p_i/s_i$ is 1-Lipschitz.
+
+In a fixed height level put
+\[
+      \rho([(c_i,p_i)],[(d_i,q_i)])=
+                    \lim_\omega R_{p_i}(c_i,d_i)/s_i.
+\]
+At equal limiting heights either cursor gives the same limit.
+The inclusion of the discrepancy set for the first and third
+configurations in the union of the two successive discrepancy
+sets gives the ultrametric inequality, since replacing a center
+costs at most the cursor difference. This argument and (1)
+also show independence of representatives: equivalent sequences
+have limiting radius zero and equal heights. On the level one
+has $\rho\le\delta_X\le6\rho$. Hence the level has a clopen
+base, given by ultrametric balls.
+
+Two arcs through the origin can be given explicitly. One moves
+the cursor along the line with all lamps off. For the other,
+at integer position $p$ put a fixed nonidentity state at the
+sites from zero to $p$, excluding zero and including $p$ if
+$p\ne0$. All other lamps are off. Along either parametrization
+distances are between the parameter distance and twice that
+distance. Taking $p=\lfloor t s_i\rfloor$ gives embedded lines
+in the cone. At the same nonzero limiting parameter $t$, at
+least $|\lfloor t s_i\rfloor|$ lamp changes are needed between
+the two configurations. At distinct parameters their heights
+differ. They therefore meet just at the origin. Left translations
+by sequences representing cone points induce isometries carrying
+the origin to those points. Restricting the translated lines to
+compact arcs gives the other hypothesis of Proposition~\ref{fibers}.
+
+\section{Returning to the original spaces}
+
+Use sum metrics on the products. For a quasi-isometry
+\[
+   Q:\Lam_E\times\Z^k\longrightarrow\Lam_F\times\Z^k
+   \quad\text{put}\quad q(x)=\pi_{\Lam_F} Q(x,0).
+\]
+We claim $q$ is a quasi-isometry. For any choice of scales and
+basepoints in the domain, use their $Q$-images as target
+basepoints. The induced map of cones is a bi-Lipschitz
+homeomorphism. Indeed the additive constants disappear, and
+coarse surjectivity gives surjectivity by choosing preimages to
+within a fixed distance. The cones are products of the respective
+lamplighter cones with $\R^k$, since the cone metric separates
+as a sum and integer coordinates can be rounded. By
+Proposition~\ref{fibers} the induced map takes vertical fibers
+bijectively to vertical fibers. Thus on the zero slice of the
+domain cone its projection to the first target factor is both
+injective and onto.
+
+The upper distance estimate for $q$ is immediate. If there were
+no lower quasi-isometry estimate, one could choose $x_i,x'_i$
+with $s_i=\delta_E(x_i,x'_i)\to\infty$ and
+$\delta_F(q(x_i),q(x'_i))/s_i\to0$. For instance violate the
+lower bound $\delta_E/i-i$ for each $i$. Use basepoints
+$(x_i,0)$ and scales $s_i$. The two sequences then give distinct
+first coordinates on the zero slice with equal projected images,
+contradicting injectivity.
+
+If $q$ were not coarsely onto, choose $y_i$ with
+$s_i=\operatorname{dist}(y_i,q(\Lam_E))\to\infty$ and points
+$x_i$ with $\delta_F(y_i,q(x_i))\le s_i+1$. With the same
+basepoint convention, $(y_i)$ defines a point of the first target
+factor of the cone. Its distance to the projected image of
+the zero slice is at least one: every point of that slice
+has a representative $(z_i,0)$, and
+$\delta_F(y_i,q(z_i))\ge s_i$. This contradicts surjectivity.
+This proves the claim without requiring a bounded-distance
+product decomposition of $Q$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply the classification of Eskin, Fisher and Whyte
+\cite[Theorem 1.2]{EFW} to the resulting quasi-isometry of
+ordinary lamplighter groups. It gives the common-base condition.
+Conversely their theorem gives a quasi-isometry of the
+lamplighter factors under that condition, and its product with
+the identity on $\Z^k$ suffices.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{D} V. Dumoncel,
+\emph{Analytic, geometric and measured aspects of lamplighter-like
+groups}, thesis, Question 3.7.6, pp.~167--168,
+\href{https://arxiv.org/abs/2609.33756v1}{arXiv:2609.33756v1}.
+\bibitem{EFW} A. Eskin, D. Fisher and K. Whyte,
+Coarse differentiation of quasi-isometries II: Rigidity for Sol
+and lamplighter groups, \emph{Ann. of Math.} \textbf{177} (2013),
+869--910. \href{https://doi.org/10.4007/annals.2013.177.3.2}{DOI 10.4007/annals.2013.177.3.2}.
+\bibitem{S} E. H. Spanier, \emph{Algebraic Topology}, McGraw-Hill,
+1966, Chapter 6, compact pairs and Alexander duality.
+\end{thebibliography}
+\end{document}
