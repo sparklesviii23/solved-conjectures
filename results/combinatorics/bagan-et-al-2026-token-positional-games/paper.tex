@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\st}{\star}
+\newcommand{\U}{\mathcal U}
+\title{A marked union characterization for the $(3,2)$\\token positional game}
+\author{On the question of Bagan et al., Section 6}
+\date{}
+\begin{document}
+\maketitle
+
+Let $H=(V,E)$ be a finite hypergraph. We use the token jumping
+rules of \cite{B}. Maker starts with three red tokens and Breaker
+has two blue tokens. A turn places an unused token on a free vertex,
+moves one token to a free vertex, or passes. Covering an edge with
+red tokens wins for Maker. Indefinite avoidance or repetition wins
+for Breaker. An empty edge wins immediately for Maker. Discard edges
+larger than three, which can never be covered.
+
+We give two equivalent structural tests. The first is a closure
+of labels on small vertex sets. The second constructs hypergraphs
+whose presence as ordinary subhypergraphs is necessary and sufficient.
+Its union rule uses only the pieces being joined, with no reference
+to the rest of the board.
+
+\section*{A label test}
+
+Call a nonempty vertex set of size at most three a face, whether or
+not it is an edge. Take a symbol $\st$ outside the vertex set.
+For each face $R$ put
+\[
+ \U_R=(V\setminus R)\cup\{\st\},\qquad
+ R\longrightarrow T\quad\text{if}\quad
+ |T\setminus R|=1,\quad |R\setminus T|\le1
+\]
+for faces $T$. Initially set $L(R)=\U_R$ when $R$ contains an edge
+and $L(R)=\varnothing$ otherwise. Repeat the following rule until
+no label changes:
+\begin{equation}\label{close}
+ b\in\U_R,\qquad
+ \U_R\ \subseteq\
+ \bigcup_{\substack{R\longrightarrow T\\ b\in L(T)}}L(T)
+ \quad\Longrightarrow\quad b\in L(R).
+\end{equation}
+Only additions are made. In particular the least closed labelling
+is obtained regardless of the order of the additions.
+
+\begin{theorem}\label{labels}
+With no empty edge, Maker wins if and only if $\st\in L(\{v\})$
+for some $v\in V$ at closure.
+\end{theorem}
+
+For example, the union test can be viewed as an ordinary graph
+test on the symbols in $\U_R$. Each nearby set $T$ puts a clique,
+including loops, on $L(T)\cap\U_R$. Add every symbol joined to
+all symbols, including itself. The same nearby set must supply
+both ends of each required adjacency. Different adjacencies can
+come from different sets.
+
+\begin{proof}
+A pair of symbols $b,c\in\U_R$ denotes blue tokens exactly on the
+real vertices of $\{b,c\}$. A star denotes an unused token, and
+we require distinct symbols unless both are stars. A label $b$
+at $R$ has the following meaning: with red set $R$ and Maker to
+move, Maker can win for \emph{every} allowed partner $c$ in $\mathcal U_R$.
+
+For precision one may first consider ordinary reachability with
+infinite play awarded to Breaker. On a finite board mark completed
+states, then repeatedly mark a Maker state with some marked successor
+or a Breaker state with all successors marked. At marked states
+Maker can ensure strict descent of the marking round on every turn.
+At unmarked states Breaker can stay unmarked. Thus the same winners
+apply with the repetition rule. We can reason about wins in a bounded
+number of Maker turns. A pass by Maker cannot be needed in a shortest
+winning plan, since Breaker could pass in reply.
+
+Fewer blue vertices can only help Maker. Given a winning
+plan against a larger initial blue set, simulate that game with
+the same red set, maintaining a virtual blue superset of the actual
+one. Each prescribed red move is legal. When an actual blue token
+is placed or moved, pass virtually if the destination is already
+blue there. Otherwise add it if possible, or move a virtual token
+that is no longer needed to cover the actual set. Such a token
+exists since the actual set after the move has size at most two.
+This simulation proves the assertion, including the same bound on
+the number of Maker turns. The argument uses the reachability
+version just justified.
+
+After Maker reaches a new face $T$ avoiding the occupied blue
+vertices, start with blue pair $b,c$. The following are equivalent
+for any fixed remaining bound on Maker turns:
+\begin{itemize}
+\item Maker can win within that bound after every legal blue reply.
+\item Both $b$ and $c$ have the label meaning above at $T$ with
+that bound.
+\end{itemize}
+To check this, two placed tokens must keep at least one of $b,c$.
+Every pair retaining one and using a different free partner is
+available by a move or a pass. Singletons retaining one are covered
+by the monotonicity argument applied to a pass. With one token
+placed, say $b$, every pair containing $b$ and every singleton
+is possible, and the empty set is covered by monotonicity. These
+are just the requirements for $b$ and $\st$. With none placed,
+all sets of size at most one are possible, as required by $\st$.
+If $T$ already contains an edge, both assertions hold immediately.
+
+Now take synchronous rounds of \eqref{close}, retaining all earlier
+labels. Round zero has exactly the stated meaning with zero turns.
+For label $b$ to hold within one more turn, each allowed partner
+$c$ must admit a face $T$ reachable by a single red change, carrying
+both $b,c$ at the previous round. The change is legal because
+$L(T)\subseteq\U_T$ excludes occupied real vertices from $T$.
+Conversely every nonpass red move has exactly the stated relation
+$R\longrightarrow T$. This proves the equivalence by induction.
+The union in \eqref{close} also asks to cover $b$ itself when $b$
+is real, which follows already from covering its allowed partner
+$\st$. Finally a first red vertex $v$ faces all blue replies of
+size at most one. That is precisely the label $\st$ at $\{v\}$.
+\end{proof}
+
+\section*{A construction by unions}
+
+A marked hypergraph is a triple $(F,R,b)$ with a face $R$ and
+$b\in (V(F)\setminus R)\cup\{\st\}$. The following rules generate
+a family without any ambient board.
+
+\begin{enumerate}
+\item \emph{Initial pieces.} Take any face $R$, any nonempty edge
+$e\subseteq R$, and any mark $b$ outside $R$ or $\st$. The vertices
+are $R$ and the real mark, if present. The only edge is $e$.
+\item \emph{Union.} Choose a new marking $R,b$ and a face $T_0$
+with $R\longrightarrow T_0$. Join two previously constructed
+pieces marked $(T_0,b)$ and $(T_0,\st)$, using just one if
+$b=\st$. Include all vertices of $R$ in this initial union $D$.
+For every real vertex $c$ of $D$ outside $R$ and different from
+$b$, choose a face $T_c$ with $R\longrightarrow T_c$ and join
+two previously constructed pieces marked $(T_c,b)$ and $(T_c,c)$.
+Mark the resulting union $(R,b)$.
+\end{enumerate}
+The pieces may be renamed and overlap arbitrarily, subject to the
+displayed markings and injectivity within each piece. The symbol
+$\st$ is never a vertex. There is no condition on additional
+vertices introduced by the second group of unions.
+
+\begin{theorem}\label{construct}
+A board with no empty edge is a Maker win exactly when it contains,
+as a subhypergraph, a generated hypergraph with final marking
+$(\{v\},\st)$ for some vertex $v$. The marks can be forgotten when
+testing containment.
+\end{theorem}
+
+\begin{proof}
+For sufficiency, prove by construction that every embedding of a
+generated piece in any ambient board puts its mark in the closed
+label set of its face. This is immediate for an initial piece.
+For the union, the partner $\st$ is covered using $T_0$ and the
+two initial pieces. Every real partner $c$ in $D$ is covered using
+the two pieces joined for it. If a partner $c$ is outside $D$,
+use $T_0$ again. On the board restricted to $D$ with just its union
+edges, the initial pieces give labels $b,\st$ at $T_0$ by induction.
+In particular $\st$ gives a win against any single blue token.
+On the ambient board this implies the label $c$ at $T_0$:
+with $c$ occupied outside $D$, at most one other blue token is
+in $D$ at the start. Play on $D$ only. An outside blue move
+restricts to a pass, a placement, a move, or the removal of one
+token from $D$. A removal can be simulated by a pass and the
+blue-superset argument in Theorem~\ref{labels}. This proves the
+label meaning for $c$. The initial piece marked $b$ supplies the
+other label in the ambient board. Thus all partners are covered
+by \eqref{close}, proving sufficiency.
+
+For necessity, induct on the first round a mark appears on the
+given board. At round zero choose an edge in the face. At a later
+round use the nearby face witnessing coverage of $\st$ to obtain
+the two earlier pieces for $T_0$. Take their actual union with $R$
+on the board. For each of its required vertices $c$, take the
+witnessing face for that partner in \eqref{close} and use induction
+for its two labels. This is exactly the union rule, and all edges
+used belong to the board. Apply Theorem~\ref{labels} at the opening.
+\end{proof}
+
+\section*{Size and checks}
+
+For $n=|V|$ there are at most
+$\sum_{i=1}^3\binom ni(n-i+1)=O(n^4)$ possible face-label incidences.
+A successful derivation can share earlier steps. Recording one
+witnessing face per required partner uses $O(n^5)$ records in total.
+In particular the structural criterion is effective even without
+enumerating the generated hypergraphs. Edges larger than three
+were discarded only because the token budget is three. The proofs
+of the label and union rules work with a different positive Maker
+budget by changing the face bound accordingly, keeping two blue
+tokens.
+
+The accompanying script compares every label with an independent
+calculation on full alternating states. It tests representatives
+of all antichains of pairs and triples through five vertices, the
+empty-edge and singleton cases, and linear triple cycles with four
+to six edges. These finite checks illustrate the two-token condition.
+The proofs do not depend on them.
+
+\begin{thebibliography}{1}
+\bibitem{B} G. Bagan, Q. Deschamps, F. Galliot, M. Mikala\v{c}ki and
+N. Oijid, \emph{Token Positional Games}, FUN 2026,
+Section 6, p.~5:20, \href{https://doi.org/10.4230/LIPIcs.FUN.2026.5}
+{doi:10.4230/LIPIcs.FUN.2026.5}.
+\end{thebibliography}
+\end{document}
