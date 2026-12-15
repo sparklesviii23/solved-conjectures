@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tw}{\operatorname{tw}}
+\title{An obstruction to lowering treewidth and connectivity by deleting an independent set}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conjecture 36 of Cambie, Dross, Knauer, La and Valicov \cite{CDKLV} fails for every $k\ge3$. The construction uses $(k+1)^2$ vertices. It rules out the conclusion even if the required connectivity of the remaining graph is weakened to a minimum degree condition.
+\end{abstract}
+
+\begin{theorem}
+For each integer $k\ge3$ there is a finite simple graph $G$ with vertex-connectivity and treewidth both equal to $k$ such that for every independent set $I$,
+\[
+  \delta(G-I)\le k-2\qquad\text{or}\qquad G-I\text{ has a }K_{k+1}\text{ minor}.
+\]
+\end{theorem}
+
+\begin{proof}
+Start with a clique $C$ of size $k+1$. For each $v\in C$ choose any $(k-1)$-element set $S_v\subseteq C\setminus\{v\}$. Add a new vertex $w_v$ and a set $A_v$ of $k-1$ new vertices. Use distinct new vertices for different choices of $v$. Add all edges between the two sets
+\[
+ L_v=\{v\}\cup A_v,\qquad R_v=S_v\cup\{w_v\}.
+\]
+There are no further edges. The sets $L_v$ and $R_v$ span a copy of $K_{k,k}$ with the extra edges of the clique on $S_v$. This piece meets $C$ in the $k$ vertices of $\{v\}\cup S_v$.
+
+\medskip\noindent\textbf{Connectivity.}
+Deleting fewer than $k$ vertices leaves at least one vertex on each side of each copy of $K_{k,k}$, and at least one vertex in its intersection with $C$. Thus every remaining piece is connected and meets the remaining clique. The whole graph stays connected. Each $w_v$ has degree $k$, so the connectivity is exactly $k$.
+
+\medskip\noindent\textbf{Treewidth.}
+Take a central bag $C$. For each $v$ attach a bag $R_v\cup\{v\}$ to it. To this bag attach a separate leaf bag $R_v\cup\{a\}$ for each $a\in A_v$. This covers all edges. The bags containing a given original vertex are connected through the central bag, each $w_v$ occurs on a star, and each $a$ occurs in one leaf. Every bag has size $k+1$. The clique $C$ gives the matching lower bound.
+
+\medskip\noindent\textbf{Deletion.}
+If $I$ misses $C$, the clique remains. Otherwise $I$ contains exactly one vertex $v$ of $C$. All vertices of $R_v$ are adjacent to $v$ and thus remain. In particular,
+\[
+ \deg_{G-I}(w_v)=|A_v\setminus I|.
+\]
+If any vertex of $A_v$ belongs to $I$, this degree is at most $k-2$. In the remaining case choose distinct $a,b\in A_v$, possible since $k\ge3$. A clique minor of order $k+1$ has branch sets
+\[
+   \{s\}\ (s\in S_v), \qquad \{a,w_v\},\qquad \{b\}.
+\]
+The two-vertex set is connected, the edge $w_v b$ joins the last two sets, and both $a$ and $b$ see the whole clique $S_v$. All these sets survive in $G-I$.
+\end{proof}
+
+A graph of vertex-connectivity at least $k-1$ has minimum degree at least $k-1$. A $K_{k+1}$ minor implies treewidth at least $k$, since a clique must occur in a bag by the subtree Helly property and treewidth does not increase under taking minors. Indeed, contracting an edge replaces its two intersecting subtrees by their union. Thus neither outcome of the theorem permits the proposed partition.
+
+For $k=3$ the central clique has four vertices. Each attachment introduces three vertices, giving sixteen in total. The proof uses two distinct vertices of $A_v$, so it does not extend to $k=2$. That case is affirmative by Theorem 10 of \cite{CDKLV}. For $k=1$ the input is a tree and its two color classes suffice, with the convention in \cite{CDKLV}.
+
+\begin{thebibliography}{1}
+\bibitem{CDKLV} S. Cambie, F. Dross, K. Knauer, H. La and P. Valicov.
+\emph{Partitions of planar (oriented) graphs into a connected acyclic and an independent set}. Electronic Journal of Combinatorics 33(1) (2026), P1.27, Conjecture 36, p.~32. \href{https://doi.org/10.37236/13673}{doi:10.37236/13673}.
+\end{thebibliography}
+\end{document}
