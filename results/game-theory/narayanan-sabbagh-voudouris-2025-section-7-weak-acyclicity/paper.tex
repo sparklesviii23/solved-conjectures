@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A closed set of improving moves on a tree}\\[4pt]
+Narayanan, Sabbagh and Voudouris, Section 7
+\end{center}
+\paragraph{Result.}
+Diversity-seeking jump games on trees need not be weakly acyclic.
+There is an example with two types, one vacancy and no stubborn
+agents. It has an equilibrium giving every agent utility one,
+but some initial placements have no improving path to any equilibrium.
+
+An agent's utility is the fraction of occupied neighbors of the
+other type, or zero with no occupied neighbors. A jump to the
+vacant vertex must strictly increase the moving agent's utility.
+The utility at the destination is evaluated after the source
+becomes vacant.
+
+\paragraph{Tree and initial colors.}
+Use three distinguished vertices $x,y,z$. Join $x$ to $y$.
+Attach separate new neighbors to each of the three vertices
+according to the following table. The numbers specify colors in
+the initial placements.
+\[
+\begin{array}{c|cc}
+ &\text{blue neighbors}&\text{red neighbors}\\ \midrule
+ x&1&1\\
+ y&5&6\\
+ z&2&3
+\end{array}
+\]
+Join the blue neighbor of $x$ to one of the red neighbors of
+$z$. For each of the other sixteen new neighbors add a private
+leaf of the opposite color. The bridge joins two tree components,
+and every remaining addition is a leaf. The result is a tree
+on $3+18+16=37$ vertices.
+
+In the three placements put red agents at two distinguished
+vertices and leave the third vacant. Keep the indicated colors
+on all other vertices. This uses 19 red and 17 blue agents.
+All agents are strategic. The design modifies the three-site
+cycle idea of Theorem 4.1 of the source so that the surrounding
+agents themselves have no incentive to leave.
+
+\paragraph{No escape.}
+Every leaf has utility one. Every blue neighbor in the table has
+a red neighbor other than its distinguished vertex, and all its
+occupied neighbors are red. Each red neighbor in the table has
+one blue neighbor in addition to its distinguished vertex, so
+its utility is at least $1/2$. If that distinguished vertex is
+vacant its utility is one. Otherwise, a jump to the vacancy would
+give it at most $1/2$, since the blue fractions from the table
+alone are $1/2,5/11,2/5$, and any additional occupied distinguished
+neighbor is red. Thus no surrounding agent has an improving jump.
+
+The following table compares all remaining moves. Each entry
+is the utility before and after the jump, evaluated for the
+agent at the indicated source.
+\[
+\begin{array}{c|ccc}
+\text{vacancy}&x&y&z\\ \midrule
+ z&1/3\to2/5&5/12\to2/5&-\\
+ x&-&5/11\to1/2&2/5\to1/3\\
+ y&1/2\to5/11&-&2/5\to5/12
+\end{array}
+\]
+For example, with $x$ vacant, a jump from $y$ to $x$ leaves
+$y$ vacant, whereas a jump from $z$ to $x$ leaves $y$ occupied.
+This accounts for the two different destination values.
+Each row has exactly one strict improvement, and the vacancy
+moves through $z,x,y,z$. Agent identities can permute, but
+the color patterns recur and none is an equilibrium. This proves
+failure of weak acyclicity.
+
+\paragraph{An equilibrium elsewhere.}
+With root $x$, the vertex counts at distances
+$0,1,2,3,4,5$ are $1,3,13,12,4,4$, respectively.
+Put the vacancy at the leaf next to the red neighbor of $x$.
+Color occupied odd levels red and occupied even levels blue.
+This uses the same counts, since the removed leaf was on level
+two. The remaining tree is connected and has more than one vertex.
+Every occupied vertex sees at least one neighbor and all its
+occupied neighbors have the other color. Thus all utilities are one.
+
+\paragraph{Source.}
+L. Narayanan, Y. Sabbagh and A. A. Voudouris,
+\href{https://doi.org/10.1007/s10458-025-09714-8}
+{Diversity-seeking jump games in networks}, 2025,
+Sections 2, 4 and 7.
+\end{document}
