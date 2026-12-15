@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\B}{B_2^1}
+\title{Finite aperiodic semigroups containing\\the six-element Brandt monoid}
+\author{Mayr, Problem 8.4 \quad / \quad Glasson, Problem 7.14 \quad / \quad 282}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Write $\B=\{1,0,e_{11},e_{12},e_{21},e_{22}\}$ with the usual
+matrix-unit multiplication. For a finite semigroup $S$ fix a common
+positive exponent $\omega$ such that each $s^\omega$ is idempotent.
+For example $|S|!$ works by eventual periodicity.
+\begin{theorem}\label{main}
+Let $S$ be a finite semigroup containing a copy of $\B$. Suppose that
+for every idempotent $e$ the local monoid $eSe$ satisfies
+\[
+   (au)^\omega=a^\omega\qquad
+   (a\in eSe,\ u\text{ a unit of }eSe).                     \tag{1}
+\]
+Then $S$ is non-finitely related. In particular this holds if $S$ is
+aperiodic.
+\end{theorem}
+Indeed in a finite aperiodic semigroup each subgroup is trivial.
+Condition (1) also holds for groups, for direct products of semigroups
+satisfying it, and for their subsemigroups, since a local inverse
+remains a local inverse in a larger semigroup. The conclusion therefore
+includes examples with nontrivial groups. The proof does not assume
+that the identity or zero in the copy of $\B$ acts as an identity or
+zero throughout $S$.
+
+\section*{1. Words from finite sets of places}
+Fix a finite index set $I$, and use variables $x_i,y_i$ for $i\in I$.
+A configuration is a subset $A$ of $I$, meaning
+that precisely its members are occupied. A step $x_i y_j$ adds an
+unoccupied place $i$ and then removes an occupied place $j$.
+The choice $j=i$ is allowed. A walk is a sequence of valid steps, and
+$L_A$ consists of the words of walks starting and ending at $A$.
+The empty walk is allowed. Configurations of the same size communicate
+by steps exchanging one place at a time.
+
+Use the faithful representation of $S$ by right multiplication on
+$S^1$ with an identity adjoined if necessary. Transformations act on
+the right. Write $\rk$ for image size. Evaluate the empty word as the
+identity transformation. For an assignment $\phi$ of the variables to
+$S$ put
+\[
+    M_A(\phi)=\{\phi(w):w\in L_A\},\qquad
+    d_A(\phi)=\min_{b\in M_A(\phi)}\rk b.
+\]
+The evaluated set is a monoid. The rank of a product is no greater
+than the rank of each factor. Consequently, $d_A(\phi)$ depends only
+on the size of $A$ for a fixed assignment and set of places: travel to
+another configuration, use a minimum rank loop there and travel back.
+For any non-full $A$ one can choose a single nonempty word $E_A\in L_A$
+such that for \emph{every} assignment $\phi$ the value $\phi(E_A)$ is
+an idempotent of minimum rank in $M_A(\phi)$. Concatenate a minimizing
+loop for each of the finitely many assignments, include a nonempty
+loop, and take the $\omega$th power.
+
+\begin{lemma}\label{stable}
+There is a positive integer $b$ depending only on $S$ with the
+following property. A place has type $(\phi(x_i),\phi(y_i))\in S^2$.
+The set $M_A(\phi)$ is determined by the number of occupied places
+and the number of unoccupied places of each type, with each count
+truncated at $b$.
+\end{lemma}
+\begin{proof}
+Before truncation the counts suffice by renaming the places. Increasing
+any counts can only enlarge the evaluated set since additional places
+can be left untouched. For each fixed possible value, the set of
+vectors of counts allowing that value is thus an upward closed subset
+of $\mathbb N^{2|S|^2}$, with zero allowed. Its minimal elements are
+finite in number: any infinite sequence has an infinite coordinatewise
+nondecreasing subsequence by successive extraction in the finitely
+many coordinates. Each vector in the set dominates a minimal element.
+Take $b$ at least one and at least every coordinate of every minimal
+element over the finite set of possible values. This proves the claim.
+\end{proof}
+
+\section*{2. Comparison between two consecutive sizes}
+Let $A$ contain at least $|S|^2(b+1)$ places. Take one place $0$
+outside $A$, put $P=A\cup\{0\}$, and write $R=I\setminus P$.
+Assume $R$ is large as specified below. Fix an assignment $\phi$,
+and call $r\in R$ frequent if at least $b+1$ places of $R$ have
+its type. Write $A_r=A\cup\{r\}$.
+
+For any frequent $r$ the inclusion
+\[
+                      M_A(\phi)\subseteq M_{A_r}(\phi)
+\]
+holds: the unoccupied count that drops by one stays at least $b$, and
+the corresponding occupied count increases. Here and below we use
+both truncation and the monotonicity in the proof of Lemma~\ref{stable}.
+Conversely, choose an occupied type with at least $b+1$ places in $A$
+and remove one of those places $s$ from $A_r$. The occupied count
+stays at least $b$, so
+$M_{A_r}(\phi)\subseteq M_{A_r\setminus\{s\}}(\phi)$.
+The outside configurations in these two inclusions have equal size.
+It follows that
+\[
+                   d_A(\phi)=d_{A_r}(\phi)=d_P(\phi)=d.
+\]
+
+Put $e=\phi(E_A)$ and $f=\phi(E_P)$, and define
+\[
+ h_r=f\phi(x_r y_0)e,\qquad h'_r=e\phi(x_0 y_r)f .
+\]
+Then $h_r h'_r$ belongs to $M_P(\phi)$: the first displayed step
+goes from $P$ to $A_r$, the value $e$ is available there as a loop
+by the inclusion above, and the other step returns to $P$. Hence
+$\rk(h_r h'_r)\ge d$. Since $\rk f=\rk e=d$, the map $h_r$ restricts
+to a bijection from the image of $f$ to the image of $e$.
+It has an inverse between these two images realized by an element
+$k_r$ of $eSf$. For example take
+\[
+ k_r=h'_r(h_r h'_r)^{\omega-1}.
+\]
+Indeed $h_rh'_r$ permutes the image of $f$ and has $f$ as a factor
+at both ends, so its idempotent power is $f$. Thus $h_r k_r=f$
+and $k_r h_r=e$, the latter also following from the bijection.
+
+For two frequent places $r,s$, $k_r h_s$ is a unit of $eSe$ with
+inverse $k_s h_r$. Therefore
+\[
+ h_s=h_r(k_r h_s).
+\]
+Introduce one more variable $z$. For any value of $z$, (1) implies
+that the words
+\[
+ W_r=\big(E_A\,x_0 z\,E_P\, x_r y_0\, E_A\big)^\omega          \tag{2}
+\]
+have the same value at the assignment for all frequent $r$.
+Indeed the product inside the power evaluates to
+$e\phi(x_0z)h_r\in eSe$, and changing $r$ to $s$ multiplies it on
+the right by the unit just found.
+\section*{3. Interpolation and the obstruction}
+Fix any integer $k\ge1$ and choose $|R|>k b |S|^2+1$.
+Define an operation $F$ of arity $2|I|+1$ by taking the common value
+of (2) for the frequent places at each assignment. At most $b|S|^2$
+places are not frequent at any one assignment. On any list of at most
+$k$ assignments a single $r$ is frequent throughout, so $W_r$ gives
+$F$ on the whole list.
+
+The operation $F$ cannot be a word operation. Use only inputs from
+the embedded $\B$, and put $a=e_{12}$, $b'=e_{21}$. For each index
+$i$ set $x_i=a$, $y_i=b'$ and all other variables, including $z$,
+to $1$. Choose a frequent $r\ne i$. In a loop at a configuration,
+the projected operations at $i$ alternate between addition and removal
+with equal totals. The step $x_0 z$ acts on occupancy as adding $0$,
+and $x_r y_0$ takes $P$ to $A_r$. At every $i\ne r$, $A_r$ agrees
+with $A$, so these same alternation and balance statements hold
+throughout (2) at $i$, also across repeated copies. The value is
+therefore either $1$ or a nonzero diagonal matrix unit. In any word
+$w$ giving $F$, this forces
+\[
+                        |w|_{x_i}=|w|_{y_i}\quad(i\in I).
+\]
+Here $|w|_t$ counts letters $t$. Indeed a nonempty product of $a,b'$
+can be nonzero only if they alternate, and can be diagonal only if
+the two counts agree.
+
+Now give all $x_i$ the value $a$ and all $y_i$ and $z$ the value
+$b'$. Each step, including $x_0 z$, gives $ab'$, so $F$ has that
+same nonzero diagonal value. Thus
+\[
+                   \sum_i |w|_{x_i}=\sum_i |w|_{y_i}+|w|_z .
+\]
+This forces $|w|_z=0$. But when $z$ is zero and every other input is
+$1$, (2) gives zero. This contradicts the omission of $z$.
+
+Finally any relation of arity at most $k$ preserved by all word
+operations is preserved by $F$. When applying $F$ coordinatewise to
+tuples from the relation, the coordinate rows give at most $k$
+assignments, so the same word works on them all. Since $k$ is arbitrary,
+no finite family of relations defines the word clone. This proves
+Theorem~\ref{main}.
+
+\paragraph{Limit of the argument.}
+Condition (1) can fail. The full transformation monoid of three points
+contains the matrix units as partial maps on two points with an extra
+absorbing point for undefined values. It also contains constants and
+permutations. A constant followed by a permutation moving its value
+gives a different idempotent. The equality used after (2) thus needs
+another argument for general finite semigroups. No conclusion about
+finite relatedness of this particular transformation monoid is drawn
+from the failure of (1).
+
+\medskip\noindent
+[1] P. Mayr, \emph{On finitely related semigroups}, Semigroup Forum
+86 (2013), 613--633, Problem 8.4.
+
+\smallskip\noindent
+[2] D. Glasson, \href{https://doi.org/10.25439/rmt.28478171}
+{\emph{Finitely Related Semigroups and Associated Structures}},
+doctoral thesis, RMIT University, Definition 2.26, Theorem 2.54
+and Problem 7.14.
+\end{document}
