@@ -4,7 +4,7 @@
 
 For every positive integer $s$, a graph of clique-width at most four has minimum degree exactly $s$ and domatic number at most three. Its total domatic number is one.
 
-This gives a negative answer to the proposed bound for every fixed $t\ge 4$. The case $t=3$ remains open in this argument.
+This gives a negative answer to the proposed bound for every fixed $t\ge 4$. For $t=3$, [entry 289](../chuet-et-al-2026-problem-2-domatic-number-three-labels/README.md) proves a lower bound that grows with the minimum degree.
 
 The [proof](paper.pdf) gives a four-label expression. A binary tree records the choices in a two-coloring. One branch always ends at vertices whose open neighborhoods are monochromatic. Grouping four colors in pairs then rules out a dominating four-coloring.
 

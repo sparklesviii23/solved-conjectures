@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A lower bound on the total domatic number for graphs of
+clique-width at most three}
+\author{Chuet et al., Problem 2, the three-label case \quad / \quad 289}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $p\ge1$ be an integer. Every finite simple graph of clique-width
+at most three has a vertex coloring with $p$ colors in which every
+vertex of degree greater than $(p-1)(10p+4)$ sees all $p$ colors
+in its open neighborhood.
+\end{theorem}
+
+In particular the domatic number, and even the total domatic number,
+is $\Omega(\sqrt{\delta})$ for minimum degree $\delta$ tending to
+infinity in this class. For example take $p=\lfloor\sqrt{\delta/14}
+\rfloor$ for $\delta\ge14$. Together with the four-label examples
+in [2], this settles the threshold in Problem 2 of [1].
+
+\section*{Reading an expression from the root}
+
+Fix a three-label expression, viewed as a rooted tree with a single
+vertex at each leaf. At a node use the nonempty label classes of the
+graph produced there. Read the expression from the root downwards.
+At a union go to the two operands separately. At a relabeling go back
+to the old classes. In this direction each class can only split, lose
+vertices or stay the same. In particular each class lower down has a
+unique ancestor class at each earlier node on its path.
+
+Every vertex is initially uncolored. Give each class a set of colors,
+called its history, initially empty. When a class splits or is
+restricted, its history passes to every resulting class. A vertex
+keeps its color once assigned. At a join of two nonempty classes
+$X,Y$ use the following rule in both directions.
+\begin{enumerate}
+\item From the colors absent both from the history of $Y$ and from
+the vertices already colored in $X$, assign as many distinct colors
+as possible to previously uncolored vertices of $X$, one per vertex.
+Use the choice of vertices below.
+\item Add all colors now present on $X$ to the history of $Y$.
+\end{enumerate}
+The reverse direction uses the vertices of $Y$ and history of $X$,
+so the two operations do not interfere. An empty side of a join can
+be ignored. At the end color all remaining vertices arbitrarily.
+
+There is at most one vertex of each color in each current class during
+the procedure. This follows by induction since classes only split
+downwards. Thus at most $3p$ vertices at a node are colored before
+the final arbitrary assignments. A new assignment in $X$ strictly
+enlarges the history of $Y$. Also, if that history is still incomplete
+after the join, \emph{every} vertex of $X$ is now colored. Each color
+in the history of a vertex was supplied by an actual neighbor, even
+if the expression includes redundant joins.
+
+\paragraph{Choice of vertices.}
+When assigning colors from a class $X$ of size at most $p$, use any
+available vertices. Otherwise choose a deepest node at or below the
+current one having a descendant class of $X$ of size greater than
+$p$, and choose one such class $X'$ there. Use available vertices
+of $X'$. If $j$ vertices of $X$ were already colored, at most $p-j$
+new ones are needed, and $X'$ has more than $p-j$ available.
+
+This rule guarantees the following property.
+\begin{quote}
+If a vertex colored in $X$ is later in a class of size at most $p$,
+then at that later node every class descended from $X$ has size at
+most $p$.
+\end{quote}
+For small $X$ this is immediate. Otherwise all nodes containing that
+vertex lie on its path to its leaf. As far as the chosen node, its
+class contains $X'$ and is large. Below that node the assertion follows
+from the maximal depth in the rule.
+
+\section*{Counting neighbors of a vertex with incomplete history}
+
+Follow the path to one vertex $v$ whose final history is incomplete.
+Write $Q$ for its current class. The history of $Q$ stays incomplete
+at every step. Every neighbor of $v$ occurs opposite $Q$ at a join
+on this path. Thus each neighbor is colored by the time of its first
+such join, and its color is recorded.
+
+Fix a color $b$ in the final history. Start just after the join that
+first puts $b$ in the history of $Q$. At most $3p$ neighbors of color
+$b$ can have been colored by this time. In fact no earlier join
+at $Q$ had a neighbor of color $b$, and all neighbors that occur at
+this join or later are still in the current node. It suffices to
+bound new assignments of $b$ on the remaining path.
+
+If there are none, the bound already holds. Otherwise set aside the
+last join with a new assignment of $b$, which accounts for at most two
+assignments. Choose a class receiving $b$ in its \emph{history} from
+one of those assignments. Trace its ancestor class $D$ from the
+starting point to just before that last join. At all these times $D$
+lacks $b$ in its history. Hence $D$ and $Q$ are distinct. Their
+histories are both incomplete, and along these two paths together
+there are at most $2p$ individual additions of colors to histories.
+
+At every intervening join with a new assignment of $b$, the class
+receiving $b$ in its history is neither $Q$ nor $D$. Call it $B$.
+There are at most three classes, so there is only one possible $B$,
+and the vertex assigned $b$ is in $Q$ or $D$. This counts at most
+one such assignment per intervening join. The corresponding sets $B$
+are pairwise disjoint as vertex sets. Once a class has $b$ in its
+history, all its descendants have it.
+
+At each such join all vertices of $B$ are colored by the end of the
+join, since its opposite class still has incomplete history.
+In particular $|B|\le p$. Choose one vertex $x$ of $B$ as a witness.
+All witnesses are distinct. The following three cases exhaust them.
+\begin{enumerate}
+\item If $x$ was colored by the starting point, charge it to the
+at most $3p$ colored vertices there.
+\item If $x$ was colored after the starting point in a class other
+than $Q$ and $D$ at that time, this assignment added a new color
+to the history of $Q$ or $D$. There was no fourth class.
+Such assignments account for at most $2p$ witnesses.
+\item Otherwise $x$ was colored after the starting point in one
+of the two traced classes, say $J$ with $J=Q$ or $D$.
+At the witnessing join both the current $J$ and $B$ descend from
+that earlier class. Since $|B|\le p$, the choice rule gives
+$|J|\le p$ at this join. From the first such join for this $J$
+onwards there can be at most $p$ further witnesses of this kind.
+Indeed, each later one must lie in the $J$ of this first join.
+If it had already left $J$ then, it could not be in the other traced
+class, whose ancestry is disjoint from $J$ throughout this interval.
+It would have to be in the present $B$, and would inherit $b$ in
+its history, precluding a later witnessing class.
+If it is colored in $J$ only afterwards, containment follows directly
+from the nesting. This gives at most $p+1$ for each choice of $J$.
+\end{enumerate}
+
+Counting also the vertices at the start and the last join, the number
+of neighbors of color $b$ is at most
+\[
+ 3p+\big(3p+2p+2(p+1)\big)+2=10p+4.
+\]
+There are at most $p-1$ colors in the history, and it contains every
+neighbor color. Hence $\deg(v)\le(p-1)(10p+4)$, as required.
+\hfill$\square$
+
+\bigskip
+\noindent [1] Q. Chuet, S. Djelloul, H. La, F. Pirot and
+H. Zaredehabadi,
+\href{https://arxiv.org/abs/2606.02030v1}{\emph{A Domatic Analogue
+of $\chi$-Bounded Graph Classes and the Gy\'arf\'as--Sumner Conjecture}},
+2026, Problem 2.
+
+\smallskip
+\noindent [2] \emph{Graphs of clique-width four or less with large
+minimum degree and bounded domatic number}, main evidence ledger,
+entry 288.
+\end{document}
