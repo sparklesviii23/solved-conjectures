@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Four planar measures that three parallel lines cannot bisect}
+\author{Sober\'on and Takahashi, Conjecture 6.5 \quad / \quad 283}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Result.}
+The proposed bisection fails for $d=2$, $k=3$. More generally it fails
+for every even $d\ge2$ and every positive $k$ congruent to $0$ or $3$
+modulo four. The measures can have smooth strictly positive densities.
+There are also smooth examples of compact support.
+
+\section*{1. The planar example}
+For $\lambda>0$ put
+\[
+ g_\lambda(x)=(\lambda/\pi)^{d/2}\exp(-\lambda |x|^2),
+ \qquad H_j(x)=\sqrt{\pi/j}\,\nabla g_j(x),\quad j=1,2,\ldots
+\]
+Each $g_\lambda$ is a probability density. Each component of $H_j$
+has integral zero. For any unit normal $u$ and real offset $t$,
+\[
+            \int_{u\cdot x\le t} H_j(x)\,dx=u\exp(-j t^2).            \tag{1}
+\]
+Indeed, integrate first in the directions orthogonal to $u$. The
+tangential derivatives integrate to zero. The normal derivative gives
+the derivative of the marginal density $\sqrt{j/\pi}\exp(-j t^2)$.
+Integrating up to $t$ proves (1).
+
+In the plane let $J(v_1,v_2)=(-v_2,v_1)$ and put $H=H_1+JH_2$.
+Take the four densities
+\[
+ g_{1/2},\qquad g_{3/2},\qquad
+ g_{1/2}+\tfrac1{100}H^{(1)},\qquad
+ g_{1/2}+\tfrac1{100}H^{(2)},                                     \tag{2}
+\]
+where superscripts denote coordinates. They integrate to one and
+are strictly positive. In fact, for $j=1,2$,
+\[
+ \frac{|H_j(x)|}{g_{1/2}(x)}
+   =4\sqrt{\pi}\,j^{3/2}|x|\exp(-(j-1/2)|x|^2)
+   \le4\sqrt{\pi}\,j^{3/2},
+\]
+using $r\exp(-r^2/2)\le1$. The sum of the two bounds is less than 32.
+
+Delete boundaries across which the chosen color does not change.
+If any bisection exists, there are $1\le l\le3$ remaining lines
+$u\cdot x=t_i$, with $|u|=1$ and $t_1<\cdots<t_l$.
+Put $z_i=\exp(-t_i^2)>0$. Both color classes must integrate $H$ to
+zero by subtracting the first measure in (2) from the last two.
+Using the class containing the leftmost interval and the zero total
+integral, (1) gives
+\[
+  u\sum_{i=1}^{l}(-1)^{i-1}z_i+
+ Ju\sum_{i=1}^{l}(-1)^{i-1}z_i^2=0.
+\]
+The two sums vanish separately because $u,Ju$ are orthogonal unit
+vectors. One cut is impossible. Three cuts would give
+\[
+ z_2=z_1+z_3,\qquad z_2^2=z_1^2+z_3^2,
+\]
+contradicting $2z_1z_3>0$. With two cuts, $z_1=z_2$ forces
+$t_1=-t_2$. The middle strip has half-width $a=t_2>0$. Its
+$g_\lambda$-mass is
+\[
+                \frac1{\sqrt\pi}
+            \int_{-a\sqrt\lambda}^{a\sqrt\lambda} e^{-s^2}\,ds .
+\]
+This increases strictly with $\lambda$, so it cannot be one half for
+both of the first two measures. This proves the counterexample.
+
+\section*{2. More dimensions and cuts}
+Set $p=\lceil k/2\rceil$ and $q=\lfloor k/2\rfloor$.
+The construction below works whenever there is a real bilinear map
+\[
+   B:\R^d\times\R^p\longrightarrow\R^{d+p-2},\qquad
+   B(u,v)\ne0\text{ for }u\ne0,\ v\ne0.                            \tag{3}
+\]
+For even $d,p$, identify the two inputs with the coefficient lists
+of complex polynomials of degrees less than $d/2$ and $p/2$.
+Multiply the polynomials and take real and imaginary parts of the
+$d/2+p/2-1$ output coefficients. This gives (3) since $\C[X]$
+has no zero divisors. The given congruences on $k$ make $p$ even.
+
+Let $e_j$ be the standard basis vectors in $\R^p$, and define
+\[
+             F(x)=\sum_{j=1}^{p}B(H_j(x),e_j).
+\]
+Use the $q+1$ densities $g_{\ell+1/2}$ for $0\le\ell\le q$ and the
+$d+p-2$ densities $g_{1/2}+\varepsilon F^{(a)}$ for
+$1\le a\le d+p-2$. These total $d+k-1$. Each component of $F$
+has zero integral, and its ratio to $g_{1/2}$ is bounded, since
+it is a finite sum of linear functions times decaying Gaussians
+after division. A common sufficiently small $\varepsilon>0$ makes
+all densities strictly positive.
+
+Suppose $l\le k$ parallel cuts bisect them, with $l$ counting only
+color changes. Define $u,t_i,z_i$ as above. From (1) and the
+vanishing of the integral of $F$ over either color we get
+\[
+ B\left(u,\left(\sum_{i=1}^{l}(-1)^{i-1}z_i^j\right)_{j=1}^p\right)=0.
+\]
+By (3) all $p$ sums vanish. The multisets of $z_i$ at odd and at
+even indices have the same first $p$ power sums. Each has at most
+$p$ entries. Pad each with zeros to length $p$. Newton's identities
+give the same elementary symmetric functions and hence the same monic
+polynomial of roots. Since the original entries are positive, the two
+original multisets coincide. Thus $l=2s$ with $s\le q$. Distinct
+offsets can have equal $z_i$ only at opposite points. There is no cut
+at zero, and the coloring is even in the normal coordinate.
+
+Write $0<a_1<\cdots<a_s$ for the positive offsets. On $t>0$ the
+color sign $\sigma(t)\in\{1,-1\}$ changes at exactly these points.
+The $q+1$ radial measures require
+\[
+      \int_0^\infty \sigma(t)e^{-t^2/2}(e^{-t^2})^\ell\,dt=0
+                          \quad(0\le\ell\le q),
+\]
+by evenness and the one-dimensional Gaussian marginal. Take the linear
+combination given by the coefficients of
+$P(X)=\prod_{h=1}^s(X-e^{-a_h^2})$. It has degree at most $q$.
+But $\sigma(t)P(e^{-t^2})$ has one strict sign away from the cuts:
+both factors change sign at each cut. The resulting integral is
+nonzero. This also excludes $s=0$.
+
+\section*{3. Compact support}
+Multiply all densities by smooth cutoffs equal to one on the ball of
+radius $R$, zero outside the ball of radius $2R$, and between zero and
+one elsewhere. Renormalize each. The new densities converge in $L^1$
+to the originals as $R\to\infty$. If arbitrarily large $R$ admitted
+bisections, pass to a sequence with fixed cut count and first color,
+convergent unit normals, and convergent ordered offsets in the extended
+real line. The color indicators converge pointwise away from the
+finitely many limiting hyperplanes. Infinite offsets merely determine
+the initial color, and coincident cuts cancel in pairs. By dominated
+convergence for the original densities and the $L^1$ error estimate,
+the limit would bisect the original measures. This contradiction proves
+the compact-support assertion.
+
+\medskip\noindent
+[1] P. Sober\'on and Y. Takahashi,
+\href{https://par.nsf.gov/servlets/purl/10550269}{\emph{Lifting methods
+in mass partition problems}}, Conjecture 6.5, p.~17. Assigning the slabs
+to two classes as in that formulation gives an alternating coloring
+after deleting boundaries between like colors.
+\end{document}
