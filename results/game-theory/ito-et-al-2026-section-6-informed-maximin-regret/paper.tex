@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\kl}{\operatorname{kl}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A geometric criterion for informed maximin regret}\\[5pt]
+Ito, Luo, Maiti, Tsuchiya and Wu, Sections 5.2 and 6
+\end{center}
+
+\paragraph{Result and scope.}
+A function on weighted lists of payoff tables gives an exact
+finite-horizon test for any simultaneous instance bounds. It also
+gives the smallest regret at a particular table subject to guarantees
+elsewhere. The recursion can be expensive. A separate direct bound
+is logarithmic in the horizon for fixed geometry and positive gap.
+When there is one column, the asymptotic answer is an information
+allocation program, and one learner attains all its coefficients.
+The information distance is binary relative entropy because Section 2
+specifies bounded rewards with a conditional mean.
+
+\section*{1. The geometric quantity}
+Let $z_{xy}=\operatorname{vec}(xy^\top)$ and write
+\[
+  \M=\{u\in[-1,1]^{X\times Y}:
+      u_{xy}=\langle z_{xy},a\rangle\text{ for some }a\},\qquad
+  v(u)=\max_x\min_y u_{xy}.
+\]
+Thus $\M$ is a linear section of a cube. Define
+$d_{xy}(u)=v(u)-u_{xy}$ and $p_{xy}^{s}(u)=(1+su_{xy})/2$
+for $s=\pm1$. In each round the opponent may use the past
+but cannot see the learner's fresh action before committing.
+The learner sees the column and the reward in $[-1,1]$.
+For a learner $\pi$ let $R_T(\pi,u)$ be the supremum of
+$\E\sum_{t=1}^T d_{x_ty_t}(u)$ over adaptive opponents and
+admissible conditional reward laws.
+
+A pointwise infimum with no cross-instance constraint permits
+a different hard-coded strategy for every game. It would just
+give $T(v(u)-v_{\rm Nash}(u))$, by the mixed security
+strategies of the known game. In particular regret can be
+negative. To require a single learner use simultaneous bounds.
+
+For a nonnegative measure $\lambda$ of finite mass and finite
+support in $\M$, put $F_0(\lambda)=0$ and define
+\[
+ F_{t+1}(\lambda)=
+ \max_{\substack{\lambda_y\ge0\\\sum_y\lambda_y=\lambda}}
+ \ \min_{x\in X}\sum_{y\in Y}
+ \left[\int d_{xy}\,d\lambda_y+
+           \sum_{s=\pm1}F_t(p_{xy}^{s}\lambda_y)\right].             \tag{1}
+\]
+Multiplication by $p_{xy}^s$ weights the individual atoms.
+On any fixed list the functions are homogeneous and continuous,
+by induction using split fractions in simplices. Only the feasible
+section, entry evaluations and row minima are needed.
+
+\paragraph{Exact matching bounds.}
+A finite real profile $b(u)$ is attainable as an upper bound
+on $R_T(\pi,u)$ for every $u$ by one learner if and only if
+\[
+                 F_T(\lambda)\le\int b\,d\lambda
+                 \quad\text{for every such }\lambda.              \tag{2}
+\]
+For a positive proposed shape $g$ the least multiplier is thus
+$\sup_{\int g\,d\lambda=1}F_T(\lambda)$ when finite.
+For a particular $u_0$ and any envelope $b$ jointly attainable
+on the other tables the smallest possible bound at $u_0$ is
+\[
+ \sup_{\lambda:\lambda(\{u_0\})=1}
+       \left[F_T(\lambda)-\int_{\M\setminus\{u_0\}}b\,d\lambda\right].
+                                                                    \tag{3}
+\]
+Each failed inequality gives a lower bound witness on a finite
+list. In particular one may use the common guarantee of
+Section 2 below as the envelope.
+
+\paragraph{Proof.}
+For the upper bound, given a real reward $r$ the learner privately
+samples a sign of conditional mean $r$ and retains just the sign
+and column. Its conditional sign probabilities are exactly
+$p^s_{xy}$, even after averaging over hidden past information.
+The conditional distribution of the next column given the reduced
+history is an admissible randomized opponent in this sign game.
+Fresh learner randomness is independent of the simultaneous
+column choice. For the lower bound the opponent can use the
+endpoint reward laws themselves. Thus the achievable upper
+bounds coincide with those of the sign game.
+
+On a finite list consider the game with unnormalized prior
+weights $\lambda$. The opponent knows the table. By finite
+minimax the minimum weighted sum of worst regrets equals the
+maximum over informed opponent strategies of the learner's
+best-response loss. Mixed and behavioral play give the same
+distributions by perfect recall. For a fixed initial split into
+columns the learner chooses a row without observing the column.
+At the observed child $(x,y,s)$ the unnormalized weights are
+$p^s_{xy}\lambda_y$. The informed opponent can choose
+continuations independently at all children, including children
+of different rows, since past rows are observed. Maximizing at
+each child therefore gives (1) by backward induction, with the
+last minimization over a row. This proves the weighted identity.
+
+In the finite sign game a distribution over pure learner plans
+belongs to a compact simplex. For each table the worst loss is
+the maximum of finitely many linear functions of that distribution.
+On any finite list, feasibility of all upper bounds follows
+from the weighted identity and separation of the closed convex
+upper set of attainable losses. Equivalently apply minimax to
+the largest excess over $b$. For the full set of tables these
+closed constraints have the finite intersection property on
+the same simplex. This proves (2). Homogeneity yields (3),
+with attainment by compactness. One way to recover a learner
+is to solve the linear feasibility constraints against pure
+opponent plans. For semialgebraic bounds on a polytope these
+constraints can also be expressed by real quantifiers.
+
+\section*{2. An explicit bound without the second horizon logarithm}
+Let $D$ be the rank of the pair features and $\Delta$ the
+smallest strictly positive $d_{xy}$. If there is no such
+gap, regret is nonpositive. Otherwise $D\ge1$. There is one
+learner with
+\[
+ R_T(\pi,u)\le O\left(1+
+ \frac{D\log(8D/\Delta)}{\Delta}
+ \left[\log(2T)+D\log(8D/\Delta)\right]\right).                    \tag{4}
+\]
+The bound does not count the number of rows or columns.
+
+Use scales $h=1,1/2,\dots,2^{-\lceil\log_2(2T)\rceil}$.
+For each scale put $a=h^2/(10^5D^2)$ and take an $a$-net of
+$\M-\M$ in sup norm of size $N_h\le(1+4/a)^D$, by disjoint
+ball volumes. For a net vector $q$ write $w_z=q_z{\bf1}_{|q_z|\ge4a}$
+where $z$ indexes a pair. With $B=\log(16(2T)^4N_h)$ retain
+tables $b$ satisfying, on all data so far and for every
+such test at each scale,
+\[
+ \left|\sum_s w_{z_s}(r_s-b_{z_s})\right|
+            \le \tfrac14\sum_s w_{z_s}^2+2B .                      \tag{5}
+\]
+Here $B$ depends on $h$. By conditional Hoeffding, the
+exponential of $\pm\frac12\sum w(r-u)-\frac18\sum w^2$
+has expectation at most one. A union bound over signs, scales,
+times and nets gives probability $1-O(T^{-2})$ that the true
+table always passes. Choose a retained table of largest $v$
+and a pure security row of that table, with arbitrary play
+if the set is empty. On the simultaneous event a realized
+gap at least $h$ implies that the chosen table differs from
+truth by at least $h$ at this pair.
+
+Write $e=b-u$ for any retained difference. Approximate it by
+$q$ at scale $h$. On the active coordinates $w_z e_z\ge
+3w_z^2/4$, while $|e_z|\le5a$ on the others. Subtracting
+the two bounds (5) gives $\sum w^2\le16B$. Thus on any
+subset of $l$ preceding rounds
+\[
+                         \sum e_{z_s}^2\le25B+25la^2.              \tag{6}
+\]
+Represent the pair features in a maximum-volume basis of
+$D$ of them. Their coordinates $z$ have magnitude at most
+one by determinant replacement. The coefficients of $e$
+in this representation are its evaluations on the basis
+and have squared norm at most $4D$.
+
+Suppose there are at least
+$M=\lceil 4000 DBh^{-2}\log(8D/h)\rceil$ plays with gap
+at least $h$. Consider the first $M$ in order. With
+$V=(B/D)I+\sum zz^\top$ over earlier plays in this subsequence,
+(6) gives squared coefficient norm in $V$ at most $30B$,
+since $25Ma^2\le B$. Cauchy--Schwarz gives
+$z^\top V^{-1}z\ge h^2/(30B)$ on the next play. Thus
+the log determinant increase after $M$ plays is at least
+$Mh^2/(60B)$ by the determinant lemma. By the trace bound
+it is at most $D\log(1+MD/B)$, a contradiction. Indeed for
+$u=8D/h\ge8$, $1+MD/B\le 1+64u^2\log u\le u^6$.
+Summing at most $2hM$ over dyadic gap intervals starting
+at $h\ge\Delta/2$, and allowing order one for smaller gaps
+below the last scale and for failure, proves (4).
+
+\section*{3. Recovery of the linear bandit constant}
+Suppose $|Y|=1$ and put $\Pp=(1+\M)/2$ in vector notation.
+Write $p\in\Pp$ for the probabilities of sign $+1$, $p_*=\max_i p_i$,
+$O=\{i:p_i=p_*\}$ and $g_i=2(p_*-p_i)$. A sequence of
+learners is uniformly efficient here if for every fixed
+$p$ its worst expected regret is $o(T^a)$ for every $a>0$.
+Let $D_B$ be binary relative entropy with its usual extended
+values and $0\cdot\infty=0$. Define
+\[
+ \begin{split}
+ \mathcal B(p)&=\{q\in\Pp:q_O=p_O,\ \max_i q_i>p_*\},\\
+ C(p)&=\inf_{w\ge0}\left\{\sum_{i\notin O}g_i w_i:
+  \ \sum_{i\notin O} w_i D_B(p_i\Vert q_i)\ge1\
+                         \text{ for all }q\in\mathcal B(p)\right\}.
+ \end{split}\tag{7}
+\]
+This is the information design on the feasible linear mean
+set, with free observations of optimal arms. It is finite by
+Pinsker's inequality and the positive gaps off $O$, and is zero
+for empty alternatives. Every uniformly efficient learner has
+$\liminf R_T/\log T\ge C(p)$, and one sequence of learners has
+$\limsup R_T/\log T\le C(p)$ for every $p$. Hence (2) has
+exactly this optimal simultaneous logarithmic profile in the
+one-column case. A Gaussian observation model would have a
+different information distance.
+
+\paragraph{Lower bound.}
+Use the endpoint laws. At $p$ the event of at least $T/2$
+plays in $O$ has probability tending to one. At any fixed
+$q\in\mathcal B(p)$ it has probability $o(T^{a-1})$ for each
+$a>0$, by efficiency and Markov's inequality. Data processing
+and the chain rule therefore give
+\[
+ \liminf\frac{\sum_{i\notin O}\E_p N_i(T) D_B(p_i\Vert q_i)}
+                    {\log T}\ge1 ,
+\]
+where $N_i(T)$ counts plays. Along a subsequence realizing a
+finite lower limit of the normalized regret for the endpoint
+law, extract limits of the normalized expected suboptimal
+counts. They satisfy (7) for alternatives with finite divergences.
+Adding an arbitrarily small positive amount to each limiting
+weight handles all infinite divergences, so the cost is at
+least $C(p)$. This lower bound applies to the worst reward law.
+
+\paragraph{One attaining rule.}
+The following construction uses the horizon and finite geometry.
+Round to signs as in Section 1. In a one-column game fixed
+blocks of pulls give independent Bernoulli observations given
+the previous history. Write $L=\log T$ and consider sufficiently
+large $T$. Use a fresh copy of the rule in Section 2 for the
+remaining horizon whenever a fallback is specified. Conditionally
+on the past this costs $O_p(1+L)$ in expectation at each fixed
+instance, where the subscript denotes dependence on the instance.
+Use that rule also for small horizons or if the blocks will
+not fit.
+
+First play each arm $\lceil L^{3/4}\rceil$ times and let $a_i$
+be the empirical success rates. Put $h=L^{-1/8}$ and take
+$S=\{i:a_i\ge\max_j a_j-h\}$. Define
+\[
+ \mathcal Q=\{q\in\Pp:\max_j q_j-\min_{i\in S} q_i\ge \sqrt h\},
+ \qquad
+ I_i(q)=\inf_{\substack{0\le b\le1\\|b-a_i|\le2h}}
+                              D_B(b\Vert q_i).
+\]
+Choose $0\le w_i\le L^{1/4}$ for $i\notin S$ with
+\[
+ \sum_{i\notin S}w_i I_i(q)\ge1+L^{-1/4}
+ \quad\text{for all }q\in\mathcal Q
+        \text{ with }\max_{i\in S}|q_i-a_i|\le4h.                \tag{8}
+\]
+Minimize $\sum_{i\notin S}2(\max_j a_j-a_i)w_i$ to within
+$L^{-1/4}$, using any fixed selection on the finitely many
+pilot outcomes. If infeasible use the fallback.
+For validation take fresh counts $\lceil L^{3/2}\rceil$ on
+$S$ and $\lceil Lw_i\rceil+\lceil L^{3/4}\rceil$ elsewhere.
+Accept if each fresh proportion is within $2h$ of $a_i$.
+On acceptance use any arm of $S$ for the remaining rounds.
+On rejection use the fallback.
+
+\paragraph{Why acceptance is safe.}
+For a fixed true $p$, for all sufficiently large $T$ any
+pilot set containing a suboptimal arm implies $p\in\mathcal Q$.
+If $|p_i-a_i|>4h$ on some arm of $S$, conditional acceptance
+has probability at most $2\exp(-8 L^{3/2}h^2)$ by Hoeffding.
+Otherwise (8) applies at $p$. For a binomial count of size $n$
+the probability of a given proportion $b$ is at most
+$\exp(-nD_B(b\Vert p_i))$, by the binomial theorem applied
+at success probability $b$. Summing over the polynomially
+many (in $L$) joint validation types gives conditional probability
+at most $\operatorname{poly}(L)\exp(-L-L^{3/4})$ of acceptance
+in this case. Thus wrong commitments cost $o(1)$ in expectation,
+including boundary probabilities.
+
+\paragraph{Why the cost is optimal.}
+Except with probability at most $2|X|\exp(-L^{3/4}h^2/8)$
+the pilot satisfies $\max_i|a_i-p_i|\le h/4$. On this event
+$S=O$ for all large $T$. Fix a finite strictly positive
+vector of weights off $O$ with arbitrarily small excess cost
+over (7) and with a fixed strict margin in all of its constraints.
+Such weights follow by scaling a near minimizer and adding
+small positive weights. Empty coordinate sets are understood
+in the usual way.
+
+We show that this vector satisfies (8) for all good pilots
+when $T$ is sufficiently large. Otherwise take a sequence of
+violating alternatives $q$ and pass to a limit $\bar q$.
+On $O$ the limit equals $p_O$. Along a subsequence one
+fixed arm $j$ has
+$q_j\ge\min_{i\in O}q_i+\sqrt h$. For each $i\in O$,
+$|q_i-p_*|\le(4+1/4)h$. Thus for all large $T$,
+$j\notin O$ and $q_j\ge p_*+\sqrt h-5h$.
+
+We must rule out a limiting tie that cannot be improved
+within the exact fiber. Consider the polytope
+\[
+  \{(\gamma,q):0\le\gamma\le1,\ q\in\Pp,\
+                    |q_i-p_*|\le\gamma\ (i\in O)\}.
+\]
+The maximum of $q_j$ at a given $\gamma$ is a piecewise
+linear function with finitely many pieces, continuous from
+the right at zero. This follows by projecting the polytope
+to $(\gamma,q_j)$. If the maximum at zero is at most $p_*$,
+the maximum at $\gamma$ is at most $p_*+K\gamma$ for some
+finite instance-dependent $K$. As $\sqrt h/h$ tends to
+infinity, the projection bound at $\gamma=5h$ is incompatible
+with $q_j\ge p_*+\sqrt h-5h$.
+It follows that in the exact fiber some feasible table
+strictly improves arm $j$ above $p_*$.
+
+Consequently $\bar q$ is in the closure of $\mathcal B(p)$.
+Indeed $\bar q_j\ge p_*$, and mixing with that strict table
+within the fiber suffices. For fixed first argument, binary
+relative entropy is continuous in the second in the extended
+sense, also for first argument zero or one. Thus our strict
+margin holds at $\bar q$. By joint lower semicontinuity,
+$\liminf I_i(q)\ge D_B(p_i\Vert\bar q_i)$ along the sequence,
+since the intervals shrink to $p_i$. This contradicts
+violation of (8).
+
+On good pilots the empirical objective coefficients off $O$
+converge uniformly to the fixed positive gaps. The selected
+weights therefore have true cost at most $C(p)+o(1)$ by
+the arbitrary excess just proved. The extra pilot and
+validation counts off $O$ cost $o(L)$. The larger counts
+on $O$ cost zero. Validation fails on good pilots with
+probability $o(1)$ by Hoeffding, since each count is at least
+$L^{3/4}$. Bad pilots have exponentially small probability
+in a positive power of $L$, and all block counts are polynomial
+in $L$. Including the fallback and wrong commitments proves
+the asserted upper limit and efficiency.
+
+\paragraph{Source.}
+S. Ito, H. Luo, A. Maiti, T. Tsuchiya and Y. Wu,
+\href{https://proceedings.mlr.press/v336/ito26a.html}
+{Adversarial Learning in Games with Bandit Feedback:
+Logarithmic Pure-Strategy Maximin Regret}, Sections 2, 5.2 and 6.
+\end{document}
