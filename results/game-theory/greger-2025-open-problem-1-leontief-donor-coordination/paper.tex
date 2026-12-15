@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Nash}{\operatorname{NASH}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Individual strategyproofness in Leontief donor coordination}\\[5pt]
+Matthias S. Greger, Open Problem 1
+\end{center}
+
+\paragraph{Theorem.}
+For ordinary Leontief utilities, every individually strategyproof,
+U-continuous rule that selects a core allocation at every profile
+coincides with $\Nash$.
+
+\paragraph{Domain.}
+Fix a finite set of participating agents, a finite set of projects,
+positive contributions $c_i$ and total $C=\sum_i c_i$.
+An allocation $a\ge0$ has sum $C$. An agent with nonzero nonnegative
+row $v_i$ has utility
+\[
+           u_{v_i}(a)=\min_{x:v_{ix}>0}a_x/v_{ix}.
+\]
+Fix the sum of each agent's reported row arbitrarily and use
+unit-sum coordinates for it. This just changes the utility units
+by a constant per agent. All comparisons of reports below preserve
+the fixed sums. A nonnormalized row used in calculations is
+renormalized when submitted. This convention assumes no invariance
+of the rule to a change in reported scale.
+
+Write $F(v)$ for the proposed rule and $N(v)$ for $\Nash$.
+Strategyproofness means that the true row gives at least as much
+utility as any unilateral misreport. U-continuity means that for
+$v^k\to v$, $u_{v_i}(F(v^k))\to u_{v_i}(F(v))$ for every $i$.
+The core excludes a coalition that can strictly improve all its
+members with its own contributions regardless of the use of the
+remaining money. A strict improvement by the coalition alone
+suffices by monotonicity.
+
+\section*{Preliminaries}
+Let $a=F(v)$ and $s_i=u_{v_i}(a)$. Then
+\[
+       c_i\le s_i\le C,\qquad
+       a_x=\max_i v_{ix}s_i.                                      \tag{1}
+\]
+A singleton can fund $c_i v_i$, and the normalization gives the
+upper bound. If the coordinatewise maximum left any money over,
+the grand coalition could scale it up and improve everyone.
+In particular $F$ is continuous in allocations. Any subsequential
+limit of allocations at profiles tending to $v$ gives each
+original row its original utility by U-continuity and continuity
+in allocations. It therefore dominates the right side of (1)
+and must equal it by the total sum. Thus $F$ is uniformly
+continuous on the compact product of simplices.
+
+Here are the Nash facts used in the proof. At $b=N(v)$ with
+$t_i=u_{v_i}(b)$, the money has a decomposition
+\[
+    \sum_x p_{ix}=c_i,\qquad \sum_i p_{ix}=b_x,\qquad
+    p_{ix}>0\ \Longrightarrow\ b_x=v_{ix}t_i,\quad v_{ix}>0 .       \tag{2}
+\]
+The last two requirements both apply to positive payments.
+Conversely such a decomposition characterizes $N$.
+Indeed maximize $\sum_i c_i\log t_i$ subject to
+$t_i>0$, $b_x\ge v_{ix}t_i$, $b\ge0$ and $\sum b_x=C$.
+A positive feasible vector exists and the optimum has a unique
+utility vector by strict concavity. Every coordinate of $b$
+equals the maximum demand, since spare money permits a common
+increase. Thus $b$ is unique. The multiplier conditions apply
+by strict feasibility relative to the sum constraint.
+For multipliers $\alpha_{ix}\ge0$ of $b_x\ge v_{ix}t_i$,
+\[
+ \sum_x\alpha_{ix}v_{ix}=c_i/t_i,\qquad
+ \sum_i\alpha_{ix}=\lambda\quad(b_x>0).
+\]
+Complementary slackness gives $\sum_x\alpha_{ix}b_x=c_i$,
+so $\lambda=1$ by summation and $p_{ix}=\alpha_{ix}b_x$ works.
+For the converse use $\alpha_{ix}=p_{ix}/b_x$ on positive
+columns and zero elsewhere, with the nonnegativity multiplier
+on empty columns. These are sufficient by concavity.
+
+Equation (2) also gives the core. For any coalition, the projects
+paid for by its members cost at least the coalition's contributions.
+Strict improvement of every member requires a strict increase on
+each such project. In particular $c_i\le t_i\le C$.
+The Nash rule is continuous in allocations. Along any convergent
+sequence of profiles take subsequential limits of allocations,
+utilities and payments. Feasibility passes to the limit. A positive
+limiting payment forces a positive column, and equality of its
+demand and allocation. This recovers each limiting utility from
+a positive payment in its row. Equation (2) then identifies the
+limit. This implies U-continuity.
+
+\paragraph{A comparison of two Nash allocations.}
+Change only row $i$ and use primes for the new solution. For any
+$\gamma\ge1$ put $P=\{x:b'_x>\gamma b_x\}$. If $P$ is nonempty,
+agent $i$ must pay some project in $P$ after the change.
+Indeed every other agent $j$ paying into $P$ after the change
+satisfies $t'_j>\gamma t_j$, by (2). Every project that $j$
+paid for before the change must then belong to $P$. Hence these
+other agents' total budgets are at most $b(P)$, less than
+$b'(P)$. This proves the assertion.
+
+If the old row could gain by the misreport, all old payments of
+$i$ would be in $P$ for $\gamma=1$. The preceding budget count,
+now including $i$, is impossible. This proves individual
+strategyproofness of $N$. Also, when the new row is expressed
+in raw units $w_i\le v_i$ and $t'_i=u_{w_i}(b')$, we have
+\[
+       t'_i\ge t_i,\qquad b'_x\le(t'_i/t_i)b_x\quad\text{for all }x . \tag{3}
+\]
+The first claim follows from strategyproofness at $w_i$ and
+$u_{w_i}(b)\ge t_i$. For the second set $\gamma=t'_i/t_i$.
+On any new payment of $i$, $b'_x=w_{ix}t'_i\le\gamma b_x$,
+so $P$ must be empty.
+
+\section*{A smallest support and a worst utility ratio}
+Suppose a counterexample exists. Fix a pattern of row supports
+$S_i$ of smallest total size among counterexamples, for the
+fixed contributions and report sums. On this pattern, at
+\emph{every} profile,
+\[
+       s_i\ne t_i\quad\Longrightarrow\quad
+                      b_x=v_{ix}t_i\quad(x\in S_i).                \tag{4}
+\]
+For if a supported coordinate were slack at $b$, delete it
+from the row and normalize. At least one binding coordinate
+remains. No payment from $i$ used the deleted coordinate,
+so (2) still gives $b$ as the Nash allocation. By minimality
+the rule returns $b$ there. Using this report at the original
+profile gives $s_i\ge t_i$. Conversely if $s_i>t_i$, the
+deleted row would strictly gain by restoring the original
+report, since every retained demand ratio at $a$ exceeds
+$t_i$ in original units. This proves (4).
+
+Take the infimum $r$ of $s_i/t_i$ over all agents and all
+profiles with exactly this support pattern. We have
+$0<r<1$. The positive lower bound follows from (1), and if
+all utilities at a counterexample were at least the Nash
+utilities, its allocation would dominate $b$ and equal it.
+Take a sequence approaching the infimum. Pass to a subsequence
+on which the rows, allocations $a,b$, utilities $s,t$ and Nash
+payments all converge. Let $I$ be the nonempty set of agents
+whose ratios tend to $r$. Bars denote limits. The reported
+weights may tend to zero. We never need to identify the
+limits of $s_i$ as the utilities of the limiting rows.
+
+\paragraph{Claim.}
+For $i\in I$ and $x\in S_i$ with $\bar b_x>0$,
+\[
+                       \bar a_x=r\bar b_x.                       \tag{5}
+\]
+By (4), eventually $b_y=v_{iy}t_i$ for all $y\in S_i$.
+Thus $a_x\ge v_{ix}s_i$ gives the lower inequality.
+If (5) failed, $a_x-v_{ix}s_i$ would stay bounded below by
+a positive constant. Also $v_{ix}$ is bounded away from zero.
+Choose a small fixed $e>0$ and replace $v_i$ by
+$w_i=v_i-e\,{\bf e}_x$, submitted after normalization.
+The support is unchanged. The normalized change in row norm
+is at most $2e/(1-e)$. Uniform continuity of $F$ allows
+$e$ small enough that the new allocation $a'$ still satisfies
+$a'_x>v_{ix}s_i$ throughout a tail of the sequence.
+
+Strategyproofness at $v_i$ implies $u_{v_i}(a')\le s_i$.
+Hence coordinate $x$ is slack at $a'$ for $v_i$ and reducing
+that weight leaves this utility unchanged. It was also slack
+at $a$. By strategyproofness at $w_i$ we obtain
+\[
+              u_{w_i}(a')=u_{v_i}(a')=s_i .
+\]
+For the new Nash utility $t'_i$ in raw units, (3) and the
+infimum on the same pattern give
+\[
+                  1\le t'_i/t_i\le (s_i/t_i)/r\longrightarrow1.
+\]
+Then (3) and the equal total budgets imply
+$\|b'-b\|_1\le2C(t'_i/t_i-1)\to0$.
+Yet the new ratio $s_i/t'_i$ tends to $r<1$.
+Applying (4) to the changed profile gives
+$b'_x=(v_{ix}-e)t'_i$, whereas $b_x=v_{ix}t_i$.
+Their difference tends to $-e\bar t_i<0$, a contradiction.
+This proves (5).
+
+\paragraph{A blocking coalition.}
+Let $T=\bigcup_{i\in I}S_i$ with the original fixed supports.
+If $\bar b_x=0$ then all $\bar v_{jx}=0$ since
+$b_x\ge c_jv_{jx}$. Equation (1) gives $\bar a_x=0$ as well.
+Hence $\bar a(T)=r\bar b(T)$. If any agent $j$ makes a
+positive limiting Nash payment on $x\in T$, then $\bar b_x>0$
+and eventually $b_x=v_{jx}t_j$. Since $a_x\ge v_{jx}s_j$,
+(5) forces $j\in I$. Thus
+\[
+              \bar a(T)=r\bar b(T)\le r\sum_{i\in I}c_i
+                                     <\sum_{i\in I}c_i .
+\]
+For sufficiently late profiles the strict inequality still
+holds. The agents in $I$ can use their contributions to
+scale up the allocation on $T$ by a common factor greater
+than one. Their utilities are positive and depend only on
+these projects. Every member strictly gains, contrary to
+the core. This proves the theorem.
+
+\paragraph{Source.}
+M. S. Greger, \href{https://mediatum.ub.tum.de/doc/1759811/document.pdf}
+{Collective Choice from the Probability Simplex with Application
+to Donor Coordination}, 2025, Definitions 2.12, 2.13 and 3.2,
+Proposition 5.2, Theorem 5.36 and Open Problem 1.
+\end{document}
