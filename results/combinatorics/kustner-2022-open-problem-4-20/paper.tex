@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting rational $q$-Fibonacci Catalan numbers}\\[6pt]
+Josef K\"ustner, Open Problem 4.20
+\end{center}
+
+\paragraph{Result.}
+Let $1\le m\le n$, $\gcd(m,n)\in\{1,2\}$, and
+$F_0=0$, $F_1=1$, $F_{i+2}=F_i+F_{i+1}$. Interchange the two
+inputs if necessary. Put $w_i=F_i$ for $2\le i\le m$ and
+$D_j=F_{n+j}$ for $1\le j\le m-1$. The polynomial in the question
+is, by cancellation,
+\[
+ C_{m,n}(q)=
+ \frac{\prod_{j=1}^{m-1}(1-q^{D_j})}
+      {\prod_{i=2}^{m}(1-q^{w_i})}.
+\]
+Its coefficient of $q^t$ counts the partitions selected below.
+In particular all coefficients are nonnegative. If $m=1$ the only
+object is the empty partition. Hereafter $m\ge2$.
+
+\paragraph{A rule using partitions and matchings.}
+Let $\PP_t$ be the set of vectors $u=(u_2,\ldots,u_m)$ of
+nonnegative integers with $\sum_i w_i u_i=t$. These describe
+partitions with allowed parts $F_2,\ldots,F_m$. Use the empty set
+for $t<0$. Put $B=\sum_jD_j-\sum_i w_i$. For each $0\le t\le B$
+make a bipartite graph as follows.
+\begin{itemize}
+\item The right vertices are $\PP_t$ in lexicographic order.
+The left vertices are $(j,v)$ for $v\in\PP_{t-D_j}$, also ordered
+lexicographically.
+\item Join $(j,v)$ to $u$ if $v_i\le u_i$ for every $i$. Give this
+edge the color $(j,u-v)$.
+\end{itemize}
+For a prefix $A$ of the right side, let $b(A)$ be the largest $s$
+with the following property. Choose $s$ left vertices, $s$ vertices
+in $A$, and a multiset of $s$ colors. Among the perfect matchings
+of these chosen vertices using precisely this multiset, the numbers
+of even and odd matchings differ. Parity is the parity of the
+bijection in the induced orders. The empty matching permits $s=0$.
+
+\emph{Select a partition when appending it to the prefix leaves
+$b$ unchanged.} Give it weight $q^t$. This rule uses only finite
+sets and counts, although enumeration can be expensive.
+For example, when $(m,n)=(3,4)$ the parts are $1,2$ and the
+degrees are $5,8$. At $t=5$ there are three partitions and just
+one left vertex. The first partition increases $b$ to one.
+The other two are selected.
+
+\paragraph{A supply of representable degrees.}
+For each nonempty subset $I$ of $\{2,\ldots,m\}$ at least $|I|$
+different labels $j$ satisfy
+\begin{equation}\label{support}
+ D_j\in\sum_{i\in I}\mathbb Z_{\ge0}F_i .
+\end{equation}
+For $m=n=2$ this follows from $F_2=1$. Otherwise $n\ge m+1$.
+Write $k=|I|$, $a=\min I$, $d=\gcd(I)$, and $g=F_d$.
+The gcd of the parts in $I$ is $g$. Indeed the addition identity
+$F_{r+s}=F_r F_{s+1}+F_{r-1}F_s$ and coprimality of consecutive
+terms give the Euclidean algorithm on the indices.
+
+Divide the parts by $g$. Modulo $F_a/g$ their nonnegative sums
+reach every residue, since they generate the group and in a finite
+group inverses are nonnegative multiples. A shortest sum for a
+residue has no repeated partial residue, including the initial zero.
+It thus uses at most $F_a/g-1$ terms. Its value is at most
+$(F_a/g-1)F_m/g$. By adding copies of $F_a/g$, every multiple
+of $g$ of size at least $F_aF_m/g$ is consequently representable
+in the original parts.
+The addition identity gives
+\[
+ F_a\le F_d F_{a-d+2},\qquad
+ F_{a-d+2} F_m\le F_{a+m-d+1}.
+\]
+The first bound uses $F_{d-1}\le F_d$. The second follows by
+expanding $F_{m+(a-d+1)}$.
+
+If $d\ge3$, the interval $[n+1,n+m-1]$ contains at least $k$
+multiples of $d$. Indeed $kd\le m$. If $kd=m$, then $d\nmid n$
+by the gcd hypothesis, so deleting $n$ from $[n,n+m-1]$ loses
+none. In the other case the length $m-1$ suffices. Take the last
+$k$ multiples. Each index is at least $n+m-kd$.
+If $d=1$ or $2$, then $g=1$, so take the last $k$ indices
+without restriction. They satisfy the same lower bound.
+In both cases $a+(k-1)d\le m$, and
+\[
+ n+m-kd\ \ge\ a+m-d+1 .
+\]
+Thus all the chosen Fibonacci numbers are multiples of $g$ and
+meet the size bound. This proves \eqref{support}.
+
+\paragraph{Why the product is the generating function.}
+Work over the rational function field $K$ over $\mathbb Q$ in
+independent symbols $c_{j,u}$ for $u\in\PP_{D_j}$.
+Grade $R=K[x_2,\ldots,x_m]$ by $\deg x_i=w_i$ and put
+\[
+ f_j=\sum_{u\in\PP_{D_j}}c_{j,u}x^u,\qquad J=(f_1,\ldots,f_{m-1}).
+\]
+There is no nonzero common zero in any extension field.
+Otherwise let $I$ be its support and scale the coordinates by
+$x_i\mapsto\lambda^{w_i}x_i$ to make one nonzero coordinate one,
+extending the field if necessary. In each of $k$ different
+equations supplied by \eqref{support}, one coefficient can be
+expressed using the remaining coefficients and the normalized
+coordinates, since its monomial does not vanish. The groups of
+coefficients are disjoint. If there are $M$ coefficients, this
+would express them all in a field generated over $\mathbb Q$ by
+$M-k+(k-1)$ elements, contradicting algebraic independence.
+It follows that each $x_i$ has a power in $J$. Otherwise inverting
+this variable in $R/J$ would give a nonzero ring whose quotient
+by a maximal ideal would supply such a common zero. In particular
+$R/J$ has finite dimension over $K$.
+
+Here are details of the Hilbert series step. Write $r=m-1$.
+Use the Koszul complex on $f_1,\ldots,f_r$, with one exterior
+generator per form, of internal degree $D_j$ and homological
+degree one. The differential is the graded derivation sending
+this generator to $f_j$. Multiplication by $f_j$ on homology
+is zero by the homotopy of exterior multiplication by that
+generator. All its homology modules are therefore annihilated
+by $J$.
+
+For clarity, adjoining an element $z$ to a Koszul list with
+complex $L$ gives the mapping cone of multiplication by $z$.
+Splitting the terms into those with and without the new generator
+gives, ignoring internal shifts, the exact sequence
+\[
+ 0\longrightarrow H_i(L)/zH_i(L)\longrightarrow
+ H_i(L,z)\longrightarrow
+ \ker(z:H_{i-1}(L)\to H_{i-1}(L))\longrightarrow0 .
+\]
+If $h$ is the largest degree of nonzero homology, adjoining a
+variable $x_i$ increases $h$ by exactly one, since a nilpotent
+operator on a nonzero module has a nonzero kernel. The forms
+still annihilate homology after each adjunction. Adjoin all $r$
+variables. The top degree is now $h+r$. Conversely, reorder
+the list to start with the variables. Their complex has homology
+only in degree zero by the same sequence, since each successive
+variable is injective modulo the previous variables. Adding the
+$r$ forms can raise the top degree by at most $r$. Thus $h=0$.
+Taking the alternating sum by internal degree gives
+\[
+ \sum_{t\ge0}\dim_K(R/J)_t q^t =
+ \frac{\prod_j(1-q^{D_j})}{\prod_i(1-q^{w_i})}.
+\]
+This polynomial has degree $B$ by comparing leading degrees.
+
+\paragraph{Why the rule counts the quotient.}
+Expand $x^v f_j$ in the basis $\PP_t$. The matrix with these
+rows has row space $J_t$. Its nonzero entries are precisely
+the symbols of the edge colors. In a square minor the coefficient
+of a specified product of symbols is the number of even matchings
+minus the number of odd matchings with those colors. Independence
+of the symbols and characteristic zero show that $b(A)$ is the
+rank on the prefix $A$. Each new column increases rank by zero or
+one. The number selected is therefore $|\PP_t|-\dim_K J_t$,
+as required. \hfill$\square$
+
+\paragraph{Source.}
+Josef K\"ustner, \emph{Elliptic Combinatorics of Lattice Paths,
+Domino Tilings and Rook Placements}, University of Vienna, 2022,
+pp.~73--74, Proposition 4.19 and Open Problem 4.20.
+\end{document}
