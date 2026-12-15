@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\DeclareMathOperator{\argmax}{arg\,max}
+\title{Randomized queries for positional voting rules\\
+\large A value formula, the first useful cut, and the price of fixing the queries}
+\author{Halpern, Section 4.6 \quad / \quad 273}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A query on at most $t<m$ candidates returns the exact distribution of
+their relative order under an unknown distribution on the $m!$ rankings.
+Success means returning any candidate of maximum expected score for
+the rank vector $\alpha$. Write $V$ for the best worst-case success
+probability with at most $q$ adaptive queries. The worst case is an
+infimum. As in an unrestricted query model, the strategy can specify
+action probabilities at each exact transcript. Only the randomization
+on a fixed input needs a probability law. No computability or regularity
+of the dependence on arbitrary real data is assumed.
+
+\paragraph{Results.}
+Let $d-1$ be the degree of the polynomial of degree at most $m-1$
+interpolating $\alpha_1,\ldots,\alpha_m$ at $1,\ldots,m$. Put $d=1$
+for any constant rule. Such a rule has $V=1$.
+Otherwise, the hypothesis that all $t$-queries suffice implies
+$2\le d\le t$. For every budget, $V$ depends on $\alpha$ only through $d$.
+Equation~\eqref{eq:limit} gives its exact value as a decreasing limit
+of finite rational calculations on integer arrays with $m$ columns.
+It gives no general stopping bound for a desired precision.
+Some closed forms are as follows.
+
+Start with all $d$-subsets as hyperedges. Each query deletes all
+hyperedges it contains. Let $p$ be the maximum possible number of
+connected components after $q$ queries, counting isolated vertices.
+Then
+\[
+ V=1/m\quad(p=1),\qquad V=1/(m-1)\quad(p=2),\qquad V=1\quad(p=m).
+\]
+In particular, the first improvement over blind guessing occurs
+exactly when a cut can be covered. For pair queries on a nonconstant
+affine scoring rule and $q=\binom m2-1$, the answers are
+\begin{equation}\label{eq:pairs}
+ V=\begin{cases}
+  1/2 & m=3,\\
+  1-1/(m-1) & m\text{ even},\\
+  1-(m-1)/(m(m-2)) & m\ge5\text{ odd}.
+ \end{cases}
+ \qquad
+ V_{\rm nonadaptive}=\frac{m-2}{m}+\frac1{m(m-1)} .
+\end{equation}
+Thus already for four candidates and five queries the values are
+$2/3$ and $7/12$.
+
+\section{Exactly what can be learned}
+A history $H$ here denotes the ordered list of query sets so far.
+Let $\cP_H$ be the component partition of the remaining hypergraph.
+Consider a simpler game. An unknown vector $x\in\R^m$ has sum zero.
+At $H$ the available data are just the block sums
+\[
+             L_H x = \bigg(\sum_{i\in C}x_i\bigg)_{C\in\cP_H}.
+\]
+The goal is to output an index of a largest coordinate. The sets
+queried and their costs are unchanged. Partitions refine, so the current
+data include the earlier data for the specified list.
+
+\paragraph{Linear information.}
+Write $S$ for the score map on signed measures of total zero on the
+rankings. For a profile, use its difference from the uniform distribution
+as the signed input. This centers scores without changing winners.
+Write $A_H$ for the map giving all restrictions in $H$. Then
+\begin{equation}\label{eq:kernel}
+                   S(\ker A_H)=\ker L_H
+\end{equation}
+on the indicated zero-sum spaces.
+
+To see the inclusion from left to right, expand the rank polynomial
+in the basis $\binom{j-1}{r}$, $0\le r\le d-1$. The contribution for
+candidate $i$ at degree $r$ counts the $(r+1)$-sets containing $i$ in
+which $i$ comes last. For a block $C$, the sum of these counts over
+$i\in C$ is constant on sets contained in $C$ or disjoint from $C$.
+Any set of size at most $d$ meeting both sides extends to a crossing
+$d$-set. Such an edge was deleted, so some query contains it.
+This gives the block sums directly from the answers.
+
+Conversely, on any undeleted $d$-set with letters $a_1,\ldots,a_{d-1},b$,
+expand the formal word
+\[
+ [a_1,[a_2,\ldots,[a_{d-1},b]\ldots]],\qquad [u,v]=uv-vu .
+\]
+Append the other candidates in a fixed order to each term.
+This signed measure vanishes on deletion of any one of the $d$ letters,
+since substituting the empty word for that letter kills the bracket.
+Thus every query in $H$ sees zero. The score of $b$ is
+$\sum_{j=0}^{d-1}(-1)^{d-1-j}\binom{d-1}{j}\alpha_{j+1}\ne0$.
+The score vector has sum zero and vanishes off the set. Subtract a
+permutation exchanging two unequal coordinates. Permuting again and
+rescaling produces every pair difference on the edge. Along paths
+these span the zero-sum space in each block. This proves~\eqref{eq:kernel}.
+It also shows that $S$ is onto at the empty history. If $d>t$, even
+all queries leave a connected hypergraph. Small signed perturbations
+of the uniform profile then give identical answers and different unique
+winners. This proves the claimed restriction on $d$.
+
+\paragraph{Why extra answer coordinates do not help.}
+The simpler game can be played from the original answers. To prove
+the reverse value bound, first fix a finite set $F$ of score vectors.
+An algorithm on profiles with guarantee $v$ gives a strategy on $F$
+with the same guarantee. Here are details that account for adaptive
+selection and for exact real answers.
+
+Choose $u_x$ with $Su_x=x$ for each $x\in F$. For each triple $(H,x,y)$
+with $L_Hx=L_Hy$, choose $k_{Hxy}\in\ker S$ such that
+$A_H k_{Hxy}=A_H(u_x-u_y)$, possible by~\eqref{eq:kernel}.
+There are finitely many of these vectors $k_j$. For $x$, run the
+algorithm on the random profile
+\[
+               U+\delta\bigg(u_x+\sum_j Z_j k_j\bigg)
+\]
+where $U$ is uniform, $Z_j$ are independent uniform integers from $1$
+to $N$, and $\delta>0$ is common and small enough for all these
+profiles. Their centered scores are $\delta x$. At any fixed list $H$
+with equal block sums for $x,y$, the laws of their answer lists have
+total variation distance at most $1/N$. Indeed, a shift of one noise
+index by one aligns them except at one endpoint.
+
+For a prescribed list of answers, use the probability mass of following
+the list $H$ and then taking each possible next action, including a
+terminal output. These numbers in $[0,1]$ sum to the incoming mass,
+which is one at the root and otherwise the parent's mass for choosing
+the last query. They depend only on the indicated answers. Average
+these masses over the profiles above, separately for each $x$.
+As $N\to\infty$ take a common convergent subsequence. Equal data at a
+list give equal limiting masses by the variation bound. Flow identities
+and success inequalities persist. Dividing by the incoming mass wherever
+positive implements the limiting strategy. The use of masses avoids any
+conditioning on a rare adaptive path.
+\section{An integer formula for every budget}
+For $B\ge m$ form the following finite set $\mathcal M_B$ of matrices.
+Use between one and $B$ rows of $m$ integers in $[-B,B]$. Each row must
+sum to zero and have a unique largest entry. Repetitions are permitted.
+For a matrix $M$ let $I$ be the set of row indices. Define
+$D(H,J)$ for $J\subseteq I$ by the following backward recursion.
+One option is
+\[
+           \max_i\#\{j\in J:\text{column }i\text{ wins row }j\}.
+\]
+If $|H|<q$, also include, for each allowed query $Q$, the option
+\[
+                \sum_K D(HQ,K)
+\]
+where $K$ ranges over the classes of $J$ with equal vectors
+$L_{HQ}M_j$ for the rows $M_j$. Use the largest option. Then
+\begin{equation}\label{eq:limit}
+      \boxed{\displaystyle V=\lim_{B\to\infty}
+        \min_{M\in\mathcal M_B}\frac{D(\varnothing,I)}{|I|}.}
+\end{equation}
+Only subsets, connected components, sums, comparisons and rational
+arithmetic enter each term. One can instead solve a finite linear
+program over all distinct eligible rows with bounded entries, allowing
+arbitrary prior weights. This gives another decreasing sequence with
+the same limit.
+
+\paragraph{Proof.}
+For a uniform row, the recursion counts the largest number of correct
+answers of a deterministic tree. Randomization cannot improve the
+average. For any finite family of vectors, the finite minimax theorem
+equates the best guarantee with the minimum over priors of this best
+average. Rational priors suffice for its infimum by continuity, and are
+encoded by repeated rows.
+
+It suffices to use integer rows with unique winners. In a finite family
+of real rows, add the same small generic zero-sum vector to every row.
+This breaks ties while retaining a winner from the original winning
+set. Equalities of observations between rows persist, and no new ones
+arise. Impose all these equalities and the row-sum conditions as a
+homogeneous rational linear system. Rational points are dense in its
+real kernel by elimination. Keep the strict winner comparisons and
+the finitely many non-equalities by a close approximation. Clear
+denominators with a common multiplier. A strategy on these integer
+rows transfers to the original finite family by identifying the
+observation classes at every list. The original task can only be easier.
+
+Finally, put one variable in $[0,1]$ for each action mass at each possible
+list and observation in the block game. Impose the flow identities
+from the preceding section, nonnegativity and the success inequality
+for each input at the value on the right of~\eqref{eq:limit}.
+Every finite subsystem is feasible by the finite-family argument.
+The product of the intervals is compact and the constraints are closed
+and use finitely many coordinates each. Hence all constraints can be
+met at once. The resulting strategy works on profiles. The converse
+bound follows from the noise construction on each finite family.
+This proves~\eqref{eq:limit} and attainment in the stated strategy class.
+The compactness argument is an existence proof. It need not give a
+finite description of an optimal strategy for intermediate budgets.
+
+\section{An upper bound that handles exact magnitudes}
+The following finite comparison experiment bounds $V$ from above.
+Give the candidates a uniformly random strict order from worst to best.
+At each list disclose only the order of its blocks by their worst
+members, worst block first. Do not disclose those members. The aim is
+to name the best candidate. The bound is the optimal average success
+in this experiment.
+
+\paragraph{Justification.}
+Take any block-sum strategy. Use uncentered scores $-X_i$ and subtract
+their mean. Choose $m$ distinct increasing scale indices from the
+positive integers. Assign the largest index to the worst candidate,
+the next largest to the next worst, and so on. For index $j$, let
+$X_i$ be independent and uniform on the integers in
+$[R^j,2R^j)$, for an integer $R>2$. For a fixed list $H$, the block
+totals of the $X_i$ differ in law from the vector retaining just the
+largest-index term per block by total variation at most $2m/R$.
+Indeed, condition on all terms except the largest in each block.
+Shifting a uniform interval by the omitted sum costs at most that sum
+divided by the interval length. Add the bounds for the blocks.
+Centering uses the sum of the block totals and cannot increase the error.
+
+For each $k$ color every $k$-subset of scale indices as follows.
+For all lists with $k$ blocks, all orders of these blocks and all next
+actions, compute the expected path-and-action mass using just the $k$
+retained terms in the specified order. Center the totals using the
+block sizes. They are valid observations since any zero-sum list of
+block totals is realizable. Round each expectation down to a multiple
+of $1/R$ and use the finite tuple as the color.
+There is an infinite set homogeneous for each of the finitely many
+sizes $1,\ldots,m$. For completeness, the infinite Ramsey argument
+for size $k$ fixes one point at a time and thins the remaining infinite
+tail to be homogeneous on $(k-1)$-sets joined to that point. Among the
+fixed points take an infinite subsequence with the same tail color.
+This proves the assertion by induction from the pigeonhole principle.
+Apply it successively for the sizes.
+
+Take any $m$ indices there. Average the actual masses at every list for
+each assignment of these scales to candidates. For assignments with
+the same observed block order, their expectations differ by at most
+$(4m+1)/R$. The earlier orders are determined by the current one since
+an earlier block is a union of current blocks. Let $R\to\infty$ and take
+a common convergent subsequence over the finitely many lists, actions
+and assignments. As before the flow constraints persist. The limiting
+strategy uses only the disclosed orders and retains the original
+guarantee on average over uniform assignments. This proves the bound.
+In particular, the comparison experiment need not be simulated by
+an algorithm that knows only the sums.
+
+\section{The first useful cut}
+For $p=1$ the comparison experiment gives no information. For $p=2$
+the only informative change is one split into two blocks. Until this
+split there is no information. After it the comparison experiment
+tells which block contains the worst candidate. The best candidate
+is uniform among the other $m-1$ positions conditional on the identity
+of the worst. This gives the upper bounds.
+
+For the matching lower bound when $p=2$, relabel a fixed successful
+cut uniformly at random. Choose a uniform candidate in the block with
+larger average. Break score ties first by a fixed generic infinitesimal
+perturbation of individual scores, then center. This can be done by
+lexicographic comparison of the observed sums with known secondary
+sums. Choose the secondary vector off the finitely many hyperplanes
+of ties of individual entries and of complementary block averages.
+The selected maximum remains an original winner if it was a perturbed
+maximum. In the proof use a sufficiently small positive real perturbation
+for the given input.
+
+Write $w$ for the best candidate and $a$ for the first block size.
+Let $p_+$ and $p_-$ be the probabilities that this block has positive
+sum conditional on containing $w$ and on missing $w$, respectively.
+The success probability is $(1+p_+-p_-)/m$. Couple a uniform $a$-set
+excluding $w$ to one including $w$ by replacing its first element in a
+random ordering by $w$. Thus $p_+-p_-$ is the probability of changing
+a negative sum to a positive one.
+
+Arrange the $m-1$ others in a uniform cyclic ordering. Use all cyclic
+windows of length $a$ and replace their first elements. At least one
+window has negative sum by averaging. If some window has positive sum,
+a negative window immediately followed by a positive one works, since
+$w$ dominates the entering element. If every window is negative, the
+average after replacement is $x_w(1-(a-1)/(m-1))>0$. Again at least
+one works. A uniform starting position gives the desired coupling, so
+$p_+-p_-\ge 1/(m-1)$. Full separation gives $V=1$ directly.
+\section{One unqueried pair}
+Now $d=t=2$ and $q=\binom m2-1$. In the comparison experiment it
+suffices to consider strategies using the whole budget on distinct
+pairs, since additional answers can be ignored. Each split is binary.
+The final partition consists of one pair and $m-2$ singletons.
+
+\paragraph{Adaptive upper bound.}
+At any reached list with fixed observed order, the hidden permutation
+is uniform subject to this order. Earlier orders are determined by it,
+so the probability of following this path is constant on the class.
+In particular the worst candidate is uniform in the first block.
+Suppose $h$ singletons precede the final pair. They are the first $h$
+candidates from the bottom. Among the $r=m-h$ remaining candidates,
+the worst is in the pair. If $r\ge3$, the chance that the best is also
+in the pair is $1/(r-1)$. Otherwise the best is the last singleton.
+Each member of the pair has success probability $1/(2(r-1))$.
+The minimum conditional error is therefore $1/(r-1)$ for $r\ge3$.
+For $r=2$ it is $1/2$.
+
+Thus for $m\ge4$ the error is at least $1/(m-1)$. For odd $m\ge5$
+it is at least $1/(m-2)$ whenever $h\ge1$. The probability that the
+worst candidate ends as a singleton is at least $1/m$ for odd $m$.
+Indeed, when the first block has odd size $s$, the conditional chance
+it ends with a singleton containing the worst is at least $1/s$.
+Use backward induction. This holds at the end. A step that leaves the
+block unchanged preserves the bound. A split has an odd child of size
+$u$ that contains the worst with probability $u/s$. On this event
+the induction bound is $1/u$ for each new order. At the root $s=m$.
+Consequently the odd case has error at least
+\[
+           \frac{1-1/m}{m-1}+\frac{1/m}{m-2}
+            =\frac{m-1}{m(m-2)}.
+\]
+
+\paragraph{Adaptive lower bound.}
+Use the same tie convention as above. Pair all candidates uniformly,
+leaving one uniform singleton if $m$ is odd. Query every edge except
+the matching. Keep a pair of smallest average and query all other
+matching edges. Output the best singleton now known. If the best
+candidate was left in the pair, its partner must be the worst of all
+paired candidates. Otherwise the pair containing that worst candidate
+has strictly smaller average. For even $m$ this costs at most $1/(m-1)$.
+For odd $m\ge5$ the cost is at most $(m-1)/m$ times $1/(m-2)$.
+For $m=3$ the first-cut result applies.
+
+\paragraph{Fixed queries.}
+In the comparison experiment with a fixed unqueried pair, the best
+output is the last singleton unless the pair comes last, in which
+case it is a member of that pair. This scores when the winner is a
+singleton, and with probability $1/2$ when the pair contains the top
+two. The total is $(m-2)/m+1/(2\binom m2)$. In the sum game choose a
+uniform unqueried pair and use the largest block average with a uniform
+choice inside that block. It succeeds on every singleton winner and
+with probability $1/2$ if the top two are paired. This proves the
+matching bound and completes~\eqref{eq:pairs}.
+
+\paragraph{Source and scope.}
+Daniel Halpern, \emph{New Paradigms in Social Choice}, Harvard University,
+2025, Sections 4.2, 4.4--4.6, in particular Theorem 4.5.2 and p.~117.
+The result for three candidates agrees with that theorem. The general
+limit formula is distinct from a closed form in the intermediate
+regime. The finite checks accompanying this note test examples of the
+recursion and the bounds. They are unnecessary for the proof.
+\end{document}
