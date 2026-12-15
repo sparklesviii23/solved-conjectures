@@ -1,0 +1,719 @@
+\documentclass[11pt]{article}
+\usepackage[top=0.93in,bottom=0.93in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\poly}[1]{(1-x)^{#1}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\RS}{\mathsf{RSK}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Noninteger eigenvalues of the RSK operator\\on nontriangular reduced weights}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A prefix of a pair of weights gives an invariant subspace of its
+Robinson--Schensted--Knuth operator. This reduces the eigenvalue question
+of Stelzer and Yong to two rows or to three rows with one occurrence
+of the third letter. In two rows a quotient of a binomial matrix suffices.
+In three rows the second and fourth traces give an obstruction to an
+integral spectrum. The last part of the proof uses finite integer
+calculations. The reduction of arbitrary weights to those calculations
+and the replay procedure are included.
+\end{abstract}
+
+\section{Question and conventions}
+
+Take two lists of positive integers $\sigma,\pi$ of the same positive
+sum $d$. Transpose the pair if necessary so that
+$m=\ell(\sigma)\le n=\ell(\pi)$. A reduced pair satisfies
+$\max\sigma+\max\pi\le d$. It is triangular if $m=2$ and
+$\sigma_1=\pi_1$. These are the conventions of \cite{sy,thesis}.
+
+Index the monomials $z^A$ by nonnegative integer matrices with row
+sums $\sigma$ and column sums $\pi$. For each column in order, insert
+its multiset of row indices in increasing order with repetitions.
+Use ordinary row insertion, bumping the first strictly larger entry,
+and record the column index in each new box. Denote the two tableaux
+by $P,Q$. The linear operator $T_{\sigma,\pi}$ takes $z^A$ to
+the product of the minors whose row and column lists are the
+corresponding columns of $P,Q$.
+
+\begin{theorem}\label{result}
+For every reduced nontriangular pair, $T_{\sigma,\pi}$ has a
+noninteger eigenvalue.
+\end{theorem}
+
+This answers \cite[Conjecture~5.8]{sy}, also
+\cite[Conjecture~6.62]{thesis}. Three results from \cite{thesis}
+will be used. Transposition preserves the spectrum (Lemma~6.17).
+If $\sigma_i+\pi_j>d$, subtracting one from these two entries gives
+a similar operator, by the multiplication isomorphism of Theorem~6.5
+applied at degree $d-1$. Finally these integral matrices are unimodular
+(Proposition~6.12), so their only possible rational eigenvalues are
+$1,-1$. Consequently, for an operator $T$ of dimension $D$ it suffices
+to show that at least one of
+\[
+             \Del_L(T)=\tr(T^L)-D,\qquad L=2,4,
+\]
+is nonzero. This test does not require diagonalizability.
+
+\section{Truncation}
+
+A prefix of weight $s$ keeps the first $s$ letters in the sorted
+list with multiplicities given by the weight. Delete zero parts.
+\begin{lemma}\label{prefix}
+For $1\le s\le d$, the spectrum at the two prefixes of weight $s$
+is contained in the original spectrum.
+\end{lemma}
+\begin{proof}
+Append the remaining $d-s$ pairs of letters in matching order, with
+each list separately sorted. On input monomials this is multiplication
+by a fixed monomial. The appended row indices are at least every
+earlier row index, and the column indices are at least every earlier
+column index. Thus each insertion appends a first-row box. Each such
+box contributes exactly its input variable as a one-by-one minor.
+The multiplication is injective and intertwines the two operators.
+\end{proof}
+
+\subsection{Two rows}
+In fact, consider any pair with two rows, at least three columns,
+and $a=\sigma_1>\pi_1$. Suppose first that $a\ge\pi_1+\pi_2$.
+Truncate to $a+1$. The row weights are $(a,1)$ and there are
+$k\ge3$ columns. For every column weight larger than one, subtract
+one from it and from the first row until all column weights are one.
+The sum condition for subtraction holds at every step. This gives
+the voting pair $((k-1,1),1^k)$, with characteristic polynomial
+$t^k-1$ by \cite[Proposition~6.44 and Lemma~6.56]{thesis}.
+
+Suppose instead $\pi_1<a<\pi_1+\pi_2$. Truncate at
+$\pi_1+\pi_2+1$. Put $v=\pi_1+\pi_2+1-a\le\pi_2$.
+Reduce any of the first two column weights exceeding $v$ to $v$,
+subtracting in the first row as before. The result is
+\[
+               ((u+1,v),(u,v,1)),\qquad u=\min(\pi_1,v).
+\]
+If $v>u+1$, reduce $v$ to $u+1$ simultaneously in the second row
+and the second column. The required strict inequality holds at
+each step. It remains to treat $1\le v\le u+1$.
+
+Encode a monomial by the numbers $s,q$ of ones in columns two
+and three. Divide out the column factors coming from row two and
+normalize the first row ratio in column one to one. Thus the
+monomial is represented by $X^s Y^q$. This is an injective change
+of notation because the margins recover the other exponents.
+For $q=0$, one has $1\le s\le v$, and $s-1$ ones bump twos.
+The image is $X(1-X)^{s-1}$. These vectors therefore span an
+invariant subspace (equivalently, take the span of their input
+monomials).
+
+For $q=1$ the input exponents are $0\le s\le R=\min(u,v)$.
+The $s$ ones in column two bump $s$ twos. The last one bumps
+a two precisely when $s<v$. The second row of $Q$ therefore
+has $s$ copies of 2 and a final 3 if $s<v$. The first $u$ labels
+in its top row are 1. For $s<R$ the image is
+$X(1-X)^s(1-Y)$. At $s=R$ the image is $Y(1-X)^R$ when $v\le u$,
+and $(X-Y)(1-X)^R$ when $v=u+1$.
+Hence on the quotient, omitting the common $Y$, the columns are
+\[
+   -X(1-X)^s\ (0\le s<R),\qquad \eta(1-X)^R,\qquad
+   \eta=\begin{cases}1&v\le u,\\-1&v=u+1.\end{cases}
+\]
+Write $M$ for this matrix in ascending powers of $X$. Its entries
+below the first subdiagonal vanish. Thus
+\[
+ \tr M^2=
+ \sum_{s=0}^{R-1}s^2+1
+ -2\sum_{s=0}^{R-2}\binom{s+1}{2}-2\eta R
+ =R(R-1)/2+1-2\eta R .
+\]
+Equality to $R+1$ requires $R=3+4\eta$. The only positive case
+is $R=7,\eta=1$, where direct multiplication gives $\tr M^4=92$.
+The quotient eigenvalues are eigenvalues of the unimodular operator,
+so this proves the required obstruction.
+
+For reduced two-row pairs $\pi_1\le d-\max\sigma\le\sigma_1$.
+A reduced two-by-two pair has all weights equal. This completes
+all nontriangular cases with two rows.
+
+\subsection{At least three rows and columns}
+By transposition take $\sigma_1+\sigma_2\ge\pi_1+\pi_2$,
+breaking ties so $\sigma_1\le\pi_1$. If $\sigma_1>\pi_1$ then
+the first prefix sum is strictly larger. Truncation to
+$\sigma_1+\sigma_2$ gives two rows and at least three columns,
+so the two-row result applies. Otherwise $\sigma_1\le\pi_1$.
+Truncate to $\sigma_1+\sigma_2+1$. There are now three row weights
+with last weight one and at least three column weights.
+Write $u=\sigma_1$. Reduce every column weight exceeding $u+1$
+to $u+1$ by simultaneous subtraction in the second row. The
+first column then has weight $u+\delta$, with $\delta=0$ or $1$.
+Write the remaining column weights as $b_1,\ldots,b_r$ and
+$B=\sum b_j$. The second row weight is $B+\delta-1$.
+If $u>B$, reduce $u$ to $B$ by simultaneous subtraction in the
+first row and first column. This preserves $\delta$. All these
+subtractions satisfy the strict inequality above and leave
+positive weights. The only required families are therefore
+\begin{equation}\label{family}
+  ((u,B+\delta-1,1),(u+\delta,b_1,\ldots,b_r)),\quad
+  r\ge2,\quad 1\le u\le B,\quad 1\le b_j\le u+1 .
+\end{equation}
+
+\section{Insertion with a single three}
+Number the columns from $0$ to $r$. Use
+$x_j=z_{1j}/z_{2j}$ and $y_j=z_{3j}/z_{2j}$.
+Divide out the common second-row factors and set $x_0=1$.
+A basis consists of $x^a y_i$, where $a=(a_1,\ldots,a_r)$,
+$0\le a\le b$, $h=|a|\le u$, and
+\[
+ H=\{j\ge1:a_j<b_j\}=\{h_1<\cdots<h_f\}.
+\]
+The possible $i$ are the members of $H$, and also $0$ when
+$h+\delta>0$. Call the positions in $H$ holes. Let $l$ be the
+last positive position in $a$, or zero if none. Write $e_j$ for
+a coordinate unit vector and $P(a)=\prod_j(1-x_j)^{a_j}$.
+Let $k$ be the first hole strictly after $i$, if one exists.
+
+The following list gives the whole column of the operator. Apply
+the first applicable case.
+\begin{enumerate}
+\item If $\delta=0$, $i=0$ and $k$ is absent or $k\ge l$, the
+image is
+\[
+                   P(a-e_l)(y_l-x_l y_0).
+\]
+\item If $k$ is absent, the image is $P(a)y_i$.
+\item If $k\ge l$, the image is
+\[
+ P(a)(y_k-Z),\qquad Z=
+ \begin{cases}
+ x_k y_0 & h<u,\\
+ y_0 & h=u,\ \delta=1,\\
+ y_{h_1}& h=u,\ \delta=0 .
+ \end{cases}
+\]
+\item If $k<l$, let $t=\min\{j>k:a_j>0\}$ and
+$p=\min(\supp a\cup\{k\})$. The image is
+\begin{equation}\label{triple}
+ P(a+e_k-e_t)(y_t-y_0)-P(a+e_k-e_p)(y_p-y_0).
+\end{equation}
+\end{enumerate}
+
+To check the list, the initial column has $h+\delta-\1_{i=0}$
+twos. Thus all $h$ later ones bump twos except possibly the last
+one when $\delta=i=0$. In that case if no intervening two appears
+before the last one, that one bumps the three. This is case 1.
+Otherwise a two bumps the three at $k$, or the three stays at the
+end of the first row in case 2. In case 2 its recording label is
+$i$, since no later column contributes a top box.
+
+When the three is bumped at $k$ and no later one occurs, it ends
+the second row. The other second-row boxes give the factors of
+$P(a)$. The last pair has top entry one for $h<u$ and two otherwise.
+Its top recording label is zero except when $h=u,\delta=0$, when
+the first remaining positive-column label is $h_1$ (then $i>0$).
+This gives case 3. If a later one occurs, the first such one bumps
+a two that sends the three to row three. The second recording row
+has content $a+e_k-e_t$. Its first label is $p$. Expanding the
+three-by-three minor on columns $0,p,t$ gives \eqref{triple}.
+These arguments also verify the signs of the formulas.
+\section{The case $\delta=0$}
+
+Here the second trace suffices. Expand it into diagonal squares and
+twice the products for unordered pairs of different basis vectors.
+For an index $a$ let $d_a$ count the holes strictly before $l$.
+
+\begin{lemma}\label{zero}
+For $\delta=0$, $\Del_2$ is positive when $r=2$ and negative
+when $r\ge3$.
+\end{lemma}
+\begin{proof}
+First examine the entries with unchanged exponent $a$, removing
+the common factor $(-1)^h$. Case 1 sends label $0$ to $0$ with
+coefficient one at this exponent. Case 2 fixes its label. For
+case 3 the same-exponent terms are
+\[
+  y_k+a_k y_0\quad(h<u),\qquad y_k-y_{h_1}\quad(h=u).
+\]
+In case 4 there is a same-exponent term only if $p=k$, and the
+term is then $y_0-y_k$. These statements follow by coefficient
+extraction. A vector with no holes has a single label with diagonal
+square one.
+
+Consider $f\ge1$. The last hole gives one diagonal square.
+If label zero exists its square is one except when $d_a>0$
+and $h_1>1$, when it is zero. Another diagonal square occurs at
+$h_1$ precisely when $f\ge2,\ d_a\le1,\ h=u$.
+The only possible two-way pairs at this exponent are
+$\{0,h_1\}$ and $\{h_1,h_2\}$. In fact, a positive label can go to
+its next hole or back to $0$ or $h_1$, and $0$ can only go to
+itself or $h_1$. For the first pair, if $d_a=1$, $f\ge2$,
+$h_1=1$ and $h<u$, the product is $-a_{h_2}$. All other products
+of the first pair are nonpositive. A positive product of the
+second pair requires case 4 from $h_1$ with $p=k=h_2$ and case 3
+back from $h_2$ at $h=u$. Then $a_1=0$, $h_1=1$, $h_2=2$,
+and the product $-1$ of the first pair cancels it.
+
+Next consider two different exponents of equal height. The forward
+change must move a unit from one position to another. Take the
+direction moving a unit from a larger index $t$ to a smaller $k$.
+Only the first term of \eqref{triple} can do this. Returning needs
+a step with next hole $t$, so the intervening label cannot be $t$.
+It must be zero. In the new vector $t$ must be the first hole.
+Thus $k$ was the first hole, it was filled, and the original label
+was also zero. The return cannot use case 3 from zero, because
+case 1 takes precedence. The only possible return is the second
+term of \eqref{triple}, with opposite sign at label zero. Such a
+pair contributes nonpositively.
+
+Finally, an increase of height requires case 3 with $h<u$ and
+has target $(a+e_k,0)$. The source label $i$ is positive.
+The reverse step uses case 4 from zero with next hole $h_1<k$.
+Its first term cannot return to $(a,i)$, since it must remove
+the unit at $k$ and would then give label $k$ or zero. Its
+second term needs $p=h_1=i$, which forces $h_1=1$ and $k=h_2$.
+The product is $a_k+1$. Conversely this pair occurs whenever
+$f\ge2,\ d_a\le1,\ h_1=1,\ h<u$. Its contribution, together
+with the first pair at unchanged exponent, is then $2$ since
+$a_k=0$ if $d_a=0$.
+
+Subtracting one per state, charging height changes at the lower
+end and dropping the nonpositive equal-height changes gives the
+following upper bound per vector with $f\ge1$:
+\begin{equation}\label{budget}
+ 1-f-\1_{d_a>0,\ h_1>1}
+ +\1_{f\ge2,\ d_a\le1,\ h=u}
+ +2\1_{f\ge2,\ d_a\le1,\ h_1=1,\ h<u}.
+\end{equation}
+For $r=2$ there is no equal-height return through a later third
+position, and the stated cancellations are exact. The result is one
+for each $a_1<b_1,\ a_2<b_2,\ h<u$ and zero otherwise. The zero
+vector ensures strict positivity.
+
+For $r\ge3$ a positive bound is exactly one and requires
+holes $1,r$ only, with $h<u$. In each such vector decrease $a_2$ by one.
+For $r\ge4$ this gives distinct vectors with three holes and $d_a\ge2$, of
+bound at most $-2$. If $r=3$ also increase $a_3$ to one when it
+was zero. With $b_3=1$ this gives two holes, $d_a=2$ and bound
+$-1$ with at most one preimage. With $b_3>1$ it gives three
+holes and bound $-2$ with at most two preimages. For strictness
+consider $a=(0,0,\ldots,0,1)$, which has $d_a\ge2$. If there are
+no positive bounds it suffices by itself. For $r=3$ with positive
+bounds we have $u>1$. At this vector the pair $\{0,h_1\}$ gives
+an extra $-2$ from the two case 4 columns. There is no positive
+reverse pair at $h=u$ there. This proves strict negativity.
+\end{proof}
+
+\section{A finite calculation for $\delta=1$}\label{one}
+The rest of the proof concerns $\delta=1$ only. The calculation
+uses second and fourth traces. Details of the reduction to finite
+polynomial identities follow, so the quantifier over weights can
+be checked separately from the numerical work.
+
+\subsection{Closed walks and their coordinatewise minima}
+A term of $\tr T^L$ is a cyclically ordered list of $L$ states
+with a distinguished start, weighted by the product of successive
+entries. Write $\alpha$ for the coordinatewise minimum of their
+exponents and call $s=u-|\alpha|$ the slack. Now use $H,f,h_j$
+for the holes of $\alpha$. Group the terms by $\alpha$, and
+subtract the dimension by subtracting $f+1$ at $\alpha$.
+Write the result as $D_L(\alpha)$, so $\Del_L=\sum_\alpha D_L(\alpha)$.
+
+Call an index active if it occurs as the next hole $k$ in case
+3 or 4 during the walk. It must be a hole of $\alpha$. Only the
+active positions can change, since an increase can occur only
+at $k$. Moreover every positive label occurring in a walk with
+some activity must be active. Indeed, ignore runs of case 2 that
+keep the label. Case 3 can create a positive label only at $k$.
+A label $t$ or $p$ created by case 4 other than $k$ forces a
+decrease at that position, hence an increase elsewhere in the walk
+at the same position.
+
+It follows that the active positions are exactly the first $d$
+holes of $\alpha$ for some $d\le L$. Otherwise take a skipped hole
+and the first active position after it. The skipped hole stays
+open. For the later position to be next, the input label would
+have to be at or beyond the skipped hole and before the later
+position. None of those labels is active. Without any activity
+the exponents are constant and only the last available label
+contributes. Its even power is one, also when the only label
+is zero. Thus $D_L$ starts at $-f$.
+
+Here are explicit enumeration rules for the other terms, implemented
+in \texttt{walks.cpp}. They apply for $L=2,4$.
+\begin{enumerate}
+\item Choose an ordered word of length $L$ on $0,1,\ldots,d$
+using all $d$ positive symbols. Symbol $j>0$ means $k=h_j$.
+Zero means case 2. Denote by $m_j$ the number of occurrences of $j$.
+\item At the active positions write the successive exponents as
+$A_j+v_{qj}$, where $A_j=\alpha_{h_j}$ and $0\le q<L$.
+For each $j$ enumerate all weak compositions $(w_{qj})_q$ of
+$m_j$ into $L$ parts and solve
+\[
+ v_{q+1,j}-v_{qj}=\1_{\text{symbol at }q=j}-w_{qj},
+ \qquad\min_q v_{qj}=0
+\]
+cyclically. This parameterization is unique and exhaustive. Set
+$V_j=\max_q v_{qj}$ and $M=\max_q\sum_j v_{qj}$.
+We have $V_j\le m_j$ and $M\le L-1$. For the latter, each
+coordinate can increase from one of its minima in at most the
+preceding $L-1$ steps, and altogether there is at most one unit
+of increase per step.
+\item The capacities $C_j=b_{h_j}-A_j$ must be positive with
+$C_j\ge V_j$. Distinguish $C_j=V_j$ from $C_j>V_j$, and distinguish
+$s=M$ from $s>M$. In each step a specified next hole must be open.
+The input label is the last open hole preceding it, or zero when
+there is none. For symbol zero take the last open hole or zero if
+all are filled. A zero symbol with $f>d$ cannot occur, since the
+last hole would be inactive.
+\item Distinguish $A_j=0$ from $A_j>0$. Record a bit for each
+gap before the first active position and between consecutive active
+positions. It is one when that gap contains a full column. Such
+a column always has positive exponent. Record whether any exponent
+after the last active position is positive. These bits determine
+which formula applies, and where the first and next positive
+exponents are when needed. A term requiring a decrease outside
+the active positions is discarded. All remaining fixed positions
+contribute their top coefficient.
+\item For a term $P(a')y_i$ the coefficient at the next exponent
+$a''$ and correct label is $(-1)^{|a''|}\prod_j\binom{a'_j}{a''_j}$,
+with zero for an inadmissible lower argument. For $-x_kP(a)y_0$
+subtract $e_k$ from the lower argument, retaining the same sign
+$(-1)^{|a''|}$. In the product the overall parity reduces to
+$(-1)^{\sum_{q,j}v_{qj}}$. For positive $A_j$ the variable degree
+in $A_j$ is at most $m_j$. Indeed, rewrite each binomial using the
+difference between its arguments. The summed differences in coordinate
+$j$ are at most the number of potential increases there. When the
+lower argument is negative the appropriate zero test is made first.
+Use forward differences at $A_j=1,\ldots,m_j+1$ to express the
+result in products of $\binom{A_j-1}{e_j}$.
+\end{enumerate}
+Thus each contribution is a polynomial on a finite collection of
+patterns, with interval conditions on $C_j,s$. No upper cutoff on
+the actual weights has been imposed.
+\subsection{Integer checks used below}\label{claims}
+Put
+\[
+           W(\alpha)=D_4(\alpha)-8D_2(\alpha),\qquad
+           R(A,t)=\binom{\max(0,\min(A,t)-3)}4.
+\]
+Use the usual zero value for a binomial with nonnegative upper
+argument smaller than the lower one.
+
+\begin{claim}\label{short}
+For $r=2,3$ in \eqref{family} with $\delta=1$, the ordered pair
+$(\Del_2,\Del_4)$ is nonzero.
+\end{claim}
+
+Call the $r$ columns numbered from one the tail. For the checks
+with $r\ge4$ partition the vectors $\alpha$ by the set of holes.
+A non-hole is full, with $\alpha_j=b_j$. For $f>0$ define
+\[
+ g=\sum_{j=1}^f 2^{j-1}\1_{h_j>h_{j-1}+1},\qquad h_0=0,
+ \qquad p_*=\1_{h_f<r}.
+\]
+Thus $p_*=1$ means there is a positive full suffix. In the next
+two claims all sums keep $b,u$ fixed and include only vectors with
+$|\alpha|\le u$. A hole entry is summed from zero to one below
+its column size, subject to that bound.
+
+\begin{claim}\label{local}
+For $r\ge4$ the following bounds hold.
+\begin{enumerate}
+\item With $p_*=1$, $W$ is nonnegative. It is at least $7f$
+when $g=1$ and $f\le2$. With no holes $W=0$.
+\item With $p_*=0$ and $g\ge2$ the pointwise lower bound is
+zero except for the following adjustments.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$f$ & $g$ & bound\\
+\midrule
+2 & 2 & $-3$\\
+3 & 2 & $4$\\
+2 & 3 & $4$\\
+3 & 4 & nonnegative after summing the last hole\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item Suppose that the holes form a consecutive suffix
+($p_*=0,\ g=0$ or $1$). When $f=3$ and the third hole has a positive
+entry, $W\ge0$. For $f\ge4$, fix all hole entries after the second
+with at least one of them positive. The sum over the first two
+hole entries is nonnegative.
+\end{enumerate}
+\end{claim}
+
+The remaining sums involve a consecutive suffix of holes with
+zero entries after the second. Let $t$ be $u$ less the sum of all
+the full columns preceding this suffix. Write $A,C$ for the
+first and second column sizes of the suffix when present.
+Denote by $S_f$ the sum of $W$ for this group, varying only the
+first $\min(f,2)$ entries. If $t<0$ set $S_f=0$.
+
+\begin{claim}\label{suffix}
+When $t\ge0$ the following inequalities hold.
+\begin{align*}
+ S_1 &\ge R(A,t)+
+    \begin{cases}21&t=A,\\-3&t<A,\end{cases}\\
+ S_f &\ge R(A,t)-R(C,t-A)+\1_{f=r}-E_f\qquad(f\ge2),\\
+ E_2 &=(21A+19)\1_{C=1,\ t=A+C},\\
+ E_3 &=\1_{A\le2,\ C=1,\ t=A},\qquad E_f=0\quad(f\ge4).
+\end{align*}
+The upper limit $t\le A$ for $f=1$, or $t\le A+C$ for $f=2$,
+follows from $u\le B$.
+\end{claim}
+
+\subsection{Combining the bounds}
+First use Claim~\ref{local}. For each vector with $f=2,g=2,p_*=0$,
+the holes are the first and last positions. Decrease the full entry
+at $r-1$ by one. The resulting vectors are distinct with
+$f=3,g=2,p_*=0$, since $r\ge4$. Their bound of four pays for
+the possible loss of three.
+
+In Claim~\ref{suffix} the terms $R$ telescope on summing over $f$.
+Indeed, making the first hole full changes $t$ to $t-A$, and
+the next size is $C$. An empty group with $t<0$ gives zero on
+both sides of this cancellation. The group $f=r$ supplies one
+extra unit since $t=u>0$ there.
+
+If the loss of three in $S_1$ or the loss of one in $S_3$ applies,
+a vector with holes $r-2,r$ and both hole entries zero is available.
+For $S_1$ this follows from $u\ge B-b_r$. For $S_3$ it follows
+from $u=B-b_{r-1}-b_r$ and $b_{r-1}=1$. Its full sum is
+$B-b_{r-2}-b_r\le u$, and $g=3$. Its bound of four covers
+both possible losses.
+
+The exceptional $E_2$ needs $u=B$, $b_r=1$ and $A=b_{r-1}$.
+The last group $S_1$ supplies 21 beyond the telescoping amount.
+There are $A$ vectors with just position $r-1$ a hole, and at least
+$A$ more with positions $r-2,r-1$ the only holes. These have
+$g=p_*=1$ and give at least $7A+14A$. These groups are disjoint
+from the ones already charged. This covers $21A+19$.
+Consequently
+\[
+              \Del_4-8\Del_2=\sum_\alpha W(\alpha)>0
+                     \qquad (r\ge4).
+\]
+With Claim~\ref{short}, Lemma~\ref{zero} and the reduction in
+Section~2 this proves Theorem~\ref{result} once the claims have
+been verified.
+
+\section{Verification of the integer claims}\label{certificate}
+This section specifies the finite certificate. The files
+\texttt{walks.cpp} and \texttt{verify.py} are part of the proof.
+All sign decisions use integers.
+
+\subsection{Local coefficients}
+Use the enumeration of Section~\ref{one}. To evaluate $W$ add
+$7f$ to the sum of the active terms, using multipliers $1$ for
+$L=4$ and $-8$ for $L=2$. For a given number of holes, gap bits,
+zero bits and positive suffix bit, keep the resulting polynomial
+in the basis $\prod_j\binom{A_j-1}{e_j}$ on the positive entries.
+Each basis function is nonnegative. Check lower bounds by comparing
+the constant term to the proposed bound and every other coefficient
+to zero.
+
+Only the first four holes can be active. A capacity at active
+position $j$ needs separate values only up to $5-j$, then a
+single larger class, since $m_j\le L-d+1$. Slack at least four
+is one class. If there are more than four holes and some entry
+after the fourth is positive, the active terms are the same as
+for four holes with a positive suffix. Indeed for $d=4$ there
+is no room for a zero symbol. If all later entries are zero,
+use five holes, the fifth zero, with no gaps after the fourth.
+Each extra hole past the representative adds seven. These reductions
+account for all patterns even when $r$ is unbounded.
+
+The routine \texttt{local\_checks} makes the pointwise comparisons
+of Claim~\ref{local}. For the three-hole gap case $g=4$ it checks
+that all coefficients involving a positive degree in either of
+the first two entries are nonnegative. For consecutive holes,
+apart from the pointwise three-hole case, it checks that all
+coefficients involving positive degree after the first two are
+nonnegative. Thus in those sums a positive fixed entry outside
+the summation may be replaced by one in the polynomial, keeping
+its capacity and the remaining budget fixed. This is a lower
+bound, with the original zero bits unchanged.
+
+\subsection{Sums with one, two or three varying sizes}
+The verification uses the following three types of sums.
+\begin{itemize}
+\item For Claim~\ref{short}, sum over every set of holes and all
+entries there. All $r$ sizes are variables. For a fixed set of
+holes each remaining column is full.
+\item For the gap case in Claim~\ref{local}, fix the first two
+zero bits and capacities, and sum over the last hole entry.
+The budget variable is $u$ less the two fixed entries and all
+full entries. Negative budgets give an empty sum.
+\item For consecutive holes fix the entries after the second and
+sum over the first one or two holes, as applicable. Subtract the
+fixed entries and all full entries from $u$ to obtain the budget.
+\end{itemize}
+Write $q\le3$ for the number of varying sizes, $b'_j$ for those
+sizes and $v$ for the budget. The following generating functions
+describe the calculation at a given pattern. Use variables $X_j$
+for $b'_j$ and $Z$ for $v$. A full column contributes
+$X_jZ/(1-X_jZ)$. At a hole write the size as $A_j+C_j$.
+An exact positive capacity $c$ contributes $X_j^c$ and a lower
+bound $c$ contributes $X_j^c/(1-X_j)$. Multiply this by one for
+a zero entry. For a positive entry with degree $e$ in the binomial
+basis multiply by
+\[
+       \sum_{a\ge1}\binom{a-1}{e}(X_jZ)^a
+          =\frac{(X_jZ)^{e+1}}{(1-X_jZ)^{e+1}} .
+\]
+An exact slack $s$ gives $Z^s$. A lower bound gives $Z^s/(1-Z)$.
+Multiply the factors and sum with the template coefficients.
+The common denominator
+\[
+           (1-Z)\prod_j (1-X_j)(1-X_jZ)^5
+\]
+allows the needed evaluations by repeated prefix sums of a finite
+numerator. The routine \texttt{make\_grid} builds the numerator.
+The helper checks the additions during expansion for overflow.
+\subsection{Why finite interpolation suffices}
+For each subset $I$ of the varying coordinates put
+$K_I=\sum_{j\in I} b'_j$. On the regions used below, the signs of
+$v-K_I$ are fixed except for a possible fixed shift of $-1$.
+To see the degree bound, fix the sizes and first sum in each
+hole over its entry. An exact capacity contributes a single
+monomial in $Z$ at $b'_j-c$ when permitted. For a capacity
+lower bound $c$ and positive entry, with $D=b'_j-c\ge0$,
+the factor is
+\[
+ \sum_{a=1}^D\binom{a-1}{e} Z^a
+ =\frac{Z^{e+1}}{(1-Z)^{e+1}}-
+ Z^{D+1}\sum_{l=0}^e\binom D{e-l}\frac{Z^l}{(1-Z)^{l+1}} .
+\]
+This follows by subtracting the infinite tail and applying
+Vandermonde's identity. Zero entries and full columns just give
+tests and monomials. Each resulting term has a coefficient
+polynomial times
+\[
+                   Z^{K_I+j}(1-Z)^{-a}.
+\]
+Here $j\ge-4$ because the sum of the capacity deductions is at
+most $L$ (a lower bound $c$ in a tail term deducts at most $c-1$).
+Also $j-a\le3$. Each positive-entry factor adds at most as much
+to the shift as to the denominator exponent. Exact slack is at
+most three, and a slack lower bound of at most four adds a
+denominator factor. For $a=0$ use the indicator $v-K_I=j$.
+For $a>0$ the coefficient at $v$ is
+$\binom{v-K_I-j+a-1}{a-1}$ when $v-K_I\ge j$, and zero below.
+The polynomial expression already gives zero at intermediate
+arguments down to $v-K_I=j-a+1$. Thus for $v-K_I\ge4$ there
+is one polynomial formula, and for $v-K_I\le-5$ the result is
+zero. The total degree including the prefactor is at most
+$4+q$. Indeed each index contributes at most $e+1$ to the sum
+of prefactor degree and denominator exponent, the combined
+$e$ is at most four, and the extra slack denominator is canceled
+in the degree count by coefficient extraction. The exact equality
+case $a=0$ has prefactor degree at most four.
+
+\subsection{Regions and signs}
+For one size split at $v=b'_1$. For two sorted sizes $A\le C$,
+write $A=x,\ C=x+y$. The ordered knots are $0,A,C,A+C$.
+Use each interval and the unbounded final interval for the
+consecutive-hole checks. For the short-tail check it suffices to
+use $v=C-1$ and $C\le v\le A+C$.
+
+For three sorted sizes $A\le C\le D$ use the two parameterizations
+\[
+  (x+z,x+y+z,x+y+2z),\qquad (x,x+y,2x+y+z)
+       \quad(x,y,z\ge0).
+\]
+They correspond to $D\le A+C$ and $D\ge A+C$ respectively.
+In the first case the successive subset-sum gaps are
+$x+z,y,z,x,z,y,x+z$. In the second they are
+$x,y,x,z,x,y,x$. Take $v=D-1$ and all intervals from $D$ up
+to $A+C+D$. Always test all permutations of the sizes.
+To put $v$ in a finite interval of length $w$, write $w=c+d$
+and add $c$ to the left endpoint. For a length $x+z$ split the
+interval into one of length $x$ and one of length $z$ first.
+For an unbounded interval add a free nonnegative variable.
+
+In each region every size and each distance to a knot is a sum
+of nonnegative parameters, with a sign for the distances and
+possibly the fixed shift just noted. For each parameter test
+$0,1,2,3,4$ separately and write the remaining range as $5+t$
+for $t\in\N$. Thus each distance is fixed, at least four, or at
+most $-5$. All size tests at the capacity thresholds are fixed
+as well. The extra terms of Claim~\ref{suffix} are polynomial on
+the same regions, since the minima switch at the listed knots
+and the reserve is already a polynomial from argument three onwards.
+Invalid zero sizes and nonpositive budgets for Claim~\ref{short}
+are omitted.
+
+The routine \texttt{coefficients} evaluates the forward differences
+of total order at most $4+q$ at the origin of the remaining free
+parameters. By the degree bound these are all coefficients in
+the product binomial basis. This explains why the finite grids
+suffice.
+
+For the short tails, call the constant pair of coefficients $(x,y)$.
+The program seeks a linear functional $(x,y)+t(-y,x)$ nonnegative
+on every coefficient pair and strictly positive on the constant.
+It intersects the linear restrictions on $t$ by integer cross
+multiplication. A successful test rules out simultaneous vanishing
+of the two traces after dimension subtraction. For the other
+checks the target is a scalar lower bound, moved to the left
+side of the inequality. A nonnegative coefficient list suffices.
+
+Some lists need subdivisions. To compare two free variables,
+replace one by their sum and keep the other, and also test the
+opposite replacement. This covers both orders. To split off a
+zero value test the face and the translation by one. These
+operations on the coefficient lists use Pascal's formula,
+Vandermonde's identity and
+\[
+ \binom{x}{a}\binom{x}{b}=
+ \sum_{j=0}^{\min(a,b)}
+ \binom{a+b-j}{j}\binom{a+b-2j}{a-j}\binom{x}{a+b-j}.
+\]
+The product formula counts pairs of subsets by intersection size.
+Both children must pass every subdivision. The depth limits in
+the program return failure if a sign is still unresolved.
+
+\subsection{Replay}
+Run \texttt{sh verify.sh} in the result directory with Python 3.10
+or later and a C++17 compiler. The certificate uses 4,931 nonzero
+walk terms. The following checks pass before the separate direct
+row-insertion tests.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check & Count\\
+\midrule
+Local polynomial comparisons&38,850\\
+One varying size, initial boxes&5,240\\
+Two varying sizes in suffixes, initial boxes&156,000\\
+Short tails of length two, initial boxes&478\\
+Short tails of length three, initial boxes&62,454\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows verify Claim~\ref{short}. The other rows verify
+Claims~\ref{local} and~\ref{suffix} by the bounds above. The
+additional 358 examples use direct insertion and expansion of
+minors, independently of the walk formulas. Their role is to check
+the implementation. The finite polynomial comparisons are the
+part of the argument that covers every size.
+
+\begin{thebibliography}{2}
+\bibitem{sy}
+A. Stelzer and A. Yong, \emph{RSK as a linear operator},
+Selecta Mathematica 32 (2026), article 88.
+\url{https://doi.org/10.1007/s00029-026-01191-5}.
+\bibitem{thesis}
+A. M. Stelzer, \emph{Gr\"obner Crystal Structures: A Combinatorial
+Approach to Equivariant Homological Invariants}, PhD thesis,
+University of Illinois Urbana-Champaign, 2026, Chapter 6.
+\end{thebibliography}
+\end{document}
