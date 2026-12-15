@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Game-random paths and compatible precise forecasts}\\[6pt]
+Floris Persiau, Future work, pages 204--205
+\end{center}
+
+\paragraph{Result.}
+On a finite outcome space with rational credal polytopes, every
+game-random path has a game-random precise refinement. The forecasts
+of the refinement can all be vertices. The converse fails even for
+two outcomes with two possible intervals of strictly positive
+probabilities and a constant precise refinement.
+
+\paragraph{Definitions.}
+A history $h$ consists of successive forecast and outcome pairs.
+A test superfarthingale is a finite-valued nonnegative function $T$
+on finite histories, initially one, satisfying
+\[
+           \sum_x p(x)T(h,C,x)\le T(h)\qquad(p\in C)
+\]
+for every admissible next forecast $C$. A path is nondegenerate
+if every observed outcome has positive upper probability at its
+round. It is game-random if it is nondegenerate and all lower
+semicomputable test superfarthingales are bounded along its prefixes
+\cite[Definitions 16.1 and 17.6]{P}. A precise forecast $p$ is
+identified with $\{p\}$.
+
+\section*{1. The converse fails}
+Take outcomes in $\{0,1\}$ and write a forecast as an interval for
+the probability of one. Choose a sequence $x_1,x_2,\ldots$ such
+that the path with constant fair forecast $p_n(1)=1/2$ is game-random.
+Such sequences have full fair product measure. Indeed each test
+at these fixed forecasts is a nonnegative supermartingale starting
+at one. The probability of ever reaching level $L$ is at most $1/L$
+by the maximal inequality. There are only countably many lower
+semicomputable tests and the fair path is nondegenerate.
+
+Now specify the interval path by
+\[
+          C_n=\begin{cases}
+           [1/2,3/4],&x_n=0,\\
+           [1/4,1/2],&x_n=1 .
+          \end{cases}
+\]
+The fair forecast belongs to each interval, even as a vertex.
+Nevertheless there is a computable test that doubles each round.
+On the first interval stake the entire capital on zero at multiplier
+two, and on the second stake it on one at multiplier two. Pay zero
+on a loss and keep the capital unchanged on all other forecasts.
+The upper probability of the indicated event is $1/2$ in either
+case, so this is a test on the whole history space. Recognition of
+the rational intervals is decidable. The capital on the specified
+path is $2^n$ after $n$ rounds. This path is not game-random.
+
+The test sees the forecast before the outcome. The example uses
+the quantifier over arbitrary paths. It imposes no requirement that
+the interval sequence be computable from preceding observations.
+
+\section*{2. Every game-random path admits a precise refinement}
+Let $O$ be the optimal lower semicomputable test of
+\cite[Theorem 17.26]{P}. It dominates each lower semicomputable
+test up to a fixed multiplicative constant on nondegenerate
+histories. For a history $h=((C_i,x_i))_{i\le n}$ form the finite set
+$R(h)$ of precise histories $v=((\{p_i\},x_i))_{i\le n}$ in which
+each $p_i$ is a vertex of $C_i$ and $p_i(x_i)>0$.
+This set is computable from the rational descriptions by finite
+linear programming. It is nonempty exactly for nondegenerate $h$.
+Define
+\[
+ T(h)=\begin{cases}
+          \min_{v\in R(h)}O(v),& R(h)\ne\varnothing,\\
+          0,&R(h)=\varnothing .
+       \end{cases}
+\]
+This is lower semicomputable by taking minima of simultaneous
+increasing rational approximations. It starts at one.
+
+A degenerate history has only degenerate extensions. Otherwise
+choose $v$ attaining the minimum at $h$. For each vertex $p$ of
+the next forecast $C$, every outcome with $p(x)>0$ permits the
+extension $(v,\{p\},x)$ in $R(h,C,x)$. Hence
+\[
+       \sum_x p(x)T(h,C,x)\le
+       \sum_x p(x)O(v,\{p\},x)\le O(v)=T(h).
+\]
+Linearity extends this to all $p\in C$. Thus the minimum construction
+takes any lower semicomputable test to another such test.
+
+\paragraph{Consistency across lengths.}
+A bound on the terminal capital alone would not ensure that the
+minimizing histories have bounded earlier capital. To remedy this,
+for each $k\ge1$ put
+\[
+ S_k(v)=\begin{cases}
+ 2^k,&O(w)>2^k\text{ for some prefix }w\text{ of }v,\\
+ \min\{O(v),2^k\},&\text{otherwise}.
+ \end{cases}
+\]
+The prefix includes $v$ itself. This is uniformly lower
+semicomputable. Approximate the minimum from below and raise it
+to $2^k$ as soon as a strict crossing is certified. After a crossing
+the capital is constant. At a node without a crossing it equals
+$O$ and its children are bounded by the corresponding values of $O$.
+Thus every $S_k$ is a test. So is
+$S=\sum_{k\ge1}2^{-k} S_k$. It starts at one, is lower
+semicomputable and is finite at each finite history, since only
+finitely many levels have been crossed there.
+
+Apply the minimum construction with $S$ in place of $O$ to the
+given game-random path. The resulting minima are bounded by some
+$M$ at every length. Pick an integer $K>M$. Any minimizing precise
+history must have $O\le2^K$ at every prefix, since crossing this
+level would give $S\ge K$ from the first $K$ terms alone.
+The tree of nondegenerate precise vertex refinements with that
+prefix bound is finitely branching and has nodes of every depth.
+K\"onig's lemma gives an infinite branch. It is game-random by
+optimality of $O$. No computability of the selected branch is
+asserted. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{P} F. Persiau, \emph{Imprecise Probabilities in Algorithmic
+Randomness}, doctoral dissertation, Ghent University, 2024,
+Chapters 16--17 and Future work, pp.~204--205.
+\end{thebibliography}
+\end{document}
