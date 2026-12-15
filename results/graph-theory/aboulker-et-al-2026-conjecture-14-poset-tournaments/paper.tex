@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Poset tournaments of clique number two and unbounded
+dichromatic number}
+\author{Aboulker et al., Conjecture 14 \quad / \quad 291}
+\date{}
+\begin{document}
+\maketitle
+
+For a tournament $T$ and a total order $L$, its backedge graph
+$B(T,L)$ has an edge for each arc pointing backwards in $L$.
+The tournament clique number $\vec\omega(T)$ is the minimum clique
+number of this graph over all orders. The dichromatic number
+$\vec\chi(T)$ is the least number of acyclic classes in a vertex
+partition. By [1, Section 5], $T$ is a poset tournament if some
+ordering makes its forward arcs a transitive relation.
+
+\begin{theorem}
+There are poset tournaments with $\vec\omega(T)=2$ and arbitrarily
+large $\vec\chi(T)$.
+\end{theorem}
+
+\begin{proof}
+Let $C$ be any finite poset given as the intersection of two
+strict total orders $L$ and $M$. Write $H$ for its undirected cover
+graph. Thus $xy$ is an edge of $H$ if one point lies strictly below
+the other in $C$ with no point strictly between them.
+
+Start with all arcs forward in $M$ and reverse precisely the edges
+of $H$, obtaining $T$. Then $B(T,M)=H$. Since a three-element chain
+cannot have its extreme elements in a cover relation, $H$ has no
+triangle. Thus $\vec\omega(T)\le2$.
+
+Now read the same tournament in order $L$. For $x<_L y$,
+\[
+ x\to_T y \quad\Longleftrightarrow\quad
+ x<_C y\ \text{and there exists }z\text{ with }x<_C z<_C y .
+\]
+Indeed a disagreement of the orders makes the pair incomparable, so
+its arc is unchanged from $M$. An agreement makes it comparable, and
+its arc is reversed exactly for a cover. The displayed relation is
+transitive, since the middle element of two successive comparisons
+is strictly between their endpoints. Hence $T$ is a poset tournament.
+
+Orient $H$ upwards in $C$. On any acyclic class $S$ of $T$, this
+orientation of $H[S]$ has no directed two-edge path. Otherwise for
+successive covers $x<_C y<_C z$ in $S$, the arcs of $T$ include
+$y\to x$, $z\to y$ and $x\to z$, a directed triangle. Thus $H[S]$
+is bipartite. Vertices of positive outdegree in this orientation
+form one independent set, and the remaining vertices form another.
+Consequently
+\[
+ \chi(H)\le2\vec\chi(T).
+\]
+
+By Chen, Pach, Szegedy and Tardos [2, Corollary 4], two-dimensional
+posets have cover graphs of unbounded chromatic number. They give a
+lower bound of order $\log n/(\log\log n)^2$ on examples of size $n$.
+Applying the construction to these posets gives unbounded
+$\vec\chi(T)$. When $\chi(H)>2$, the tournament cannot have clique
+number one, since an order with no backedge would be acyclic.
+\end{proof}
+
+The dimension-two input is the poset $C$. The forward relation for
+$L$ consists of its comparable noncover pairs. No bound on the
+dimension of this latter poset is used. Thus the construction is
+consistent with the bounded-dimension result of [1].
+
+\begin{enumerate}
+\item P. Aboulker et al.,
+\href{https://arxiv.org/abs/2606.07748v1}{\emph{Decomposing tournaments
+into comparability graphs}}, 2026, Section 5, Conjecture 14.
+\item X. Chen, J. Pach, M. Szegedy and G. Tardos,
+\href{https://www.renyi.hu/~tardos/mario.pdf}{\emph{Delaunay graphs
+of point sets in the plane}}, Corollary 4.
+\end{enumerate}
+\end{document}
