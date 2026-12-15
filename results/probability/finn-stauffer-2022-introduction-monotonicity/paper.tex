@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\title{Increasing either rate can favor type 1 in first passage percolation with conversion}
+\author{A counterexample to the general monotonicity question of Finn and Stauffer}
+\date{}
+\begin{document}
+\maketitle
+In the model of Finn and Stauffer, type 1 spreads to each vacant
+neighbor at rate 1 and converts to type 2 at rate $\rho$. Type 2
+spreads to each vacant or type-1 neighbor at rate $\lambda$ and is
+permanent. Start type 1 at $x$ only. Write $s(\lambda,\rho)$ for the
+probability that type 1 never disappears.
+\begin{theorem}
+There is a single simple connected infinite graph of bounded degree
+on which, for $m=10^{24}$,
+\[
+ s(m^{-4},m^{-18})<0.01,\qquad
+ s(m^{-2},m^{-18})>0.99,\qquad
+ s(m^{-4},m^{-16})>0.99 .
+\]
+\end{theorem}
+
+\section*{The graph}
+Set $T=m^5$, $N=m^4$, $L=m^{1/8}=1000$ and $a=1/L$.
+Join $x$ to $y$ by two paths with disjoint interiors. The long
+path has $T$ edges. The short one has a single edge $xu$, then
+a path of $N$ edges from $u$ to $z$, then one edge $zy$.
+Attach $m^{21}$ distinct pendant leaves to $u$ and $m^{25}$ to $z$.
+Finally make $y$ the root of an infinite binary tree, disjoint
+from the finite part except at $y$. There are no further edges.
+This fixes the graph for all three choices of rates. Finite maximum
+degree gives nonexplosion, for example by comparison of the number
+of transitions with a linear birth process.
+
+Call the first pair of rates the low case and the other two the
+high cases. At the low rates $\lambda\rho=m^{-22}$ and at either
+high pair $\lambda\rho=m^{-20}$. Always
+$m^{-4}\le\lambda\le m^{-2}$ and $\rho\le m^{-16}$.
+
+\section*{Conversion due to pendant leaves}
+Suppose a vertex with $d$ pendant leaves first becomes type 1.
+The intrinsic time to conversion through a leaf, measured from
+that instant, is the minimum over the leaves of independent sums
+\[
+ X+Y+Z,\qquad X\sim{\rm Exp}(1),\quad Y\sim{\rm Exp}(\rho),
+       \quad Z\sim{\rm Exp}(\lambda).
+\]
+Here and below the exponential parameter is a rate. These are the
+times to occupy the leaf, convert it, and send type 2 back. The
+leaves start vacant and have no other neighbors. If the center
+converts or is overtaken earlier, it is type 2 even sooner.
+Until then these clocks give exactly the possible returns.
+
+In the low case, the chance of a return at $u$ within $L$ is at
+most $m^{21}\rho\lambda L^3=L^3/m$, by requiring each of the
+three times to be at most $L$. In a high case at $u$, and in
+every case at $z$, $d\rho\lambda\ge m$. The chance of no return
+within $a$ is at most
+\[
+ (1-\rho\lambda a^3/216)^d
+ \le e^{-m a^3/216}\le216/(m a^3).
+\]
+Indeed require all three times to be at most $a/3$ and use
+$1-e^{-w}\ge w/2$ for $0\le w\le1$. In these rapid-conversion
+cases the chance to send type 1 along a specified next edge before
+the center turns to type 2 is at most
+\begin{equation}
+ a+216/(m a^3). \label{rapid}
+\end{equation}
+This bounds the probability that its rate-one clock rings before
+$a$, plus that of no return. The same bound controls the union of
+these two exceptional events.
+
+\section*{Path estimates}
+For each directed edge use independent type-1 and type-2 passage
+times starting when the source first acquires that type. A type-1
+passage is canceled if the source converts first. One attempt per
+type suffices since a target never becomes vacant again.
+Use independent conversion times at the vertices.
+These variables can be assigned before the process starts.
+
+The following estimates refer only to the two finite paths. Their
+combined exceptional probability is bounded by
+\begin{equation}
+ R=2T\,2^{-L}+4/T+4/N+6T^2m^{-16}
+      +2Lm^{-2}+\frac{2q}{1-q},\qquad q=6Lm^{-2}.
+ \label{errors}
+\end{equation}
+Here are the events required.
+\begin{enumerate}
+\item All forward type-1 passage times from $x$ toward $y$ on the
+two paths are at most $L$. Their number is at most $2T$ and
+$e^{-L}\le2^{-L}$. The sum on the long path is between $T/2$
+and $3T/2$ by Chebyshev's inequality, except with probability
+at most $4/T$.
+\item The sum of the forward type-2 passage times from $u$ to $z$
+is at least $N/(2\lambda)>3T$, except with probability $4/N$
+by the same inequality.
+\item No vertex of either path, including the endpoints and $u,z$,
+has its own spontaneous conversion delay at most $3T$.
+The failure probability is at most $6T^2m^{-16}$. This requirement
+does not apply to the pendant leaves.
+\item The type-2 time from $u$ back to $x$ exceeds $2L$.
+Along each of the paths from $x$ to $y$ on the long side and
+from $u$ to $z$ on the short side, every forward prefix of $j$
+type-2 passage times has sum greater than $2Lj$ for $j\ge1$.
+For independent rate-$\lambda$ exponentials the chance that the
+sum is at most $2Lj$ is at most
+$(2Lj\lambda)^j/j!\le (2eL\lambda)^j\le q^j$, by a simplex volume
+bound. Summing and bounding the single reverse time gives the last
+two terms in \eqref{errors}.
+\end{enumerate}
+No independence between these requirements is needed.
+The prefix estimates mean that, once the first type-1 step has
+succeeded on a path, type 2 following from the start cannot interrupt
+further forward steps before $3T$ in the absence of an attack from
+the far end. Indeed the vertex at distance $j\ge1$ sends type 1 on
+by elapsed time $(j+1)L\le 2jL$ if its predecessors succeeded, and
+type 2 from the starting vertex needs more than $2jL$ even if it
+starts there immediately. All interior vertices of the two indicated
+segments have degree two.
+
+\section*{First arrival at the tree}
+Under the path requirements $x$ sends type 1 along both first edges
+within $L$. No return from $u$ can prevent this, and the long
+path has no spontaneous conversion in the relevant time.
+
+In the low case also require no early return at $u$ through its
+leaves within $L$. Thus type 1 takes the first step from $u$ toward
+$z$, and the prefix estimates give type-1 arrival at $z$ by
+$(N+1)L<T/8$. The opposite end cannot interfere, since the long
+path needs at least $T/2$ for type 1 and more than $2LT$ for
+type 2 from $x$. At $z$ require a return by time $a$ after occupation
+and the type-1 time on $zy$ greater than $a$. Finally require the
+type-2 time on $zy$ at most $T/8$, which fails with probability
+$e^{-\lambda T/8}\le8/m$. Then type 2 occupies $y$ before the
+long path arrives. Only a finite graph is available to type 1 and
+each occupied vertex has finite conversion delay almost surely.
+This gives
+\[
+ s(m^{-4},m^{-18})\le R+L^3/m+a+216/(ma^3)+8/m<0.01.
+\]
+
+In each high case require the rapid return and delayed forward
+type-1 clock at $u$ as in \eqref{rapid}. Type 1 never enters the
+segment toward $z$ from $u$. Type 2 needs more than $3T$ to cross
+that segment. Along the long path type 1 reaches $y$ by $3T/2$,
+since the only possible attack from behind starts at $x$ and is
+too slow by the prefix estimates. Thus the probability that $y$
+is first occupied by type 1 is at least
+$1-R-a-216/(ma^3)$.
+
+\section*{Survival after arrival}
+Condition only on the process history up to first occupation of
+$y$ by type 1, with its tree descendants vacant. By the strong
+Markov property it suffices to give a uniform survival bound from
+any such state. In the tree each vertex, including $y$, has at
+most four neighbors. From the instant a tree vertex first becomes
+type 1, it can be guaranteed to send that type to both children
+if the two forward rate-one times are at most $L$, its conversion
+delay exceeds $L$, and no incoming type-2 arrow occurs in that
+time. Use independent rate-$\lambda$ Poisson arrows on each
+incoming directed edge, including arrows whose sources are not
+yet type 2. Such arrows have no effect unless the source is type 2.
+
+These sufficient tests can be assigned independently at the
+vertices. More explicitly, on first occupation by type 1 start
+fresh independent incoming type-2 clocks at that target, one per
+neighbor, by memorylessness. Use fresh outgoing type-1 clocks and
+a fresh conversion delay there. The sets of variables for different
+tests are disjoint. A child in the binary tree can only be reached
+from above until it is first occupied. Thus an infinite line of
+successful tests from $y$ implies survival. The failure probability
+of a test is at most
+\[
+ r=2\cdot 2^{-L}+(m^{-16}+4m^{-2})L .
+\]
+After independent thinning to success probability $1-r$, the
+extinction probability for the resulting binary branching process
+is the smaller root of $p=r+(1-r)p^2$, namely $r/(1-r)$.
+Hence in each high case survival has probability at least
+\[
+ 1-R-a-216/(ma^3)-r/(1-r)>0.99 .
+\]
+This proves both comparisons on the same graph. \hfill$\square$
+
+\paragraph{Source.} T. Finn and A. Stauffer,
+\emph{Coexistence in competing first passage percolation with conversion},
+\href{https://doi.org/10.1214/22-AAP1792}{Annals of Applied Probability
+32 (2022), 4459--4480}, Introduction.
+\end{document}
