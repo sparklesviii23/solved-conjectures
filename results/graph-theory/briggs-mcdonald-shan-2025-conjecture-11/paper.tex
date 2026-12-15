@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\title{Labelled perfect matchings, degree sequences and directed switches\\
+\large Conjectures 11 and 12 of Briggs, McDonald and Shan}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A degree-sum test detects the number of matching edges between a prefix
+and a disjoint suffix. A parity argument supplies one exceptional test.
+The resulting inequalities give a greedy sequence of switches and imply
+antisymmetry of the realization preorder.
+\end{abstract}
+
+For a perfect matching $M$ of the ordered set $[n]$, write $M(i)$ for the
+partner of $i$. A weakly decreasing degree list realizes $M$ if some
+simple graph on $[n]$ has this list in label order and contains $M$.
+Write $N\preceq M$ when every list realizing $M$ realizes $N$.
+On $a<b<c<d$ the allowed directed switches move to the right in
+\[
+ \{ab,cd\}\quad\longrightarrow\quad\{ac,bd\}
+ \quad\longrightarrow\quad\{ad,bc\},
+\]
+including the direct move from the first to the last. Define
+\[
+ R_M(p,q)=\#\{i\le p:M(i)>q\}\qquad(0\le p,q\le n).
+\]
+
+\begin{theorem}
+For every even $n\ge2$ the following are equivalent:
+\begin{enumerate}
+\item $N\preceq M$.
+\item $R_N(p,q)\ge R_M(p,q)$ for all $p,q$.
+\item A finite sequence of directed switches takes $M$ to $N$.
+\end{enumerate}
+In particular $\preceq$ is a partial order.
+\end{theorem}
+
+\section{Extracting the inequalities}
+It suffices to treat $p\le q$, since
+$R_M(p,q)-R_M(q,p)=p-q$ by symmetry of the partner matrix.
+Let $A=[p]$, $B=(p,q]\cap\mathbb Z$ and $C=(q,n]\cap\mathbb Z$.
+Write $b=|B|$ and $r=R_M(p,q)$.
+For any realization of $M$ with degrees $d_i$ one has
+\begin{equation}\label{test}
+ \sum_{i\in A}d_i-\sum_{i\in C}d_i
+ \ \le\ p(q-1)-|C|+r .
+\end{equation}
+Indeed, edges inside $A$ and between $A,B$ contribute at most
+$p(p-1)+pb$. Edges from $A$ to $C$ cancel. The matching requires
+$|C|-r$ incidences in $C$ on edges within $C$ or from $B$ to $C$,
+each subtracting one.
+
+If $r=0$ there is nothing to show. For $r>0$ construct an equality
+case with nonincreasing degrees as follows. Include $M$, all edges
+inside $A$, and all edges between $A$ and $B$. Each vertex of $A$
+whose partner is outside $C$ also joins the first vertex of $C$.
+The resulting degrees on $A$ are all $q$. On $C$ the first degree
+is $1+p-r\le p$, and all others are one.
+
+Vertices of $B$ have degree $p+1$ except those partnered into $A$,
+which have degree $p$. Call the latter set $Z$. Only edges within
+$B$ will be added. None initially joins a vertex of $Z$ to another
+vertex of $B$.
+\begin{itemize}
+\item If $|Z|$ is even, pair its vertices. If $b=1$, the single
+degree already fits between the two adjacent blocks.
+\item Suppose $|Z|$ is odd and $b\ge2$. If some vertex of $Z$
+is not first in $B$, leave one such vertex out, pair the other
+vertices of $Z$, then join the omitted vertex to the first vertex of
+$B$. This gives $p+2$ at the first vertex and $p+1$ elsewhere in $B$.
+\item If $Z$ consists of just the first vertex and $b\ge3$, join it
+to the next two vertices. The first three degrees in $B$ are now
+$p+2$, with the rest $p+1$.
+\end{itemize}
+All new degrees in $B$ lie between $p$ and $q$, and the list is
+nonincreasing. These choices do not affect \eqref{test}. Since this
+list must realize $N$, its equality for $M$ and its bound for $N$
+give $R_N(p,q)\ge r$.
+
+The sole exception is $b=2$ with $p+1$ partnered into $A$ and $p+2$
+partnered into $C$. Here
+$R_M(p,p+1)=R_M(p+1,p+2)=r$.
+Both tests have middle size one, so both counts for $N$ are at least
+$r$. If $R_N(p,p+2)<r$, it must equal $r-1$. The tests then force
+$p+2$ to be partnered into $A$ and $p+1$ into $C$ in $N$.
+In both matchings exactly one edge joins $A$ to $B$.
+Hence $p-1-r$ and $p-1-(r-1)$ would both count twice the number
+of internal edges of $A$ in the respective matchings. This is impossible.
+This proves the second condition.
+
+\section{Constructing the switches}
+Assume the second condition. If the first vertex has the same partner
+in both matchings, remove this common pair and keep the induced order.
+All inequalities persist. Indeed each new prefix is the restriction
+of an old prefix and the removed pair contributes equally to both counts.
+Any switches on the remaining labels can be performed in the original order.
+
+Otherwise let $j=M(1)$ and $k=N(1)$. The first-row inequalities give
+$j<k$. Choose the least index $\ell$ with
+\[
+ j<M(\ell)\le k,\qquad m=M(\ell).
+\]
+It exists since $k$ has a partner. The indices $1,j,\ell,m$ are
+distinct. Replace $1j,\ell m$ by $1m,j\ell$ to get $M'$.
+This is a permitted switch. The three possible orders after the first
+vertex are $\ell<j<m$, $j<\ell<m$, and $j<m<\ell$.
+In these cases the move is respectively crossing to nested, disjoint
+to nested, and disjoint to crossing.
+
+Let $D=R_N-R_M$, a symmetric nonnegative array. Interchanging the
+partner values at indices $1,\ell$ and then at indices $j,m$ gives
+\[
+ R_{M'}-R_M=\one_{\mathcal R}+\one_{\mathcal R^\top},
+ \qquad
+ \mathcal R=\{(p,q):1\le p<\ell,\ j\le q<m\}.
+\]
+On $\mathcal R$, none of the first $p$ partner values in $M$ lies in
+$(q,k]$, whereas the first one in $N$ does. Thus
+$D(p,q)\ge D(p,k)+1\ge1$. Symmetry gives this on the transpose as well.
+
+On the overlap take $j\le p\le q<\min(\ell,m)$, using symmetry.
+For every $p<t\le q$, $M(t)>k$. In fact a partner in $(j,k]$ violates
+minimality of $\ell$ at $t$, and a partner at most $j$ violates it at
+$M(t)$ since $M(M(t))=t\in(j,k]$ and $j<\ell$. Therefore
+\[
+ D(q,q)-D(p,q)
+ =\sum_{p<t\le q}(\one_{\{N(t)>q\}}-\one_{\{M(t)>q\}})\le0 .
+\]
+But $D(q,q)$ is positive by the rectangle bound, and it is even
+because each diagonal count has the parity of $q$. This gives the two
+units required on the overlap.
+
+It follows that $R_N\ge R_{M'}$. The partner of vertex one has strictly
+increased and has not passed $k$. Repetition reaches $k$, after which
+the common pair can be removed. Induction completes the construction.
+
+\section{Converse and antisymmetry}
+For completeness, a switch preserves realizability in the indicated
+direction, as in Lemma 10(b) of the source. It suffices to check a
+one-step move in the displayed chain. If both new edges are present,
+keep the graph. If neither is present, exchange the two old edges for
+the two new ones. If just one is missing, write it as $uw$, choosing
+the orientation such that the old partner $v$ of $w$ satisfies $u<v$.
+For the first move use $(u,w)=(a,c)$ or $(b,d)$, and for the second
+use $(a,d)$ or $(c,b)$. Since $d_u\ge d_v$ and $w$ is a neighbor
+of $v$ but not of $u$, comparison of their neighborhoods outside
+$\{u,v\}$ gives a neighbor $x$ of $u$ not adjacent to $v$ there.
+Replace $ux,vw$ by $uw,vx$. Degrees are preserved and neither removed
+edge is required by the new matching.
+
+Finally equality of the count arrays determines every partner, since
+$R_M(p,q)-R_M(p-1,q)=\one_{\{M(p)>q\}}$. This proves antisymmetry.
+\hfill$\square$
+
+\paragraph{Source.} J. Briggs, J. McDonald and S. Shan,
+\emph{Degree sequences realizing labelled perfect matchings} (2025),
+Section 5, switches on p.~12 and Conjectures 11 and 12 on p.~15.
+\end{document}
