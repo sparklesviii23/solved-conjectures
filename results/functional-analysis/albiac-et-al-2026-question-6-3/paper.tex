@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\delta}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Strong Schur estimates for Lipschitz free $p$-spaces over metric spaces\\
+\large Albiac, Ansorena, B\'ima and C\'uth, Question 6.3}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $0<p<1$ every real Lipschitz free $p$-space over an ordinary
+metric space has the strong Schur $p$-property. A sequence of finite
+molecular representations splits, up to a small error, into a fixed
+number of moving point masses and a remainder whose molecules have
+small coefficients or short lengths. The latter part has an
+asymptotic lower $p$-estimate. A reduction to finitely many points
+prevents interference between the two parts. At $p=1$ the result
+for spaces with the Schur property follows from the 3-Schur estimate
+for purely 1-unrectifiable spaces.
+\end{abstract}
+
+\section{Statement and notation}
+For a pointed metric space $(M,d,0)$ use the real free $p$-space
+$\F_p(M)$ of [1]. Write $\dd_0=0$ and
+$m_{xy}=(\dd_x-\dd_y)/d(x,y)$ for distinct points. For a finite vector
+$a$ its quasi-norm is given by
+\begin{equation}\label{atomic}
+ \|a\|_p^p=\inf\left\{\sum_j |c_j|^p:
+                   a=\sum_j c_j m_{x_jy_j}\right\}
+\end{equation}
+over finite representations. Indeed this construction gives the
+universal property by linearization and the $p$-triangle inequality.
+It dominates the free Banach norm $\|\cdot\|_1$ and the point map
+is an isometry. Write $a$ also as a signed measure of total mass
+zero, including the balancing mass at $0$. Use $\|a\|_{\rm TV}$ for
+the sum of its absolute point masses. The completion in \eqref{atomic}
+is understood.
+
+\begin{theorem}\label{main}
+Let $0<p<1$. For any metric space $M$ there is $c>0$ such that
+every infinite $\Delta$-separated sequence of unit vectors in
+$\F_p(M)$ has a subsequence $(u_i)$ with
+\[
+ \left\|\sum_i a_i u_i\right\|_p\ge
+ c\Delta\left(\sum_i |a_i|^p\right)^{1/p}
+\]
+for all finitely supported real coefficients. In particular
+$\F_p(M)$ has the strong Schur $p$-property.
+\end{theorem}
+Indeed the upper estimate has constant one by the $p$-triangle
+inequality, so Definition 2.5 in [1] applies with
+$K\ge\max(1,c^{-p/2})$. It is enough to prove the theorem for
+bounded complete metric spaces. Completion leaves the free space
+unchanged. The bounded reduction for free $p$-spaces and isomorphism
+invariance of the strong property are recalled in [1, proof of
+Theorem 5.6 and text following Definition 2.5]. Throughout the proof
+the base distance satisfies the ordinary triangle inequality. The
+assertion does not extend by this proof to general $p$-metrics.
+
+\section{Two estimates for finite vectors}
+For a vector supported on at most $k$ points including the base
+point,
+\begin{equation}\label{few}
+ \|a\|_1\le\|a\|_p\le k^{1/p-1}\|a\|_1 .
+\end{equation}
+In fact the Banach norm is intrinsic to those points by real
+Lipschitz extension. The unit ball there is the convex hull of
+molecules in dimension at most $k-1$, so at most $k$ terms suffice
+by Carath\'eodory's theorem. Apply the scalar power mean inequality.
+
+We include a metric subset bound to make the uniformity in the
+size of a finite support explicit.
+\begin{lemma}\label{subset}
+Let $0\in S\subset M$ and let $a$ be a finite vector on $S$. Then
+\[
+ \|a\|_{\F_p(S)}\le C\|a\|_{\F_p(M)},\qquad C=64 .
+\]
+In particular a map $S\to X$ into a $p$-Banach space, vanishing at
+zero and of Lipschitz constant $L$, acts on these finite vectors
+with norm at most $CL$ measured in the ambient space.
+\end{lemma}
+\begin{proof}
+View a representation in \eqref{atomic} as a finite flow, with signed
+edge amounts $q_e=c_e/d_e$, divergence $a$ and cost
+$\sum_e |q_e|^p d_e^p$. It suffices to consider forests. Combine
+parallel edges and, on any undirected cycle, add a scalar circulation
+without changing divergence. Between successive zeros of the
+varying edge amounts the cost is concave. On the interval containing
+the original flow a finite endpoint has cost no greater than the
+original, using divergence of cost at infinity for an unbounded
+interval. Delete the resulting zero edges and repeat.
+
+In each tree with nonzero divergence call the support vertices
+terminals. Trees with zero divergence can be dropped. Use tree
+distance $d_T$ with edge lengths $d_e$. It dominates $d$ and
+agrees with it on edges. There is a random map $R$ to the terminals
+fixing them with
+\[
+ {\mathbb E}d_T(Rx,Ry)\le64d_e
+ \quad\text{for each edge }e=xy .
+\]
+Here is a construction. Root the tree and write $r_x$ for the
+distance to the closest terminal. For $r_x>0$ put $x$ in the layer
+$L\le r_x<2L$ with $L=2^{k+U}$, where $U$ is uniform on $[0,1)$
+and $k$ is integral. For each layer use a grid of spacing $L$ on
+the root distance axis with an independent uniform shift. Cut edges
+of the whole tree that cross a grid level. In each resulting component
+meeting the layer choose a representative in that layer and send
+all its layer vertices to a closest terminal of the representative.
+Each component has diameter at most $2L$, since a path within it
+passes through the common ancestor and stays within a single depth
+band. Thus $d_T(x,Rx)\le4r_x$.
+
+For an edge of length $l$ put $r=\max(r_x,r_y)$. If $r\le2l$ the
+image distance is at most $l+8r\le17l$. Otherwise the probability
+of different layers is at most
+$\log_2(r/(r-l))\le 3l/r$. Conditional on a common layer, the
+probability of a separating grid cut is at most $l/L\le2l/r$.
+Without either event the images agree, and always their distance
+is at most $l+8r$. This proves the claimed expectation estimate.
+Project the flow. Divergence is unchanged on the terminals.
+By concavity the expected new cost is at most $64^p$ times the
+old cost. Taking an infimum proves the lemma.
+\end{proof}
+
+\section{Small coefficients and short edges}
+For a sequence of finite vectors $w_n$ consider the condition that
+there are finite representations
+\begin{equation}\label{small}
+ w_n=\sum_j c_{nj}m_{x_{nj}y_{nj}},\quad
+ \sup_n\sum_j|c_{nj}|^p<\infty,\quad
+ \max_j\min\{|c_{nj}|,d(x_{nj},y_{nj})\}\longrightarrow0.
+\end{equation}
+An empty maximum is zero. This condition is preserved by multiplying
+by bounded scalars and by linearizing a pointed contraction of metric
+spaces. For the latter, each nonzero coefficient is multiplied by
+the ratio of the new length to the old one.
+
+\begin{lemma}\label{split}
+In a bounded metric space suppose \eqref{small} holds and $v_n$
+have uniformly bounded support sizes and uniformly bounded total
+variations. Then
+\[
+ \|v_n+w_n\|_p^p-\|v_n\|_p^p-\|w_n\|_p^p\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+The difference is nonpositive. Pass to a subsequence realizing its
+lower limit. The $v_n$ have bounded $p$-norm by \eqref{few}.
+Choose finite representations
+\[
+ v_n+w_n=\sum_{j\ge1} b_{nj} m_{s_{nj}t_{nj}},\qquad
+ \sum_j|b_{nj}|^p\le \|v_n+w_n\|_p^p+1/n\le B ,
+\]
+in decreasing order of absolute coefficient, padded with zeros.
+By diagonal extraction assume that for each $j$ the absolute
+coefficients converge to $\beta_j$ and lengths to $l_j$.
+Then $\sum_j\beta_j^p\le B$, and $m\beta_{m+1}^p\to0$ by
+monotonicity and summability.
+
+For fixed $m$ let $a_{nm}$ consist of the first $m$ terms with
+$l_j>0$, meaning that among indices $1,\ldots,m$ we retain exactly
+those with positive limiting length. Put $z_{nm}=v_n-a_{nm}$.
+For fixed $m$ the variation of $z_{nm}$ stays bounded as $n\to\infty$,
+because the retained lengths are bounded away from zero. We claim
+\begin{equation}\label{residual}
+ \limsup_n\|z_{nm}\|_1\le B\beta_{m+1}^{1-p}.
+\end{equation}
+
+Take real $1$-Lipschitz functions $f_n$ norming $z_{nm}$ in the
+Banach norm. Modify their values by a nondecreasing contraction
+of the real line as follows. Mark the intervals between the endpoint
+values of each omitted term among $1,\ldots,m$ with $l_j=0$.
+For a fixed $\theta>0$ also mark the endpoint intervals from
+\eqref{small} with $|c_{nj}|>\theta$. There are uniformly finitely
+many such terms for fixed $\theta$, all of lengths tending to zero.
+Hence the union $U_n$ of the marked intervals has length tending
+to zero. Compose $f_n$ with
+\[
+ t\longmapsto\int_0^t {\bf 1}_{\mathbb R\setminus U_n}(s)\,ds .
+\]
+The modified function is constant across every marked pair and
+changes the evaluation on $z_{nm}$ by $o(1)$ by the variation bound.
+In the representation of $z_{nm}$ by the omitted terms minus $w_n$,
+the remaining terms beyond $m$ cost at most
+$\sum_{j>m}|b_{nj}|\le B|b_{n,m+1}|^{1-p}$ in this evaluation.
+The remaining terms of $w_n$ cost at most
+$\theta^{1-p}\sup_n\sum_j|c_{nj}|^p$. First let $n\to\infty$ and
+then $\theta\downarrow0$. This gives \eqref{residual}.
+
+If $v_n$ use at most $k$ support points counting the base point,
+\eqref{few} yields
+\[
+ \limsup_n\|z_{nm}\|_p\le
+ B(k+2m)^{1/p-1}\beta_{m+1}^{1-p}\longrightarrow0
+ \quad(m\to\infty).
+\]
+Here the final limit uses $p<1$. The retained terms represent
+$v_n-z_{nm}$, the complementary ones $w_n+z_{nm}$. Thus
+\[
+ \|v_n\|_p^p+\|w_n\|_p^p\le
+ \|v_n+w_n\|_p^p+1/n+2\|z_{nm}\|_p^p .
+\]
+Taking the limits in that order proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{blocks}
+If \eqref{small} holds and $\|w_n\|_p^p\ge b>0$ then some subsequence
+satisfies
+\[
+ \left\|\sum_i a_i w_{n_i}\right\|_p^p\ge (b/2)\sum_i|a_i|^p .
+\]
+\end{corollary}
+\begin{proof}
+Choose the indices successively. At stage $i$, apply
+Lemma~\ref{split} to adding $a_iw_n$, $|a_i|\le1$, to any sum of the
+already chosen vectors with coefficients bounded by one. The error
+is uniformly at most $b2^{-i-1}$ for all sufficiently large $n$.
+Otherwise a sequence of offending choices satisfies exactly the
+hypotheses of the lemma, since the earlier supports are fixed and
+finite. Sum the errors for coefficients with $\sum|a_i|^p=1$
+and use homogeneity.
+\end{proof}
+
+\section{A fixed number of moving points}
+Consider tuples $(x_n^a)_{a\in I}$ with a fixed finite label set
+$I$ including a label for $0$. Pass to a subsequence so that
+\[
+ d(x_n^a,x_n^b)\to D(a,b),\qquad
+ d(x_i^a,x_j^b)\to B(a,b)\quad(i<j,\ i\to\infty)
+\]
+uniformly over later $j$ in this subsequence. For the latter use
+infinite Ramsey on pairs with successively finer finite bins for
+the bounded distance arrays, then take a diagonal subsequence.
+The array $B$ need not be symmetric. Merge labels with $D(a,b)=0$
+using a common representative, preserving $0$. If $B(a,a)=0$,
+replace that coordinate by its limit, using completeness. All these
+changes move points by $o(1)$.
+
+For the resulting tuples, the triangle inequality on ordered triples
+of indices gives
+\begin{equation}\label{array}
+ B(a,a),\,B(b,b)\le 2B(a,b),\qquad
+ D(a,b)\le B(a,b)+B(b,b)\le3B(a,b).
+\end{equation}
+For the first two bounds, compare two earlier copies of label $a$
+through a later $b$, or two later copies of $b$ through an earlier
+$a$. In particular $B(a,b)=0$ only for identical constant labels.
+Discard an initial segment so each distance with positive limit lies
+between $3/4$ and $5/4$ of that limit. The union $H$ of the resulting
+tuples is uniformly separated, with repeated points identified.
+
+Here are two consequences, valid also after further thinning.
+\begin{enumerate}
+\item For $h_i=\sum_{a\in I}\lambda_a\dd_{x_i^a}$ with fixed scalars,
+\begin{equation}\label{moving}
+ \left\|\sum_i a_i h_i\right\|_p^p
+ \ \ge\ U^{-p}\sum_i|a_i|^p\|h_i-h_{i+1}\|_p^p,\qquad
+ U=8C\,2^{1/p}.
+\end{equation}
+Indeed map $x_i^a$ to $\dd_{x_i^a}-\dd_{x_{i+1}^a}$ in coordinate
+$i$ of $\ell_p(\F_p(M))$, zero elsewhere. Constant labels map to
+zero. Within a tuple the next corresponding distance is at most
+twice the given distance. Across tuples each of the two displacement
+lengths is at most four times the given distance by \eqref{array},
+including when a label is constant. Thus the map is
+$8\cdot 2^{1/p}$-Lipschitz. Apply Lemma~\ref{subset}.
+\item Suppose that at stage $i$ there is an additional finite set
+$S_i\subset M$. The later indices may be thinned so that all
+distances from any fixed point of $S_i$ to later copies of any
+one label agree within a factor two, or all vanish. Indeed for
+a nonconstant label its points are uniformly separated, so these
+distances are eventually bounded below by a positive constant.
+There are finitely many requirements at each stage. A constant
+label needs no thinning.
+
+Consequently there is an $8$-Lipschitz map $R_i$ on $S_i\cup H$
+fixing $S_i$ and tuples through $i$, and sending each later tuple
+label by label to tuple $i+1$. The preceding distance comparison
+handles pairs involving $S_i$. Distances from a fixed earlier
+tuple are comparable by the bounds on $B$. Between two later tuples
+use $D(a,b)\le3B(a,b)$ and the $3/4,5/4$ bounds, and within a later
+tuple use the bounds on $D$. This also verifies consistency at
+repeated points.
+\end{enumerate}
+
+\section{Proof of Theorem~\ref{main}}
+Let $(u_n)$ be $\Delta$-separated in the unit sphere. Set
+\[
+ b=\frac{\Delta^p}{8U^p},\qquad e=\frac{\Delta^p}{1024 U^{2p}} .
+\]
+After a subsequence write
+\begin{equation}\label{decomp}
+ u_n=h_n+w_n+z_n,\qquad \|z_n\|_p^p\le e ,
+\end{equation}
+where $h_n$ has the fixed-coefficient tuple form just described,
+and $w_n$ satisfies \eqref{small}. Here are details of this
+decomposition. Approximate $u_n$ with error tending to zero by
+finite vectors having representations of bounded $p$-cost. Sort
+terms by decreasing absolute coefficient and pad by zeros. Pass
+to limits of the signed coefficients $c_j$ and lengths $l_j$
+at every fixed index. Since $\sum_j |c_j|^p<\infty$, choose $J$
+with $\sum_{j>J}|c_j|^p<e/4$. Pass to a subsequence so the terms
+$J<j\le J+n$ in representation $n$ have total $p$-cost below $e/2$.
+Put these in the error. Terms beyond $J+n$ have maximum coefficient
+tending to zero by the ordering. Put them and the terms $j\le J$
+with $l_j=0$ into $w_n$. The remaining at most $J$ terms have
+positive limiting lengths. In their point-mass expansions replace
+the coefficients by their limits and perform the tuple reductions
+above. Boundedness of $M$ and the isometry of the point map make
+this additional error tend to zero. This proves \eqref{decomp}
+after dropping finitely many indices.
+
+Pass to one of the two cases below on an infinite subsequence.
+It suffices to take $\sum_i|a_i|^p=1$. The errors $z_i$ then
+cost at most $e$ in the $p$th power.
+
+\paragraph{First case.} If $\|w_i\|_p^p<b$ for all selected indices,
+then
+$\|h_i-h_{i+1}\|_p^p\ge\Delta^p-2b-2e\ge\Delta^p/2$.
+By \eqref{moving},
+\[
+ \left\|\sum_i a_i u_i\right\|_p^p\ge
+ \frac{\Delta^p}{2U^p}-b-e .
+\]
+
+\paragraph{Second case.} Suppose $\|w_n\|_p^p\ge b$. We show that
+collapsing all the tuple points in $H$ still leaves a fixed positive
+lower bound on the norms of the remainders. Take $S_i$ to be the
+support of the selected $w_i$ including $0$ in the second tuple
+construction above. In choosing index $i$, impose in addition
+\begin{equation}\label{dist}
+ \|w_i-v\|_p^p\ge b/2
+\end{equation}
+for every vector $v$ on at most $(i+1)|I|$ points of the original
+uniformly separated tuple union, including $0$ in the count.
+
+To justify the extra requirement, if it failed arbitrarily late
+for fixed $i$, the offending vectors would have bounded $p$-norm
+by the bound on $w_n$. Their total variations are uniformly bounded:
+on a set of separation $\sigma>0$ the function taking values
+$\sigma/2$ times the signs of the point masses is $1$-Lipschitz,
+and subtracting its value at zero does not change evaluation.
+Hence $\|v\|_{\rm TV}\le 2\|v\|_1/\sigma$. Lemma~\ref{split} applied
+to $-v$ and $w_n$ gives a contradiction. This selection can be
+interleaved with thinning the future for each $S_i$. From now on
+$H$ denotes the selected tuple union.
+
+Let $Y$ be the closed span in $\F_p(M)$ of the point masses on
+$H$. For any finite vector $v$ on $H$, apply Lemma~\ref{subset}
+to $R_i$ on $H\cup S_i$. Its linearization fixes $w_i$ and sends
+$v$ to a vector supported on the first $i+1$ tuples. By
+\eqref{dist} and density,
+\begin{equation}\label{quot}
+ \dist(w_i,Y)^p\ge b/(2(8C)^p).
+\end{equation}
+
+Use the ordinary metric quotient $M/H$ with distance
+\[
+ d'(\bar x,\bar y)=\min\{d(x,y),d(x,H)+d(y,H)\}
+\]
+and base point the collapsed closed set $H$. This is the shortest
+distance when travel inside $H$ is free. Let $T$ be the contraction
+on free $p$-spaces induced by the quotient map. The map
+$\bar x\mapsto \dd_x+Y$ into $\F_p(M)/Y$ has Lipschitz constant
+at most $2^{1/p-1}$, since the $p$th power of a difference is
+bounded both by $d(x,y)^p$ and by $d(x,H)^p+d(y,H)^p$. Linearizing
+and using \eqref{quot} gives
+\[
+ \|Tw_i\|_p^p\ge 2^{p-1}\dist(w_i,Y)^p\ge b/(4(8C)^p).
+\]
+Since $Tw_i$ still satisfy \eqref{small}, Corollary~\ref{blocks}
+gives a further subsequence on which, using $Th_i=0$,
+\[
+ \left\|\sum_i a_i u_i\right\|_p^p
+ \ge \left\|\sum_i a_i Tw_i\right\|_p^p-e
+ \ge b/(8(8C)^p)-e .
+\]
+In both cases the lower bound is at least $\Delta^p/(128 U^{2p})$.
+This proves Theorem~\ref{main}. \hfill$\square$
+
+\section{The question for all parameters}
+For $0<p<1$ the theorem excludes the proposed separation of the two
+Schur properties for every ordinary metric space. It also gives
+the strong Schur $p$-property for $\F_p([0,1])$, answering
+Question 6.1 of [1] affirmatively. In turn, the answer to Question
+6.2 of [1] is negative. Indeed the Banach envelope of this example
+is $\F_1([0,1])$, since the Banach envelope norm of
+\eqref{atomic} is the norm given by the convex hull of the molecules.
+The latter free Banach space is $L_1[0,1]$ via
+$\dd_t\mapsto{\bf1}_{[0,t]}$: equality of norms follows by testing
+against primitives of bounded functions, and interval step functions
+are dense. The Rademacher functions have norm one and are weakly
+null there, as is seen by testing first against dyadic step functions
+and approximating each bounded test function in $L_1$.
+
+For $p=1$ the Schur $1$-property is the usual Schur property
+[1, Proposition 2.1]. Pass to the completion of $M$. By [2, Theorem C],
+if $\F_1(M)$ is Schur then the completion is purely
+$1$-unrectifiable. The proof in [4] gives the $3$-Schur estimate.
+By [3, Proposition 2.2] this implies that any $\Delta$-separated
+normalized sequence has an infinite subsequence equivalent to the
+$\ell_1$ basis with constant $6/\Delta+\varepsilon$ for each
+$\varepsilon>0$. This implies Definition 2.5 in [1], for example
+with $K=3$. Thus the answer to Question 6.3 is negative for every
+$0<p\le1$. The argument at the endpoint uses the companion proof [4].
+
+\section*{References}
+\raggedright
+[1] F. Albiac, J. L. Ansorena, J. B\'ima and M. C\'uth,
+\emph{Lipschitz free $p$-spaces for $0<p<1$ in the light of the
+Schur $p$-property and the compact reduction}, J. Geom. Anal. 36
+(2026), article 54, \href{https://doi.org/10.1007/s12220-025-02260-5}
+{Definitions 2.2 and 2.5 and Questions 6.1 and 6.3}.
+
+\medskip
+[2] R. J. Aliaga, C. Gartland, C. Petitjean and A. Proch\'azka,
+\emph{Purely 1-unrectifiable metric spaces and locally flat Lipschitz
+functions}, Trans. Amer. Math. Soc. 375 (2022), 3529--3567,
+\href{https://doi.org/10.1090/tran/8591}{Theorem C}.
+
+\medskip
+[3] M. C\'uth and O. F. K. Kalenda, \emph{Lipschitz-free spaces over
+uniformly discrete metric spaces are 3-Schur},
+\href{https://arxiv.org/abs/2604.01875v1}{2604.01875v1}.
+
+\medskip
+[4] \emph{The 3-Schur property for Lipschitz-free spaces over
+complete purely 1-unrectifiable metric spaces}, companion proof,
+main ledger entry 209, commit e22fac4.
+\end{document}
