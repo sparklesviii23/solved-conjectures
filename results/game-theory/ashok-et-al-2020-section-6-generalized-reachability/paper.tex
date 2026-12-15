@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{[0,1]^5}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\enc}{\operatorname{val}}
+\title{Undecidability of exact generalized reachability\\in stopping stochastic games}
+\author{The exact threshold question of Ashok et al., Section 6}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There is no algorithm that, given a finite rational turn-based stochastic
+game with start $s$, targets $T_i$ and rational thresholds $q_i$, decides
+\[
+  \exists\sigma\ \forall\tau\ \forall i\quad
+  \mathbb P_s^{\sigma,\tau}(\Diamond T_i)\ge q_i .
+\]
+This holds with eleven distinct absorbing singleton targets,
+$q_i=1/11$ for all $i$, and almost sure absorption for every strategy
+pair with a uniform geometric tail in the number of recursive steps.
+\end{theorem}
+
+We use the perfect-information model of \cite{A}, with actions and states
+in the observed history, randomized strategies and no memory bound.
+A chance move is a state with just one action. The proof reduces
+nonhalting to exact equality of an outcome distribution. It does not
+use a positive lower bound on the error in no instances.
+
+\section{An infinite word test}
+First consider a finite directed graph with a starting vertex. Each edge
+has a pair of nonempty finite words over a common finite alphabet.
+Ask whether there is an infinite path from the start on which the two
+concatenations agree, letter for letter.
+
+\begin{lemma}
+This path question is undecidable.
+\end{lemma}
+\begin{proof}
+Use a deterministic Turing machine on a two-way infinite tape with
+specified finite input. A configuration word lists a finite interval
+of cells, one of which also carries the head and state. Include at least
+one blank cell at each end outside the used part and the head. All
+other cells are blank. Use an initial word $C_0$ with this padding.
+On each nonhalting step keep the images of the listed cells and add
+one blank at each end, so the convention is preserved. The image of
+a cell is a function of its own symbol and its two neighbors, with the
+outside taken blank. Use a fresh delimiter $\#$.
+
+Construct a finite transducer reading successive words $C\#$ on its
+first track and writing the respective successors $C'\#$ on its second
+track. For each cell it guesses and writes the image symbol, checking
+the previous guess as soon as the right neighbor is read. It can store
+the last two input symbols and the pending guess. At the delimiter
+it checks the final guess using a blank neighbor. It also checks the
+padding, nonempty block, exactly one head and a nonhalting state.
+These are finite-state checks. A failed check permits no transition.
+On the first cell of each block prepend a blank to the output, and
+on the delimiter output a blank followed by the delimiter. This gives
+the two added cells. Use a special start state so that on the very
+first transition the output is additionally prefixed by $C_0\#$.
+Every edge consumes one letter and emits at least one.
+
+If the machine runs forever, its computation gives an equal pair of
+streams. Conversely equality forces the first input block to be
+$C_0\#$, including its delimiter. Once a block is forced, its checks
+must pass and its output forces the entire next input block. This
+induction excludes both a halting configuration and a spurious infinite
+undelimited block. Hence such an infinite path exists exactly for
+nonhalting inputs.
+\end{proof}
+
+\section{Five coordinates for two streams}
+Number the alphabet symbols $1,\ldots,b-2$, choosing this way a base
+$b\ge3$. Let $\enc(U)$ be the base-$b$ fraction with digits $U$ after
+the radix point, using zeros after a finite word. Infinite streams with
+different digits have different values: the first differing place
+dominates the remaining possible tail difference.
+
+Write $Q=\Q$, and set
+\[
+ M(x,y)=(x,y,x^2,xy,y^2),\qquad
+ L(z)=z_3-2z_4+z_5.
+\]
+Thus $L(M(x,y))=(x-y)^2$. For edge $e$ with words $U,V$, put
+$\alpha=\enc(U),\ \beta=\enc(V),\
+ r=b^{-|U|},\ s=b^{-|V|}$. Define the rational affine map $F_e$ by
+\[
+ F_e(z)=
+ \begin{pmatrix}
+ \alpha+r z_1\\
+ \beta+s z_2\\
+ \alpha^2+2\alpha r z_1+r^2 z_3\\
+ \alpha\beta+\beta r z_1+\alpha s z_2+rs z_4\\
+ \beta^2+2\beta s z_2+s^2 z_5
+ \end{pmatrix}.
+\]
+It maps $Q$ into $Q$, since all coefficients are nonnegative and
+$\alpha+r,\beta+s\le1$. It takes $M(x,y)$ to
+$M(\alpha+rx,\beta+sy)$.
+
+For a finite path $P=e_1\cdots e_k$ let
+$F_P=F_{e_1}\circ\cdots\circ F_{e_k}$. The formula is the same with
+the two concatenated words, by substitution. In particular for every
+$z\in Q$,
+\begin{equation}
+ \|F_P(z)-M(\enc(U_P),\enc(V_P))\|_\infty\le 3b^{-k}.
+ \label{eq:tail}
+\end{equation}
+Both words have length at least $k$. The estimate holds even for
+vectors that do not encode moments.
+
+\section{Forcing exact distributions}
+There are eleven absorbing outcomes. A distribution is \emph{forced}
+at a state if a single Maximizer strategy gives exactly that distribution
+against every Minimizer strategy. Since absorption will be almost sure
+and the thresholds sum to one, the question at the initial state is
+precisely whether the uniform distribution can be forced.
+
+Here are three rules about forced distributions. At a Minimizer choice
+of successors the set is the intersection of their sets. At a chance
+split with positive probabilities and distinct successors it consists
+of weighted sums of forced distributions at the successors, one per
+branch. At a Maximizer choice of distinct successors it consists of
+mixtures with the chosen action probabilities, requiring a forced
+distribution on each positive branch. In the last two rules, fix the
+Maximizer strategy and vary the Minimizer continuation on just one
+branch. If that branch could give two different distributions, so
+could the whole experiment. Conversely conditional strategies on the
+branches can be combined because histories are observed. These
+arguments use only the first step, also in a game with cycles.
+Distinct intermediate states may be used for all branches.
+
+In particular any rational polytope of distributions is available as
+a terminating choice: Maximizer mixes among actions with its vertex
+distributions. The empty forced set is implemented by a Minimizer
+choice of two different fixed distributions.
+
+For $a,d\in[-2,2]^5$ define
+\[
+ E(a,d)=\tfrac1{11}\mathbf 1_{11}
+  +\tfrac1{242}\left(a_1,\ldots,a_5,d_1,\ldots,d_5,
+                      -\sum_{i=1}^5(a_i+d_i)\right).
+\]
+This is an affine injection into distributions, since the correction
+in any coordinate has magnitude at most $20/242<1/11$. Use
+$E_0(a,d)=E(a,d)$ and $E_1(a,d)=E(d,a)$.
+
+For each graph vertex $p$ and $i\in\{0,1\}$ make a Maximizer state
+$(p,i)$ choosing an outgoing edge $e:p\to q$. For a vertex with no
+edge use the empty forced set above. After choosing $e$, Minimizer
+chooses between the following two experiments.
+\begin{enumerate}
+\item Terminate with a Maximizer choice from
+$\{E_i(z,0):z\in Q\}$.
+\item With probability $1/2$ go to $(q,1-i)$. With the other half
+terminate with a Maximizer choice from
+$\{E_i(2F_e(v),-v):v\in Q\}$.
+\end{enumerate}
+Both terminating choices have finite rational descriptions: it suffices
+to offer the images of the cube vertices. A continuation to another
+graph vertex has probability at most $1/2$ at each step, so the
+probability of at least $k$ continuations is at most $2^{-k}$.
+All other paths terminate after bounded additional work.
+
+By the first experiment and the rules, all forced distributions at
+$(p,i)$ have the form $E_i(z,0)$ with $z\in Q$. Denote the set of
+such $z$ by $S_{p,i}$. If the next state forces $E_{1-i}(z,0)$,
+the second experiment gives
+\[
+ \tfrac12 E_i(0,z)+\tfrac12 E_i(2F_e(v),-v)
+           =E_i(F_e(v),(z-v)/2).
+\]
+Agreement with the first experiment forces $v=z$. Consequently
+\begin{equation}
+ S_{p,i}\ \subseteq\
+ \co\bigcup_{e:p\to q} F_e(S_{q,1-i}).
+ \label{eq:inclusion}
+\end{equation}
+Only this inclusion is needed. No choice of a solution of a recursive
+set equation has been assumed.
+\section{The initial test and the two implications}
+At the start use equal probabilities to go to $(p_0,0)$, where $p_0$
+is the graph start, or to a terminating Maximizer choice from
+\[
+ \{E_0(-z,0):z\in Q,\ L(z)=0\}.
+\]
+This is a rational polytope, with vertices obtainable by finite
+linear algebra. By the chance rule and injectivity, the uniform
+distribution can be forced if and only if $S_{p_0,0}$ contains a
+vector with $L=0$.
+
+\paragraph{Soundness, including mixtures.}
+For such a vector, iterating \eqref{eq:inclusion} $k$ times expresses
+it as a finite convex combination of $F_P(v)$ for paths $P$ of length
+$k$ from $p_0$ and $v\in Q$. This follows by induction using affinity.
+Applying $L$ and \eqref{eq:tail} shows that the weighted average of
+\[
+  \big(\enc(U_P)-\enc(V_P)\big)^2
+\]
+is at most $12 b^{-k}$. Thus for every $k$ there is a path of length
+$k$ with squared difference at most this bound. Extract a sequence
+converging on every finite prefix by finite branching. The resulting
+infinite path has equal values on its two tracks: each fixed prefix
+of length $m$ determines each value to within $b^{-m}$. By uniqueness
+of the digit expansion on our alphabet, the streams are equal.
+This argument prevents mixtures of opposite discrepancies from
+producing a false positive.
+
+\paragraph{Completeness.}
+Given an equal infinite path, at step $k$ write $z_k=M(x_k,y_k)$ for
+the two values of the unconsumed streams, starting with $k=0$.
+Then $z_k=F_{e_{k+1}}(z_{k+1})$ and $L(z_0)=0$.
+Maximizer follows the path. In the first experiment use $z_k$.
+In the terminating branch of the second use $v=z_{k+1}$. These
+choices are available by mixing. If the continuation has its proposed
+distribution, either experiment gives $E_i(z_k,0)$. To justify the
+infinite recursion, truncate after $m$ continuations and supply the
+proposed distribution there. Backward substitution gives the claimed
+law in the truncated game for every opposing strategy. The actual
+law differs on each event by at most $2^{-m}$, by coupling up to
+truncation. Let $m$ tend to infinity. The initial terminating branch
+can use $-z_0$ in the encoding, so the initial law is uniform.
+No rationality or finite-memory restriction is imposed on strategies.
+
+The construction uses finite rational transitions and only the stated
+eleven absorbing targets. An algorithm for the threshold question would
+therefore decide nonhalting. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{A}
+P. Ashok, K. Chatterjee, J. K\v{r}et\'insk\'y, M. Weininger and
+T. Winkler. \emph{Approximating Values of Generalized-Reachability
+Stochastic Games}. LICS 2020, Sections 2 and 6.
+\href{https://arxiv.org/abs/1908.05106v2}{arXiv:1908.05106v2}.
+\end{thebibliography}
+\end{document}
