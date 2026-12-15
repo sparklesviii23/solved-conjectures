@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sp}{S^{d-1}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{Mono-monostatic convex bodies in normed three-spaces}
+\author{L\'angi and Wang, Conjecture 1 \quad / \quad 284}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $d\ge3$ and let $M$ be the unit ball of a norm $N$ on $\R^d$.
+Suppose $\partial M$ is $C^2$ with positive principal curvatures.
+There are convex bodies $K$ with volume centroid zero and positive
+principal curvatures, arbitrarily close to $M$ in the $C^2$ radial
+parametrization, for which $N|_{\partial K}$ has exactly two critical
+points, a nondegenerate minimum and a nondegenerate maximum.
+\end{theorem}
+
+In dimension three the curvature hypothesis follows from convexity
+and strictly positive Gaussian curvature. The two critical points
+give precisely the stable and unstable equilibria in [1]. Translation
+and scaling give the approximation statement for any ball of positive
+radius. Use an auxiliary Euclidean structure throughout, with $d\sigma$
+denoting area on its unit sphere.
+
+\section*{1. A height function with a vector constraint}
+
+\begin{lemma}
+For every continuous $w:\Sp\to(0,\infty)$ there is a smooth
+function $f$ on $\Sp$ with precisely two critical points, both
+nondegenerate, such that
+\[
+             \mathcal M(f):=\int_{\Sp}u\,w(u) f(u)\,d\sigma(u)=0.
+\]
+\end{lemma}
+\begin{proof}
+Choose the $d+1$ unit vectors $v_1,\ldots,v_{d+1}$ of a regular simplex
+centered at zero. Choose disjoint neighborhoods $U_i$ of them on the
+sphere so small that for any $b_i\in U_i$ the origin is in the
+interior of the convex hull of the $b_i$. This follows by continuity
+of the positive barycentric coordinates of the origin.
+
+We first construct a smooth change of spherical coordinates so that
+some nested round disks have moment vectors pointing into the
+respective $U_i$. Write $\R^{d-1}=\R\times\R^{d-2}$ with coordinates
+$(x,y)$, and use the smooth one-point compactification defined by
+stereographic coordinates. Choose a smooth diffeomorphism $P$ of
+this sphere onto $\Sp$ carrying $(i,0)$ to $v_i$ for
+$1\le i\le d+1$. To justify the choice, take a stereographic chart
+with pole outside the list of $v_i$. A compactly supported diffeomorphism
+of $\R^{d-1}$ moves any ordered list of distinct points to any other
+of the same size. First move to distinct temporary positions away from
+both lists, then to the targets. For each move connect the two points
+by a polygonal path avoiding the other occupied positions. Such paths
+exist since $d-1\ge2$. Each segment can be traversed by the time-one
+flow of its displacement vector times a smooth cutoff equal to one
+near the segment and zero near the other positions.
+
+Write $w\,d\sigma$ in the chart $P$ as $W(x,y)\,dx\,dy$.
+Its density $W$ is positive and continuous. Set $R_i=i+1/2$ and let
+$D_i$ be the Euclidean ball of radius $R_i$ centered at zero in the
+chart. For each $i$ choose a nonnegative smooth bump $\phi_i$, positive
+at $i$, bounded by one, and supported in a small interval around $i$
+inside $(i-1/4,i+1/4)$. On $[-R_{d+1},R_{d+1}]$ put
+\[
+ a_\delta(x)=\delta^{d+2}+
+             \sum_{j=1}^{d+1}\delta^{d+2-j}\phi_j(x),
+                    \qquad 0<\delta<1/3 .
+\]
+Extend this smoothly to be one outside a larger interval, with
+$0<a_\delta\le1$, using a cutoff. On all the $D_i$ use the map
+$(x,y)\mapsto(x,a_\delta(x)y)$. It extends to a diffeomorphism
+$\Psi_\delta$ of the sphere: replace the transverse multiplier outside
+the balls by the formula
+\[
+            1-(1-a_\delta(x))\eta(|y|),
+\]
+where $\eta$ is a smooth nonincreasing cutoff equal to one through
+$R_{d+1}$ and zero for large arguments. The multiplier is positive
+and nondecreasing along each transverse ray, so radius has strictly
+positive derivative. This map is the identity off a compact set.
+
+Let $F_\delta=P\circ\Psi_\delta$, $m=d-2\ge1$ and
+$b_i^\delta=\mathcal M(\mathbf 1_{F_\delta(D_i)})$.
+By change of variables,
+\[
+ b_i^\delta=\int_{D_i}P(x,a_\delta(x)y)\,
+       W(x,a_\delta(x)y)\,a_\delta(x)^m\,dx\,dy .
+\]
+The support of $\phi_j$ for $j>i$ does not meet the $x$-range of
+$D_i$. Hence $a_\delta(x)/\delta^{d+2-i}$ tends uniformly there to
+$\phi_i(x)$, and
+\[
+ \delta^{-m(d+2-i)} b_i^\delta\ \longrightarrow\
+       \int_{D_i}P(x,0)W(x,0)\phi_i(x)^m\,dx\,dy .                  \tag{1}
+\]
+The limiting vector is nonzero and its direction can be placed as
+close to $v_i$ as desired by reducing the support of $\phi_i$.
+Indeed it is a positive multiple of a weighted average of vectors
+$P(x,0)$ close to $v_i$. Choose the bumps first and then one sufficiently
+small $\delta$ so that all $b_i^\delta$ have directions in $U_i$.
+
+On the chart sphere take the height
+$h_0(x,y)=(1-x^2-|y|^2)/(1+x^2+|y|^2)$, with value $-1$ at infinity,
+and set $h=h_0\circ F_\delta^{-1}$. This is a smooth function with just
+two nondegenerate critical points. Each $F_\delta(D_i)$ is a superlevel
+set of $h$. Approximate its indicator by a smooth nondecreasing
+function $s_i(h)$, using a smooth step around the corresponding
+regular value. The level boundary has zero area. Thus by dominated
+convergence the vectors $b_i=\mathcal M(s_i(h))$ still have directions
+in $U_i$ for sufficiently narrow steps.
+
+The positive cone generated by $b_1,\ldots,b_{d+1}$ is all of $\R^d$,
+since the convex hull of their unit directions contains a neighborhood
+of zero. Choose $c_i\ge0$ with $\sum_i c_i b_i=-\mathcal M(h)$.
+Now set
+\[
+                     f=h+\sum_i c_i s_i(h).
+\]
+Its moment vanishes exactly. The scalar function applied to $h$ has
+derivative at least one, so the critical points are unchanged and
+their Hessians are multiplied by positive scalars.
+\end{proof}
+\section*{2. A perturbation that preserves the centroid}
+Let $\rho(u)=1/N(u)$ be the radial function of $M$ on $\Sp$.
+It is $C^2$, since rays are transverse to $\partial M$ (a supporting
+hyperplane cannot contain the interior point zero). Use the lemma with
+$w=\rho^{d+1}$. For sufficiently small $\varepsilon>0$ define
+\[
+ R_\varepsilon(u)=\rho(u)(1+\varepsilon f(u))^{1/(d+1)},\qquad
+ K_\varepsilon=\{ru:u\in\Sp,\ 0\le r\le R_\varepsilon(u)\}.
+\]
+This radial function is positive and converges to $\rho$ in $C^2$.
+The unnormalized first moment is
+\[
+ \int_{K_\varepsilon}x\,dx
+ =\frac1{d+1}\int_{\Sp}u\,\rho(u)^{d+1}(1+\varepsilon f(u))\,d\sigma(u)
+ =0.
+\]
+The constant term vanishes by central symmetry of $M$ and the other
+by the lemma.
+
+For the convexity check define the positively homogeneous gauge
+$G_\varepsilon(ru)=r/R_\varepsilon(u)$, with value zero at zero.
+It converges to $N$ in $C^2$ on compact annuli. At a point $u$ on
+the Euclidean unit sphere, $D^2N(u)$ kills $u$ by homogeneity. It
+is positive definite on $\ker DN(u)$, since the second fundamental
+form of the positive level of $N$ is the restricted Hessian divided
+by $|\nabla N(u)|$. These level surfaces are scaled copies of
+$\partial M$. As $DN(u)u=N(u)>0$, the Hessian is positive definite
+on every complement of the radial line, in particular on $u^\perp$.
+Compactness gives a uniform positive lower bound there. The bound
+remains positive for $G_\varepsilon$ for small $\varepsilon$, and
+its Hessian also kills the radial vector. Scaling gives a positive
+semidefinite Hessian of rank $d-1$ everywhere off zero. The gauge
+is convex on every line missing zero, and on lines through zero it
+has negative slope on the left and positive slope on the right.
+Thus $K_\varepsilon=\{G_\varepsilon\le1\}$ is convex, and the same
+level-surface calculation gives strictly positive principal curvatures.
+
+Finally the distance from the centroid on the boundary, in the
+radial coordinates of class $C^2$, is
+\[
+               N(R_\varepsilon(u)u)=(1+\varepsilon f(u))^{1/(d+1)}.
+\]
+It is a strictly increasing function of $f$ with positive derivative.
+It has exactly the two asserted nondegenerate critical points. At
+such a point and only there, the tangent plane of the boundary is
+the tangent plane of the corresponding norm sphere. The planes support
+the two convex bodies, giving the equilibrium convention of [1].
+This proves the theorem.
+
+\medskip\noindent
+[1] Z. L\'angi and S. Wang, \emph{Equilibria in non-Euclidean geometries},
+\href{https://arxiv.org/abs/2602.01159v1}{2602.01159v1} (2026),
+Conjecture 1, Remark 2.7 and Section 2.2.
+\end{document}
