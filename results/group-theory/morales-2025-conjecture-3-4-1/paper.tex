@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\begin{document}
+\begin{center}
+{\Large\bfseries A retract of a limit group with noninjective first homology}\\[5pt]
+Morales, Conjecture 3.4.1
+\end{center}
+
+\noindent\textbf{Claim.} There is a limit group $L$ with a free retract
+$H$ of rank four such that the inclusion
+\[
+ H_1(H;D_{K[L]})\longrightarrow H_1(L;D_{K[L]})
+\]
+fails to be injective for every field $K$.
+
+\paragraph{The group and retraction.}
+Take two copies $A_1,A_2$ of the group
+\[
+ A=\gen{x,a\mid [x,a]=1}*\gen{y,b\mid[y,b]=1}
+   \ \cong\ \Z^2*\Z^2,
+ \qquad w=xy ,
+\]
+where $[x,a]=xax^{-1}a^{-1}$. Write subscripts for the copies and put
+\[
+ L=A_1*_{\gen{w_1}=\gen{w_2}} A_2,\qquad
+ H=\gen{a_1,b_1,a_2,b_2}\le L.
+\]
+The word $w$ has infinite order by reduced form. The presentation of
+$L$ has eight generators and five relators, namely the four displayed
+commutators in the two copies and $w_1w_2^{-1}$.
+Send all $x_i,y_i$ to the identity and $a_1,b_1,a_2,b_2$ to the
+four generators of an abstract free group. All relators map to the
+identity. Sending the free generators back to their names in $L$ is
+a section. Therefore $H$ is free of rank four and is a retract.
+
+\paragraph{Verification of the limit group property.}
+Let $F=F(x,y)$ be free on two generators. For a positive integer $N$
+define $\theta_N:A\to F$ by fixing $x,y$ and sending
+$a\mapsto x^N$, $b\mapsto y^N$. In particular $\theta_N(w)=w$.
+For any finite list of elements of $A$ outside $\gen w$, their images
+are all outside $\gen w$ for every sufficiently large $N$.
+Indeed, a reduced word in the free product has alternating nontrivial
+blocks $x^p a^q$ and $y^p b^q$. Each block becomes a power with
+exponent $p+Nq$. These exponents stay nonzero for large $N$, and have
+magnitude greater than one whenever $q\ne0$. Nonzero powers of $xy$
+have only exponents of magnitude one in reduced block form. If all
+$q$ vanish, the word is unchanged and the assertion follows as well.
+
+Fix a finite set of nonidentity elements of $L$. By the normal form
+theorem for an amalgamated product, each is either a nonzero power of
+$w$ or a product of alternating syllables from the copies outside the
+amalgamated subgroup. An edge-group factor can be absorbed in one
+syllable without putting it into that subgroup. Choose one $N$ as
+above for every syllable on this finite list. Define
+$\psi_{N,M}:L\to F$ by using $\theta_N$ on the first copy and
+$w^M\theta_N(\,\cdot\,)w^{-M}$ on the second. These agree on the
+amalgamated subgroup.
+
+The pair $(w,y)$ is a basis of $F$, since $x=wy^{-1}$. In this
+basis each syllable image under $\theta_N$ has a reduced expression
+$w^p U w^q$ where $U$ starts and ends with $y^{\pm1}$.
+At each junction between consecutive syllables the middle power of
+$w$ has exponent $q+p'\pm M$, nonzero for all sufficiently large $M$.
+Thus the $U$ blocks survive reduction, even if an exterior power
+vanishes. Nonzero powers of $w$ also survive. This gives one map to a
+free group avoiding the identity on the chosen finite set. Applying
+it also to pairwise differences gives injectivity on any prescribed
+finite subset. Hence $L$ is finitely generated and fully residually
+free.
+
+\paragraph{The coefficient ring.}
+A residually free group is residually torsion-free nilpotent, since
+free groups are residually torsion-free nilpotent (Magnus).
+The separating images are amenable and locally indicable.
+Thus the existence criterion in Morales, Proposition 2.8.1(2),
+applies over every field $K$. Write $D=D_{K[L]}$.
+Only the embedding $K[L]\hookrightarrow D$ and division by nonzero
+elements are used in the dimension computation.
+
+\paragraph{Ranks in the presentation complex.}
+Use $D$ as a right module over the group algebra and take dimensions
+on the left over $D$. The cellular complex of the universal cover of
+a presentation complex is exact through degree one before tensoring:
+the cover is connected and simply connected. Consequently the three
+terms
+\[
+ D^5\xrightarrow{\partial_2}D^8\xrightarrow{\partial_1}D
+\]
+after tensoring compute first group homology. Asphericity in higher
+degrees is unnecessary. The first differential has rank one, since
+a nonidentity generator has nonzero difference from $1$ in $D$.
+
+View the boundary of each relator as a row in $D^8$. Its entries
+are the Fox derivatives evaluated in the group. In particular a
+positive letter contributes its prefix to its column, and an inverse
+letter contributes the negative of the prefix including that inverse.
+The row for $[x_i,a_i]$ has entry $x_i-1$ in column $a_i$, and
+the row for $[y_i,b_i]$ has entry $y_i-1$ in column $b_i$.
+No other relator has an entry in the respective column. All four
+pivots are nonzero, for example by the maps to $F$ above.
+The final relator $x_1 y_1 y_2^{-1} x_2^{-1}$ has entry $1$ in
+column $x_1$. Thus the five rows are left linearly independent,
+also in positive characteristic. It follows that
+\[
+ \dim_D H_1(L;D)=8-1-5=2 .
+\]
+For $H$ the free presentation has four generators and no relations.
+Its first differential also has rank one. Thus
+$\dim_D H_1(H;D)=4-1=3$. The claimed failure of injectivity follows.
+\hfill$\square$
+
+\medskip\noindent\textbf{Reference.} I. Morales L\'opez,
+\href{https://ora.ox.ac.uk/objects/uuid:caa81b48-6ada-4b87-8703-51bb482a4aae/files/dk0698831p}
+{\emph{$L^2$-invariants in abstract and profinite group theory}},
+Oxford DPhil thesis (2025), Proposition 2.8.1, Definition 3.0.2 and
+Conjecture 3.4.1. Catalog V4881.
+\end{document}
