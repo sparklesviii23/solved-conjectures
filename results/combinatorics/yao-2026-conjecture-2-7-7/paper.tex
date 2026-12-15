@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Lifting prescribed unmixed simplices through an edge projection}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single boundary edge of a fine mixed subdivision orders all the
+rank constraints for the inverse projection along an edge. Inserting
+one label at a time gives a permutation that meets every constraint.
+A direct triangulation of the fibers then proves Conjecture 2.7.7 of
+Yao \cite{Y}.
+\end{abstract}
+
+\section*{Statement}
+Write $\Delta_K$ for the simplex with vertex set $\{e_j:j\in K\}$.
+Let $J$ be a set of $d-2$ indices. The projection from
+$K=\{a,b\}\cup J$ to $K'=\{0\}\cup J$ replaces coordinates $a,b$
+by their sum in coordinate $0$. A unit simplex here is an integral
+translate of the coordinate simplex. A fine mixed subdivision has
+$n$ labelled summands. Its $i$-th unmixed cell is the one in which
+summand $i$ is the whole simplex and the others are points.
+\begin{theorem}
+Let $|K^\prime|\ge2$ and let $C$ be a fine mixed subdivision of $n\Delta_{K'}$, $n\ge1$.
+For each of its $n$ unmixed cells prescribe any unit simplex in
+$n\Delta_K$ projecting to it. There exists a fine mixed subdivision
+of $n\Delta_K$ containing all the prescribed cells, in which every
+cell projects to a cell of $C$.
+\end{theorem}
+For the conjecture, label the projected arrangement by the unmixed
+cells of the given extension $C$. Its spread-out condition forbids
+repetitions. After $C$ is given no additional condition on positions
+will be needed. If $J$ is empty, the projected simplex is a point.
+In that degenerate case distinct projected translates permit only
+$n=1$ in the spread-out question. The theorem is stated for
+$|K'|\ge2$, as required to distinguish the $n$ unmixed cells.
+
+\section*{The order from an edge}
+Use the Cayley correspondence for fine mixed subdivisions of a sum
+of simplices, as in \cite[Ch.~1]{Y}. In the triangulation of
+$\Delta_{[n]}\times\Delta_{K'}$ a vertex is a pair $(i,j)$, viewed
+as an edge from row $i$ to column $j$. Maximal simplices correspond to
+spanning trees. Slicing at row coordinates $(1/n,\ldots,1/n)$ and
+multiplying the column coordinates by $n$ gives the mixed cells.
+For a tree, the summand of each row is the convex hull of its
+neighboring columns.
+
+The tree $T_i$ of the $i$-th unmixed cell contains $(i,j)$ for every
+$j\in K'$. Each other row has just one neighbor. Put
+\[
+ P_i=\{s\ne i:(s,0)\in T_i\}.
+\]
+Thus $|P_i|$ is the coordinate $0$ of the translation of this cell.
+Let $r_i$ be the coordinate $a$ of the prescribed translation upstairs.
+The coordinate $b$ must equal $|P_i|-r_i$, and $0\le r_i\le|P_i|$.
+
+Choose just one $q\in J$. Restrict the triangulation to the face on
+columns $\{0,q\}$. This gives a fine mixed subdivision of a segment of
+length $n$. Read it from $n e_q$ to $n e_0$. Each unit step changes
+one row from $q$ to $0$, and each row changes once. Indeed, maximal
+simplices on this face have one row incident with both columns.
+Across successive endpoints the row assignments agree by the common
+face property. Every step increases the coordinate $0$, and all rows
+start at $q$ and finish at $0$. Let $\sigma$ be the resulting order
+of the rows. Then
+\begin{equation}\label{before}
+ s\in P_i\quad\Longrightarrow\quad s\text{ precedes } i\text{ in }\sigma .
+\end{equation}
+In fact, $\{(i,0),(i,q),(s,0)\}$ is a face of $T_i$ in the restricted
+triangulation. Extend it to a maximal simplex of that restriction.
+Its step changes $i$, and $s$ is already at $0$.
+
+\section*{Choosing the permutation}
+Process the rows in order $\sigma$. Insert $i$ into a growing list
+so that exactly $r_i$ members of $P_i$ precede it. All members
+of $P_i$ are present by \eqref{before}. For rank zero insert at the
+start. Otherwise insert just after the $r_i$-th member of $P_i$ in
+the current list. Previously imposed ranks are unchanged because
+$i$ lies in no earlier row's set $P_s$, again by \eqref{before}.
+The final permutation $\pi$ therefore satisfies all $n$ requirements.
+This argument permits completely arbitrary subsets of preceding rows.
+
+\section*{Lifting the triangulation}
+For completeness, here is the edge case of the wedge construction
+of \cite[Definition 2.7.3]{Y}. For each old maximal simplex, list
+the rows of its vertices in column $0$ in order $\pi$ as
+$i_1,\ldots,i_m$. Keep the vertices outside that column.
+For $1\le h\le m$, form a simplex upstairs by replacing $(i_j,0)$ by
+\[
+ \begin{cases}
+ (i_j,a)&j<h,\\
+ (i_h,a)\text{ and }(i_h,b)&j=h,\\
+ (i_j,b)&j>h .
+ \end{cases}
+\]
+Each simplex has the required dimension. Its projection has affinely
+independent vertices, with only one vertex doubled, and the difference
+of the two lifts spans the projection kernel.
+
+To check the tiling, fix a point of the old simplex, with barycentric
+coefficients $y_1,\ldots,y_m$ at its column-$0$ vertices.
+The fiber is the interval $0\le x_a\le\sum_j y_j$.
+The new simplex indexed by $h$ cuts out exactly
+\[
+ \sum_{j<h}y_j\ \le x_a\le\ \sum_{j\le h}y_j .
+\]
+These intervals cover the fiber. For $h<h'$ an intersection requires
+the upper endpoint for $h$, the lower endpoint for $h'$, and
+$y_j=0$ for all intervening indices. These conditions set vertex
+coefficients to zero in each simplex, so the intersection is a common
+face. On any old face, omit missing vertices by setting their coefficients
+to zero. This restricts the ordering to its subsequence on the face,
+so adjacent old simplices give the same subdivision there. A face with
+no column-$0$ vertex lifts unchanged. This proves that the construction
+is a triangulation. Each lifted simplex projects onto its old simplex,
+and its faces project onto faces. The Cayley slice thus gives an inverse
+projection of $C$.
+
+Finally apply the construction to $T_i$ and choose the doubled row to be
+$i$. The other rows in column $0$ are exactly $P_i$. Of these, $r_i$
+go to $a$ and $|P_i|-r_i$ go to $b$. All other translation coordinates
+are preserved. This gives the prescribed unmixed cell for every $i$,
+as required. \qed
+
+\begin{thebibliography}{1}
+\bibitem{Y} Yuan Yao,
+\href{https://dspace.mit.edu/server/api/core/bitstreams/db558298-7433-42a4-89f5-7045101fbf9f/content}
+{\emph{The Combinatorics of Triangulations of Products of Two Simplices}},
+Ph.D. thesis, MIT, May 2026, Chapters 1 and 2, especially
+Definitions 2.7.1--2.7.3 and Conjecture 2.7.7, p.~46.
+\end{thebibliography}
+\end{document}
