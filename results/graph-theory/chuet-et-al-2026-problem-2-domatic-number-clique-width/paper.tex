@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Graphs of clique-width four or less with large minimum degree
+and bounded domatic number}
+\author{Chuet et al., Problem 2 \quad / \quad 288}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+For every positive integer $s$ there is a finite simple graph $G_s$
+with clique-width at most four, minimum degree exactly $s$ and
+domatic number at most three. Its total domatic number is one.
+\end{theorem}
+
+A dominating coloring has all colors in every closed neighborhood.
+A total dominating coloring has all colors in every open neighborhood.
+The corresponding domatic numbers are the largest possible numbers of
+colors. Problem 2 of [1] asks about classes of bounded clique-width
+and lower bounds on the domatic number by an unbounded function of
+the minimum degree. The theorem gives a negative answer for each
+width bound $t\ge4$. It does not decide the bound $t=3$.
+
+\section*{Construction}
+
+Start from the empty word in the alphabet $\{L,R\}$. At a word
+containing fewer than $s$ copies of each letter, create both children,
+appending $L$ or $R$. Stop a branch when one letter has occurred $s$
+times. The tree is finite since every word of length $2s-1$ contains
+at least $s$ copies of one letter.
+
+Give every internal node $w$ one vertex $a_w$. At every terminal word
+create $s$ independent vertices. Call these terminal vertices of type
+$L$ or $R$ according to the letter that reached $s$.
+The open neighborhood of a terminal vertex of type $L$ consists of
+the $a_w$ where its branch took the $L$ child. For type $R$ use the
+$R$ child instead. There are also edges between internal vertices,
+specified below by the expression for the graph.
+
+Each terminal vertex has degree exactly $s$. For every internal $w$,
+continue by taking only $L$ children until the branch stops. All $s$
+vertices at that terminal word are neighbors of $a_w$. Thus the minimum
+degree is exactly $s$ regardless of the edges among the internal vertices.
+
+\section*{Four labels}
+
+The recursive output uses labels 1 and 2. A terminal of type $L$
+has label 1 and one of type $R$ has label 2. At a terminal word this
+only requires a disjoint union of $s$ singletons of the indicated
+label. At an internal node use the following operations in order.
+\begin{enumerate}
+\item Construct the left output. Add the new vertex $a_w$ with label
+3 by disjoint union. Join labels 3 and 1.
+\item Construct the right output separately. Change label 2 to 4
+in that output. Take its disjoint union with the first graph.
+\item Join labels 3 and 4. Change 4 to 2, then 3 to 1.
+\end{enumerate}
+A join adds all edges between the two specified labels.
+Only $a_w$ has label 3 at its joins. Its new terminal neighbors are
+exactly the type $L$ vertices on the left and the type $R$ vertices
+on the right. The two terminal labels are restored. An internal vertex
+retains label 1 on output, so later joins can add edges between
+internal vertices. They never add an edge between two terminal
+vertices. This verifies the specified open neighborhoods and gives
+a four-label expression.
+
+\section*{Obstruction to a coloring}
+
+For any red and blue coloring of the internal vertices, follow the
+branch that takes the left child at a red vertex and the right child
+at a blue vertex. At its end, all neighbors of each terminal vertex
+there are red if the type is $L$, and all are blue if the type is
+$R$. Thus a total dominating two-coloring is impossible. There are
+no isolated vertices, so the total domatic number is one.
+
+In a putative dominating four-coloring, group two colors as red and
+the other two as blue. The same branch yields a terminal vertex whose
+neighbors use at most two of the original colors. The vertex itself
+can add only one. This contradicts domination. Any dominating coloring
+with more than four colors could be merged into four, so the domatic
+number is at most three. This proves the theorem.
+\hfill$\square$
+
+\bigskip
+\noindent [1] Q. Chuet, S. Djelloul, H. La, F. Pirot and
+H. Zaredehabadi,
+\href{https://arxiv.org/abs/2606.02030v1}{\emph{A Domatic Analogue
+of $\chi$-Bounded Graph Classes and the Gy\'arf\'as--Sumner Conjecture}},
+2026, Problem 2, page 19. See also their neighborhood coloring
+argument in Section 3.
+\end{document}
