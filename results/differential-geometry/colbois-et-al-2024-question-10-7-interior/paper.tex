@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\len}{\mathcal H^1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\title{Sublinear interior nodal length for Steklov eigenfunctions on a smooth planar domain}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sequence of real Steklov eigenfunctions on one bounded simply connected smooth plane domain has interior nodal length at most a constant times the square of the logarithm of the eigenvalue. This gives a negative answer to the two-sided estimate in Question 10.7, equation (10.3), of Colbois, Girouard, Gordon and Sher. The example uses a sequence of small oscillations of boundary speed in conformal coordinates. Each oscillation introduces a constant term in a high frequency mode. The harmonic extension of that term persists after the oscillating part has decayed.
+\end{abstract}
+
+\begin{theorem}
+There is a bounded $C^\infty$ domain $\Omega\subset\R^2$, diffeomorphic to a disk, and there are $\sigma_j\to\infty$ and nonzero real functions $u_j$ with
+\[
+ \Delta u_j=0\ \text{in }\Omega,\qquad
+ \partial_\nu u_j=\sigma_j u_j\ \text{on }\partial\Omega,\qquad
+ \len(\{u_j=0\}\cap\Omega)=O((\log \sigma_j)^2).
+\]
+\end{theorem}
+
+Only the lower estimate for interior nodal measure is contradicted. This construction uses smooth boundary regularity. It makes no claim about real analytic boundaries or the boundary zero count in (10.4) of \cite{survey}.
+
+\section{Boundary coordinates and a spectral gap}
+Write $\T=\R/(2\pi\mathbb Z)$ and let $\Lambda$ denote the Fourier multiplier $|k|$ on $\T$. The Poisson extension $P f$ on the unit disk $\D$ has outward derivative $\Lambda f$ at the circle. Consider a positive smooth even function $b$ with mean one, and put
+\[
+ \phi(x)=\int_0^x b(v)\,dv,\qquad c_m(x)=\cos(m\phi(x)).
+\]
+The lift $\phi$ is odd and $\phi(x+2\pi)=\phi(x)+2\pi$. Let
+$A_b=b^{-1}\Lambda$ on the even part of $L^2(\T,b\,dx)$, with domain the even $H^1$ functions. The even restriction separates the cosine and sine modes.
+
+\begin{lemma}\label{gap}
+In increasing order from index zero, the eigenvalues of $A_b$ are
+$\lambda_m=m+o(1)$. In particular, for all large integers $m$ exactly one eigenvalue, with multiplicity one in the even space, is within $1/4$ of $m$. Every other eigenvalue has distance at least $1/2$ from $m$.
+\end{lemma}
+\begin{proof}
+Normalize the $c_m$ to obtain an orthonormal basis by the coordinate change $x\mapsto\phi(x)$. In this basis let $T$ be the diagonal operator with entries $m$. Its domain is the even $H^1$ space since this smooth coordinate change preserves $H^1$.
+
+For $m\ge1$ put $E_m=e^{im\phi}$. Its Fourier coefficient at $-\ell$ for $\ell\ge1$ satisfies, for every $N$,
+\[
+ |\widehat E_m(-\ell)|\le C_N(m+\ell)^{-N}.
+\]
+Indeed the phase divided by $m+\ell$ has derivative $(mb+\ell)/(m+\ell)$ bounded below by a positive constant, and all its positive-order derivatives are uniformly bounded. Repeated integration by parts gives the estimate, with the endpoint terms canceling by periodicity. Now $-i E_m'=mb E_m$, and $\Lambda-(-i\partial_x)$ acts only on negative modes, by the multiplier $2\ell$. Taking real parts shows that $\|(A_b-m)c_m\|_2$ decreases faster than any power of $m$. Hence $A_b-T$ on this basis extends to a compact operator $B$ by square summability of its columns. It is symmetric by the weighted inner product. The identity $A_b=T+B$ on the domain follows by $H^1$ approximation. This proves self-adjointness and compactness of the resolvent.
+
+Let $Q_L$ project onto the first $L$ basis vectors. Then $\|B-Q_L B Q_L\|\to0$. For fixed $L$, $T+Q_L B Q_L$ has ordered eigenvalues exactly $m$ for all sufficiently large $m$, since it only changes a finite diagonal block. The min-max principle bounds the eigenvalue change by the operator norm of the remaining perturbation. This proves the assertion.
+\end{proof}
+
+\section{An analytic approximation for a single stage}
+Use coordinates $z=e^{ix-t}$ on $\D\setminus\{0\}$, with $t\ge0$. At an intermediate stage the speed $b$ is real analytic. We assume $b>3/4$ on the real axis. The constants in the next lemma can depend on that stage.
+
+\begin{lemma}\label{strip}
+There is $h>0$ such that $\phi$ extends holomorphically to $|\im w|\le 2h$, with $\re\phi'(w)>1/2$. For some $C,\eta>0$ and all $m\ge1$,
+\begin{align}
+ \|(\Lambda-m b)c_m\|_{C^2(\T)}&\le C e^{-\eta m},\label{r1}\\
+ \|P c_m(e^{ix-t})-\re e^{im\phi(x+it)}\|_{C^1(0\le t\le h)}
+ &\le C e^{-\eta m},\label{r2}\\
+ \sup_{|z|\le e^{-h}}|P c_m(z)|&\le C e^{-\eta m}.\label{r3}
+\end{align}
+The coordinate $\phi(x+it)$ is injective modulo $2\pi$ on the collar. Its image contains the entire cylinder $0\le\im w<h/2$ modulo $2\pi$.
+\end{lemma}
+\begin{proof}
+Choose the strip by compactness and periodicity. Then $\im\phi(x+it)\ge t/2$ for $0\le t\le2h$. Shifting the Fourier integral to height $2h$ gives
+$|\widehat E_m(-\ell)|\le e^{-mh-2h\ell}$ for $\ell\ge1$.
+This proves \eqref{r1} by the multiplier argument above. In the Poisson extension the factor for a negative mode is $e^{-\ell t}$ in place of $e^{\ell t}$ in the holomorphic extension. The other modes agree. The coefficient bound gives \eqref{r2}, also after one derivative, by summing a geometric series with polynomial factors. Now \eqref{r3} follows on the circle at $t=h$ and then inside by the maximum principle for both signs.
+
+The average of $\phi'$ on any straight segment of the strip has real part greater than $1/2$. This gives injectivity on the lift, hence also on the cylinder by periodicity of the displacement. For each fixed $t$, $\re\phi(x+it)$ increases strictly from $-\infty$ to $\infty$ as $x$ increases. Holding that real coordinate fixed and varying $t$ continuously from $0$ to $h$ takes the imaginary coordinate from zero to at least $h/2$. This proves the coverage assertion.
+\end{proof}
+\section{A single smooth speed with infinitely many selected modes}
+Begin with $b_0=1$. At stage $j\ge1$ fix $b=b_{j-1}$, and use its $\phi,c_m,h,C,\eta$ from Lemma~\ref{strip}. Choose a large integer $n=n_j$, greater than twice its predecessor when $j>1$. Write
+\[
+ a=a_j=\exp(-(\log n)^2),\qquad S=S_j=\log(4/a),\qquad
+ b_j=b(1+a c_n).
+\]
+The speed $b_j$ is even and real analytic. Its mean is one because $\int_0^{2\pi} b c_n\,dx=0$. Require
+\begin{align}
+ & S<nh/2,\qquad C e^{-\eta n}\le a^3,\label{sizes}\\
+ &\|b_j-b_{j-1}\|_{C^{j+2}}
+ \le 2^{-j}\min(\epsilon,a_1^3,\ldots,a_{j-1}^3),\label{tails}
+\end{align}
+where $\epsilon>0$ is fixed and sufficiently small, in particular less than $1/8$. The minimum for $j=1$ is $\epsilon$. These requirements are possible at every stage. All analytic constants in \eqref{sizes} are fixed before $n$ is chosen. For each fixed derivative order the derivatives of $b c_n$ grow at most polynomially in $n$. Thus \eqref{tails} holds for sufficiently large $n$, and all the speeds stay above $3/4$.
+
+The limit $\rho=\lim b_j$ is even, positive, smooth, of mean one and within $\epsilon$ of 1 in $C^2$. In particular, at every selected frequency,
+\begin{equation}\label{single}
+ \|\rho-b(1+a c_n)\|_{C^2}\le a^3 .
+\end{equation}
+Only this one $\rho$ will be used in the eigenvalue problem. In what follows the limits are along $n=n_j$. The bounds for $b$ in any fixed smooth norm are uniform over the stages by convergence. Exponential estimates with stage-dependent constants will only be used through \eqref{sizes}.
+
+\section{Passage to exact eigenfunctions}
+Define
+\[
+ g=c_n+\frac a2(c_{2n}-1),\qquad R=(\Lambda-n\rho)g .
+\]
+Substitute \eqref{r1} and \eqref{single}. The coefficient of first order in $a$ cancels because $(1+c_{2n})/2=c_n^2$. More explicitly,
+\[
+ R=-\frac{n b a^2}{2}\, c_n(c_{2n}-1)
+ -n\big(\rho-b(1+a c_n)\big)g
+ +(\Lambda-n b)c_n+\frac a2(\Lambda-2n b)c_{2n}.
+\]
+It follows that $\|R\|_{H^2}=O(n^3 a^2)$ and $\|g\|_{H^2}=O(n^2)$. The weighted $L^2(\rho\,dx)$ norm of $g$ stays bounded above and away from zero by comparison with the $b\,dx$ norm.
+
+Apply Lemma~\ref{gap} to the fixed $\rho$. The spectral theorem and the residual bound give an eigenvalue $\sigma$ within $O(n^3a^2)$ of $n$. For large $j$ this is the unique even eigenvalue in the indicated interval. Let $f$ be the weighted orthogonal projection of $g$ onto its eigenspace. Since the operator preserves real functions, $f$ is real. The other eigenvalues have distance at least $1/2$ from $n$, so
+\[
+ \|f-g\|_{L^2}=O(n^3 a^2),\qquad f\ne0 .
+\]
+For $v=f-g$ we have $\Lambda v=\sigma\rho v+(\sigma-n)\rho g-R$. The multiplier estimate
+$\|v\|_{H^{k+1}}\le C_k(\|\Lambda v\|_{H^k}+\|v\|_2)$
+for $k=0,1,2$ gives $\|v\|_{H^3}=O(n^8a^2)$, with room in the exponent. The eigenfunction is smooth by the same bootstrap. Absolute summation of its Fourier series for the difference and the first derivatives of its Poisson extension gives
+\[
+ \|P(f-g)\|_{C^1(\overline\D)}=O(n^8a^2)=o(a).
+\]
+Indeed $\sum_k (1+|k|)|\widehat v(k)|\le C\|v\|_{H^3}$, and the extension of each Fourier mode is a monomial in $z$ or $\overline z$.
+
+\section{Length of the zero set}
+Let $U=P f$. In the inner disk $|z|\le e^{-h}$, equations \eqref{r3} and \eqref{sizes} give $U=-a/2+o(a)<0$. On $0\le t\le h$ introduce the coordinates
+\[
+ y+i s=n\phi(x+it),\qquad y\pmod{2\pi n}.
+\]
+The inverse into the Euclidean disk has differential of norm at most $2/n$ since $|\phi'|\ge 1/2$ and $|z|\le1$. By \eqref{r2} and the preceding estimates, on the collar image
+\begin{equation}\label{pattern}
+ U=e^{-s}\cos y-\frac a2+\frac a2 e^{-2s}\cos(2y)+E,\qquad
+ \|E\|_{C^1(y,s)}=o(a).
+\end{equation}
+In particular the error includes the projection onto an \emph{exact} eigenfunction. For $s\ge S=\log(4/a)$, the right side is strictly negative for all sufficiently large $j$. Lemma~\ref{strip} and \eqref{sizes} ensure that the whole cylinder $0\le s\le S$ is available.
+
+On this cylinder put $r=e^{-s}\ge a/4$. For sufficiently large $j$, the sum of the last two terms of \eqref{pattern}, and each first derivative of that sum, have absolute value at most $r/8$. This follows from $a r^2+o(a)=o(r)$ uniformly. Thus:
+\begin{itemize}
+ \item Where $\cos y\le-1/2$ there is no zero.
+ \item On each interval where $\cos y\ge1/2$, the derivative in $s$ is at most $-3r/8$. At each $y$ there is at most one zero. The zero graph $s=s(y)$ has slope bounded by $3$, since $|U_y|\le9r/8$.
+ \item On either interval per period where $|\cos y|\le1/2$, the derivative in $y$ has constant sign and magnitude at least $3r/8$. For each $s$ there is at most one zero on that interval. Its graph $y=y(s)$ has slope bounded by $3$.
+\end{itemize}
+Here the slope estimates apply on the subsets where the graphs exist. For interior zeros these subsets are open on the interiors of the indicated intervals by the implicit function theorem. At interface values $\cos y=1/2$ there is at most one zero per interface. Summing lengths over the graph components therefore costs at most $\sqrt{10}(2\pi+2S)$ in each period, even if a projection has many components. There are $n$ periods. The inverse coordinate bound gives
+\[
+ \len(\{U=0\}\cap\D)\le 2\sqrt{10}(2\pi+2S)
+ =O((\log n)^2).
+\]
+
+\section{A Euclidean domain}
+Put $p=\log\rho$ and
+\[
+ L(z)=\widehat p(0)+2\sum_{k\ge1}\widehat p(k)z^k,\qquad
+ F(z)=\int_0^z \exp L(w)\,dw .
+\]
+The function $L$ is holomorphic and smooth up to the boundary, with boundary real part $p$. Two integrations by parts give $\sup_{\overline\D}|L|\le C\|p\|_{C^2}$. Choose $\epsilon$ in \eqref{tails} small enough that $\re F'>1/2$ on the closed disk. Integration on line segments shows that $F$ is injective there, and $F'$ never vanishes. Thus $\Omega=F(\D)$ is a bounded smooth plane domain. Its conformal boundary speed is $|F'(e^{ix})|=\rho(x)$.
+
+The functions $u=U\circ F^{-1}$ are harmonic. Their outward normal derivatives on the boundary are $(\Lambda f)/\rho=\sigma f$ in the circle coordinate. They are nonzero and real. The fixed Lipschitz bound for $F$ multiplies the interior nodal length by at most a fixed constant. Since $\sigma=n+o(1)$, the theorem follows. In particular no positive domain-dependent constant can give the proposed linear lower bound. \qed
+
+\begin{thebibliography}{1}
+\bibitem{survey} B.~Colbois, A.~Girouard, C.~Gordon and D.~Sher,
+\emph{Some recent developments on the Steklov eigenvalue problem},
+Revista Matem\'atica Complutense \textbf{37} (2024), 1--161,
+Question 10.7, (10.3), p.~140.
+\href{https://doi.org/10.1007/s13163-023-00480-3}{doi:10.1007/s13163-023-00480-3}.
+\end{thebibliography}
+\end{document}
