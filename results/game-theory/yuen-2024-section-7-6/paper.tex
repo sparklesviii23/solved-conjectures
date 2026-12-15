@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{A constant bound on multiplicative envy\\for connected graphical cake cutting}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On every connected finite graphical cake with nonnegative nonatomic valuations, a complete connected allocation maximizing the product of the agents' utilities has envy factor at most $9/2$. For any $\epsilon>0$ a local procedure obtains factor $9/2+\epsilon$ with a polynomial number of value and cut queries for $0<\epsilon\le1$, measured in the graph size, the number of agents and $1/\epsilon$. This answers the existence question in Section~7.6 of Yuen's thesis.
+\end{abstract}
+
+\section{Setting and statement}
+Let $G$ be a connected finite graph with $m\ge1$ edges, each a copy of the unit interval. The $n\ge1$ agents have nonnegative additive nonatomic measures $u_i$ with $u_i(G)=1$. A share is a connected finite union of closed edge intervals. Shares may intersect in finitely many points. Such points have zero value. An allocation $A=(A_1,\ldots,A_n)$ is complete if the shares cover the graph. These are the conventions of \cite{yuen}, Sections~2.3 and 7.2. Write
+\[
+ P(A)=\prod_{i=1}^n u_i(A_i)
+\]
+for the Nash product.
+\begin{theorem}\label{main}
+There is a complete connected allocation with positive Nash product that maximizes $P$. Every such maximizer satisfies
+\[
+ u_i(A_i)\ \ge\ \frac{2}{9} u_i(A_j)
+ \qquad(1\le i,j\le n).
+\]
+\end{theorem}
+
+\section{Completion and existence}
+\begin{lemma}\label{complete}
+Any nonempty finite collection of disjoint connected shares can be completed by enlarging shares, preserving connectivity and disjointness up to finitely many points.
+\end{lemma}
+\begin{proof}
+Subdivide at all interval endpoints. If any elementary edge is uncovered in its interior, some such edge has an endpoint in the covered set. This follows by connectivity, taking the first unused edge along a path from the covered set. Attach this closed edge to any share containing that endpoint. The enlarged share is connected, and any new intersections occur at endpoints. Iteration terminates since the subdivision is finite.
+\end{proof}
+
+There is a complete allocation with each utility at least $1/(mn)$. Let each agent choose an edge worth at least $1/m$ to that agent. On each edge serve only agents who chose it. Starting at the left endpoint, each remaining agent in that group marks a first cut giving value $1/(mn)$ from the current starting point. Give the shortest marked interval to its marking agent, breaking ties arbitrarily, and repeat to the right of that cut. Each agent still waiting lost at most $1/(mn)$ at each earlier step. Thus every required cut exists by continuity of interval value. Apply Lemma~\ref{complete} to the resulting shares.
+
+Here is a compactness argument for attainment. On each original edge a connected share has at most two interval components, counting points as degenerate intervals. In fact, a component strictly inside the edge cannot connect to anything else in the share. All other components must contain an endpoint. This argument also applies after subdividing any loops. In a sequence of complete allocations approaching the supremum, pass to a subsequence with a fixed number of components on each edge for each agent and convergent endpoints. Take the unions of the limit intervals, retaining degenerate intervals.
+
+Each limiting share is connected. For example, the intervals of a share form a connected intersection graph. A further subsequence fixes a spanning tree of that graph, and all its intersections persist in the limit. The union of the limiting shares covers the cake since each point belongs to some fixed interval along a subsequence. Distinct limiting shares cannot overlap on an interval of positive length since this would force an overlap of positive length before passage to the limit. There are only finitely many intervals, so the intersections are finite. Nonatomicity gives continuity of interval values in the endpoints. Hence the limit attains the supremum, which is positive by the preceding construction.
+
+\section{Splitting a share}
+\begin{lemma}\label{split}
+For a connected share $H$ and a measure $u$ with $u(H)>0$, there is a partition into two connected shares $X,Y$ such that
+\[
+ \frac13 u(H)\le u(X),u(Y)\le\frac23 u(H).
+\]
+\end{lemma}
+\begin{proof}
+This is also the single-agent case of \cite[Lemma~7.2.1]{yuen} with threshold $u(H)/3$. For completeness, divide by $u(H)$ and view $H$ as a finite graph by subdivision. Take a spanning tree and keep every remaining edge by detaching just one endpoint and making that endpoint a new leaf. The resulting tree maps continuously onto $H$ and identifies only finitely many endpoints. Transfer the edge measures to it.
+
+Root this tree and take a deepest vertex whose descendant subtree has mass at least $1/3$. Every child subtree, excluding the edge joining it to that vertex, has mass less than $1/3$. If a child branch including its joining edge has mass at least $1/3$, cut on that edge to give the child side exactly $1/3$. Otherwise take whole child branches until the sum first reaches $1/3$. The sum is less than $2/3$, and both sides are connected through the common vertex when necessary. In either case the two closed parts project to the desired shares.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Existence and positivity were proved above. Fix a maximizer and distinct agents $i,j$ with $u_i(A_j)>0$. Split $A_j$ using Lemma~\ref{split} for $u_j$. Write
+\[
+ x=\frac{u_j(X)}{u_j(A_j)},\qquad y=\frac{u_i(X)}{u_i(A_j)}.
+\]
+There are two assignments of $X,Y$ to the two agents. The better product of their resulting utilities is
+\[
+ u_i(A_j) u_j(A_j)\max\{y(1-x),(1-y)x\}
+ \ \ge\ u_i(A_j)u_j(A_j)\,x(1-x)
+ \ \ge\ \frac29 u_i(A_j)u_j(A_j).
+\]
+The first inequality uses the first term if $y\ge x$ and the second otherwise. The last uses $1/3\le x\le2/3$.
+
+Release the old $A_i$, make this better assignment, and keep every other agent's share. The new shares are connected. Lemma~\ref{complete} assigns any leftover intervals without decreasing any utility. Maximality of the original product and positivity of all unchanged factors give
+\[
+ u_i(A_i)u_j(A_j)\ge \tfrac29 u_i(A_j)u_j(A_j).
+\]
+Cancel the positive $u_j(A_j)$. The cases $i=j$ and $u_i(A_j)=0$ are immediate.
+\end{proof}
+
+\section{A finite procedure}
+\begin{proposition}
+For $0<\epsilon\le1$, start with the complete allocation constructed above. Whenever $u_i(A_j)>(9/2+\epsilon)u_i(A_i)$, make the two-agent reassignment and completion in the proof. The procedure stops with envy factor at most $9/2+\epsilon$ after at most
+\[
+ \frac{n\log(mn)}{\log(1+2\epsilon/9)}
+\]
+reassignments.
+\end{proposition}
+\begin{proof}
+Each reassignment multiplies $P$ by more than $1+2\epsilon/9$. The initial product is at least $(mn)^{-n}$ and every product is at most one. These bounds give the stated count. If $mn=1$ the initial allocation already suffices.
+
+With value and cut queries on individual edges, each step costs polynomially many queries. Merge touching intervals of each share on each edge before the next step. There are then at most $2mn$ interval components in total. Evaluating all pairs, finding the subtree masses, splitting one share and completing the allocation therefore have polynomial cost. The step count is polynomial in $m,n$ and $1/\epsilon$. This argument gives no running time bound for exact maximization.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{yuen} S.~M.~Yuen, \emph{Fair Division of Resources: From Indivisible Goods to Cakes}, Ph.D. thesis, National University of Singapore, 2024. See Definition~2.6, Lemma~7.2.1 and Section~7.6, p.~122.
+\href{https://shermanyuen.github.io/phd-thesis.pdf}{Thesis}.
+\end{thebibliography}
+\end{document}
