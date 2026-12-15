@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\Val}{\operatorname{Val}}
+\title{Constant additive hardness for robust Stackelberg values}
+\author{The approximation question of Gan, Han, Wu and Xu, Section 4.2}
+\date{}
+\begin{document}
+\maketitle
+
+A game has rational payoffs $u_f,u_l$ in $[0,1]$. With $x$ a mixed
+action of the leader, use the strict convention of \cite[(4)--(5)]{G}:
+\[
+ \BR_\delta(x)=\{j:u_f(x,j)>\max_a u_f(x,a)-\delta\},
+ \qquad
+ \Val_\delta=\max_x\min_{j\in\BR_\delta(x)}u_l(x,j).
+\]
+Write $N$ for the bit length of the explicit game. Use the exponential
+time hypothesis (ETH) in the equivalent form that 3-SAT with $m$
+clauses has no deterministic $2^{o(m)}$ time algorithm \cite[Section 2]{DM}.
+
+\begin{theorem}
+Assume ETH.
+\begin{enumerate}
+\item For every fixed $0<\delta<1$, estimating $\Val_\delta$ with
+additive error $1/100$ cannot be done in time $N^{o(\log N)}$.
+For rational $\delta$ the reduction distinguishes value one from value
+at most $15/16$.
+\item For $\delta=1$, some constant additive error is impossible in
+polynomial time.
+\end{enumerate}
+For $\delta>1$ the value is computable by linear programming without
+any complexity assumption.
+\end{theorem}
+
+Thus the interior bound matches the order of the exponent of the
+quasi-polynomial approximation scheme in \cite[Theorem 3]{G} at fixed
+accuracy. The lower bounds are conditional and concern deterministic
+algorithms. For rational tolerances they also apply to producing a
+leader strategy with the same additive guarantee, since its guaranteed
+payoff is evaluable directly for a rational output.
+
+\section{An interior tolerance}
+First fix rational $0<\delta<1$. Give a reference follower action
+payoff one to both players. For any linear test $g(x)$ with coefficients
+in $[-1,1]$, introduce another follower action with payoff
+\[
+ 1-\delta+c g(x),\qquad c=\tfrac12\min(\delta,1-\delta).
+\]
+This lies in $[0,1]$ for every pure leader action. It qualifies exactly
+when $g(x)>0$. Constants in a test use $\sum x_i=1$.
+A test with leader payoff zero thus enforces $g(x)\le0$ whenever
+the guaranteed payoff is positive. Equality can be imposed by using
+both signs. Other tests below have different leader payoffs.
+
+\paragraph{Coding the blocks.}
+For a 3-SAT formula with $m\ge1$ clauses discard unused variables,
+and pad with dummy variables to $k^2$ positions where
+$k=\lceil\sqrt{3m}\rceil$. Use $k$ blocks of $k$ bits.
+Choose a binary code $C:\{0,1\}^k\to\{0,1\}^{r}$ with $r=16k$
+and minimum distance at least $4k$. It can be generated greedily
+in $2^{O(k)}$ time. Each chosen word excludes at most
+\[
+ \sum_{j=0}^{4k}{16k\choose j}\le 3^{4k}(1+1/3)^{16k}<2^{15k}
+\]
+words, so $2^k$ choices are possible.
+
+There are two types of leader actions:
+\begin{itemize}
+\item a row $(i,a)$ for block $i\in[k]$ and assignment $a\in\{0,1\}^k$,
+\item a column $(j,b)$ for position $j\in[r]$ and vector
+$b\in\{0,1\}^k$.
+\end{itemize}
+Use the following follower tests in addition to the reference.
+\begin{enumerate}
+\item With zero leader payoff impose total probability $1/(2k)$
+on each row index $i$ and $1/(2r)$ on each column index $j$.
+\item For each clause $D$, let $h_D(i,a)$ count its false literal
+occurrences in block $i$ under $a$, and put $h_D=0$ on columns.
+With zero leader payoff test
+\[
+ g_D(x)=\tfrac13\big(\mathbb E_x h_D-1/k\big)>0 .
+\]
+\item For each row action $(i,a)$ test $x_{i,a}>0$. Give the leader
+payoff one except on columns $(j,b)$ with $b_i\ne C(a)_j$,
+where it is zero.
+\end{enumerate}
+All coefficients satisfy the required bounds.
+
+\paragraph{Completeness.}
+For a satisfying assignment with blocks $a_i$, use the prescribed
+masses on $(i,a_i)$ and $(j,(C(a_i)_j)_{i=1}^k)$.
+Each clause has at most two false occurrences, hence
+$\mathbb E_x h_D\le 1/k$. All zero-payoff tests are excluded, including
+those exactly at the cutoff. Every qualifying action gives one.
+
+\paragraph{Soundness.}
+If the guarantee is greater than $15/16$, all prescribed masses hold.
+Suppose two different assignments at the same row index have positive
+mass. Both corresponding tests qualify. On at least $r/4$ column
+indices the two code bits differ, so for each column there at least
+one test loses a unit of payoff. The sum of their expected losses
+is at least $(r/4)/(2r)=1/8$. One loses at least $1/16$, a
+contradiction. Thus each row uses exactly one assignment. If any clause
+is false under these assignments then $\mathbb E_x h_D=3/(2k)>1/k$,
+also a contradiction. This proves the claimed gap.
+
+The matrices have $2^{O(k)}$ entries and polynomial bit length per
+entry. Construction takes $2^{O(k)}$ time. A time
+$N^{o(\log N)}$ estimate with additive error $1/100$ would therefore
+decide 3-SAT in time $2^{o(m)}$ by comparing with $39/40$.
+
+\paragraph{If the fixed interior tolerance is not rational.}
+The same time lower bound for estimating the value uses an oracle
+reduction with rational games only. The putative estimator itself
+compares $\delta$ with any rational $q\in[0,1]$. Use one leader action
+and two follower actions with follower payoffs $1,1-q$ and leader
+payoffs $1,0$. The value is zero exactly for $q<\delta$, and one
+otherwise. Bisect to obtain an upper dyadic bound $D<1$ and a lower
+bound $D'$ with
+\[
+  \frac{D-D'}{c_D}\le \frac{2^{-k}}{1000k},\qquad
+  c_D=\tfrac12\min(D,1-D).
+\]
+For fixed $\delta$ this uses $O_\delta(k+\log k)$ comparisons.
+Use $D,c_D$ in place of $\delta,c$ in the payoff entries. Actual
+eligibility is now $g(x)>\theta$ for
+$0\le\theta=(D-\delta)/c_D\le2^{-k}/(1000k)$.
+
+The same satisfying strategy works. If the guarantee is greater than
+$19/20$, each prescribed mass is accurate to $\theta$. Two assignments
+of mass greater than $\theta$ in one row index would give total loss
+at least $1/8-r\theta/4>1/10$. Each index has one such assignment,
+since $2^k\theta<1/(2k)-\theta$. Its mass is at least
+$1/(2k)-(1+2^k)\theta$. A clause false in the resulting assignment
+has
+\[
+ g_D(x)\ge 1/(6k)-(1+2^k)\theta>\theta
+\]
+where the subscript $D$ here denotes the clause.
+Thus unsatisfiable instances have value at most $19/20$.
+The same comparison threshold and running-time contradiction apply.
+\section{Tolerance one}
+Here the preceding signed tests cannot be used. We give a separate
+reduction. By the quasi-linear PCP theorem in the form of
+\cite[Theorem 6]{DM}, a 3-SAT instance with $m$ clauses can be
+transformed in polynomial time to a 3-CNF with
+$M=O(m\log^c(2m))$ clauses and at most $\Delta$ clauses per variable.
+A yes instance gives a satisfiable formula. For a no instance every
+assignment violates at least $\gamma M$ clauses, for a fixed
+$\gamma>0$. We can use a smaller positive rational $\gamma$.
+Take $M\ge1$ and omit unused variables.
+
+\paragraph{Grouping.}
+Put $k=\lceil\sqrt M\rceil$. Group variables into at most $3k$
+rows of size at most $k$. Color clauses so that any two mentioning
+a common row have different colors. A clause has at most $3k\Delta$
+neighbors in this conflict graph, so greedy coloring uses at most
+$3k\Delta+1$ colors. Divide each color into columns of at most $k$
+clauses. This uses at most $(3\Delta+2)k$ columns. In particular
+each row and column have at most one clause in common, meaning that
+at most one clause of that column mentions a variable of that row.
+The total number of nonempty groups is $h\le Ck$ with $C=3\Delta+5$.
+
+\paragraph{The game.}
+For a row, its labels are all assignments to its variables.
+For a column, its labels choose a literal occurrence in each of its
+clauses. A row and column label conflict if a chosen literal belongs
+to the row and is false there. The leader actions are all pairs
+of a group and one of its labels. Let $p$ be the group marginal
+of $x$, and $u$ the uniform law on the $h$ groups.
+\begin{itemize}
+\item For every subset $S$ of groups give a follower action of
+constant follower payoff one. Its leader payoff on group $g$ is
+$(1+{\bf1}_{g\in S}-|S|/h)/2$.
+\item For each labeled row give a follower action of follower payoff
+one on just that leader action and zero elsewhere. Its leader payoff
+is $1/2$ except on conflicting column labels, where it is zero.
+\end{itemize}
+At tolerance one the row test qualifies exactly for positive mass.
+All subset tests qualify. Their minimum leader payoff equals
+$(1-\|p-u\|_{\rm TV})/2$, using total variation as the maximum
+absolute event discrepancy. A satisfying assignment and one true
+literal per clause, with uniform group masses, give value $1/2$.
+
+\paragraph{Soundness.}
+Let $\eta=\gamma/(12C^2)$. A guarantee greater than $(1-\eta)/2$
+implies $\|p-u\|_{\rm TV}<\eta$, and each supported row label has
+conflicting column mass less than $\eta$. Replace the group marginal
+by $u$, preserving the conditional labels on positive groups and
+selecting arbitrary labels on zero groups. This changes the whole
+distribution by less than $\eta$ in total variation. Hence every
+previously supported row label now has conflicting column mass less
+than $2\eta$. The number of previously missing groups is less than
+$\eta h$.
+
+Choose one label independently in each group from these conditionals.
+For each previously present row the expected number of conflicting
+columns is less than $2\eta h$. Missing rows contribute in total at
+most $\eta h^2$. The expected number of conflicting pairs is therefore
+less than $3\eta h^2$. But on a no instance, every selection assigns
+all variables and leaves at least $\gamma M$ clauses false. The
+literal selected in each such clause is false and gives a conflicting
+pair. These pairs are distinct by the grouping property. Thus there
+are at least
+$\gamma M\ge\gamma h^2/(4C^2)=3\eta h^2$ conflicts, a contradiction.
+
+The construction uses $2^{O(\sqrt M)}$ time and bits, including the
+subset tests. A polynomial-time estimate to additive error $\eta/8$
+would decide 3-SAT in time $2^{O(\sqrt m\,\log^{c/2}(2m))}=2^{o(m)}$.
+This proves the second claim. Finally if $\delta>1$ all follower
+actions qualify. Maximize $v$ over the simplex subject to
+$u_l(x,j)\ge v$ for every $j$ to compute the value.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{G} J. Gan, M. Han, J. Wu and H. Xu.
+\emph{Robust Stackelberg Equilibria}. Mathematical Programming,
+\href{https://doi.org/10.1007/s10107-025-02291-4}{doi:10.1007/s10107-025-02291-4},
+Sections 4.2 and 6.
+\bibitem{DM} I. Dinur and P. Manurangsi.
+\emph{ETH-Hardness of Approximating 2-CSPs and Directed Steiner Network}.
+ITCS 2018, LIPIcs 94, Article 36,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2018.36}{Conjecture 5 and Theorem 6}.
+\end{thebibliography}
+\end{document}
