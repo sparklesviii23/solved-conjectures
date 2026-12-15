@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\op}[1]{\{\cdot\mid #1\}}
+\newcommand{\LDE}{\mathcal L}
+\title{Two distinct factorisations of a Left dead end\\
+\large A counterexample to Davies, Open problem 8.1}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+In the mis\`ere monoid $\LDE$ of Left dead ends, write $0$ for the
+empty game, $I=\op{0}$ and $J=\op{I}$. Thus $I$ and $J$ have one
+and two forced Right moves respectively. Put
+\[
+\begin{aligned}
+ B &= \op{0,I,J},\\
+ C &= \op{B,J+B}, &D &= \op{B,I+B},\\
+ A &= \op{D,J+D,C,I+C}.
+\end{aligned}
+\]
+Then
+\[
+ \boxed{A+B=C+D}
+\]
+and $A,B,C,D$ are four different atoms. In particular a game of
+birthday eleven has two distinct factorisations into atoms.
+
+\section*{Comparison rules}
+Use the Left dead end comparison theorem (Davies, Theorem 2.4).
+Zero is comparable only with itself. For nonzero games $X,Y$ one
+has $X\ge Y$ exactly when each Right option of $X$ is at least one
+Right option of $Y$. Equality is comparison both ways. Addition
+preserves the order. Call an option good if no option of the same
+game is strictly smaller. A good option of a game must occur, up to
+equality, among the options of every equal game. Indeed comparison
+both ways puts an option of the other game between the given option
+and a weakly smaller option of the original game.
+
+Let $r(X),b(X)$ be the shortest and longest lengths of complete
+runs to zero. The comparison test matches each run of $X$ by one
+of the same length in $Y$ if $X\ge Y$. Thus
+\[
+ X\ge Y\ \Longrightarrow\ r(X)\ge r(Y),\quad b(X)\le b(Y).
+\]
+Both lengths add under disjunctive sum since a run interleaves runs
+of the two components. If all runs have the same length $m$, the
+game equals the chain of $m$ forced moves by induction.
+We also use $I+X=\op{X}$ (Davies, Proposition 4.2). Indeed for every
+option $X'$ of $X$ one has $I+X'\ge X$ by induction: its option
+$X'$ matches itself and each $I+X''$ is at least $X'$.
+This removes the extra options from $I+X$. In particular $J=I+I$.
+
+\section*{The equality}
+The options of $C+D$ are exactly
+\[
+ B+D,\qquad J+B+D,\qquad B+C,\qquad I+B+C.
+\]
+These are also the options obtained by moving in $A$ in the sum
+$A+B$. It remains to compare the extra options $A,I+A,J+A$.
+
+Both $C$ and $D$ are at least $B+B$, since their option sets are
+subsets of the options of $B+B$. Now $A\ge B+D$. Indeed $D,J+D$
+are options of $B+D$, and $C,I+C$ are at least $B+B,I+B+B$,
+respectively, which are the moves in $D$ in $B+D$. Similarly
+$A\ge B+C$: the options $C,I+C$ occur directly, while $D,J+D$
+are at least $B+B,J+B+B$, respectively. Consequently $A,I+A,J+A$
+are at least $B+D,I+B+C,J+B+D$, respectively. All extra options
+are redundant. This proves the equality.
+
+\section*{Irreducibility}
+The lengths are
+\[
+\begin{array}{c|rrrr}
+ X&B&C&D&A\\ \hline
+ r(X)&1&2&2&3\\
+ b(X)&3&6&5&8 .
+\end{array}
+\]
+In particular $B$ is an atom. If a good option of a sum of two
+nonzero games is an atom, a move producing it must take one summand
+to zero and leave the other equal to that atom. Otherwise the option
+itself splits into two nonzero summands.
+
+In both $C$ and $D$ the option $B$ is good, by the minimum lengths
+of the other options. Any nontrivial split must therefore be $B+K$.
+Moving $B$ to zero shows that $K$ must be at least one of the
+listed options. Since $r(K)=1$, this forces $K\ge B$. Every option
+of $K$ is thus at least one of $0,I,J$ and so equals that chain
+by the run-length test. There must be a zero option. It follows
+from the maximum lengths that
+\[
+ C=B+K\ \Longrightarrow\ K=B\text{ or }K=U:=\op{0,J},
+ \qquad
+ D=B+K\ \Longrightarrow\ K=V:=\op{0,I}.
+\]
+For either candidate for $C$, the sum $B+K$ has the option $I+K$
+with lengths $(2,4)$. It cannot be at least $B$ or $J+B$, whose
+lengths are $(1,3)$ and $(3,5)$. For $D$, the sum $B+V$ has the
+option $J+V$ of maximum length four. It cannot be at least $B$.
+Nor can it be at least $I+B$: by the singleton rule that would
+require $I+V\ge B$, hence $V$ at least one of $0,I,J$. But $V$
+has two different run lengths. This proves that $C,D$ are atoms.
+
+Finally $C,D$ are incomparable. The maximum lengths exclude
+$C\ge D$, and the option $I+B$ of $D$ with lengths $(2,4)$ excludes
+$D\ge C$ as above. Both are good options of $A$, since its other
+options have minimum length at least three. A nontrivial split of
+$A$ would have to contain both $C$ and $D$ as its two summands.
+Their minimum lengths add to four, whereas $r(A)=3$. Hence $A$ is
+also an atom. Their different length pairs distinguish all four
+atoms. \hfill$\square$
+
+\section*{Source}
+Alfie Davies, \emph{On factorisations of Left dead ends},
+\href{https://arxiv.org/abs/2409.17871v1}{2409.17871v1},
+Theorem 2.4, Corollary 3.4, Proposition 4.2 and Open problem 8.1.
+\end{document}
