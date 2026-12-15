@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Trace-zero noncommutators of every size over one local ring}\\[5pt]
+Suwama, Question 1.3.11 \quad / \quad 160
+\end{center}
+
+\paragraph{Counterexample.}
+Fix the local ring
+\[
+          R=\mathbb Q[x,y,z]_{(x,y,z)},\qquad \mathfrak m=(x,y,z)R .
+\]
+It is Noetherian with just one maximal ideal and the residue classes
+of $x,y,z$ form a basis of $\mathfrak m/\mathfrak m^2$ over $\mathbb Q$.
+The same $R$ will work in all sizes. We use the first-row and
+first-column trace argument of [1, Theorem 1.3.3], letting the diagonal
+and off-diagonal entries have different degrees.
+
+Fix $n\ge2$, put $d=2n-3$, and set $u_j=x^{d-j}y^j$ for $0\le j\le d$.
+Define $A\in M_n(R)$ by
+\[
+ A_{11}=z,\quad A_{nn}=-z,\qquad
+ A_{1i}=u_{i-2},\quad A_{i1}=u_{n+i-3}\quad (2\le i\le n),
+\]
+with other entries zero. The $2n-2$ displayed off-diagonal entries use
+all the degree-$d$ monomials in $x,y$ once each. The trace is zero.
+
+\paragraph{Proof.}
+If $A=BC-CB$, cyclic invariance of trace gives
+$\operatorname{tr}(BA)=\operatorname{tr}(CA)=0$.
+For either $H=B$ or $H=C$ this says
+\[
+  0=z(H_{11}-H_{nn})+
+       \sum_{i=2}^n\big(H_{i1}u_{i-2}+H_{1i}u_{n+i-3}\big).
+\]
+Reduce first modulo $z$, obtaining an identity in
+$\mathbb Q[x,y]_{(x,y)}$. Then take the degree-$d$ part, that is,
+reduce modulo $(x,y)^{d+1}$. Each monomial is multiplied only by
+the residue of its coefficient in $\mathbb Q$. Distinct monomials of
+this degree are independent in $(x,y)^d/(x,y)^{d+1}$, as is also seen
+by clearing denominators with nonzero constant term. Hence
+$H_{i1},H_{1i}\in\mathfrak m$ for all $i\ge2$ in both matrices.
+
+The first diagonal entry of their commutator must now satisfy
+\[
+ z=A_{11}=\sum_{i=2}^n(B_{1i}C_{i1}-C_{1i}B_{i1})
+                                        \in\mathfrak m^2 .
+\]
+But $z$ has nonzero class modulo $\mathfrak m^2$. This contradiction
+proves that the proposed size threshold need not exist.
+
+\medskip\noindent [1] M. Suwama, \emph{Two Topics in Algebra and Number
+Theory}, University of Georgia doctoral dissertation, 2021,
+Theorem 1.3.3 and Question 1.3.11.
+\url{https://openscholar.uga.edu/record/4949/files/dissertation.pdf}.
+\end{document}
