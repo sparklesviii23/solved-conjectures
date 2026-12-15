@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\begin{center}
+{\Large\bfseries A strict gap below three quarters for local minima\\
+of the homogeneous Kuramoto energy}\\[6pt]
+Bandeira, Kireeva, Maillard and R\"odder, Conjecture 5
+\end{center}
+
+\paragraph{Theorem.}
+There exists $\varepsilon_0>0$ such that every finite simple graph
+with minimum degree at least $(3/4-\varepsilon_0)n$ has only
+synchronized local minima of
+\[
+             \mathcal E(\theta)=\sum_{\{i,j\}\in E}
+                              (1-\cos(\theta_j-\theta_i)).
+\]
+This disproves Conjecture 5 with global synchronization as defined
+in Definition 2.1 of \cite{R}. The statement concerns local minima.
+It makes no assertion about the basins of degenerate saddles.
+
+\paragraph{Proof.}
+Suppose contrariwise that along a sequence $\varepsilon\downarrow0$
+such graphs have nonsynchronized local minima. All limits and
+little-oh estimates refer to this sequence or a subsequence.
+Write $q=1/4+\varepsilon$, $z_j=e^{\ii\theta_j}$,
+$c_{ij}=\cos(\theta_j-\theta_i)$ and $s_{ij}=\sin(\theta_j-\theta_i)$.
+At a local minimum
+\[
+ \sum_{j\sim i}s_{ij}=0,\qquad
+ \sum_{\{i,j\}\in E}c_{ij}|v_i-v_j|^2\ge0\quad(v\in\mathbb C^n).
+                                                               \tag{1}
+\]
+The second statement sums the real Hessian tests for the real and
+imaginary parts. In particular $\sum_{j\sim i}z_j$ is a nonnegative
+multiple of $z_i$, by testing one coordinate.
+
+\section*{1. The only possible limiting phases}
+Rotate so that $n^{-1}\sum_j z_j=r\ge0$, and put $w=n^{-1}\sum_j z_j^2$.
+The missing ordered pairs $M$ include the diagonal, with at most
+$qn$ entries per row. Write $m=|M|/n^2$. If $r>q$ then the real part
+of every neighbour sum is positive, so all phases lie in an open
+semicircle. A vertex at the smallest angle can then have only equal
+neighbours by stationarity. Connectivity propagates equality. The
+graphs are connected for small $\varepsilon$ by the degree bound.
+Thus $r\le q$.
+
+Testing (1) with $v_i=z_i$ and summing over ordered pairs gives
+\[
+ r^2\ \ge\ \frac{1+|w|^2}{2}-2m+L,\qquad
+ L=\frac1{n^2}\sum_{(i,j)\in M}(1+c_{ij})(2-c_{ij}).             \tag{2}
+\]
+Indeed the all-pair averages of $c$ and $c^2$ are $r^2$ and
+$(1+|w|^2)/2$, and $c-c^2=-2+(1+c)(2-c)$.
+As $(1+c)(2-c)\ge(3/2)(1-c^2)$ and the missing sine sum
+in row $i$ is $-nr\sin\theta_i$, Cauchy--Schwarz gives
+\[
+ L\ge \frac{3}{2n^2}\sum_{M}s_{ij}^2
+       \ge\frac{3r^2}{4q}(1-\operatorname{Re}w).                 \tag{3}
+\]
+In any subsequential limit $|w|\le\sqrt 2\,r\le\sqrt 2/4$ by (2).
+The limiting coefficient of $r^2$ in (3) is therefore greater than
+one. Since $m\le q$, (2)--(3) force
+\[
+              r\to0,\qquad w\to0,\qquad m\to1/4,\qquad L\to0 .
+\]
+
+Take weak limits on the circle and its square, along a subsequence,
+of the empirical phase measure and the missing-pair measure
+$n^{-2}\sum_M\delta_{(z_i,z_j)}$, calling them $\mu,\nu$.
+Then $\nu\le\mu\otimes\mu$, its first marginal is $\mu/4$
+(by the row bound and convergence of total mass), and it is supported
+on $y=-x$ by $L\to0$. Hence $\mu(\{-x\})\ge1/4$ for
+$\mu$-almost every $x$. Indeed on the part of this graph over any
+Borel set $B$ one has $\mu(B)/4\le\int_B\mu(\{-x\})\,d\mu(x)$.
+Thus $\mu$ is supported on at most four points, in antipodal pairs.
+One pair is excluded by the zero second moment. Four points have
+equal masses and the two axes must be perpendicular, again by that
+moment condition. After a fixed rotation they are
+$\zeta_k=\ii^k$, $0\le k<4$.
+
+\section*{2. A test near the four axes}
+Choose a small fixed $\gamma>0$ to be specified below. Use the four
+groups $G_k$ of angles within $\gamma$ of the respective axes, with
+remaining vertices $B$. Indices of groups are cyclic. We have
+$|G_k|=n/4+o(n)$ and $|B|=o(n)$. Rotate the angles by an additional
+$o(1)$ so that on the good vertices $G=\bigcup G_k$,
+\[
+           z_i=\zeta_k e^{\ii u_i}\ (i\in G_k),\qquad
+           \sum_{i\in G}u_i=0,\qquad |u_i|\le2\gamma .
+\]
+This just subtracts the mean signed deviation on the good vertices,
+which tends to zero by the limiting measure. Membership stays fixed.
+In particular $\sum_G |u_i|=o(n)$ and every vertex of $B$ is still
+at angular distance at least $\gamma/2$ from all four axes.
+
+In (1) take
+\[
+ v_i=\begin{cases}
+       \zeta_k(1+2\ii u_i),&i\in G_k,\\
+       z_i,&i\in B .
+     \end{cases}
+\]
+Set $u_i=0$ on $B$ for the following stationarity correction.
+Multiplying the first equation of (1) by $2u_i$ and subtracting the
+sum from the second yields
+\[
+        0\le\sum_{\{i,j\}\in E} H_{ij},\qquad
+ H_{ij}=c_{ij}|v_i-v_j|^2-2(u_i-u_j)s_{ij}.                     \tag{4}
+\]
+The expression is independent of the order of the endpoints.
+
+\paragraph{Edges meeting $B$.}
+For $j\in B$, $i\in G$,
+$H_{ij}=2c_{ij}(1-c_{ij})+O(|u_i|)$ uniformly.
+Over all $i\in G$ the sum of the leading terms is $-n+o(n)$,
+uniformly in $j$, by the first two moments. The error is also $o(n)$.
+For missing terms, use
+$c_{ij}\ge-\cos(\gamma/2)-|u_i|$, since the axes are closed under
+negation. Writing $b=\cos(\gamma/2)<1$, deletion of at most $qn$
+terms increases the sum by at most $2qn b(1+b)+o(n)$.
+Since $b(1+b)/2<1$, the sum over good neighbours of any $j\in B$
+is at most $-c_\gamma n$ for large indices, with $c_\gamma>0$.
+Edges inside $B$ contribute $O(|B|^2)$. In total the upper bound
+for edges meeting $B$ is $-c_\gamma n|B|/2$ eventually.
+
+\paragraph{Edges within $G$.}
+Write $d=u_i-u_j$. In one group $H_{ij}=4d^2\cos d+2d\sin d\le6d^2$.
+For opposite groups
+\[
+       H_{ij}=-4(1+(u_i+u_j)^2)\cos d-2d\sin d\le-3
+\]
+for sufficiently small $\gamma$. For consecutive groups orient
+$i\in G_k$, $j\in G_{k+1}$. Then
+\[
+ H_{ij}=(2-4d+4(u_i^2+u_j^2))\sin d-2d\cos d
+       \le -4d^2+C\gamma(u_i^2+u_j^2),                           \tag{5}
+\]
+where $C=32$ suffices for $\gamma\le 1/100$ by Taylor's theorem. Indeed $|\sin d-d\cos d|\le |d|^3/3$ by integration,
+$|\sin d-d|\le |d|^3/6$, $|d|\le4\gamma$ and
+$d^2\le2(u_i^2+u_j^2)$. The cancellation of the
+linear term uses stationarity.
+
+Set $V=\sum_{i\in G}u_i^2$ and let $P$ count the edges between
+opposite groups. Within groups, summing $d^2$ even over all pairs
+costs at most $(n/4+o(n))V$ by the variance identity.
+Consecutive pairs form the complete bipartite graph between
+$G_0\cup G_2$ and $G_1\cup G_3$ before deleting nonedges. Over
+this complete bipartite graph,
+\[
+                 \sum d^2\ge(n/2-o(n))V.
+\]
+Indeed the cross term is twice the square of the sum of the $u_i$
+on the first side, since their total is zero.
+
+For $i\in G_k$ let $p_i$ count its neighbours in $G_{k+2}$.
+At most $qn-|G_{k+2}|+p_i\le o(n)+p_i$ consecutive neighbours
+can be missing, uniformly in $i$. Thus the sum of $d^2$ for the
+missing consecutive pairs is bounded by
+\[
+            2\sum_{i\in G}(o(n)+p_i)u_i^2
+                         \le o(n)V+16\gamma^2 P ,
+\]
+using $\sum p_i=2P$. Combining these estimates with (5), the
+sum of $H_{ij}$ over edges within $G$ is at most
+\[
+             (-1/2+C\gamma+o(1))nV+(-3+64\gamma^2)P .            \tag{6}
+\]
+Here the coefficient $-1/2$ is $6/4-4/2$.
+Choose $\gamma$ small enough to make both coefficients strictly
+negative for all sufficiently late indices. For this fixed choice
+the estimate for $B$ also holds eventually. The errors in (6)
+multiply $V$ or $P$ and there is no additive error independent of
+these quantities.
+
+\paragraph{Exact configuration.}
+By (4) and the two upper bounds, eventually $B$ is empty and
+$V=P=0$. All phases then coincide with their axes and there are no
+opposite edges. Stationarity summed over each group says that the
+four edge counts between cyclically consecutive groups are equal,
+say to $m_0$. This count is positive by connectivity.
+Change the phases of whole groups by constants so that successive
+phase differences increase by $t,t,t,-3t$, respectively.
+The change of energy is exactly
+\[
+             m_0(3\sin t-\sin(3t))=4m_0\sin^3 t .
+\]
+This is negative for arbitrarily small negative $t$, contrary to a
+local minimum. The contradiction proves the theorem.
+\hfill$\square$
+
+\paragraph{Scope.}
+The compactness argument proves a positive gap without estimating its
+optimal size.
+
+\begin{thebibliography}{1}
+\bibitem{R} A. S. Bandeira, A. Kireeva, A. Maillard and A. R\"odder,
+\emph{Randomstrasse101: Open Problems of 2024}, Entry 2, Definition
+2.1 and Conjecture 5, p.~3.
+\end{thebibliography}
+\end{document}
