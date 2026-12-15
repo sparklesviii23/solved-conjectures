@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Qut}{\operatorname{Qut}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\title{A three-dimensional orthogonal representation generating
+the quantum symmetry of a polyhedral graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple 3-connected planar graph, the stable pair
+algebra contains a real orthogonal projection of rank at most
+three with distinct rows. Restriction of the fundamental magic
+unitary to its range proves the quantum subgroup conjecture in
+Chapter 10 of Nigam Kar's thesis. The proof uses the planar
+constructions of Garc\'ia, Montealegre, R\'ios-Wilson and
+Valenzuela. In the case of cycle supports, an additional argument
+recovers the entries on edges of every invariant matrix.
+\end{abstract}
+
+\begin{theorem}
+If $X$ is a finite simple 3-connected planar graph, then
+$\Qut(X)$ is a closed quantum subgroup of $O_3^+$.
+\end{theorem}
+
+\section{An invariant subspace suffices}
+
+Let $V$ be the vertex set. Write $\chi$ for the stable
+two-dimensional Weisfeiler--Leman coloring of ordered pairs in
+$V^2$, initialized by equality, adjacency and nonadjacency. Let
+$\A$ be the real span of its color matrices $A_a$, with
+$(A_a)_{xy}=\mathbf1_{\chi(x,y)=a}$. Each refinement uses the
+old color and the counts, over $z$, of each pair of colors of
+$(x,z),(z,y)$. Thus $\A$ is a transpose-closed matrix algebra
+containing the identity, the all-ones matrix and the adjacency
+matrix. Its matrices are precisely the real matrices constant
+on each stable color. All colors are invariant under $\Aut(X)$.
+
+Let $U=(u_{xy})$ be the magic unitary generating $C(\Qut(X))$.
+Its entries are projections, with orthogonal entries and sum one
+in each row and column. By definition $U$ commutes with the
+adjacency matrix. It commutes with every member of $\A$. Indeed,
+for a scalar matrix $M$,
+\[
+  UM=MU\quad\Longleftrightarrow\quad
+  (M_{xy}-M_{ab})u_{xa}u_{yb}=0
+              \quad\text{for all }x,y,a,b.
+\]
+To see this, multiply the $(x,b)$ entry of the commutation
+relation on the left by $u_{xa}$ and on the right by $u_{yb}$.
+The converse follows by summing in $a,y$. This test is preserved
+by joint level-set indicators of commuting scalar matrices
+(here each commutes with $U$). Since the refinement counts are
+entries of products of the previous color matrices, induction
+proves the assertion.
+
+\begin{lemma}\label{orth}
+Suppose $\A$ contains an orthogonal projection of rank
+$r\le3$ whose rows are pairwise distinct. Then the conclusion
+of the theorem holds. In particular it suffices to have a Gram
+matrix in $\A$ of pairwise distinct points in $\R^3$.
+\end{lemma}
+\begin{proof}
+Write the projection as $P=BB^t$ with real orthonormal columns
+of $B$. Its rows being distinct is equivalent to those of $B$
+being distinct. For the Gram matrix assertion, take the range
+projection by real polynomial interpolation on the spectrum.
+Two coordinates have identical projection rows exactly if
+their difference vector lies in the kernel of the Gram matrix,
+that is, the two points agree.
+
+Put $W=B^t U B$. Then $UB=BW$, since $P$ commutes with $U$.
+The entries of $W$ are self-adjoint and $W^tW=WW^t=I_r$,
+using $UU^t=U^tU=I$ and $UP=PU$. The coproduct
+$\Delta(u_{xy})=\sum_z u_{xz}\otimes u_{zy}$ gives
+$\Delta(W_{ij})=\sum_l W_{il}\otimes W_{lj}$ by restriction
+to the invariant subspace. Equivalently, insert $BB^t$ between
+the two copies of $U$ in the matrix coproduct formula.
+
+The columns of $B$ separate the vertices and hence generate
+$\CC^V$ as a unital algebra by interpolation. The coaction
+$\delta(f)(x)=\sum_y u_{xy} f(y)$ is a unital homomorphism
+by row orthogonality. Its values on the columns of $B$ have
+coefficients in $C^*(W_{ij},1)$ by $UB=BW$. Applying interpolation
+to the point indicators puts every $u_{xy}$ in this same
+algebra. Thus $W\oplus I_{3-r}$ defines a surjective
+coproduct-preserving $*$-homomorphism from $C(O_3^+)$.
+\end{proof}
+
+\begin{lemma}\label{edge}
+It also suffices that every $\Aut(X)$-invariant real matrix
+supported on the diagonal and the ordered edges belongs to $\A$.
+\end{lemma}
+\begin{proof}
+By Mani's theorem \cite{M} realize $X$ by a convex 3-polytope
+with every graph automorphism induced by a Euclidean symmetry.
+Translate the mean of the vertices to the origin, an interior
+point. The symmetries are now orthogonal. Write $p_x$ for the
+vertices. The Izmestiev matrix \cite[Theorem 2.4]{I}, also
+stated as \cite[Proposition 6.17]{GM}, is the negative Hessian
+at $\mathbf1$ of
+\[
+  r\longmapsto\operatorname{vol}
+           \{z\in\R^3:\langle p_x,z\rangle\le r_x
+                                 \text{ for every }x\}.
+\]
+It is symmetric, vanishes off the diagonal and edges, and
+its kernel is the column space of the matrix with rows $p_x$.
+The volume function is invariant under the indicated coordinate
+permutations, so the Hessian is $\Aut(X)$-invariant.
+Our hypothesis places it in $\A$. Its kernel projection belongs
+to $\A$ by interpolation and has rank three with distinct rows,
+since the points $p_x$ are distinct. Apply Lemma~\ref{orth}.
+\end{proof}
+
+\section{The planar inputs}
+
+We specify the results from Kiefer and Neuen \cite{KN} and the
+geometric constructions of Garc\'ia et al.\ \cite{GM} used below.
+The numbering for the latter is for version 1. For a stable edge
+color $c$, take the undirected graph of edges carrying $c$ in at
+least one direction, omitting isolated vertices. Call this the
+support of $c$. The types below refer to these supports.
+
+\begin{itemize}
+\item In Type I all supports are unions of stars. Stable colors
+are the pair orbits of $\Aut(X)$ by \cite[Corollary 10]{KN},
+as stated in \cite[Proposition 3.6]{GM}. Thus Lemma~\ref{edge}
+applies.
+
+\item In Type III some support has a component of cyclomatic
+number at least two. The six possibilities for that support are
+listed in \cite[Theorem 13]{KN} and \cite[Proposition 3.5]{GM}.
+For all six, the constructions in \cite[Section 6]{GM} give
+pairwise distinct points of $\R^3$ with Gram matrix in $\A$.
+For precision, the following are the Gram matrix and separation
+steps used in that deduction.
+\[
+\begin{array}{lll}
+\text{Support in Proposition 3.5 of \cite{GM}}&
+ \text{Gram lemma}&\text{Separation lemma}\\ \hline
+ K_{2,m}&6.3&6.6\\
+ \text{Doubled subdivision of a cycle}&6.11&6.14\\
+ \text{Polyhedral cases 3--6}&6.24&6.28
+\end{array}
+\]
+In each row, harmonic extension preserves membership of the
+Gram matrix in $\A$: the hitting matrix $W_S$ for the coherent
+support vertex set $S$ belongs to $\A$ and the extension has
+Gram matrix $W_S P_S W_S^t$ by \cite[Lemma 4.3]{GM}. In the last
+two rows take the perturbation parameter sufficiently small and
+positive, as required by the separation lemmas. This gives
+Lemma~\ref{orth}.
+
+\item The remaining Type II has a support consisting of disjoint
+cycles of equal length $m\ge3$ and no support of Type III, by
+\cite[Section 4.1]{KN} or \cite[Proposition 3.3]{GM}. If the
+chosen support is a single cycle and two components of its
+complement both attach to every cycle vertex, \cite[Lemma 5.4]{GM}
+gives distinct points in $\R^3$ with Gram matrix in $\A$ by
+using opposite heights on the two components. Lemma~\ref{orth}
+again applies.
+\end{itemize}
+
+It remains to deal with the other Type II configurations. The
+argument needs information about pairs. Knowing just that a
+coloring determines the vertex orbits would not supply the
+matrix required in Lemma~\ref{edge}.
+\section{Recovering invariant edge matrices in Type II}
+
+Choose the reference cycle $F=(u_i)_{i\in\mathbb Z/m\mathbb Z}$ as in
+\cite[Lemma 5.1]{GM}, so that if there are other cycles they all
+lie in one component of $X-F$. Such a cycle comes from a leaf
+of a spanning tree of the auxiliary graph connecting cycles by
+paths internally outside the support. Put
+\[
+                       w_x(i)=\chi(x,u_i).
+\]
+We use the following specific facts from \cite[Section 5]{GM}.
+\begin{enumerate}
+\item The words $w_x$ are distinct by Lemma 5.2 there, since we
+have already handled the exceptional configuration.
+\item Two consecutive letters determine a word. At a given
+position $i$, words with the same letter agree or are related by
+the reflection $s_i:j\mapsto2i-j$ (Lemma 5.6 there). Indeed the
+intersection numbers give the unordered multiset of the two
+neighboring letters from a letter. This propagates a specified
+consecutive pair in both directions. The propagation also works
+for reindexed words under rotations or reflections.
+\item For any ordered edge $(v,v')$ of the same stable color as
+$(u_i,u_{i+1})$, there is an automorphism carrying the latter to
+the former. Here we use the construction in \cite[Sections
+5.3.1--5.3.2, equations (20)--(21) and Lemma 5.8]{GM} with the
+second graph equal to $X$. Reindex $F$ to begin at $i$. The
+construction starts with any such ordered edge, enumerates its
+cycle starting there, and matches vertices by their words. The
+word bijection sends the cycle in order onto that cycle, by the
+diagonal letters. The discrepancy lemma in that construction
+shows that this bijection preserves the input arcs.
+\end{enumerate}
+
+It follows that any pair color at a position $(x,u_i)$ is a
+single $\Aut(X)$-orbit on ordered pairs. In fact, if
+$\chi(y,v)=\chi(x,u_i)$, the intersection numbers of this
+color supply a $v'$ with
+\[
+ \chi(v,v')=\chi(u_i,u_{i+1}),\qquad
+ \chi(y,v')=\chi(x,u_{i+1}).
+\]
+Use the automorphism in item 3. Pulling $y$ back yields a word
+agreeing with $w_x$ at $i,i+1$, hence the vertex $x$ by items 1
+and 2. This proves the claimed orbit assertion.
+
+Now take a real $\Aut(X)$-invariant matrix $M$ supported on
+the diagonal and ordered edges. Subtract the matrix obtained
+by averaging its entries separately on each color. The difference
+$D$ is invariant and perpendicular to $\A$ in the Frobenius
+inner product. It vanishes on the diagonal: the pair orbit
+assertion just proved implies the vertex orbit assertion by
+matching any pair color at $(x,u_0)$ in the row of a vertex $y$
+of the same diagonal color as $x$. Such a match exists by
+the intersection numbers at $(x,x)$ and $(y,y)$. Also $D$
+vanishes on nonedges, since stable colors refine adjacency.
+
+For each color $a$, the matrix $D A_a$ is invariant and still
+perpendicular to $\A$, because $\A$ is closed under products
+and transpose. On any color class containing a pair $(x,u_i)$
+it is constant by the orbit assertion and has sum zero by
+orthogonality. Therefore
+\[
+      0=(D A_a)_{x,u_i}=\sum_{y:\ w_y(i)=a} D_{xy}.
+ \tag{1}
+\]
+The same holds for $D^t$. These equations apply to the real
+residual matrix even when its entries are not integral.
+
+Suppose $D_{xy}\ne0$. At each $i$, (1) and items 1 and 2 show
+that the reflected word $s_i w_y$ is realized, differs from
+$w_y$, and has entry $-D_{xy}$ in row $x$. The column version
+does the same for $w_x$. Iteration gives a nonzero entry for
+every pair of words in the product of their two orbits under
+the group generated by the $s_i$. All these words are realized.
+The two orbits are disjoint because $D$ is zero on the diagonal.
+
+Each orbit has at least four words. Indeed the rotation $\rho$
+by two positions is $s_1s_0$, and rotations by powers of $\rho$
+preserve the entry in a fixed row or column. Its rotation orbit
+cannot have size one: a word of period dividing two is fixed by
+$s_0$, contrary to sign reversal. The reflection $s_0$ carries
+this rotation orbit to a disjoint orbit of the same size, again
+by sign reversal. Thus $X$ contains a complete bipartite graph
+with at least four vertices on each side, since $D$ is supported
+on edges. This contradicts planarity.
+
+We have proved $D=0$, so $M\in\A$. Lemma~\ref{edge} proves the
+remaining case and completes the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Kar} P. Nigam Kar, \emph{Quantum Graph Theory: Graph Based
+Nonlocal Games and Quantum Automorphism Groups of Graphs}, Ph.D.
+thesis, Technical University of Denmark, 2025, Chapter 10,
+Discussion, p.~153.
+\bibitem{KN} S. Kiefer and D. Neuen, A study of Weisfeiler--Leman
+colorings on planar graphs, \emph{ICALP 2022}, LIPIcs 229,
+81:1--81:20. \href{https://doi.org/10.4230/LIPIcs.ICALP.2022.81}{DOI 10.4230/LIPIcs.ICALP.2022.81}.
+\bibitem{GM} A. Garc\'ia, P. Montealegre, M. R\'ios-Wilson and
+J. Valenzuela, \emph{The Weisfeiler--Leman Dimension of Planar
+Graphs is Two}, \href{https://arxiv.org/abs/2612.02788v1}{arXiv:2612.02788v1},
+2026, Sections 3--6.
+\bibitem{M} P. Mani, Automorphismen von polyedrischen Graphen,
+\emph{Math. Ann.} \textbf{192} (1971), 279--303.
+\bibitem{I} I. Izmestiev, The Colin de Verdi\`ere number and
+graphs of polytopes, \emph{Israel J. Math.} \textbf{178} (2010),
+427--444. \href{https://doi.org/10.1007/s11856-010-0070-5}{DOI 10.1007/s11856-010-0070-5}.
+\end{thebibliography}
+\end{document}
