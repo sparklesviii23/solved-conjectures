@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A nonreflexive space with the uniform Mazur intersection property}\\[4pt]
+Bandyopadhyay--Gothwal, Section 6, Question 3 \quad / \quad 158
+\end{center}
+
+\paragraph{Claim.}
+The real space $c_0\oplus_2\ell_2$ has an equivalent norm with the
+uniform Mazur intersection property (UMIP). It cannot have an equivalent
+uniformly convex norm, since it contains a closed copy of $c_0$ and
+uniformly convex spaces are reflexive.
+
+We construct the following dual slice property and verify the ball
+condition directly. For every $\eta>0$ there is $d>0$ such that for each
+$f\in S_{X^*}$ there is $x\in S_X$ with
+\[
+        g\in B_{X^*},\quad g(x)>1-d
+                 \quad\Longrightarrow\quad \|g-f\|<\eta.          \tag{1}
+\]
+The functional $f$ need not itself be in the slice.
+
+\section*{1. One change of norm}
+Let $E$ have separable dual and $H=\ell_2(\mathbb N)$.
+Use subscript $o$ for the original norm on $E\oplus_2 H$ or its
+dual $E^*\oplus_2 H$, and subscript $b$ for the new norms.
+Fix $0<t\le1/32$. Choose a dense sequence $(y_i)$ in the original
+dual unit sphere, each with finite support in $H$. Choose original
+unit vectors $h_i$ in the primal with $y_i(h_i)>1-t^2/16$
+and Hilbert support contained in that of $y_i$. This follows by
+projecting an approximate norming vector onto those Hilbert coordinates
+and normalizing. Choose strictly increasing positive integers $m_i$
+beyond the Hilbert supports of $y_1,\ldots,y_i$.
+Use $e_j$ for Hilbert coordinate vectors in either space. Put
+\[
+     z_i=y_i+t e_{m_i},\qquad u_i=h_i+t e_{m_i},\qquad
+     \|x\|_b=\max\{\|x\|_o,\ \sup_i |z_i(x)|\}.
+\]
+Thus $\|x\|_o\le\|x\|_b\le\sqrt{1+t^2}\|x\|_o$.
+The new dual ball is the weak-star closed convex hull of the original
+ball and $\{\pm z_i\}$ by separation.
+
+We have $z_i(u_i)>1+15t^2/16$, whereas the original ball gives at
+most $\sqrt{1+t^2}$ on $u_i$. For $j>i$, $h_i$ vanishes at $m_j$,
+so $|z_j(u_i)|=|y_j(u_i)|\le\sqrt{1+t^2}$.
+For $j<i$, $z_j$ vanishes at $m_i$ and hence
+$|z_j(u_i)|=|z_j(h_i)|\le\sqrt{1+t^2}$.
+This use of the order of the coordinates is important.
+It follows that $\|u_i\|_b=z_i(u_i)$ and $z_i$ has new dual norm one.
+With $x_i=u_i/\|u_i\|_b$, all generators except $z_i$ give at most
+$1-t^2/4$ on $x_i$, using $\sqrt{1+t^2}\le1+t^2/2$
+and $\|u_i\|_b\le1+t^2$.
+Consequently
+\[
+      \|g-z_i\|_b\le 8(1-g(x_i))/t^2
+                         \qquad(g\in B_{b}^*).                    \tag{2}
+\]
+This holds on generators by their distance bound two, then on their
+convex hull by convexity, and on its weak-star closure by lower
+semicontinuity.
+
+Every new dual unit vector $f$ has original norm between one and
+$\sqrt{1+t^2}$. Normalize in the original norm and approximate to
+within $t/2$ by $y_i$. Then $\|f-z_i\|_b<2t$.
+By (2), a slice at $x_i$ of height $t^3/16$ lies within $3t$ of $f$.
+
+\section*{2. Keeping the rest of the Hilbert space}
+Append any Hilbert space $H'$ by an unchanged Euclidean sum to the
+newly normed space. In this larger space (1) holds at accuracy $6t$
+with $d_t=t^6/100$. To see this write the unit functional as
+$(a f,b v)$, where $a,b\ge0$, $a^2+b^2=1$ and the factors are unit
+vectors, arbitrary when their coefficient vanishes. We can take $H'$
+infinite dimensional as in the application. Test at $(a x_i,b v)$,
+using the preceding $x_i$ for $f$. Let $(g,w)$ in the new dual ball
+pass this test with value $>1-d_t$, and set $r=\|g\|_b$.
+Then
+\[
+ (r-a)^2+\|w-bv\|^2<2d_t,\qquad
+                   a(r-g(x_i))<d_t .
+\]
+The first bound follows by replacing $g(x_i)$ by $r$; the second
+uses $ar+b\langle w,v\rangle\le1$.
+If $a<t$, the first-coordinate error is at most $r+a<2t+\sqrt{2d_t}$.
+Otherwise $r>t/2$ and $1-g(x_i)/r<2d_t/t^2<t^3/16$.
+Thus $\|g/r-f\|_b<3t$ and
+$\|g-af\|_b\le3t+\sqrt{2d_t}$. Together with the Hilbert error
+these bounds prove the assertion.
+
+\section*{3. Limit}
+Start with $E_0=c_0$ and use a sequence of infinite dimensional
+separable Hilbert spaces $H_n$. Set $t_1=1/32$, $t_{n+1}=t_n^4$.
+Apply Section 1 to $E_{n-1}\oplus_2 H_n$ with $t=t_n$ to obtain $E_n$.
+Separable duality persists under these equivalent norms and finite sums.
+On the fixed vector space
+\[
+                  X=c_0\oplus_2\left(\bigoplus_{j\ge1}H_j\right)_2
+\]
+use the stage $n$ norm $N_n$ given by $E_n$ and the remaining Hilbert
+tail in Euclidean sum. The norms increase and each step costs at most
+a factor $\sqrt{1+t_n^2}$. Hence $N=\lim N_n$ is an equivalent norm.
+For $t=t_n$,
+\[
+                 N_n\le N\le (1+t^8)N_n .                        \tag{3}
+\]
+Indeed the logarithm of the remaining product is at most
+$\frac12(t^8+t^{32}+\cdots)\le t^8/(2(1-t^{24}))\le\log(1+t^8)$.
+
+Let $N^*(f)=1$. Its stage dual norm is in $[1,1+t^8]$.
+Apply Section 2 to its stage normalization $f_n$ and obtain a stage
+unit vector $x$. Test in the limit at $x/N(x)$ with height $d_t/4$.
+For any $N^*(g)\le1$ passing that test, $g/(1+t^8)$ is in the stage
+dual ball and evaluates on $x$ above
+$(1-d_t/4)/(1+t^8)>1-d_t$, since $t\le1/32$.
+The stage distance to $f_n$ is below $6t$. By (3) the limit dual
+distance from $g$ to $f$ is below $6t+2t^8<7t$.
+Since $t_n\to0$, this proves (1).
+
+\section*{4. Separation by balls}
+Use the limit norm. Translate the outside point to zero.
+Let $C$ be nonempty closed convex, of diameter at most $D$, with
+$\operatorname{dist}(0,C)\ge\varepsilon>0$.
+If the distance is at least $D+\varepsilon/2$, a ball of radius $D$
+centered at any member works. Otherwise $\|c\|\le M=2D+\varepsilon$
+on $C$. Separate $C$ from the open ball of radius $3\varepsilon/4$
+to find a unit $f$ with $f(c)\ge3\varepsilon/4$ throughout $C$.
+Take (1) with $\eta=\varepsilon/(4M)$ and choose $R$ with
+$Rd\ge M+\varepsilon/2$ and $R>\varepsilon/2$.
+For $g$ in the dual ball with $g(x)>1-d$, we have $g(c)\ge\varepsilon/2$,
+so $g(Rx-c)\le R-\varepsilon/2$. For the other $g$ the same conclusion
+follows from $R(1-d)+M\le R-\varepsilon/2$.
+Taking the supremum gives the ball centered at $Rx$ of radius
+$R-\varepsilon/2$, containing $C$ and separated from zero by
+$\varepsilon/2$. Its radius bound depends only on $D,\varepsilon$.
+This proves UMIP and the counterexample.
+
+\medskip\noindent P. Bandyopadhyay and D. Gothwal,
+\emph{(Asymptotic) uniform smoothness, ball separation and residuality
+results}, Section 6, Question 3. \url{https://arxiv.org/abs/2502.18217}.
+
+\smallskip\noindent For the dual characterization see P. Bandyopadhyay,
+J. Ganesh and D. Gothwal, \emph{On the Uniform Mazur Intersection
+Property}, Studia Math. 260 (2021), 273--283.
+\end{document}
