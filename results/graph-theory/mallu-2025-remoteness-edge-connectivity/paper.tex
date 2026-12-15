@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bin}[1]{\binom{#1}{2}}
+\title{Maximum remoteness at a prescribed order, size threshold\\and edge connectivity}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An integer recurrence gives the sharp remoteness bound and an extremal
+graph for every edge connectivity threshold. The recurrence for a lower
+bound on size uses only the last two layer sizes, the accumulated order
+and the accumulated size. A separate extension treats an exact size by
+simplifying a connected detachment.
+\end{abstract}
+
+\section{The size convention in the question}
+Mallu \cite[pp.~5, 136 and Section~2.2]{mallu} uses $(n,m)$ for a graph
+of order $n$ and size at least $m$. Let $n\ge2$, $1\le k\le n-1$ and
+$0\le m\le\bin n$ be integers. All graphs in the question are finite,
+simple and undirected. Every nontrivial cut must have at least $k$ edges.
+Write
+\[
+  \rho(G)=\max_{v\in V(G)}\frac{1}{n-1}\sum_{w\in V(G)}d_G(v,w).
+\]
+The problem concerns $k=\lambda\ge4$. The first formula works for all $k$
+in the range above.
+
+Take positive integer lists $s_0,\ldots,s_d$ with $s_0=1$, $\sum s_i=n$.
+Put $s_{-1}=s_{d+1}=0$. Define
+\[
+ M(s)=\sum_{i=0}^d\bin{s_i}+\sum_{i=0}^{d-1}s_i s_{i+1},
+ \qquad T(s)=\sum_{i=0}^d i s_i .
+\]
+\begin{theorem}\label{main}
+The maximum remoteness is
+\[
+ \boxed{\quad\frac{1}{n-1}\max_s T(s)\quad}
+\]
+over the lists that satisfy
+\begin{align}
+  M(s)&\ge m, \label{size}\\
+  s_i s_{i+1}&\ge k && (0\le i<d),\label{prod}\\
+  s_{i-1}+s_i+s_{i+1}&\ge k+1 && (0\le i\le d). \label{sum}
+\end{align}
+For any maximizing list replace each index by a clique of the indicated
+size and put all edges between consecutive cliques. This gives an
+extremal graph.
+\end{theorem}
+\begin{proof}
+Choose a vertex attaining $\rho(G)$ and take the sizes of its distance
+layers. An edge changes the distance by at most one. Thus $M(s)$ bounds
+the size from above. A cut after layer $i$ has at most $s_i s_{i+1}$
+edges. A vertex of layer $i$ has degree at most
+$s_{i-1}+s_i+s_{i+1}-1$. This proves necessity, and the distance sum
+at the chosen vertex is $T(s)$.
+
+Conversely, construct the stated graph. Its size is $M(s)$, and
+its distances from the initial vertex are exactly the indices.
+A cut respecting all cliques separates at least two consecutive
+cliques, so \eqref{prod} applies. If a clique of size $b=s_i$ splits
+as $u$ and $b-u$, its internal edges contribute $u(b-u)\ge b-1$.
+Every vertex in either neighboring clique contributes at least one
+further edge across the cut, regardless of its side. Condition
+\eqref{sum} gives at least $k$ crossing edges. This proves sufficiency
+and attainment.
+\end{proof}
+
+\section{Evaluation without enumerating lists}
+Use states $D(t,a,b,q)$. Start at $D(1,0,1,0)=0$ and leave all other
+states unreachable. Process in increasing order of $t$. From each
+reachable state, try $1\le c\le n-t$ subject to
+\[
+ bc\ge k,\qquad a+b+c\ge k+1.
+\]
+At the state
+\[
+  \left(t+c,\ b,\ c,\ \min\{m,q+bc+\bin c\}\right)
+\]
+retain the largest incoming value $D(t,a,b,q)+n-t$. Take the maximum
+at $t=n$, $q=m$, $a+b\ge k+1$, and divide by $n-1$.
+
+Indeed, $t$ counts the vertices already used, $a,b$ are the last two
+sizes (with initial padding), and $q$ is the size so far, capped at $m$.
+A transition checks the new interface and finishes the degree condition
+for $b$. The final test finishes the last layer. Each new interface
+contributes one unit of distance to all $n-t$ vertices still to come,
+so the total score is $T(s)$. Future choices and increments depend
+only on the state. Induction on $t$ proves the recurrence. There are
+$O(n^3(m+1))$ states and $O(n^4(m+1))$ arithmetic operations suffice.
+Storing a maximizing predecessor gives the layer sizes.
+
+For instance, at $(n,m,k)=(24,80,5)$ the maximum is $97/23$.
+An extremal graph has 81 edges and layer sizes $(1,5,2,3,2,3,2,4,2)$.
+
+\section{An extension to an exact number of edges}
+This section is independent of the proof of Theorem~\ref{main}. Fix
+$k\ge2$. For the same lists $s$ introduce nonnegative integers $x_i$
+for the edges within layer $i$ and $y_i$ for the edges between $i$
+and $i+1$. Put $y_{-1}=y_d=0$. Require
+\begin{align}
+ x_i&\le\bin{s_i}, & k\le y_i&\le s_i s_{i+1}\quad(i<d),\label{cap}\\
+ \sum_i x_i+\sum_i y_i&=m, &
+ B_i:=2x_i+y_{i-1}+y_i&\ge k s_i. \label{deg}
+\end{align}
+Here the $x_i$ bounds and the $B_i$ bounds apply at all indices.
+When $k$ is odd, exclude every list with an interior index $i$ such
+that $s_i=2$ and $B_i=2k$.
+
+\begin{theorem}\label{exact}
+For exactly $m$ edges the sharp answer is $\max T(s)/(n-1)$ over
+these integer data. An empty set of data means that no such graph exists.
+\end{theorem}
+
+A simplification lemma permits the use of a multigraph theorem.
+\begin{lemma}\label{simple}
+Let a $k$-edge-connected multigraph have its vertices partitioned into
+parts. Suppose that the number of edges within each part of size $b$
+is at most $\bin b$ and that the number between any two parts of sizes
+$a,b$ is at most $ab$. There is a simple $k$-edge-connected graph
+with the same parts and all the same edge counts by part pairs.
+\end{lemma}
+\begin{proof}
+Replace each loop by an edge to a different vertex of the same part.
+Such a vertex exists by the internal bound. No cut loses an edge.
+Among all loopless realizations with the required connectivity and counts,
+first minimize $\sum_{\{u,v\}}m_{uv}^2$, where $m_{uv}$ is the edge
+multiplicity. Next minimize $\sum_{u,P}d_P(u)^2$, where $d_P(u)$ counts
+edges from $u$ to the part $P$.
+
+Take two vertices $p,q$ in one part. Leave edges $pq$ fixed. For every
+other vertex $z$, redistribute its $h_z=m_{pz}+m_{qz}$ edges to the pair.
+Give each of $p,q$ exactly $\lfloor h_z/2\rfloor$ of them, leaving one
+edge unassigned at each $z$ with $h_z$ odd. Call such $z$ marked.
+
+In each component of the graph with $p,q$ deleted, pair marked vertices
+by edge-disjoint paths, leaving at most one unpaired. For example, root
+a spanning tree and pass at most one unmatched mark from each subtree
+towards the root. Pair incoming marks and a possible mark at the vertex,
+passing on any remainder. The paths used in this procedure share no edge.
+
+Assign the two remainders for each paired path to opposite members of
+$\{p,q\}$. This can be done so that $|d_P(p)-d_P(q)|\le1$ for every
+part $P$. Indeed, make an auxiliary multigraph on the parts, with one
+edge between the parts of the endpoints of each path, allowing loops.
+For each unpaired mark use an edge from its part to an extra vertex.
+Orient these edges with indegree and outdegree differing by at most one
+at each vertex. To do so, pair the odd-degree vertices with temporary
+edges, orient Euler circuits and remove the temporary edges. Assign
+the tail incidence to $p$ and the head incidence to $q$, ignoring
+incidences at the extra vertex.
+
+Cuts keeping $p,q$ together have unchanged size. For each component
+$C$ of the deletion put $h(C)=\sum_{z\in C}h_z$. In the old graph
+there is a cut separating $p,q$ of size at most
+\[
+ m_{pq}+\sum_C\lfloor h(C)/2\rfloor,
+\]
+by placing each whole component on the side to which it has more
+edges. Thus this displayed number is at least $k$. In the new graph
+there are that many edge-disjoint $p$--$q$ paths. Use the direct edges,
+the paths of length two from the equal allocations, and the paired
+paths extended by their assigned edges. Hence every separating cut
+has at least $k$ edges as well.
+
+The operation preserves part counts. It minimizes the sum of squares
+for each pair of multiplicities at $z$, and balances the two part
+degrees for each $P$. All other part degrees stay unchanged. By the
+two minimality choices, the original multiplicities to every $z$ thus
+differ by at most one, and so do the original degrees into each part.
+
+For vertices of one part the average degree into another part of size
+$b$ is at most $b$, so balanced integer degrees give an upper bound
+$b$ at every vertex. The corresponding internal bound is $b-1$ for
+a part of size $b$. For a fixed vertex, its multiplicities to the
+eligible vertices of any part also differ by at most one, by applying
+the first balance condition to pairs of those vertices. Their sum
+cannot exceed the number of eligible vertices. Thus all multiplicities
+are at most one.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{exact}]
+Contract the layers of any feasible graph rooted at a vertex of
+maximum distance sum, keeping loops. The resulting multigraph is
+a path with consecutive multiplicities $y_i$ and loop counts $x_i$.
+It has degrees $B_i$. The bounds in \eqref{cap}--\eqref{deg} follow
+from simplicity, prefix cuts and the degree sum in each layer.
+For the odd exception, $B_i=2k$ at an interior two-vertex layer forces
+$x_i=0$ and $y_{i-1}=y_i=k$. One of its two vertices receives more
+than $k/2$ of the edges from the left. Both have degree $k$. Adding
+that vertex to the left prefix gives a cut of size less than $k$.
+
+Conversely, construct the path multigraph from feasible data. Apply
+the edge-connected detachment theorem of Nash-Williams
+\cite{nw,fleiner} in the form of \cite[Theorem~4.5]{fleiner}.
+For a multigraph on at least two vertices with prescribed positive
+numbers $r(v)$ of pieces, the theorem gives a $k$-edge-connected
+detachment if the multigraph is $k$-edge-connected, each degree is
+at least $kr(v)$ (loops count twice), and the following two
+exceptions are absent for odd $k$:
+\begin{itemize}
+\item a cut vertex of degree $2k$ prescribed two pieces,
+\item a loopless two-vertex graph with both degrees $2k$ and both
+vertices prescribed two pieces.
+\end{itemize}
+A detachment distributes each incidence to a piece of its vertex.
+Here $r(i)=s_i$, and \eqref{cap} gives the required edge connectivity
+of the path multigraph. Condition \eqref{deg} gives the degrees.
+The first exception is exactly the excluded interior case. The
+second cannot occur because $s_0=1$.
+
+The pieces of each old vertex form one part. Lemma~\ref{simple}
+now gives a simple graph with these edge counts. It has $m$ edges
+and all edges stay within a layer or join consecutive layers. Distances
+from the unique vertex of layer zero are therefore \emph{at least}
+the layer indices. This gives the required lower bound on the maximum.
+The upper bound already follows from the actual distance layers of
+each feasible graph. In particular no condition about a predecessor
+for each piece was needed in the construction.
+\end{proof}
+
+For the exact-size computation use states $(t,b,\ell,q)$ where $b$ is
+the last size, $\ell$ its incoming multiplicity and $q$ counts all
+edges so far except the internal edges of the last layer. Start at
+$(1,1,0,0)$ with score zero. Choose $x\le\bin b$ and a next size $c$
+with $1\le c\le n-t$, then $k\le y\le bc$. Check
+$2x+\ell+y\ge kb$ and the odd exception at the last layer (interior
+means $\ell,y>0$). Go to $(t+c,c,y,q+x+y)$ with increment $n-t$.
+At $t=n$ finish with $y=0$ and $q+x=m$, checking the last degree
+bound. Use only nonnegative counts, discard $q>m$, and retain maximum
+scores. The same prefix argument proves this polynomial recurrence.
+
+\begin{thebibliography}{3}
+\bibitem{mallu}
+S.~A. Mallu, \emph{Bounds on proximity and remoteness in graphs and
+digraphs}, PhD thesis, University of Johannesburg, 2025.
+\url{https://hdl.handle.net/10210/519039}.
+\bibitem{nw}
+C.~St.~J.~A. Nash-Williams, Connected detachments of graphs and
+generalized Euler trails, J. London Math. Soc. (2) 31 (1985), 17--29.
+\bibitem{fleiner}
+B. Fleiner, \emph{Detachment of vertices of graphs preserving
+edge-connectivity}, EGRES Technical Report TR-2002-01, Theorem 4.5.
+\url{https://egres.elte.hu/tr/egres-02-01.pdf}.
+\end{thebibliography}
+\end{document}
