@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The finite minimum for midpoint colorings\\and the sharp one-color bound}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A parity decomposition and an independent-set recurrence give an exact formula for the minimum possible longest progression in the uncolored set for each input $N,k$. All nonempty color counts at a given $N$ can be treated together in $O^*(6^{N/2})$ time. For one color the answer reduces to a minimum over odd primes and an interval term, and is asymptotic to $\sqrt N$. The finite formula does not determine the sharp asymptotic exponent for fixed $k\ge2$.
+\end{abstract}
+
+\section{An exact function of the two parameters}
+Write $[N]=\{1,\ldots,N\}$ and $h=\lceil N/10\rceil$. In Problem~3 of \cite{source}, partition $[N]$ into $A_1,\ldots,A_k,R$ with $|R|\ge h$. No pair of points of a single $A_i$ may have midpoint in $R$. Write $L(N,k)$ for the minimum, over the allowed partitions, of the maximum length of an arithmetic progression in $R$ with positive integer step. First require nonempty color classes, so the domain is $1\le k\le N-h$. All such $k$ are feasible by taking $R$ at one end and splitting the rest into intervals. The convention allowing unused colors is treated below.
+
+The formula uses $N$ only to construct a triangular array of integers. For each binary word $b=(b_1,\ldots,b_N)$ put $w(b)=\sum_i b_i$. For $t=1,\ldots,N$, put
+\[
+ P_t(b)=
+ \prod_{\substack{1\le a,d\le N\\ a+(t-1)d\le N}}
+ \left(1-\prod_{j=0}^{t-1} b_{a+jd}\right).
+\]
+For $e=0,1$ form the set $S_e=\{i:b_i=0,\ i\equiv e\pmod2\}$. Define, for $x\in S_e$,
+\[
+ D_e(x)=\{x\}\cup\{y\in S_e:b_{(x+y)/2}=1\}.
+\]
+Start with $J_e(\varnothing)=1$. For every nonempty $T\subseteq S_e$ take $x=\min T$ and compute
+\[
+ J_e(T)=J_e(T\setminus\{x\})+J_e(T\setminus D_e(x)).
+\]
+For a positive integer $q$, use the two sums
+\[
+ C_e(b,q)=\sum_{T\subseteq S_e}(-1)^{|S_e|-|T|} J_e(T)^q.
+\]
+Let $[z>0]$ be 1 for a positive number and 0 otherwise. Define
+\[
+ M_t(N,k)=
+ \sum_{\substack{b\in\{0,1\}^N\\ h\le w(b)\le N-k}}
+ P_t(b)\,[C_0(b,k)>0]\,[C_1(b,k)>0].
+\]
+
+\begin{theorem}\label{general}
+For every admissible $N,k$ the exact answer is
+\[
+ \boxed{\displaystyle L(N,k)=\sum_{t=1}^N [M_t(N,k)=0].}
+\]
+The entire row of answers for $N$ can be evaluated in $O^*(6^{N/2})$ time and $O^*(2^{N/2})$ space, where $O^*$ suppresses polynomial factors in $N$. For $k=2$ alone the time bound decreases to $O^*(2^N)$.
+\end{theorem}
+\begin{proof}
+Use the positions of the ones as the uncolored set. Only pairs of equal parity can have integer midpoints. Within $S_e$, join two distinct positions if their midpoint is a one. This defines a simple graph with closed neighborhoods $D_e(x)$. An independent set is a permissible single color class in this parity.
+
+The recurrence counts the independent sets in $T$, including the empty set, by excluding or including $x$. Thus $J_e(T)^k$ counts ordered lists of $k$ independent subsets of $T$, allowing overlaps. Inclusion-exclusion over omitted positions shows that $C_e(b,k)$ counts precisely the lists covering $S_e$. Such a cover exists if and only if a proper coloring with at most $k$ colors exists. Assign each position to one set containing it to remove overlaps. The two parity graphs can use the same palette independently. If fewer than $k$ colors are used, split classes until all are used. The condition $N-w(b)\ge k$ permits this.
+
+The factor $P_t$ tests absence of a length-$t$ progression of ones. Thus $M_t$ counts exactly the possible uncolored sets for which the longest progression has length less than $t$. It vanishes for $t\le L(N,k)$ and is positive for $t>L(N,k)$. This proves the formula.
+
+For a word with parity classes of sizes $s_0,s_1$, the two tables and sums cost $O^*(2^{s_0}+2^{s_1})$, even for all $k\le N$. The integers in these calculations use polynomially many bits since $J_e(T)\le2^N$. All the $P_t$ cost only polynomial time per word. For one parity with $m$ positions,
+\[
+ \sum_b 2^{s_e}=3^m2^{N-m},
+\]
+because each position of that parity contributes weight two for a zero and one for a one. Using $m=\lfloor N/2\rfloor,\lceil N/2\rceil$ proves the time bound. Reuse the tables from one word to the next for the space bound. For two colors, test bipartiteness instead of using the tables.
+\end{proof}
+
+If colors may be unused, just replace $w(b)\le N-k$ by $w(b)\le N$. For this convention one can truncate $k$ to $\min(k,N)$ and the same bounds apply. In particular $L(1,k)=1$ in this convention.
+
+\section{One color}
+For $N\ge2$ set
+\[
+ B(N)=
+ \begin{cases}
+ 1,&h=1,\\
+ \max(2,\ceil{h/2}),&h\ge2.
+ \end{cases}
+\]
+\begin{theorem}\label{one}
+For $N\ge2$ either convention gives
+\[
+ \boxed{\displaystyle
+ L(N,1)=\min\left(\{B(N)\}\cup
+ \left\{\max\left(p-1,\ceil{\frac{N-1}{p}}\right):
+       3\le p\le N-1,\ p\text{ prime}\right\}\right).}
+\]
+In particular $L(N,1)=(1+o(1))\sqrt N$.
+\end{theorem}
+\begin{proof}
+The one color class $A$ is closed under integral midpoints in $[N]$. In increasing order, every consecutive gap is odd, since an even gap would force a point strictly between its ends. The outer two of any three consecutive members therefore have an integer midpoint, which must be the middle member. All gaps are equal. Conversely every arithmetic progression of odd step is closed under integral midpoints.
+
+First take $A$ to be an interval, allowing a singleton. The two outside intervals have total size at least $h$. One has length at least $\ceil{h/2}$, and two distinct points already give length two. These bounds are attained by leaving outside intervals of lengths $\lfloor h/2\rfloor$ and $\ceil{h/2}$. Indeed a progression using both tails must have a step larger than either tail, so has at most two terms. This gives $B(N)$. Using the empty class cannot improve the answer.
+
+Now let $A$ have at least two points and odd step $d\ge3$. The $d-1$ points between two successive members belong to $R$. For a prime divisor $p$ of $d$, all but one residue class modulo $p$ lie wholly in $R$. At least one of these has size at least $\ceil{(N-1)/p}$. To check this, write $N=qp+r$, $0\le r<p$. If $r\le1$ the required size is $q$, and otherwise at least two classes have size $q+1$. Thus this choice of $A$ gives length at least the displayed prime term for $p$.
+
+For the converse take $A$ to be a largest residue class modulo the odd prime $p$. Its complement has size $N-\ceil{N/p}\ge h$. A progression of step divisible by $p$ in $R$ has length at most the size of the second largest class, $\ceil{(N-1)/p}$. A step coprime to $p$ visits every class within $p$ terms. This proves sharpness.
+
+Finally, if a prime term is $z$, then $z(z+1)\ge N-1$. The interval term grows linearly. By the prime number theorem one can choose an odd prime $p=(1+o(1))\sqrt N$ as $N$ tends to infinity. Its term supplies the matching upper bound.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{source} T.~Ko\'sciuszko, \emph{Arithmetic Progressions in Midpoint Colourings},
+\href{https://arxiv.org/abs/2610.11847v1}{arXiv:2610.11847v1} (2026), Problem 3, p.~2.
+\end{thebibliography}
+\end{document}
