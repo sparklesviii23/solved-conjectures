@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wh}{\text{with high probability}}
+\newcommand{\bk}[1]{\tbinom{#1}{2}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Clique coloring at polynomial edge probabilities}\\[5pt]
+Fernandez and Warnke, Problem 4.6.3 in the dissertation of Manuel Fernandez V
+\end{center}
+
+\paragraph{Theorem.}
+Let $0<\varepsilon<1/6$ be fixed and
+$n^{-1/3+\varepsilon}\ll p\ll n^{-\varepsilon}$. Use natural logarithms and put
+\[
+  \rho_n=\frac{\log(1/p)}{\log n},\qquad
+  m_n=\min_{j\ge2}\left\{\frac{j\rho_n}{2}
+                        +\frac{np^j}{(j-1)\log n}\right\}.
+\]
+Then the clique chromatic number of the binomial random graph satisfies
+\[
+  \boxed{\displaystyle
+  \chi_c(G_{n,p})=(1-\rho_n-m_n+o(1))\,\frac{\log n}{p}}
+\]
+with probability tending to one. The leading coefficient stays bounded
+away from zero. A color class may contain cliques but must contain no
+inclusion-maximal clique of order at least two.
+
+The two terms minimized above account for forming a clique and excluding
+all its outside common neighbors. The proof uses the neighborhood
+coloring and useful color class ideas of the source. For the upper
+bound we control the number of maximal cliques through one vertex
+in the remaining set. For the lower bound we select equal-size sets
+inside a color class and expose outside neighborhoods with a cutoff.
+This keeps the number of sets in the union bound small even when
+the class is much larger.
+
+\section*{1. Parameters}
+It suffices to prove the assertion on further subsequences of every
+subsequence. Pass to one on which $\rho_n\to r\in[\varepsilon,1/3-\varepsilon]$
+and $\tau_j=\lim np^j/\log n$ exists in $[0,\infty]$ for each fixed $j$.
+Only bounded $j$ can minimize since $\rho_n$ is bounded below and
+a sufficiently large fixed $j$ gives a bounded expression.
+Write $K=\lceil1/r\rceil$. For $j<1/r$ the limit $\tau_j$ is
+infinite, and for $j>1/r$ it is zero. Choose $k=K$ except that
+if $K=1/r$ and $\tau_K\ge(K-1)r/2$, choose $k=K+1$. Then
+\[
+ \tau=\tau_k<(k-1)r/2,\qquad
+ m=\lim m_n=kr/2+\tau/(k-1),\qquad c=1-r-m.
+\]
+We have $k\ge4$, $kr\ge1$, $1/2\le m\le(1+r)/2$, and
+$c\ge(1-3r)/2>0$. Also $m<1-\tau$. For $\tau>0$ this last
+inequality follows from $kr=1$ and the strict bound on $\tau$.
+For $2\le i\le k$ the identity
+\[
+    (i-1)m-r\bk{i}-\tau
+     =(k-i)\left((i-1)r/2-\tau/(k-1)\right)\ge0                 \tag{1}
+\]
+will control overlaps. We prove bounds with coefficients
+$c\pm\xi$ for all sufficiently small fixed $\xi>0$.
+
+\section*{2. Upper bound}
+Take the first $s=\lceil(c+\xi)\log n/p\rceil$ vertices as a
+set $S$. In order, give the still uncolored neighbors of each
+vertex of $S$ a fresh color. Each such class has the corresponding
+vertex as an outside common neighbor. The remaining vertices
+of $S$ are independent and cost at most one more color.
+Expose only edges incident with $S$ for this phase. The uncolored
+set $U$ off $S$ has binomial size of mean
+$n^{r+m-\xi+o(1)}$, so with high probability
+$|U|\le n^{r+m-\xi/2}$. Condition on such an exposure.
+The edges off $S$ are still independent.
+
+Fix an integer $J>2/r+2$. With high probability there is no
+clique of order $J$ off $S$, by the first moment bound.
+For $2\le j<J$ and $v\in U$ let $X_{v,j}$ count $j$-cliques
+in $U$ through $v$ with no common neighbor outside $U\cup S$.
+This dominates the number of relevant maximal cliques.
+We show for a fixed sufficiently small $\alpha>0$ that
+simultaneously with high probability
+\[
+                      X_{v,j}\le n^{r(j-1)-\alpha}.             \tag{2}
+\]
+
+Consider an ordered list of $l$ distinct such candidate sets
+through $v$, for any fixed $l$. A vertex outside $U\cup S$
+extends at least one with probability at least
+$lp^j-\bk{l}p^{j+1}$, by inclusion-exclusion. These tests are
+independent over outside vertices and independent of the
+required internal edges. The joint probability of no extension
+is at most $n^{-l\tau_j+o(1)}$ for finite $\tau_j$, and smaller
+than every fixed inverse power for infinite $\tau_j$.
+For the latter case the first moment suffices.
+
+If a set in the list meets the accumulated union (initially
+$\{v\}$) in $i\ge1$ vertices, there are at most a constant
+times $|U|^{j-i}$ choices and at least $\bk{j}-\bk{i}$
+new edges. Including its share of the extension bound, the
+exponent of $n$ per set, up to $o(1)$, is at most
+\[
+ \begin{split}
+ (j-i)(r+m-\xi/2)-r(\bk{j}-\bk{i})-\tau_j
+ &\le (j-i)\big((3-i)r/2-\xi/2\big)
+              -\frac{i-1}{j-1}\tau_j .
+ \end{split}
+\]
+Here $m\le jr/2+\tau_j/(j-1)$. For $i=1$ this saves at
+least $\xi/2$ from $r(j-1)$, and for $i\ge2$ it saves at
+least $r/2$, including a set wholly inside the union.
+Take $\alpha<\min(\xi,r)/8$. Summing the boundedly many
+overlap patterns gives
+$\E (X_{v,j})_l\le n^{l(r(j-1)-3\alpha)}$
+for large $n$, with the falling factorial on the left.
+A sufficiently large fixed $l$, Markov's inequality and a
+union bound prove (2).
+
+Color $U$ independently with $q=\lceil1/p\rceil$ new colors.
+For each maximal $j$-clique contained there the bad event has
+probability $q^{1-j}$. Its dependencies are confined to
+intersecting cliques. Use weight $2q^{1-j}$ in the asymmetric
+Lov\'asz local lemma. By (2) the sum of neighboring weights
+is at most $2J\sum_{j=2}^{J-1} n^{r(j-1)-\alpha}q^{1-j}=o(1)$.
+Thus the product of one minus these weights exceeds $1/2$
+and a valid coloring exists. This proves the upper bound
+since $q+1=o(\log n/p)$.
+
+\section*{3. Uniform control of candidate cliques}
+Choose $0<\eta<\xi/4$ so that $\lambda=m+\eta<1-\tau$,
+and let $L=\lceil n^\lambda\rceil$. Choose $0<\beta<\eta/2$
+so small that $\lambda<1-\tau-\beta$.
+In particular $\lambda>r$. We first establish a property for
+all ordered lists of $k$ sets $A_1,\ldots,A_k$ of size $L$.
+They may overlap. Put $D=\bigcup A_i$. A candidate is a
+$k$-set realized by a tuple of distinct vertices with one entry
+from each $A_i$. A vertex outside $D$ is called large if it
+has more than $10pL$ neighbors in some $A_i$.
+
+\paragraph{Uniform property.}
+With high probability the following holds for all lists and
+every choice of forbidden large vertices. If at least
+$L^k/(2k!)$ candidates have no common neighbor among the
+forbidden large vertices, some such candidate is a clique
+and has no common neighbor among any of the vertices outside
+$D$ that are not large.
+
+\paragraph{A degree estimate.}
+With high probability for every $L$-set $A$ and $10p\le z\le1$,
+at most $C_0\log n/z$ vertices outside $A$ have degree into
+$A$ at least $zL$, for an absolute constant $C_0$.
+Indeed take $h=\lceil C_1\log n/z\rceil$ such vertices.
+For fixed disjoint sets the binomial upper tail for at least
+$hzL$ edges is at most $(ep/z)^{hzL}$. This beats
+$n^{L+h}$ for large $C_1$, since $h=o(L)$ and $z\ge10p$.
+It suffices to use integer degree thresholds, rounding $zL$
+up and absorbing the ceiling in $C_0$. In particular the
+large vertices outside $D$ number at most
+$H=\lceil k C_0\log n/(10p)\rceil=o(L)$.
+
+\paragraph{Exposure with a cutoff.}
+Fix the list and guess a set $B$ of at most $H$ large vertices
+outside $D$, and a forbidden subset of $B$. Expose the edges
+from $B$ into $D$. Keep the candidates that avoid all common
+neighbors in the forbidden subset. Suppose their count $Y_0$
+is at least $L^k/(2k!)$. Expose the remaining vertices off
+$D$ one at a time, using their edges into $D$. At a vertex
+with more than $10pL$ neighbors in some part, do nothing.
+Otherwise delete every surviving candidate extended by that
+vertex. This procedure is analyzed for fixed guesses without
+conditioning on the guess being correct. When $B$ is exactly
+the set of large vertices, it gives the required exclusions.
+
+Let $Y$ denote the current count. Stop the deletion process
+if $Y<L^k n^{-\tau-\beta}$. Before stopping the fraction $Z$
+deleted in a step has conditional mean at most $p^k$, since
+each individual candidate has $k$ distinct vertices. It lies
+in $[0,b]$, where
+\[
+                    b=(10p)^k n^{\tau+\beta}
+                        \le n^{-1+\tau+\beta+o(1)} .
+\]
+Indeed the number of extended tuples on an active step is
+at most $(10pL)^k$. Pad by zero fractions to $n$ steps.
+For each fixed $t>0$, convexity on $[0,b]$ gives
+\[
+ \E\exp\left((t/b)\sum Z\right)
+       \le\exp\big((e^t-1)np^k/b\big).
+\]
+Since $np^k=(\tau+o(1))\log n$, taking $t$ sufficiently
+small shows that $\sum Z>(\tau+\beta/2)\log n$ has
+probability at most $\exp(-\Omega(\log n/b))$.
+Outside this event the sum of $-\log(1-Z)$ is at most
+$(1+o(1))(\tau+\beta/2)\log n$, so the stopping threshold
+cannot be crossed. The failure exponent dominates $L\log n$
+by the choice of $\beta$.
+
+\paragraph{Internal edges.}
+Condition on these exposures with final count
+$Y\ge L^k n^{-\tau-\beta}$. All edges within $D$ are fresh.
+The mean number of surviving cliques is $\mu=Yp^{\bk{k}}$.
+For each candidate, at most $O_k(L^{k-i})$ others intersect
+it in exactly $i$ vertices. Consequently the sum of joint
+probabilities over dependent pairs, including the diagonal,
+is at most
+\[
+           C_k Y\sum_{i=2}^{k}L^{k-i}p^{2\bk{k}-\bk{i}}.
+\]
+By Janson's inequality the probability of no surviving clique
+is at most the exponential of minus a constant times
+\[
+   \min_{2\le i\le k}Y L^{i-k}p^{\bk{i}}
+     \ \ge\ \min_{2\le i\le k} n^{i\lambda-r\bk{i}-\tau-\beta+o(1)}
+     \ \ge\ n^{\lambda+\eta-\beta+o(1)},
+\]
+Here (1) gives the final bound. The exponent dominates
+$L\log n$. The number of lists,
+guesses and forbidden subsets is at most $\exp(O_k(L\log n))$. The union bound for
+the two exposures, together with the degree estimate, proves
+the uniform property. No edges are conditioned on a global
+degree event in either exposure.
+
+\section*{4. Constructing the parts in a useful class}
+With high probability the common neighborhood of any $k-1$
+vertices has size at most $n^{r+o(1)}$. This follows by a
+binomial upper tail and union bound since $np^{k-1}\le
+n^{r+o(1)}$ and $r>0$ (one may use $2np^{k-1}+\log^2 n$).
+Assume this and the two uniform properties just proved.
+
+Suppose $W$ has at least $n^{m+\xi/2}$ vertices and every
+vertex outside $W$ has at least $n^{m+\xi/2}$ nonneighbors
+in $W$. Choose $a>0$ with $(k-1)a<\xi/2-\eta$.
+Start with $A=W$. As long as an as yet unselected vertex
+outside $W$ sends more than $n^{-a}|A|$ edges into $A$,
+select it and replace $A$ by its neighborhood within $A$.
+There can be at most $k-2$ selections, since after $k-1$
+the size would exceed $L$ by a polynomial factor, contradicting
+the common neighborhood bound. Denote the selected vertices
+by $v_1,\ldots,v_h$. At the end take an $L$-subset $A_*$ of
+$A$ such that every unselected outside vertex has at most
+$2n^{-a}L$ neighbors there. A uniform sample has this property
+with positive probability by the hypergeometric upper tail
+and a union bound (take $a<\lambda/2$).
+
+For each selected vertex take an arbitrary $L$-set
+$A_i\subseteq W\setminus N(v_i)$, $1\le i\le h$.
+Take the other $k-h$ sets all equal to $A_*$. Thus at least
+two positions are free samples from $A_*$. Every represented
+tuple avoids extension by the selected vertices.
+
+For this list forbid all large vertices outside $W$.
+We check that they exclude only a negligible fraction of tuples.
+Sample independently and uniformly in each position. Repeated
+entries cost at most $\bk{k}/L$. For each unselected large
+vertex $v$ outside $W$, put $z_v=|N(v)\cap A_*|/L$.
+Its extension probability is at most $z_v^2$, by the two
+free positions. The sum for $z_v\le10p$ is
+$O(Hp^2)=o(1)$. For the others group the degrees in dyadic
+ranges $z\le z_v<2z$, starting at $10p$. The degree estimate
+bounds the contribution of a range by $4C_0 z\log n$.
+The sum is $O(n^{-a}\log n)=o(1)$, by the upper bound on
+$z_v$. At least half the ordered tuples therefore work, giving
+at least $L^k/(2k!)$ distinct candidates. The uniform property
+produces a clique in $W$ with no common neighbor outside $W$.
+Extend it greedily to a maximal clique. It stays in $W$.
+
+\section*{5. Lower bound}
+Let $s=\lfloor(c-\xi)\log n/p\rfloor$. With high probability
+every set $S$ of size at most $s$ has at least
+$n^{r+m+3\xi/4}$ common nonneighbors off $S$. For a fixed $S$
+the count is binomial of mean at least
+$(n-s)(1-p)^s=n^{r+m+\xi+o(1)}$. The lower-tail bound beats
+the at most $\exp(O(s\log n))$ choices. Now suppose there
+were a valid coloring with at most $s$ classes. A single
+class already fails if there is an edge, an event of
+probability tending to one. For each nonempty class take
+a vertex outside it with the fewest nonneighbors in it and
+let $S$ be the set of these vertices. Some class $W$ contains
+at least $n^{r+m+3\xi/4}/s\ge n^{m+\xi/2}$ common nonneighbors.
+The minimizing choice of its outside vertex gives the same
+lower bound on the number of nonneighbors in $W$ for every
+outside vertex. Section 4 supplies a maximal clique in this
+class, a contradiction.
+
+The upper and lower bounds for arbitrary sufficiently small
+$\xi$ give convergence in probability to the asserted coefficient
+along the selected subsequence. If the theorem failed, a subsequence
+with a fixed positive error probability would have a further
+subsequence of the kind just treated. This proves the theorem for
+every sequence in the question, including transition ranges.
+
+\paragraph{Source and attribution.}
+M. Fernandez V, \href{https://repository.gatech.edu/bitstreams/1f830ab2-9b1f-48bd-b215-d6bbcc126b51/download}
+{Large-Scale Phenomena in Geometry, Probability, and Combinatorics},
+Georgia Institute of Technology, 2025, Chapter 4 (joint work with
+L. Warnke), especially Sections 4.1, 4.2, 4.5 and Problem 4.6.3.
+The proof uses the standard binomial and hypergeometric Chernoff
+bounds, the asymmetric local lemma and Janson's lower-tail bound.
+\end{document}
