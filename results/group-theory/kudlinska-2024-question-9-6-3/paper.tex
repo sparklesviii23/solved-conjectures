@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\id}{\mathrm{id}}
+\title{A homology criterion for finitely many orbits of free kernels
+and an infinite family in rank three}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For epimorphisms to the integers with free kernel of fixed finite
+rank, a uniform bound on normalized squared singular values on
+finite covers characterizes finiteness of the orbit set. One takes
+the sum of the squares and allows a choice of basis for each
+kernel, fixed along its tower. The estimate in the reverse direction
+rounds harmonic functions on a tree to a vertex map. A separate
+example has infinitely many orbits in rank three even though its
+ordinary homology matrices are all the same.
+\end{abstract}
+
+\section{Statement of the criterion}
+
+Let $G=F_r\rtimes\Z$ with $1\le r<\infty$. As in Question 9.6.3
+of Kudlinska \cite{K}, consider characters with a free kernel of
+fixed rank. Use the primitive version
+\[
+ X_n(G)=\{\chi:G\twoheadrightarrow\Z:\ K=\ker\chi\cong F_n\},
+ \qquad 1\le n<\infty .
+\]
+Inner automorphisms fix each character. We use precomposition and
+keep the sign of the generator of the target fixed.
+
+Here is a condition in terms of finite-dimensional real homology.
+It does not call for a computation of $\Out(G)$.
+For $\chi\in X_n(G)$ pick an ordered free basis $B$ of $K$. Set
+\[
+ K_j=\bigcap_{\substack{H\le K\\ [K:H]\le j}} H,\qquad
+ d_j=[K:K_j].
+\]
+These subgroups are characteristic, have finite index, and intersect
+in $1$. Indeed the permutation actions of degree at most $j$ are
+finite in number. Any nonempty reduced word can be read on a path
+with distinct vertices. Each letter gives a partial permutation of
+these vertices, which extends to a permutation. The word then moves
+the first vertex.
+
+Give $H_1(K_j;\R)$ the metric of the cycle space of the graph
+$K_j\backslash\operatorname{Cay}(K,B)$, with one unit vector for
+each edge oriented by a positive generator. All these edge vectors
+are orthogonal in the ambient chain space. Pick $s$ with $\chi(s)=1$.
+Let $A_j$ be conjugation by $s$ on this homology, using $x\mapsto
+sxs^{-1}$. A different choice composes $A_j$ on the left with a
+deck transformation, which is orthogonal. Define
+\[
+ E_B(\chi)=\lim_{j\to\infty}
+        \frac{\tr(A_j^*A_j)}{d_j},\qquad
+ \calE(\chi)=\inf_{B} E_B(\chi).
+ \tag{1}
+\]
+The trace is the sum of the squares of all singular values. The basis
+can depend on $\chi$ but is fixed before the limit is taken.
+
+\begin{theorem}\label{main}
+The limit in (1) exists. The following conditions are equivalent.
+\begin{enumerate}
+\item $X_n(G)$ has finitely many $\Out(G)$-orbits.
+\item There is a uniform finite bound for $\calE(\chi)$ on $X_n(G)$.
+\item There is a constant $M$ such that each $\chi$ admits a basis
+$B$ with $\tr(A_j^* A_j)\le M d_j$ for every $j$.
+\end{enumerate}
+The conditions are vacuous for an empty family. For $n=1$ they
+always hold. For $n\ge2$ the same criterion works for any nested
+characteristic tower of finite index and trivial intersection.
+In particular, the optimized value in (1) is independent of the
+tower.
+\end{theorem}
+
+This is a numerical characterization. The uniform bound quantifies
+over the family of kernels. It need not give a finite decision
+procedure from a presentation of $G$. Section~\ref{example} gives
+a group for which the criterion fails, and proves infinitude
+directly from its splittings.
+
+\section{From homology to lengths}
+
+Fix $n\ge2$, a free group $K$ with basis $B$, and an automorphism
+$\alpha$ representing conjugation by $s$ on $K$. For this basis put
+\[
+ L_B=\min_{z\in K}\sum_{a\in B}|z^{-1}\alpha(a)z|_B .
+\]
+Thus $L_B$ allows one simultaneous conjugation. We prove the
+quantitative estimate
+\begin{equation}\label{estimate}
+ E_B\le L_B\le C_n E_B,\qquad
+ C_n=4+\frac{32n}{\lambda_n},\quad
+ \lambda_n=2n-2\sqrt{2n-1}.
+\end{equation}
+
+Write $T=\operatorname{Cay}(K,B)$ for the tree with positive
+oriented edges $(x,xa)$. Use $\ell^2$ on vertices and on edges
+with counting measure. For each positive edge $e$ in the target
+tree let $U_e$ be the component on the terminal side of that edge,
+and set
+\[
+ F_e(x)=\mathbf 1_{U_e}(\alpha(x)),\qquad
+ w_e=dF_e,\qquad df(x,xa)=f(xa)-f(x).
+\]
+Here $dF_e$ is defined by differences even if $F_e$ is not square
+summable. Its value at an edge $l$ is the signed traversal of $e$
+on the geodesic image of $l$. Only finitely many edges $l$ have
+nonzero value: they are translates of occurrences in the finitely
+many words $\alpha(a)$, and $\alpha$ is bijective. Use
+$e_b=(1,b)$ for $b\in B$.
+
+\begin{lemma}\label{lim}
+If $P$ denotes the orthogonal projection onto $\ker d^*$ on the
+edges of $T$, then
+\[
+                   E_B=\sum_{b\in B}\|P w_{e_b}\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+On the finite graph at level $j$ let $d^{(j)}$ be the difference
+operator, $P_j$ the projection onto $\ker (d^{(j)})^*$, and $D_j$
+the chain map taking an edge $(x,xa)$ to the path from
+$\alpha(x)$ labeled by the reduced word $\alpha(a)$, projected to
+the finite graph. This is well defined since $\alpha$ preserves
+$K_j$. Its restriction to the cycle space is $A_j$: the based
+map on loops reads $\alpha$ on $K_j$, and there are no 2-chains.
+
+For a positive edge at the identity of the quotient, the corresponding
+row of $D_j$ is the pushdown $w_{b,j}$ of $w_{e_b}$, summing over
+the fibers. Indeed each traversal of the chosen edge in the quotient
+has a unique translate of a lifted input edge for which that traversal
+is at $e_b$. This uses the bijection of $K_j$ induced by $\alpha$.
+Other rows of the same label are translates, with input translation
+given by $\alpha^{-1}$. The projection commutes with translations.
+Taking squared row norms in $D_jP_j$ gives
+\[
+ d_j^{-1}\tr(A_j^*A_j)=\sum_{b\in B}\|P_j w_{b,j}\|_2^2.
+\]
+
+For detail on convergence, put $\Delta=d^*d$ on vertices of $T$.
+It satisfies $\Delta\ge \lambda_n I$. To see this, orient the tree
+toward one end, so each vertex has one parent and $q=2n-1$ children.
+For a parent and child use
+$2|f(p)f(c)|\le q^{-1/2}|f(p)|^2+q^{1/2}|f(c)|^2$.
+Summing gives the upper bound $2\sqrt q$ for the adjacency
+quadratic form. Both vertex and edge Laplacians have norm at most
+$4n$ on the tree and on the quotients, by the squared difference
+inequality.
+
+Use $R_m=(I-dd^*/(4n))^m$ on edges, and use $R_{m,j}$ on the
+quotient. For each fixed $m$ and each fixed finitely supported
+vector $w$, the quadratic forms on its pushdowns agree eventually
+with the tree value. Only a fixed finite neighborhood is involved,
+and the tower eventually separates every pair of its vertices.
+Moreover $R_{m,j}-P_j$ is positive semidefinite. Its trace divided
+by $d_j$ is
+\[
+ \frac{\tr((I-(d^{(j)})^*d^{(j)}/(4n))^m)-1}{d_j}.
+\]
+This follows by matching nonzero singular values and removing the
+constant vertex function. By vertex transitivity and locality the
+limit of this expression for fixed $m$ is the identity-vertex
+diagonal of $(I-\Delta/(4n))^m$, at most
+$(1-\lambda_n/(4n))^m$. Each diagonal of $R_{m,j}-P_j$ is at
+most the normalized trace, by transitivity for its edge label.
+Positivity gives the same absolute bound on every matrix entry.
+Thus the error for $w$ is at most that normalized trace times
+$\|w\|_1^2$. Finally $R_m$ converges strongly to $P$ by the
+spectral theorem. Taking $j\to\infty$ and then $m\to\infty$
+proves the formula.
+\end{proof}
+
+Since each reduced edge image in the tree is a geodesic,
+$\sum_b\|w_{e_b}\|_2^2=\sum_a|\alpha(a)|_B$: each letter
+occurrence contributes exactly once after translation. The
+homology norm is unchanged by an inner change of $\alpha$, giving
+the first inequality in \eqref{estimate}.
+\begin{lemma}\label{round}
+There is a vertex $z$ of $T$ for which
+$\sum_{a\in B}|z^{-1}\alpha(a)z|_B\le C_n\sum_b\|P w_{e_b}\|_2^2$.
+\end{lemma}
+\begin{proof}
+For each target edge set
+\[
+ u_e=\Delta^{-1}d^*w_e,\qquad h_e=F_e-u_e.
+\]
+The inverse exists by the gap above. The vertex function $u_e$
+is in $\ell^2$. The function $h_e$ is harmonic, and
+$dh_e=P w_e$, since its gradient is divergence free and the
+removed term is a gradient. For the other side of $e$ use $1-h_e$.
+
+At each vertex the two side values lie in $[0,1]$. For disjoint
+target sides the corresponding values sum to at most one. These
+statements follow by the maximum principle: the inequalities hold
+for the original indicators and the corrections go to zero off
+finite sets. A positive violation would attain a positive maximum
+and be constant on the connected tree, which is impossible.
+
+At a fixed input vertex $x$, direct every target edge with one
+side of value strictly greater than $1/2$ toward that side. These
+directions admit a common vertex in all the preferred sides.
+Indeed,
+\[
+              \sum_e |u_e(x)|^2
+                 =\sum_{b\in B}\|u_{e_b}\|_2^2 <\infty .
+\]
+This follows from $u_{\alpha(g)e}(gx)=u_e(x)$ and the unique
+expression $e=\alpha(g)e_b$. Only finitely many preferred sides
+can therefore exclude $\alpha(x)$. The preferred sides are pairwise
+intersecting by the disjoint-side inequality. For an explicit
+selection start at $\alpha(x)$. If any preferred side excludes this
+point, take the nearest vertex of such a side whose distance to
+$\alpha(x)$ is maximal. This vertex belongs to all preferred sides:
+the path from $\alpha(x)$ to a common point of the chosen side and
+any other one enters both by that distance. This also proves the
+assertion if there are ties.
+
+Choose one such vertex $z$ for $x=1$ and define $f(x)=\alpha(x)z$.
+By equivariance it satisfies every strict preference at $x$.
+For a fixed $e$ the indicator $\mathbf1_{U_e}(f(x))$ can change
+across an input edge only if the $h_e$ values straddle $1/2$,
+allowing equality. Put $v_e=\min(h_e,1-h_e)$. Then
+$0\le v_e\le |u_e|$, so $v_e\in\ell^2$, and the gap gives
+\[
+             \|v_e\|_2^2\le\lambda_n^{-1}\|dv_e\|_2^2
+                       \le\lambda_n^{-1}\|dh_e\|_2^2 .
+\]
+A change either involves an endpoint with $v_e\ge1/4$, or has
+$|dh_e|\ge 1/2$ on the edge. Counting incident edges at the
+exceptional vertices bounds the number of changes by
+\[
+          2n\cdot16\|v_e\|_2^2+4\|dh_e\|_2^2
+                    \le C_n\|P w_e\|_2^2 .
+\]
+Sum over $e_b$. Each change counts one occurrence in a geodesic
+from $z$ to $\alpha(a)z$ after translating the input edge to
+$(1,a)$. Conversely each occurrence has exactly one translate with
+its target edge among the $e_b$, since $\alpha$ is bijective.
+The resulting count is the claimed length sum.
+\end{proof}
+
+\paragraph{Finite formula for a fixed marking.}
+The limit can also be evaluated without building a tower. For
+$w=w_{e_b}$ let $p=d^*w$. Its contribution is
+\[
+ \|P w\|_2^2=\|w\|_2^2-
+   \sum_{x,y}p(x)p(y)\,
+   \frac{q}{q^2-1}q^{-\operatorname{dist}(x,y)},\qquad q=2n-1.
+ \tag{2}
+\]
+Indeed the kernel in the sum is $\Delta^{-1}$: each column is in
+$\ell^2$, harmonic away from its pole, and has Laplacian one at
+the pole. Both sums involve finite supports. This also shows that
+the fixed-basis value is rational.
+
+\section{Orbits}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $\chi,\psi\in X_n(G)$ an automorphism carrying one character
+to the other identifies their kernels and the outer actions of a
+positive generator. Conversely, if $f:K_\chi\to K_\psi$ satisfies
+$f\alpha_\chi f^{-1}=\operatorname{Inn}(z)\alpha_\psi$ for
+some $z\in K_\psi$, map $K_\chi$ by $f$ and $s_\chi$ to
+$z s_\psi$. This is an isomorphism of the two semidirect product
+presentations of $G$ preserving the quotient coordinate. Thus in
+bases of the kernels, conjugacy of the outer actions is exactly
+the orbit test. In rank one there are at most two actions, and
+each finite cycle graph has a one-dimensional homology on which
+the induced map acts by a sign. This proves the assertions in
+that case.
+
+For $n\ge2$ suppose (2) of the theorem holds with bound $U$. For
+each character choose a basis with $E_B\le U+1$. The estimate
+\eqref{estimate} permits an inner change with total word length
+at most $C_n(U+1)$. There are finitely many such $n$-tuples in
+a fixed alphabet. By the orbit test, (1) follows.
+
+For (1) implying (3), choose a basis and word images for one
+representative of each orbit and transport them by automorphisms.
+At every level the squared norm of an edge image chain is at most
+the square of its path length. Restriction to cycles cannot increase
+the squared Hilbert--Schmidt norm. Hence the sum of squared word
+lengths is a bound for $d_j^{-1}\tr(A_j^*A_j)$ at every level.
+Take the maximum over the finite list. Finally (3) implies (2)
+by Lemma~\ref{lim}. The formula of that lemma is independent of
+the tower.
+\end{proof}
+
+For example, the direct product $F_r\times\Z$ with $r\ge2$ has
+only finitely many orbits at fixed $n$. An epimorphism with
+finitely generated free kernel must be nonzero on the central
+generator, say with value $m$. Otherwise its kernel contains a
+copy of $\Z^2$ using a nontrivial commutator in $F_r$. Projection
+identifies the kernel with an index-$|m|$ subgroup of $F_r$,
+so $n-1=|m|(r-1)$ by the covering graph formula. Multiplying each
+free generator by a power of the central generator reduces all its
+values modulo $|m|$. Thus a finite list suffices. The next example
+has the opposite behavior.
+\section{Infinitely many orbits for a single group}\label{example}
+
+Put $t_i=b^{-i}t b^i$ for $i\in\Z$, and consider
+\[
+  H=\langle t,b\mid [t,t_1]=1\rangle,\qquad
+  u=t_0^2 t_4^{-1},\qquad
+  G=\langle H,c\mid c^{-1}t c=u\rangle .
+\]
+For each integer $k$ put $\chi_k(t)=1$, $\chi_k(b)=k$ and
+$\chi_k(c)=0$. These assignments respect the relations.
+
+\begin{proposition}
+The characters $\chi_k$ lie in $X_3(G)$ and are pairwise
+inequivalent under $\Out(G)$. In suitable bases their ordinary
+first-homology actions are identical.
+\end{proposition}
+
+\begin{proof}
+\emph{The kernels.}
+Write $b'=bt^{-k}$ and $a=t^{-1}t_1$. Replacing $b$ by $b't^k$
+shows that the defining commutation relation of $H$ is equivalent
+to $[t,(b')^{-1}tb']=1$, and $(b')^{-1}tb'=t_1$. The presentation
+of $H$ becomes
+\[
+                tat^{-1}=a,\qquad tb't^{-1}=b'a .
+\]
+This is a free-by-cyclic presentation with free basis $a,b'$.
+The remaining relation gives $tct^{-1}=c\,u t^{-1}$, where
+$ut^{-1}$ belongs to the free group on $a,b'$. Extending the
+automorphism by this formula for $c$ again gives an automorphism,
+by composing with a right multiplication of the new generator
+by a word in the other two. Thus $a,b',c$ freely generate the
+kernel. On its abelianization $ut^{-1}$ represents $-4[a]$:
+write $b^4=W t^{4k}$ where $W$ has $b'$ exponent $4$. Then
+$t_4=t^{-4k}W^{-1}tW t^{4k}$, so $t_4t^{-1}$ represents
+$4[a]$. Since $t$ fixes $[a]$, the assertion follows.
+
+\medskip
+\emph{Centralizers in $H$.}
+We give details to ensure that automorphisms of the whole group,
+including ones which might change a splitting, are accounted for.
+We use the usual tree of an HNN extension \cite{S}. In that tree
+vertex and edge stabilizers are the conjugates of the base and
+edge subgroups. The actions are without inversions. An element
+either fixes a subtree or translates a line, its axis. In the
+latter case its centralizer acts on the axis by translations.
+
+Use first the presentation of $H$ as the HNN extension of
+$\langle t_0,t_1\rangle=\Z^2$ identifying the two coordinate
+subgroups by $b^{-1}t_0b=t_1$. The kernel $N$ of the exponent
+of $b$ has presentation
+\[
+              N=\langle t_i\ (i\in\Z)\mid
+                    [t_i,t_{i+1}]=1\ (i\in\Z)\rangle .
+ \tag{3}
+\]
+Indeed adjoining a shift $b$ to (3) and eliminating the shifted
+generators recovers the presentation of $H$. In particular the
+abelianization of $N$ has basis $e_i=[t_i]$. Conjugation in $H$
+acts there by shifts. A subgroup on a subset of the indices has
+exactly the indicated relations, by killing all other generators.
+
+For $m\ne0$ the centralizer of $t^m$ in $H$ is
+\[
+                 D=\langle t_{-1},t_0,t_1\rangle
+                   =\langle t\rangle\times F(t_{-1},t_1).
+ \tag{4}
+\]
+In fact the edge between the two adjacent base vertices with
+stabilizers $\langle t_0,t_1\rangle$ and
+$\langle t_{-1},t_0\rangle$ has stabilizer $\langle t\rangle$.
+At any vertex in the fixed subtree of $t^m$ the fixed incident
+edges have just one of the two coordinate types. The abelian
+vertex stabilizer is transitive on those edges and centralizes
+$t^m$. Starting at the displayed edge, the group generated by
+its two endpoint stabilizers is therefore transitive on the
+edges of the fixed subtree, by induction along paths. Every
+centralizing element sends that edge to one of these edges. Its
+stabilizer is already in $D$, which proves (4).
+
+Every nonidentity element of $H$ with nonabelian centralizer is
+conjugate to some $t^m$. For a vertex-fixing element this follows
+because an element fixing no edge has just one fixed vertex, with
+abelian stabilizer. For a translating element the kernel of the
+centralizer action on the axis is cyclic or trivial, being in an
+edge stabilizer. A nontrivial kernel is central in the centralizer:
+inversion is impossible since a nontrivial power of a conjugate of
+$t$ has nonzero $t$ exponent. The translation image is cyclic.
+A central extension of a cyclic group by a cyclic group is abelian.
+
+The element $u^m$ for $m\ne0$ translates on this tree. Its image
+$m(2e_0-e_4)$ in $N_{\rm ab}$ cannot be shifted into two adjacent
+indices, as would be necessary to fix a vertex. It cannot commute
+with a conjugate of $t^l$ for $l\ne0$, by (4) and the same support
+test with three consecutive indices. Its centralizer therefore
+acts faithfully by translations on its axis and is cyclic. Since
+$u$ has $t$ exponent one, it generates that centralizer.
+Consequently
+\[
+     C_H(u^m)=\langle u\rangle,\quad
+     g^{-1}u^m g=u^l\ (g\in H)\ \Longrightarrow\
+                 l=m,\quad g\in\langle u\rangle .
+ \tag{5}
+\]
+In the implication both exponents are nonzero and equality of
+exponents follows by abelianization.
+
+\medskip
+\emph{Recognizing $H$ inside $G$.}
+Now use the tree of the second HNN extension, with vertex group
+$H$ and edge inclusions $\langle t\rangle,\langle u\rangle$.
+In this tree the fixed subtree of $t^m$ is a star centered at
+the base vertex. Indeed at the base vertex the fixed incident
+edges are on the $t$ side, since $t^m$ is not conjugate in $H$
+to any power of $u$. They are indexed by cosets of $\langle
+t\rangle$ in $D$, using (4) and the exponent of $t$. At their
+other endpoints the element is of $u$ type and fixes just the
+incoming edge by (5). In particular the star has a unique center
+and $C_G(t^m)=D$. Any nonidentity element fixing an edge has such
+a star as its fixed set, after conjugation. No nonidentity element
+can fix an axis pointwise, so a translating element has cyclic
+centralizer. An element fixing just one vertex has its centralizer
+inside that vertex group. The result for $H$ now shows that the
+nonidentity elements with nonabelian centralizer in $G$ are
+exactly the conjugates of nonzero powers of $t$.
+
+Form the graph whose vertices are the maximal cyclic subgroups
+generated by elements with nonabelian centralizer, joining distinct
+vertices if they commute. The vertices are exactly the conjugates
+of $\langle t\rangle$, since $\chi_0(t)=1$ excludes a proper root.
+Each vertex has a distinguished center in the second tree as above.
+Commuting vertices have the same center. Indeed, take one to be
+$\langle t\rangle$. The other generator belongs to $D\le H$.
+If its center were elsewhere it would be of $u$ type at the
+base vertex, with cyclic centralizer in $H$ generated by a
+conjugate of $u$, which cannot contain $t$.
+
+Conversely, vertices with center the base vertex are precisely the
+$H$-conjugates of $\langle t\rangle$. They are connected in the
+graph: conjugation by $t$ fixes the starting subgroup, conjugation
+by $b^{\pm1}$ moves it to a commuting neighbor, and translating
+these steps gives paths for every word in $H$. Thus the stabilizer
+of this connected component is exactly $H$. All components are
+conjugate. The graph was defined intrinsically, so every automorphism
+of $G$ carries $H$ to a conjugate.
+
+\medskip
+\emph{Excluding a change of slope.}
+Suppose $\chi_l\circ\theta=\chi_k$ for an automorphism $\theta$.
+Composing with inner automorphisms does not affect that equality.
+We can arrange $\theta(H)=H$ and then $\theta(t)=t$, using the
+component just identified and the value one of the characters on
+$t$. The element $\theta(u)$ is conjugate in $G$ to $t$ and
+belongs to $H$ with cyclic centralizer there. Hence the base
+vertex is a leaf of its star. It follows that $\theta(u)$ is
+$H$-conjugate to $u$ or $u^{-1}$, and the character value excludes
+the inverse.
+
+The induced map of $H/N$ is a sign $\epsilon$, since $N$ is the
+normal closure of $t$ in $H$. On $N_{\rm ab}$ the basis elements
+therefore map to $e_{\epsilon i}$. The equality up to shift of
+$2e_0-e_{4\epsilon}$ and $2e_0-e_4$ forces $\epsilon=1$.
+
+It follows that $\theta$ carries $t_{-1},t_1$ to respective
+$N$-conjugates of themselves in $D$. They have zero $t_0$
+coordinate by (3), so they lie in the free factor
+$F(t_{-1},t_1)$ in (4). Retraction to this free factor in (3)
+shows that each is conjugate there to its original generator.
+They freely generate the factor since $\theta(D)=D$ and
+$\theta(t)=t$. Such a pair is simultaneously conjugate to the
+original pair. Here is a short verification. Write the two free
+generators as $r,s$. After conjugation the pair has the form
+$r,w s w^{-1}$. Removing an initial power of $r$ by conjugation
+and a terminal power of $s$ by cancellation leaves either empty
+$w$ or a word starting with an $s$ syllable and ending with an
+$r$ syllable. In the latter case a reduced alternating product
+of powers of $r$ and $w s w^{-1}$ that uses the second generator
+contains an uncancelled copy of $w s^j w^{-1}$ for some $j\ne0$,
+so cannot equal $s$. This contradicts generation.
+
+After the simultaneous conjugation $\theta$ fixes $t_{-1},t,t_1$.
+Then $\theta(b)b^{-1}$ centralizes both $t$ and $t_{-1}$, so by
+(4) lies in $\langle t,t_{-1}\rangle$. Thus $\theta(b)=t^p b t^q$
+for integers $p,q$. After conjugating by a power of $t$ we have
+$\theta(b)=b t^d$ with $d=p+q$.
+Now
+\[
+          (b t^d)^4=b^4 t_3^d t_2^d t_1^d t_0^d .
+\]
+Since $t_3$ commutes with $t_4$ and $t_1,t_0$ commute with $t_0$,
+$\theta(u)$ is conjugate in $N$ to
+$t_0^2 t_2^{-d}t_4^{-1}t_2^d$. If this is $H$-conjugate to $u$,
+the shift must be zero by the support in (3). Retract $N$ onto
+the free group on $t_0,t_2,t_4$. The two cyclically reduced
+lengths are $3+2|d|$ and $3$, so $d=0$. Evaluating on $b$ gives
+$l=k$, as claimed.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{K} M. Kudlinska, \emph{Profinite and Residual Properties
+of Fibred Groups}, D.Phil. thesis, University of Oxford, 2024,
+Question 9.6.3, p.~147.
+\href{https://ora.ox.ac.uk/objects/uuid:2b52aee9-f134-4e46-b11c-bf5a242aeec9/files/dp2676w30c}{Oxford Research Archive}.
+\bibitem{S} J.-P. Serre, \emph{Trees}, Springer, 1980,
+Chapter I, in particular the tree of an HNN extension.
+\end{thebibliography}
+\end{document}
