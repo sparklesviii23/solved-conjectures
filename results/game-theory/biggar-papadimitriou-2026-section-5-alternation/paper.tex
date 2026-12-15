@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\title{A stable seven-profile cycle with two consecutive row switches\\
+\large A counterexample to the alternation conjecture of Biggar and Papadimitriou}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+One extra row splits a switch of a three-by-three game into two switches.
+The column payoffs on this row preserve the return map exactly under
+best response. The expanding return map also gives stability under
+replicator dynamics. Both arguments concern normalized payoff trajectories
+in the sense of Definition 1.4 of the source.
+\end{abstract}
+
+\section{Game and cycle}
+Index the rows by $0,1,2,X$ and the columns by $0,1,2$. With
+$\delta=1/100$ use row and column payoff matrices
+\[
+ A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\\
+ 1/2+\delta&\delta&1/2+\delta\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\\
+ 1/2-\delta&1/2+\delta&0\end{pmatrix}.
+\]
+Write $w=(R_0,R_1,R_2,R_X,C_0,C_1,C_2)$ for the payoff scores.
+In payoff-space best response the score velocities are $A_{\cdot j}$
+and $B_{i\cdot}$ when the leading profile is $(i,j)$.
+In payoff-space replicator dynamics each velocity is the corresponding
+average against the other player's softmax scores. The play sequence
+uses the leading actions on positive-length intervals.
+We prove that the following cyclic word is stable for both dynamics:
+\begin{equation}\label{cycle}
+ (0,0),\ (X,0),\ (1,0),\ (1,1),\ (2,1),\ (2,2),\ (0,2).
+\end{equation}
+Its first two changes are both by the row player.
+
+\section{Exact best-response calculation}
+Use the coordinate
+\[
+ h=\big(R_X-(R_0+R_1)/2\big)/\delta .
+\]
+Since the last row of $A$ is the average of its first two rows plus a
+constant, $\dot h=1$ for both dynamics.
+
+At a switch of columns from $i-1$ to $i$ with row $i$ leading, use
+indices modulo three for the original actions. Write
+\[
+ R_i=M,\quad R_{i+1}=M-a,\quad R_{i-1}=M-b,\qquad
+ C_i=C_{i-1}=N,\quad C_{i+1}=N-v .
+\]
+Consider
+\begin{equation}\label{cone}
+ 0<v\le b\le a\le3v,\qquad 0<h\le5a .
+\end{equation}
+Without $X$, row $i+1$ catches row $i$ after time $a$. Column
+$i+1$ then needs $e=a+v$ more time to catch column $i$. During
+this step of length $a+e$, the extra score exceeds the average of
+$R_0,R_1$ by at most $8\delta a$. For $i=1$, the gap of $R_1$ over
+$R_0$ is $b$ throughout, so $X$ stays below $R_1$. For $i=2$,
+$R_2$ stays $b$ above $R_1$, and the leader is at least as high as
+both $R_2$ and $R_0$. Thus the leader exceeds the average of $R_0,R_1$
+by at least $b/2\ge a/6$ in each of these steps.
+
+For $i=0$, as long as column zero leads, $R_1-R_0=t-a$ at elapsed
+time $t$. The extra row leads exactly on the interval
+$(a-\ell,a+r)$ where
+\[
+ \ell=\frac{\delta(h+a)}{1/2+\delta},\qquad
+ r=\frac{\delta(h+a)}{1/2-\delta}.
+\]
+Both lengths are positive and less than $a/7$. Row two stays below
+row zero. While $X$ leads, its contribution to the column scores is
+\[
+ (\ell+r)B_{X\cdot}=(\ell,r,0).
+\]
+This equals the contribution of the original rows zero and one on the
+two portions of this interval. In particular at the right endpoint
+column zero is ahead of column one by $v+a-r>0$. It led at the left
+endpoint as well, so it leads throughout by linearity. Column two has
+already fallen behind and cannot catch up. The rest of the original
+step is unchanged. This verifies the assumed column throughout the
+calculation, with all switches separated and transverse. At every switch
+only two leading actions of one player tie, and the other player has a
+strict leader.
+
+In the coordinates at the next column switch the step therefore gives
+\begin{equation}\label{return}
+ \begin{split}
+ (a',b',v')&=(a+b+v,\ a+v,\ a),\\
+ (M',N',h')&=(M+a+v,\ N+a,\ h+2a+v).
+ \end{split}
+\end{equation}
+Indeed, the new row leader has gained $e$ above the old maximum,
+and the new column maximum is $N+a$.
+The inequalities \eqref{cone} persist: $v'\le b'\le a'\le3v'$,
+$a'\ge5a/3$ and $h'\le8a<5a'$. In three steps the column section
+returns to its original labels after precisely \eqref{cycle}.
+
+\section{An attracting ray on the section}
+Denote the linear map in \eqref{return} by $F$. Its first block is
+\[
+ P=\begin{pmatrix}1&1&1\\1&0&1\\1&0&0\end{pmatrix}.
+\]
+The matrix $P^2$ is strictly positive. The Perron root $\rho$ of $P$
+is simple, strictly dominant and greater than one. The other diagonal
+block of $F$ is the identity. Normalize by the positive left Perron
+functional $L$ of $P$ applied just to $(a,b,v)$. Let $z$ be the
+$\rho$-eigenvector of $F$ with positive first three entries and $Lz=1$.
+This point is strictly inside \eqref{cone}. For example, iterating the
+invariant cone and normalizing gives $z$ by the spectral gap. In the
+eigenvector equations $b'>v'$ and $a'>b'$ are strict, which gives
+$a'<3v'$ as well, and $0<h'<5a'$ follows from \eqref{return} and the
+positive forcing of $h$. Both $M$ and $N$ are positive on the ray.
+
+On the section $i=0$, in the affine chart $L=1$, the return through
+one word is $F^3/\rho^3$ near $z$. Its restriction to differences in
+$\ker L$ has spectral radius less than one. In an equivalent norm this
+restriction has operator norm $\theta<1$ (for example sum the norms
+of successive iterates with weights $\theta^{-j}$ for $\theta$ strictly
+above the spectral radius). Take a sufficiently small closed ball $D$
+about $z$ in this chart, inside the strict cone. The return maps $D$
+strictly inside itself and the scale $L$ grows by $\rho^3$ each time.
+Normalized section points converge to $z$. On each segment the score
+path and switching times depend continuously on the section point, with
+times scaled by $L$. Hence the limiting set of $w/\|w\|$ is the same
+for every such trajectory: it is the image of the one-word path from
+$z$ under radial normalization. This path avoids the origin since the
+leading scores start positive and all velocities are nonnegative.
+
+\section{The smooth dynamics}
+Here are details that also establish the assertion directly for replicator
+dynamics. Starting at scale $s=L$ on this section with chart point in $D$,
+divide the scores by $s$ and use time $t$ corresponding to original time
+$st$. The rescaled velocities use softmax at inverse temperature $s$.
+
+As $s\to\infty$ the rescaled one-word paths approach their best-response
+paths uniformly, with the same switches in the same order and convergent
+switch times. To verify uniformity, consider any sequence of chart points
+in $D$ and scales tending to infinity. Pass to a convergent subsequence
+of the points. On any fixed bounded time interval the paths are uniformly
+Lipschitz and bounded, so take a further uniformly convergent subsequence.
+Where one player has a strict leader in the limit, that player's softmax
+converges locally uniformly to that action. The other player's limiting
+scores therefore have the exact corresponding constant velocity there.
+
+At the initial tie, the row leader is strict, so the column gap crosses
+with the prescribed nonzero derivative. Until the next tie both velocities
+are then fixed. At each subsequent switch the nonswitching player again
+has a strict leader in a neighborhood. The switching gap thus crosses
+with the prescribed nonzero derivative, and all other gaps to a leader
+stay strict. Induction determines the limiting path uniquely, through
+the return and for a short time beyond it. These arguments apply on
+an interval containing the return, since the limiting best-response
+starting point is in the strict cone. Near each switching time the
+rescaled switching-gap derivatives converge uniformly to the nonzero
+crossing slope, because they only involve the nonswitching player's
+softmax. There is exactly one crossing there. Away from the switching
+neighborhoods strict margins exclude other switches. This subsequence
+argument proves the claimed uniform approximation, including for the
+return defined by the last crossing.
+
+It follows that the chart return differs from $F^3/\rho^3$ by $o(1)$
+uniformly on $D$, and the next scale divided by the current one is
+$\rho^3+o(1)$. For all sufficiently large initial scales the chart
+therefore stays in $D$ and the scales grow by a factor of at least
+$(1+\rho^3)/2>1$. The distance to $z$ satisfies
+$d_{j+1}\le\theta d_j+o(1)$, so it tends to zero. Uniform approximation
+of each rescaled word gives exactly the same normalized limit set as
+before, including all its points by following each fixed phase of the word.
+
+Finally, for either dynamic, start a short time before a transverse entry
+to the section at a sufficiently large scale with chart point in the
+interior of $D$. Nearby initial scores also have the same strict leaders
+until this crossing and enter the same open section patch, by continuity
+and transversality. This supplies an open set in the full payoff space.
+Its initial phase is a cyclic shift of \eqref{cycle}. Thus both persistence
+and the common normalized limit set required by Definition 1.4 hold.
+\hfill$\square$
+
+\paragraph{Source.} O. Biggar and C. Papadimitriou, \emph{Computing
+stable limit cycles of learning in games} (2026), Definitions 1.1--1.4
+and the second bullet of Section 5.
+\end{document}

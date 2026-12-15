@@ -1,0 +1,26 @@
+# 203 · Biggar and Papadimitriou, Section 5 - A stable seven-profile cycle with two consecutive row switches
+
+**Status: Disproved**
+
+In this four-by-three game, the row player changes from row 0 to row X and then to row 1.
+Column 0 stays in play during both changes.
+The cycle is stable under best-response dynamics and replicator dynamics in payoff space.
+
+## Cycle
+
+$$
+(0,0)\to(X,0)\to(1,0)\to(1,1)\to(2,1)\to(2,2)\to(0,2)\to(0,0).
+$$
+
+The extra row divides one switch into two. Its payoffs preserve the return map for the column scores.
+The proof gives an open set of initial scores with the same sequence and the same normalized limit set.
+
+## Files
+
+- [Conjecture and source](problem.md)
+- [Written proof and payoff matrices](paper.pdf) and [TeX source](paper.tex)
+- [Exact calculation](verify.py) and [recorded output](verification.txt)
+
+Run `sh verify.sh` in this folder.
+The program computes best-response switches from the matrices.
+The paper gives the separate limit argument for replicator dynamics.
