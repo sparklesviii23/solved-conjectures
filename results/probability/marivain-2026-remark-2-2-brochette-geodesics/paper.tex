@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Nonattainment of passage times in high-dimensional\\
+Brochette first-passage percolation}
+\author{Marivain, Remark 2.2 \quad / \quad 276}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Give each axis-parallel lattice line $L$ an independent uniform mark
+$U_L$ in $(0,1)$. Every nearest-neighbor edge on $L$ costs $U_L^q$.
+Write $T(x,y)$ for the infimum of the costs of finite paths from $x$
+to $y$. In this note take
+\[
+                     q=1000,\qquad d\ge 2^{8300}.
+\]
+Thus $F(t)=t^{1/1000}$ on $[0,1]$. The dimension bound leaves slack in the estimates. There is no claim of optimality.
+
+\begin{theorem}
+Let $x=0$ and $y=(m,\ldots,m)$ in $\Z^d$. As $m\to\infty$ the
+probability that a finite path attains $T(x,y)$ tends to zero.
+In particular, almost surely some pair admits no geodesic.
+\end{theorem}
+
+\noindent
+The theorem gives a negative answer in general for the regime
+$F(t)\sim ct^\beta$, $0<\beta<1$, in Remark 2.2 of Marivain.
+Section~\ref{sec:plane} also gives an affirmative result in the plane.
+
+\paragraph{Plan.}
+From each endpoint, explore vertices in order of increasing passage
+time. These times approach the cost of escape to infinity.
+At late stages the entering edges lie on very fast lines. The two
+searches can be joined at vanishing additional cost in a large box.
+For nonattainment we need more. We prove that two independent searches
+with distant starting points are unlikely ever to get close, even in
+the sense of agreeing in all but two coordinates. This permits coupling
+to the same environment. The main estimate controls which previous line
+was used to discover a fast line. Applied over many ranges of
+indices, it forces the use of many coordinate directions.
+
+\section{Exploration and escape}
+Let $e(z)$ be the infimum of the costs of infinite simple paths from
+$z$. A finite path to $w$ followed by such a path bounds $e(z)$ from
+above, by deletion of loops. Almost sure starting indices may depend
+on the dimension. The probability bounds used to choose the dimension
+will have absolute constants.
+
+\paragraph{The search.}
+Start at $x$. Settle $v_1=x$ at time $t_1=0$. On settling each
+vertex reveal the marks of its as yet unrevealed incident lines.
+Among edges from settled to unsettled vertices minimize the settled
+time plus edge cost. Settle that endpoint next, with this time and
+with that edge as its entering edge. Use a fixed order for ties and
+for simultaneous disclosures. A line is \emph{born} at index $j$
+if $v_j$ is its first settled vertex.
+Before a new mark is read, the choice of its line depends only on
+the marks already read. In particular the sequence of new marks is
+independent uniform, and after any finite history the unread marks
+remain independent uniform.
+
+The times are nondecreasing. By considering the first edge leaving
+the settled set on a path, the usual induction gives the exact
+distances and a tree of realizing paths. More explicitly, on any
+path from $x$ to an unsettled point, its first exit from the settled
+set costs at least the next time, including the prefix. A minimum
+infinite path exists by finite branching and a diagonal subsequence
+of paths approaching $e(x)$ if the infimum is finite. If it is
+infinite, every infinite simple path attains it in the extended sense.
+Applying the exit observation to a minimum path gives
+$t_j<e(x)$ for every $j$ since all edge costs are positive.
+Conversely the infinite finitely branching tree of entering edges
+has a ray of cost at most $\lim_j t_j$. Thus $t_j\uparrow e(x)$, and
+the settled set is exactly
+\[
+                         B_x=\{z:T(x,z)<e(x)\}.
+\]
+We call any line supporting an entering edge a \emph{carrier}. We
+also allow a fixed line through the starting point as an initial
+carrier for describing the starting point.
+
+Let $M_s$ be the minimum mark disclosed by $s$. For $s\le2n$,
+\begin{equation}\label{eq:march}
+                    t_{2n}-t_s\le 2n M_s^q .
+\end{equation}
+One can march $2n$ steps along the line realizing $M_s$ from the
+vertex that revealed it, reaching $2n$ distinct points. This proves
+the inequality by the search order, also when some were already
+settled.
+
+\begin{lemma}\label{lem:late}
+Almost surely, for all sufficiently large $j$, the entering edge
+at $v_j$ has line mark at most $j^{-0.99}$.
+\end{lemma}
+\begin{proof}
+The first $n$ vertices reveal at least $n^{1-1/d}$ lines, by the
+discrete Loomis--Whitney inequality on the $d$ coordinate projections
+that each delete one coordinate. Indeed those projection sizes count
+the lines in each direction and their product is at least $n^{d-1}$.
+Set $\eta=10^{-7}$. Almost surely, eventually in $n$,
+\begin{equation}\label{eq:slack}
+                    e(x)-t_n\le n^{-998.9998}.
+\end{equation}
+Indeed, by the bound on line count, the chance the minimum mark seen
+exceeds $n^{-1+\eta}$ is at most
+$\exp(-\lfloor n^{1-1/d}\rfloor n^{-1+\eta})$, summable since
+$\eta>1/d$. By \eqref{eq:march} with
+$s=n$, eventually $t_{2n}-t_n\le2n^{1-q+q\eta}$. Summing this
+bound at $n,2n,4n,\ldots$ proves $e(x)<\infty$ almost surely and
+$e(x)-t_n\le3n^{-998.9999}$ eventually. This implies
+\eqref{eq:slack}.
+
+An entering edge may have a parent settled much earlier. We exclude
+this for a sufficiently large gap in the indices. Use dyadic $n$ and
+$k=\lceil n^{0.992}\rceil$. With summable exceptions over dyadic $n$,
+the marks revealed by $k$ have minimum at least $k^{-1-\eta}$, and
+at most $k^{0.0022}$ of them are at most $k^{-0.998}$. Indeed there
+are at most $dk$ fresh uniforms and the two failure bounds by a union
+bound and Markov's inequality are $dk^{-\eta}$ and $dk^{-0.0002}$.
+
+Condition on the history through $k$. We describe a short list of
+unread lines determined by this history. A minimum infinite ray
+must use an unread line, since finitely many read lines have strictly
+positive minimum cost. Every prefix of such a ray realizes the
+distance to its endpoint, since any cheaper prefix could be spliced
+to the tail and loops deleted. Take its first edge leaving the first
+$k$ vertices. It lies on a read line. Its far endpoint has arrival
+time at least $t_k$. Until the first edge on an unread line, all
+subsequent edges have total cost at most $k^{-998.9998}$ by
+\eqref{eq:slack}. Thus they have marks at most $k^{-0.998}$ and
+number at most
+\[
+                      k^{-998.9998} k^{1000(1+\eta)}=k^{1.0003}.
+\]
+It follows that the first unread line used is incident either to
+a neighbor of the first $k$ vertices or to a point on one of the
+at most $k^{0.0022}$ indicated lines within distance $3k^{1.0003}$
+of $x$. Use all unread lines in these two lists. On the history
+bounds their total number is at most $k^{1.003}\le n^{0.9955}$
+for large $n$. The claim that the list contains a line used by a
+minimum ray requires \eqref{eq:slack}. We do not condition on that
+future event.
+
+The probability that any listed mark is below $n^{-0.996}$ is
+at most $n^{-0.0005}$. For a fixed listed line condition also on
+all other marks. If $e(x)$ is in a specified interval of width
+$\delta$, and a minimizing ray uses that line, the possible values
+of its mark $u\ge n^{-0.996}$ have diameter at most
+$\delta n^{0.996(q-1)}/q$. In fact, for two such marks $u_1<u_2$
+use the ray for the larger at the smaller. The decrease of the
+minimum is at least $u_2^q-u_1^q$. This argument only uses existence
+of a ray through the line. Equivalently one can take the infimum
+over rays through a prescribed finite prefix and then a countable
+union of the prefix events. The ray infima are measurable by finite
+branching.
+
+If an edge from a parent among the first $k$ enters a vertex of
+index $j\ge n$, the arrival time $b$ belongs to the at most $2dk$
+boundary proposals known at $k$. By \eqref{eq:slack} at $n$,
+\[
+                     e(x)\in[b,b+n^{-998.9998}].
+\]
+The conditional probability bound for the union of such intervals
+and listed lines, with marks above the threshold and a minimizing
+ray using a listed line, is at most
+\[
+             2dk\,n^{0.9955}\,n^{-998.9998+0.996(q-1)}/q .
+\]
+This too is summable on the dyadic sequence. All estimates concerning
+unread marks were conditional only on the finite history, or on all
+marks except one, with the displayed history bounds in force.
+Borel--Cantelli and the eventual slack bounds therefore exclude
+these old parents for all large dyadic $n$. For $n\le j<2n$ the
+entering edge now costs at most $e(x)-t_k\le k^{-998.9998}$. Its
+mark is at most $j^{-0.99}$ eventually, since
+$0.992\cdot998.9998/1000>0.99$.
+\end{proof}
+\section{Intersections among recently found lines}
+Fix a dyadic $N$. Put $h=\lceil N^{0.75}\rceil$. Consider all lines
+born by $2N$ with $U_L\le N^{-0.74}$, calling them active at this
+scale. A line parallel to direction $i$ has a fixed value of every
+coordinate other than $i$. For a line born after $h$, the direction
+$i$ of the edge entering its birth vertex differs from its own direction:
+the entering line was already revealed at the preceding vertex on
+the tree path. We call the entering line its parent line. The value
+of coordinate $i$ at this turn is fixed on the new line.
+
+\begin{lemma}\label{lem:fresh}
+Almost surely the following properties hold for all large dyadic $N$.
+\begin{enumerate}
+\item All entering edges at indices $h<j\le 2N$ lie on active lines.
+There are at most $N^{0.27}$ active lines. None born by $h$ has mark
+at most $N^{-0.78}$.
+\item Whenever an active line is born after $h$, the value it fixes
+in its parent direction $i$ differs from every value of coordinate
+$i$ already fixed by a previously revealed active line.
+\item By index $N$ at least $\lfloor dN/4\rfloor$ marks have been
+revealed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first statement follows from Lemma~\ref{lem:late}, since
+$0.75\cdot0.99>0.74$, and the bounds
+$2dN^{1-0.74-0.27}$ and $dhN^{-0.78}$ for the two exceptional
+probabilities. These are summable over dyadic $N$.
+
+For the second statement, stop the test if the active count exceeds
+$N^{0.27}$. An opportunity to repeat an old fixed value requires that
+the entering line be active and that the vertex be at that value
+along the entering line. For each ordered pair of active lines
+(the entering line and the source of the value) there is at most
+one such vertex. At most $d$ new lines can be tested there.
+This argument includes earlier disclosures at the same vertex by using
+the chosen disclosure order. There are at most $dN^{0.54}$ tests.
+Whether to test a particular unread line is decided before its mark
+is known. The conditional probability of an active mark is $N^{-0.74}$.
+Thus the probability of a repeat in these tests is at most
+$dN^{-0.20}$. Along with the first statement this proves the second.
+
+For $N/2<j\le N$ the entering carrier has mark at most
+$(N/2)^{-0.99}<N^{-0.78}$ eventually. It is active and was born after
+$h$. At each such point count the projections dropping any coordinate
+other than the carrier direction or the parent direction of the
+carrier. There are $d-2$ choices. For a fixed projection the points
+on one carrier give distinct images. Images of points on two
+nonparallel carriers can meet in at most one point. If the carriers
+are parallel, the fixed coordinate in the parent direction of the
+later carrier differs from that on the earlier one, by the second
+statement. This coordinate is retained for any projection counted
+for both. Thus the number of distinct lines disclosed by $N$ is at
+least $(d-2)N/2-dN^{0.54}\ge dN/4$ eventually. This argument does
+not require a new line to meet only one older line.
+\end{proof}
+
+\section{Controlling the marks along the parent relation}
+The next estimate ensures that following parents backward cannot
+continually jump over long intervals of indices. For clarity all
+logarithms in the rest of the proof are to base two. A bin $m$ is
+the range $n\le j<2n$ with $n=2^m$. Use integers $m\ge1$ and
+$\ell\ge1$, and put $a=2^\ell$. Call a mark in $(a,2a]/(dn)$ a
+mark in band $\ell$ at bin $m$. Let
+\[
+ S(m,\ell)=\#\{j:n\le j<2n,\ \text{the entering mark is in that band}\}.
+\]
+The entering mark always refers to the entering edge in
+the search tree. A newly revealed line can have a different mark.
+
+\begin{lemma}\label{lem:coarse}
+Almost surely, for all sufficiently large $m$ and all
+$\ell\ge0.0004m$, one has $S(m,\ell)\le n/a^5$.
+\end{lemma}
+\begin{proof}
+All entering marks in the bin are at most $n^{-0.99}$ eventually,
+so bands with $\ell\ge0.011m$ are empty for all sufficiently large
+$m$ (with $d$ fixed). We bound the total number with entering mark
+$u>n^{0.0004}/(dn)$ by $n^{0.92}$.
+
+By Lemma~\ref{lem:fresh} and the minimum of the first
+$\lfloor dn/4\rfloor$ independent marks, eventually
+\[
+        t_{2n}-t_n\le D_0:=d^{-q}n^{1-q+0.01}.
+\]
+Indeed the failure probability for the minimum exceeding
+$n^{0.00001}/(2dn)$ is summable on these bins.
+Also, among the first $2dn$ marks, at most $n^{0.12}$ are at most
+$n^{-0.891}$ and at most $n^{0.002}$ have $q$-th power at most $D_0$,
+eventually by Markov's inequality and dyadic summability.
+
+For each counted vertex consider the last straight segment on its
+tree path, of line mark $u$. From any given start vertex and in
+a given direction, at most $1+D_0/u^q\le 1+n^{0.61}$ endpoints
+are possible in the bin, by the time interval. If the start index
+is at least $n^{0.9}$, the start is an intersection of two lines
+with marks at most $n^{-0.891}$, by Lemma~\ref{lem:late}.
+There are at most $n^{0.24}$ ordered pairs of such lines and two
+signs for the final direction. If the start index is smaller and
+$u^q\ge D_0$, charge at most $4d$ endpoints per start vertex.
+In the remaining case there are at most $n^{0.002}$ possible lines.
+All starts lie in the box of radius $\lceil n^{0.9}\rceil$ around
+$x$. Inside that box each line provides at most $2\lceil n^{0.9}\rceil+1$
+points. Outside it all such segments on each side pass through the
+same boundary point on the line. Their times increase from its
+distance by $u^q$ per step. Charge at most $1+n^{0.61}$ more on
+each side. These bounds sum to less than $n^{0.92}$ for large $n$.
+Since $1-5\cdot0.011>0.92$, this proves the claim.
+\end{proof}
+
+\paragraph{The transition estimate.}
+Fix $L=4096$. With probability one, apart from a set
+of positive integers $g$ of upper asymptotic density at most $1/1000$,
+we have the following property for all sufficiently large $g$.
+For every pair
+\begin{equation}\label{eq:cone}
+ \ell\ge L,\qquad |m-g|\le1000\ell,\qquad \ell<0.011m ,
+\end{equation}
+a line born in bin $m$ with mark at most $a^2/(dn)$ has a parent
+line with mark at most $a/(dn)$ and birth index greater than $n/a^3$.
+
+We prove the estimate in three steps. First we give explicit tests for
+a pair $(m,\ell)$, then we control their combined failures. Finally we
+show that passing the tests implies the estimate. The distinction
+between a fixed list of independent uniforms and a test at a
+search-dependent site is important here.
+\subsection*{Step 1. Tests}
+Use the sequence of independent uniforms in order of revelation.
+A test of a prefix of that sequence does not require the marks in
+the prefix to be known at a particular stage of the search. We will
+use upper bounds of $ds$ revelations through $s$, and the eventual
+lower bound in Lemma~\ref{lem:fresh} for dyadic $s$.
+
+For all $1\le\ell<0.011m$ use the following tests.
+\begin{enumerate}
+\item[(a)] No mark among the first $dn/a^3$ uniforms is at most
+$a/(dn)$. Failure probability is at most $a^{-2}$.
+\item[(b)] Among the first $\lceil4n/a^5\rceil$ vertices in the bin
+with entering mark greater than $a/(dn)$, no new mark is at most
+$a^2/(dn)$. Test all qualifying vertices if there are fewer.
+The failure probability, conditional on the past before index $n$,
+is at most $5/a^3$. Indeed each of the selected vertices has at most
+$d$ unread marks and the choice to test is made before reading them.
+\end{enumerate}
+
+For $1\le\ell<0.0004m$ also use (c)--(f). Put $B=a^{16}$ and
+$r=n/a^{10}$. In these tests a $B$-line means a line with mark at
+most $B/(dn)$.
+\begin{enumerate}
+\item[(c)] Among the first $2dn$ uniforms the counts below or equal to
+\[
+           2a/(dn),\qquad B/(dn),\qquad a^{80}/(dn)
+\]
+are at most $a^2,a^{17},a^{81}$, respectively. Also no mark among
+the first $dn/a^{20}$ is at most $B/(dn)$. Failure probability is
+at most $8/a+a^{-4}$ by Markov's inequality and a union bound.
+\item[(d)] For $s=n,r$ the minimum among the first $\lfloor ds/4\rfloor$
+uniforms is at most $a^{0.01}/(2ds)$. The failure bound is
+$2\exp(-a^{0.01}/10)$.
+\item[(e)] At the first $\lceil5n/a^{300}\rceil$ vertices of indices
+in $[n/a^{20},2n)$ whose entering mark exceeds $a^{80}/(dn)$,
+no new $B$-line is found. Again test all if fewer. The conditional
+failure bound given the history before $n/a^{20}$ is $6a^{-284}$.
+\item[(f)] In that same index interval test an unread line if the
+entering line has mark at most $a^{80}/(dn)$ and the current value
+in the entering direction $i$ is within $n/a^{500}$ of a value fixed
+in coordinate $i$ by any previously revealed $B$-line. Include earlier
+disclosures at the same vertex. Require that no tested mark is at most
+$B/(dn)$. Stop after $\lceil3dn/a^{402}\rceil$ individual tests.
+The conditional failure bound is $4a^{-386}$.
+\end{enumerate}
+All powers defining index endpoints above are integers in the indicated
+ranges. In (b), (e), (f) the bounds use only the deterministic caps.
+Their validity does not require that any other test pass.
+
+\subsection*{Step 2. Density of failures}
+Here we give the almost sure averaging detail, since small marginal
+failure probabilities alone do not control the density of failures.
+A failed test at $(m,\ell)$ excludes at most $2000\ell+1$ integers
+$g$ in \eqref{eq:cone}. All failure bounds above are at most
+\[
+             p_\ell=10\left(2^{-\ell}+
+                       \exp(-2^{0.01\ell}/10)\right)
+\]
+for applicable tests. Set the indicator to zero where the test is
+inapplicable. For each fixed $\ell$ and test, center its failure
+indicator at $m$ as follows.
+
+For (b), (e), (f) subtract the conditional expectation given the past
+before the test interval. The result has mean zero and absolute
+value at most one. Two centered variables for the same test and
+$\ell$ are uncorrelated when their $m$ indices differ by more than
+$20\ell+2$, by conditioning at the start of the later interval.
+For (a), (c), (d) subtract the ordinary expectation. If two bin
+indices differ by $h>0$, drop all the uniforms up through the end
+of the earlier prefix from the later test, leaving all thresholds and
+counts required unchanged. The altered later test uses disjoint
+uniforms. Its outcome differs only if a dropped uniform was below
+one of the later thresholds, of size at most $a^{81}/(d2^m)$ for
+the later bin $m$. The probability is at most
+$\min(1,2a^{81}2^{-h})$. This also bounds the absolute covariance
+up to a factor two. In either case the variance of a sum of the
+centered variables over $m\le 2M$ is $O(M(\ell+1))$.
+
+Take dyadic $M$ and count excluded $g\le M$. Terms with $m>2M$
+and $|m-g|\le1000\ell$ require $\ell\ge m/2000$. The sum of their
+failure probabilities over $m,\ell$ is finite, so eventually there
+are no such failures. Among $m\le2M$ those with
+$\ell>10\log M$ can also be dropped eventually by the summable union
+bound along dyadic $M$. For the other terms, add the centered sums
+with coefficients $2000\ell+1$, for $L\le\ell\le10\log M$ and all
+six tests. By the triangle inequality for the $L^2$ norm the variance
+is $O(M(1+\log M)^5)$. Chebyshev's inequality and Borel--Cantelli
+give a total centered sum $o(M)$ almost surely. The subtracted terms
+sum to at most
+\[
+                   12M\sum_{\ell\ge L}(2000\ell+1)p_\ell .
+\]
+Passing to arbitrary $M$ by the next dyadic value costs a factor of
+at most two. For $\ell\ge4096$, $2^{0.01\ell}/10\ge\ell$,
+as seen at $4096$ and then by the increasing ratio of the two sides.
+Hence $p_\ell\le20\cdot 2^{-\ell}$. The upper density is at most
+\[
+  480 \sum_{\ell\ge4096}(2000\ell+1)2^{-\ell}
+       =480\,(2000\cdot4097+1)\,2^{-4095}<1/1000 .
+\] Call an integer $g$ good if
+none of the tests in \eqref{eq:cone} fails.
+\subsection*{Step 3. The count in a band}
+For a sufficiently large good $g$, we claim
+\begin{equation}\label{eq:band}
+                 S(m,\ell)\le n/a^5
+\end{equation}
+whenever $\ell\ge L$ and $|m-g|\le1000\ell$.
+Only the range $\ell<0.011m$ needs tests. In all applications to
+larger $\ell$ we use Lemma~\ref{lem:coarse} at large $m$.
+More precisely we claim \eqref{eq:band} for $m$ beyond the almost
+sure starting index of that lemma. For $\ell<0.0004m$ the condition
+on $g$ forces $g/1.4\le m\le g/0.6$. Thus only finitely many
+such pairs occur for this $g$. Prove the claim for them by decreasing
+$\ell$, using the coarse lemma for the other pairs.
+
+First all $B$-lines born before $2n$ have birth index at least
+$n/a^{20}$ by (c). At indices in $[n/a^{20},2n)$, fewer than
+$5n/a^{300}$ vertices have entering mark greater than $a^{80}/(dn)$.
+In fact in each bin $m'$ here the latter threshold is at least
+$a^{60}/(d2^{m'})$. Sum \eqref{eq:band} over $\ell'\ge60\ell$ and
+$m-20\ell\le m'\le m$. These pairs satisfy
+$|m'-g|\le1020\ell\le1000\ell'$, and $m'\ge0.992m$ is large.
+The geometric sums give the claimed bound. Therefore test (e)
+shows that all these $B$-lines have parent mark at most $a^{80}/(dn)$.
+
+No two parallel $B$-lines born before $2n$ are within sup distance
+$n/a^{500}$. Indeed, (c) bounds the numbers of possible entering lines
+and previously seen $B$-lines in (f) by $a^{81}$ and $a^{17}$.
+Each ordered pair yields at most $1+2n/a^{500}$ sites, since the
+coordinate being compared varies along the entering line. At each
+site at most $d$ new marks can be read. Hence all tests needed in
+(f) fit its cap. If two parallel $B$-lines were that close, at
+the birth of the later one the earlier one would fix the entering
+coordinate within the stated distance. This contradicts (f).
+
+Put $D=d^{-q}n^{1-q}a^{10}$. By (d), Lemma~\ref{lem:fresh} for
+$n,r$, and \eqref{eq:march},
+\begin{equation}\label{eq:two-times}
+              t_{2n}-t_n\le D,\qquad
+              t_{2n}-t_r\le D a^{10q}.
+\end{equation}
+Fix a line $J$ in the band, of mark $u$. Its edge cost $u^q$ is
+at most $D$, since $a\le n^{0.0004}$ and $n$ is large.
+For a counted endpoint on $J$, let $s$ be the index of the start
+of the final straight segment along $J$. Put $t_*=t_n-Da^{100}$.
+
+\paragraph{Early starts.}
+For each possible start with $t_s\le t_*$ place on $J$ the integer
+interval centered there of radius
+$\lfloor(t_n-D-t_s)/u^q\rfloor$. Every site of the union is settled
+before index $n$, by direct travel along $J$. Each component has
+at least $Da^{100}/(2u^q)$ sites. Thus there are at most
+$2nu^q/(Da^{100})$ components. Every counted endpoint from such
+a start lies outside the union, and by \eqref{eq:two-times} lies
+within $2D/u^q+1$ sites of it. There are at most $12n/a^{100}$
+such endpoints on $J$.
+
+\paragraph{Later starts.}
+If $t_s>t_*$ the final segment has length at most
+\[
+           2Da^{100}/u^q\le 2n/a^{890}.
+\]
+For $s\le r$ its start lies in the box of radius $r$ around $x$.
+If $s>r$, on the tree path start at the first vertex of index
+greater than $r$, within distance $r+1$ of $x$. Until the final
+segment begins, take the last edge of this portion lying on a
+$B$-line other than $J$, if any. From its end, or from the first
+vertex of this portion if there is no such edge, all edges before
+the final segment have marks greater than $B/(dn)$. To see why,
+an earlier occurrence of $J$ there would require leaving $J$ and
+returning via strictly more costly edges. Replacing that excursion
+by the direct segment on $J$ would strictly decrease the cost,
+contrary to the tree path realizing the distance.
+
+The length of these intervening edges is at most
+\[
+                  D a^{10q}(dn/B)^q=n/a^{5990}.
+\]
+In the absence of the indicated other $B$-line, the endpoint thus
+lies in the box of radius $r+1+3n/a^{890}$. If there is such a
+line, parallelism to $J$ is impossible by the separation just proved.
+The other line fixes the coordinate varying on $J$. Hence the
+endpoint lies on $J$ within $3n/a^{890}$ in that coordinate of
+one of at most $a^{17}$ fixed values.
+
+There are at most $a^2$ choices for $J$ by (c). Together the counts
+of early and later starts give at most
+\[
+ a^2\left(12n/a^{100}+2r+3+6n/a^{890}
+                +a^{17}(1+6n/a^{890})\right)
+                    \le n/a^5
+\]
+for large $a$, since $r=n/a^{10}$ and $n\ge a^{2500}$.
+This proves \eqref{eq:band} by induction.
+
+For every pair in \eqref{eq:cone}, summing the bands with exponents
+at least $\ell$ gives fewer than $4n/a^5$ vertices with entering mark
+above $a/(dn)$. Thus (b) tests all these vertices, so a line with
+mark at most $a^2/(dn)$ born in the bin has parent mark at most
+$a/(dn)$. By (a) this parent was born after $n/a^3$.
+This completes the proof of the transition estimate.
+\section{Directions in the ancestry}
+The stated dimension and $L=4096$ give
+\[
+                       (4L+1)9\cdot 2^{2L}/d<1/1000 .
+\]
+All almost sure statements concern the fixed dimension.
+
+\begin{lemma}\label{lem:directions}
+Almost surely, for every large $m$, each carrier born in bin $m$
+has among itself and its successive parents of birth index greater
+than $\lceil 2^{0.75m}\rceil$ at least ten different directions.
+\end{lemma}
+\begin{proof}
+Fix a set $A$ of nine directions. Exclude an index $g$ if in any
+bin $b$ from $g$ to $g+4L$ a line with direction in $A$ is born
+with mark at most $2^{2L}/(d2^b)$. For one bin the conditional
+probability of such a birth given the preceding history is at most
+$9\cdot2^{2L}/d$, since at each vertex at most nine fresh marks
+qualify for testing. The upper density of these bins is almost surely
+at most that bound. Indeed the indicators minus their conditional
+expectations are bounded martingale differences and obey the strong
+law, also obtained by the variance bound along square indices and
+interpolation. Thus this exclusion has upper density at most $1/1000$.
+Together with the bad indices of the transition estimate this still
+leaves an eligible $g$ in $[0.80m,0.84m]$ for every sufficiently
+large $m$. The assertion holds simultaneously for all the finitely
+many choices of $A$.
+
+Follow the parent relation backward starting from the carrier.
+If the current line of mark $u$ was born in bin $b$, put
+\[
+ w=\log(d2^b u),\qquad f(b)=\max\{L,\lceil(b-g)/1000\rceil\},
+ \qquad \ell=\max\{f(b),\lceil w/2\rceil\}.
+\]
+Initially $b=m$ and $w\le0.011m$ for large $m$, since the carrier
+is used at an index at least $2^m$ and Lemma~\ref{lem:late} applies.
+Until the target interval of bins $[g,g+4L]$ is reached, the
+transition estimate gives for the parent
+\begin{equation}\label{eq:iterate}
+                 b-3\ell\le b'\le b,\qquad w'\le\ell .
+\end{equation}
+Indeed $u\le 2^{2\ell}/(d2^b)$ and $|b-g|\le1000\ell$ when $b\ge g$.
+The remaining condition $\ell<0.011b$ holds throughout: before
+reaching the interval we have $b\ge0.80m$, $f(b)\le0.001m+L+1$
+and $w\le0.011m$ by induction.
+
+While $w>2f(b)$, the next value is at most $w/2+1$.
+This phase has $O(\log m)$ steps and total decrease of bin index at
+most $3(0.011m+O(\log m))<0.05m$. Thus it cannot skip the target
+interval. Once $w\le2f(b)$, one has $\ell=f(b)$ and
+$f(b')\ge f(b)-3f(b)/1000-1\ge f(b)/2$ by \eqref{eq:iterate}.
+The same inequality $w'\le2f(b')$ persists. A step from $b>g+4L$
+cannot go below $g$ since $3f(b)<b-g$. Birth indices strictly
+decrease even when the bin stays the same. Therefore a line in
+$[g,g+4L]$ is reached, with $w\le2L$. Its direction is outside
+$A$ by the choice of $g$. Its birth index exceeds
+$\lceil2^{0.75m}\rceil$. No nine directions cover the specified
+part of the ancestry, as required.
+\end{proof}
+
+\section{Separation and the common environment}
+First run searches from $x$ and $y$ in independent environments.
+Call points close if they differ in at most two coordinates,
+regardless of the sizes of those differences. We claim that for
+$x=0,y=(m,\ldots,m)$,
+\begin{equation}\label{eq:separation}
+ \Prb(\text{some points of the two settled sets are close})\to0 .
+\end{equation}
+All probability estimates for an individual search are invariant
+under translations, using translation-invariant tie rules.
+
+Suppose two carriers contain close points, one carrier from each
+search. Use the bin of the larger birth index, say $[N,2N)$ with
+$N$ dyadic, and call its search the first. Condition on the entire
+other search. Its target carrier is one of at most $2dN$ lines.
+Fix one such target. On the almost sure conclusions of
+Lemmas~\ref{lem:fresh} and~\ref{lem:directions} at this scale,
+there are at least ten directions in the recent ancestry of the
+first carrier. All these lines are active. Indeed the carrier itself
+is active by Lemma~\ref{lem:late}, and each successive parent is an
+entering line at an index above $\lceil N^{0.75}\rceil$.
+
+Discard the directions of the two carriers and the at most two
+coordinates in which the points differ. This leaves at least six
+distinct directions in the ancestry. For each of them, say $i$, take
+the last occurrence going forward toward the first carrier.
+The turn from this line to its child fixes coordinate $i$ at the
+value of the target in that coordinate. In fact the child passes
+through the turn and none of the subsequent lines varies in $i$.
+The six turns correspond to six distinct fresh active marks.
+
+For this fixed target, test a new mark in the first search after
+$\lceil N^{0.75}\rceil$ and before $2N$ whenever the entering line
+is active and the vertex is at the target's fixed coordinate in the
+entering direction. Ignore the target's own direction. Each active
+entering line permits at most one such vertex. Impose a cap of
+$\lceil dN^{0.27}\rceil$ individual tests, enough on the asserted
+active count. Each selected mark conditionally has probability
+$N^{-0.74}$ of being active. By a union bound over six test positions,
+the probability of six successes is at most
+\[
+                    (\lceil dN^{0.27}\rceil N^{-0.74})^6 .
+\]
+This bound applies to the capped test without conditioning on any
+of the almost sure conclusions for the first search. Summing over
+the $2dN$ targets and the two choices of first search gives a
+summable bound over dyadic $N$.
+
+Thus the probability of a close pair with the larger carrier birth
+index at least a dyadic $N_0$ tends to zero as $N_0\to\infty$,
+uniformly in $m$. This follows by adding the probability that any
+of the eventual individual-search properties fails after $N_0$.
+For two earlier carriers their fixed coordinates are within $N_0$
+of the respective starting coordinates. When $m>2N_0$, even after
+discarding both line directions there remain more than two differing
+coordinates. Every settled point belongs to a carrier, including
+the convention at the starting point. This proves \eqref{eq:separation}.
+
+To pass to one environment, alternate the two searches, reading
+an independent uniform for each newly required line until some
+line in one search has already been revealed in the other.
+Before that time this procedure has the same law for separate
+and common environments. Equivalently, couple the two experiments
+to agree up to the first shared line request, checking its identity
+before reading its mark. A shared request requires a pair of settled
+points on the same line and hence close points. On the event in
+the independent experiment that no close points ever occur, every
+finite prefix therefore agrees with the common experiment. This
+proves \eqref{eq:separation} for the common environment as well.
+\section{Joining the two searches}
+For fixed $x,y$ in one environment,
+\begin{equation}\label{eq:join}
+                         T(x,y)\le e(x)+e(y)
+\end{equation}
+almost surely. Here are details. In the box $[-2n,2n]^d$ call a line
+fast if its mark is at most $p=n^{-1/4}$. Eventually along dyadic
+$n$ the following statements hold.
+\begin{enumerate}
+\item Every line in direction $i\ne1$ meets a fast line of direction
+1 in the box.
+\item In every coordinate plane of directions $1,j$ through lattice
+points in the box there is a fast line of direction $j$ in the box.
+\item For $j\ge3$, fix all coordinates except $1,2,j$, and prescribe
+two distinct values for coordinate $j$. There is one value of
+coordinate 2 for which both corresponding lines in direction 1
+are fast. All coordinates here range over the box.
+\end{enumerate}
+For fixed data the failure bounds are $(1-p)^{4n+1}$ for the first
+two statements and $(1-p^2)^{4n+1}$ for the third. The number of
+choices is polynomial in $n$ at fixed $d$. This proves the assertions.
+
+It follows that any two points in the box on fast lines can be joined
+in $O_d(n)$ fast steps. First move to lines of direction 1. Two fast
+lines of direction 1 differing in only coordinate $j$ can be connected
+by the second statement. To change one coordinate $j\ge3$, use the
+third statement to choose a temporary value of coordinate 2. Change
+coordinate 2 to that value and then change $j$. After treating all
+$j\ge3$, adjust coordinate 2 and travel along the last line. All
+moves between the indicated lines use the second statement.
+The $n$-th vertices of the two searches are eventually in the box on
+fast lines, by Lemma~\ref{lem:late}. The additional cost is
+$O_d(np^q)=o(1)$. Their arrival times tend to $e(x)$ and $e(y)$.
+This proves~\eqref{eq:join}.
+
+If a finite path costs at most $e(x)+e(y)$, its vertices reached
+from $x$ with prefix cost strictly below $e(x)$ and from $y$ with
+suffix cost strictly below $e(y)$ must come within two edges.
+Indeed the only possible vertex in neither part occurs when both
+equalities hold, since the partial sums strictly increase. Both
+parts are nonempty as the escape costs are positive. Thus $B_x$ and
+$B_y$ contain close points. Equations~\eqref{eq:separation} and
+\eqref{eq:join} imply the theorem. The event that every pair has a
+geodesic has probability at most that for each of the indicated
+pairs, and so has probability zero. \hfill$\square$
+
+\section{The planar case}\label{sec:plane}
+In dimension two, suppose $F(t)\sim ct^\beta$ at zero
+with $c,\beta>0$. Then almost surely \emph{all} pairs have geodesics.
+This includes the explosive planar regime.
+
+Take integer radii $R_j=2^{j^2}$ and set $s_j=R_j^{-1/\beta}$.
+A horizontal or vertical line has a signed offset, its fixed coordinate.
+For large $j$, among the lines with
+$100R_{j-1}<|\text{offset}|\le100R_j$, ask for exactly one line of
+each direction and each sign of offset with
+\[
+           R_j\le|\text{offset}|\le2R_j,\qquad
+                    s_j<\text{cost}\le2s_j ,
+\]
+and ask that every other line in that layer cost more than $2s_j$.
+These events are independent with probabilities bounded below by
+a positive constant. Indeed for each of four disjoint classes
+there are at least $R_j$ choices with probability
+$F(2s_j)-F(s_j)\sim c(2^\beta-1)/R_j$ per choice, and the remaining
+$O(R_j)$ lines cost more than $2s_j$ with probability bounded away
+from zero jointly. Moreover the probability that any earlier line
+costs at most $s_j$ is $O(R_{j-1}/R_j)$, summable.
+By Borel--Cantelli there are arbitrarily large successful layers
+where all lines meeting the box of radius $100R_j$ cost at least
+$s_j$.
+
+The four selected lines bound a rectangle containing the box of
+radius $R_j$. Any two of its boundary lattice points can be joined
+on its perimeter for at most $32 R_j s_j$. A path between interior
+points leaving the box of radius $100R_j$ has a portion between
+rectangle boundary points that already costs at least $98R_j s_j$
+before first leaving that box. Replace the portion between its first
+and last rectangle visits by the perimeter route. The replacement
+stays in the large box and decreases the cost. The minimum inside
+the finite box is attained by a simple path. Taking the rectangle
+large enough for each given pair proves the assertion simultaneously.
+
+\paragraph{References.}
+Maxime Marivain, \emph{Geodesics and Wandering Exponents in Brochette
+First-Passage Percolation}, arXiv:2605.23718v1, Definition 1.1 and
+Remark 2.2. L. H. Loomis and H. Whitney, \emph{An inequality related
+to the isoperimetric inequality}, Bulletin of the American
+Mathematical Society 55 (1949), 961--962.
+\end{document}
