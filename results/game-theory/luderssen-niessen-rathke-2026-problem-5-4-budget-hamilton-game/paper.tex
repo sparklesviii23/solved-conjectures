@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\HH}{q_{\rm H}}
+\newcommand{\Br}{\mathrm{B}}
+\title{The threshold bias of the $a$-budget Hamilton game}
+\author{L\"uderssen, Nie{\ss}en and Rathke, Problem 5.4 \quad / \quad 292}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Maker takes one free edge of $K_n$ first in each round. Breaker takes an
+integer $b$ of free edges, with $0\le b\le q+B$. His balance $B$, initially
+zero, changes by $a(q-b)_+-(b-q)_+$, where $q$ is a nonnegative integer
+and $0\le a\le 1$. Maker wants a Hamilton cycle. Breaker wants to meet
+every Hamilton cycle. Write $\HH(n,a)$ for the least winning bias for
+Breaker. Logarithms are natural.
+
+\begin{theorem}\label{main}
+Put $L=an+\log n$. For every $0<\epsilon<1$ and all sufficiently large
+$n$, uniformly for all $a$ and integer $q$, the following implications hold:
+\[
+  qL\le(1-\epsilon)n\ \Longrightarrow\ \text{Maker wins},\qquad
+  qL\ge(1+\epsilon)n\ \Longrightarrow\ \text{Breaker wins}.
+\]
+In particular
+\[
+  \left\lfloor(1-\epsilon)n/L\right\rfloor+1
+  \le \HH(n,a)\le \left\lceil(1+\epsilon)n/L\right\rceil.
+\]
+If $a=o(1)$ the threshold is $(1+o(1))n/L$.
+For each fixed $a>0$, it is exactly $\lceil 1/a\rceil$ for all
+sufficiently large $n$. Section~\ref{finite} gives an exact finite
+recursion, including the integer transition intervals.
+\end{theorem}
+
+The term $an$ and the term $\log n$ add. Breaker can wait until
+almost $n$ edges have been taken by Maker, then make an ordinary
+isolation attack before he uses his savings. On the other side,
+Maker needs a strategy that takes only $n+o(n)$ moves in the
+sense of an arbitrarily small fixed relative excess. A long strategy
+for the usual biased game need not suffice.
+
+\section{Breaker}
+
+If $aq\ge1$ and $n\ge3$, save on the first $n-2$ turns.
+After the next Maker move some vertex has Maker degree at most one.
+Breaker can take all its remaining edges, since $q+(n-2)aq\ge n-1$.
+This also handles the integer equality in the fixed-$a$ assertion.
+Increasing $q$ cannot hurt Breaker, by direct comparison of balances.
+
+Now suppose $aq<1$ and $qL\ge(1+\epsilon)n$. Then
+$q\log n>\epsilon n$. Fix $\eta=\epsilon/8$, and save for
+$t=\lfloor(1-\eta)n\rfloor$ rounds. The balance is $B=taq$.
+There are at least $n-t$ vertices of Maker degree at most one.
+Among these, choose a set $U$ of at least $(n-t)/2$ vertices
+with no Maker edge inside it, by discarding one end of each
+edge of the induced matching.
+
+Let $m=\lfloor n/(\log n)^2\rfloor$. Grow a Breaker clique in $U$
+whose members have Maker degree at most one. After each Maker move,
+discard both endpoints from the available pool and from the clique.
+Add three unused vertices of the pool to the surviving clique, taking
+all missing clique edges. Stop at size $m$, adding fewer if necessary.
+Each turn costs at most $3m+3\le q$, and the size grows by at least
+one per turn. The pool loses at most $5m+2$ points. Thus the
+construction works and retains at least $B$.
+
+When $k$ clique members remain at the start of a Breaker turn,
+give each at least $\lfloor q/k\rfloor$ new incident edges, or
+finish at a member with fewer free edges. There is no overlap
+between these demands, and Maker can touch at most one remaining
+member per round. Remove it if touched. At $k=1$ also spend the
+savings. If a size persists, the extra turns can only help.
+In the absence of an earlier win, the last member can thus be
+given, up to exhaustion,
+\[
+ \lfloor B\rfloor+\sum_{k=1}^{m}\lfloor q/k\rfloor
+ \ \ge\ (1-\eta)aqn-2+q\log m-m
+ \ >\ n-1
+\]
+edges for large $n$, by $\log m=(1-o(1))\log n$ and the assumed
+margin. A live member prevents a Maker win throughout. If no
+free edges remain at such a member, Breaker has won.
+
+\section{A degree estimate for Maker}
+
+Suppose $qL\le(1-\epsilon)n$. We can assume $q\ge1$. Write
+$d(v)$ for Breaker's degree and $h(v)$ for the number of times
+Maker has used $v$ as the source of a designated random choice.
+Only a source gains one unit of $h$. Put
+\[
+ D=12,\qquad \delta=\epsilon/1000,\qquad
+ \beta=\delta/8,\qquad T=\lfloor(1+\epsilon/4)n\rfloor .
+\]
+Call $v$ unfinished if $h(v)<D$. Before any other operation in
+the construction stages, if an unfinished vertex has
+\[
+        f(v)=d(v)-2q h(v)\ \ge\ \beta n ,
+\]
+make a random choice from an unfinished vertex of largest $f$.
+Call this a priority turn. On other turns Maker may work as
+specified below. No vertex becomes unfinished again.
+
+\begin{lemma}\label{danger}
+At the start of each Maker turn through $T$ during these stages,
+every unfinished vertex has $d(v)\le(1-\epsilon/2)n$ for all
+sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Write $e_j=(b_j-q)_+$ on Breaker turn $j$. Since the balance never
+goes below zero,
+\[
+        \sum_{j\le T} e_j\le aqT
+\]
+for the turns played. Split Breaker's moves into at most $q$
+ordinary edges and $e_j$ extra edges. The latter increase any
+average of $f$ by at most $e_j$.
+
+Fix an unfinished vertex on the turn in question. Trace backwards
+through the consecutive priority turns immediately preceding it.
+Start with just this vertex in a set $S$. At each backward step
+adjoin the earlier priority source $v$ if absent. All members
+of $S$ were unfinished just before that earlier move.
+If $v$ is already in $S$, the decrease $2q/|S|$ in the forward
+average due to Maker pays for all ordinary degree increases.
+If $v$ is new and $k=|S|$ before adjoining it, its value before
+the move is at least the old set's average then. Thus, going
+forward from the larger set's pre-move average to the smaller
+set's next average costs at most
+\[
+        e_j+(q+I_j)/k ,
+\]
+where $I_j$ counts ordinary edges played inside the smaller set.
+Each such $k$ occurs at most once.
+Take $K=\lfloor n/(\log n)^2\rfloor$. For $k\le K$ charge each
+internal edge to the later of its two endpoints in order of
+admission to the growing backward sets. Endpoint number $i$
+gets at most $i-1$ distinct charges of weight at most $1/i$.
+This gives a total at most $K$. For $k>K$ use $I_j\le q$.
+The starting average is zero or at most $\beta n+2q+e_j$
+from the preceding nonpriority round (an individual increase of
+$q+e_j$ would suffice). Consequently
+\[
+  d(v)\le\beta n+(2+2D)q+aqT+
+  q\sum_{k\le n}\frac1k+K+q\sum_{K<k\le n}\frac1k .
+\]
+This is at most $(1-\epsilon+\epsilon/4+\beta)n+o(n)$ since
+$q\le n/\log n$. All errors here are uniform in $a$ and $q$.
+\end{proof}
+
+\section{Making a small graph with prescribed pairs}
+
+Reserve $R$ of size $\lceil\delta n\rceil$ as singleton vertices.
+On the other vertices maintain a spanning forest of paths, initially
+singletons. Count only edges expressly added as forest edges. When
+there is no priority move and the forest has more than
+$\lceil\delta n\rceil$ paths, join two distinct paths by a free
+edge between ends. An isolated vertex counts as an end. There are
+at least $\binom{\lceil\delta n\rceil}{2}$ choices of pairs
+before testing availability. Through $T$ turns the total number
+of claimed edges is at most $(q+1)T=o(n^2)$, since the total
+number of Breaker edges is at most $qT$. This proves availability.
+
+When the forest has sufficiently few paths, count the reserved
+vertices as paths too. Delete from the forest all edges incident
+to any source or target of any priority turn so far. Here and below
+a deletion just omits an edge from the construction. Do this also
+for each subsequent priority turn, as it occurs. Thus both vertices
+of every priority edge become singletons. Let $A$ consist of all
+current path ends, including all singletons. On a nonpriority turn,
+if some $v\in A$ is unfinished, make a random choice from $v$
+into $R$. End the construction when there is no priority move and
+all of $A$ is finished. On a priority turn the random choice can
+go anywhere in the whole vertex set.
+
+In all random choices take a uniformly random free edge from the
+specified source into the prescribed set, excluding targets
+previously chosen at least $\lceil\sqrt n\rceil$ times. At most
+$Dn/\lceil\sqrt n\rceil$ targets are excluded this way. Maker
+degree so far is at most $2+D+\lceil\sqrt n\rceil$ at any vertex.
+A nonpriority source has $d(v)<\beta n+2qD$.
+By Lemma~\ref{danger}, every choice has at least $\rho n$ options,
+where $\rho=\delta/3$, for large $n$.
+
+There are $o(n)$ priority turns through $T$. Indeed each source
+has Breaker degree at least $\beta n$ by the time of its first
+priority turn, there are at most $2qT/(\beta n)=o(n)$ such vertices,
+and each is used at most $D$ times. The cuts therefore add only
+$o(n)$ paths. After the first cuts, $A$ only grows and
+\[
+              |A|\le 3\delta n+o(n).
+\]
+There are at most $n$ forest moves and $D|A|$ nonpriority random
+moves. These prefix bounds show that the construction finishes
+within $n+3D\delta n+o(n)$ turns, strictly before $T$. They also
+leave at least $|A|+2$ further moves before $T$ for large $n$.
+
+On the final vertex set $A$, put in a prescribed matching $M$,
+one pair for the two ends of each nonsingleton forest path. These
+are abstract edges that represent paths. Put in the random edges
+chosen from $A$. Every target is a singleton, hence is outside
+$V(M)$. Thus no random edge coincides with a prescribed pair.
+A Hamilton cycle using all of $M$ gives a real Maker Hamilton
+cycle by expanding its pairs.
+
+\begin{lemma}\label{expand}
+There exists a constant $\alpha>0$, depending only on $\epsilon$,
+such that, with probability $1-o(1)$, every $S\subseteq A$ with
+$1\le |S|\le\alpha n$ has more than $4|S|$ distinct targets from
+its own random choices.
+\end{lemma}
+\begin{proof}
+For fixed sets of $s$ sources and $4s$ targets in the original
+vertex set, the probability that all $Ds$ choices from these
+sources occur and stay in the target set is at most
+$(4s/(\rho n))^{Ds}$ when $4s<\rho n$. Expose them in chronological
+order, conditioning on the history immediately before each choice.
+This argument permits adaptive source selection and adaptive
+Breaker play. The probability of failure is at most
+\[
+ \sum_{1\le s\le \alpha n}\binom ns\binom n{4s}
+      (4s/(\rho n))^{Ds}
+ \ \le\ \sum_{1\le s\le\alpha n}
+       \big[C_\rho(s/n)^{D-5}\big]^s=o(1).
+\]
+Take $\alpha<\rho/4$ with $C_\rho\alpha^{D-5}<1/2$ and split
+the sum at $\sqrt n$. The union bound includes all possible
+final choices of $A$.
+\end{proof}
+\section{Closing the cycle}
+
+Assume the conclusion of Lemma~\ref{expand}. Work in the graph on
+$A$ just defined. Include also all real Maker edges between points
+of $A$ other than the prescribed pairs. Each component has more
+than $\alpha n$ vertices. Connect the graph with a bounded number
+of Maker moves, since any two components have more than
+$\alpha^2 n^2$ possible joining edges and only $o(n^2)$ edges
+are claimed. During this step and the rest of the proof there is
+no priority rule.
+
+A compatible path contains the prescribed edge at every matched
+vertex it visits. Choose a longest compatible path $P$ and fix
+its first end $x$. Such paths exist and have at least three
+vertices: a singleton has many singleton targets, and two such
+edges give a three-vertex path. From a current path ending at $z$,
+rotate using an edge from $z$ to one of its targets $y$ on the
+path, other than $x$ or the predecessor of $z$. This deletes the
+edge from $y$ to its successor toward $z$, making that successor
+the new endpoint. No prescribed edge is lost, because $y$ is a
+singleton. No endpoint can have a target outside the path, by
+maximality.
+
+Let $E$ be the set of possible last ends, including the original
+one, under these rotations. Every target of a point of $E$ lies
+in $E$, in $\{x\}$, or immediately next to $E$ on the original
+$P$. Indeed suppose a target $y$ were outside all three sets.
+Both its original path edges persist in every rotation sequence:
+the first deletion of either would make $y$ or an original neighbor
+of $y$ an endpoint. Now take a path ending at a point of $E$ that
+chose $y$. This $y$ cannot be the penultimate point, and rotation
+there would give an original neighbor of $y$ as an endpoint,
+a contradiction. Thus there are at most $3|E|+1$ targets,
+so $|E|>\alpha n$.
+
+For each of those ends, reverse a corresponding path and repeat
+with that end fixed. There are more than $\alpha^2 n^2/2$
+unordered endpoint pairs of longest compatible paths. Joining
+any such pair closes a compatible cycle. If it is not spanning,
+use connectivity to enter the cycle from outside. Break a
+nonprescribed cycle edge at the point of entry. The outside
+vertex can be preceded by its mate if it has one, since a
+prescribed pair cannot be split by the cycle. This gives a
+longer compatible path.
+
+If a closing edge is present this argument already gives a
+spanning cycle by maximality. Otherwise some closing edge is
+free, since Breaker has only $o(n^2)$ edges. Its purchase gives
+a spanning cycle or increases the maximum path length. There
+are at most $|A|$ such purchases. Together with the bounded
+number of connections they fit before $T$, by the strict margin
+$3(D+1)\delta<\epsilon/4$. The budget bounds hold even if a
+player continues after a putative earlier win.
+
+Against each deterministic Breaker strategy the construction
+succeeds with positive probability, so no such strategy wins.
+The game has finite depth and perfect information. Backward
+induction gives a winning strategy for Maker. This proves the
+two implications. For fixed $a>0$, any integer $q<\lceil 1/a\rceil$
+has $aq<1$, so the lower bound and the initial saving strategy
+give the claimed equality. For $a=o(1)$, $n/L$ tends to infinity,
+which removes the rounding error. \hfill$\square$
+
+\section{Exact finite thresholds}\label{finite}
+
+The estimates above do not specify which side wins inside every
+shrinking asymptotic window. The following finite formula handles
+all $n$ and real $a$, at exponential cost. It also gives the entire
+step function in $a$ with rational breakpoints.
+
+For $n<3$ use $\HH=0$. Otherwise let $m=\binom n2$ and
+$1\le q\le n-1$. Use disjoint edge sets $X,Y$ for Maker and
+Breaker. Let $F_q(X,Y)$ be the minimum balance needed by Breaker
+just before a Maker turn. Its value is $+\infty$ when $X$ contains
+a Hamilton cycle and zero when $K_n-Y$ has none. Otherwise, with
+$U=E(K_n)\setminus(X\cup Y)$, put
+\[
+ F_q(X,Y)=
+ \max_{e\in U}\ \min_{Z\subseteq U\setminus\{e\}}
+ \left[F_q(X\cup\{e\},Y\cup Z)
+       +(|Z|-q)_+-a(q-|Z|)_+\right]_+ .
+\]
+Then
+\[
+ \HH(n,a)=\min\{1\le q\le n-1:F_q(\varnothing,\varnothing)=0\}.
+\]
+Indeed the positive part is precisely the initial money needed
+to pay for $Z$ and leave enough for continuation. It also enforces
+the integer move bound. Maker chooses the worst first edge for
+Breaker. Induction on the number of unclaimed edges proves the
+formula. Bias zero loses and bias $n-1$ can isolate an untouched
+vertex immediately.
+
+There are at most $3^m$ states and $O(m4^m)$ transitions per bias
+by assigning each edge to $X,Y,Z$ or none and selecting $e$.
+The finite values are continuous piecewise affine in $a$. Each
+piece has form $u-va$ with integers $0\le u\le m$ and
+$0\le v\le mq$, since an affine piece follows one continuation
+until a zero, with total purchases at most $m$ and at most
+$m$ rounds. Infinite values are independent of $a$.
+In particular one can evaluate the formula at the finite list
+of ratios $u/v\in[0,1]$ with these bounds and $v>0$, including
+zero and one. For each bias the first winning ratio is included
+by continuity and monotonicity. This gives exact intervals even
+when $a$ is irrational.
+
+\paragraph{Source and method.}
+S. L\"uderssen, F. Nie{\ss}en and S. Rathke,
+\href{https://arxiv.org/abs/2609.38138v1}{Maker Breaker Games on a Budget},
+Definition 5.2 and Problem 5.4, pp.~18--19 (V4330).
+The proof uses the classical isolation strategy of Chv\'atal and
+Erd\H{o}s, the degree danger method of Gebauer and Szab\'o,
+and P\'osa rotations as used in the ordinary Hamiltonicity game
+by Krivelevich. The estimates and the modification for the
+prescribed pairs are given above.
+
+\end{document}
