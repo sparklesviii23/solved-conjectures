@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}
+{\Large\bfseries A finite counterexample for monotonic SERPT}\\[6pt]
+Scully, Section 11.3, and the M-SERPT factor two conjecture
+\end{center}
+
+\paragraph{Result.}
+For a preemptive unlabeled M/G/1 queue of arrival rate one and load
+$1-2^{-96}$, a law on 3,681 rational sizes gives
+\[
+  \E T_{\rm M\text{-}SERPT}\ge620.393035,\qquad
+  \E T_{\rm Gittins}\le308.445517 .
+\]
+This disproves the proposed factor two bound. The same law gives
+$\E T_{\rm SERPT}\ge617.778460$. Below, all decimal bounds are rational.
+The accompanying verifier evaluates the finite sums by integer arithmetic.
+
+\section*{1. Service requirements}
+For size $S$ and age $t$ (service received), use the work variable
+$x=\E\min(S,t)$, its inverse $t(x)$, and $p(x)=\Pr(S>t(x))$.
+The construction specifies a decreasing step function $p$, starting
+at one. A step from $x$ to $x'$ with value $p$ adds $(x'-x)/p$ to
+the age. At its right end place a mass equal to the drop in $p$.
+This defines an ordinary finite size law. Integrating its survival
+function recovers the stated coordinate and the last $x$ is its mean.
+
+Let $n=24$, $r=1/16$, $m=40$, $\kappa=\eta=10^{-8}$,
+$\delta=r^n$ and $\rho=1-\delta$. Stage $i=0,\ldots,n-1$ runs
+from $A=1-U$ to $B=1-rU$, where $U=r^i$. Write
+\[
+         d=\delta/U,\qquad p_i=\kappa^i,\qquad v=(1-x)/U .
+\]
+Within a stage list the following values of $v$ in decreasing order,
+followed by $r$:
+\[
+         2^{-k}(1-j/(2m)),\qquad 0\le k<4,\quad 0\le j<m .
+\]
+At every listed value except the last, set the relative survival to
+\[
+                  P(v)=\frac{v-d}{1-d}\big(1-\eta(1-v)\big).
+\]
+Set $P(r)=\kappa$ to start the next stage. On the final stage replace
+the whole list by $1,r$ with values $1,0$. For adjacent entries $a>b$
+with respective values $y,z$, take $p(x)=p_i y$ throughout the step
+$1-Ua\le x<1-Ub$, then drop to $p_i z$. The completion probability
+there is $p_i(y-z)$. All steps have positive length and every drop
+is positive. The number of sizes is $23\cdot160+1$.
+
+At the start of this step, the SERPT rank (expected remaining size) is
+\[
+                     \frac{U(a-d)}{p_i y}.
+\]
+It strictly increases from one step start to the next. Within a
+nonfinal stage this follows from the factor $1-\eta(1-a)$, and the
+jump between stages follows from $\kappa=10^{-8}$ and $d\le r^2$
+on the preceding stage. The verifier also checks every comparison.
+During each step the rank decreases at unit speed in age. Thus
+monotonic SERPT, whose rank is the running maximum, uses one fixed
+rank per step. As usual, lower rank has priority and flat ranks
+use arrival order.
+
+\section*{2. Queue calculation}
+Let $\tau(x)=\tfrac12\E\min(S,t(x))^2=\int_0^x t(w)\,dw$ and
+\[
+         D(x)=\tau(x)+(1-x)t(x)
+              =\int_0^x\frac{1-w}{p(w)}\,dw .
+\]
+Use the SOAP formula of Scully \cite[Theorem 7.15(c), Lemma 7.17]{S}.
+For a monotone policy with one priority level on a work interval
+$[l,h)$, the conditional mean response time at completion
+$l<x\le h$ is
+\[
+        \frac{\tau(h)}{(1-l)(1-h)}+\frac{t(x)}{1-l}.               \tag{1}
+\]
+Indeed the strict and weak rank cutoffs are $l,h$, respectively,
+there is no recycled work, and the worst future rank remains the
+current completion level until departure. In particular a job
+finishing at $h$ never takes the next level.
+
+Define $K_i=p_iD(A)/U^2$. Within this stage initialize $J=0$.
+On each step update
+\[
+                       J\gets J+\frac{a^2-b^2}{2y}.
+\]
+After this update $K_i+J=p_iD(1-Ub)/U^2$. Thus $K_0=0$ and at
+the end of a nonfinal stage $K_{i+1}=\kappa(K_i+J)/r^2$.
+The verifier checks inductively that $0\le K_i\le H=10^{-5}$.
+By (1) at $l=1-Ua,\ h=x=1-Ub$, the M-SERPT contribution of
+the step is exactly $(K_i+J)(y-z)/(ab)$. Hence the following stage
+sum is a lower bound:
+\[
+                     M_i=\sum_{\rm steps}\frac{(y-z)J}{ab}.
+\]
+
+The ordinary SERPT calculation gives a useful second bound.
+For a job ending this step the worst rank from arrival is the peak
+at its start. The first strict and weak cutoffs are again $l,h$.
+The initial work term in (1) remains, and any recycled work in
+the waiting formula is nonnegative. Up to age $t(l)$ the worst
+future rank is still that peak. Thus the residence time term is
+at least $t(l)/(1-l)$. Since $t(h)-t(l)=U(a-b)/(p_i y)$,
+a lower bound on the stage contribution is
+\[
+                 S_i=\sum_{\rm steps}\frac{y-z}{ab}
+                                      \left(J-\frac{b(a-b)}{y}\right).
+\]
+
+Compare with a policy that orders the 24 whole stages by age, using
+arrival order within each stage. It requires no job size information.
+Put $e=P(r)$, equal to $\kappa$ or zero. Using (1) with $l=A,h=B$
+and replacing $K_i$ by $H$ gives the stage upper bound
+\[
+ C_i=\frac{1-e}{r}
+      \left(H+\sum_{\rm steps}\frac{(a-r)^2-(b-r)^2}{2y}\right)
+                 +\sum_{\rm steps}(a-b)\frac{y-e}{y} .
+\]
+To see this, expand
+$\tau(B)=\tau(A)+(B-A)t(A)+\int_A^B(B-w)/p(w)\,dw$.
+The increment in completion age above $t(A)$, integrated over the
+completing jobs, is $\int_A^B(p(w)-p(B))/p(w)\,dw$.
+The two integrals give the two sums. Gittins optimality
+\cite[Chapter 16]{S} gives $\E T_{\rm Gittins}\le\sum C_i$.
+
+\section*{3. Finite certificate}
+With $Q=10^6$ the sums, rounding only once per stage in the indicated
+direction, are
+\[
+\begin{array}{lr}
+ \sum_i\lfloor Q M_i\rfloor&620393035\\
+ \sum_i\lfloor Q S_i\rfloor&617778460\\
+ \sum_i\lceil Q C_i\rceil&308445517
+\end{array}
+\]
+The file \texttt{verify.py} computes these integers using rational
+fractions, with no simulation. Both lower bounds exceed twice the
+upper bound. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{S} Z. Scully, \emph{A New Toolbox for Scheduling Theory},
+Carnegie Mellon University, 2022, CMU-CS-22-132.
+\end{thebibliography}
+\end{document}
