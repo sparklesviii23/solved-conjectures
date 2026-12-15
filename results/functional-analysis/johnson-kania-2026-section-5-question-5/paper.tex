@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A hexagonal counterexample for the modulus of uniform
+property (S) on direct sums}\\[5pt]
+Johnson and Kania, Section 5, Question (5)
+\end{center}
+
+\paragraph{Result.}
+For each $1<p<\infty$ the proposed positive constant $C_p$ does
+not exist. The two summands can be the same real normed plane for
+all $p$. Recall that
+\[
+ U_X(d;a)=
+ \inf_{\substack{x,y\in S_X\\\|x-y\|\ge d}}
+ \sup_{\|z\|\le a}\big|\,\|x+z\|-\|y+z\|\,\big|.
+\]
+Set $d=3/2$ throughout and use the plane $X$ with norm
+\[
+          N(s,t)=\max\{|s|,|t|,\tfrac23|s-t|\}.
+\]
+
+\paragraph{The individual moduli.}
+The unit ball is a hexagon with vertices
+$(1,1),(1,-1/2),(1/2,-1)$ and their negatives.
+The vertical and horizontal sides have norm length $d$, and
+the two slanted sides have length $1/2$.
+
+Let $\mathcal F$ be the six linear forms defining the maximum,
+including both signs. A form is active at a unit vector if it
+takes value one there. There is a fixed $\gamma>0$ such that for
+any unit pair at distance at least $d$ some form active at one
+point has value at most $1-\gamma$ at the other.
+Otherwise take a converging sequence of violating pairs with
+$\gamma\downarrow0$, passing to a subsequence with the two sets of
+active forms fixed. Each form in their union is active at both
+limit points. Since the limit points are distinct and two different
+sides share at most one point, the union consists of one form.
+Thus each pair in the subsequence lies in the relative interior of
+a single side. Their distance is strictly less than $d$, a contradiction.
+
+For each $f\in\mathcal F$ choose $z_f$ in the relative interior of its
+side. There is a common $0<\beta\le1$ with $g(z_f)\le1-\beta$ for
+all $g\ne f$. Suppose $f$ is active at $x$ and $f(y)\le1-\gamma$.
+For $0<a\le\gamma$ the perturbation $az_f$ gives
+\[
+ N(x+az_f)=1+a,\qquad
+ N(y+az_f)\le\max(1-\gamma+a,1+a(1-\beta))\le1+a-\beta a .
+\]
+Interchanging the points if needed shows $U_X(d;a)\ge\beta a$.
+
+Also $U_{\ell_p}(d;a)\ge c_p a$ for small $a$, by uniform convexity.
+Indeed for any admissible pair its midpoint has norm at most
+$1-\sigma_p$ with $\sigma_p>0$ depending only on $p$ and the fixed
+$d$. Take $z=(a/2)(x-y)$ for $a\le1$. Then $\|z\|\le a$ and $y+z$
+is in the unit ball. A norming functional at $x$, applied first to
+the midpoint and then to $x+z$, gives
+$\|x+z\|\ge1+a\sigma_p$.
+
+\paragraph{The direct sum.}
+In $Z=X\oplus_p X$ take a positive $h$ tending to zero. Set
+\[
+ u=(1,1-h),\quad v=(1,-1/2+h),\quad
+ A=1+8h,\quad B=1-8h,\quad R=(A^p+B^p)^{1/p}.
+\]
+Both $u$ and $v$ are interior points of the same side for small $h$.
+The points
+\[
+             x=R^{-1}(Au,Bv),\qquad y=R^{-1}(Bv,Au)
+\]
+are unit vectors. The second coordinate of $Au-Bv$ is
+$d-2h+4h=d+2h$. Thus
+\[
+          \|x-y\|_Z\ge\frac{2^{1/p}}{R}(d+2h)>d
+\]
+for sufficiently small $h$, because $R/2^{1/p}=1+O_p(h^2)$
+by Taylor expansion at zero.
+
+Take $a=h/32$. The first coordinate functional $s$ exceeds
+each of the other five forms on $u,v$ by at least $2h/3$ for
+small $h$. Both $A/R$ and $B/R$ are at least $1/4$ for small $h$.
+An $X$-perturbation of norm at most $a$ changes any difference
+of two forms by at most $2a<h/6$. Therefore $s$ still defines
+the norm in both components of both perturbed vectors for every
+$z=(z_1,z_2)$ with $\|z\|_Z\le a$.
+
+Writing $t_i=s(z_i)$ and $P=A/R,\ Q=B/R$, the difference of the
+perturbed $p$th powers equals
+\[
+ ((P+t_1)^p-(Q+t_1)^p)-((P+t_2)^p-(Q+t_2)^p).
+\]
+Its absolute value is at most $C(p)|P-Q||t_1-t_2|=O_p(ha)$
+by the bounded second derivative of the power function on
+$[1/8,2]$. Both perturbed norms lie in $[1-a,1+a]$, so the same
+upper bound holds for their difference in absolute value.
+Consequently
+\[
+  \frac{U_Z(d;a)}
+       {\min\{U_X(d;a),U_X(d;a),U_{\ell_p}(d;a)\}}
+      \le C'(p)h\longrightarrow0 .
+\]
+This disproves the inequality for every stated $p$. \hfill$\square$
+
+\paragraph{Source.}
+W. B. Johnson and T. Kania, \emph{Uniform Property (S)},
+Definition 1.1 and equations (1)--(2), Section 5, Question (5).
+\end{document}
