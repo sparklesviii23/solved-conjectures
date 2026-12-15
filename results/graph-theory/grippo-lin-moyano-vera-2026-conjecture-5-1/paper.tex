@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathsf{N}}
+\newcommand{\W}{\mathsf{W}}
+\newcommand{\C}{\widetilde{\mu}}
+\title{Cycles maximize the number of perfect edge dominating sets in connected graphs}
+\author{On Conjecture 5.1 of Grippo, Lin, Moyano and Vera}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+For every connected simple graph $G$ on $n\ge3$ vertices,
+$\C(G)\le\C(C_n)$, where $\C$ counts perfect edge dominating sets.
+\end{theorem}
+
+A set of edges is counted if each edge outside the set meets
+exactly one edge of the set. Mark vertices incident to a selected
+edge $\N$ and the rest $\W$. Then $\W$ is independent and all
+edges with two $\N$ ends are selected. An $\N$ vertex with a $\W$
+neighbor has exactly one $\N$ neighbor. Conversely these rules
+suffice in a graph without isolated vertices. This is the coloring
+description in \cite[Section 2.2]{G} with the two nonwhite colors
+combined.
+
+Write $c_n=\C(C_n)$. On a cycle, successive $\W$ vertices must
+be at cyclic distance at least three. In the order $\N\N,\N\W,\W\N$
+of consecutive pairs, the matrix of allowed shifts is
+\[
+ D=\begin{pmatrix}1&1&0\\0&0&1\\1&0&0\end{pmatrix},
+ \qquad D^3=D^2+I .
+\]
+Thus $c_n=\operatorname{tr}D^n$, with $c_3,c_4,c_5=4,5,6$ and
+$c_n=c_{n-1}+c_{n-3}$ for $n\ge6$. For a tree we use
+\cite[Theorems 3.6 and 2.6]{G}. A path maximizes the count among
+trees, and its values at $3,4,5$ are $3,4,5$, with the same recurrence
+thereafter. The rest of the proof concerns graphs with a cycle.
+
+\section{Bounds with prescribed colors}
+
+Use the numbers $p(-2)=p(-1)=p(0)=1$ and
+$p(j)=p(j-1)+p(j-3)$ for $j\ge1$. Thus
+$p(1),p(2),p(3),p(4)=2,3,4,6$.
+Let $J(s)$ be the largest product of positive integers with sum
+$s$, with $J(0)=1$. One may use parts of sizes $1,2,3$ since each
+larger part can be split without loss. For $s\ge2$ an optimal list
+can avoid ones, and three twos can be replaced by two threes.
+Thus $J(1),\ldots,J(5)=1,2,3,4,6$, and $J(s+3)=3J(s)$ for $s\ge2$.
+In particular
+\begin{equation}\label{j}
+ J(s)\le J(s-1)+J(s-3)\quad(s\ge4),\quad
+ 1+J(s)\le p(s),\quad s\le p(s-1)\quad(s\ge1).
+\end{equation}
+For the first inequality check $4,\ldots,7$ and then use the
+factor three. The others follow by induction, using $s\le J(s)$
+and the recurrence for $p$.
+
+Consider $t$ uncolored vertices. Previously colored neighbors
+contribute their colors to the local rules at these vertices.
+Allow arbitrary such fixed neighbors and ignore all constraints
+at fixed vertices except the one specified below. A distinguished
+fixed vertex $v$ touches every component of the uncolored graph.
+Let $X$ be its uncolored neighbors. Impose one of the conditions
+in the following table, including the indicated color of $v$.
+\begin{center}
+\begin{tabular}{cclc}
+Type & $v$ & Condition on $X$ & Bound\\ \hline
+$A$ & $\N$ & all $\N$ or all $\W$ & $p(t)$\\
+$B$ & $\N$ & exactly one $\N$, or a prescribed count of zero & $p(t-1)$\\
+$B'$ & $\N$ & at most one $\N$ & $p(t)$\\
+$W$ & $\W$ & all $\N$ & $p(t-2)$
+\end{tabular}
+\end{center}
+In row $B$ the count is prescribed in advance as zero or one.
+Only row $B'$ allows a choice between these counts.
+
+\begin{lemma}\label{colors}
+The number of extensions in each row is at most its stated bound.
+\end{lemma}
+\begin{proof}
+Use simultaneous induction on $t$. All bounds hold at zero.
+For $t>0$, write $X=\{x_1,\ldots,x_k\}$, $k\ge1$. After coloring
+$X$, assign each remaining component to one $x_i$ that touches it.
+Let $t_i$ be the total number of vertices assigned to $x_i$.
+Then $t=k+\sum t_i$. Retain the colors of all contacts, including
+contacts with other members of $X$. To multiply bounds over the
+groups, retain in each group only a necessary condition at its
+assigned $x_i$. No edge runs between different uncolored groups.
+Restricting a full extension to these groups is injective once
+the colors of $X$ are fixed.
+
+If $v$ is $\N$, a nonwhite $x_i$ has a nonwhite neighbor,
+so all its remaining neighbors are of one color. This restriction
+persists on the assigned group. A white $x_i$ has only nonwhite
+neighbors. Thus their respective factors are at most
+$p(t_i)$ and $p(t_i-2)$ by induction. Put
+\[
+ P=\prod_i p(t_i),\quad Q=\prod_i p(t_i-2),\quad
+ R=\sum_i p(t_i)\prod_{j\ne i} p(t_j-2).
+\]
+For rows $A,B,B'$ it suffices to show
+\[
+ P+Q\le p(t),\qquad \max(R,Q)\le p(t-1),\qquad
+ R+Q\le p(t).
+\]
+For the middle inequality treat $R$ and $Q$ separately.
+If $t_i\ge3$, both sides of each comparison are the sum of
+the corresponding expressions with $t_i$ reduced by one and by
+three. This uses the recurrence also at $p(1)$. It suffices to take
+$t_i\in\{0,1,2\}$. Then $P=\prod_i(1+t_i)\le J(t)$,
+$Q=1$ and $R=t$. Apply \eqref{j}.
+
+If $v$ is $\W$, all $x_i$ are $\N$ and each needs precisely one
+nonwhite neighbor. If nothing remains there is at most one choice.
+Otherwise select $x_1$ that touches a remaining component and assign
+\emph{every} component it touches to it. Now $t_1\ge1$. All its
+remaining neighbors are in its group, so row $B$ applies there
+according to how many fixed nonwhite neighbors it already has.
+An impossible count gives zero extensions. For the other $x_i$ use
+row $B'$, since their unique nonwhite neighbor could be outside
+their assigned group. This gives
+\[
+ p(t_1-1)\prod_{i=2}^k p(t_i)\le p(t-2).
+\]
+Indeed $p(a)p(b)\le p(a+b+1)$ for nonnegative $a,b$ by the
+recurrence in either argument and the nine cases $0\le a,b\le2$.
+Applying this $k-1$ times proves the claim.
+\end{proof}
+\section{A shortest cycle and its neighbors}
+
+Choose a shortest cycle of length $\ell$. It has no chord.
+Let $Y$ consist of all vertices outside the cycle with a neighbor
+on it. Assign each component outside the cycle and $Y$ to some
+$y\in Y$ touching that component. Such a choice exists by
+connectedness. Write $t_y$ for the number of vertices assigned to $y$.
+Then $n=\ell+\sum_{y\in Y}(1+t_y)$.
+
+First consider the colors of the cycle and $Y$. Require the local
+rules at the cycle vertices and independence of white vertices
+on the cycle and across its edges to $Y$. Other constraints may
+be dropped to obtain an upper bound. For each such choice the
+number of completions is at most the product of factors
+\[
+  p(t_y)\ \text{if }y\text{ is }\N,\qquad
+  p(t_y-2)\ \text{if }y\text{ is }\W .
+\]
+Indeed apply Lemma~\ref{colors} to each group. A nonwhite $y$
+has a fixed neighbor on the cycle. If one such neighbor is nonwhite
+use $A$, and otherwise use $B'$. A white $y$ uses $W$.
+This bound remains valid when groups have several contacts with $Y$.
+
+In the resulting sum of products each $t_y$ occurs in exactly one
+factor per term. The allowed choices being summed over depend only
+on the cycle and its incidence with $Y$. For $t_y\ge3$, the sum
+and its target $c_n$ both satisfy the same recurrence under
+reductions of $t_y$ by one and by three. We can therefore work with
+the numerical expressions at $t_y=0,1,2$ only. Put $s_y=1+t_y$.
+The two weights at $y$ are now simply $s_y$ for $\N$ and one for
+$\W$. A group of such neighbors of total size $s=\sum s_y$ has
+weight at most $J(s)$ if all are nonwhite, one if all are white,
+and exactly $s$ for the sum over choices of one nonwhite vertex.
+
+\subsection*{Triangles}
+There is at most one white vertex on the cycle. Assign each
+$y\in Y$ to one of its cycle neighbors, ignoring the other
+incidences for this upper bound. Let $P_i$ be the product of
+the $s_y$ assigned to vertex $i$, and $s$ their total size over
+all three groups. With all cycle vertices nonwhite every neighbor
+must be nonwhite. If vertex $i$ alone is white, its neighbors must
+be nonwhite and the other two cycle vertices require all their
+outside neighbors to be white. A conflict only lowers the count.
+The total is at most
+\[
+ P_1P_2P_3+P_1+P_2+P_3\le 2J(s)+2\le c_{s+3}.
+\]
+Here $a+b\le ab+1$ for $a,b\ge1$. The last comparison follows
+at $s=0,1,2,3$ directly and thereafter from \eqref{j}.
+
+\subsection*{Squares}
+Since the graph has no triangle, every $y$ touches just one of
+the two opposite pairs of the square, possibly both vertices of
+that pair. Let the two groups have total sizes $s,t$.
+If both vertices of a pair require one nonwhite outside neighbor
+each, denote the sizes exclusive to the two vertices by $a,b$,
+and the shared size by $d$. The allowed choices have total weight
+$d+ab$, since a shared nonwhite vertex serves both requirements.
+This is at most $K(s)=\max(s,\lfloor s^2/4\rfloor)$ for $s=a+b+d$,
+by convexity of $d+(s-d)^2/4$ on $[0,s]$ and integrality.
+
+With no white vertex on the square, all outside neighbors are
+nonwhite. A single white vertex forces its pair's group nonwhite
+and the other group white. Two opposite white vertices force
+their group nonwhite and the other pair each needs one nonwhite
+outside neighbor. Thus the bound to check is
+\[
+ J(s)J(t)+J(s)(2+K(t))+(2+K(s))J(t)\le c_{s+t+4}.
+\]
+For $s\ge4$, $K(s)=\lfloor s^2/4\rfloor$ and
+$K(s)+2\le(K(s-1)+2)+(K(s-3)+2)$. Indeed each squared
+integer divided by four loses at most $1/4$ upon flooring, and
+$((s-1)^2+(s-3)^2)/4-1/2+2-s^2/4=(s-4)^2/4$.
+Use \eqref{j} and the cycle recurrence in either variable.
+The sixteen comparisons at $0\le s,t\le3$ hold by substitution.
+
+\section{Cycles of length at least five}
+
+Every $y$ now has a unique cycle neighbor. Two such contacts
+would give a cycle of length at most $\lfloor\ell/2\rfloor+2<\ell$.
+For each cycle vertex $i$ put $s_i=\sum_{y\sim i,\,y\in Y}s_y$.
+In the same pair order as for $D$, use the transfer matrix
+\[
+ M_s=\begin{pmatrix}
+ J(s)&1&0\\
+ 0&0&J(s)\\
+ 1&s&0
+ \end{pmatrix},\qquad M_0=D .
+\]
+A transition from the pair at positions $i-1,i$ to that at
+$i,i+1$ accounts for the neighbors of $i$. A white middle
+vertex or three nonwhite vertices require all outside neighbors
+nonwhite. A nonwhite middle vertex with exactly one white cycle
+neighbor needs all outside neighbors white. With two white cycle
+neighbors it requires one nonwhite outside neighbor. These are
+precisely the entries above. Hence the total is bounded by
+$\operatorname{tr}(M_{s_1}\cdots M_{s_\ell})$.
+
+The following two finite comparisons suffice. The second uses
+entrywise matrix order. Put $m=k+\sum_{i=1}^k s_i$.
+\begin{align*}
+ k=5:\quad &\operatorname{tr}(M_{s_1}\cdots M_{s_5})
+             \le\operatorname{tr}(D^m),\\
+ k=6:\quad &M_{s_1}\cdots M_{s_6}\le D^m .
+\end{align*}
+Indeed $M_s\le M_{s-1}+M_{s-3}$ for $s\ge4$ by \eqref{j}
+and $s\le2s-4$, and $D^m=D^{m-1}+D^{m-3}$. Thus the comparisons
+reduce to $s_i\in\{0,1,2,3\}$. Here is the full finite calculation
+in pseudocode. Each maximum difference is zero.
+\begin{verbatim}
+for k in [5, 6]:
+    worst = -infinity
+    for v in {0, 1, 2, 3}^k:
+        A = identity(3)
+        for s in v:
+            p = [1, 1, 2, 3][s]
+            A = A * [[p,1,0],[0,0,p],[1,s,0]]
+        E = A - D^(k + sum(v))
+        if k == 5: worst = max(worst, trace(E))
+        if k == 6: worst = max(worst, largest_entry(E))
+    assert worst == 0
+\end{verbatim}
+The accompanying check uses only integer arithmetic.
+For $\ell=5$ this finishes the proof. In a product of length
+at least six with a positive label, select six consecutive factors
+including a positive label. Replace them by $m$ copies of $D$.
+Nonnegative multiplication preserves the comparison. The length
+stays at least six, the number of positive labels decreases and
+the sum of one plus the label over all factors remains $n$.
+Iteration ends with $D^n$. Taking the trace proves the theorem.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{G} L. N. Grippo, M. C. Lin, V. Moyano and C. Vera,
+\emph{Counting perfect edge dominating sets: extremal results
+and linear-time algorithms}, July 2026,
+\href{https://arxiv.org/abs/2607.03894v1}{arXiv:2607.03894v1}.
+\end{thebibliography}
+\end{document}
