@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\title{A strongly regular Banach space with the radius-one property for weakly open sets}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A modification of the tree and interpolation construction of L\'opez-P\'erez and Rueda Zoca gives a positive answer to their Question 3. The ambient norm uses finite antichains. This choice allows two nonnegative tree functions to bound an arbitrary small vector from above and below. A further constraint on the difference of these functions gives an equivalent unit ball in which a finite vector can be extended to full size on a new level. The proof of strong regularity uses a Hilbert space description of the bidual quotient.
+\end{abstract}
+
+\begin{theorem}
+There is a separable real Banach space $X$ with separable dual such that
+\begin{enumerate}
+\item every nonempty bounded closed convex subset of $X$ has convex combinations of slices of arbitrarily small diameter,
+\item for every nonempty relatively weakly open set $U\subset B_X$,
+\[
+ \inf_{a\in X}\ \sup_{u\in U}\|u-a\|_X=1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The first condition is strong regularity. The second is the r-big weak open property of \cite{LR}. The question concerns the whole unit ball. A small additive enlargement of a set with radius-one weakly open subsets can lose the exact radius. The unit ball below instead imposes coordinate bounds on the vector and on its possible extensions. The construction is for a particular space. It does not settle the renorming problem for every space failing the convex point of continuity property.
+
+\section{The ambient space and its boundary}
+
+Let $\T$ be the set of nonempty finite sequences of positive integers ordered by extension. Write $L_n$ for level $n$ and $ti$ for a child of $t$. An antichain contains no two distinct comparable nodes. Let $A$ be the completion of $c_{00}(\T)$ in the norm
+\[
+ \|x\|_A=\sup\left\{\left(\sum_{t\in F}|x_t|^2\right)^{1/2}:
+                      F\text{ a finite antichain}\right\}.
+\]
+All coordinate projections are contractions. For disjointly supported vectors the squared norm of their sum is at most the sum of their squared norms. Hence the coordinate functionals have dense span in $A^*$. Otherwise, for some functional its restrictions outside successive finite sets would have norms bounded below. One could choose disjoint unit vectors of finite support on which its values exceed a fixed positive number. Their first $m$ terms would have sum of norm at most $\sqrt m$, a contradiction.
+
+Thus $A^{**}$ identifies with the arrays of finite antichain norm, with the same formula. Indeed, finite projections of any bidual vector satisfy the bound. Conversely the bounded finite truncations of such an array have a weak-star cluster point with those coordinates, unique by density. Each restriction to finitely many levels lies in $A$, since each level is square summable. Write $Q:A^{**}\to A^{**}/A$ for the quotient map. It follows by truncation, and by the vanishing tails of elements of $A$, that
+\begin{equation}
+ \|Qx\|=\lim_{n\to\infty}\|x|_{\{|t|\ge n\}}\|_{A^{**}} .
+\end{equation}
+
+Let $K$ consist of nonnegative arrays $f$ satisfying
+\[
+ \sum_{t\in L_1} f_t^2\le1,\qquad
+ \sum_{i\ge1} f_{ti}^2\le f_t^2\quad(t\in\T).
+\]
+These inequalities imply $\|f\|_{A^{**}}\le1$ by summing from descendants to ancestors. The set $K$ is convex, by the triangle inequality in $\ell_2$, and weak-star compact by the finite partial sum inequalities. Put $K_0=K\cap c_{00}(\T)$ and $W_0=K_0-K_0$. Truncations to finite sets closed under taking nonempty prefixes show that the weak-star closure of $W_0$ is $K-K$.
+
+\begin{lemma}
+The closed linear span $H$ of $QK$ is a Hilbert space in the quotient norm. The closure of $Q(K-K)$ contains its unit ball.
+\end{lemma}
+\begin{proof}
+Every finite linear combination from $K$ is $f-g$ with $f,g$ nonnegative multiples of members of $K$. Write $f_n,g_n$ for the level vectors. The three sequences
+\[
+ \|f_n\|_2^2,\quad \|g_n\|_2^2,\quad b_n=\langle f_n,g_n\rangle
+\]
+are nonincreasing. The assertion for $b_n$ follows by Cauchy--Schwarz on the children of each node. Write $b_\infty=\lim b_n$. Then
+\begin{equation}
+ \|Q(f-g)\|^2=\lim_n\|f_n-g_n\|_2^2.
+\end{equation}
+For the lower bound use a single level in (1). For the upper bound take a finite antichain at levels $n$ through $m$. Complete it by adding all level-$m$ nodes with no prefix in the antichain, counting a node as its own prefix. On this enlarged antichain the squared sums for $f,g$ are at most $\|f_n\|_2^2,\|g_n\|_2^2$. The sum of products is at least $b_m$ by the child inequality for products. All sums converge by the squared bounds. Thus the original squared difference sum is at most $\|f_n\|_2^2+\|g_n\|_2^2-2b_\infty$. This proves (2). The parallelogram identity passes to the limit and to the closure.
+
+To prove the second assertion, fix $n$. On level $n$ set
+\[
+ h_t=(f_t-g_t)_+,\qquad k_t=(g_t-f_t)_+ .
+\]
+On the descendants of $t$ let $h$ be $f$ multiplied by $h_t/f_t$ and $k$ be $g$ multiplied by $k_t/g_t$, taking a zero ratio when the denominator vanishes. Fill earlier levels backwards by taking the square root of the sum of child squares. Then $h,k\in r_n K$ for $r_n=\|f_n-g_n\|_2$. On each such subtree the residuals $f-h,g-k$ have the form $\alpha_t f,\beta_t g$, with $0\le\alpha_t,\beta_t\le1$ and $\alpha_t f_t=\beta_t g_t$. For any $m\ge n$ this gives
+\[
+ \sum_{\substack{s\in L_m\\s\text{ extends }t}}
+   |\alpha_t f_s-\beta_t g_s|^2
+ \le 2\alpha_t\beta_t\left(f_tg_t-
+     \sum_{\substack{s\in L_m\\s\text{ extends }t}} f_sg_s\right).
+\]
+Indeed, expand the square and bound each sum of squares by its value at $t$. Summing and using (2) bounds $\|Q(f-g-h+k)\|^2$ by $2(b_n-b_\infty)$. This tends to zero and $r_n\to\|Q(f-g)\|$. After scaling by $\max(1,r_n)$, the approximants therefore give the claim for vectors of norm at most one in the algebraic span. Such vectors are dense in the unit ball of $H$.
+\end{proof}
+\section{Interpolation}
+
+Following the form of interpolation in \cite[Section 3]{LR}, let $p_j$ be the norm on $A$ with unit ball
+\[
+ D_j=\overline{\co}\big(2^j W_0\cup 2^{-j}B_A\big),\qquad j\ge1 .
+\]
+This is an equivalent norm for each $j$. Complete $c_{00}(\T)$ in the norm
+\[
+ \|x\|_Y=\left(\sum_{j\ge1}p_j(x)^2\right)^{1/2}
+\]
+to get $Y$. The norm is finite there because $W_0$ absorbs every finite vector. For example, each coordinate vector is a difference of two initial path indicators. Also,
+\begin{equation}
+ \|w\|_Y\le1/\sqrt3\quad(w\in W_0),\qquad \|x\|_A\le 4\|x\|_Y.
+\end{equation}
+Use $p_j(w)\le 2^{-j}$ and $D_1\subseteq 4 B_A$.
+
+\begin{lemma}
+The dual $Y^*$ is separable, the coordinate functionals have dense span in it and $Y^{**}/Y$ is isomorphic to $H$.
+\end{lemma}
+\begin{proof}
+Put $A_j=(A,p_j)$. The diagonal embedding identifies $Y$ with a closed subspace of the $\ell_2$ sum $E$ of the $A_j$. Each component map takes the same value in $A$, since this is true on finite vectors. Every functional on $Y$ extends to $E$ and can there be approximated in norm by functionals on finitely many components, each using finitely many tree coordinates. This proves the dual claims.
+
+The bidual embedding identifies $Y^{**}$ with a closed subspace of the $\ell_2$ sum of $A_j^{**}$. Its elements are diagonal arrays with a common value $x\in A^{**}$, since the component maps to $A$ agree. The map $x\mapsto Qx$ has kernel precisely $Y$ on this subspace. Indeed if $x\in A$, its diagonal belongs to $E$, and $Y^{**}\cap E=Y$ by Hahn--Banach.
+
+For $x$ in the unit ball of $Y^{**}$, its $j$th component belongs to the weak-star closure of $D_j$ and hence to
+\[
+ 2^j(K-K)+2^{-j} B_{A^{**}} .
+\]
+The displayed set is weak-star compact and convex and contains $D_j$. Therefore the distance from $Qx$ to $H$ is at most $2^{-j}$ for every $j$. This gives a bounded injection $Y^{**}/Y\to H$.
+
+Every $w\in K-K$ is the common array of a vector of $Y^{**}$ of norm at most $1/\sqrt3$. Take a weak-star cluster point in $Y^{**}$ of the finite prefix truncations from $W_0$ and use (3). By Lemma 1, each unit vector of $H$ is consequently approximable within $1/2$ by the image of a vector of norm at most $1/\sqrt3$. Apply the scaled assertion to the successive errors. The preimages sum absolutely, proving surjectivity and boundedness of the inverse.
+\end{proof}
+
+\section{Strong regularity}
+
+The following argument is included to explain the regularity step without a transfer theorem. It applies to any separable Banach space $Y$ with $Y^{**}/Y$ isomorphic to a Hilbert space.
+
+First, every bounded sequence in $Y^*$ has a weakly Cauchy subsequence. By separability, pass to a weak-star convergent subsequence and subtract its limit. All weak-star cluster points of the resulting sequence in $Y^{***}$ lie in $Y^\perp$, the dual of $Y^{**}/Y$. On this annihilator the relative weak-star topology is the weak topology of a space isomorphic to a Hilbert space. Indeed the pairings are with $Y^{**}/Y$, which is reflexive.
+
+For any infinite subsequence its compact set of cluster points has a nonempty relatively open subset of arbitrarily small norm diameter. To see this in an equivalent Hilbert norm, take a point with length close to the supremum $R$ on the set. A half-space where the inner product with its unit direction exceeds $R-\eta$ cuts out a nonempty piece of diameter at most $2\sqrt{2R\eta}$ for a sufficiently close choice of point. The case $R=0$ is immediate. Using regularity of the weak-star compact ball in $Y^{***}$, take an open neighborhood of one such point whose closure meets the cluster set only in this piece. Infinitely many terms lie there. Repeat with diameters tending to zero, retaining nested infinite subsequences. A diagonal subsequence has just one cluster point in the compact ball and hence converges there. This is weak Cauchyness in $Y^*$.
+
+Suppose now that some nonempty bounded closed convex $C\subseteq Y$ has all convex combinations of slices of diameter at least $\delta>0$. A slice means a nonempty intersection with an open half-space. The same lower bound holds for convex combinations of nonempty relatively weakly open subsets of $C$. Here is the finite-dimensional reason. Inside each such set take the inverse image in $C$ of an open set under a finite list of functionals. The compact convex closure of the image of $C$ is the closed convex hull of its exposed points. Indeed, maximizing a linear functional plus $\epsilon$ times squared Euclidean norm gives a point exposed by the gradient there, and letting $\epsilon$ decrease gives the assertion by separation. A finite convex combination of exposed points lies in the prescribed open set. Sufficiently small slices about those points still have their combination there. Pull them back to $C$. The singleton image case is immediate.
+
+Starting with $U_\varnothing=C$, construct nonempty relatively weakly open sets $U_s$ indexed by finite strings of signs, nested under extension. At stage $n$ take the equal-weight average of the sets for strings of length $n-1$. Its diameter gives a norm-one functional $f_n$ and two points in each $U_s$ whose average difference evaluated by $f_n$ exceeds $\delta/2$. Shrink about these points to children $U_{s+},U_{s-}$ so that
+\[
+ 2^{1-n}\sum_{|s|=n-1}
+ \left(\inf_{U_{s+}} f_n-\sup_{U_{s-}}f_n\right)>\delta/4 .
+\]
+Also make the oscillation of each $f_1,\ldots,f_n$ on each child at most $2^{-n}$.
+
+On the probability space of independent fair signs $\omega_i$, let $g_n(\omega)$ be the limit of $f_n$ along the nested sets of the path $\omega$. These bounded measurable functions are limits of functions of finitely many signs. The displayed inequality gives
+\[
+ \mathbb E[\omega_n g_n]>\delta/8 .
+\]
+Choose a weakly Cauchy subsequence $f_{n_j}$. On each path take a weak-star cluster point in $Y^{**}$ of points chosen in the successive sets. Its value on every $f_n$ is $g_n(\omega)$. Thus $g_{n_j}$ converges pointwise, and by bounded convergence in $L_2$, to some $g$. But $\mathbb E[\omega_{n_j}g]\to0$ by orthonormality, a contradiction. This proves strong regularity.
+\section{An equivalent unit ball}
+
+Let $\BB_0$ consist of finite vectors $x$ for which some $f,g\in K_0$ satisfy
+\begin{equation}
+  -g\le x\le f,\qquad \|x-(f-g)\|_Y\le1 .
+\end{equation}
+The inequalities between arrays are coordinatewise. Interchanging $f,g$ gives symmetry, and convex combinations of witnesses give convexity. By (3) the set is bounded in $Y$.
+
+For a finite vector $x$ with $\|x\|_Y\le1/4$, form a finite nonnegative array recursively from the bottom of its prefix tree by
+\[
+ a_t=\max\left\{|x_t|,\left(\sum_i a_{ti}^2\right)^{1/2}\right\},
+\]
+using zero off the tree. The squared value is the maximum sum of $|x_s|^2$ on an antichain in the subtree at $t$. Such an antichain can use $t$ or can be assembled in its child subtrees. Hence $\sum_{t\in L_1}a_t^2=\|x\|_A^2\le1$. Taking $f=g=a$ proves (4). The closure $\BB$ of $\BB_0$ in $Y$ therefore contains $\frac14 B_Y$ by density. Its gauge is an equivalent norm, and $X$ denotes $Y$ with this norm. Strong regularity is unchanged, since the weak topology, the slices, closedness and boundedness are unchanged, and the norms are comparable.
+
+At any level $m$, (4) bounds the positive and negative parts separately by the two witnesses. By closure,
+\begin{equation}
+ \|x|_{L_m}\|_2\le\sqrt2\,\|x\|_X\quad(x\in X).
+\end{equation}
+
+\begin{proof}[Proof of the theorem]
+Let $U$ be relatively weakly open and nonempty in $\BB$. Choose $x\in U\cap\BB_0$ with witnesses $f,g$. Fix any $a\in X$ and $\epsilon>0$. Choose $m$ beyond the finite supports in (4) so large that $\|a|_{L_m}\|_2<\sqrt2\,\epsilon$, possible by (3) and finite approximation.
+
+For each of $f,g$ fill unused mass down to level $m$, as follows. Include a formal root of value one. At each old node of positive value, including the root, put the square root of the difference between its squared value and the sum of its old child squares on one fresh child. Carry that value along a new path to level $m$. Skip zero differences. Choose the new paths disjoint for both arrays and outside the prefix closure of the old supports, except for their attachment points. This is possible since every node has infinitely many children. The resulting finite arrays $f',g'$ belong to $K_0$, agree with the old arrays on the old prefix tree, and have disjoint level-$m$ supports with level norms one. In fact, each node before level $m$ now has equality in the child constraint.
+
+Put $x'=x+(f'-f)-(g'-g)$. On new nodes $x'=f'-g'$, and elsewhere the old bounds hold. Also $x'-(f'-g')=x-(f-g)$, so $x'\in\BB_0$. Repeat with fresh paths each time. The resulting sequence converges coordinatewise to $x$ and is bounded in $Y$. By Lemma 2 it converges weakly to $x$. Thus a choice with $x'\in U$ exists. By (5),
+\[
+ \|x'-a\|_X\ge
+ \frac{\|x'|_{L_m}\|_2-\|a|_{L_m}\|_2}{\sqrt2}>1-\epsilon .
+\]
+This holds for every center and every positive $\epsilon$. The center zero gives the upper bound one.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{LR} G. L\'opez-P\'erez and A. Rueda Zoca.
+\emph{Strongly regular Banach spaces with big weakly open subsets in the unit ball}.
+\href{https://arxiv.org/abs/2607.12471v1}{arXiv:2607.12471v1} (2026), Question 3 and Sections 2--4.
+\end{thebibliography}
+\end{document}
