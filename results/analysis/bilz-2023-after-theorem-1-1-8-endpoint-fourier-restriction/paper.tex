@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries Endpoint Fourier restriction at every Hausdorff dimension}\\[5pt]
+Bilz, question following Theorem 1.1.8
+\end{center}
+
+\paragraph{Theorem.}
+For each $d\ge1$ and $0<\alpha<d$ there is a compactly
+supported probability measure $\mu$ on $\R^d$ with
+$\dim_{\rm H}\operatorname{supp}\mu=\alpha$ and
+\[
+            \|\widehat f\|_{L^2(\mu)}
+                  \le C\|f\|_{L^p(\R^d)},\qquad
+          p=\frac{2d}{2d-\alpha},\quad f\in\mathcal S(\R^d).
+\]
+In particular $q=2$ works. No regularity of the support beyond
+the stated dimension is claimed. The scales in the construction
+may be very widely spaced.
+
+Use frequencies in $\Z^d$ on $\T^d=\R^d/\Z^d$, with Haar
+mass one. For a finite vector write
+$P_a(x)=\sum_\xi a_\xi e^{2\pi i \xi\cdot x}$.
+We shall preserve a bound
+\[
+                   \int |P_a|^2\,d\nu\le B\|a\|_p^2               \tag{1}
+\]
+while concentrating $\nu$ on fewer boxes. Here $\|a\|_p$
+uses counting measure. The identity $2d/p'=\alpha$ will
+determine the number of boxes.
+
+\section*{1. Sampling a frequency cube}
+Suppose $\nu$ is a probability satisfying (1). For $N\ge2$,
+write $Q=\{0,\ldots,N-1\}^d$, $M=N^d$, $R=M^{1/p'}$.
+Take $m$ independent points $X_j$ of law $\nu$ with empirical
+probability $\sigma$. On the unit $\ell^p$ ball $A$ supported
+in $Q$, let
+\[
+ Z=\sup_{a\in A}\left|\int |P_a|^2\,d(\sigma-\nu)\right|,
+ \qquad D=\sup_{a\in A}\left(\int|P_a|^2\,d\sigma\right)^{1/2}.
+\]
+We prove the estimate
+\[
+ \E Z\le C\,\frac{R\log(2M)\sqrt{\log(2m)\log(2M)}}{\sqrt m}
+                       \sqrt{B+\E Z}.                             \tag{2}
+\]
+This is a sampling argument using symmetrization and empirical
+approximation of the $\ell^1$ ball. We give the estimates to
+track the powers of $N$.
+
+An independent copy of the sample, Jensen's inequality, and
+swaps of the two observations at each index bound $\E Z$ by
+twice the expectation of $\sup_{a\in A}|Y_a|$ for
+\[
+              Y_a=m^{-1}\sum_j \epsilon_j |P_a(X_j)|^2
+\]
+with independent fair signs. Conditionally on the points let
+$\|a\|_X=\max_j|P_a(X_j)|$. The sign sums have subgaussian
+increments with scale at most $2D\|a-b\|_X/\sqrt m$, by
+factoring the difference of squared moduli and using the
+triangle inequality in empirical $L^2$. This follows also
+by multiplying $\cosh t\le e^{t^2/2}$ over the signs.
+H\"older gives $\|a\|_X\le\|a\|_1\le R$ on $A$.
+
+Let $\mathcal N(u)$ be the covering number of $A$ in this
+seminorm, using centers in $A$. For $0<u\le R$ we have
+\[
+ \log\mathcal N(u)
+  \le C\min\left\{M\log(1+4R/u),
+                (R/u)^2\log(2m)\log(2M)\right\}.                 \tag{3}
+\]
+The first bound follows by volume in real dimension $2M$
+using $\|a\|_X\le R\|a\|_p$. For the second, express any
+$a\in A$ as the expectation of a random atom from
+$0,\pm 2R e_\xi,\pm 2Ri e_\xi$, by decomposing real and
+imaginary parts. The sample average of $l$ atoms approximates
+$a$ in expected $\|\cdot\|_X$ to within
+$CR\sqrt{\log(2m)/l}$ by Hoeffding on the real and imaginary
+parts at the $m$ points and integration of the union bound.
+Taking $l=\lceil C'(R/u)^2\log(2m)\rceil$ gives some
+average within $u/2$. There are at most $(4M+1)^l$
+averages. Move each useful center to an element of $A$
+in its $u/2$ ball. This proves (3).
+
+For completeness take nets at $u_l=R2^{-l}$ starting with
+zero. Telescope $Y_a$ along successive approximations to $a$.
+The distance at a step is at most $3u_l$ and there are at
+most $\mathcal N(u_l)\mathcal N(u_{l-1})$ pairs. The
+subgaussian maximum bound, obtained by a union bound and
+integration, gives
+\[
+ \E_\epsilon\sup_{a\in A}|Y_a|
+ \le\frac{C D}{\sqrt m}
+          \sum_{l\ge1}u_l\sqrt{\log(2\mathcal N(u_l))}.
+\]
+Passage to the limit follows from continuity at the finitely
+many sample points. Use the second estimate of (3) through
+$\lceil\log_2 M\rceil$, costing at most
+$CR\log(2M)\sqrt{\log(2m)\log(2M)}$ in the sum.
+The remaining terms are bounded by
+$CR\sqrt M\sum_{l>\lceil\log_2 M\rceil}2^{-l}\sqrt{l+1}$,
+which fits the same bound. Since $D^2\le B+Z$, taking
+expectations proves (2).
+
+Now choose $m=\lceil N^\alpha\log^8(2N)\rceil$.
+The coefficient of $\sqrt{B+\E Z}$ in (2) tends to zero
+because $R^2=N^\alpha$. For bounded $B$ solving the
+quadratic inequality gives $\E Z=o(1)$. Given $\eps>0$,
+for all sufficiently large $N$ there is a realization with
+points in $\operatorname{supp}\nu$ and
+\[
+            \int|P_a|^2\,d\sigma\le (B+\eps)\|a\|_p^2             \tag{4}
+\]
+for every vector supported in $Q$. This also holds on
+\emph{every translate} of $Q$ by modulation.
+
+\section*{2. Passing to all frequencies with compact boxes}
+Use the product Fej\'er kernel
+\[
+                 K_N(x)=N^{-d}\left|\sum_{\xi\in Q}
+                                          e^{2\pi i\xi\cdot x}\right|^2 .
+\]
+For an arbitrary finite vector the identity
+\[
+  \int|P_a|^2\,d(K_N*\sigma)=
+       N^{-d}\sum_{l\in\Z^d}\int |P_{a{\bf1}_{Q+l}}|^2\,d\sigma      \tag{5}
+\]
+holds by expanding both sides. A pair of frequencies occurs
+in as many translates as the overlap of $Q$ with its shift
+by their difference. By (4), the right side is at most
+$(B+\eps)\|a\|_p^2$. Indeed
+$\|a{\bf1}_{Q+l}\|_p^2\le\|a\|_p^{2-p}\|a{\bf1}_{Q+l}\|_p^p$
+and each frequency occurs $N^d$ times. Convolution with
+any further probability preserves this inequality, since
+translation multiplies coefficients by phases.
+
+To localize in space let $U_s$ denote normalized Lebesgue
+measure on the centered cube of radius $s$ in the maximum
+norm. Write $a_N=\log(2N)/N$ and $s_N=\log^2(2N)/N$.
+The mass of $K_N$ outside the cube of radius $a_N$ tends to
+zero. Indeed each one-dimensional factor is bounded by
+$1/(4N|x|^2)$ for $0<|x|\le1/2$. On the cube of radius
+$s_N$, the density of $U_{s_N+a_N}*K_N$ is at least
+$(1-o(1))(2(s_N+a_N))^{-d}$. Consequently, as measures,
+\[
+                 U_{s_N}\le (1+o(1))U_{s_N+a_N}*K_N .
+\]
+Thus $\nu'=U_{s_N}*\sigma$ satisfies (1) with constant
+$(1+\eps)(B+\eps)$ for all sufficiently large $N$.
+Its support lies in at most $m$ cubes of radius $s_N$
+centered on the preceding support.
+
+\section*{3. Dimension and restriction}
+Start with normalized volume on $[1/4,3/4]^d$.
+Parseval and $p<2$ give (1) with $B=2^d$.
+Repeat the construction with $\eps_j=2^{-j}$ for $j\ge1$.
+Choose $N_j$ so large that all conclusions hold and the
+radii $s_j=s_{N_j}$ decrease by at least a factor of two
+at each step, starting with $s_1<1/16$. The constants
+in (1) stay bounded by a fixed $B_*$ since $\sum\eps_j<\infty$.
+All supports stay in the interior of the unit cube. Take
+any weak limit along a subsequence. It is a probability
+$\mu$ satisfying (1) by continuity of each polynomial.
+
+At stage $j$ the subsequent supports, including the limit
+support, lie in the closed cubes with the same centers
+and radii $\sum_{i\ge j}s_i\le2s_j$. Their number is at
+most $\lceil N_j^\alpha\log^8(2N_j)\rceil$. For each
+$\beta>\alpha$ the sum of their diameters to power $\beta$
+tends to zero. This gives the upper dimension bound.
+
+Conversely, center a Dirichlet polynomial with all $N^d$
+frequencies of $Q$ at any point $x$. Its modulus is at
+least $N^d/2$ in a cube of radius $1/(10dN)$ around $x$,
+by the real parts after centering. Equation (1) gives
+\[
+        \mu\big(x+[-1/(10dN),1/(10dN)]^d\big)
+           \le 4B_* N^{2d/p-2d}=4B_*N^{-\alpha}.
+\]
+Choosing comparable integer scales gives the same power
+bound on all small balls. Summing over any cover gives
+Hausdorff dimension at least $\alpha$.
+
+Finally for a Schwartz function use
+\[
+ \widehat f(x)=\int_{[0,1)^d} e^{-2\pi i t\cdot x}
+             \sum_{l\in\Z^d} f(l+t)e^{-2\pi i l\cdot x}\,dt .
+\]
+Minkowski, (1) and H\"older on the unit cube give
+\[
+ \|\widehat f\|_{L^2(\mu)}
+   \le\sqrt{B_*}\int_{[0,1)^d}
+              \left(\sum_l |f(l+t)|^p\right)^{1/p}dt
+   \le\sqrt{B_*}\|f\|_{L^p(\R^d)} .
+\]
+The series converge absolutely by rapid decay. This proves
+the endpoint assertion.
+
+\paragraph{Source.}
+C. Bilz, \href{https://etheses.bham.ac.uk/id/eprint/13425/7/Bilz2023PhD.pdf}
+{On the regularity of Fourier transforms and maximal functions},
+University of Birmingham, Theorem 1.1.8 and the question on page 11.
+The proof uses the empirical method for covering an $\ell^1$
+ball and a dyadic chaining estimate, with the estimates above
+included for this application.
+\end{document}
