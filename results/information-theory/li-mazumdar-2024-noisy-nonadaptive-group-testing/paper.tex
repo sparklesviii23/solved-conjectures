@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\len}[1]{\left\lVert #1\right\rVert_2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Noisy nonadaptive group testing with linear time in the test count}\\[4pt]
+Li--Mazumdar, general binary symmetric channel question \quad / \quad 159
+\end{center}
+
+\paragraph{Theorem.}
+Let the defective set be uniform of known size $k=\Theta(n^\theta)$,
+$0<\theta<1$, and let independent flips corrupt OR tests with fixed
+probability $\rho\in(0,1/2)$. There is a randomized nonadaptive scheme
+with $O(k\log n)$ tests, at most $O(k\log n)$ decoding operations on
+every input, and error $o(1)$. The word RAM has $O(\log n)$-bit words
+and random access to prepared design tables and outcomes. Construction
+time is separate. All constants may depend on the fixed noise rate.
+
+\paragraph{Blocks.}
+Put $L=64\lceil\log_2 n\rceil$, $b=\lceil 16k/L\rceil$.
+Work for sufficiently large $n$. Divide the items into $b$ fixed blocks
+of sizes differing by at most one. A union bound over $L$ positions in
+a block of size at most $2n/b$ shows that the probability of any block
+having more than $L$ defectives is at most
+$b(2ek/(bL))^L=o(1)$. Conditional on any fixed vector of counts not
+exceeding $L$, positions within each block are uniform and independent
+between blocks. We use $O(L^2)$ tests per block.
+
+The construction uses three separate sets of tests. Two provide labels
+on a binary tree and confirm individual items. The third detects whether
+a proposed subset of the true items is complete. All of these tests
+are fixed before seeing any result.
+
+\section*{1. A check for remaining items}
+We first construct a fixed transition graph used in all blocks.
+Let $W=2^{24}L$ and $d=2^{14}$. On $W$ states take a directed
+multigraph that is the union of $d$ permutations, and let $P$ choose
+one permutation uniformly. With probability $1-o(1)$ over independent
+uniform permutations, the following holds for all sets $U,V$ of size
+at most $L$:
+\[
+                 \|1_U P1_V\|_{2\to2}\le 1/16.                    \tag{1}
+\]
+Here the indicators denote diagonal projections. To prove this, use
+left and right copies of the states. For subsets of total size $v\le2L$
+the probability that some pair has at least $8v$ internal edges is at
+most
+\[
+ {2W\choose v}{dv\choose 8v}(v/W)^{8v}
+       \le \left[\frac{2eW}{v}
+                    \left(\frac{edv}{8W}\right)^8\right]^v .
+\]
+Indeed select the outgoing permutation slots; sampling without replacement
+within each permutation only decreases the probability of all hits.
+The bracket is below $1/2$ throughout and tends to zero for fixed $v$,
+so the sum is $o(1)$. In each induced bipartite graph successively
+remove a vertex of degree at most $16$ and direct the remaining incident
+edges away from it. Splitting the original adjacency matrix by these two
+orientations gives two matrices each of norm at most $\sqrt{16d}$,
+by the row and column sum bounds. Division by $d$ proves (1).
+
+Condition on a graph satisfying (1). Give every item an independent
+length-$L$ list of states from a stationary walk on this graph, with
+uniform initial vertex. At each time and state test the set of items
+in this block visiting that state at that time. Repeat each test a
+constant odd number of times so its majority is wrong with probability
+at most $p=2^{-160}$. This is possible by the independent noise model.
+These tests use $O(WL)$ results per block.
+
+For a proposed subset of the true defectives, mask (set to zero) the
+entries on their walks. Compute the maximum number of positive
+unmasked entries along any length-$L$ walk. Start with the first column
+and at each state add the current bit to the maximum previous value
+over its predecessors. Report incomplete if the maximum is at least
+$L/8$. This costs $O(WdL+L^2)=O(L^2)$ operations including masking,
+by reading the stored walks of at most $L$ proposed items.
+
+With probability $1-o(1)$ these decisions are correct simultaneously
+for all subsets of the true support in all blocks. For each defective
+item condition on all the other defective walks. Their states in its
+block give sets of size at most $L$ at each time. The probability of
+hitting these sets at $3L/4$ or more times is at most
+\[
+                         2^L(1/16)^{L/2-1}.
+\]
+Indeed for any prescribed set of at least $3L/4$ hit times there are
+at least $L/2-1$ adjacent pairs of hits. In the matrix product for the
+probability, project at the prescribed times. Consecutive hits contribute
+a factor at most $1/16$ each by (1), since projections can be duplicated;
+all other transitions are contractions. The uniform start and final
+ones vector have product of norms one. Take the union over time sets.
+Thus, except with this probability, the item has at least $L/4$
+positions unshared with every other defective. At least $L/8$ remain
+positive except with probability at most $2^L p^{L/8}$. These positions
+work for every proposed subset missing that item. If the proposed
+subset is complete, only noise on empty tests can score. There are at
+most $Wd^{L-1}$ walks, so the false alarm probability is at most
+$Wd^{L-1}2^L p^{L/8}$ per block. All bounds sum to $o(1)$ over items
+and blocks by the choices of constants. No union bound over histories
+of the decoder is required.
+
+\section*{2. Tree labels and individual confirmations}
+In a block use a complete binary tree of depth $D=\lceil\log_2 m\rceil$
+for $m$ items, padding with empty leaves. A vertex is true if its
+subtree contains a defective. At any positive depth there are at most
+$L$ true vertices. In one row of tests, hash all vertices at this
+depth independently and uniformly to $8L$ bins and test the union of
+the items in each bin. For a fixed true vertex its bin is positive
+with probability $1-\rho$. For an empty vertex this probability is at
+most $\rho+(1-2\rho)/8$ by the union bound. Independent rows and
+majority therefore give error at most $p$ with a constant number
+of rows. Use independent designs and noise at different depths.
+Write the label as $+1$ for positive and $-1$ otherwise. On any fixed
+path, labels are independent conditional on the support. No independence
+between vertices at one depth will be needed.
+
+Put $h=\lceil 40\log_2 L\rceil$, which is below $D$ for all sufficiently
+large $n$ since $\theta<1$. Use $O(\log L)$ rows at each depth through
+$h$ to give individual error at most $L^{-90}$ there (also at most $p$
+for large $n$). At the leaves use a separate $O(L)$ rows for confirmation
+with individual error at most $2^{-L}$. This is in addition to the
+ordinary leaf label. Thus every confirmation is correct simultaneously
+except with probability $o(1)$. The row counts use the exponential
+binomial tail bound at a fixed positive gap from $1/2$.
+All tree tests cost $O(L(D+h\log L+L))=O(L^2)$ per block.
+A label costs the number of its rows in word operations, since the
+bin index is stored for each vertex and row.
+
+\section*{3. Search and its cost on a typical block}
+For the work analysis use ideal confirmations and the exact predicate
+that the set already found in a block is complete. This analytic
+replacement leaves the ordinary tree labels random. The real decoder
+agrees with it until a budget is exhausted on the simultaneous success
+events above.
+
+First traverse the tree to depth $h$, retaining a child only if its
+label is positive. At each retained depth-$h$ root run the following
+search until one defective is confirmed there or the queue empties.
+Start with just that root, of score zero. Pop the largest score,
+adding both children with their parent's score plus their own label,
+or confirming the item at a leaf. Use a fixed order for ties.
+A padded leaf is known to be empty. Stop this first phase after
+$L^{10}$ word operations in the block if necessary, keeping any
+confirmed items. Check completeness by Section 1.
+
+Call the preliminary event good if all labels through depth $h$ are
+correct and all defectives have distinct depth-$h$ roots. Its failure
+probability conditional on the block count is $O(L^{-38})$:
+there are at most $4L^{40}$ early labels, and the collision probability
+per pair of real positions is at most $4/2^h$ even with padding.
+On this event the early traversal costs $O(Lh\log L)$ and each retained
+root has exactly one defective.
+
+For use in both searches let $S_a^-$ be the score on any prescribed
+segment of $a$ empty vertices and $S_j^+$ the score on a prescribed
+segment of $j$ true vertices in the block, conditional on its full
+support. Each segment follows a path. Even for overlapping depths,
+\[
+                 \Prob(S_a^-\ge S_j^+)\le \gamma^{a+j},
+               \qquad \gamma=(2\sqrt p)^{1/2}<1/16 .              \tag{2}
+\]
+An empty segment of length zero has score zero, and similarly for a
+true segment. Apply the exponential Markov inequality and Cauchy--Schwarz
+to the two factors, with $\exp(2\lambda)=p^{-1/2}$. The one-label
+exponential moment at $2\lambda$ for an empty label or the negative
+of a true label is bounded by $2\sqrt p$. Independence along each
+segment proves (2).
+
+In a one-defective search, a popped empty vertex whose path split
+from the true path at depth $r$ and then used $a$ empty vertices
+must have beaten or tied a waiting true prefix strictly below $r$.
+Indeed its common ancestor was already expanded, and a true prefix
+remains in the queue until success. Subtract the common score.
+By (2) and summation over the possible true lengths $j\ge1$, its
+probability of being popped is at most $2\gamma^a$.
+The same estimates hold on fixing the support and good early labels
+because all these segments are deeper. At each $r$ there are at most
+$2^a$ possible such vertices for each $a$. By the $L^2$ triangle
+inequality for their indicator variables, the $L^2$ norm of the
+number popped for this $r$ is bounded by
+$\sum_{a\ge1}2^a\sqrt{2\gamma^a}=O(1)$.
+For popped empty leaves, $a=D-r$; summing the same terms over $r$
+bounds their total $L^2$ norm by a constant per search.
+Thus including the true path and $O(L)$ per confirmation, the
+uncapped work has $L^2$ norm $O(L)$ per root and $O(L^2)$ per good
+block. Here $L^2$ norm means root mean square over the randomness.
+
+Use integer score buckets on $[-D,D]$. The maximum occupied index
+can increase by at most one per pop, so the total downward scanning
+cost is linear in the pops plus $O(D)$ initialization per search.
+The good-block probability of exhausting the first phase budget is
+$O(L^{-16})$ by the second moment bound. Bad preliminary events cost
+at most $L^{10}$ each in that phase. Consequently its expected work
+per block is $O(L^2)$ and the probability of needing the second phase
+is $O(L^{-16})$.
+
+\section*{4. A search that allows collisions}
+If the block is incomplete, start again with the entire tree. The
+priority of a vertex is the maximum of zero and the negatives of all
+segment sums on its root path, omitting the root label. Pop the
+\emph{smallest} priority, expanding both children or checking a leaf.
+Keep the previously found items and test completeness upon each new
+discovery. Stop when complete. The priority is computed in constant
+extra time from the running score, largest prefix score including zero,
+and previous priority. It never decreases along a path. Integer buckets
+from zero through $D$ therefore take linear total time in the number
+of pops plus $O(D)$. This search can eventually visit every leaf.
+
+Bound its work by considering even a run that starts with no items
+found and stops just after all true leaves have been popped. For an
+empty block take this work to be zero. Otherwise let $H$ be the
+largest priority along any true path. Up to the last needed discovery
+some true path has a waiting vertex, so no popped priority exceeds
+$H$. For an empty vertex whose last true ancestor is $a$ edges above
+it, its all-empty suffix must have score at least $-H$. The latter
+is the minimum of zero and the scores of at most $LD^2$ true segments.
+For a fixed support, (2) and the union bound give probability at most
+$(1+LD^2)\gamma^a$ of popping that vertex. There are at most
+$(1+LD)2^a$ candidates at such a distance. Therefore the root mean
+square of the number of empty pops is at most
+\[
+        (1+LD)\sqrt{1+LD^2}\sum_{a\ge1}2^a\gamma^{a/2}
+                              =O(L^{7/2}).
+\]
+There are only $1+LD$ true vertices. Counting even $O(L)$ per
+pop and $O(L^2)$ per newly confirmed defective for the completeness
+check gives a root mean square work bound $O(L^{9/2})$.
+A partial initial list cannot increase this upper estimate:
+the order of pops is independent of the confirmations until stopping,
+and successful discoveries number at most $L$.
+
+This estimate was unconditional on needing the second phase.
+Cauchy--Schwarz with its invocation probability gives expected extra
+work $O(L^{9/2}L^{-8})$ per block, even though the same labels are
+reused. The first phase cap and the last bound give a second moment
+of at most $O(L^{20})$ for total block work including checks.
+
+\section*{5. Global cap and success probability}
+Conditional on the permitted vector of block counts and on a fixed good
+graph, the ideal block workloads are independent. In particular no
+conditioning on simultaneous success of all noisy decisions was needed
+for the work estimates. They have expectations bounded by $C L^2$ for
+a fixed constant $C$. By Chebyshev's inequality, the chance that the
+sum exceeds $2CbL^2$ is $O(L^{16}/b)=o(1)$, since $k$ grows as a
+positive power of $n$. The constants can be enlarged to include
+initialization and bookkeeping.
+
+Run the real decoder with this global cap and report failure if it is
+exceeded or if more than $L$ items are claimed in any block.
+Each block operates on its own tables. A list of confirmed items can
+be checked for duplicates by scanning at most $L$ entries. Only touched
+queue records need be allocated; all indices and scores fit in a constant
+number of words. The graph, independent walks and bin assignments may
+all be stored in polynomial space, with no search for a good graph
+required in the decoder. A random union of permutations is used once
+in the design. For the simultaneous events of correct confirmations
+and correct completeness checks the real decisions coincide with the
+ideal ones up to the cap. The probability of a bad graph, an excessive
+block count, any of these decision errors or an excessive ideal workload
+is $o(1)$ by the preceding bounds. This proves the claimed exact recovery
+with both budgets $O(bL^2)=O(k\log n)$.
+
+\medskip\noindent X. Li and A. Mazumdar,
+\emph{Noisy Nonadaptive Group Testing with Binary Splitting: New Test
+Design and Improvement on Price-Scarlett-Tan's Scheme}, Section 2.1
+and the general noise question. \url{https://arxiv.org/abs/2410.14566}.
+\end{document}
