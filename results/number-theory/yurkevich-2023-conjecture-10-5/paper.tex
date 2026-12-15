@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\title{The minimal number of diagonal variables\\for the generalized Ap\'ery sums}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A positive Laurent polynomial gives a period on a complex torus.
+Its variation about the positive critical value is a real level-set
+integral. In logarithmic coordinates the latter has growth of exact
+degree $d-1$ in the logarithm, where $d$ is the dimension of the torus.
+The local monodromy bound of Harder and Kramer-Miller then gives the
+required lower bound for rational diagonals.
+\end{abstract}
+
+\section{The diagonal and the result}
+Write $\mu(f)$ for the minimum number of variables of a rational
+function over $\Q$ regular at the origin whose Taylor series has
+diagonal $f$. A diagonal keeps the coefficients in which all exponents
+are equal and records the common exponent as the exponent of $t$.
+
+\begin{theorem}\label{main}
+For every pair of positive integers $a,b$,
+\[
+ A_{a,b}(t)=\sum_{n\ge0} t^n\sum_{k=0}^n
+        \binom nk^a\binom{n+k}k^b
+ \qquad\text{satisfies}\qquad \mu(A_{a,b})=a+b.
+\]
+\end{theorem}
+This is the positive-parameter case of Yurkevich's Conjecture 10.5
+\cite{y}. See also \cite[Section 5.3]{bss} for the finite range
+$a+b\le10$ and an earlier upper bound.
+
+Put $d=a+b-1$. Use $a-1$ variables $x_i$ and $b$ variables $y_j$,
+and set $X=\prod_i x_i$, $Y=\prod_j y_j$, $U=\prod_i(1+x_i)$,
+$V=\prod_j(1+y_j)$, with empty products equal to one. Define
+\[
+ P=UV\left(1+\frac{V}{XY}\right).
+\]
+Expanding the last factor in $P^n$, the term indexed by $k$ gives
+$\binom nk$ times the coefficient of $(XY)^k$ in $U^n V^{n+k}$.
+Hence
+\[
+ A_{a,b}(t)=\sum_{n\ge0}\CT(P^n)t^n
+   =\Diag\left(\frac{1}{1-zXYP}\right).
+\]
+Here $\CT$ denotes the constant term in all $d$ variables. The
+denominator is polynomial with constant term one, giving $d+1$
+variables including $z$.
+
+The support of $P$ contains $0$, each standard basis vector $e_i$
+of $\R^d$, and $-\mathbf 1=(-1,\ldots,-1)$. All its nonzero
+coefficients are positive. We prove the matching lower bound under
+just these support and positivity hypotheses.
+
+\section{The monodromy bound used below}
+Let $f$ be the diagonal of a rational power series in $m\ge2$ variables
+over $\Q$. We use the local monodromy bound of Harder and Kramer-Miller
+\cite[Theorem 2.5 and Corollary 2.6]{hk}. For the minimal differential
+equation of $f$, the size of a Jordan block of local monodromy at zero
+is at most $m-1$. Their diagonal grade counts the variables minus one.
+In particular, on a small positive interval every solution has a
+convergent expansion in fractional powers of $t$ and $\log t$ with
+logarithmic degree at most $m-2$. Here one uses the regular singular,
+quasi-unipotent form of the geometric differential equation, as in
+the proof of their theorem. Explicitly, after a finite ramification
+the monodromy is unipotent. If its largest block has size $k$, the
+exponential of its logarithm times the local logarithmic coordinate
+divided by $2\pi i$ is a polynomial of degree at most $k-1$ in that
+coordinate. Removing this factor gives a single-valued meromorphic
+matrix by regular singularity.
+
+Consequently any solution that grows at most polynomially in
+$\log(1/t)$ on this interval is $O((1+\log(1/t))^{m-2})$.
+Indeed a nonzero leading term with negative fractional exponent,
+after collecting equal powers, would violate the growth assumption.
+This bound applies to differences of continuations as well as to the
+initial solution. For $m=1$ the diagonal itself is rational, so it
+has no nonzero variation.
+
+\section{The positive critical point}
+Write $P(w)=\sum_{\alpha\in S} c_\alpha w^\alpha$, $c_\alpha>0$,
+with the support specified above. For $u\in\R^d$ put
+$Q(u)=P(e^{u_1},\ldots,e^{u_d})$. Its Hessian is positive definite
+since $S$ spans $\R^d$. For unit $\omega$ define
+$h(\omega)=\max_{\alpha\in S}\alpha\cdot\omega$. This is uniformly
+positive since the origin is in the interior of the simplex with
+vertices $e_1,\dots,e_d,-\mathbf 1$. Thus $Q$ is proper and has a
+unique minimum at some $u_*$, of value $M>0$.
+For $w>M$ put
+\[
+ D(w)=\frac{d}{dw}\vol\{u\in\R^d:Q(u)\le w\}.
+\]
+This is positive and real analytic. In each direction from $u_*$,
+the radius of the level $w$ is real analytic in $w$ with positive
+derivative by strict convexity. Compactness of the sphere permits
+local analytic integration of the radial volume formula, by the
+analytic implicit function theorem with parameters.
+
+With $f(t)=\sum_{n\ge0}\CT(P^n)t^n$, the torus integral for $|t|<1/M$
+is
+\[
+ f(t)=\frac{1}{(2\pi)^d}\int_{[-\pi,\pi]^d}
+       \frac{d\theta}{1-tQ(u_*+i\theta)}.
+\]
+Only $\theta=0$ modulo $2\pi$ can give $Q(u_*+i\theta)=M$:
+the constant and all the $e_i$ terms force equality of their phases.
+
+\begin{lemma}\label{var}
+Write $s=1/t-M$. For $s>0$ sufficiently small the change in $f$
+after a positive circuit about $s=0$ is
+\[
+                c_d(M+s)D(M+s)
+\]
+for a constant $c_d\ne0$. This expression continues along the whole
+positive $s$-axis.
+\end{lemma}
+\begin{proof}
+Choose real analytic Morse coordinates, extended holomorphically,
+\[
+ u=u_*+\phi(z),\qquad Q(u)=M+z_1^2+\cdots+z_d^2,\qquad
+ J(z)=\det\phi'(z),\quad J(0)>0.
+\]
+For example, write the quadratic remainder as a symmetric analytic
+matrix between two copies of $u-u_*$. The matrix is positive
+definite at zero, so its local analytic square root gives such a
+coordinate by the inverse function theorem. With surface measure
+$d\sigma$ on the unit sphere put
+\[
+ G(v)=\int_{S^{d-1}} J(\sqrt v\,\omega)\,d\sigma(\omega).
+\]
+Odd terms integrate to zero, so $G$ is holomorphic near zero and
+$G(0)>0$. For $d=1$ the sphere has two points with counting measure.
+Real polar coordinates give, for small $s>0$,
+\begin{equation}\label{density}
+                 D(M+s)=\tfrac12 s^{d/2-1}G(s).
+\end{equation}
+All the small real sublevel set is in the chart by properness and
+uniqueness of the minimum.
+
+We detail the corresponding integration on the imaginary slice.
+In $z$ coordinates the torus near the critical point is
+$z=iL\theta+O(|\theta|^2)$, with $L=\phi'(0)^{-1}$ real of positive
+determinant. Restrict to $|L\theta|\le R$ for small $R$ and deform
+this patch linearly to $z=iL\theta$. Along the deformation
+\[
+       \Re\sum z_j^2\le -|L\theta|^2/2.
+\]
+Thus for $s>0$ the integrand has no pole on the deformation. The side
+swept by the boundary contributes a function holomorphic in $s$ at
+zero by the same strict bound there. The rest of the original torus
+also contributes a holomorphic function by the phase condition.
+Stokes' theorem for the holomorphic top form therefore leaves, modulo
+holomorphic terms, precisely
+\[
+  \frac{M+s}{2(2\pi)^d}
+       \int_0^{R^2} \frac{v^{d/2-1}G(-v)}{s+v}\,dv.
+\]
+Indeed the form in $z$ has numerator $J(z)\,dz_1\cdots dz_d$ with
+normalization $(2\pi i)^{-d}$, and on $z=i r\omega$ the factors
+$i^d$ cancel. The substitution is $v=r^2$.
+
+Replace $G(-v)$ by $G(s)$. The difference divided by $s+v$ is
+holomorphic for small $s,v$, so the removed integral is holomorphic
+at zero. For $\alpha=d/2-1$ set
+$I_\alpha=\int_0^{R^2}v^\alpha/(s+v)\,dv$. Increasing $\alpha$ by one
+multiplies $I_\alpha$ by $-s$ modulo a constant. The base cases are
+\[
+ I_0=\log(R^2+s)-\log s,\qquad
+ I_{-1/2}=\frac{2}{\sqrt s}\arctan\frac{R}{\sqrt s}
+          =\frac{\pi}{\sqrt s}+\text{a holomorphic term}.
+\]
+Thus the change is a nonzero constant times $s^\alpha$ in both
+parities. Equation \eqref{density} proves the assertion near zero.
+Real analyticity of $D$ gives the continuation along $s>0$.
+\end{proof}
+\section{Growth at the other end of the positive interval}
+Let $L=\log w$ and let $r=r(L,\omega)$ be the radius from $u_*$
+at level $w$. Put $B(r,\omega)=\log Q(u_*+r\omega)$. Uniformly for
+$r\ge0$ and all directions,
+\[
+ B(r,\omega)=r h(\omega)+O(1).
+\]
+Indeed the largest exponential gives a lower bound using the smallest
+of the positive coefficients $c_\alpha e^{\alpha\cdot u_*}$, and
+their sum gives the upper bound. In particular $r/L\to1/h(\omega)$
+uniformly as $L\to\infty$. Moreover $\partial_r B$ is the weighted
+mean of the slopes $\alpha\cdot\omega$, so for each fixed direction
+it tends to $h(\omega)$. This derivative is nondecreasing since its
+derivative is the weighted variance. It is bounded below for all large
+$r$, uniformly in direction, by the secant slope
+$(B(r,\omega)-B(0,\omega))/r\ge\min h-O(1/r)$.
+Differentiating the volume in polar coordinates and using dominated
+convergence now gives
+\[
+ \lim_{w\to\infty}\frac{wD(w)}{(\log w)^{d-1}}
+ =\lim_{L\to\infty}\int_{S^{d-1}}
+     \frac{(r/L)^{d-1}}{\partial_r B(r,\omega)}\,d\sigma(\omega)
+ =\int_{S^{d-1}}h(\omega)^{-d}\,d\sigma(\omega)>0 .
+\]
+
+\begin{proof}[Proof of Theorem \ref{main}]
+The variation in Lemma \ref{var} is a difference of solutions of
+the minimal differential equation of $A_{a,b}$. The circuit can be
+taken sufficiently small to avoid all other singular points. The
+expression in that lemma remains a solution all the way to a
+punctured neighborhood of $t=0$ on the positive ray: clear the
+denominators of the equation and use analytic continuation along
+the interval. This also handles any intervening zeros of the leading
+coefficient. With $w=1/t$ its growth has nonzero leading term
+a constant times $(\log(1/t))^{d-1}$ by the limit just proved.
+The nonzero variation rules out one variable, including for $d=1$.
+For any representation with $m\ge2$ variables, the bound in Section 2
+implies $m-2\ge d-1$. Thus $m\ge d+1=a+b$. The explicit diagonal
+in Section 1 gives equality.
+\end{proof}
+
+\begin{thebibliography}{3}
+\bibitem{y} S. Yurkevich, \emph{Integer sequences, algebraic series
+and differential operators}, doctoral thesis, University of Vienna,
+2023, Conjecture 10.5, p.~167.
+\url{https://homepage.univie.ac.at/herwig.hauser/Publications/yurkevich\%20dissertation\%202023.pdf}.
+\bibitem{bss} A. Bostan, B. Salvy and M. F. Singer,
+\emph{On deciding transcendence of power series}, Section 5.3.
+\url{https://singer.math.ncsu.edu/papers/BSS.pdf}.
+\bibitem{hk} A. Harder and J. Kramer-Miller, \emph{The diagonal
+and Hadamard grade of hypergeometric functions}, 2025,
+Definition 1.1, Theorem 2.5 and Corollary 2.6.
+\url{https://arxiv.org/abs/2504.10354v1}.
+\end{thebibliography}
+\end{document}
