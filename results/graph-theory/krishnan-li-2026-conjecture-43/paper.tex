@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=0.97in,vmargin=0.81in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Local vertex connectivity of friends-and-strangers graphs with a star}
+\author{On Conjecture 43 of Krishnan and Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $G=\mathrm{FS}(X,\mathrm{Star}_n)$ be connected. For distinct
+configurations $\sigma,\rho$ the maximum number of internally
+vertex-disjoint paths between them equals
+$\min\{\deg_G(\sigma),\deg_G(\rho)\}$.
+\end{theorem}
+
+Each move exchanges the center of the star with a leaf at an adjacent
+position in the simple graph $X$. We use the position of the center,
+called the type in \cite[Section 4]{KL}. The proof applies a
+minimum-cut argument to a bipartite contraction.
+
+\begin{lemma}\label{bi}
+Let $L$ be a finite connected simple bipartite graph with an edge.
+Suppose a group of automorphisms preserving the two sides acts
+transitively on each side. Then deleting fewer than $\delta(L)$
+vertices leaves a connected graph.
+\end{lemma}
+\begin{proof}
+Suppose instead that a minimum separating set has size
+$\kappa<\delta(L)$. For a vertex set $U$ write $N(U)$ for its
+external neighborhood and $U^*$ for the vertices outside $U\cup N(U)$.
+A fragment is a nonempty $U$ with $U^*\ne\varnothing$ and
+$|N(U)|=\kappa$. Its exterior $U^*$ is also a fragment, by
+minimality of $\kappa$. Let $A$ be a smallest fragment.
+It is connected since each of its components would also be a fragment.
+
+We include the relevant facts about smallest fragments. The function
+$|N(U)|$ is submodular. Indeed the size of the closed neighborhood
+is a union-size function and we subtract $|U|$. Hence if fragments
+$U,V$ meet and $U^*\cap V^*\ne\varnothing$, their intersection
+and union are fragments. Both have neighborhood size at least
+$\kappa$, and their sum is at most $2\kappa$.
+
+Distinct smallest fragments $A,B$ are disjoint. Otherwise the
+preceding observation forces $A^*\cap B^*=\varnothing$.
+The external neighborhood of $A\cap B$ is contained in
+\[
+ (A\cap N(B))\ \cup\ (N(A)\cap N(B))\ \cup\ (N(A)\cap B).
+\]
+Its size is at least $\kappa=|N(A)|$ since $A^*$ is nonempty.
+Canceling the common terms gives
+$|A\cap N(B)|\ge|N(A)\cap B^*|$. Thus
+\[
+ |B^*|=|A\cap B^*|+|N(A)\cap B^*|
+ \le |A\cap B^*|+|A\cap N(B)|<|A|,
+\]
+contrary to the choice of $A$.
+
+A singleton cannot be a fragment since $\kappa<\delta(L)$.
+So $A$ contains an edge, and its translates cover both sides.
+They form a partition by disjointness. Take another translate $B$
+adjacent to $A$. At least one of $A\cap B^*$ and $B\cap A^*$
+is empty. Otherwise the intersection rule applied to $A,B^*$
+would give a smaller fragment, since adjacency makes $A\cap B^*$
+proper in $A$ and $B\subseteq(B^*)^*$. Hence one translate is
+contained in the external neighborhood of the other, and
+$|A|\le\kappa$.
+
+Finally take an edge in $A$. Its two endpoints have disjoint
+neighborhoods in $L$, both contained in $A\cup N(A)$. Therefore
+$2\delta(L)\le |A|+\kappa\le2\kappa$, a contradiction.
+\end{proof}
+
+\section*{Fixing the center position}
+
+The result is immediate for $n\le2$. Assume $n\ge3$.
+Connectivity of $G$ implies connectivity of $X$ by tracking the
+center. Moreover $X-x$ is connected for every vertex $x$.
+If there were two components, consider any walk of moves beginning
+and ending with the center at $x$. Each excursion between consecutive
+visits to $x$ takes place in $x$ and a single component of $X-x$.
+It preserves the set of leaf labels in that component because the
+center returns to $x$. Exchanging labels across two components
+would then be impossible, contrary to connectivity of $G$.
+
+Fix $x$ and let $F_x$ be the configurations with center at $x$.
+They have degree $d_x=\deg_X(x)$. Contract each component of
+$G-F_x$ to one vertex and discard loops and multiple edges. The
+result $L_x$ is a connected bipartite graph with sides $F_x$ and
+the components of $G-F_x$. Permutations of the leaf labels act
+transitively on $F_x$. They also act transitively on the other
+side. Indeed every such component has a configuration of each
+center position $z\ne x$: move the center along paths in $X-x$.
+Two configurations with the same center position are related by a
+permutation of the leaf labels.
+
+Within any component of $G-F_x$ the label at $x$ stays fixed.
+Thus the $d_x$ moves from any member of $F_x$ lead to different
+components, since they put different labels at $x$. Conversely, in
+any component choose for each neighbor $z$ of $x$ a configuration
+with center at $z$ and move it to $x$. The resulting configurations
+in $F_x$ are distinct, since the former label at $x$ now occupies
+the respective position $z$. Consequently $\delta(L_x)=d_x$.
+
+If a set $S$ of fewer than $d_x$ vertices of $G$ is deleted, mark
+in $L_x$ every deleted member of $F_x$ and every component that
+meets $S$. There are at most $|S|$ marks. By Lemma~\ref{bi}, all
+surviving members of $F_x$ are joined in $L_x$ avoiding the marks.
+The paths lift to walks in $G-S$ by joining the incident configurations
+inside each unmarked component. This conclusion still holds if one
+extra component is marked, provided $|S|+1<d_x$.
+
+\section*{Joining the two configurations}
+
+Let $\sigma\in F_x$, $\rho\in F_y$ and $k=\min(d_x,d_y)$.
+Suppose first that $\sigma,\rho$ are nonadjacent, and delete any
+set $S$ of fewer than $k$ other vertices. If $x=y$ the preceding
+argument suffices. Otherwise there are $d_y$ paths from $\rho$
+to $F_x$ meeting only at $\rho$. For each neighbor $z$ of $y$,
+first move to $z$, then follow a simple path from $z$ to $x$ in
+$X-y$, allowing the length-zero path if $z=x$. After the first
+move, the label at $y$ is fixed and is different for each choice
+of $z$. The paths thus have distinct endpoints as well. One avoids
+$S$, and its endpoint is joined to $\sigma$ by the preceding argument.
+The vertex form of Menger's theorem gives $k$ paths.
+
+If $\sigma,\rho$ are adjacent, reserve their edge $e$ and work in
+$G-e$. For $k=1$ the claim already follows. Otherwise delete any
+set $S$ of fewer than $k-1$ other vertices. In the contraction at
+$x$, mark also the component of $G-F_x$ containing $\rho$.
+The total is still below $d_x$, so all surviving members of $F_x$
+are joined without using $e$. Of the paths just constructed from
+$\rho$, discard the one starting toward $x$. The other $d_y-1$
+avoid $e$ and at least one of them avoids $S$. This connects the
+endpoints after those deletions. Menger's theorem in $G-e$
+gives $k-1$ paths. Add the reserved edge.
+
+In either case distinct paths can use at most the available incident
+edges at each endpoint. This proves equality and answers
+\cite[Conjecture 43]{KL}. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{KL} N. Krishnan and R. Li, \emph{Vertex Connectivity of
+Friends-and-Strangers Graphs}, Electronic Journal of Combinatorics
+33(3), P3.41 (2026), \href{https://doi.org/10.37236/15082}{doi:10.37236/15082}.
+\end{thebibliography}
+\end{document}
