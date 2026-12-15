@@ -1,0 +1,647 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black}
+\usepackage{xcolor}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Sharp state counts under finite and polynomial ambiguity\\for invertible rational weighted automata}
+\author{Puch and Smertnig, Section 11(2) \quad / \quad 281}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider series $w\mapsto u A_w v$ on a finite alphabet, with rational
+row $u$, column $v$ and letter matrices. A run is successful if its
+initial weight, each transition weight and its terminal weight are
+nonzero. Finite and polynomial ambiguity bound the number of successful
+runs by a constant and a polynomial in the word length, respectively.
+The problem is the state-count question in [1, \S11(2)], restricted to
+minimal invertible rational inputs. The alphabet is allowed to vary.
+
+\section{Answer}
+For a finite subgroup $F\le\PGL_r(\Q)$ write
+\[
+ b(F)=\min_{\ell\in\mathbb P^{r-1}(\Q)} |F\ell|,\qquad
+ b(r)=\max_{F\le\PGL_r(\Q),\ F\ {\rm finite}} b(F).
+\]
+Here lines are one-dimensional rational subspaces.
+Define the integers
+\[
+ B(0)=0,\qquad B(d)=\max_{1\le r\le d}\{b(r)+B(d-r)\}.          \tag{1}
+\]
+\begin{theorem}\label{main}
+Fix either ambiguity class. Among series with a minimal representation
+of dimension $d\ge1$ with invertible letter matrices and some rational
+representation in the class, the largest minimum number of states in
+the class is $B(d)$. This holds even when singular letters are allowed
+in the replacement. The coefficients in (1) can be determined by a
+finite algorithm. In particular $B(1)=1$ and $B(2)=12$.
+\end{theorem}
+
+The first part of the proof gives the sharp equality, including inputs
+that attain it. The last part gives a finite, very large procedure for
+$b(r)$, to make the answer independent of an unbounded search through
+rational matrices.
+
+First, the maximum defining $b(r)$ exists. Conjugation on all $r$-by-$r$
+matrices embeds $\PGL_r(\Q)$ in $\GL_{r^2}(\Q)$. A finite subgroup
+preserves a full lattice, by adding its translates of the standard
+lattice. Reduction modulo three in a lattice basis is injective on the
+group. Indeed a nonidentity torsion element in the kernel would give
+one of prime order $l$. Write it as $I+3^a U$ with $a\ge1$ and
+$U\not\equiv0\bmod3$. In the $l$th power minus $I$ the first binomial
+term has valuation $a$ if $l\ne3$, or $a+1$ if $l=3$, and all later
+terms have larger valuation. This is impossible. Thus $|F|\le3^{r^4}$.
+
+\section{Compressing an arbitrary replacement}
+Use column spaces. A representation on a space $V$ is a subquotient
+of one on $W$ if there is an invariant subspace of $W$ with an
+equivariant surjection onto $V$. A minimal representation of a series
+is a subquotient of every representation of that series. For clarity,
+take the span of the reachable columns $A_w v$ and send a column $z$
+to the function $x\mapsto uA_x z$. Its image is spanned by the
+functions $x\mapsto f(xw)$, independent of the chosen representation.
+The image carries the letter actions by appending letters to $x$.
+This construction gives a representation of the series, so minimality
+identifies the minimal space with this image.
+
+\begin{lemma}\label{compression}
+Suppose the minimal letter matrices are invertible, and a polynomially
+ambiguous representation has $s$ states. Its minimal representation is
+a subquotient of an invertible representation of dimension at most $s$
+whose matrices are block upper triangular with monomial diagonal
+blocks. Under finite ambiguity one monomial block suffices.
+\end{lemma}
+\begin{proof}
+Trim the replacement to states on successful runs. Write $M_w$ for its
+matrices. In the polynomial case order the strongly connected components
+to give upper triangular blocks. Within each diagonal block there is
+at most one path of a given label between given states: two paths
+followed by a fixed return path could be repeated with exponentially
+many choices, with fixed initial and terminal paths. In the finite case
+use the entire matrix as one block. The number of paths for any word
+between any two fixed states is then uniformly bounded, by adding a
+fixed initial path and a fixed terminal path.
+
+Use ordinary nonnegative integer path-count matrices within the chosen
+blocks. In each block their semigroup is finite. Choose a word of
+minimum rank for the full weighted matrix. Pass to a positive power
+$u$ so that all diagonal count matrices are idempotent. This is possible
+by eventual periodicity of powers in their finite product. The weighted
+rank stays minimal. Set $A=M_u$, $D=\im A^2$. The map $A$ is invertible
+on $D$ since its powers have the same rank.
+
+Here is the structure within any one block. Write $P$ for the
+idempotent count matrix of $u$ and $L=\{i:P_{ii}>0\}$. Every diagonal
+entry at such an index is one, by $P^2=P$. Different indices of $L$
+have no edge between them, since the two loops would give at least
+$2P_{ij}$ in position $ij$ of $P^2$. A vertex outside $L$ cannot be
+on a directed cycle, by $P^j=P$ for $j>0$. In a walk of length greater
+than the block size a loop vertex must occur. The equality
+$P^j=P$ then shows that $P_{ab}>0$ implies a factorization through a
+loop vertex $i$ with $P_{ai}P_{ib}>0$ (including when an endpoint
+is $i$). More precisely,
+\[
+                 P=P_{*,L} P_{L,*}.
+\]
+Indeed, for a sufficiently long walk through $i$, the first and last
+vertices can each be joined to $i$ in the required direction in one
+step by idempotence. Conversely, paths using $i$ as the second vertex,
+then looping there until the last step, give the displayed product as
+a lower bound. To see equality, suppose a two-step path has middle
+vertex $b\notin L$. Each incident edge factors through a loop vertex
+as just shown. This gives a path from a loop vertex through $b$ to a
+loop vertex. Different loop vertices cannot communicate, and returning
+to the same one would put $b$ on a cycle. Thus no such two-step path
+exists, proving the formula.
+
+Let $A_j$ be the weighted diagonal block of $A$ and put
+$U=(A_j)_{*,L}$, $V=(A_j)_{L,*}$. The loop weights form an invertible
+diagonal matrix $\Lambda=(A_j)_{L,L}$ by uniqueness of the loop paths.
+The path observation gives
+\[
+ A_j^2=UV,\qquad VU=\Lambda^2,\qquad \im A_j^2=\im U.
+\]
+Empty loop sets contribute dimension zero.
+
+Filter $D$ by intersections with the successive initial coordinate
+blocks. Its successive quotients identify with $\im A_j^2$. In fact
+$A^2$ maps each initial coordinate space onto its intersection with
+$D$: on the intersection $A^2$ is injective and hence surjective, and
+its image from the initial space is contained there. Project to the
+last coordinate block of the initial space to obtain the assertion.
+
+For a letter $x$ use the new matrix on $D$
+\[
+              C_x=A^2 M_x (A^2|_D)^{-1}.
+\]
+It is invertible since $A^2M_x A^2$ has the minimum rank. On the above
+quotient, in the column basis $U$, the matrix of $A^2M_x A^2|_D$ is
+\[
+              (V(M_x)_j U)\Lambda^2.
+\]
+The first factor is the loop submatrix for the word $uxu$ within the
+block. It is invertible since the whole filtered map is invertible.
+Its nonzero pattern contains a perfect matching. If there were an
+additional nonzero entry, take a power equal to the order of the
+matching permutation. Following just the matching gives all loops,
+and using the extra entry once gives an off-diagonal path. Repeating
+this powered word would give arbitrarily many paths between the two
+endpoints, by choosing when to cross. This contradicts the uniform
+bound in the block. The factor is therefore monomial. Division by
+$A^4|_D$ on the right, diagonal on each quotient, gives the asserted
+form for $C_x$.
+
+Finally let $W$ be the invariant subspace surjecting to the minimal
+space by $\pi$. The space $W\cap D$ still surjects since $A^2W$
+does, by invertibility on the minimal space. It is stable under
+$(A^2|_D)^{-1}$ by finite dimension. On this quotient $C_x$ acts by
+the conjugate of the original minimal letter by the minimal matrix
+of $u^2$. This proves the subquotient assertion.
+\end{proof}
+\section{Upper bound and witnesses}
+Regard invertible letter matrices as a representation of the free
+group on the alphabet. Invariant subspaces for the letters are
+invariant under their inverses. A monomial representation is completely
+reducible over $\Q$. Indeed, the kernel of the permutation action
+has finite index and acts diagonally. Its simultaneous weight spaces
+are rational. An invariant subspace splits across these spaces, by
+polynomial interpolation on finitely many distinct diagonal characters
+(use one separating element for each pair). Project onto the subspace
+equivariantly for this kernel, then average the projection over coset
+representatives. The result is a group-equivariant projection.
+
+Consequently any irreducible constituent $V$ of a monomial block
+is a quotient of that block. It has a finite invariant spanning set of
+lines, the nonzero images of the coordinate lines. The kernel $K$ of
+the action on these lines has finite index and acts by simultaneous
+diagonal matrices on $V$, since a basis can be chosen from the lines.
+Its distinct weight spaces are permuted transitively by the group:
+$K$ is normal and $V$ irreducible. If there are $s$ spaces of
+dimension $r$, the stabilizer of one of them acts on it through a
+finite projective group since $K$ acts there by scalars. Take a line in this space
+whose orbit under this stabilizer has size at most $b(r)$.
+Its full group orbit has at most $s b(r)$ lines and spans $V$.
+Choosing rational representatives for the orbit gives a monomial
+representation on at most $s b(r)$ coordinates mapping onto $V$:
+send a coordinate vector to its representative, and use the exact
+nonzero scalar from each letter action between representatives.
+
+Apply Lemma~\ref{compression}. For finite ambiguity the minimal space
+is semisimple, so the direct sum of these monomial covers suffices.
+For polynomial ambiguity take a composition series, in whose adapted
+basis the letters have upper triangular blocks. Each irreducible
+diagonal block is a constituent of a monomial block of the lemma,
+by the composition factors of a subquotient. Write $\pi_i$ for the
+surjection from the new monomial block to the old irreducible one,
+and choose a linear right inverse $s_i$. Lift each strictly upper block
+$A_{ij}$ to $s_i A_{ij}\pi_j$. The direct sum of the $\pi_i$ intertwines
+the new letters with the old. Lift the terminal column and pull back
+the initial row. The series is unchanged. The sum of the sizes is at
+most $B(d)$ by (1). Monomial matrices allow at most one run per
+starting state. In triangular form a run can cross blocks only a
+bounded number of times, so choosing the crossing positions and
+states gives a polynomial bound.
+
+\paragraph{Attainment.}
+Take a partition $d=\sum_i r_i$ maximizing $\sum_i b(r_i)$.
+For every part choose a finite projective group $F_i$ realizing
+$b(r_i)$. It acts irreducibly over $\Q$: otherwise an invariant space
+of size $t<r_i$ would give $b(r_i)\le b(t)$, and replacing the part
+by $t$ and $r_i-t$ ones would improve the sum. Use a separate letter
+for each chosen rational lift of each element of $F_i$, acting as the
+identity elsewhere on $\bigoplus_i\Q^{r_i}$. Add a letter $z_i$ acting
+as $2I$ on part $i$ and $I$ elsewhere. Choose the initial row and
+terminal column nonzero on each part. Applying $z_i-I$ isolates the
+part, so irreducibility and dual irreducibility give full reachable
+and observable spans. This is a minimal invertible representation.
+Each part has a finite orbit of spanning lines, so it admits a finite
+ambiguity cover.
+
+Consider any polynomially ambiguous equivalent automaton. In the
+monomial diagonal blocks of Lemma~\ref{compression} separate the
+coordinate orbits. Each part of the minimal representation is a
+quotient of at least one such transitive monomial representation,
+by complete reducibility and the subquotient assertion. Every basis
+vector of that orbit then has nonzero image. Their image lines form
+an $F_i$-orbit, requiring at least $b(r_i)$ coordinates. One coordinate
+orbit cannot serve two parts $i,j$: raise $z_i$ to a positive power
+$h$ making its action diagonal on the orbit. Each diagonal entry
+would have to be both $2^h$ and $1$, by applying the two quotient maps
+to that coordinate vector. Thus at least $\sum_i b(r_i)$ coordinates
+are required, even for polynomial ambiguity. This proves sharpness
+for both classes.
+
+\paragraph{The first two dimensions.}
+Clearly $b(1)=1$. Lift any finite $F\le\PGL_2(\Q)$ to both real
+representatives of each element with absolute determinant one.
+The resulting finite group preserves a positive definite form by
+averaging. Projective rotations form a cyclic subgroup of index at
+most two. The eigenvalue ratio $\zeta$ of a rotation is a root of
+unity and $\zeta+\zeta^{-1}=(\tr A)^2/\det A-2$ is a rational
+algebraic integer in $[-2,2]$, using a rational lift $A$.
+The projective order therefore belongs to $\{1,2,3,4,6\}$ and
+$|F|\le12$.
+
+On $\Q(\sqrt{-3})$ use multiplication by $3+\sqrt{-3}$ and the map
+$x\mapsto(2+\sqrt{-3})\overline x$. The first is a rotation through
+$\pi/6$ up to scale, the second is a reflection up to scale. They
+generate a projective dihedral group of order 12. No nonidentity
+projective rotation fixes a real line. The square of a reflection
+lift obtained by composing the second map with the $j$th power of
+the first is $7\cdot12^j I$, which has nonsquare scalar for
+$0\le j<6$. Such a lift has no rational eigenline. All rational
+line orbits thus have size 12, proving $b(2)=B(2)=12$.
+\section{Reducing the coefficient computation to rational forms}
+This and the following sections prove the effectiveness claim. The
+group order bound alone would not justify enumerating conjugacy
+classes in $\PGL_r(\Q)$: even rational projective involutions can
+have different square classes for the scalar of their square.
+
+Enumerate finite groups $\Gamma$ of even order $n\le2\cdot3^{r^4}$,
+and their complex representations $R$ of degree $r$ up to equivalence.
+These are finite lists. One can use the regular representation over
+the algebraic numbers, decomposing by invariant subspaces, and list
+sums of simple representations by dimension. For example, existence
+of an invariant subspace of a given dimension is a finite polynomial
+system in basis charts over the algebraic closure, and intertwining
+spaces are computed by linear algebra. Use algebraic matrix models.
+Put
+\[
+ \mathcal A=\Hom(\Gamma,\Z/n\Z),\qquad [a(g)]\in\{0,\ldots,n-1\}
+\]
+for the least nonnegative representative of a value. Assign to
+each rational prime $p$ a label $a_p\in\mathcal A$, almost all zero.
+Set
+\[
+ c_g=\prod_p p^{[a_p(g)]/n},\qquad
+ T_g=c_gR(g),\qquad
+ \kappa(g,h)=c_gc_h/c_{gh}\in\Z_{>0}.                      \tag{2}
+\]
+Use positive real roots in this display. Call a labeling admissible
+if all $T_g$ have rational matrices in one common complex basis.
+
+This list includes every finite projective action in dimension $r$.
+Indeed take both real lifts of absolute determinant one of each
+projective element, a group of order $2|F|$. Each lift $R(g)$ has a
+positive scalar multiple $c_g R(g)$ with rational entries. Then $c_g^n$
+is rational by taking the $n$th matrix power, and $c_g c_h/c_{gh}$ is
+rational by comparison of the nonzero matrices. The valuations of
+$c_g^n$ modulo $n$ are exactly labels as above. Rescaling each $c_g$
+by a positive rational gives (2). Conversely an admissible labeling
+gives a finite projective image in $\PGL_r(\Q)$.
+
+Put $K=\bigcap_p\ker a_p$. For an admissible labeling the minimum
+orbit size is
+\[
+ \frac{n}{\max\{|H|:H\le K,\ R|_H\text{ contains a character }
+                                    H\longrightarrow\{\pm1\}\}}.       \tag{3}
+\]
+If $g$ fixes a rational line, the eigenvalue of $T_g$ on it is
+rational and that of $R(g)$ is a real root of unity. Hence $c_g$ is
+rational, so it equals one by (2). Such eigenvalues on a common line
+form a sign character. Conversely, for $H$ as in (3) the common
+eigenvector equations in the rational model have rational coefficients
+and a nonzero complex solution, hence a nonzero rational solution.
+The orbit-stabilizer formula proves (3), also for a nonfaithful action.
+
+\subsection*{Testing a fixed labeling}
+The numbers $\kappa(g,h)$ are structure constants of the rational
+algebra with basis $e_g$ and multiplication
+$e_ge_h=\kappa(g,h)e_{gh}$. It is semisimple: over $\overline\Q$,
+rescaling the basis by $c_g^{-1}$ gives the ordinary group algebra.
+Check first that all traces $c_g\tr R(g)$ are rational. If so, these
+traces specify a Galois-invariant character of the algebra. Indeed,
+characters of simple modules of a split semisimple algebra are linearly
+independent, as seen on its central idempotents. Existence of a
+rational form is now equivalent to existence of a form with these
+traces at every completion of $\Q$.
+
+Here and below the last assertion uses the following standard
+consequences of central simple algebra theory [2--4]. Each simple
+rational algebra component is a matrix algebra over a division algebra
+with number field center. Over an algebraic closure a simple module
+contributes each member of the corresponding orbit of absolute
+constituents with multiplicity equal to the division algebra degree
+(the index). This follows by splitting the division algebra into
+matrices and counting columns. Thus the index must divide the prescribed
+multiplicity, and that divisibility is sufficient. The global index is
+the least common multiple of the local indices over all places of the
+center, by Brauer--Hasse--Noether and equality of period and index over
+local and global fields. Passing to every completion of $\Q$ includes
+all these places. This proves the asserted test.
+
+For completeness a decision for a fixed labeling requires no efficiency
+bound on algebra algorithms. Search for rational matrices with the
+multiplication table, identity and traces just given. Simultaneously
+search for a local obstruction. At infinity use real closed field
+decision. At each finite prime search for a modulus $p^j$ with no
+matrix solution modulo $p^j$, clearing trace denominators if needed.
+A local form always preserves a lattice: add the images of the standard
+lattice by all $T_g$, including the identity, and use integrality of
+$\kappa$. Conversely, solutions at all levels give an integral solution
+by compactness of the space of tuples of $p$-adic integral matrices.
+Run the finite tests in diagonal order. One of the two searches must
+terminate by the preceding local-global argument.
+
+It remains to bound and represent the possible prime labels. We give
+the details since the valuations in (2) have no a priori height bound.
+\section{Finite data at primes}
+Fix $\Gamma,R,n$. Write $\zeta=\exp(2\pi\mathrm i/n)$. Choose a finite
+Galois field $K_0/\Q$ containing $\zeta$, $\mathrm i$, and the entries
+of matrix models of all the absolutely simple representations $R_i$
+of $\Gamma$. For each $R_i$, each $a\in\mathcal A$ and each
+$\varphi\in\Gal(K_0/\Q)$, choose an intertwiner if one exists between
+$R_i$ and $g\mapsto\zeta^{a(g)}\varphi(R_i(g))$. In the case
+$\varphi=1$, a self-twist intertwiner raised to $\ord(a)$ is scalar
+by Schur's lemma. Include a rescaled choice whose power is the identity.
+Use the identity for the trivial twist. Adjoin all these entries and
+take a finite Galois closure $K_1$.
+
+Let $S$ contain the primes dividing $2n$, those ramifying in $K_1$,
+and those below denominators of the above matrices or their inverses.
+Take a modulus $D$ divisible by $4n$, supported on $S$, with
+$v_p(D)>2v_p(n)$ for every $p\in S$. Thus a $p$-adic unit congruent to
+one modulo $D$ is an $n$th power there by Hensel's lemma. Let
+\[
+ E=K_1(\zeta_D,\ p^{1/n}:p\in S),
+ \qquad \zeta_D=\exp(2\pi\mathrm i/D).
+\]
+This Galois field is unramified outside $S$, by the discriminants of
+the adjoining polynomials. These choices are effective. Standard
+number-field operations here can also be performed using defining
+polynomials, splitting fields, discriminants and linear algebra.
+
+Call a prime outside $S$ ordinary. Only finitely many ordinary primes
+have nonzero label. For such a prime $p$, choose a place over $p$ in
+the field obtained from $E$ by adjoining the $n$th roots of the other
+labeled ordinary primes. The extension is unramified at $p$.
+Write $\varphi_p$ for the arithmetic Frobenius on $E$. Define
+$\eta_{p,q}\in\Z/n\Z$ by the action of this Frobenius in the larger
+field,
+\[
+        q^{1/n}\longmapsto\zeta^{\eta_{p,q}}q^{1/n}
+              \quad(q\ne p).
+\]
+For $q\in S$ the action is already part of $\varphi_p$. For $q$
+ordinary record it only if $a_q\ne0$. Put
+\[
+   u_p=\sum_{\substack{q\notin S\\q\ne p}}\eta_{p,q}a_q
+       \in\mathcal A,\qquad
+   t_p=u_p+\sum_{q\in S}\eta_{p,q}a_q.                       \tag{4}
+\]
+Terms with zero label are always ignored.
+
+\begin{lemma}\label{local}
+Assume the character in (2) is rational. At an ordinary prime with
+zero label a local form always exists. At an ordinary prime with
+nonzero label its existence depends only on
+$(a_p,\varphi_p,u_p)$ and the fixed data including the labels on $S$.
+\end{lemma}
+\begin{proof}
+Choose an unramified extension of $\Q_p$ of degree
+$f=n[E:\Q]$ and adjoin $p^{1/n}$, obtaining $L$. The unramified part
+contains the chosen local image of $E$ and all the needed $n$th
+roots of units: after it contains $\zeta$, the roots of a unit
+require only an unramified extension of degree dividing $n$, by
+reduction and Hensel lifting. The Galois group is generated by
+$\tau,\sigma$, where $\tau$ fixes the unramified field and multiplies
+$p^{1/n}$ by $\zeta$, and $\sigma$ is arithmetic Frobenius on the
+unramified field fixing $p^{1/n}$. The relations are
+\[
+       \tau^n=\sigma^f=1,\qquad \sigma\tau\sigma^{-1}=\tau^p .
+\]
+One can choose the image of $p^{1/n}$ as the local uniformizer in
+this description. The other roots have the chosen Frobenius actions.
+In the split simple models $c_g R_i(g)$ the actions on $c_g$ are
+multiplication by $\zeta^{a_p(g)}$ for $\tau$ and by
+$\zeta^{t_p(g)}$ for $\sigma$. Their actions on $K_1$ are trivial
+and $\varphi_p$, respectively. In particular the action on simple
+isomorphism classes is known from the data, since $p\bmod n$ is
+recorded on $\zeta$. Rationality of the character ensures constant
+multiplicities on these orbits.
+
+We detail why the index on each orbit is fixed by the same data.
+For one simple model take its stabilizer $J$ in $\Gal(L/\Q_p)$.
+Let $I=J\cap\langle\tau\rangle=\langle\rho\rangle$,
+$\rho=\tau^l$ of order $e$, and choose $w=\tau^b\sigma^a$ generating
+$J/I$ modulo $I$, of quotient order $h$. For a trivial quotient take
+$w=1$. Then
+\[
+ w^h=\rho^t,\qquad w\rho w^{-1}=\rho^{p^a}.
+\]
+The two generators have semilinear lifts $P\rho$ and $Bw$ commuting
+with the simple model. Indeed the scalar ratios on $c_g$ are twists
+by characters, so the chosen intertwiners work. For inertia choose
+$P^e=1$ since the twist order divides $e$. Write $U=P\rho$, $V=Bw$.
+Because the coefficient matrices are unramified, Schur's lemma gives
+\[
+ U^e=1,\qquad VUV^{-1}=\omega U^{p^a},\qquad V^h=\lambda U^t.       \tag{5}
+\]
+The scalars $\omega,\lambda$ are units in the unramified
+field: all matrices and their inverses are integral there. They are
+computed from the choices over $K_1$, the indicated Frobenius action
+and the abstract group relations. In particular $\omega^e=1$, since
+inertia fixes $\omega$.
+
+We recall the descent calculation. The simple matrix algebra over
+$L$ has descent action by conjugating by these semilinear lifts, since
+they fix the images of the algebra basis. The center for this
+constituent is $L^J$. The scalar factor set of the lifts gives its
+Brauer class up to inversion [2]. Its $j$th power vanishes precisely
+if the lifts on the $j$th tensor power can be adjusted by scalars to
+satisfy the group relations. Indeed the tensor power raises the
+factor set to the $j$th power, and changing lifts by scalars changes
+that set by a coboundary. Use $P^{\otimes j}\rho$ and $B^{\otimes j}w$
+on that space, with the relations (5) now containing $\omega^j$ and
+$\lambda^j$.
+
+Suppose adjustments exist. By cyclic Hilbert 90, conjugating by one
+scalar removes the adjustment on the inertia lift, since its norm over
+$I$ has to be one. If $v$ adjusts the lift of $w$, the power relation
+forces $v$ to be a unit, as $\lambda$ is a unit. The conjugation
+relation then requires
+$\omega^j v/\rho^{p^a}(v)=1$. Reduction modulo the maximal ideal gives
+$\omega^j=1$ in the residue field and hence in $L$, since $e$ is
+prime to $p$. Conversely if $\omega^j=1$, then $\lambda^j$ is fixed
+by $J$. It is fixed by inertia, and conjugating the power relation by
+the lift of $w$ fixes it as well, since $tp^a\equiv t\bmod e$.
+Choose a unit $v$ in $L^I$ of norm $\lambda^{-j}$ to $L^J$.
+This is possible since the extension is unramified [3]. Adjusting the
+lift of $w$ by $v$ now gives all relations, which present $J$ by the
+normal forms $\rho^i w^b$ for $0\le i<e$, $0\le b<h$.
+
+Thus the local period, and hence index, is the order of $\omega$.
+This uses only the listed data. With $a_p=0$ the inertia twist is
+trivial and $P=1$ gives $\omega=1$ on every orbit, independent of
+the unramified twists. This proves both claims.
+\end{proof}
+\section{Realizing and shortening the list of primes}
+For ordinary primes with nonzero labels, consider a finite set of
+vertices carrying labels $a_p\ne0$ and proposed Frobenius elements
+$\varphi_p\in\Gal(E/\Q)$. At this stage $p$ denotes a vertex as well
+as its intended prime. Its residue modulo $D$ is specified by the
+action on $\zeta_D$. The edges in each direction between distinct
+vertices carry elements $\eta_{p,q}\in\Z/n\Z$. The condition needed is
+\[
+        \eta_{p,q}+\eta_{q,p}\equiv
+                      \frac{p-1}{2}\frac{q-1}{2}\pmod 2.            \tag{6}
+\]
+It is necessary since the sign of the action on $\sqrt q$ at $p$ is
+the Legendre symbol $(q/p)$ and $n$ is even.
+
+\begin{lemma}\label{primes}
+Every such finite specification satisfying (6) is realized by distinct
+ordinary primes with choices of places as in (4). A realization is
+effectively obtainable.
+\end{lemma}
+\begin{proof}
+Proceed one vertex at a time. Suppose the earlier primes are
+$p_1,\ldots,p_s$. For the next prime $q$, prescribe its residue
+modulo each $p_i$ to allow the desired $\eta_{p_i,q}$. More explicitly,
+write $g_i=\gcd(n,p_i-1)$ and reduce at the chosen place over $p_i$.
+Choose a nonzero residue $z$ with
+\[
+ z^{(p_i-1)/g_i}=\overline\zeta^{\,\eta_{p_i,q}n/g_i}.
+\]
+It exists by cyclicity of the multiplicative group of the residue
+field $\F_{p_i}$, since the right side is a $g_i$th root of unity.
+For any $q$ in that class a local $n$th root of $q$ has Frobenius
+exponent equal to the requested one modulo $g_i$, by raising the
+reduced root to $(p_i-1)n/g_i$. Changing the root by a power of
+$\zeta$ changes the exponent by a multiple of $p_i-1$, so the exact
+exponent can be obtained. This choice extends the earlier place:
+over $E$ the radicals of distinct ordinary primes have independent
+degree $n$, by Eisenstein at each new prime since all previous
+extensions are unramified there.
+
+To make all prescriptions at $q$ simultaneously, put
+\[
+ L_1=E(p_i^{1/n}:1\le i\le s),\qquad
+ L_2=E(\zeta_{p_i}:1\le i\le s).
+\]
+The groups over $E$ are $(\Z/n\Z)^s$ and
+$\prod_i(\Z/p_i\Z)^\times$. For the latter, each new cyclotomic
+extension is totally ramified at the new prime over an unramified
+base, giving its full degree. Both fields are Galois over $\Q$.
+Their intersection is exactly
+\[
+                   E(\sqrt{p_1},\ldots,\sqrt{p_s}).
+\]
+Indeed complex conjugation acts by inversion on $\Gal(L_1/E)$ and
+trivially on $\Gal(L_2/E)$, so the common quotient has exponent at
+most two. The indicated multiquadratic field is in both by the
+quadratic subfield of the prime cyclotomic field and $\mathrm i\in E$,
+and it is the full exponent-two subextension of $L_1/E$.
+
+Lift $\varphi_q$ to $L_1$ using the requested exponents $\eta_{q,p_i}$,
+and to $L_2$ using the chosen residues. The two lifts agree on each
+$\sqrt{p_i}$ precisely by (6): the quadratic cyclotomic subfield is
+generated by $\sqrt{(-1)^{(p_i-1)/2}p_i}$, and the action on $\mathrm i$
+is prescribed modulo four. Thus they define an automorphism of the
+compositum. Chebotarev [5] supplies infinitely many new primes with
+this Frobenius conjugacy class. Choosing the place realizes the exact
+element. Searching primes and their places by finite number-field
+arithmetic therefore terminates. The local choices at the older primes
+extend as described above, completing the induction.
+\end{proof}
+
+\paragraph{What must be preserved.}
+In addition to the data in Lemma~\ref{local}, retain the labels on
+$S$, the set of nonzero labels occurring outside $S$, and, for each
+such label $a$, the residue modulo $D$ of the product $P_a$ of all
+ordinary primes carrying $a$. These data suffice to transfer an
+admissible labeling to another with the same retained data and no new
+ordinary vertex types $(a_p,\varphi_p,u_p)$.
+
+To verify this, if $\tr R(g)\ne0$, rationality of $c_g\tr R(g)$
+forces $a_p(g)=0$ at every ordinary prime. In fact the valuation of
+$\tr R(g)$ is integral there since $E$ is unramified, and the
+fractional part of the valuation of $c_g$ is $[a_p(g)]/n$.
+Thus all traces stay the same. At each prime of $S$ take a local
+$n$th root $s_a$ of each new product $P'_a$ divided by the old
+$P_a$, possible by the modulus condition. The same choice is possible
+over the reals by positivity. Multiplying the old local matrices by
+$\prod_a s_a^{[a(g)]}$ for the matrix at $g$ gives the new multiplication
+table by (2), and preserves the traces, since these factors are one
+where the trace is nonzero. All ordinary primes pass the local test by
+Lemma~\ref{local}. The local-global test gives a rational form, and
+$K$ in (3) is unchanged.
+
+\paragraph{A computable bound.}
+Color each vertex by $(a_p,\varphi_p,u_p)$, and, after ordering the
+vertices, each pair $p<q$ by $(\eta_{p,q},\eta_{q,p})$. The numbers
+of colors are bounded by $|\mathcal A|^2[E:\Q]$ and $n^2$.
+Put $m=1+2n\phi(D)$, where $\phi$ is Euler's totient. By the finite
+Ramsey theorem any sufficiently large such set has $m$ vertices of
+the same color with a common ordered pair color. A computable
+threshold is obtained by the pigeonhole principle for vertices and
+any finite multicolor Ramsey bound for pairs. Equivalently, test
+successive sizes by enumeration of all colorings until this property
+holds.
+
+Replace those $m$ vertices by one vertex with the same label and
+Frobenius. For each outside vertex, sum the edge exponents to the
+merged set, separately in each direction, modulo $n$. Condition (6)
+persists since $m$ is odd and all merged vertices have the same
+residue modulo four. The $u_p$ outside are unchanged. The new $u$
+is also the common old $u$: the sum of the old $u_p$ over the set
+is $m u=u$, and the internal contribution is
+$\binom m2(\eta_++\eta_-)a=0$ in $\mathcal A$, using the common
+ordered pair color and common label. All $P_a\bmod D$ are preserved
+since $m\equiv1\bmod\phi(D)$. Realize the new graph by
+Lemma~\ref{primes}. The preceding transfer argument applies.
+
+Repeat until below the threshold. Thus for each fixed $\Gamma,R$
+it suffices to enumerate all assignments on $S$ and all graphs below
+this finite bound satisfying (6). Realize each graph once, use the
+fixed-labeling test, and take (3) for the admissible ones. Even if
+the initial graph is already small, changing the realization preserves
+the listed data and the transfer applies. Maximizing over the finite
+list of $\Gamma,R$ gives $b(r)$. This completes the proof of
+Theorem~\ref{main}. The enumeration is a termination result and makes
+no claim of practical complexity.
+
+\section*{References}
+\noindent
+[1] A. Puch and D. Smertnig, \emph{Factoring through monomial
+representations: arithmetic characterizations and ambiguity of
+weighted automata}, \href{https://arxiv.org/abs/2410.03444v2}{2410.03444v2}
+(2024), Definition 9.1 and \S11(2).
+
+\smallskip\noindent
+[2] The Stacks Project, \href{https://stacks.math.columbia.edu/tag/03R1}
+{Brauer groups, Tag 03R1}. In particular the matrix algebra descent
+description of the Brauer class.
+
+\smallskip\noindent
+[3] J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}
+{\emph{Class Field Theory}}, Chapters II--IV and VIII.
+See Chapter III, Proposition 1.2 for norms of units.
+
+\smallskip\noindent
+[4] I. Reiner, \emph{Maximal Orders}, Academic Press, 1975,
+sections on central simple algebras over local and global fields.
+See also the statement of the index and exponent results in
+\href{https://msp.org/ant/2026/20-2/ant-v20-n2-p05-p.pdf}{Algebra
+and Number Theory 20 (2026), no.~2, article 5}.
+
+\smallskip\noindent
+[5] A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}
+{18.785 Number Theory I, Lecture 28}, MIT (2021), Theorem 28.9.
+\end{document}
