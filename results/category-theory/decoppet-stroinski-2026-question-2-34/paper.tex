@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.95in,vmargin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Scat}{\mathcal S}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\Vcat}{\mathrm{Vec}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\B}{\mathbf B}
+\newcommand{\ZZ}{\mathcal Z}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries Braided centers do not determine Morita equivalence\\[4pt]
+of finite pre-tensor categories}\\[8pt]
+D\'ecoppet and Stroi\'nski, Question 2.34
+\end{center}
+
+\noindent
+Work over an algebraically closed field $k$. All algebras and vector
+spaces are finite dimensional over $k$. Use the definitions in [1,
+Definitions 2.8 and 2.27]. In particular both actions in a Morita
+equivalence must be equivalences onto the respective categories of
+right exact module endofunctors, with the product reversed for a right
+action.
+
+\begin{theorem}
+For each $n\ge4$ there is a finite pre-tensor category $\C_n$ whose
+Drinfeld center is braided equivalent to the arrow category
+$\operatorname{Arr}(\Vcat_k)$ with pointwise tensor product and symmetry.
+If $n\ne m$ then $\C_n$ and $\C_m$ are not Morita equivalent.
+In particular $n=5$ and $m=4$ give a negative answer to Question 2.34.
+\end{theorem}
+
+\section{The categories}
+
+Take $A=A_n$ to be the path algebra of the directed $n$-cycle modulo
+all paths of length two. Write $e_i$ for the vertex idempotents and
+$a_i=e_i a_i e_{i+1}$ for the arrows, with indices modulo $n$.
+Commuting with the $e_i$ and then with the arrows shows $Z(A)=k$.
+The functional taking every $a_i$ to one and every $e_i$ to zero is
+Frobenius, since the product pairing matches the two bases in opposite
+blocks by permutation matrices.
+
+Let $E=A\otimes_k A$ with its outer bimodule actions, and set
+\[
+ P_{ij}=Ae_i\otimes_k e_j A,\quad
+ \Scat=\add(A\oplus E)\subset A\text{-}\mathrm{bimod},\quad
+ \C_n=\operatorname{Fun}_k(\Scat^{\mathrm{op}},\Vcat_k).
+\]
+Here $\add$ includes finite sums and direct summands, with all
+bimodule morphisms. Use a small skeleton. The $P_{ij}$ are precisely
+the indecomposable projective $A$-bimodules up to isomorphism, and
+\[
+        P_{ij}\otimes_A P_{pq}\ \cong\
+                P_{iq}^{\oplus\dim_k e_jAe_p}.                    \tag{1}
+\]
+The regular bimodule $A$ is indecomposable and is not projective as
+a bimodule. Indeed, if it were, the multiplication $E\to A$ would
+split, making each left $A$-module a summand of a free one by tensoring
+this split map with that module. The vertex simples are not projective.
+
+The tensor product on $\C_n$ is the right exact extension in each
+variable of $h_U\otimes h_V=h_{U\otimes_A V}$, with
+$h_U=\Hom_{\Scat}(-,U)$. This is the presheaf construction of
+[1, Example 3.12 and Section 3.3]. The category is finite abelian
+by evaluation on the additive generator $A\oplus E$.
+Its projectives are the representables and its unit is $h_A$.
+\newpage
+
+The two bimodule duals of $E$ are obtained by taking the one-sided
+$A$-linear duals. They are projective bimodules because the vector
+space dual of the regular module is regular on each side by the
+Frobenius pairing. More explicitly these duals have the form
+$A\otimes_k A^*$ or $A^*\otimes_k A$ with the corresponding outer
+actions. Thus $\Scat$ is rigid, and both dualities preserve projectives
+in $\C_n$. This verifies the pre-tensor hypotheses.
+
+\section{Computing the center}
+
+Write $X_F=F(E)$ with the bimodule structure obtained from
+$\End(E)^{\mathrm{op}}\cong A\otimes_k A^{\mathrm{op}}$.
+In particular $X_{h_P}=P$ and
+$F(P_{ij})=e_i X_F e_j$. Evaluation at $E$ is exact and strong monoidal.
+The isomorphism $X_{F\otimes G}\cong X_F\otimes_A X_G$ holds on
+representables and extends by right exactness. Throughout, the
+extension of a map between right exact functors from projectives
+is unique. It is obtained by taking cokernels of projective
+presentations, one variable at a time.
+
+\paragraph{Restrictions of a half-braiding.}
+For a central object $F$, evaluate its half-braiding on $h_P$ for
+projective bimodules $P$. This gives natural isomorphisms
+$X_F\otimes_A P\to P\otimes_A X_F$. They extend to all bimodules.
+The hexagon extends too, by (1) and right exactness. The isomorphism
+at the regular bimodule in this extension is the identity by the
+hexagon with two units and invertibility.
+
+Here is a direct computation of what this means for $X=X_F$.
+Identify the isomorphism at $E$ with a map
+$X\otimes_k A\to A\otimes_k X$, and denote its value at $x\otimes1$
+by $\delta(x)=\sum u_i\otimes v_i$. Use the endomorphisms of $E$
+taking $1\otimes1$ to $a\otimes b$. Naturality, together with the
+two outer actions, gives
+\[
+ \delta(ax)=\sum au_i\otimes v_i,\qquad
+ \delta(xa)=\sum u_i a\otimes v_i,\qquad
+ \sum u_i\otimes bv_i=\sum u_i\otimes v_i b .
+\]
+Thus $\delta(x)\in A\otimes_k U$ for $U=X^A$, the subspace commuting
+with $A$. Naturality for multiplication $E\to A$ gives
+$\sum u_i v_i=x$. For $v\in U$, the first two formulas give
+$\delta(v)\in Z(A)\otimes_k U=k1\otimes_k U$, so
+$\delta(v)=1\otimes v$. Consequently
+\[
+                   A\otimes_k U\xrightarrow{\sim}X,\qquad
+                          a\otimes v\mapsto av.                    \tag{2}
+\]
+The braiding against bimodules is the ordinary interchange of the
+multiplicity space $U$ with the other factor. This follows at $E$
+from the formula for $\delta$ and then by presentation.
+
+\paragraph{The value at the unit.}
+For $P_{ij}$ the two spaces $\Hom_{A-A}(A,P_{ij})$ and
+$\Hom_{A-A}(P_{ij},A)$ cannot both be nonzero. The latter is
+$e_i A e_j$, so requires $j-i=0$ or $1$ modulo $n$.
+The former requires $i-j=1$ or $2$.
+\newpage
+Indeed, the image of $1$ in $P_{ij}$ must commute with the idempotents,
+so only tensors with the same starting and ending vertex can occur.
+The possibility $e_i\otimes e_i$ fails commutation with $a_i$.
+The remaining possibilities are
+$a_{i-1}\otimes e_j$ or $e_i\otimes a_j$ with $i=j+1$, and
+$a_{i-1}\otimes a_j$ with $i=j+2$. The disjointness uses $n\ge4$.
+
+Suppose now that $X_F=A\otimes_k U$. On projective bimodules
+$F(P)=\Hom_{A-A}(P,A\otimes_k U)$. Thus every map $A\to P$
+with $P$ projective induces the zero map $F(P)\to F(A)$, by the
+disjointness just proved and additivity. Set $V=F(A)$.
+The maps $P\to A$ induce precisely the data of a linear map
+\[
+                        f: V\longrightarrow U.                     \tag{3}
+\]
+Indeed each $v\in V$ supplies a natural transformation
+$\Hom(-,A)\to\Hom(-,A\otimes_k U)$ on projective bimodules. This
+is a bimodule map $A\to A\otimes_k U$, hence an element of $U$.
+The identification follows already by evaluation on $E$ and its
+endomorphisms. Conversely any such $f$ defines a presheaf.
+For the mixed compositions, $A\to P\to A$ is zero because $A$
+cannot split off $P$ and $\End(A)=k$. For $P\to A\to Q$ with
+$P,Q$ indecomposable projective, a nonzero second arrow implies
+$F(Q)=0$, which also gives compatibility.
+
+\paragraph{Existence and uniqueness of the lifts.}
+For a presheaf $F$ as in (3) and an $A$-bimodule projective $P$,
+both $F\otimes h_P$ and $h_P\otimes F$ belong to $\add(h_E)$.
+To justify this, let $J$ be the right exact extension of $P\mapsto h_P$
+from projective bimodules, defined on all bimodules by presentations.
+It satisfies
+\[
+ \Hom(J(Y),G)=\Hom_{A-A}(Y,X_G),\qquad X_{J(Y)}=Y .
+\]
+These formulas hold on projectives and hence by presentations.
+For arbitrary $F$, one has
+$F\otimes h_P\cong J(X_F\otimes_A P)$ and
+$h_P\otimes F\cong J(P\otimes_A X_F)$.
+Check this on each representable using (1) and the unit, then extend.
+For (2) the two arguments of $J$ are projective, as asserted.
+
+Lift the interchange from (2) using the fully faithful evaluation
+on $\add(h_E)$, and use the identity at $h_A$.
+Naturality for arrows between projective bimodules follows by evaluation.
+For $P\to A$ the relevant maps out of $J(X_F\otimes_A P)$ are detected
+at $E$ by the adjunction above. For $A\to P$ the target is representable,
+and maps into any representable are detected at $E$:
+a component at $A$ is determined by precomposition with $E\twoheadrightarrow A$.
+Thus naturality holds also for the mixed arrows.
+The hexagon holds on projective bimodules by evaluation, and it is
+automatic with a unit. Extension to all presheaves gives the unique
+half-braiding. In the same way, the morphisms in the center are exactly
+the commutative squares of (3).
+\newpage
+
+\paragraph{Tensor product and braiding.}
+The resulting category of arrows has pointwise tensor product.
+To check the upper value, the canonical map
+\[
+   \Hom(h_A,F)\otimes_k\Hom(h_A,G)\longrightarrow
+                           \Hom(h_A,F\otimes G)                    \tag{4}
+\]
+is an isomorphism for central objects. Indeed, each arrow is a direct
+sum of $k\xrightarrow{1}k$, $0\to k$ and $k\to0$, by taking bases
+of its kernel, image and a complement. These are $h_A$, $J(A)$ and
+$T=\operatorname{coker}(J(A)\to h_A)$, respectively.
+To see $J(A)(A)=0$, take a projective cover of $A$ by the sum of
+$P_{ii}$ and use $\Hom(A,P_{ii})=0$ and right exactness of $J$.
+By presentations as above,
+\[
+       F\otimes J(A)\cong J(X_F),\qquad J(A)\otimes F\cong J(X_F).
+\]
+In particular $T\otimes J(A)=0$, and tensoring the cokernel defining
+$T$ gives $T\otimes T\cong T$. On $T\otimes T$ the map (4) takes
+the product of the quotient maps to the quotient of the unit and is
+nonzero. This proves (4) on all pairs of the three types. The lower
+value is pointwise by (2). The map between the values is induced
+by evaluation of maps from $h_A$ at $E$, so these identifications
+are compatible with (3), associativity and unit maps. The braiding
+is the flip on the upper value by naturality with maps out of the
+unit, and on the lower value by (2) and presentations.
+This proves the assertion about the braided centers.
+
+\section{A consequence of the two Morita actions}
+
+The following argument spells out the projectivity needed below.
+It uses both equivalences in the definition of Morita equivalence.
+
+\begin{lemma}
+Suppose $\C=\C_n$ and $\D=\C_m$ are Morita equivalent via $\M$.
+Then $\D$ is monoidally equivalent to the category of internal
+$\B$-bimodules in $\C$ for an algebra $\B$ projective in $\C$.
+The functor $X\mapsto X\otimes\B$ is faithful.
+\end{lemma}
+
+\begin{proof}
+Choose an ordinary projective generator $p$ of $\M$.
+Write $F(X)=X\triangleright p$ and let $H$ be its right adjoint,
+which exists since $F$ is right exact between finite abelian categories.
+Then $H$ is exact and faithful. Indeed
+$\Hom(P,H(-))=\Hom(P\triangleright p,-)$ for a projective $P$.
+The latter is exact because action by $P$ has a right exact right
+adjoint given by a dual, and hence preserves projectives. Taking $P$
+to be the unit detects morphisms. Moreover
+\[
+         X\otimes H(y)\ \xrightarrow{\sim}\ H(X\triangleright y)
+\]
+by adjunction against duals for projective $X$ and then by right
+exactness for all $X$. The map is adjoint to the action of $X$ on
+the counit. Thus the monad $HF$ is right tensoring by the algebra
+$\B=H(p)$, with multiplication induced by the counit.
+\newpage
+Consequently $\M$ identifies as a left $\C$-module category
+with right $\B$-modules, with $p$ going to the free rank-one module.
+This is the module reconstruction of [1, Theorem 2.21 and Lemma 2.22].
+Equivalently, monadicity here follows because the exact faithful $H$
+reflects isomorphisms and preserves coequalizers. The module
+identification uses the displayed action isomorphism.
+Right exact $\C$-module endofunctors are given by right relative
+tensor product with internal $\B$-bimodules [1, Lemma 2.23].
+Indeed the value at $\B$ has a left action by functoriality on
+multiplication, and the formula on free modules extends by the free
+module coequalizer presentation. Composition reverses the order.
+The action of $\D$ therefore gives the stated monoidal equivalence.
+
+Evaluation of these endofunctors at $p$ forgets the left action,
+so it is exact and faithful. Kernels and cokernels here are computed
+on underlying objects. For kernels the action factors through the kernel
+by the module morphism identity, and cokernels use right exactness.
+Apply the same reasoning with $\D$ acting on the right, using the
+same projective generator $p$. Evaluation at $p$ on right exact
+$\D$-module endofunctors is exact and faithful as well.
+By the other Morita equivalence of actions this evaluation is $F$.
+Thus $HF=-\otimes\B$ is exact and faithful.
+
+Finally $X\mapsto\Hom_{\C}(\one,X\otimes\B)$ is an exact functor
+to vector spaces since the unit is projective. It is represented by
+some projective $Z$ of $\C$. Indeed, in a finite module category
+a right exact vector space valued functor is tensoring with a finite
+module on the other side. Exactness makes that module projective,
+so its module dual represents the functor. For projective $P$,
+write $P^\ell$ for the dual with evaluation $P^\ell\otimes P\to\one$.
+Then naturally
+\[
+  \Hom(P^\ell,\B)\cong\Hom(\one,P\otimes\B)
+    \cong\Hom(Z,P)\cong\Hom(P^\ell,Z^\ell).
+\]
+The duality permutes the projectives up to equivalence.
+Restricted Yoneda on projectives gives $\B\cong Z^\ell$, which
+is projective.
+\end{proof}
+
+\section{Counting the projective bimodules}
+
+Assume $n>m\ge4$ and use the lemma. Since $\B$ is representable,
+write $\B=h_B$. The algebra structure on $\B$ is an ordinary algebra
+structure on $B$ with a unital map $A=A_n\to B$, inducing its two
+$A$-actions. As an $A$-bimodule,
+\[
+                     B\cong A^{\oplus r}\oplus L,                 \tag{5}
+\]
+where $L$ is projective as a bimodule and $r\ge1$.
+Indeed $T=(k\to0)$ in the center is nonzero and
+$T\otimes h_P=0$ for every projective bimodule $P$.
+If $r=0$, this contradicts faithfulness in the lemma.
+
+Every projective internal $\B$-bimodule is a summand of a finite
+sum of free ones $\B\otimes h_P\otimes\B$ with $P\in\Scat$.
+This follows by the free-forgetful adjunction, exactness of forgetting,
+and projective generation in $\C$.
+\newpage
+
+These free objects are representable by $B\otimes_A P\otimes_A B$.
+Their internal bimodule morphisms are exactly ordinary $B$-bimodule
+maps, by Yoneda. This description passes to summands, and the product
+on projectives agrees with $\otimes_B$. For free objects both products
+are represented by $B\otimes_A P\otimes_A B\otimes_A Q\otimes_A B$,
+and the identifications are natural. Each such free object is projective
+on each side over $B$, since $B$ and $P$ are projective on each side
+over $A$. This one-sided property also passes to summands.
+
+Take $P=E$. The resulting projective $J_0$ is represented by
+$B\otimes_k B$. Thus $\add(J_0)$ identifies with the category of
+ordinary projective $B$-bimodules. It is closed under tensor product
+on either side with any internal projective. Indeed, tensoring
+$B\otimes_k B$ over $B$ with a one-sided projective gives an outer
+tensor product of projectives, and the same holds for summands.
+This subcategory cannot contain the unit $\B$. Its underlying
+$A$-bimodules are projective as bimodules, whereas (5) contains $A$.
+
+On the $\C_m$ side, any nonzero subcategory of projectives closed
+under finite sums, summands and two-sided multiplication by projectives,
+and missing the unit, consists exactly of the projective $A_m$-bimodules
+under Yoneda. Indeed it contains some $P_{ij}$, and then contains
+$P_{pi}\otimes_{A_m}P_{ij}\otimes_{A_m}P_{jq}\cong P_{pq}$ for all
+$p,q$. In particular the categories of ordinary projective bimodules
+of $B$ and $A_m$ are equivalent as linear categories.
+
+\paragraph{Consequences for the algebra $B$.}
+Pass to a basic algebra $B_0$ Morita equivalent in the ordinary sense
+to $B$. This preserves the projective bimodule category by the
+equivalence on the two sides, and preserves the number of
+nonprojective indecomposable modules. If $B_0$ has $d$ primitive
+idempotents in a complete orthogonal decomposition, its indecomposable
+projective bimodules are $B_0 e_i\otimes_k e_j B_0$ with $d^2$ choices,
+since the field is algebraically closed. Hence $d=m$.
+Set $c_{ij}=\dim e_iB_0e_j$. The morphism dimension from the pair
+$(i,j)$ to $(p,q)$ is $c_{ip}c_{qj}$.
+For $A_m$ all these dimensions are at most one, and their sum over
+targets for each source is four. Thus $c_{ii}=1$, each $c_{ij}\le1$,
+and
+\[
+          \Big(\sum_p c_{ip}\Big)\Big(\sum_q c_{qj}\Big)=4
+                                  \qquad\text{for all }i,j .
+\]
+All row sums are equal and all column sums are equal. Their common
+value is two by equality of the two totals. Each vertex thus has
+exactly one off-diagonal successor and one predecessor.
+The radical consists of the off-diagonal spaces. A product of two
+successive off-diagonal arrows is zero, since its target is either
+a zero space or a diagonal space with zero radical.
+Hence $B_0$ is a product of the radical-square-zero algebras
+of directed cycles.
+\newpage
+\section{The contradiction}
+
+A product of these cycle algebras with $m$ vertices has exactly
+$m$ isomorphism classes of nonprojective indecomposable left modules.
+For clarity, a module gives a vector space at each vertex and a
+linear map in the module direction along each edge. At each vertex
+the incoming image lies inside the outgoing kernel. Split the space
+into the incoming image, a complement to it in that kernel, and
+a complement to the kernel. The last part maps isomorphically to
+the incoming image at the next vertex. Compatible bases decompose
+the representation as a sum of single vertices and two-vertex
+representations with one nonzero arrow of rank one. The second
+type is exactly the indecomposable projective type, and the vertex
+simples are nonprojective. Thus $B$ has exactly $m$ nonprojective
+indecomposable types as well.
+
+On the other hand, let $S_i$ run over the $n$ vertex simples of $A$.
+Induce each of them to an ordinary left $B$-module $B\otimes_A S_i$.
+Equation (5) gives
+\[
+  \operatorname{Res}^{B}_{A}(B\otimes_A S_i)
+     \ \cong\ S_i^{\oplus r}\oplus (L\otimes_A S_i).
+\]
+The second term is projective over $A$ because $L$ is a summand
+of a sum of outer free bimodules. Also every projective $B$-module
+restricts to an $A$-projective module by (5).
+Since $r>0$, a decomposition of $B\otimes_A S_i$ into indecomposables
+must have a summand $W_i$ whose restriction contains $S_i$.
+It is nonprojective. By Krull--Schmidt over $A$, its restriction
+has no nonprojective indecomposable summand of any type other than
+$S_i$. Therefore $W_i$ and $W_j$ cannot be isomorphic for $i\ne j$.
+This gives at least $n$ nonprojective indecomposable types over $B$,
+contradicting $n>m$.
+
+The order of the two categories in the argument is immaterial.
+Given a Morita bimodule, the category with the right action can
+equally be used as the left side after reversing both monoidal
+products. Alternatively the preceding proof can be run with right
+modules throughout. For these examples, reversing the monoidal
+product gives an equivalent category, since reversing all arrows
+of a cycle gives an isomorphic quiver and switching bimodule sides
+reverses the tensor product. This proves the theorem.
+\hfill$\square$
+
+\paragraph{Scope.}
+The unit in the arrow category is the identity $k\to k$.
+For example $0\to k$ has no dual, since a coevaluation from the
+unit into a tensor product with this arrow must vanish.
+Thus the centers in this construction are not rigid.
+
+\begin{thebibliography}{1}
+\bibitem{DS}
+T. D\'ecoppet and M. Stroi\'nski,
+\href{https://arxiv.org/abs/2604.10753v1}{Finite Pre-Tensor Categories that are Morita Equivalent to Finite Tensor Categories}
+(2026), Sections 2--3, especially Question 2.34.
+\end{thebibliography}
+\end{document}
