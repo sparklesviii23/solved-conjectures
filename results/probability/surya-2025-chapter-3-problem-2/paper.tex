@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{O_{\mathbb P}}
+\newcommand{\eps}{\varepsilon}
+\title{The maximum common induced subgraph of two\\
+independent random graphs of unequal orders}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed edge probabilities a one-dimensional optimization gives the
+typical order for all relative growth rates of the two graph orders.
+A second location formula has bounded error in probability even at the
+transition from embedding to partial matching. It uses a finite linear
+program in the smaller graph in one regime. Two-point concentration
+holds when both orders are sufficiently large on a logarithmic scale.
+If the smaller order is a constant multiple of the logarithm of the larger
+order, concentration on any fixed number of consecutive integers can fail.
+This addresses Problem 2 in Chapter 3 of Surya's dissertation \cite{S}.
+\end{abstract}
+
+\section{Statements and notation}
+After interchanging the graphs if needed, write
+$G_1\sim G(n,p_1)$, $G_2\sim G(N,p_2)$ with $n\le N$.
+They are independent, $p_i\in(0,1)$ are fixed, and $n\to\infty$.
+Let $I$ be the largest $k$ for which they have isomorphic induced
+subgraphs on $k$ vertices. Put
+\[
+ \ell=\lambda_1=\log n,\qquad L=\lambda_2=\log N,\qquad
+ B_j=j(j-1)/2.
+\]
+Use natural logarithms and the convention $0\log 0=0$. Define
+\begin{align*}
+ h(x)&=-x\log x-(1-x)\log(1-x),\\
+ c_i(x)&=-x\log p_i-(1-x)\log(1-p_i),\\
+ D_i(x)&=c_i(x)-h(x),\qquad J(x)=D_1(x)+D_2(x)+h(x).
+\end{align*}
+In particular $c=c_2(p_1)>0$. All constants below may depend on $p_1,p_2$.
+An event holds with high probability if its probability tends to one.
+The notation $\op(1)$ denotes tightness.
+
+\begin{theorem}\label{main}
+For every such sequence of graph orders,
+\[
+ I=(1+o_{\mathbb P}(1))\,\min\left\{n,\
+ \max_{0\le x\le 1}\min\left(
+ \frac{2\ell}{D_1(x)},\frac{2L}{D_2(x)},\frac{2(\ell+L)}{J(x)}\right)\right\},
+ \tag{1}
+\]
+where division by zero gives $+\infty$.
+In particular, when $\ell=o(L)$ the location to first order is
+$\min(n,2L/c)$.
+\end{theorem}
+
+Here are more precise locations. The split at $L^{1/3}$ is convenient for
+the estimates. No transition at that particular power is asserted.
+
+\begin{theorem}\label{wide}
+Suppose $\ell>L^{1/3}$. For $x\in[0,1]$, let $r_i(x)$, $i=1,2$,
+be the positive roots in $u$ of
+\[
+ \lambda_i-\log u+1=(u-1)D_i(x)/2
+\]
+and let $r_0(x)$ solve the same equation with $\lambda_i,D_i$
+replaced by $\ell+L,J$. Put
+\[
+ r=\max_{0\le x\le1}\min_{i=0,1,2}r_i(x),\qquad \delta=L^{-1/5}.
+\]
+With high probability
+\[
+ I\in\{\lfloor r-\delta\rfloor,\lfloor r+\delta\rfloor\}.
+\]
+\end{theorem}
+
+These equations extend the three constraints in Chapter 3, Remark 24
+of \cite{S}. To describe a location for the remaining sizes, put
+\[
+ b=2L/c,\qquad M=\max\{-\log p_2,-\log(1-p_2)\},\qquad
+ \alpha=c/(32M).
+\]
+For a realization $G$ of $G_1$ and $A\subseteq[n]$, set $j=|A|$ and
+\[
+ Q_G(A)=N^j p_2^{e_G(A)}(1-p_2)^{B_j-e_G(A)},
+\]
+where $e_G(A)$ counts the edges induced on $A$.
+For $1\le k\le n$, define $W_k(G)$ by the finite linear program
+\begin{equation}\label{lp}
+ \max\sum_{|S|=k}w_S,\qquad
+ w_S\ge0,\quad\sum_{\substack{S\supseteq A\\|S|=k}}w_S\le Q_G(A)
+ \quad(\alpha k\le |A|\le k).
+\end{equation}
+Let $\mu_k=\E_{G_1}\log W_k(G_1)$ and
+\[
+ t=\max\{1\le k\le n:\mu_k\ge0\}.
+\]
+This is a deterministic function of $n,N,p_1,p_2$. It can be evaluated
+by a finite sum over graphs on $[n]$. It involves no joint matching
+probabilities. The size of the calculation can be large.
+
+\begin{theorem}\label{narrow}
+Suppose $\ell\le L^{1/3}$. Then $t\sim\min(n,b)$ and
+$I=t+\op(1)$. If $n\le(1-\eps)b$ for fixed $\eps>0$, then
+$I=n$ with high probability. If $p_2=1/2$, there is concentration on
+at most two consecutive integers for every sequence in this range.
+\end{theorem}
+
+\begin{theorem}\label{failure}
+Suppose $p_2\ne1/2$ and $n/b\to\beta$ with $1<\beta<\infty$.
+For every fixed positive integer $s$,
+\[
+ \liminf \Prob(I\ge t+s)>0,\qquad
+ \liminf \Prob(I\le t-s)>0 .
+\]
+Thus no deterministic interval of bounded length contains $I$ with
+high probability.
+\end{theorem}
+
+\section{Two large logarithms}
+Each equation in Theorem~\ref{wide} has a unique positive root by
+strict monotonicity and continuity. The roots are continuous in $x$.
+The functions $D_1,D_2,J$ are convex with respective minimizers
+$p_1,p_2,p_1p_2/(p_1p_2+(1-p_1)(1-p_2))$.
+Projection onto the closed interval spanned by the three minimizers
+does not increase any of the three costs. All the roots exceed one for
+large $n$. Thus the maximizing density may be taken in a fixed compact
+subinterval of $(0,1)$. Also $r=\Theta(L)$, by the strictly positive
+minimum of $J$ and by taking $x=p_1$ (then $r_1=e n$).
+Here and below in this section $\ell>L^{1/3}$.
+
+\subsection{The upper bound}
+Write $N_1=n,N_2=N$ and $(a)_k=a(a-1)\cdots(a-k+1)$.
+For $k=\lfloor r+\delta\rfloor+1$ and $x=m/B_k$, the expected number
+of $k$-sets with $m$ edges in graph $i$ is at most
+$\binom{N_i}{k}\exp(-D_i(x)B_k)$.
+The expected number of pairs of such sets with a matching
+bijection, summed over all bijections that preserve adjacency and
+nonadjacency, is at most
+\[
+ \frac{(n)_k(N)_k}{k!}\exp(-J(x) B_k).
+\]
+Both bounds use $\binom{B_k}m\le\exp(h(x)B_k)$. A successful match
+requires all three counts to be positive.
+For at least one of the three costs $D$ with corresponding logarithm
+$\lambda$, its root $u$ satisfies $u\le r$. Hence
+$D=2(\lambda-\log u+1)/(u-1)\ge C\ell/L$ for some $C>0$.
+Using $k!\ge(k/e)^k$, the log of the corresponding expectation is at most
+\[
+ k\big(\lambda-\log k+1-(k-1)D/2\big)
+ \le -k\delta D/2\le -C'\delta\ell .
+\]
+This tends to $-\infty$ faster than $-\log k$. Summing the probability
+bound over $B_k+1$ choices proves the upper bound.
+\subsection{Patterns for the lower bound}
+Now $k=\lfloor r-\delta\rfloor$. Round a maximizing density in the compact
+interval above to $x=m/B_k$ with $m$ the nearest integer to the desired
+edge count. Abbreviate $h=h(x)$, $D_i=D_i(x)$, $J=J(x)$.
+For $(\lambda,D)$ one of the three pairs, write
+\[
+ R_D=\lambda-\log k+1-(k-1)D/2.
+\]
+There is a constant $a_0>0$ such that
+\begin{equation}\label{reserve}
+ kR_D\ge a_0\delta\ell .
+\end{equation}
+Indeed, before rounding all three roots are at least $k+\delta$.
+If $kD\ge \ell/2$, the decrease in $u$ gives a gain of at least
+$\delta D/2$ in $R_D$. Otherwise $R_D\ge \ell/2$ for large orders.
+Rounding changes $kR_D$ by $O(1)$, by bounded derivatives.
+
+Use labelled graphs on $[k]$ with exactly $m$ edges. Call a graph good
+if the following two conditions hold for suitable constants $C$ large
+and $\eta>0$ small, independent of $k$.
+\begin{enumerate}
+\item Every $s$-set induces $xB_s$ edges up to absolute error
+$f_s=C d_s\sqrt{k\log k}$, where $d_s=\min(s,k-s)$.
+\item Every isomorphism between induced subgraphs of order
+$s\ge(1-2\eta)k$ is the identity on its domain.
+\end{enumerate}
+At least half the graphs with $m$ edges are good for large $k$.
+For the first property sample the $m$ edges uniformly without replacement.
+For $s\le k/2$ count the edges on the $s$-set. For $s>k/2$ count the
+edges outside its induced pairs. In both cases the number of tested
+pairs is at most $kd_s$. The hypergeometric Hoeffding bound gives a tail
+at most $2\exp(-2C^2d_s\log k)$ for $d_s>0$, sufficient to sum over
+at most $k^{d_s}$ sets at each size. The endpoint counts are fixed.
+
+For the second property first take independent edges of probability $x$.
+If an injection on $s$ vertices moves $u>0$ vertices, at least
+$B_s-B_{s-u}-u/2\ge us/3$ unordered pairs move for large $s$.
+The resulting equality tests on edge bits have at most two incident
+tests per bit, counting multiplicity. Greedy selection gives at least
+$us/9$ disjoint tests. Each succeeds with probability
+$x^2+(1-x)^2$ bounded away from one. The number of maps for $s,u$
+is at most $\binom{k}{s}k^{2u}$. Choosing $\eta$ sufficiently small
+makes $\binom{k}{s}\le\exp(k h(2\eta))$ small enough for an exponentially
+decaying union bound. Here $h(2\eta)$ denotes binary entropy.
+Conditioning on $m$ edges costs only a polynomial factor, since $m$
+is a mode of the binomial distribution with parameters $B_k,x$.
+
+\subsection{Counting overlaps}
+Let $X$ count ordered pairs of injections $[k]\to[N_i]$, one per graph,
+that pull both graphs back to the same good pattern. To bound
+$\E X^2/(\E X)^2$, fix a successful pair and its pattern $H$, and take
+a second pair of independent uniform injections. Divide its conditional
+success probability by its unconditional success probability. It suffices
+to bound the average of this ratio by $1+o(1)$ uniformly in $H$.
+
+Order the graph indices as $i,j$ so that the numbers of repeated vertices
+are $a\ge z$ respectively.
+On the new labels, let $A,B$ be the sets of repeated vertices in the
+two graphs, and let $v=|A\cap B|$. The old labels of the repeated vertices
+specify injections $A\to[k]$, $B\to[k]$. All pairs inside $A$ and all
+pairs inside $B$ have prescribed bits in the new pattern. Inconsistent
+prescriptions give zero. In the consistent case the log of the ratio
+for these maps is bounded by
+\begin{equation}\label{ratio}
+ D_i B_a+D_j B_z+h B_v+
+ O\left(\sqrt{D_i} f_a+\sqrt{D_j} f_z+f_v+\log k\right).
+\end{equation}
+To see this, without conditioning each good pattern has the same
+probability of occurrence. The fraction satisfying the prescriptions
+is bounded by a polynomial in $k$ times their probability under independent
+bits of parameter $x$, by the mode bound and the fraction of good graphs.
+Multiply this by the inverse probabilities of the prescribed bits under
+$p_i$ on $A$ and $p_j$ on $B$, since they are already exposed.
+For the $A$ pairs the log likelihood ratio has mean term $D_i B_a$
+and error at most $|\log(x/(1-x))-\log(p_i/(1-p_i))| f_a$.
+The coefficient is $O(\sqrt{D_i})$ by compactness and the quadratic
+minimum of $D_i$. The same estimate applies on $B$.
+The intersection was counted twice under $x$. Removing one factor
+adds $h B_v+O(f_v)$, since the intersection also induces a subgraph
+of $H$. This proves \eqref{ratio}.
+
+The probability of given overlap maps is at most
+$1/((N_i)_a(N_j)_z)\le (1+o(1))\exp(-a\lambda_i-z\lambda_j)$.
+The log of the number of compatible maps for given $a,z$ is at most
+\begin{equation}\label{maps}
+ a(\log k-1)+O((d_a+d_z+1)\log k).
+\end{equation}
+Indeed, for the first map the count is $\binom{k}a^2a!$.
+Stirling's estimate gives the displayed leading term with error
+$O((d_a+1)\log k)$. If $z\le(1-\eta)k$, all choices for the second
+map cost $O(z\log k)=O(d_z\log k)$ in the logarithm.
+Otherwise $v\ge a+z-k\ge(1-2\eta)k$. Compatibility and the second
+goodness condition force the maps to agree on their intersection.
+There are at most $\binom{k}z k^{k-a}$ choices for the second map.
+
+Combining \eqref{ratio} and \eqref{maps}, the negative of the main
+logarithmic contribution is
+\begin{align}
+ &a(\lambda_i-\log k+1)+z\lambda_j-D_i B_a-D_j B_z-h B_v \notag\\
+ &=(a-z)R_{D_i}+z R_J+
+ \frac{D_i a(k-a)+(D_j+h)z(k-z)}{2}+h(B_z-B_v).
+ \label{slack}
+\end{align}
+All terms on the right are nonnegative. For clarity, $R_{D_i}$ uses
+$\lambda_i$ even if the two individual costs are equal.
+The errors are absorbed as follows.
+Since $v\ge a+z-k$ and $v\le z$, $d_v\le 2d_z$. The terms involving
+$f_z,f_v$ and $d_z\log k$ are $o(k)d_z$ and are covered by the
+$h z(k-z)/2$ term since $h$ is bounded below. If $kD_i\ge\ell/2$,
+then $\sqrt{D_i}f_a+d_a\log k=o(k D_i)d_a$, covered by
+$D_i a(k-a)/2$. If $kD_i<\ell/2$, then $R_{D_i}\ge\ell/2$ and
+$\sqrt{D_i}f_a+d_a\log k=o(\ell)d_a$. Use $d_a\le a-z+d_z$.
+Thus whenever $d_a+d_z>0$ at least a constant times $\ell$ remains
+before the last $O(\log k)$ error. If both vanish and $a>0$, then
+$a=k$ and $z=0$ or $k$, so \eqref{reserve} supplies at least
+$a_0\delta\ell$. In all these cases the sum over at most $2(k+1)^2$
+overlap sizes is $o(1)$. For $a=z=0$ the conditional probability is
+unchanged. This proves $\Var X=o((\E X)^2)$ and completes the proof
+of Theorem~\ref{wide}.
+\section{A smaller first graph}
+Assume $\ell\le L^{1/3}$ throughout this section. Put $G=G_1$.
+For any $k$ one has
+\begin{equation}\label{sandwich}
+ \min_{\substack{A\subseteq S\\|A|\ge\alpha k}}Q_G(A)
+ \ \le W_k(G)\le\sum_{|T|=k}Q_G(T)\qquad (|S|=k).
+\end{equation}
+The lower bound uses a single weight. In particular $|\log W_k|$ is
+$O(k^2+kL)$ and $W_1>1$.
+
+Two elementary uniform estimates will be used. For each fixed $\xi>0$,
+with high probability all $A$ of order $j\ge \xi L$ satisfy
+\begin{equation}\label{uniform}
+ \log Q_G(A)=jL-(c+o(1))B_j.
+\end{equation}
+Indeed, the edge densities differ from $p_1$ by at most $L^{-1/5}$
+except on a set of probability at most
+$\sum_{j\ge\xi L}2\exp(j\ell-2B_jL^{-2/5})=o(1)$.
+Also, for each such $j$, every isomorphism between two induced
+$j$-vertex subgraphs of $G$ moves at most $C\ell$ vertices with high
+probability, simultaneously for all these orders. The disjoint equality
+tests used above now give probability at most $\exp(-c_0 u j)$
+for one map moving $u$ vertices, and at most $n^{2j}$ maps to test.
+Choose $C>3/c_0$. Consequently a fixed domain of size $j$ has at most
+$\exp(O(\ell^2))$ such maps into $G$, by choosing the moved vertices
+and their images. All estimates are uniform on the events just described.
+
+\begin{lemma}\label{conditional}
+For any $k$, $\Prob(I\ge k\mid G)\le W_k(G)$. For deterministic $k\le n$
+with $k/b\to1$, on events of probability tending to one for $G$,
+\[
+ \Prob(I<k\mid G)\le o(1)+\exp(o(k))/W_k(G).
+\]
+The two error bounds can be taken deterministic for the specified sequence.
+\end{lemma}
+\begin{proof}
+On success choose one matching $k$-set $S$ in $G$ using a fixed order
+to settle ties. The conditional probabilities of the choices are feasible
+weights. In fact if $A\subseteq S$ then $G[A]$ embeds in $G_2$,
+an event of probability at most $Q_G(A)$ by the injection union bound.
+
+For the other direction normalize optimal weights to probabilities
+$\pi_S=w_S/W_k$. Choose $S$ with this law and a uniform injection
+$f:S\to[N]$. Let $P_S=Q_G(S)/N^k$. For a realized $G_2$, let $Y$
+be the average over these choices of the indicator that $f$ embeds
+$G[S]$ as an induced subgraph, divided inside the average by $P_S$.
+Then $\E(Y\mid G)=1$.
+For two choices $(S,f),(T,g)$ let $A\subseteq S$ be the preimage
+under $f$ of the common image vertices. Their identification defines
+an injection $\phi:A\to T$. The joint probability divided by $P_S P_T$
+is zero unless $\phi$ induces an isomorphism in $G$. In that case the
+ratio is $N^{|A|}/Q_G(A)$. For fixed $S,f,T,A,\phi$ the probability
+of the required identifications under $g$ is at most $1/(N)_{|A|}$.
+Thus the contribution to $\E(Y^2\mid G)$ from overlap $j>0$, given
+the first choice, is bounded by
+\begin{equation}\label{secondlp}
+ (1+o(1))\sum_{\substack{A\subseteq S\\|A|=j}}\,
+ \sum_{\phi:A\hookrightarrow[n]\ {\rm isomorphism\ onto\ its\ image}}
+ \frac{\sum_{T\supseteq\phi(A)}\pi_T}{Q_G(A)}.
+\end{equation}
+Here $N^j/(N)_j=1+o(1)$ uniformly, and overlap zero contributes at most one.
+
+For $1\le j<\alpha k$, use at most $k^{2j}$ choices of the two
+identifications for each fixed $T$, and
+$Q_G(A)\ge\exp(jL-M B_j)\ge\exp(jL/2)$.
+The total is $o(1)$. For $j\ge\alpha k$, use the two uniform estimates,
+say with $\xi=\alpha/c$. If $j\le(1-\zeta)k$ with a fixed $\zeta>0$,
+then $\log Q_G(A)\ge c_\zeta k^2$ for some $c_\zeta>0$.
+This also gives $o(1)$ after summing because there are at most
+$2^k\exp(O(\ell^2))$ choices. One can take $\zeta=o(1)$ here,
+for instance $\zeta=\sqrt{|k/b-1|+L^{-1/5}}$,
+with lower bound $c_1\zeta k^2$ for a fixed $c_1>0$.
+For the remaining $j$, the number of choices summed over sizes is at most
+$\exp(k h(\zeta)+O(\ell^2+\log k))=\exp(o(k))$.
+The inner numerator in \eqref{secondlp} is at most
+$Q_G(\phi(A))/W_k=Q_G(A)/W_k$ by \eqref{lp}. This gives the stated
+bound by the second moment inequality.
+\end{proof}
+
+If $n\le(1-\eps)b$, the whole first graph embeds with high probability.
+In fact use the same second moment with $S=[n]$ and $k=n$.
+For $1\le j<\alpha n$ the small-overlap estimate still applies.
+For $\alpha n\le j\le n$, all the densities are $p_1+o(1)$ with high
+probability by Hoeffding's inequality and a union bound over $2^n$
+sets (use tolerance $n^{-1/4}$). Thus $\log Q_G(A)\ge \eps jL/2$
+and the elementary count $n^{2j}$ suffices. Also \eqref{sandwich}
+shows $\mu_n>0$ for large orders by the same estimate and the deterministic
+bound on $|\log W_n|$. Hence $t=n$ in this range.
+
+For later use, \eqref{uniform} and \eqref{sandwich} show that
+$\mu_k<0$ for all $(1+\eps)b\le k\le n$, and
+$\mu_k>0$ at $k=\lfloor(1-\eps)b\rfloor$ if $k\le n$
+(for any fixed $0<\eps<1/2$). For the first assertion the upper
+bound on the good event has logarithm at most $-c_\eps k^2+k\ell$.
+For the second, the log of the lower bound is at least $c'_\eps k^2$.
+The exceptional probabilities are $o(1)$ and the deterministic bounds
+are $O(k^2)$ here. This proves $t\sim\min(n,b)$.
+
+\begin{lemma}\label{fluctuate}
+For all $k$, $\Var(\log W_k)\le C_2 k^2$.
+For $k/b\to1$ and $k\le n$ there are constants $a_1,a_2>0$ such that
+\[
+ a_1 k\le\mu_{k-1}-\mu_k\le a_2 k
+\]
+for all sufficiently large orders.
+\end{lemma}
+\begin{proof}
+When one edge bit $e$ changes, all capacities on sets containing
+both its ends decrease by at most a factor $\exp(M)$. Reduce the optimal weights
+on $k$-sets containing the two ends by this factor. All constraints
+remain valid. If $\pi(e)$ is the mass of these sets under the
+original normalized weights, the positive part of the drop in
+$\log W_k$ is at most
+$-\log(1-(1-\exp(-M))\pi(e))\le M\pi(e)$ by convexity.
+Choose the same optimizer for all bit tests on a given graph.
+The Efron--Stein inequality, with each bit independently resampled
+and the two directions of change interchanged by symmetry, gives
+\[
+ \Var(\log W_k)\le M^2 \E\sum_e\pi(e)^2\le M^2 B_k.
+\]
+
+For the slope estimates work on the event \eqref{uniform} for
+$\xi=\alpha/(2c)$. In the stated regime $\log W_k$ and $\log W_{k-1}$
+are bounded above by $o(k^2)$, from \eqref{sandwich}. For any fixed
+$\gamma>0$ small enough, all constraints with
+$\alpha(k-1)\le j\le(1-\gamma)k$ have
+$\log Q_G(A)\ge c_\gamma k^2$ for a constant $c_\gamma>0$.
+Thus those constraints will still hold if either total weight is
+increased by a factor $\exp(O(k))$.
+
+Give each pair of vertices its cost $-\log p_2$ for an edge and
+$-\log(1-p_2)$ otherwise. From each $k$-set $S$ remove a vertex $v$
+of largest total incident cost within $S$. This cost is at least
+$(c-o(1))k$ by averaging. If $A\subseteq S\setminus\{v\}$ has
+$j>(1-\gamma)k$, the cost from $v$ to $A$ is at least
+$(c-o(1)-M\gamma)k$. Take $\gamma<c/(8M)$. Since $L\sim ck/2$,
+\[
+ Q_G(A\cup\{v\})\le Q_G(A)\exp(-ck/4).
+\]
+Transfer each weight to the resulting $(k-1)$-set, adding weights
+if necessary, and multiply by $\exp(ck/8)$. For such $A$ the new sum
+above $A$ is at most $\exp(ck/8)n\exp(-ck/4)Q_G(A)\le Q_G(A)$
+by grouping according to $v$ and using the old constraints.
+The smaller sets were treated above. This yields the lower slope bound.
+
+In reverse, extend each $(k-1)$-set by any one vertex and multiply
+by $\exp(-C_3 k)$. For a large $A$ as above, sets contributing to
+its constraint either already contained $A$ or lacked one $v\in A$.
+The first group has old mass at most $Q_G(A)$ (or zero when $j=k$).
+The other groups have old mass at most
+$\sum_{v\in A} Q_G(A\setminus\{v\})\le k\exp(Mk)Q_G(A)$.
+Choose $C_3>M+1$. The smaller constraints again hold by the total
+mass bound. This proves the reverse slope bound pointwise on the
+good event. Its complement has probability $o(1/k)$ by the exponential
+estimate for \eqref{uniform}. Taking expectations proves the lemma.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{narrow}]
+It remains to consider sequences with $t/b\to1$. Together with the
+embedding case these suffice by passage to subsequences.
+For fixed $s\ge2$ the lower slope bound gives
+$\mu_{t-s}\ge a_1 s b/2$, and, when $t+s\le n$,
+$\mu_{t+s}\le-a_1(s-1)b/2$ since $\mu_{t+1}<0$.
+By the variance bound and Chebyshev's inequality the log weights
+keep their respective signs, with absolute value at least half the
+given bounds, except with probability $O((s-1)^{-2})$ with constant
+independent of fixed $s$. Apply Lemma~\ref{conditional} at these two
+orders and let $s$ grow after taking the limit superior. This proves
+tightness.
+
+If $p_2=1/2$, every capacity and hence $W_k$ is deterministic.
+When $t=n$ use the slope bound to get $I\ge t-1$ with high probability.
+Otherwise $\mu_t-\mu_{t+1}\ge a_1 b/2$ for large orders. If
+$\mu_t\ge a_1 b/4$, use $I\ge t$ and $I<t+2$ with high probability
+(the latter is automatic if $t+2>n$). In the other case
+$\mu_{t+1}<-a_1 b/4$ and $I\in\{t-1,t\}$ with high probability.
+\end{proof}
+
+\section{Failure of bounded-window concentration}
+\begin{proof}[Proof of Theorem~\ref{failure}]
+Take either $k=t+s$ or $k=t-s+1$. Then $k\sim b$ and $n/k\to\beta>1$.
+Since $\mu_t\ge0>\mu_{t+1}$, the upper slope bound and variance estimate
+give a constant $D_s$ such that
+\[
+ \Prob(|\log W_k|\le D_s k)\ge 3/4 .
+\]
+Call an edge bit favored if it is the more likely outcome under $p_2$.
+Write $\pi$ for the probability of a favored bit under $p_1$,
+$\tau=\max(p_2,1-p_2)$, and $d=\log(\tau/(1-\tau))>0$.
+With high probability each set of at least $\alpha k$ vertices in $G$
+has at least $a k^2$ bits of each kind, for a fixed $a>0$, by the same
+uniform density estimate used for \eqref{uniform}.
+
+For the upper tail, change each unfavored bit independently to a favored
+one with probability $R/k$, where $R$ is a sufficiently large fixed
+constant. Conditional on the original graph on the preceding good event,
+the probability that any such set gains fewer than $aRk/2$ favored
+bits is at most $2^n\exp(-aRk/8)=o(1)$ by the binomial lower tail bound.
+Choose $R$ large enough also to have $daR/2>D_s+1$.
+All the capacities increase by at least a factor $\exp((D_s+1)k)$,
+so scaling the old weights gives $\log W_k\ge k$ in the new graph
+with probability at least $3/4-o(1)$. For the lower tail change favored
+bits to unfavored ones with probability $R/k$ instead. The same proof
+reduces all capacities by at least this factor. Scaling feasible new
+weights back up proves $\log W_k\le-k$ with probability at least
+$3/4-o(1)$ in this experiment.
+
+Each new graph has independent favored bits of probability
+$\pi'=\pi+O(1/k)$. The likelihood ratio $Z$ of its law to the original
+law satisfies
+\[
+ \E Z^2=\left(1+\frac{(\pi'-\pi)^2}{\pi(1-\pi)}\right)^{B_n}=O_s(1)
+\]
+since $n=O(k)$. By Cauchy--Schwarz each of the two indicated events
+on $\log W_k$ has probability bounded below by a positive constant
+under the original law, using the corresponding choice of $k$.
+Lemma~\ref{conditional} now gives the two asserted tails.
+\end{proof}
+
+\section{The explicit first-order answer}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $U$ be the maximum in (1), before the cap $n$.
+One has $U=\Theta(L)$ by evaluating at $p_1$ and using $\min J>0$.
+In the range of Theorem~\ref{wide}, $U\sim r$. In fact, for
+$u=\Theta(L)$ the three root inequalities can be written
+\[
+ (u-1) D/2\le\lambda-\log u+1=(1+o(1))\lambda
+\]
+uniformly since $\ell>L^{1/3}$. Taking $u=(1-\eps)U$ at an optimizer
+of $U$ gives the lower comparison for any fixed $\eps>0$, and taking
+$u=r$ gives the upper comparison. Here $n\gg L$.
+
+Whenever $\ell=o(L)$, evaluation at $p_1$ gives $U\ge(1-o(1))b$
+since $J(p_1)=c$ and $D_2(p_1)<c$. A maximizing $x$ must satisfy
+$D_1(x)=O(\ell/L)$ and hence $x\to p_1$. The joint constraint
+then gives $U\le(1+o(1))b$. Theorem~\ref{narrow} supplies the result
+in the remaining range, including the cap. This proves (1).
+\end{proof}
+
+The finite program gives an additive location in the smaller-order
+regime. The argument does not identify a limiting distribution there.
+The sparse edge-probability question in Chapter 3, Problem 1
+has different quantifiers and is outside these results.
+
+\begin{thebibliography}{1}
+\bibitem{S} Erlang Surya, \emph{Concentration and Sharp Thresholds
+in Random Graphs}, Ph.D. dissertation, University of California San Diego,
+2025, Chapter 3, especially Remark 24 and Problem 2, p.~128.
+Chapter 3 is joint work with Lutz Warnke and Emily Zhu.
+\href{https://mathweb.ucsd.edu/~lwarnke/PhD_Thesis_ErlangSurya.pdf}{Dissertation}.
+\end{thebibliography}
+\end{document}
