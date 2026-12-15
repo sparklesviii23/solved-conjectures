@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\title{Singular self-similar measures above the\\random walk entropy threshold}
+\author{Kittle and Kogler, Conjecture 1.3 \quad / \quad 279}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Result.}
+For each integer $k\ge2$ there is a uniform law on $2^k$
+similarities of the real line, all with ratio $1/3$, whose words
+are distinct and whose stationary probability is singular. Its
+random walk entropy is $k\log 2$. Even $k=2$ disproves the
+implication stated in [1, Conjecture 1.3] and [2, Conjecture 7.0.3].
+
+\section*{1. The maps and their entropy}
+Put
+\[
+ m_1=2,\qquad m_{s+1}=2\cdot 3^{8m_s^3},\qquad
+ \alpha=\sum_{s\ge1}3^{-m_s}.
+\]
+For a given $s$ use the notation
+\[
+ m=m_s,\qquad N=3^{8m^3},\qquad q=3^m,\qquad
+ \beta=p/q=\sum_{h=1}^s3^{-m_h}.
+\]
+In particular $0<\alpha-\beta\le2\cdot3^{-2N}$ and $\alpha<1/2$.
+The number $\alpha$ is transcendental. In fact, for any nonzero
+integer polynomial $F$ of degree $d$, all sufficiently late distinct
+truncations have $|F(\beta)|\ge q^{-d}$ by clearing denominators.
+If $F(\alpha)=0$ the mean value theorem gives the incompatible
+upper bound $2\sup_{[0,1]}|F'|\,3^{-2N}$.
+
+Give equal probabilities to
+\[
+ g_a(x)=\frac{x+\sum_{i=0}^{k-1}a_i\alpha^i}{3},
+ \qquad a\in\{0,1\}^k.
+\]
+There is no common fixed point, as is already seen from the digit
+vectors $0$ and $(1,0,\ldots,0)$. Irreducibility holds in dimension
+one. Words of different lengths have different scales. Equality
+of two words of length $n$ would give, after multiplication of
+their translations by $3^n$, equality of two integer polynomials
+at $\alpha$. Their coefficients agree by transcendence. Each
+coefficient records a length-$n$ ternary string with digits in
+$\{0,1\}$, so the two words agree. Hence
+\[
+ H(\mu^{*n})=nk\log 2,\qquad
+ h_\mu=k\log 2>\log 3=|\chi_\mu|.
+\]
+For $k=2$ irrationality alone suffices for this step.
+
+Let $B_{i,l}$ be independent fair bits and put
+\[
+ X_i=\sum_{l\ge1}3^{-l}B_{i,l},\qquad
+ Z_u=\sum_{i=0}^{k-1}u^i X_i,\qquad \nu=\mathcal L(Z_\alpha).
+\]
+Removing the first digit in each series shows stationarity.
+The common contraction gives uniqueness: after $n$ maps any initial
+random variable contributes only its value times $3^{-n}$, which
+tends to zero almost surely. All $X_i$ lie in $[0,1/2]$, so
+$Z_\alpha\in[0,1]$.
+
+\section*{2. A nonzero mean for the rational approximation}
+Use $e(x)=\exp(2\pi\mathrm i x)$.
+For any integer $1\le b\le3^M$,
+\[
+ |\E e(bX_i)|=\prod_{l\ge1}|\cos(\pi b/3^l)|
+ \ \ge\ 3^{-1-M(M+1)/2}.                                      \tag{1}
+\]
+Indeed the product follows by independence and bounded convergence.
+For $l\le M$ the distance of $b/3^l$ to a half-integer is at least
+$1/(2\cdot3^l)$, since $3^l$ is odd. Using
+$\sin(\pi x)\ge2x$ on $[0,1/2]$ gives a factor at least $3^{-l}$.
+The product of the remaining factors is at least
+\[
+ 1-\frac{\pi^2}2\sum_{j\ge1}3^{-2j}
+ =1-\frac{\pi^2}{16}>\frac13
+\]
+by $\cos x\ge1-x^2/2$ and the elementary product bound for factors
+in $[0,1]$.
+
+Take
+\[
+ M=(k-1)m,\quad Q=q^{k-1}=3^M,\quad
+ L=k(1+M(M+1)/2),\quad \delta=3^{-L}.
+\]
+Then $QZ_\beta=\sum_i b_i X_i$ with integers
+$b_i=p^i q^{k-1-i}\in[1,Q]$. By (1) the mean
+$C=\E e(QZ_\beta)$ satisfies $|C|\ge\delta$.
+For any $j\ge0$, the random variable
+$Y_j=e(3^jQZ_\beta)$ has the same mean. The first $j$ digits
+in each series give only integers in the exponent, and the remaining
+digits have the original law.
+\section*{3. Separation of the two measures}
+For each $s$ define the continuous function and the Borel set
+\[
+ A_s(x)=\frac1N\sum_{j=0}^{N-1}e(3^jQx),\qquad
+ E_s=\{x\in[0,1]: |A_s(x)|\ge\delta/2\}.
+\]
+The dependence of $Q,N,\delta$ on $s$ is essential. For Lebesgue
+measure $\lambda$ on $[0,1]$, orthogonality at distinct integer
+frequencies gives
+\[
+ \int_0^1 |A_s|^2\,d\lambda=1/N,\qquad
+ \lambda(E_s)\le 4/(N\delta^2).                                   \tag{2}
+\]
+
+For the stationary measure, first truncate $Y_j$ to the next
+$r=M+2L+4$ digits in each coordinate, retaining the positions
+$j+1,\ldots,j+r$. Call the result $W_j$. The omitted fractional
+tail in each shifted series is at most $3^{-r}/2$, so
+\[
+ |W_j-Y_j|\le\pi k3^{M-r}\le\delta/16
+\]
+for all sufficiently large $s$ at fixed $k$. The same bound holds
+for the difference of the means. Variables $W_j,W_{j'}$ are
+independent for $|j-j'|\ge r$. Each complex covariance has absolute
+value at most one by Cauchy--Schwarz, since each variable has modulus
+one. Consequently
+\[
+ \E\left|\frac1N\sum_{j=0}^{N-1}(W_j-\E W_j)\right|^2\le\frac{2r}{N}.
+\]
+Outside an event of probability at most $32r/(N\delta^2)$ the centered
+average has modulus at most $\delta/4$. There
+$|A_s(Z_\beta)-C|\le 3\delta/8$.
+
+Couple the two series using the same bits. The mean value theorem gives
+$|Z_\alpha-Z_\beta|\le k^2 3^{-2N}$ since $X_i\le1/2$. Therefore
+\[
+ |A_s(Z_\alpha)-A_s(Z_\beta)|
+ \le 2\pi k^2 3^{M-N}\le\delta/16
+\]
+for all sufficiently large $s$. Thus the preceding good event implies
+$|A_s(Z_\alpha)|\ge(1-3/8-1/16)\delta>\delta/2$, and
+\[
+                   \nu([0,1]\setminus E_s)\le32r/(N\delta^2).        \tag{3}
+\]
+For fixed $k$, $r,L=O_k(m^2)$ while $N=3^{8m^3}$. Both (2) and
+(3) are summable over $s$, since $m_s$ is strictly increasing.
+The first Borel--Cantelli lemma gives
+$\lambda(\liminf_s E_s)=0$ and $\nu(\liminf_s E_s)=1$.
+This proves singularity.
+
+\paragraph{Scope.}
+There is no uniform exponential lower bound on distances between
+different words at all lengths. Indeed $p$ has ternary digits zero
+and one, and so does $q$. Two length-$(m+1)$ words can have
+translations $p/3^{m+1}$ and $q\alpha/3^{m+1}$. These differ by
+at most $2\cdot3^{-2N}/3$. The construction uses the absence of a
+separation requirement in the conjecture.
+
+\medskip\noindent
+[1] S. Kittle and C. Kogler,
+\emph{On absolute continuity of inhomogeneous and contracting on average
+self-similar measures}, \href{https://arxiv.org/abs/2409.18936v4}{2409.18936v4},
+p.~4 (2025).
+
+\smallskip\noindent
+[2] C. Kogler, \emph{Topics in Random Walks on Lie Groups},
+\href{https://ora.ox.ac.uk/objects/uuid%3A258f6527-8424-4c22-8c79-da215bfdaf9e}{Oxford doctoral thesis},
+p.~85 (2025).
+\end{document}
