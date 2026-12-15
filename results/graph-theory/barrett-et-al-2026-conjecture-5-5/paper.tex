@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Removing a triangle from the complete graph on five vertices}
+\author{A counterexample to Conjecture 5.5 of Barrett et al.}
+\date{}
+\begin{document}
+\maketitle
+
+For a simple graph $G$, let $q(G)$ be the minimum number of
+distinct eigenvalues over the real symmetric matrices whose
+off-diagonal support is exactly $E(G)$. The diagonal is unrestricted.
+
+\begin{proposition}
+Let $G$ be $K_5$ with the three edges of a triangle removed.
+Then $q(G)=3$, although $|E(\overline G)|=5-2$ and
+$\overline G$ is not $S_{a,b}\sqcup K_1$ for any $a,b\ge0$.
+\end{proposition}
+
+\begin{proof}
+Order the vertices with the three vertices of the deleted triangle
+first. Every admissible matrix has the form
+\[
+ A=\begin{pmatrix}D&B\\ B^{\mathsf T}&C\end{pmatrix},
+\]
+where $D$ is a diagonal $3\times3$ matrix, every entry of the
+$3\times2$ matrix $B$ is nonzero, and $C$ is symmetric of order two
+with nonzero off-diagonal entries.
+
+If $A$ had at most two eigenvalues, the spectral theorem would
+give $A^2=uA+vI$ for real $u,v$. The upper left block gives
+$D^2+BB^{\mathsf T}=uD+vI$. Thus $BB^{\mathsf T}$ is diagonal
+with all three diagonal entries positive. Its rank is three,
+whereas $B$ has only two columns. This proves the lower bound.
+
+For the upper bound take $D=0$, $B=J_{3,2}$ and $C=J_{2,2}$,
+where $J$ denotes an all-ones matrix. The subspace of vectors
+summing to zero on each block has dimension three and is killed by
+$A$. On the complementary space of block-constant vectors, the
+two block indicators give the matrix
+\[
+ \begin{pmatrix}0&2\\3&2\end{pmatrix}.
+\]
+Its eigenvalues are $1\pm\sqrt7$. Together with zero this gives
+exactly three distinct eigenvalues.
+
+Finally, $\overline G=K_3\sqcup 2K_1$ contains a cycle, whereas
+$S_{a,b}\sqcup K_1$ is a forest.
+\end{proof}
+
+This disproves the unrestricted classification in
+\cite[Conjecture 5.5, p.~160]{B}. The complement is nonbipartite,
+so the example is outside Theorem 4.1 of that paper. It also
+deletes one more edge than Conjecture 1.1 permits.
+
+\begin{thebibliography}{1}
+\bibitem{B} W. Barrett, S. Fallat, V. Furst, S. Nasserasr, B. Rooney
+and M. Tait, \emph{Graphs with bipartite complement that admit two
+distinct eigenvalues}, Electronic Journal of Linear Algebra 42 (2026),
+146--161, \href{https://doi.org/10.13001/ela.2026.9443}{doi:10.13001/ela.2026.9443}.
+\end{thebibliography}
+\end{document}
