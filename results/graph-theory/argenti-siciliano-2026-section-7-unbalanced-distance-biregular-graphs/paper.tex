@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Unbalanced distance-biregular graphs of girth deficiency two
+have diameter at most six}
+\author{Argenti and Siciliano, Section 7 \quad / \quad 287}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There is no finite unbalanced distance-biregular graph of diameter
+$d\ge8$ and girth $2d-2$.
+\end{theorem}
+
+Here the graph is connected and bipartite, with the distance
+intersection numbers determined by the distance and the part of
+the base vertex. Unbalanced means that the two parts have different
+eccentricities. This is the conjecture on page 55 of [1].
+
+The proof uses the necessary spectral conditions of [1]. A local
+argument first removes all but four candidate diameters. For these
+four, the product of two conjugate roots has a restricted denominator.
+After a finite calculation it suffices to exclude complete splitting
+over $\Q$. The diameter ten case uses a height comparison on an
+elliptic curve. The accompanying \texttt{verify.py} supplies the small
+exact computations specified below. There is no search cutoff on the
+valencies.
+
+\section{Spectral data and notation}
+
+Suppose a graph as in the theorem exists. By [1, Theorem 7.1,
+Proposition 4.12 and (19)], write $d=2r+2$, with
+\[
+ r\in\{3,4,5,6,7,8,9,10,11,12,23,24\}.
+\]
+The two degrees are $k+1,l+1$ with $1\le k<l$. Put
+\[
+ m=\gcd(k,l),\quad K=k/m,\quad L=l/m,\quad c=K/L,
+\]
+\[
+ A=2r+1,\quad B=2rK+(2r+2)L,\quad D=4KL,\quad C=m^2KL+1.
+\]
+Use the monic polynomial $F_r$ in the recurrence
+\[
+ F_0=1,\quad F_1=X+K,\quad F_{i+2}=XF_{i+1}-KL F_i .
+\]
+This scales the roots of [1] down by $m$. Its $r$ roots are distinct,
+nonzero, and in $(-2\sqrt{KL},2\sqrt{KL})$. Nonvanishing also follows
+by evaluation at zero. Each has degree at most two over $\Q$. For each
+root $t$ the expression
+\[
+ \frac{t^2-D}{(mt-C)(At+B)}
+\]
+is rational, since the multiplicity in [1, (28)] is this expression
+times the same nonzero rational factor $m|E|$ for every root.
+
+For an irreducible quadratic pair $t,u$, put $P=tu$, $T=t+u$.
+Both are integers. Equating the two expressions, clearing denominators
+and dividing by $t-u$ gives
+\begin{equation}\label{eq}
+ (mB-AC)(P+D)+(mAD-BC)T=0.
+\end{equation}
+The same identity holds if $K,L,m$ are replaced consistently by
+$c,1,l$, and $t,u$ by $t/L,u/L$.
+
+Write $U_0=1$, $U_1=Z$, $U_{j+2}=ZU_{j+1}-U_j$.
+In the variable $z=t/\sqrt{KL}$ the root equation becomes
+\begin{equation}\label{norm}
+ U_r(z)+\alpha U_{r-1}(z)=0,\qquad \alpha=\sqrt{K/L}.
+\end{equation}
+In particular $U_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta$.
+For local arguments extend the usual $p$-adic valuation to the
+splitting field with the needed square roots, normalizing $v(p)=1$.
+Bars will denote reduction of integral elements in the residue field.
+
+\section{Local restrictions}
+
+Here are useful facts about the sizes of the roots.
+If $p\mid K$, all $z$ in \eqref{norm} are integral and reduce with
+multiplicity to the roots of $U_r$. If $p\mid L$ and $h=v(L)$,
+$F_r$ reduces to $X^{r-1}(X+K)$. Exactly one root is a unit.
+It has $v(z)=-h/2$. All other $z$ are integral and reduce with
+multiplicity to the roots of $U_{r-1}$. Indeed, if $v(z)<0$, the
+two leading terms in \eqref{norm} force $v(z)=v(\alpha)=-h/2$.
+On dividing \eqref{norm} by $\alpha$, the factor for the exceptional
+root $z_0$ becomes $(Z-z_0)/\alpha$, reducing to $1$, since the
+corresponding $t_0$ reduces to $-K$. This proves the assertion even
+when the reduction has repeated roots.
+
+\begin{lemma}\label{local}
+Suppose $p$ is an odd prime with $p\nmid r(r+1)$.
+If $p\mid K$ then $p\equiv\pm1\bmod(r+1)$.
+If $p\mid L$ then $p\equiv\pm1\bmod r$.
+\end{lemma}
+\begin{proof}
+For $p\mid KL$ the coefficient $mAD-BC$ in \eqref{eq} is a unit,
+as $C\equiv1$ and $B$ is a unit. The exceptional unit root when
+$p\mid L$ cannot have a different conjugate. Such a conjugate would
+reduce to zero, so $P+D$ would reduce to zero and $T$ to a unit,
+contradicting \eqref{eq}.
+
+Set $h=v(KL)$. For every other quadratic pair $v(P)\ge h$ by the
+size facts, hence $v(T)\ge h$ by \eqref{eq}. The reductions of their
+normalized roots are opposites. Thus their normalized squares both
+reduce to $-\overline{P/(KL)}\in\F_p$. For a rational root the
+normalized square is rational already, so its reduction also lies
+in $\F_p$ whenever integral.
+
+Consequently every root of $U_{s-1}$ modulo $p$ has square in $\F_p$,
+where $s=r+1$ for $p\mid K$ and $s=r$ for $p\mid L$.
+Take a primitive $2s$-th root $\eta$ in the algebraic closure of
+$\F_p$. Then $\eta+\eta^{-1}$ is such a root by the recurrence.
+Its square is $2+\eta^2+\eta^{-2}$. Frobenius must permute the two
+roots $\eta^2,\eta^{-2}$ of the corresponding reciprocal quadratic.
+Since $\eta^2$ has order $s$, the lemma follows.
+\end{proof}
+
+For the values $r\ge7$ use the following primes. Each prime satisfies
+the hypothesis of Lemma~\ref{local} and neither conclusion. Hence
+$K,L$ are both units at this prime.
+\[
+\begin{array}{c|rrrrrrrr}
+r&7&8&9&10&11&12&23&24\\
+p&53&5&7&3&5&17&5&11\\ \hline
+\text{ratios passing factor degrees}&2&0&0&0&0&0&0&0\\
+\text{pairs passing both tests}&0&0&0&0&0&0&0&0
+\end{array}
+\]
+For reproducibility, the following is the full test
+(\texttt{mod\_test}). For each $c\in\F_p^\times$, generate the
+recurrence with $K=c,L=1$. Divide out all monic linear factors and
+all monic quadratics $X^2-TX+P$ with nonsquare discriminant, including
+repetitions. A nonconstant remainder is impossible, since every
+rational factor of degree one or two can be taken monic and integral
+at $p$. For each irreducible quadratic encountered, test \eqref{eq}
+in $\F_p$ with
+\[
+ B=2rc+2r+2,\qquad D=4c,\qquad m=l,\qquad C=c l^2+1.
+\]
+It must hold for the same $l\in\F_p$ for all these quadratics.
+The residue $l=0$ is included. Each such quadratic necessarily comes
+from a quadratic over $\Q$, which justifies this test. The last row
+excludes these eight values of $r$.
+
+\section{Quadratic factors for the four remaining diameters}
+
+\begin{lemma}
+For every irreducible quadratic pair one has $2rP/(KL)\in\Z$.
+\end{lemma}
+\begin{proof}
+At any prime divisor of $K$, and at every prime divisor of $L$ where
+the pair avoids the exceptional unit root, the size facts give
+$v(P)\ge v(KL)$. In the remaining case let $h=v(L)>0$. Now $T$ is
+a unit and $v(P)\ge h/2$. From \eqref{eq} one gets
+$v(mAD-BC)\ge h/2$. Since $v(D)\ge h$ and $C$ is a unit, this
+forces $v(B)\ge h/2$, and hence $v(2r)\ge h/2$ because $K$ is a
+unit. This argument includes the prime two.
+\end{proof}
+
+It follows that $j=2rP/(KL)$ is a nonzero integer with $|j|<8r$.
+This leaves a small computation with no degree bound on the graph.
+For clarity we give all its steps. For roots $z_i$ of \eqref{norm}
+form
+\[
+ H(c,Z)=\prod_{i<j}(Z-z_i z_j).
+\]
+Each coefficient is a polynomial in $\alpha$ by symmetry, and is
+even since negating $\alpha$ negates the multiset of roots.
+As $\alpha\to+\infty$, $r-1$ roots stay bounded, approaching the
+simple roots of $U_{r-1}$, and the remaining root is $O(\alpha)$ by
+the sum of roots. Thus every coefficient has degree at most $r-1$
+in $\alpha$, hence at most two in $c$ for $r\le6$.
+
+For each allowed integer $j$, interpolate $H(c,j/(2r))$ at $c=0,1,4$.
+For these evaluations the power sums $p_i$ of the $z$ roots give
+the power sums $(p_i^2-p_{2i})/2$ of the pair products. Newton's
+identities in each direction suffice. None of the interpolated
+polynomials is identically zero. Take all rational roots $0<c<1$,
+by the linear or quadratic formula, and reduce each to $K/L$.
+Set $P=jKL/(2r)$. The monic gcd
+\[
+ \gcd\big(F_r(X),\,X^r F_r(P/X)\big)
+\]
+has degree two with constant term $P$ in every surviving case.
+The negative of its linear coefficient gives $T$. Finally test for a
+positive integer $m$ in
+\[
+ (m^2KL+1)\big(A(P+D)+BT\big)-m\big(B(P+D)+AD T\big)=0,
+\]
+which is \eqref{eq}. The counts from \texttt{small\_pairs} are
+\[
+\begin{array}{c|rrrr}
+ r&3&4&5&6\\ \hline
+ (j,c)\text{ before testing }m&8&20&1&1\\
+ (j,c)\text{ with a positive integral }m&0&0&0&0 .
+\end{array}
+\]
+Thus from now on all roots of $F_r$ are integers.
+\section{Complete splitting for $r=5,6$}
+
+Work at 2. Every integral $z$ reduces to 0 or 1 because $z^2$ is
+rational. If both $K,L$ are odd, $U_r+U_{r-1}$ in characteristic two
+has no zero at 0 or 1 for either $r=5$ or $r=6$, as is seen from
+\[
+ U_4=Z^4-3Z^2+1,\quad U_5=Z(Z^2-1)(Z^2-3),\quad
+ U_6=Z^6-5Z^4+6Z^2-1 .
+\]
+The same obstruction for $U_4$ and $U_6$ excludes $2\mid L$ for
+$r=5$ and $2\mid K$ for $r=6$.
+
+In the two remaining cases the integral $z$ reduce to the roots of
+$U_5$. Four are units, and one reduces to zero. Write the equation
+as $U_5+\beta U_s=0$ with $(s,\beta)=(4,\alpha)$ or
+$(6,1/\alpha)$, respectively. Put $a=v_2(\beta)>0$.
+For each of the four units $z$, its square $y=z^2$ is a rational 2-adic unit with
+\[
+ v_2(y-1)+v_2(y-3)=a.
+\]
+Exactly one summand is 1 and the other is at least 2. Moreover the
+ratio of any two of these four $y$ is a rational square and a unit,
+hence is 1 modulo 8. Therefore the same $b\in\{1,3\}$ satisfies
+$v_2(y-b)=a-1$ for all four.
+
+The polynomial
+\[
+ Y(Y-1)^2(Y-3)^2-\beta^2 U_s(\sqrt Y)^2
+\]
+has as roots all the $z^2$, by multiplying the equations at opposite
+arguments. Its value at $b$ has valuation $2a$, since $U_s(\sqrt b)$
+is odd. But the product of the four unit-root factors contributes
+$4(a-1)$, and the factor from the root reducing to zero contributes
+zero valuation. For $s=4$ the polynomial is monic. For $s=6$ the
+leading coefficient has valuation $2a$ and the exceptional large
+root contributes $-2a$, so they cancel. Thus $2a=4(a-1)$, impossible
+for $a\ge3$.
+
+\section{Three elliptic curves}
+
+We record the rational-point information used in the last two cases.
+Write $E(a,b)$ for the curve $Y^2=X(X^2+aX+b)$ with origin at infinity.
+The needed curves are
+\[
+ E_0=E(-11,32),\qquad E_1=E(7,1),\qquad E_2=E(14,4).
+\]
+Here and below ordinary facts about elliptic curves over $\Q$ are used
+as in [2,3]. We include the descent and height bounds to make the
+computations independent of rank or generator databases.
+
+For the usual two-isogeny descent [2, Chapter III], the partner curve
+has coefficients $a'=-2a$, $b'=a^2-4b$. If $I,I'$ are the sizes of
+the two images in $\Q^\times/\Q^{\times2}$, then
+$2^{\mathrm{rank}}=II'/4$. The map uses the class of $X$ away from
+the origin and $(0,0)$, with values $1,b$ at these two points.
+Equivalently its kernel is the image of the dual isogeny. The formula
+follows by using the two indices in the composition giving doubling,
+accounting for the rational kernels of order two.
+
+For either curve a signed squarefree representative $e$ divides the
+corresponding $b$ and must allow
+\[
+ N^2=eU^4+aU^2V^2+(b/e)V^4,\qquad \gcd(U,V)=1.
+\]
+This follows by writing $X=e(U/V)^2$ and clearing squares. Primes
+away from $b$ occur to even valuation in $X$ by the curve equation.
+The endpoint classes also satisfy this condition. The following
+table uses just real signs and the three moduli $64,9,25$.
+For each modulus $n$, loop over $U,V$ modulo $n$ with
+$\gcd(U,V,n)=1$ and require a square residue, allowing zero.
+Negative classes are excluded when $b>0$ and either $a<0$ or
+$a^2<4b$. The table lists the classes that pass these necessary tests.
+\[
+\begin{array}{c|c|c|c|c}
+ & E & E' &\text{good primes}&\text{orders at those primes}\\\hline
+ E_0&1,2&-7,1&3,5&6,6\\
+ E_1&1&1,3,5,15&7,11&8,16\\
+ E_2&-1,1&1,2,5,10&7,13&8,20
+\end{array}
+\]
+The function \texttt{curves} also counts the points over the two
+finite fields in each row. Thus the first two ranks are zero and
+the third is at most one. Reduction injects prime-to-residue-characteristic
+torsion. The two orders in each row bound the torsion orders by
+$6,8,4$ respectively, including the primary parts at the two primes.
+
+On $E_0$ the six points are the origin, $(0,0)$ and the four points
+with $X=4,8$ and $Y=\pm4,\pm8$ respectively. On $E_1$ the origin,
+$(0,0)$ and $(1,\pm3)$ give a group of order four. There is only
+one rational point of order two and neither point with $X=1$ is
+the double of a rational point. Indeed the duplication equation
+would give $X^4-4X^3-30X^2-4X+1=0$, with neither $1$ nor $-1$ a
+root. Thus the list for $E_1$ is complete. On $E_2$ only $(0,0)$
+has order two, and a half of this point would require $X=\pm2$.
+Neither value gives a rational point. Hence the torsion on $E_2$
+has order two.
+
+\section{Complete splitting for $r=3$}
+
+Take one normalized root $z$ and put $y=z^2\in\Q$.
+By \eqref{norm}, $y\notin\{0,1,2\}$ and
+\[
+ c=\frac{y(y-2)^2}{(y-1)^2},\qquad
+ t/L=\alpha z=-\frac{y(y-2)}{y-1}.
+\]
+Divide $X^3+cX^2-2cX-c^2$ by $X-t/L$.
+The quadratic discriminant is
+\[
+ \frac{(y-2)^2}{(y-1)^4}\,y(4y^2-11y+8).
+\]
+Since it is a rational square, $E_0$ has a rational point with $X=4y$.
+The list above leaves only $y=0,1,2$, a contradiction.
+
+\section{Complete splitting for $r=4$}
+
+Let $d_0$ be the positive squarefree part of $KL$.
+For $p\mid K$ the four integral scaled roots $z$ reduce to roots
+of $U_4$, none zero. Thus $v_p(K)$ is even since the corresponding
+$t$ are integers. For odd $p\mid L$, among the integral $z$ the
+reduction $U_3=Z(Z^2-2)$ has a nonzero root, forcing $v_p(L)$
+even. It follows that $d_0=1$ or $2$.
+
+Let $z_i,z_j$ be two distinct roots of the normalized quartic
+\[
+ Z^4+\alpha Z^3-3Z^2-2\alpha Z+1 .
+\]
+Put $u=z_i z_j$ and $v=(z_i+z_j)^2$. Both are rational, and
+$d_0 v$ is a rational square. Subtracting the two recurrence identities
+after cross multiplication gives
+$\sum_{s=0}^{3}U_s(z_i)U_s(z_j)=0$ by telescoping. Expansion gives
+\[
+ (2u+1)v=(u+2)(u^2+3u+1).
+\]
+There are no opposite roots, since $U_4$ and $U_3$ have no common
+root. In particular $u\ne-2$ and $u\ne-1/2$. Consequently
+\begin{equation}\label{map}
+ X=-d_0\,\frac{2u+1}{u+2}
+\end{equation}
+is the abscissa of a rational point on $E_{d_0}$.
+Indeed $X(X^2+7d_0X+d_0^2)=9d_0^3(2u+1)^2v/(u+2)^4$.
+
+Complementary pairs have reciprocal products. The three partitions
+into two pairs give three distinct values of $w=u+1/u$.
+The difference for two partitions is, up to sign, a product of two
+nonzero differences of roots. Expanding their cubic by the elementary
+symmetric functions of the quartic gives
+\[
+ (w-2)(w+2)(w+3)-c(2w+5)=0.
+\]
+In particular $w\ne\pm2,-5/2$. For $d_0=1$ the only possible
+nonzero finite abscissa is $X=1$, giving $u=-1$, which is excluded.
+
+For $d_0=2$, substitution of $u=-2(X+1)/(X+4)$ gives
+\begin{equation}\label{parameter}
+ c=R(X)=\frac{(X-2)^2(X+2)^2(X^2+14X+4)}
+                   {8X(X+1)^2(X+4)^2}.
+\end{equation}
+Replacing $u$ by $1/u$ replaces $X$ by $4/X$, exactly the action on
+abscissas of translation by $(0,0)$. Thus distinct partitions give
+points on $E_2$ inequivalent under sign and torsion, all with the
+same $R(X)\in(0,1)$. The next section shows that even two such
+classes are impossible.
+\section{Height comparison on $E_2$}
+
+For a reduced fraction $X=M/N$ put $H(X)=\max(|M|,|N|)$,
+$h(X)=\log H(X)$, using natural logarithms and $H(\infty)=1$.
+Use the canonical height in the normalization
+\[
+ \widehat h(Q)=\lim_{i\to\infty}4^{-i}h(X(2^iQ)).
+\]
+It is quadratic, unchanged by adding torsion, and positive on
+nontorsion points [3, Chapter VIII, Section 9], with twice the
+normalization using half the abscissa height.
+
+\paragraph{An explicit error bound.}
+Duplication on $E_2$ uses the homogeneous pair
+\[
+ (M^2-4N^2)^2,\qquad 4MN(M^2+14MN+4N^2).
+\]
+Its maximum absolute value before cancellation is between $H^4/100$
+and $76H^4$, with $H=H(X)$. For the lower bound only the case
+$|M^2-4N^2|<H^2/10$ needs attention. Then $|M|=H$ and
+$0.45H<|N|<0.55H$, so the second form alone suffices.
+The common divisor is at most $32\cdot81\cdot25=64800$.
+For an odd prime dividing both forms $M,N$ are units and
+$M\equiv\pm2N$. The quadratic in the second form takes values
+$36N^2,-20N^2$ at these two choices. If the congruence holds to
+higher valuation than that value, the valuation of the quadratic
+equals the valuation of the value. Otherwise the squared first form
+bounds the common valuation by twice that of the value.
+At 2 the first form is odd for odd $M$ and has valuation four if
+$4\mid M$. If $M$ is twice an odd integer then the second form has
+valuation five. These bounds include the projective endpoint.
+Thus
+\[
+ |h(X(2Q))-4h(X(Q))|\le\log(6480000),
+ \qquad |\widehat h(Q)-h(X(Q))|<6
+\]
+by summing the geometric series.
+
+\paragraph{A generator.}
+Let $P_0=(-1,3)$. It is nontorsion by the torsion computation, so
+the rank is one. Three duplications give
+$2^{51}<H(X(8P_0))<2^{53}$. Hence
+\[
+ 0.45<\widehat h(P_0)<0.67.
+\]
+A generator of the free quotient has height at most $0.67$.
+Thus its abscissa satisfies $H<\exp(6.67)<800$.
+The denominator of a rational abscissa is a square, since a negative
+valuation of $X$ gives three times that valuation for $Y^2$.
+For $1\le N=s^2\le800$, $0<|M|\le800$, $\gcd(M,N)=1$, test
+$MN(M^2+14MN+4N^2)$ for a nonnegative integer square.
+The only abscissas are
+\[
+ -4,\quad -1,\quad 16,\quad 1/4,\quad -289/25,\quad -100/289.
+\]
+For the last four, $H(X(8Q))>2^{100}$, giving canonical height
+greater than $0.67$. These checks are in \texttt{height\_candidates}.
+The first two differ by the torsion translation on abscissas.
+It follows that $P_0$ generates modulo torsion.
+
+\paragraph{Comparing two points.}
+For finite $R(X)$ the following estimates suffice.
+\begin{equation}\label{height}
+ 6h(X)-110\le h(R(X))\le6h(X)+7 .
+\end{equation}
+To verify them, let $F,G$ be the homogeneous forms of degree six
+in \eqref{parameter}, so $G=8MN(M+N)^2(M+4N)^2$.
+Before cancellation the maximum is at most $800H^6$.
+The common divisor divides
+\[
+ 8\cdot64\cdot81^2\cdot5184^2<2^{47}.
+\]
+Indeed, reduce $F$ modulo each of $M,N,M+N,M+4N$ separately.
+The evaluations at $0,\infty,-1,-4$ have absolute values
+$64,1,81,5184$, and the complementary coordinate is a unit at
+each relevant prime.
+
+For a lower bound, if $|N|<H/64$, the factors of $F$ give
+$|F|>H^6/4$. Otherwise if any of $|M|,|M+N|,|M+4N|$ is below
+$2^{-20}H$, then $X$ is within $2^{-14}$ of $0,-1$ or $-4$.
+There $|X^2-4|>2$ and $|X^2+14X+4|>3$, so $|F|>|N|^6$.
+In all other cases $|G|\ge2^{-103}H^6$.
+After cancellation these bounds imply \eqref{height}.
+
+Suppose two inequivalent points give the same $c$ in \eqref{parameter}.
+Write their classes as $nP_0,m'P_0$ up to sign and torsion,
+$1\le m'<n$. The height estimates give
+\[
+ 6(n^2-m'^2)\widehat h(P_0)\le 117+72=189 .
+\]
+Thus $2n-1\le n^2-m'^2<70$, in particular $n\le50$.
+The final check \texttt{multiples} evaluates \eqref{parameter} on
+the first 50 multiples by rational addition on the curve, omitting
+poles and values outside $(0,1)$. There are 16 retained values,
+all distinct. Translation by torsion leaves $R$ invariant.
+This contradiction rules out the last case and proves the theorem.
+\hfill$\square$
+
+\section*{References}
+\begin{enumerate}
+\item S. Argenti and A. Siciliano,
+\href{https://arxiv.org/abs/2609.07817v1}{\emph{Unbalanced
+distance-biregular graphs with girth deficiency two}}, 2026.
+See especially Theorem 7.1 and the conjecture on page 55.
+\item J. H. Silverman and J. Tate, \emph{Rational Points on Elliptic
+Curves}, Springer, 1992, Chapter III.
+\item J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Springer, 2009, Chapters VII and VIII.
+\end{enumerate}
+\end{document}
