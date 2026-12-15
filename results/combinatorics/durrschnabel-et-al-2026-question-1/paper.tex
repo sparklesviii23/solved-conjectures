@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\rdim}{rdim}
+\DeclareMathOperator{\ldim}{ldim}
+\title{Interval orders with unbounded relative dimension}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sparse family of dyadic intervals has a useful density property.
+Each fixed positive fraction of the family contains arbitrarily
+large canonical interval orders as the height grows. This gives
+a negative answer to Question 1 in \emph{Relative Dimension of
+Posets}. The proof includes the local dimension obstruction used
+in the argument.
+\end{abstract}
+
+An interval order compares closed intervals by
+$[a,b]<[c,d]$ if and only if $b<c$. Write $U_k$ for the order
+on all $[i,j]$ with $1\le i<j\le k$. A local realizer is a family
+of linear extensions of induced subposets in which every comparable
+pair occurs and every incomparable pair occurs in both orders.
+For each element its frequency is the number of these orders in
+which it occurs. Local dimension $\ldim$ minimizes the maximum
+frequency and relative dimension $\rdim$ minimizes the average.
+D\"urrschnabel et al.\ \cite{rel} proved $\rdim(U_k)<4$ and asked
+whether a uniform bound applies to all interval orders.
+
+\section{The family}
+For $H\ge 1$ split the ordered set $[2^H]=\{1,\ldots,2^H\}$
+into equal halves, and continue recursively down to singletons.
+For an internal node $I$ let $I^-$ be its left half and let
+$r(I)=\max I$. Define
+\[
+  \mathcal T_H=\{[x,r(I)]: I\text{ internal},\ x\in I^-\},
+  \qquad P_H=(\mathcal T_H,<).
+\]
+These intervals have positive length and are distinct. Indeed, for
+fixed $x$ the eligible nodes form a chain under inclusion. Each
+strictly smaller eligible node is in the left half of the larger one,
+so its right endpoint is strictly smaller. Each level gives exactly
+$2^{H-1}$ intervals. Thus $|P_H|=H2^{H-1}$.
+
+\begin{theorem}
+$\rdim(P_H)\longrightarrow\infty$ as $H\longrightarrow\infty$.
+\end{theorem}
+
+\section{A density lemma}
+View a subfamily $\mathcal F$ as a set of incidences $(I,x)$.
+For the induction, allow a set $A\subseteq [2^H]$ of permitted
+marks and require all starts in $\mathcal F$ to belong to $A$.
+A pattern of size $k$ consists of
+$x_1<\cdots<x_k$ in $A$ such that for every $i<j$ some interval
+$[x_i,y_{ij}]\in\mathcal F$ satisfies
+\[
+                x_j\le y_{ij}<x_{j+1},
+             \qquad x_{k+1}=2^H+1.
+\]
+There is no requirement that an interval start at $x_k$. The
+selected intervals are distinct. They induce $U_k$, because
+$y_{ij}<x_p$ holds exactly when $j<p$.
+
+\begin{lemma}
+For fixed $k$, the maximum $f_k(H)$ of $|\mathcal F|$ over all
+choices of $A$ and subfamilies with no pattern of size $k$ is
+$o(H2^H)$.
+\end{lemma}
+\begin{proof}
+Set $s_k(H)=2^{-H}f_k(H)$, allowing $H=0$ with an empty family.
+For $k=1$ the absence of a pattern requires $A=\varnothing$, so
+$s_1=0$. Suppose $k\ge2$ and $\mathcal F$ has no size-$k$
+pattern. For each internal node $I$ let
+\[
+ A_I=\{x:(I,x)\in\mathcal F\}.
+\]
+Count pairs of incidences with the same start, grouping them by
+their larger node $I$. If $A_I$ is empty there are no such pairs.
+Otherwise put $t=\max A_I$, and write $2^m=|I^-|$. Each smaller
+node $J$ in such a pair lies in $I^-$. First consider the incidences
+$(J,x)$ with $x\in A_I$ and $r(J)<t$. On the dyadic tree of $I^-$
+take permitted marks $A_I\setminus\{t\}$. This restricted family
+cannot have a size-$(k-1)$ pattern. Indeed all its marks and
+selected right endpoints are strictly below $t$. Append $t$ as the
+last mark and use the intervals $[x_i,r(I)]$ at all the old marks.
+This gives a forbidden size-$k$ pattern. Translation of $I^-$ to
+$[2^m]$ preserves the construction, so this part gives at most
+$f_{k-1}(m)$ pairs.
+
+For any remaining pair, $x\le t\le r(J)$ and $x\in J$, hence
+$J$ contains $t$. Only one node per level contains $t$. The sum
+of their left-half sizes in the subtree of $I^-$ is at most
+$2^m$. This bounds the number of remaining pairs for $I$.
+
+Let $d_x$ count the intervals in $\mathcal F$ starting at $x$.
+There are $2^{H-m-1}$ choices of $I$ with $|I^-|=2^m$. Thus
+\[
+  \sum_x\binom{d_x}{2}
+  \le 2^{H-1}\sum_{m=0}^{H-1}(s_{k-1}(m)+1).
+\]
+For an extremal family the mean of $d_x$ is $s_k(H)$. By convexity,
+\[
+  s_k(H)^2-s_k(H)\le
+           \sum_{m=0}^{H-1}(s_{k-1}(m)+1).
+\]
+By induction $s_{k-1}(m)=o(m)$, so the right side is $o(H^2)$.
+This gives $s_k(H)=o(H)$ as required.
+\end{proof}
+
+\section{From density to frequency}
+For completeness, here is the Ramsey obstruction to bounded local
+dimension of $U_k$ (see \cite{local}).
+
+\begin{lemma}
+For each positive integer $d$, all sufficiently large $k$ have
+$\ldim(U_k)>d$.
+\end{lemma}
+\begin{proof}
+Suppose every interval occurs at most $d$ times in a local realizer.
+Number its occurrences separately for each interval. For every
+$i<j<l<m$ choose an order with $[j,m]$ before $[i,l]$. Color that
+four-set by the two occurrence numbers of the chosen order, first
+at $[i,l]$ and then at $[j,m]$. By the finite Ramsey theorem for
+four-sets and $d^2$ colors there are, for large $k$, seven points
+\[
+                       a<u<c<b<e<v<z
+\]
+on which the color is constant, say $(r,s)$. Write $L_r(A)$ for
+the order in occurrence $r$ at interval $A$. Put
+$A=[a,b]$, $B=[u,v]$, $C=[c,z]$, $D=[e,z]$.
+The crossing pairs $(A,B),(A,C),(B,C),(B,D)$ give
+\[
+ L_s(B)=L_r(A)=L_s(C)=L_r(B)=L_s(D).
+\]
+This single order puts $D$ before $B$ before $A$, which is
+impossible since $b<e$ gives $A<D$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Fix an integer $M\ge1$ and choose $k$ with $\ldim(U_k)>2M$.
+By the density lemma, for all sufficiently large $H$, every
+subfamily of at least $|P_H|/2$ elements contains an induced
+$U_k$ (take all marks permitted). If a local realizer of $P_H$
+had average frequency at most $M$, at least half the elements
+would have frequency at most $2M$. Restrict its orders to the
+copy of $U_k$ among those elements and discard empty orders.
+This gives a local realizer of frequency at most $2M$, a
+contradiction. Thus $\rdim(P_H)>M$ eventually.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{rel} D. D\"urrschnabel, J. Hodor, P. Micek, G. Stumme and
+W. T. Trotter, \emph{Relative Dimension of Posets},
+\href{https://arxiv.org/abs/2609.05166v1}{arXiv:2609.05166v1},
+Theorem 1 and Question 1.
+\bibitem{local} F. Barrera-Cruz, T. Prag, H. C. Smith, L. Taylor
+and W. T. Trotter, Comparing Dushnik--Miller dimension, Boolean
+dimension and local dimension, \emph{Order} \textbf{37}
+(2020), 243--269.
+\end{thebibliography}
+\end{document}
