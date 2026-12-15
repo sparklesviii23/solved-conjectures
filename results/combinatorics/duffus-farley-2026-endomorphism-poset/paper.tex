@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\e}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tp}{\operatorname{top}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Recovering a finite poset from its endomorphism poset\\
+\large A polynomial invariant for the question of Duffus}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite nonempty poset, average the multiplicities of direct
+factors over the connected components of maximum height in its
+endomorphism poset. Replacing each factor by its canonical exponent
+gives a product of two polynomials. The first records every connected
+component of the original poset. A strict decrease in height for
+canonical exponents permits recovery of the second factor and hence
+cancellation. No connectedness assumption is needed.
+\end{abstract}
+
+Write $Y^X$ for the poset of order-preserving maps from $X$ to $Y$,
+ordered pointwise. All posets below are finite and nonempty. Components
+are connected components for comparability, and $h(X)$ is the largest
+size of a chain minus one.
+
+\begin{theorem}
+If $P^P\cong Q^Q$, then $P\cong Q$.
+\end{theorem}
+
+\section{The exponents of direct factors}
+For connected $X,Y$, let $\CC(Y^X)$ be the component containing the
+constant maps. They all lie in one component since $Y$ is connected.
+In general $\CC(Y^X)$ is the union of components meeting the maps
+that are constant on each component of $X$. Use the following
+established results.
+\begin{itemize}
+\item By Hashimoto's refinement theorem a connected poset is a product
+of connected directly irreducible posets, uniquely up to isomorphism
+and permutation. Singleton factors are omitted.
+\item For connected directly irreducible $R$, there is a canonical
+exponent $\e(R)$, a connected poset, possibly a singleton. More
+precisely $R\cong\CC(E^{\e(R)})$ with $E$ absolutely
+$\CC$-indecomposable. This means that $E$ is connected and directly
+irreducible and that in any representation $E\cong\CC(U^V)$ the
+exponent is a singleton. For every connected $X$,
+\begin{equation}\label{canonical}
+ \CC(R^X)\text{ is connected and directly irreducible},\qquad
+ \e(\CC(R^X))\cong\e(R)\times X .
+\end{equation}
+These statements, including uniqueness of the exponent, are
+Theorem 2(4) and Lemmas 8 and 9 of Farley [1], applied first with
+one-point exponent and then with exponent $X$.
+\end{itemize}
+
+For connected $X,Y$, the component $\CC(Y^X)$ has height $|X|h(Y)$.
+In fact no chain in $Y^X$ can have more strict steps, by counting the
+steps in each coordinate. Along a longest chain in $Y$, go from each
+constant map to the next by changing one coordinate at a time in
+reverse linear extension order on $X$. This attains the bound. Moreover
+every longest chain starts at a constant map: each coordinate must
+traverse a longest chain of $Y$, so each initial value is minimal.
+Comparable inputs then have identical initial values, and $X$ is
+connected. Thus there is exactly one component of maximum height in
+$Y^X$. In particular
+\begin{equation}\label{strict}
+ h(R)=|\e(R)|h(E)\ \ge\ |\e(R)|\ >\ h(\e(R))
+\end{equation}
+because $E$ is connected and has at least two elements.
+
+\section{Recording components}
+Work in the polynomial ring over $\mathbb Q$ with one indeterminate
+$x_R$ per isomorphism type of connected directly irreducible poset.
+Only finitely many variables occur in any calculation. Write $[X]$
+for the monomial recording the direct factors of a connected poset
+$X$, with multiplicity. Thus a singleton gives $1$,
+$[X\times Y]=[X][Y]$, and $[X]$ determines $X$. Give $x_R$
+weight $h(R)$. Then $[X]$ has weighted degree $h(X)$ by additivity
+of height under products.
+
+For a poset $P$ with components $P_1,\ldots,P_m$, put
+\[
+ p=\sum_{i=1}^m[P_i],\qquad
+ p_*=\tp(p),\qquad f=\frac{p_*}{p_*(\one)} ,
+\]
+where $\tp$ takes the part of largest weighted degree and $\one$
+means that every variable is set to $1$. Thus $f$ records a uniformly
+chosen component of maximum height, counting distinct occurrences
+of isomorphic components separately. Define a linear operation
+\[
+ D(F)=\sum_R \frac{\partial F}{\partial x_R}(\one)\,[\e(R)] .
+\]
+On a monomial this replaces each occurrence of a direct factor by
+its exponent monomial and adds the results. In particular
+$D(MN)=D(M)+D(N)$ for monomials with coefficient one.
+
+\begin{lemma}\label{product}
+Let $u$ be the sum of the component monomials of $P^P$. Then
+\[
+ D\left(\frac{\tp(u)}{\tp(u)(\one)}\right)=p\,D(f).
+\]
+\end{lemma}
+\begin{proof}
+A map on each $P_i$ takes its values in a single component $P_j$.
+Maps with different choices of target component on any $P_i$ cannot
+be comparable. For each fixed assignment of target indices $j(i)$
+we have a product of the posets $P_{j(i)}^{P_i}$. Its maximum possible
+height is $\sum_i |P_i|h(P_{j(i)})$. By the preceding chain argument,
+the components of maximum height in the entire endomorphism poset
+are therefore precisely
+\[
+ \prod_{i=1}^m\CC(P_{j(i)}^{P_i})
+\]
+with each $j(i)$ independently chosen from the indices of maximum
+height components of $P$. There is one such component per assignment,
+since components of a product are products of components.
+
+For a direct factor occurrence $R$ of $P_{j(i)}$, the corresponding
+factor in position $i$ is $\CC(R^{P_i})$. Indeed maps into a product
+split coordinatewise and the constant-map component splits with them.
+By \eqref{canonical} that factor contributes $[\e(R)][P_i]$ to $D$.
+Averaging over the equally weighted assignments gives $[P_i]D(f)$
+for position $i$. Summing gives the asserted identity.
+\end{proof}
+
+\section{Separating the two factors}
+\begin{proof}[Proof of the theorem]
+An endomorphism poset is an antichain precisely when the original
+poset is, as is seen using constant maps. An antichain of size $n$
+gives $n^n$ endomorphisms, which determines $n$. We can now assume
+both $P$ and $Q$ have positive height.
+
+Use $q,q_*,g$ for $Q$ in place of $p,p_*,f$. The isomorphism and
+Lemma~\ref{product} give
+\begin{equation}\label{eq}
+ p\,D(f)=q\,D(g).
+\end{equation}
+Both $D(f)$ and $D(g)$ are nonzero with nonnegative coefficients.
+Put $F=\tp(D(f))$, $G=\tp(D(g))$. Taking highest weighted parts and
+then normalizing at $\one$ gives successively
+\begin{equation}\label{eq2}
+ p_* F=q_* G,\qquad
+ f\,\frac{F}{F(\one)}=g\,\frac{G}{G(\one)} .
+\end{equation}
+This step does not assume that $p_*$ and $q_*$ have the same degree.
+
+Let $M$ be the larger of the weighted degrees of $F$ and $G$.
+No variable $x_R$ with $h(R)>M$ occurs in $F$ or $G$, since all
+weights are positive. Differentiate the normalized identity in
+\eqref{eq2} in any such variable and evaluate at $\one$. This gives
+\[
+ \frac{\partial f}{\partial x_R}(\one)
+ =
+ \frac{\partial g}{\partial x_R}(\one)
+ \qquad(h(R)>M).
+\]
+But every term of weighted degree $M$ in $D(f)$ or $D(g)$ comes
+from a variable with $h(\e(R))=M$, hence $h(R)>M$ by
+\eqref{strict}. The displayed equalities therefore identify the
+entire degree-$M$ parts of $D(f)$ and $D(g)$. At least one such
+part is nonzero, so both have degree $M$ and $F=G$.
+
+Cancel in the first identity of \eqref{eq2} to obtain $p_*=q_*$.
+Thus $f=g$. Cancel the nonzero $D(f)$ in \eqref{eq} to get $p=q$.
+The monomials, including the constant term for singleton components,
+now give the same multiset of connected components for $P$ and $Q$.
+\end{proof}
+
+\section*{References}
+\raggedright
+[1] J. D. Farley, \emph{Does the endomorphism poset $P^P$ determine
+whether a finite poset $P$ is connected? An issue Duffus raised
+in 1978}, Mathematica Bohemica 148 (2023), 435--446.
+\href{https://doi.org/10.21136/MB.2022.0010-22}{doi:10.21136/MB.2022.0010-22}.
+
+\medskip
+[2] J. D. Farley, \emph{Does the endomorphism ordered set of a finite
+ordered set determine the ordered set? The cases of height 1 and
+\textquotedblleft trebled\textquotedblright{} ordered sets}, 2026,
+\href{https://arxiv.org/abs/2609.38532v1}{2609.38532v1}.
+See Section 1 for the question of D. Duffus, and Proposition 2.7
+for the maximum-height components used in Lemma~\ref{product}.
+\end{document}
