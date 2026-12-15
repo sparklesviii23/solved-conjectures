@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\EXPSPACE}{\mathsf{EXPSPACE}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\PA}{\exists\mathrm{PA}}
+\newcommand{\id}{\mathrm{id}}
+\title{Exponential space for two-player temporal explorability\\with existential Presburger schedules}
+\author{Austin, Bose, Mazzocchi and Totzke, Section 6}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A short existential Presburger formula can describe an edge with a
+doubly exponential least eventual period. A game can use an exponential
+block of consecutive times to read residues of the block number and
+evaluate a polynomial-space computation on those residues. This permits
+evaluation of a doubly exponential sequence of permutations on five
+letters. The resulting lower bound and a periodic expansion give
+$\EXPSPACE$-completeness.
+\end{abstract}
+
+\section{Statement and the role of the period}
+We use Definitions 1 and 2 and Section 5 of \cite{ABMT}. Vertices are
+explicit and partitioned between the two players. At time $t\in\mathbb N$
+the owner selects an edge available at $t$, and the next time is $t+1$.
+Time starts at zero. Waiting requires an edge. Each ordered pair has an
+existential Presburger formula with free variable $t$. We use total
+arenas, so every play is infinite. The objective of Player 1 is to
+visit a target, visit each of a list of target sets, or visit every
+vertex. The start counts as a visit.
+\begin{theorem}
+For each of these three objectives, deciding whether Player 1 wins is
+$\EXPSPACE$-complete under polynomial-time many-one reductions. In
+particular, by the deterministic space hierarchy theorem the answer
+to the $\PSPACE$ question for explorability is negative.
+\end{theorem}
+
+The period bound matters here. For $R=2^m$, consider the times
+\[
+ t=dq,\qquad 2\le d\le R,\quad q\in\mathbb N.
+\]
+This test has polynomial formula length in $m$. Whenever $d$ has a
+known $b$-bit bound, write $d=\sum_{i<b}2^i e_i$ and introduce
+$z_i$ subject to
+\[
+ (e_i=0\land z_i=0)\ \lor\ (e_i=1\land z_i=q).
+\]
+Then $dq$ is represented by $\sum_{i<b}2^i z_i$ even if $q$ is
+unbounded. Only multiplication by constants is in the formula.
+All auxiliary variables are existential. Repeated doubling also works.
+
+The schedule is the union of the multiples of all primes $p\le R$.
+Any eventual period $P$ must be divisible by each such $p$.
+Otherwise take arbitrarily large $t$ with $t=0\bmod p$ and
+$t+P=1\bmod q$ for every other prime $q\le R$, by the Chinese
+remainder theorem. Then $t$ qualifies and $t+P$ does not.
+Let $L_R=\prod_{p\le R}p$ over primes. For even $R\ge2$,
+\begin{equation}
+ 2^R/(R+1)\le {R\choose R/2}\le L_R^{\lceil\log_2 R\rceil}.
+ \label{eq:prime}
+\end{equation}
+For the second inequality each prime power in the factorial valuation
+sum contributes zero or one to the valuation of the binomial coefficient.
+Thus the least period can be doubly exponential in $m$.
+The single exponential bound used for the expansion in
+\cite[Theorem 13]{ABMT} does not follow from semilinearity for these
+inputs. The example alone is not a complexity lower bound.
+
+\section{An exponential space upper bound}
+Write $n$ for the input length. There is a common bound $B=2^{\mathrm{poly}(n)}$
+on the coordinates of the offsets and generators needed in semilinear
+representations of the schedules. Here are details, including why
+the period need not have polynomial bit length.
+
+Take the disjunctive normal form of each quantifier-free part, splitting
+disequalities and using integer slacks. Each conjunction has the form
+$Ax=b$ in nonnegative integers, including $t$ as a coordinate, with
+polynomial dimensions and coefficient bit lengths. The number of
+conjunctions need not be polynomial. Homogenize to
+$Ax=bs$, $x,s\ge0$. Every real point of this cone is a nonnegative
+combination of at most the number of coordinates of primitive nonnegative
+integer rays of minimal support. Indeed on a minimal support the null
+space is one-dimensional, since otherwise one can perturb to a smaller
+support. A ray there is given by signed minors. Subtract the largest
+possible multiple of such a ray supported inside the current support,
+and repeat. Each subtraction removes a coordinate.
+If there are at most $d$ coordinates and absolute entries are at most
+$K\ge1$, the ray entries are at most $d!K^d$.
+
+For an integer point with $s=1$, subtract the integer parts of the
+coefficients of rays with last coordinate zero. The remainder is still
+integral with $s=1$. The other coefficients were at most one. Hence
+all remaining coordinates are at most $B=d\cdot d!K^d$, using common
+upper bounds for $d,K$. Conversely any such bounded solution can be
+extended by adding rays with $s=0$. Project onto $t$.
+For a resulting linear set with a positive generator $a\le B$,
+the smallest reachable increment in each reachable residue modulo $a$
+is at most $(a-1)B$: a shortest path using the generators in the
+residue graph has at most $a-1$ edges. All larger increments in that
+residue follow by addition of $a$. Sets without a positive generator
+are singletons. A common threshold $b_0=B+B^2+1$ and period $P=B!$
+therefore suffice.
+
+The expansion recording vertex, visited vertex set, and time before
+$b_0$ or modulo $P$ thereafter has at most
+$H=|V|2^{|V|}(b_0+P)$ positions. A reachability attractor on this
+finite arena stabilizes in at most $H$ rounds. Indeed each new winning
+position can force a decrease in attractor rank, and outside the
+attractor Player 2 can stay outside. Thus time $H$ suffices for a
+finite-horizon test from time zero. Use two consecutive time layers
+of Boolean values indexed by vertex and visited set, proceeding
+backwards. Mark completed sets winning. For other sets take OR or AND
+over available successors with the new vertex inserted. The time
+counter has exponential bit length. Edge membership is testable in
+exponential space: substitute the given time and use the same bounded
+remainder argument for the existence of a witness, now with exponential
+coefficient bit lengths. Enumerating witnesses needs only exponential
+space. This proves the upper bound.
+
+\section{A long permutation word with addressable letters}
+Fix any deterministic exponential-space decider and an input of length
+$n$. Modify acceptance to erase the work tapes and reach a prescribed
+accepting configuration. Use padded configurations of
+$K=2^{p(n)}$ bits for a sufficiently large polynomial $p$. There are
+at most $2^K$ configurations. Deciding acceptance is equivalent to
+testing reachability of the prescribed configuration from the initial
+one in at most $2^K$ steps.
+
+\paragraph{Implicit formula.}
+Let $F_i(a,b)$ denote reachability in at most $2^i$ steps.
+Use equality or a legal step at $i=0$ and, for $i>0$,
+\[
+ F_i(a,b)=\bigvee_{z\in\{0,1\}^K}
+       (F_{i-1}(a,z)\land F_{i-1}(z,b)).
+\]
+At the base require valid endpoints. Expand each disjunction as a
+complete binary tree selecting $K$ bits. The root $F_K$ has depth
+$K(K+1)$ with all leaves at that depth. Replace AND of $x,y$ by
+$\operatorname{NAND}(r,r)$ with $r=\operatorname{NAND}(x,y)$, and OR
+by $\operatorname{NAND}(\operatorname{NAND}(x,x),
+\operatorname{NAND}(y,y))$, making fresh copies. The resulting
+perfect NAND tree has depth $D=2K(K+1)$.
+
+Given random access to the $D$ direction bits on a root-to-leaf
+path, the value at that leaf can be computed in space polynomial in
+$n$. Each pair of bits gives one original direction, using the first
+bit for OR and the second for AND. At an AND, replace one endpoint
+by the preceding block of $K$ choices. Store only pointers to the
+blocks describing the two current endpoints or flags for the original
+endpoints. At the leaf scan the two strings by their pointers, checking
+validity, equality or one transition. This needs polynomial-size
+counters, since $\log K$ is polynomial. Neither the tree nor one
+entire configuration is stored.
+\paragraph{Five letters of state.}
+Use permutations of $\{0,1,2,3,4\}$ acting in reading order, so
+$x(ab)=(xa)b$. We give the group-program construction explicitly
+(cf.\ Barrington \cite{B}). For any five-cycle $c$ choose five-cycles
+$a,b$ with $aba^{-1}b^{-1}=c$. For example, in one-line notation,
+\[
+ a=(1,2,3,4,0),\quad b=(1,3,0,4,2),\quad
+ aba^{-1}b^{-1}=(4,3,1,0,2).
+\]
+Simultaneous conjugation gives every desired five-cycle.
+
+For a tree of remaining depth $d$ and target $c$ construct a word of
+length $8^d$ whose product is $c$ if the tree is true, and $\id$
+otherwise. A leaf has the indicated single letter.
+Let $A,B$ be the words for the left and right subtrees with targets
+$a,b$. Use eight equal-length blocks
+\[
+ C,\quad B,\quad A,\quad B^{-1},\quad A^{-1},\quad I,\quad I,\quad I ,
+\]
+where $C$ starts with $c$ and is otherwise identity, $I$ is all
+identity, and an inverse word reverses order and inverts each letter.
+The product is $c$ times the inverse commutator of the two subtree
+products. It is the identity exactly when both children are true.
+At the root fix any five-cycle $c$ and put $N=8^D$.
+
+There is a polynomial-space procedure, given bit access to
+$0\le j<N$, for the letter $\pi_j$ at position $j$, counted from zero.
+Use the $D$ base-eight digits in order. At a positive word use the
+digit to select a block. At an inverse word use seven minus the digit
+and invert the selected block. The finite control records the target
+cycle and orientation. For a constant block test whether all the
+remaining digits are zero (all seven in inverse orientation) when
+needed. For a leaf the direction bits need not be stored: recompute
+any one of them by scanning the digits again up to the desired level.
+Then apply the leaf test above. The full word takes state $0$ to
+$0c$ exactly for an accepting input.
+
+\section{Reading the address from residues}
+Choose a power of two $R$ with polynomial bit length and $L_R>N$.
+For example $R=2^{2\lceil\log_2(D+1)\rceil+10}$ suffices by
+\eqref{eq:prime}. Consider a machine which can request the numbers
+$j\bmod m$, $2\le m\le R$. We show that on $0\le j\le N$ it can
+recognize $j=N$ and otherwise compute $\pi_j$ in polynomial space.
+For larger numbers it can use the least residue modulo $L_R$ and
+return a default answer if that residue exceeds $N$.
+
+Enumerate primes up to $R$ by trial division. For each prime $p$,
+compute $L_R/p$ modulo $p$ by scanning the other primes, and find
+$0\le a_p<p$ such that
+\[
+ a_p(L_R/p)\equiv j\bmod p.
+\]
+Only small registers are required for these modular operations.
+Then $Z=\sum_{p\le R}a_p(L_R/p)$ is congruent to $j$ modulo $L_R$
+and $0\le Z<R L_R$. Find the largest $q\le R$ with $q L_R\le Z$
+by comparisons. The bits of $Z-qL_R$ are the required bits.
+
+For clarity, none of these large integers needs to fit on the work
+tape. Their bit lengths are at most $O(R\log R)$, so bit indices have
+polynomial length. To request a bit of a product of the primes,
+bisect the integer interval recursively, taking nonprime factors
+and any omitted prime to be one. For each multiplication compute
+columns from zero through the requested bit, recomputing operand bits
+recursively. Each column sums at most $O(R\log R)$ bit products and a
+carry of the same order. Space for a frame is polynomial in $n$ and
+depth is $O(\log R)$. Sums and subtraction use column carries or
+borrows, comparisons scan from the most significant end. The factors
+$a_p$ can be recomputed where needed. Thus the address procedure
+and letter procedure together use polynomial space and halt. A fixed
+polynomial-space deterministic machine with a fixed residue oracle
+for a block has at most $2^{\mathrm{poly}(n)}$ configurations. We can
+pad to a known power-of-two step bound of that size, with a halted
+state retaining the answer. This bound is uniform over the blocks.
+
+\section{Implementing the computation in a temporal arena}
+We give details of the uniform implementation because a formula on time
+cannot directly read a bit at an exponentially large bit position.
+There is just one ordinary edge traversal per unit of time.
+
+\paragraph{Boolean layers.}
+Take a reachability target $W$ and a losing sink $L$, both absorbing.
+The winning value at a Player 1 vertex is OR of the successor values
+one unit later. At a Player 2 vertex it is AND. This follows by the
+first move and holds for the actual infinite game, without a horizon
+assumption. A vertex with a single successor copies a bit. A constant
+can be supplied by an edge to $W$ or $L$.
+
+Use pairs of wires for a bit and its complement. A NOT exchanges
+wires. An AND uses AND on the positive wires and OR on the negative
+wires, and OR uses the dual construction. This realizes an ordinary
+polynomial-size Boolean circuit in polynomially many layers of a
+temporal game. Its outputs are at the earlier time and its inputs at
+the later time. Use copies to equalize depths. A bit depending only
+on the clock is implemented by mutually exclusive schedules to $W$
+and $L$, for its two possible values. The tests for both values used
+below are existential.
+
+\paragraph{A block.}
+We want, at the beginning of block $j$, five winning values $v_j(x)$
+and their complements. For $j<N$ require
+\[
+ v_j(x)=v_{j+1}(x\pi_j).
+\]
+At $j=N$ set $v_N(x)={\bf1}_{x=0c}$ independently of the future.
+Here is a polynomial-size circuit repeated at successive clock
+intervals to implement one block.
+
+A logical machine step has a polynomial-size Boolean update circuit:
+store the bounded work tape, head position and finite control, and
+select cells by their indices. A residue request may depend on the
+current tape. To avoid a variable-index oracle gate, implement a
+logical step by a sweep through all $m=2,\ldots,R+1$, one tick each.
+Keep the machine configuration fixed during the sweep. If the requested
+index equals the current $m$, record the supplied residue in a buffer.
+At the last tick perform the ordinary step or use the selected answer,
+including any match on that tick. The extra modulus is harmless.
+This uses $R$ ticks per step and polynomially many wires. A machine
+making only requests up to $R$ uses no answer for $R+1$.
+
+Let $T$ be the padded step bound. Use $J=RT+2$ ticks per block in
+backward order. Tick zero initializes the machine with the fixed
+instance, independently of any incoming machine registers, and saves
+the ten later data wires. Ticks $1$ through $RT$ perform the sweeps,
+carrying the data wires unchanged. The last tick selects the five
+permuted values and their complements, or writes the terminal constants.
+Formally use the two separate gates
+\[
+ (\mathrm{stop}\land b_x)\lor(\mathrm{continue}\land Z_x)
+\]
+for each output wire, with its own constant $b_x$ and selected wire
+$Z_x$. At a stop, the constants give the indicator and its complement.
+The stop and continue bits are computed without using the saved data.
+Thus at block $N$ these gates set valid complementary values even if
+the later data pairs are inconsistent. Unused registers at a block
+boundary can be set to constants. Each tick is the same polynomial-size
+circuit with clock inputs selecting its function. The fixed instance
+and polynomial tape bound can be hardwired in polynomial time.
+
+\paragraph{The actual schedules.}
+Let $\ell$ be the common positive layer count of that circuit with
+copies inserted. The block length is $B=\ell J$. At absolute time
+$t$ decompose uniquely
+\[
+ t=Bj+\ell i+r,\qquad 0\le i<J,\quad 0\le r<\ell .
+\]
+The tick computed from time $Bj+\ell(i+1)$ back to $Bj+\ell i$
+has backward index $k=J-1-i$. The same register vertices are used at
+every tick boundary. Intermediate gates have their own fixed layer
+$r$. Their edges point to the next layer or the register vertices of
+the following tick, with constants going to the sinks. In the sweep
+range $1\le k\le RT$ supply
+\[
+ m=2+((k-1)\bmod R),\qquad h=j\bmod m .
+\]
+The formula for $h$ uses $j=mq+h$, $0\le h<m$, and the bounded
+multiplier construction of Section 1. This is the only multiplication
+of two variables needed, and it has the stated existential expansion.
+Tests on the bits of $h,m,k$ use quotient and remainder by powers of
+two. Each bit value has its own existential formula, using the unique
+quotients and remainders. Outside the sweep range supply zeros for
+unused clock inputs. No negation of an existential test is required.
+
+All constants $\ell,J,B,T,R$ have polynomial bit lengths. The formula
+for a gate's active phase uses just the decomposition above and its
+specified layer. At unused phases give the vertex an edge to $L$,
+using $r$ different from its assigned layer. Take disjunctions for
+edges with the same endpoints. The graph and all formulae thus have
+polynomial size and are constructible in polynomial time. In particular
+there is no separate vertex for each tick, modulus or block.
+
+By backward evaluation over the finitely many layers in block $N$,
+the actual winning values at its entry equal the terminal constants.
+Induct from $N$ down to zero. At each earlier block the incoming pairs
+are valid, so the circuit realizes the required permutation. The
+positive wire of state zero at time zero is winning exactly when the
+original decider accepts. This proves $\EXPSPACE$-hardness for
+two-player reachability.
+\section{Visiting every vertex}
+For completeness, convert the constructed reachability game with
+target $W$ into an exploration game. Keep all original vertices $v$
+and add one copy $\widehat v$ for each. The ordinary simulation uses
+originals at even times and copies at odd times. At time $2t$, from
+$u\ne W$ offer $u\to\widehat v$ for precisely the original edges
+$u\to v$ at time $t$. At odd times the copy $\widehat v$ must go to
+$v$. Retain the old owners on originals. Copy owners are arbitrary.
+
+At even times force $W\to W$. This places the token on an original at
+odd time. List the originals $v_1=W,v_2,\ldots,v_s$ cyclically.
+On the other parity force $v_i\to\widehat v_i$ at odd times and
+$\widehat v_i\to v_{i+1}$ at even times. Once entered this tour visits
+every vertex. It cannot start during the ordinary simulation without
+reaching $W$, and without $W$ exploration fails. Substitution of
+$t$ through the constraint on time $2t$ and the parity guards preserve
+the required syntax and polynomial size. The initial vertex is the
+original starting wire. This proves hardness for exploration, hence
+also for generalized reachability by singleton targets. Together with
+Section 2 this proves the theorem. \hfill$\square$
+
+\paragraph{Scope.}
+If the encoding instead promises a common threshold and period with
+polynomially many bits, a polynomial-space algorithm is possible.
+Use the finite-horizon bound from Section 2, which then has polynomial
+bit length. For a fixed visited set $S$, sweep backwards in time
+keeping two vectors on the original vertices. Whenever a successor
+adds a new vertex, compute the requested later value recursively for
+the strictly larger set and release its workspace after the call.
+The depth is at most $|V|+1$. The argument uses a known polynomial
+upper bound on the bit lengths, not the actual period. The unrestricted
+existential formulas in the question have no such promise.
+
+\begin{thebibliography}{9}
+\bibitem{ABMT} P. Austin, S. Bose, N. Mazzocchi and P. Totzke.
+\emph{Temporal Explorability Games}. CONCUR 2025, LIPIcs 348,
+Article 7. \href{https://doi.org/10.4230/LIPIcs.CONCUR.2025.7}
+{doi:10.4230/LIPIcs.CONCUR.2025.7}.
+\bibitem{B} D. A. Barrington.
+\emph{Bounded-width polynomial-size branching programs recognize
+exactly those languages in NC$^1$}. Journal of Computer and System
+Sciences 38 (1989), 150--164.
+\end{thebibliography}
+\end{document}
