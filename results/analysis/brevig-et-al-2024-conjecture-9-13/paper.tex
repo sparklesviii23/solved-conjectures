@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}
+{\Large\bfseries Interior continuity and integrability of the Fourier\\
+transform of a Paley--Wiener extremizer}\\[6pt]
+Brevig, Chirre, Ortega-Cerd\`a and Seip, Conjecture 9.13
+\end{center}
+
+\paragraph{Theorem.}
+Let $1<p<\infty$ and let $f=\varphi_p$ minimize the $L^p(\R)$ norm
+among entire functions of exponential type at most $\pi$ with
+$f(0)=1$. Its distributional Fourier transform, in the convention
+$\widehat f(\xi)=\int f(x)e^{-ix\xi}\dd x$, is an integrable function
+supported on $[-\pi,\pi]$ and continuous on $(-\pi,\pi)$.
+For $p>2$ it satisfies
+\[
+           |\widehat f(\xi)|\lesssim(\pi-|\xi|)^{2/p-1},
+                          \qquad |\xi|<\pi .
+\]
+Constants below can depend on $p$ and the extremizer.
+
+\paragraph{Inputs.}
+The results of \cite{BCOS} used here are the following.
+The function is real and even. Its real zeros are simple, separated
+and relatively dense (Theorem 1.4 and Lemmas 3.2 and 3.5).
+With $u=|f|^{p-2}f$ and $N=\int |f|^p$, Theorem 3.6 gives
+\[
+             \int u(x)g(x)\dd x=N g(0)
+                     \qquad(g\in PW^p).                            \tag{1}
+\]
+For distinct zeros $a,b$, taking $g(x)=x^2f(x)/((x-a)(x-b))$
+gives
+\[
+                \int\frac{x^2|f(x)|^p}{(x-a)(x-b)}\dd x=0 .        \tag{2}
+\]
+The Fourier support of $f$ is in the stated band by the
+Paley--Wiener theorem. In particular $f=K*f$ with $K$ Schwartz
+and $\widehat K$ smooth, compactly supported and one on a neighbourhood
+of the band. We use this also for derivatives and translates.
+
+\section*{1. Mass on large scales}
+For $R\ge2$,
+\[
+                 \int_{|x|\ge R}|f(x)|^p\dd x\lesssim R^{-1}.       \tag{3}
+\]
+In fact $f((1-s)x)\sinc(\pi sx)$ is admissible for $0<s<1$,
+where $\sinc y=\sin y/y$. Changing variables in the extremal inequality
+gives
+\[
+    \int |f(t)|^p\left(1-|\sinc(\pi st/(1-s))|^p\right)\dd t\le sN.
+\]
+Use $s=1/R$. For $1<p<2$, H\"older on dyadic shells now gives
+$\int_{R<|x|<2R}|f|\lesssim R^{1-2/p}$, summable over dyadic $R$.
+For $p=2$ the extremizer is $\sinc(\pi x)$. In the rest of the proof
+assume $p>2$ and set $\alpha=2/p\in(0,1)$.
+
+We will also need the lower bound in
+\[
+ W(R):=\int_{|x|\le R}x^2|f(x)|^p\dd x\asymp R
+                         \qquad (R\ \text{large}).                \tag{4}
+\]
+The upper bound follows by summing (3). For the lower bound set
+$g(x)=f((1-s)x)$ with $s\le1/2$. By (1) the linear term in
+the norm variation integrates to zero, so Taylor's inequality gives
+\[
+ sN\le \|g\|_p^p-\|f\|_p^p
+       \lesssim\int (|f|+|g|)^{p-2}|g-f|^2
+       \lesssim R^{-1}+s^2(1+W(2R)).
+\]
+Indeed the tail beyond $R$ uses (3), and on $[-R,R]$ write
+$g-f=-sx\int_0^1 f'((1-\theta s)x)\dd\theta$. Apply H\"older
+with measure $x^2\dd x$ and use
+$\int_{-R}^R x^2|f'(x)|^p\dd x\lesssim1+W(2R)$.
+For this last estimate convolve with $K'$, use
+$|f'|^p\lesssim |K'|*|f|^p$ and split the input at $2R$.
+Taking $s=L/R$ with $L$ a sufficiently large fixed constant proves
+the lower bound for $W(2R)$.
+
+\section*{2. A translated difference}
+Write
+\[
+ h(x)=f(x)+f(x+1),\qquad F(x)=|f(x)|^{p/2-1}f(x).
+\]
+We claim that
+\[
+ \int_{R\le |x|\le2R}
+   \left(|f|^{p-2}|h|^2+|F(x)+F(x+1)|^2\right)\dd x
+                         \lesssim R^{-3}.                          \tag{5}
+\]
+Choose a nonnegative Schwartz function $\psi$ of compact Fourier
+support, positive for $|t|\le3$. One can square a real band-limited
+Schwartz function nonzero at zero and dilate it.
+Set
+\[
+ \eta_R(x)= (x/R)^2((x+1)/R)^2\psi(x/R).
+\]
+This is bounded below by a positive constant on the indicated shell
+for $R\ge2$, vanishes at $0,-1$, and has Fourier support in
+$[-A/R,A/R]$ for fixed $A>0$. By scalar monotonicity both terms
+inside (5) are bounded by a constant times
+$(u(x)+u(x+1))h(x)$. Indeed for real $a,b$ the product
+$(|a|^{p-2}a-|b|^{p-2}b)(a-b)$ is comparable to
+$(|a|+|b|)^{p-2}(a-b)^2$ by homogeneity and continuity on
+$|a|+|b|=1$, and the corresponding squared difference of the
+$p/2$ powers with signs is bounded by the latter quantity.
+Apply this with $b=-f(x+1)$.
+
+Let $E$ be the sum of the two parts of $f$ localized at $\pm\pi$ by
+multipliers $\chi(R(\xi\mp\pi))$, where $\chi$ is real, even, smooth,
+compactly supported and one on $[-2A,2A]$. Put $h_E=E+E(\cdot+1)$.
+For large $R$ the product $\eta_R(h-h_E)$ has Fourier support
+strictly inside the band. Applying (1) to this product and its
+translate by $-1$ gives the exact identity
+\begin{align*}
+ \int\eta_R(x)(u(x)+u(x+1))h(x)\dd x
+   &=\int u(x)\big(\eta_R(x)h_E(x)+\eta_R(x-1)h_E(x-1)\big)\dd x .
+\end{align*}
+Both test functions are in $PW^p$ and vanish at zero.
+
+Each part of $E$ has the form $e^{\pm i\pi x}B_\pm(x)$ with
+\[
+                 \|B_\pm^{(j)}\|_\infty\lesssim R^{-j-\alpha},
+                                   \qquad j=0,1,2.
+\]
+Indeed (3) and H\"older give $\int_I|f|\lesssim H^{1-\alpha}$
+on any interval of length $H\ge1$. For intervals near zero sum
+dyadic shells, and farther away apply (3) directly.
+Convolution of $e^{\mp i\pi x}f$ with the rescaled inverse transform
+of $\chi$ gives the derivative bounds by summing annuli about $x$.
+After removal of the carrier $e^{\pm i\pi x}$, the corresponding
+part of $h_E$ is $B_\pm(x)-B_\pm(x+1)$, bounded by
+$O(R^{-1-\alpha})$ with derivative $O(R^{-2-\alpha})$.
+The sum in parentheses in the identity takes a second difference,
+now of this envelope times $\eta_R$. Its absolute value is at most
+\[
+                  C R^{-2-\alpha}
+                       \min\{1,(1+|x|)/R\}.
+\]
+This follows by the mean value theorem since on $[x-1,x]$ both
+$|\eta_R|$ and $R|\eta_R'|$ are bounded by a constant times
+the indicated minimum. Finally
+$\int_{H\le|x|\le2H}|u|\lesssim H^{-1+\alpha}$ for $H\ge1$ by
+(3). Summation with the minimum factor gives $O(R^{-1+\alpha})$.
+This proves (5).
+
+\section*{3. Uniform control of mass on unit intervals}
+For integers $j$ write $m_j=\int_j^{j+1}|f|^p$. We will show
+\[
+                        m_j\asymp (1+|j|)^{-2}.                    \tag{6}
+\]
+First consider $R\le j\le 2R$ with large integral $R$. By (5),
+the sum over $R/2\le l\le4R$ of
+$(\sqrt{m_{l+1}}-\sqrt{m_l})^2$ is $O(R^{-3})$, by the reverse
+triangle inequality for $F$ and $-F(\cdot+1)$ on a unit interval.
+Thus for $k$ in this enlarged range
+\[
+                 m_k\lesssim m_j+|k-j|R^{-3}.                    \tag{7}
+\]
+Averaging with the roles of the indices interchanged and using (3)
+gives $m_j\lesssim R^{-2}$. The same convolution estimate as in
+Section 1, using (7) and rapid decay outside the enlarged range,
+gives for $R\le k\le3R$, with any fixed $D_0$,
+\[
+ \sup_{|x-k|\le D_0} (|f(x)|^p+|f'(x)|^p)
+                          \lesssim m_j+(1+|k-j|)R^{-3}.            \tag{8}
+\]
+The estimates are uniform in the indicated indices.
+
+For the lower bound fix $j$ as above. For each zero $a$ with
+$j\le a\le j+R$, let $b$ be the next zero and put
+\[
+ H_a=\int\frac{x^2|f(x)|^p}{(x-a)^2}\dd x .
+\]
+Then
+\[
+             H_a\lesssim R^2m_j+\frac{1+a-j}{R}.                  \tag{9}
+\]
+Indeed let $D$ exceed the uniform upper bound for consecutive gaps.
+On $|x-a|\le 2D$ this follows from (8) and $f(a)=0$. Outside that
+interval the integrand is bounded by a constant times the positive
+integrand of (2). The integral of the latter over the exterior is at
+most the integral of its absolute value on $(a,b)$ by (2). On this
+gap use (8) and $|f(x)|\le\min(x-a,b-x)\sup_{[a,b]}|f'|$ to
+obtain the same bound. All integrals converge.
+
+Let $B=\sum_a H_a^{-1}$ over these zeros. Equation (2) gives
+\[
+ B=\int x^2|f(x)|^p
+       \left|\sum_a\frac{H_a^{-1}}{x-a}\right|^2\dd x
+ \ \ge\ \frac{B^2}{16R^2}\int_{-R}^0 x^2|f(x)|^p\dd x .
+\]
+On the negative interval all summands have the same sign. Hence
+$B\lesssim R$ by evenness and (4). On the other hand there are
+at least $cR$ zeros and the $l$th one has $a-j\le Dl$.
+By (9) this implies
+\[
+           \sum_{l=1}^{\lfloor cR\rfloor}
+                    \frac{1}{R^3m_j+1+Dl}\lesssim 1 .
+\]
+Integral comparison bounds the logarithm of
+$1+c'R/(R^3m_j+1+D)$ from above, so $R^3m_j+1+D\gtrsim R$.
+This proves the missing lower bound for large $R$. Evenness and
+positivity of the mass of each fixed unit interval finish (6).
+
+\section*{4. Removal of the weight}
+For each $\varepsilon>0$ there is $\lambda>0$ such that the set
+\[
+        E_\lambda=\{x: |f(x)|<\lambda(1+|x|)^{-\alpha}\}
+\]
+has measure at most $\varepsilon$ in every integer unit interval.
+Indeed the entire functions $(1+|j|)^\alpha f(j+z)$ form a normal
+family. To see the compact bounds, use $K*f$ also at complex
+arguments. On bounded imaginary strips $K$ decays faster than any
+inverse power of the real part by Fourier inversion. By (6), the
+$L^1$ norm of $f$ on $[k,k+1]$ is $O((1+|k|)^{-\alpha})$,
+which gives the required bounds. Every subsequential limit has
+positive $L^p$ mass on $[0,1]$ by (6). Its zeros on that interval
+have measure zero. A sequence violating the assertion for
+$\lambda\downarrow0$ would contradict locally uniform convergence
+to such a limit, by dominated convergence of the indicators.
+
+On the complement of this set, (5) and Cauchy--Schwarz give
+\[
+     \int_{\{R\le |x|\le2R\}\setminus E_\lambda}|h(x)|\dd x
+              \lesssim_\lambda
+              R^{-3/2}R^{(1+\alpha(p-2))/2}= R^{-\alpha}
+                    \quad\text{up to a fixed factor}.              \tag{10}
+\]
+For $R\ge2$ set $w_R(x)=s^2/(1+s)^5$ with $s=(1+|x|)/R$.
+Uniformly in $R$,
+$w_R(x)/w_R(y)\le (1+|x-y|)^7$.
+Using $h=K*h$ gives
+\[
+  \int_{E_\lambda}w_R|h|
+    \le C_K\varepsilon \int_\R w_R|h|.
+\]
+Indeed for each $y$, integrate
+$|K(x-y)|(1+|x-y|)^7$ over the exceptional set by unit intervals.
+The sum of the suprema on those intervals is uniformly bounded in
+$y$. All weighted integrals are finite since $h$ is bounded.
+Choose $\varepsilon$ with $C_K\varepsilon<1/2$ and absorb this
+term. On the complement, summing (10) with the weight gives
+$\int w_R|h|\lesssim R^{-\alpha}$, since below scale $R$ the
+weight grows quadratically and above it decays cubically.
+It is bounded below on $R\le|x|\le2R$. We have proved
+\[
+                    \int_{R\le|x|\le2R}|h|\lesssim R^{-\alpha}.    \tag{11}
+\]
+
+\paragraph{Conclusion.}
+In particular $h\in L^1$ and $\widehat h$ is H\"older continuous of
+order $\alpha$, by summing (11) against
+$\min(2,2R|\xi-\xi'|)$ on dyadic shells, with the bounded central
+interval treated separately. It vanishes at both band endpoints
+by continuity and support. In the interior,
+$\widehat f=\widehat h/(1+e^{i\xi})$, which gives the asserted
+bound. Extending this integrable function by zero could differ from
+$\widehat f$ only by a distribution supported at the two endpoints.
+Such a distribution has inverse transform a sum of polynomial
+multiples of $e^{\pm i\pi x}$. This sum must tend to zero at infinity
+by the Riemann--Lebesgue lemma and $f=K*f\in C_0$, so it vanishes
+identically. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{BCOS} O. F. Brevig, A. Chirre, J. Ortega-Cerd\`a and K. Seip,
+\emph{Point evaluation in Paley--Wiener spaces},
+Israel Journal of Mathematics, \href{https://doi.org/10.1007/s11854-024-0338-z}{doi:10.1007/s11854-024-0338-z},
+Conjecture 9.13.
+\end{thebibliography}
+\end{document}
