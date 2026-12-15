@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exponential correlation decay for a nonclassical phase}\\[5pt]
+Tidor, Conjecture 5.0.3
+\end{center}
+
+\noindent\textbf{Theorem.}
+Let $p$ be prime, $k\ge p+2$, and write
+$d=k-1=r+(p-1)\ell$ with $1\le r\le p-1$.
+For $x\in\F^n$ use representatives $|x_i|\in\{0,\ldots,p-1\}$.
+The function proposed in the source,
+\[
+ f(x)=\exp\left(\frac{2\pi i}{p^{\ell+1}}\sum_{i=1}^n |x_i|^r\right),
+\]
+has $|f|=1$, $\|f\|_{U^k}=1$ and, for every classical polynomial
+$P:\F^n\to\F$ of degree at most $d$,
+\[
+ \left|\E_x f(x)\e_p(-P(x))\right|
+   \le q_{d-1}^{\,n/2^d},\qquad \e_p(t)=\exp(2\pi i|t|/p),
+\]
+where
+\[
+ q_0=0,\qquad q_{a+1}=\left(\frac1p+
+                 \left(1-\frac1p\right)q_a\right)^{1/(p-1)} .
+\]
+In particular $C_{p,k}=-2^{-d}\log q_{d-1}>0$. All averages and
+probabilities below use independent uniform inputs unless specified.
+
+\section*{A common-zero bound}
+
+For a set of scalar variables $X$ work with the truncated algebra
+\[
+ R(X)=\F[X]/(x^p:x\in X).
+\]
+Its basis consists of monomials with each exponent below $p$.
+This algebra tests nonvanishing of formal products. When evaluating
+a polynomial as a function we instead reduce by $x^p=x$.
+
+\begin{lemma}
+Let $F_1,\ldots,F_s$ be multilinear forms on $a$ vector spaces over
+$\F$ (one vector argument per space). Suppose their product is
+nonzero in the truncated algebra on all the scalar coordinates.
+Then
+\[
+ \Pr[F_1=\cdots=F_s=0]\le q_a^s.
+\]
+\end{lemma}
+
+\begin{proof}
+For $s=0$ use the bound one, including $0^0=1$. At $a=0$ a nonempty
+list consists of nonzero constants. Proceed by induction on $a$.
+Write $X=(x_1,\ldots,x_b)$ for the first block and $Y$ for all other
+blocks. First form the ordinary polynomial
+\[
+ W(X)=\prod_{i=1}^s F_i(X,Y)\quad\text{in }R(Y)[X].
+\]
+Choose a basis monomial in $R(Y)$ whose scalar coefficient $g(X)$
+survives in $R(X)$. This is possible by hypothesis. Thus $g$ is
+homogeneous of degree $s$. In its truncation let $X^\alpha$ be
+the lexicographically largest monomial with nonzero coefficient.
+In particular $|\alpha|=s$ and $0\le\alpha_j<p$.
+
+For $u\in\F^b$ let $Z(u)$ be the largest size of a sublist whose
+product, after setting $X=u$, is nonzero in $R(Y)$. The empty
+product is allowed. We claim that for $1\le t\le s$,
+\[
+  \Pr[Z(u)<t]\ \le\
+  \Pr\left[\sum_{j=1}^b\min(B_j,\alpha_j)<t\right],
+  \tag{1}
+\]
+where the $B_j$ are independent uniform integers in $[0,p-1]$.
+
+To prove this, set $S_t=\{u:Z(u)<t\}$. Every coefficient of total
+degree at most $s-t$ in $W(u+H)$ vanishes for $u\in S_t$.
+Indeed each summand uses at least $t$ factors evaluated at $u$,
+since each factor is linear in the first block. The product of
+these factors is zero in $R(Y)$. The assertion also holds for
+$g(u+H)$ after coefficient extraction.
+
+For every exponent vector $\beta\le\alpha$ with $|\beta|=t$, the
+polynomial
+\[
+ g_\beta(X)=[H^{\alpha-\beta}]g(X+H)
+\]
+therefore vanishes on $S_t$. Reduce it as a function by $x_j^p=x_j$.
+Its leading monomial in graded lexicographic order is $X^\beta$.
+Here are the details. The leading truncated term of $g$ contributes
+a nonzero multiple of $X^\beta$, since its binomial coefficients
+have upper indices below $p$. All smaller truncated terms that
+contribute remain lexicographically smaller after subtracting the
+same exponent vector. A term of $g$ with some exponent at least
+$p$ is divisible by $x_j^p$ for some $j$. Under translation this
+factor becomes $x_j^p+H_j^p$. The required power of $H_j$ is below
+$p$, so any contribution retains $x_j^p$ and drops in total degree
+on reduction as a function. This proves the leading term assertion.
+
+The functions on $S_t$ are spanned by reduced monomials, since points
+have polynomial indicators. Using the vanishing polynomials just
+found, any reduced monomial divisible by such an $X^\beta$ can be
+replaced on $S_t$ by smaller ones. Multiplication respects the order
+and further function reductions only lower degree. Thus $|S_t|$,
+the dimension of this function space, is at most the number of
+reduced monomials $X^B$ with
+$\sum_j\min(B_j,\alpha_j)<t$. Dividing by $p^b$ proves (1).
+
+For fixed $u$, apply induction to a sublist attaining $Z(u)$.
+The original event implies vanishing on that sublist. For
+$q=q_{a-1}$ its conditional probability is at most $q^{Z(u)}$.
+Since $0\le q<1$, (1) gives
+\[
+ \E q^{Z(u)}
+ \ \le\ \prod_{j=1}^b\E q^{\min(B_j,\alpha_j)}
+ \ \le\ \left(\frac1p+(1-1/p)q\right)^{s/(p-1)}
+ = q_a^s .
+\]
+The first inequality follows by summing the lower-tail probabilities
+with weights $q^{t-1}-q^t$. For the second, at least $s/(p-1)$
+coordinates of $\alpha$ are positive. Each of these contributes
+at most $1/p+(1-1/p)q$. This completes the induction.
+\end{proof}
+
+\section*{The top derivative}
+
+Use additive differences $\Delta_h Q(x)=Q(x+h)-Q(x)$ and set
+\[
+ Q(x)=\sum_{j=1}^n |x_j|^r/p^{\ell+1}-|P(x)|/p
+ \quad\text{in }\T .
+\]
+For a single coordinate let $D=\Delta_1$ on integer-valued functions
+on $\F$. The identity $(1+D)^p=1$ gives
+\[
+ D^p=-pD\,U(D),\qquad
+ U(D)=\sum_{j=1}^{p-1}\frac{\binom pj}{p}D^{j-1},
+ \qquad U(0)=1.
+\]
+Thus $D^d=(-p)^\ell D^r U(D)^\ell$.
+Modulo $p$ the $r$th difference of $|x|^r$ is the constant $r!$,
+and the next one is zero. After division by $p^{\ell+1}$ in
+$\T$, the $d$th unit difference is $c/p$ with
+$c=(-1)^\ell r!\ne0$ in $\F$, and the next one vanishes.
+Each shift difference on this coordinate is a polynomial in $D$
+with zero constant term. This proves vanishing of every
+$(d+1)$-fold difference of $Q$, since the classical term also has
+degree at most $d$.
+
+It follows that $f$ has $U^k$ norm one (take $P=0$). Moreover
+$\Delta_{h_1}\cdots\Delta_{h_d}Q$ is constant in $x$ and additive in
+each shift, by
+$\Delta_{u+v}=\Delta_u+\Delta_v+\Delta_u\Delta_v$.
+It takes values in the $p$-torsion of $\T$. Write it as
+$T(h_1,\ldots,h_d)/p$ for a symmetric $\F$-multilinear form $T$.
+If $p$ of the arguments are the same basis vector $e_i$, the
+classical contribution vanishes since $\Delta_{e_i}^p=0$ on
+$\F$-valued functions. The remaining coordinate sum separates, so
+\[
+ T(\underbrace{e_i,\ldots,e_i}_{p},e_{j_{p+1}},\ldots,e_{j_d})
+ =
+ \begin{cases}
+ c & \text{if every }j_a=i,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+ \tag{2}
+\]
+
+\section*{A squarefree coefficient}
+
+Introduce $d-1$ blocks of vector variables $X_2,\ldots,X_d$ and
+take $F_i=T(e_i,X_2,\ldots,X_d)$ for $1\le i\le n$. Consider the
+coefficient of $\prod_{a=2}^d\prod_{i=1}^n X_{a,i}$ in their product.
+It is the sum of
+\[
+ \prod_{i=1}^n T(e_{\sigma_1(i)},e_{\sigma_2(i)},\ldots,
+                           e_{\sigma_d(i)})
+\]
+over tuples of permutations with $\sigma_1$ the identity.
+Equivalently, take one term for each array of $d$ permutation
+columns up to simultaneous row permutation. Each array has a unique
+representative with the first column in order, and the product is
+unchanged by reordering the rows.
+
+Rotate the first $p$ columns cyclically. This acts on row classes
+and preserves their terms by symmetry. Orbits of length $p$ sum to
+zero in $\F$. Since $d\ge p+1$, there is an untouched permutation
+column. Any row permutation identifying a rotated array with the
+original must fix this column, hence must be the identity.
+Consequently in every fixed array the first $p$ columns coincide.
+By (2) only the array with all columns identical contributes, giving
+$c^n\ne0$. The monomial is squarefree, so the product survives
+truncation.
+
+\begin{proof}[Conclusion of the theorem]
+Let $g(x)=\exp(2\pi i Q(x))$. Repeated Cauchy--Schwarz gives
+\[
+ |\E g|^{2^d}\le
+ \E_{h_1,\ldots,h_d}\e_p(T(h_1,\ldots,h_d)).
+\]
+Indeed $|\E g|^2=\E_{h,x} g(x+h)\overline{g(x)}$.
+At each subsequent squaring, apply Cauchy--Schwarz in the shifts
+already introduced and repeat this identity in $x$.
+Averaging the displayed right side in $h_1$ gives exactly the
+probability that all $F_i(h_2,\ldots,h_d)$ are zero by character
+orthogonality. The lemma bounds that probability by $q_{d-1}^n$.
+Taking the $2^d$th root proves the assertion.
+\end{proof}
+
+\medskip\noindent\textbf{Source.} J. Tidor,
+\href{https://dspace.mit.edu/server/api/core/bitstreams/62e9e3c0-d29a-4651-8ad2-434e3e48af27/content}
+{\emph{Higher-order Fourier analysis with applications to additive
+combinatorics and theoretical computer science}}, MIT doctoral
+thesis (2022), Theorem 5.0.2 and Conjecture 5.0.3, pp. 178--179.
+Catalog V0181.
+\end{document}
