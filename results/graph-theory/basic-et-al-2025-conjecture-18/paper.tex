@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Ten simultaneously clean vertices with two cleaners of visibility one}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A stationary cleaner separates the parts outside its closed neighborhood.
+A reduction using this observation and the first move leaves four finite
+families of subcubic graphs. A direct search of at most three moves
+in those families completes a computer-assisted proof of Conjecture 18
+of Ba\v{s}i\'c, Davies, D\v{z}uklevski, Gvozdi\'c and Mogge \cite{B}.
+\end{abstract}
+
+\begin{theorem}
+In a connected graph $G$, two cleaners of visibility one can make at
+least $\min(10,|V(G)|)$ vertices clean at the same time.
+\end{theorem}
+
+\section{Timing and elementary strategies}
+Use the process in \cite[Definitions 9 and 10, Section 3.1 and
+Conjecture 18]{B}, with the count taken immediately after a move,
+before gas spreads, as in their Figure 3 and Propositions 14--16.
+Write $N[u]$ for a closed neighborhood. Each cleaner can stay or move
+over an edge. On placement the two closed neighborhoods are clean and
+the complement is gaseous. On a move, erase gas in the two new closed
+neighborhoods. After counting the clean vertices, remaining gas spreads
+by one edge outside those neighborhoods.
+
+For an edge $e=uv$ put $A(e)=N[u]\cup N[v]$. Moving from $u$ to $v$
+cleans $A(e)$ on the first move. Thus two edges with
+$|A(e)\cup A(f)|\ge10$ suffice. A connected graph of order at least
+four has an edge whose closed neighborhoods cover at least four
+vertices. Use a vertex of degree at least three, or the middle edge
+of a four-vertex path. If the order is at least five and there is a
+vertex of degree at least three, five vertices can be covered.
+From that vertex either its closed neighborhood suffices or a move
+toward a vertex at distance two adds one more.
+
+Suppose a guard stays at $u$ and write $H=G-N[u]$. The other cleaner
+can clean each path component by sweeping from one end to the other.
+It can clean any component of order at most four, by the preceding
+observation for order four and directly for smaller orders. Once a
+component is clean, the guard prevents recontamination, even while
+the moving cleaner travels to another component. The guard can move
+on the last step. In particular any one vertex of $H$ with a neighbor
+in $N[u]$ can be added to the count this way, while all of $N[u]$
+is still clean. Each component of $H$ has such a vertex by connectivity.
+
+A path of ten distinct vertices all of degree two also suffices.
+Keep one cleaner at the first vertex and move the other along the path
+starting there. The swept interval stays clean since there is no
+entrance into its interior. In a finite path or cycle the same sweep
+cleans the entire graph, starting at an end for a path.
+
+It suffices to treat finite graphs. In an infinite connected graph
+a vertex of degree at least nine suffices on placement. Otherwise balls
+of fixed radius are finite. If infinitely many vertices have degree at
+least three, two of them at distance at least five give disjoint sets
+of five by the first-move argument above. If there are only finitely
+many, a geodesic sufficiently far from those vertices contains ten
+successive internal vertices of degree two.
+
+\section{Reduction to maximum degree three}
+Write $n=|V(G)|$. If the maximum degree is at least five, put the guard
+at a vertex attaining it. A component of $H$ of order at least four
+adds four to the guard's count of at least six. Otherwise clean all
+components in turn. If the maximum degree is four, the guard covers
+five. A component of order at least five with degree at least three
+inside that component gives five more by one move. Otherwise the only
+components that need not be cleanable in turn are cycles of length at
+least five. On such a cycle choose a vertex $z$ adjacent to $N[u]$.
+Move the guard to see $z$ while the other cleaner traverses an edge of
+the cycle whose two closed neighborhoods on the cycle cover four
+consecutive vertices avoiding $z$. This gives ten.
+
+Hence assume maximum degree three, and take a cubic vertex $u$,
+meaning one of degree three. Its guard covers four. If $n\le9$ then
+$H$ has order at most five. The component strategies above suffice,
+including the guard move for a cycle of length five. Thus it remains
+to treat $n\ge10$. Assume throughout the reductions that the target
+cannot be reached. In particular
+\begin{equation}\label{edges}
+ |A(e)\cup A(f)|\le 9\quad\text{for every two edges.}
+\end{equation}
+
+\section{An edge covering six vertices (family 0)}
+Let $e=uv$ have $|A(e)|=6$. Both endpoints are cubic. They have
+disjoint pairs of other neighbors $L$ at $u$ and $R$ at $v$.
+Let $B=G-A(e)$. Every component of $B$ has order at most three,
+since otherwise four vertices of that component could be covered
+by another edge, contrary to \eqref{edges}.
+
+Call a component private to $L$ if its only attachments to $A(e)$
+are in $L$, and define privacy to $R$ in the same way. Private
+components on each side have total order at most one. Indeed,
+with a guard at $u$ all components private to $L$ are separate
+components of $G-N[u]$. They can be cleaned in turn. If they give
+at least two vertices, any remaining component of order at least
+four supplies the other four. If there is none, all components can
+be cleaned in turn. This proves the claim on the $L$ side, and the
+argument at $v$ is identical.
+
+These conditions give a finite list. Include all edges on the four
+vertices of $L\cup R$ consistent with the degree bound. Every outside
+component is a singleton, an edge, a three-vertex path or a triangle.
+It must attach to $L\cup R$, which has at most eight available edge
+ends in total. For each of its vertices choose the subset of $L\cup R$
+to which it attaches, enforcing the degree and privacy bounds.
+The order is at most $6+8\cdot3=30$.
+
+\section{All edges cover at most five vertices (families 1--3)}
+In this case two adjacent cubic vertices have a common neighbor.
+Consequently each neighbor of $u$ has at most one neighbor outside
+$N[u]$. Write $H=G-N[u]$ again, of order at least six.
+
+If $H$ has a component of order at least five with a vertex of degree
+three in the component, $H$ must be connected. Otherwise cover five
+there on the first move, and move the guard to see a vertex of a
+different component for a total of ten.
+
+\subsection*{Family 1}
+If there is no such component, every component is a path, a cycle
+or of order at most four. There must be a cycle of length at least
+five since all other components can be cleaned in turn. There cannot
+be two such cycles. On each choose an attachment vertex and a cycle
+edge incident with it. The edge covers four cycle vertices and a
+neighbor of $u$. These neighbors of $u$ are distinct since each has
+at most one neighbor in $H$. This contradicts \eqref{edges}.
+All remaining components together have order at most one, since two
+previously cleaned vertices plus four on the cycle and the four
+guarded vertices suffice.
+
+At most three vertices on the cycle have neighbors outside it.
+If its length exceeds 30 there are ten consecutive vertices of degree
+two. Indeed, between consecutive attachment vertices there can be
+at most nine other vertices. Thus the list for family 1 consists of
+one cycle of length 5 through 30, possibly with an isolated vertex
+in $H$, and the allowed attachments to the guard's neighbors.
+
+\subsection*{The connected case with a cubic vertex in $H$}
+Choose a vertex $z\in H$ adjacent to a neighbor $w$ of $u$.
+Put $B=H-z$. Since $\deg_H(z)\le2$, $B$ has at most two components.
+The edge $uw$ covers $N[u]\cup\{z\}$. By \eqref{edges}, no component
+of $B$ of order at least five can have degree three within that component.
+Thus all components of $B$ are paths, cycles or of order at most four.
+
+\subsection*{Family 2}
+If $B$ is connected it has order at least five and is a path or a cycle.
+If $z$ has two neighbors in $B$ and one of them has degree two
+in $B$, this neighbor and $z$ are adjacent cubic vertices in $G$.
+They must have a common neighbor. It cannot be $w$, since $w$ is
+already adjacent to $z$ and has only one neighbor in $H$. The two
+neighbors of $z$ in $B$ must therefore be consecutive.
+
+If $B$ is a cycle, at most four vertices have additional neighbors
+(two possible attachments to $z$ and one to each of the other two
+neighbors of $u$). Its length is at most 40 by the same degree-two
+path argument. Up to rotation and reflection, $z$ attaches to vertex
+one, or to vertices one and two.
+
+If $B$ is a path, at least one attachment to $z$ is internal, because
+$H$ contains a vertex of degree three in $H$. The attachment vertices
+form a single block of size at most two. If the path has at least seven
+vertices, on one side of the block there are at least three vertices.
+With the guard fixed at $u$, sweep from the end on that side to the
+first attachment vertex. No gas can enter the swept part from outside
+$H$. Within $H$ the swept part has no other entrance. On reaching the
+attachment vertex the cleaner has cleaned the three or more preceding
+vertices, the attachment vertex, $z$, and the next path vertex. This
+gives six in $H$. Thus it is enough to include paths of order five
+or six with all one- or two-vertex attachment sets.
+
+\subsection*{Family 3}
+When $B$ has two components, $z$ has one neighbor in each and is
+cubic in $G$. Both neighbors have degree at most one in $B$.
+Otherwise the common neighbor argument above would require an edge
+between the components. Each component of order at least five is
+therefore a path attached at one end. A path of order at least six
+can be swept from its other end with the guard fixed at $u$ until
+six vertices in $H$ are clean. This leaves rooted connected graphs
+of order at most four with root degree at most one, and the path of
+order five rooted at an end.
+\section{Finite verification}
+The C++17 file \texttt{finite.cpp} is part of the proof.
+For family 0 the function \texttt{make\_blocks} uses one four-bit
+subset per vertex of an outside component. Exchanging the ends of
+an edge or a three-vertex path, and permuting the vertices of a
+triangle, permits sorting the corresponding attachment masks.
+The function \texttt{grow} selects components in nondecreasing list
+order with repetition allowed. Each consumes at least one edge end.
+The two bits in \texttt{private\_sides} prohibit a second private
+singleton on the same side. The function \texttt{six} tries all
+$2^6$ choices of edges among the four neighbors.
+
+For families 1--3 use vertices $0,1,2,3,4$ for $u,w$, the other two
+neighbors of $u$, and $z$, respectively. In family 1 choose $z$ on
+the cycle at any attachment to $w$. The function \texttt{five}
+builds the component lists of Section 4. In family 3 it tries every
+edge mask on each labelled vertex set of size one through four with
+root at its first vertex, as well as the rooted five-vertex path.
+The function \texttt{complete} tries all eight graphs on the three
+neighbors of $u$. Each of vertices 2 and 3 gets either no additional
+neighbor or any one vertex of $H$. These choices cover all graphs
+in the reduction after relabelling. The largest generated order is
+$5+40=45$, so all vertex sets fit in 64 bits.
+
+The function \texttt{examine} discards orders below ten, disconnected
+graphs, degree violations and, for families 1--3, graphs having an edge
+that covers six. It first tries every pair of distinct edges. If these
+do not suffice, the functions \texttt{search} and \texttt{win} test
+all unordered initial pairs, including coincidence, and legal moves
+to depth two and then three, stopping at a witness. Specifically, from
+gas set $D$ and new visible set $U$ the number clean is
+$n-|D\setminus U|$ and the next gas set is
+\[
+  \left(\bigcup_{x\in D\setminus U}N[x]\right)\setminus U.
+\]
+At a failed search the program exits with an error and prints the
+closed neighborhoods. A depth bound is sufficient because only
+positive witnesses are used. The result is as follows, counting
+repeated labelled descriptions.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Family&Graphs tested&One move&Two moves&Three moves\\
+\midrule
+0&143569&139661&3900&8\\
+1&7560&7144&416&0\\
+2&35146&34482&664&0\\
+3&10596&7624&2956&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns of witnesses exhaust every row. Run \texttt{sh verify.sh}
+in this directory to compile, replay and compare the counts.
+This excludes the remaining counterexamples and proves the theorem.
+\qed
+
+\section{Sharpness}
+The Heawood graph suggested in \cite{B} gives a sharp bound.
+Its vertices are the seven points and seven lines of the Fano plane,
+and its edges are incidences. Use points modulo seven and lines
+$i+\{0,1,3\}$. Each point lies on three lines, each line has three
+points, and every two distinct points or two distinct lines have one
+common neighbor. This follows since the six ordered differences of
+distinct elements of $\{0,1,3\}$ are all different modulo seven.
+In particular the graph is cubic, bipartite, and has no four-cycle.
+
+After each spread the clean set consists exactly of the current
+closed neighborhoods. To prove this by induction, suppose a vertex
+$x$ was visible and now is hidden. For a cleaner moving from $p$
+to $q$, neither $p$ nor $q$ can equal $x$, since $q$ would then
+see $x$. At most one neighbor of $x$ belongs to $N[p]\cup N[q]$.
+Indeed, for a stationary cleaner two such neighbors would give
+a four-cycle. For a moving cleaner, the neighbors of $x$ lie in
+one bipartition class. The part of $N[p]\cup N[q]$ in this class
+is precisely the open neighborhood of the endpoint in the other
+class, and again two common neighbors would give a four-cycle.
+The two cleaners therefore leave at least one neighbor of $x$
+outside both old and new visibility. It still has gas by induction,
+so $x$ gets gas in the spread. Previously gaseous vertices outside
+new visibility retain gas, proving the induction.
+
+Thus the clean set counted before a spread is contained in the union
+of $A(e),A(f)$ for two edges, using an arbitrary incident edge to
+dominate a stationary move. An edge with point $P$ and line $l$
+covers the three points on $l$ and the three lines through $P$.
+Two such sets share at least one point and one line. Their union has
+at most ten vertices, with equality for distinct points and distinct
+lines. Consequently ten cannot be increased.
+
+\begin{thebibliography}{1}
+\bibitem{B} Bojan Ba\v{s}i\'c, Alfie Davies, Aleksa D\v{z}uklevski,
+Strahinja Gvozdi\'c and Yannick Mogge,
+\href{https://arxiv.org/abs/2507.00941v1}{\emph{Seeing is not believing in
+limited visibility cops and robbers}}, arXiv:2507.00941v1 (2025),
+Section 3, Conjecture 18, p.~22.
+\end{thebibliography}
+\end{document}
