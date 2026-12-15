@@ -10,7 +10,7 @@ Each result links to its written proof, manuscript, or counterexample. Code, dat
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 
-## UMFST open problems (George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș)
+## UMFST open problems
 
 This index lists open questions from papers by UMFST authors. Each entry gives the exact paper title, the authors, the DOI and the resolution status.
 
