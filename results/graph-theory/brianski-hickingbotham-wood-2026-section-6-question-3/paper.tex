@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two colors for bounded treewidth\\[3pt]
+and girth at least seven}\\[6pt]
+Bria\'nski, Hickingbotham and Wood, Section 6, Question 3
+\end{center}
+
+\begin{theorem}
+Let $G$ be a finite simple graph of treewidth at most $k$ with no
+cycle of length less than seven. Put $s=k+1$. Define
+\[
+ b_0=s,\qquad b_{i+1}=b_i+s b_i+b_i^2 .
+\]
+There is a coloring with at most two colors such that each monochromatic
+component has at most $b_s$ vertices.
+\end{theorem}
+
+\paragraph{The procedure.}
+Fix an order for choosing seeds. Initially no vertex is colored.
+At the start of each round, each uncolored vertex has colored
+neighbors of at most one color. Choose the first uncolored vertex
+as the seed. Give it the color opposite to that of its colored
+neighbors, or choose either color if there are none. Call this color
+$\alpha$. Write $O$ for the set of vertices colored before this round,
+and $C$ for the growing set of vertices colored in this round.
+
+While an uncolored vertex $y$ sees both a vertex in $C$ and a vertex
+of color different from $\alpha$ in $O$, add $y$ to $C$ with color
+$\alpha$. Here seeing a vertex means being adjacent to it.
+Each addition has a parent in $C$ and a witness in $O$ of the other
+color. Each of these can be chosen arbitrarily when there are ties.
+
+At the start of the round, any such $y$ already had its witness
+as a colored neighbor. By the starting condition it had no neighbor
+in $O$ of color $\alpha$. Thus no addition joins an earlier component
+of its own color. At the end, a remaining uncolored vertex cannot
+see both colors. Indeed, it could not see both in $O$, and a new
+conflict would still allow an addition. This proves the starting
+condition inductively. Each round colors a nonempty connected set.
+The rounds are precisely the final monochromatic components.
+
+\begin{lemma}
+Let $U$ and $S$ be disjoint sets of vertices with $|S|\le s$ and
+$N(U)\setminus U\subseteq S$. Consider an initial sequence of rounds
+in which no seed lies in $U$. At the end of the sequence, $S$ together
+with all colored vertices in $U$ has order at most $b_s$.
+\end{lemma}
+
+\begin{proof}
+Every round meeting $U$ also meets $S$, by connectivity and the
+location of the seed. Hence at most $s$ rounds meet $U$.
+Consider one such round and put $Z=S\cup (O\cap U)$ and $b=|Z|$.
+Every vertex added in $U$ has a witness in $Z$.
+Its parent lies in $S$ or in $U$.
+\newpage
+If its parent $p$ lies in $S$, then $p$ and its witness $q$
+are distinct. There is at most one common neighbor for a given
+pair $p,q$, since two would give a four-cycle. Thus at most
+$sb$ additions in $U$ have a parent in $S$.
+
+If its parent $p$ lies in $U$, then $p$ was itself an addition,
+since the seed is outside $U$. Let $a$ be the witness used for $p$
+and $q$ the witness for the new vertex $y$.
+The edges give the path
+\[
+                         a,\ p,\ y,\ q.
+\]
+Indeed $a,q\in O$ while $p,y\in C$, and $a=q$ would give a triangle.
+Two distinct simple paths of length three between the same endpoints
+would contain a cycle of length at most six in their union.
+Hence the ordered pair $(a,q)\in Z^2$ determines the displayed path
+and in particular $y$. This accounts for at most $b^2$ additions.
+
+Consequently this round increases the size of $Z$ by at most
+$sb+b^2$ when the new vertices in $U$ are included.
+The recurrence and the bound on the number of rounds prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Root a tree decomposition of $G$ with bags of size at most $s$.
+The bags containing a given vertex $v$ form a nonempty connected
+subtree. Write $t(v)$ for the unique node of that subtree nearest
+the root. Order the vertices by nondecreasing depth of $t(v)$,
+breaking ties arbitrarily. Use this order to select seeds.
+Other additions in a round can occur anywhere permitted by the procedure.
+
+Consider the round with seed $x$, let $t=t(x)$, and let $S$ be the bag
+at $t$. Let $U$ consist of the vertices whose top node is a strict
+descendant of $t$. Every bag containing a vertex in $U$ lies strictly
+below $t$. An edge from $U$ to a vertex outside $U$ has a bag there
+containing both ends. The subtree for the outside end must then contain
+$t$. Hence every neighbor outside $U$ belongs to $S$.
+
+All vertices with top node strictly nearer the root than $t$ have
+already been colored. The top nodes of two adjacent vertices are comparable, since both
+are ancestors (possibly equal) of a bag containing that edge.
+The new component is connected, starts at $x$, and uses only vertices
+with top nodes at depth at least that of $t$. Induction along a path
+from $x$ shows that all these top nodes are $t$ or descendants of $t$.
+Thus the new component lies in $S\cup U$.
+
+No seed through this round lies in $U$, since $x$ was available
+until this round and all such vertices were later in the order.
+The lemma applied through the end of this round bounds its whole
+component by $b_s$. This holds for every seed.
+\end{proof}
+
+\noindent Pathwidth at most $k$ implies treewidth at most $k$.
+Proposition 16 of the source shows that girth six does not suffice
+even for bounded pathwidth.
+
+\smallskip\noindent\textbf{Source.} M. Bria\'nski, R. Hickingbotham and D. R. Wood,
+\href{https://doi.org/10.37236/14855}{Defective and Clustered Colouring of Graphs with Given Girth},
+\emph{Electron. J. Combin.} 33(3), P3.14 (2026), Section 6, item (3).
+\end{document}
