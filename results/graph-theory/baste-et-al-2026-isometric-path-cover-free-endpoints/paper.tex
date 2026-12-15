@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Isometric Path Cover is fixed-parameter tractable\\with no prescribed endpoints}
+\author{Baste et al., Section 1 \quad / \quad 296}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Given a finite simple unweighted graph on $n$ vertices and an
+integer $k\ge0$, one can decide in time $f(k)n^{O(1)}$ whether
+at most $k$ shortest paths cover its vertices. The function $f$
+is computable. Paths may overlap and a single vertex is a path.
+\end{theorem}
+
+This answers the algorithmic question in [1]. The endpoints are
+not part of the input. The main issue is that choosing a source for
+each path by enumeration would give an exponent depending on $k$.
+
+\paragraph{Outline.}
+A preliminary computation gives a bounded number of shortest paths
+that go up one breadth-first layer at every step. Their number need
+not be optimal. A graph with these reference paths can be described
+by a word over the layers. For each possible source, the comparisons
+of distances needed to orient the edges have a bounded number of
+runs in this word. A finite automaton checks a cover given the
+orientations. To choose the sources, the algorithm uses first-order
+model checking on an ordered binary structure. The proof bounds
+the grid rank of its matrix, including the relations for the
+automaton. All bounds below described as bounded are computable
+in the parameters indicated.
+
+\section{Distances in a graph covered by paths}
+
+For now suppose the graph is connected and its vertices are
+covered by $p$ shortest paths $P_1,\ldots,P_p$. Give each path
+integer coordinates increasing by one at each edge. Every subpath
+is shortest. Thus two vertices on the same path have distance the
+absolute difference of their coordinates.
+
+\begin{lemma}\label{routes}
+For vertices with coordinates $s,t$ on any specified two paths,
+the distance is the minimum over a number of expressions bounded
+in $p$, each of the form
+\[
+ c+\min_{z_1\in S_1,\ldots,z_b\in S_b}
+      \big(|s-z_1|+|z_1-z_2|+\cdots+|z_b-(\eta t+a)|\big).
+ \tag{1}
+\]
+Here $0\le b\le p-1$, $\eta\in\{-1,1\}$, $c,a$ are constants,
+and the $S_i$ are fixed nonempty finite sets of integers. When
+$b=0$ the expression is $c+|s-(\eta t+a)|$. If coordinates on
+all the paths are breadth-first levels from the same root, then
+$\eta=1$ and $|a|\le b$.
+\end{lemma}
+
+\begin{proof}
+A route follows one path at a time. It switches paths at a common
+vertex for cost zero or by an edge for cost one. A shortest route
+can be taken to use a sequence of distinct path indices. Indeed,
+label the vertices of a shortest path by covering paths containing
+them, with the specified labels at the ends. For equal endpoints
+one can switch at that vertex. Whenever a label recurs, replace
+the portion from its first to its last occurrence by the segment
+of that covering path. This preserves length and removes the
+intervening labels. Equivalently one can minimize the number of
+switches among shortest routes.
+
+For a fixed ordered pair of paths and a fixed switch cost $d=0,1$,
+possible coordinate pairs $(u,v)$ form a union of at most ten
+sets each of the form $v=\eta' u+a'$ on a subset of the first
+path. In fact for any two pairs
+\[
+            \big||u-u'|-|v-v'|\big|\le 2d
+\]
+by the triangle inequality. Fix $(u',v')$ with least $u'$ and
+separate the two signs of $v-v'$. The integer error has at most
+five values. For breadth-first levels simply use $v=u+a'$,
+$|a'|\le d$.
+
+Choose the sequence, switch costs and one such set at each
+switch. Identify the coordinate lines successively by the
+isometries of these sets, starting with the first line. Each
+switch now takes place at a single coordinate $z_i$ in a fixed
+set $S_i$. Between switches any two chosen positions are joined
+along their path for the absolute coordinate difference. Hence
+every choice gives an actual walk, and minimization gives (1)
+with $c$ the sum of the switch costs. In the breadth-first case
+the changes of coordinates are translations of size at most one.
+\end{proof}
+
+\begin{lemma}\label{fixed}
+With one endpoint fixed, (1) is the minimum of at most $2^b$
+functions of the other endpoint of the form $A+|x-B|$.
+Consequently the distance from a fixed vertex along any covering
+path has a bounded number of affine pieces of slopes $1$ or $-1$,
+with bound depending only on $p$.
+\end{lemma}
+
+\begin{proof}
+Start at the fixed endpoint on the common line. At each step
+consider only the nearest permitted point on each side of the
+current point, including equality if possible. Replacing a
+farther point by the nearer one on the same side saves their
+distance and adds at most that distance to the next step,
+including the final step to the destination. Thus an optimum
+follows these choices, which are independent of the destination.
+The same reasoning works in reverse order. Each resulting last
+point gives one function of the stated form. Splitting at their
+centers and at intersections of the affine pieces gives the
+bound. Integer points at ties can be assigned to either piece.
+\end{proof}
+
+\section{Finding reference paths}
+
+Fix a root and number its distance layers $0,\ldots,D$.
+If there is a cover by at most $k$ shortest paths,
+Lemma~\ref{fixed} applied to this hypothetical cover splits each
+path into a bounded number of subpaths on which the layer changes
+by one in a fixed direction at each step. Cutting between integer
+pieces may omit edges, which is harmless for a vertex cover.
+Reverse decreasing subpaths. There is therefore a computable bound
+$P(k)$ for the number of increasing paths needed. For example,
+for $k\ge1$ take
+\[
+       B=k^2 k! 40^k,\qquad P(k)=k(20B^2+10).
+\]
+There are at most $k^2 k!$ choices of a distinct-index sequence
+including its length, at most $20^k$ switch choices per sequence,
+and at most $2^k$ last points per choice. At most $B$ centers
+and the intersections of the $2B$ affine lines suffice.
+
+Direct the edges between consecutive layers upward and omit
+other edges. A minimum cover by increasing paths can be computed
+in polynomial time. Order vertices by reachability in this
+acyclic graph. A cover by paths yields a chain partition by
+assigning each vertex to one of its paths. Conversely each chain
+extends to an increasing path by joining consecutive members.
+Use the usual bipartite matching algorithm for a minimum chain
+partition: connect left and right copies by strict comparability.
+A matching of size $m$ links the vertices into $n-m$ chains and
+the consecutive pairs of a chain partition give the converse.
+In particular the extensions of the chains may share vertices.
+
+Reject if the computed number exceeds $P(k)$. Otherwise keep the
+resulting $p\le P(k)$ increasing shortest paths. They are the
+reference paths in the rest of the proof. This step supplies
+the structural bound also on all remaining no-instances.
+\section{A relational description of the choice of sources}
+
+There is at most one vertex of each reference path on a layer.
+Write $P_i(t)$ when this vertex exists. Its domain in $t$ is an
+interval. The base word has one letter per layer $t$. Record
+which indices exist on layers $t$ and $t+1$, equalities of
+vertices in the same layer, edges within layer $t$ and edges
+from $t$ to $t+1$. Treat layer $D+1$ as empty. This is a finite
+alphabet bounded in $p$. No edge can skip a layer.
+
+For a source $x=P_i(s)$ define $C_i(s,t)$ as the table of all
+comparisons
+\[
+  \sgn\big(\dist(x,P_j(t+u))-\dist(x,P_l(t+v))\big),
+  \qquad j,l\in[p],\quad u,v\in\{0,1\}.
+ \tag{2}
+\]
+Use an absent symbol for nonexistent arguments. Compare all
+positions in the two layers, independently of whether there is
+an edge. On an edge the sign determines whether a direction
+increases distance by one, since a difference has magnitude at
+most one. For each fixed $i,s$ the word $C_i(s,t)$ in $t$ has
+a bounded number of constant runs depending only on $p$. Indeed
+each individual distance has boundedly many affine pieces by
+Lemma~\ref{fixed}, including boundedly many changes of presence.
+Two affine functions have constant comparison on at most three
+successive pieces after subdivision. This argument also bounds
+the run count for the joint table of any $k$ sources by a
+computable $R(p,k)$, by taking the union of the change points.
+
+\paragraph{Automaton with the tables supplied.}
+For a list of $k$ sources, augment each letter by its joint
+table. There is a finite automaton, with size bounded in $p,k$,
+that accepts precisely when $k$ paths oriented by these sources
+can cover the graph. For each of the $k$ slots, guess selected
+vertices and selected edges in the permitted direction of
+strictly increasing source distance. Require both endpoints of
+selected edges selected, indegree and outdegree at most one,
+and at most one selected vertex of indegree zero in that slot.
+At every vertex require selection in at least one slot.
+The test is finite state: at layer $t$ read the stored guesses
+and degrees from the preceding cut, respect equality of any
+coincident path positions, guess the local choices and the
+choices across the next cut, and finalize degrees and coverage
+in layer $t$. Store the resulting data for $t+1$ and the counts
+of starts truncated at two. At most $2p$ distinct vertices are
+needed at once.
+
+Each nonempty slot is a single directed path since directed
+cycles are impossible and each component has a start. Its length
+equals the increase of source distance, so it is shortest by
+the triangle inequality. The source need not be required to lie
+on that path. Conversely, for a shortest path use its first
+vertex as source. Empty slots are allowed, with arbitrary sources.
+
+\paragraph{The binary structure.}
+Use positions $0,\ldots,D+1$ as the ordered domain, with $D+1$
+a final boundary. Include the order, unary existence and boundary
+predicates, and binary predicates for the possible table values
+$C_i(s,t)$, using absent values at the boundary. All can be
+computed from the graph in polynomial time up to parameter
+factors. For every joint table value $a$ and automaton states
+$u,v$, also include the binary relation
+\[
+ M_{a,u,v}(l,r):
+ \quad l\le r\ \text{and a run goes from $u$ to $v$ on $[l,r)$
+ with constant annotation $a$}.
+\]
+These relations are computed by composing finite transition
+relations on the actual base word. The annotation is held
+constant in this computation even for a run that will never be
+used.
+
+A first-order sentence now suffices. Disjoin over the $k$
+reference indices of the sources, choosing one index per slot
+with repetitions. Quantify their layer positions $s_j$ and
+require existence there. Disjoin also over at most $R(p,k)$
+nonempty successive runs, their joint table values and boundary
+states. Existentially choose run boundaries from $0$ to $D+1$.
+For each run require by a universal position quantifier that
+the chosen sources have exactly the stated table throughout
+the half-open interval. Require the corresponding $M$ predicate,
+with the first and last states initial and accepting, and
+consecutive states matched. This sentence has parameter-bounded
+length and is equivalent to the required cover. Its compilation
+does not enumerate tuples of layer positions.
+
+\section{The grid rank bound}
+
+Encode at each matrix position $(s,t)$ the binary relations in
+both orders and any unary types of the two arguments. A rank-$m$
+division partitions rows and columns each into $m$ nonempty
+consecutive parts, with at least $m$ distinct rows or at least
+$m$ distinct columns in \emph{each} resulting zone. We show that
+a sufficiently large division always has a zone with boundedly
+few rows and columns of distinct types. Boundedness depends
+only on $p,k$.
+
+\begin{lemma}\label{zone}
+For any sufficiently large division there is an off-diagonal
+zone on which all the tables (2) in both argument orders are
+constant. The required division size is computable from $p$.
+\end{lemma}
+
+\begin{proof}
+We will use arbitrarily many, but boundedly many, row intervals
+and column intervals, always keeping them whole. From an
+$m$-division one can take $\lfloor m/3\rfloor$ intervals of one
+axis entirely before that many intervals of the other axis.
+For example compare the two boundaries after the first
+$\lfloor m/3\rfloor$ parts, using the earlier initial group and
+the later final group. Denote the earlier coordinate by $s$ and
+the later by $t$. Discard some intervals at the gap so that
+$t-s>2p+4$ everywhere. Since parts are nonempty this requires
+only a bounded loss. In each group retain a long consecutive
+sublist on whose hull all the path existence predicates at
+offsets zero and one are constant. This is possible since there
+are only boundedly many endpoints of these domains. Exclude the
+sentinel and use the same argument for it.
+
+By symmetry of distance, it suffices to handle simultaneously
+the bounded list of functions
+\[
+          \dist(P_i(s+u),P_j(t+v)),\qquad u,v\in\{0,1\},
+ \tag{3}
+\]
+for the existing arguments. Write them by Lemma~\ref{routes}.
+After translating an expression by $-u$, its line starts at $s$,
+ends at $t+a'$ with $|a'|\le p+1$, and has at most $p-1$
+intermediate sets. We call these sets the allowed positions
+for its successive switches. There are boundedly many expressions.
+Process the expressions one at a time, retaining a consecutive
+sublist of the earlier intervals. For an expression with $b>0$
+split this list into $b+1$ successive groups of nearly equal
+sizes, numbered $0,\ldots,b$.
+\begin{itemize}
+\item If for every $i=1,\ldots,b$ the $i$th set meets the
+hull of group $i$, retain group zero. The expression is just
+$c+t+a'-s$ throughout the retained rectangle. One can visit
+those positions in order between the endpoints, with no
+backtracking, and the triangle inequality gives equality.
+\item Otherwise retain a group $i$ whose hull misses its $i$th
+set. Denote the retained hull by $J$. Every route must leave
+$J$ by switch $i$ at the latest. For fixed endpoints take an
+optimal route chosen by the nearest-on-each-side rule of
+Lemma~\ref{fixed}. At its first exit at switch $j$, the exit
+point $z$ is the greatest member of the $j$th set below $J$
+or its least member above $J$. Indeed the preceding position
+is in $J$ and a closer member on that side would have been used.
+There are at most $2b$ such fixed candidates $(j,z)$.
+
+For each candidate, minimize the length from $s$ through the
+preceding switches to $z$, and independently from $z$ through
+the remaining switches to $t+a'$. Use the sum plus $c$, without
+requiring an actual first exit at that switch. All these walks
+are allowed and at least one attains the true minimum. Each
+summand has one endpoint fixed. By Lemma~\ref{fixed} it has a
+bounded piecewise affine description in the other coordinate.
+\end{itemize}
+For $b=0$ the expression is already affine on the separated
+rectangle. All established descriptions persist on subrectangles.
+The losses in the number of earlier intervals are bounded factors
+with rounding, one factor at most $p$ per expression.
+
+Thus throughout the retained rectangle each distance in (3) is
+given by a bounded list of affine functions of $(s,t)$, selected
+by a bounded list of affine comparisons. Include also comparisons
+between these lists to get (2) in either order. The nonconstant
+comparisons have lines as equality sets. If there are $H$ such
+lines, take $m'>2H+2$ remaining whole intervals on each axis.
+One line intersects at most $2m'$ of the $m'^2$ products of
+their closed real hulls. For a nonvertical line this follows by
+following the monotone row and column indices of the products
+it meets, and the vertical case is immediate. The hulls of
+different integer intervals on one axis are disjoint. A product
+that meets no line therefore gives a whole zone with constant
+comparisons. Identical functions only give fixed ties.
+
+All counts are effective. For example one can count potential
+pieces before choosing any intervals by using the list bound
+in Lemma~\ref{fixed} at each of at most $2b$ exits per expression.
+Use all pairs of the resulting affine functions for comparisons.
+Then allow for the successive group splits in reverse order
+and the bounded number of domain changes. This proves the lemma.
+\end{proof}
+
+On the zone from Lemma~\ref{zone}, the remaining interval
+predicates cannot cause large grid rank. Fix a boundary between
+the two groups. For earlier $l$ and later $r$ the transition
+relation on $[l,r)$ is the product of the relation from $l$ to
+the boundary and the relation from the boundary to $r$. For
+each annotation there are only finitely many possible factors,
+at most $2^{|Q|^2}$ for automaton state set $Q$. Thus the entire
+tuple of these products has only a bounded number of distinct
+rows and columns. The predicates in the opposite direction
+are false. The order is constant and unary predicates cost only
+a bounded factor. Taking $m$ larger than these bounds excludes
+a rank-$m$ division.
+
+\section{Running time}
+
+We use the algorithmic grid rank theorem for binary structures
+[2, Theorem 13, including the algorithm on page 11], from [3].
+Given an ordered matrix without a rank-$m$ division it produces
+a contraction sequence of width bounded by a computable function
+of the parameters in fixed-parameter time. The finite signature
+and alphabet sizes here are bounded in $k$. The first-order
+model checking theorem of [4, Theorem 1.1 and the binary structure
+extension following it] evaluates the sentence in fixed-parameter
+time given this sequence. Together with the preceding polynomial
+precomputations, this gives $f(k)n^{O(1)}$. In particular no
+ordering or contraction sequence has to be guessed.
+
+The empty graph and budget zero are immediate. For disconnected
+inputs a shortest path stays in its component. Reject if there
+are more than $k$ nonempty components. Otherwise try budgets
+through $k$ separately on each component and sum their minimum
+requirements, rejecting if one has no feasible budget or if
+the sum exceeds $k$. This proves the theorem.
+\hfill$\square$
+
+\section*{References}
+
+\noindent[1] J. Baste, L. De Meyer, U. Giocanti, E. Objois and
+T. Picavet,
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.10}{A Polynomial Bound
+on the Pathwidth of Graphs Edge-Coverable by $k$ Shortest Paths},
+STACS 2026, Section 1, algorithmic motivations. Index V1361.
+
+\smallskip\noindent[2] \'E. Bonnet, D. Chakraborty, E. J. Kim,
+N. K\"ohler, R. Lopes and S. Thomass\'e,
+\href{https://perso.ens-lyon.fr/edouard.bonnet/publi/twin-width8.pdf}{Twin-width VIII:
+delineation and win-wins}.
+
+\smallskip\noindent[3] \'E. Bonnet, U. Giocanti, P. Ossona de
+Mendez, P. Simon, S. Thomass\'e and S. Toru\'nczyk,
+\href{https://perso.ens-lyon.fr/edouard.bonnet/publi/twin-width4.pdf}{Twin-width IV:
+ordered graphs and matrices}.
+
+\smallskip\noindent[4] \'E. Bonnet, E. J. Kim, S. Thomass\'e and
+R. Watrigant,
+\href{https://perso.ens-lyon.fr/edouard.bonnet/publi/twinwidthI.pdf}{Twin-width I:
+tractable FO model checking}.
+
+\end{document}
