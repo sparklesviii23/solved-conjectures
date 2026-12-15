@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\capE}{c_{\rm EH}}
+\title{A surface-area counterexample for the first Ekeland--Hofer capacity}
+\author{The surface-area version following Ahn and Kerman, Question 2.9}
+\date{}
+\begin{document}
+\maketitle
+Write $B_d$ for the Euclidean unit ball in dimension $d$ and $S(K)$
+for boundary area. Normalize the first Ekeland--Hofer capacity
+$\capE$ by $\capE(B_{2n})=1$.
+\begin{theorem}
+There is a convex body $K\subset\mathbb R^{24}$ for which
+\[
+ \capE(K)>\left(S(K)/S(B_{24})\right)^{2/23}.
+\]
+\end{theorem}
+
+\paragraph{The four-dimensional input.}
+Let $P$ be a regular pentagon of circumradius one centered at zero
+in the plane. Let $D=(R_{\pi/2}P)\times P$ in the position and
+momentum planes of $\mathbb R^4$. We use the pentagon result of
+Haim-Kislev and Ostrover [1], also expressed as the area identity
+in [2, Section 6.1]. With $c=\capE(D)$, it gives
+\begin{equation}
+ \frac{c^2}{\vol(D)/\vol(B_4)}=s,\qquad s=\frac{3+\sqrt5}{5}>1 .
+ \label{input}
+\end{equation}
+Indeed, their action capacity is $\pi c$ and $\vol(B_4)=\pi^2/2$.
+The first Ekeland--Hofer and Ekeland--Hofer--Zehnder capacities on
+convex bodies agree in the same normalization. The ratio is unchanged
+by scaling the two factors separately, since this is a symplectic
+map $(q,p)\mapsto(tq,p/t)$ followed by a common dilation.
+The inradius of $P$ is $r=(1+\sqrt5)/4$, so $rB_4\subset D$.
+Its area is $A=(5/2)\sin(2\pi/5)$, with $A^2=25(5+\sqrt5)/32$.
+Hence $c^2=2A^2s/\pi^2$.
+
+\paragraph{Taking several copies.}
+Let $p_D$ denote the gauge, $p_D(x)=\inf\{t>0:x\in tD\}$. In the
+orthogonal symplectic direct sum of $m$ copies of $\mathbb R^4$ put
+\[
+ K_m=\left\{(x_1,\ldots,x_m):\sum_{j=1}^m p_D(x_j)^2\le1\right\}.
+\]
+This is a convex body containing $rB_{4m}$. Its support function is
+$h_{K_m}(u)=(\sum_j h_D(u_j)^2)^{1/2}$ by maximizing over nonnegative
+block radii with squared sum at most one. This formula requires only
+that zero be interior to $D$.
+
+We record why $\capE(K_m)=c$. Use the support-function variational
+formula [3, Proposition 2.1], in which the square root of normalized
+capacity is a dimension-independent constant times the infimum of
+$\int_0^{2\pi} h_K(\dot z(t))\,dt$ over centered periodic loops
+with signed action $\tfrac12\int\langle Jz,\dot z\rangle\,dt=1$.
+The formula extends from smooth bodies by inner and outer dilation
+bounds on smooth approximations, using monotonicity and homogeneity
+on both sides. For a loop $z=(z_j)$ the signed block actions $a_j$
+sum to one. Write $I$ for the infimum for $D$. If $a_j>0$, rescaling
+the block by $1/\sqrt{a_j}$ gives
+$\int h_D(\dot z_j)\,dt\ge I\sqrt{a_j}$. Thus the triangle inequality
+for the integral of a vector yields
+\[
+ \int h_{K_m}(\dot z)\,dt
+ \ge \left(\sum_j\left(\int h_D(\dot z_j)\,dt\right)^2\right)^{1/2}
+ \ge I\left(\sum_{a_j>0} a_j\right)^{1/2}\ge I .
+\]
+Loops in a single block give the opposite bound on the infimum.
+
+Also
+\[
+ \frac{\vol(K_m)}{\vol(B_{4m})}
+   =\left(\frac{\vol(D)}{\vol(B_4)}\right)^m=(c^2/s)^m.
+\]
+Indeed for any gauge $p_C$ in dimension $d$ the integral of
+$e^{-p_C(x)^2}$ over space is $\Gamma(1+d/2)\vol(C)$ by its level
+sets. The integral factors over the blocks for both $K_m$ and the ball.
+
+\paragraph{Comparison of areas.}
+For a convex body $K$ containing $rB_d$, integration of the outward
+support distance gives $d\vol(K)\ge r S(K)$ by the divergence theorem.
+This holds also for nonsmooth convex bodies, with the normal defined
+almost everywhere. Consequently
+\[
+ \frac{S(K_m)}{S(B_{4m})}\le\frac{c^{2m}}{r s^m}.
+\]
+This upper bound is strictly below $c^{(4m-1)/2}$ if $r s^m>\sqrt c$.
+Already for $m=6$ one has
+\[
+ r^4 s^{24}> \frac{2 A^2 s}{\pi^2}=c^2 .
+\]
+For an entirely rational comparison, use
+$2.236<\sqrt5<2.237$ and $\pi>3.14$. They give
+\[
+ \left(\frac{3.236}{4}\right)^4\left(\frac{5.236}{5}\right)^{24}
+ >
+ \frac{2\cdot25\cdot7.237\cdot5.237}{32\cdot5\cdot3.14^2}.
+\]
+Taking $K=K_6$ proves the assertion. This argument concerns the
+surface-area exponent only. \hfill$\square$
+
+\section*{References}
+\begin{enumerate}
+\item P. Haim-Kislev and Y. Ostrover,
+\href{https://doi.org/10.4007/annals.2026.203.2.5}{A counterexample
+to Viterbo's conjecture}, Annals of Mathematics 203 (2026), 603--622.
+\item A. Balitskiy, I. Mitrofanov and A. Polyanskii,
+\href{https://arxiv.org/abs/2603.12495v1}{Triangle covering problems
+and the Viterbo inequality in the plane}, Section 6.1.
+\item J. Ahn and E. Kerman,
+\href{https://arxiv.org/abs/2602.07220v1}{On the symplectic capacity
+and mean width of convex bodies}, Proposition 2.1 and Question 2.9.
+\end{enumerate}
+\end{document}
