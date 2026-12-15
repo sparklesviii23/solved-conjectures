@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\qA}{\dim_{\mathrm{qA}}}
+\newcommand{\boxu}{\overline{\dim}_{\mathrm B}}
+\title{A self-similar set with quasi-Assouad dimension\\
+strictly above upper box dimension}
+\author{Fraser, Question 17.5.3 \quad / \quad 277}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+\textbf{Result.} There is an attractor $E\subset\mathbb R^3$ of three
+similarities of ratio $1/25$ for which
+\[
+  \boxu E\le\frac{\log 3}{\log 25}
+    <\frac{\log 2}{\log 5}\le\qA E .
+\]
+
+\paragraph{Construction.}
+Put $v=(0,0,1)^t$, $\lambda=1/25$, and
+\[
+ A=\begin{pmatrix}5&0&0\\0&3&-4\\0&4&3\end{pmatrix},\qquad
+ B=\begin{pmatrix}3&0&4\\0&5&0\\-4&0&3\end{pmatrix}.
+\]
+Both $A/5$ and $B/5$ are orthogonal with determinant one.
+Use the three maps
+\[
+         x\longmapsto\lambda Ax/5,\quad
+         x\longmapsto\lambda Bx/5,\quad
+         x\longmapsto v+\lambda x .
+\]
+Their nonempty compact attractor contains $0$, by iteration of the
+first map, and hence $v$ by the third. The first two images intersect
+at $0$.
+
+\paragraph{Global count.}
+Write $N_r(F)$ for the minimum number of radius-$r$ balls covering
+$F$. The $3^n$ pieces at level $n$ cover $E$ and have diameter
+$\lambda^n\operatorname{diam} E$. Taking $n$ least such that this
+diameter is strictly below $r$ gives
+$N_r(E)\le C r^{-\log 3/\log 25}$. This proves the upper box bound.
+
+\paragraph{Distinct integer vectors.}
+For each word $W$ of length $n$ in $A,B$, use the ordinary matrix
+product $W$. We claim that all $2^n$ integer vectors $Wv$ are distinct.
+Indeed, modulo five, if the input has nonzero last coordinate and at
+least one of the first two coordinates zero, a nonzero output of $A$
+has first coordinate zero and both others nonzero. A nonzero output
+of $B$ has second coordinate zero and both others nonzero. To check
+that the outputs never vanish on the orbit, write
+\[
+               a=Av=(0,-4,3)^t,\qquad b=Bv=(4,0,3)^t .
+\]
+Over $\mathbb F_5$ the image lines are $\langle a\rangle$ and
+$\langle b\rangle$. Direct multiplication gives
+\[
+               Aa=a,\qquad Ab=3a,\qquad Ba=3b,\qquad Bb=b
+                      \pmod 5 .
+\]
+Thus $Wv$ for a nonempty word reveals the leftmost letter by its
+residue. Equality of integer vectors forces the same leftmost
+letter. Cancel that invertible matrix over $\mathbb Q$ and repeat.
+This proves the claim without any assertion about freeness of a
+rotation group.
+
+\paragraph{Local count.}
+The attractor contains
+\[
+            \left\{\frac{\lambda^n}{5^n} Wv: |W|=n\right\}.
+\]
+These points have norm $\lambda^n$ and distinct ones are at distance
+at least $\lambda^n/5^n$ by integrality. Put
+$R_n=2\lambda^n$ and $r_n=\lambda^n/(3\cdot5^n)$. Then
+\[
+        N_{r_n}(E\cap B(0,R_n))\ge 2^n,\qquad
+        R_n/r_n=6\cdot5^n,\qquad r_n<R_n^{3/2}.
+\]
+Recall that for a fixed $\delta>0$ the upper local covering exponent
+is the infimum of $s$ for which
+$N_r(E\cap B(x,R))\le C(R/r)^s$ uniformly in $x\in E$ and
+$0<r\le R^{1+\delta}<R$ for all sufficiently small $R$.
+Its limit as $\delta\downarrow0$ is the quasi-Assouad dimension.
+For every $0<\delta\le1/2$ the displayed scales are admissible.
+An estimate with exponent $s$ would require
+$2^n\le C(6\cdot5^n)^s$ for all large $n$. Thus
+$s\ge\log2/\log5$. The strict gap follows from $3<4$.
+
+\paragraph{Scope.}
+The same construction works for any $0<\lambda\le1/25$.
+Choose $0<\delta\le\log5/\log(1/\lambda)$ to keep the local scales
+admissible. The upper box bound becomes $\log3/\log(1/\lambda)$,
+while the lower bound on quasi-Assouad dimension stays fixed.
+The example embeds in every higher dimension by extending the
+orthogonal maps by the identity on the extra coordinates before
+scaling. No planar or one-dimensional conclusion follows.
+
+\paragraph{Source.}
+Jonathan M. Fraser, \emph{Assouad dimension and fractal geometry:
+updates on open problems}, Question 17.5.3, p.~3.
+\end{document}
