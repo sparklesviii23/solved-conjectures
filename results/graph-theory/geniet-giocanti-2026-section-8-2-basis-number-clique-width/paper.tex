@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\bn}{\operatorname{bn}}
+\newcommand{\cw}{\operatorname{cw}}
+\title{A polynomial bound on the basis number in terms of clique-width}
+\author{Geniet and Giocanti, Section 8.2 \quad / \quad 286}
+\date{}
+\begin{document}
+\maketitle
+
+The cycle space is the space of even edge sets over $\mathbb F_2$.
+The congestion of a family is the largest number of its members
+containing a single edge. The basis number $\bn(G)$ is the least
+congestion of a cycle basis. A generating family of even edge sets
+suffices for an upper bound. Each such set splits into edge-disjoint
+simple cycles, and a basis can be extracted from the resulting family.
+
+Let $B(t)$ be the supremum of basis numbers of finite simple graphs of
+treewidth at most $t$. Theorem 1.5 of [1] gives finiteness, and
+Corollary 1.8 of [1] gives $B(t)=O(t^5)$ for $t\ge1$.
+
+\begin{theorem}
+For every nonempty finite simple graph $G$ of clique-width $k$,
+\[
+ \bn(G)\le 5 B(4k-1)+8.
+\]
+In particular $\bn(G)=O(k^5)$. The empty graph has basis number zero.
+\end{theorem}
+
+\section*{Classes at a cut}
+
+Take the rooted binary tree of disjoint unions in a $k$-expression,
+suppressing unary operations. The leaves correspond to the individual
+vertices. For node $t$ let $V_t$ be its leaf set. Partition $V_t$ into
+classes by equality of neighborhoods in $V(G)\setminus V_t$ in the
+\emph{final} graph. There are at most $k$ classes. Indeed, two vertices
+with the same label at the output of this subexpression receive the
+same treatment when edges to outside vertices are introduced. A
+relabeling cannot split them.
+
+Every class at a child belongs wholly to a class at its parent.
+Moreover, between any two classes at opposite children all edges are
+present or all are absent, by applying the class condition on each side.
+Each edge of $G$ is in exactly one of the resulting complete pairs,
+at the least common ancestor of its ends.
+
+\section*{Paths and a graph of small treewidth}
+
+Give each class an ordered list of its vertices. Start with singletons.
+At a parent, concatenate the child lists belonging to each parent class
+in any order, keeping the order within each list. Call each new pair
+of consecutive vertices $a,b$ across a concatenation a link. Preserve
+each link in every larger list containing it. In particular every link
+is a consecutive pair in the single root list. Across the entire
+construction, a vertex is an end of at most two links.
+
+For a link $\ell=ab$ introduced in class $C$ at node $t$, set
+\[
+ X_\ell=N_G(a)\setminus V_t=N_G(b)\setminus V_t.
+\]
+When this set is nonempty, choose $x_\ell\in X_\ell$. Construct a
+simple graph $H$ starting with the original vertices and no edges.
+\begin{itemize}
+\item For every link with $X_\ell\ne\varnothing$ add a new, distinct
+vertex $w_\ell$ and the path $a w_\ell b$.
+\item For every complete pair of classes at opposite children add
+one edge between the first vertices of the two lists.
+\end{itemize}
+The second type has no repetitions, by uniqueness of the least common
+ancestor. Every list with a common external neighbor has a path in $H$
+along its order, with the link vertices inserted. Indeed, that neighbor
+was external at the introduction of each link in the list.
+
+For a tree-decomposition use a singleton bag at each leaf. At each
+internal node take the first and last vertices of every class list
+of its two children. This bag has size at most $4k$. It contains the
+ends of every link introduced there and both ends of each representative
+edge added there. Attach a new bag $\{a,w_\ell,b\}$ there for each
+new link path. The original bags containing a given original vertex
+are consecutive along its path from the leaf to the root. Once a vertex
+is interior to a list, it stays interior in all higher lists.
+The extra bags preserve connectedness, and each new vertex occurs in
+one bag. This proves $\operatorname{tw}(H)\le4k-1$.
+
+\section*{Returning to the given graph}
+
+Send original vertices to themselves and $w_\ell$ to $x_\ell$.
+This gives a graph homomorphism to $G$. On binary edge sets write
+$\phi$ for its linear map, so coincident images cancel in pairs.
+It sends even sets to even sets, by summing degrees modulo two over
+each vertex fiber. Each edge $uv$ in $G$ has at most five preimage
+edges. There is at most one representative edge and at most two link
+incidences at each of $u$ and $v$. Thus the images of a cycle basis
+of $H$ of minimum congestion have congestion at most $5B(4k-1)$.
+
+For every link $ab$ order $X_\ell$ arbitrarily. For each consecutive
+pair $x,y$ in this order take the square $a x b y a$ in $G$.
+Write $W$ for the span of all these squares. Their congestion is at
+most eight. For $uv$, either endpoint can be a link end, each is in at
+most two links, and the other endpoint occurs in at most two consecutive
+pairs of the corresponding order. By summing along the order, for
+each $x\in X_\ell$ one has
+\[
+ \phi(a w_\ell b)\equiv ax+xb\pmod W.
+\]
+Here paths denote the sums of their edges. Consequently, for vertices
+$p,q$ in a single list and a common external neighbor $x$, the path
+in that list from $p$ to $q$ maps to $px+xq$ modulo $W$.
+The intermediate edges cancel in pairs. This also holds for $p=q$.
+
+Now take any edge $uv$ of $G$. Let $u_0,v_0$ be the first vertices of
+the corresponding complete pair of child lists. Lift $uv$ to a walk
+in $H$ from $u$ to $u_0$ along the first list, across $u_0v_0$, and
+along the second list to $v$. Use $v$ as the external neighbor on
+the first list and $u_0$ on the second. Its image is congruent to
+\[
+ (uv+u_0v)+u_0v_0+(u_0v_0+u_0v)=uv\pmod W.
+\]
+Lifting every edge of an even set and adding gives an even set in $H$,
+since the walks preserve their endpoints. Hence the images of the
+basis of $H$, together with the squares, generate the whole cycle
+space of $G$. Adding the two congestion bounds proves the theorem.
+\hfill$\square$
+
+\bigskip
+\noindent [1] C. Geniet and U. Giocanti,
+\href{https://arxiv.org/abs/2601.05195v1}{\emph{Basis Number of Graphs
+Excluding Minors}}, 2026, Theorem 1.5, Corollary 1.8 and Section 8.2.
+\end{document}
