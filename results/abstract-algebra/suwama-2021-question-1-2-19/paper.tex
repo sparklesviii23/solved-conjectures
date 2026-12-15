@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\p}{\mathfrak p}
+\begin{document}
+\begin{center}
+{\Large\bfseries Trace-zero matrices over Dedekind domains}\\[4pt]
+Suwama, Question 1.2.19 \quad / \quad 161
+\end{center}
+
+\paragraph{Theorem.}
+If $R$ is a Dedekind domain and $n\ge3$, every $A\in M_n(R)$ of
+trace zero is a commutator $XY-YX$ in $M_n(R)$.
+
+We use the cyclicity and trace method for principal ideal rings [2].
+The issue here is that a map between rank-one summands need not have
+a unit coefficient globally. We arrange two different local forms
+at the primes where one such coefficient vanishes.
+
+\section*{1. The target for the first factor}
+The field case follows from the trace-zero commutator theorem over
+fields, also included in [2]. Assume $R$ is not a field. Its fraction
+field $K$ is infinite. We use the usual structure theorem for projective
+modules over a Dedekind domain: a projective module of positive finite
+rank is determined by its rank and determinant class. In particular
+one can prescribe all but one of its ideal summands. Tensoring all
+summands by one invertible module preserves the endomorphism algebra,
+composition and traces, as can be checked locally.
+
+It suffices to find $X$ cyclic modulo every maximal ideal, with
+\[
+                     \tr(X^jA)=0\quad(0\le j<n).                  \tag{1}
+\]
+Indeed, over a localization a cyclic vector modulo the maximal ideal
+lifts to a cyclic basis by the determinant test. Over $K$ the centralizer
+of $X$ consists of the polynomials of degree below $n$ in $X$, by
+applying a commuting map to a cyclic vector. The image of $[X,-]$
+is its orthogonal complement for the nondegenerate trace pairing, by
+cyclicity of trace and dimension. Thus a solution exists over $K$.
+Over each discrete valuation ring take a solution with the least
+nonnegative denominator exponent $l$. If $l>0$, multiplying by the
+$l$-th power of a uniformizer gives an integral matrix commuting with
+$X$ on reduction. Subtract a lift of the corresponding polynomial
+in $X$ and divide by the uniformizer to lower $l$. Thus $l=0$.
+Membership in the image of the linear map $[X,-]$ can be tested at all
+maximal ideals, by localizing its cokernel. This proves sufficiency.
+
+A scalar matrix $\lambda I$ with $n\lambda=0$ is obtained by taking
+$X$ with ones on the superdiagonal and $Y$ with entries $i\lambda$
+in positions $(i+1,i)$ for $1\le i<n$, other entries zero.
+Henceforth assume $A$ nonscalar. Let $I$ be the nonzero ideal generated
+by all off-diagonal entries and all diagonal differences, and $H$ the
+ideal of all entries. These are intrinsic: locally they measure the
+largest powers modulo which $A$ is scalar, respectively zero.
+In particular $I\subseteq H$ and $\Delta=IH^{-1}$ is integral.
+
+\section*{2. A row with prescribed content}
+Put $m=n-1$ and $d=m-1$. We will work, after a possible common tensor
+twist, on $R\oplus W$ with $W$ projective of rank $m$ and
+\[
+                  A=\begin{pmatrix}a&r\\ c&B\end{pmatrix},
+               \qquad r(W)=I,\qquad \tr B=-a.                    \tag{2}
+\]
+We also arrange that $B$ is not identically zero on $\ker r$ over $K$.
+Here and below $r$ is a map to $R$.
+
+\paragraph{Case of a scalar plus rank one.}
+If $A-\lambda I_n$ has rank one over the algebraic closure, then
+$\lambda\in R$. Indeed, if some $A_{ij}\ne0$ off the diagonal, take
+an index $l$ distinct from $i,j$ and use
+$A_{ij}(A_{ll}-\lambda)=A_{il}A_{lj}$. In the diagonal case this is
+immediate. Now use integrality of eigenvalues and integral closedness.
+Split off the saturated image line $P$ of $A-\lambda I_n$ in $R^n$
+(the quotient is torsion-free and projective). Twist by $P^{-1}$.
+With the resulting first summand $R$, the matrix has $a=-m\lambda$,
+$c=0$, $B=\lambda I_m$ and some row $r_0$. Here
+$I=n\lambda R+r_0(W)$. If $\lambda=0$ the matrix is already the
+commutator of the projection onto the first summand with $A$.
+If $n\lambda=0$ and $\lambda\ne0$, take $r=r_0$.
+
+Otherwise changing the complement by a graph permits
+$r=r_0+n\lambda u$ for arbitrary $u\in W^*$, without changing $B$.
+Choose it to generate $I$ locally at all primes dividing $n\lambda$
+by the Chinese remainder theorem. At each such prime one may keep
+$r_0$ if its content is already correct, or add $n\lambda$ times
+a primitive row. Arrange the chosen row $r_1$ nonzero over $K$.
+There are only finitely many remaining primes where it fails to
+generate $I$. Choose $u'$ so that $r_1+n\lambda u'$ generates there
+and $u'$ is independent of $r_1$ over $K$. This is possible since
+$m\ge2$ and a coset of a full lattice is Zariski dense over $K$
+(it contains a translate of a product of infinite subsets in basis
+coordinates). Outside a finite set the two rows $r_1,n\lambda u'$
+are independent on reduction. For $r_1+t n\lambda u'$ choose $t$
+by congruences, zero at exceptional primes where $r_1$ works and one
+at the others. This proves (2) in this case.
+
+\paragraph{All other matrices.}
+Every left eigenspace over the algebraic closure has dimension at
+most $n-2$. Choose a row $p_0\in R^n$ which is not an eigenvector,
+also outside the row space of $A$ if $\operatorname{rank} A=2$.
+Call a row $p$ good at $\p$ if $p\wedge pA$ generates $I$ locally
+by its coordinates. Locally subtract a scalar from $A$ and divide
+by a generator of $I$ to obtain a nonscalar reduction. Some row and
+its image under this reduction are independent: a map preserving every
+line is scalar, even over a two-element field. Thus good rows exist
+at every prime and the test depends only on the row modulo $\p$.
+
+Choose $p_1$ so $p_0+p_1$ is good at the finitely many failures of
+$p_0$, and so $p_1$ is outside the span of $p_0$ with each left
+eigenspace. The latter are finitely many proper subspaces, avoided
+by lattice density. No row $p_0+t p_1$ is an eigenvector over the
+algebraic closure. Consequently the coordinate polynomials of
+$(p_0+t p_1)\wedge (p_0+t p_1)A$ generate the unit ideal over $K[t]$.
+Clearing denominators gives a nonzero constant in their $R[t]$-ideal.
+Outside its prime divisors all specializations are good. At those
+divisors impose $t=0$ or $1$ on reduction as above. If $A$ has rank
+two, avoid also the at most one value giving a row in its row space.
+
+The resulting row $p$ is primitive, since a good row is primitive at
+every prime. Split $R^n=R\oplus\ker p$ using this projection.
+In local coordinates with $p$ first, the wedge criterion is exactly
+$r(W)=I$. The subspace $\ker p\cap\ker pA$ has dimension $n-2$
+and cannot lie in $\ker A$: this follows by dimension for rank at
+least three, and by the row-space choice in rank two. Rank one was
+handled earlier. This proves the further requirement on $B$.
+
+\section*{3. Ideal summands and a cyclic block}
+Split $r$ onto $I$ and write $W=I^{\oplus d}\oplus J$ with $J$ an
+invertible fractional ideal. The first coordinate is $r$, followed
+by $d-1$ more copies of $I$ and a last summand $J$. We distinguish
+two types over $K$:
+\begin{itemize}
+\item Type S: $Bv=\lambda v$ for all $v\in\ker r$ for some
+$\lambda\ne0$.
+\item Type G: one can arrange that $B_{d,m}\ne0$ and
+$U=\sum_{i=1}^d B_{i,m}\ne0$.
+\end{itemize}
+These suffice. If the restriction is not scalar into the ambient
+space, some $v\in\ker r$ has $Bv$ outside $Kv$. For $d=1$ the
+two nonzero conditions follow immediately. For $d\ge2$ take $v$
+as the last basis vector over $K$. If $Bv$ has nonzero first coordinate,
+a change of splitting of the first line can give its other coordinates
+any prescribed values. Otherwise arrange its nonzero image modulo
+$Kv$ along coordinate $d$. Thus the two open conditions can be met
+over $K$, using determinant-one changes on $\ker r$ (rescale $v$
+if needed) and shears of the first summand. They can also be met
+integrally. Indeed each elementary transvection between ideal summands
+is allowed for a nonzero fractional ideal of parameters, Zariski dense
+in the parameter line. Factor the chosen determinant-one change over
+$K$ into elementary matrices and apply density to the finite product
+of their parameter sets and the shear parameters. The resulting
+automorphisms preserve $r$.
+
+For $z,b\in R$, $t\in IJ^{-1}$ and $s\in JI^{-1}$ define
+\[
+ C=\begin{pmatrix}P_z&t e_d\\s e_1^T& b\end{pmatrix},
+ \qquad P_z=\sum_{i<d}e_i e_{i+1}^T+z e_d e_1^T,\qquad
+                   \delta=zb-ts .
+\]
+In particular $P_z=[z]$ when $d=1$. The characteristic polynomial
+of $C$ is $(u-b)(u^d-z)-ts$. Use
+\[
+ X=\begin{pmatrix}0&0\\x&C\end{pmatrix},\qquad
+ x_i=-\tr(C^i B)\ (1\le i\le d),\qquad
+                 t x_m=b x_d+\delta\,\tr B .                     \tag{3}
+\]
+Initially these formulas are over $K$ with $t\ne0$.
+Indeed $\tr(X^j A)=r C^{j-1}x+\tr(C^jB)$ for $j\ge1$.
+The first $d$ rows $r C^{i-1}$ are the coordinate rows and
+$r C^d=z e_1^T+t e_m^T$. Cayley--Hamilton gives exactly the last
+equation in (3). Thus (1) holds. We must arrange integrality and
+cyclicity everywhere.
+
+\section*{4. Choice of the two ideals}
+We choose $\delta\ne0$ and $t\ne0$ with
+\[
+           (\delta)=\Delta T_1,\qquad
+                   tJI^{-1}=T_1T_2 .                            \tag{4}
+\]
+The integral ideals $T_1,T_2$ will be coprime to one another and to
+$I$, and may be unit ideals. Conditions on matrix entries below are
+understood in local generators. Outside a finite set one may use the
+given fractional-ideal coordinates since all summands there are unit
+ideals. In particular any specified nonzero field entries can be
+required to be units by avoiding their finitely many zeros and poles.
+
+In type G choose $\delta\in\Delta$ with exactly the valuation of
+$\Delta$ at primes dividing $I$, and a unit at the other finitely
+many primes to be avoided for $T_1$, including exceptions for
+$B_{d,m}$. Require $\delta\ne0,1$. This gives $T_1$.
+Choose $T_2$ of class $[JI^{-1}][\Delta]$ avoiding all primes of
+$I,T_1,\delta-1$ and exceptions for $U$. In type S first choose
+$T_2$ of that class avoiding $I$ and the exceptional primes for
+$\lambda$. Then choose $\delta\in\Delta$ with exact valuations
+at the primes of $I$, congruent to one modulo $T_2$, and a unit
+at any other exceptions for $\lambda$. This gives $T_1$.
+All the choices use the Chinese remainder theorem on ideals.
+In particular an integral ideal in any prescribed class avoiding a
+finite set is obtained as $(v)D^{-1}$ by taking $D$ in the inverse
+class and $v\in D$ generating it locally at that set. As
+$[T_1]=[\Delta]^{-1}$, the class identity gives $t$ in (4).
+
+Choose $z,b$ by the following local prescriptions and put
+$s=(zb-\delta)/t$. Local coefficients of $t,s$ use reciprocal
+trivializations of their Hom modules. In the first $d$ summands
+use the same local generator of $I$.
+\begin{enumerate}
+\item At a prime of $I$ of exponent $e$, require
+$z,b\equiv0\pmod{\p^{e+1}}$.
+\item At a prime of $T_1$ of exponent $l$, require
+$b\equiv0\pmod{\p^{l+1}}$ and $z\equiv0$ in type G or $z\equiv1$
+in type S modulo $\p$.
+\item At a prime of $T_2$ of exponent $l$, require
+$b\equiv1\pmod{\p^{2l}}$ and
+$z\equiv\delta+t s_0\pmod{\p^{2l}}$ in local coordinates.
+In type G take $s_0=(\delta-1)B_{mm}/U$ locally, and in type S take
+$s_0=1$ locally.
+\end{enumerate}
+The congruences are compatible by coprimality. They ensure
+$s\in JI^{-1}$, a local unit at $T_1$ and congruent to $s_0$ modulo
+$\p^l$ at $T_2$.
+
+\section*{5. Local verification}
+Use local generators of $I,J$ as above, and write $\iota$ for the
+generator of $I$. In these coordinates $r=\iota e_1^T$.
+If $x_i^{\rm loc}$ are the coordinates in the chosen bases, (3)
+becomes
+\[
+ \iota x_i^{\rm loc}=-\tr(C^iB)\quad(1\le i\le d),\qquad
+ \iota t x_m^{\rm loc}=-b\tr(C^dB)+\delta\tr B,                   \tag{5}
+\]
+where $t$ is now its local coefficient. We drop the superscript.
+Whenever $t$ is a unit the row $e_1^T$ is cyclic for $C$ on reduction.
+When $s$ is a unit, $e_m^T(C-b)=s e_1^T$ also gives cyclicity via
+the first $d$ coordinate rows. If $C$ is invertible and cyclic on
+reduction, $X$ is cyclic there by the coprime direct sum with zero.
+If $C$ is singular and cyclic, it suffices that $x$ be outside
+$\operatorname{im} C$ on reduction. Indeed $X$ then has nullity one
+at zero, and at each nonzero eigenvalue the eigenspace is that of $C$.
+The eigenspace criterion can be checked over an algebraic closure.
+
+\paragraph{Primes of $I$.}
+Here $t$ is a unit and $B$ is scalar modulo $\p^e$. Modulo this
+power, $C$ is a weighted cycle of length $m$, so $C^i$ has zero
+diagonal for $1\le i<m$. The first $d$ equations in (5) are integral.
+Put $h=v_\p(H)$. Since $v_\p(\delta)=e-h$ and $\tr B=-a$ is divisible
+by $\p^h$, the last equation is integral as well. If $e=h$, $C$
+is invertible on reduction. Otherwise $v_\p(a)=h$ because all diagonal
+entries agree modulo $\p^e$ and the off-diagonal entries lie in $\p^e$.
+Thus $x_m$ is a unit by (5), using $b\equiv0\pmod{\p^{e+1}}$.
+The last row of $C$ vanishes on reduction since $ts=zb-\delta$.
+This proves cyclicity of $X$.
+
+\paragraph{Primes of $T_1$.}
+Now $\iota$ is a unit and $v_\p(t)=v_\p(\delta)=l$.
+Integrality is immediate from (5), and on reduction
+$\iota x_m=-s\tr B$ since $b$ vanishes to order at least $l+1$.
+Here $s$ is a unit and a nonzero left null row of $C$ is
+$w=-s e_d^T+z e_m^T$. On reduction $b=t=0$ and
+$P_z^d=z I_d$. Computing the last row of $C^d$ gives
+\[
+ \iota w x=s\tr((C^d-zI_m)B)
+                         =s^2 B_{d,m}-s z B_{mm}.
+\]
+This is nonzero in type G since $z=0$ and $B_{d,m}$ is a unit.
+In type S it is $-s\lambda$ since $z=1$ and the last column of
+$B$ is $\lambda e_m$. Hence $X$ is cyclic here too.
+
+\paragraph{Primes of $T_2$.}
+Modulo $\p^l$ we have $t=0$, $b=1$ and $z=\delta$.
+The lower left row of $C^d$ is
+$s e_1^T(I_d+P_z+\cdots+P_z^{d-1})=s(1,\ldots,1)$.
+Thus
+\[
+              \tr((C^d-\delta I_m)B)=s U+(1-\delta)B_{mm}
+                                \equiv0\pmod{\p^l},
+\]
+by the choice of $s_0$ in type G, and by $U=0$, $\delta\equiv1$
+in type S. In the latter type $U=0$ follows from the last column
+description. This proves integrality in (5). The determinant of $C$
+is a unit. In type S the coefficient $s$ is a unit. In type G the
+diagonal blocks of the reduced triangular matrix $C$ are cyclic
+with coprime characteristic polynomials $u^d-\delta$ and $u-1$,
+since $\delta\ne1$ on reduction. In either case $C$ and $X$ are cyclic.
+
+\paragraph{Other primes.}
+All of $\iota,t,\delta$ are units, giving integrality, invertibility
+of $C$, and the required cyclicity immediately. This finishes the
+local checks. Thus (3) defines an endomorphism over $R$ satisfying
+(1) and cyclic modulo every maximal ideal. Section 1 gives the second
+factor, and undoing the common tensor twist gives the claimed matrix
+commutator.
+
+\medskip\noindent [1] M. Suwama, \emph{Two Topics in Algebra and Number
+Theory}, University of Georgia, 2021, Question 1.2.19, p. 12.
+\url{https://openscholar.uga.edu/record/4949/files/dissertation.pdf}.
+
+\smallskip\noindent [2] A. Stasinski,
+\emph{Commutators of trace zero matrices over principal ideal rings},
+Israel J. Math. 228 (2018), 211--227.
+\url{https://doi.org/10.1007/s11856-018-1762-5}.
+\end{document}
