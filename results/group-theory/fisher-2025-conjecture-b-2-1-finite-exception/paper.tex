@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\title{The finite exception in the infinite-cyclic-quotient
+formulation of a one-relator question}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+Fisher's Conjecture B.2.1 \cite{F} concerns virtual specialness
+and virtual free-by-cyclicity for one-relator groups. This note
+addresses the formulation in which finite groups are allowed
+and the quotient is required to be \emph{infinite} cyclic.
+The distinction is essential. The note does not settle the
+converse for infinite torsion-free groups.
+
+For a group $G$ write $P(G)$ if a subgroup $H$ of finite index
+in $G$ admits an exact sequence
+\[
+                1\longrightarrow F\longrightarrow H
+                   \longrightarrow\Z\longrightarrow 1
+\]
+with $F$ free, possibly trivial or of infinite rank.
+Write $S(G)$ if a finite-index subgroup is the fundamental group
+of a special nonpositively curved cube complex.
+
+\begin{proposition}
+Among groups admitting a finite presentation with one defining
+relator, $S(G)$ and $\neg P(G)$ hold together precisely for the
+finite cyclic groups, including the trivial group. Thus the
+equivalence $S(G)\Leftrightarrow P(G)$ with these conventions
+fails even for $\langle x\mid x^2\rangle$.
+\end{proposition}
+
+\begin{proof}
+First, every finite group has the trivial subgroup at finite index.
+The one-point cube complex is special and nonpositively curved,
+and has trivial fundamental group. Hence $S(G)$ holds for every
+finite group. A subgroup of a finite group is finite and cannot
+map onto $\Z$. Thus $P(G)$ fails in every finite group.
+
+If there are $d$ generators and one defining relator, abelianization
+gives $\Z^d/\langle v\rangle$ for the exponent-sum vector $v$.
+Its rank is at least $d-1$. A finite group therefore has $d\le1$,
+so is cyclic. Conversely every cyclic group of finite order $m\ge1$
+has the presentation $\langle x\mid x^m\rangle$. This already gives
+the counterexample without using any structure theorem.
+
+For completeness, the exclusion of other exceptions in this
+direction follows from known results. Let $G$ be infinite with
+$S(G)$. Take a finite-index special subgroup $J$. Then $J$ is
+infinite, finitely presented, torsion-free and RFRS, that is,
+residually finite rationally solvable. Here one uses the embedding
+of special groups into right-angled Artin groups and inheritance
+of RFRS by subgroups, as recalled in \cite[p.~18]{F}.
+
+The integral cohomological dimension of $J$ is at most two.
+For a nontrivial relator, the Lyndon identity theorem \cite{L}
+gives the one-relator resolution with degree-two module induced
+from the trivial module of the finite cyclic subgroup generated
+by the image of the relator's root. In detail, write the relator
+as $s^m$ with $s$ not a proper power. The relation module is the
+permutation module $\Z[G/\langle\bar s\rangle]$ and fits into
+\[
+  0\longrightarrow\Z[G/\langle\bar s\rangle]
+  \longrightarrow (\Z G)^d\longrightarrow
+  \Z G\longrightarrow\Z\longrightarrow0 .
+\]
+Upon restriction to $J$ the stabilizers of the cosets are trivial,
+since $J$ is torsion-free and $\bar s$ has finite order. Hence
+this becomes a free resolution over $\Z J$. A trivial relator
+simply gives a free group.
+
+Dicks and Linnell \cite{DL} give $b_2^{(2)}(G)=0$ for one-relator
+groups. Finite-index multiplicativity gives $b_2^{(2)}(J)=0$.
+Fisher's Theorem 4.1.1 and its proof \cite[pp.~45--46]{F}
+give a finite-index subgroup of $J$ with an epimorphism to
+$\Z$ and free kernel. The subgroup has finite index in $G$ as
+well. This proves $P(G)$.
+\end{proof}
+
+If the cyclic quotient is allowed to be trivial, the trivial
+subgroup already satisfies that modified condition in any finite
+group. If the ambient group is required to be infinite, the
+finite example is excluded. Neither interpretation is refuted
+by the example above.
+
+\begin{thebibliography}{9}
+\bibitem{F} S. P. Fisher, \emph{$L^2$-Betti Numbers and Kernels of
+Maps to $\Z$}, D.Phil. thesis, University of Oxford, 2025,
+Example A.5 and Conjecture B.2.1, p.~85.
+\href{https://ora.ox.ac.uk/objects/uuid:a95972ee-b2e7-49e9-bed9-bca1332c0373/files/dd791sg858}{Oxford Research Archive}.
+\bibitem{L} R. C. Lyndon, Cohomology theory of groups with a single
+defining relation, \emph{Ann. of Math.} (2) \textbf{52} (1950),
+650--665.
+\bibitem{DL} W. Dicks and P. A. Linnell, $L^2$-Betti numbers of
+one-relator groups, \emph{Math. Ann.} \textbf{337} (2007), 855--874.
+\end{thebibliography}
+\end{document}
