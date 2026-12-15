@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\weak}{\mathrm{w}}
+\title{An equivalent norm with radius-one weakly open sets from failure of the convex point of continuity property}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite tree construction gives a positive answer to Question 2 of L\'opez-P\'erez and Rueda Zoca \cite{LR}. It uses finite covers of products of the dual ball to approximate weak neighborhoods. Averages of functionals along paths control competing inequalities in the new norm. Subtracting a weak-star limit handles centers outside the closed span of the constructed vectors. No separability assumption is needed.
+\end{abstract}
+
+All spaces are real, as in \cite{LR}. Write CPCP for the convex point of continuity property: every nonempty bounded convex set has nonempty relatively weakly open subsets of arbitrarily small diameter. For a bounded set $U$ its radius in a given norm is $\inf_{a\in X}\sup_{x\in U}\|x-a\|$.
+
+\begin{theorem}
+A Banach space $X$ fails CPCP if and only if it has an equivalent norm for which every nonempty relatively weakly open subset of the closed unit ball has radius one.
+\end{theorem}
+
+One implication follows at once, since radius is at most diameter and CPCP is invariant under equivalent norms. For the other, fix the original norm $\|\cdot\|$ on a space failing CPCP. There is a bounded convex set $C$ and a number $d>0$ such that every nonempty relatively weakly open subset of $C$ has diameter at least $d$. The same is true of $D=C-C$. Indeed, given $u-v$ in such an open set in $D$, hold $v$ fixed and vary $u$ in $C$. The set $D$ is bounded, symmetric and convex and contains zero. Put $\rho=d/16$.
+
+\section{Finite choices at a node}
+
+\begin{lemma}
+Let $E\subset X$ be finite dimensional, $x\in D\cap E$, and $V$ a convex weak neighborhood of $x$. Given $n\ge1$ and $\tau>0$, there is a finite list of points $y\in D\cap V$ with associated functionals $f_y$ such that
+\begin{align*}
+ &\operatorname{dist}(y,E)=\rho,\qquad
+ f_y|_E=0,\qquad \|f_y\|=1/\rho,\qquad f_y(y)=1,\\
+ &|f_y(y')|\le1\quad\text{for all points }y'\text{ on this list}.
+\end{align*}
+For every $g_1,\ldots,g_n\in B_{X^*}$ some point on the list satisfies
+$|g_i(y-x)|<\tau$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Every weak neighborhood of $x$ contains a point of $D$ at distance greater than $\rho$ from $E$. Otherwise shrink the neighborhood to a weakly open one on which $|h(z-x)|<\rho$ for a finite set of norm-one functionals that norms $E$ within a factor two. Such a set follows from compactness of the unit sphere of $E$ and Hahn--Banach. For $z$ in the neighborhood and in $D$, take $e\in E$ with $\|z-e\|\le\rho$ by finite dimensionality. Then $\|e-x\|\le4\rho$ and $\|z-x\|\le5\rho$. This also holds if $E=\{0\}$. The resulting diameter bound $10\rho<d$ is impossible.
+
+Impose the given $n$ strict inequalities inside $V$ and choose a point at distance greater than $\rho$. On the segment from $x$ to this point take $y$ at distance exactly $\rho$. The strict inequalities remain valid. For this fixed $y$ they hold on a relatively weak-star open neighborhood of the tuple in $(B_{X^*})^n$. Compactness gives a finite subcover. At each selected point take a norming functional in the quotient $X/E$ and divide by $\rho$. The distance equality for every point on the list gives the cross bounds.
+\end{proof}
+
+\section{Trees of weak approximations}
+
+Construct one finite rooted tree at each stage $n=1,2,\ldots$. Its root $p_n$ is a rational absolutely convex combination of earlier node values, allowing zero. This means a finite sum with rational coefficients whose absolute values sum to at most one. Arrange that each such combination is used infinitely often after it becomes available. For instance, work in rounds. In round $r$ take zero and all combinations of the first $r$ available nodes with coefficient denominators at most $r$ and the stated sum bound, using the list available at the start of the round. Use one stage per entry. Denote the union of all permitted combinations by $P$ and its norm closure by $K$. Thus $P\subset D$ and $K$ is bounded, closed, convex and symmetric.
+
+The tree at stage $n$ has depth $n$. Generate the children of one node at a time in order of increasing depth, with any fixed order at a given depth. Use Lemma 1 with $x$ the current node value, $E$ the span of \emph{all} values generated so far, including previous stages, and $\tau=n^{-3}$. Take as $V$ the conditions
+\[
+ |f(y-x)|<\tau
+\]
+for every functional previously generated, including earlier lists at this stage. All the children of the current node come from a single application of the lemma. Store their functionals before proceeding to the next node. At each step the span and the list of conditions are finite. Every node value stays in $D$.
+
+For a root-to-leaf path $\pi$ let $y_\pi$ be the final value and let $f_{\pi,j}$ be the functional generated at its node at depth $j$. Set
+\[
+ u_\pi=\frac1n\sum_{j=1}^n f_{\pi,j},\qquad \|u_\pi\|\le1/\rho .
+\]
+Several estimates will be used. First, for any $n$ members of $B_{X^*}$ there is a path with
+\begin{equation}
+ |g_i(y_\pi-p_n)|\le n^{-2}\quad(1\le i\le n).
+\end{equation}
+Apply the last assertion of the lemma at each step with the same tuple. Every path also satisfies this bound for every previously generated functional from an earlier stage, by the conditions defining $V$. Since each functional along the path starts with value one at its node and changes by at most $\tau$ at each later step,
+\begin{equation}
+ |u_\pi(y_\pi)-1|\le n^{-2}.
+\end{equation}
+
+Suppose that $\sigma$ is a different path in the same tree and first differs from $\pi$ at depth $j$. Then
+\begin{equation}
+ |u_\sigma(y_\pi)|\le \frac{j}{n}+n^{-2},\qquad
+ \|u_\sigma-u_\pi\|\le \frac{2(n-j+1)}{n\rho}.
+\end{equation}
+For the first estimate, the $j-1$ shared functionals start at one and the $j$th has absolute value at most one on the sibling by Lemma 1. For a depth $k>j$ the two nodes have different parents. If the functional at depth $k$ on $\sigma$ was generated first, it vanishes on the parent on $\pi$ and changes by less than $\tau$ at the step to its child. If generated second, it vanishes on the child on $\pi$ itself. At all further steps the change is less than $\tau$. Hence each of these later functionals has absolute value at most $n\tau$ at $y_\pi$. Averaging gives the first estimate. Cancellation on the common prefix gives the second.
+\section{Centering the functionals}
+
+Let $Y$ be the closed linear span of all node values. For each fixed $p\in P$ choose a net of paths in trees rooted at $p$ with stage indices tending to infinity and $y_\pi\to p$ weakly. Such a net exists by (1) and the repeated choice of $p$. More explicitly, index the choices by finite subsets of $B_{X^*}$ and positive lower bounds on the stage, ordered by inclusion and increasing lower bound. Take a stage also at least the size of the finite set and pad the tuple with zeros.
+
+Pass to a subnet along which $u_\pi$ converges weak-star to some $\ell_p\in X^*$. This is possible by weak-star compactness. Each fixed node value is annihilated at every later stage, so $\ell_p|_Y=0$. Fix this one choice of $\ell_p$ for the root $p$. For \emph{all} paths of \emph{all} stages define
+\[
+ h_\pi=u_\pi-\ell_{p_n},\qquad \|h_\pi\|\le2/\rho .
+\]
+On $Y$ this does not change any value. Differences between functionals within a stage are unchanged as well. The chosen subnet at each $p$ satisfies simultaneously
+\begin{equation}
+ n\to\infty,\qquad y_\pi\longrightarrow p\ \text{weakly},\qquad
+ h_\pi(a)\longrightarrow0\quad\text{for every }a\in X .
+\end{equation}
+The last assertion is needed for arbitrary centers, including those outside $Y$.
+
+\section{The unit ball}
+
+Set $\eta=\rho/16$ and take the norm closure
+\[
+ \BB=\overline{\left\{b+z:\ \|b\|\le\eta,\quad z\in K,\quad
+                       \sup_{\sigma}|h_\sigma(b+z)|\le1\right\}},
+\]
+where the supremum is over paths in every stage. This is a bounded symmetric convex set containing $\eta B_X$, since $(2/\rho)\eta=1/8$. Thus it is the closed unit ball of an equivalent norm $|\!|\!|\cdot|\!|\!|$. The inequalities persist under closure, so
+\begin{equation}
+ |\!|\!|x|\!|\!|\ge |h_\sigma(x)|\qquad(\text{every }\sigma).
+\end{equation}
+
+Let $U$ be relatively weakly open and nonempty in $\BB$. There are $\|b\|\le\eta$, $p\in P$ and $\gamma>0$ with
+\[
+ b+p\in U,\qquad \sup_\sigma|h_\sigma(b+p)|\le1-\gamma .
+\]
+Indeed, first take a point in the defining set lying in $U$, then scale both summands by a factor slightly below one. Approximate the scaled second summand in $K$ by an element of $P$. The uniform bound on the functionals preserves strict slack, and the approximation can be taken inside the ambient weakly open set defining $U$.
+
+Use the subnet in (4) for this $p$. For a path $\pi$ on the subnet, put $v=b+y_\pi$. Consider the constraints on $v$.
+\begin{itemize}
+\item For any earlier stage, $|h_\sigma(v)|\le1-\gamma+n^{-2}$, by the earlier-stage bounds following (1) and $\ell_{p_m}|_Y=0$ at each stage $m$.
+\item For any later stage, $h_\sigma(y_\pi)=0$, so $|h_\sigma(v)|\le1/8$.
+\item At the current stage the constraint for $\pi$ gives $|h_\pi(v)|\le1+n^{-2}+|h_\pi(b)|$ by (2). For any other path $\sigma$ first differing at $j$, (3) gives
+\begin{align*}
+ |h_\sigma(v)|
+ &\le \frac{j}{n}+n^{-2}+|h_\pi(b)|+
+                  \frac{n-j+1}{8n}\\
+ &\le 1+n^{-2}+|h_\pi(b)|+\frac{1}{8n}.
+\end{align*}
+\end{itemize}
+
+Consequently, with $s_\pi=1+n^{-2}+|h_\pi(b)|+1/(8n)$, one has $v/s_\pi\in\BB$. In fact $b/s_\pi$ has norm at most $\eta$ and $y_\pi/s_\pi\in K$, and the displayed bounds check all the inequalities. By (4), $s_\pi\to1$ and $v/s_\pi\to b+p$ weakly. Eventually $v/s_\pi\in U$.
+
+For an arbitrary $a\in X$, (2), (4) and (5) now give
+\[
+ |\!|\!|v/s_\pi-a|\!|\!|
+ \ \ge\ h_\pi(v/s_\pi-a)
+ =\frac{u_\pi(y_\pi)+h_\pi(b)}{s_\pi}-h_\pi(a)
+ \ \longrightarrow\ 1
+\]
+where the limit refers to the lower bound. Thus every center has supremal distance at least one from $U$. The center zero gives the reverse bound. This proves the theorem. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{LR} G. L\'opez-P\'erez and A. Rueda Zoca.
+\emph{Strongly regular Banach spaces with big weakly open subsets in the unit ball}.
+\href{https://arxiv.org/abs/2607.12471v1}{arXiv:2607.12471v1} (2026), Question 2, p.~4 and terminology, p.~6.
+\end{thebibliography}
+\end{document}
