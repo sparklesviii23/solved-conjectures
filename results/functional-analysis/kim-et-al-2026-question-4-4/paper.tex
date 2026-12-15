@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\re}{\operatorname{Re}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Numerical-radius approximation does not imply property (nu)\\
+\large Kim, Lee, Mart\'in and Rold\'an, Question 4.4}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over either scalar field, a uniformly convex and uniformly smooth
+space with positive numerical index can fail property (nu).
+The block norms contain a perturbation of size $n^{-2}$. An isometry
+of a subspace rotates a base coordinate by $\pi/n$ and changes the
+sign of a transverse coordinate. An approximating contraction fixing
+a nearby unit vector would force a reflection symmetry of the
+perturbation at scale $1/n$. Two trigonometric terms exclude that
+symmetry at every choice of center.
+\end{abstract}
+
+Let $\Pi(X)$ consist of unit vectors $x$ and unit functionals $x^*$
+with $x^*(x)=1$. The numerical radius is
+$\nu(T)=\sup_{\Pi(X)}|x^*(Tx)|$. The BPBp-nu asks, uniformly in
+$T$ with $\nu(T)=1$, to approximate a state at which this supremum
+is nearly attained and the operator by a state and operator attaining
+numerical radius one. The operator approximation is in operator norm.
+Property (nu) starts instead with
+\[
+ \|T\|=|x_0^*(Tx_0)|=\|x_0^*\|=\|x_0\|=1,\qquad
+ \re x_0^*(x_0)>1-\eta .
+\]
+It requires approximation of all three entries to any prescribed
+accuracy by $S,(x,x^*)\in\mathcal L(X)\times\Pi(X)$ with
+$\|S\|=|x^*(Sx)|=1$, for a sufficiently small uniform $\eta>0$.
+
+\begin{theorem}
+There exist both real and complex Banach spaces with the BPBp-nu
+that fail property (nu).
+\end{theorem}
+
+\section{A sufficient condition for the BPBp-nu}
+We give the argument to specify which uniform estimates are needed.
+Let $X$ be uniformly convex and uniformly smooth, and suppose
+$\|T\|\le C\nu(T)$ for all bounded linear operators. Denote the
+unique norming functional at a unit vector $x$ by $J(x)$.
+For every $\epsilon>0$ there is $\theta>0$ such that
+$|J(x)y|>1-\theta$ for unit vectors permits multiplication of $y$
+by a scalar of modulus one to give
+$\|x-y\|,\|J(x)-J(y)\|<\epsilon$. Indeed align $J(x)y$ to be real
+and positive, use uniform convexity on the midpoint and the uniform
+continuity of $J$ from uniform smoothness.
+
+Choose summable positive tolerances $\epsilon_i$ of total less
+than the desired accuracy, and corresponding $\theta_i$ as above,
+for $i\ge0$. Choose $a_i>0$ with $(1+C)\sum_i a_i$ less than that
+accuracy. Choose $d_i\downarrow0$ positive with
+$d_i+d_{i+1}<a_i\theta_i$. Start with $\nu(T_0)=1$ and
+$|J(x_0)T_0 x_0|>1-d_0$. Inductively put
+\[
+ T_{i+1}=T_i+a_i\lambda_i J(x_i)(\cdot)x_i
+\]
+where the phase $\lambda_i$ aligns with $J(x_i)T_i x_i$.
+Take a unit $x_{i+1}$ attaining within $d_{i+1}$ of $\nu(T_{i+1})$
+in absolute numerical value. Evaluation at $x_i$ shows
+\[
+ \nu(T_i)-d_i+a_i<\nu(T_{i+1})
+ <\nu(T_i)+a_i|J(x_i)x_{i+1}|+d_{i+1}.
+\]
+Thus $x_{i+1}$ may be rephased to meet the two tolerances
+$\epsilon_i$ without changing its numerical value. The limits of
+the operators and states give $T_\infty$ and a state attaining its
+numerical radius. Choose $\sum a_i<1/2$. Dividing $T_\infty$ by its
+numerical radius costs at most $C|\nu(T_\infty)-1|\le C\sum a_i$
+in norm. This proves the BPBp-nu.
+
+\section{Block norms}
+Let $n$ run through sufficiently large odd integers. We give first
+the part of the block on which an isometry acts. Call this Euclidean
+space $Y$ and write $|\cdot|$ for its ordinary Euclidean norm.
+Use the smooth periodic function
+\[
+ P(\theta,v)=\cos v+\cos\theta\,\sin v,\qquad
+ P(\theta+\pi,-v)=P(\theta,v).
+\]
+Choose smooth cutoffs with values in $[0,1]$ as specified below.
+In either case put
+\begin{equation}\label{q}
+ q_n(y)=|y|^2+\frac{\lambda}{n^2}H(y)P(n\theta(y),nv(y))
+\end{equation}
+for a fixed small positive $\lambda$. Set the perturbation equal to
+zero outside its indicated coordinate region.
+
+\paragraph{Real case.}
+Take $Y=\R^3$, with coordinates $y=(a,b,c)$.
+For $r=|a+ib|>0$ set
+\[
+ \theta=\arg(a+ib),\quad v=c/r,\quad H=r^2\chi(c^2/r^2),
+\]
+where $\chi$ equals one near zero and vanishes on $[1,\infty)$.
+Let $U_n$ rotate the first two coordinates by $\pi/n$ and send
+$c$ to $-c$. Oddness of $n$ makes $q_n$ even, and
+$q_n(U_n y)=q_n(y)$. Use $y_0=(1,0,0)$.
+
+\paragraph{Complex case.}
+Take $Y=\C^3$ with coordinates $(a,b,c)$. Where $ab\ne0$ put
+\[
+ \theta=\arg(b/a),\qquad v=\re(c/a),\qquad
+ H=|a|^2\chi(|c/a|^2)\psi(|b/a|^2)
+\]
+where $\chi$ is as above and $\psi$ equals one near one and is
+supported in $(1/4,4)$. Here $U_n(a,b,c)=(a,e^{i\pi/n}b,-c)$,
+and $y_0=(1,1,0)$. Again $q_n$ is invariant under $U_n$, and
+$q_n(zy)=|z|^2 q_n(y)$ for $z\in\C$.
+
+\paragraph{Full blocks.}
+For complex scalars take $X_n=Y$ with squared norm $Q_n=q_n$.
+For real scalars add one real coordinate $t$ and use
+\begin{equation}\label{anchor}
+ X_n=Y\oplus\R,\qquad Q_n(y,t)=q_n(y)+t^2+
+ \lambda\,\frac{t^2 D(y)}{|y|^2+t^2},\qquad
+ D(a,b,c)=a^2+2b^2+3c^2 ,
+\end{equation}
+where the last term is zero at the origin. Projection onto $Y$
+is contractive. The extra coordinate will ensure a uniform positive
+numerical index in the real case.
+
+These formulas give norms $\sqrt{Q_n}$ for a single choice of
+$\lambda>0$ independent of $n$. Here and below derivatives are real.
+On the unit sphere of $Y$ the support of $H$ stays away from the
+singularities of the coordinates. Local angle branches have bounded
+first and second derivatives there. Differentiating the perturbation
+up to twice gives bounds of order $\lambda n^{j-2}$ for derivative
+order $j=0,1,2$. By homogeneity its Hessian bound holds everywhere
+off zero. The gradient extends by zero at the origin and is uniformly
+Lipschitz by integrating on segments, splitting a segment at the
+origin if necessary. The extra perturbation in \eqref{anchor} has
+the same $O(\lambda)$ Hessian bound off the origin in the full block.
+Thus $\lambda$ can be chosen so that for all blocks and increments
+\begin{equation}\label{quad}
+ \tfrac12|h|^2\le Q_n(z+h)-Q_n(z)-DQ_n(z)h\le 2|h|^2 .
+\end{equation}
+This proves convexity and uniform equivalence to the Euclidean
+squared norm. The convex balanced unit balls give the asserted
+norms by homogeneity. Applying \eqref{quad} at a midpoint gives
+uniform convexity with a common modulus, and adding the upper
+estimates for $h,-h$ gives uniform smoothness with a common modulus.
+
+\section{Positive numerical index}
+On the full block let $Q$ be the formula with the oscillatory part
+of \eqref{q} removed, retaining the last term of \eqref{anchor}
+in the real case. The $Q_n$ and their first derivatives converge
+uniformly on bounded sets to $Q$ and its first derivative.
+We claim that the numerical indices of the blocks are bounded below
+away from zero for all sufficiently large $n$. Otherwise, along a
+sequence of indices tending to infinity there would be operators
+$L_n$ of norm one with $\nu(L_n)\to0$. In fixed finite dimension
+pass to a limit $L\ne0$. At each vector $z$,
+\[
+ |DQ_n(z)L_nz|\le 2Q_n(z)\nu(L_n)
+\]
+by differentiation of the squared norm. Hence $DQ(z)Lz=0$.
+In the complex case the same holds for $iL$. Since $Q$ there is
+Euclidean squared norm, this forces $\langle Lz,z\rangle=0$ for every $z$,
+and complex polarization gives $L=0$.
+
+In the real case write $L(y,t)=(By+tb,c\cdot y+dt)$. Evaluating
+$DQ(z)Lz=0$ at $t=0$ makes $B$ skew-symmetric, and evaluating at
+$y=0$ gives $d=0$. For fixed $y\ne0$ take the coefficient of $t$
+at zero to obtain
+\[
+ |y|^2(b+c)\cdot y+\lambda D(y)c\cdot y=0 .
+\]
+The real polynomial $|y|^2$ in three variables is irreducible
+and does not divide $D$. It must therefore divide $c\cdot y$, so
+$c=0$ and $b=0$. Now invariance of $Q$ to first order requires
+$D'(y)By=0$ for every $y$, so $B$ commutes with the diagonal matrix
+of $D$. The diagonal entries are distinct, forcing the skew matrix
+$B$ to vanish. This contradiction proves the claim in both cases.
+
+Use only this tail of the blocks and form
+$X=(\bigoplus_n X_n)_{\ell_4}$. It is uniformly convex and
+uniformly smooth. For details, \eqref{quad} at a midpoint and the
+convexity of the square give
+\[
+ \left(\frac{Q_n(z)+Q_n(w)}2\right)^2
+ \ge Q_n((z+w)/2)^2+c_1|z-w|^4
+\]
+for a fixed $c_1>0$. Sum and apply the scalar square mean inequality.
+Also \eqref{quad} and the uniform gradient bound $|DQ_n(z)|\le C_1|z|$
+give
+\begin{equation}\label{four}
+ |Q_n(z+h)^2-Q_n(z)^2-2Q_n(z)DQ_n(z)h|
+ \le C_2(|z|^2|h|^2+|h|^4).
+\end{equation}
+Summing and using Cauchy--Schwarz gives uniform smoothness, by
+averaging the increments with $h,-h$ and taking fourth roots.
+
+For a bounded operator $T$ on $X$ each diagonal compression has
+numerical radius at most $\nu(T)$, so the diagonal part has norm
+$\le C_3\nu(T)$ by the block estimate. To bound the rest, take
+unit vectors $x,y$ supported on disjoint sets of blocks. The norming
+functional at $x\pm t y$, $t>0$, is
+$(J(x)\pm t^3J(y))/(1+t^4)^{3/4}$. Taking the odd part in the two
+signs gives
+\[
+ |t J(x)(Ty)+t^3J(y)(Tx)|\le (1+t^4)\nu(T).
+\]
+Using $t=1,2$ bounds $|J(x)(Ty)|$ by $6\nu(T)$. Taking $x$ along
+the projection of $Ty$ onto a set of blocks disjoint from $y$
+therefore bounds every off-diagonal cut by $6\nu(T)$. On a finite
+set of blocks place each index independently on one of two sides
+with equal probabilities. The mean operator from the second side
+to the first is a quarter of the off-diagonal part of the finite
+compression, so that part has norm at most $24\nu(T)$. Exhaustion
+by finite sets gives $\|T\|\le(C_3+24)\nu(T)$. Section 1 applies.
+
+\section{A contraction fixing a nearby point is impossible}
+Let $T_n$ project onto the $Y$ part of block $n$, act there by
+$U_n$, and be zero on all other coordinates. It has norm one.
+Write $x_n^0$ for $y_0/\sqrt{q_n(y_0)}$ in that copy of $Y$.
+Since $\|T_n x_n^0-x_n^0\|\to0$, a norming functional $f_n$ at
+$T_n x_n^0$ satisfies
+\[
+ f_n(T_n x_n^0)=1,\qquad \re f_n(x_n^0)\to1 .
+\]
+If property (nu) held, along a subsequence we could approximate
+these triples with errors tending to zero. At an approximating state
+$(x_n,x_n^*)$, strict convexity and $|x_n^* S_nx_n|=\|S_n\|=1$
+give $S_nx_n=\mu_nx_n$ for some $|\mu_n|=1$. Necessarily
+$\mu_n\to1$ since $x_n$ is close to $x_n^0$ and $S_n$ is close
+to $T_n$. Rephase $S_n$ by $\overline{\mu_n}$. We would then have
+\begin{equation}\label{fixed}
+ \|S_n\|=1,\quad S_n x_n=x_n,\quad
+ \|S_n-T_n\|\to0,\quad\|x_n-x_n^0\|\to0 .
+\end{equation}
+
+Write $R(x)=\|x\|^4$. For a fixed $h\in Y$ regard $h$ as supported
+in block $n$. Contraction and equality at the center give
+$DR(x_n)S_n h=DR(x_n)h$, by taking derivatives from both sides.
+Consequently
+\begin{align}
+ B_n(S_nh)&\le B_n(h),\label{compare}\\
+ B_n(k)&=n^2\big(R(x_n+k/n)-R(x_n)-DR(x_n)k/n\big).\notag
+\end{align}
+We may replace $S_nh$ here by $U_\infty h$ at cost $o(1)$, where
+$U_\infty$ fixes the first two coordinates of $Y$ and negates the
+third. Indeed $S_nh-U_\infty h\to0$, and $B_n$ are uniformly
+Lipschitz on each fixed bounded ball. To see the latter, they are
+convex, nonnegative and uniformly bounded on the ball of one larger
+radius by \eqref{four} and Cauchy--Schwarz. Slopes on the smaller
+ball are bounded by the oscillation on the larger one.
+
+Let $y_n$ be the $Y$-coordinates of $x_n$ in block $n$. Then
+$y_n\to y_*=y_0/|y_0|$ and the extra real coordinate, if present,
+tends to zero. Pass to limits modulo $2\pi$,
+\[
+ n\theta(y_n)\to\alpha,\qquad nv(y_n)\to\beta .
+\]
+For $h\in Y$ set $a=D\theta(y_*)h$ and $b=Dv(y_*)h$.
+These two real numbers can be chosen independently, by varying
+the base angle and the real transverse coordinate. Replacing $h$
+by $U_\infty h$ changes $(a,b)$ to $(a,-b)$.
+
+For increments in this block the nonoscillating part of $R$ is
+$Q^2$. Its contribution to $B_n(h)$ tends to half the Hessian
+of $Q^2$ at $(y_*,0)$ applied to $h$ twice, with the extra zero
+omitted in the complex case. This limit is unchanged under
+$U_\infty$ since the restriction to $Y$ is the Euclidean fourth
+power and $U_\infty y_*=y_*$. The remaining contribution tends to
+\begin{equation}\label{lim}
+ 2\lambda H(y_*)\big(
+ P(\alpha+a,\beta+b)-P(\alpha,\beta)
+ -P_\theta(\alpha,\beta)a-P_v(\alpha,\beta)b\big).
+\end{equation}
+Indeed, expanding $Q_n^2$ gives the cross term
+$2\lambda n^{-2}QH P(n\theta,nv)$ with $Q(y_*,0)=1$.
+After scaling by $n^2$, the smooth factor tends to its value
+at the center and its derivative contributes $O(1/n)$.
+The increments of the phases tend to $a,b$ by differentiability
+in the fixed chart. The square of the perturbation contributes
+$O(n^{-2})$ after scaling, including the subtracted first variation.
+
+By \eqref{compare}, the limit for $U_\infty h$ is at most that for
+$h$. Since $U_\infty$ is an involution, equality is necessary.
+Using $H(y_*)>0$ in \eqref{lim} yields for all real $a,b$
+\[
+ P(\alpha+a,\beta+b)-P(\alpha+a,\beta-b)=2P_v(\alpha,\beta)b .
+\]
+Taking $b=\pi$ forces $P_v(\alpha,\beta)=0$ by periodicity.
+Taking $b=\pi/2$ now requires
+$-\sin\beta+\cos(\alpha+a)\cos\beta=0$ for every $a$.
+The two choices giving cosine $1$ and $-1$ would make both
+$\sin\beta$ and $\cos\beta$ vanish. This contradiction rules out
+\eqref{fixed} and proves the theorem. \hfill$\square$
+
+\section*{Source}
+S. K. Kim, H. J. Lee, M. Mart\'in and \'O. Rold\'an,
+\emph{The Bishop--Phelps--Bollob\'as property for the numerical
+radius: a Zizler-type approach},
+\href{https://arxiv.org/abs/2604.06625v1}{2604.06625v1},
+Definitions 1.4 and 4.1 and Question 4.4. The extra numerical-index-one
+hypothesis in Theorem 4.3 is not assumed here.
+\end{document}
