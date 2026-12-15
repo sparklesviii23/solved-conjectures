@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Bounded support for optimal oblivious self-distance rendezvous\\
+\large The known-distance conjecture in Section 5 of Georgiou et al.}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A strategy with finite mean time and unbounded support can be improved
+by reducing the outward probabilities at a finite set of even distances.
+The proof uses reflection for two copies of a birth--death chain,
+a uniform bound on differences of hitting times and a change of transition
+probabilities weighted by the stationary law. No bound on the optimal
+support size is asserted.
+\end{abstract}
+
+\section{Setup}
+Fix a positive integer $d$. A displacement walk on $\Z$ moves one step
+away from zero with probability $a_k$ at distance $k>0$, and otherwise
+one step toward zero. At zero its two directions are equally likely.
+Reflect the second walk in its own origin. Then the two displacements
+are independent copies of the same chain, with transition kernel $P$,
+and the target is $x+y=2d$. Starting at $(0,0)$ both coordinates have
+the same parity and cannot cross this line without hitting it.
+Write $T$ for the hitting time and $R_d$ for the infimum of $\E T$
+over all such strategies.
+
+\begin{theorem}
+The infimum is attained. Every minimizing strategy has $a_L=0$ at
+some finite reachable distance $L$.
+\end{theorem}
+The product space $[0,1]^{\mathbb N}$ of parameters is compact.
+Each $\E(T\wedge n)$ is a continuous function of finitely many
+parameters. Hence $\E T$ is lower semicontinuous and attains its minimum.
+This minimum is finite, for example by taking fair steps inside
+$[-d,d]$ and reflection at the endpoints. From any reachable pair
+the two walks can reach $(d,d)$ simultaneously with positive probability
+in bounded time, using two-step delays to equalize lengths. Finiteness
+of the state space then gives finite mean time.
+
+Suppose henceforth that a strategy has finite mean time and unbounded
+support. Then every $a_k>0$, and every $a_k<1$ as well. If $a_k=1$,
+both walks can first move to $-k$ in $k$ straight steps with positive
+probability and can never return above $-k$. We will give a strict
+improvement.
+
+\section{Reflection and positive recurrence}
+Let $\tau_0$ be the time for a single walk to hit zero, including time
+zero, and put $U(j)=\E_j\tau_0$ for $j\ge0$. Use symmetry for negative
+starts. For independent copies $X,Y$ from ordered starts $X_0>Y_0$
+of equal parity, let $\sigma$ be their first equality time. Then
+\begin{equation}\label{reflect}
+ \PP(\sigma>t)=\E\sgn(X_t-Y_t)
+\end{equation}
+since before equality the order is strict and after equality exchange
+symmetry gives zero conditional mean. Here $\sgn(0)=0$.
+
+For odd $l\ge1$ take $X_0=l$, $Y_0=-1$. We claim
+\begin{equation}\label{lower}
+ \PP(\sigma>t)\ge \tfrac12\PP_l(\tau_0>t).
+\end{equation}
+Indeed, condition on the two absolute paths up to $t$. A walk that has
+visited zero has conditionally symmetric final sign. Otherwise its sign
+is its starting sign. The sign of the difference is the sign of the
+larger absolute coordinate, with the sign reversed for $Y$. At equal
+absolute values it is the average of these two signed contributions.
+Thus the contribution of $Y$ to the conditional expectation is
+nonnegative, and that of $X$ is
+\[
+ \one_{\{\tau_0^X>t\}}
+ \left(\one_{\{|X_t|>|Y_t|\}}+\tfrac12\one_{\{|X_t|=|Y_t|\}}\right).
+\]
+The absolute walk is monotone for starting distances of the same parity:
+at distance at least two apart the next positions cannot reverse order,
+and at equal distances use identical moves. Realize each transition by
+an independent uniform input with larger inputs favoring outward moves.
+Then the absolute path is coordinatewise increasing in those inputs.
+For fixed $|Y_t|$, both factors in the last display are increasing
+functions of the inputs for $X$, so their expectation is at least the
+product of their expectations. This elementary product-measure
+association follows by applying the one-variable covariance inequality
+and induction. The mean of the parenthesis after averaging over $Y$
+is at least $1/2$, by comparison with an independent absolute walk
+from one. This proves \eqref{lower}.
+
+The pair can go from $(0,0)$ to $(-1,-1)$ in one step without meeting.
+Starting there, write the displacements as $(-X,Y)$ with starts
+$(1,-1)$ for $(X,Y)$. Reaching $Y-X=2d$ requires equality first.
+Thus \eqref{lower} and finite mean rendezvous give $U(1)<\infty$.
+The irreducible signed chain is positive recurrent, with symmetric
+stationary probability $\pi$, and all $U(j)$ are finite.
+The function $U$ is increasing, with $U(j)\ge j$.
+Write $H(x,y)$ for the mean time from a pair below the target, and set
+it to zero on and above the target. In particular
+\begin{equation}\label{bad}
+ H(-l,-1)\ge U(l)/2\qquad(l\text{ odd},\ l\ge1).
+\end{equation}
+
+\section{A bound uniform in the other coordinate}
+First, for some constant $C$ depending on the strategy and $d$,
+\begin{equation}\label{fullbound}
+ H(x,y)\le C(1+U(|x|)+U(|y|))
+\end{equation}
+for all pairs of equal parity. Here are details to avoid any moment
+assumption on a stationary starting point. Let $\nu$ be the stationary
+law of the absolute walk and let $c_j$ be the stationary flux from
+$j$ to $j+1$ for that walk. Detailed balance holds on each edge.
+The hitting time equation gives
+\[
+ c_j(U(j+1)-U(j))=\nu((j,\infty)).
+\]
+Indeed at $j=0$ this is the mean return identity
+$1+U(1)=1/\nu(0)$ multiplied by $\nu(0)$, and each next difference
+of fluxes subtracts $\nu(j)$.
+
+Choose $m$ large enough that
+$\beta=\nu((m,\infty))/\nu([0,m])\le1/4$. Define $V(0)=0$ and
+\[
+ c_j(V(j+1)-V(j))=
+ \begin{cases}
+ \beta\nu([0,j]),&j<m,\\
+ \nu((j,\infty)),&j\ge m .
+ \end{cases}
+\]
+Then $0\le V\le U$. The expected change in $V$ is $\beta$ at
+distances through $m$ and $-1$ beyond, by subtracting consecutive
+fluxes. So the sum of the two $V$'s has drift at most $-3/4$ until
+both walks are in $[-m,m]$. Stopping at this entrance or a finite
+time and then taking limits bounds its mean entrance time by
+$4(V(|x|)+V(|y|))/3$. Every same-parity pair in this finite box has
+finite $H$: if below the target it is reachable from $(0,0)$ without
+meeting. To see the latter, move both coordinates down to $-J$ for a
+large integer $J$, then move each to its prescribed endpoint by an
+equal-length path staying at or below that endpoint, using extra
+two-step delays below $-J$. The sum stays below the target.
+Finite mean time from $(0,0)$ and the Markov property now give the
+assertion in the box. This proves \eqref{fullbound}.
+
+\begin{lemma}\label{diff}
+If $u<v$ and $u,v,y$ have the same parity, then
+\[
+ 0\le H(u,y)-H(v,y)\le C'(1+U(|u|)+U(|v|)).
+\]
+The constant does not depend on $y$.
+\end{lemma}
+\begin{proof}
+Couple two first coordinates started at $u$ and $v$ by running them
+independently until equality, then together. Use a common independent
+second coordinate started at $y$. This preserves order, proving
+monotonicity even with the zero extension of $H$.
+If $v+y>2d$ and $u+y<2d$, replace $v$ by $2d-y$ in the proof.
+It lies in $[u,v]$, has the correct parity, and its absolute value is
+at most $\max(|u|,|v|)$. If $u+y\ge2d$ there is nothing to prove.
+
+The equality time $\sigma$ of the first coordinates has expectation
+at most $U(|u|)+U(|v|)$ by \eqref{reflect}: for independent copies
+the contribution when both have visited zero by $t$ is zero by symmetry.
+Stop at $\xi$, the earlier of equality and the target time of the
+upper pair. In case of equality there is no remaining difference.
+Otherwise, writing the first coordinates at $\xi$ as $A,B$ in
+increasing order, the remaining mean cost of the lower pair is
+$H(A,2d-B)$. For $B$ very negative, $|2d-B|$ can exceed $|B|$.
+To handle this without a bound on consecutive ratios of $U$, use
+monotonicity. For $B\le0$, replace $2d-B$ by $0$ or $1$ of matching
+parity to increase $H$. For $B>0$, $|2d-B|\le\max(2d,|B|)$.
+Thus \eqref{fullbound} bounds the cost by a constant times
+$1+U(|A|)+U(|B|)$.
+
+The one-step drift of $U$ of an absolute coordinate is at most $U(1)$,
+including at zero. Stopping first at $\xi\wedge n$ and applying Fatou
+gives
+\[
+ \E[U(|A|)+U(|B|)]\le U(|u|)+U(|v|)+2U(1)\E\xi ,
+\]
+where the positions are taken at $\xi$ also on the equality event.
+Since $\xi\le\sigma$, the result follows.
+\end{proof}
+
+\section{Visits before rendezvous}
+Use the domain
+\[
+ D=\{(x,y)\in\Z^2:x\equiv y\pmod 2,\ x+y<2d\}.
+\]
+Take an even integer $b>d$ so large that
+$4\pi(\{|j|\ge b\})/\pi_0<1/10$. Consider any other irreducible
+strategy $P'$ agreeing with $P$ on $[-b,b]$ and having stationary
+probability $\pi'$ satisfying $\pi/2\le\pi'\le2\pi$ pointwise. Denote
+its expected number of visits to $(x,y)$ from $(0,0)$ strictly before
+the target by $G'(x,y)$, extended by zero off $D$. There are constants
+$C_0,c_0>0$ independent of this choice such that
+\begin{equation}\label{visits}
+ G'(x,y)\le C_0\pi_x\pi_y,\qquad
+ G'(-k,0)\ge c_0\pi_k\quad(k>b\text{ even}).
+\end{equation}
+
+Indeed, reverse each path in $D$ by detailed balance, sum over
+lengths, and apply the Markov property on first visiting the origin.
+With $S$ the hitting time of $(0,0)$, this gives on $D$
+\[
+ G'(x,y)=\frac{\pi'_x\pi'_y}{(\pi'_0)^2}
+ \PP'_{x,y}(S<T)\,G'(0,0).
+\]
+Here $G'(0,0)$ is at least one and bounded by the reciprocal of the
+fixed positive probability of two straight paths to $(d,d)$ before a
+return. This gives the upper estimate.
+
+For the other estimate run independent unrestricted walks $X,Y$
+from $k,0$, with displacements $(-X,Y)$. Let $\tau$ be the first
+time $X$ reaches $b$, almost surely finite. Independence and
+$\pi'_0(P')^t(0,j)\le\pi'_j$ give
+\[
+ \PP'(|Y_\tau|\ge b)\le \pi'(\{|j|\ge b\})/\pi'_0<1/10 .
+\]
+If $X,Y$ first coincide strictly before $\tau$, they coincide above
+$b$. Conditional on this first collision, the probability that $X$
+subsequently reaches $b$ no later than $Y$ does is at least $1/2$
+by exchangeability of their future paths. In this event $Y_\tau\ge b$.
+Thus the probability of such a collision is at most $2/10$. With
+probability at least $7/10$ there is no such collision and $|Y_\tau|<b$.
+Then $Y-X$ has stayed below $2d$ up to and including $\tau$.
+From there, in $b$ steps make $X$ descend to zero and $Y$ move to
+zero, then alternate between $-1$ and zero as necessary. Parity
+ensures simultaneous arrival. These paths avoid the target and their
+probabilities have a uniform positive lower bound since they use only
+the fixed central transitions. This proves \eqref{visits}.
+
+\section{A finite improvement}
+Fix an even $K>b$. For even $L\ge K$ define
+$\mathcal K=\{K,K+2,\ldots,L\}$ and change just these probabilities:
+\[
+ a'_k=a_k-\epsilon/\pi_k\quad(k\in\mathcal K).
+\]
+For each fixed $L$ one can take $\epsilon>0$ small enough to keep all
+probabilities interior and $\pi/2\le\pi'\le2\pi$. Indeed form the
+reversible weights from weight one at zero by multiplying successive
+ratios of forward and backward probabilities. Only finitely many
+ratios change. The new weights divided by the old weights therefore
+tend uniformly to one as $\epsilon\downarrow0$, also after normalization.
+
+Write $Q=P\otimes P$ and $Q'=P'\otimes P'$ acting on the zero extension
+of $H$, and $\bar P=(P+P')/2$. For even $k$ put
+$D_k(z)=H(k-1,z)-H(k+1,z)$ for odd $z$. This is nonnegative.
+Expanding $Q'-Q=(P'-P)\otimes P'+P\otimes(P'-P)$ and using coordinate
+exchange symmetry of $G'$ and $H$ gives
+\begin{align*}
+ \frac1{2\epsilon}\sum_{x,y}G'(x,y)((Q'-Q)H)(x,y)
+ &= A-B,\\
+ A&=\sum_{k\in\mathcal K}\sum_{y\ {\rm even}}\sum_{z=y\pm1}
+ \frac{G'(k,y)}{\pi_k}\bar P(y,z)D_k(z),\\
+ B&=\sum_{k\in\mathcal K}\sum_{y\ {\rm even}}\sum_{z=y\pm1}
+ \frac{G'(-k,y)}{\pi_k}\bar P(y,z)D_{-k}(z).
+\end{align*}
+All the change terms are absolutely summable by Lemma~\ref{diff}
+and \eqref{visits}, since $\mathcal K$ is finite. On $D$ the old
+hitting time satisfies $H=1+QH$. Telescope this equation along the
+new walk stopped at $T\wedge n$. Drop the nonnegative expected terminal
+value of $H$ and pass to the limit by monotone convergence for the
+time and absolute summability for the changes. This yields
+\[
+ \E'_{0,0}T\le H(0,0)+2\epsilon(A-B).
+\]
+
+The upper estimate in \eqref{visits} and telescoping over $k$ give
+\[
+ A\le C_0\sum_{y\ {\rm even}}\pi_y
+ \max_{z=y\pm1}\{H(K-1,z)-H(L+1,z)\}=o(U(L+1)).
+\]
+Indeed, for each fixed $y$ the numerator inside the maximum is
+bounded by $H(K-1,z)$ while $U(L+1)\to\infty$.
+After division by $U(L+1)$, Lemma~\ref{diff} gives a constant
+majorant independent of $y,L$ for dominated convergence.
+For $B$, retain only $y=0,z=-1$. By \eqref{visits} and \eqref{bad},
+\[
+ B\ge\frac{c_0}{2}\big(H(-L-1,-1)-H(-K+1,-1)\big)
+ \ge \frac{c_0}{4}U(L+1)-\frac{c_0}{2}H(-K+1,-1).
+\]
+These estimates are uniform over the allowed $\epsilon$ for each
+$L$. Hence for a sufficiently large finite $L$ the change strictly
+decreases the expected time. This rules out every unbounded minimizer
+and completes the proof. \hfill$\square$
+
+\section*{Scope and source}
+K. Georgiou, C. Gravel, L. Mandic and J. Kapusin,
+\emph{Oblivious Self-Distance Symmetric Rendezvous on the Integer Line},
+\href{https://arxiv.org/abs/2609.13632}{2609.13632}, Sections 2, 3.1
+and 5. The theorem concerns existence of an optimal bounded support
+for each known separation. It gives neither an effective radius nor
+an optimality certificate for the particular numerical strategies in
+the paper.
+\end{document}
