@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\elln}{\ell}
+\title{The order of the height correction in critical beta-splitting trees}
+\author{A negative answer to the proposed limit in Ma, Open Problem 1.2}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Let $L_n^*$ be the maximum leaf depth in the discrete-time critical
+beta-splitting tree. Put
+\[
+ \kappa(q)=\int_0^1\frac{1-s^{q-1}}{1-s}\,ds=\psi(q)+\gamma,\quad
+ v=\max_{q>1}\frac{\kappa(q)}q,\qquad C_{\rm ht}=\frac1{2v}.
+\]
+In the consistent coupling of Ma, there are deterministic positive
+constants $c_1,c_2$ such that almost surely, eventually,
+\[
+ c_1(\log n)^{4/3}\le C_{\rm ht}(\log n)^2-L_n^*
+              \le c_2(\log n)^{4/3}.
+\]
+In particular the proposed normalization by $(\log n)^{3/2}$
+converges to zero, so it has no nondegenerate limit.
+\end{theorem}
+
+Write $\ell=\log n$ and $b=\ell^{1/3}$. Thus the correction scale is
+$\ell b$. We give estimates with failure probabilities summable for
+$n=\lceil e^j\rceil$, then use monotonicity. Constants in the proof
+are independent of $n$.
+
+\section*{Fragment paths and a change of measure}
+Use the homogeneous conservative interval fragmentation in Ma,
+Section 2, Lemma 2.1. An interval splits in proportions $s,1-s$
+with intensity $dt\,ds/(2s(1-s))$ and has no erosion. Distinct
+fragments evolve independently on the same time scale.
+Sample $n$ independent uniform labels, independently of this process.
+Record splits with sampled labels on both sides. For a clade of
+size $m$ the rate of a left child of size $i$ is
+\[
+ \binom mi\int_0^1\frac{s^i(1-s)^{m-i}}{2s(1-s)}\,ds
+ =\frac{m}{2i(m-i)},\qquad 1\le i<m .
+\]
+The total rate is $H_{m-1}$, the harmonic sum. This gives the stated
+tree law. Conditional on the discrete tree the internal clade lifetimes
+multiplied by their respective rates are independent mean-one
+exponentials, by the exponential waiting law and independent evolution
+after a split. In particular for any leaf $r$ its sum of these rescaled
+lifetimes is
+\begin{equation}
+ W_n(r)=\int_0^\infty H_{N_r(t)-1}\,dt,\qquad H_0=0, \label{clock}
+\end{equation}
+where $N_r(t)$ is the number of labels in its current fragment.
+This is the clock representation in Ma, Section 2.2.
+
+For a fragment $u$ at time $t$ write $X_u(s)$ for minus the logarithm
+of its ancestral mass at time $s\le t$. A uniform independent tag
+chooses $u$ with probability $e^{-X_u(t)}$. Its path $X$ has
+independent stationary increments. The jump that retains a fraction
+$z$ of the parent has intensity $ds\,dz/(1-z)$, since the two
+possible children are selected in proportion to mass.
+In particular $\E e^{-(q-1)X(t)}=e^{-t\kappa(q)}$ for $q>0$.
+These jump formulas also follow by truncating the Poisson integrals
+and passing to the limit, since $\int_0^1(-\log z)/(1-z)\,dz<\infty$.
+
+Take the maximizer $\theta>1$ of $\kappa(q)/q$, so
+$\kappa'(\theta)=v$ and $\kappa(\theta)=\theta v$. It exists since
+the ratio vanishes at both ends and is positive inside. Strict
+concavity of $\kappa$ gives uniqueness. Put $Y(s)=X(s)-vs$,
+with the same convention for $Y_u$. Change the tagged law by the
+density $e^{-(\theta-1)X(t)+t\kappa(\theta)}$ up to time $t$,
+and call the resulting law $\Q$. By the exponential formula for
+Poisson integrals the retained fractions under $\Q$ form a Poisson
+process with intensity $ds\, z^{\theta-1}dz/(1-z)$. In detail,
+multiplying by the density in the Laplace functional for any
+nonnegative test function replaces the intensity by this factor,
+since the normalizing constant cancels the integral of $1-z^{\theta-1}$.
+Thus $Y$ under $\Q$ is centered, with independent stationary
+increments and finite strictly positive variance per unit time
+$\int_0^1(\log z)^2 z^{\theta-1}dz/(1-z)$.
+For every nonnegative path functional $f$ the tag identity gives
+\begin{equation}
+ \E\sum_{u\text{ at }t} f(X_u)=
+ \E_{\Q}\left[e^{\theta Y(t)} f(X)\right]. \label{tag}
+\end{equation}
+All sums over the countably many fragments are justified by positivity.
+
+\section*{Existence of a path close to the leading speed}
+First consider one fresh fragmentation, and an integer
+$0\le m\le 2\ell/v$. Let $N$ count fragments at time $m$ with
+$|Y_u(k)|\le b$ at every integer $0\le k\le m$.
+Under $\Q$ the probability of staying in this interval is at least
+$e^{-C b}$ for some fixed $C$. To see this, use blocks of
+$\lfloor\delta b^2\rfloor$ steps with fixed small $\delta>0$.
+Starting with $|Y|\le b/4$, require the change at the end of the block
+to have sign toward zero and magnitude at most $b/4$. The central
+limit theorem gives probability at least $1/3$ for large $b$ if
+$\delta$ is small enough. By Kolmogorov's maximal inequality the
+chance of a deviation from the starting point greater than $b/2$
+within the block is at most $1/6$ after decreasing $\delta$.
+The two requirements together keep the path inside the interval
+and end it in $[-b/4,b/4]$. Extend the last block if needed.
+There are $O(b)$ blocks. Formula \eqref{tag} now gives
+$\E N\ge e^{-C' b}$ and $\E N\le e^{\theta b}$.
+
+For the second moment, group distinct ordered pairs by the last
+integer $k<m$ at which they have the same ancestor. A common
+ancestor must satisfy the interval constraints through $k$, and the
+expected number of such ancestors is at most $e^{\theta b}$.
+Given the fragmentation through $k+1$, descendants in different
+children at $k+1$ evolve independently. For a child at centered
+position $y$ the expected number of admissible final descendants
+is at most $e^{\theta(b-y)}$ by \eqref{tag}, retaining just the
+upper endpoint constraint. For one common ancestor at $k$, the sum
+of these bounds over its children one time unit later is at most
+\[
+ e^{\theta(b-Y_u(k)+v)}\sum_i s_i^\theta
+ \le e^{\theta(2b+v)},
+\]
+where $s_i$ are the relative child masses. Squaring bounds the
+conditional contribution from distinct children. Consequently
+\[
+ \E N^2\le e^{\theta b}+m e^{\theta(5b+2v)},\qquad
+ \PP(N>0)\ge e^{-C_0 b}
+\]
+for a fixed $C_0$ by Cauchy--Schwarz.
+
+To amplify this probability let $t_0=\lceil A b\rceil$ with $A/2>C_0+1$.
+Under the original tagged law,
+$\PP(X(t_0)<t_0/2)\le e^{-t_0/2}$ by $\kappa(2)=1$.
+Also $\PP(X(t_0)>B t_0)\le e^{-c t_0}$ for sufficiently large
+fixed $B$, by the moment at $q=1/2$. These bound the expected total
+mass outside this range of positions. By Markov's inequality, except
+with probability $O(e^{-c' b})$, at least half the mass is inside,
+giving at least $e^{t_0/2}/2$ independent future trials. The chance
+all fail is at most $\exp(-e^{t_0/2-C_0b}/2)$.
+
+It follows that there is a fixed $D$ such that for any deterministic
+integer $t_0\le T\le 2\ell/v$, except with probability $O(e^{-c b})$,
+some fragment at $T$ has
+\begin{equation}
+ X_u(t)\le vt+Db\quad(0\le t\le T). \label{corr}
+\end{equation}
+Indeed, use the trials with $m=T-t_0$, the bound $Bt_0$ before $t_0$,
+and monotonicity of $X$ between successive integer times.
+
+\section*{Visible splits give the lower bound on height}
+Set $T=\lfloor(\ell-(D+2)b)/v\rfloor$ and let $q_n=20\ell/n$.
+Except with probability $O(n^{-3})$, every interval of length at
+least $q_n$ contains a sample point. For instance, use equal grid
+cells of lengths between $q_n/3$ and $q_n/2$ and a union bound
+for empty cells. The terminal fragment in \eqref{corr} has length
+at least $e^{2b}/n>q_n$ for large $n$. At any jump along that path,
+the discarded sibling has length at least $q_n$ if the retained
+fraction $z$ satisfies
+\[
+ 1-z\ge w(t):=q_n e^{vt+Db}.
+\]
+Every such jump gives a distinct visible split on the path to a
+sampled label in the terminal fragment.
+
+Under $\Q$ the number of jumps meeting this deterministic cutoff
+is Poisson with mean
+\[
+ \Lambda=\int_0^T\int_0^{1-w(t)}\frac{z^{\theta-1}}{1-z}\,dz\,dt
+ \ge \int_0^T(\ell-vt-Db-\log(20\ell)-\kappa(\theta))\,dt
+ \ge C_{\rm ht}\ell^2-C_4\ell b .
+\]
+Here $w(T)\le20\ell e^{-2b}<1$ eventually and
+$\Lambda\le C_{\rm ht}\ell^2$. A Poisson lower tail bound gives
+probability at most $\exp(-c b^2)$ of fewer than
+$C_{\rm ht}\ell^2-(C_4+1)\ell b$ such jumps. By \eqref{tag}, the
+expected number of fragments satisfying \eqref{corr} but violating
+this count is at most $e^{\theta Db-c b^2}$. This estimate permits
+selection of the path after seeing the fragmentation. Together with
+\eqref{corr} and the grid bound it gives $L_n^*\ge
+C_{\rm ht}\ell^2-O(\ell b)$ with summably small failure probability
+along the stated subsequence.
+
+\section*{A loss of area on every path}
+By \eqref{tag}, the probability that any fragment at integer time
+$k$ has $Y_u(k)<-a\log\ell$ is at most $\ell^{-\theta a}$.
+Take $a$ large and sum over integers through $\lceil4\ell\rceil$.
+Monotonicity of $X$ gives, except with probability $O(\ell^{-4})$,
+\begin{equation}
+ Y_u(t)\ge-A_1\log\ell \quad\text{on every path through time }4\ell
+ \label{floor}
+\end{equation}
+for a fixed $A_1$.
+
+Let $m=\lfloor\ell/(4(1+v))\rfloor$. For a sufficiently small fixed
+$\epsilon>0$ put $I=[-A_1\log\ell,\epsilon b]$. We claim that, except
+with probability $O(e^{-c b})$, no ancestral path visits $I$ in its
+centered coordinate at half or more of the integers $0,\ldots,m-1$.
+Under $\Q$ take a step spacing $r=\lceil K\epsilon^2 b^2\rceil$.
+For fixed large $K$, the probability of landing in $I$ after $r$
+steps is at most $1/64$ uniformly in the starting point for all
+sufficiently large $n$. Indeed the length is at most $2\epsilon b$,
+and the central limit theorem gives uniform convergence of the
+standardized distribution functions to a continuous normal law.
+If half of all times are visits, some residue class modulo $r$ has
+at least half visits. In a class of size $s$, sequential conditioning
+and a union bound over subsets give at most $2^s(1/64)^{s/2-1}$,
+allowing its first point for free. As $s\ge\lfloor m/r\rfloor$,
+the total probability is at most $e^{-c_0 b/\epsilon^2}$ with
+$c_0>0$ independent of fixed small $\epsilon$, for large $n$.
+
+For an actual path with so many visits, stop at its last visit
+$j<m$. There is then a fragment at $j$ with $Y_u(j)\le\epsilon b$
+and at least $m/2$ visits by $j$. For each $j$, \eqref{tag} bounds
+the expected number of such fragments by
+$e^{\theta\epsilon b-c_0 b/\epsilon^2}$, since the tagged path can be
+extended through $m$. Sum over $j$ and choose $\epsilon$ small.
+This proves the claim without any bound on the final positions
+of paths after their last visit.
+
+On \eqref{floor} and the claim, every path has at least $m/2$
+integers $k<m$ with $Y_u(k)>\epsilon b$. Throughout each corresponding
+unit interval $Y_u(t)\ge\epsilon b-v\ge\epsilon b/2$, while
+$\ell-vt\ge 3\ell/4$. At all other times \eqref{floor} bounds the
+possible gain by $A_1\log\ell$. Consequently for a constant $c_5>0$
+and all large $n$ every such path satisfies
+\[
+ \int_0^{4\ell}(\ell-X_u(t))_+\,dt
+ \le \int_0^\infty(\ell-vt)_+\,dt
+       -m\epsilon b/4+4\ell A_1\log\ell
+ \le C_{\rm ht}\ell^2-c_5\ell b .
+\]
+
+\section*{Transfer to discrete height}
+With probability $1-O(n^{-2})$ all labels are singletons by
+$4\ell$, since any two remain together up to $t$ with probability
+$e^{-t}$ by the two-label splitting rate. Also, except with probability
+$O(n^{-3})$, every interval of length $s$ contains at most
+$C_6(ns+\ell)$ sampled labels. This follows by rounding endpoints
+outward to a grid of mesh $1/n$ and applying a binomial upper tail
+bound with sufficiently large $C_6$ to $O(n^2)$ intervals.
+Hence $H_{N_r(t)-1}\le(\ell-X_r(t))_++O(\log\ell)$ simultaneously
+for all tags $r$ and times, where $X_r$ follows the fragment of
+that tag. By \eqref{clock} and the area loss,
+$\max_r W_n(r)\le C_{\rm ht}\ell^2-c_5\ell b/2$ outside the
+preceding exceptional events.
+
+Choose a deepest leaf using only the discrete labeled tree, breaking
+ties by smallest label. Conditional on that tree its $W_n$ is a sum
+of $L_n^*$ independent mean-one exponentials. If
+$L_n^*\ge C_{\rm ht}\ell^2-c_5\ell b/4$, the conditional probability
+that this sum is at most $C_{\rm ht}\ell^2-c_5\ell b/2$ is at most
+$e^{-c_7 b^2}$ by the gamma lower tail bound, using stochastic
+monotonicity in the number of terms. There is no union bound over
+leaves in this step. This proves the other height bound.
+
+All failure probabilities are summable for $n=\lceil e^j\rceil$.
+Apply Borel--Cantelli. In the consistent coupling, adding a label
+can only increase the maximum depth. Between successive subsequence
+points the change in $C_{\rm ht}\ell^2$ is $O(\ell)=o(\ell b)$,
+so adjusting the two constants gives the theorem for all $n$.
+\hfill$\square$
+
+\paragraph{Source.} H. Ma, \emph{The height of discrete-time critical
+beta-splitting trees}, \href{https://arxiv.org/abs/2609.14329v2}
+{arXiv:2609.14329v2}, Open Problem 1.2 and Section 2.
+\end{document}
