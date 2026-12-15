@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Gaussian mean estimation with heterogeneous adaptive corruption\\
+\large The squared-error gap after Theorem 4 of Chaudhuri, Li and Courtade}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reflection of the unknown mean about a conditional mean produces two
+hypotheses with the same conditional weight. The outliers in the less
+reliable observations can hide which hypothesis generated the sample.
+This gives a lower bound of order $f(\lambda,d)$ at fixed confidence.
+A threshold estimator attains this order in the small-error regime.
+\end{abstract}
+
+\section{Model and result}
+Use Definitions 1 and 2 of \cite{CLC}. Fix integers $n,d\ge1$ and known
+$\lambda_i\in[0,1]$. The clean observations $X_i$ are independent with law
+$P_\mu=N(\mu,I_d)$ for an unknown $\mu\in\R^d$. Independently, the flags
+$B_i$ are independent Bernoulli variables with means $\lambda_i$. If $B_i=0$
+the observer receives $X_i$. If $B_i=1$ the observer receives a replacement.
+The replacements may be drawn jointly conditional on the clean data and
+the flags. The flags are hidden. The guarantee must hold for every mean and
+every allowed replacement rule. The minimax radius $L$ uses squared Euclidean
+error and failure probability $1/5$, as in equation (2) of \cite{CLC}.
+
+Set
+\[
+ N(t)=\#\{i:\lambda_i\le t\},\qquad
+ f=\min_{0\le t\le1}\{t^2+d/N(t)\},
+\]
+with a zero denominator giving infinity. The minimum occurs at a listed rate.
+\begin{theorem}
+For every rate vector $L\ge f/10200$. When $f\le1/512$ one also has
+$L\le 20000 f$. Thus the rate in the small-error regime of
+\cite[Theorem 4]{CLC} is $f$ up to universal constants.
+\end{theorem}
+The lower bound uses the permission to condition on the clean data.
+It does not establish a lower bound of this order for oblivious outliers.
+
+\section{Lower bound by reflection}
+Put $t=\min(1,\sqrt f/2)$ and $S=\{i:\lambda_i\le t\}$. Write $m=|S|$.
+Since $t^2\le f/4$ and $f\le t^2+d/m$ when $m>0$,
+\begin{equation}\label{m}
+ m\le 4d/(3f).
+\end{equation}
+Use the prior $\mu\sim N(0,(f/(100d))I_d)$. Report the clean sample
+$W=(X_i:i\in S)$ unchanged, using $X_i$ itself as a replacement if flagged.
+Conditional on $W$, completing the square gives
+\[
+ \mu\mid W\sim N(a,s^2 I_d),\qquad
+ s^2=(100d/f+m)^{-1},\qquad a=s^2\sum_{i\in S}X_i.
+\]
+This covers $m=0$. In particular
+$f/(102d)\le s^2\le f/(100d)$. Reflection $\mu'=2a-\mu$ preserves this
+conditional law. Define the reflection-invariant event
+\[
+ D=\{s\sqrt d/10\le\|\mu-a\|\le4s\sqrt d\}.
+\]
+It has conditional probability greater than $3/4$. In fact for
+$Y\sim\chi^2_d$ one has $\Pr(Y>16d)\le1/16$, and
+\[
+ \Pr(Y<d/100)\le e^{99d/200}\E e^{-99Y/2}
+ =(e^{99/100}/100)^{d/2}<1/6 .
+\]
+On $D$,
+\[
+ \|\mu-\mu'\|^2/4\ge f/10200,\qquad
+ \TV(P_\mu,P_{\mu'})\le \|\mu-\mu'\|/2\le 2\sqrt f/5 .
+\]
+The total variation bound follows from Pinsker's inequality and the
+Gaussian relative entropy $\|\mu-\mu'\|^2/2$.
+
+For each $i\notin S$ one has $t<1$ and thus
+$\TV(P_\mu,P_{\mu'})\le t<\lambda_i$ on $D$. Let $p,p'$ be the two
+densities and let $p_0$ be a fixed standard Gaussian density. Put
+\[
+ c_i=1-(1-\lambda_i)(1+\TV(P_\mu,P_{\mu'})),\qquad
+ q_i=(1-\lambda_i)\max(p,p')+c_i p_0 .
+\]
+Here $c_i\ge0$ and $q_i$ integrates to one. If the true mean is $\mu$
+and the index is flagged, draw its replacement with density
+\[
+ \frac{q_i-(1-\lambda_i)p}{\lambda_i}.
+\]
+This is a nonnegative probability density. Use independent draws given the
+parameters and $W$. Outside $D$ leave all observations unchanged.
+These rules specify an admissible kernel for each fixed mean. The minimax
+supremum allows a choice of kernel for each mean. In particular no flag
+probabilities are modified.
+
+Given $W,\mu$ on $D$, the remaining observed data have product density
+$\prod_{i\notin S}q_i$. This density is unchanged by reflection.
+For any estimate $z$, at least one of $\|z-\mu\|^2,\|z-\mu'\|^2$
+is at least $f/10200$. Integrate this inequality for the two failure
+indicators against the common law of the remaining observations and any
+estimator randomness. Then integrate over the conditional prior restricted
+to $D$. By symmetry the two integrals agree, so the prior-averaged failure
+probability is at least $\Pr(D)/2>3/8$. Thus some fixed mean and admissible
+rule have failure probability greater than $1/5$. This proves the lower
+bound, including the case $S=[n]$.
+
+\section{An attaining estimator}
+The threshold method in \cite{CLC} gives the required upper rate. Here is
+a direct construction with explicit constants. Choose a minimizing
+threshold $u$ and use only the $M=N(u)$ observations of rates at most $u$.
+Put $R=16(u+\sqrt{d/M})\le16\sqrt{2f}\le1$.
+Fix a Euclidean $1/2$-net $V$ of the unit sphere of size at most $5^d$.
+Such a net follows by packing disjoint balls of radius $1/4$ around a
+maximal separated set. Let $b_v$ be a sample median of the observed
+projections in direction $v$.
+
+For either sign, an observation beyond the corresponding clean center
+by $R$ in direction $v$ is either flagged or has a clean signed deviation
+at least $R$. These union events are independent across indices and each
+has probability at most
+\[
+ u+\Pr(N(0,1)\ge R)\le 1/2+u-R/5\le 1/2-3\sqrt{d/M}.
+\]
+Here the standard normal density exceeds $1/5$ on $[0,1]$.
+By Hoeffding's inequality, the chance that at least half the observations
+satisfy this condition is at most $e^{-18d}$. A union bound shows that
+simultaneously $|b_v-\langle v,\mu\rangle|\le R$ for every $v\in V$
+except with probability at most $2\cdot5^d e^{-18d}<1/5$.
+
+Return the point of least Euclidean norm in the closed polyhedron
+$|\langle v,z\rangle-b_v|\le R$ for every $v\in V$, and return zero if it
+is empty. This is a measurable rule, for instance by enumerating the
+finitely many active sets and projecting zero onto their affine equalities,
+then choosing the shortest feasible candidate. On the good event the true
+mean is feasible. All net projections of the error then have magnitude
+at most $2R$. A net point within $1/2$ of the normalized error shows
+that its norm is at most $4R$. Hence the squared error is at most
+$16R^2\le8192 f<20000f$. No computational efficiency assertion is needed.
+
+\section{The related Gaussian regression bound}
+The same argument gives the lower rate $\sigma^2 f$ up to a constant
+for the Gaussian design problem of \cite[Theorem 5]{CLC} with positive
+definite design covariance $\Sigma$ and $\sigma>0$. In detail, whiten
+the covariates and divide the response by $\sigma$. The resulting
+parameter $\theta=\Sigma^{1/2}\beta/\sigma$ has squared error equal to
+the prediction loss divided by $\sigma^2$. The clean pair consists of
+$Z\sim N(0,I_d)$ and a response with conditional law $N(Z^\top\theta,1)$.
+Averaging conditional relative entropy gives the same one-pair relative
+entropy $\|\theta-\theta'\|^2/2$ as before.
+
+Use the same prior on $\theta$ and the same set $S$. Conditional on the
+clean pairs in $S$, the Gaussian posterior has covariance
+$C=(100d I_d/f+H^\top H)^{-1}$ for their design matrix $H$.
+Since $\E\operatorname{tr}(H^\top H)=md\le4d^2/(3f)$, with probability
+at least $14/15$ this trace is at most $20d^2/f$. On this event at least
+$\lceil d/2\rceil$ eigenvalues of $C$ are at least $f/(140d)$,
+and all are at most $f/(100d)$. Write $a$ for the posterior mean.
+The same chi-square lower-tail bound in $\lceil d/2\rceil$ coordinates
+and Markov's inequality for the full squared norm give conditional
+probability greater than $3/4$ to
+\[
+ f/28000\le\|\theta-a\|^2\le 16 f/100 .
+\]
+Reflect about $a$ on this event and use the same common densities, now
+for the whole pair. The failure probability at squared prediction
+threshold $\sigma^2 f/56000$ is at least
+$(14/15)(3/4)/2>1/5$, even with a strict error test.
+The upper bound in \cite[Proposition 2 and Theorem 5]{CLC} matches this
+order in its stated small-error regime.
+
+\begin{thebibliography}{1}
+\bibitem{CLC} S. Chaudhuri, J. Li and T. A. Courtade,
+\href{https://openreview.net/pdf/1f23faea94357d9c1e7e91419a660f29dc0e3683.pdf}{Robust
+Estimation Under Heterogeneous Corruption Rates},
+Advances in Neural Information Processing Systems 38 (2025),
+Definitions 1--2, Theorems 4--5 and Section 5.
+\end{thebibliography}
+\end{document}
