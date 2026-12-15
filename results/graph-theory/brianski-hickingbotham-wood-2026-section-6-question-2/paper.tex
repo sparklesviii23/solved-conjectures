@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Three colors do not bound clustering\\[3pt]
+in triangle-free seven-apex graphs}\\[6pt]
+Bria\'nski, Hickingbotham and Wood, Section 6, Question 2
+\end{center}
+
+\paragraph{Claim.}
+For each positive integer $c$, there is a finite simple triangle-free graph
+that becomes planar on deletion of seven vertices and has no three-coloring
+with clustering at most $c$. Here clustering is the largest order of a
+connected monochromatic component.
+
+\paragraph{A planar graph.}
+Fix $c$ and set $s=2c-1$. A pair $u,v$ with $s$ distinct common neighbors
+must receive the same color in any two-coloring with clustering at most $c$.
+Indeed, if the colors differ, each common neighbor joins the component of
+one of the two vertices. These components have room for at most $2(c-1)$
+other vertices in total.
+
+Construct a graph $P$ with a vertex $x$ and $c$ pairs $y_i,z_i$
+for $1\le i\le c$. Add the edge $xz_i$ for each $i$.
+For each of the pairs $x,y_i$ and $y_i,z_i$ add $s$ paths of length two,
+using a new internal vertex for every path. There are no other edges.
+For a fixed $i$, draw a triangle on $x,y_i,z_i$ and replace two sides
+by the corresponding parallel paths in narrow strips.
+The drawings for different $i$ can occupy disjoint sectors at $x$.
+This proves planarity. Each internal vertex has two nonadjacent neighbors,
+and the direct edges form a star. Thus $P$ has no triangle.
+It has three specified independent classes, namely
+$\{x\}\cup\{y_i:1\le i\le c\}$, the set of $z_i$, and the internal vertices.
+
+In a two-coloring with the specified bound, the common-neighbor observation
+gives the same color to $x,y_i,z_i$ for each $i$.
+The star on $x$ and all $z_i$ then gives a component of order at least $c+1$.
+
+\paragraph{Seven extra vertices.}
+Start with an independent set $A$ of order seven.
+For every three-element subset $T$ of $A$ take $3(c-1)+1$ fresh copies of $P$.
+In each copy assign the three independent classes bijectively to $T$.
+Join each vertex of the copy to its assigned vertex of $T$.
+No other edges are added. Deleting $A$ leaves a disjoint union of planar graphs.
+No triangle uses two vertices of $A$. The neighbors of each vertex of $A$
+are independent, so the resulting graph is triangle-free.
+
+Suppose a three-coloring has clustering at most $c$.
+Some triple $T$ has one color, say red, since $7>3\cdot2$.
+Each vertex of $T$ has at most $c-1$ red neighbors.
+Every red vertex in the copies assigned to $T$ is such a neighbor.
+Thus at most $3(c-1)$ of those copies contain red.
+The remaining copy uses at most two colors.
+Restriction to a subgraph cannot increase clustering, contradicting the property
+of $P$. This proves the claim for $(\gamma,k)=(0,7)$. \hfill$\square$
+
+\smallskip\noindent\textbf{Source.} M. Bria\'nski, R. Hickingbotham and D. R. Wood,
+\href{https://doi.org/10.37236/14855}{Defective and Clustered Colouring of Graphs with Given Girth},
+\emph{Electron. J. Combin.} 33(3), P3.14 (2026), p.~23, item (2).
+\end{document}
