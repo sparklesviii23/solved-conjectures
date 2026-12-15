@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Finite support of minimizing measures for real $p$-frame energy at irrational exponents and up to $p=3$}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every irrational $p>0$, any set on the real unit sphere on which $|x\cdot y|^p$ is positive semidefinite is finite. The proof extends a local Gram representation to complex analytic sets of fixed radius. Irrationality prevents a nonzero scalar product from acquiring a zero on continuation. For rational $2<p\le3$, a separate argument controls changes of sign near an accumulation point and uses concavity along a great circle. These results cover part of Conjecture 1.3 of Bilyk et al. \cite{B}. The argument leaves rational non-even exponents above three unresolved in general.
+\end{abstract}
+
+\begin{theorem}
+Let $d\ge2$ and let $\mu$ minimize
+\[
+ I_p(\mu)=\iint |x\cdot y|^p\,d\mu(x)\,d\mu(y)
+\]
+among Borel probability measures on the real unit sphere in $\R^d$. If $p>0$ is irrational, or if $0<p\le3$ and $p\ne2$, then $\operatorname{supp}\mu$ is finite.
+\end{theorem}
+
+\section{Necessary conditions}
+
+Put $K(x,y)=|x\cdot y|^p$, $S=\operatorname{supp}\mu$, $c=I_p(\mu)$ and $U(x)=\int K(x,y)\,d\mu(y)$. The first variation toward a point mass gives $U(x)\ge c$ on the sphere. By continuity and integration, $U=c$ on $S$. Also $c>0$, since a sufficiently small cap of positive mass has positive kernel bounded away from zero on its square.
+
+The kernel is positive semidefinite on $S$. Indeed for a bounded real function $h$ of mean zero the variation $(1+th)\mu$ gives $\iint K h(x)h(y)\,d\mu(x)d\mu(y)\ge0$. Adding a constant to $h$ adds only a nonnegative square times $c$. Approximate each point mass at a point of $S$ by normalized restrictions of $\mu$ to shrinking neighborhoods. Applying the inequality to real linear combinations of those densities proves the assertion for every finite Gram matrix.
+
+For $0<p<2$ the familiar second moment argument already suffices. For $D=\int xx^{\mathsf T}\,d\mu(x)$ one has
+\[
+ I_p(\mu)\ge I_2(\mu)=\operatorname{tr}(D^2)\ge1/d
+\]
+since $\operatorname{tr}D=1$. Equality is attained on an orthonormal basis with uniform weights. Continuity forces $|x\cdot y|\in\{0,1\}$ throughout $S\times S$, so there are at most $d$ supporting lines.
+
+\section{An analytic extension of a local Gram representation}
+
+Use complex inner products linear in the first entry. In a complex affine plane $H\subseteq\C^d$ whose distance from zero is at least one, consider the ball $B(a,1/4)$ about a point $a\in H$, relative to $H$. Here $\ip zw$ for two points in the ball has positive real part, since it differs from $\|a\|^2$ by at most $\|a\|/2+1/16$. Use the principal power in
+\[
+                         K_a(z,w)=\ip zw^p.
+\]
+We use the following facts on complex analytic sets \cite[\S\S6--7]{A}. Arbitrary intersections of analytic subsets in an open set are analytic. The irreducible components form a locally finite family of relatively closed sets. On an irreducible component its regular locus is connected and dense, and the singular set has smaller dimension. These statements also apply to analytic sets described by infinitely many scalar holomorphic equations.
+
+\begin{lemma}
+Suppose $E\subset B(a,1/4)$ has a map $F$ to a complex Hilbert space $\mathcal H$ with $\ip{F(z)}{F(w)}=K_a(z,w)$ on $E$. There is an analytic subset $Z$ of the ball containing $E$, and a holomorphic map $\widetilde F$ on the ball agreeing with $F$ on $E$, with Gram kernel $K_a$ throughout $Z\times Z$.
+\end{lemma}
+
+\begin{proof}
+Put $A=\|a\|$, $e=a/A$, $b(z)=\ip ze$ and $u(z)=z/b(z)-e$. The latter takes values in $e^\perp$ with norm at most $1/3$. Thus
+\[
+ K_a(z,w)=b(z)^p\overline{b(w)^p}
+       \sum_{j\ge0}\binom pj\ip{u(z)}{u(w)}^j.
+\]
+The branches agree by continuity from $(a,a)$. Split the terms into positive and negative binomial coefficients. This gives
+\[
+ K_a(z,w)=\ip{\Phi_+(z)}{\Phi_+(w)}-\ip{\Phi_-(z)}{\Phi_-(w)}
+\]
+with holomorphic maps into Hilbert direct sums, using components
+$b(z)^p|\binom pj|^{1/2}u(z)^{\otimes j}$. The series of squared norms converges locally uniformly.
+
+On the closed linear span of $\Phi_+(E)$ the rule
+\[
+               \Phi_+(z)\longmapsto(\Phi_-(z),F(z))
+\]
+extends to an isometry by equality of the Gram matrices. Extend this operator by zero on the orthogonal complement, writing it as $(T_1,T_2)$. Take $Z$ to be the set where $\Phi_+(z)$ belongs to that closed span and $T_1\Phi_+(z)=\Phi_-(z)$. Both conditions are intersections of scalar holomorphic zero sets. On $Z$ the isometry yields the assertion for $\widetilde F=T_2\Phi_+$.
+\end{proof}
+
+\section{Irrational powers}
+
+\begin{theorem}
+If $p>0$ is irrational, every subset of the real unit sphere on which $K$ is positive semidefinite is finite.
+\end{theorem}
+
+\begin{proof}
+Suppose such a set is infinite. At a limit point $e_0$ of distinct points, take a small cap and map its points to $x/(x\cdot e_0)$ in the plane $\ip z{e_0}=1$. They still form an infinite set with limit point $e_0$ and can be taken inside $B(e_0,1/4)$. On this set the ordinary positive power of the inner product has positive semidefinite Gram matrices, by positive diagonal rescaling. A Gram map exists, for instance by completing the span of formal symbols modulo vectors of zero length. Lemma 1 gives an analytic set containing these points, hence of positive dimension somewhere by local finiteness of the components.
+
+Call a connected complex submanifold in a plane $\ip zv=1$ with $v$ unit an admissible patch if it has a holomorphic Hilbert space map with Gram kernel $\ip zw^p$ on the patch, with all scalar products in the open right half-plane. The previous paragraph supplies a positive-dimensional patch by taking a small piece of the regular locus. Choose one of maximum possible dimension $r$ in $\C^d$. The dimension lies between one and $d-1$. We can arrange that $v$ itself belongs to the patch. Indeed, take the unit direction of a point in the patch as $v$, and replace $z$ by $z/\ip zv$ near that point, multiplying the Gram map by $\ip zv^{-p}$. This is a local holomorphic change of affine chart with a holomorphic inverse. The Gram identity follows from continuity of the branches near the chosen point. Shrink to a small connected patch $U_0$ containing $v$, with Gram map $F_0$ into $\mathcal H$. Put $V=\operatorname{span}_{\C} U_0$ and $H=\{z\in V:\ip zv=1\}$.
+Consider all admissible patches $U\subset H$ of dimension $r$ with Gram map $F$ into the same $\mathcal H$ that also satisfy
+\begin{equation}
+ \ip zy\ne0,\qquad
+ |\ip{F(z)}{F_0(y)}|=|\ip zy|^p
+ \quad (z\in U,\ y\in U_0).                                      \label{pair}
+\end{equation}
+This family includes $U_0$. Its union is bounded. Otherwise take $z_j$ in it with $\|z_j\|\to\infty$ and a subsequence $z_j/\|z_j\|\to w$ with $w\in V$ a unit vector. The holomorphic functions $y\mapsto\ip y{z_j/\|z_j\|}$ on $U_0$ have no zeros and converge locally uniformly to $\ip yw$. The limit vanishes at $v$ by the affine normalization. By Hurwitz it vanishes identically, contradicting $V=\operatorname{span}_{\C} U_0$. The one-variable form of Hurwitz suffices by restricting in coordinates to a line through a zero on which a nonidentically zero limit would have an isolated zero.
+
+Take any $a$ of a patch in this family. Apply Lemma 1 in the ball $B(a,1/4)$ of $H$ to a small connected piece of the patch containing $a$. Some irreducible component $W$ of $Z$ contains this piece, after shrinking if necessary. Indeed a finite union of proper analytic subsets of the piece cannot cover it. By maximality of $r$, $\dim W=r$, since the regular locus of a larger component would itself give a larger admissible patch. Thus the original piece includes a nonempty open subset of the regular locus of $W$. Here we use that the singular set has smaller dimension and a submanifold of equal dimension is relatively open at a regular point.
+
+We claim that the entire regular locus of $W$ satisfies \eqref{pair} with $\widetilde F$ from Lemma 1. For fixed $y\in U_0$, the holomorphic functions $f(z)=\ip{\widetilde F(z)}{F_0(y)}$ and $g(z)=\ip zy$ satisfy
+\[
+                            g\,df=p f\,dg
+\]
+on the open piece, since locally $f/g^p$ has modulus one and is constant there. This differential identity holds throughout the connected regular locus. Neither function can vanish. At a putative zero, restrict to a complex line in a local chart through the point on which neither function vanishes identically. Such a line exists by considering the first nonzero homogeneous terms of the two Taylor expansions. The identity gives $\operatorname{ord} f=p\operatorname{ord} g$. Irrationality forces both orders to be zero. Thus both functions are nonvanishing. It now follows that $|f|/|g|^p$ is locally constant and equals one throughout. This works for every $y$, so every regular point lies in the bounded union of patches considered above.
+
+Finally maximize
+\[
+                   \|z\|^2-\tfrac12\|z-a\|^2
+\]
+on $W\cap\overline{B(a,1/8)}$. The maximum occurs on the boundary sphere. Indeed, up to an additive constant the function is $\tfrac12\|z+a\|^2$, which cannot have a local maximum on a nonconstant analytic disc through the point, by the mean value formula applied to the squared norm. Such a disc exists also at a singular point. To recall why, take a positive-dimensional irreducible local branch. Its local finite projection has a single point over the origin and is a finite covering off a proper analytic subset of the base \cite[proof of Proposition 7.6]{A}. Take a line through the origin avoiding that subset on a small punctured disc. A power substitution kills the finite monodromy of a lift. The lifted coordinates are bounded and extend across the center, giving the required disc.
+
+The maximum is at least the value $\|a\|^2$ at $a$, so some boundary point has squared norm at least $\|a\|^2+1/128$. Regular points are dense in $W$. Thus the union of patches contains a point with squared norm greater than $\|a\|^2+1/256$. This contradicts boundedness by taking $a$ sufficiently close to the supremum of the squared norms. The theorem follows.
+\end{proof}
+
+\section{Rational exponents between two and three}
+
+We will compare nearby points of the support. A sign change of their scalar products with another support point needs special care.
+
+\begin{lemma}
+Suppose $K$ is positive semidefinite on a subset $S$ of the sphere and $p=m/q$ is in lowest terms with $2<p\le3$. Fix $x_0\in S$. As $x\in S$ tends to $x_0$,
+\[
+ \sup_{\substack{y\in S\\(x_0\cdot y)(x\cdot y)<0}}
+       \big(|x_0\cdot y|^p+|x\cdot y|^p\big)=o(\|x-x_0\|^4),
+\]
+where the supremum of the empty collection here is zero.
+\end{lemma}
+
+\begin{proof}
+Write $\ip{v_x}{v_y}=K(x,y)$ for real Hilbert space unit vectors. There is a linear isometry
+\[
+   J:\operatorname{span}\{x^{\otimes 2m}:x\in S\}\to
+                  \operatorname{span}\{v_x^{\otimes 2q}:x\in S\},
+   \qquad J x^{\otimes 2m}=v_x^{\otimes 2q},
+\]
+by equality of Gram matrices. Thus the $v_x$ themselves span a finite dimensional space: choose a finite basis of the target among these tensor powers, and project onto the orthogonal complement of the span of the corresponding vectors in every tensor factor. We may regard $v_x$ as real vectors in fixed finite dimension.
+
+Consider the real algebraic set $A$ of pairs of unit vectors $(x,v)$ with $x^{\otimes 2m}$ in the domain of $J$ and $J x^{\otimes 2m}=v^{\otimes 2q}$. For any two points $(x,v),(y,w)\in A$,
+\[
+                         (v\cdot w)^{2q}=(x\cdot y)^{2m}.            \tag{2}
+\]
+If the bound fails, there is some $\eta>0$ and a sequence of pairs $(x,v),(y,w)$ in $A$, from the original support, with $x\to x_0$ and
+\begin{align*}
+ &(x_0\cdot y)(x\cdot y)<0,\qquad v_{x_0}\cdot w>0,\quad v\cdot w>0,\\
+ &v_{x_0}\cdot w+v\cdot w\ge\eta\|x-x_0\|^4 .
+\end{align*}
+Pass to a convergent subsequence. Its first pair tends to $(x_0,v_{x_0})$ by the Gram identity. These conditions on $A\times A$ are semialgebraic, so analytic curve selection \cite[Theorem 1.15]{C} supplies real analytic curves $(x(t),v(t)),(y(t),w(t))$ tending to this limit and satisfying all the displayed conditions for small $t>0$. Write $\|x(t)-x_0\|\asymp t^k$ for the finite order $k\ge1$ of the displacement.
+
+For each such real $t$ consider the functions of a separate complex variable $s$,
+\[
+                  G(s)=x(s)\cdot y(t),\qquad H(s)=v(s)\cdot w(t),
+\]
+using bilinear scalar products and the holomorphic extensions in $s$. They are uniformly bounded on a fixed small disc, and $H^{2q}=G^{2m}$ there by (2) and the identity theorem. At $s=0,t$ the values of $G$ have opposite signs and those of $H$ are positive. If $p=3$, then $H$ equals either $G^3$ or $-G^3$ throughout the disc, an immediate contradiction.
+
+Otherwise $q\ge2$ and $m\ge5$. Every zero of $G$ has multiplicity divisible by $q$, by comparing orders. Thus $G$ has a holomorphic $q$th root $R$ on a smaller fixed disc. One can factor out all zeros on the smaller closed disc with multiplicities and take a logarithm of the remaining nonvanishing factor. The roots have a uniform bound since $|R|^q=|G|$. As $G(0)\ne0$ and $G(s)-G(0)$ vanishes to order at least $k$, so does $R(s)-R(0)$. Cauchy's estimates give $|R(s)-R(0)|\le C|s|^k$ on a further fixed disc with $C$ independent of $t$. A real zero of $G$ between $0$ and $t$ gives $|R(0)|+|R(t)|=O(t^k)$. Therefore the two positive endpoint values of $H$ sum to $O(t^{km})$, contradicting the lower bound of order $t^{4k}$.
+\end{proof}
+\section{A comparison on a great circle}
+
+It remains to prove Theorem 1 for rational $2<p\le3$. Suppose $S$ is infinite and take distinct $x\in S$ approaching a fixed accumulation point $x_0\in S$. For each pair let
+\[
+ a=\frac{x+x_0}{\|x+x_0\|},\quad b=\frac{x-x_0}{\|x-x_0\|},\quad
+ s=\frac{\|x-x_0\|^2}{\|x+x_0\|^2}.
+\]
+The two vectors $a,b$ are orthonormal. The points $(a\pm\sqrt s\,b)/\sqrt{1+s}$ are precisely $x,x_0$. With $A=a\cdot y$, $B=b\cdot y$ put
+\[
+ L_y(u)=\tfrac12\big(|A+\sqrt u B|^p+|A-\sqrt u B|^p\big),
+ \qquad D(u)=\int L_y(u)\,d\mu(y)-c(1+u)^{p/2}.
+\]
+The minimum potential condition gives $D(u)\ge0$ for all $u\ge0$. At the interior point $s>0$ equality holds, so $D'(s)=0$. Differentiation under the integral near this fixed positive $s$ is justified by boundedness of the first derivatives there.
+
+Use the linear expression $J_s(f)=f(0)-f(s)+sf'(s)$. For $|A|\ge\sqrt s |B|$, $L_y$ is concave on $[0,s]$. Indeed if $A\ne0$, its series on the interior is
+\[
+                 |A|^p\sum_{j\ge0}\binom p{2j}(B/A)^{2j}u^j .
+\]
+For $j\ge2$ all coefficients are nonpositive when $2<p\le3$. Concavity extends by continuity and $L_y$ is differentiable at $s$. If $A=0$ here then $B=0$ as well. Hence $J_s(L_y)\le0$ on this part of the sphere.
+
+On the remaining part, the two endpoint scalar products with $y$ have opposite signs. Direct differentiation gives
+\[
+ |J_s(L_y)|\le C_p (|A|+\sqrt s|B|)^p
+ = C_p(1+s)^{p/2}\max(|x\cdot y|,|x_0\cdot y|)^p.
+\]
+By Lemma 2 this is uniformly $o(s^2)$ for $y\in S$ in this part. In contrast, with $r=p/2>1$,
+\[
+                 J_s((1+u)^r)=\tfrac12 r(r-1)s^2+O(s^3).
+\]
+Consequently $0\le D(0)=J_s(D)\le o(s^2)-c\,r(r-1)s^2/2$, which is impossible for sufficiently small $s$. This proves Theorem 1. \hfill$\square$
+
+\paragraph{Scope.}
+For rational non-even $p>3$ the order comparison for irrational powers no longer excludes zeros. The sign of $\binom p4$ also changes, so the concavity used in the last step is lost. No claim for the full remaining range is made here.
+
+\begin{thebibliography}{3}
+\bibitem{B} D. Bilyk, A. Glazyrin, R. Matzke, J. Park and O. Vlasiuk.
+\emph{Optimal measures for $p$-frame energies on spheres}.
+\href{https://arxiv.org/abs/1908.00885v3}{arXiv:1908.00885v3} (2021), equation (1.4) and Conjecture 1.3.
+\bibitem{A} J. Adamus.
+\href{https://www.math.uwo.ca/faculty/adamus/teaching/9607B2025/CAGI.pdf}{\emph{Complex Analytic Geometry}}. Lecture notes (2015), Proposition 7.6, Theorems 7.8 and 7.11 and Corollaries 7.9--7.10.
+\bibitem{C} M. Coste.
+\href{https://indico.ictp.it/event/a04204/session/10/contribution/7/material/0/0.pdf}{\emph{Real Algebraic Sets}}. ICTP lecture notes (2005), Theorem 1.15.
+\end{thebibliography}
+\end{document}
