@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{An algebraic limit for the critical checking probability in the simple cumulative knowledge process}
+\author{The critical-parameters question of Ben-Eliezer et al.}
+\date{}
+\begin{document}
+\maketitle
+Fix $k\ge5$. Use the simple process of the source. A vertex is
+\emph{active} if it is proclaimed true, so the initially conditionally
+false root is active. A check reaches at most $k$ edges up from a
+new child and removes the path through the first conditionally false
+or already removed vertex, if found. All children added are
+conditionally true. A parent has weight one plus its number of
+active children. Survival means the active set never becomes empty.
+
+\section*{Formula using only finite trees}
+Use all parent lists $a=(a_2,\ldots,a_n)$ with $1\le a_i<i$, rooted at
+vertex 1. Write $d_j(a)=\#\{i:a_i=j\}$. For each subset
+$S\subseteq\{2,\ldots,n\}$ do the following deterministic computation.
+Start with vertex 1 active, with a fictitious removed parent 0.
+At step $i$ skip $i$ if $a_i$ is inactive (including a skipped parent).
+Otherwise add $i$ as active. When $i\in S$, count the consecutive
+active vertices from $i$ upward before the first inactive vertex.
+If their number is at most $k$, deactivate all of them.
+Let $l_k(a,S)$ count the active leaves at the end.
+Define
+\[
+ c_{k,n,j}=\sum_a\left(\prod_{v=1}^n d_v(a)!\right)
+       \sum_{|S|=j}l_k(a,S),\qquad
+ F_{k,n}(p)=\frac{\sum_{j=0}^{n-1} c_{k,n,j}p^j(1-p)^{n-1-j}}
+                  {\prod_{i=1}^{n-1}(2i-1)} .
+\]
+\begin{theorem}
+For each $n\ge3$, $F_{k,n}(p)=1$ has a unique root $r_{k,n}$ in
+$(0,1)$. The answer to the critical-parameters question is
+\[
+ p_0(k)=\lim_{n\to\infty}r_{k,n}=\sup_{n\ge3}r_{k,n}.
+\]
+The process survives with positive probability exactly for $p<p_0(k)$.
+In particular it dies out almost surely at $p_0(k)$. The bounds
+$39/100<p_0(k)\le1/2$ hold for every $k\ge5$ and
+$391/1000<p_0(5)$.
+\end{theorem}
+The formula is a limit of specified algebraic numbers. It uses no
+infinite-process probabilities as inputs. It does not supply an
+error estimate for truncating the limit.
+
+\section*{Embedding and order}
+First use an ordinary conditionally true active root with an already
+removed parent, as in the formula. Call this the auxiliary start.
+Run an unrestricted preferential attachment tree with rates one plus
+the number of children. Give each vertex independent exponential
+waiting times of successive rates $1,2,\ldots$ for its successive
+children, and use independent uniforms at births for the checks.
+At size $i$ the total rate is $2i-1$. There is no explosion since
+the independent waiting times have divergent sum of means and
+summable variances. The chance of a given parent list through size
+$n$ is $\prod_v d_v!/\prod_{i<n}(2i-1)$ by multiplication of the
+successive selection probabilities.
+
+Apply the deterministic rule above with mark probability $p$.
+Whenever an active vertex is removed, all its ancestors are then
+inactive. Thus a currently active vertex has never lost or skipped
+a child. Its unrestricted birth rate is precisely its active weight.
+Ignoring all births at inactive parents gives the required process
+from the auxiliary start. In particular, if $L_n$ counts active leaves
+at unrestricted size $n$, then $\E L_n=F_{k,n}(p)$.
+
+On this same tree, more marks or a longer check depth can only
+reduce the active set. To see the induction, compare a more severe
+rule with a less severe one. At a birth used by both, a successful
+less severe check finds an inactive ancestor at distance at most
+$k$. The more severe check finds one at least as close, and all
+ancestors beyond it are already inactive there. If only the less
+severe rule uses the birth, the parent and all its ancestors are
+already inactive under the more severe rule. These observations
+preserve inclusion. They also show that attaching an inactive parent
+immediately above an ordinary active vertex gives the most severe
+external boundary for its descendant process. Births outside its
+subtree cannot remove it or its descendants.
+
+Active leaves of the smaller set are incomparable in the unrestricted
+tree. Each has a distinct active leaf below it, possibly itself,
+in the larger set. Hence $F_{k,n}$ is nonincreasing in $p$ and in $k$.
+It is a polynomial with value greater than one at zero for $n\ge3$
+(the tree branches with positive probability), and value zero at one.
+It is strictly decreasing since constancy on any interval would imply
+constancy everywhere.
+
+The source start with a conditionally false root is more severe than
+the auxiliary start until that root is removed. The same inclusion
+argument applies, as the test can detect that root one edge sooner.
+Conversely, when $0<p<1$ there is positive probability that the first
+birth is unchecked and the second birth is at the original root and
+checked. The first child then remains alone with a removed parent.
+Its future has the auxiliary law. The survival criteria therefore
+agree. At zero and one the equivalence is immediate.
+
+\section*{A finite criterion for survival}
+Suppose $F_{k,n}(p)>1$. At unrestricted size $n$ take the active
+leaves. Each has had no births. From each, start an auxiliary copy
+with the boundary immediately above it declared removed, using the
+fresh clocks and marks in its descendant tree. Exponential memorylessness
+and independence give independent copies, also conditional on the
+exploration so far. The boundary comparison ensures that each copy's
+active vertices remain active in the actual process while active in
+the copy. It applies even if the actual ancestors change status during
+the exploration, since only births inside the subtree can remove
+its vertices.
+
+Repeat the construction when each copy's own unrestricted tree has
+size $n$. This gives a Galton--Watson process with offspring law $L_n$
+and mean greater than one. The explorations can be made in separate
+subtrees with their own clocks. On survival an infinite line of
+descent uses strictly descending vertices, since a root with any
+birth cannot be an active leaf. Its exploration times go to infinity
+by nonexplosion. The actual process therefore survives with positive
+probability.
+
+For the converse let $A_n$ be the number of active vertices and $C_n$
+the number of active components at unrestricted size $n$. For $p>0$,
+on survival $A_n\to\infty$ almost surely. Indeed, from any nonempty
+state of at most $B$ active vertices there is a probability at least
+$(p/(2B))^B$ of extinction within $B$ active births. Choose a component
+root and check at each step. Each step removes that root and the new
+child. Active births occur in finite time whenever activity remains.
+Applying this bound at successive visits separated by $B$ active
+steps rules out infinitely many visits on survival. This assertion
+also holds in unrestricted time since each waiting stretch is finite.
+For $p=0$ it is automatic.
+
+A birth at an active internal vertex increases the leaf count by one
+if unchecked. A successful check there removes no existing leaf.
+A birth at a leaf can lose at most that leaf, and only on a check.
+The total active weight is $2A_n-C_n$ and the leaf weight is $L_n$.
+Thus
+\[
+ \E[L_{n+1}-L_n\mid\mathcal F_n]\ge
+ \frac{(1-p)(2A_n-C_n-L_n)-p L_n}{2n-1}
+ \ge\frac{(1-p)A_n-L_n}{2n-1}.
+\]
+If survival has positive probability, $\E A_n\to\infty$ by Fatou's
+lemma. Hence $\E L_n\to\infty$. Indeed for any fixed $B$ the recursion
+eventually bounds $\E L_{n+1}$ below by
+$(1-1/(2n-1))\E L_n+B/(2n-1)$, and the product of those contraction
+factors tends to zero.
+
+It follows that survival is equivalent to $F_{k,n}(p)>1$ for some
+$n\ge3$, and then this inequality holds for all sufficiently large $n$.
+The union of the intervals $[0,r_{k,n})$ is
+$[0,\sup_n r_{k,n})$. Every $p$ below this supremum is eventually
+below all the roots. This proves the limit formula and extinction
+at the endpoint.
+
+\section*{A uniform upper bound}
+It suffices to treat the auxiliary start with $p=1/2$ and $k=5$.
+For each active component give a vertex at depth $j$ the weight
+$f_0=1$, $f_j=2^{j-1}$ for $j\ge1$. Let $V$ be the sum of these
+weights over the forest. We check that it is a supermartingale in
+active birth steps, frozen at extinction.
+
+Multiply the conditional drift by twice the total active selection
+weight. A parent at depth $i$ gives an ordinary birth with coefficient
+one for $i\le3$ and two otherwise, times its selection weight.
+For $i\le3$ the other outcome removes the path to the component
+root. Split the selection weight into a unit for the vertex and
+one unit per child. Charging the latter units to the children gives
+the total positive contribution per vertex at depth $j$ as
+\[
+ G_j=(1+\mathbf1_{\{j\ge4\}}) f_{j+1}
+  +\mathbf1_{\{j\ge1\}}(1+\mathbf1_{\{j\ge5\}})f_j .
+\]
+Every successful removal decreases the weight of the entire component.
+For a vertex at depth $j\le3$ count its own deletion with one unit
+of its selection weight. For each of its strict ancestors at depth
+$i\le3$ count two units of that ancestor's selection weight, available
+because the ancestor has a child. A check at that ancestor reduces
+this vertex's depth to $j-i-1$. These estimates are made separately
+for each vertex's loss in a given outcome, so they may be added.
+They give a loss of at least
+\[
+ D_j=\mathbf1_{\{j\le3\}}f_j+
+ 2\sum_{i=0}^{\min(j,4)-1}(f_j-f_{j-i-1}).
+\]
+In addition, the root itself disappears under every successful check.
+Only one unit of the root loss has been used in $D_0$. For each
+depth-one vertex there is one more unit from its contribution to
+the root's selection weight and one from the vertex's own selection
+weight. Thus add two units of root loss per depth-one vertex.
+The resulting comparison is
+\[
+\begin{array}{c|rrrrrr}
+ j&0&1&2&3&4&j\ge5\\\hline
+ G_j&1&3&6&12&40&6 f_j\\
+ D_j+2\mathbf1_{\{j=1\}}&1&3&6&20&48&(49/8) f_j .
+\end{array}
+\]
+This proves nonpositive drift. A nonnegative supermartingale converges
+almost surely to a finite limit. Here the potential is integer-valued
+and changes strictly at every active birth, so extinction is necessary.
+
+\section*{Numerical lower bounds with integer arithmetic}
+For completeness, the accompanying calculation obtains the coefficients
+without listing all parent lists. For each active rooted tree shape
+$T$ keep the expected number of components of that shape, multiplied
+by the common denominator and grouped by the number of marks so far.
+At unrestricted size $i$, choices outside a specified component have
+weight $2(i-|T|)$ and preserve its shape whether marked or unmarked.
+Inside it, each vertex contributes its selection weight to the ordinary
+successor and to every component of the marked successor, counted
+with multiplicity. A mark increases the mark index by one. Linearity
+of expectation gives the recursion, starting from one singleton.
+Finally weight each shape by its number of leaves.
+
+At $n=13$ this gives
+\[
+ F_{13,13}(39/100)=
+ \frac{100485071125995307020973777280717}{100105775000000000000000000000000}>1.
+\]
+At this size no check can traverse more than 13 edges including the
+boundary, so this is a lower bound for $F_{k,13}(39/100)$ for all $k$.
+The same recurrence gives $F_{5,13}(391/1000)>1$ with exact numerator
+and denominator in the output file. The strict lower bounds follow
+from the root formula. \hfill$\square$
+
+\paragraph{Source.} O. Ben-Eliezer, D. Mikulincer, E. Mossel and M. Sudan,
+\emph{Is This Correct? Let's Check!},
+\href{https://arxiv.org/abs/2211.12301v3}{arXiv:2211.12301v3},
+Section 5, Critical parameters, and the simple process in Section 1.2.
+\end{document}
