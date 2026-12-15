@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\title{Infinite collisions on a random comb at tail exponent $1/3$}
+\author{A proof for the boundary case in Section 4 of De Ambroggio et al.}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+At each $i\in\Z$ attach a path of length $H_i$ to the integer line. Suppose
+the nonnegative integer heights are i.i.d.\ and
+$\PP(H_0>z)\sim C z^{-1/3}$ for $0<C<\infty$.
+For almost every realization, two independent simple random walks
+from the origin, in discrete time on this same graph, meet infinitely
+often on the integer line with conditional probability one.
+\end{theorem}
+
+Write $i$ for the vertex $(i,0)$ and call the line the base.
+The proof uses the scale $T=r^3$ for time and $L=\lceil\sqrt T\rceil$
+for height. In a base interval of length $r$, about $\sqrt r$ teeth
+reach height $L$. This gives a conductance of order $1/r$ when there is
+killing at rate $1/T$. Only a positive density of starting points will
+need uniform estimates.
+
+\section*{Regular base points}
+Take $r$ through the powers of two, $r\ge2$.
+There are constants $a>0$ and $B<\infty$ for which the following two
+conditions hold at any fixed $i$ for all sufficiently large $r$, almost surely.
+\begin{enumerate}
+\item Every interval of $r$ consecutive integers in $[i-2T,i+2T]$
+has at least $a\sqrt r$ heights at least $L$.
+\item $\sum_{|j-i|\le r}(1+\min(H_j,L))\le B r^2$.
+\end{enumerate}
+Indeed, $\PP(H_j\ge L)\asymp r^{-1/2}$, so a binomial lower tail bound
+and a union bound give failure probability at most $O(T e^{-c\sqrt r})$
+for the first condition. For the second,
+$\E(1+\min(H_j,L))\le C_1 L^{2/3}$ by summing the tail. The summands
+are bounded by $L+1$, so the sum of variances is at most
+$C_2 (L+1) r^2$. Bernstein's inequality, with $B$ large enough,
+gives failure probability at most $e^{-c'\sqrt r}$. Both series converge.
+
+Choose a deterministic dyadic $R$ large enough that a point satisfies both
+conditions at all $r\ge R$ with positive probability. Denote the set of
+these points by $S$. The shift on the i.i.d.\ sequence is ergodic.
+By the ergodic theorem $S$ has positive asymptotic density on the
+positive half-line almost surely. Fix such an environment in which the
+two conditions also hold at $0$ from some random scale on.
+All probabilities below are conditional on this environment.
+Constants in upper bounds can depend on $R$ and the threshold at $0$.
+The estimates apply uniformly for $i\in S\cup\{0\}$ at all sufficiently
+large dyadic $r$.
+
+\section*{Discounted visits}
+Write $d(v)$ for the degree, $P$ for the transition matrix, and
+$p_n(v,w)=P^n(v,w)$. Put $s_T=e^{-1/T}$ and
+\[
+ G_T(v,w)=\sum_{n\ge0}s_T^n p_n(v,w)/d(w).
+\]
+This is symmetric by reversibility. With $g(w)=G_T(i,w)$ define
+\[
+ \mathcal E_T(f)=s_T\sum_{\{u,v\}\text{ edge}}(f(u)-f(v))^2
+       +(1-s_T)\sum_v d(v) f(v)^2 .
+\]
+Then
+\[
+ \mathcal E_T(g)=g(i),\qquad
+ g(i)=\sup_{f\ne0}\frac{f(i)^2}{\mathcal E_T(f)}
+ \quad (f\in\ell^2(d)).
+\]
+Indeed the form has operator $I-s_TP$ in the degree-weighted space and
+$(I-s_TP)g=\mathbf1_{\{i\}}/d(i)$. Apply Cauchy--Schwarz in the form
+and use $g$ for equality.
+
+First,
+\begin{equation}
+ c r\le G_T(i,i)\le C_3 r . \label{diag}
+\end{equation}
+For the lower bound take the trial function
+$f(j,h)=(1-|j-i|/r)_+(1-h/L)_+$.
+The base edge sum is at most $2/r$. The vertical edge sum is at most
+$B r^2/L^2$, and the killing term is at most $3B r^2/T$.
+For the upper bound normalize $f(i)=1$. A drop below $1/2$ on the
+base within distance $r$ costs at least $s_T/(4r)$ in edge energy.
+Otherwise use $a\sqrt r$ teeth of height at least $L$ there. On each,
+a drop below $1/4$ in the first $L$ steps costs at least $s_T/(16L)$.
+If there is no such drop, the killing term on the tooth is at least
+$(1-s_T)L/16$. In both cases each tooth costs at least $c/L$.
+This proves \eqref{diag}.
+By Cauchy--Schwarz on the base path,
+$|g(j)-g(i)|^2\le |j-i|g(i)/s_T$. Thus, for some constant $\eta>0$,
+\begin{equation}
+ G_T(i,j)\ge c_1 r\qquad (|j-i|\le\eta r). \label{near}
+\end{equation}
+
+The following bound concerns visits to the entire base:
+\begin{equation}
+ \sum_{n=0}^{T}\sum_{j\in\Z}p_n(i,j)\le C_4 r^2 . \label{mass}
+\end{equation}
+To see this, $\sum_v d(v)g(v)=1/(1-s_T)\le 2T$.
+For each tooth of height at least $L$,
+$g(j,h)=g(j)\E_{(j,h)}s_T^{\tau_j}$, where $\tau_j$ is the first
+hit of its base point. This follows by symmetry and the Markov property.
+For $1\le h\le L/2$ the chance to hit $0$ before $L$ in the height
+coordinate is at least $1/2$. The expected time to hit either boundary
+is $h(L-h)\le L^2/4$. The chance of hitting $0$ first within $L^2$
+steps is therefore at least $1/4$. Since $L^2/T$ is bounded,
+$g(j,h)\ge c_2 g(j)$. It follows that
+\[
+ \sum_{j:H_j\ge L}g(j)\le C_5 T/L.
+\]
+Along each half of the base starting at $i$, $g$ is nonincreasing
+by the same hitting identity at successive cut vertices.
+Partition the first $T$ sites in each direction into blocks of $r$.
+The first block contributes at most $r g(i)$ per direction.
+The sum of $g$ on any subsequent block is at most
+$r/(a\sqrt r)$ times the sum over long teeth in the preceding block.
+Thus $\sum_{|j-i|\le T}g(j)\le C_6(r^2+\sqrt r\, T/L)\le C_7 r^2$.
+No other base points are reachable by time $T$. Since $s_T^T=e^{-1}$
+and degrees are at most three, this gives \eqref{mass}.
+
+\section*{Two walks}
+For $i,j\in S\cup\{0\}$ and $T/8\le n\le T$,
+\begin{equation}
+ p_n(i,j)\le C_8 r^{-2}. \label{point}
+\end{equation}
+In fact $p_{2m}(v,v)/d(v)$ is nonincreasing in $m$, since it is the
+squared norm of $P^m(\mathbf1_{\{v\}}/d(v))$ and $P$ is a contraction.
+Summing up to $m=\lfloor n/2\rfloor$ with the discount gives a bound
+$O(r/T)$ for this squared norm by \eqref{diag}. Split $P^n$ at
+$\lfloor n/2\rfloor$ and use Cauchy--Schwarz, also for odd $n$.
+Combining \eqref{point} and \eqref{mass} gives
+\[
+ \sum_{T/8\le n\le T}\sum_{j\in S}p_n(i,j)^2\le C_9
+ \quad(i\in S\cup\{0\}).
+\]
+These time intervals cover large times. Thus for $N\ge2$,
+\begin{equation}
+ A_N(i):=\sum_{n\ge0}e^{-n/N}\sum_{j\in S}p_n(i,j)^2
+ \le C_{10}\log(2N). \label{upper}
+\end{equation}
+Indeed, there are $O(\log(2N))$ intervals with $T\le8N$, and the
+others have summable weights $e^{-T/(8N)}$ uniformly in $N$.
+
+There is also a lower bound $A_N(0)\ge c_3\log N$ for large $N$.
+For each sufficiently large dyadic $r$ with $T=r^3\le N$,
+take the sites of $S$ in $(\eta r/2,\eta r]$. There are at least
+$c_4 r$ by positive asymptotic density. For each such $j$,
+\[
+ (d(j)G_T(0,j))^2\le
+ \left(\sum_{n\ge0}e^{-n/N}p_n(0,j)^2\right)
+ \left(\sum_{n\ge0}e^{-n(2/T-1/N)}\right).
+\]
+The left side is at least $c_5 r^2$ by \eqref{near}, and the last
+factor is at most $2T$. Each shell thus contributes at least a constant,
+and these spatial shells are disjoint.
+
+Let $I_n$ indicate a meeting on $S$ and $Z_N=\sum_{n\ge0}e^{-n/N}I_n$.
+By independence $\E Z_N=A_N(0)$. At a meeting the two walks restart
+independently from the common site. Summing over ordered pairs of times,
+\[
+ \E Z_N^2\le 2\,\E Z_N\sup_{i\in S} A_N(i).
+\]
+Here the extra discount at the earlier time is at most one.
+The second moment inequality now gives $\PP(Z_N\ge c_6\log N)\ge c_7>0$
+for all large $N$. The total number of meetings on $S$ dominates $Z_N$,
+so it is infinite with positive probability.
+
+\section*{Probability one}
+For completeness, a single walk is recurrent. Each tooth is finite
+and the successive horizontal steps form a simple random walk on $\Z$.
+Consequently the walk hits any fixed vertex almost surely.
+For any vertices $x,y$ of the same parity,
+\[
+ \|P^n(x,\cdot)-P^n(y,\cdot)\|_{\rm TV}\longrightarrow0 .
+\]
+Indeed $P^2(v,v)\ge1/3$, so $P^2=I/3+2Q/3$ for a stochastic matrix $Q$.
+The distributions at times $n$ and $n+2$ from $y$ differ by $o(1)$
+in total variation. Expand the powers of $P^2$ as mixtures of $Q^k$.
+The distance between a binomial law with parameters
+$\lfloor n/2\rfloor,2/3$ and its unit translate is its largest mass,
+which tends to zero by Stirling's formula. One extra binomial trial
+is a mixture of these laws. An extra step for odd $n$ contracts the distance.
+Telescope for any fixed even time difference. From $x$, condition on
+the first hit of $y$, which is finite and even. Truncate this time at a
+fixed bound, apply the preceding comparison, then let the bound grow.
+
+Let $h(x,y)$ be the probability of infinitely many meetings on the fixed
+set $S$ starting from $x,y$. This is a bounded harmonic function for
+$P\otimes P$. By the total variation comparison in each coordinate,
+$h$ is constant on pairs of even vertices and constant on pairs of odd
+vertices. The two constants agree by one step of harmonicity. Starting
+at $(0,0)$ on the base in each copy, the walks always have equal parity.
+Thus conditional probabilities of the event given the history are constant.
+They converge almost surely to its indicator by martingale convergence.
+The positive constant must be one. \hfill$\square$
+
+\paragraph{Source.} U. De Ambroggio, J. Ng, M. Nitzschner and C. Scali,
+\emph{On the phase transition for the number of collisions on comb graphs},
+\href{https://arxiv.org/abs/2609.05343v1}{arXiv:2609.05343v1},
+condition (1.7) and Section 4, following Theorem 4.1.
+\end{document}
