@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A sharp path bound for two-connected cubic acyclic digraphs}
+\author{Cl\'ement and Guyer, Conjecture 3.13}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $D$ be an acyclic orientation of a simple bridgeless connected
+cubic graph on $2n$ vertices, with unique source $s$ and unique sink
+$t$. The number of directed paths from $s$ to $t$ is at most
+$3^{n/2}+1$. Equality is possible for every even $n\ge2$.
+\end{theorem}
+This implies the two-vertex-connected statement in \cite{CG}.
+The argument uses a topological ordering of the original graph.
+
+\begin{proof}
+Each internal vertex is a split (one edge in, two out) or a merge
+(two in, one out). There are $n-1$ of each by degree balance.
+Choose a topological order maximizing the sum, over all cuts after
+proper nonempty prefixes, of the numbers of edges crossing the cuts.
+Call the crossing edges live. Their number is always at least two by
+bridgelessness. Assign to a live edge the number of paths from $s$
+to its tail, with value one at $s$. These positive counts are copied
+at a split and added at a merge. Write $S$ for the sum of live counts,
+$x$ for their maximum and $p+1$ for their number.
+
+The first internal vertex is a split by simplicity. We need one
+observation for a cut just before a split. If $p=1$ the two live
+counts are distinct. Indeed every maximal vertex of the prefix
+under directed reachability sends all its outgoing edges across the
+cut. If there are two such vertices, both are merges. At least one of
+them is not a predecessor of the next split, which has only one
+incoming edge. Move that merge to just after the split. This is a
+topological order since the merge had no successor in the prefix
+and no edge to the split. Delaying a merge across each intervening
+vertex increases the corresponding cut size by one, contradicting
+maximality. With only one maximal vertex, it is the last vertex of
+the prefix. It is a merge, since the preceding cut has size at least
+two and this cut has size two. The other live edge has its tail at a
+strict ancestor of the merge. Counts do not decrease along directed
+paths and strictly increase at a merge. This proves the observation.
+Also $S\ge4$ here, since the first split has occurred.
+
+Put $r=2/\sqrt3$. Just before each split define
+\[
+  \Phi=r^{p-1}\frac{S+x-1}{2}.
+\]
+Initially $p=2,S=3,x=1$, so $\Phi=\sqrt3$.
+Suppose a split copies a value $a\le x$ and there are $l$ merges
+before the next split. At the next cut the parameters are
+$S'=S+a$, $p'=p+1-l$ and some maximum $x'$. Write $D_0=S+x-1$.
+We claim that $\Phi'\le\sqrt3\,\Phi$.
+
+\begin{itemize}
+\item If $l=0$, then $x'=x$ and $D_0\ge2x$ because at least one
+additional live count is positive. Thus $S'+x'-1=D_0+a\le3D_0/2$.
+Use $3r/2=\sqrt3$.
+\item If $l=1$, the merge cannot use both new copies, since that
+would give parallel edges. Its output is thus the sum of two
+distinct pre-split edge counts. Consequently $x'\le2x$ and
+$x'\le S-(p-1)$, also allowing a surviving old maximum.
+For $p\ge2$ this gives
+\[
+ x'\le\min(2x,S-1)\le\tfrac23 D_0 .
+\]
+For $p=1$ the observation gives $x\ge(S+1)/2$, so
+\[
+ \frac{x'}{D_0}\le\frac{2S}{3S-1}\le\frac8{11}<\sqrt3-1 .
+\]
+In either case $S'+x'-1\le D_0+x'\le\sqrt3 D_0$ and $p'=p$.
+\item If $l\ge2$, then $x'\le S'-1$ because at least two live edges
+remain. Hence $S'+x'-1\le2(S'-1)\le2D_0$ and
+$r^{p'-p}\le1/r$. Use $2/r=\sqrt3$.
+\end{itemize}
+
+Just before the last split, $p\ge2$. Otherwise that split would
+produce three live edges, with no merge left before the sink. Its two
+outgoing edges would both go to the sink. This is impossible in a
+simple graph. All remaining merges preserve the sum, so the final
+path count minus one satisfies
+\[
+ S+a-1\le S+x-1=2r^{1-p}\Phi\le\sqrt3\,\Phi .
+\]
+There are $n-1$ splits counting the last one. Starting from $\sqrt3$
+gives the claimed upper bound.
+
+For $n=2k$ take $k$ disjoint ordered blocks of four vertices each.
+In each block use the three forward consecutive edges and the two
+forward edges of length two. Link the last vertex of each block to
+the first of the next, and add an edge from the first vertex overall
+to the last. The graph is simple and cubic, and its underlying graph
+has a Hamiltonian cycle, so it is two-vertex-connected. Each block
+has three paths between its ends. There are $3^k$ paths through
+the chain and one direct path.
+\end{proof}
+\begin{thebibliography}{1}
+\bibitem{CG}
+F. Cl\'ement and D. Guyer.
+\emph{Monotone Paths on Acyclic 3-Regular Graphs}.
+\href{https://arxiv.org/abs/2508.02108v1}{arXiv:2508.02108v1},
+Conjecture 3.13 and Example 3.14.
+\end{thebibliography}
+\end{document}
