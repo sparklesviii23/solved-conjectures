@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diam}{\operatorname{diam}}
+\title{A Cayley graph with no asymptotic spanning tree}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+A subtree $T$ of a graph $G$ is $R$-dense if every vertex of
+$G$ is at distance at most $R$ from $T$. It is $(d,D)$-injective
+if whenever $x,y\in V(T)$ have $d_G(x,y)\le d$, the unique
+tree path $T[x,y]$ has diameter at most $D$ in $G$. An asymptotic
+spanning tree as in \cite[Section 1.7]{G} allows a different
+subtree and different finite bounds $R,D$ for each positive
+integer $d$.
+
+\begin{theorem}
+Take the Cayley graph $G$ of
+\[
+  \Gamma=\Z^2*\Z=\langle a,b,c\mid ab=ba\rangle
+\]
+for the symmetric generating set $\{a^{\pm1},b^{\pm1},c^{\pm1}\}$.
+For $d=1$ there is no $R$-dense $(1,D)$-injective subtree for
+any finite $R,D$. Thus Problem 1.15 has a negative answer.
+\end{theorem}
+
+\begin{proof}
+Use edges given by right multiplication. Fix a vertex $v$.
+In $G-v$ the positive and negative $c$-rays from $v$ lie in
+different components. Indeed left translate $v$ to the identity.
+In a reduced free product normal form starting with a positive
+power of $c$, right multiplication by a generator preserves that
+property unless the path passes through the identity. To cancel
+the initial syllable, all later syllables must first disappear
+and then the exponent must pass through zero. The same holds for
+a negative initial power.
+
+The two vertices $vc^{\pm N}$ are at distance $N$ from $v$,
+by the exponent homomorphism to $\Z$. For $N>R$, density puts
+vertices of $T$ in both components, since a path of length at
+most $R$ from either selected vertex avoids $v$. Connectedness
+forces $v\in T$. This applies to every $v$, so $T$ is spanning.
+
+Suppose now that $T$ is $(1,D)$-injective. For any path
+$P=(v_0,\dots,v_l)$ in $G$, the union of the tree paths
+$T[v_{i-1},v_i]$ is connected and joins its endpoints. Therefore
+\[
+                 T[v_0,v_l]\subseteq N_D(P).
+                 \tag{1}
+\]
+Here each segment lies within distance $D$ of its initial vertex
+by the diameter condition. This uses only ambient diameter.
+
+Let $\pi:\Gamma\to\Z^2$ send $a,b$ to the coordinate vectors
+and $c$ to zero. This retraction is 1-Lipschitz for the grid
+metric. Identify the subgroup $\langle a,b\rangle$ with the
+grid. Take an integer $n>D$, and let $x=(-n,0)$ and $y=(n,0)$.
+One grid path $P_+$ joins them via $(-n,n)$ and $(n,n)$ along
+three sides of a rectangle. Another, $P_-$, uses $(-n,-n)$
+and $(n,-n)$.
+
+On $T[x,y]$ some vertex $w$ has $\pi(w)=(0,j)$, since the
+first coordinate changes in steps of size at most one. By (1)
+and the retraction, $(0,j)$ is within distance $D$ of each grid
+path. The vertical sides are at distance at least $n>D$. The
+two horizontal sides would require
+\[
+                       |j-n|\le D,\qquad |j+n|\le D .
+\]
+This is impossible for $n>D$.
+\end{proof}
+
+\section*{A criterion in the presence of a finite cut}
+
+The density argument extends to any finite generating set in
+this example, with a possible change in $d$.
+
+\begin{proposition}
+Let $G$ be a locally finite Cayley graph and suppose that deleting
+a finite vertex set $S$ leaves at least two infinite components.
+Then $G$ admits an asymptotic spanning tree if and only if it
+has a spanning tree with a uniform finite bound on tree distances
+between adjacent vertices of $G$.
+\end{proposition}
+\begin{proof}
+Put $s=\diam_G S$. Every connected $R$-dense subgraph meets
+every left translate of $S$. Indeed each of the two infinite
+components of the complement contains vertices more than $R$
+from the translate, by local finiteness. Density and connectedness
+give the assertion. As there is a translate through every vertex,
+each such subgraph is already $s$-dense.
+
+Apply the asymptotic property with $d=2s+1$. Extend its tree to
+a spanning tree by joining each missing vertex by one edge toward
+the original tree, decreasing distance by one. The chosen edges
+give paths of length at most $s$ to the original tree and create
+no cycle, since a vertex at maximal positive distance on a cycle
+would need two edges toward smaller distance. The attachment
+points of adjacent vertices have ambient distance at most $2s+1$.
+Their original tree path lies in a ball of radius $D$, so has
+length at most $|B_G(1,D)|-1$. Thus adjacent vertices have
+tree distance at most $2s+|B_G(1,D)|-1$. Conversely, a bound
+$L$ for adjacent vertices gives tree distance at most $Ld$ for
+vertices at ambient distance at most $d$, by concatenation.
+\end{proof}
+
+For the example, changing finite generating sets multiplies
+distances by bounded factors. A finite cut still exists: replace
+each edge of the new graph by an old path of length at most $M$
+for a common $M$. A new path outside the old ball of radius $M$
+cannot connect the two old $c$-rays, since its replacement avoids
+the identity. The two tails contain infinite connected subsets
+of the new complement by replacing successive old edges by new
+paths of uniformly bounded length sufficiently far out. If a
+bounded-stretch spanning tree existed in the new graph, its paths
+between old neighbors would have uniformly bounded new length
+and thus uniformly bounded old diameter. In (1) use these paths.
+For the coordinate-crossing step, replace each tree edge by an
+old path of length at most $M$. The resulting walk stays within
+an additional $M$ of both grid detours and again must cross the
+vertical axis. Taking a larger rectangle gives the same
+contradiction. The example has more than one end and gives no
+conclusion about the one-ended case.
+
+\begin{thebibliography}{9}
+\bibitem{G} A. Georgakopoulos, \emph{Asymptotic connectivity,
+hamiltonicity and toughness}, Section 1.7 and Problem 1.15,
+\href{https://arxiv.org/abs/2610.09992v1}{arXiv:2610.09992v1}.
+\end{thebibliography}
+\end{document}
