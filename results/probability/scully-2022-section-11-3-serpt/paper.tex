@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\begin{center}
+{\Large\bfseries A counterexample to the factor two bound for SERPT}\\[5pt]
+Ziv Scully, Section 11.3, page 151
+\end{center}
+
+\paragraph{Claim.}
+In an unlabeled, preemptive M/G/1 queue there is a size law of finite
+second moment and a load strictly below one such that
+\[
+               \E T_{\rm SERPT}>2\E T_{\rm Gittins}.
+\]
+In this example expected remaining size is nondecreasing in attained
+service. Thus the same example also applies to monotonic SERPT.
+
+\section*{1. Coordinates and queue formulas}
+Use arrival rate one and write $S$ for the service requirement. For
+attained service $a$, set
+\[
+ x=\E\min(S,a),\quad u=1-x,\quad
+ a=a(x),\quad p(x)=\Pr(S>a(x)),\quad \rho=\E S.
+\]
+A positive nonincreasing right-continuous $p$ on $[0,\rho)$ with
+$p(0)=1$ specifies the law by $a(x)=\int_0^x dt/p(t)$, setting
+$p(\rho)=0$. Indeed the integral of the resulting survival function up
+to $a(x)$ is $x$. A drop at $x$ gives an atom at $a(x)$.
+Put
+\[
+ \tau(x)=\tfrac12\E\min(S,a(x))^2=\int_0^x a(t)\,dt,\qquad
+ D(x)=\tau(x)+(1-x)a(x)=\int_0^x\frac{1-t}{p(t)}\,dt .
+\]
+The rank of shortest expected remaining processing time (SERPT) is
+$(\rho-x)/p(x)$. Smaller ranks have priority.
+
+We use two special cases of the SOAP mean response time formula
+\cite[Theorem 7.15(c), Lemma 7.17]{S}. Ranks are nondecreasing here.
+If rank increases strictly up to a completion at coordinate $x$, the
+conditional mean response time is
+\[
+                   \frac{\tau(x)}{(1-x)^2}+\frac{a(x)}{1-x}
+                   =\frac{D(x)}{(1-x)^2}.                        \tag{1}
+\]
+For a policy that orders successive stages by age and uses first
+come, first served within each stage, a completion at $A<x\le B$
+in the stage from $A$ to $B$ has conditional mean
+\[
+                   \frac{\tau(B)}{(1-A)(1-B)}+\frac{a(x)}{1-A}.
+                                                                    \tag{2}
+\]
+Indeed there are no recycled intervals. In (2) the relevant cutoffs
+for ranks strictly below and at most the worst rank are $A$ and $B$
+in work coordinates. In (1) both cutoffs are $x$. A rank jump at
+completion is excluded, since the job leaves before taking the new
+rank. These formulas use sharing at equal strictly increasing ranks.
+The stages refer only to attained service and are known to the
+scheduler. By Gittins optimality \cite[Chapter 16]{S}, the mean $C$
+for this stage policy is an upper bound on the Gittins mean.
+
+\section*{2. The size law}
+Take
+\[
+ r=1/16,\quad n=64,\quad \eta=\kappa=10^{-8},\quad
+ \delta=r^n,\quad \rho=1-\delta .
+\]
+There are $n$ stages, with stage $i$, $0\le i<n$, extending from
+$A=1-U$ to $B=1-rU$, where $U=r^i$. Write
+\[
+       v=(1-x)/U,\qquad d=\delta/U,\qquad p_i=\kappa^i.
+\]
+On each of the first $n-1$ stages, for $r<v\le1$, use
+\[
+ p(x)=p_i P(v),\qquad
+ P_0(v)=\frac{v-d}{1-d},\qquad P(v)=P_0(v)(1-\eta(1-v)).
+\]
+At $B$ survival drops to $\kappa p_i$. These are genuine drops since
+$d\le r^2$ and $P(r)>r/2$. On the final stage use $P=P_0$ with $d=r$.
+The final conditional tail is exponential, since its remaining mean
+is constant. All earlier endpoints have finite age, so the second
+moment is finite.
+
+Within an earlier stage the SERPT rank is
+$U(1-d)/(p_i(1-\eta(1-v)))$, strictly increasing with $x$.
+It jumps upward across each drop of survival since $\rho-x$ is
+continuous and positive there. On the final stage it is constant.
+Formula (1) therefore applies to every completion up to and including
+the atom at the end of stage $n-2$.
+
+\section*{3. Contributions from one stage}
+Let $K_i=p_iD(A)/U^2$. Then $K_0=0$ and, up to the start of the final
+stage,
+\[
+ K_{i+1}=\frac{\kappa}{r^2}
+ \left(K_i+\int_r^1\frac{v}{P(v)}\,dv\right),\qquad 0\le K_i<10^{-5}.
+\]
+The bound follows by induction from $P(v)\ge v/2$ on the earlier
+stages. For an earlier stage the contribution to $C$ from (2) is
+\[
+ C_i=\frac{1-\kappa}{r}
+      \left(K_i+\int_r^1\frac{v-r}{P(v)}\,dv\right)
+          +\int_r^1\frac{P(v)-\kappa}{P(v)}\,dv.                  \tag{3}
+\]
+Indeed the completion probability is $p_i(1-\kappa)$,
+$\tau(B)=\tau(A)+(B-A)a(A)+\int_A^B(B-t)/p(t)\,dt$, and the
+mean age increment on the completing jobs is obtained by integrating
+$(p(t)-p(B))/p(t)$ from $A$ to $B$.
+For the final stage substitute zero for $\kappa$ in (3) and use
+$P_0(v)=(v-r)/(1-r)$. Thus $C_{n-1}=K_{n-1}/r+1/r-1<16$.
+
+Let $\nu$ on $[r,1]$ have density $P'(v)$ and mass $P(r)-\kappa$ at
+$r$, the completion measure divided by $p_i$. By (1) the contribution
+to the SERPT mean is
+\[
+ M_i=\int_{[r,1]}\frac1{v^2}
+       \left(K_i+\int_v^1\frac{w}{P(w)}\,dw\right)\nu(dv).
+                                                                    \tag{4}
+\]
+Use reference expressions $C_*,M_*$ from (3),(4) with
+$K_i=\kappa=\eta=0$ and the same $d$. These are algebraic benchmarks
+only. No assumption about scheduling at tied ranks is made in them.
+With $L=\log((1-d)/(r-d))$, direct integration gives
+\begin{align*}
+ C_*&=1-r+\frac{1-d}{r}\big((1-r)-(r-d)L\big),\\
+ M_*&=(2/r-d/r^2)(1-r)-(1-d/r)^2 L .
+\end{align*}
+For the latter exchange the integrals in (4). The integral of
+$v^{-2}\nu_*(dv)$ on $[r,w]$ is
+$(2/r-d/r^2-1/w)/(1-d)$, including the endpoint mass.
+
+The following one-sided bounds keep the perturbations explicit.
+\[
+                        C_i<C_*+10^{-3},\qquad M_i>M_*-10^{-3}.
+\]
+For the first, $P\ge(1-\eta)P_0$ and
+$\int_r^1(v-r)/P_0(v)\,dv\le1$. The increase is at most
+$(10^{-5}+\eta/(1-\eta))/r$. For the second,
+$P\le P_0$ and $\nu\ge(1-\eta)\nu_*-\kappa\delta_r$ with $\delta_r$
+a unit point mass. Apply this last bound to the reference integrand
+which is smaller than the actual one. The loss is at most
+$\eta M_*+2\kappa/r^2$, with $M_*\le 2/r$.
+
+\section*{4. Strict separation}
+Subtracting gives
+\[
+ M_*-2C_*=-(1-r)(2+224d)+(1-16d)(1+14d)L .
+\]
+Here $L\ge\log16>2.77$, for example by taking the first three
+terms of $8\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$.
+For the first 62 stages $d\le r^3$, so the displayed expression
+exceeds $0.8$ by substitution of $r^3$ in the negative term and in
+$1-16d$, using $1+14d\ge1$. For the next stage $d=r^2$ the same
+bound with $r^2$ gives a value greater than $-1$.
+Discarding the nonnegative final SERPT contribution gives
+\[
+ \E T_{\rm SERPT}-2C>
+     62(0.8-0.003)-1-0.003-32>0 .
+\]
+The comparison with Gittins follows. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{S} Z. Scully, \emph{A New Toolbox for Scheduling Theory},
+Carnegie Mellon University, 2022, CMU-CS-22-132.
+\end{thebibliography}
+\end{document}
