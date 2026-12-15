@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\see}{c^{\rm see}_\ell}
+\newcommand{\infno}{\iota^1_\ell}
+\newcommand{\sets}{\mathcal S}
+\title{Seeing and inferring a robber's location:\\a graph labeling criterion for equality}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A three-label condition on finite auxiliary graphs characterizes when seeing a robber costs exactly as many cleaners as leaving at most one possible location. The condition uses only distances, contact between vertex sets, and covers of intersections. It admits a test by two linear feasibility problems or by propagation of signs. In the one-cleaner case with minimum degree at least two and girth at least $2\ell+3$, the only graph that permits inference with one cleaner is the cycle $C_{2\ell+3}$. It needs two cleaners for sight.
+\end{abstract}
+
+\section{The criterion}
+Fix a finite simple graph $G=(V,E)$ and an integer $\ell\ge1$. Write $\see$ for the least number of cleaners needed to see the robber and $\infno$ for the least number needed to leave at most one possible vertex. We use Definitions 9 and 10 and Open Problem 13 of \cite{bd}. The notation $\see$ avoids a change of prime convention in that text. The question concerns sight, not capture. We allow zero cleaners, with the adjustment for positive team sizes given below.
+
+Here is a test in terms of $G$. No robber or cleaner strategies occur in its conditions. For each integer $0\le k<|V|$, take all $k$-tuples $p\in V^k$, with repetitions allowed and with the empty tuple for $k=0$. Define
+\[
+ U_p=V\setminus\bigcup_{i=1}^k B_\ell(p_i).
+\]
+Call $p,q$ adjacent when $p_i=q_i$ or $p_iq_i\in E$ for each $i$. In particular $p$ is adjacent to itself. For $X\subseteq V$, let $N[X]$ denote the union of the closed one-neighborhoods of vertices of $X$.
+
+Build an auxiliary graph with vertices $(p,X)$ for $X\subseteq U_p$. Use the following two symmetric edge relations, allowing loops and allowing both relations on a pair.
+\begin{itemize}
+ \item A red edge joins $(p,X)$ to $(p,Y)$ if $N[X]\cap Y=\varnothing$.
+ \item A blue edge joins $(p,X)$ to $(q,Y)$ if $p,q$ are adjacent and
+ $X\cup Y\supseteq U_p\cap U_q$.
+\end{itemize}
+Call $(p,U_p)$ a full vertex. A labeling assigns $-1,0,1$ to the auxiliary vertices. It is admissible if all full vertices have label $1$, the sum on each red edge is nonpositive, and the sum on each blue edge is nonnegative. Count a loop twice at its vertex. An admissible labeling is restricted if it gives no label $1$ to a vertex $(p,\{v\})$.
+
+\begin{theorem}\label{criterion}
+The graphs with $\see=\infno$ are exactly those with the following property. For every $0\le k<|V|$, if the auxiliary graph admits an admissible labeling, it also admits a restricted labeling.
+\end{theorem}
+
+In particular the test does not need either number as input. For each graph in the test one may instead use real variables in $[-1,1]$ with the same edge and full vertex conditions. In the restricted test also require the singleton variables to be nonpositive. Taking signs, with zero kept as zero, preserves each inequality.
+
+\section{Proof by reversal}
+Initially every vertex outside the visibility balls contains gas. A step moves the cleaners, removes the gas in their new balls, and spreads the remaining gas by one edge outside those balls. Gas already present is retained during the spread. Inference is allowed immediately after a move before the spread, as in Figure 3 of \cite{bd}. Spreading cannot decrease the number of possible locations.
+
+For a finite sequence $p_0,\dots,p_s$ of adjacent tuples let $X_i$ be the set just after cleaning at $p_i$ and before spreading there. Then
+\begin{equation}\label{rec}
+ X_0=U_{p_0},\qquad
+ X_{i+1}=N[X_i]\cap U_{p_i}\cap U_{p_{i+1}}.
+\end{equation}
+The initial spread would have no effect. Say that a set at $p$ is reachable if it is the final $X_s$ of such a sequence ending at $p$. A sequence forces sight exactly when this set is empty. Until sight occurs there is only one possible observation history, so a sequence suffices. Equivalently, if every prefix of an infinite sequence leaves gas, the finite branching tree of avoiding robber histories has an infinite branch.
+
+\begin{lemma}\label{touch}
+Suppose no empty set is reachable with $k$ cleaners. If $X$ is reachable at $p$ and $Y$ at $q$, then
+\begin{align}
+ p=q &\ \Longrightarrow\ N[X]\cap Y\ne\varnothing,\label{touch1}\\
+ p,q\text{ adjacent} &\ \Longrightarrow\
+ N[X]\cap N[Y]\cap U_p\cap U_q\ne\varnothing.\label{touch2}
+\end{align}
+\end{lemma}
+\begin{proof}
+A sequence $p_0,\ldots,p_s$ with at least one move leaves gas exactly when there exist vertices
+\[
+ v_i\in U_{p_{i-1}}\cap U_{p_i}\quad(1\le i\le s),
+ \qquad v_{i+1}\in N[v_i]\quad(1\le i<s).
+\]
+The possible last vertices $v_s$ form $X_s$ by \eqref{rec}. In particular this description reverses with the sequence.
+
+For \eqref{touch1} join the first sequence to the reverse of the second, identifying their common endpoint $p$. A surviving history must have consecutive locations in $X$ and $Y$ at the join. If either sequence has no move, its set is $U_p$ and the conclusion follows from nonemptiness. For \eqref{touch2} insert a single move from $p$ to $q$ between the two sequences. A vertex at this move must lie in both invisible sets and touch a possible location on each side. On a side with no move it already lies in the relevant invisible set. The hypothesis gives a surviving history in each construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+In any admissible labeling all reachable sets have label $1$. Indeed the initial sets are full. From label $1$ at $(p,X)$ a red edge forces label $-1$ at $(p,U_p\setminus N[X])$. A blue edge then forces label $1$ at
+\[
+ (q,N[X]\cap U_p\cap U_q)
+\]
+for each adjacent $q$. This is precisely \eqref{rec}. The empty set has a red loop and cannot have label $1$. Hence an admissible labeling implies $k<\see$, and a restricted one implies $k<\infno$.
+
+Conversely, suppose $k<\see$. Give $(p,S)$ label $1$ if $S$ contains a reachable set at $p$. Give it label $-1$ if some reachable set $X$ at $p$ has $N[X]\cap S=\varnothing$. Give it label zero otherwise. The first two rules do not conflict by \eqref{touch1}. All full vertices are positive. Every red neighbor of a positive vertex is negative.
+
+If $(p,S)$ is negative, take a witnessing reachable $X$ at $p$. For every blue neighbor $(q,T)$,
+\[
+ N[X]\cap U_p\cap U_q\subseteq T .
+\]
+This left side is reachable by \eqref{rec}, so $(q,T)$ is positive. Thus every edge condition holds. When $k<\infno$ no reachable set has size at most one, so this labeling is restricted. This proves that the two feasibility conditions are equivalent to $k<\see$ and $k<\infno$, respectively. Since $\infno\le\see\le |V|$, the criterion follows.
+\end{proof}
+
+The proof also gives an alternative test. Start by marking each full vertex positive. Mark red neighbors of positive vertices negative and blue neighbors of negative vertices positive until no mark can be added. If a vertex receives both marks, no labeling exists. Otherwise assign zero to the unmarked vertices. This satisfies the conditions, and the restricted test fails exactly when a positive singleton was forced or the unrestricted test failed. The graph has at most $|V|^k 2^{|V|}$ vertices for $|V|\ge1$, so this is a finite characterization with exponential size in general. With a convention requiring at least one cleaner, simply start the tests at $k=1$. The empty graph can be handled directly.
+
+\section{A structural consequence for one cleaner}
+\begin{corollary}
+Let $G$ be a nonempty finite graph of minimum degree at least two and girth at least $2\ell+3$. Then $\infno=1$ if and only if $G=C_{2\ell+3}$. On this cycle $\see=2$. In particular, among all cycles the two parameters differ exactly on $C_{2\ell+3}$.
+\end{corollary}
+\begin{proof}
+For adjacent distinct vertices $p,q$, the ball union $B_\ell(p)\cup B_\ell(q)$ consists of two rooted trees of depth $\ell$ joined by $pq$. The trees are formed by nonbacktracking paths starting away from the central edge. A repetition, identification or extra edge would give a cycle of length at most $2\ell+2$. Each nonterminal vertex in either tree has a child by minimum degree, including the roots.
+
+After a move $p\to q$ from a fully gaseous invisible set, the gas occupies the complement of this union before spreading. Every vertex of $B_\ell(p)\setminus B_\ell(q)$ is a depth-$\ell$ leaf on the $p$ side. It has a neighbor outside the union by minimum degree. Thus spreading restores all gas outside $B_\ell(q)$. The same restoration is immediate for a stationary move. By induction this holds after every spread.
+
+Inference by one cleaner therefore requires a union of this form missing at most one vertex. An initial placement or a stationary move meeting the bound also gives such an edge by choosing any neighbor. At least one vertex is missing, by the external neighbor property. If only one vertex $w$ is missing, every leaf on both sides is adjacent to $w$. Two leaves on one side would form with $w$ and their tree path a cycle of length at most $2\ell+2$. Hence each side has just one leaf and is a path. No interior vertex of the trees can see $w$ by an edge, since that would place $w$ in the union. This forces exactly $C_{2\ell+3}$.
+
+Conversely one move on that cycle leaves one possible location and sight is impossible with one cleaner by restoration. Two cleaners can sweep the cycle by starting together, leaving one fixed and walking the other around the cycle. Gas cannot pass the stationary cleaner or cross the moving ball, as follows also by \eqref{rec} on the path left after deleting the stationary ball. Smaller cycles can be cleaned by one initial ball or the union of two consecutive balls. On larger cycles inference needs at least two cleaners and the same two-cleaner sweep suffices.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{bd} B.~Ba\v{s}i\'c, A.~Davies, A.~D\v{z}uklevski, S.~Gvozdi\'c and Y.~Mogge, \emph{Seeing is not believing in limited visibility cops and robbers}, \href{https://arxiv.org/abs/2507.00941v1}{arXiv:2507.00941v1} (2025), Definitions 9 and 10, Figure 3, Open Problem 13.
+\end{thebibliography}
+\end{document}
