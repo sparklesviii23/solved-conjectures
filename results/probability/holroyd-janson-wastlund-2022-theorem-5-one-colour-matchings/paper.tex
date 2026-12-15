@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{center}
+{\Large\bfseries A threshold for one-colour minimal matchings on the line}\\[5pt]
+Holroyd, Janson and W\"astlund, question after Theorem 5
+\end{center}
+
+\paragraph{Result.}
+Fix a finite $\gamma<1$. Almost surely the number of
+$\gamma$-minimal one-colour matchings of a rate-one Poisson
+process on the line is
+\[
+             \begin{cases}
+                1,&\gamma\le 1/2,\\
+                2,&1/2<\gamma<1 .
+              \end{cases}
+\]
+In the second range both matchings are locally finite. The
+assertion is for each fixed exponent. It does not impose
+translation invariance on the matchings.
+
+We use the source's Theorem 1 (every minimal matching is perfect
+almost surely), Theorem 5(ii) (existence), and Proposition 9
+(uniqueness on finite sets). A perfect matching is minimal
+when each finite collection of its edges has minimum total
+cost on its endpoints. Write $f(t)=t^\gamma$ for $\gamma>0$,
+$f(t)=\log t$ for $\gamma=0$, and $f(t)=-t^\gamma$ for
+$\gamma<0$. These functions are strictly increasing and strictly
+concave. Write $H(I)$ for the minimum perfect matching cost
+on a consecutive even block $I$ of points, with $H(\varnothing)=0$.
+
+Index points in increasing order and let $G_i$ be the gap
+between points $i$ and $i+1$. We work with two-sided independent
+unit exponential gaps, anchoring a point at zero. This suffices
+for almost sure conclusions about the relative configuration.
+In the ordinary Poisson process indexed about the origin just
+the gap containing the origin instead has density $t e^{-t}$,
+independent of the other gaps, by the independent exponential
+waiting times to either side. The two gap laws are equivalent.
+
+\section*{1. A persistence property}
+Two edges cannot interlace. Replacing interlacing edges by the
+two separate ones shortens both. Consequently the points strictly
+inside an edge are paired internally. If nested edges have
+lengths $L>l$, comparing with the separate pairing gives
+\[
+             f(L)+f(l)\le 2f((L-l)/2),\qquad L>3l .             \tag{1}
+\]
+The two separate lengths sum to $L-l$ and concavity gives the
+first inequality. Strict increase gives the second.
+
+Suppose the optimal matching on a block $[a,b]$ of point
+locations pairs $a$ with $b$. On passing to \emph{any} larger even block, every edge
+strictly inside $(a,b)$ persists. Here is a direct proof.
+Let $s_1<\cdots<s_{2m}$ be the points of the old block with
+new partners outside it. Their number is even. If zero,
+finite uniqueness suffices. Otherwise let $U$ be the cost
+of the new edges internal to the old block and $A$ the old
+optimal interior cost. Pairing successive escaping points gives
+\[
+           f(b-a)+A\le U+\sum_{j=1}^m f(s_{2j}-s_{2j-1}).        \tag{2}
+\]
+The first $h$ escaping points go to the left, with partners
+$l_1>\cdots>l_h$ in order. The last $k=2m-h$ go to the
+right, numbered from the right with partners $r_1<\cdots<r_k$.
+This follows from noninterlacing. We give a competitor using
+the old interior of cost $A$. It is enough by (2) to save
+at least $\sum_j f(s_{2j}-s_{2j-1})-f(b-a)$ on the
+escaping edges. The competitor need only be a matching.
+
+If there are left attachments, join $l_1$ to $a$ at no
+increase. Pair $l_{2j}$ with $l_{2j+1}$ whenever both exist.
+The saving for each pair is strictly greater than
+$f(s_{2j}-s_{2j-1})$, since
+\[
+        s_{2j}-l_{2j}>s_{2j}-s_{2j-1},\qquad
+        s_{2j+1}-l_{2j+1}>l_{2j}-l_{2j+1}.
+\]
+Make the reflected choices on the right, with the corresponding
+savings counted from the right. Complete the construction
+as follows.
+
+\begin{itemize}
+\item If $h,k$ are odd, the sole unaccounted term is
+$f(s_{h+1}-s_h)\le f(b-a)$. No more edges are needed.
+\item If $k=0$, join $l_h$ to $b$. With $u=s_h$, concavity
+bounds the increase by
+\[
+ f(b-l_h)-f(u-l_h)\le f(b-a)-f(u-a)
+                     \le f(b-a)-f(u-s_{h-1}).
+\]
+The case $h=0$ follows by reflection.
+\item If $h,k$ are positive and even, join $l_h$ to $r_k$.
+Put $u=s_h$, $v=s_{h+1}$. By diminishing increments of $f$,
+\[
+ f(r_k-l_h)-f(b-a)
+ \le f(u-l_h)-f(u-a)+f(r_k-v)-f(b-v).
+\]
+Indeed extend $[a,b]$ first to the left and then to the
+right, comparing each increment with the increment for the
+shorter interval $[a,u]$ or $[v,b]$. Thus the saving for
+this last pairing is at least $f(u-a)+f(b-v)-f(b-a)$.
+The two missing terms in the sum in (2) are at most
+$f(u-a)$ and $f(b-v)$, respectively.
+\end{itemize}
+In every case the competitor costs at most the new optimum.
+By finite uniqueness it agrees with that optimum. This
+proves persistence.
+
+\section*{2. A dichotomy by gaps}
+Call a gap clear if no even block split by the gap into two
+positive even sizes has its extreme points paired in its
+optimum. This is a measurable property of the gap sequence.
+In any finite optimal block with even counts on both sides
+of a clear gap there is no crossing of that gap. Otherwise
+the outermost edge crossing the gap encloses an optimal block
+with the same parity of counts, since the prefix and suffix
+outside this edge are internally matched. Conversely, if a
+gap is not clear, some witnessing block has an edge crossing
+the gap strictly inside the extreme pair, by parity. This
+inner crossing persists in all larger even blocks by Section 1.
+
+In a locally finite perfect noninterlacing matching there
+are uncovered gaps arbitrarily far in either direction.
+Indeed any edge has an outermost enclosing edge, counting
+itself, and the gaps just outside that edge are uncovered.
+Arbitrarily large compatible blocks can thus be taken around
+any finite block. In a locally infinite matching the same
+conclusion about compatible blocks holds: infinitely many
+edges cross one gap, hence every fixed gap, by local finiteness
+of the point set. Their nested endpoint blocks exhaust the
+line. These observations refer to crossings by matching edges,
+and a compatible block contains the partners of all its points.
+
+If a locally infinite minimal matching exists it is unique.
+Each of its edges is interior to a larger enclosing edge.
+Apply persistence in arbitrarily large compatible blocks of
+any other minimal matching. If the probability of a clear
+gap is zero, almost surely there are no clear gaps anywhere,
+so the persistent crossings exclude all locally finite matchings.
+By existence there is then exactly one matching.
+
+If the probability is positive, almost surely there are clear
+gaps of both index parities arbitrarily far in either direction,
+by ergodicity under the two-step shift. A locally infinite
+matching is impossible: among consecutive nested edges crossing
+a clear gap the left counts in the enclosed blocks alternate
+in parity. Between successive left endpoints the strictly
+intervening points are paired internally, by noninterlacing
+and consecutiveness of crossings. A block with even left
+count would contradict clarity.
+
+In a locally finite matching the parity of the crossing count
+flips at each point. For one parity of gap indices all clear
+gaps of that parity must be uncovered, by applying the
+finite-block observation between distant uncovered gaps.
+For each choice of parity, match optimally in the finite
+blocks between successive clear gaps of that parity. These
+blocks have even size. The optimum on any finite concatenation
+splits at the indicated gaps by clarity, hence agrees with
+the construction by uniqueness. It follows that the matching
+is minimal, since every finite collection of its edges is
+in such a concatenation. The two choices give distinct
+crossing parities and exhaust the possibilities. Moreover,
+for fixed endpoint parity the optimum of any finite interval
+agrees between any two such clear cuts in it with the
+corresponding infinite matching.
+
+\section*{3. Clear gaps for $1/2<\gamma<1$}
+For a finite optimal block vary one gap $t$. At points of
+differentiability the derivative of the cost is the sum of
+$f'$ over crossing edges, since this is a finite minimum.
+Equation (1) gives a geometric series starting at length at
+least $t$. Hence the derivative lies between zero and
+$C_\gamma t^{\gamma-1}$, also for all finite $\gamma<1$
+with the appropriate derivative constant. Each finite cost
+is locally Lipschitz on the positive gap axis. For positive
+$\gamma$ the cost change is therefore bounded by
+$C'_\gamma|t^\gamma-u^\gamma|$ on replacing $t$ by $u$.
+
+For any fixed signed sum $D$ of at most three such costs on
+subblocks of $n$ points, this implies
+\[
+ \PP\{|D-\E D|>s\}\le 2\exp[-c_\gamma\min(s^2/n,s)] .             \tag{3}
+\]
+Indeed expose the independent gaps successively. A centered
+Doob increment has absolute value bounded by
+$C(G_i^\gamma+\E G_i^\gamma)$, by integrating over a fresh
+copy of the changed gap and the future. The conditional
+exponential moment at a fixed small positive parameter is
+uniformly bounded for its absolute value. Taylor expansion
+and centering bound the conditional moment generating function
+by $\exp(C't^2)$ for $|t|$ small. Iteration and exponential
+Markov give (3).
+
+For a block of $n$ points let $I^\circ$ omit its extremes.
+The expectation of $H(I)-H(I^\circ)$ is at most
+$\E G_0^\gamma$, by stationarity and comparison with
+matching the first two points separately. If the extremes
+are paired, this difference equals their distance to power
+$\gamma$. The distance is at least $n/2$ except with probability
+$O(e^{-c n})$, by the exponential sum bound for large $n$.
+Thus (3) bounds the pairing probability by
+$C\exp(-c n^{2\gamma-1})$.
+
+Fix a gap. Uniformly over finite blocks containing it, the
+expected sum of costs of edges crossing it is bounded by a
+constant. Each possible crossing edge must pair the extremes
+of its own block. For size $j$ there are at most $j$ choices.
+Cauchy--Schwarz bounds the expected contribution per choice
+by $Cj^\gamma\exp(-c j^{2\gamma-1}/2)$, using the second
+moment of the distance to power $\gamma$. The sum converges.
+
+If the fixed gap splits $I$ into even pieces $I_1,I_2$, then
+\[
+ \E[H(I_1)+H(I_2)-H(I^\circ)]\le C .
+\]
+Indeed delete crossing edges in the optimum on $I$ and pair
+their endpoints separately on each side. Each new distance
+is bounded by the larger original length of the two incident
+edges since both original edges crossed the gap. This costs
+at most twice the sum just bounded. Use also the expectation
+bound for $H(I)-H(I^\circ)$.
+
+By (3) and the distance bound, the inequality
+\[
+ H(I_1)+H(I_2)\ \ge\ H(I^\circ)+
+                (\text{distance of extremes})^\gamma              \tag{4}
+\]
+has summable probabilities over all such blocks around this
+gap. Almost surely it holds for only finitely many of them.
+Increasing the gap leaves the left side unchanged, makes
+$H(I^\circ)$ nondecreasing and increases the last term without
+bound. Thus adding a sufficiently large integer to this gap
+makes (4) fail for every block. Pairing the extremes would
+require (4), so the gap becomes clear. Some fixed integer
+works on an event of positive probability by countability.
+The shifted exponential law is absolutely continuous with
+respect to the original law, so clarity has positive probability.
+
+\section*{4. No clear gaps for finite $\gamma\le 1/2$}
+Suppose instead the probability is positive. Write $M_0,M_1$
+for the two matchings constructed in Section 2, with even
+and odd clear cuts, respectively. They are measurable
+and equivariant under shifts by two indices. Let $D_i^j$
+be the sum of $f'$ of the lengths crossing gap $i$ in $M_j$.
+These sums are finite and bounded by $C_\gamma G_i^{\gamma-1}$
+by (1). When gap zero is clear, $D_0^0=0$ and $D_0^1>0$
+by parity.
+
+There exists a smooth bounded function $\psi$ of a finite
+window of gaps about zero, compactly supported in the positive
+orthant, such that
+\[
+                  m=\E[\psi(D_0^1-D_0^0)]>0.                    \tag{5}
+\]
+Indeed first restrict $G_0$ to a compact interval in
+$(0,\infty)$ on which clarity still has positive probability.
+On a slightly larger such interval the derivative difference
+is bounded. Approximate the restricted event indicator in
+$L^1$ by finite-window functions, using conditional expectations,
+then by smooth compactly supported functions under the
+finite-dimensional density. Cut off the central coordinate
+within the larger interval. This proves (5).
+
+Compare the optimum costs on the index blocks
+\[
+ B_0=[1,2n],\quad B_1=[2,2n+1],\qquad
+             Z_n=H(B_1)-H(B_0).
+\]
+Choose an even integer $b$ larger than twice the window radius
+plus two. At indices $i$ divisible by $b$ with the whole window
+in $[2,2n-1]$, let $\psi_i$ be the translate of $\psi$.
+Write $\partial_i$ for the gap derivative. Then
+\[
+       W_n=\frac1n\sum_i \psi_i\partial_i Z_n
+                    \ \longrightarrow\ 2m/b
+                    \quad\text{in probability}.                 \tag{6}
+\]
+In fact the analogous average using $D_i^1-D_i^0$ converges
+by the ergodic theorem for the $b$-step shift. On sites at
+least $R$ from the ends, the summands agree if for each
+parity there is a clear gap of that parity within distance
+$R-1$ on either side. The probability of failure tends to
+zero as $R$ grows. The two averages have uniformly bounded
+summands, by the support restriction on the central gap and
+(1). Bounding the expected absolute discrepancy and sending
+$n$ and then $R$ to infinity proves (6).
+
+For fixed $t>0$ perturb the selected gaps simultaneously,
+using the original windows, by
+\[
+       G_i(s)=G_i+s\psi_i/\sqrt n,\qquad 0\le s\le t .
+\]
+Other gaps are unchanged. We record why (6) continues to
+hold when evaluated on $G(s)$. For large $n$ each window
+map is one-to-one and onto on the positive orthant, since
+only the central coordinate changes, it remains increasing
+with derivative $1+O_t(n^{-1/2})$, and the map is the identity
+near the boundary and outside a compact set. The likelihood
+ratio with respect to the exponential product law on one
+window is $1+O_t(n^{-1/2})$ uniformly, by the density formula
+and the Jacobian. Its mean is one, so its second moment is
+$1+O_t(n^{-1})$. The windows are disjoint, hence the full
+second moment is bounded uniformly in $n$ and $s\le t$.
+Cauchy--Schwarz transfers convergence in probability to the
+perturbed sample. In this application $\psi_i(G(s))$ may
+be replaced by $\psi_i(G)$ at a uniformly vanishing cost
+in the average. Where either factor is nonzero the central
+gap stays in a fixed compact subinterval of $(0,\infty)$.
+
+Integrate the derivative on the segment. Finite optimal costs
+are locally Lipschitz and the optimizer is unique for almost
+every $s$ almost surely by absolute continuity and Fubini.
+Boundedness of the weighted summands gives convergence in
+$L^1$ of the integrated average by dominated convergence.
+Consequently
+\[
+    \frac{Z_n(G(t))-Z_n(G)}{\sqrt n}
+       =\int_0^t\frac1n\sum_i\psi_i(G)\partial_i Z_n(G(s))\,ds
+                 \ \longrightarrow\ 2tm/b                       \tag{7}
+\]
+in probability.
+
+On the other hand a matching of one block gives a matching
+of the other by replacing its sole missing endpoint and
+changing only the incident edge. Thus $|Z_n|$ is bounded
+by the range of $f$ on distances from the smaller of the
+two end gaps $G_1,G_{2n}$ to the total span of the points.
+For $0<\gamma\le1/2$ this gives
+$|Z_n|/\sqrt n\le\sqrt2+o_{\PP}(1)$ by the law of large
+numbers. For $\gamma=0$ the logarithm of the span and the
+logarithms of the end gaps give $o_{\PP}(1)$ after division
+by $\sqrt n$. For $\gamma<0$ the end gaps alone suffice.
+The same upper bounds in probability apply to $G(t)$ by
+the second moment argument. Taking $t$ fixed with
+$2tm/b>2\sqrt2$ contradicts (7), also at $\gamma=1/2$.
+Thus clarity has probability zero. Section 2 completes the proof.
+
+\paragraph{Source.}
+A. E. Holroyd, S. Janson and J. W\"astlund,
+\href{https://doi.org/10.1007/s00440-022-01151-y}
+{Minimal matchings of point processes}, Probability Theory
+and Related Fields 184 (2022), 571--611.
+\end{document}
