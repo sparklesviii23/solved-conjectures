@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\coext}{\operatorname{coext}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{Single-element coextensions of projective geometries\\
+and matchings of growing uniformity}
+\author{Hume, Conjecture 8.0.3 \quad / \quad 285}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{main}
+Fix a prime power $q\ge3$. Put $\nu_q=\prod_{j\ge1}(1-q^{-j})$.
+In the counting convention of [1],
+\[
+ \log_2\coext(\mathrm{PG}(n-1,q))=
+ \frac{q^{n^2}}{n!(q-1)^n}
+ \left(\frac{\nu_q}{\ln 2}
+ \left(\ln(q-1)-1+\frac1{q-1}\right)+o(1)\right).
+\]
+\end{theorem}
+
+The reduction to stable sets of spanning circuits is due to Hume [1].
+The key point here is to count \emph{all} matchings of a linear
+hypergraph when the logarithm of its degree is comparable to its
+uniformity. The proof uses natural logarithms and entropy in nats
+until the final conversion.
+
+\section{Matching estimate}
+
+A hypergraph is linear if two different edges have at most one common
+vertex. Write $Z$ for the number of matchings, including the empty one.
+
+\begin{theorem}\label{matching}
+Let $\cH$ be a simple linear $k$-uniform $D$-regular hypergraph on $N$
+vertices, along a sequence with $k\to\infty$, $\log N=O(k^2)$
+and $(\log D)/k\to a\in(0,\infty)$. Then
+\[
+ \frac{\log Z}{N}\longrightarrow
+ F(a):=\int_0^1(a+\log u)_+\,du=a-1+e^{-a},
+\]
+where $x_+=\max(x,0)$.
+\end{theorem}
+
+\subsection{Upper bound by conditional probabilities}
+
+Fix a feasible size $s\ge1$. Choose a uniform matching of size $s$,
+then put its edges in uniform random order $E_1,\ldots,E_s$.
+All quantities with index $i$ below, except the choice $E_i$ itself,
+are computed from the prefix of length $i-1$. Set
+\[
+ r_i=s-i+1,\qquad
+ q_i(e)=\PP(e\text{ is still to come}\mid E_1,\ldots,E_{i-1}).
+\]
+The next edge has conditional probability $q_i(e)/r_i$.
+If $Z_s$ counts these matchings, the entropy chain rule gives
+\[
+ \log Z_s=\sum_{i=1}^s\E L_i,\qquad L_i=\log(1/q_i(E_i)).
+\]
+Indeed, the entropy of the order contributes $\log(s!)$ on both sides
+before this cancellation.
+
+For each vertex $v$ and each edge $e$ define
+\[
+ h_i(v)=\PP(v\in E_i\mid E_1,\ldots,E_{i-1}),\qquad
+ m_i(e)=\PP(E_i\cap e\ne\varnothing\mid E_1,\ldots,E_{i-1}).
+\]
+Put $z_i(v)=\sum_{j<i}h_j(v)$ and $b_i(e)=\sum_{j<i}m_j(e)$.
+Since a vertex occurs at most once, $h_i(v)\le1/r_i$, and
+$\sum_v h_i(v)=k$. Linearity gives the exact identity
+\begin{equation}\label{overlap}
+ m_i(e)=\sum_{v\in e}h_i(v)-(k-1)q_i(e)/r_i.
+\end{equation}
+
+Write $A=(\log D)/k$, $g(z)=(A-z)_+$ and $\tau=1/k$.
+Call $e$ heavy at step $i$ if some $q_j(e)\ge\tau$ for $j\le i$.
+This includes edges that have since become impossible. We show that
+\begin{equation}\label{price}
+ \E L_i\le \E\sum_{v\in E_i} g(z_i(v))
+       +(k-1)\tau\sum_{j<i}1/r_j
+       +\log\left(1+\frac{N/k+s/\tau}{r_i}\right).
+\end{equation}
+
+First fix $e$. Let $B_i(e)$ say that the prefix avoids $e$, meaning
+that no previously chosen edge meets it. Then
+\[
+ \E[{\bf1}_{B_i(e)}\exp b_i(e)]\le1,
+\]
+by induction from $(1-m_j(e))\exp m_j(e)\le1$. In particular this
+bound applies with the smaller event $q_i(e)>0$.
+Consequently, by conditioning on the prefix and cancelling $q_i(e)$,
+\[
+ \E\exp(L_i+b_i(E_i)-kA)
+ \le \frac{|\cH|}{r_iD}=\frac{N}{kr_i},
+\]
+where $|\cH|=ND/k$ is the edge count.
+Second, the expected number of heavy edges at step $i$ is at most
+$s/\tau$. Indeed, on the event that the first crossing of $\tau$
+occurs at step $j$, the conditional probability of inclusion in the
+original matching is at least $\tau$. Sum over disjoint first crossings,
+then over edges. Thus
+\[
+ \E[{\bf1}_{\{E_i\ {\rm heavy}\}}\exp L_i]\le s/(\tau r_i),
+\]
+again by conditioning and cancelling.
+
+For a nonheavy choice, \eqref{overlap} implies
+\[
+ kA-b_i(E_i)\le\sum_{v\in E_i}g(z_i(v))+
+                     (k-1)\tau\sum_{j<i}1/r_j.
+\]
+Let $Y_i$ equal $L_i+b_i(E_i)-kA$ for a nonheavy choice and $L_i$
+otherwise. In both cases the displayed cost on the right, plus
+$(Y_i)_+$, bounds $L_i$. Using $\E(Y_i)_+\le\log(1+\E e^{Y_i})$
+proves \eqref{price}. The two error terms there sum to $o(N)$.
+In fact the double sum of $1/r_j$ is at most $s$, and, with
+$C=N/k+s/\tau\le2N$,
+\[
+ \sum_{r=1}^s\log(1+C/r)\le s\log(e(1+C/s))
+ \le (N/k)\log(e(1+2k)).
+\]
+The last inequality uses monotonicity in $s\le N/k$.
+
+It remains to charge the first term of \eqref{price} to the vertices.
+Use the function
+\[
+ f(z)=\int_0^\infty g(z+t)e^{-t}\,dt,\qquad f(0)=F(A).
+\]
+It satisfies $f'=f-g$, and $f'$ is bounded and Lipschitz uniformly for
+bounded $A$. For $0\le h\le1$ it follows that
+\[
+ h g(z)+(1-h)f(z+h)\le f(z)+O(h^2).
+\]
+Give each unused vertex potential $f(z_i(v))$ and each used vertex
+potential zero. At step $i$ an unused vertex contributes $g(z_i(v))$
+with probability $h_i(v)$, in which case its potential vanishes.
+Otherwise its argument increases by $h_i(v)$. The last inequality
+therefore telescopes in expectation. Since
+$\sum_{i,v}h_i(v)^2\le k\sum_{r=1}^s1/r=O(k\log(2N))=o(N)$,
+the total expected charge is at most $NF(A)+o(N)$. Here
+$N\ge1+(k-1)D$ by linearity. This gives the upper bound uniformly
+in $s$. Summing over at most $1+N/k$ sizes does not affect the limit.
+\subsection{Lower bound by independent marks}
+
+Fix $0<b<a$. Put
+\[
+ h=k^{-3},\quad \rho=1-h,\quad T=\lfloor b/h\rfloor,\quad
+ u_i=\rho^i,\quad D_i=D u_i^{k-1},\quad \epsilon=k^{-1}.
+\]
+All $D_i$, $0\le i\le T$, are at least $\exp(c k)$ for some $c>0$
+and sufficiently large $k$, since $\log u_T\to-b$.
+
+The process starts with $\cH$ and uses the subhypergraph induced on
+the surviving vertices. Before round $i$, starting at $i=0$, stop
+if some surviving degree is outside $(1\pm\epsilon)D_i$, where
+$(1\pm x)y$ means the interval $[(1-x)y,(1+x)y]$. After stopping,
+no more edges are taken. In each active round $i<T$, independently
+mark each current edge with probability
+\[
+ p_i=\frac{h}{(1+\epsilon)D_i}.
+\]
+Keep in the matching every marked edge meeting no other marked edge.
+Delete all vertices in marked edges, even in collisions. Independently
+for each vertex $v$ of current degree $d(v)$, also require a coin
+with success probability $\rho/(1-p_i)^{d(v)}$ for survival.
+This probability is at most one by $(1-p_i)^{d(v)}\ge 1-p_i d(v)$.
+Each current vertex thus survives the round with probability $\rho$.
+
+\paragraph{Degree control.}
+Condition on the current hypergraph and on the survival of $v$.
+This fixes the marks through $v$ to zero and the coin at $v$ to
+success. All other trials remain independent. For an edge through $v$,
+each of its $k-1$ other vertices has conditional survival probability
+$\rho/(1-p_i)$. These survivals within the edge are independent
+because linearity excludes any other edge through two of its vertices.
+Thus the conditional mean of the new degree at $v$ is
+\[
+ d(v)(\rho/(1-p_i))^{k-1}.
+\]
+
+Here are details of the concentration needed for this mean. Reveal
+the other trials one at a time and take conditional expectations of
+the new degree. The resulting martingale differences have absolute
+value at most $k$. A mark can affect at most $k$ edges through $v$,
+and a vertex coin at most one. At most $k d(v)(1+\epsilon)D_i$
+marks and $k d(v)$ coins matter. For a Bernoulli trial of parameter
+$p$ and change bound $L$, the conditional variance of its difference
+is at most $p(1-p)L^2$, by averaging over the independent future.
+The sum of these bounds is at most $C_0 k^3 D_i$ for an absolute
+constant $C_0$.
+
+For clarity, if the differences are $X_j$ and these deterministic
+variance bounds sum to $V$, then for $0\le\lambda\le1/k$,
+$\E\exp(\pm\lambda\sum X_j)\le\exp(\lambda^2 V)$.
+This follows by successive conditioning from $e^x\le1+x+x^2$
+on $[-1,1]$. Taking $\lambda=\min\{1/k,t/(2V)\}$ bounds the
+two-sided tail at $t$ by
+$2\exp(-\min\{t/(2k),t^2/(4V)\})$. For $t=k^{-6}D_i$ this is
+at most $2\exp(-c_1D_i/k^{15})$ with some $c_1>0$.
+
+A union bound over the $N$ vertices and $T$ rounds makes the
+probability of any such deviation at a surviving vertex $o(1)$,
+since $\log N=O(k^2)$. In the absence of deviations,
+$d(v)/D_i$ at a surviving vertex changes in a round by at most
+$O(k^{-6})$. Indeed, the mean multiplies this ratio by
+$(1-p_i)^{-(k-1)}=1+O(kp_i)$, and $D_i/D_{i+1}=1+O(kh)$.
+The accumulated error is $O(k^{-3})<\epsilon$, starting at ratio one.
+This proves by induction that an early stop has probability $o(1)$.
+
+\paragraph{Entropy of the retained edges.}
+Uniformly over rounds, the expected number of vertices present in an
+active round $i$ (counted as zero after stopping) is at least
+$N(u_i-o(1))$. For instance, continue after a stop by independent
+thinning with survival $\rho$ and then subtract at most $N$ times
+the stop probability. Conditional on an active round, each current
+edge is kept with probability at least
+\[
+ p_i(1-p_i)^{k(1+\epsilon)D_i}\ge p_i(1-kh).
+\]
+The lower degree bound now gives, for the set $M_i$ kept in round $i$,
+\[
+ \E |M_i|\ge(1-o(1))Nu_i h/k
+\]
+uniformly, since $u_i$ is bounded away from zero.
+
+For any particular outcome $(M_0,\ldots,M_{T-1})$, its probability is
+at most $\prod_i p_i^{|M_i|}$. Every specified kept edge must have
+its own mark in its specified round. These independent marks can
+all be generated in advance, even for edges that later disappear.
+The union $M$ is a matching, and given $M$, at most $T^{|M|}$ choices
+of its round labels are possible. Therefore
+\[
+ \log Z\ge H(M)\ge
+ \sum_{i<T}\E|M_i|\log(1/p_i) - (N/k)\log T.
+\]
+Now $k^{-1}\log(1/p_i)=a+\log u_i+o(1)$ uniformly, and
+$u_i-u_{i+1}=hu_i$. The resulting Riemann sum yields
+\[
+ \liminf \frac{\log Z}{N}\ge\int_{e^{-b}}^1(a+\log u)\,du.
+\]
+Letting $b\uparrow a$ proves the lower bound and Theorem~\ref{matching}.
+
+\clearpage
+\section{Projective geometries}
+
+Take the unordered projective bases as vertices. Each spanning circuit
+gives the edge of its $n+1$ bases obtained by omitting one point.
+Any two of those bases determine their union and hence the circuit,
+so the hypergraph is linear. For a fixed basis the extra point of a
+spanning circuit must have all coordinates nonzero. After factoring
+out scalar multiplication, the parameters are
+\[
+ k=n+1,\quad D=(q-1)^{n-1},\quad
+ N=\frac{|\mathrm{GL}(n,q)|}{n!(q-1)^n}
+   =\frac{q^{n^2}\prod_{j=1}^n(1-q^{-j})}{n!(q-1)^n}.
+\]
+Here $\log N=O(k^2)$ and $a=\ln(q-1)$.
+
+For completeness, the relation between the two counts can be seen
+directly from the circuit description in [1, Chapter 3]. By the dual
+of the linear subclass correspondence, a single-element coextension
+on the specified ground set is encoded by a family of circuits.
+Here the coextension raises the rank by one. Allowing a new loop
+in addition would change the count by one and leave the limit unchanged.
+In every restriction of nullity two it must contain at most one or
+all the circuits there, and every such family is allowed. A matching
+of spanning circuits alone satisfies the condition. Indeed, two
+distinct spanning circuits in such a restriction have union of size
+$n+2$, so they share a basis.
+
+Conversely, record all selected smaller circuits and a maximal matching
+among the selected spanning ones. For $n\ge q$, two different spanning
+circuits sharing a basis $B$ have a smaller circuit in their union.
+In coordinates on $B$, the two extra points have $n$ nonzero coordinate
+ratios in a set of size $q-1$. A linear combination cancelling at least
+two coordinates gives a dependence on at most $n$ points. Thus for
+any spanning circuit outside the matching that meets a matched edge
+in the hypergraph, its selection is equivalent to selection of this
+smaller circuit. This follows in both directions from the nullity-two
+condition on the union, since the matched circuit is selected.
+Every other spanning circuit outside the matching is excluded by
+maximality.
+
+Consequently $Z\le\coext\le Z2^S$ with $S$ the number of smaller
+circuits. An $m$-circuit, $3\le m\le n$, is obtained by taking
+$m-1$ independent points and one point with all coefficients nonzero
+in their span. This counts every such circuit $m$ times. Bounding
+the number of ordered choices of the first points by
+$(q^n/(q-1))^{m-1}$ gives
+\[
+ S\le \sum_{m=3}^n \frac{q^{n(m-1)}}{m!(q-1)}
+ =O\left(\frac{q^{n(n-1)}}{n!(q-1)}\right)=o(N).
+\]
+The preceding terms decrease by ratios at most $n/q^n$ backwards.
+Apply Theorem~\ref{matching}, use $\prod_{j=1}^n(1-q^{-j})\to\nu_q$,
+and divide by $\ln2$. This proves Theorem~\ref{main}.
+
+\bigskip
+\noindent [1] Shayla Redlin Hume,
+\href{https://uwspace.uwaterloo.ca/bitstreams/1f9d04c8-605a-4bab-8fa4-a1b65cced5fd/download}{\emph{Enumerating matroid extensions}},
+PhD thesis, University of Waterloo, 2023. See Chapter 3, Conjecture
+8.0.3 and Lemma 8.4.1.
+\end{document}
