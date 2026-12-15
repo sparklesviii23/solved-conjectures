@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Om}{\Omega}
+\newcommand{\re}{\operatorname{Re}}
+\title{Continuous extension of each complex geodesic\\does not imply visibility}
+\author{Bracci and \"Okten, Question 3.7}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Put $\lambda=1/16$, $x_+=\max(x,0)$ and
+\[
+ R(z,w)=|z|^2+\lambda |1-z|^2|w|^2+(|w|^2-1)_+^2 .
+\]
+Then $\Om=\{(z,w)\in\mathbb C^2:R(z,w)<1\}$ is a bounded convex
+domain. It is not visible for the Kobayashi distance. Every complex
+geodesic $\D\to\Om$ extends continuously to $\overline{\D}$.
+\end{theorem}
+The distinction is between continuity for each disc and a uniform
+condition on a family of discs. We use the definitions of \cite{BO}.
+A complex geodesic is a holomorphic Kobayashi isometry from the disc.
+We use Lempert's left inverse theorem for bounded convex domains as
+stated in \cite[Section 2]{BO}.
+
+\section{Geometry and two continuous coordinates}
+The closed sublevel has $|z|\le1$ and $|w|\le\sqrt2$. On this cylinder
+consider the quadratic coefficient in the first two terms of $R$
+along a real line of direction $(a,b)$. With $u=1-z$, the coefficient
+is bounded below by
+\[
+ |a|^2+\lambda |u|^2 |b|^2 -4\lambda |w||a||u||b|
+ \ \ge\ (1-2\sqrt\lambda |w|)(|a|^2+\lambda |u|^2|b|^2).
+\]
+Here a nonnegative term $\lambda |w|^2|a|^2$ was dropped.
+The last term of $R$ is convex. This proves convexity. The gradient
+does not vanish on the level one, by convexity and $R(0,0)=0$.
+In particular the boundary is $C^{1,1}$ and has uniform interior tangent
+balls. Indeed the gradient is Lipschitz near the compact level and its
+length there is bounded below, so the quadratic upper Taylor estimate
+puts a sufficiently small ball on the inner normal inside the domain.
+
+The face $z=1$ contains the closed unit $w$-disc. For $0<r<1$, the
+map $\xi\mapsto(r,\xi)$ takes $\D$ into $\Om$ since
+$r^2+\lambda(1-r)^2<1$. Thus $(r,0)$ and $(r,1/2)$ stay a bounded
+Kobayashi distance apart. As $r\uparrow1$ they tend to distinct points
+and every joining geodesic segment escapes every compact subset:
+projection onto $z$ shows that the distance of $(r,0)$ from each such
+compact set tends to infinity. This proves failure of visibility.
+
+Fix a complex geodesic $f=(z,w)$ and now write $u=1-z$ and $W=uw$
+as functions on $\D$. Constants may depend on $f$. Write
+$\delta(x)=\operatorname{dist}(x,\partial\Om)$. We have
+\begin{equation}
+ c(1-|\xi|)\le\delta(f(\xi))\le C(1-|\xi|).
+ \label{eq:distance}
+\end{equation}
+For the lower bound apply Harnack's inequality to the distance from
+$f(\cdot)$ to any real supporting plane, then take the infimum.
+For the upper bound a point $x$ sufficiently near the boundary is on
+the inner normal at a nearest point. Join $f(0)$ to the center of the
+interior tangent ball of fixed radius $b$ there, then to $x$ inside the
+ball. The centers belong to a compact subset of $\Om$. This bounds
+$k_\Om(f(0),x)$ above by $C+\frac12\log(2b/\delta(x))$.
+Use $k_\Om(f(0),f(\xi))=\frac12\log((1+|\xi|)/(1-|\xi|))$.
+
+In the circle mean of $R\circ f$ about $\xi$ with radius
+$d=(1-|\xi|)/2$, the last summand is subharmonic and the first two
+are squared moduli. The Taylor coefficients give
+\[
+ d^2 (|z'(\xi)|^2+\lambda |W'(\xi)|^2)
+ \le 1-R(f(\xi))\le C(1-|\xi|).
+\]
+The last estimate follows from \eqref{eq:distance} and Lipschitz
+continuity. Hence $z,W$ extend with H\"older exponent $1/2$ to the
+closed disc. For example, for points a distance $s<1/2$ apart, move
+both radially inward by the factor $1-s$, integrate the derivative
+bound on those radii and on the segment between the new points.
+It remains to extend $w=W/u$ at any point with $z=1$.
+By rotation of the parameter take that point to be $1$.
+
+\section{A boundary identity from the left inverse}
+Let $g:\Om\to\D$ be a holomorphic left inverse and write
+$h=(h_1,h_2)=g'(f)$ as a row vector. Then $h f'=1$.
+Schwarz--Pick on complex line discs of radius $\delta(f(\xi))$ gives
+$\|h(\xi)\|\le(1-|\xi|^2)/\delta(f(\xi))$, so $h$ is bounded.
+Radial boundary values of $h,f$ exist almost everywhere by Fatou's
+theorem. The latter are on $\partial\Om$ by \eqref{eq:distance}.
+
+For $v\in\Om$ and $0\le s<1$, apply Schwarz--Pick between $0,\xi$
+to $G_s=g((1-s)f+sv)$. Differentiate
+$|G_s(\xi)-G_s(0)|^2\le|\xi|^2|1-\overline{G_s(0)}G_s(\xi)|^2$
+at $s=0$ from the right, where there is equality. This yields
+\[
+ \re\{\bar\xi h(\xi)(v-f(\xi))\}
+ \le (1-|\xi|^2)\re\{\bar\xi h(0)(v-f(0))\}.
+\]
+Thus at almost every $\zeta\in\T$ the covector $\bar\zeta h$ supports
+$\Om$ at $f(\zeta)$. By smoothness and $h f'=1$ in the disc, with the
+boundary uniqueness theorem for bounded holomorphic functions, we get
+a bounded scalar $\rho>0$ almost everywhere such that, writing
+$y=|w|^2$ on the boundary,
+\begin{align}
+ \bar\zeta h_1&=\rho(\bar z-\lambda\bar u y)=\rho A,
+ \label{eq:A}\\
+ \bar\zeta h_2w&=\rho y\{\lambda |u|^2+2(y-1)_+\}.
+ \label{eq:B}
+\end{align}
+Indeed the complex gradient of $R$ gives this normal and its norm is
+bounded below. The support statement holds simultaneously for all $v$
+by density.
+
+The function $A$ is H\"older continuous of exponent $1/2$ and $A(1)=1$.
+To see this, $\bar u y=|W|^2/u$, with value zero at $u=0$, is a
+Lipschitz function of $(u,W)$ on $|W|\le\sqrt2|u|$.
+For two nonzero denominators subtract the fractions using the larger
+denominator for the difference of the numerators. The remaining term
+is bounded by twice the difference of the denominators in modulus.
+
+We recall a local observation about boundary values. A bounded analytic
+function whose imaginary part has H\"older boundary values on an open
+arc extends H\"older continuously on smaller arcs, with any strictly
+smaller positive exponent. More generally the same holds for a
+holomorphic function whose imaginary part is the Poisson integral of an
+$L^1$ function H\"older on the arc. Cut off the boundary data smoothly
+inside the arc. The distant part of its Schwarz integral is analytic
+across a smaller arc. For the near part of exponent $\alpha\in(0,1)$,
+subtract the value at the singular point in the conjugate Poisson
+integral on the circle. Integrating over distances at most $2s$ gives
+$O(s^\alpha)$, and comparing translated data at separation $s$ on
+the rest gives $O(s^\alpha\log(2/s))$. This proves the assertion by
+the Schwarz formula, also with real and imaginary parts exchanged.
+
+On a short arc about $1$ choose the continuous argument of $\zeta A$
+and extend it by a cutoff to H\"older data on the circle. There is a
+nonvanishing holomorphic function $E$ on the disc, H\"older continuous
+and bounded away from zero on its closure, whose boundary argument on
+the shorter arc is this argument. Exponentiate a Schwarz integral
+multiplied by $i$, using the preceding observation. By \eqref{eq:A},
+$h_1/E$ has real boundary values there. It extends continuously and
+then analytically across that arc by reflection. It is nonnegative on
+the arc and is not identically zero. Hence $\rho$ has a H\"older
+representative near $1$, given by $(h_1/E)|E|/|A|$. Either
+$\rho(1)>0$ or $\rho(\zeta)=O(|1-\zeta|^2)$, as zeros of a
+nonnegative real analytic function on an arc have even order.
+\section{The exceptional point}
+By \eqref{eq:B}, $\bar\zeta h_2w$ is real and nonnegative. It has no
+Fourier modes below $-1$, so by conjugate symmetry it has none above
+$1$. It vanishes at $1$ in the continuous trigonometric representative:
+$u\to0$, $\rho,y$ are bounded, and $(y-1)_+^2\le 1-|z|^2\to0$.
+If it vanishes identically, then $w=0$ almost everywhere by
+\eqref{eq:B}, since $u$ is nonzero almost everywhere. In this case the
+claim follows. Otherwise the only possibility is
+\begin{equation}
+ \rho y\{\lambda |u|^2+2(y-1)_+\}=c_0 |1-\zeta|^2,\qquad
+ h_2(\xi)w(\xi)=-c_0(1-\xi)^2,\quad c_0>0.
+ \label{eq:key}
+\end{equation}
+The second identity holds in the disc by boundary uniqueness.
+The factor multiplying $\rho$ on the left tends to zero essentially
+at $1$. Thus the second alternative for $\rho$ is impossible.
+In particular $\rho$ is bounded below near $1$.
+
+Write $d=|1-\zeta|$. It follows that $(y-1)_+=O(d^2)$, since
+$2\rho (y-1)_+\le 2\rho y(y-1)_+\le c_0d^2$. The level equation $R=1$ gives
+\begin{equation}
+ 2\re u=|u|^2(1+\lambda y)+(y-1)_+^2
+       \le C(|u|^2+d^4).
+ \label{eq:re}
+\end{equation}
+The inequality extends by continuity. The following elementary
+boundary estimate is included to control tangential approaches.
+
+\begin{lemma}
+Suppose $U$ is analytic in the disc, H\"older continuous of exponent
+$1/2$ on the closure and $U(1)=0$. Write $v=\re U$ on the circle.
+If $v(e^{it})=O(|t|)$ near zero, then
+$U(e^{it})=O(|t|\log(2/|t|))$. If $v(e^{it})=O(|t|^{3/2})$, then
+\[
+ U(e^{it})=a(1-e^{it})+O(|t|^{3/2}\log(2/|t|)),\qquad
+ a=\int_{\T}\frac{2v(\eta)}{|1-\eta|^2}\,dm(\eta)
+\]
+where $m$ is normalized arc length.
+\end{lemma}
+\begin{proof}
+Use the Schwarz integral with kernel
+$K(\eta,\xi)=(\eta+\xi)/(\eta-\xi)$ and subtract its value at $1$.
+For the second assertion also subtract the linear term in $\xi-1$,
+since $\partial_\xi K(\eta,1)=-2/|1-\eta|^2$.
+Put $s=|t|$ and write $\eta=e^{ix}$, $-\pi<x\le\pi$.
+On $|x|>3s$ the difference in the first case is $O(s/|x|)$
+and the remainder in the second is $O(s^2/|x|^3)$. Integration against
+$v$ gives the stated bounds. On $|x|\le3s$ the subtracted terms
+contribute $O(s^p)$, with $p=1$ or $3/2$ respectively. For the
+boundary integral at $t$, the real part is $v(e^{it})$. In its
+conjugate principal value, on $|x-t|\le s^4$ subtract $v(e^{it})$
+by oddness of the cotangent kernel and use H\"older continuity to
+get $O(s^2)$. On the rest of the near arc the integral is
+$O(s^p\log(2/s))$. This proves both estimates.
+\end{proof}
+
+First $u=O(d^{1/2})$, so \eqref{eq:re} gives $\re u=O(d)$.
+The first estimate improves this to $u=O(d\log(2/d))$, whence
+$\re u=O(d^{3/2})$. The second estimate yields
+\[
+ u(\zeta)=a(1-\zeta)+O(d^{5/4}),\qquad a>0 ,
+\]
+where positivity follows from $\re u>0$ in the disc and the integral
+in the lemma. This also proves that $1$ is an isolated zero of $u$ on
+the circle. On the punctured arc $w=W/u$ is continuous, so the boundary
+identities there hold everywhere.
+
+For some $\beta>0$ we now have
+\[
+ y(\zeta)=\min\left(1,\frac{c_0}{\lambda a^2\rho(1)}\right)
+             +O(d^\beta).
+\]
+Indeed if $y\le1$ it equals $c_0d^2/(\lambda\rho|u|^2)$.
+If $y>1$ this ratio exceeds one and $y=1+O(d^2)$.
+The limit is strictly positive.
+Moreover $y$ with this assigned value is H\"older on a short arc.
+For points a separation $s$ apart let $d$ be the larger distance to $1$.
+If $s\ge d/2$ use the limit estimate. Otherwise use the smaller of
+$O(d^\beta)$ and $O(s^{1/2}/d)$, the latter by $w=W/u$,
+$|W|\le\sqrt2 |u|$ and $|u|\gtrsim d$ at both points.
+The smaller is $O(s^{\beta/(2+2\beta)})$ by interpolation.
+
+Finally \eqref{eq:key} shows $w$ has no zeros in $\D$ and
+\[
+ c_1|1-\xi|^2\le|w(\xi)|\le\sqrt2
+\]
+for a constant $c_1>0$, since $h_2$ is bounded. Consequently
+$\log |w|$ is the Poisson integral of its boundary values: use the
+Poisson formula on concentric discs and dominated convergence,
+as $|\log|w(re^{it})||\le C+2|\log|t||$ for $1/2\le r<1$ and
+$0<|t|\le\pi$. Its boundary values are H\"older near $1$ by the
+positive limit and the estimate for $y$. Apply the local observation
+of Section 2 to an analytic logarithm of $w$. It extends continuously
+there, which proves the desired continuity of $w$, without any
+restriction on the direction of approach. This completes the proof.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{BO} F. Bracci and A. Y. \"Okten.
+\emph{Some open questions and conjectures about visibility and iteration
+in bounded convex domains in $\mathbb C^N$}.
+\href{https://arxiv.org/abs/2507.19967v1}{arXiv:2507.19967v1},
+Sections 2 and 3, Question 3.7.
+\end{thebibliography}
+\end{document}
