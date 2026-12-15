@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Distinguishing adjacent vertices by ordering\\[2pt]
+properly colored edges}\\[6pt]
+Gorzkowska and Kwa\'sny, Conjecture 10
+\end{center}
+
+\paragraph{Theorem.}
+Let a finite connected simple graph have a fixed proper edge
+coloring. Some total edge order gives distinct incident color
+words at adjacent vertices unless the graph is a single edge or
+a cycle with just two alternating colors. These two cases are
+impossible.
+
+Assign distinct real numbers, called priorities, to the edges.
+Read each word in increasing priority. Its palette is its set of
+colors. Different palettes already give different words.
+
+\paragraph{Degree-two paths.}
+First note a repair that can be used at the end. Take the subgraph
+formed by all edges joining two vertices of degree two with equal
+palettes, omitting isolated vertices. Every component has one
+common palette of two colors. A cycle component would be the whole
+connected graph and would have alternating colors. Otherwise each
+component is a path. List the edges along such a path as
+$e_1,\ldots,e_s$, and include the remaining edge at each end as
+$e_0,e_{s+1}$ respectively. These boundary edges are distinct.
+If they were the same edge, it too would join two degree-two
+vertices with equal palettes and would belong to the component.
+
+Leave the two boundary priorities fixed. Choose fresh priorities
+for $e_1,\ldots,e_s$ strictly monotone from the priority of $e_0$
+to that of $e_{s+1}$. The edge colors alternate along this list,
+so consecutive vertices on the path have opposite words. Only
+vertices of this path change their words. Any edge from them to a
+vertex outside the path has different endpoint palettes. Thus these
+repairs can be made independently. Conversely, on a two-colored
+cycle, differing words at successive vertices would require
+successive priority comparisons around the cycle to have the same
+direction throughout, an impossibility. The single-edge obstruction
+is immediate.
+
+\paragraph{Removal of one color.}
+We prove the positive assertion by induction on the number of
+edges. An edgeless connected graph needs no comparisons. Otherwise
+choose a used color $c$ and remove its color class $M$, a matching.
+Write $H=G-M$, and call vertices covered by $M$ marked.
+Reserve disjoint open priority intervals for the different
+components of $H$, one interval per component.
+
+By induction order the edges in every component of $H$ other than
+a single edge or a two-colored cycle. For a single edge choose any
+priority in its interval. If neither endpoint were marked, $G$
+would itself be a single edge. If just one is marked, the final
+palettes differ. If both are marked, the degree-two repair applies.
+
+For a two-colored cycle with some marked and some unmarked vertices,
+choose a direction around it. At each marked vertex require the
+incoming cycle edge to precede the outgoing one. At each unmarked
+vertex require the reverse. These inequalities are consistent.
+Their constraint graph on the edges is a cycle with both comparison
+directions, hence has no directed cycle. Take a topological order.
+Consecutive vertices of the same marking status now have different
+cycle words. Opposite marking statuses give different final palettes.
+A two-colored cycle with no marked vertex would be the excluded
+whole graph.
+
+\paragraph{Fully marked two-colored cycles.}
+For each such cycle choose a vertex called its center, with no
+edge of $M$ joining two centers. To see that this is possible,
+associate to each cycle the set of its incident matching edges.
+Any $h$ cycles have at least $4h$ vertices and thus at least $2h$
+distinct incident matching edges. Hall's theorem gives distinct
+representatives. Choose one endpoint on each cycle of its
+representative. The matching property gives the required condition.
+
+In each such cycle write the vertices $v_0,\ldots,v_{m-1}$ in
+cyclic order with $v_0$ its center. Give the edges
+\[
+ v_0v_1,\ v_1v_2,\ \ldots,\ v_{m-2}v_{m-1},\ v_{m-1}v_0
+\]
+strictly increasing priorities. Adjacent noncenters have opposite
+cycle words. Require the matching edge at the center to have
+priority strictly between its two cycle priorities. At every
+noncenter require it to lie outside its two cycle priorities.
+This distinguishes the center from its neighbors by the position
+of $c$.
+
+\paragraph{Inserting the matching.}
+For each vertex $x$ of positive degree in $H$, let $I_x$ be
+the closed interval from its smallest to its largest priority in
+$H$, allowing a singleton. For each $xy\in M$ choose its priority
+independently, avoiding the finitely many priorities already used.
+\begin{itemize}
+\item If $x$ is a center, choose a priority strictly between the
+first and second edge priorities in its displayed cycle order.
+This is inside $I_x$ and outside $I_y$ if $I_y$ exists.
+Indeed if $y$ is in that same cycle it cannot be a cycle neighbor
+of $x$, by simplicity, so both of its cycle priorities are at
+least the second. Other components have disjoint intervals.
+Thus the edge at $y$ is first or last, whereas at $x$ it is
+strictly internal. There is at most one center on $xy$.
+
+\item If neither end is a center but one belongs to a fully marked
+two-colored cycle, the two intervals, when both exist, are disjoint.
+For different components this holds by construction. Within that
+cycle the ends are nonadjacent noncenters, whose intervals span
+disjoint consecutive pairs of priorities in the displayed order.
+Choose a priority strictly between the intervals. The new color is
+first at one end and last at the other. If only one interval exists,
+place the edge outside it. Then the final degrees differ.
+
+\item In the remaining case, if both intervals exist, their minima
+are distinct since $x,y$ have no common incident edge in $H$.
+Choose a priority strictly between the two minima. Color $c$ is
+first at exactly one end. If only one interval exists, any priority
+works. Two missing intervals would give the excluded single edge.
+\end{itemize}
+No matching edge can affect the insertion position at an endpoint
+of another matching edge. All distinctions obtained from unequal
+words in $H$ persist, since deleting $c$ from equal final words
+would give equal words in $H$. The special cycle conditions have
+been met, and the degree-two repairs finish the proof. \hfill$\square$
+
+\smallskip\noindent
+Source. A. Gorzkowska and J. Kwa\'sny, \emph{Distinguishing adjacent
+vertices by ordering edges}, 2026, Conjecture 10.
+\end{document}
