@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rect}[2]{K_{#1,#2}}
+\newcommand{\ccost}{\mathcal C}
+\newcommand{\dd}{D}
+\newcommand{\mass}{\mu}
+\title{At most 330 items in eleven adaptive quantitative tests\\
+\large Two defectives, after Karpelevitch, Sections 3.4 and 5}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each test returns the number of defectives in a chosen subset. There are exactly two defectives.
+A computer-assisted upper bound is given for the largest population $A(11)$ that permits identification
+in eleven tests in the worst case. The bound uses additive inequalities for unions of complete bipartite
+graphs and an exhaustive rejection of the first tests on 331 items. The proof uses the published
+small-budget bounds in the source preprint. The cases of 329 and 330 items remain undecided here.
+\end{abstract}
+
+\begin{theorem}
+In the noiseless adaptive model of \cite{K}, $328\le A(11)\le330$.
+\end{theorem}
+
+\section{States and imported bounds}
+The edges of a graph are the possible defective pairs. A strategy for a graph restricts to any
+subgraph. At a node, intersect the test with the remaining vertex set and follow the original
+branch. Thus an impossibility on 331 items rules out all larger populations.
+
+Write $[n,m]$ for $\rect{n}{m}$. An empty shore means an empty state. A list of rectangles
+denotes their vertex-disjoint union. If a test takes $a$ and $b$ vertices from the two shores,
+one component $[n,m]$ contributes
+\[
+  A=[a,b],\quad B=[n-a,m-b],\quad C=[a,m-b],\quad E=[n-a,b].
+\]
+The three children consist of all $A$'s, all $B$'s and the union of all $C$'s and $E$'s, respectively.
+The first two are called pure children. The last is the mixed child.
+
+The numerical inputs from \cite{K} are as follows.
+\begin{itemize}
+\item Theorem 3.1 gives $A(9)=112$ and $A(10)=192$.
+\item Theorem 3.2 and Table C.1 give the complete single-rectangle boundaries for one through
+eight tests. The array \texttt{tab} in \texttt{bound.cpp} gives the maximum longer shore for
+each shorter shore, with zero for an excluded size. The zero-test boundary is one edge.
+\item Proposition 3.4 gives the lower bound. Test 192 of 328 items. The two pure children
+are complete graphs on at most 192 vertices, and the supplement \cite{Z} supplies a ten-test
+strategy for the mixed child $[192,136]$.
+\end{itemize}
+For $n\ge m$, a necessary condition on $[n,m]$ at nine tests is
+\[
+                          \min(n,112)+m\le 192.
+\]
+Indeed, if it fails, truncate both shores to at most 112. Their sum still exceeds 192.
+Solvability of the truncated rectangle would give a ten-test strategy on this sum by
+testing one shore first. Both pure outcomes fit in nine tests, a contradiction.
+
+\section{Additive inequalities}
+Put $D=10^8$. A cost at level $k$ is a nonnegative integer function $w$ on rectangles, zero on
+empty rectangles. Extend $w$ by addition to lists. The required property is
+\[
+             F\text{ solvable in }k\text{ tests}\quad\Longrightarrow\quad w(F)\le D. \tag{1}
+\]
+Only rectangles with both shores at most 192 occur after the first test. Every child component
+is itself solvable if the corresponding child is solvable.
+
+One cost is $\lfloor Dnm/3^k\rfloor$, by the leaf count. Other initial costs use a list $H_k$.
+Start with $H_0=(1)$. Duplicate each entry of $H_{k-1}$ in order, and add $H_{k-1}$ to
+the first half of the resulting list, entry by entry. For example $H_2=(4,3,1,1)$.
+For $n\ge m$ and $t\ge1$ put
+\[
+       w_t([n,m])=\left\lfloor
+       \frac{D m(n-t)_+}{\sum_{h\in H_k}(h-t)_+}\right\rfloor
+\]
+when the denominator is positive.
+
+\begin{lemma}
+Each $w_t$ has property (1).
+\end{lemma}
+\begin{proof}
+Replace each rectangle by $m$ separate stars of width $n$. Each test can be pulled back to
+all copies of each vertex. The edge map is bijective, so this preserves solvability in the
+required direction. For a solvable list of stars, the sum of its largest $r$ widths is at most
+the sum of the first $r$ entries of $H_k$, padded by zeros. To see this, fix any $r$ stars.
+Each centre is inside or outside the test. Each star contributes to the mixed outcome and to
+at most one pure outcome. Apply induction to the three sublists. The mixed sum is at most
+the first $r$ entries of $H_{k-1}$ in sum. The two pure sums together are at most the $r$
+largest entries of two copies of $H_{k-1}$ in sum. This gives the recurrence above. At
+$k=0$ there is at most one edge. Taking the maximum over $r$ of the prefix sum minus $rt$
+proves the positive-part bound. Rounding each term down preserves (1).
+This is the star bound in \cite[Section 2.1 and Appendix A.1]{K}.
+\end{proof}
+\subsection*{Lifting costs one level}
+Let $w_i$ be costs at level $k-1$. Given nonnegative integers $x_i,y_i$ with
+$\sum_i(x_i+y_i)\le D$, put
+\[
+ P=\sum_i x_i w_i,\qquad M=\sum_i y_i w_i,\qquad U=D\sum_i x_i,\quad V=D\sum_i y_i .
+\]
+For each rectangle $T$ enumerate the splits $q=(A,B,C,E)$ above. Discard a split if any
+child component is excluded at level $k-1$, or if $w_i(C)+w_i(E)>D$ for any $i$.
+The remaining options form $Q(T)$. For these options define
+\[
+     f(q)=P(A)+P(B)+2\bigl(M(C)+M(E)\bigr).
+\]
+If $Q(T)$ is empty, the rectangle is impossible. Otherwise define
+\[
+       w(T)=\min\left(D+1,\left\lfloor
+                 \frac{\min_{q\in Q(T)} f(q)}{2D}\right\rfloor\right).          \tag{2}
+\]
+\begin{lemma}
+The exclusion rule and the cost in (2) are valid.
+\end{lemma}
+\begin{proof}
+A successful test on a list has one retained option for each component, by restriction.
+The total $P$ on either pure child is at most $U$. The total $M$ on the mixed child is at most
+$V$. Hence $\sum f(q)\le 2U+2V\le 2D^2$. The sum of the corresponding costs in (2)
+is at most $\sum f(q)/(2D)\le D$.
+\end{proof}
+Thus any single rectangle with some $w>D$ is excluded at the next step as well.
+At fixed longer shore the loop can stop at an impossibility, by restriction from each
+larger shorter shore. All $Q(T)$ can be stored up to complementation of the test on $T$,
+which exchanges $A,B$ and exchanges $C,E$. The costs and the exclusion checks in (2)
+are invariant under these exchanges.
+
+\section{Rejection of a whole list}
+For a list $F$, first reject any violation of (1). For each lifted row let
+\[
+     s=2D(D-w(F)),\qquad e(T,q)=f(q)-2D w(T).
+\]
+Every $e(T,q)$ is nonnegative, and the sum of these excesses for any successful test
+is at most $s$. This applies to every partial selection of options as well.
+If $X,Y,Z$ are the respective totals of $P,P,M$ on the three children, then
+\[
+  (U-X)+(U-Y)+2(V-Z)\le s,
+\]
+because $X+Y+2Z\ge 2Dw(F)$ and $U+V\le D^2$. All three deficits are nonnegative.
+In particular
+\[
+    U-s\le X,Y\le U,\qquad 2V-s\le 2Z\le 2V.                             \tag{3}
+\]
+
+The function \texttt{possible} implements a one-sided test. It returns false only
+when the list is impossible. Its search uses the following rules.
+\begin{enumerate}
+\item Keep options satisfying the individual excess bounds. Generate combinations with
+both orientations of each pure pair, except for one component whose orientation can be
+fixed by complementing the entire test. A pair of equal pure contributions needs only one orientation.
+\item During enumeration, a partial excess above its budget excludes all completions.
+For selected rows, add the minimum and maximum possible remaining contributions to each
+current total. Discard a branch if the resulting interval misses (3).
+\item For some lists of size four, enumerate two components at a time. Store the options
+for one pair sorted by $X$. For each option of the other pair, retrieve the interval of
+matches that makes the total $X$ satisfy (3). Check the other totals directly. The pair
+filters use only excess budgets and upper capacities, with nonnegative contributions.
+This join retains every successful combination up to global complementation.
+\item On a complete combination, check all three children against (1). Some children receive
+a further recursive test with one fewer test available. A refuted child excludes its parent
+combination. Exhaustion of all combinations refutes the list.
+\end{enumerate}
+The order of lists and their zero components have no effect. A repeated list can use its
+cached answer. Depth, list size, cost thresholds and limits on enumerated options can
+all stop the search early. In each such case the unchecked state is allowed to survive.
+Induction on $k$ now shows that no solvable list is refuted.
+
+\section{Finite computation}
+The input \texttt{costs.txt} specifies integers only. At level zero use just the edge count
+times $D$. For $k=1,\ldots,9$ the header gives $k$ and the number of rows. A zero row
+selects the mass bound. A negative entry $-t$ selects the star bound. A positive entry $r$
+precedes $r$ triples $(i,x_i,y_i)$ for (2), with zero-based row indices in the preceding
+level. Omitted multipliers are zero. The program checks the multiplier restrictions and
+reconstructs the costs. How the multipliers were found has no role in the inference.
+
+For 331 items let $n$ be the larger side of the first test. The complete-graph bound
+leaves exactly $166\le n\le192$. For each $n$, put $m=331-n$. The mixed outcome requires
+a ten-test strategy on $[n,m]$. The program enumerates every next split
+$\lceil n/2\rceil\le a\le n$, $0\le b\le m$, up to complementation. It checks all four
+nine-test components and the costs of the mixed pair. Each remaining split must pass
+the list check on all three nine-test children.
+
+The first recursive pass expands lists of at most four components. The second pass
+rechecks the survivors with lists of up to eight components at levels seven and above.
+Both passes use the same costs. Level four is tested only by costs and the single-component
+bounds. At most sixteen component slots occur in a cost sum. Costs are checked to be
+at most $D+1$, so those sums fit in signed 32-bit integers. The scaled products and
+aggregate bounds use signed 64-bit integers. Each $P$ or $M$ contribution is at most
+$D(D+1)$, and even $100D(D+1)$ is below $2^{63}$.
+
+Run \texttt{sh replay.sh} with a C++17 compiler. The initial cost tests retain 155
+splits. The two recursive passes together retain none, as recorded in
+\texttt{verified-upper.txt}. Thus every first test on 331 items fails. This gives
+the stated upper bound. No existence of a strategy follows from surviving a cost test.
+\hfill$\square$
+
+\begin{thebibliography}{2}
+\bibitem{K} F. Karpelevitch, \emph{Certified exact bounds for adaptive quantitative group
+testing with two defectives}, \href{https://arxiv.org/abs/2609.38489v1}{arXiv:2609.38489v1} (2026).
+\bibitem{Z} F. Karpelevitch, finite evidence for \cite{K}, version 1.0.0,
+\href{https://doi.org/10.5281/zenodo.23006289}{doi:10.5281/zenodo.23006289}.
+\end{thebibliography}
+\end{document}
