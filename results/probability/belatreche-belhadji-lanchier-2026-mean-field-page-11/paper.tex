@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\title{A stationary distribution for a finite two-type mean-field chain\\
+\large The conjecture on page 11 of Belatreche, Belhadji and Lanchier}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Occupation times of a single excursion reduce the nonlinear stationary
+equation to a scalar condition. A maximum principle for the cumulative
+type imbalance bounds the occupation times by two geometric sums.
+This proves the proposed sufficient condition for every finite capacity
+and every nonnegative conversion rate.
+\end{abstract}
+
+\section{Equation and claim}
+For an integer $N\ge1$ use the state space
+$E=\{(i,j)\in\mathbb Z_{\ge0}^2:i+j\le N\}$. The rates
+$\phi_1,\phi_2,\lambda_1,\lambda_2,\gamma$ are finite and nonnegative.
+At a nonzero state the off-diagonal entries of the generator are
+\[
+\begin{array}{c|c}
+\text{destination}&\text{rate}\\ \hline
+(i+1,j)&i\phi_1+j\phi_2\ \text{if } i+j<N\\
+(i-1,j+1)&\gamma i\\
+(i-1,j)&i\\
+(i,j-1)&j
+\end{array}
+\]
+with invalid transitions omitted. For a probability row vector $u$ the
+only exit from $0=(0,0)$ goes to $e=(1,0)$ at rate
+$L(u)=\sum_{(i,j)\in E}(\lambda_1 i+\lambda_2 j)u_{ij}$.
+Diagonals make the row sums zero. Write $Q(u)$ for this generator.
+Set $G_m(z)=1+z+\cdots+z^{m-1}$ for $m\ge1$ and
+$\Lambda_{ab}=\lambda_a G_N(\phi_b)$.
+
+\begin{theorem}
+If $\Lambda_{11}>1$ and $\Lambda_{22}>1$, then for every $\gamma\ge0$
+there is a probability vector $u$ with $uQ(u)=0$ and $u_{00}<1$.
+\end{theorem}
+The claim concerns the mean-field stationary equation. No conclusion
+about the spatial process or convergence of trajectories is required.
+
+\section{Reduction to an excursion}
+Make $0$ absorbing and start the chain at $e$. Let $m_{ij}$ denote its
+expected time in $(i,j)\ne0$ before absorption. These expectations are
+finite. From every nonzero state a path of at most $N$ downward steps
+has positive probability and the state space is finite. Thus the
+number of jumps has a geometric tail on blocks of $N$ jumps, and all
+mean holding times are bounded. For a function $F$ let
+$\E[F]=\sum_{(i,j)\ne0}m_{ij}F(i,j)$. This is an integral with respect
+to occupation times, without normalization.
+With $Q^0$ the absorbing generator,
+\begin{equation}\label{balance}
+ \E[Q^0 F]=F(0)-F(e).
+\end{equation}
+This follows by integrating the finite-state generator identity up to
+absorption, or by the transient matrix inverse.
+
+Put $M=\sum m_{ij}$ and $R=\E[\lambda_1 i+\lambda_2 j]$.
+For any stationary solution with positive mass outside zero the
+nonzero coordinates must equal $c\,m_{ij}$ with $c=u_{00}L(u)>0$,
+by invertibility of the transient block and its sole input at $e$.
+Then $L(u)=cR$ and $u_{00}=1/R$. Conversely, if $R>1$,
+\begin{equation}\label{solution}
+ u_{00}=1/R,\qquad
+ u_{ij}=(1-1/R)m_{ij}/M\quad(i+j>0)
+\end{equation}
+satisfies every nonzero balance equation and hence the zero equation
+by the row sums. Thus $R>1$ is necessary and sufficient.
+
+\section{A comparison of levels}
+Write $K=i+j$ and for $1\le k\le N$ set
+\[
+ b_k=\E[i\one_{\{K=k\}}],\qquad
+ c_k=\E[j\one_{\{K=k\}}],\qquad s_k=b_k+c_k.
+\]
+Use \eqref{balance} with the indicators of $\{K\ge1\}$ and
+$\{K\ge k+1\}$. The downward and upward fluxes give
+\begin{equation}\label{flux}
+ s_1=1,\qquad s_{k+1}=\phi_1 b_k+\phi_2 c_k\quad(1\le k<N).
+\end{equation}
+Define
+\[
+ A_0=0,\quad A_k=\sum_{\ell=1}^k(\gamma b_\ell-c_\ell),
+ \qquad \rho=\gamma/(1+\gamma),\qquad \delta=\phi_2-\phi_1.
+\]
+Using $F=j$ gives $A_N=0$. Each increment satisfies
+\begin{equation}\label{incr}
+ A_k-A_{k-1}=(1+\gamma)(\rho s_k-c_k).
+\end{equation}
+For $k<N$, use $F=j\one_{\{K\le k\}}$. The change strictly due to
+conversion and loss of type two within the cutoff contributes $A_k$.
+Upward exits subtract $\E[j(i\phi_1+j\phi_2)\one_{\{K=k\}}]$.
+Downward entrances contribute $k c_{k+1}$ because at level $k+1$
+one has $ij+j(j-1)=kj$. Thus
+\begin{equation}\label{type}
+ k c_{k+1}=\E[j(i\phi_1+j\phi_2)\one_{\{K=k\}}]-A_k .
+\end{equation}
+
+Suppose $s_k>0$ and put $p_k=c_k/s_k$.
+Let $V_k$ be the variance of $j/k$ under the occupation measure
+conditioned on $K=k$. Subtracting $p_k$ times \eqref{flux} from
+\eqref{type} divided by $k$ gives
+\begin{equation}\label{var}
+ c_{k+1}-p_k s_{k+1}=\delta s_k V_k-A_k/k.
+\end{equation}
+Indeed, on this level the total upward rate is
+$k(\phi_1+\delta j/k)$, and the difference is a covariance term.
+
+If $\delta\ge0$, then $A_k\ge0$ for every $k$. Otherwise take the
+first occurrence of a negative global minimum. It is at $1\le k<N$.
+The strict decrease there implies $c_k>\rho s_k$, so $s_k>0$ and
+$p_k>\rho$. Equation \eqref{var} gives
+$c_{k+1}>p_k s_{k+1}\ge\rho s_{k+1}$, forcing another strict decrease
+by \eqref{incr}, a contradiction. When $\delta\le0$, a first positive
+global maximum would give $c_k<\rho s_k$, hence $s_k>0$, and then
+$c_{k+1}<p_k s_{k+1}\le\rho s_{k+1}$. This forces another increase.
+Thus $A_k\le0$ in this case. No ratio is used at an unvisited level.
+
+Define
+\[
+ h_k=\frac{\delta\,\E[ij\one_{\{K=k\}}]+A_k}{k}
+ \qquad(1\le k<N).
+\]
+The sign of $h_k$ is nonnegative for $\delta\ge0$ and nonpositive
+for $\delta\le0$. Equations \eqref{flux} and \eqref{type} become
+\[
+ b_{k+1}=\phi_1 b_k+h_k,\qquad
+ c_{k+1}=\phi_2 c_k-h_k .
+\]
+Let $B=\sum b_k$, $C=\sum c_k$. Iterating and adding yields
+\begin{equation}\label{mainineq}
+ \frac{B}{G_N(\phi_1)}+\frac{C}{G_N(\phi_2)}
+ =1+\sum_{k=1}^{N-1} h_k
+ \left(\frac{G_{N-k}(\phi_1)}{G_N(\phi_1)}
+       -\frac{G_{N-k}(\phi_2)}{G_N(\phi_2)}\right)\ge1.
+\end{equation}
+In fact $G_{N-k}(z)/G_N(z)$ decreases weakly on $[0,\infty)$.
+For $0\le x\le y$, cross multiplication leaves a sum of
+$x^a y^b-y^a x^b\ge0$ with $0\le a<N-k\le b<N$.
+Every summand in \eqref{mainineq} is therefore nonnegative.
+For $N=1$ the sum is empty.
+
+Since $B+C\ge s_1=1$, the strict assumptions now give
+\[
+ R=\lambda_1 B+\lambda_2 C>
+ B/G_N(\phi_1)+C/G_N(\phi_2)\ge1 .
+\]
+Equation \eqref{solution} proves the theorem.
+\hfill$\square$
+
+\section{Other threshold checks}
+For completeness, \eqref{flux} gives
+$B+C\le G_N(\max(\phi_1,\phi_2))$.
+Thus if all four $\Lambda_{ab}<1$, then $R<1$ and the zero state is
+the only stationary probability law. Moreover $C=\gamma B$ since
+$A_N=0$. As $\gamma\to0$, $C\to0$ by the uniform bound. Induction in
+\eqref{flux} gives $s_k\to\phi_1^{k-1}$, so $R\to\Lambda_{11}$.
+As $\gamma\to\infty$, $B\to0$ and the same argument gives
+$R\to\Lambda_{22}$. These limits decide the strict cases away from
+equality at the respective endpoints.
+
+\paragraph{Source.} K. Belatreche, L. Belhadji and N. Lanchier,
+\emph{The contact process with social clusters and asymptomatic states}
+(2026), Section 2, especially the conjecture on p.~11.
+\end{document}
