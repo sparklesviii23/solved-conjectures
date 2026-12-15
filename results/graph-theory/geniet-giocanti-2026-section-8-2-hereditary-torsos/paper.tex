@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\bn}{\operatorname{bn}}
+\title{Hereditary torso classes do not bound the basis number}
+\author{Geniet and Giocanti, Section 8.2 \quad / \quad 297}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There are connected finite simple graphs of unbounded basis number
+with tree-decompositions of adhesion at most two in which every
+torso is complete bipartite. Every bag has nonempty margin, and no
+bag is contained in another. The hereditary class of complete
+bipartite graphs, with empty sides allowed, has basis number at
+most four.
+\end{theorem}
+
+We use the ordinary tree-decomposition and torso definitions of
+[1, Section 2.3]. In particular a torso completes the intersection
+with each adjacent bag to a clique. The extra conditions for a
+\emph{sane} decomposition in that section are separate. The
+counterexample concerns the hereditary replacement in the stated
+Theorem 1.6 of [1].
+
+\paragraph{The hereditary class.}
+The basis number is the least possible maximum number of uses of
+an edge in a cycle basis over $\mathbb F_2$. Taking induced subgraphs
+of complete bipartite graphs keeps them complete bipartite, possibly
+with an empty side. For $K_{s,t}$ with both sides nonempty, order
+each side. Use all squares formed by two consecutive vertices on
+one side and two consecutive vertices on the other. The
+$(s-1)(t-1)$ squares are independent. In any nonempty sum,
+choose the lexicographically least pair $(i,j)$ of starting
+indices used. The edge from row $i$ to column $j$ occurs just
+once because any other contributing square would start earlier.
+The number of squares equals $st-s-t+1$, the dimension of the cycle
+space. Each edge occurs at most four times. An empty side gives
+no cycles.
+
+\paragraph{Bipartite graphs with large basis number.}
+For each integer $g\ge4$ there is a connected bipartite graph
+$H=(A,B;E)$ of girth at least $g$ with $m=|E|\ge2v$,
+where $v=|A|+|B|$. To see this, take two sets of size $N$
+and each possible cross edge independently with probability
+$p=N^{-1+1/(2g)}$. The expected number of edges is
+$N^{1+1/(2g)}$. The expected number of cycles of length less
+than $g$ is at most
+\[
+       \sum_{j=3}^{g-1}(2N)^j p^j=O_g(N^{1/2}).
+\]
+For large $N$ some outcome has over $4N$ edges even after
+subtracting the number of short cycles. Delete one edge of
+each such cycle that remains. Some connected component has at
+least twice as many edges as vertices, as required.
+
+Any cycle basis of $H$ has $m-v+1$ members, each using at least
+$g$ edges. Counting edge occurrences as in [1, Lemma 8.1] gives
+\[
+               \bn(H)\ \ge\ \frac{g(m-v+1)}{m}\ \ge\ g/2 .
+\]
+
+\paragraph{The decomposition.}
+For each missing cross pair $a\in A$, $b\in B$, $ab\notin E$,
+introduce a distinct vertex $w_{ab}$ adjacent only to $a$.
+Call the resulting graph $G$. No new edge is in a cycle, so
+$\bn(G)=\bn(H)$.
+
+Use a star as the decomposition tree with root bag $A\cup B$
+and one leaf bag $\{a,b,w_{ab}\}$ for each missing cross pair.
+Every vertex and every edge is covered. Each old vertex occurs
+in the root and some of its leaves. Each new vertex occurs just
+in its own leaf. These occurrences are connected. Each leaf
+adhesion is $\{a,b\}$. No containment of bags occurs, since
+each leaf has its own new vertex and the root has more than two
+old vertices.
+
+The root torso completes exactly the missing cross pairs, giving
+$K_{|A|,|B|}$. In each leaf the real edge $aw_{ab}$ and the
+added edge $ab$ give $K_{1,2}$. Thus the parameters of the
+proposed bound can be fixed at $b=4$ and $k=2$, while $g$ is
+arbitrary. This proves the theorem. \hfill$\square$
+
+\paragraph{Scope.}
+The obstruction is that the leaf need not supply a path between
+the two adhesion vertices. Its margin is connected, but $b$ in
+the adhesion $\{a,b\}$ has no neighbor in the margin. Removing
+$b$ from this leaf is legal and removes a fill edge in the root
+torso without removing a root vertex. A hereditary class need
+not survive such an edge deletion. The construction leaves open
+the variant requiring the supplied decomposition to be sane.
+
+\smallskip\noindent
+[1] C. Geniet and U. Giocanti,
+\href{https://arxiv.org/abs/2601.05195v1}{Basis Number of Graphs
+Excluding Minors}, Theorem 1.6, Section 2.3 and the question in
+Section 8.2. Index V1363.
+\end{document}
