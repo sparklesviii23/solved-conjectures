@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\OG}{\operatorname{OG}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\inl}{\operatorname{in}}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\R}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\title{A positive counting rule for equivariant Schubert products on
+$\OG(n,2n+1)$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The objects counted here consist of a subset, a set of positive roots
+and a monomial subject to a finite list of exclusions. Each missing
+root gives a choice of a simple root. A finite integer coloring test
+constructs the exclusions. A faster implementation uses the equivalent
+leading monomial test. The proof degenerates an incidence scheme over
+the upper unipotent group in spin coordinates. This gives a positive
+combinatorial rule in the sense of a finite count for Problem 8.1
+of Robichaux, Yadav and Yong. The rule can require large lists.
+No bound of polynomial time for testing the objects is asserted.
+\end{abstract}
+
+\section{Conventions}
+Let $Y=\OG(n,2n+1)$ be the variety of maximal isotropic $n$-planes
+for a nonsingular symmetric form over $\CC$. Use the diagonal torus
+with weights in the order $t_n,\ldots,t_1,0,-t_1,\ldots,-t_n$ and let
+$\gamma_1=t_1$, $\gamma_i=t_i-t_{i-1}$ for $i>1$.
+Write $\xi_\lambda$ for the opposite Schubert class of complex
+codimension $|\lambda|$. The desired coefficients are defined by
+\[
+  \xi_\lambda\xi_\mu=\sum_\nu O_{\lambda\mu}^{\nu}\xi_\nu
+  \quad\text{in }H_T^*(Y;\ZZ).
+\]
+The problem is discussed in \cite[Section 8]{R} and \cite[p.~43]{E}.
+
+Identify a subset $I\subseteq[n]$ with the strict partition obtained
+by listing its elements in decreasing order. Write $I\preceq J$ for
+containment of the corresponding diagrams, that is, componentwise
+inequality after padding with zeros. Write $w(I)=\sum_{i\in I}i$,
+$\ell(I)=\#I$, $m=n(n+1)/2$ and $N=n^2$.
+Put $d=w(\lambda)+w(\mu)-w(\nu)$. Return zero if $d<0$,
+$\lambda\npreceq\nu$ or $\mu\npreceq\nu$. In all other cases use the
+following rule.
+
+\section{The counting rule}
+Letters commute. A word is thus an exponent vector with nonnegative
+integer entries. The first $2^n$ letters are $x_I$, one per subset
+in order of increasing $\sum_{i\in I}2^{i-1}$. The remaining $N$ letters
+are $z_\beta$, one for each positive root in the ordered list $\R$.
+For $i=1,\ldots,n$ take $t_i$, followed by all $t_i-t_j$ for
+$1\le j<i$ in increasing $j$, followed by all $t_i+t_j$ in the same
+order. Use the following positive heights, extended additively to words:
+\[
+ \htg(x_I)=m+1-w(I),\qquad \htg(z_{t_i})=i,\qquad
+ \htg(z_{t_i\pm t_j})=i\pm j.
+\]
+Compare words lexicographically on their exponent vectors, with larger
+exponent at the first differing position meaning larger word.
+
+\subsection{Pairs of lists}
+Construct pairs $(L,R)$ of lists of words. Repeated entries count
+with multiplicity. For clarity the instructions use tags $+$ and $-$.
+Read a formal equality by putting positive terms on their own side
+and negative terms on the other side. Thus the lists themselves have
+only ordinary words. A factor 2 makes two copies. Products of lists
+take all pairs and multiply their tags. No simplification of repeated
+terms is needed.
+
+Use basis symbols $e_I$ to keep track of positions in an array, and put
+$X=\sum_I x_I e_I$. Define the following operations on a position:
+\begin{itemize}
+\item $P$ keeps the subset and attaches tag $(-1)^{\ell(I)}$.
+\item $a_i$ removes $i$ if present, with tag
+$(-1)^{\#\{j\in I:j<i\}}$. It gives no term if $i$ is absent.
+\item $b_i$ inserts $i$ if absent with the same tag rule.
+It gives no term if $i$ is present.
+\end{itemize}
+In a product of operations the rightmost acts first.
+Use three families of pairs.
+\begin{enumerate}
+\item Set $x_I=0$ whenever $\lambda\npreceq I$ or $I\npreceq\nu$.
+Here zero denotes the empty list.
+\item Take every pair of positions in the following array equality:
+\begin{equation}\label{spin}
+ PX\otimes PX+
+ 2\sum_{i=1}^n(a_iX\otimes b_iX+b_iX\otimes a_iX)=X\otimes X .
+\end{equation}
+The entry at $(I,J)$ of a tensor is the product of its two entries.
+\item Start with $X$ and, for each $\beta$ in the specified order,
+replace the current array $X'$ by
+\[
+ X'+z_\beta D_\beta X',\quad
+ D_{t_i}=a_iP,\quad D_{t_i-t_j}=a_i b_j,\quad D_{t_i+t_j}=a_i a_j .
+\]
+Call the final array $X''$. Take $X''_I=0$ whenever $\mu\npreceq I$.
+\end{enumerate}
+All terms of any pair have the same height. Empty pairs may be dropped.
+
+\subsection{Coloring and exclusions}
+Here is a test using only finite sets, nonnegative integers and comparisons.
+At a height $h$ let $W_h$ be all words of height $h$ and let $q=\#W_h$.
+Form the pairs at height $h$ by multiplying both lists of each original
+pair by every common word that brings it to height $h$.
+Let $B$ be the maximum of 1 and the total size of the two lists of
+any original pair. Put $C=q!\,B^q$.
+
+A word $u\in W_h$ passes if there is a coloring $c:W_h\to\{0,\ldots,2C\}$
+satisfying the following requirements.
+\begin{enumerate}
+\item All words smaller than $u$ have color $C$, and $c(u)>C$.
+\item For every pair $(L,R)$ at height $h$,
+\begin{equation}\label{balance}
+ \sum_{v\in L}c(v)+\#R\cdot C
+ =
+ \sum_{v\in R}c(v)+\#L\cdot C.
+\end{equation}
+\end{enumerate}
+Colorings determine eligibility only. Do not count different colorings
+of the same word.
+
+Record in $\B$ the minimal failures under divisibility, using this finite
+stopping rule. Start with $D$ the largest original height, or 1 if
+larger. Test all words through height $2D$. If no minimal failure has
+height in $(D,2D]$, stop. Otherwise double $D$ and repeat. A word
+already divisible by a failure need not be tested.
+
+\subsection{Objects and weights}
+For each subset $I$ and $d$-element subset $J\subseteq\R$, erase
+$x_I$ and all $z_\beta$ with $\beta\notin J$ from each word of $\B$.
+Let $\B_{I,J}$ be the resulting list of words in the remaining letters.
+If it includes the empty word, skip the pair. Otherwise take all words
+$u$ in the remaining letters divisible by no word in $\B_{I,J}$.
+For each remaining letter one can bound its exponent in $u$ strictly
+below the least pure power of that letter in $\B_{I,J}$.
+Existence of the powers is proved below.
+
+\begin{theorem}\label{count}
+The rule terminates, and
+\[
+ \boxed{\displaystyle
+ O_{\lambda\mu}^{\nu}=\sum_{(I,J,u)}\prod_{\beta\in J}\beta .}
+\]
+To count the coefficient of a given simple-root monomial, decorate
+each $\beta\in J$ by choosing one occurrence in the following list:
+\[
+ t_i:\ [1,i],\qquad
+ t_i-t_j:\ [j+1,i],\qquad
+ t_i+t_j:\ [1,i]\ \sqcup\ [1,j].
+\]
+The intervals list integers. A choice $h$ contributes $\gamma_h$.
+Count each decorated object with the required multiplicities once.
+\end{theorem}
+In particular all final contributions have positive sign. The same
+index occurring twice in the disjoint union gives two choices.
+
+\subsection{Example}
+For $n=2,\lambda=\mu=(2),\nu=(2,1)$ abbreviate the four root letters
+in order by $a,b,c,e$ and the subset letters in order by
+$x_\varnothing,x_1,x_2,x_{21}$. The minimal exclusions are
+\[
+ x_\varnothing,\quad x_1,\quad x_2 b,\quad x_2 c,\quad x_{21}b^2 .
+\]
+For example, after removing $x_\varnothing,x_1$, the moving relations
+have leading words $x_2 b,x_2 c$. Their overlap gives
+$x_{21}b^2$ as its leading word. The surviving letter $x_I$ must
+be $x_{21}$, and $J=\{t_2\}$. The words are $1,b$, giving
+$2t_2=2\gamma_1+2\gamma_2$.
+\section{Why the finite test works}
+Replace the letters by indeterminates over $\CC$. A pair $(L,R)$
+represents the polynomial $\sum_{u\in L}u-\sum_{v\in R}v$.
+Let $\I$ be the ideal generated by the original pairs, and take its
+lexicographic initial ideal. The positive height grading is homogeneous
+on every pair. In particular for the moving pairs each application of
+$D_\beta$ lowers $w(I)$ by $\htg(z_\beta)$ when it sends $e_I$ to a
+nonzero entry, so the input letter times the added root letter has
+the height of the output position. In \eqref{spin} the insertions and
+removals preserve the sum of the two partition sizes $w$.
+
+\begin{lemma}
+The minimal failures in the rule are the minimal monomial generators
+of $\inl(\I)$.
+\end{lemma}
+\begin{proof}
+At height $h$, the translated pairs span exactly the vector space of
+polynomials of this height in $\I$. In its coefficient matrix the
+column of $u$ is a leading column in descending word order if and
+only if a row combination has leading word $u$. This also detects
+every multiple of a leading word by homogeneity. The column is not
+leading precisely when it is a linear combination of the columns of
+larger words. Equivalently a null vector has zero entries at all smaller
+words and a nonzero entry at $u$.
+All the matrices are integral. If this dependence exists, express
+the column using independent larger columns. Choose an invertible
+square minor of those columns, use Cramer's rule, and clear the
+determinant. The coefficients, including the one at $u$, have absolute
+value at most $q!B^q$ by the determinant expansion. For a zero column
+use a unit vector. Make the entry at $u$ positive and add $C$ to
+each coordinate. This gives exactly \eqref{balance} and the required
+colors. Conversely subtracting $C$ from each color gives the dependence.
+
+The minimal failures are finite by Dickson's lemma. To justify the
+stopping test, select a homogeneous polynomial in $\I$ for each
+minimal failure through height $D$ with that leading word, and include
+the original nonzero generators as well. If a pair of selected
+polynomials has a nonzero reduced remainder of its $S$-polynomial,
+that remainder lies in $\I$ and its leading word is divisible by none
+of the selected leading words. Its height is at most $2D$, since the
+height of the least common multiple is at most the sum and reduction
+preserves height. A new minimal failure must then have height in
+$(D,2D]$. In the absence of such a failure Buchberger's criterion gives
+a Gr\"obner basis. Thus an early stop is valid, and doubling terminates.
+\end{proof}
+
+This lemma permits a direct implementation by exact polynomial
+reduction, without enumerating colorings. The proof of positivity
+below identifies the counted words with multiplicities of coordinate
+components. No prior knowledge of the numerical Schubert coefficients
+is used to construct the lists.
+
+\section{The projective coordinates}
+Here are details connecting the lists to the odd orthogonal
+Grassmannian. Use an exterior algebra on $n$ generators with standard
+ordered wedge basis $e_I$. The maps $a_i,b_i$ are contraction and
+exterior multiplication. Thus
+\[
+ a_i b_j+b_j a_i=\delta_{ij},\quad
+ a_i a_j+a_j a_i=b_i b_j+b_j b_i=0,\qquad P^2=1,
+\]
+and $P$ anticommutes with $a_i,b_i$. For the space $V$ of dimension
+$2n+1$ with basis $f_i,f_0,f_{-i}$, define $c(f_i)=a_i$,
+$c(f_{-i})=b_i$, $c(f_0)=P$. Then
+\[
+ c(v)^2=Q(v)\operatorname{Id},\qquad
+ Q(v)=v_0^2+\sum_i v_i v_{-i}.
+\]
+Use the polar form $(v,w)=Q(v+w)-Q(v)-Q(w)$.
+For a nonzero spinor $X$ the annihilator
+$\{v:c(v)X=0\}$ is isotropic and has dimension at most $n$.
+
+\begin{lemma}\label{coordinates}
+In projective space on the $x_I$, equations \eqref{spin} cut out
+$Y$ with its reduced structure. The upper unipotent group acts by the
+successive operations defining $X''$, as the root parameters vary.
+\end{lemma}
+\begin{proof}
+For basis vectors $v,w$ used in a product $D_\beta=c(v)c(w)$,
+the identity
+\[
+ [c(v)c(w),c(y)]=(w,y)c(v)-(v,y)c(w)
+\]
+shows that conjugation by $\exp(zD_\beta)=1+zD_\beta$ induces the
+orthogonal root subgroup on $V$. These are the $N$ positive roots
+listed above, each once, with a nonzero root vector. Multiplication in
+the given order is an affine parametrization of the upper unipotent
+group $U$. For example, in the logarithm of the product each coordinate
+is its parameter up to a nonzero factor plus a polynomial in parameters
+of smaller root height, since brackets add heights. This also proves
+invertibility of the parametrization. The negative root subgroups
+are obtained by interchanging creation and contraction. The diagonal
+torus acts projectively by weight $-\sum_{i\in I}t_i$ on $e_I$.
+Together these actions lift the generators of the special orthogonal
+group projectively.
+
+The tensor operator on the left of \eqref{spin} is induced by twice
+the inverse polar form under $c\otimes c$. It is invariant under the
+simultaneous action just described. The equation holds at
+$e_\varnothing$, so it holds on its orbit. That orbit corresponds to all
+maximal isotropic planes. Indeed the special orthogonal group acts
+transitively on these planes, and the common kernel of the $a_i$ is
+exactly the line $\CC e_\varnothing$. The common kernel for any other
+maximal isotropic plane is therefore a unique line as well. These maps
+are algebraic in both directions by constant rank of the kernel maps.
+
+Conversely, suppose \eqref{spin} holds and $x_I\ne0$. At each index
+interchange the names $a_i,b_i$ if necessary so that the resulting
+operators $A_i$ kill $e_I$, and call their partners $B_i$.
+Equation \eqref{spin} has the same form after this exchange.
+The coefficient of $B_i X$ at $I$ is zero. Taking the second tensor
+coordinate at $I$ shows that
+$X\in\langle PX,B_1X,\ldots,B_nX\rangle$.
+At the coordinate $I\mathbin{\triangle}\{j\}$, the coefficient of
+$B_iX$ is zero unless $i=j$, in which case it is $\pm x_I$.
+Taking the second tensor coordinate there shows that every $A_j X$
+is in the same span. Consequently $v\mapsto c(v)X$ has rank at most
+$n+1$. Its kernel is a maximal isotropic plane, so $[X]$ lies on
+the orbit.
+
+For reducedness linearize at $e_I$. A varying coordinate indexed by
+$J$ with $|I\triangle J|$ odd and at least three vanishes to first
+order by the $(I,J)$ equation. For even difference at least four,
+choose $i\in I\triangle J$ and use the equation at
+$(I\triangle\{i\},J\triangle\{i\})$. Its only nonzero linear term
+is $\pm 2$ times the variation at $J$, since only the flip at $i$
+can restore $I$ in either position. Thus the projective tangent
+dimension is at most $n+\binom n2=m$, the dimension of $Y$.
+Transitivity gives smoothness everywhere.
+\end{proof}
+
+Write $C_I$ for the upper cell through $[e_I]$ and $C^I$ for the
+opposite cell, with closures $Y_I,Y^I$. These are the ordinary Bruhat
+cells for the odd orthogonal Grassmannian. For clarity, the upper
+operators remove one part, remove two, or replace a part by a smaller
+absent one. The lower operators reverse these moves. Thus on $C_I$
+the $I$ coordinate is nonzero and the support is in the interval
+$J\preceq I$. On $C^I$ the inequalities are reversed. At $[e_I]$
+the available upper directions correspond to changing one or two
+indices with the largest changed index in $I$. There are $w(I)$
+such directions. They span the upper orbit tangent space, and the
+others span the opposite orbit tangent space.
+
+In particular the linear conditions $x_J=0$ for $J\npreceq I$
+cut out $Y_I$ set-theoretically on $Y$, and are reduced on its open
+cell. Indeed every allowed fixed point is reached in the orbit closure
+by successively lowering parts or removing them, using the limit in
+a root subgroup. To see the sequence, remove boxes along any chain
+of strict diagrams down to the requested subdiagram. A corner removal
+decreases a part by one or removes a last part of size one.
+The Bruhat decomposition and the nonzero pivot coordinate exclude
+every other cell. At $[e_I]$ the linear conditions discard all
+non-upper tangent directions by the flip description. The coordinate
+subspace is upper-stable, so the tangent dimension is $w(I)$ on the
+open cell. This gives reducedness there. The same proof with the
+inequalities reversed applies to $Y^I$.
+\section{An incidence scheme and its class}
+Give $U$ its conjugation action by $T$. In the root coordinates it is
+affine space with weights $\beta\in\R$.
+On $\PP^{2^n-1}\times U$ take the scheme cut out by the three families
+of equations of Section 2, homogeneous in the $x$ variables.
+By Lemma~\ref{coordinates} its support inside $Y\times U$ is
+\[
+ \D=\{(X,u): X\in Y_\nu\cap Y^\lambda,\quad uX\in Y^\mu\}.
+\]
+It is $T$-stable. We analyze the cycle of dimension $N-d$.
+
+Stratify by $X\in C_\sigma\cap C^\tau$ and $uX\in C^\kappa$.
+Necessarily $\sigma\preceq\nu$, $\lambda\preceq\tau$ and
+$\mu\preceq\kappa$. Since $u$ preserves $C_\sigma$, nonempty strata
+also require $\tau,\kappa\preceq\sigma$. Upper and opposite cells
+meet transversely when they meet: the two Borel Lie algebras span
+the full Lie algebra acting transitively on $Y$. Furthermore,
+$u\mapsto uX$ is a submersion onto $C_\sigma$, as the upper
+unipotent group is transitive there. Thus each nonempty stratum
+is smooth of dimension
+\[
+  w(\sigma)-w(\tau)+N-w(\kappa)\le N-d.
+\]
+Equality requires $\sigma=\nu$, $\tau=\lambda$, $\kappa=\mu$.
+On this stratum the equations are reduced by the open-cell argument
+and transversality. More explicitly, on the tangent space to $C_\nu$
+the opposite conditions for $\lambda$ have full normal rank. With
+$X$ fixed the $u$ variations give full normal rank for $\mu$.
+The condition $X\in C_\nu$ supplies the remaining codimension in $Y$.
+Thus every component of dimension $N-d$ has generic multiplicity one.
+The three conditions on $Y\times U$ have total codimension
+$m-w(\nu)+w(\lambda)+w(\mu)=m+d$. They meet properly, or have empty
+intersection, by the dimension estimate and the intersection dimension
+inequality.
+
+Let $p$ be projection onto $U$. The top cycle just described therefore
+has equivariant class on $Y\times U$ equal to the product of the
+three classes. The map $(X,u)\mapsto uX$ is equivariant and agrees with
+the identity on $Y$ over the neutral element. Restriction over this
+element identifies equivariant cohomology with that of $Y$, by vector
+bundle invariance. Consequently
+\begin{equation}\label{integral}
+ p_*[\D]_T=\int_Y [Y_\nu]_T\,\xi_\lambda\,\xi_\mu
+ =O_{\lambda\mu}^{\nu}\quad\text{in }H_T^*(U)=\ZZ[t_1,\ldots,t_n].
+\end{equation}
+The last step uses Schubert duality
+$\int_Y [Y_\nu]_T\,\xi_\sigma=\delta_{\nu\sigma}$.
+Indeed the intersection is empty unless $\sigma\preceq\nu$, has
+pushforward zero in negative degree for $w(\sigma)<w(\nu)$, and
+is a single transverse point for $\sigma=\nu$.
+These arguments also justify the initial zero tests, including
+the degree test $d<0$. For the equivariant intersection and pushforward
+formalism see \cite{AF}. Equivalently one can carry out the calculations
+on finite-dimensional approximations to the torus classifying space.
+
+\section{Counting the coordinate components}
+Take the Gr\"obner degeneration of $\I$ to $\inl(\I)$ in
+$\PP^{2^n-1}\times U$. We recall why this preserves the class needed
+in \eqref{integral}. The generators are homogeneous both for degree in
+the $x$ variables and for torus weights. For \eqref{spin} each flip
+pair preserves the sum of the two weights. In the moving equations
+the weight change of each basis position is exactly the chosen root.
+A finite homogeneous Gr\"obner basis admits a single integral weight
+giving the same leading terms, by choosing successively large places
+for lexicographic comparison on this finite list. Weight homogenization
+with a parameter gives a flat family with standard words as free
+basis over the parameter ring, by division by the homogenized basis
+\cite{CLO}. Localizing at each $x_I$ and taking degree zero in the
+projective grading preserves flatness. This last operation omits components
+supported on the irrelevant ideal. The family is equivariant because
+the parameter has weight zero. All nonzero fibers are related by
+diagonal scalings.
+
+In the projective charts every component of the special fiber has
+dimension at most $N-d$. Indeed flatness excludes components of the
+total space contained in the special fiber, and imposing the parameter
+zero on a dominating component cuts its dimension by one.
+The cycles of dimension $N-d$ on the two fibers have the same class
+in the fixed ambient space, by flat specialization (equivalently,
+take the divisor of the ratio of the two parameter differences on
+the family). This applies also after passage to the mixed spaces for
+the torus action. Projection to $U$ is proper since the spin factor
+is projective. We may therefore compute \eqref{integral} on the
+monomial fiber.
+
+All its components are coordinate spaces. A coordinate component with
+two or more surviving spin letters has a positive-dimensional projective
+fiber, so its proper pushforward in the cycle dimension is zero. A
+contributing component has precisely one surviving $x_I$, and
+precisely $d$ missing root letters $z_\beta$ with $\beta\in J$.
+A possible such space is contained in the monomial scheme exactly
+when no exclusion becomes the empty word after the erasures in
+Section 2. Since it has dimension $N-d$, it is then a component.
+
+To find its multiplicity, take the chart $x_I=1$ and invert the
+surviving root letters at the generic point. This turns the monomial
+generators exactly into $\B_{I,J}$, up to units.
+The quotient in the other variables over the rational function field
+of the surviving roots has dimension zero as a ring. Equivalently,
+each remaining variable has a pure power in the monomial ideal:
+otherwise that variable could also survive and the coordinate space
+would have larger dimension. Each such pure power is divisible by a
+pure power in the list. The vector space length of the quotient equals
+the number of remaining words divisible by no listed word. This is
+the multiplicity of the component. In $U$ the coordinate subspace
+has normal weights precisely the missing roots in $J$, so its
+equivariant class is $\prod_{\beta\in J}\beta$. Summing these classes
+with their multiplicities proves Theorem~\ref{count}. \qed
+
+\section{Replay}
+The file \texttt{rule.py} uses the leading monomial version of the
+test over the rational numbers. The program performs integer row
+operations and removes common factors. It omits relatively prime
+leading-word pairs by Buchberger's product criterion.
+To find $J$, it branches on a missing root in each exclusion that
+involves no spin letter other than $x_I$. It stops at a hitting set
+of size $d$. A smaller hitting set would give a coordinate space of
+dimension greater than $N-d$. The program counts the remaining words
+and the decorations exactly as in Section 2.
+
+Run \texttt{sh verify.sh} with Python 3.10 or later. For $n=1,2,3$ the
+check tests all triples for the unit, symmetry and the polynomial identity
+from multiplication by the divisor. If $p_\tau=\sum_{i\in\tau}t_i$
+and $\lessdot$ denotes adding one box, the identity is
+\[
+ p_\nu O_{\lambda\mu}^\nu+\sum_{\tau\lessdot\nu}O_{\lambda\mu}^\tau
+ =
+ p_\lambda O_{\lambda\mu}^\nu+
+ \sum_{\lambda\lessdot\kappa} O_{\kappa\mu}^\nu .
+\]
+This is the equivariant Chevalley test in the minuscule spin embedding.
+The optional \texttt{rank4.py} test uses Singular with graded reverse
+lexicographic order. The proof works with any monomial order, since
+only the finite basis comparisons must be realized by a weight for
+the degeneration. The spin variables and root variables still have
+the same positive height grading. In rank four the program uses
+commutativity and the unit before forming the systems. It reduces
+430 systems and tests the displayed identity for every triple.
+The tests serve as examples. The count in arbitrary rank follows
+from the degeneration.
+
+\begin{thebibliography}{9}
+\bibitem{AF} D. Anderson and W. Fulton,
+\href{https://people.math.osu.edu/anderson.2804/ecag/index.html}
+{\emph{Equivariant Cohomology in Algebraic Geometry}},
+Cambridge University Press, 2024, especially the chapters on homogeneous
+varieties and Schubert duality.
+\bibitem{CLO} D. Cox, J. Little and D. O'Shea,
+\emph{Ideals, Varieties, and Algorithms}, 4th ed., Springer, 2015,
+Chapter 2, division and Gr\"obner bases.
+\bibitem{E} S. Estupi\~n\'an-Salamanca,
+\href{https://uwspace.uwaterloo.ca/items/7a57b332-02ae-4b04-9f11-b98bbdb628c3}
+{\emph{A New Shifted Littlewood--Richardson Rule and Related Developments}},
+University of Waterloo, Chapter 3, p.~43.
+\bibitem{R} C. Robichaux, H. Yadav and A. Yong,
+\href{https://www.math.ucla.edu/~robichaux/resources/publications/edgeTab.pdf}
+{\emph{Equivariant cohomology, Schubert calculus, and edge labeled tableaux}},
+Section 8, Problem 8.1.
+\end{thebibliography}
+\end{document}
