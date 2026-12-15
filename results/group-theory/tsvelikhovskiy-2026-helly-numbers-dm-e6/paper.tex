@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\DeclareMathOperator{\Lie}{Lie}
+\title{Helly numbers for parabolic subgroups\\in types $D_m$ and $E_6$}
+\author{Tsvelikhovskiy, Section 4 \quad / \quad 275}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Call a family of parabolic subgroups of a connected complex reductive
+group \emph{compatible} if they contain a common maximal torus.
+The Helly number $h$ is the least positive integer such that compatibility
+of every subfamily of size at most $h$ implies compatibility of the
+whole finite family.
+\begin{theorem}
+For almost simple connected complex groups,
+\[
+                 h(D_m)=m+1\quad(m\ge4),\qquad h(E_6)=7 .
+\]
+\end{theorem}
+The bounds in Section 4 of Tsvelikhovskiy's paper leave two consecutive
+possibilities in each case. The proof below excludes the larger value
+by projecting a minimal incompatible family to successive Levi subgroups.
+The projections can be done in any order. This forces a configuration
+of roots when the family has the largest size allowed by rank.
+
+\section*{Lifting from a Levi subgroup}
+We use the usual structure theory of complex reductive groups.
+In particular, for a parabolic $P$ fix a defining cocharacter $\lambda$
+and write
+\[
+ P=P(\lambda)=L\ltimes U,\qquad
+ L=C_G(\lambda),\qquad
+ \pi(g)=\lim_{z\to0}\lambda(z)g\lambda(z)^{-1}
+       \quad(g\in P).
+\]
+Here $\pi$ is the projection to $L$, and $U$ is the unipotent radical.
+Relative to a maximal torus $T$ of $L$, the roots of $L$ have
+$\lambda$-weight zero. Those in $\Lie U$ have positive
+$\lambda$-weight. Every parabolic containing $T$ can be defined
+by a cocharacter in $T$. We also use conjugacy of maximal tori in a
+connected linear algebraic group and the existence of a common maximal
+torus for two parabolics (by Bruhat decomposition).
+
+\begin{lemma}
+Suppose $T$ is a maximal torus of $L$. Let $H_i$ be closed $T$-stable
+subgroups of $U$, where stability refers to conjugation. A finite
+family of pairwise intersecting left cosets $x_i H_i$ in $U$ has
+nonempty intersection.
+\end{lemma}
+\begin{proof}
+The same assertion holds with any closed $T$-stable subgroup $W$ of
+$U$ as ambient group. Induct on its dimension, the zero case being
+trivial. The exponential and logarithm identify closed unipotent
+subgroups with their Lie algebras in characteristic zero.
+The Lie algebra of $W$ is a sum of distinct one-dimensional root
+spaces. Choose a root $\alpha$ in this sum of least $\lambda$-weight.
+Projecting $\log w$ onto that root space defines a surjective
+homomorphism $\phi:W\to\mathbb G_a$ since all bracket terms have
+larger weight. Its kernel $K$ is $T$-stable. A $T$-stable subgroup
+with nonzero image contains the entire root subgroup for $\alpha$.
+
+The projected cosets are points or the whole line and intersect
+pairwise. Choose a common value $b$. Each pair of original cosets
+intersects over $b$. This is automatic if one projection is a point.
+Otherwise a point in the intersection can be multiplied on the right
+by an element of the common root subgroup to attain $b$.
+Translate the fiber on the left to $K$. Its intersections with the
+cosets become pairwise intersecting cosets of $H_i\cap K$.
+Apply induction.
+\end{proof}
+
+\begin{lemma}
+Let $P,P_1,\ldots,P_s$ be parabolics and let $Q_i=\pi(P\cap P_i)$.
+These are parabolics of $L$. If each triple $P,P_i,P_j$ is compatible,
+then the full family is compatible if and only if the $Q_i$ are
+compatible in $L$.
+\end{lemma}
+\begin{proof}
+A maximal torus in $P$ projects isomorphically to a maximal torus
+in $L$ because it has trivial intersection with $U$ and $L$ has
+full rank. This proves necessity.
+
+If $S$ is a maximal torus in $P$ and some of the $P_i$, write
+$S=uS_0u^{-1}$ for $u\in U$ and a maximal torus $S_0\subset L$.
+This follows by conjugacy in $P$ and $P=UL$. As $\lambda$ is central
+in $L$, its image lies in $S_0$. For each of these indices $i$,
+\begin{equation}\label{eq:project}
+               Q_i=L\cap u^{-1}P_i u .
+\end{equation}
+Indeed conjugation by $u$ does not change the projection, and
+$P\cap u^{-1}P_i u$ is stable under conjugation by $\lambda$.
+The defining limit therefore lies in the same closed subgroup.
+The other inclusion follows because $\pi$ is the identity on $L$.
+The right side is parabolic in $L$, by taking a defining cocharacter
+for $u^{-1}P_i u$ in $S_0$. Applying this to each pair $P,P_i$
+proves the first assertion.
+
+Now take a common maximal torus $T$ of the $Q_i$ in $L$. Put
+\[
+              C_i=\{v\in U:vTv^{-1}\subseteq P_i\}.
+\]
+Equation~\eqref{eq:project} for a pair shows $C_i$ is nonempty.
+For a compatible triple the same $u$ works for both indices, so
+these sets intersect pairwise. Choose $u_i\in C_i$ and put
+$R_i=u_i^{-1}P_i u_i$. Then $T\subseteq R_i$ and
+\[
+                        C_i=u_i(U\cap R_i).
+\]
+One inclusion follows from $T\subseteq R_i$. For the other, take
+$w\in C_i$ and put $v=u_i^{-1}w$. Then $vTv^{-1}\subseteq R_i$.
+Since $\lambda$ takes values in $T$,
+$v\lambda(z)v^{-1}\lambda(z)^{-1}\in R_i$ for all $z\ne0$.
+It tends to $v$ as $z\to0$, proving $v\in R_i$.
+The subgroups $U\cap R_i$ are $T$-stable. The preceding lemma
+gives one $u$ in every $C_i$. Then $uTu^{-1}$ lies in all
+the parabolics.
+\end{proof}
+\section*{The case of equality in the rank bound}
+Let $r$ be the semisimple rank. In a minimal incompatible family of
+size $k\ge4$, choose any member $P$. The preceding lemma gives a
+minimal incompatible family of size $k-1$ in $L$. Incompatibility
+follows since all triples are compatible. Compatibility of each
+proper subfamily follows by projecting a common maximal torus after
+adjoining $P$ to the corresponding proper subfamily of the other
+members. In particular no projected member can be redundant.
+
+At each step the chosen parabolic is proper, so a defining
+cocharacter is noncentral and taking its Levi subgroup lowers the
+semisimple rank by at least one. After $k-3$ steps an incompatible
+triple remains and the rank is at least one. Thus $k\le r+2$.
+This also holds for $k=3$ since a torus has no incompatible triple.
+
+Suppose $G$ is almost simple of simply laced type and $k=r+2$,
+with $r\ge 3$. Choose $r+1$ members and a common maximal torus $T$
+for them. Let $v_1,\ldots,v_{r+1}$ be cocharacters in $T$ defining
+these members. Work in the $r$-dimensional real cocharacter space.
+For any subset $I$ of up to $r-1$ indices, project in succession
+using its members in any order. The resulting ambient group has
+torus $T$ and root system
+\[
+                   \{\alpha:\alpha(v_i)=0\text{ for all }i\in I\}.
+\]
+Indeed at each step take the Levi subgroup containing $T$. For any
+remaining chosen member, \eqref{eq:project} with $u=1$ gives precisely
+its intersection with that Levi, defined there by its original
+cocharacter. This assertion requires no common torus for the omitted
+member of the original family.
+
+Every $r$ of the $v_i$ are independent. Order those $r$ arbitrarily
+and project along the first $r-1$. At every stage, including the
+remaining triple, the next chosen member is proper. Some root of the
+current group pairs nontrivially with its cocharacter and vanishes on
+all previous ones. This proves independence. Also, for each $I$ of
+size $r-1$ there is a root vanishing on all its cocharacters, since
+the final group has positive semisimple rank.
+
+For each $1\le i\le r$ take a root $\alpha_i$ vanishing on the
+first $r$ cocharacters except $v_i$. These roots are independent.
+Choose signs so that $\alpha_i(v_{r+1})>0$, possible by the same
+independence of any $r$ cocharacters. For $i\ne j$ take a root
+vanishing on $v_{r+1}$ and on the first $r$ cocharacters other than
+$v_i,v_j$. Up to sign it has the form
+$\beta=a\alpha_i-b\alpha_j$ for $a,b>0$.
+
+Normalize the roots to squared length two. Distinct nonopposite
+roots have inner product in $\{-1,0,1\}$. If
+$(\alpha_i,\alpha_j)\le0$, then
+\[
+              2a\le(\beta,\alpha_i)\le1,\qquad
+              2b\le-(\beta,\alpha_j)\le1.
+\]
+Consequently $2=(\beta,\beta)\le a+b\le1$, a contradiction.
+Thus the $r$ roots $\alpha_i$ have Gram matrix $I_r+J_r$ where
+$J_r$ is the all-ones matrix.
+
+\section*{Exclusion and matching lower bounds}
+In $D_m$ the roots are $\pm e_i\pm e_j$ for $i\ne j$.
+Roots with inner product one must have supports meeting in exactly
+one index. A family of distinct pairwise intersecting two-element
+sets is contained in a star or a triangle. Indeed, given
+$\{a,b\},\{a,c\}$, any set missing $a$ must be $\{b,c\}$,
+after which every set lies in that triangle. For $m\ge4$ there
+are at most $m-1$ sets in either case. The required $m$ roots
+cannot exist.
+
+In $E_6$ the simple-root Gram matrix $C$ has determinant three.
+For example, its central vertex has arms of lengths $2,2,1$.
+Eliminating the arms gives
+$3\cdot3\cdot2(2-2/3-2/3-1/2)=3$.
+In the simple-root basis the six roots would have an integer
+column matrix $M$ with
+\[
+                7=\det(I_6+J_6)=\det(M^t C M)=3(\det M)^2,
+\]
+which is impossible. Thus in both types $h\le r+1$.
+
+Finally each diagram contains an $A_{r-1}$ Levi diagram, by deleting
+a fork end of $D_m$ or the short arm of $E_6$. The corresponding
+Levi group has adjoint quotient $\mathrm{PGL}_r$. In that quotient
+take the stabilizers of the $r$ coordinate lines and of the line
+through $(1,\ldots,1)$. Any $r$ of these lines give a basis and
+admit a diagonal torus. All $r+1$ cannot be coordinate lines for
+one maximal torus. Pull these parabolics back to the Levi and then
+to its defining parabolic in $G$. These are parabolics of $G$,
+as the preimage contains a Borel. A maximal torus in the quotient
+lifts to a maximal torus in the Levi, also maximal in $G$.
+Conversely a common maximal torus in the preimages would project
+to a maximal torus in the Levi and then in its adjoint quotient.
+This proves $h\ge r+1$ and completes the proof.
+
+\paragraph{References.}
+Boris Tsvelikhovskiy, \emph{Helly Numbers for Connected Reductive
+Groups and Splitting of Toric Principal Bundles}, arXiv:2610.11340v1,
+Section 4, equation (20). For standard facts on parabolics, tori and
+root subgroups see T. A. Springer, \emph{Linear Algebraic Groups},
+second edition.
+\end{document}

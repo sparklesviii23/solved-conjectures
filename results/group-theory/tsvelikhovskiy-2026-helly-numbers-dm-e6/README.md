@@ -1,0 +1,11 @@
+# 275 · Boris Tsvelikhovskiy, Section 4, Equation (20) - Helly numbers for parabolic subgroups of types D and E6
+
+**Status: Proved**
+
+[Question](problem.md) · [Written proof](paper.pdf) · [LaTeX source](paper.tex) · [Root checks](verify.py)
+
+For a connected almost simple complex algebraic group, the Helly number is $m+1$ in type $D_m$ for $m\ge4$. It is $7$ in type $E_6$.
+
+The proof projects a minimal family with no common maximal torus to a Levi subgroup. A lifting lemma shows why the projected family still has no common maximal torus. At the larger of the two proposed values, repeated projections would force a collection of roots with pairwise inner product one. Neither root system admits the required collection.
+
+Run **sh verify.sh** with Python 3 to check the determinants and enumerate the roots of $E_6$ and $D_4$ through $D_{10}$. The proof covers all $m\ge4$ without enumeration. External review is pending.
