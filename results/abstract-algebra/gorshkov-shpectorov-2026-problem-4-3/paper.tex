@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\e}{\varepsilon}
+\title{Matsuo algebras have no common polynomial identity\\beyond commutativity}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coefficient in a product of symplectic transpositions records the
+parities of cuts in a graph. A Fourier character specific to each
+bracketing separates the multilinear monomials. Polarization loses
+no identity, even over a finite field, since the stabilizer of a
+commutative bracketing is a $2$-group.
+\end{abstract}
+
+\section{Statement}
+Consider ordinary polynomial identities in a single bilinear
+multiplication, with no unit, named axes or extra operations.
+A commutative nonassociative monomial is a rooted full binary tree
+with unordered children and a variable at each leaf. Distinct such
+trees up to label-preserving isomorphism form the basis of the free
+commutative nonassociative algebra. Thus a polynomial identity follows
+from commutativity exactly when its coefficients cancel in this basis.
+
+\begin{theorem}
+Let $F$ be any field of characteristic different from $2$ and fix
+$\eta\in F\setminus\{0,1\}$. Every nonzero polynomial in the free
+commutative nonassociative $F$-algebra has a nonzero evaluation in a
+finite-dimensional Matsuo algebra $M_\eta(G,D)$. In degree at most $n$
+one can always use the transvections of a symplectic space of dimension
+$2n$ over $\F_2$.
+\end{theorem}
+This answers Problem 4.3 of Gorshkov and Shpectorov \cite{gs},
+attributed there to L. Rowen. There is no least degree. In particular
+the assertion includes $\eta=1/2$ whenever this is an allowed value.
+
+\section{A family of test evaluations}
+Let $W$ have symplectic basis $e_1,\dots,e_n,f_1,\dots,f_n$ over
+$\F_2$, with form $B$. For $v\ne0$ take
+\[
+      t_v(z)=z+B(z,v)v .
+\]
+These are distinct involutions preserving $B$: the image of
+$t_v-1$ determines $v$, and substitution proves the other claims.
+Let $D$ consist of all $t_v$ and $G=\langle D\rangle$. Conjugation
+by a form-preserving map $g$ takes $t_v$ to $t_{gv}$. Two distinct
+transvections commute for orthogonal vectors. Otherwise each
+conjugates the other to $t_{v+w}$, so their product has order three
+by the braid relation. Hence $(G,D)$ is a $3$-transposition group.
+Writing $d_v$ for the basis element indexed by $t_v$, Definition 2.12
+of \cite{gs} gives, for distinct nonzero $v,w$,
+\[
+ d_v d_w=\frac{\eta}{2}[B(v,w)=1]\,(d_v+d_w-d_{v+w}),\qquad d_v^2=d_v .
+\]
+The bracket is zero or one in $F$. No embedding of $\F_2$ into $F$
+is intended.
+
+Let $E$ be the set of unordered pairs in $[n]$. For any graph
+$A\subseteq E$, choose the independent vectors
+\[
+ v_i=e_i+\sum_{j<i,\ \{i,j\}\in A}f_j .
+\]
+Then $B(v_i,v_j)=[\{i,j\}\in A]$ in $\F_2$ for $i\ne j$.
+Evaluate $x_i=d_{v_i}$.
+
+For a tree $P$ with each label $1,\ldots,n$ used once, write $I(P)$
+for its internal nodes. For $b\in I(P)$ let $C_b$ consist of all pairs
+with one label in each of the two child subtrees. These nonempty sets
+partition $E$, by the least common ancestor rule. The coefficient of
+$d_{v_1+\cdots+v_n}$ in the evaluation is
+\begin{equation}\label{coefficient}
+      (-\eta/2)^{n-1} h_P(A),\qquad
+ h_P(A)=\prod_{b\in I(P)}[\,|A\cap C_b|\text{ is odd}\,].
+\end{equation}
+Indeed, every basis index in a subtree is the sum over a nonempty
+subset of its leaves. Independence makes the representations unique.
+At a multiplication, only two full child sums and the negative term
+of their product can give the full parent sum. The form on those two
+vectors is exactly the indicated parity. This proves
+\eqref{coefficient} by induction, including a single leaf.
+
+\section{Separating all the bracketings}
+For $L\subseteq E$ let $\chi_L(A)=(-1)^{|L\cap A|}$ in $F$.
+These characters form a basis for the functions on subsets of $E$:
+the dot product of two different rows is zero by pairing graphs
+differing in one edge, and the squared row length is $2^{|E|}\ne0$.
+Now
+\[
+ h_P=2^{1-n}\prod_{b\in I(P)}(1-\chi_{C_b})
+ =2^{1-n}\sum_{J\subseteq I(P)}(-1)^{|J|}
+       \chi_{\bigcup_{b\in J} C_b}.
+\]
+Disjointness makes every displayed index distinct. The graphs in this
+support are precisely the ones obtained by assigning a bit to each
+internal node, with adjacency of a pair given by its least common
+ancestor's bit.
+
+\begin{lemma}
+For each $P$, one of the characters in $h_P$ occurs in no $h_Q$ for
+a different commutative multilinear monomial $Q$ on the same labels.
+\end{lemma}
+\begin{proof}
+For at least two leaves give the root bit zero, then alternate bits
+at successive depths. Call the resulting graph $L$. At a node of
+bit zero the induced graph on its leaves has exactly two connected
+components, the two child sets. Indeed there are no cross edges,
+and each child is either a singleton or has all edges across its own
+split and is therefore connected. At a node of bit one the same
+statement holds in the complement.
+
+Suppose a second binary tree with arbitrary bits gives $L$. At the
+root a one is impossible because the graph is disconnected. With a
+zero the root split cannot cut either connected component. Since
+there are just two components the split is forced. On each child
+apply the same argument to the induced graph or its complement,
+as appropriate. This recovers every split, without any requirement
+that the second assignment be alternating. The one-leaf case has
+only one tree.
+\end{proof}
+The lemma proves independence of the $h_P$ over $F$. Since the
+prefactor in \eqref{coefficient} is nonzero, every nonzero
+multilinear combination using all $n$ labels has a nonzero evaluation.
+
+\section{Repeated variables}
+Suppose a nonzero polynomial of highest total degree $m\le n$
+vanishes identically in the test algebra of rank $n$. Choose one
+tree of degree $m$ with nonzero coefficient, containing $m_i$
+occurrences of $x_i$. For each $i$ introduce a disjoint set $U_i$
+of $m_i$ fresh labels. Put $U=\bigcup_i U_i$ and form
+\[
+ \sum_{S\subseteq U} (-1)^{m-|S|}
+       P\left(x_i\gets \sum_{u\in U_i\cap S} y_u \ \text{for all }i\right),
+\]
+where $P$ now denotes the whole polynomial and an empty sum is zero.
+This also vanishes identically. By inclusion-exclusion only terms
+using every fresh label survive. The degree bound forces each label
+to occur once, and only the selected multidegree contributes.
+
+Fix one bijective labeling of the chosen tree by the corresponding
+fresh labels. On forgetting the fresh labels its original tree is
+determined. Its coefficient in the displayed polynomial is therefore
+the original coefficient times the order of the automorphism group
+of the original tree preserving its variable labels. Indeed all
+assignments giving that same fresh tree are exactly one orbit of
+this group, and distinct labels give trivial stabilizer. The group
+order is a power of two: multiply the orders for the two children
+and allow a further factor two precisely when they are isomorphic
+as labeled trees. Consequently this coefficient is nonzero in $F$.
+The multilinear result on the first $m$ symplectic pairs gives a
+contradiction. This argument uses no division by a factorial and no
+assumption that $F$ is infinite. \qed
+
+\begin{thebibliography}{1}
+\bibitem{gs} I. Gorshkov and S. Shpectorov,
+\emph{Axial Algebras: Questions and Conjectures}, 2026,
+Definition 2.12 and Problem 4.3.
+\url{https://arxiv.org/abs/2606.30048}.
+\end{thebibliography}
+\end{document}
