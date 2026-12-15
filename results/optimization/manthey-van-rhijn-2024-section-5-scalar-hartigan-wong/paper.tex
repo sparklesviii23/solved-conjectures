@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Short improving paths for scalar Hartigan--Wong clustering\\
+\large Four-point spans, Gaussian perturbations and separated intervals}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Manthey and van Rhijn ask whether a local optimum on the line can always
+be reached by a polynomial number of improving transfers. A path bound
+is given in terms of the shortest span of four observations. It gives
+a polynomial expected length under independent Gaussian perturbations,
+uniformly in the initial partition. A separate bound permits large
+differences of scale between levels of a hierarchy of separated intervals.
+The unrestricted worst-case question remains open.
+\end{abstract}
+
+\section{Statements}
+
+Let $x_1<\cdots<x_n$ be real numbers. A partition into $1\le k\le n$
+nonempty clusters has cost $\Phi=\sum_C F(C)$, where
+\[
+  m_C=|C|^{-1}\sum_{x\in C}x,\qquad
+  F(C)=\sum_{x\in C}(x-m_C)^2.
+\]
+Set $F(\varnothing)=0$. A step transfers one point, keeps both clusters
+nonempty and strictly reduces $\Phi$ after the means are updated.
+A local optimum admits no such step, even between distant clusters.
+Write $D=x_n-x_1$ and, for $n\ge4$,
+$\delta_4=\min_{1\le i\le n-3}(x_{i+3}-x_i)$.
+
+\begin{theorem}\label{thm:main}
+From every initial partition there is a path to a local optimum
+of length
+\[
+ O\bigl(n^4+n^4(D/\delta_4)^2\bigr).
+\]
+For $n<4$ the second term may be omitted. For independent observations
+$y_i+\sigma Z_i$ with $y_i\in[0,1]$, $\sigma>0$ and standard normal
+$Z_i$, the expected length of the path constructed below is
+$O(n^8(1+\sigma^{-2}))$. The initial partition can depend on the data.
+\end{theorem}
+
+For a second bound, take a rooted hierarchy of intervals of the ordered
+sample. The root is the sample, leaves are single points, and the children
+of each internal node partition it into at least two consecutive intervals.
+Require each proper node $H$ to satisfy
+\begin{equation}\label{eq:sep}
+   \dist(H,X\setminus H)> 8n^2\diam H,
+   \qquad X=\{x_1,\ldots,x_n\}.
+\end{equation}
+For an internal node $H$, let $d_H$ be the smallest gap between
+consecutive children, measured from the last point of one to the first
+point of the next. Set $R=\max_H\diam(H)/d_H$.
+
+\begin{theorem}\label{thm:hier}
+For $n\ge2$ there is an improving path from every initial partition to
+a local optimum with $O(n^6R^2)$ steps. In particular, if every internal
+node has two children and \eqref{eq:sep} holds, the bound is $O(n^6)$
+regardless of the ratio of the largest gap to the smallest gap.
+\end{theorem}
+
+The bounds concern a choice of path. The exponential examples for
+other choices of transfers in \cite{mv} are consistent with both statements.
+
+\section{Two kinds of descent}
+
+For $x\notin C$ the cost of adding $x$ is
+\begin{equation}\label{eq:add}
+  L(x,C)=F(C\cup\{x\})-F(C)=\frac{|C|}{|C|+1}(x-m_C)^2 .
+\end{equation}
+For $x\in A$ with $a=|A|\ge2$ the saving is
+$S(x,A)=L(x,A\setminus\{x\})=a(x-m_A)^2/(a-1)$.
+Both identities follow by expanding the squares.
+
+\paragraph{Getting intervals.}
+If the rank spans of two clusters overlap, name them $A,B$ in order
+of nondecreasing mean. Then $\max A>\min B$. If $\max A$ is at
+or above the midpoint of the means, move it to $B$. Otherwise move
+$\min B$ to $A$. With unequal means the source is nonsingleton and
+the move is strictly improving by \eqref{eq:add}. With equal means
+use a nonconstant cluster and move its indicated extreme, which differs
+from the common mean. This also improves. The two means stay in order.
+Each step removes at least one inversion in the order of $A$ and $B$
+and creates none for that pair. Continue with the pair until they are
+separated, in at most $n^2$ moves. Their old rank spans covered their
+joint span, and their new spans are disjoint. Thus the sum over all
+clusters of last rank minus first rank decreases by at least one.
+It starts below $n^2$. After at most $n^4$ moves all clusters are intervals.
+
+\paragraph{An ordinary step.}
+A boundary point of an interval can move to the neighboring interval
+across that boundary if the transfer improves the cost and leaves
+its source nonempty. This keeps intervals. The next lemma controls
+even a long succession of very small improvements.
+
+\begin{lemma}\label{lem:paths}
+Every sequence of ordinary steps has length less than $n^3$ for $n\ge2$.
+\end{lemma}
+\begin{proof}
+Abbreviate the cost of $[i,j]$ by $F(i,j)$, with empty intervals
+having cost zero. For $i<j$ put
+\[
+  w_{ij}=F(i,j)-F(i+1,j)-F(i,j-1)+F(i+1,j-1).
+\]
+It is positive. Adding $x_i$ costs more after $x_j$ has been appended
+on the right, since both the size factor and the distance in
+\eqref{eq:add} increase. The case $j=i+1$ follows directly.
+By telescoping, $F(i,j)$ is the sum of all internal edge weights of
+$[i,j]$.
+
+Split the directed edges $i\to j$ into weighted increasing paths.
+At each vertex list incoming edges from nearest to farthest, and
+do the same for outgoing edges. Match the lists in order by weight,
+starting at zero, splitting pieces as necessary. Unmatched incoming
+weight ends there. Unmatched outgoing weight starts there. More
+explicitly, process vertices from left to right, retaining the order
+of existing pieces on each incoming edge. Append one interval of
+new weight if the outgoing total is larger. Cut this list at the
+successive outgoing totals, retaining an unmatched tail if necessary.
+At most one new path starts per vertex with an outgoing edge, and at
+most one extra path is created at each outgoing edge endpoint in
+the list. A split duplicates the earlier part with the two smaller
+weights. This gives at most $n-1+\binom n2\le n^2$ paths in all.
+
+An ordinary step at $x_i$ loses an initial segment of the incoming
+edges and gains an initial segment of the outgoing edges, or the
+reverse. The lost weight is larger. Hence every path gaining an
+internal edge loses an internal edge, and at least one path only
+loses. Count internal edges over the paths without their weights,
+including multiplicities after splitting. This nonnegative integer
+starts below $n^3$ and decreases at each step.
+\end{proof}
+\paragraph{A block of transfers.}
+Suppose no ordinary step improves the cost but there is an improving
+transfer from $A$ to a cluster on its right. The opposite direction
+follows by reflection. The gain
+$S(x,A)-L(x,B)$ for a fixed target $B$ is a convex quadratic in $x$,
+since the first squared distance has coefficient greater than one
+and the second has coefficient less than one. Thus some extreme $x$
+of $A$ works. Use the first profitable target $B$ to the right for
+this $x$. Set $S=S(x,A)$, $b=|B|$.
+
+After taking $x$ out of $A$, let $C$ be the interval immediately
+before $B$, of size $c$. If $B$ immediately followed $A$, then
+$x$ must have been the left extreme, and $C=A\setminus\{x\}$.
+In all cases $x<C<B$ in point order. Set $u=m_C-x$ and $v=m_B-x$.
+By construction,
+\begin{equation}\label{eq:trigger}
+     \frac b{b+1}v^2<S\le \frac c{c+1}u^2,\qquad 0<u<v .
+\end{equation}
+The second inequality is equality for $C=A\setminus\{x\}$.
+
+\begin{lemma}\label{lem:block}
+Move $x$ to $B$ and then move the old members of $B$ to $C$
+in decreasing order. Every step improves the cost. The final partition
+consists of intervals. It splits off the singleton $x$ and merges
+$C$ with the old $B$. The cost decreases by more than $S/2$, and
+$[x,x+\sqrt{2S}]$ contains at least four observations.
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:trigger} gives $c>b$ and
+$u>v\sqrt{b/(b+1)}>bv/(b+1)$.
+In particular, $m_{B\cup\{x\}}<m_C$.
+After $j<b$ old members of $B$ have moved, put
+$T=\sum_{y\ {\rm moved}}(y-m_C)\ge0$ for those $j$ members.
+The receiving mean is $m_C+T/(c+j)$.
+The donor mean is strictly less than $m_C-T/(b+1-j)$.
+Since $c+j\ge b+1-j$, the midpoint of the two means is below $m_C$.
+Each remaining old point of $B$ is above $m_C$ and therefore closer
+to the receiving mean. This proves strict improvement even if
+the receiving mean has passed that point. The donor retains $x$.
+
+The merge adds
+\[
+  M=\frac{cb}{c+b}(v-u)^2
+    < b\left(\frac{v}{2b}\right)^2
+    < \frac{b+1}{4b^2}S\le S/2 ,
+\]
+using $1-\sqrt{b/(b+1)}<1/(2b)$. The net saving is $S-M$.
+Finally $c\ge2$ and $\min B\le m_B<x+\sqrt{2S}$. Take $x$,
+two members of $C$ and the least old member of $B$.
+\end{proof}
+
+\section{Four-point spans and perturbations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+After getting intervals, take ordinary steps until none improves.
+If a transfer still improves, use Lemma~\ref{lem:block} and repeat.
+Each block costs at most $n$ steps and saves more than $\delta_4^2/4$.
+There are at most $4nD^2/\delta_4^2$ blocks since $\Phi\le nD^2$.
+For $n<4$ there are none. Lemma~\ref{lem:paths} bounds the ordinary
+steps before, between and after the blocks. This gives the first
+assertion.
+
+For the second, distinctness holds almost surely. For any specified
+four observations to lie within a span of $\sigma t$, three of them
+must lie within $\sigma t$ of the first. Condition on the first
+and use the density bound $(\sigma\sqrt{2\pi})^{-1}$ and independence.
+Consequently
+\[
+  \Prb\{\delta_4\le\sigma t\}\le\min(1,n^4 t^3)
+  \quad(t>0).
+\]
+Integrating the tail from $1$ to infinity gives
+$\E(\sigma/\delta_4)^{8/3}=O(n^4)$, since $3>8/3$.
+Also $D\le1+2\sigma\max_i|Z_i|$, so
+$\E(D/\sigma)^8=O(n(1+\sigma^{-8}))$ by the finite eighth normal
+moment. H\"older's inequality with exponents $4$ and $4/3$ gives
+\[
+ \E(D/\delta_4)^2
+ \le \bigl(\E(D/\sigma)^8\bigr)^{1/4}
+      \bigl(\E(\sigma/\delta_4)^{8/3}\bigr)^{3/4}
+ =O(n^{13/4}(1+\sigma^{-2})).
+\]
+The stated exponent follows by rounding up. The estimate holds for
+all starting partitions of each realized input.
+\end{proof}
+
+\section{Separated intervals}
+
+Call a cluster pure for $H$ if it lies in $H$, and mixed for $H$
+if it meets both $H$ and its complement. Let $q_H$ count the clusters
+meeting $H$. A node is in normal form if $q_H=1$ or all clusters
+meeting it are pure. A normal partition is an interval partition
+with every node in normal form.
+
+\begin{lemma}\label{lem:normal}
+If a node is out of normal form, ordinary improving steps can
+put it in normal form. Taken together these steps do not increase
+$q_K$ for any node $K$. For every ancestor $K$ they amount to
+internal steps if $K$ was split and in normal form.
+\end{lemma}
+\begin{proof}
+A singleton cannot need correction. For a proper internal node
+put $d=\diam H$ and $g=\dist(H,X\setminus H)$.
+A mixed cluster when $q_H>1$ has outside points on just one side.
+The distance from its mean to every member of $H$ is at least
+$g/n-d>(8n-1)d$. This follows by measuring from the endpoint
+of $H$ nearest the outside points.
+
+If there is a pure cluster, transfer all points of $H$ in each
+mixed cluster into its adjacent pure cluster, starting at their
+common boundary. A transferred point is within $d$ of the receiving
+mean and farther from the donor mean. The donor retains outside points.
+If there is no pure cluster, exactly two mixed clusters meet $H$.
+Choose as donor the one whose mean is farther from the midpoint
+of $H$ (break ties arbitrarily). At any point of $H$ the distance
+to the other mean exceeds the distance to the donor mean by at most
+$d$ initially. Thus the ratio of receiving to donor distance is at most
+\[
+ 1+\frac{1}{8n-1}<\frac{n}{n-1}.
+\]
+More precisely its square is less than $n/(n-1)$ for $n\ge2$.
+This suffices by \eqref{eq:add} and the donor factor of at least
+$n/(n-1)$. Send all the donor's points in $H$ to the other cluster
+from their common boundary. The donor mean moves away from $H$,
+and the receiving mean moves toward it while remaining outside it.
+The same strict improvement holds throughout. Now $q_H=1$.
+
+Each whole transfer of a mixed cluster's portion in $H$ sends
+that portion to one cluster. For a descendant $K$, the entire
+portion of the donor in $K$ moves together. Hence the partition
+restricted to $K$ can only stay the same or coarsen, when clusters
+are viewed without their names. For an ancestor $K$, the recipient
+already met $K$. For a disjoint node no point of that node moves.
+These facts give the stated count and internal-step properties.
+\end{proof}
+Normalize initially by visiting ancestors before descendants.
+A correction below a normalized node preserves its normal form.
+Correcting a disjoint node cannot give a pure cluster outside points,
+since the recipient already meets that disjoint node.
+
+From a normal partition take one ordinary improving step if possible.
+If there is none, take one block as in Lemma~\ref{lem:block}, unless
+the partition is locally optimal. Refer to this step or whole block
+as the primary change. Restore normal form before making the next
+primary change. Use one priority rule in this restoration.
+
+\begin{lemma}\label{lem:counts}
+First correct the largest node, if any, that previously had $q_H=1$
+and now has $q_H>1$. Then normalize in ancestor-first order.
+At normal partitions the counts $q_H$ are nonincreasing.
+While $q_H$ stays fixed at a value at least two, the cost of the
+partition restricted to $H$ is nonincreasing. It drops by at least the
+net saving of any primary block wholly inside $H$ in such a transition.
+\end{lemma}
+\begin{proof}
+A primary change deletes at most one cut and inserts at most one.
+Here a cut is the space between consecutive observations that belong
+to different clusters. For a block, the cut between $C$ and $B$
+disappears and the cut isolating the extreme from the remainder of
+$A$ is inserted. For an ordinary step a cut shifts one place.
+Thus all newly split nodes that had count one are nested around the
+new cut. The largest of them now meets exactly two clusters and at
+least one is mixed. Indeed, the old cluster covering that node had
+outside points if it was mixed. At a new internal cut these outside
+points cannot all disappear from the two parts. In the block case
+the merge may add more points to one part. In the ordinary case
+the point moved across the cut joins a cluster with points outside
+the previously unsplit node. If the old cluster was exactly the
+node, no move of one of its points to an outside cluster can improve:
+the saving is at most $(\diam H)^2$ by \eqref{eq:add} and the cost is
+at least $g^2/2$, with $g$ as in Lemma~\ref{lem:normal}.
+Correcting this largest node leaves just one cluster meeting it.
+This also restores count one for every smaller newly split node.
+
+Now fix a node $K$ starting with $q_K\ge2$. All its clusters are pure.
+If a primary change takes its first point from $K$, the receiving
+cluster must also be in $K$, by the same separation estimate.
+All intervening clusters are in $K$ as well. This is an internal
+change that leaves $q_K$ fixed. If the first point is external,
+the restriction to $K$ is unchanged or coarsened. Adding an external
+point does not divide a cluster in $K$, and the only other operation
+in the description of the final cuts of a block is a merge.
+Together with Lemma~\ref{lem:normal} and the priority rule, this
+proves the count assertion.
+
+Suppose $q_K\ge2$ is unchanged. For an internal primary change,
+$K$ and its ancestors remain normal and the remaining corrections
+affecting $K$ are internal improving steps. For an external primary
+change, the priority correction cannot be at or below $K$, because
+no new cut inside $K$ was made. Until and including the correction
+of $K$ in the ancestor-first pass, the partition restricted to $K$
+is either unchanged or coarsened by each completed correction.
+Coarsening is excluded by the constant count. After that pass reaches
+$K$, any further correction affecting it is internal. These
+observations prove the cost assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hier}]
+Charge each primary block to the smallest node $H$ containing
+$x$ and the least point of the old $B$, in the orientation of
+Lemma~\ref{lem:block}. They are in different children. They were in
+different clusters, so $q_H\ge2$. Normal form puts their entire
+clusters and the intervening clusters in $H$. The drop due to the
+block is greater than
+\[
+  S/2 > (\min B-x)^2/4\ge d_H^2/4 .
+\]
+This change is internal, and normalization leaves $q_H$ fixed:
+all clusters in $H$ remain pure and corrections below $H$ use only
+internal transfers. The restriction to $H$ has cost at most
+$|H|(\diam H)^2$. Over a phase of constant $q_H\ge2$,
+Lemma~\ref{lem:counts} bounds the number of blocks charged to $H$
+by $4|H|R^2$. There are at most $|H|$ such phases and fewer than $n$
+internal nodes. This bounds the number of blocks by $4n^3R^2$.
+All corrections are ordinary steps, so Lemma~\ref{lem:paths}
+also bounds the full runs between blocks. Including the initial
+interval reduction proves the claim. In a binary hierarchy the two
+child diameters are each less than $d_H/(8n^2)$ unless zero.
+Thus $R\le1+1/(4n^2)$.
+\end{proof}
+
+\paragraph{Limit.}
+A single list of points can have a very small four-point span and no
+hierarchy satisfying \eqref{eq:sep} with polynomial $R$. For example,
+the successive powers of two have this property. Every proper interval
+with at least two of these points has an outside neighbor at distance
+at most twice its diameter. Hence these results leave the general
+question in Section 5 of \cite{mv} unresolved.
+
+\begin{thebibliography}{1}
+\bibitem{mv}
+B. Manthey and J. van Rhijn.
+\emph{Worst-Case and Smoothed Analysis of the Hartigan--Wong Method
+for $k$-Means Clustering}.
+STACS 2024, LIPIcs 289, 52:1--52:16.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2024.52}{doi:10.4230/LIPIcs.STACS.2024.52}.
+The path question appears on p.~52:14.
+\end{thebibliography}
+\end{document}
