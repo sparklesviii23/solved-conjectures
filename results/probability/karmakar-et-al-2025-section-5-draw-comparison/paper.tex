@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A comparison of draw probabilities in the weighted-tree percolation game}
+\author{The second conjecture in Section 5 of Karmakar et al.}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+For threshold $\kappa=3$, every offspring law $\chi$ on the nonnegative
+integers with $\chi(0)<1$, and every edge law
+$(a,b,c)=(p_{-1},p_0,p_1)$, the draw probabilities satisfy
+$d_{1,2}\ge d_{2,1}$.
+\end{theorem}
+\begin{proof}
+Write $F(t)=\sum_{m\ge0}\chi(m)t^m$. At a position with capitals
+$i,j\in\{1,2\}$ in the order mover, opponent, put $U_{ij}$ equal to
+the probability that the mover has no forced win and $V_{ij}$ equal to
+the probability of a forced loss. Thus $d_{ij}=U_{ij}-V_{ij}$.
+
+\paragraph{Outcome recursion.}
+For a matrix $X$ with entries in $[0,1]$ set
+\[
+ B_{1j}(X)=1-bX_{j1}-cX_{j2},\qquad
+ B_{2j}(X)=1-c-aX_{j1}-bX_{j2},\qquad
+ T(X)_{ij}=F(B_{ij}(X)).
+\]
+Then $U=T(V)$ and $V=T(U)$.
+For example, from capital 1 an edge of weight $-1$ loses immediately,
+and the other two weights leave the opponent to move against capital
+1 or 2. Thus $B_{1j}(V)$ is the chance that a given move fails to win.
+From capital 2 the weight $+1$ wins immediately. Requiring all moves
+to fail to win gives $T(V)$ by independence of the child subtrees
+and edge weights. Requiring all moves to lose gives $T(U)$.
+A leaf has no moves, in agreement with the constant term of $F$.
+
+These matrices are obtained by iteration from $U^{(0)}=\mathbf1$ (all
+entries one), $V^{(0)}=0$, with
+$U^{(m+1)}=T(V^{(m)})$ and $V^{(m+1)}=T(U^{(m)})$.
+Indeed each round recognizes terminal outcomes and those forced
+by previously recognized child outcomes. A forced win has a finite
+bound on its duration on each fixed locally finite tree, by
+K\"onig's lemma applied to the strategy tree. The same holds for
+a forced loss. Outside the two forced outcome sets either player
+can avoid losing by never handing over a forced win, so the remaining
+outcome is a draw. Continuity of $F$ gives the displayed recursion
+in the limit.
+
+Both $U$ and $V$ are nonincreasing in the first index and nondecreasing
+in the second. These orders hold initially and are preserved by $B$
+and hence $T$. In particular,
+\[
+ B_{1j}(X)-B_{2j}(X)=aX_{j1}+b(X_{j2}-X_{j1})+c(1-X_{j2})\ge0,
+\]
+and increasing $j$ decreases the entries subtracted in both formulas.
+
+\paragraph{Comparison of increments.}
+At index $ij$ take the interval $[B_{ij}(U),B_{ij}(V)]$.
+Its length is denoted by $t_{ij}$, and the increment of $F$ on it
+is $d_{ij}$. If both endpoints for index $s$ are at least the
+corresponding endpoints for index $r$, convexity gives
+\[
+ d_s t_r\ge d_r t_s .
+\]
+For positive lengths this follows from monotonicity of the secant
+slope in each endpoint. If either length vanishes both products
+are zero. Thus infinite mean at the endpoint $1$ causes no problem.
+
+Write $x=d_{11}$, $y=d_{12}$, $z=d_{21}$ and $w=d_{22}$. Then
+\[
+ (t_{11},t_{12},t_{21},t_{22})
+   =(bx+cy,\ bz+cw,\ ax+by,\ az+bw).
+\]
+The endpoint orders give the comparisons $12$ over $11$, $22$
+over $21$, and $12$ over $21$. Respectively these say
+\begin{align}
+ c(y^2-xw)&\ge b x(z-y), \label{one}\\
+ a(xw-z^2)&\ge b w(z-y), \label{two}\\
+ y(ax+by)&\ge z(bz+cw). \label{three}
+\end{align}
+Suppose $y<z$. If $ac>0$, \eqref{one} and \eqref{two}
+give $y^2\ge xw\ge z^2$, which is impossible.
+
+If $b>0$ and $c=0$, \eqref{one} forces $x=0$.
+If $b>0$ and $a=0$, \eqref{two} forces $w=0$.
+In either case \eqref{three} gives $by^2\ge bz^2$, again impossible.
+Finally, if $b=0$ and $ac=0$, all edges have the same weight $+1$
+or $-1$. Each player can take at most two moves before hitting a
+terminal capital, so there are no draws. This exhausts the cases.
+\end{proof}
+\paragraph{Source.}
+S. Karmakar, M. Podder, S. Roy and S. Sadhukhan,
+\emph{Percolation games on rooted, edge-weighted random trees},
+\href{https://arxiv.org/abs/2406.00831v2}{arXiv:2406.00831v2},
+Sections 3--5, in particular the second conjecture on page 17.
+\end{document}
