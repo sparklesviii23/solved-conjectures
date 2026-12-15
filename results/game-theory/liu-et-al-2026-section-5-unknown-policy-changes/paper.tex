@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\ENR}{\operatorname{ENR}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Unknown changes in an uninformed Markov game}\\[4pt]
+Liu, Luo, Zhang and Ratliff, Section 5, second question
+\end{center}
+
+\paragraph{Result.}
+A single learner achieves $\widetilde O(\sqrt K)$ empirical
+Nash-value regret with polynomial game-size factors for all
+$1\le L\le K$, where $L$ is one plus the number of changes of
+opponent policy. Conversely, for any given $L$ and even for a
+publicly specified schedule of $L-1$ changes, a one-step game
+forces regret of order $\sqrt K$ at constant confidence. Thus
+there is no growing factor in $L$ in the minimax rate up to
+logarithms.
+
+\paragraph{Upper bound.}
+Use the finite-horizon, simultaneous-action model in Section 2 of
+the source, with rewards in $[0,1]$. Both players commit to Markov
+policies before an episode, without access to the other's fresh
+random draw. Opponent actions are hidden. The proof of the first
+question, entry 167, gives the following bound. For $m$ the sum of
+the numbers of state-action pairs over layers, $a$ the maximum
+learner action count, and $H$ the horizon, it gives with probability
+at least $1-\delta$
+\[
+ \ENR_K\le 1+6H+H(4m+4)\sqrt K
+ \left[1+2\left(4m\log(1+aHK)+\log(1/\delta)\right)\right].
+\]
+This bound applies to adaptive opponents. To check why it applies
+simultaneously for all $L$, write $M_j$ for the kernel after
+averaging over opponent policy $\nu^j$. The only comparison
+condition before rounding is the existence of $V,\pi$ such that
+\[
+ V(s)\le \mathbb E_{\pi,M_j}[r+V(s')\mid s]
+       \quad\text{for all }s,j,\qquad V(\text{terminal})=0.
+\]
+The empirical value and a maximizing policy satisfy this condition
+by the minimum over the whole sequence in the Bellman recursion.
+The previous proof controls every grid approximation satisfying
+the rounded inequalities on a single event. It permits the
+choice of that pair after the episodes. Its policy selection
+and weight updates use only the horizon, game sizes, episode count,
+and observed history, with no switch information. There is no
+restart or union bound over switch patterns. Since $L\ge1$ and
+$K\ge1$, this bound implies both requested guarantees.
+
+\paragraph{Lower bound at an exact switch count.}
+Fix any division of the $K$ episodes into $L$ consecutive nonempty
+intervals. Take $H=1$, one state, actions zero and one for both
+players, and reward one for matching, zero otherwise.
+Choose $0<\gamma\le1/8$. Write $g_j=\gamma$ on odd intervals and
+$g_j=2\gamma$ on even intervals. In instance $\sigma\in\{+1,-1\}$
+the opponent chooses one independently with probability
+\[
+                         1/2+\sigma g_j .
+\]
+There are exactly $L-1$ policy changes, even when intervals have
+length one. The learner may know the schedule and $\gamma$.
+
+The empirical Nash value is $1/2+\gamma$ in both instances.
+Playing the favored action attains this value, and the first
+interval gives a matching upper bound on the minimum.
+Write $x_j$ for the probability of action one in the learner's
+committed policy for episode $j$. For any realized policies,
+\[
+ \ENR_K=K\gamma-\sigma T,\qquad
+                   T=\sum_{j=1}^K g_j(2x_j-1).
+\]
+The test which declares plus for $T>0$ and minus otherwise
+therefore incurs regret at least $K\gamma$ on every testing error.
+
+Even the full vector of opponent actions has relative entropy
+between the plus and minus instances at most
+\[
+ \sum_j 2g_j\log\frac{1+2g_j}{1-2g_j}
+ \le16\sum_j g_j^2\le64K\gamma^2 .
+\]
+The inequality follows from $\log(1+u)\le u$ and $2g_j\le1/2$.
+The transcript and committed policies are obtained from that
+vector with independent learner randomness, so the same bound
+holds by data processing. With $\gamma=1/(32\sqrt K)$, Pinsker's
+inequality bounds total variation by $\sqrt{1/32}<1/4$.
+One instance has error probability at least $3/8$.
+This proves the asserted lower bound for each $L$.
+
+More generally, for $0<\delta\le1/8$ take
+\[
+ \gamma=\min\left\{1/8,\sqrt{\log(1/(4\delta))/(128K)}\right\}.
+\]
+The Bretagnolle--Huber testing bound gives error on one instance
+at least $\exp(-64K\gamma^2)/4\ge\sqrt{\delta}/2>\delta$.
+This gives a confidence-dependent lower bound of order
+$\min\{K,\sqrt{K\log(1/\delta)}\}$.
+\hfill$\square$
+
+\paragraph{References.}
+J. Liu, H. Luo, Z. Zhang and L. J. Ratliff,
+\href{https://proceedings.mlr.press/v336/liu26b.html}{\emph{Online
+Learning for Uninformed Markov Games: Empirical Nash-Value Regret
+and Non-Stationarity Adaptation}}, COLT 2026, Sections 2, 4 and 5.
+For the upper bound see
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/4bb1f9e8706fc206ed046f30e2b70cfccebd22c5/results/game-theory/liu-et-al-2026-section-5-empirical-nash-value-regret/paper.pdf}
+{\emph{Square-root empirical Nash-value regret in uninformed Markov
+games}}, entry 167, equation (1) and its proof. Catalog V0882.
+\end{document}
