@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A superlinear pathwidth lower bound for edge covers by shortest paths}
+\author{Baste et al., Question 37 \quad / \quad 295}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+For every sufficiently large integer $k$ there is a connected simple
+graph of maximum degree at most $32$ whose edges can be partitioned
+into at most $k$ shortest paths, with pathwidth at least
+$c k\log k$ for an absolute $c>0$. Both proposed bounds in
+Question 37 of [1] are therefore false.
+\end{theorem}
+
+The construction needs long segments on which there is no shortcut,
+and a lower bound on the size of a separator. A union of random
+permutations gives both properties after the deletion of a small
+number of vertices. The permutations also specify how to split the
+edges into paths.
+
+\section*{Large sets and short cycles}
+
+Take $n$ sufficiently large and divisible by three. Choose $16$
+independent uniform permutations of $[n]$. Make an undirected edge
+for each arrow $v\mapsto\pi(v)$ of each permutation, keeping
+occurrences distinct for now. Loops and parallel edges are possible.
+
+For fixed disjoint sets $A,B$ of size $n/3$ the probability that
+one permutation sends no element of $A$ into $B$ is at most
+\[
+  (1-|B|/n)^{|A|}\le \exp(-n/9)
+\]
+by sampling without replacement. Thus the probability that any such
+two sets have no edge between them is at most
+$3^n\exp(-16n/9)=o(1)$. Counting only arrows from $A$ to $B$ is
+sufficient.
+
+Let
+\[
+        g=\left\lfloor\frac{\log n}{3\log 64}\right\rfloor .
+\]
+Count cycles of length $1$ as loops and cycles of length $2$ as
+pairs of distinct parallel occurrences. For $1\le j\le g$, specify
+an ordered list of $j$ distinct vertices around a cycle, a permutation
+index for each step, and an orientation for the arrow used on each
+step. There are at most $n^j32^j$ specifications. Require distinct
+arrow occurrences. Discard inconsistent specifications, including
+any repeated copy of the same arrow of the same permutation. If one
+permutation has $r$ prescribed images, their probability is
+$1/[n(n-1)\cdots(n-r+1)]$. By independence the probability of
+a consistent specification is at most $(n-g)^{-j}$. Hence the
+expected number of cycles through length $g$ is at most
+\[
+                   \sum_{j=1}^g 64^j\le 2n^{1/3}.
+\]
+With probability tending to one there are at most $n^{1/2}$ such
+cycles, by Markov's inequality. Fix an outcome with this property
+and an edge between every two disjoint sets of size $n/3$.
+
+Delete the set $D$ of all vertices on these short cycles. We have
+$|D|\le g n^{1/2}=o(n)$. The induced graph $G$ on the $N=n-|D|$
+remaining vertices is simple, has maximum degree at most $32$,
+and has girth greater than $g$. Any disjoint sets of size $n/3$
+in $G$ still have an edge between them.
+
+\section*{Pathwidth}
+
+Consider any path-decomposition of $G$. The bags containing a
+vertex form a nonempty interval of bag indices. Let $i$ be the
+first index by which at least $n/3$ of these intervals have ended,
+including endings at $i$. Fewer than $n/3$ end strictly before
+$i$. Fewer than $n/3$ start strictly after $i$, since otherwise
+there would be two disjoint sets of size $n/3$ with no edge between
+them. Indeed the intervals ending by $i$ and those starting after
+$i$ cannot share a bag. All remaining vertices are in bag $i$.
+The width is therefore at least
+\[
+                N-2n/3-1=\tfrac13 n-o(n).
+\]
+
+\section*{A shortest path partition}
+
+In each permutation its directed cycles leave, after deletion, intact
+cycles and runs of surviving vertices. There are at most $n/(g+1)$
+intact cycles per permutation, by girth. There are at most $|D|$
+runs on damaged cycles per permutation, since each run immediately
+follows a deleted vertex in its cyclic order. Ignore runs with no
+edges.
+
+Split each run and each intact cycle in order into nonempty pieces
+of at most $L=\lfloor g/2\rfloor$ edges. Each is a simple path.
+If a piece of length $j\le L$ had an alternative path of length
+at most $j$ between its ends, their union would contain a cycle of
+length at most $2j\le g$. Hence every piece is even the unique
+shortest path between its ends. There are at most
+\[
+      16n/L+16n/(g+1)+16|D|=O(n/\log n)
+\]
+pieces, by rounding up for each cycle or run. They partition the
+edges because every remaining occurrence represents a distinct edge.
+
+The pathwidth of a disjoint union is the maximum of the component
+pathwidths, by restriction and concatenation of decompositions.
+Keep a component of maximum pathwidth and its pieces. For some
+absolute constant $C$ the count is at most $Cn/\log n$ for all
+sufficiently large multiples of three. Given large $k$, take $n$ to
+be $3\lfloor k\log k/(6C)\rfloor$. Then $Cn/\log n\le k$ and the
+width is $\Omega(k\log k)$. If exactly $k$ paths are wanted, further
+subdivision into subpaths is possible: the component has more than
+$k$ edges since its width exceeds $k$ and it is connected.
+\hfill$\square$
+
+\smallskip\noindent
+[1] J. Baste, L. De Meyer, U. Giocanti, E. Objois and T. Picavet,
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.10}{A Polynomial Bound
+on the Pathwidth of Graphs Edge-Coverable by $k$ Shortest Paths},
+STACS 2026, Question 37. Index V1359.
+\end{document}
