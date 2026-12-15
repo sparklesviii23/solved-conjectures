@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Finite paths to $\varepsilon$-Nash equilibrium\\[3pt]
+with frozen $\varepsilon$-best responders}\\[6pt]
+Yongacoglu, Arslan, Pavel and Y\"uksel, Section 4, first open question
+\end{center}
+
+\paragraph{Theorem.}
+Let $N=\{1,\ldots,n\}$ be the players of a finite normal-form game
+with real payoffs. Fix $\varepsilon>0$ and any initial mixed profile
+$p$. There is a path from $p$ to an $\varepsilon$-Nash equilibrium
+with at most $2^n-1$ changes of profile. At each step every player
+whose maximum gain from deviation is at most $\varepsilon$ retains
+the entire mixed strategy. All other players can move at once.
+
+\paragraph{Notation.}
+Write $X=\prod_i\Delta(A_i)$ for the product of the mixed strategy
+simplices and $u_i$ for expected payoff under independent mixing.
+Put
+\[
+ m_i(x)=\max_{a\in A_i}u_i(a,x_{-i}),\qquad
+ r_i(x)=[m_i(x)-u_i(x)-\varepsilon]_+,\qquad
+ D(x)=\{i:r_i(x)>0\}.
+\]
+Thus $r_i$ is \emph{excess} regret. Only players in $D(x)$ can
+change at $x$. Equip $X$ with the maximum absolute difference
+over all individual probabilities. The $r_i$ have a common finite
+Lipschitz constant $L\ge1$. Indeed the payoffs are polynomials
+on a compact convex set, and maxima and positive parts preserve
+a common Lipschitz bound.
+
+\paragraph{A closed set of attainable profiles.}
+For $I\subseteq N$, put $X_I=\{x:x_i=p_i\text{ for }i\notin I\}$.
+Make a directed graph on the $2^n$ subsets by putting an arc
+$I\to J$ if
+\begin{equation}\label{arc}
+ \text{some }z\in X_I\cap X_J\text{ satisfies } J\subseteq D(z).
+\end{equation}
+Let $\mathcal A$ consist of the subsets reachable in this graph
+from $\varnothing$, including $\varnothing$, and set
+$K=\bigcup_{I\in\mathcal A}X_I$.
+
+Every point of $K$ is attainable. If all of $X_I$ is attainable in
+at most $s$ steps, first reach the witness $z$ in \eqref{arc}.
+From $z$ any point of $X_J$ can be reached in one more step,
+since every coordinate outside $J$ already equals its initial
+value. Start with $X_\varnothing=\{p\}$ and take simple paths in
+the graph. This gives the stated bound. The set $K$ is compact
+as a finite union of compact sets. There is no need to assume
+that the set of all attainable profiles is closed.
+
+\paragraph{A family of continuous maps.}
+Choose a continuous mixed response $b_i(x)$ supported on actions
+with payoff greater than $m_i(x)-\varepsilon/2$. For example,
+normalize the weights
+\[
+ [u_i(a,x_{-i})-m_i(x)+\varepsilon/2]_+,\qquad a\in A_i .
+\]
+At least one weight is positive. In particular $x_i=b_i(x)$
+implies $r_i(x)=0$. For $t\ge0$ define
+\[
+ \lambda_i(t,x)=\min\{1,t r_i(x)^2\},\qquad
+ F_t(x)_i=(1-\lambda_i(t,x))p_i+\lambda_i(t,x)b_i(x).
+\]
+These maps are auxiliary. An application of $F_t$ is not assumed
+to be an admissible step. At a fixed point $x=F_t(x)$ one has
+\begin{equation}\label{control}
+ x\in X_{D(x)},\qquad
+ \|x_i-p_i\|_\infty\le t r_i(x)^2,\qquad
+ t r_i(x)^2<1\quad(i\in N).
+\end{equation}
+The first two assertions follow from the formula and the diameter
+bound one for each simplex. If the last inequality failed then
+$x_i=b_i(x)$, which would give $r_i(x)=0$, a contradiction.
+
+\paragraph{Separation of fixed points.}
+Fix any finite $T>0$. There is a $\delta>0$ such that
+\begin{equation}\label{separation}
+ 0\le t\le T,\quad y=F_t(y),\quad
+ \operatorname{dist}(y,K)<\delta
+ \quad\Longrightarrow\quad y\in K.
+\end{equation}
+Otherwise there would be fixed points $y^h=F_{t_h}(y^h)$ outside
+$K$ approaching $K$. Pass to a subsequence with
+$(t_h,y^h)\to(t_*,x)$ in $[0,T]\times X$. Then $x\in K$ and
+$x=F_{t_*}(x)$. Let $I=D(x)$. By \eqref{control}, $x\in X_I$.
+Since also $x\in X_H$ for some $H\in\mathcal A$, the point $x$
+itself witnesses $H\to I$. Thus $I\in\mathcal A$.
+
+Take $y=y^h$ for sufficiently large $h$. Each member of $I$
+still has positive excess regret. All excess regrets outside
+$I$ are smaller than each one in $I$ when $I$ is nonempty,
+and are smaller than $1/(LT)$ in any case. This follows by
+continuity and finiteness. Start with $J=I$ and add the members
+of $D(y)\setminus I$ one at a time in decreasing order of
+$r_i(y)$, breaking ties arbitrarily.
+
+To justify each addition let $j$ be the next member and
+$\rho=r_j(y)>0$. Form $z$ by taking $y$ on $J$ and $p$ elsewhere.
+For all players still outside $J$, the excess regret at $y$ is
+at most $\rho$. Therefore \eqref{control} gives
+\[
+ \|z-y\|_\infty\le T\rho^2,\qquad
+ r_i(z)\ge r_i(y)-LT\rho^2\ge \rho-LT\rho^2>0
+ \quad(i\in J\cup\{j\}).
+\]
+This is the reason for the square in the definition of $\lambda_i$.
+The point $z$ lies in $X_J\cap X_{J\cup\{j\}}$ and witnesses the
+arc $J\to J\cup\{j\}$. By induction $D(y)\in\mathcal A$.
+But $y\in X_{D(y)}$ by \eqref{control}, contrary to $y\notin K$.
+This proves \eqref{separation}.
+
+\paragraph{Existence.}
+Suppose $K$ contains no $\varepsilon$-Nash equilibrium.
+Then $\max_i r_i$ has a strictly positive minimum $\eta$ on the compact set $K$.
+Choose $T>\eta^{-2}$ and take $\delta$ from \eqref{separation}.
+The map
+\[
+ x\longmapsto F_{\tau(x)}(x),\qquad
+ \tau(x)=T\,[1-\operatorname{dist}(x,K)/\delta]_+
+\]
+is a continuous self-map of the nonempty compact convex set $X$.
+It has a fixed point $y$ by Brouwer's theorem. If its distance
+from $K$ were at least $\delta$, then $y=F_0(y)=p\in K$.
+Thus its distance is smaller than $\delta$, so \eqref{separation}
+gives $y\in K$. Now $\tau(y)=T$. Some $r_i(y)\ge\eta$, which
+contradicts $T r_i(y)^2<1$ in \eqref{control}. Hence $K$ contains
+the required equilibrium. The graph argument gives a finite path
+to that very profile, including when some gains equal the threshold.
+\hfill$\square$
+
+\paragraph{Source.}
+B. Yongacoglu, G. Arslan, L. Pavel and S. Y\"uksel,
+\emph{Paths to Equilibrium in Games}, Section 4, first open
+question and Definitions 1--5.
+\end{document}
