@@ -1,0 +1,83 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Recovering matrix norms from the operator tuple spectral radius}\\[5pt]
+Scherer, Shalit and Shamovich, Question 1.1
+\end{center}
+
+\paragraph{Theorem.}
+For each tuple $A=(A_1,\ldots,A_d)$ of $m\times m$ matrices there
+is a single tuple $X=X(A)$ on a separable Hilbert space, independent
+of the operator space structure $E$ on $\mathbb C^d$, such that
+\[
+                        \rho_E(X)=\left\|\sum_j A_j\otimes e_j
+                                         \right\|_{M_m(E)}.       \tag{1}
+\]
+Thus equality of the radii on all operator tuples implies that the
+identity is completely isometric. It suffices to test on one fixed
+separable infinite-dimensional Hilbert space.
+
+\paragraph{Construction.}
+For each $l\ge1$ put $V_l=(\mathbb C^m)^{\otimes l}$. Take $l+1$
+copies of $V_l$ in levels $0,\ldots,l$. Let $X_j^{(l)}$ carry
+level $s-1$ to level $s$ by acting as $A_j$ on tensor factor $s$
+and as the identity on the other factors, for $1\le s\le l$.
+It kills the last level and has no other blocks. Put
+$X_j=\bigoplus_{l\ge1}X_j^{(l)}$. These operators are bounded,
+with $\|X_j\|=\|A_j\|$.
+
+\paragraph{Proof.}
+Realize $E$ completely isometrically in $B(K)$, writing $Q_j$
+for the image of $e_j$, and let $M=\|\sum_j A_j\otimes Q_j\|$.
+For every $l$, the matrix $Y_l=\sum_j X_j^{(l)}\otimes Q_j$ over
+$E$ has norm $M$. Its nonzero shift blocks are ampliations of
+$\sum_j A_j\otimes Q_j$ with mutually orthogonal input and output
+levels.
+
+By \cite[equation (2.2)]{SSS}, the radius is the limit of
+$\|P_n\|^{1/n}$, where
+\[
+ P_n=\sum_{i_1,\ldots,i_n}X_{i_1}\cdots X_{i_n}
+             \otimes(Q_{i_1}\otimes_h\cdots\otimes_h Q_{i_n})
+       \quad\text{in } B(H)\otimes_{\min} E^{\otimes_h n}.
+\]
+Each finite summand of $P_n$ is the product of $n$ copies of $Y_l$
+with matrix multiplication on indices and tensoring on entries.
+Its norm is at most $M^n$ by the defining factorization bound of
+the Haagerup matrix norm. Taking the supremum over summands gives
+$\|P_n\|\le M^n$, since the outer tensor norm is spatial.
+
+For the converse take $l=n$ and compress from level zero to level
+$n$. Pass from the Haagerup product to $E^{\otimes_{\min}n}$
+using the canonical complete contraction. This contractivity follows
+also by representing each factor on a separate copy of $K$. Every
+Haagerup matrix factorization then becomes an ordinary product of
+ampliated operators, bounded by the product of its factor norms.
+The image of the compression is
+\[
+   \sum_{i_1,\ldots,i_n}
+    (A_{i_n}\otimes\cdots\otimes A_{i_1})
+       \otimes(Q_{i_1}\otimes\cdots\otimes Q_{i_n}).
+\]
+The reversal comes from applying the rightmost operator first.
+A permutation of tensor factors pairs each $A$ with its corresponding
+$Q$, giving exactly $(\sum_j A_j\otimes Q_j)^{\otimes n}$.
+Its norm is $M^n$. Thus $\|P_n\|=M^n$ for every $n$, proving (1).
+
+If two radii agree, apply (1) to the same $X(A)$ for both spaces.
+Every element of every matrix level has the displayed form in (1),
+so all matrix norms agree. \hfill$\square$
+
+\paragraph{Scope.}
+Every individual finite shift tuple in the construction has radius
+zero. Taking their direct sum before passing to the limit is essential.
+The assertion concerns arbitrary bounded operator tuples.
+
+\begin{thebibliography}{1}
+\bibitem{SSS} M. Scherer, O. M. Shalit and E. Shamovich,
+\emph{On the spectral radius of operator tuples}, 2026,
+Question 1.1 and equation (2.2).
+\end{thebibliography}
+\end{document}
