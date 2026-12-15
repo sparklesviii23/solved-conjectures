@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\core}{\operatorname{core}}
+\title{Independence of the core in the elliptic modular\\Nekrasov--Okounkov sum}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed quotient size $n$, the fixed loci indexed by the different
+$r$-cores give equivariant crepant resolutions of
+$\Sym^n(\C^2/\mu_r)$. The localized elliptic class of this quotient
+therefore gives the same answer for all the cores. A trace-form
+argument verifies birationality, including the case of nonempty cores.
+\end{abstract}
+
+\section{The sum}
+Use $\theta(z;p)=(1-z)\prod_{j\ge1}(1-p^j z)(1-p^j/z)$ and abbreviate
+a product of two theta functions by $\theta(z,w;p)$. Let $r\ge1$
+and let $\omega$ be an $r$-core. In the notation of
+\cite[Section 4.4.3, (4.10)]{fw} set $x=t_1$, $y=t_2$. For a box $s$
+write $a,l$ for its arm and leg lengths and $h=a+l+1$ for its hook
+length. Put
+\[
+ F_{r,\omega}=\sum_{\core_r\lambda=\omega}
+ T^{(|\lambda|-|\omega|)/r}
+ \prod_{\substack{s\in\lambda\\r\mid h(s)}}
+ \frac{\theta(u x^{-a-1}y^l,u^{-1}x^{-a}y^{l+1};p)}
+      {\theta(x^{-a-1}y^l,x^{-a}y^{l+1};p)}.
+\]
+\begin{theorem}
+$F_{r,\omega}=F_{r,\varnothing}$ in
+$\mathbb Q(u,x,y)[[T,p]]$. This includes the variables $x=q^{-1}$,
+$y=t$ in Conjecture 8.2 of Walsh and Warnaar \cite{ww}.
+\end{theorem}
+The proof concerns core independence. It does not require a product
+expansion of the resulting series.
+
+\section{Residues, cores and fixed ideals}
+Number rows and columns of a diagram from zero. Let $m_i(\lambda)$
+count boxes of content (column minus row) congruent to $i\bmod r$.
+The differences $m_i-m_{i+1}$ determine the core. Indeed, the
+infinite beta set $\{\lambda_j-j:j\ge1\}$, using one-based parts
+here, is a finite modification of $\{-1,-2,\ldots\}$. In residue
+$i$, the excess of beads over the empty configuration is
+$m_i-m_{i+1}$, since adding a box of content $c$ moves a bead
+from $c-1$ to $c$. Moving beads down by $r$ to fill gaps gives
+the unique packed configuration in each residue. This is the
+$r$-core. Each move deletes a rim hook of length $r$ and removes
+one box of each residue.
+
+The number of boxes with $r\mid h$ is precisely
+$n=(|\lambda|-|\core_r\lambda|)/r$, the size of the quotient.
+In fact the gaps are $k-1-\lambda'_k$, $k\ge1$, complementary to
+the beads. The bead of row $j$ exceeds the gap of column $k$
+exactly for a box $(j,k)$, with difference its hook length.
+The pairs in a common residue count the inversions removed by
+packing, one per move.
+
+Let $\T=(\C^*)^2$ act on $\C^2$ by coordinate scaling with weights
+$x,y$. Let $\Gamma=\{(\xi,\xi^{-1}):\xi^r=1\}$.
+Write $H_N=\Hilb^N(\C^2)$ and use smoothness of the plane Hilbert
+scheme and projectivity of Hilbert--Chow \cite{haiman}.
+The $\T$-fixed points are monomial ideals, hence partitions of $N$.
+At such an ideal the standard monomials have characters
+$x^{-j}y^{-i}$ for boxes in row $i$, column $j$, using pullback
+by the inverse on functions. In particular the $\Gamma$-character
+of the quotient records the counts $m_i$ up to the fixed inversion
+of residue labels.
+
+Fix $n$ and $N=|\omega|+rn$. In $H_N^\Gamma$ take the locus
+$Y_\omega$ where the quotient representation equals the one at
+$\omega$ plus $n$ regular representations. This is open and closed,
+by the ranks of the character projectors on the tautological
+bundle. Its torus fixed points are exactly the diagrams in the
+coefficient of $T^n$ above. The locus is nonempty since a bead
+on a packed runner can be moved up by $rn$ from the highest bead
+on that runner.
+
+\section{The symplectic form and tangent weights}
+For clarity the two Hilbert-scheme computations needed here are
+given together. A frame of the quotient algebra gives a commuting
+pair $X,Y$ of multiplication matrices and a cyclic vector $v$,
+the class of one. Conversely evaluation on $v$ recovers the ideal.
+The form
+\[
+                     \Omega=\tr(dX\wedge dY)
+\]
+descends to a symplectic form on $H_N$. Indeed the first-order
+condition on a pair $(A,B)$ is $[A,Y]+[X,B]=0$. This kernel is the
+symplectic orthogonal, in the space of pairs, of the simultaneous
+conjugation directions, by the trace pairing. The orbit directions
+lie in the kernel. Thus they account for the entire null space
+there. Changes of $v$ are accounted for by the joint centralizer:
+a commuting endomorphism is determined by its value on $v$, and
+all values occur by multiplication in the quotient. This proves
+descent and nondegeneracy. The form is closed and has weight $xy$
+under scaling of the matrices. It is $\Gamma$-invariant.
+A finite group fixed locus on a smooth complex variety is smooth
+with tangent the invariant subspace (average local coordinates).
+The invariant symplectic pairing stays nondegenerate there by
+averaging the second argument. In particular $Y_\omega$ is smooth
+and symplectic.
+
+At a monomial ideal put $V=\sum_{(i,j)\in\lambda}x^{-j}y^{-i}$
+and write $V^*$ for inversion of the characters. The tangent
+character is
+\begin{equation}\label{tangent}
+ V+xy V^*-(1-x)(1-y)VV^*
+   =\sum_{s\in\lambda}\big(x^{a+1}y^{-l}+x^{-a}y^{l+1}\big).
+\end{equation}
+For the left side, the two variations and the cyclic vector have
+character $(x+y)VV^*+V$. Subtract the frame changes $VV^*$ and
+the image of the differential of the commutator. Its target
+has character $xy VV^*$, and its cokernel is the dual of the
+centralizer with this weight twist, of character $xy V^*$.
+These weights can equivalently be read by compensating the scaling
+of each monomial in the cyclic basis by the inverse scaling.
+
+For the identity let $d_i$ be the row lengths from index zero,
+padded by zeros, and $R_i(z)=\sum_{j=0}^{d_i-1}z^j$.
+The coefficient of $y^{-k}$ for $k\ge0$ on the left is
+\begin{align*}
+ R_k(x^{-1})-(1-x)\sum_{i\ge0}R_i(x)
+   \big(R_{i+k}(x^{-1})-R_{i+k+1}(x^{-1})\big)
+ &=\sum_{i\ge0}\sum_{j=d_{i+k+1}}^{d_{i+k}-1} x^{d_i-j}.
+\end{align*}
+This counts exactly the boxes of leg $k$. The other terms follow
+by the symmetry of the character under duality followed by
+multiplication by $xy$.
+
+The two summands of a box restrict to characters $\xi^{h}$ and
+$\xi^{-h}$. Thus the tangent to the fixed locus keeps both weights
+exactly when $r\mid h$. Each component of $Y_\omega$ contains a
+torus fixed point. To see this, contract a support cycle to the
+origin by simultaneous scaling and lift the limit by properness.
+The fiber over the origin is projective, so an orbit closure there
+has a torus fixed point. The component is closed and torus-stable.
+By \eqref{tangent} each component has dimension $2n$.
+
+\section{The common resolution target}
+Let $Z_n=\Sym^n(\C^2/\Gamma)$. Embed it into $\Sym^N(\C^2)$
+by replacing a point by the sum of its $r$ translates with
+multiplicity, and adding $|\omega|$ copies of the origin.
+This is a closed embedding. Indeed, for an invariant polynomial
+$f$, the sum of its evaluations pulls back to $r$ times the
+corresponding sum on the quotient plus $|\omega| f(0)$.
+Such sums generate the coordinate ring of a symmetric power
+in characteristic zero: products give sums on distinct indices
+after subtracting diagonals by induction, and symmetrized pure
+tensors span.
+
+For a $\Gamma$-invariant ideal the part off the origin is a union
+of free support orbits with equal lengths at translates. If it has
+length $rm$, its representation is $m$ regular representations.
+The remaining punctual ideal of length $N-rm$ has the character
+of $\omega$ plus $n-m$ regular representations as a virtual
+identity. A torus fixed limit in the projective punctual fiber
+has the same character. Its partition has core $\omega$ by the
+residue differences. Thus $N-rm\ge|\omega|$ and $m\le n$.
+The restricted Hilbert--Chow morphism consequently factors
+through the closed embedding, giving a projective morphism
+\[
+                        f_\omega:Y_\omega\longrightarrow Z_n .
+\]
+This reasoning also handles a zero-length punctual part, using
+the empty diagram. For $n=0$, $Y_\omega$ is smooth of dimension
+zero and has just one point, since each component is fixed and
+only $\omega$ is possible.
+
+\begin{lemma}
+For $n>0$ the morphism $f_\omega$ is birational and crepant.
+\end{lemma}
+\begin{proof}
+Work at the generic point of any irreducible component. After a
+finite separable extension of its function field, choose a frame
+that simultaneously triangularizes $X,Y$. The diagonal pairs
+give the support points repeated with their local lengths. The
+calculation of the form can use this moving frame by descent.
+Since differentials of upper triangular matrices are upper triangular,
+\[
+                 \Omega=\sum_j dX_{jj}\wedge dY_{jj}.
+\]
+Thus if the generic support off zero consists of $q$ distinct
+free orbits with representatives $(s_i,t_i)$ and local lengths
+$l_i$, the form equals
+\[
+                    r\sum_{i=1}^{q} l_i\,ds_i\wedge dt_i.
+\]
+Its rank is at most $2q$. A finite separable extension in
+characteristic zero preserves the rank of the form, so
+$2n\le2q\le2m\le2n$. Hence there are $n$ distinct free orbits,
+all reduced. The nonzero top wedge also shows that their $2n$
+coordinates are algebraically independent. Each component
+therefore dominates $Z_n$.
+
+Over this open set there is precisely one ideal. Its free support
+is prescribed, and the length $|\omega|$ part at zero is the
+unique punctual ideal from the case $n=0$. Conversely their
+disjoint union gives the inverse on this open set, descending
+from the ordered free-orbit cover. Smoothness makes distinct
+components disjoint. Thus there is just one component and the
+morphism is birational.
+
+The target is the quotient of $(\C^2)^n$ by
+$\Gamma^n\rtimes S_n$, which preserves the sum of the standard
+symplectic forms. Nontrivial elements have fixed subspaces of
+codimension at least two. The invariant volume form gives a
+trivial canonical divisor on this normal quotient. On the open
+set just considered its pullback is a nonzero constant times
+$\Omega^n$ by the displayed calculation. This form extends with
+neither zero nor pole over the whole source. The morphism is
+therefore crepant.
+\end{proof}
+\section{Localization and normalization}
+We use the equivariant crepant-resolution formula for the elliptic
+class, in the form of Mikosz and Weber \cite[Section 3.3, (12)]{mw}.
+At a fixed point of the target the sum, over fixed points above it,
+of the products of the elliptic factors $\delta(w,H)$ for tangent
+weights $w$ is independent of the equivariant crepant resolution.
+This is the localized pushforward, so it only requires a proper
+resolution over the target. Here $Z_n$ is a finite linear quotient
+with trivial canonical divisor, hence log terminal. It embeds
+equivariantly in a representation using homogeneous eigenvector
+generators of its invariant ring. All nonconstant generators have
+nonzero weight under simultaneous scaling, so the ambient fixed
+point is isolated. The only fixed point of $Z_n$ is the origin
+cycle, and the fixed points upstairs are the finitely many
+partitions already identified.
+
+For fixed $H$, the factor $\delta(w,H)$ of \cite{mw} is
+$\theta(Hw;p)/\theta(w;p)$ times a nonzero factor independent
+of $w$. Indeed the odd multiplicative theta function there is
+$-w^{-1/2}\theta(w;p)$, and the remaining derivative and theta
+normalizations depend only on $H,p$. All resolutions have dimension
+$2n$, so these scalar factors cancel between them.
+
+For a contributing box put $w=x^{a+1}y^{-l}$ and $v=x^{-a}y^{l+1}$.
+The inversion rule $\theta(z^{-1};p)=-z^{-1}\theta(z;p)$ gives
+\[
+  \frac{\theta(u/w,u^{-1}v;p)}{\theta(1/w,v;p)}
+    =u\,\frac{\theta(u^{-1}w;p)}{\theta(w;p)}
+        \frac{\theta(u^{-1}v;p)}{\theta(v;p)} .
+\]
+Thus $[T^n]F_{r,\omega}$ is $u^n$ times the same localized
+sum with the scalar normalizations removed and $H=u^{-1}$.
+It is independent of $\omega$. The constant term is one.
+Finally the meromorphic identity gives the formal one. For each
+$n$ the sum is finite, the tangent characters are nontrivial,
+and the denominators at $p=0$ are invertible over
+$\mathbb Q(u,x,y)$. Expanding for generic parameters at $p=0$
+therefore identifies every rational coefficient. This proves
+the theorem.
+
+\begin{thebibliography}{4}
+\bibitem{fw}
+S. A. Ferlinc and J. J. Wen, \emph{Ext operators for wreath
+Macdonald polynomials}, 2025, Section 4.4.3, equation (4.10).
+\url{https://arxiv.org/abs/2508.10772v1}.
+\bibitem{ww}
+A. Walsh and S. O. Warnaar, \emph{Modular Nekrasov--Okounkov
+formulas}, S\'eminaire Lotharingien de Combinatoire 81 (2020), B81c, Conjecture 8.2.
+\url{https://www.mat.univie.ac.at/~slc/wpapers/s81walshwar.pdf}.
+\bibitem{haiman}
+M. Haiman, \emph{Hilbert schemes, polygraphs and the Macdonald
+positivity conjecture}, J. Amer. Math. Soc. 14 (2001), 941--1006.
+\url{https://math.berkeley.edu/~mhaiman/ftp/nfact/polygraph-jams.pdf}.
+\bibitem{mw}
+M. Mikosz and A. Weber, \emph{Elliptic classes, McKay correspondence
+and theta identities}, J. Algebraic Combinatorics 53 (2021), 701--727.
+\url{https://doi.org/10.1007/s10801-020-00938-3}.
+\end{thebibliography}
+\end{document}
