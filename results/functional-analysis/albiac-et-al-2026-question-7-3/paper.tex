@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\nn}[1]{\left\vert\!\left\vert\!\left\vert #1
+              \right\vert\!\right\vert\!\right\vert}
+\begin{document}
+\begin{center}
+{\Large\bfseries Renorming a greedy basis to have greedy constant at most
+$1+\varepsilon$}\\[6pt]
+Albiac, Ansorena, Berasategui and Bern\'a, Question 7.3
+\end{center}
+
+\paragraph{Theorem.}
+Let $(e_i)$ be a greedy basis in a real or complex Banach space $X$.
+For every $\varepsilon>0$ there is an equivalent norm on $X$ in which
+the same basis is $1$-unconditional and $(1+\varepsilon)$-greedy.
+
+\paragraph{Setup.}
+Use coordinates relative to the given basis and put
+$\one_A=\sum_{i\in A} e_i$. A greedy basis is unconditional and
+democratic by the Konyagin--Temlyakov characterization. First take
+the equivalent lattice norm $\|\cdot\|$ obtained by taking the
+supremum over diagonal coordinate multipliers of modulus at most one.
+Democracy persists under equivalence, so with
+$\phi(n)=\sup_{|A|=n}\|\one_A\|$ there is a constant $D\ge1$ with
+\[
+             \phi(|A|)\le D\|\one_A\|.
+\]
+For a finitely supported nonnegative real sequence $w$ use
+$\|w\|_*$ for its norm as a coordinate functional in this lattice norm.
+This equals the supremum of $\sum_i w_i x_i$ over nonnegative unit
+ball vectors supported on $\operatorname{supp}w$.
+
+\section*{1. A weighted subset estimate}
+Fix $0<\theta<1$. For any set $B$ of $n\ge1$ coordinates there
+are weights $0\le w_i\le1$ supported on $B$ such that
+\[
+       \sum_{i\in B}w_i\ge(1-\theta)n,\qquad
+       \|w\|_*\le\frac{2D}{\theta}\frac{n}{\phi(n)}.              \tag{1}
+\]
+To prove this, consider the bilinear pairing between the compact
+convex set of weights satisfying the mass constraint and the compact
+convex set of nonnegative unit ball vectors supported on $B$.
+For each such $x$, delete its $\lfloor\theta n\rfloor$ largest entries
+by putting the weights there equal to zero and the other weights equal
+to one. The largest remaining entry is at most $D/\phi(k)$ where
+$k=\lfloor\theta n\rfloor+1$, by comparison with the indicator of the
+largest $k$ entries. Partitioning a set of $n$ indices into pieces
+of size at most $k$ gives
+$\phi(n)\le\lceil n/k\rceil\phi(k)\le(2/\theta)\phi(k)$.
+The pairing is thus at most the right hand side of (1). The finite
+dimensional minimax theorem interchanges the maximum over $x$ and
+minimum over the weights. This gives one choice of weights working
+for all $x$, as required.
+
+\section*{2. The norm and a transfer of largest coordinates}
+Choose $\theta$ so small that $(1+\theta)/(1-\theta)\le1+\varepsilon$.
+Put $\delta=\theta^2/(2D)$. Let $\mathcal W$ consist of all finitely
+supported nonnegative $f$ with
+\[
+       \|f\|_*\le1,\qquad
+       \sum_{i\in I}f_i\le\delta\phi(|I|)
+                 \quad\text{for every nonempty finite }I .
+\]
+Define
+\[
+                    \nn{x}=\sup_{f\in\mathcal W}\sum_i f_i|x_i|.
+\]
+This is a lattice norm with $\delta\|x\|\le\nn{x}\le\|x\|$.
+Indeed each nonnegative finitely supported functional of dual norm
+at most one satisfies the set inequalities without the factor
+$\delta$, by testing on indicators. Such functionals norm the
+positive cone, by finite coordinate truncation and duality.
+Also $\nn{e_i}=\delta\phi(1)$ for every $i$. The upper bound
+follows from the singleton constraint and the weight $\delta\phi(1)$
+at $i$ alone is admissible since $\delta\phi(1)\le\|e_i\|$.
+
+Let $A,B$ be disjoint sets of size $n\ge1$ outside the support of
+$x$. For $t\ge0$ we claim
+\[
+           \nn{x+t\one_A}\ \le\
+             \frac{1+\theta}{1-\theta}\nn{x+t\one_B}.              \tag{2}
+\]
+Fix a testing $f\in\mathcal W$, restricted to the support of $x$ and
+$A$. Set $m=\sum_{i\in A}f_i$ and take $w$ from (1) on $B$.
+Form
+\[
+                g=f|_{\operatorname{supp}x}+(m/n)w .
+\]
+The dual norm of the second summand is at most
+$2D\delta/\theta=\theta$, since $m\le\delta\phi(n)$.
+Thus $\|g\|_*\le1+\theta$.
+
+All set inequalities hold for $g$ without any increase. Indeed if
+$I$ uses $j$ coordinates of $B$, those coordinates contribute at
+most $jm/n$. The $j$ largest entries of $f$ on $A$ sum to at least
+$jm/n$. Together with $I\cap\operatorname{supp}x$ these entries
+use at most $|I|$ coordinates. Apply the set inequality for $f$ and
+monotonicity of $\phi$. Consequently $g/(1+\theta)\in\mathcal W$.
+Its pairing with $|x|+t\one_B$ is at least
+\[
+           \frac{\sum_i f_i|x_i|+(1-\theta)tm}{1+\theta}.
+\]
+Taking the supremum over $f$ proves (2). In particular no restriction
+on the size of the coordinates of $x$ was necessary.
+
+\section*{3. Greedy approximation}
+Let $G$ index any $n$ largest absolute coefficients of $y$, with
+arbitrary tie breaking. Let $z$ be any competitor with support in
+a set $C$ of size $n$, padding with unused indices if necessary.
+Write $x=P_{(G\cup C)^c}y$ and $t=\min_{i\in G}|y_i|$.
+By the lattice property and (2) for $C\setminus G$ and $G\setminus C$,
+\begin{align*}
+ \nn{y-P_Gy}&\le\nn{|x|+t\one_{C\setminus G}}\\
+ &\le(1+\varepsilon)\nn{|x|+t\one_{G\setminus C}}\\
+ &\le(1+\varepsilon)\nn{y-z}.
+\end{align*}
+If the two differences are empty the middle comparison is immediate.
+Taking the infimum over $z$ proves the assertion. \hfill$\square$
+
+\paragraph{References.}
+F. Albiac, J. L. Ansorena, M. Berasategui and P. M. Bern\'a,
+\emph{Isometric renormings for greedy bases in Banach spaces, with
+applications to the Haar system in $L_p[0,1]$, $1<p<\infty$},
+Question 7.3. S. V. Konyagin and V. N. Temlyakov,
+\emph{A remark on greedy approximation in Banach spaces}, 1999.
+\end{document}
