@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\hist}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\title{Uniform and liminf guarantees with logarithmic public memory\\
+\large The second public-memory question in Section 6 of Hansen,
+Ibsen-Jensen and Neyman}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A public integer selects one of a geometric sequence of discounted games.
+The integer moves by at most one after a stage. A time-dependent upper
+bound makes the total loss at that boundary summable. The same bound
+controls the variance of a second potential, which gives the lower limit
+of the realized averages.
+\end{abstract}
+
+\section{Statement}
+Consider a finite two-player zero-sum stochastic game with observed states,
+simultaneous actions and observed past actions as in \cite{HIN}. Write
+$s_t$ for the current state, $r_t$ for the stage payoff to the maximizer
+and $\bar r_n=n^{-1}\sum_{t=1}^n r_t$. By affine rescaling take rewards
+in $[0,1]$. A public memory state is visible to the opponent before
+the simultaneous choices. An update may be randomized after those choices.
+The stage number is available.
+
+\begin{theorem}
+For every $\varepsilon>0$ there is one public-memory strategy for the
+maximizer and an $n_0$ such that, against every opponent and for every
+initial state,
+\[
+ \E\bar r_n\ge v(s_1)-\varepsilon\quad(n\ge n_0),\qquad
+ \E\!\left[\liminf_{n\to\infty}\bar r_n\right]
+ \ge v(s_1)-\varepsilon ,
+\]
+where $v$ is the value of the game. The total number of memory states
+available through stage $n$ on all histories is $O(\log(n+1))$.
+The implicit constant can depend on the game and $\varepsilon$.
+\end{theorem}
+
+\section{Discounted values}
+Use discount odds $x>0$. Let $w(x)$ be the fixed point of the operator
+taking a vector $w$ to the values of the statewise matrix games with entries
+\[
+ \frac{x r(s,i,j)+\sum_{s'}p(s'\mid s,i,j)w(s')}{1+x}.
+\]
+Write $w(x,s)$ for its coordinate at $s$. It exists uniquely by contraction and lies in $[0,1]$ in each coordinate.
+Playing a maximizing mixture of this matrix with $w=w(x)$ guarantees
+\begin{equation}\label{shapley}
+ \E[w(x,s_{t+1})-w(x,s_t)\mid\hist_t]
+ \ge x\big(w(x,s_t)-\E[r_t\mid\hist_t]\big),
+\end{equation}
+where $\hist_t$ is the pre-action history including current public memory.
+The opponent may condition on this history.
+
+We use the usual power estimate for finite stochastic games
+\cite{BK}. For some vector $v$, some $C>0$ and some $\alpha>0$,
+\begin{equation}\label{rate}
+ \|w(x)-v\|_\infty\le C x^\alpha\qquad\text{for all sufficiently small }x>0.
+\end{equation}
+For clarity, this estimate follows directly by real quantifier elimination.
+The fixed point together with a pair of saddle mixtures at each state
+is specified by finitely many polynomial equalities and inequalities,
+using the finite minimax theorem and clearing $1+x$. Thus the graph of
+each individual coordinate $y(x)$ is semialgebraic by Tarski--Seidenberg.
+It has empty interior, so it lies in the zero set of a nonzero polynomial
+$P(x,y)$: multiply the nonzero defining polynomials in a quantifier-free
+description, since away from all their zeros the signs are locally constant.
+Divide out any common power of $x$ so that $P(0,y)$ is not identically zero.
+The coordinate is continuous for $x>0$ by local uniform contraction.
+Its cluster set at zero is connected and lies among the finitely many
+roots of $P(0,y)$, so there is a limit $v_s$. If the root has multiplicity
+$m$, then for small $x$,
+\[
+ |y(x)-v_s|^m\le C_s|P(0,y(x))|\le C'_s x .
+\]
+This gives \eqref{rate} by finiteness of the state set. The bounds below
+also identify this limit vector with the game value.
+
+\section{The memory rule}
+Take $0<\eta<\min(1/4,\varepsilon/6)$, $q=1+\eta$,
+$0<a<\min(1,\alpha)$ and
+\[
+ 1<p<1/(1-a).
+\]
+Choose a sufficiently small $x_0>0$ as specified below. For integers
+$i\ge0$ put
+\[
+ x_i=x_0 q^{-i},\quad w_i=w(x_i),\quad
+ \phi_i=x_i^a,\quad
+ L_t=\lceil p\log_q(t+1)\rceil .
+\]
+In this formula $w_i$ denotes the value at level $i$.
+The initial memory is $i_1=0$. At stage $t$, play the maximizing
+mixture from \eqref{shapley} at $x_i$ with $i=i_t$. After observing the
+actions compute
+\[
+ D_t=r_t-w_i(s_t)+\eta .
+\]
+If $D_t>0$ and $i<L_t$, increase $i$ by one with probability
+$x_iD_t/(\phi_i-\phi_{i+1})$.
+If $D_t<0$ and $i>0$, decrease it by one with probability
+$x_i(-D_t)/(\phi_{i-1}-\phi_i)$.
+Otherwise, or if the indicated move is not drawn, keep the same level.
+Use a fresh random draw. The memory belongs to $\{0,\ldots,L_t\}$
+since this bound never decreases.
+
+Every move probability is at most $K x_i^{1-a}$, where
+$K=2/(1-q^{-a})$, as $|D_t|\le2$. By \eqref{rate}, for any available
+neighbor $j=i\pm1$,
+$\|w_i-w_j\|_\infty\le C(1+q^\alpha)x_i^\alpha$.
+Select $x_0$ small enough for \eqref{rate} and for all the following:
+\begin{align*}
+ K x_0^{1-a}&\le1,\qquad
+ KC(1+q^\alpha)x_0^{\alpha-a}\le\eta/2,\\
+ C x_0^\alpha+\phi_0&\le\eta,\qquad
+ 2x_0\sum_{t\ge1}(t+1)^{-p}\le\eta.
+\end{align*}
+All conditions are compatible by the strict exponent inequalities.
+
+\section{Control of the continuation value}
+Let $U_t=w_{i_t}(s_t)-\phi_{i_t}$. Conditional on the stage history and
+actions, the mean change in $\phi$ would equal $-x_iD_t$ for an
+unblocked move. At $i=0$ a blocked decrease of the index only lowers
+this mean change. At $i=L_t$ a blocked increase costs at most
+$e_t=2x_0(t+1)^{-p}$. Thus
+\[
+ \E[\phi_{i_{t+1}}-\phi_i\mid\hist_t]\le
+ -x_i\E[D_t\mid\hist_t]+e_t .
+\]
+Changing the value function at the successor state from $w_i$ to
+$w_{i_{t+1}}$ costs in conditional expectation at most
+$KC(1+q^\alpha)x_i^{1-a+\alpha}\le\eta x_i/2$.
+Combining these estimates with \eqref{shapley} gives
+\begin{equation}\label{drift}
+ \E[U_{t+1}-U_t\mid\hist_t]\ge \eta x_{i_t}/2-e_t .
+\end{equation}
+Consequently $U_t+\sum_{j<t}e_j$ is a bounded submartingale.
+It converges almost surely and in $L^1$. Also
+\[
+ \E w_{i_t}(s_t)\ge\E U_t\ge v(s_1)-2\eta,\qquad
+ \sum_{t\ge1}\E x_{i_t}\le 2(1+\phi_0+\eta)/\eta=:B ,
+\]
+by summing \eqref{drift}. These estimates are uniform in the opponent.
+In particular $\sum_t x_{i_t}<\infty$ almost surely. It follows that
+$i_t\to\infty$, and $w_{i_t}(s_t)$ has an almost sure limit $W$ with
+$\E W\ge v(s_1)-2\eta$.
+
+\section{Control of realized payoffs}
+Use the increasing second potential
+\[
+ H_0=0,\qquad H_{i+1}-H_i=(\phi_i-\phi_{i+1})/x_i .
+\]
+Write $\Delta_t=H_{i_{t+1}}-H_{i_t}$ and let $b_t$ be its conditional
+mean given the history and the current actions before the fresh draw.
+For an unblocked positive update $b_t=D_t$. For an unblocked negative
+update $b_t=D_t/q$, which is at most $D_t+\eta$ since $D_t\ge-1$.
+A blocked positive update gives $0\le D_t$. A blocked negative update
+is possible only at zero. Thus in every case
+\begin{equation}\label{payoff}
+ r_t\ge w_{i_t}(s_t)-2\eta+\Delta_t-M_t-\one_{\{i_t=0\}},
+ \qquad M_t=\Delta_t-b_t .
+\end{equation}
+The $M_t$ are martingale differences for the stage filtrations.
+Taking expectations, using $H_0=0$, $H_i\ge0$, and bounding the
+expected number of visits to zero by $B/x_0$ gives
+\[
+ \E\bar r_n\ge v(s_1)-4\eta-B/(nx_0).
+\]
+This proves the uniform assertion.
+
+For the other assertion, a nonzero jump has magnitude at most
+$x_i^{a-1}$, and its conditional probability is at most $Kx_i^{1-a}$.
+Consequently
+\[
+ \E M_t^2\le K\E x_{i_t}^{a-1}
+ \le K (x_0/q)^{a-1}(t+1)^{p(1-a)} .
+\]
+Since $p(1-a)<1$, the series $\sum_t \E M_t^2/t^2$ converges.
+The square-integrable martingale with increments $M_t/t$ therefore
+converges almost surely. Kronecker's lemma gives
+$n^{-1}\sum_{t\le n} M_t\to0$. Visits to zero are almost surely finite.
+Sum \eqref{payoff}, drop the nonnegative terminal potential and take
+the lower limit. This gives
+$\liminf_n\bar r_n\ge W-2\eta$ almost surely, hence
+$\E\liminf_n\bar r_n\ge v(s_1)-4\eta$.
+
+The same construction for the minimizing player with reward $1-r$
+gives the reverse guarantees with a limsup. Its limiting fixed point is
+$1-v$ by the matrix minimax identity. These two guarantees, for arbitrarily
+small errors, identify $v$ with the value. The state bound follows from
+$L_n+1$. The argument uses a clock for the upper boundary.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{HIN} K. A. Hansen, R. Ibsen-Jensen and A. Neyman,
+\emph{Stochastic Games with Limited Public Memory}, 2025,
+Section 6, p.~20, second public-memory question.
+\bibitem{BK} T. Bewley and E. Kohlberg, The asymptotic theory of
+stochastic games, Mathematics of Operations Research \textbf{1}
+(1976), 197--208.
+\end{thebibliography}
+\end{document}
