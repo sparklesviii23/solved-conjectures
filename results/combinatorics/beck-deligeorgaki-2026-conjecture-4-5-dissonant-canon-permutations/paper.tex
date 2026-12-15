@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\PhiF}{\mathcal F}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ind}{\mathbf1}
+\title{Gamma-positivity for dissonant canon permutations\\
+\large Beck and Deligeorgaki, Conjecture 4.5}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Averaging a labeled descent polynomial over the orientations of a tree gives
+a nonnegative gamma expansion if every cover of the poset joins adjacent
+tree colors. The proof uses matrices indexed by order ideals. When an edge
+of the tree is cut, the same orientation controls all occurrences of its
+two sides. A simultaneous expansion of the matrix factors accounts for
+this dependence. The ascent and descent words of permutations supply
+the trees needed for dissonant canon permutations.
+\end{abstract}
+
+\section{Statement}
+Let $m,n$ be positive integers. On $[m]\times[n]$ keep all the vertical
+edges $(i,j)<(i+1,j)$ and all the horizontal edges $(m,j)<(m,j+1)$.
+Keep any subset of the other horizontal edges $(i,j)<(i,j+1)$ and take
+the transitive closure. Call this poset $Q$. For a permutation $\sigma$
+of $[n]$, label $(i,j)$ by
+\[
+                        \ell_\sigma(i,j)=i+m(\sigma(j)-1).
+\]
+For a labeled poset $(P,\ell)$ let $W(P,\ell;x)$ be the sum of
+$x^{\des(w)}$ over linear extensions read in labels. Here $\des$ counts
+adjacent decreases. Put $C_Q(x)=\sum_{\sigma\in S_n} W(Q,\ell_\sigma;x)$.
+\begin{theorem}\label{main}
+For every such $Q$, with $d=m(n-1)$,
+\[
+               C_Q(x)=\sum_{r=0}^{\lfloor d/2\rfloor}
+               \gamma_r x^r(1+x)^{d-2r},\qquad \gamma_r\in\NN_0 .
+\]
+\end{theorem}
+This is Conjecture 4.5 of \cite{BD}. The proof first gives a positivity
+statement for trees. The application uses a walk whose steps give the
+signs of adjacent comparisons. The passage to the walk changes the
+descent polynomial by a known monomial.
+
+\section{Ascent and descent words}
+Let $\Psi_n$ be the sum of the comparison words of permutations of $[n]$
+in noncommuting letters $a,b$, with $a$ for an ascent and $b$ for a descent.
+The following form of the Boolean lattice $cd$-index will suffice.
+\begin{lemma}\label{cd}
+$\Psi_n$ is a nonnegative integer combination of words in
+$c=a+b$ and $d'=ab+ba$.
+\end{lemma}
+\begin{proof}
+Start with $\Psi_1=1$. Inserting the largest letter at the start, at the
+end or in an internal gap gives
+\[
+ \Psi_{n+1}=b\Psi_n+\Psi_n a+D\Psi_n=\Psi_n c+\Delta\Psi_n,
+\]
+where $D$ is the derivation $D(a)=D(b)=ab$, and
+$\Delta(u)=D(u)+bu-ub$. The latter is a derivation with
+$\Delta(a)=ba$, $\Delta(b)=ab$. Thus $\Delta(c)=d'$ and
+$\Delta(d')=cd'$. Induction proves the claim.
+\end{proof}
+In particular the ordinary Eulerian polynomial $A_n(x)$ is gamma-positive
+with parameter $n-1$, by taking $a=1,b=x$ so that $c=1+x,d'=2x$.
+
+\section{A tree identity for matrices}
+Use an indeterminate $s$ and write
+\[
+       x=s^2,\qquad L=s+s^{-1},\qquad K=s^{-1}-s .
+\]
+For an upper triangular matrix $A$ with every diagonal entry equal to one, define
+\[
+       \PhiF(A)=s(A-\id)(\id-s^2 A)^{-1}.
+\]
+It is strictly upper triangular. The inverse formula is
+$A=(\id+s^{-1}\PhiF(A))(\id+s\PhiF(A))^{-1}$.
+
+\begin{lemma}\label{two}
+If $F=\PhiF(A)$ and $G=\PhiF(B)$, then
+\begin{align*}
+ \PhiF(AB)&=F+(\id+s^{-1}F)G(\id-FG)^{-1}(\id+sF),\\
+ \PhiF(BA)&=F+(\id+sF)G(\id-FG)^{-1}(\id+s^{-1}F).
+\end{align*}
+Equivalently each is a sum over all nonempty alternating words in $F,G$.
+A word with equal first and last letters has weight one. For $AB$, a word
+from $F$ to $G$ has weight $s^{-1}$ and a word from $G$ to $F$ has
+weight $s$. These two weights exchange for $BA$.
+\end{lemma}
+\begin{proof}
+Multiply $AB-\id$ and $\id-s^2 AB$ on the left by $\id+sF$ and on
+the right by $\id+sG$. The results are
+$K(F+G+LFG)$ and $(1-s^2)(\id-FG)$, respectively. Use $sK=1-s^2$
+and
+\[
+       F+G+LFG=F(\id-FG)+(\id+sF)(\id+s^{-1}F)G
+\]
+to obtain the first identity. Expanding $(\id-FG)^{-1}$ gives the word
+description. Interchanging $A,B$ gives the other formula. Strict upper
+triangularity makes the expansions finite.
+\end{proof}
+
+Let $T$ be a finite tree with matrices $A_v$ as above. Assume $A_v$ and
+$A_w$ commute for distinct nonadjacent vertices. Orient each edge independently
+in either direction with equal probability. Form $A_T$ by multiplying
+the matrices in a linear order with tails before heads. This is well
+defined. Any two such orders are related by adjacent swaps of incomparable
+vertices, which are nonadjacent in $T$. Put $F_T=\PhiF(A_T)$.
+
+\begin{lemma}\label{tree}
+The average of $F_T$ is a sum of products of the individual
+$\PhiF(A_v)$ with coefficients in $\mathbb Q_{\ge0}[L]$.
+\end{lemma}
+\begin{proof}
+A stronger assertion is needed for repeated occurrences of the same
+random matrix. Fix a root $u$. In a product allow arbitrarily many
+copies of $F_T$, all using the same oriented tree, separated or flanked
+by fixed upper triangular matrices $B_i$. Each $B_i$ must commute
+with all $A_v$ except possibly $A_u$. The average is a sum of words
+in the fixed matrices and the individual $\PhiF(A_v)$ with coefficients
+in $\mathbb Q_{\ge0}[L]$. The expansion rule is independent of the
+values of the matrices. It uses only these commutations and the dimension
+to truncate zero products.
+
+For one vertex this assertion is immediate. Otherwise cut an edge
+$uv$ incident with the root. Let the components be $T_0,T_1$ rooted
+at $u,v$ and condition on their internal orientations. Write
+$F=F_{T_0}$ and $G=F_{T_1}$. The cut direction permits all of $T_0$
+to precede $T_1$ or all of $T_1$ to precede $T_0$, respectively.
+By Lemma \ref{two} each occurrence expands in alternating words,
+with one common choice of weights.
+
+Fix the number of $F$ letters in each occurrence. An occurrence with
+no $F$ must be a single $G$, of weight one. If it has $b\ge1$ letters
+$F$, it is
+\[
+              G^{\epsilon}\, F(GF)^{b-1}\, G^{\delta},
+                 \qquad \epsilon,\delta\in\{0,1\}.
+\]
+For one cut direction the weight is $s^{\epsilon-\delta}$, and for
+the other it is $s^{\delta-\epsilon}$.
+
+Consider two consecutive occurrences having at least one $F$, ignoring
+occurrences consisting just of $G$. Between the forced subwords
+$F(GF)^{b-1}$ there are fixed matrices, possibly some forced $G$'s,
+and two optional $G$'s. The optional letters commute with everything
+in this gap since $G$ commutes with the fixed matrices. If neither
+or both are inserted their weight is one. If just one is inserted
+the two placements give the same product and weights $s,s^{-1}$.
+Thus summing within the gap gives coefficients $1,L,1$ for zero,
+one and two insertions, independently of the direction of $uv$.
+
+After all such gaps, only the optional letters at the two outside ends
+remain. If both or neither occur, the weight is one. For each single
+outside insertion, averaging the cut direction gives $L/2$. This
+also treats a single occurrence containing $F$. If none contain $F$,
+the weight was one throughout. The argument sums jointly over all
+occurrences before averaging the cut direction.
+
+The result is a nonnegative polynomial combination in $L$ of words
+in $F,G$ and the fixed matrices. Apply the stronger assertion first
+to $T_0$ with $G$ also fixed, since $G$ commutes with all $A_w$ there
+except possibly $A_u$. The resulting words still contain $G$ as a
+symbol. Now apply it to $T_1$ with the other factors fixed. All those
+factors commute with $A_w$ in $T_1$ except possibly $A_v$. The two
+internal orientations were independent. This proves the induction
+and hence the single-occurrence assertion.
+\end{proof}
+\section{Posets colored by a tree}
+For any labeling by distinct integers, define a bounded assignment
+on $P$ to be a map into $\{1,\ldots,r\}$ that is weakly increasing
+on every cover and strictly increasing on a cover $z<z'$ if
+$\ell(z)>\ell(z')$. Write $\Omega_\ell(r)$ for the number of such
+assignments. For a nonempty poset of size $N$,
+\[
+       \sum_{r\ge1}\Omega_\ell(r)x^{r-1}
+         =\frac{W(P,\ell;x)}{(1-x)^{N+1}}.                             \tag{2}
+\]
+Indeed sorting by the assigned number and then by increasing label
+gives a linear extension. For a fixed extension with $b$ descents the
+weakly increasing numbers along it must rise at these $b$ gaps.
+Subtracting the accumulated compulsory rises gives
+$\binom{r+N-1-b}{N}$ choices, which proves (2). In particular $W$
+depends only on the comparisons on covers.
+
+\begin{theorem}\label{color}
+Let a nonempty finite poset $P$ of size $N$ have its elements colored
+by vertices of a tree $T$ so that every cover joins two adjacent colors.
+For each orientation, label the elements in color blocks, with tails
+before heads and any fixed order within each color. The average of
+$W(P,\ell;x)$ over all orientations has nonnegative gamma coefficients
+with parameter $N-1$.
+\end{theorem}
+\begin{proof}
+Index matrices by order ideals of $P$ in nondecreasing order of size.
+Use row-to-column multiplication. For an element $z$, let $D_z$ have a
+one from $I$ to $I\cup\{z\}$ when $z\notin I$ and the latter set is an
+ideal. All other entries are zero.
+
+The matrices $D_z,D_{z'}$ commute unless the two elements are joined
+by a cover. For incomparable elements, adjoining both works in either
+order or in neither. For comparable elements with an intermediate element,
+neither two-step product can add both consecutively. Thus
+\[
+           A_v=\prod_{z\text{ of color }v}(\id+K D_z)
+\]
+is independent of the order within a color, and the commutations of
+Lemma \ref{tree} hold.
+
+For the product $A_T$ in label order, the entry from the empty ideal
+to $P$ in $A_T^r$ equals $K^N\Omega_\ell(r)$. A pass through the factors
+adds a block in increasing label order, and the pass in which each element
+is added gives exactly a bounded assignment. Expanding the inverse in
+$\PhiF$ and applying (2), the same entry in $F_T$ is
+\[
+ s(1-x)K^N\sum_{r\ge1}x^{r-1}\Omega_\ell(r)
+                   =s^{1-N}W(P,\ell;s^2).                             \tag{3}
+\]
+The series expansion can be taken in formal Laurent series, since the
+number of additions in any entry is bounded by $N$.
+
+For an individual $\PhiF(A_v)$ the only possible nonzero entries are
+from $I$ to a larger ideal $I'$ with $I'\setminus I$ entirely of color $v$.
+The difference is an antichain. Otherwise a saturated chain between
+two comparable elements of the difference lies in that difference,
+contradicting the condition on covers. The same computation for
+$b=|I'\setminus I|$ therefore gives $s^{1-b}A_b(s^2)$, a polynomial
+in $L$ with nonnegative coefficients by Lemma \ref{cd}.
+
+By Lemma \ref{tree} the average of (3) is a polynomial in $L$ with
+nonnegative coefficients. It has degree at most $N-1$ and only powers
+of parity $N-1$, by comparison with the Laurent powers in (3).
+The term $L^{N-1-2i}$ becomes $x^i(1+x)^{N-1-2i}$ after multiplication
+by $s^{N-1}$. This proves the theorem.
+\end{proof}
+
+\section{The walk and the shift}
+\begin{proof}[Proof of Theorem \ref{main}]
+Put $N=mn$. The comparisons on horizontal covers of $\ell_\sigma$
+are the letters of the comparison word of $\sigma$. Its vertical
+covers are ascents. By (2) all permutations with a given comparison
+word give the same polynomial.
+
+Expand $\Psi_n$ by Lemma \ref{cd}. For each resulting word in $c,d'$,
+start a walk at a single vertex of a tree. For $c$ add a new neighbor
+of the current vertex and walk to it. For $d'$ add a new neighbor,
+walk to it and immediately return. Next append $m-1$ additional
+$c$ steps, each to a new vertex. Denote the successive vertices,
+including the start, by $v_1,\ldots,v_{m+n-1}$. Color a cell by
+\[
+                            (i,j)\longmapsto v_{i+j-1}.
+\]
+Each surviving grid edge joins consecutive walk positions, so its
+colors are adjacent. Every cover is such a surviving edge, since a
+longer directed path has an intermediate element.
+
+An orientation of the tree gives a sequence of descent bits
+$b_1,\ldots,b_{m+n-2}$, a bit being one if the walk traverses the edge
+against its orientation. On a $c$ step either bit is possible.
+On a $d'$ excursion the choices are exactly $01$ and $10$. These choices
+are independent between the letters, since each letter created its own
+new edge. In particular the first $n-1$ bits range precisely over the
+expansion of the chosen word in $a,b$, with $a$ an ascent. The last
+$m-1$ bits are free.
+
+Compare two labelings. The original one has horizontal descent bits
+$b_j$ and vertical bits zero. A permutation realizing any such first
+$n-1$ bits exists, for instance by ordering an oriented path. The
+tree labeling instead has bit $b_{i+j-1}$ on both types of outgoing
+cover at $(i,j)$. Put
+\[
+          t(i,j)=\sum_{h=j}^{i+j-2} b_h,\qquad
+          e=\sum_{h=n}^{m+n-2}b_h .
+\]
+An empty sum is zero. On a vertical edge the increase of $t$ is
+$b_{i+j-1}$, and on a horizontal edge it is $b_{i+j-1}-b_j$.
+Thus adding $t$ pointwise to a bounded assignment for the original
+labeling gives precisely the required changes in the lower bounds
+on differences. All minima lie in row one, where $t=0$. The unique
+maximum is $(m,n)$, where $t=e$, since the last horizontal row is
+intact. The operation is therefore a bijection from assignments with
+bound $r$ for the original labeling to assignments with bound $r+e$
+for the tree labeling. In the reverse direction the cover inequalities
+and the unchanged minima give the lower bound one everywhere. The
+same argument at the maximum rules out any tree assignment with
+bound at most $e$. By (2) the tree polynomial is $x^e$ times the
+original polynomial.
+
+Sum the tree polynomials over all orientations, then over the words
+in Lemma \ref{cd} with their multiplicities. The last $m-1$ steps supply
+the factor $(1+x)^{m-1}$. The first steps supply the comparison words
+of all permutations with exactly their multiplicities. Hence the sum is
+\[
+                            (1+x)^{m-1} C_Q(x).
+\]
+Theorem \ref{color} gives a nonnegative gamma expansion of this sum with
+parameter $mn-1$. In such an expansion the greatest index with nonzero
+coefficient gives the unique summand of least order of vanishing at
+$-1$. Its order is at least $m-1$ by the displayed identity. Division
+by $(1+x)^{m-1}$ therefore gives a nonnegative gamma expansion with
+parameter $mn-m$. Its coefficients are integers by successive comparison
+from the constant term up, since $x^i(1+x)^{mn-m-2i}$ starts with
+$x^i$ with coefficient one.
+\end{proof}
+
+\section*{Example}
+For $n=3$ the comparison sum is $c^2+d'$. The first tree is a path.
+The second walk goes out and back, so the first and third positions have
+the same color. If $m=2$, one further step is appended in both cases.
+As a small intermediate example keep the lower horizontal edge from
+$(1,1)$ to $(1,2)$ and delete the one from $(1,2)$ to $(1,3)$.
+Direct enumeration gives
+\[
+  1+14x+30x^2+14x^3+x^4=(1+x)^4+10x(1+x)^2+4x^2.
+\]
+The two tree sums together give $(1+x)$ times this polynomial, as
+checked in the accompanying program.
+
+\begin{thebibliography}{2}
+\bibitem{BD} Matthias Beck and Danai Deligeorgaki,
+\emph{Canon permutation posets}, Section 4, Conjecture 4.5,
+\href{https://arxiv.org/abs/2410.03245v3}{arXiv:2410.03245v3}, 2026.
+\bibitem{D} Danai Deligeorgaki,
+\emph{Combinatorics and Algebraic Statistics through Polyhedra},
+doctoral thesis, Section 2.3 and Paper $\Gamma'$,
+\href{https://diva-portal.org/smash/get/diva2\%3A1961783/FULLTEXT01.pdf}{thesis}.
+\end{thebibliography}
+\end{document}
