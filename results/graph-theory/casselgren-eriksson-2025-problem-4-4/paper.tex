@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries A planar graph with coloring parameters $(3,3,4)$}\\[6pt]
+Casselgren and Eriksson, Problem 4.4
+\end{center}
+
+\paragraph{Result and conventions.}
+There is a simple planar graph $G$ on 37 vertices with
+\[
+  \mathrm{ch}_{\mathrm{sep}}(G)=
+  \mathrm{ch}_{\mathrm{ad}}(G)=3,\qquad \chi_{\mathrm{sc}}(G)=4.
+\]
+A single conflict on an edge forbids one pair of local choices.
+For adaptable lists the edge has a color and forbids its simultaneous
+use at both ends. For separation lists the goal is a proper coloring
+when adjacent lists share at most one color. The latter constraints
+can be expressed by adaptable edges, since only the shared color
+can cause a conflict. An edge with disjoint lists can receive a
+fresh color.
+
+\paragraph{Graph.}
+Use main vertices $A,B,C,D$. Put in edges $AB,AC,BC,AD$.
+Join $C$ to $D$ by a path of length two, and $B$ to $D$ by
+two such paths. Give these three paths distinct new internal
+vertices. Call the seven vertices so far the core.
+
+At each core vertex $u$ other than $D$, attach five private
+vertices $v,p_1,q_1,p_2,q_2$. Put in $uv$ and all edges that
+make $\{u,v,p_i,q_i\}$ a $K_4$ for each $i=1,2$.
+There are no further edges. The core is planar by subdividing
+edges in a plane $K_4$ and drawing a parallel path along one
+subdivision. Each attachment consists of two planar copies of
+$K_4$ drawn on opposite sides of their common edge. Such a drawing
+can be attached at its single vertex $u$ in a small incident face
+sector. Thus $G$ is planar and has $7+6\cdot5=37$ vertices.
+
+\paragraph{Effect of an attachment.}
+With three choices per vertex and any single conflicts, at most
+one choice at $u$ fails to extend to its attachment. Indeed at
+most three of the nine pairs at $u,v$ fail. One is forbidden
+directly. For a fixed $i$, after $u,v$ are set, each of $p_i,q_i$
+still has at least one choice. Their mutual edge can prevent
+extension only if both are reduced to a singleton. Even reducing
+$p_i$ to a singleton requires both edges from $u,v$ to $p_i$
+to forbid a choice there, so it specifies at most one pair at
+$u,v$. This proves the bound, since losing a choice at $u$
+requires losing all three pairs in its row.
+
+Conversely, single conflicts can exclude choice $2$ at $u$ when
+all choices are numbered $0,1,2$. On $uv$ forbid $(2,0)$.
+For $i=1,2$ and $w=p_i,q_i$, forbid $(2,0)$ on $(u,w)$ and
+$(i,1)$ on $(v,w)$. Forbid $(2,2)$ on $(p_i,q_i)$.
+If $u$ takes $2$ then $v$ cannot take $0$, and $v=i$ forces
+both $p_i,q_i$ to take $2$.
+
+\paragraph{Single conflict number.}
+Apply these exclusions to all six attachments. On a two-edge
+path with internal choices $0,1$, any one pair $(s,t)$ at its
+ends can be excluded. In path order use conflicts $(s,0)$ and
+$(1,t)$. Impose the following pairs on the core, using separate
+paths for the two $BD$ pairs.
+\[
+\begin{array}{c|cccccc}
+ & AB&AC&BC&AD&CD&BD\\\hline
+ \text{forbidden}&(0,0)&(1,1)&(0,0)&(0,0)&(0,0)&(1,1),(1,2)
+\end{array}
+\]
+If $B=0$ then $A=C=1$, impossible. If $B=1$ then $D=0$,
+again forcing $A=C=1$. Thus three choices fail. Four suffice
+by deleting each private pair $p_i,q_i$ first, then the private
+vertices $v$, then the internal path vertices and finally the
+main vertices. Each deletion has at most three remaining neighbors.
+In reverse order each colored neighbor forbids at most one choice.
+
+\paragraph{Adaptable choosability.}
+Fix any lists of size three and any edge colors. At the six
+attachment sites retain two choices that extend individually,
+which is possible by the attachment bound. Keep all three at $D$.
+A path through a retained two-choice vertex eliminates at most
+one pair at its ends, and such a pair has \emph{different} colors.
+Indeed failure requires the two edges to block the two distinct
+choices, with each end using its incident edge color. In contrast,
+any pair forbidden by a direct edge consists of \emph{equal} colors.
+
+Suppose the reduced constraints on the four main vertices admit
+no solution. For each of the two choices $b$ at $B$, let $U_b,V_b$
+be the available sets at $A,C$ after enforcing $AB,BC$ alone.
+Both are nonempty. Let $p_b$ count the $BD$ paths that forbid
+some pair with first entry $b$. Thus $\sum_b p_b\le2$ and at least
+$3-p_b$ colors remain at $D$ before imposing $AD,CD$.
+
+\emph{Case 1. Some $p_b=0$.}
+Any pair in $U_b\times V_b$ allowed by $AC$ would extend to
+$D$, since $AD,CD$ can exclude at most two colors. Hence the
+product consists of the single pair forbidden by $AC$. Let
+$a,c$ be the choices eliminated at $A,C$ by $AB,BC$ for this
+$b$. The direct edges give $a=b=c$ as actual colors.
+
+For the other choice at $B$ all four $A,C$ pairs are available
+before $AC$. Fix any remaining color $d$ at $D$ after the $BD$
+paths. To prevent a solution, $AD$ and $CD$ must delete one
+row and one column, leaving precisely the pair forbidden by
+$AC$. Therefore they delete the row of $a$ and column of $c$.
+The direct edge $AD$ gives $a=d$, while the path $CD$ gives
+$c\ne d$. This contradicts $a=c$.
+
+\emph{Case 2. Both $p_b=1$.}
+For each $b$ at least two colors remain at $D$. Every pair in
+$U_b\times V_b$ allowed by $AC$ must activate both constraints
+$AD$ and $CD$ to exclude all remaining colors. Only one fixed
+$A,C$ pair can do so, because each constraint specifies at most
+one pair of endpoint colors. Thus the union of the two products
+$U_b\times V_b$ has size at most two, counting also the one possible
+$AC$ prohibition. But $AB$ and $BC$ remove at most one row and
+one column across the two products. If both removals affect the
+same product, the other has size four. If they affect different
+products, the union contains a full row and a full column, of
+total size three. Fewer removals only enlarge the union.
+
+Both cases are impossible. A surviving assignment extends first
+to the internal vertices and then independently to all attachments.
+Consequently $\mathrm{ch}_{\mathrm{sep}}\le\mathrm{ch}_{\mathrm{ad}}\le3$.
+
+\paragraph{Separation lower bound.}
+At each of $u=A,B$ use the four-cycle $u,p_1,v,p_2,u$ of its
+attachment. In that order give the vertices lists
+\[
+       \{a,d\},\quad\{a,b\},\quad\{b,c\},\quad\{c,a\}.
+\]
+Take $a,b,c$ distinct and private to each cycle, with only $d$
+common to the two cycles. Give every other vertex two fresh colors.
+All adjacent intersections have size at most one, including on
+the chords. Choosing $a$ at $u$ forces $b,c,a$ successively
+around the cycle, a contradiction at the last edge. Hence both
+$A,B$ must use $d$, contrary to $AB$. This proves the remaining
+lower bound. \hfill$\square$
+
+\smallskip\noindent
+Source. Casselgren and Eriksson, \emph{Single conflict coloring,
+adaptable choosability and separation choosability}, Problem 4.4.
+\end{document}
