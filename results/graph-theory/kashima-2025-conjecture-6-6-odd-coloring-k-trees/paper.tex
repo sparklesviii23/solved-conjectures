@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\N}{N}
+\title{Odd coloring of $k$-trees with $k+2$ colors}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A branch of a $k$-tree can have a proper coloring on its boundary that is difficult to extend if the exterior coloring is fixed. An ordering of the first omissions of boundary vertices gives a necessary condition for failure. The condition assigns a different color to every vertex of the boundary. An argument with two branches rules out the simultaneous obstructions needed in a counterexample. This gives the bound in Kashima's Conjecture 6.6 \cite{K}.
+\end{abstract}
+
+\begin{theorem}
+For every integer $k\ge 1$, each finite $k$-tree has a proper coloring with at most $k+2$ colors in which every vertex of positive degree has a color occurring an odd number of times in its open neighborhood.
+\end{theorem}
+
+For $k=1$ root the tree at a leaf and color by depth modulo three. Each nonroot vertex sees its parent's color exactly once, and the root has degree one. The cases $k=2,3$ are Theorems 6.4 and 6.5 of \cite{K}. The rest of the proof treats $k\ge4$.
+
+\section{Branches and parity}
+A $k$-tree starts with a clique on $k+1$ vertices. Each new vertex joins exactly the vertices of some earlier $k$-clique. It is convenient to regard a clique on $k$ vertices as an allowed initial stage. A canonical coloring uses $k+1$ colors, giving each new vertex the unique omitted color. All proper colorings from this palette agree up to a permutation, by the construction order. We call the canonical color of a vertex its \emph{slot}, even when its actual color is later changed. The extra color is denoted by $*$.
+
+Any $(k+1)$-clique can be the first clique. Indeed, induct on the number of additions and let $x$ be the last vertex, with earlier clique $S$. If the desired clique contains $x$, start the smaller graph at a clique $S\cup\{y\}$, which exists since every $k$-clique lies in a $(k+1)$-clique there. Start the new order at $S\cup\{x\}$, add $y$ on $S$, and follow the smaller order. The other case just appends $x$.
+
+Fix an initial $k$-clique and a construction order. For each new vertex $u$, let $S$ be its earlier clique. Unless $S$ is the initial clique, give $u$ the latest vertex of $S$ as its parent. This defines a rooted forest on the vertices beyond the initial clique. We call $u$ and its descendants the interior of a branch with boundary $S$ and root $u$. Its child branches have boundaries
+\[
+                        (S\cup\{u\})\setminus\{v\},\qquad v\in S .
+\]
+Indeed, the other earlier neighbors of a child are among the earlier neighbors of $u$. In this case the child is said to drop $v$. Iteration shows that every edge from an interior vertex to a vertex outside the interior ends on the boundary. In particular, once an earlier vertex is absent from an attachment clique, it is absent down that branch. Deleting any collection of whole branch interiors leaves an allowed construction whenever the initial clique is retained.
+
+A branch will be called \emph{easy} if some boundary vertex is adjacent to its entire interior. In every proper coloring each interior vertex then sees the color of that boundary vertex exactly once. In particular, in a branch whose children are all easy, only its root can need an oddness check among the interior vertices.
+
+For a coloring, write
+\[
+                         P(v)=\sum_{y\in\N(v)} e_{\col(y)}
+\]
+over $\F$, with one coordinate per color. Thus $v$ passes its check precisely when $P(v)\ne0$. All vectors for boundary vertices include their exterior neighbors. A branch with fixed boundary colors can be colored canonically from any $k+1$ colors containing the boundary colors. Whether the root passes in such a coloring is independent of the choice of palette, since its neighbors are all in the branch or its boundary.
+
+\section{A necessary condition for failure}
+\begin{lemma}\label{extension}
+Let a branch with boundary $S$ and root $u$ be non-easy, with every child branch easy. Fix a proper coloring outside its interior from $k+2$ colors. Give the boundary vertices the names of their colors. Write $0,*$ for the two colors missing on $S$. Color the branch canonically with $u$ in slot $0$ and $*$ unused inside. Write $P$ for the resulting vectors.
+
+If no extension passes all checks on $S$ and in the interior, then $P(u)=0$ and there is a permutation $\pi$ of the boundary colors, without fixed points, such that
+\begin{equation}
+                      P(v)=e_{\pi(v)}+e_* \qquad(v\in S).
+                      \label{pattern}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $v\in S$ there is an interior vertex in slot $v$. Follow a descending path to a vertex not adjacent to $v$ and consider the first step dropping $v$. The new vertex has that slot. If possible choose a vertex in this slot adjacent to $u$, taking the earliest such vertex in the construction. Otherwise choose the earliest interior vertex in that slot.
+
+Order the boundary vertices by these choices, first those with chosen neighbor of $u$ in order of its appearance, then the others in order of appearance. Write $1,\ldots,k$ for this ordering of the boundary colors and $x_j$ for the chosen vertex in slot $j$. Set $x_0=u$. Then
+\begin{equation}
+ x_j\not\sim j\quad(j\ge1),\qquad
+ x_j\sim i \quad (0\le j<i\le k).
+ \label{order}
+\end{equation}
+In fact, if $i$ were missing at $x_j$ with $i>j$, an earlier step on its path would have dropped $i$. If $x_j$ sees $u$, that earlier step also sees $u$. Either possibility contradicts the ordering.
+
+We describe operations indexed by $0,\ldots,k$. Any subset can be performed in increasing order. Operation $0$ just changes $u$ to $*$. For $j>0$, operation $j$ changes $x_j$ away from $j$ and can recolor vertices of lower slots in its descendant subtree. It changes no other vertex of slot at least $j$. In particular, for a boundary vertex or $u$ adjacent to $x_j$, the parity in color $j$ is reversed at that step. A boundary vertex or $u$ not adjacent to $x_j$ is unaffected.
+
+Here is the construction. Before step $j$ all slots at least $j$ are still canonical and colors on lower slots are in
+\[
+                           L=\{0,1,\ldots,j-1,*\}.
+\]
+The earlier clique of $x_j$ has one vertex of each lower slot and omits slot $j$. There is an available color in $L$ for $x_j$. Keep all descendants of slot at least $j$ fixed. Assign the descendants of lower slot colors from $L$ in construction order. For a lower-slot vertex, its earlier clique contains exactly $j-1$ lower slots and at most one more vertex using $L$, namely $x_j$. Since $|L|=j+1$, this is possible. Edges to the fixed descendants cause no conflicts, as their colors are outside $L$. This proves the claimed properties. In particular for the parity reversal, there was no use of color $j$ on any lower slot.
+
+Give each boundary vertex a mark, the largest index in $\{0,\ldots,k\}$ with a nonzero coordinate in its original $P$, or $-1$ if none. If $u$ has an interior neighbor of every slot $1,\ldots,k$, give $u$ a mark in the same way. Its mark is then either $-1$ or positive, since its original neighbors use neither $0$ nor $*$. Otherwise, some slot $i$ occurs only once at $u$ and this persists. In detail, the chosen neighbors of $u$ are the first group in the order. The operations in this group use only that group's colors, $0$ and $*$. All later operations are invisible to $u$. Thus in this case we need no mark for $u$.
+
+Say that a vertex sees an operation if it is adjacent to its $x_j$. If the largest selected operation seen by a marked vertex is $j$, the vertex passes unless its mark is $j$. For a lower mark the $j$ coordinate becomes one. For a higher mark the higher coordinate stays one. If it sees no operation, it passes unless its mark is $-1$. These are sufficient tests. The change to $u$ itself in operation $0$ does not change $P(u)$.
+
+For clarity, a set of requests (vertices to be made to pass) confined to boundary vertices $1,\ldots,t$ can always be met by using operations $0,\ldots,t-1$ alone. This follows by induction on $t$. If every one of these $t$ indices is blocked by a requesting vertex that sees it and has that mark, all $t$ vertices have distinct nonnegative marks. Select nothing. Otherwise select any unblocked index $j$. Every request that sees it passes regardless of lower operations. The remaining requests are confined to $1,\ldots,j$ by \eqref{order}, so induction applies. The case $t=0$ has no requests.
+
+Now consider the positive indices $1,\ldots,k$ with all marks, including $u$ if marked. If some index $j$ is unblocked, select it. This handles $u$ if marked and every boundary vertex seeing $x_j$. Apply the preceding induction to the remaining requests. Suppose all $k$ positive indices are blocked. They require $k$ distinct vertices with positive marks. If $u$ already passes, either all boundary marks are nonnegative, or exactly one is negative and none is zero. In the first case select nothing. In the second select only operation $0$. Both choices suffice.
+
+Thus failure requires $P(u)=0$ and the $k$ boundary vertices blocking the $k$ positive indices bijectively. Call the index blocked by $v$ its value $\pi(v)$. It cannot be $v$ by \eqref{order}. In the original canonical interior, just change $x_j$ to $*$, without changing any descendants. This is proper, and $u$ sees the new color once. All boundary vertices except the blocker of $j$ pass by the mark test, since this change reverses just the $j$ and $*$ coordinates at vertices that see it. Hence failure forces the blocker to have had exactly those two nonzero coordinates. This holds for every $j$ and proves \eqref{pattern}.
+\end{proof}
+\section{Two branches}
+\begin{lemma}\label{two}
+Let $B,B'$ be branches with disjoint interiors. Assume their boundaries $S,S'$ coincide or are two $k$-subsets of the same $(k+1)$-clique outside both interiors. Assume both branches are non-easy with all children easy, and the root $r$ of $B'$ fails in a canonical coloring. If the graph after removal of both interiors has an odd coloring with $k+2$ colors, so does the full graph.
+\end{lemma}
+
+\begin{proof}
+Keep that exterior coloring. We first color $B'$, then apply Lemma~\ref{extension} to $B$. As in that lemma, identify boundary vertices with their distinct colors. Write $Q=S\cap S'$, so $|Q|\ge3$. When $S\ne S'$ write
+\[
+                            S=Q\cup\{d\},\qquad S'=Q\cup\{z\}.
+\]
+Give $r$ color $d$, and call the remaining color $*$. If $S=S'$, let $d,*$ be the two missing colors and again give $r$ color $d$. Start with the canonical coloring of $B'$ omitting $*$. In completions on $B$ we use $*$ as the spare in Lemma~\ref{extension}. Accordingly, if some vertex in $S$ has an even number of $*$-neighbors before the interior of $B$ is colored, the obstruction \eqref{pattern} is impossible.
+
+For every $j\in Q$, some interior neighbor of $r$ has slot $j$, because $r$ fails and already sees $j$ once on $S'$. Choose $x_j$ in this slot adjacent to $r$, using the earliest such occurrence. Their neighborhoods on $Q$ are pairwise distinct. In fact, a first occurrence sees every boundary vertex in $Q$ with a later first occurrence, and misses its own. This is the same path argument as in \eqref{order}.
+
+Consider the $|Q|$ ways to change just one $x_j$ to $*$. Each gives a proper coloring of $B'$ and makes $r$ pass. All other interior vertices of $B'$ pass by easiness of the child branches. The parities of $*$ on the neighborhoods of $Q$ give different vectors for these choices. Hence at most one choice has all entries one, as required for failure in $B$. This proves the lemma if $S=S'$.
+
+Assume $S\ne S'$. The only additional check before applying Lemma~\ref{extension} is at $z$, outside $S$. Write $R$ for the vector at $z$ with $B'$ still canonical. If $R\ne0$, at most one choice fails at $z$, since the changes there are either zero or the distinct vectors $e_j+e_*$. There are at least three choices, so one works. If $R=0$ and at least two of the $x_j$ see $z$, both of those changes make $z$ pass and at least one avoids the obstruction.
+
+Suppose then that $R=0$ and at most one of the chosen $x_j$ sees $z$. If any interior vertex $h$ of $B'$ other than $r$ has slot $d$ and sees $z$, take two choices of $j$ for which $x_j$ misses $z$. For either choice change both $h$ and $x_j$ to $*$. They are nonadjacent. Otherwise $r,x_j,h,z$ form an induced four-cycle, since $h$ has the same slot as $r$. Such a cycle is impossible because its latest vertex would have two nonadjacent earlier neighbors. The root $r$ sees exactly one new $*$ and $z$ has change $e_d+e_*$. The two parity vectors for $*$ on $Q$ are still distinct, so one choice works.
+
+It remains to consider the case that $r$ is the only interior neighbor of $z$ in slot $d$. Swap $d$ and $*$ throughout the interior of $B'$. This keeps the coloring proper and changes $R$ to $e_d+e_*$. Now for each $j\in Q$ one may change a single neighbor $x_j$ of $r$ from $j$ to $d$. In this part of the proof any such vertex of slot $j$ in the interior is allowed. The interior has no color $d$ before the change. Thus $r$ passes. At $z$ the new vector is either $e_d+e_*$ or $e_j+e_*$, both nonzero.
+
+Suppose every one of these choices prevents extension on $B$. Then all the vectors on $S$ in each trial, after the canonical addition of $B$, must have the form \eqref{pattern}. Their sum over $S$ is fixed, namely
+\[
+                         \sum_{v\in S}e_v + (k\bmod 2)e_*.
+\]
+Relative to the coloring just after the swap, the change in this sum in the trial for $x_j$ is
+\begin{equation}
+                 \big(|\N(x_j)\cap Q|\bmod2\big)(e_d+e_j).
+                 \label{column}
+\end{equation}
+Indeed, $d$ as a vertex lies outside $S'$ and does not see $x_j$. Since at least two different slots $j$ are available, \eqref{column} must be zero in every trial.
+
+Consider paths of descent starting at $r$ and staying among its neighbors after the initial point. On such a path the original boundary vertices of $Q$ can be dropped only one at a time and never return. If some path drops two of them, take the vertices at its first two drops from $Q$. They have the respective dropped slots, and are both permissible choices for the trials. Their numbers of neighbors in $Q$ are $|Q|-1$ and $|Q|-2$. One is odd, contrary to \eqref{column}.
+
+Otherwise the chosen first occurrences $x_j$ each see exactly $Q\setminus\{j\}$. Let $B_v$ denote the vector at $v\in Q$ just after the swap with $B$ added canonically, before a trial. In trial $j=v$ it is unchanged, so $B_v=e_*+e_b$ for some $b\in S$. In each trial $j\ne v$ it changes by $e_j+e_d$. For the result to have the form in \eqref{pattern}, $b$ must be in $\{d,j\}$. There are at least two distinct such $j$, so $b=d$. This holds at every $v\in Q$. But in any trial $j$ all the vertices of $Q\setminus\{j\}$ then have vector $e_*+e_j$. There are at least two of them, contradicting injectivity of $\pi$. The lemma follows.
+\end{proof}
+
+\section{Completing the induction}
+Induct on the number of vertices, permitting the initial $k$-clique, which has an odd coloring by distinct colors. If a canonical coloring is already odd there is nothing to prove. Otherwise choose a vertex that fails, start the order at a $(k+1)$-clique containing it, and let it be the first vertex beyond the other $k$ vertices. Its branch cannot be easy. Thus the rooted forest has a non-easy branch.
+
+Consider the maximum depth of a non-easy branch, with depth zero at the roots of the forest. At that depth every non-easy branch has only easy children. Take a group of siblings at that depth containing a non-easy branch, regarding all roots of the forest as siblings. Among those branches, call a root failing if it fails in the canonical coloring. Such a branch is necessarily non-easy. If there are two failing roots, remove their two branch interiors. Apply induction and then Lemma~\ref{two}, since the boundaries coincide or lie in their parent's clique. This finishes that case.
+
+Otherwise let $B$ be the branch of the sole failing root if there is one, and any non-easy branch of the group if there is none. Write $S$ for its boundary. Coloring the other branches of this group canonically makes all their interiors pass. Indeed each such branch is easy or has only easy children and a passing root.
+
+If the depth is zero, use distinct colors on the initial clique $S$ and color those other branches canonically, keeping one color $*$ unused. No vertex of $S$ sees $*$, so \eqref{pattern} cannot hold. Lemma~\ref{extension} finishes the coloring.
+
+At positive depth let $w$ be the common parent and $A$ its earlier clique. Write $S=(A\cup\{w\})\setminus\{z\}$, with $z\in A$. Remove the branch interior rooted at $w$ and color the remaining graph by induction. Give $w$ one of the two colors missing on $A$, say $a$, and keep the other, say $b$, unused on the clique $A\cup\{w\}$ and all the sibling interiors of $B$, which we color canonically. Outside $S$ the only vertex that can now fail is $z$.
+
+If $z$ fails, change $w$ alone from $a$ to $b$. This is proper, since every neighbor of $w$ so far lies in $A$ or a sibling interior. It makes $z$ pass. Each affected vertex of a sibling interior now sees $b$ exactly once, since all its neighbors lie in its own branch or its boundary. All other checks outside $S$ still hold.
+
+In either case, $w\in S$ has no neighbor in the colored graph using the color in $\{a,b\}$ not now used by $w$. Before a change, its neighbors used neither $a$ nor $b$, and their colors have not changed. Take that unused color as the spare $*$ for $B$. At $w$ the necessary condition \eqref{pattern} fails. Lemma~\ref{extension} completes the graph. This proves the theorem. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{K} M. Kashima.
+\emph{Colorings of Graphs and Vertex Partitions of Graphs with Degree Conditions}.
+Ph.D. thesis, Keio University, February 2025, Chapter 6, Theorems 6.4 and 6.5 and Conjecture 6.6, p.~53.
+\href{https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/KO50002002-20246410-0003.pdf?file_id=187950}{Thesis}.
+\end{thebibliography}
+\end{document}
