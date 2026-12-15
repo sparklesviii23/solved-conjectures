@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A planar counterexample to the Fibonacci bound\\for paths in three-edge-connected cubic graphs}
+\author{Cl\'ement and Guyer, Conjecture 1.3}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There is a simple planar three-edge-connected cubic graph on $182$
+vertices with an acyclic orientation, a unique source and a unique
+sink, and exactly
+\[
+ 12\,765\,548\,735\,496\,559\,643
+\]
+directed source-to-sink paths. This exceeds $F_{93}+1=
+12\,200\,160\,415\,121\,876\,739$, where $F_1=F_2=1$.
+\end{theorem}
+
+We give a family in which the number of paths grows faster than
+the proposed bound in \cite[Conjecture 1.3]{CG}. The construction
+uses only a path, the edge joining its ends, and a matching.
+
+\section*{The matching}
+A word in which every letter occurs twice specifies a matching of
+positions by joining the equal letters. A star in the following
+construction is a placeholder for a position between letters.
+Use the block
+\[
+  B(e)=a\,b\,a\,c\,e\,c\,d\,b\,d.
+\]
+Every copy has fresh local letters $a,b,c,d$. The letter $e$ is
+specified separately. Start with the empty marked word $W_0=*$.
+Recursively set
+\[
+ W_j=B(e_j)\ W_{j-1}\ B(e_j),
+\]
+with a new $e_j$ shared only by the two indicated blocks.
+To obtain the final word $V_j$, replace the mark of $W_j$ by a new
+letter $f$ and also put $f$ at the very beginning.
+Thus, with primes denoting distinct local letters,
+\[
+ V_1=f\,a\,b\,a\,c\,e_1\,c\,d\,b\,d\,f\,
+      a'\,b'\,a'\,c'\,e_1\,c'\,d'\,b'\,d'.
+\]
+For $j\ge1$ this gives $2n=18j+2$ positions. Put them in order on
+a path, add an edge between the first and last positions, and add
+the matching specified by $V_j$. Orient every edge from lower to
+higher position. The path guarantees a unique source and a unique
+sink. The orientation is acyclic.
+
+\section*{Simplicity, connectivity and planarity}
+Two matching edges cross in the cyclic order if their endpoints
+alternate. Consider the auxiliary graph with the matching edges
+as vertices and these crossings as adjacencies. Within each block,
+$a$ and $d$ cross $b$. Both $b$ and $c$ cross the shared $e_j$
+of that level. Each shared letter crosses $f$. These are all the
+crossings: the shared letters are nested, $f$ does not split a
+block, and the endpoints of every local letter lie within its own
+block. In particular the auxiliary graph is a tree. Every matching
+edge has a crossing, so none joins consecutive positions of the
+cycle. The graph is therefore simple and cubic.
+
+Removal of at most one cycle edge leaves a connected spanning path
+or cycle, even if a matching edge is removed as well. If removal of
+two cycle edges disconnected the graph, each of the two remaining
+cyclic intervals would have to be closed under the matching. Each
+would contain a matching edge, and no matching edge of one interval
+could cross an edge of the other. This contradicts connectivity of
+the auxiliary graph. Thus the original graph is three-edge-connected.
+
+For planarity, two-color the auxiliary tree. Draw one color of matching
+edges in a disc bounded by the cycle and the other in the opposite disc
+on the sphere. Within each color no two pairs alternate, so the edges
+can be drawn disjointly. This proves planarity.
+
+\section*{Counting paths}
+Associate to a matching edge the closed interval of its two positions
+in the linear order. A path that does not take the direct first-to-last
+edge is determined by the matching edges it uses. Their intervals are
+pairwise disjoint. Conversely any such collection gives one path by
+using the matching edges as jumps and using consecutive path edges
+elsewhere. In this count interval containment is a conflict just as
+crossing is.
+
+Let $s_j$ count disjoint collections in $W_j$, ignoring the mark.
+We have $s_0=1$. If $e_j$ is omitted, either outside block offers
+nine choices. Indeed $b$ overlaps the three disjoint intervals
+$a,c,d$, so one can take $b$ alone or any subset of the other three.
+These choices are independent of the inner word and of each other.
+If $e_j$ is used, it spans the inner word. It leaves only $a$ of
+the left block and $d$ of the right block available. Hence
+\[
+  s_j=81s_{j-1}+4,\qquad s_j=\frac{21\cdot81^j-1}{20}.
+\]
+In $V_j$ the choices avoiding $f$ still number $s_j$. Using $f$
+leaves exactly the $j$ right blocks, with no shared letters available,
+giving $9^j$ choices. Including the direct edge gives
+\[
+ N_j=1+9^j+\frac{21\cdot81^j-1}{20}.
+\]
+For $j=10$, $n=91$ and substitution gives the claimed strict
+inequality. More generally $81>\varphi^9$ for
+$\varphi=(1+\sqrt5)/2$, so $N_j/(F_{9j+3}+1)$ tends to infinity.
+\hfill$\square$
+
+\paragraph{Finite certificate.}
+The accompanying file \texttt{edges.csv} lists all directed edges for
+$j=10$, with positions starting at one. The program \texttt{verify.py}
+recomputes the path count by the successor recurrence and tests every
+pair of edge deletions. Its planarity check uses the two classes of
+nonalternating matching edges.
+
+\begin{thebibliography}{1}
+\bibitem{CG}
+F. Cl\'ement and D. Guyer.
+\emph{Monotone Paths on Acyclic 3-Regular Graphs}.
+\href{https://arxiv.org/abs/2508.02108v1}{arXiv:2508.02108v1},
+Conjecture 1.3.
+\end{thebibliography}
+\end{document}
