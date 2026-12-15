@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\II}{\mathrm{II}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Eight is the least multiplicity of an unstable\\[4pt]
+Laplace--Beltrami eigenvalue}\\[6pt]
+Greilhuber and Kepplinger, Question 4.7
+\end{center}
+
+\begin{theorem}
+On a connected closed smooth Riemannian manifold of dimension at
+least two, instability for the full space of metrics requires multiplicity
+at least eight. The bound is attained on the square flat torus.
+\end{theorem}
+
+\paragraph{The relation.}
+Use the characterization in Theorem 1.1 and the proof of Proposition 2.3
+of the source. If an eigenvalue of multiplicity at most seven is unstable,
+discard the zero coefficients in its nontrivial relation and group the
+remaining real eigenfunctions by sign. This gives
+$\Phi:M\to\R^a$ and $\Psi:M\to\R^b$, with all $a+b$ components
+linearly independent in the same eigenspace and
+\[
+  1\le a\le b,\quad a+b\le7,\qquad
+  |\Phi|^2=|\Psi|^2,\qquad
+  \langle d\Phi,d\Phi\rangle=\langle d\Psi,d\Psi\rangle .
+\]
+The last equality is an equality of symmetric two-tensors.
+Both signs must occur since the first equality is a sum-of-squares
+relation. In particular $a\le3$.
+
+\paragraph{Common local coordinates.}
+On the nonempty open set where $\rho=|\Phi|=|\Psi|>0$, set
+$F=\Phi/\rho$ and $G=\Psi/\rho$. Their values are on unit spheres.
+As in Section 4.1 of the source, equality of the two tensors gives
+\[
+           F^*g_{S^{a-1}}=G^*g_{S^{b-1}},
+\]
+by subtracting $d\rho\otimes d\rho$ and dividing by $\rho^2$.
+Thus the two differentials have the same kernel.
+Choose a point of maximum rank on this open set and work in a small
+product chart of constant rank $r\le a-1\le2$. If $r=0$, both maps
+are constant on the chart. The original functions there are constant
+multiples of $\rho$, which gives a nontrivial linear relation on an
+open set and hence globally by unique continuation.
+
+For $r>0$, the constant rank theorem gives a submersion
+$z=(z^1,\dots,z^r)$ onto a small coordinate ball $B$ such that
+$F=f\circ z$ for an immersion $f$. The fibers in the chart can
+be chosen connected. Since $dG$ vanishes along them, $G=h\circ z$
+for another immersion $h$. Both induce the same Riemannian metric
+$s$ on $B$ because $z$ is submersive.
+
+\paragraph{The normal part of the eigenfunction equation.}
+For either immersion $u=f,h$, let $\II^u$ be its second fundamental
+form in its unit sphere. Write $g$ for the original metric on $M$ and
+\[
+        W^{ij}(x)=\langle \nabla_g z^i,\nabla_g z^j\rangle_g(x).
+\]
+The matrix $W(x)$ is positive definite because $dz$ is onto.
+\newpage
+
+Project the componentwise Laplacian of $\rho\,u(z)$ onto the normal
+space of the immersion within the sphere at $z(x)$.
+The eigenvalue term is radial. All terms involving $u$ or its
+first derivatives are radial or tangent. The normal part of
+$\partial_i\partial_j u$ is $\II^u_{ij}$. Thus the remaining
+equation, after division by $\rho$, is
+\[
+               \sum_{i,j}W^{ij}(x)\II^u_{ij}(z(x))=0.            \tag{1}
+\]
+The sign convention for the Laplacian does not affect (1).
+The coefficients need not descend to $B$.
+
+\paragraph{Ranks one and two.}
+For $r=1$, (1) gives $\II^f=\II^h=0$.
+For $r=2$, one has $a=3$, so $f$ is a local isometry onto an open
+part of $S^2$. Thus $s$ has Gaussian curvature one.
+If $b=3$ the normal space for $h$ in its sphere is also zero.
+Otherwise $b=4$, and $h$ is a hypersurface in $S^3$.
+At any point take an $s$-orthonormal principal frame and a local
+unit normal. For the two principal curvatures the Gauss equation gives
+\[
+                  1=1+\kappa_1\kappa_2 .
+\]
+In this frame, using (1) at any one point of the fiber, one has
+$W^{11}\kappa_1+W^{22}\kappa_2=0$. Both weights are positive.
+Since one curvature vanishes, both vanish. This proves that
+$\II^f=\II^h=0$ in every case.
+
+\paragraph{Linear dependence.}
+For a totally geodesic immersion $u$ into a unit sphere, the Euclidean
+second derivative satisfies
+\[
+   \partial_i\partial_j u
+      =\sum_l\Gamma_{ij}^{l}(s)\,\partial_l u-s_{ij}u .
+\]
+Thus every scalar component of $f$ and $h$ solves the same system.
+A scalar solution is determined by its value and its $r$ first
+derivatives at one point. Along each smooth path the system gives
+a linear first-order ordinary differential equation for this list.
+The space of solutions therefore has dimension at most $r+1$.
+But $a+b\ge 2(r+1)>r+1$. A nontrivial linear relation on $B$
+pulls back and, after multiplication by $\rho$, gives a relation
+among the original eigenfunctions on the chart. Unique continuation
+on the connected manifold contradicts their independence.
+
+\paragraph{Equality.}
+On $\R^2/(2\pi\mathbb Z)^2$ the eigenvalue $5$ of $-\Delta$ has
+the four frequency pairs represented by
+$v=(1,2),(1,-2),(2,1),(2,-1)$. Take both sine and cosine at each
+frequency. Their squared sum for each pair is one and their summed
+differential tensor is $vv^{\mathsf T}$. In the displayed order the
+signs $+,-,-,+$ cancel both sums. The eight functions give the full
+orthogonal eigenspace, as in the torus examples of the source.
+\hfill$\square$
+
+\smallskip\noindent\textbf{Source.} J. Greilhuber and W. Kepplinger,
+\href{https://arxiv.org/abs/2312.16939v4}{On Arnold's Transversality Conjecture for the Laplace--Beltrami Operator},
+Question 4.7 and Sections 4.1--4.2.
+\end{document}
