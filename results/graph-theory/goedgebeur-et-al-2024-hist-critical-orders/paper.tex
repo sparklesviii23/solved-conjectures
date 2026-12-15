@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=0.86in,vmargin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{HIST-critical graphs at the seven remaining orders\\in Section 3.4 of Goedgebeur et al.}
+\author{A finite construction with three fragments}
+\date{}
+\begin{document}
+\maketitle
+
+A HIST is a homeomorphically irreducible spanning tree, that is, a
+spanning tree with no degree-two vertex. A graph is HIST-critical
+if it has no HIST but each of its single-vertex deletions has one.
+
+\begin{theorem}
+There is a HIST-critical graph of each order
+$26,30,34,38,45,48,52$.
+\end{theorem}
+
+We use the cyclic construction of \cite[Section 3.1, Theorem 1]{G}.
+The argument below gives the full verification for the pieces used
+here, including the case of only two pieces.
+
+\section*{Graphs with two terminals}
+
+In a piece $F_s$, the vertices are $0,\ldots,s-1$ and the terminals
+are $0,1$. Each pair below denotes one undirected edge.
+The piece $F_8$ is the first fragment of \cite[Proposition 2]{G}
+with different labels.
+\begin{verbatim}
+ 8: 0-4 0-7 1-2 1-5 2-3 2-7 3-4 4-5 5-6 6-7
+
+16: 0-3 0-5 1-4 1-10 2-5 2-6 2-13 3-10 3-14 4-11 4-15
+    5-7 6-8 6-9 7-10 7-13 8-13 8-15 9-11 9-14 11-12 12-14 12-15
+
+20: 0-6 0-16 1-4 1-11 2-7 2-11 2-15 3-5 3-7 3-15 4-9 4-16
+    5-6 5-8 6-19 7-13 8-9 8-19 9-14 10-11 10-17 10-18 12-15
+    12-16 12-18 13-17 13-18 14-17 14-19
+\end{verbatim}
+
+Use a whole piece or delete a single vertex. Count spanning trees
+($T$) and, when both terminals remain, spanning forests with two
+components separating the terminals ($S$). Require every remaining
+terminal to have positive degree and each other remaining vertex to
+have odd degree. Since the pieces are subcubic, this last condition
+is precisely the required degree condition at nonterminals in a
+nontrivial tree.
+
+The finite counts are below. Entries in the last column are $T+S$
+in increasing order of the deleted nonterminal, beginning with 2.
+In each intact piece every counted tree has terminal degrees $(2,2)$.
+After a terminal deletion the remaining terminal has degree two.
+After a nonterminal deletion the two terminal degrees are one and
+two in some order, by parity.
+\begin{center}
+\small
+\begin{tabular}{c|c|c|l}
+$s$ & intact $(T,S)$ & $T$ deleting $0,1$ respectively & deleting $2,\ldots,s-1$\\
+\hline
+8 & $(2,0)$ & $1,1$ & $1,2,1,1,2,1$\\
+16 & $(3,0)$ & $3,3$ & $1,1,1,2,3,3,5,3,1,1,1,1,1,5$\\
+20 & $(19,0)$ & $3,3$ & $1,4,1,5,7,5,1,7,1,10,11,7,3,1,1,3,1,1$
+\end{tabular}
+\end{center}
+
+\section*{Reproduction of the finite counts}
+
+Here is the enumeration behind the table. It also checks the stated
+degrees. Each input graph after the indicated deletion is connected,
+as checked by the search for the auxiliary tree below. Let $q$ denote
+its number of vertices.
+\begin{verbatim}
+Root an auxiliary spanning tree at a surviving terminal.
+For each subset of edges outside the auxiliary tree:
+    For each parity of the other terminal, if present:
+        Start with the chosen subset.
+        Process nonroot vertices in decreasing depth order.
+        At u, add its parent edge if its present degree differs
+        in parity from the target (odd for a nonterminal).
+        Reject if any surviving terminal has degree zero.
+        If q-1 edges remain and they are acyclic, count T.
+        If q-2 edges remain and both terminals survive,
+            add the edge between the terminals as a test.
+            Count S if the enlarged set is acyclic.
+\end{verbatim}
+At each step only the parent edge is undecided at the vertex being
+processed. Its value is forced. Thus every set meeting the parity
+requirements is examined exactly once. The artificial edge is absent
+from the original pieces. Adding it to a forest with two components
+produces a tree exactly when it joins those components. The intact
+cases require just $16,512,2048$ parity completions respectively,
+since the number for $s$ vertices and $m$ edges is $2^{m-s+2}$.
+The file \texttt{verify.py} implements this enumeration.
+
+\section*{Cyclic identification}
+
+Take the following lists of pieces, with a fresh copy for each entry.
+Identify terminal 1 of each piece with terminal 0 of the next,
+including the last with the first. There are no other identifications.
+The result is simple since the terminals within each piece are
+nonadjacent. Its order is the sum of $s-1$ over the list.
+\[
+\begin{array}{c|rrrrrrr}
+ n&26&30&34&38&45&48&52\\ \hline
+ \text{pieces}&8,20&16,16&16,20&20,20&16,16,16&8,8,16,20&8,16,16,16
+\end{array}
+\]
+
+Suppose the graph has a HIST. Its restriction to each piece is a
+spanning forest, including isolated vertices. Every component must
+contain a terminal, since there is no other way to reach the rest of
+the graph. Exactly one restriction has two components: with $k$
+pieces the sum of the $s-1$ is $n$, while the tree has $n-1$ edges.
+All other restrictions are counted trees and have degree two at
+both terminals. The split restriction cannot isolate either terminal,
+since its degree in the whole tree would then be two. It must
+therefore be counted by $S$, contrary to the zero in the table.
+
+After deletion of an identified terminal, use the two corresponding
+terminal-deletion trees and the intact trees in the other pieces.
+They form a chain joined at single vertices, all of degree four at
+the joins. If a nonterminal is deleted and a separated forest is
+available there, use it and the intact trees elsewhere. The remaining
+pieces join the two components by a chain. All joins have degree at
+least three. In the remaining case use a deletion tree in the
+affected piece. At its degree-one terminal, omit that terminal
+\emph{from the neighboring piece only}, using its terminal-deletion
+tree. Use intact trees elsewhere. This opens the ring into a tree
+and leaves the indicated terminal of degree one. All other joins
+have degree four. These arguments apply also to a ring of two
+pieces, which share both terminals before a deletion.
+
+This proves both requirements. The script additionally reconstructs
+the seven edge lists and verifies a HIST after each of the 273
+individual vertex deletions. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{G} J. Goedgebeur, K. Noguchi, J. Renders and C. T. Zamfirescu,
+\emph{HIST-Critical Graphs and Malkevitch's Conjecture},
+\href{https://arxiv.org/abs/2401.04554v2}{arXiv:2401.04554v2}.
+\end{thebibliography}
+\end{document}
