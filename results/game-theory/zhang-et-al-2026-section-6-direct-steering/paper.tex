@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A quadratic lower bound for direct steering\\with correlated signals and payments}
+\author{A question of Zhang, Lin, Chen and Sandholm, Section 6}
+\date{}
+\begin{document}
+\maketitle
+
+Consider the steering model of \cite{Z}, Sections 3 and 5. At round $t$
+the principal chooses a distribution $\mu_t$ of joint signals and payments
+$P_{it}(s,a)\in[0,B]$ for a fixed $B$. Each agent uses a mixed action
+depending on its own signal. Write $E_t$ for expectation under that
+round's signal law and the product of those conditional mixed actions.
+The principal seeks a large
+\[
+ F_T=T^{-1}\sum_{t=1}^T E_t[U_0(a)-\textstyle\sum_iP_{it}(s,a)] .
+\]
+The expectation inside each summand uses the round's chosen policies.
+Thus $F_T$ may still depend on the history. The benchmark $F^*$ is the
+best value of an obedient correlated recommendation with payments.
+
+For $g_{it}=U_i+P_{it}$, each signal $r$, action $b$ and prefix $k\le T$
+must satisfy
+\[
+ \sum_{t=1}^k E_t\!\left[{\bf1}_{s_i=r}
+ \big(g_{it}(s,b,a_{-i})-g_{it}(s,a)\big)\right]\le C\sqrt T .
+\]
+We use the full feedback and centralized updates allowed in the model.
+Updates use the previous rounds only. In particular no agent needs to
+see another agent's current signal.
+
+\begin{theorem}
+Let $n\ge2$, $M=2^n$, $D=1+B$, and $0<\varepsilon\le1/4$.
+For any principal, even one observing all the mixed policies, if
+\[
+ T\le \left(\frac{DM}{32\varepsilon}\right)^2 ,
+\]
+there is a game with binary actions and agents with $C=16D$ for which
+$\mathbb E F_T<F^*-\varepsilon$. In fact, for some such game,
+$F_T\le F^*-2\varepsilon$ with probability at least $3/4$.
+\end{theorem}
+
+\paragraph{A simultaneous regret rule.}
+Here is a rule for a binary agent with payoffs of range at most $L$
+within each round. Track the cumulative gains $R_{rb}$ from the displayed
+regret test, and also $R_{*b}$ for the two tests with the indicator
+replaced by one. Start from zero. At signal $r$ play $b$ in proportion to
+$(R_{rb})_++(R_{*b})_+$, choosing action zero if both weights vanish.
+The scalar product of the vector of positive parts with the next gain
+vector is zero. Indeed, for each signal the weighted payoff of the two
+deviations equals the sum of their weights times the payoff of the mixed
+action used there. This uses only the conditional independence of the
+action draws given the joint signal.
+
+For signal probability $p_r$, each local gain increment has absolute
+value at most $Lp_r$, and each global increment at most $L$. Their
+squared norm is at most $2L^2(1+\sum_r p_r^2)\le4L^2$.
+Since $(x+y)_+^2\le x_+^2+2x_+y+y^2$, the sum of squared positive
+parts grows by at most $4L^2$ in a round. Every test therefore has gain
+at most $2L\sqrt k$ after $k$ rounds, independently of the size of the
+signal sets.
+
+\paragraph{The games.}
+Set $\delta=4\varepsilon$, $N=2^{n-1}$. In all games the principal's
+known payoff is $U_0=\delta{\bf1}_{a_1=1}$. Agents $2,\ldots,n$ have
+zero base utilities and use the simultaneous rule with their payments.
+In the reference game agent one has base payoff $\delta$ for action zero
+and zero for action one. In game $w\in\{0,1\}^{n-1}$ the only change
+is an extra $\delta$ for action one when $a_{-1}=w$.
+In this game $F^*=\delta$: recommending $(1,w)$ with zero payments is
+obedient, and no payoff net of nonnegative payments can exceed $\delta$.
+
+\paragraph{Reference play.}
+For $T<64$ all agents may simply play zero throughout. Each regret is at
+most $DT\le8D\sqrt T$ and $F_T\le0$. Hence suppose $T\ge64$.
+In the reference run agent one applies the simultaneous rule to the
+reference payoff including payments and an additional fictitious bonus
+$h=8D/\sqrt T$ for action zero. The range is at most $2D$. Thus each
+test has gain at most $4D\sqrt T$ on these payoffs and at most
+$12D\sqrt T$ on the unmodified reference payoffs, at every prefix.
+Let $q=T^{-1}\sum_t E_t{\bf1}_{a_1=1}$. The global action-zero test
+on the modified payoffs gives
+\[
+ T(\delta+h)q-\sum_t E_tP_{1t}(s,a)\le4D\sqrt T,
+\]
+because the counterfactual payment for action zero is nonnegative.
+Consequently
+\[
+ F_T\le\min\{\delta q,\ 4D/\sqrt T-hq\}\le\delta/2.
+\]
+Use the first term for $q\le1/2$ and the second otherwise. The bonus
+is internal to the learning rule and costs the principal nothing.
+
+\paragraph{Hiding one profile.}
+In game $w$, agent one runs the same reference update until the end of
+the first round $k$ such that
+\[
+ H_k(w)=\delta\sum_{t\le k} E_t{\bf1}_{a_{-1}=w}>D\sqrt T .
+\]
+After such a round it starts a fresh simultaneous rule on the true
+payoffs. These updates can be made from past joint policies, signal
+laws and payments. The agents can know the game. The principal does
+not observe their internal state or the unknown base payoffs.
+Up to and including the crossing round, each gain differs from its
+reference version by at most $H_k(w)\le D\sqrt T+\delta$:
+the difference in the two indicators of playing action one is at most
+one in absolute value. The fresh rule adds at most $2D\sqrt T$.
+Thus every prefix satisfies the required $16D\sqrt T$ bound, even for
+principal strategies designed to force a crossing.
+
+\paragraph{Counting.}
+Couple each game to the reference run with the same principal randomness,
+signals and action draws until its crossing. The observable histories
+are identical up to that time. On every reference trajectory,
+$\sum_w H_T(w)=\delta T$. Hence for an independent uniform index $w$
+the crossing probability is at most
+\[
+ \frac{\delta\sqrt T}{DN}\le\frac14 .
+\]
+This counts probability mass, even if an experiment puts positive
+mass on every profile. On no crossing $F_T\le\delta/2$, and in every
+case $F_T\le\delta$. Some fixed $w$ has crossing probability at most
+$1/4$, so for it $\mathbb E F_T\le5\delta/8<\delta-\varepsilon$
+and the probability assertion follows as well. \hfill$\square$
+
+Since $n=\log_2 M$ in the family, even the round requirement for direct
+steering exceeds the cited identification lower bound of order
+$nM\log(1/\varepsilon)/\log M$. This compares lower bounds. It does
+not say that steering requires reconstructing the payoff tables.
+
+\begin{thebibliography}{1}
+\bibitem{Z} B. H. Zhang, T. Lin, Y. Chen and T. Sandholm.
+\emph{Learning a Game by Paying the Agents}. ICLR 2026.
+\href{https://arxiv.org/abs/2503.01976v3}{arXiv:2503.01976v3}.
+\end{thebibliography}
+\end{document}
