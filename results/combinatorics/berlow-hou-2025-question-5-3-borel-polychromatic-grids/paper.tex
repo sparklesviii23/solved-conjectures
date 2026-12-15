@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Coordinate colorings and full polychromatic colorings\\of Borel grids}
+\author{Berlow and Hou, Open Question 5.3 \quad / \quad 280}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+For each $d\ge 3$, a Borel $2^d$-polychromatic coloring of the unit
+cubes of a free Borel $\mathbb Z^d$-action implies the existence of
+Borel two-colorings of all coordinate subactions. The converse fails
+even if $d-2$ of the two-colorings are invariant in every direction
+other than their own.
+
+\paragraph{The implication.}
+Fix one color. At $x$ take the face
+$\{\varepsilon\cdot x:\varepsilon\in\{0,1\}^d,\ \varepsilon_i=0\}$.
+The indicator of the chosen color appearing on this face is Borel.
+The corresponding face at $e_i\cdot x$ is the opposite face of the
+same cube. The cube has $2^d$ distinct points and each color appears
+once. Thus exactly one of the two indicators is one. This gives
+the coordinate coloring for $i$, as in [1].
+
+\paragraph{The action.}
+Let $\mathbb T=\mathbb R/\mathbb Z$ and $B=(\mathbb Z/2)^{d-1}$
+with standard basis $b_1,\ldots,b_{d-1}$. On the standard Borel space
+$X=\mathbb T\times B$ take the translations
+\[
+ T_i(x,a)=(x+\theta^i,a+v_i),\qquad
+ \theta=2^{1/(d+1)},\qquad
+ v_i=\begin{cases}b_i&i<d,\\ b_{d-1}&i=d.\end{cases}
+\]
+They commute and preserve the product of normalized Lebesgue measure
+and uniform measure on $B$. The polynomial $z^{d+1}-2$ is Eisenstein
+at two. Hence $1,\theta,\ldots,\theta^d$ are rationally independent.
+No nonzero integer combination of the translations fixes a point,
+and each $\theta^i$ for $1\le i\le d$ is irrational.
+Use the $i$th bit for $i<d$ and the last bit again for $i=d$.
+Each generator flips its assigned bit. The first $d-2$ bits are fixed
+by all generators other than their respective generators.
+
+\paragraph{Obstruction to a full coloring.}
+Suppose such a coloring exists, even measurably for this probability
+measure and with the cube condition only almost everywhere. Let
+$f$ be the indicator of one color. Write $U_i f=f\circ T_i$.
+The cube condition is
+\[
+                \prod_{i=1}^{d}(I+U_i) f=1.                 \tag{1}
+\]
+On a character
+$\exp(2\pi\mathrm i m x)(-1)^{b\cdot a}$ with $m\in\mathbb Z$,
+$b\in B$, the operator on the left has multiplier
+\[
+        \prod_{i=1}^d
+        \left(1+(-1)^{b\cdot v_i}\exp(2\pi\mathrm i m\theta^i)\right).
+\]
+For $m\ne0$ this is nonzero, since $m\theta^i$ cannot be an integer
+or a half-integer. The right side of (1) has zero coefficient there.
+All Fourier coefficients of $f$ with $m\ne0$ therefore vanish.
+By completeness of the ordinary Fourier basis on the circle and
+the finite character basis on $B$, $f$ depends only on $a$ almost
+everywhere. Its integral is an integer multiple of $2^{-(d-1)}$.
+But integrating (1) gives $2^{-d}$, a contradiction.
+
+Thus even $(d-2)$-fold invariance does not suffice in general. In
+particular, the implication in Question 5.3 is strict. The same
+construction also works for $d=2$.
+
+\medskip\noindent
+[1] K. Berlow and E. Hou, \emph{Borel Polychromatic Number of Grids},
+\href{https://arxiv.org/abs/2508.18559v1}{2508.18559v1} (2025),
+Definition 4.4, Theorem 4.5 and Open Question 5.3.
+\end{document}
