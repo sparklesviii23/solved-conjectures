@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\title{A polylogarithmic bound for the Euclidean contortion of a finite group\\
+\large Blum-Smith, Derksen, Mixon, Qaddura and Vose, Section 4.2}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A normalized Gaussian average over an orbit gives a unit vector
+at each scale. Weight this vector using a fourth moment of the
+displacements of a single orbit point. The resulting Hilbert
+embedding has distortion $O((1+\log |G|)^2)$, uniformly in the
+dimension and the orthogonal action. Thus the infimum of the
+power exponents in the contortion question is zero.
+\end{abstract}
+
+\begin{theorem}
+Let a finite group $G$ of order $m$ act orthogonally on a
+finite-dimensional real Hilbert space $V$. Put $L=1+\log m$.
+For the orbit distance $d_G(x,y)=\min_{g\in G}\|x-gy\|$ there is
+a map into a real Hilbert space satisfying
+\[
+ cL^{-1/2}d_G(x,y)\le\|F(x)-F(y)\|\le C L^{3/2}d_G(x,y)
+\]
+with absolute positive constants. Consequently
+$\Upsilon(G)=\sup_V c_2(V/G)\le (C/c)L^2$.
+\end{theorem}
+The target Hilbert space need not be finite dimensional. Orthogonally
+split off the subspace fixed by $G$. On that subspace use the identity.
+Squared orbit distances add under this splitting. We work on the
+orthogonal complement, so $\sum_g gx=0$ for every $x$.
+
+\section{An invariant map}
+Write $D_g(x)=\|x-gx\|$. At $t>0$ put
+\[
+ r_g=D_g(x)/t,\qquad
+ Z_t(x)=\sum_{g\in G}e^{-r_g^2/2},\qquad
+ M_j(t,x)=\frac{\sum_g r_g^j e^{-r_g^2/2}}{Z_t(x)} .
+\]
+Each of these sums counts group elements with multiplicity, even if
+the action is not faithful. Set $w_t(x)=\sqrt{M_4(t,x)}$. At a scale
+$s>0$ let $k_s(x)$ be unit vectors with
+\[
+ \ip{k_s(x)}{k_s(y)}=K_s(x,y)=\exp(-\|x-y\|^2/(2s^2)).
+\]
+For example take the pair of cosine and sine of $\ip{\omega}{x}/s$
+in real $L_2$ of the standard Gaussian $\omega$ on $V$. In that same
+Hilbert space define
+\[
+ \Psi_s(x)=m^{-1/2}\sum_g k_s(gx),\qquad
+ \phi_s(x)=\Psi_s(x)/\sqrt{Z_s(x)} .
+\]
+By orthogonality,
+$\ip{\Psi_s(x)}{\Psi_s(y)}=\sum_g K_s(x,gy)$.
+In particular $\phi_s$ has norm one. Fix $A=10^6$ and use the map
+\[
+ F(x)(t)=t w_t(x)\phi_{t/A}(x)
+ \quad\text{in } L_2((0,\infty),\dd t/t\,;\,L_2(\mathrm{Gaussian};\R^2)).
+\]
+The map is invariant under $G$. To check integrability, use $Z_t\ge1$.
+For each fixed $g$, the function $t^2(D_g/t)^4\exp(-D_g^2/(2t^2))$
+has finite integral against $\dd t/t$.
+The two scales allow a displacement to contribute weight while the
+narrower Gaussian still distinguishes the orbits.
+
+\section{Upper bound}
+Denote differentiation in $\log t$ by a dot and suppress $x$.
+Direct differentiation gives
+\begin{equation}\label{mom}
+ (\log Z_t)^{\displaystyle\cdot}=M_2,\qquad
+ \dot M_j=-j M_j+M_{j+2}-M_jM_2 .
+\end{equation}
+The entropy of the probabilities $e^{-r_g^2/2}/Z_t$ is
+$\log Z_t+M_2/2\le\log m$, so $M_2\le 2\log m$.
+Write all scale integrals with measure $\dd t/t$.
+Then $\int M_2\le\log m$, and
+\[
+ \int M_4\le(2+2\log m)\int M_2,\qquad
+ \int M_6\le(4+2\log m)\int M_4 .
+\]
+Here positive moments vanish at both ends of the scale range,
+and the identities follow by integrating \eqref{mom}.
+
+For any unit direction $v$ let $\partial$ denote the directional
+derivative in $x$. Differentiating the normalized vector amounts to
+projecting the derivative of $\Psi_s$ onto the perpendicular space
+and dividing by $\sqrt{Z_s}$. Twice differentiating its inner product
+kernel, once in each argument, gives
+\[
+ \|\partial\phi_s\|^2\le\frac{\|\partial\Psi_s\|^2}{Z_s}
+ \le s^{-2}(1+M_2(s,x)).
+\]
+Indeed each mixed derivative of $K_s(x,gy)$ at $y=x$ is bounded
+in absolute value by $s^{-2}(1+D_g(x)^2/s^2)K_s(x,gx)$.
+
+The weight is the Euclidean norm of the vector with entries
+$r_g^2 e^{-r_g^2/4}/\sqrt{Z_t}$. Using
+$t|\partial r_g|\le2$ away from a zero and
+$t|\partial\log Z_t|\le2\sqrt{M_2}$ gives
+\[
+ t^2|\partial w_t|^2\le C_1(M_2+M_6+M_4M_2).
+\]
+In fact the derivative of the unnormalized entry, multiplied by $t$,
+is bounded by $(4r_g+r_g^3)e^{-r_g^2/4}$. The squared distance
+formula extends the estimate at zeros. Equivalently one may use
+these bounds almost everywhere along each line segment, where
+all the fixed-scale functions are locally Lipschitz.
+
+It follows from $s=t/A$ and the moment integrals that
+$\int\|\partial F(x)(t)\|^2\,\dd t/t\le C_2 L^3$.
+Integrate along a line segment at each scale and use Cauchy--Schwarz
+and Tonelli to obtain the desired upper bound in Euclidean distance.
+Invariance permits minimization over the orbit.
+
+\section{Separation up to the first increase in orbit mass}
+Choose representatives with $\delta=\|x-y\|=d_G(x,y)>0$. Set
+\[
+ t_0=\delta/\sqrt{8L},\qquad \tau=10^{-2},\qquad
+ \eta=10^{-8},\qquad \kappa=10^{-14}.
+\]
+Write $z_u=Z_{t_0}(u)$ for $u=x,y$, and put
+$\gamma_s=\ip{\phi_s(x)}{\phi_s(y)}\in[0,1]$.
+For $s\le t_0$ we have $\gamma_s\le m e^{-\delta^2/(2s^2)}<1/2$
+by the orbit distance and $Z_s\ge1$.
+
+\begin{lemma}\label{angle}
+Suppose for $u=x,y$ that $M_2(t_0,u)<\kappa$ and
+$Z_t(u)\le(1+\eta)z_u$ at some $t\ge t_0$. With $s=t/A$,
+\[
+ 1-\gamma_s\ge \tfrac1{10}\min(1,\delta^2/s^2).
+\]
+\end{lemma}
+\begin{proof}
+The case $s\le t_0$ was proved above. If $t_0<s\le\delta$, use
+$K_s(x,gy)\le e^{-\delta^2/(4s^2)}K_{\sqrt2 s}(x,gy)$.
+Cauchy--Schwarz at the larger scale and monotonicity of $Z$ yield
+\[
+ \gamma_s\le e^{-1/4}
+ \sqrt{\frac{Z_{\sqrt2 s}(x)Z_{\sqrt2 s}(y)}{Z_s(x)Z_s(y)}}
+ \le e^{-1/4}(1+\eta).
+\]
+
+Now assume $s\ge\delta$. Put $\rho=\delta/s$ and
+$S_u=\{g:D_g(u)\le\tau\delta\}$. By the second moment bound at
+$t_0$, the weight outside $S_u$ is at most
+$\kappa t_0^2/(\tau\delta)^2<\eta$ as a fraction of $z_u$.
+Thus $|S_u|\ge(1-\eta)z_u$. Each element of $S_x\cup S_y$ moves
+both points by at most $(2+\tau)\delta$. At scale $t=As$ its
+weight for either point is at least $1-\eta$. Consequently
+\[
+ |S_x\cup S_y|\le \frac{1+\eta}{1-\eta}\min(z_x,z_y).
+\]
+With $S=S_x\cap S_y$ and $q=|S|$, subtraction gives
+$q\ge(1-5\eta)\max(z_x,z_y)$. In particular $q>0$.
+For either point $u$ we have
+\begin{equation}\label{mass}
+ \sum_{g\notin S}K_t(u,gu)\le 10\eta q,\qquad
+ 0.99q\le Z_s(u)\le Z_t(u)\le1.01 q .
+\end{equation}
+For the first bound subtract at least $(1-\eta)q$ from $Z_t(u)$.
+The lower bound for $Z_s$ follows on $S$ since $\rho\le1$.
+
+Write $a=k_s(x)-k_s(y)$, $a_g=k_s(gx)-k_s(gy)$.
+For $g\in S$, the inequality
+$\|k_s(u)-k_s(v)\|\le\|u-v\|/s$ gives
+$\|a-a_g\|\le2\tau\rho$. Since
+$\|a\|^2=2(1-e^{-\rho^2/2})\ge(3/4)\rho^2$, we get
+$\ip{a}{a_g}\ge0.7\rho^2$. Also
+$|K_s(x,gx)-K_s(y,gy)|\le \tau^2\rho^2$ on $S$.
+
+For all group elements we use the elementary bounds
+\begin{align*}
+ |\ip{a}{a_g}| &\le100\rho^2 K_t(x,gx),\\
+ |K_s(x,gx)-K_s(y,gy)| &\le100\rho K_t(x,gx).
+\end{align*}
+Indeed take the two segments from $x$ to $y$ and $gx$ to $gy$.
+For points on these segments at mutual distance $rs$, the mixed
+derivative in their two unit-interval parameters is bounded by
+$\rho^2(1+r^2)e^{-r^2/2}$, and the derivative on the diagonal of
+the parameters by $2\rho r e^{-r^2/2}$. Integrate the former over
+the square and the latter over the diagonal parameter. Throughout,
+$D_g(x)/s\le r+2$, so
+$(1+r^2+2r)e^{-r^2/2}\le100 e^{-D_g(x)^2/(2t^2)}$
+by $t=As$.
+
+Summing and using \eqref{mass} gives
+\[
+ \|\Psi_s(x)-\Psi_s(y)\|^2=\sum_g\ip{a}{a_g}
+ \ge0.69q\rho^2,\qquad
+ |Z_s(x)-Z_s(y)|\le0.01q\rho .
+\]
+Thus normalization does not erase the difference. More explicitly,
+\[
+ 2\sqrt{Z_s(x)Z_s(y)}(1-\gamma_s)
+ =\|\Psi_s(x)-\Psi_s(y)\|^2-
+   \big(\sqrt{Z_s(x)}-\sqrt{Z_s(y)}\big)^2 .
+\]
+The right side is at least $0.68q\rho^2$ by \eqref{mass}.
+This proves the lemma.
+\end{proof}
+
+\section{Lower bound and the exponent}
+Since $\gamma_s\ge0$, at each scale and for either $u=x$ or $u=y$,
+\begin{equation}\label{lower}
+ \|F(x)(t)-F(y)(t)\|^2
+ \ge (1-\gamma_{t/A})\,t^2 M_4(t,u).
+\end{equation}
+This follows by expanding the square and using $2ab\le a^2+b^2$.
+If $M_2(t_0,u)\ge\kappa$ for either point, integrate over $0<t\le t_0$.
+There $1-\gamma_{t/A}\ge1/2$. By \eqref{mom},
+\[
+ \frac{\dd}{\dd\log t}(t^2 M_2)=t^2(M_4-M_2^2)\le t^2 M_4 .
+\]
+Thus the squared distance is at least $\kappa t_0^2/2$.
+
+Otherwise both second moments at $t_0$ are below $\kappa$. There
+is a first $t_1>t_0$ for which $Z_{t_1}(u)=(1+\eta)z_u$ for at
+least one point. To check existence take a point $u$ with
+$\|u\|\ge\delta/2$. Since $\sum_g gu=0$,
+\[
+ m^{-1}\sum_g D_g(u)^2=2\|u\|^2 .
+\]
+If $m\le(1+\eta)z_u$, the estimate $|S_u|\ge(1-\eta)z_u$ from
+the proof of Lemma~\ref{angle} shows that all but at most $2\eta m$
+elements move $u$ by at most $\tau\delta$. All displacements are
+at most $2\|u\|$, giving an average square at most
+$(4\tau^2+8\eta)\|u\|^2$, a contradiction. Now use $Z_t(u)\to m$
+and continuity.
+
+Use a point $u$ attaining equality at $t_1$. Throughout
+$[t_0,t_1]$ Lemma~\ref{angle} applies, and
+$t^2(1-\gamma_{t/A})\ge t_0^2/10$. Moreover \eqref{mom} gives
+\[
+ \int_{t_0}^{t_1} M_4(t,u)\frac{\dd t}{t}
+ \ge -M_2(t_0,u)+2\int_{t_0}^{t_1}M_2(t,u)\frac{\dd t}{t}
+ \ge -\kappa+2\log(1+\eta)>0 .
+\]
+Integrating \eqref{lower} proves an absolute lower bound times
+$t_0^2=\delta^2/(8L)$ in this case as well. This completes the
+theorem. \hfill$\square$
+
+Every positive exponent therefore suffices for a power bound with
+a constant depending on the exponent. No negative exponent can
+suffice, since even the trivial action on the line has distortion
+one and finite groups have unbounded orders. Hence the infimum
+is exactly zero. This argument makes no assertion of a uniform
+constant bound at exponent zero.
+
+\section*{Source}
+B. Blum-Smith, H. Derksen, D. G. Mixon, Y. Qaddura and B. Vose,
+\emph{Estimating the Euclidean distortion of an orbit space},
+\href{https://arxiv.org/abs/2506.04425v1}{2506.04425v1},
+Definition 6 and the exponent question in Sections 2.2 and 4.2.
+\end{document}
