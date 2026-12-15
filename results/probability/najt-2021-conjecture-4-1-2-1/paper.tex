@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Largest block of a uniform connected partition\\
+of the square grid}\\[6pt]
+Najt, Conjecture 4.1.2.1
+\end{center}
+
+\paragraph{Theorem.}
+Partition the vertices of the $n\times n$ nearest-neighbour square
+grid uniformly among partitions in which each block induces a connected
+subgraph. Write $M_n$ for the largest block size. Then
+\[
+          \mathbb E M_n=\Theta(\log n).
+\]
+In fact $c\log n\le M_n\le C\log n$ with probability tending to one
+for suitable $0<c<C$. This refutes the proposed order $\Theta(n)$.
+
+\paragraph{Exploring one block.}
+Consider an arbitrary finite simple graph, a fixed root $o$ and its
+block $B$ in a uniform connected partition. Suppose a connected set
+$R$ containing $o$ is known to be in $B$, and a disjoint set $D$
+is known to be outside $B$. Condition only on these facts, on an
+event of positive probability. If $v$ is a vertex outside $R\cup D$
+adjacent to $R$, then
+\[
+                \Pr(v\in B\mid R\subseteq B,\ D\cap B=\varnothing)
+                       \le \tfrac12 .                             \tag{1}
+\]
+Indeed for every admissible partition with $v\in B$, let $B_0$
+be the component containing $R$ in the subgraph induced by
+$B\setminus\{v\}$. Replace $B$ by $B_0$ and $B\setminus B_0$.
+The latter block consists of $v$ and the remaining components,
+each of which has an edge to $v$ by connectivity of $B$.
+This gives an admissible partition with $v$ outside the root block.
+The map is injective, since merging the blocks of $o$ and $v$
+recovers the original partition. This proves (1).
+
+Start at $R=\{o\}$ and $D=\varnothing$. In a fixed vertex order
+take the first untested neighbour of $R$ and test membership in $B$.
+Add it to $R$ on success and to $D$ on failure. Since the choices
+are deterministic given the previous answers, a history conditions
+on exactly the membership information in (1). When no test is
+possible, connectivity gives $R=B$.
+
+Give each vertex other than the root an independent uniform mark
+on $[0,1]$. At its sole test accept the vertex if the mark is at
+most the conditional probability in (1). This sequential sampling
+has the required law. A mark of at most $1/2$ declares the vertex
+open, and we force the root open. Every accepted vertex is open
+and joins the connected explored set. Hence $B$ is contained in the
+root cluster of independent \emph{site} percolation at $1/2$ with
+the root open. Several edges to $R$ still give just one test.
+
+\paragraph{Upper bound.}
+On the square grid extend the marks to all of $\mathbb Z^2$.
+The square lattice site threshold is strictly above $1/2$, for
+example by the rigorous bound $p_c\ge0.5034$ in \cite{LW}.
+Subcritical cluster sizes have an exponential tail by
+Aizenman and Barsky \cite{AB}. Conditioning the root to be open
+costs at most a factor of two. Thus for constants $A,b>0$ independent
+of $o,n$,
+\[
+                 \Pr(M_n\ge k)\le A n^2 e^{-bk}
+\]
+by a union bound over roots. The couplings can be made separately
+for each root. Taking $k$ a sufficiently large multiple of $\log n$
+and summing the remaining tail gives both upper bounds.
+
+\paragraph{Lower bound.}
+For a positive integer $k\le n/2$, choose $m=n\lfloor n/k\rfloor$
+pairwise disjoint horizontal segments of $k$ vertices. Call a segment
+successful if its vertices all belong to a single block. Let
+$\mathcal A$ be the family of partitions with no successful segment
+and $\mathcal P$ the family of all connected partitions.
+
+From a partition in $\mathcal A$ and a marked segment, remove that
+segment's vertices from their blocks and replace every remaining block
+by its connected components, discarding empty blocks. Make the marked
+segment one new block. In the output it is the unique successful
+segment, since the changes elsewhere only refine the old partition.
+Record also one bit for each edge incident to at least one vertex
+of the segment, indicating whether its endpoints originally belonged
+to the same block. There are at most $4k$ bits.
+
+This information is injective. For every edge outside the segment,
+its endpoints are still together precisely when they were together
+before, since the edge itself survives the deletion. The other
+edge relations are given by the bits. Taking components of all
+same-block edges reconstructs the original partition. It follows that
+\[
+             \Pr(M_n<k)\le\frac{|\mathcal A|}{|\mathcal P|}
+                          \le\frac{2^{4k}}{m}.
+\]
+For $k=\lfloor(\log_2 n)/4\rfloor$ the right side is $O(k/n)$.
+This gives the lower bound with high probability and in expectation.
+\hfill$\square$
+
+\begin{thebibliography}{3}
+\bibitem{N} Najt, \emph{Connected graph partitions from perspectives
+of complexity theory, statistical physics and probability theory,
+with applications to ensemble analysis of political redistricting
+plans and other statistical models}, PhD thesis, University of
+Wisconsin--Madison, 2021, p.~82.
+\bibitem{LW} T. {\L}uczak and J. C. Wierman,
+Critical probability bounds for two-dimensional site percolation
+models, \emph{J. Phys. A} \textbf{21} (1988), 3131--3138.
+\bibitem{AB} M. Aizenman and D. J. Barsky, Sharpness of the phase
+transition in percolation models, \emph{Commun. Math. Phys.}
+\textbf{108} (1987), 489--526.
+\end{thebibliography}
+\end{document}
