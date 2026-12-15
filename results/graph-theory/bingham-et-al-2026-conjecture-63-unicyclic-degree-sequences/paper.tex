@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dif}{\Delta}
+\title{Degree sequences from the chromatic symmetric function\\of a unicyclic graph with cycle length at least four}
+\author{Bingham et al., Conjecture 63 \quad / \quad 278}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Theorem.}
+Let $G,G'$ be finite connected simple unicyclic graphs with $X_G=X_{G'}$.
+They have the same order $n$ and cycle length $c$. If $c\ge4$, they
+have the same multiset of degrees on the cycle, and the same multiset of
+degrees off the cycle. In particular all three conclusions of Conjecture 63
+of [1] hold in this range.
+
+\medskip
+\noindent The section on triangles below gives further conclusions for
+$c=3$ and odd $n$. It leaves a degree question in that case.
+
+\section*{Two vertex statistics}
+Write $p_k$ for a power sum. The expansion
+\[
+ X_G=\sum_{B\subseteq E(G)}(-1)^{|B|}
+          \prod_{K\in\mathcal C(V(G),B)}p_{|K|}
+\]
+follows by inclusion and exclusion on monochromatic edges.
+Here $\mathcal C$ denotes the set of connected components, including
+isolated vertices. The degree of $X_G$ is $n$. There are $c$ spanning
+trees, and the only other connected spanning edge set is the full one.
+Thus $[p_n]X_G=(-1)^{n-1}(c-1)$.
+
+Use disjoint alphabets $A,B$. The choice of vertices colored from $A$
+gives
+\[
+ X_G(A+B)=\sum_{S\subseteq V(G)}X_{G[S]}(A)X_{G-S}(B).
+\]
+Specializing $B$ to $q$ ones gives the chromatic polynomial $\chi_{G-S}(q)$
+in the second factor. As polynomials these data are known from $X_G$.
+For $|S|=1$ the first factor is $p_1$. For $|S|=2$ it is either
+$p_1^2$ or $p_1^2-p_2$, according as the pair is a nonedge or an edge.
+Consequently the sums of $\chi_{G-S}$ are known separately for vertices,
+nonedges and edges.
+
+Put $t=q/(q-1)$, $L=c-1$ and $H(t)=1-(1-t)^L$. A forest with $v$
+vertices and $e$ edges has chromatic polynomial $q^v t^{-e}$. If one
+component is unicyclic of cycle length $c$, the formula has the extra
+factor $H(t)$. Indeed the cycle polynomial is
+$(q-1)^c+(-1)^c(q-1)$, as follows by taking the trace of the $c$th
+power of the $q$-by-$q$ matrix with zeros on the diagonal and ones
+elsewhere. Each new tree edge to a new vertex gives a factor $q-1$.
+
+Write $d_v$ for degree in $G$, $e(S)$ for the number of edges inside
+$S$, and $w(S)=H(t)$ if $S$ avoids the cycle, $w(S)=1$ otherwise.
+The residual graph has $n-\sum_{v\in S}d_v+e(S)$ edges. Thus
+\[
+ q^{|S|-n}t^{n+e(S)}\chi_{G-S}(q)=
+ w(S)t^{\sum_{v\in S}d_v}.
+\]
+The multiplier on the left is known for each of the three classes above.
+So the sums on the right over all singletons and over all unordered
+pairs are determined. These are polynomial identities in $t$, since
+infinitely many integer $q>1$ suffice.
+
+Let $C(t)=\sum_{v\text{ on cycle}}t^{d_v}$ and
+$T(t)=\sum_{v\text{ off cycle}}t^{d_v}$. The two sums are
+\begin{align*}
+ M&= C+HT,\\
+ 2F&=C^2-C(t^2)+2CT+H\{T^2-T(t^2)\}.
+\end{align*}
+
+\section*{The obstruction at one}
+Use tildes for $G'$ and write $\dif C=C-\widetilde C$, and likewise
+for $T$. Then $\dif C=H D$ where $D=-\dif T$.
+Multiplication of the second identity by $H$ gives
+\[
+ 2HF=M^2+(H-1)C^2-HM(t^2)+H\{H(t^2)-H\}T(t^2).
+\]
+Subtract the two graphs' identities. Cancel $H$ and use
+$H-H(t^2)=(1-t)^L((1+t)^L-1)$. Cancellation of $(1-t)^L$ gives
+\[
+ (C+\widetilde C)D(t)=((1+t)^L-1)D(t^2).                 \tag{1}
+\]
+If $D\ne0$, its order $s$ at $1$ is at least one, since $T(1)=n-c$.
+Divide (1) by $(t-1)^s$ and put $t=1$. Cancellation of the nonzero
+leading Taylor coefficient gives
+\[
+                  2c=(2^{c-1}-1)2^s.
+\]
+For $c\ge4$ this is impossible, since $2^{c-1}-1>c$.
+Hence both degree polynomials agree. The number of nontrivial trees
+is $c-[t^2]C$. The number of internal edges is $n-[t]T$, since
+no edge joins two leaves. This proves the theorem.
+\section*{Triangles of odd total order}
+Suppose $c=3$ and $n$ is odd. Denote the sizes of the three rooted trees
+left after deletion of the triangle edges by $m_1,m_2,m_3$. Include
+each root in its tree.
+
+\paragraph{Sizes and counts.}
+For a split into two parts, take the coefficient of $p_a p_{n-a}$ modulo
+two, where $a<n/2$. For a fixed partition into two connected sets, the
+absolute contribution is two if the triangle survives in one part and
+one otherwise. This follows by the connected spanning edge count used
+above, applied to each part. If the triangle is split, no attached tree
+can be split, since each part contains a root and a vertex off the cycle
+can reach another tree only through its own root. Thus the residues give
+the multiplicities modulo two of the three numbers
+\[
+                        b_i=\min(m_i,n-m_i).
+\]
+Two equal $b_i$ come from equal $m_i$, since two tree sizes cannot sum
+to $n$. If all three residues occur at different indices, the three
+$b_i$ are known. If they sum to $n$ they are the sizes. Otherwise the
+largest is the sum of the other two, and must be replaced by its
+complement in $n$. This is because at most one $m_i$ can exceed $n/2$.
+If there is just one nonzero residue, two equal tree sizes cancel.
+The remaining size is odd. Choose the odd number among $b_i,n-b_i$
+for it. The two other sizes follow by halving the remainder. This also
+works for three equal sizes.
+
+In particular $[t^2]C$ is known. Since $H=2t-t^2$,
+$[t^2]M=[t^2]C+2[t]T$. Thus both the number of nontrivial trees and
+the number of internal edges agree.
+
+\paragraph{The only possible difference.}
+At $t=2$, $M(2)=C(2)$. Two different triples of powers of two with
+equal sum cannot have a common term, since the binary expansion
+determines any representation as a sum of two powers. Each triple
+must have a repeated term. Carry one equal pair in each triple. The
+resulting pairs must coincide, with the two carried terms corresponding
+to different members of the pair, or the original triples would agree.
+Therefore, up to interchanging graphs,
+\[
+ C=2t^i+t^{j+1},\qquad \widetilde C=2t^j+t^{i+1},\qquad
+ \dif T=t^{j-1}-t^{i-1},\qquad 3\le i<j.
+\]
+Here $i\ge3$ follows from the equal number of degree-two roots.
+In particular even one common root degree suffices for equality of
+both degree polynomials.
+
+\paragraph{A sufficient condition on the three sizes.}
+If some $m_i$ is coprime to both other sizes, the degree sequences
+agree. To see this, orient each tree away from its root and define
+\[
+ P_v(z)=z\prod_{w\text{ child of }v}(2+P_w(z)).
+\]
+Write $P_i$ for the polynomial at root $i$. It counts connected vertex
+sets containing the root within its tree, by size, with a factor two per
+tree edge leaving the set. This follows by choosing separately whether
+to include each child. The polynomial is monic of degree $m_i$,
+$P_i(z)\equiv z^{m_i}\pmod 2$, and $P_i(-1)=-1$ by induction.
+
+We claim that $X_G$ determines $\prod_i(1+P_i)$. In the disjoint
+alphabet formula, take the coefficient of $p_k(A)$, multiply by
+$(-1)^{k-1}z^k$, specialize $B$ to two ones, and sum over $k\ge1$.
+This counts connected sets $S$ with weight $z^{|S|}\chi_{G-S}(2)$,
+with an extra factor two if $S$ contains the triangle. A set without a
+root contributes zero. If it contains one or two roots, the remaining
+roots are connected and admit two colorings. Each tree branch cut off
+from $S$ supplies a further factor two. With all three roots present
+there are only the cut-off branches, and the extra factor two applies.
+Every nonempty choice of roots is connected. The result is therefore
+$2(\prod_i(1+P_i)-1)$, proving the claim.
+
+Set $R_i=(1+P_i)/(1+z)\in\Z[z]$ and match sizes between the graphs.
+The specified $m_i$ must be odd, since an even $m_i$ would force both
+others odd and $n$ even. Modulo two, $R_i$ reduces to
+$(1+z^{m_i})/(1+z)$ and has no root at one. Its reduction has no
+common root with that of either $\widetilde R_j$ for $j\ne i$ over an
+algebraic closure of the binary field. Indeed, the order of such a
+root would divide both $m_i$ and $m_j$. Since all polynomials are
+monic, a common nonconstant factor over the rationals would give a
+monic integral one and would persist under reduction. Hence
+$R_i$ divides $\widetilde R_i$ by equality of the products. They have
+equal degree and are monic, so $P_i=\widetilde P_i$. Its linear
+coefficient is two to the number of root children. This gives a common
+root degree, as required.
+
+The argument does not eliminate the displayed difference in every
+odd-order triangle case without the coprimality condition.
+
+\medskip\noindent
+[1] A. Bingham, L. Johnston, C. Lawson, R. Orellana, J. Pan and C. Sato,
+\emph{The Chromatic Symmetric Function for Unicyclic Graphs},
+Electronic Journal of Combinatorics 33(3), P3.12 (2026), p.~41.
+\href{https://doi.org/10.37236/15119}{doi:10.37236/15119}.
+\end{document}
