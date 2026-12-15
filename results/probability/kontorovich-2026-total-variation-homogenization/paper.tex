@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\title{A five-point obstruction to the $8/9$ bound\\
+\large Total variation under homogenization of product measures}
+\author{Kontorovich, Introduction \quad / \quad 274}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Write $\TV(P,Q)=\sup_A |P(A)-Q(A)|$. For $n$ pairs of probability
+measures on a common measurable space let
+\[
+  D=\TV\left(\bigotimes_i P_i,\bigotimes_i Q_i\right),\qquad
+  H=\TV\left(\bar P^{\otimes n},\bar Q^{\otimes n}\right),
+   \qquad \bar P=n^{-1}\sum_iP_i,\quad\bar Q=n^{-1}\sum_iQ_i.
+\]
+The bound $D\ge (8/9)H$ fails for general measures. In fact a
+universal constant in $D\ge cH$ must satisfy $c\le 9/14$.
+For each of the following classes the best constant over all $n$
+is exactly $9/14$.
+\begin{enumerate}
+\item At most two indices satisfy $P_i\ne Q_i$.
+\item At each index the two measures are proportional on their
+common support. Precisely, with densities relative to $P_i+Q_i$,
+the ratio is constant almost everywhere on the set where both
+densities are positive. That set may be null.
+\end{enumerate}
+Both classes allow different pairs to use the same outcomes. The
+sharp constant for unrestricted pairs remains undetermined here.
+
+\section*{Example}
+Use five distinct outcomes $A,B,C,D_0,E$. For $0<u<1$ take
+\[
+\begin{array}{c|cc}
+i & P_i & Q_i\\ \hline
+1 & \delta_A & (1-u)\delta_A+u\delta_B\\
+2 & (1-u)\delta_C+u\delta_{D_0} & \delta_C\\
+3 & \delta_E & \delta_E
+\end{array}
+\]
+The only common tuple is $(A,C,E)$, of mass $1-u$ under both
+products. Thus $D=u$. For a draw from either mixture the outcome
+identifies the sampled index. Conditional on the three indices,
+with counts $N_1,N_2,N_3$, the only common tuple has masses
+$(1-u)^{N_2}$ and $(1-u)^{N_1}$. The index lists have disjoint
+supports and each has probability $1/27$ under both laws.
+Thus
+\[
+ H=1-\E (1-u)^{\max(N_1,N_2)}
+   =\frac{14}{9}u-\frac23u^2+\frac{2}{27}u^3.
+\]
+Indeed the maximum is $0,1,2,3$ on $1,12,12,2$ lists respectively.
+Already $u=1/10$ contradicts the proposed bound. As $u$ tends to
+zero, $D/H\to 9/14$. If strict positivity is required, mix each
+measure with the same uniform law on the five points with weight
+$\epsilon>0$. At fixed $u$, continuity gives the same ratio in the
+limit $\epsilon\downarrow0$. This example makes no assertion about
+the restriction to a two-point space.
+
+\section*{The occupancy factor}
+For $n\ge2$ let $N_i$ count index $i$ in $n$ independent uniform
+draws from $[n]$. Put $K_n=\E\max(N_1,N_2)$. Then
+\[
+ K_n=1+\sum_{j=0}^{n-1}\binom{n-1}{j}
+       \binom{j}{\lfloor j/2\rfloor}\frac{(n-2)^{n-1-j}}{n^{n-1}}
+ \ \le\ \frac{14}{9},
+\]
+with equality only at $n=3$. Use $0^0=1$.
+To prove the formula, $K_n-1=\E(N_1-N_2)_+$. In the two terms
+$\E[N_i{\bf1}_{N_1>N_2}]$, mark a draw of value $i$ and remove it.
+The factor $n$ cancels its probability $1/n$. The difference of
+the remaining counts of 1 and 2 must be $0$ or $1$ to contribute
+to the subtraction. Conditioning on the number $j$ of draws of
+either of these two values gives the sum.
+
+For $2\le n\le9$ the respective sums $K_n-1$ are
+\[
+ \frac12,\quad\frac59,\quad\frac{35}{64},\quad
+ \frac{339}{625},\quad\frac{233}{432},\quad
+ \frac{63195}{117649},\quad\frac{1122995}{2097152},\quad
+ \frac{22995035}{43046721}.
+\]
+For larger $n$, put $z=2-2\cos\theta$ and write $\langle\cdot\rangle$
+for uniform averaging on $[-\pi,\pi]$. Expanding the generating
+function of the count difference extracts the probabilities of
+$0$ and $1$ as
+\[
+ K_n-1=\left\langle(1+\cos\theta)(1-z/n)^{n-1}\right\rangle
+ \le\left\langle(1+\cos\theta)e^{-9z/10}\right\rangle.
+\]
+The degree-ten Taylor polynomial of $e^{-x}$ at zero bounds it above
+for $x\ge0$. Since $\langle z^j\rangle=\binom{2j}{j}$ by the constant
+term of $(1-e^{i\theta})^j(1-e^{-i\theta})^j$, one has
+$\langle(1+\cos\theta)z^j\rangle=\binom{2j}{j}/(j+1)$. Hence the last
+display is at most
+\[
+ \sum_{j=0}^{10}\frac{(-9/10)^j}{j!}\frac{\binom{2j}j}{j+1}
+  =\frac{61259778137029}{112000000000000}<\frac59 .
+\]
+\section*{The two sharp bounds}
+For a count vector $k$ write $D(k)$ for the product distance using
+$k_i$ copies of pair $i$. Recording the sampled index on each draw
+and then forgetting it gives
+\[
+                            H\le \E D(N).
+\]
+Indeed the recorded laws have identical index weights, so their
+distance is the average of the conditional distances. Projection
+cannot increase distance.
+
+In the first class, relabel the possibly different indices as 1 and 2.
+For fixed $k$, partition the informative draws into $\max(k_1,k_2)$
+batches, each using each index at most once. Each batch has distance
+at most $D$ by projection. Common factors do not affect distance.
+By changing one batch at a time and using the triangle inequality,
+$D(k)\le \max(k_1,k_2)D$. Thus $H\le K_nD$.
+
+In the second class let $a_i,b_i$ be the two masses of the common
+support at index $i$. A null common support makes $D=1$ and the
+bound immediate. Otherwise put $A_i=-\log a_i$, $B_i=-\log b_i$.
+The conditional laws on each common support coincide. Thus the
+overlap of the products equals the smaller of the two product masses
+on the common support. With $f(s)=1-e^{-s}$ this gives
+\[
+ D(k)=f(\max(k\cdot A,k\cdot B)),\qquad
+ D=f(L),\qquad L=\max\left(\sum_i A_i,\sum_i B_i\right).
+\]
+If $L=0$ both distances vanish. Otherwise $A/L,B/L$ are convex
+combinations of $0$ and the coordinate unit vectors. The map
+$(v,w)\mapsto \E\max(N\cdot v,N\cdot w)$ is convex. On any pair
+of these vertices it is at most $K_n$. Consequently, by concavity
+and monotonicity of $f$,
+\[
+ H\le \E D(N)\le f(K_nL)\le K_nf(L)=K_nD .
+\]
+For $n=1$ the original distances are equal.
+
+For each fixed $n\ge2$ add $n-2$ distinct common point masses
+to the first two pairs of the example, one new point at each index.
+The identical tagged calculation gives
+$H=\E[1-(1-u)^{\max(N_1,N_2)}]$ and $D=u$. Dividing by $u$ and
+taking the finite sum limit proves that $1/K_n$ is sharp in both
+classes at that $n$. In particular the optimal constant for $n=2$
+without restrictions is $2/3$.
+
+\paragraph{Reference.}
+Aryeh Kontorovich, \emph{A homogenization principle for total variation},
+arXiv:2604.03882, Introduction and Theorem 4. The tag argument is the
+lifting used in that paper. The question here concerns the proposed
+sharp constant, separate from the existence of a positive constant.
+\end{document}
