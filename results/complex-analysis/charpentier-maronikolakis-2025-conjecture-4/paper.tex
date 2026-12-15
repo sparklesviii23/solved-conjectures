@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\title{Frequent Taylor universality on all compact sets in a fixed annulus}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A countable family of compact sets in any annulus of positive width
+outside the open unit disk obstructs common frequent Taylor universality.
+The sets consist of an arc and one point. The proof uses the Poisson
+kernel at an intermediate radius and Cauchy's coefficient estimate.
+It proves Conjecture 4 of Charpentier and Maronikolakis \cite{CM}.
+\end{abstract}
+
+Let $\D$ be the open unit disk. For $f(z)=\sum_{k\ge0}a_kz^k$
+holomorphic on $\D$, write $S_n(z)=\sum_{k=0}^n a_kz^k$.
+For a compact set $K$, let $A(K)$ have the supremum norm and consist
+of the continuous functions on $K$ holomorphic in its interior.
+Membership in $FU(\D,K)$ means that for every nonempty open
+$U\subseteq A(K)$ the set $\{n\ge0:S_n|_K\in U\}$ has positive lower
+natural density. This density for $E\subseteq\{0,1,\ldots\}$ is
+\[
+ \underline d(E)=
+ \liminf_{n\to\infty}\frac{|E\cap\{0,\ldots,n\}|}{n+1}.
+\]
+
+\begin{theorem}
+Let $1\le r<R<\infty$. Let $\mathcal M(r,R)$ be the compact subsets
+of $\{z:r\le|z|\le R\}$ with connected complement. Then
+\[
+ \bigcap_{K\in\mathcal M(r,R)} FU(\D,K)=\varnothing.
+\]
+In fact it suffices to intersect over the countable family
+\[
+ K_j=\{r\}\cup\{R e^{it}:\pi/j\le t\le 2\pi-\pi/j\},
+ \qquad j=2,3,\ldots .
+\]
+\end{theorem}
+
+Each $K_j$ is admissible. Inside the outer circle one can avoid the
+single point $r$ and reach the gap in the arc. Outside the circle
+the complement is connected, and points in the gap have paths to
+both regions. The argument will only need infinitely many visits near
+zero on each $K_j$, and positive lower density of visits near one at $r$.
+
+\begin{lemma}
+Fix any $r<\rho<R$, and put $H=(R+\rho)/(R-\rho)$ and $q=r/\rho$.
+There is a constant $C\ge1$ depending on $f,R$ such that if
+$n\ge1$ and $\|S_n\|_{K_j}<1/4$, then for $0\le m\le n$
+\[
+ |S_n(r)-S_m(r)|\le
+ \exp\left(\frac{H}{j}(\log C+n\log(2R))\right)
+ \frac{q^{m+1}}{1-q}.
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Cauchy's estimate on $|z|=1/2$ gives $|a_k|\le M 2^k$ for
+$M=\max_{|z|=1/2}|f(z)|$. Thus on $|z|=R$,
+$|S_n|\le C(2R)^n$ with $C=2\max(1,M)$.
+Apply the Poisson majorization for the continuous subharmonic function
+$\log^+|S_n|=\log\max(1,|S_n|)$ on the closed disk of radius $R$.
+On the prescribed arc its boundary values vanish. On the gap they
+are at most $\log C+n\log(2R)$. For $|z|=\rho$ the kernel is bounded by
+\[
+ \frac{R^2-|z|^2}{|Re^{it}-z|^2}\le H.
+\]
+Since the gap has normalized angular measure $1/j$,
+$\log^+|S_n(z)|\le H(\log C+n\log(2R))/j$ on that circle.
+Apply Cauchy's estimate there to the polynomial $S_n$.
+For $k\le n$ its $k$-th coefficient is exactly $a_k$. Summing the
+resulting bound on $|a_k r^k|$ for $m<k\le n$ gives (1).
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose $f$ belongs to all the spaces for $K_j$. In particular
+\[
+ E=\{m\ge0:|S_m(r)-1|<1/4\}
+\]
+has positive lower density, by taking a ball around the constant one
+on $K_2$. Fix $\rho$ as above. For an arbitrary $0<\theta<1$ choose
+one integer $j\ge2$ large enough to have
+\[
+ \gamma=\theta\log(\rho/r)-\frac Hj\log(2R)>0.
+\]
+Keep $j$ fixed. There are arbitrarily large $n$ such that
+$\|S_n\|_{K_j}<1/4$. For each of these $n$ and all
+$\lceil\theta n\rceil\le m\le n$, (1) gives
+\[
+ |S_n(r)-S_m(r)|\le\frac{C^{H/j}}{1-q}\exp(-\gamma n).
+\]
+For sufficiently large such $n$, the right side is below $1/4$.
+Since $r\in K_j$, this implies $|S_m(r)|<1/2$ throughout the interval.
+No index there belongs to $E$. Hence along an unbounded sequence of $n$,
+\[
+ \frac{|E\cap\{0,\ldots,n\}|}{n+1}
+ \le\frac{\lceil\theta n\rceil}{n+1}.
+\]
+It follows that $\underline d(E)\le\theta$. Letting $\theta$ tend to
+zero gives the contradiction. The set $E$ has been fixed throughout.
+No uniform lower bound on visiting frequencies across the $K_j$ was used.
+\end{proof}
+
+For $r=1$ the proof still uses only the values of $f$ on the circle
+of radius $1/2$. All outer evaluations involve polynomials. This
+result concerns a common function for many compact sets and leaves
+the single-set question separate.
+
+\begin{thebibliography}{1}
+\bibitem{CM} St\'ephane Charpentier and Konstantinos Maronikolakis,
+\href{https://arxiv.org/abs/2504.20240}{\emph{Quantitative incomplete
+polynomial approximation and frequently universal Taylor series}},
+2025, Definition 1.3 and Conjecture 4 in Section 3.3.2.
+\end{thebibliography}
+\end{document}
