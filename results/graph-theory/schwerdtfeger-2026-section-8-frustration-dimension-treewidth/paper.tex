@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\fd}{\operatorname{frustdim}}
+\newcommand{\tw}{\operatorname{tw}}
+\title{Treewidth is bounded by a polynomial in algebraic frustration dimension}
+\author{Schwerdtfeger, Section 8 \quad / \quad 294}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There are absolute constants $C,c>0$ such that every finite simple
+graph $G$ with algebraic frustration dimension $d$ satisfies
+\[
+           \tw(G)\le C(d+2)^9\big(\log(d+2)\big)^c .
+\]
+In particular a function as in the question exists.
+\end{theorem}
+
+For a connected graph with an unbalanced signing $\sigma$, take
+nonnegative vertex weights $s_v$ and nonnegative edge lengths
+$\ell_{uv}$. The problem in [1, Definition 3] is to maximize
+$\sum_v s_v\|y_v\|^2$ over Euclidean vectors in any common finite
+dimension subject to
+\[
+       \|y_u-\sigma_{uv}y_v\|\le\ell_{uv}\qquad(uv\in E).
+\]
+The rank is the dimension of the span of the vectors. The parameter
+maximizes the \emph{minimum} rank of an optimum over the data.
+It is one for a nontrivial tree and zero for an isolated vertex.
+For disconnected graphs take the maximum over the components.
+It is therefore essential to control all optimal embeddings.
+
+\section*{A triangular array}
+
+For $k\ge2$ let $T_k$ have one vertex $[i,j]$ for each
+$1\le i\le j\le k$. For every $i<j$ draw a triangle on
+\[
+        [i,j],\qquad [i,j-1],\qquad [i+1,j].
+\]
+There are no other edges. These specified triangles cover all vertices
+and partition the edges. Edges between two interval lengths determine
+their longer interval. Edges between equal lengths determine the union
+of the two intervals. These observations give uniqueness of the
+specified triangle of each edge.
+
+\begin{lemma}
+For all $k\ge2$, $\fd(T_k)\ge k$.
+\end{lemma}
+\begin{proof}
+Make all edges negative. The graph is connected and any specified
+triangle has negative sign product. For each vertex $v$ let $s_v$
+count the specified triangles containing it. Define a reference
+embedding in $\mathbb R^k$ by
+\[
+ z_{ii}=e_i,\qquad z_{ij}=-z_{i,j-1}-z_{i+1,j}\quad(i<j),
+\]
+where the $e_i$ are orthonormal. Set $\ell_{uv}=\|z_u+z_v\|$.
+Every vertex vector is nonzero, since
+\[
+       z_{ij}=(-1)^{j-i}\sum_{a=i}^{j}\binom{j-i}{a-i}e_a .
+\]
+The three vectors on each specified triangle sum to zero.
+Thus the length on each edge equals the norm at the opposite
+vertex, and all lengths are positive.
+
+For any three vectors $a,b,c$,
+\[
+ \|a+b\|^2+\|b+c\|^2+\|c+a\|^2
+  =\|a\|^2+\|b\|^2+\|c\|^2+\|a+b+c\|^2 .
+\]
+Sum this identity over the specified triangles. For every feasible
+embedding $y$,
+\[
+ \sum_v s_v\|y_v\|^2+
+ \sum_{\triangle uvw}\|y_u+y_v+y_w\|^2
+     =\sum_{uv\in E}\|y_u+y_v\|^2
+     \le\sum_{uv\in E}\ell_{uv}^2 .
+\]
+The reference embedding attains the upper bound for the objective.
+Consequently at every optimum each triangle sum is zero and every
+edge inequality is tight. The opposite edges now give
+$\|y_{ij}\|=\|z_{ij}\|$ for all intervals.
+
+Put $u_i=y_{ii}$. The triangle sums imply the same binomial formula
+for $y_{ij}$ with $u_a$ replacing $e_a$. Each $u_i$ has norm one.
+Induct on $j-i>0$ to prove $\langle u_i,u_j\rangle=0$.
+In the difference $\|y_{ij}\|^2-\|z_{ij}\|^2$, the diagonal terms
+cancel. All pairs at smaller distance give zero by induction.
+The only remaining term is $2\langle u_i,u_j\rangle$, since both
+endpoint coefficients have the same sign and absolute value one.
+The difference is zero, proving the induction. Every optimum
+therefore has rank exactly $k$ for these data.
+\end{proof}
+
+\section*{Transfer to graphs of large treewidth}
+
+Let $Q_g$ denote the square grid of side $g$. The graph $T_k$
+is a minor of $Q_{2k-1}$. Use grid coordinates from $2$ through
+$2k$ on both axes. At the point $(2i,2j)$ for $[i,j]$ form a
+branch set by adding the following points when they are in the grid:
+\[
+         (2i,2j+1),\qquad (2i-1,2j),\qquad (2i+1,2j+1).
+\]
+These sets are connected and disjoint, as follows from the
+coordinate parities. The first two added points give horizontal
+and vertical adjacencies. The last point in the set for $[i,j]$
+is adjacent to $(2i+1,2j+2)$ in the set for $[i+1,j+1]$ when
+both intervals exist. These are precisely the diagonal adjacencies
+needed. Extra edges can be deleted.
+
+Frustration dimension is minor monotone [1, Proposition 5]. For
+these particular data the implication can also be seen directly.
+In a component containing a $T_k$ minor, equate all vectors within
+each branch set by positive edges of length zero on a spanning tree.
+Put its prescribed weight on one representative, and use one
+prescribed negative edge between branch sets for each edge of $T_k$.
+Use zero weights elsewhere and give all remaining edges positive sign
+and sufficiently large length to allow the reference embedding with
+unused vertices set to zero. A negative triangle lifts to a negative
+cycle along the branch trees. Every feasible embedding restricts to
+one of $T_k$ with the same objective. The lifted reference attains
+the bound, so every optimum restricts to an optimum and has rank
+at least $k$.
+
+Hence a graph with dimension $d$ excludes $Q_{2k-1}$ for
+$k=\max\{2,d+1\}$. By the excluded grid theorem, in the quantitative
+form of Chuzhoy and Tan [2], treewidth at least
+$C_0g^9(\log g)^{c_0}$ forces a $Q_g$ minor for absolute constants,
+with $g\ge3$ and the constant enlarged for small $g$ if necessary.
+Substitution proves the theorem. Rounding the bound up gives an
+integer function on the nonnegative integers. \hfill$\square$
+
+\smallskip\noindent
+[1] U. Schwerdtfeger,
+\href{https://doi.org/10.37236/12461}{The algebraic frustration dimension of a graph},
+Electronic Journal of Combinatorics 33(3), P3.57 (2026), Section 8.
+Index V2762.
+
+\smallskip\noindent
+[2] J. Chuzhoy and Z. Tan,
+\href{https://home.ttic.edu/~cjulia/papers/GMT-v3-full.pdf}{Towards Tight(er) Bounds for the Excluded Grid Theorem}.
+\end{document}
