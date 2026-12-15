@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gap}{\operatorname{Gap}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Strong contamination under unilateral coverage}\\[5pt]
+A note on Nika et al., Assumption 2 and Remark 4
+\end{center}
+
+\paragraph{Conclusion.}
+With coverage of the features used in the preference likelihood, the worst-case
+corruption term in the sum of unilateral gains has order $\sqrt{\epsilon}$.
+The lower bound holds with two players, one stage, one state, four feature
+coordinates and both coverage constants $1/16$. It applies to arbitrary
+estimators under a deterministic limit on the number of tuple replacements.
+An information-theoretic upper bound below separates the statistical error.
+If coverage concerns only sums of untagged features while reward coefficients
+can vary with time, even clean identification fails. The last section gives
+the distinction explicitly.
+
+\paragraph{Experiment.}
+There are $n$ players in a finite general-sum Markov game, $H$ stages
+numbered from zero, a fixed start, and at most $S$ states per layer.
+Policies are Markov product policies. A deviation changes one player's
+policy. The gap sums the players' best expected gains from deviation.
+The known feature $\phi(s,a)\in\mathbb R^d$ has norm at most one.
+Transition probabilities are linear in $\phi$ at each stage. Mean
+rewards are $\phi^\top\theta_{i,h}$, with $\|\theta_{i,h}\|\le\sqrt d$.
+A clean sample has $m$ independent tuples, each with independent
+trajectories from $\mu$ and $\mu_{\rm ref}$ and a binary label for each
+player. Its conditional success probability is the logistic function
+$\sigma$ of the difference in total mean rewards, as in the Bradley--Terry
+likelihood of Lemma B.1. No independence across players' labels is needed.
+An attacker can inspect the sample and replace at most $\lfloor m\epsilon\rfloor$
+whole tuples, $0\le\epsilon<1/2$. Invalid inputs can be mapped to a fixed
+valid tuple.
+
+Write $F(\tau)$ for the concatenation of the $H$ features, so the
+reward coefficient in a trajectory score has $Hd$ coordinates.
+Write $\Sigma_\nu(h)$ for the second moment of $\phi$ at stage $h$
+and $D_{\nu,\rho}$ for that of $F(\tau)-F(\tau')$ under independent
+policies $\nu,\rho$. For one true Nash policy $\pi^*$ and every
+unilateral deviation $\nu$ from it, including $\pi^*$ itself, use
+\[
+  \Sigma_\mu(h)\succeq C_P\Sigma_\nu(h),\qquad
+  D_{\mu,\mu_{\rm ref}}\succeq C_R D_{\nu,\mu_{\rm ref}}.
+\]
+Only these comparisons from Assumption 2 are needed. The examples
+satisfy all its comparisons since $\mu=\mu_{\rm ref}$.
+For a single shared coefficient the proof also works with the sum
+feature, since it is then the feature in the likelihood.
+
+\section*{A lower bound with a hard replacement budget}
+For $\epsilon>0$ put $q=\epsilon/8$, $r=\sqrt q$.
+Take actions $x\in\{-1,0,1\}$ and $y\in\{0,1,2\}$.
+Write $\ell={\bf1}_{y\ne0}$ and $t=rx$ except at $(0,2)$, where $t=1$.
+Use
+\[
+ \phi=(1,\ell,t,0)/2,\quad
+ R_1=(1+\eta t)/2,\quad R_2=(1-\ell)/2,\qquad \eta\in\{-1,1\}.
+\]
+The parameter norms are at most two, also for the deterministic
+transition to a terminal state (coefficient $2e_1$).
+Player two has the strictly dominant action zero. The unique Nash
+profile is $(\eta,0)$. Under either behavior policy $x=0$ and $y$
+has probabilities $p,p,q$, with $p=(1-q)/2$.
+
+\paragraph{Coverage.}
+For a linear functional of $\phi$ let $a,b,c$ be its three behavior
+values in order. At any unilateral profile its value is
+\[
+      w=(1-\ell)a+(\ell-t)b+tc,\qquad |t|\le r.
+\]
+The exception $(0,2)$ requires both players to deviate. By weighted
+Cauchy--Schwarz,
+\[
+  w^2\le\left(\frac{1+(1+r)^2}{p}+\frac{r^2}{q}\right)
+                 (pa^2+pb^2+qc^2)\le16\,\E W^2
+\]
+where $W$ has the behavior law. Also
+$\operatorname{Var}W\ge p^2(b-a)^2+pq(c-b)^2$, by the pairwise
+formula for variance. As
+$w-\E W=(\ell-p-q)(b-a)+(t-q)(c-b)$,
+\[
+ \E(w-W)^2\le
+ \left(1+p^{-2}+(1+r)^2/p\right)\operatorname{Var}W
+ \le 16\cdot 2\operatorname{Var}W.
+\]
+Here $q\le1/16$ and $p\ge15/32$. Averaging over deviations proves
+both claims, including null directions.
+
+\paragraph{Indistinguishability.}
+Mark a tuple if either trajectory contains $(0,2)$. The expected count
+is at most $2mq$. With probability at least $3/4$ this count is at most
+$\lfloor m\epsilon\rfloor$, by Markov's inequality. On this event
+replace all marked tuples by the same fixed tuple. Otherwise make no
+changes. Couple the two games by common trajectories, labels on
+unmarked tuples, and learner randomness. The output is identical on
+that event. For any one output, player one's possible deviation to
+$x=\eta$ gives gain $(r-\eta\,\E t)/2$ in game $\eta$. The two
+gaps therefore sum to at least $r$. In one game the probability of
+gap at least $r/2$ is at least $3/8$ and the worst expected gap is
+at least $3r/8$. The rare observation affects coverage even though
+the attack can usually remove every instance of it.
+
+The example extends to larger horizons with a common absorbing tail
+whose only feature is $e_1/2$, with zero rewards there. The transition
+always goes to that tail. Extra players can have one action and
+constant rewards. Extra coordinates can be zero.
+
+\paragraph{Clean sampling error.}
+With one active player take $x=\pm1$, feature $(1,x,0,0)/2$, uniform
+behavior, reward $(1+\eta b x)/2$, $b=1/(2\sqrt m)$. Add a dummy
+player if desired. Directly, the stage second moment covers every
+action with factor $1/2$, and the difference second moment is the
+same for either fixed action against the reference as for behavior.
+Label logits are opposite with magnitude at most $b$.
+The relative entropy per tuple is at most $b\tanh(b/2)\le b^2/2$.
+Pinsker's inequality gives total variation at most $1/4$ for the
+sample. Since the gaps of the two signs sum to $b$ on each policy,
+decoding the sign by the most likely output action gives gap at
+least $b/2$ on error. One instance has error probability at least
+$3/8$. No contamination is needed.
+
+\section*{An explicit upper bound}
+Let $0<\delta<1$ and define
+\[
+ \begin{split}
+ N&=n(1+4mH\sqrt d)^{Hd}+H\,2^S(1+2m)^d,\quad
+ u=\log(N/\delta),\\
+ B&=2\epsilon+(10u+4)/m,\qquad
+ \kappa=2+2\cosh(2H\sqrt d).
+ \end{split}
+\]
+There exists an estimator whose gap with probability at least
+$1-\delta$ is at most
+\[
+ 4n\left(\frac{\kappa}{\sqrt{C_R}}+
+       \frac{H(H-1)\sqrt d}{\sqrt{C_P}}\right)
+   \left(\sqrt{2\epsilon}+\sqrt{\frac{10u+4}{m}}\right).
+\]
+The constants are conservative. In particular this elementary
+construction permits state-count dependence in the sampling term.
+There is no claim of efficient computation.
+
+\paragraph{Simultaneous regression tests.}
+For each player use the logistic predictor on trajectory pairs and
+the indicator of a positive label. For each nonterminal transition
+stage and each sign vector $v$ on the next state set, use the
+predictor $(1+P_h v)/2$ on the first trajectory's state-action
+pair with response $(1+v(s'))/2$. Use the classes of all such
+predictors from feasible games, and mean squared loss. These are
+regressions with true conditional mean $f_0$ in the respective class.
+
+For clarity, let $Z$ be the loss of $f$ minus that of $f_0$ on a
+clean tuple, and $a=\E Z=\E(f-f_0)^2$. Then $|Z|\le1$ and
+$\E Z^2\le4a$. Since $e^{-z/10}\le1-z/10+z^2/100$ for $|z|\le1$,
+$\E e^{-Z/10}\le e^{-a/20}$. Independence and Markov's inequality
+show that the clean empirical difference is at least $a/2-10u/m$
+except with probability at most $e^{-u}$.
+
+Take sup norm nets of radius $1/m$ in the prediction classes.
+For rewards take such nets before the logistic map, which is
+$1$-Lipschitz. Logits are bounded by $2H\sqrt d$ in a linear
+space of dimension at most $Hd$. Transition predictions lie
+in a translate of a space of dimension at most $d$ and have
+diameter at most one. A maximal separated subset gives each
+net, by comparing volumes of disjoint balls of radius $1/(2m)$
+in the relevant normed space. Thus $N$ bounds the total net
+size. Squared losses change by at most $2/m$ upon rounding,
+both in the sample and in expectation. Replacements can lower
+any empirical difference by at most $2\epsilon$. Hence with probability
+at least $1-\delta$, every corrupted empirical difference is at
+least $a/2-B$, simultaneously for every predictor and attack.
+
+Keep each feasible game whose losses in every test are within
+$B$ of the respective empirical infima. On this event the true
+game is kept and any retained predictor has $a\le4B$. If the set
+is empty use an arbitrary output. Otherwise minimize the maximum
+Nash gap over the retained games, subject to a product policy.
+All extrema exist by compactness and continuity, using bounded
+parameters and the finite game spaces.
+
+\paragraph{Transfer to unilateral values.}
+Fix a retained game, and denote its parameters by primes. Under
+the behavior pair, the root mean square logit difference for each
+player is at most $2\kappa\sqrt B$, since the reciprocal logistic
+derivative is at most $\kappa$ throughout the logit range.
+The difference coverage transfers this to $2\kappa\sqrt{B/C_R}$
+under $(\nu,\mu_{\rm ref})$ in the true dynamics. In particular,
+if $c_i$ is the expected sum of the reward changes along a true
+reference trajectory, the expected sum along $\nu$ differs from
+$c_i$ by at most this amount. This offset is common to every
+deviation and the equilibrium.
+
+For a fixed sign vector $v$, the root mean square of
+$(P'_h-P_h)v$ under true $\nu$ is at most $4\sqrt{B/C_P}$,
+by linearity and stage coverage. The bound also holds for all
+vectors in the unit cube by convexity. It is simultaneous, so the
+vector can be a retained game's continuation value for $\nu$,
+divided by $(H-h-1)\sqrt d$ when this is positive. Subtract the
+two policy Bellman recursions and propagate the difference under
+the true dynamics. This gives
+\[
+ |V_i'(\nu)-V_i(\nu)-c_i|
+ \le 2\kappa\sqrt{B/C_R}+2H(H-1)\sqrt{dB/C_P}.
+\]
+Indeed the transition terms are the expectations of the transition
+differences applied to the primed continuation values. At $\pi^*$
+the true deviation gains are nonpositive. Subtracting the two
+value estimates cancels $c_i$ and costs at most twice the displayed
+bound per player. Minimizing the worst gap and using inclusion of
+the true game proves the result. The gap is always at most
+$2nH\sqrt d$, so taking $\delta=1/(m+1)$ also gives the expected
+bound with an added $2nH\sqrt d/(m+1)$.
+
+\section*{If the coverage feature is a plain sum}
+Section 2.4 prints $F=\sum_h\phi_h$, whereas the reward parameter
+in Section 3 has $Hd$ coordinates and Lemma B.1 pairs it with
+the trajectory feature. The distinction matters for varying
+coefficients. In two stages let $x_h=\pm1$ and use
+$\phi=(1,x_h,0,0)/2$. The next state records the sign of the
+action, with probabilities $(1\pm x_h)/2$, which are linear
+with admissible norms. Behavior chooses a fair sign and repeats
+it by reading the state. Let the two rewards be
+$(1+\eta x_0)/2$ and $(1-\eta x_1)/2$.
+The behavior return is identically one in both games. All
+observations thus have the same law, including the labels.
+
+Each stage has coverage factor $1/2$ as above. In the summed
+feature the only varying coordinate is $(x_0+x_1)/2\in[-1,1]$.
+Its behavior difference second moment is two, and against an
+independent reference it is at most two for every policy.
+Nevertheless the gains to optimal play for the two games sum
+to two at every common output, since each optimal value is two
+and the two output values sum to two. The worst expected gap
+is at least one with clean data. With fixed parameters the
+trivial bounded-gap upper bound then gives order one. The
+concatenated feature detects the missing contrast and this example
+fails its coverage requirement.
+
+\paragraph{Source.}
+A. Nika, D. Mandal, P. Kamalaruban, A. Singla and G. Radanovi\'c,
+\href{https://proceedings.mlr.press/v300/nika26a.html}
+{Corruption-robust Offline Multi-agent Reinforcement Learning From
+Human Feedback}, Sections 2--4 and Appendix B.
+\end{document}
