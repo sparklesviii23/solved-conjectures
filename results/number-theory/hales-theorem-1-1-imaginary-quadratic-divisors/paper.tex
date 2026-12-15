@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\operatorname{Nm}}
+\title{Divisors in a residue class in four non-Euclidean\\imaginary quadratic rings}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A short vector in a rank-four integer lattice gives a linear
+combination of a divisor and its cofactor with known residue modulo
+$S^2$. There are a bounded number of possible values at each scale.
+Reusing the lattice basis as the scale changes bounds the total
+number of reduction steps by $O(1+\log |N|)$.
+\end{abstract}
+
+\section{Statement and model}
+This extends the divisor listing problem in Hales \cite[Theorem 1.1
+and Remark 1.2]{h} to the following rings. Write
+\[
+ d\in\{19,43,67,163\},\qquad \omega=(1+\sqrt{-d})/2,\qquad
+ \OO=\Z+\Z\omega,\qquad \Nm(z)=z\bar z=|z|^2.
+\]
+\begin{theorem}
+Let $N,S,r\in\OO$ with $NS\ne0$, $(N,S)=(r,S)=\OO$ and
+$|S|^3>|N|$. All $D\in\OO$ with $D\mid N$ and $D\equiv r\bmod S$
+can be listed without repetitions in $O(1+\log |N|)$ elementary
+operations.
+\end{theorem}
+Coprimality means that the two elements generate the unit ideal.
+This agrees with the gcd formulation in these class-number-one
+rings. We use addition, subtraction, multiplication, integer division
+and square-root extraction, with ordinary comparisons. These are
+arithmetic operation counts. Integers are elements of $\OO$ and
+the input uses the integral basis $1,\omega$. Pairs of integers
+represent rational numbers when needed. In fixed dimension, a
+fixed number of rational operations and rounding to an integer
+take a bounded number of elementary operations, without cancellation
+of common factors. Conjugation is integral linear in the two coordinates.
+To divide by a nonzero ring element, multiply by its conjugate and
+divide both coordinates by its norm, checking remainders for exact
+division. The argument does not use a Euclidean algorithm in $\OO$.
+
+\section{Initialization}
+Every divisor and its cofactor have absolute values between $1$ and
+$|N|$. Reduce $r$ by subtracting $S$ times the coordinatewise
+nearest integer pair to $r/S$. This takes constant time, even when
+the input representative is large. We retain the notation $r$.
+If $|S|>2|N|$, a solution has $|D/S|<1/2$. For any real coordinates
+$u,v$,
+\begin{equation}\label{coordinates}
+ |u+v\omega|^2=(u+v/2)^2+dv^2/4.
+\end{equation}
+Hence both coordinates of $D/S$ have absolute value less than one.
+Those of $r/S$ have absolute value at most $1/2$. It suffices to
+test $D=r+S(i+j\omega)$ for $i,j\in\{-1,0,1\}$, excluding zero.
+
+Now $|S|\le2|N|$ and $|r|=O(|S|)$. Find $R\in\OO$ such that
+$rR\equiv1\bmod S$. Here is an explicit integer procedure. In the
+two-row matrix with columns $r,\omega r,S,\omega S$, use extended
+integer gcd operations on columns to clear the first row to
+$(1,0,0,0)$. The columns span $\Z^2$ by coprimality. Thus the
+last three columns span the vertical axis over $\Z$. Clear their
+second entries to $(1,0,0)$ and subtract the required multiple of
+the vertical unit column from the first column. Track these operations
+on the identity matrix. The coefficients of the first two original
+columns in the resulting expression for $1$ give $R$. Each pairwise
+gcd uses $O(1+\log |N|)$ operations: the inputs are polynomially
+bounded in $1+|N|$, and a fixed number of extended gcd combinations
+preserves such a bound. Indeed the two-column transformation for a
+pair $x,y$ with gcd $g>0$ uses bounded Bezout coefficients and
+$-y/g,x/g$. Zero pairs can be skipped.
+
+Set $t$ equal to $NR^2$ reduced modulo $S$ by coordinate rounding,
+so $|t|=O(|S|)$. Form the lattice in $\mathbb C^2$
+\[
+ \Lambda=\{(a,b)\in\OO^2:a\equiv tb\bmod S\}.
+\]
+An integer basis is $(S,0),(\omega S,0),(t,1),(\omega t,\omega)$.
+Its real covolume is $(d/4)|S|^2$, by the two triangular blocks
+and the covolume $\sqrt d/2$ of $\OO$.
+
+\section{One scale}
+Let $H=2^m$ be the smallest power of two at least $|N|$, found by
+doubling and comparing squares. At step $k=0,\dots,m$ put
+$X=2^k$, $Y=H/X$. Assign a divisor to the unique step with
+$X/2<|D|\le X$. Its cofactor $E=N/D$ then satisfies $|E|\le 2Y$.
+
+Apply lattice reduction to the basis of $\Lambda$ using squared
+length $Q_k(a,b)=X^2|a|^2+Y^2|b|^2$. The next section gives a
+nonzero $(a,b)\in\Lambda$ with
+\begin{equation}\label{short}
+ \sqrt{Q_k(a,b)}\le
+  2^{3/4}(d/4)^{1/4}\sqrt{|S|H}.
+\end{equation}
+For a solution at this step, put $W=aD+bE$. Then
+\begin{equation}\label{small}
+ |W|\le X|a|+2Y|b|\le\sqrt{5 Q_k(a,b)}<16|S|^2.
+\end{equation}
+Indeed $H<2|N|<2|S|^3$ and
+$\sqrt5\,2^{5/4}(163/4)^{1/4}<16$.
+
+The crucial second condition is a residue modulo $S^2$. Since
+$1-DR$ is a multiple of $S$, the identity
+\[
+ E-N(2R-DR^2)=E(1-DR)^2
+\]
+gives $E\equiv N(2R-DR^2)\bmod S^2$. Also $a-bNR^2$ is a multiple
+of $S$, so that
+\begin{equation}\label{lift}
+ W\equiv C=(a-bNR^2)r+2bNR \pmod{S^2}.
+\end{equation}
+Reduce $C$ modulo $S^2$ to $C_0$ by coordinate rounding.
+Then $|C_0/S^2|\le(1+|\omega|)/2<4$. By \eqref{small} any required
+$W$ is $C_0+S^2(i+j\omega)$ with $|i+j\omega|<20$.
+Equation \eqref{coordinates} gives $|j|\le 10$, $|i|\le25$.
+This is a constant list. One can discard values with
+$|W|^2>5Q_k(a,b)$.
+
+For each remaining value solve
+\[
+                   aD^2-WD+bN=0.
+\]
+If $a=0$, then $bN\ne0$, so $W=0$ gives no solution and otherwise
+one exact division suffices. For $a\ne0$ an integral solution requires
+$\Delta=W^2-4abN=(2aD-W)^2$ to be an integral square. To extract
+its roots, put $L=\sqrt{\Nm(\Delta)}$, required to be an integer.
+For a root $(A+B\sqrt{-d})/2$ one needs
+\[
+ A^2=2L+\Delta+\bar\Delta,\qquad
+ dB^2=2L-\Delta-\bar\Delta.
+\]
+Try both signs of the integer roots, check parity and square back.
+Use exact division by $2a$ in the quadratic formula. Finally test
+each distinct candidate for nonzero value, its assigned size interval,
+divisibility and residue. This also handles a repeated root. A divisor
+in one interval gives a unique $W$, so no duplicates can arise across
+the enumeration. Equations \eqref{small} and \eqref{lift} prove
+completeness. The final tests prove soundness.
+\section{Reduction over all scales}
+For completeness, use the following rank-four version of LLL
+reduction \cite{lll}. Retain the basis in unscaled coordinates and
+change only the inner product. Use twice the real inner product for
+$Q_k$ so every Gram entry is integral. Write $b_i^*$ for the
+Gram--Schmidt vectors of the current ordered basis $b_1,\ldots,b_4$,
+$g_i$ for their squared lengths in this doubled metric, and
+$\mu_{ij}$ for the Gram--Schmidt coefficients for $j<i$.
+
+At each pass, size-reduce all vectors by earlier ones, working down
+from $j=i-1$ to $1$ for each $i$, subtracting the nearest multiple
+of $b_j$ to make $|\mu_{ij}|\le1/2$. If some consecutive pair fails
+\[
+        g_{i+1}+\mu_{i+1,i}^2 g_i\ \ge\ (3/4)g_i ,
+\]
+swap that pair and repeat. Otherwise stop the pass for this scale.
+Each pass costs a constant number of operations, even if all the
+rational Gram--Schmidt data are recomputed after each change.
+
+At termination $g_{i+1}\ge g_i/2$. Thus
+$\prod_{i=1}^4 g_i\ge g_1^4/2^6$. In the metric without the doubling,
+the scaled lattice has covolume $(XY)^2(d/4)|S|^2$. The product of
+the four squared orthogonal lengths in that metric is its squared
+covolume. Taking the first vector and undoing the factor two gives
+\eqref{short}.
+
+To bound the cost, let $D_j$ be the Gram determinant in the doubled
+metric for the first $j$ vectors and put $\Phi=D_1D_2D_3$. This is
+a positive integer. Size reductions preserve each prefix determinant.
+A swap at $i$ changes only $D_i$, multiplying it by
+$(g_{i+1}+\mu_{i+1,i}^2g_i)/g_i<3/4$, by projection perpendicular
+to the first $i-1$ vectors. In particular every scale terminates.
+
+Use the final basis of each scale as the initial basis of the next.
+On a scale change, the squared length of every vector increases by
+at most a factor four. Hence $D_j$ increases by at most $4^j$ by
+comparison of the two positive definite forms on the prefix span.
+The potential increases by at most $4^6$. The initial $\Phi_0$ is
+polynomial in $1+|N|$ since all entries of the initial scaled basis
+are polynomially bounded. If $s$ is the total number of swaps,
+\[
+                 1\le \Phi_{\rm final}
+                 \le \Phi_0\,4^{6m}(3/4)^s .
+\]
+Thus $s=O(1+\log |N|)$. There is just one additional pass per scale.
+The other work is constant at each scale, apart from the one
+initialization. This proves the claimed total operation bound.
+\qed
+
+\begin{thebibliography}{2}
+\bibitem{h} J. Hales, \emph{Divisors in residue classes revisited},
+Theorem 1.1 and Remark 1.2.
+\url{https://doi.org/10.1016/j.jnt.2026.03.014}.
+See also \emph{Factoring With Partial Information in Z and Imaginary
+Quadratic Euclidean Domains}, Ohio State University, 2025,
+Theorem 3.1.1 and Remark 3.1.2.
+\bibitem{lll} A. K. Lenstra, H. W. Lenstra, Jr. and L. Lov\'asz,
+\emph{Factoring polynomials with rational coefficients},
+Math. Ann. 261 (1982), 515--534.
+\url{https://doi.org/10.1007/BF01457454}.
+\end{thebibliography}
+\end{document}
