@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\LL}{\ell\ell}
+\newcommand{\gm}{\mathfrak m}
+\begin{document}
+\begin{center}
+{\Large\bfseries A finite residue field counterexample\\[3pt]
+to the Loewy Length Conjecture}\\[5pt]
+KC and Pollitz, Conjecture A
+\end{center}
+
+\paragraph{Claim.}
+Let $q$ be a prime power, put $k=\mathbf F_q$ and set
+\[
+  D=k[[x,y]],\qquad f=x^q y-xy^q,\qquad d=q+1,\qquad
+  R=D/(f),\qquad \gm=(x,y)R.
+\]
+Then $\mathrm{g}\LL_R(R)=d+1$, but a nonzero finite $R$-module
+of projective dimension one has Loewy length $d$.
+
+\paragraph{Parameter quotients.}
+This is a one-dimensional complete Noetherian local hypersurface.
+Thus a system of parameters consists of one element.
+For any parameter choose a lift $t\in(x,y)D$ and let $e\ge1$ be
+its order, with initial form $t_e$.
+Let $H_j$ denote the space of homogeneous binary forms of degree $j$
+over $k$, with $H_j=0$ for $j<0$.
+
+The degree-$d$ parts of elements of $(t,f)$ of order at least $d$
+lie in
+\[
+                         t_e H_{d-e}+k f.                          \tag{1}
+\]
+Indeed, if $at+bf$ has order at least $d$, so does $at$.
+The order of a product is the sum of the orders, as the graded
+polynomial ring is a domain. This gives (1), including the case $e>d$.
+If $e\ge2$ the space in (1) has dimension at most $d$.
+If $e=1$, the factorization
+\[
+                   f=y\prod_{\lambda\in k}(x-\lambda y)
+\]
+shows that $t_e$ divides $f$, so again the dimension is at most $d$.
+Since $\dim H_d=d+1$, some degree-$d$ form survives in $R/(t)$.
+Thus $\gm^d(R/(t))\ne0$ for every parameter.
+Taking $t=x-y^2$ gives the quotient
+$k[[y]]/(y^{q+2}(y^{q-1}-1))=k[[y]]/(y^{d+1})$.
+This proves the stated minimum.
+
+\paragraph{A module over the original ring.}
+Take $K=\mathbf F_{q^2}$ and $\alpha\in K\setminus k$.
+The ring $S=K[[x,y]]/(f)$ is free of rank two over $R$, by a basis of $K/k$.
+The element $x-\alpha y$ is coprime to $f$ in the power series ring
+over $K$. Thus it is a nonzerodivisor on $S$, and
+\[
+       0\longrightarrow S\xrightarrow{x-\alpha y}S
+         \longrightarrow M\longrightarrow0
+\]
+is a free resolution over $R$. Substitution gives
+$M=K[[y]]/((\alpha^q-\alpha)y^{q+1})=K[[y]]/(y^d)$.
+This nonzero finite length module cannot be free over $R$, so its
+projective dimension is one. On $M$, $x$ acts as $\alpha y$,
+and $\gm^jM=y^jM$. Hence
+$\LL_R(M)=d<d+1=\mathrm{g}\LL_R(R)$. \hfill$\square$
+
+\smallskip\noindent\textbf{Scope and source.}
+N. KC and J. Pollitz,
+\href{https://arxiv.org/abs/2404.18368v3}{Lower bounds on Loewy lengths of modules of finite projective dimension},
+Conjecture A, p.~2. The discussion after Question 3.5 notes the residue
+field issue for flat extensions. The example here concerns Conjecture A
+as stated and leaves the infinite residue field case undecided.
+\end{document}
