@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ber}{\operatorname{Bern}}
+\newcommand{\KL}{D_2}
+\newcommand{\calS}{\mathcal S}
+\title{The rate of adaptive OR testing with symmetric noise\\
+\large Aldridge, Johnson and Scarlett, Open Problem 12}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two constraints govern exact recovery. A test must convey information
+about the unknown set, and the transcript must distinguish a set
+from the same set with a uniformly chosen member deleted. The same
+input frequency occurs in the two bounds. A four-stage construction
+uses two likelihood thresholds in each selected bin, then locates
+missed items and checks only guesses from their bins.
+\end{abstract}
+
+All logarithms are to base two. Fix $0<\theta<1$ and $0<\rho<1/2$.
+Put $k=\lfloor n^\theta\rfloor$. The unknown set $S$ is uniform over
+all subsets of $[n]$ of size $k$. Each test queries whether a chosen pool meets $S$,
+and the answer is independently flipped with probability $\rho$.
+Let $W$ denote this binary symmetric channel, $h$ the binary entropy,
+and put
+\[
+ I(q)=h(\rho+(1-2\rho)q)-h(\rho),\qquad
+ D=\KL(W(\cdot\mid1)\|W(\cdot\mid0))
+   =(1-2\rho)\log\frac{1-\rho}{\rho}.
+\]
+
+\begin{theorem}
+For strategies using at most $T_n$ tests on every history and with
+$\PP(\widehat S\ne S)\to0$, the supremum of
+$\liminf_n\log\binom nk/T_n$ equals
+\begin{equation}\label{cap}
+ \boxed{\displaystyle
+ \max_{0\le q\le 1}\min\big\{I(q),\ (1-\theta)qD\big\}.}
+\end{equation}
+Four adaptive stages suffice to approach the supremum.
+\end{theorem}
+
+\section{Two converse bounds with one input frequency}
+Pad shorter histories with empty tests to length $T=T_n$ and include
+any random seed in the transcript. Let $A_t$ be pool $t$, and set
+\[
+ q_t=\PP(A_t\cap S\ne\varnothing),\qquad
+ \bar q=T^{-1}\sum_{t=1}^T q_t .
+\]
+By Fano's inequality, the chain rule, and entropy concavity,
+\begin{equation}\label{info}
+ (1-o(1))\log\binom nk\le\sum_t I(q_t)\le T I(\bar q).
+\end{equation}
+Indeed, given the past and seed the noiseless bit is a function of
+the set and the output has conditional noise entropy $h(\rho)$
+given the set. Dropping conditioning in the output entropy gives
+the stated upper bound.
+
+In the true experiment also select $J$ uniformly from $S$ independently
+of the seed and noise conditional on $S$. Compare the joint law $P$
+of $(S,J,\text{transcript})$ with a law $Q$ having the same hidden
+variables and seed, but answering all tests using $S\setminus\{J\}$.
+Use exactly the same algorithm with parameter $k$ under both laws.
+No success guarantee on size $k-1$ is needed. Under $Q$, given
+$S\setminus\{J\}$, the remaining $J$ is uniform among $n-k+1$
+items and independent of the transcript. Thus for
+$E=\{\widehat S=S\}$ we have $Q(E)\le1/(n-k+1)$ and $P(E)=1-o(1)$.
+Binary data processing yields
+\[
+ \KL(P\|Q)\ge P(E)\log(n-k+1)-1 .
+\]
+At a fixed common history the channels differ only when
+$A_t\cap S=\{J\}$. Under $P$ the deleted label is independent of
+the history given $S$. Hence the relative entropy chain rule gives
+\[
+ \KL(P\|Q)=\frac{D}{k}\sum_t\PP(|A_t\cap S|=1)
+           \le\frac{D}{k}T\bar q .
+\]
+Since $\log\binom nk=(1-\theta+o(1))k\log n$ and
+$\log(n-k+1)\sim\log n$, combining with \eqref{info} gives
+\eqref{cap} as an upper bound, even for an input frequency varying
+with $n$.
+
+\section{A construction}
+Fix $0<q<1$ and a constant
+\[
+ c>\max\left\{\frac{1-\theta}{I(q)},\frac{1}{qD}\right\}.
+\]
+Write $L=\log n$, $m=\lceil cL\rceil$ and
+$R=\lceil k/L^{1/4}\rceil$. Choose $\xi>0$ with
+$cI(q)>1-\theta+2\xi$ and $cqD>1+2\xi$.
+
+\subsection*{1. Screen bins}
+Partition $[n]$ into $B=\lceil k\sqrt L\rceil$ bins of sizes
+differing by at most one. For all sufficiently large $n$, $B<n$.
+Test each entire bin $\lceil C_\rho\log L\rceil$ times and select
+it if the majority is positive. Take $C_\rho$ large enough that
+either classification error has probability at most $L^{-4}$ by
+the binary concentration bound. If more than $k+R$ bins are selected,
+stop and output a fixed $k$-set. This has probability $o(1)$ since
+at most $k$ bins are nonempty and the expected number of false
+selections is at most $BL^{-4}=o(R)$.
+
+The expected number of defectives in bins with two or more defectives
+is $O(k/\sqrt L)$. Indeed each defective has at most
+$(k-1)(\lceil n/B\rceil-1)/(n-1)$ probability of sharing its bin
+with another. The expected number in unselected singleton bins is
+at most $kL^{-4}$. Here a singleton bin means a bin with exactly
+one defective.
+
+\subsection*{2. Make at most one guess per selected bin}
+For each item in a selected bin choose a length-$m$ binary word
+with independent $\Ber(q)$ coordinates. Use independent words
+and fresh randomness. In that bin perform $m$ tests, pooling at
+time $j$ the items with bit one at $j$. For an item word $x$ and
+the response word $y$ use the two scores
+\[
+ i(x,y)=\log\frac{W^m(y\mid x)}{P_Y^m(y)},\qquad
+ j(x,y)=\log\frac{W^m(y\mid x)}{W^m(y\mid 0^m)},
+ \qquad P_Y=(1-q)W(\cdot\mid0)+qW(\cdot\mid1).
+\]
+Here products indicate independent channel uses. Guess the item
+only if it is the unique one passing both thresholds
+\begin{equation}\label{scores}
+ i(x,y)\ge(1-\theta+\xi)L,\qquad j(x,y)\ge(1+\xi)L .
+\end{equation}
+Otherwise make no guess. Let $H$ denote the set of guesses.
+
+In an empty bin, for every fixed candidate word the expected value
+of $2^{j(x,Y)}$ under the actual responses is one. Thus by Markov's
+inequality and a union bound over at most $n$ candidates, the
+probability of any empty-bin guess is at most $n^{-\xi}$. The
+fresh responses here are independent of screening conditional on $S$.
+
+In a selected singleton bin the true word and responses are independent
+copies across coordinates of the input-output pair of the channel.
+The two scores have means $mI(q)$ and $mqD$, and variances $O(m)$.
+The strict gaps in \eqref{scores} show that the true word fails
+with probability $O(1/L)$ by Chebyshev's inequality. For an
+incorrect item the random word $X$ is independent of the responses.
+For fixed $y$, $\E_X 2^{i(X,y)}=1$. The probability that any such
+item passes the first threshold is therefore at most
+$\lceil n/B\rceil n^{-(1-\theta+\xi)}=O(n^{-\xi})$.
+
+There is no requirement on the decoder in a bin with multiple
+defectives. Counting all defectives there as potentially missed,
+the expected number of misses on histories reaching this stage
+is $O(k/\sqrt L)+kL^{-4}+O(k/L+kn^{-\xi})=o(R)$.
+Consequently, except with probability $o(1)$, there is no guess
+from an empty bin and the residual set $S\setminus H$ has size
+at most $R$.
+
+\subsection*{3. Recover the residual set}
+On $[n]\setminus H$ run $\lceil C'_\rho R L\rceil$ independent
+tests with independent inclusion probability $1/(2R)$ per item.
+For each item compute the proportion of positive responses among
+tests containing it, assigning zero if there are no such tests.
+Classify by the midpoint between $1/2$ and $1-\rho$.
+
+Condition on $S$ and the earlier stages, assuming $|S\setminus H|\le R$.
+In a test containing a given residual defective the positive
+probability is $1-\rho$. For an included nondefective, the chance
+of including any residual defective is at most $1/2$ by the union
+bound, so its positive probability is at most $1/2$. For each item,
+conditional on its inclusion indicators these responses are independent.
+A binomial lower-tail bound for the inclusion count and Hoeffding's
+inequality for the positive proportion give error at most $n^{-2}$
+per item by taking $C'_\rho$ sufficiently large. Thus the estimate
+$U$ equals $S\setminus H$ with probability $1-o(1)$. Stop with a
+fixed output if $|U|>R$.
+
+\subsection*{4. Check only bins with residual items}
+For every bin meeting $U$, retest its guess, if any, individually
+$\lceil C''_\rho L\rceil$ times with majority decision. The number
+of such guesses is at most $R$, so all decisions are correct with
+probability $1-o(1)$ for a large enough constant. Retain the guesses
+that test positive and all guesses from bins disjoint from $U$.
+Output their union with $U$, using a fixed $k$-set if the size is
+incorrect.
+
+Indeed on the good events no empty bin supplies a guess. If a
+nonempty bin supplies an incorrect guess, it necessarily contains
+a missed defective because there was at most one guess in the bin.
+Thus that bin meets $U$ and its guess is checked. This proves
+exact recovery with probability tending to one.
+
+\section{Worst-case budget}
+All histories, including stopped histories, use at most
+\[
+ B\lceil C_\rho\log L\rceil+(k+R)m+
+ \lceil C'_\rho R L\rceil+R\lceil C''_\rho L\rceil
+ =(c+o(1))k\log n
+\]
+tests. If desired, fixing all random choices by averaging over seeds
+preserves the vanishing average error for the specified uniform
+prior. Hence a rate of $(1-\theta)/c$ is attainable. Taking the
+supremum over admissible $c$ and $q$ proves \eqref{cap}, since the
+objective is continuous and zero at either endpoint. \hfill$\square$
+
+For evaluation, the maximum occurs at $q=1/2$ if
+$(1-\theta)D/2\ge 1-h(\rho)$. Otherwise it occurs at the unique
+intersection of $I(q)$ and $(1-\theta)qD$ on $(1/2,1)$, by the
+strict decrease of $I$ there and its symmetry.
+
+\section*{Source}
+M. Aldridge, O. Johnson and J. Scarlett,
+\emph{Group Testing: An Information Theory Perspective}, second
+edition, \href{https://arxiv.org/abs/1902.06002v4}{1902.06002v4},
+Section 5.2.2 and Open Problem 12. The formula here is for the
+fixed-cardinality, symmetric independent flip model.
+\end{document}
