@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Induced cycles of covering radius two in hypercubes}\\[6pt]
+Agelos Georgakopoulos, Problem 1.6
+\end{center}
+
+\paragraph{Theorem.}
+For each $n\ge2$ there is an induced cycle in $Q_n$ at distance
+at most two from every vertex.
+
+\paragraph{Small cubes.}
+Use the square $Q_2$ in dimensions two and three, with the extra
+coordinate fixed. In $Q_4$ use the cycle
+\[
+ 0,\ 1,\ 3,\ 7,\ 15,\ 14,\ 12,\ 8,\ 0 ,
+\]
+where an integer denotes its four-bit expansion. Direct comparison
+of the bits shows that the cycle is induced and every other vertex
+has a neighbor on it. Fixing an additional bit gives the bound
+for $Q_5$.
+
+\paragraph{Two matchings in a Gray cycle.}
+Let $n=d+4$ with $d\ge2$. Number the bits of $x\in Q_d$ from
+$1$ (least significant) to $d$. Take the cyclic order
+$g(k)=k\mathbin{\mathrm{xor}}\lfloor k/2\rfloor$ for
+$0\le k<2^d$. This is a permutation since the input bits can be
+recovered from the top down. If $k>0$ has lowest set bit $i$, the
+step from $g(k-1)$ to $g(k)$ flips bit $i$. Indeed the binary
+increment toggles all bits up to $i$, leaving just the last toggle
+in the xor. The closing step joins $2^{d-1}$ to zero.
+
+Alternate edges thus give two perfect matchings $A,B$.
+Matching $A$ consists of all bit-$1$ edges. Each nonclosing edge
+of $B$ has type $i\ge2$. It flips bit $i$, with bits
+$1,\ldots,i-2$ zero and bit $i-1$ one, as follows by comparing
+the adjacent binary digits in the xor. These conditions describe
+all such edges, since for fixed $i$ there are $2^{d-i}$
+increments and exactly that many possible upper bit strings.
+The remaining $B$ edge is the closing edge.
+
+\paragraph{Labels that separate edges.}
+Give an $A$ edge the label $a\in\{0,1\}$ equal to the parity
+of the bits above bit $1$. Give a nonclosing $B$ edge the label
+$b$ from this table, where $w$ counts the ones strictly above
+bit $i$. Use the entries in order of residue starting at zero.
+\[
+\begin{array}{c|c|c}
+ i &\text{residue}& b\\ \hline
+ 2&w\bmod 2 &2,\ 8\\
+ i\ge3\text{ odd}&w\bmod 3&5,\ 6,\ 9\\
+ i\ge4\text{ even}&w\bmod 3&4,\ 11,\ 15
+\end{array}
+\]
+The closing edge has label $9$. Write $a(x),b(x)$ for the labels
+at $x$.
+
+Within either matching, edges of any one label form an induced
+matching in $Q_d$. For $A$ this follows from parity. For two
+different edges of one type $i$ in $B$, adjacency of endpoints
+requires one change above bit $i$, which changes the residue.
+For different types $i<j$ with the same label, $i\ge3$ and
+$j\ge i+2$. Adjacent endpoints would have to differ at bit $i-1$,
+since the smaller type has a one there and the larger has a zero.
+All other bits agree. The count above $i$ then exceeds the count
+above $j$ by one or two, from the forced one at $j-1$ and the
+possible one at $j$. This contradicts equality modulo three.
+Finally a neighbor of a closing endpoint on a type $i$ edge
+must change bit $i-1$ from zero to one. Its count above $i$ is at
+most one, so its label cannot be $9$.
+
+\paragraph{Paths in the four extra bits.}
+View $Q_n$ as $Q_d\times Q_4$. In each fiber over $x$ take one
+path from $c_{a(x)}$ to $b(x)$, where $c_0=1$ and $c_1=14$.
+The table gives successive four-bit vertices. Put
+$x^*=x\mathbin{\mathrm{xor}}1$.
+\[
+\begin{array}{c|l|l}
+ b(x)& a(x)=0 &a(x)=1\\\hline
+ 2& 1,0,2&14,10,2\\
+ 8& 1,0,8&14,10,8\\
+ 4& 1,0,4&14,12,4\\
+ 11&1,3,11&14,10,11\\
+ 15&1,3,7,15&14,15\\
+ 5&1,5&14,12,13,5\\
+ 6&1,3,7,6&14,6\\
+ 9&1,9&14,12,13,9
+\end{array}
+\]
+Use two exceptions.
+\begin{itemize}
+\item If $a(x)=0$, $b(x)=2$ and $b(x^*)=4$, use $1,3,2$.
+\item If $a(x)=1$, $b(x)=8$ and $b(x^*)=11$, use $14,12,8$.
+\end{itemize}
+Every displayed path is induced, by counting differing bits.
+Apart from the final vertex, the two columns use disjoint sets
+$\{0,1,3,7\}$ and $\{10,14,12,13\}$. Neither set contains a
+$B$ label.
+
+Two adjacent fibers have exactly as many edges between their
+chosen paths as the paths have common four-bit vertices.
+For a $B$ edge the columns differ and only the final vertex is
+common. For an edge in neither matching both labels differ by
+the induced matching property, so there is no common vertex.
+
+For an $A$ edge, the end with bit $1$ set has type $2$ in $B$.
+The other end has a different type or the closing edge. In the
+left column the only possible overlap beyond $1$ in the unmodified
+table occurs when this other label is $4$. It then comes from a
+type at least four, so bit $2$ is zero. Parity $a=0$ forces an
+even number of ones above bit $2$ at both ends. The type-$2$
+label must therefore be $2$. The first exception removes the
+overlap. In the right column the only possible overlap beyond
+$14$ is for label $11$. Again bit $2$ is zero, but now parity is
+odd. The type-$2$ label is $8$, and the second exception removes
+the overlap. Thus an $A$ edge joins the paths only at their
+initial vertices.
+
+Consequently the induced graph on the selected vertices replaces
+each Gray cycle vertex by a path joining its two incident edges.
+It is a single induced cycle.
+
+\paragraph{Distance.}
+For any $(x,z)$, the cycle contains $(x,c_{a(x)})$. If the
+four-bit distance to this center is at most two, the claim follows.
+Otherwise $z$ is within one of the complementary center. Flipping
+bit $2$ of $x$ changes the parity $a$. The complementary center
+is therefore on the cycle in a neighboring fiber. This gives
+distance at most two in all cases. \hfill$\square$
+
+\paragraph{Source.}
+Agelos Georgakopoulos, \emph{Asymptotic connectivity, hamiltonicity
+and toughness}, 2026, Problem 1.6.
+\end{document}
