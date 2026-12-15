@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\spc}{\operatorname{spec}}
+\newcommand{\dist}{\delta_{\square}}
+\title{Cospectral finite approximations of graphons\\with equal edge density}
+\author{Hladk\'y, I\v{l}kovi\v{c}, Le\'on and Shu, Problem 7}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Let $U,W$ be symmetric measurable kernels on $[0,1]^2$ with values in
+$[0,1]$. Suppose their integral operators have the same nonzero
+eigenvalues with multiplicity. There exist finite simple graphs $G_n,H_n$
+of the same orders tending to infinity, with identical adjacency spectra
+for each $n$ and
+\[
+  \dist(G_n,U)\longrightarrow0,\qquad
+  \dist(H_n,W)\longrightarrow0,
+\]
+if and only if $\int U=\int W$.
+\end{theorem}
+
+This answers the existence question in \cite[Problem 7]{H} negatively.
+Necessity follows from the trace of the square of the adjacency matrix,
+which is twice the edge count, and continuity of edge density in the cut
+distance. For sufficiency, first match a finite list of large eigenvalues.
+Then balance the remaining spectra on small additional parts. Finally
+remove the weights with a construction whose additional spectrum depends
+only on the sum of the block variances.
+
+We work on probability spaces, identifying finite atoms with intervals
+in $[0,1]$. A step kernel with matrix $A$ and atom masses $p_i$ has
+the nonzero spectrum of $(\sqrt{p_i p_j}A_{ij})$. Splitting an atom into
+copies leaves this spectrum unchanged. A rational step kernel has both
+rational entries and rational masses. We use multiset union $\sqcup$ and
+omit zeros in spectral lists. We write $\|X\|_2$ for the Euclidean norm
+of a list $X$. For a kernel this notation means its $L^2$ norm, equal to
+the Hilbert--Schmidt norm of its operator. The cut norm is bounded by
+the $L^2$ norm and also by the operator norm, by testing on two
+indicator functions.
+
+\section{Matching finitely many eigenvalues}
+\begin{lemma}
+For every $\epsilon>0$ the two kernels admit rational step graphon
+approximations $A,B$, within $\epsilon$ in $L^2$ after relabeling, with
+rational spectra
+\[
+ \spc A=Z\sqcup X,\qquad \spc B=Z\sqcup Y,\qquad
+ \|X\|_2+\|Y\|_2<\epsilon,\qquad \sum X=\sum Y.
+\]
+\end{lemma}
+\begin{proof}
+
+\textbf{Positive blocks.}
+For either original operator $T$ replace it by the same function
+\[
+ K=(1-2a)T+a\sum_{j\ge1}2^{-j}T^j,\qquad 0<a<1/4 .
+\]
+Each power has a kernel in $[0,1]$. The new kernel lies in $[0,1-a]$,
+is within $3a$ in $L^2$ of the old one and the two new operators
+remain cospectral by the spectral theorem. Powers mean operator
+composition.
+
+Up to null sets $K$ consists of disjoint positive square blocks and a
+zero remainder. Here positive means strictly positive almost everywhere
+on that square. Indeed $K^2(x,z)>0$ implies $K(x,z)>0$ almost
+everywhere, by nonnegativity and the positive coefficients of all
+powers. Write $S_x=\{y:K(x,y)>0\}$. By Fubini, almost every pair
+with $K(x,y)>0$ satisfies $S_y\subseteq S_x$ modulo null sets,
+and by symmetry $S_x=S_y$. The measurable map $x\mapsto{\bf1}_{S_x}$
+into $L^2$ thus has a positive-measure fiber at almost every $x$ with
+$|S_x|>0$, since the fiber contains almost all of $S_x$. There are at
+most countably many such fibers. On a given fiber $D$ with common
+support $S$ of positive measure, $S\subseteq D$ modulo null sets.
+Symmetry on $D\times D$ forces $|D\setminus S|=0$, since otherwise
+the two orientations on $(D\setminus S)\times S$ would disagree.
+
+Choose finitely many distinct nonzero eigenvalues with all their
+multiplicities so that the omitted squared sum is arbitrarily small.
+Retain only the blocks carrying a selected eigenvalue. There are finitely
+many, since a nonzero eigenvalue has finite multiplicity. Discarding
+the others costs at most the square root of the omitted squared sum
+in $L^2$. The selection is the same on the two sides, but the
+partition into blocks need not be the same.
+
+
+\textbf{Correction on one retained block.}
+Continue to write $K$ for the restriction with its original measure,
+without renormalizing it. For each selected eigenvalue $\mu$ present
+there, let $P_\mu$ be its spectral projection and $Q_\mu=I-P_\mu$.
+For a nearby symmetric Hilbert--Schmidt operator $T$ consider the
+following symmetric matrix on $P_\mu L^2$:
+\[
+ \mathcal S_\mu(T)=P_\mu(T-\mu I)P_\mu-
+ P_\mu TQ_\mu\,[Q_\mu(T-\mu I)Q_\mu]^{-1}Q_\mu TP_\mu .
+\]
+The inverse acts on $Q_\mu L^2$ and exists near $K$ by isolation of
+$\mu$. By block elimination, $\mathcal S_\mu(T)=0$ gives precisely
+the required multiplicity of $\mu$. At $K$ this matrix vanishes and
+its derivative in the direction $H$ is $P_\mu H P_\mu$, as both
+off-diagonal blocks vanish at $K$.
+
+Take a basis of symmetric matrices in each selected eigenspace and
+view its elements as finite-rank kernels. They are bounded, since for
+a nonzero eigenvalue the eigenfunction equation with a bounded kernel
+gives bounded eigenfunctions. Their simultaneous compressions form a
+basis of the direct sum of the symmetric matrix spaces. Multiply all
+these kernels by $\mathbf1_{\{K(x,y)>\kappa\}}$ for a sufficiently
+small $\kappa>0$. By positivity almost everywhere, the truncated kernels
+$H_1,\ldots,H_l$ converge to the original ones in $L^2$ as
+$\kappa\downarrow0$, so their compressions still give a basis.
+Moreover $|H_j|\le C K$ for some finite $C$.
+
+Approximate $K,H_j$ by their cell averages $K_m,H_{jm}$ on refining
+equal-mass partitions within this block, converging in $L^2$. Apply
+the implicit function theorem to the simultaneous equations
+\[
+ \left(\mathcal S_\mu\left(K_m+\sum_{j=1}^l t_j H_{jm}\right)\right)_\mu=0
+\]
+with the kernels as parameters, at $(K,(H_j),t=0)$. The derivative
+in $t$ is invertible by the preceding basis property. Thus for large
+$m$ there are solutions $t\to0$. This uses the implicit function
+theorem with Banach space parameters, since the inverses in the formula
+are smooth in operator norm. All cell averages of $K$ are positive
+and $|H_{jm}|\le C K_m$. The corrected entries are therefore strictly
+positive and less than one for large $m$, using also the upper margin
+$a$ and uniform boundedness of the directions.
+
+
+\textbf{Rational data.}
+For the resulting finite collection of blocks, change the mass $s$ of
+each slightly to a positive rational $s'$, keeping total mass at most
+one, and multiply the entries of the block by $s/s'$. This keeps its
+normalized operator matrix identical. The strict margins allow this
+change. The pieces within each block still have equal mass. Arbitrarily
+small mass changes cost arbitrarily little in $L^2$ after matching the
+common portions of the old and new atoms.
+
+In each block diagonalize its real symmetric operator matrix. Replace
+the orthogonal matrix by a nearby rational orthogonal matrix and the
+eigenvalues by nearby rationals, choosing the same replacement for
+every occurrence of a selected eigenvalue on either side. Rational
+orthogonal matrices are dense, since products of reflections generate
+the orthogonal group and reflection normals can be approximated by
+rational vectors. The atom masses within a block are equal and rational,
+so the resulting kernel entries are rational. Strict margins again
+allow arbitrarily small changes. The remaining spectral lists are small
+in $\ell_2$: their squared sums equal the squared kernel norms minus
+the sums of the selected squares.
+
+Finally give both kernels an independent uniform label in $[m]$ and
+set the entry to zero for matching labels, retaining the old entry
+otherwise. This tensors the operator with the matrix $(J_m-I_m)/m$
+where $J_m$ is all ones. It scales each eigenvalue by $1-1/m$ and
+also creates $m-1$ copies of its negative divided by $m$. The new
+copies have total squared sum $O(1/m)$, while both traces are now zero.
+The kernel change is at most $1/\sqrt m$ in $L^2$ after splitting the
+atoms. Taking $a$ small, the omitted squared sum small, the finite
+approximations sufficiently close and then $m$ large proves the lemma.
+\end{proof}
+\section{Balancing a small spectral difference}
+Call a kernel centered if its row integrals are zero. Signed kernels
+are allowed in this section. Write $\pm P$ for $P\sqcup(-P)$.
+
+\begin{lemma}
+For finite rational lists $X,Y$ with equal sums, let
+$h^2=\|X\|_2^2+\|Y\|_2^2$. There are centered rational step kernels
+$D,E$ on probability spaces, with absolute entries at most $30h$,
+such that
+\[
+ X\sqcup\spc D=Y\sqcup\spc E .
+\]
+\end{lemma}
+\begin{proof}
+The zero case is immediate. The proof first constructs real kernels.
+
+\textbf{Splitting into triples.}
+The signed list $Y\sqcup(-X)$ has sum zero. We can augment it by
+pairs $\pm P$ to obtain a union of triples with sum zero each and
+total squared sum at most $6h^2$. To see this, arrange the positive
+masses as consecutive intervals, and the absolute negative masses as
+another subdivision of the same interval. Take their common refinement.
+For each original mass make a binary tree splitting it into its
+refined pieces, keeping its sign. If there is a piece larger than
+two thirds of the current mass, split it off as a leaf. Otherwise
+divide the pieces into two groups each of mass at most two thirds:
+use a single piece in the middle third if available, or accumulate
+smaller pieces until one third is reached. The order of pieces in
+each group is immaterial. A root already consisting of one piece
+is given that leaf and a zero leaf.
+
+At each internal node of signed mass $a$ with children $b,c$ take
+the triple $(a,-b,-c)$. Internal nonroot terms cancel in pairs and
+the two copies of each refined leaf also occur with opposite signs.
+Thus the triples have exactly the required list, ignoring zeros.
+The sum of squares of internal children of any node is at most
+two thirds of its square. Summing levels bounds the internal square
+sum by $3h^2$, and each triple costs at most twice its node's square.
+
+
+\textbf{Realizing many triples together.}
+For each triple take a real symmetric zero-diagonal matrix
+\[
+ \begin{pmatrix}0&a_i&b_i\\a_i&0&c_i\\b_i&c_i&0\end{pmatrix}
+\]
+with that spectrum. Indeed a traceless real symmetric matrix has
+a unit vector of quadratic value zero by continuity between extreme
+eigenvectors. Compress to its orthogonal complement and repeat.
+Put $H^2=\sum_i(a_i^2+b_i^2+c_i^2)\le3h^2$ by the trace of the square.
+Omit all-zero triples. Set $p_i=(a_i^2+b_i^2+c_i^2)/H^2$.
+
+Use three sets of mass $1/3$ each. The first carries a random index
+of law $p_i$ and an independent uniform sign $\sigma$. Each of the
+other two carries a uniform vector of independent signs, written $x$
+and $y$, indexed by the triples. On their respective sets define
+\[
+ u_i=\sqrt{3/p_i}\,\sigma\mathbf1_{\{\text{index}=i\}},
+ \qquad v_i=\sqrt3\,x_i,\qquad w_i=\sqrt3\,y_i,
+\]
+extended by zero. The combined family is orthonormal and has mean zero.
+On the first by second and first by third rectangles put
+$\sum_i a_i u_i\otimes v_i$ and $\sum_i b_i u_i\otimes w_i$.
+These are bounded by $3H$ in absolute value because the $u_i$ have
+disjoint supports.
+
+For the remaining rectangle we need an odd function $F$ of a uniform
+sign vector $s$, with
+\[
+ \mathbb E F(s)s_i=c_i,\qquad \|F\|_\infty\le\sqrt3 H.
+\]
+Indeed for $Z=\sum_i d_i s_i$, $\mathbb E Z^4\le3\|d\|_2^4$.
+H\"older interpolation gives $\mathbb E|Z|\ge\|d\|_2/\sqrt3$.
+Thus $Z\mapsto\sum_i d_i c_i$ has norm at most $\sqrt3 H$ in the
+$L^1$ norm. Extend this functional by Hahn--Banach on the finite cube,
+represent it by $F$, and take the odd part.
+
+On the second by third rectangle put $3F((x_i y_i)_i)$. Fill the
+opposite rectangles by symmetry and put zero within each set.
+For a subset $S$ of the indices write $\chi_S(x)=\prod_{i\in S}x_i$.
+Expanding $F$ in these orthonormal characters gives
+\[
+ 3F((x_i y_i)_i)=
+ \sum_{S\ne\varnothing}\widehat F(S)
+       (\sqrt3\,\chi_S(x))(\sqrt3\,\chi_S(y)).
+\]
+Singleton terms give precisely $c_i v_i\otimes w_i$. Each larger
+subset acts on a separate pair of orthonormal functions, with
+eigenvalues $\pm\widehat F(S)$. The kernel $D$ so obtained is centered,
+has absolute entries at most $3\sqrt3 H$, and has spectrum
+\[
+ Y\sqcup(-X)\sqcup(\pm P)\sqcup(\pm Q),\qquad
+ \|Q\|_2^2\le\mathbb E F^2\le3H^2,
+\]
+where $Q$ consists of the extra coefficients. All other directions
+have eigenvalue zero.
+
+For $E$ we require just the pairs $\pm(X\sqcup P\sqcup Q)$.
+Any list of pairs $\pm L$ is realized by a centered kernel of
+absolute bound $2\|L\|_2$. Use two sets of mass $1/2$ with the
+first two constructions above, changing $3$ to $2$ and using
+$p_i=L_i^2/\|L\|_2^2$ for nonzero entries. Put $\sum L_i u_i\otimes v_i$
+between the sets and transpose, with zero within each. Since
+$\|P\|_2^2\le3h^2$ and $\|Q\|_2^2\le9h^2$, both kernels so far
+have absolute bounds at most $10h$. Their spectra give the desired
+identity by multiset union.
+
+
+\textbf{Rationalization with centering.}
+For either finite kernel first replace its atom masses $p$ by positive
+rationals $p'$ summing to one, as close as desired. Its symmetric
+operator matrix annihilates the unit vector $(\sqrt{p_i})_i$.
+Conjugate by a rotation close to the identity taking this vector to
+$(\sqrt{p'_i})_i$, and divide matrix entries by $\sqrt{p'_i p'_j}$.
+This preserves centering and the spectrum and changes entries arbitrarily
+little. Split into equally weighted atoms, choosing their number $m$ a
+perfect square divisible by all denominators.
+
+Now the unit constant vector has rational coordinates. A rational
+orthogonal matrix takes it to the first coordinate vector by reflection.
+In those coordinates keep the first row and column zero and approximate
+an orthogonal eigenbasis of the remaining matrix by a rational one.
+Keep the eigenvalues from $X,Y,P$ and their negatives fixed, as they
+are rational. Replace the numbers in $Q$ by nearby rational numbers,
+using the same choices with the corresponding signs on both sides.
+Returning to kernel entries multiplies the operator matrix by the
+fixed number $m$, so the changes can still be arbitrarily small. The
+resulting rational kernels remain centered and satisfy the multiset
+identity, with the advertised absolute bound.
+\end{proof}
+
+\section{Exact rational approximations}
+Fix a small rational $\tau>0$, say $\tau<1/4$. Use the first lemma
+with $\epsilon$ so small that
+\[
+ 30\epsilon/\tau<1/2,\qquad 2\epsilon<\tau^2/4 .
+\]
+Place $A,B$ on respective main parts of mass $s=1-2\tau$,
+with zero entries between distinct parts. On a second part of mass
+$\tau$ use $1/2+D$ and $1/2+E$, applying the second lemma to
+$sX/\tau,sY/\tau$. These are rational graphons. Centering ensures
+that the constant kernel adds just one common eigenvalue $1/2$
+before scaling by $\tau$, and that the integrals of these two blocks
+are identical. Block scaling and the multiset identity therefore
+match the nonzero spectra of the two constructions so far.
+
+The remaining density difference is
+$\Delta=s^2(\int A-\int B)$, with $|\Delta|\le2\epsilon$ by the
+hypothesis on $U,W$. In the third part of mass $\tau$, put the
+constant $t=2|\Delta|/\tau^2$ on the side of smaller density. On
+the other side put $2t$ on the square of a half of this part and
+zero elsewhere in it. Both blocks have just the eigenvalue $t$
+before scaling if $t>0$, and their normalized densities are $t,t/2$.
+Thus the densities now agree exactly, and $2t\le1$.
+
+These paired rational step graphons approach $U,W$ in cut distance
+as $\tau\to0$. Indeed scaling the main part loses at most $2\tau$
+of the original atom mass when matching each old atom to its shrunken
+copy. The entries on the matched square are unchanged and the remaining
+area is at most $4\tau$. The first lemma controls the original error.
+\section{Removing the weights}
+Split the atoms of both rational graphons into the same number of
+equal atoms. Repeat the independent label construction at the end of
+the first lemma, with the same arbitrarily large number of labels.
+It preserves cospectrality and scales both densities by the same
+factor. We now have rational symmetric matrices of the same order $n$,
+zero diagonal, entries in $[0,1]$, equal entry sums and equal spectra.
+They denote the step kernels on $n$ equal atoms.
+
+For each density $p\in(0,1)$ used on either side, write $p=a/b$
+with integers $0<a<b$. Choose a common positive integer $C$ so that
+\[
+ m_p=\frac{C p(1-p)}{b-1}
+\]
+is an integer for each such $p$. Arbitrarily large multiples work.
+Here is a bipartite zero-one block between two probability spaces
+with row and column densities $p$. On the right take a uniform pair
+$(j,k)\in[m_p]\times[b]$. On the left take $m_p$ independent uniform
+$a$-subsets $S_1,\ldots,S_{m_p}$ of $[b]$. Put an edge if $k\in S_j$.
+For its centered kernel (subtract $p$), the nonzero singular values
+are all $1/\sqrt C$, with multiplicity $m_p(b-1)=C p(1-p)$.
+Indeed the column covariance is zero for different $j$ and within
+each $j$ has diagonal $p(1-p)$ and off-diagonal $-p(1-p)/(b-1)$,
+as the centered indicators sum to zero. Divide this covariance
+matrix by $m_p b$ for the column probability measure and diagonalize
+on the zero-sum subspace of each group. This proves the assertion.
+
+At each of the $n$ atoms use a separate independent coordinate for
+every incident unordered pair of atoms, orienting each pair from
+smaller to larger index. The earlier atom uses the left space for
+that pair, the later atom the right space. Insert the indicated
+bipartite block for that entry, using constant blocks at zero and one.
+Use transpose on the reverse rectangles. All spaces are finite uniform,
+and by taking copies one may give every atom on both sides exactly
+the same number of vertices. The diagonal atom squares are empty,
+so this defines two finite simple graphs.
+
+On functions constant within atoms the graphon operators are the old
+matrices divided by $n$. On the orthogonal complement the centered
+blocks act independently. In fact their ranges at any one atom are
+mean-zero functions of different independent coordinates, hence
+orthogonal, and each block kills the orthogonal complement of its
+two coordinate spaces. Each unordered pair of density $p$ contributes
+just the eigenvalues
+\[
+ \pm\frac1{n\sqrt C}\quad\text{each with multiplicity } C p(1-p).
+\]
+The two sums $\sum_{i<j}p_{ij}(1-p_{ij})$ agree: the linear terms
+agree by density and the quadratic terms by the traces of the squares,
+using zero diagonals. Thus the new spectra agree including multiplicity
+of zero, since the total orders are equal. Multiplication by that
+common order gives equality of the ordinary adjacency spectra.
+
+The centered difference from each old step graphon has operator norm
+at most $1/(n\sqrt C)$ by the same orthogonal decomposition. Thus
+its cut norm is at most that number. Let $\tau$ tend to zero, take
+the extra label count to infinity, and take sufficiently large $C$
+at each stage. Further equal replication is available to ensure
+orders tending to infinity. The triangle inequality proves the theorem.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{H} J. Hladk\'y, D. I\v{l}kovi\v{c}, J. Le\'on and X. Shu.
+\emph{On Cospectral Graphons}. Electronic Journal of Combinatorics
+33(1) (2026), P1.10, Problem 7.
+\href{https://doi.org/10.37236/13768}{doi:10.37236/13768}.
+\end{thebibliography}
+\end{document}
