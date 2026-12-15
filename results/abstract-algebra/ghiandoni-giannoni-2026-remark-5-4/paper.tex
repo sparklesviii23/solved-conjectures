@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\title{A maximum $2$-scattered subspace in dimension four\\over $\F_{q^6}$ for every prime power $q$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a four-dimensional space over $\F_{q^2}$ we use a semilinear
+map whose square has only eigenvalues of degree four over $\F_q$.
+Its graph in two coefficient layers of $\F_{q^6}^4$ has dimension
+eight over $\F_q$. A cubic characteristic polynomial and a
+one-dimensional semilinear equation exclude the two possible types
+of dependence.
+\end{abstract}
+
+\section{Construction}
+Write $k=\F_q$, $K=\F_{q^2}$ and $F=\F_{q^6}$. The bar on $K$
+denotes $z\mapsto z^q$. Fix $\varepsilon\in F\setminus K$ and
+$\omega\in K\setminus k$. Then $1,\varepsilon,\varepsilon^2$ form
+a $K$-basis of $F$. All the following vector coordinates are taken
+in a fixed $K$-basis. Let $L=\F_{q^4}$, and choose
+$\alpha\in L\setminus K$. Identify $V=K^4$ with $L\oplus L$ as
+a $K$-space and define
+\[
+        T(x,y)=(\alpha y^q,x^{q^3}),\qquad
+        U=\{u(v)=v+\varepsilon T(v):v\in V\}\subset F^4.
+\]
+Only the coordinates of the two vectors in $K^4$ are used in
+$u(v)$. There is no need to embed $L$ into $F$.
+
+\begin{theorem}
+For every prime power $q$, $U$ is an eight-dimensional $k$-subspace
+spanning $F^4$ over $F$. For every two-dimensional $F$-subspace
+$H\le F^4$ one has $\dim_k(U\cap H)\le2$.
+\end{theorem}
+This gives the dimension in Remark 5.4 of Ghiandoni and Giannoni
+\cite{gg}. The split according to the $K$-rank of three scalars
+and the cubic obstruction follow the approach of their Section 4.
+The change is to use a semilinear map on two copies of $L$, with
+opposite Frobenius powers.
+
+The map $T$ is invertible, additive and satisfies
+$T(cv)=\bar c T(v)$ for $c\in K$. Its square is $K$-linear with
+\[
+                        T^2(x,y)=(\alpha x,\alpha^{q^3}y).
+\]
+The minimal polynomial of $\alpha$ over $k$ is irreducible of
+degree four since all proper subfields of $L$ containing $k$ are
+in $K$. This polynomial annihilates both multiplications in $T^2$.
+Thus every eigenvalue of $T^2$ over an algebraic closure has degree
+four over $k$, even though we are using a matrix over $K$.
+
+The $k$-linear map $u$ is injective by independence of $1$ and
+$\varepsilon$ over $K$. Furthermore
+\begin{equation}\label{two}
+                   U\oplus\omega U=V\oplus\varepsilon V
+\end{equation}
+as $k$-spaces. Indeed $u(\omega v)-\omega u(v)$ equals
+$\varepsilon(\bar\omega-\omega)T(v)$, which ranges over all
+$\varepsilon V$. Subtracting these vectors also gives $V$.
+The dimensions give directness. This proves both the dimension of
+$U$ and the spanning assertion.
+
+\section{Independence under three scalars}
+\begin{lemma}
+For any $k$-linearly independent $c_1,c_2,c_3\in F$,
+the sum $c_1 U+c_2 U+c_3 U$ is direct over $k$.
+\end{lemma}
+\begin{proof}
+The directness condition says that the map
+$(v_1,v_2,v_3)\mapsto \sum_i c_i u(v_i)$ has zero kernel.
+It is unchanged by a change of $k$-basis of
+$C=\spn_k\{c_1,c_2,c_3\}$, or by scaling $C$ by a nonzero element
+of $F$. The $K$-span of $C$ has dimension either two or three.
+
+\smallskip\noindent
+\textit{Three dimensions.}
+In the $K$-basis $(c_1,c_2,c_3)$ of $F$ let $A$ be the matrix
+of multiplication by $\varepsilon$, so
+$\varepsilon c_i=\sum_j c_j A_{ji}$. If $\sum c_i u(v_i)=0$,
+comparison in this basis gives
+\[
+                       v_j+\sum_i A_{ji} T(v_i)=0 .
+\]
+Substitute the equations into themselves, using semilinearity.
+For the column $v$ of three vector blocks this gives
+\[
+                 v=((A\bar A)\otimes T^2)v.
+\]
+The characteristic polynomial of $B=A\bar A$ has coefficients in $k$,
+since $\bar B=\bar A A=A^{-1}BA$. Its roots have degree at most
+three over $k$. The eigenvalues of the tensor product are pairwise
+products of eigenvalues of the two factors, by triangularizing the
+factors over an algebraic closure. None is one, since an inverse of
+a nonzero element of degree at most three cannot have degree four.
+Thus $v=0$.
+
+\smallskip\noindent
+\textit{Two dimensions.}
+Inside the four-dimensional $k$-space $KC$, the spaces $C$ and
+$\omega^{-1}C$ each have dimension three. Choose a nonzero $z$ in
+their intersection. Both $z$ and $\omega z$ belong to $C$, so
+$Kz\subset C$. After scaling, a basis is $1,\omega,\beta$ with
+$\beta\notin K$.
+
+By \eqref{two} it suffices to show that
+$\beta u(v)\in V+\varepsilon V$ implies $v=0$. Let
+$\pi:F\to K$ take the coefficient of $\varepsilon^2$ in the fixed
+basis. Then
+\[
+            \pi(\beta)v+\pi(\beta\varepsilon)T(v)=0.
+\]
+The two coefficients cannot both vanish. If $\pi(\beta)=0$,
+write $\beta=b_0+b_1\varepsilon$. Then $b_1\ne0$ and
+$\pi(\beta\varepsilon)=b_1$. If the second coefficient vanishes
+the equation already forces $v=0$. Otherwise it implies
+$T(v)=\lambda v$ for some $\lambda\in K$. Hence
+$T^2(v)=\bar\lambda\lambda v$ with $\bar\lambda\lambda\in k$,
+which again forces $v=0$ by the degree of the eigenvalues.
+\end{proof}
+
+\begin{proof}[Conclusion of the theorem]
+Suppose three $k$-independent members $u_1,u_2,u_3$ of $U$ belong
+to an $F$-plane. There is a nontrivial relation
+$\sum_i a_i u_i=0$ with $a_i\in F$. Choose a $k$-basis of the span of
+the $a_i$ and extend it to three $k$-independent scalars $c_j$ in $F$.
+Write $a_i=\sum_j c_j b_{ji}$ with $b_{ji}\in k$. The lemma implies
+$\sum_i b_{ji}u_i=0$ for every $j$. Independence forces all $b_{ji}$
+to be zero, a contradiction.
+\end{proof}
+
+For completeness the dimension eight is maximal. In any spanning
+$2$-scattered space of dimension at least three over $k$, every
+three $k$-independent vectors are $F$-independent. The same holds
+for one or two vectors by extension. Fix three $k$-independent
+scalars $c_i$. A nontrivial relation $\sum c_i u_i=0$ would, on
+expanding the $u_i$ in a $k$-basis of their span, give a nontrivial
+$F$-dependence among at most three such basis vectors. Therefore
+the three scaled copies are direct and their total $k$-dimension
+is at most $\dim_k F^4=24$.
+
+\begin{thebibliography}{1}
+\bibitem{gg} F. Ghiandoni and A. Giannoni,
+\emph{Maximum $2$-scattered subspaces of $V(r,q^6)$},
+2026, Sections 1 and 4 and Remark 5.4.
+\url{https://arxiv.org/abs/2610.08237v1}.
+\end{thebibliography}
+\end{document}
