@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{A sharp constant for temporal connectivity of random geometric graphs}
+\author{The threshold question in Section 1 of Brandenberger et al.}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Take $n$ independent uniform points on the unit Euclidean torus of
+dimension $d\ge2$. Given the points, include each unordered edge
+independently with probability $K(\operatorname{dist}(x,y)/r)$.
+Present edges have independent uniform labels on $[0,1]$.
+Suppose $K:[0,\infty)\to[0,1]$ is nonincreasing, $K\ge\alpha>0$
+on $[0,1]$, and $K(x)\le\beta x^{-d}\exp(-2(x+1)\log(x+1))$
+for $x>1$ and some finite $\beta$.
+Define
+\[
+ D=\sqrt d/2,\quad F(t)=\int_{\R^d} K(|z|)e^{t z_1}\,dz,\quad
+ v=\min_{t>0}F(t)/t,\quad
+ \kappa=(D/v)^{1/(d+1)}.
+\]
+At $r=a n^{-1/(d+1)}$ for fixed $a>0$, the probability that every
+ordered pair is joined by a path of increasing labels tends to zero
+if $a<\kappa$ and to one if $a>\kappa$.
+\end{theorem}
+Ties have probability zero. Monotonicity using shared edge uniforms
+and labels gives the corresponding conclusions for smaller and larger
+radii. The proof makes no assertion at equality.
+
+\section*{Space and time scales}
+Multiply all distances by $H=1/r$ and all labels by $M=nr^d$.
+The torus now has side $H$ and point density $M$, with
+$M/H=a^{d+1}$. Both grow as positive powers of $n$.
+For a pair at scaled distance $x$, the probability of an edge
+with label in a given time interval of length $h$ in $[0,M]$
+is $K(x)h/M$.
+
+The tail assumption gives finite exponential moments of all orders.
+The function $F$ is strictly convex, $F'(0)=0$, and $F(t)/t$
+diverges at both ends of $(0,\infty)$ by positivity on the unit ball.
+The unique minimizer $t_*$ satisfies $F'(t_*)=v$, since
+$tF'(t)-F(t)$ is strictly increasing on $(0,\infty)$.
+
+\paragraph{Travel above speed $v$.}
+Lift each successive step to its shortest vector in the torus.
+For a fixed direction $e$ of unit length, weight an increasing
+simple path by $e^{t e\cdot z}$ where $z$ is its total lifted displacement.
+Summing expected weights over all starts and lengths gives at most
+\[
+ n\sum_{k\ge0}\frac{(n H^{-d} F(t))^k}{k!}=n\exp(M F(t)).
+\]
+Indeed, for a prescribed sequence of distinct vertex indices the
+successive increments are independent uniform on the centered
+fundamental cube. The edge probabilities multiply and the labels
+appear in increasing order with probability $1/k!$.
+The full-space integral bounds the cube integral by rotation invariance.
+If $a<\kappa$, choose $v<s<s'<D/a^{d+1}$. Using $t=t_*$, the chance
+of any projection along $e$ of at least $sM$ is at most
+$n\exp(-t_*(s-v)M)$. A fixed finite net of directions detects every
+displacement of length at least $s'M$ by a projection of at least $sM$.
+Any path between points at torus distance at least $s'M$ has such a
+displacement, and a temporal walk can have its loops erased.
+With probability tending to one two points have this separation,
+by taking small neighborhoods of opposite points of a diameter.
+This proves convergence to zero.
+
+\section*{A finite construction below speed $v$}
+Now let $a>\kappa$ and fix $s$ with $D/a^{d+1}<s<v$.
+The next lemma provides a construction with constants independent
+of $n$. The first coordinate will always point along a shortest route.
+
+\begin{lemma}
+There exist a cube side $\eta>0$ with $\sqrt d\,\eta<1/4$,
+a time step $h>0$, a number $0<\delta<1$, a finite set
+$J\subset\Z^d$, and positive integers $m,L$ as follows.
+Let $\mu$ be the finite measure on the lattice with masses
+\[
+ \mu_k=\mathbf1_{\{k=0\}}+
+       h(1-\delta)\eta^d K(\eta|k|+\sqrt d\,\eta)\mathbf1_{\{k\in J\}} .
+\]
+Then, with $T=mh$ and $b=\eta L$,
+\[
+ b/T>s,\qquad \mu^{*m}(L e_1)>1 .
+\]
+\end{lemma}
+\begin{proof}
+Choose $0<t<t_*$ sufficiently close to $t_*$ that
+$F'(t)>s$ and $F(t)-tF'(t)>0$.
+Take $J=\{k:\eta|k|\le A\}$. Write
+$Z(t)=\sum_k\mu_k e^{t\eta k_1}$.
+For $A$ large, $\eta,\delta$ small and then $h$ small we have
+\[
+ (\log Z)'(t)/h>s,\qquad \log Z(t)-t(\log Z)'(t)>0 .
+\]
+Indeed $(Z-1)/h$ and $Z'/h$ approximate $F(t)$ and $F'(t)$
+by truncation and Riemann sums. A bounded monotone radial profile
+has discontinuities on at most countably many spheres. The added
+$\sqrt d\,\eta$ tends to zero, so the sums converge also at jumps
+in the sense of the integral. The limits of the logarithmic expressions
+divided by $h$ then follow as $h\downarrow0$.
+
+Normalize the tilted masses to probabilities
+$\pi_k=\mu_k e^{t\eta k_1}/Z(t)$. For large $m$ take
+$\lfloor m\pi_k\rfloor$ copies of each nonzero displacement $k$
+and fill the remaining places with zeros. By reflection symmetry
+in coordinates $2,\ldots,d$ the sum is $L e_1$ with
+$\eta L/m\to(\log Z)'(t)$. By the multinomial formula and Stirling's
+estimate the probability of these counts under $\pi$ is $\exp(-o(m))$,
+since the empirical frequencies converge to $\pi$ on its finite support.
+Undoing the tilt gives
+\[
+ \mu^{*m}(L e_1)\ge
+ \exp\{m\log Z(t)-t\eta L-o(m)\}.
+\]
+Fix a sufficiently large $m$ to obtain both inequalities.
+\end{proof}
+
+Consider lattice cubes with centers $\eta k$ and side $\eta$,
+in the chosen coordinates. Points in cubes displaced by $k$ have
+distance at most $\eta|k|+\sqrt d\,\eta$. The mass at zero in the
+lemma includes waiting for one time step. More precisely, start with
+one particle in the origin cube. At each step every current particle
+remains and independently produces, for each $k\in J$, a Poisson
+number of new particles in the displaced cube of mean
+$h(1-\delta)\eta^d K(\eta|k|+\sqrt d\,\eta)$.
+Children first act in the next step. The expected number in the target
+cube after $m$ steps is $\mu^{*m}(Le_1)>1$ by induction.
+
+For a fixed integer $C$, discard the entire output of this family
+if its cumulative number of births exceeds $C$. By monotone
+convergence choose $C$ so that its expected retained output in
+the target cube exceeds $1+2\gamma$ for some $\gamma>0$.
+The same expectation is at least $1+\gamma$ for all large $M$ if
+each Poisson count is replaced by the independent binomial count
+\begin{equation}
+ \operatorname{Bin}\left(N,\frac{h K(\eta|k|+\sqrt d\,\eta)}{M}\right),
+ \qquad N=\lfloor(1-\delta)\eta^d M\rfloor .
+ \label{bin}
+\end{equation}
+This follows from the binomial limit, since only finitely many
+histories with at most $C$ births occur in $m$ steps.
+The construction can stop the family at birth $C+1$. Its retained
+output is in $[0,C+1]$.
+
+\section*{Realization with one label per unordered pair}
+Fix an ordered pair of distinct vertices $x,y$ and condition on their
+positions. Choose a shortest lifted segment from $x$ to $y$ of length
+$R\le DH$, with first coordinate along it. Set $l=\lfloor R/b\rfloor$.
+Use $l$ successive blocks of duration $T$ with centers spaced by $b$
+along the segment, starting at $x$. The target cube of one block is
+the initial cube of the next. Use the same rotated coordinate frame
+throughout, projecting all cubes back onto the torus. All cubes used in
+one block are within a fixed distance $W$ of its start, since $m$ and
+$J$ are fixed. For large $H$ the projection is injective there.
+Only a bounded number of blocks can use cubes meeting any one such
+cube. Indeed the distance between any two block centers on the torus
+equals their distance on the segment, since coordinate differences
+have modulus at most $H/2$ in the original torus axes.
+
+Reserve the vertices $x,y$. Put $B=\lceil A_0\log n\rceil$, with
+$A_0$ a sufficiently large constant. Each block starts with $B$
+distinct reached vertices in the initial cube, called seeds.
+Run one family from each seed for $m$ steps using \eqref{bin}.
+A vertex used in a family, including one whose output is discarded,
+is permanently marked. Only the selected output vertices continue
+as seeds in the next block. Every birth uses an unmarked vertex.
+
+\paragraph{Supply of vertices.}
+All cubes that can be queried are specified by the endpoint positions
+and a finite list of possible displacements per block. Include the
+initial and final cubes used below. There are $O(1+H)$ such cubes.
+Each contains at least $(1-\delta/2)\eta^d M$ points other than
+$x,y$ except on an event of probability $O((1+H)e^{-c_1M})$.
+This is the binomial lower tail bound conditional on $x,y$, since
+each cube has volume $\eta^d$ and the remaining $n-2$ points are
+independent uniform. No independence of cubes is needed. Each block
+marks at most $(C+1)B$ new vertices. By the bounded overlap just
+proved, the number already marked in any queried cube is $O(B)$,
+including the bounded number of extra steps described below.
+As $B=o(M)$, at least $N$ unmarked vertices are available whenever
+a list is needed. Fix positions satisfying this supply condition.
+
+\paragraph{Queries.}
+Process the time steps in order, and within each step process the
+parents and displacements in a fixed order. For each parent and
+displacement use $N$ distinct currently unmarked candidates in the
+specified cube, one test for each, stopping early if the family
+overflows. Mark each accepted candidate immediately. A candidate cannot
+be a parent in the current step. The same unordered pair cannot be
+queried twice in the step, because parents are marked, candidates
+are unmarked, and the displacement cubes for each parent are disjoint.
+
+For a query at distance $z$ in a slot of duration $h$, the unconditional
+chance of an edge in the slot is $K(z)h/M$. If the pair has been queried
+before, all its earlier tests must have failed, since acceptance marks
+the candidate. Reveal only the accepted or rejected outcome of each
+test. Given past rejections on this pair, the probability of an edge in
+the new slot is at least $K(z)h/M$. Indeed a label in this slot would
+have failed all earlier tests, which used disjoint slots. This argument
+also holds conditional on the adaptive history. For a fixed history,
+all candidate choices are determined and its constraints factor over
+unordered pairs with their independent auxiliary random variables.
+Retain a hit with an independent coin of probability equal to the
+desired probability in \eqref{bin} divided by the conditional hit
+probability, or reject if the desired probability is zero.
+Monotonicity of $K$ makes the ratio at most one.
+The revealed tests therefore have exactly the prescribed conditional
+Bernoulli probabilities, even when a parent tests the same candidate
+in a later slot. No new label is drawn on any edge.
+
+It follows by sequential conditioning that the output counts have the
+law of the $B$ independent capped families. Unused trials after an
+overflow may equivalently be filled by independent auxiliary coins.
+By the bounded-variable Hoeffding inequality the chance of fewer
+than $B$ target vertices is at most $\exp(-c_2 B)$ conditional on
+each successful past. Keep any $B$ when there are enough. Every
+retained vertex is reached by an increasing path, since successive
+generations of births along that path use strictly later time slots.
+
+\section*{Starting and ending a route}
+Since $lT\le DH/s<M$, a fixed positive fraction of $M$ remains for
+the ends. Choose a fixed integer $J_0>4b+1$. Give the first step,
+each of $J_0$ final moves, and the last edge a slot of length
+$\xi M$, where $\xi>0$ is fixed so that $(J_0+2)\xi M+lT\le M$.
+Place all block slots between the first and final moves.
+
+From $x$ test $N$ distinct candidates in the initial cube in the first
+slot, stopping at $B$ successes. Their distances are below one, so
+the failure probability is at most $e^{-c_3 M}$ by a binomial bound
+with parameter $\alpha\xi$. Mark the $B$ seeds. After the blocks,
+cover the remaining segment of length less than $b$ by $J_0$ equal
+moves of cube centers, ending at $y$. This also works for $l=0$.
+In each move give each of the $B$ parents one new child in the next
+cube by trying at most $N$ unused candidates, stopping at the first
+success. Distances are below one because $b/J_0+\sqrt d\,\eta<1$.
+The same conditional test argument bounds the chance of any failure
+here by $J_0 B(1-\alpha\xi)^N$. These moves mark at most $J_0 B$
+new vertices. Finally the $B$ edges to $y$ have never been tested,
+so the probability that none occurs in the last slot is at most
+$(1-\alpha\xi)^B$.
+
+All constants are uniform in the locations of $x,y$. As $l=O(H)$,
+the total failure probability for this ordered pair is $o(n^{-2})$
+by taking $A_0$ sufficiently large. A failed connection implies
+failure of this construction even with its auxiliary randomness.
+A union bound over ordered pairs proves convergence to one.
+\hfill$\square$
+
+\paragraph{Source.} A. Brandenberger, S. Donderwinkel, C. Kerriou,
+G. Lugosi and R. Mitchell, \emph{Temporal connectivity of random
+geometric graphs}, \href{https://doi.org/10.1017/jpr.2026.10129}
+{Journal of Applied Probability}, Section 1, discussion after Theorem 1.1.
+\end{document}
