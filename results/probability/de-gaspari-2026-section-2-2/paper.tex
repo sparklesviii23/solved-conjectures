@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathbb H}
+\begin{document}
+\begin{center}
+{\Large\bfseries Stability of noisy threshold consensus\\on regular hyperbolic tilings}\\[6pt]
+De Gaspari, Section 2.2, pages 50--51
+\end{center}
+
+\paragraph{Theorem.}
+Let $H(d,f)$ be the regular tiling of the hyperbolic plane with $d$ faces
+of size $f$ at each vertex, where $d,f\ge3$ and $(d-2)(f-2)>4$. Start
+with ones. At each synchronous update put a one at a vertex if at least
+$j$ neighbours have value one, and zero otherwise. Then independently
+force zeros with probability $\eps$ at each space-time point.
+If $1\le j\le d-3$ for $f=3$, or $1\le j\le d-2$ for $f\ge4$, then
+\[
+  \sup_{x,t}\Pr(\eta_t(x)=0)=O_{d,f}(\eps)\qquad(\eps\downarrow0).
+\]
+In particular the supremum is strictly less than $1/2$ for all sufficiently
+small positive $\eps$.
+
+\section*{1. A finite family of functions}
+Here is the form of the Toom argument used below. On a graph of bounded
+degree $d$, suppose $q\ge2$ functions $L_s$ on the vertices sum to zero
+pointwise and change by at most $B\ge1$ in absolute value across any edge.
+For each vertex $x$ and each $0\le s<q$ suppose there are at least $j$
+neighbours $y$ with
+\[
+             L_s(y)-L_s(x)\ge {\bf1}_{s=0}.
+             \tag{1}
+\]
+The sets of neighbours can differ for different $s$.
+These conditions imply the claimed probability bound with constants
+depending only on $d,q,B$. We give the counting argument explicitly.
+
+Suppose the specified space-time point is zero. Trace all zero neighbours
+one time unit back from each zero, stopping at every forced zero. All
+branches end at forced zeros because the initial state is all ones.
+Each nonterminal point has a zero predecessor satisfying (1) for
+each $s$, since fewer than $j$ neighbours were one.
+Call the possible endpoints of the branches from a point its error set.
+This is a nonempty finite set of space-time points.
+
+Start with a group consisting of the specified point, with one mark
+of each type $s$ there. Maintain groups in which the graph of intersection
+of error sets is connected. Distinct groups have disjoint unions of
+error sets. A group containing a forced zero is a singleton, since the
+other points at the same time cannot reach that forced zero. Stop such
+a group with its $q$ marks. For each continuing group take the union
+of all its zero predecessors, and split this union into the connected
+components for intersection of error sets. Say these are $m$ new groups.
+The disjointness assertion follows from the construction.
+
+For each type send its mark one step back to a predecessor satisfying
+(1), drawing a directed edge of that type. To give every new group
+exactly one mark of each type, use the following additional edges.
+Join two new groups abstractly if one point of the old group has a
+predecessor in both. This graph is connected. Indeed the predecessor
+groups used by any old point form a clique, and intersecting error sets
+of two old points give a common predecessor group, by following branches
+to a shared error. The cliques cover the new groups.
+Choose a spanning tree and, for each tree edge, a witnessing old point.
+At this witness create an additional source of all $q$ types. For each
+type separately root the tree at the group that received its original
+mark. Send the mark of this type from each additional source to a
+predecessor in the child group of its tree edge. These edges can have
+increments as low as $-B$. Each new group now has one mark of each type.
+
+Keep drawn edges with multiplicities. Treat all sources as separate
+copies even at the same point. An arriving mark continues by its own
+ordinary edge until it stops. Identify the $q$ ends at each stopped
+group as a single sink. Thus the resulting abstract graph consists of
+typed paths with one path of each type leaving each source and one of
+each type entering each sink. Retain the undirected component of the
+initial source. If that point was itself forced, use just its one error.
+Otherwise this component has equally many sources and sinks, say $n$
+of each, by counting paths of any fixed type. Its sinks are distinct
+forced errors. On summing the increments of the corresponding functions
+along the paths, the total is zero by cancellation at both ends.
+All paths advance by
+one time unit per step, so the total number of edges of each type is
+the sum of source times minus the sum of sink times. Denote this common
+number by $a$. Exactly $n-1$ steps of each type are additional source
+steps. Consequently
+\[
+        0\ge a-(n-1)-qB(n-1),\qquad
+        qa\le C(n-1),\quad C=q(1+qB).
+\]
+The embedded image is connected, contains the specified point, and
+has at most $C(n-1)+1$ vertices. It lies in a graph of degree at most
+$2d$. A walk traversing a spanning tree twice encodes its vertex set.
+For $n$ sinks the number of such sets is bounded by
+$(2d+1)^{2\lceil C\rceil n}$, allowing stays. There are at most
+$2^{\lceil C\rceil n+1}$ choices of the sinks in a set. Each choice of
+$n$ distinct forced errors has probability $\eps^n$. The union bound
+over $n\ge1$ is $O(\eps)$ uniformly in the initial point of the trace.
+
+\section*{2. Geodesic lines through edge midpoints}
+Write $f=2l$ or $2l+1$. In each face join midpoints of edges at
+cyclic distance $l$. Continue each segment through either endpoint
+by the half-turn about that midpoint, a symmetry of the tiling.
+The resulting complete geodesic lines will be called walls.
+They miss every vertex, and meet tiling edges only transversely at
+midpoints. There are $k=1$ walls through each edge for even $f$ and
+$k=2$ for odd $f$. Fix a vertex $o$. Let $N(x)$ count the walls
+separating $o$ and $x$. This is finite by following any edge path.
+Across an edge only its $k$ walls change separation status.
+
+We need a finite colouring such that distinct walls crossing edges
+incident with one vertex have distinct colours. Here are details of
+a reduction argument. Use the hyperboloid model with quadratic form
+$-X_0^2+X_1^2+X_2^2$. The triangle of a vertex, an edge midpoint
+and a face centre has angles $\pi/d,\pi/2,\pi/f$. It can be placed
+with algebraic coordinates by the hyperbolic cosine laws and a choice
+of coordinate axes through the vertex. Reflections in its sides have
+algebraic matrices and generate a group transitive on flags of the
+tiling, by passing to adjacent such triangles. The finitely many walls
+at $o$ have algebraic unit spacelike normals, by taking a vector
+orthogonal to their two midpoints and normalizing it.
+All walls are translates of these. Thus the generating matrices and
+initial normals have entries in a single number field, integral after
+inverting a common integer. Reduce modulo a prime ideal away from that
+integer and from one nonzero two-row minor of each pair of distinct
+initial normals. Only finitely many prime ideals are excluded.
+The reduced projective normal is a colour in a finite projective plane.
+It is well defined since a unit normal is unique up to sign and has
+nonzero reduction. The reflections are still invertible. Hence the
+distinctions at $o$ persist at every vertex.
+
+For each colour $c$ put $L_c(x)=-N_c(x)$ where $N_c$ counts separating
+walls of this colour. These sum to $-N$. An increment of $L_c$ can be
+negative only across an edge crossed by the one incident wall of colour
+$c$, if present. We bound how many such edges there can be below.
+
+A line meets the circle of edge midpoints about a given vertex at
+most twice. If a wall meets two incident edges, these edges must be
+consecutive. Indeed, the chord between the midpoints lies strictly
+inside the circle apart from its endpoints. Any intervening radial
+edge in the shorter angular sector would be crossed before its
+midpoint, which is impossible. A diameter would go through the vertex.
+For consecutive edges this chord is in their common face. Hence it is
+possible only for $f=3$. Thus each $L_c$ is nondecreasing along at
+least $d-1$ edges for $f\ge4$, and at least $d-2$ for $f=3$.
+
+\section*{3. Faces of size at least four}
+Use $L_0=N$ as the additional function. We show that at most two
+incident edges at $x$ have a wall separating $o$ and $x$. This gives
+(1), since along every other edge $N$ increases by $k$.
+
+Put $u=\pi/d$, $v=\pi/f$, and let $s$ be half the edge length. Then
+$\cosh s=\cos v/\sin u$ by the right triangle formula.
+At the midpoint of an incident edge a wall deviates from the
+perpendicular by an angle $\beta$. This angle is zero for even $f$.
+For odd $f$ it is a base angle of the triangle of the two midpoints
+and the face centre, whose angle at the centre is $\pi-v$.
+Thus $\beta<v/2$ in that case.
+Seen from $x$, the half-plane beyond the wall subtends angles at most
+$\theta$ from the direction of the edge, with
+\[
+  \tan(\theta/2)=e^{-s}\tan(\pi/4+\beta/2).
+\]
+Indeed in the disk centred at $x$ put the midpoint at $r=\tanh(s/2)$
+on the real axis. The conformal map $z\mapsto(z-r)/(1-rz)$ multiplies
+half-angle tangents on the ideal circle by $(1+r)/(1-r)=e^s$.
+In these new coordinates the two endpoints lie at absolute arguments
+$\pi/2\pm\beta$.
+
+In all cases $\theta<2u$. To check the inequality, write
+\[
+  \frac{e^{-s}}{\tan u}
+  =\frac{z}{\cos v+\sqrt{z^2-\sin^2v}},\qquad z=\cos u.
+\]
+The right side increases in $v$, and for fixed $v$ its maximum on a
+closed interval of $z>\sin v$ is at an endpoint. Its derivative has
+the sign of $\cos v-\sin^2v/\sqrt{z^2-\sin^2 v}$. Here are strict upper
+bounds on the two factors, with products less than one.
+\[
+\begin{array}{c|c|c|c|c}
+\text{case}&\max v & \text{range for }z &
+ e^{-s}/\tan u & \tan(\pi/4+\beta/2)\\\hline
+ f=4 &\pi/4&[\cos(\pi/5),1]&0.75& 1\ \text{(exact)}\\
+ f\ge5,\ d\ge4 &\pi/5&[\cos(\pi/4),1]&0.63&1.38\\
+ d=3 &\pi/7&\{1/2\}&0.45&1.26
+\end{array}
+\]
+For example these rational bounds follow by substitution using
+$3.14159<\pi<3.14160$ and the alternating sine and cosine series
+through degrees 11 and 12 with the first omitted term as error.
+If $o\ne x$, all incident edges with a separating wall have directions
+in an open arc of length $4u$ about the direction to $o$. They are
+spaced by $2u$, so there are at most two. At $o=x$ there are none.
+
+\section*{4. Triangles}
+Here $d\ge7$. We first show
+\[
+                      N(x)=2\,\mathrm{dist}(o,x).                 \tag{2}
+\]
+Follow a wall in both directions. The edges it meets are rungs of a
+strip of triangles. Between consecutive rungs the third edge is on
+one side of the wall, then on the other side at the next step, by the
+half-turn construction. On each side the endpoints of the rungs thus
+give a path, with alternate steps of length zero and one. Call the
+two paths the sides of the strip. Between any two rung indices their
+lengths differ by at most one.
+
+For clarity, every finite consecutive strip is embedded and convex.
+Glue the triangles abstractly in order along the rungs. Each new
+triangle adds a vertex, and the alternation implies that each vertex
+belongs to at most three consecutive triangles. The boundary angles
+are at most $6\pi/d<\pi$. The development into the plane is locally
+isometric onto a locally convex set, including at the boundary.
+An intrinsic shortest path in the compact disk develops to a local
+geodesic and hence to a geodesic of the hyperbolic plane. This proves
+injectivity and convexity. The assertion applies to arbitrarily long
+finite portions of the strip.
+
+Each side path is shortest in the tiling graph. In fact each wall
+through a side edge enters the incident strip triangle and crosses
+one of its two rungs. In the next triangle it is the other wall at
+that rung, distinct from the original wall. It therefore exits across
+the third edge there, on the opposite side. Convexity applied to
+larger finite strips shows that it cannot meet the first side again.
+Thus a segment of length $b$ on one side crosses $2b$ distinct walls
+and they all separate its endpoints. Any graph path between those
+endpoints needs at least $b$ steps.
+
+A shortest graph path cannot cross the original wall twice. Between
+two successive crossings it goes between endpoints of two rungs
+on one side. Including the two crossings costs at least that side
+length plus two. Substitution of the other side saves at least one.
+This argument works for every wall. A shortest path from $o$ thus
+crosses exactly the separating walls, twice as many walls as steps,
+which proves (2).
+
+The graph distance shells about $o$, except the initial singleton, are
+cycles. Each vertex of a cycle has one or two neighbours on the
+previous shell, called parents, and vertices with two parents are
+nonconsecutive. We recall a direct construction to justify all these
+facts. Start with the cycle of $d$ neighbours of $o$ and its fan of
+triangles. For each boundary edge add a common child of its endpoints.
+At a vertex with $p$ parents insert $d-p-4$ private children between
+the two common children. Join successive children around the new
+cycle and fill the resulting triangles. This completes the degree of
+the old vertex, and $d-p-4\ge1$ keeps common children apart.
+The union is a simply connected surface with exactly $d$ triangles
+at each vertex. Give each triangle the regular metric of angles
+$2\pi/d$. This is a complete hyperbolic surface. Indeed there is a
+uniform positive radius for which a ball about any point of a triangle
+is contained in the finite union of triangles meeting that triangle,
+by compactness and the fixed local stars. Cauchy sequences therefore
+converge. The complete simply connected surface is the hyperbolic
+plane, and developing its triangles yields the given regular tiling.
+The cycles are distance shells because each edge changes the index
+by at most one and every positive index has a parent.
+
+Let $I$ be the indicator of having one parent, zero at $o$. Use
+$L_0=N+I$. Every outward step increases it by at least one. A
+one-parent vertex has $d-3$ outward steps, and a two-parent vertex
+has $d-4$ outward steps plus two increasing steps along its cycle.
+All steps out of $o$ increase it. To maintain zero sum, colour the
+vertices with finitely many colours so vertices within distance two
+have different colours, using the greedy algorithm in the square of
+the graph. For each vertex colour $b$ add a separate function
+$-I(x){\bf1}_{\{\mathrm{colour}(x)=b\}}$. It decreases toward at most
+one neighbour at every vertex.
+
+The resulting finite family satisfies (1) with $B=3$ in all cases.
+Section 1 finishes the proof. \hfill$\square$
+
+\paragraph{Context.}
+D. De Gaspari, \emph{Out-of-equilibrium Systems: Stationary Measures
+and Superdiffusivity}, TU Wien, 2026, Sections 2.2 and 2.3.2.
+The use of polar functions and paths of different types follows
+the Toom contour method of J. M. Swart, R. Szab\'o and C. Toninelli,
+\emph{Peierls bounds from Toom contours}. Section 1 includes the
+specific finite trace estimate required here.
+\end{document}
