@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Om}{\Omega}
+\title{Hausdorff order of Wiener small-ball level sets\\
+\large A covering argument for Fan and Helfter, Question 5.1}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+Let $\Om$ be the space of continuous real paths on $[0,1]$ starting
+at zero, with the uniform norm. Write $W$ for Wiener measure. Use
+\[
+ \ell(f)=\liminf_{r\downarrow0}
+ \frac{\log(-\log W(B(f,r)))}{\log(1/r)},\qquad
+ h_s(t)=\exp(-t^{-s})\quad(t>0),\quad h_s(0)=0.
+\]
+The Hausdorff order $\ord_H$ is the critical exponent for Hausdorff
+measure with gauges $h_s$. The upper Hausdorff order $\ord_H^*\mu$
+is the infimum of the orders of Borel sets of full $\mu$-measure.
+
+\begin{theorem}
+For $\alpha>2$, the set $\{f\in\Om:\ell(f)\le\alpha\}$ has Hausdorff
+order at most $1+\alpha/2$. Consequently, if $W$ has local order
+$\alpha$ at $\mu$-almost every path, then $\ord_H^*\mu\le1+\alpha/2$.
+No H\"older assumption on those paths is needed.
+\end{theorem}
+
+\begin{proof}
+Fix $a>\alpha$. For a small radius $r>0$ put
+\[
+ F_r=\{f:W(B(f,r))\ge \exp(-r^{-a})\}.
+\]
+This set is Borel by integration of the indicator of the ball relation.
+The first step is to bound the number and speed of movements of size
+$4r$ by any $f\in F_r$.
+
+Starting at $t_0=0$, let $t_i$ be the first time after $t_{i-1}$ with
+$|f(t_i)-f(t_{i-1})|=4r$, stopping when no such time exists.
+Continuity and uniform continuity give a finite list, of length $m$
+after $t_0$. Write $\delta_i=t_i-t_{i-1}$ and record the sign
+$\sigma_i$ of each move. For this fixed center $f$, these times and
+signs are deterministic. If a Brownian path $B$ belongs to the ball,
+then $\sigma_i(B_{t_i}-B_{t_{i-1}})\ge 2r$ for each $i$.
+The signed increments are independent centered normal variables of
+variances $\delta_i$. The exponential normal tail bound therefore gives
+\[
+ e^{-r^{-a}}\le W(B(f,r))
+       \le \prod_{i=1}^{m}\exp(-2r^2/\delta_i).
+\]
+In particular
+\[
+ \delta_i\ge2r^{a+2},\qquad
+ m^2\le\Big(\sum_i\delta_i\Big)\Big(\sum_i1/\delta_i\Big)
+       \le \tfrac12 r^{-a-2}.
+\]
+The same count bound holds when $m=0$.
+
+For each move record only its sign and the integer
+$\lfloor t_i/r^{a+2}\rfloor$. For two paths with the same record,
+the numbers of completed moves at any given time differ by at most
+one. Indeed the recorded time bins are distinct and only the bin
+containing the observation time can be ambiguous. The last recorded
+levels, each $4r$ times a partial sum of the signs, then differ by
+at most $4r$. Each path is within $4r$ of its own last level.
+Consequently each record class has diameter at most $12r$.
+
+Put $M=\lfloor r^{-1-a/2}/\sqrt{2}\rfloor$. The number of records is
+at most
+\[
+ N_r=(M+1)\big[2(1+\lfloor r^{-a-2}\rfloor)\big]^M,
+ \qquad
+ \log N_r=O_a(r^{-1-a/2}\log(1/r)).
+\]
+These classes give covers in the path space itself. If ball covers
+are used, choose one center in each nonempty class and radius $13r$.
+
+Now put $r_j=2^{-j}$. Every $f$ with $\ell(f)\le\alpha$ belongs to
+infinitely many $F_{r_j}$. Indeed choose $\alpha<a'<a$. At arbitrarily
+small radii $u$ the negative logarithm of the ball mass is at most
+$u^{-a'}$. Rounding $u$ up to $r_j<2u$ makes the negative logarithm
+at most $2^{a'}r_j^{-a'}\le r_j^{-a}$ for sufficiently large $j$.
+
+For $s>1+a/2$ the series
+\[
+ \sum_j N_{r_j}\exp(-(26r_j)^{-s})
+\]
+converges. Every tail supplies a cover of the Borel set
+$\limsup_j F_{r_j}$ of cost tending to zero and mesh tending to zero.
+Thus this set has zero $h_s$-Hausdorff measure. It contains the entire
+lower-order sublevel set and has full measure under the hypothesis on
+$\mu$. Taking $a$ down to $\alpha$ proves both assertions.
+\end{proof}
+
+\section*{Source}
+\raggedright
+A. Fan and M. Helfter, \emph{Infinite Dimensional Multifractal
+Analysis of the Wiener measure}, \href{https://arxiv.org/abs/2512.06984v2}
+{2512.06984v2}, equations (1), (9), (10) and Question 5.1, p.~37.
+The assertion concerns the uniform norm and standard Brownian motion.
+\end{document}
