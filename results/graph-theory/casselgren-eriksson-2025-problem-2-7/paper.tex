@@ -1,0 +1,89 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries An unbounded gap between adaptable and\\[2pt]
+separation choosability}\\[6pt]
+Casselgren and Eriksson, Problem 2.7
+\end{center}
+
+\paragraph{Theorem.}
+For each prime $q$ there is a finite simple graph $G$ satisfying
+\[
+  \mathrm{ch}_{\mathrm{sep}}(G)=q+2,\qquad
+  \mathrm{ch}_{\mathrm{ad}}(G)\ge 2q+2.
+\]
+Taking $q\ge k$ gives the requested gap.
+
+\paragraph{Graph.}
+Set $r=q+1$, $s=q^2+1$ and $M=r+q$. Take a clique $U$ on
+$r$ vertices and $M^r$ disjoint copies of a clique on $s$ vertices.
+Join every vertex of $U$ to every vertex in every copy. Leave
+distinct copies nonadjacent.
+
+\paragraph{Separation upper bound.}
+Give every vertex a list of $r+1$ colors, with lists on each edge
+intersecting in at most one color. Color $U$ greedily with distinct
+colors. Consider one remaining clique and any $t$ of its vertices,
+where $1\le t\le s$. Let $d_c$ be the multiplicity of color $c$ in
+their original lists, and let $m$ be the size of their union.
+Counting incidences and pairs gives
+\[
+ \sum_c d_c=t(r+1),\qquad
+ \sum_c d_c(d_c-1)\le t(t-1).
+\]
+Cauchy--Schwarz gives
+\[
+ m\ \ge\ \frac{t(r+1)^2}{r+t}\ \ge\ r+t .
+\]
+For the last inequality, $t(r+1)^2-(r+t)^2=(t-1)(r^2-t)$
+is nonnegative since $s\le r^2$.
+Deleting all colors used on $U$ removes at most $r$ colors from
+this union. The remaining lists therefore satisfy Hall's condition.
+Choose distinct representatives and repeat independently in each
+copy. This is a proper coloring.
+
+\paragraph{Separation lower bound.}
+Instead give the vertices of $U$ pairwise disjoint lists of size
+$r$. For each of their $r^r$ possible choices of one color per vertex,
+use a distinct copy. Give one vertex there the list of the $r$
+selected colors. Fill all unused lists with private fresh colors.
+Intersections along edges have size at most one. Every coloring
+of $U$ leaves one of the designated vertices without a legal color.
+This proves the equality for separation choosability.
+
+\paragraph{Adaptable lower bound.}
+An edge with assigned color $c$ forbids the simultaneous use
+of $c$ at both ends. Now give the vertices of $U$ disjoint lists
+of size $M$. Index the copies by the $M^r$ possible selections
+$\sigma$ of one color at each vertex of $U$. Use a separate
+palette of $q^2$ colors named by the points of $\mathbb F_q^2$,
+disjoint from the lists of $U$.
+
+Inside each copy label the $s$ vertices by the $q^2$ lines
+$y=ax+b$ with $a,b\in\mathbb F_q$, and the extra line $x=0$.
+Each line has $q$ points and distinct lines have at most one
+common point. Give the vertex for line $\ell$ in copy $\sigma$
+the list
+\[
+       \{\sigma(u):u\in U\}\ \cup\ \{P:P\in\ell\}.
+\]
+It has size $r+q=M$. Assign color $\sigma(u)$ to every edge from
+$u$ to this copy. On each edge within the copy whose two lines
+intersect, assign the color of the intersection point. Assign a
+fresh color to any edge still without a color.
+
+In a proposed adaptable coloring, let $\sigma$ be its restriction
+to $U$. The edges from $U$ prevent the use of any of the $r$
+selected colors in copy $\sigma$. Its vertices must therefore
+choose points on their lines. Two vertices choosing the same
+point would violate the edge colored by that point. This would
+require $q^2+1$ distinct points from a palette of $q^2$.
+The contradiction gives $\mathrm{ch}_{\mathrm{ad}}(G)\ge M+1=2q+2$.
+\hfill$\square$
+
+\smallskip\noindent
+Source. Casselgren and Eriksson, \emph{Single conflict coloring,
+adaptable choosability and separation choosability}, Problem 2.7.
+\end{document}
