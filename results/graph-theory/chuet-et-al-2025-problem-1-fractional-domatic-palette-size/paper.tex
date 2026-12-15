@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\FD}{\operatorname{FDOM}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathbb F}
+\title{The palette size for fractional domatic number at least $5/2$}
+\author{Chuet, Demaret, La and Pirot, Problem 1 \quad / \quad 290}
+\date{}
+\begin{document}
+\maketitle
+
+A dominating $(5j:2j)$-coloring assigns a $2j$-set of colors to each
+vertex from a common palette of $5j$. Every closed neighborhood must
+contain all colors. A graph is \emph{eligible} if its fractional domatic
+number is at least $5/2$, equivalently if a random dominating set can
+give each vertex inclusion probability at most $2/5$. The latter
+equivalence follows by normalizing the weights of a fractional packing
+of dominating sets. The question asks for the least common positive
+integer $q(n)$ that works as $j$ for all eligible $n$-vertex graphs.
+
+We give an exact finite recurrence and bounds of matching order.
+The recurrence takes exponential time. The constants in the asymptotic
+bounds are not asserted to be equal.
+
+\begin{theorem}\label{main}
+For every $n\ge5$, let $h$ be the largest integer with
+$h+3\binom h2\le n$. Let $P$ be the least prime congruent to
+$3\bmod 4$ with
+\[
+ P>\sqrt{2n/3},\qquad (P+1)/4\ge45000\lceil\log_2(2n+1)\rceil .
+\]
+Then
+\[
+ \left\lceil\frac{h+1}{5}\right\rceil\le q(n)\le U(n):=(P+1)/4.
+\]
+In particular
+\[
+ \left(\sqrt{2/75}-o(1)\right)\sqrt n
+ \le q(n)\le
+ \left(1/\sqrt{24}+o(1)\right)\sqrt n .
+\]
+The recurrence below gives the exact integer, with
+$n^{O(n)}$ time and space. Also $q(n)=1$ for $5\le n\le17$ and $q(n)\ge2$ for $n\ge35$.
+\end{theorem}
+
+\section{Exact recurrence}
+
+Use the following list $\B$ from [1, Figure 2]. It consists of $C_4$,
+$K_{2,3}$, two 4-cycles sharing just one vertex, and five graphs on a
+7-cycle with vertices $0,\ldots,6$ in cyclic order. The extra edges
+for these five graphs are respectively
+\[
+ \varnothing,\quad\{25\},\quad\{03,04\},\quad
+ \{15,26\},\quad\{15,26,25\}.
+\]
+Write $b(E)=1$ when the graph $([n],E)$ has minimum degree at least
+two and no connected component is isomorphic to a graph in $\B$.
+Otherwise put $b(E)=0$. This is precisely eligibility by [1, Theorem 2]
+and the small obstructions in that paper. We also justify both
+directions in the proof below.
+
+Form a list $\mathcal L_n$ of sets $E\subseteq\binom{[n]}2$ with
+$n\le|E|\le2n$, $b(E)=1$ and $b(E\setminus\{e\})=0$ for all $e\in E$.
+For each such $E$, form a list $D_E$ of binary vectors $z$ of length
+$n$ by the tests
+\[
+ z_i+\sum_{a:ia\in E}z_a\ge1\quad(1\le i\le n).
+\]
+Write $R_E(0,x)={\bf1}_{x=0}$, taking value zero if any coordinate
+is negative. For $s\ge1$ put
+\[
+ R_E(s,x)=
+ \begin{cases}
+ 0&\text{if some coordinate lies outside }[0,s],\\
+ \max_{z\in D_E}R_E(s-1,x-z)&\text{otherwise}.
+ \end{cases}
+\]
+With $\mathbf1$ the all-ones vector, set
+$A_j=\prod_{E\in\mathcal L_n}R_E(5j,2j\mathbf1)$.
+An exact answer using only $n$ is
+\begin{equation}\label{rec}
+ \boxed{\displaystyle q(n)=1+\sum_{s=1}^{U(n)-1}
+                   \prod_{j=1}^s(1-A_j).}
+\end{equation}
+One can stop at the first $A_j=1$. No monotonicity in $j$ is needed.
+
+Indeed each color is a dominating set and the coordinate sums give
+exactly the required vertex quotas. Hence the recursion tests the
+support of a power of the dominating-set polynomial. It suffices to
+test inclusion-minimal eligible graphs since adding edges preserves
+any coloring. Every such graph occurs on the list. To see the edge
+bound, work in one component. If an edge joining two vertices of
+degree at least three is not a bridge, its deletion leaves that component
+connected of minimum degree at least two. By minimality the resulting
+component is in $\B$, and adding one edge to a listed graph gives at
+most twice its order in edges. Otherwise the edges between high-degree
+vertices form a forest, and all other edges number at most twice the
+number of degree-two vertices. Summing proves the claim.
+There are $n^{O(n)}$ sparse edge sets to test. Even direct permutation
+tests of the small components suffice. Each recursion uses at most
+$(5j+1)^{n+1}$ states with at most $2^n$ terms per state. The bounds
+proved below give the stated complexity.
+
+\section{Reduction to a subdivided multigraph}
+
+We adapt the reductions of [1, Theorem 19] to a \emph{fixed}
+integer $j$. For clarity we detail how to keep the same denominator.
+A high vertex has degree at least three. A suspended path has distinct
+high endpoints and all internal vertices of degree two. A hammock
+consists of paths of lengths two and three on the same pair of endpoints,
+with distinct internal vertices.
+
+\begin{lemma}\label{reduce}
+Fix $n$ and $j\ge1$. Suppose the required coloring exists for all graphs
+of order at most $n$ made from a loopless multigraph $H$ of minimum
+degree three and multiplicity at most two by replacing each single
+edge with a path of length two and each double edge with a hammock.
+Then all graphs of order at most $n$ passing the test $b$ have the
+required coloring.
+\end{lemma}
+
+\begin{proof}
+A connected graph on at least two vertices outside $\B$ will be
+colored with the relaxed demand of at least $4j$ colors in the closed
+neighborhood of a leaf. Other vertices need all $5j$. Take a
+counterexample with fewest edges subject to the order limit.
+A $(5:2)$ assignment scales by replacing each color with $j$ copies.
+
+Here are the small checks used in the reduction. They are included
+in \texttt{exceptions} in the accompanying file, and correspond to
+Figures 7--9 of [1].
+\begin{itemize}
+\item Every member of $\B$ permits a $(5:2)$ assignment covering all
+colors except possibly at any one specified vertex, where it covers
+at least four colors, or at least three for $C_4$.
+\item Starting from a member of $\B$, add one edge, duplicate a
+degree-two vertex with the same two neighbors, or split a vertex into
+two joined by a path of length three, assigning at least two of the
+old neighbors to each end. In each case, if the new graph passes $b$,
+it has a dominating $(5:2)$ assignment. The graphs with three internally
+disjoint paths of lengths $(3,3,4)$ or $(2,5,5)$ between two vertices
+also admit one.
+\end{itemize}
+These finite tests just assign the ten pairs of a five-element set
+to the vertices, fixing the first pair by symmetry. A partial assignment
+can be discarded if some neighborhood cannot reach its quota even
+with two new colors per unassigned vertex.
+
+At a cut vertex split into two smaller connected graphs meeting just
+there. Use minimality or the first small check. Permute colors to
+agree on the $2j$ colors at the cut. In the remaining $3j$ slots,
+the two sides together can cover all slots, since their closed
+neighborhood quotas sum to at least $7j$. The only possible exception
+is two copies of $C_4$, whose union here belongs to $\B$. Thus there
+is no cut vertex. The graph $K_2$ works with disjoint end sets, so
+the counterexample is 2-connected.
+
+Delete an edge joining high vertices if present. Minimum degree stays
+at least two and the graph stays connected. Use minimality or the
+second small check. Hence no such edge exists. Cycles other than $C_4$
+and $C_7$ work. Indeed each length is a sum of threes and fives. The
+cyclic words of pairs
+\[
+ (12,34,15),\qquad(12,34,15,23,45)
+\]
+have all colors on every three consecutive positions. They can be
+concatenated because they start with the same two pairs.
+
+A 4-cycle must now have two opposite high vertices, for otherwise it
+is the whole graph or meets the remainder at a cut vertex.
+Delete one of the twin middle vertices. The reduced graph is connected
+of minimum degree two. Copy the other twin's set on return, or use
+the duplication check. Thus there is no 4-cycle. Likewise for two
+suspended paths of length three with the same endpoints remove the
+interior of one and copy the other's colors on return. The only possible
+exception after removal is $C_7$, giving the tested $(3,3,4)$ case.
+
+For a suspended 3-path $u,x,y,v$ without a parallel 2-path, contract
+it to a vertex $w$. The endpoints have no common outside neighbor and
+are nonadjacent. The result is simple with minimum degree at least two.
+If it belongs to $\B$, use the splitting check. Otherwise color it
+by minimality, and put the set of $w$ on both $u$ and $v$.
+Among the $3j$ colors outside this set, the colors missing at $u$ and
+those missing at $v$ before coloring $x,y$ form disjoint sets, since
+$w$ was covered. Each has size at most $2j$. Indeed an outside neighbor
+of $u$ has degree two and its closed neighborhood was covered, so
+its set contains at least $j$ colors outside the set of $u$. The same
+holds at $v$. Assign the missing colors at $u$ to $x$ and those at
+$v$ to $y$. Distribute the rest of the $3j$ colors between them within
+their capacities $2j$, then fill any unused slots arbitrarily.
+This covers both internal vertices and both ends. Hence all suspended
+3-paths occur in hammocks.
+Finally remove the interior of a suspended path of length at least four.
+The remaining graph is connected, since there is no bridge, and has
+minimum degree at least two. If it is outside $\B$, extend its coloring
+as follows. The two endpoint sets can be put in $j$ disjoint groups
+of five colors with two colors at each end in each group. Indeed,
+split their intersection of size at most $2j$ into $j$ parts of sizes
+$0,1,2$ and then supply the separate colors and unused slots.
+In a group of five, any two endpoint pairs can be joined over lengths
+four, five and six with every three successive pairs covering the
+palette. The test \texttt{paths} checks the three possible intersection
+sizes. Repeating an initial triple adds three to the length, proving
+the assertion for all larger lengths.
+
+If every such removal leaves $C_7$, the two ends are at distance two
+on that cycle. Distance one would give adjacent high vertices and
+distance three an unpaired 3-path. Removing the other 5-path now
+shows the original long path also had length five. This is the tested
+$(2,5,5)$ case.
+
+The only possibilities left are the graphs of the hypothesis, by
+suppressing chains of vertices of degree two. A chain cannot return
+to its starting high vertex by 2-connectivity. This proves the lemma
+for connected graphs, and the same palette can be used on each
+component.
+\end{proof}
+
+A vertex of degree at most one precludes eligibility by the union
+bound. Every member of $\B$ except $K_{2,3}$ has domination number
+strictly greater than two fifths of its order, as can also be checked
+by listing all subsets. On $K_{2,3}$ give weight two to each vertex
+in the smaller part and one to each in the other. Every dominating set
+has weight at least three, greater than $2/5$ of the total seven.
+Thus none of these components is eligible. Conversely a common finite
+coloring gives a random dominating set by a uniform choice of one
+color, so the upper bound below and Lemma~\ref{reduce} prove the
+criterion used in the recurrence.
+
+\section{An upper bound for the reduced graphs}
+
+Let $j=(P+1)/4$ as in Theorem~\ref{main}. Fix a graph of the form
+in Lemma~\ref{reduce}. Let $B_1$ be the vertices of $H$ incident with
+a double edge and $B_0$ all other vertices of $H$. A vertex of $B_0$
+has at least three distinct neighbors in $H$. For each such vertex
+$b$ fix a set $S_b$ of three of them. Write $X_v$ for the color set
+at an original vertex $v$.
+
+\paragraph{Signed labels for $B_1$.}
+On $B_1$ retain each adjacency of $H$ with weight one for a single
+edge and two for a double edge. Add a weight-one edge between each
+pair in $S_b\cap B_1$ for every $b\in B_0$ if no edge is present.
+If $e_1,e_2$ count the edges of weights one and two in this auxiliary
+simple graph, then
+\[
+ e_1+3e_2\le n.
+\]
+Indeed each original pair within $B_1$ costs one or three subdivision
+vertices, and $\binom{a}{2}\le a$ for $0\le a\le3$ charges the added
+edges to distinct single-edge subdivisions incident with $B_0$.
+
+Every nonempty induced subgraph has a vertex of weighted degree
+less than $2P$. Otherwise, with $s$ vertices it would have weight
+$W\ge Ps$ and $s\ge P+1$. Its cost would be at least
+\[
+ \max\{Ps,\,2Ps-\tbinom s2\}.
+\]
+Indeed the cost equals twice the weight minus the number of edges.
+For $s\ge2P$ the first bound suffices, and on $[P,2P]$ the second
+is concave and at least $3P^2/2$. This contradicts $n<3P^2/2$.
+Deleting a low weighted degree vertex and coloring in reverse order
+therefore permits labels from $\{+,-\}\times\F_P$. An edge of weight
+one forbids an equal label and an edge of weight two forbids both
+signs of the same field element.
+
+\paragraph{Sets for the signed labels.}
+Use $P+1=4j$ of the $5j$ positions for the following sets.
+Index these positions by $\F_P\cup\{\infty\}$. For a label $(+,a)$
+take $\infty$ and all $x$ for which $x-a$ is a nonzero square.
+For $(-,a)$ use its complement in those $4j$ positions.
+Each set has size $2j$. Different field elements give intersection
+$j$ for all signs. To see this, the vector of signs of membership
+at finite $x$ is $\chi(x-a)-{\bf1}_{x=a}$ for the positive label,
+where $\chi$ is the quadratic character with $\chi(0)=0$.
+Its sum at finite positions is $-1$ and the inner product at finite
+positions for two different labels of positive sign is $-1$.
+Indeed $\sum_x\chi((x-a)(x-b))=-1$ by the substitution
+$(x-a)/(x-b)$, and the two correction terms cancel since
+$\chi(-1)=-1$. Adding the position $\infty$ gives orthogonality.
+Thus adjacent sets intersect in at most $j$ colors, with equality
+on every double edge.
+
+Three different signed labels have common intersection at most
+$3j/4$. Opposite labels give an empty intersection. Otherwise
+expanding the three indicators gives $j/2$ plus one eighth of the
+signed triple product sum. The absolute value of this sum is at most
+$2\sqrt P+4$ by Hasse's bound [2] for the smooth elliptic curve
+$y^2=(x-a)(x-b)(x-c)$, with at most three corrections at the roots
+and one at infinity. Our choice of $P$ ensures $2\sqrt P+4\le2j$.
+This proves the assertion and assigns the sets on $B_1$.
+
+\paragraph{Sets for $B_0$.}
+Partition all $5j$ colors arbitrarily into $j$ blocks of five.
+For each vertex of $B_0$ take two uniformly chosen distinct colors
+from each block. Use independent choices across blocks and vertices.
+For a single edge meeting $B_0$ the expected intersection of its
+two sets is $4j/5$. Define
+\[
+ M_b=\left(\bigcap_{v\in S_b}X_v\right)\setminus X_b
+ \qquad(b\in B_0).
+\]
+The following bounds follow by summing inclusion probabilities over
+the colors. Here $a=|S_b\cap B_1|$.
+\[
+ \begin{array}{c|ccc}
+ a&0,1&2&3\\\hline
+ \mathbb E|M_b|/j\ \text{at most}&0.192&0.24&0.45
+ \end{array}
+\]
+For $a=0$ the expression is $5(3/5)(2/5)^3$.
+For $a=1$ the first fixed set has size $2j$. For $a=2$ the two fixed
+sets intersect in at most $j$, and for $a=3$ the three fixed sets
+intersect in at most $3j/4$, by the added adjacencies.
+
+Each counted size is a sum of $j$ independent terms in $[0,3]$,
+one per block. Hoeffding's inequality bounds the probability it exceeds
+its stated bound by more than $0.01j$ by $\exp(-j/45000)$.
+There are at most $2n$ tests. Our choice of $j$ makes the sum of
+these probabilities smaller than one. Fix an assignment passing all
+tests.
+
+\paragraph{Filling the subdivisions.}
+For each 2-path with original ends $u,v$, first put all colors
+outside $X_u\cup X_v$ at its middle vertex. This uses
+$j+|X_u\cap X_v|$ colors. For an edge meeting $B_0$ there is room
+for at least $0.19j$ further colors. For each $b\in B_0$, distribute
+$M_b$ as evenly as possible among the three middle vertices leading
+to $S_b$. A middle vertex receiving contributions from both endpoints
+receives at most $2\lceil0.25j/3\rceil$ colors, since in this case
+$a\le2$ at both ends. With just one contribution it receives at most
+$\lceil0.46j/3\rceil$. Both fit for $j\ge100$. Fill unused slots
+arbitrarily. This covers $b$, since any color outside $X_b$ missing
+from one of the three opposite sets was already supplied.
+
+On a double edge the two endpoint sets intersect in $j$ colors.
+On its 3-path $u,x,y,v$ give $x$ the colors of $X_v\setminus X_u$
+and $y$ those of $X_u\setminus X_v$. Split the $2j$ colors outside
+the union evenly between $x$ and $y$. This covers both internal
+vertices. The parallel 2-path supplies the entire outside set at both
+endpoints, so the endpoints are covered as well. This completes the
+construction. By the prime number theorem in the fixed progression
+$3\bmod4$ [3], $P=(1+o(1))\sqrt{2n/3}$, giving the upper estimate.
+\section{Lower bound and initial values}
+
+Take $h$ original vertices and replace every edge of their complete
+graph by a hammock, as in [1, Proposition 32]. If necessary add
+vertices adjacent to the same two original vertices of a fixed pair
+until the order is $n$. The resulting graph is eligible. Indeed $h\ge2$,
+and one may give the $h$ vertices distinct positive labels in the set
+construction above with a sufficiently large prime, then fill every
+hammock as above and copy the corresponding middle set at each extra
+vertex.
+
+In any dominating $(5j:2j)$-coloring of this graph, a 2-path forces
+the intersection of its endpoint sets to have size at most $j$.
+The two internal sets of the parallel 3-path must together contain
+the complement of the intersection, so the intersection has size at
+least $j$. Thus equality holds for all original pairs.
+Subtract $(2/5)\mathbf1$ from every original incidence vector of
+length $5j$. These $h$ centered vectors have Gram matrix
+$jI+(j/5)J$, with $J$ the all-ones matrix. It has full rank, while
+the centered vectors lie in a space of dimension $5j-1$. This gives
+$5j\ge h+1$ and the claimed lower bound, including orders between
+successive complete constructions.
+For $n\ge35$ we have $h\ge5$, ruling out $j=1$ even when the
+rank bound alone would allow it. Five pairwise intersecting distinct
+pairs on five colors are impossible. A family with a common color
+has at most four pairs, and without a common color it lies in a triangle.
+
+For $5\le n\le17$ it suffices by Lemma~\ref{reduce} to color the
+reduced graphs with $j=1$. If there are $s$ original vertices then
+$n\ge s+3s/2$, since every edge counted with multiplicity costs at
+least one new vertex. Thus $s\le6$. In the underlying simple graph,
+seek a proper coloring with four labels and at most two vertices
+of each label. This is automatic for $s\le4$. For $s=5$ it suffices
+to identify one nonadjacent pair. For $s=6$ it suffices to find two
+disjoint nonedges. Otherwise all nonedges form a star or lie in a
+triangle. In the first case there is a clique of size five, and the
+sixth vertex requires at least three more edges counted with multiplicity,
+giving order at least $6+10+3$. In the second case the underlying
+graph has at least 12 edges and the order is at least 18.
+
+Assign the four labels the pairs $12,13,14,15$. Every vertex of $B_0$
+has at least three distinct neighbors, so they cannot all have the
+same label. The intersection of their sets contains only color 1,
+which is already at the vertex. Hence the 2-path middles cover all
+remaining demands. Double edges use the earlier hammock construction.
+The one case left is an underlying $K_5$. Here the order limit allows
+at most one double edge. Give the vertices $12,13,14,23,24$, putting
+the ends of a double edge first. Any four of these sets have empty
+intersection and the first two meet in one color. The same completion
+works. This proves the initial values and finishes Theorem~\ref{main}.
+\hfill$\square$
+
+\section*{References}
+\begin{enumerate}
+\item Q. Chuet, H. Demaret, H. La and F. Pirot,
+\href{https://arxiv.org/abs/2508.19617v1}{\emph{Fractional domatic
+number and minimum degree}}, 2025, especially Theorem 19,
+Lemma 18, Proposition 32 and Problem 1.
+\item A. V. Sutherland, \href{https://math.mit.edu/classes/18.783/2023/LectureNotes7.pdf}{\emph{Elliptic Curves}, Lecture 7},
+MIT 18.783, 2023, Hasse's theorem.
+\item H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number
+Theory I}, Cambridge University Press, Chapter 11, primes in arithmetic
+progressions.
+\end{enumerate}
+\end{document}
