@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries Pathwise uniqueness for the projected diffusion on a ball}\\[5pt]
+Mramor, equation (2.2) and the question after Theorem 2.1.7
+\end{center}
+
+\paragraph{Theorem.}
+Let $\gamma:[0,1]\to(0,\infty)$ and $g:[0,1]\to\R$ be Lipschitz,
+with $2g(1)\ge(n-1)\gamma(1)^2$. Write $\sigma(x)$ for the
+nonnegative square root of $I-xx^\top$. Two continuous adapted
+solutions in the closed unit ball of
+\[
+        dX=\gamma(|X|)\sigma(X)\,dB-g(|X|)X\,dt
+\]
+on the same filtered probability space with the same $n$-dimensional
+Brownian motion and initial point agree almost surely at all times.
+In particular this covers $0<g(1)/\gamma(1)^2-(n-1)/2\le\sqrt2-1$.
+
+\paragraph{Coordinates.}
+In the interior the coefficients are locally Lipschitz, including
+at zero by $\sigma(x)=I-xx^\top/(1+\sqrt{1-|x|^2})$.
+Work in a closed boundary layer $0\le Y=1-|X|^2\le b<1$
+up to the first exit of either solution. Write $U=X/|X|$,
+$r=\sqrt{1-Y}$, and use $(\widetilde Y,\widetilde U)$ for
+the second solution. The radial and tangential eigenvalues of
+$\sigma$ are $\sqrt Y$ and one. It\^o's formula gives
+\[
+ \begin{split}
+ dY &=\sqrt Y\,a(Y)U^\top dB+c(Y)\,dt,\\
+ a(Y)&=-2r\gamma(r),\qquad
+ c(Y)=2r^2 g(r)-(n-1+Y)\gamma(r)^2,\\
+ dU &=\frac{\gamma(r)}{r}(I-UU^\top)dB
+               -\frac{(n-1)\gamma(r)^2}{2r^2}U\,dt .
+ \end{split}                                                       \tag{1}
+\]
+Indeed the trace of the covariance is $\gamma(r)^2(n-1+Y)$,
+and the direction map is constant on rays with spherical
+Laplacian $-(n-1)U$. The angular coefficients in (1)
+are Lipschitz in $Y,U$ throughout the layer.
+
+If $c(0)=0$, after a boundary start the nonnegative stopped
+$Y$ stays zero by expectation and Gronwall since $|c(Y)|\le C Y$.
+The angular equation then has Lipschitz coefficients. This
+also treats the first boundary hit from the interior.
+Assume below $c(0)>0$.
+
+\section*{1. A power and its drift}
+Choose $1/2<p<1$ so close to one that
+\[
+           k(y)=p\big[c(y)-(1-p)a(y)^2/2\big]
+\]
+has $k(0)>0$. Decrease $b$ so $k\ge k_0>0$ throughout the
+layer. Both $a$ and $k$ are Lipschitz there. On any bounded
+stopped time interval we have
+\[
+ \E\int Y^{p-1}\,dt<\infty,\qquad
+ dY^p=pY^{p-1/2}a(Y)U^\top dB+k(Y)Y^{p-1}\,dt.                    \tag{2}
+\]
+All integrals in the layer are taken before stopping. To verify
+(2), apply It\^o to $(Y+\eps)^p$. The drift is
+\[
+ p(Y+\eps)^{p-1}
+ \left[c(Y)-\frac{1-p}{2}a(Y)^2\frac{Y}{Y+\eps}\right]
+                  \ge k_0(Y+\eps)^{p-1}.
+\]
+The diffusion is bounded uniformly because $p>1/2$. Taking
+expectations and using monotone convergence gives the first
+assertion, including zero time at $Y=0$. Dominated convergence
+for drifts and the It\^o isometry for diffusions give the second.
+The same proof applies to $\widetilde Y$, including starts at zero.
+
+At a fixed time abbreviate $y=Y,z=\widetilde Y$ and put
+\[
+ m=\max(y,z),\quad A=y^p-z^p,\quad S=y^p+z^p,
+\]\[
+ W=U-\widetilde U,\quad H=(A^2+|W|^2)^{1/2},\quad
+ K=1+y^{p-1}+z^{p-1}.
+\]
+We use estimates almost everywhere in time, so $y,z>0$.
+Constants can depend on the coefficients, dimension, layer
+and $p$. Write $b_D$ and $q_D$ for the drift and diffusion
+of a process $D$, using the Euclidean or Hilbert--Schmidt norm.
+For some $\kappa>0$,
+\[
+ \begin{split}
+  A b_A&\le-\kappa A^2/m+C A^2,\\
+  |q_A|&\le C\big(|A|/\sqrt m+m^{p-1/2}|W|\big),\\
+  |b_S|&\le C K,\qquad |q_S|\le C m^{p-1/2},\\
+  |b_W|+|q_W|&\le C H .
+ \end{split}                                                       \tag{3}
+\]
+For the first line assume $y\ge z$ and split the drift as
+$k(z)(y^{p-1}-z^{p-1})+(k(y)-k(z))y^{p-1}$.
+Integrating the derivatives gives
+$z^{p-1}-y^{p-1}\ge (1-p)A/(pm)$ and
+$y^{p-1}(y-z)\le A/p$. For the diffusion use
+$|y^{p-1/2}-z^{p-1/2}|\le |A|/\sqrt m$,
+by dividing by $m^{p-1/2}$ and comparing powers of $z/m$.
+Also $|y-z|\le |A|/p$ on $[0,1]$. The other two lines
+follow directly from (1)--(2). For $V=SW$, the product
+rule including the cross variation gives
+\[
+              |b_V|\le C K H,\qquad |q_V|\le C m^{p-1/2} H.        \tag{4}
+\]
+
+\section*{2. Two distance terms}
+The first term scales the angular error by $S$. Its radial
+drift will absorb a variance term from the second distance,
+which keeps control of the full angular error. Define
+\[
+ F_\eps=(A^2+|V|^2+\eps^2)^{1/2},\qquad
+ H_\eps=(A^2+|W|^2+\eps^2)^{1/2},\qquad \eps>0.
+\]
+We claim
+\[
+ \begin{split}
+ b_{F_\eps}&\le -\kappa A^2/(mF_\eps)+CKH+
+                       C\eps^2 A^2/(m F_\eps^3),\\
+ b_{H_\eps}&\le C K H+C A^2/(mH_\eps).
+ \end{split}                                                       \tag{5}
+\]
+For a norm $\sqrt{|Z|^2+\eps^2}=L$ the Hessian is
+$L^{-1}(I-ZZ^\top/L^2)$. It is positive semidefinite,
+so splitting a diffusion into its scalar and vector parts
+bounds its quadratic term by twice the sum of their separate
+quadratic terms. The drift contribution for $F_\eps$ is
+bounded by (3)--(4). Its second-order term is at most
+\[
+        \frac{|V|^2+\eps^2}{F_\eps^3}|q_A|^2+
+                        \frac{|q_V|^2}{F_\eps}.
+\]
+In the first summand the part from $A^2/m$ and $|V|^2$
+is bounded by $C|V|/m\le C m^{p-1}|W|$. Keep the part
+from $A^2/m$ and $\eps^2$ as the remainder in (5).
+All other terms are bounded by $C m^{2p-1}H^2/F_\eps
+\le C m^{p-1}H$, since $F_\eps\ge m^p H$.
+This proves the first inequality. For the second, drop the
+negative drift contribution, bound the Hessian by $1/H_\eps$
+and use (3). This proves (5).
+
+Since $F_\eps\le2H_\eps$, a fixed sufficiently small
+$\theta>0$ gives for $D_\eps=F_\eps+\theta H_\eps$
+\[
+        b_{D_\eps}\le C_1 K D_\eps+C_2 R_\eps,\qquad
+        R_\eps=\frac{\eps^2 A^2}{m F_\eps^3}.
+\]
+Here $H\le D_\eps/\theta$. The remainder tends to zero
+pointwise for $m>0$, also when $A=0$, and
+$R_\eps\le |A|/m\le m^{p-1}\le K$. Thus (2) gives
+convergence to zero in integrated expectation.
+
+\paragraph{Conclusion.}
+Start with equal states. Multiply $D_\eps$ by
+$\exp(-C_1\int K\,dt)$ with the integral stopped in the
+layer. The stochastic integral has mean zero on every
+bounded interval because the regularized norm gradients
+and the diffusion coefficients are bounded. The expected
+weighted distance is at most $(1+\theta)\eps+
+C_2\E\int R_\eps\,dt$. Letting $\eps$ decrease to zero
+gives zero distance at every fixed stopped time by Fatou's
+lemma, since the weight is strictly positive by (2).
+Continuity gives indistinguishability up to the exit.
+All estimates apply after a common stopping time with
+equal initial values by the same stopped integral argument.
+
+Use interior uniqueness until the common process enters
+$Y\le b/2$, and the layer argument until it reaches $Y=b$.
+Start in the layer when appropriate and repeat. Infinitely
+many full crossings of these two levels cannot accumulate
+in finite time by continuity. This proves pathwise uniqueness
+for all starts and all times.
+
+\paragraph{Source.}
+V. Mramor, \href{https://wrap.warwick.ac.uk/id/eprint/162640/1/WRAP_Theses_Mramor_2021.pdf}
+{Stochastic processes on curved spaces}, University of Warwick,
+2021, Section 2.1 and Theorem 2.1.7.
+\end{document}
