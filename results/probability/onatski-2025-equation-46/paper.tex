@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The Gumbel shift for Gaussian rectangular circulants}
+\author{A proof of Onatski's conjecture (46)}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Let $a_0,\ldots,a_{n-1}$ be independent real standard normals.
+Let $C_{ij}=a_{(j-i)\bmod n}$ for $0\le i<p$, $0\le j<n$, where
+$p\le n$ and $p/n\to c\in(0,1]$. For the spectral norm,
+\[
+ \PP\{\|C\|^2/p-\log(n/2)\le x\}\longrightarrow
+ \exp\{-\exp(\theta_c-x)\},\qquad
+ \theta_c=-2\sum_{h=1}^\infty\log\left(1-
+ \left(\frac{\sin(\pi ch)}{\pi ch}\right)^2\right).
+\]
+\end{theorem}
+The main step is to bound the difference from the Fourier lower bound
+in (43)--(44) of the source. We include the extreme-value argument to
+allow a varying ratio and either parity of $n$. All logarithms are natural.
+Constants can depend on $c$.
+
+\section*{Fourier representation}
+Use cyclic indices modulo $n$ and write $|h|_n$ for distance to zero.
+Set $E_j=|n^{-1/2}\sum_k a_k e^{2\pi i jk/n}|^2$, $D=\diag(E_j)$,
+and $m=\lfloor(n-1)/2\rfloor$. By orthogonality of the real sine and
+cosine vectors, $E_1,\ldots,E_m$ are independent mean-one exponentials,
+$E_{-j}=E_j$, and the remaining coefficients at $0$ and, for even $n$,
+$n/2$ are independent $\chi^2_1$ variables independent of the others.
+
+Let $u_j=p^{-1/2}(e^{2\pi i kj/n})_{0\le k<p}$ and
+$G_{ij}=u_i^*u_j=g(j-i)$. Diagonalizing the full circulant and
+restricting its rows gives
+\[
+ \lambda:=\|C\|^2/p=\left\|\sum_j E_j u_j u_j^*\right\|
+   =\|D^{1/2}G D^{1/2}\|,\qquad
+ M:=\max_j \sum_i E_i |g(i-j)|^2\le\lambda .
+\]
+The lower bound tests the first matrix on $u_j$. We prove
+$\lambda-M=o_{\PP}(1)$. Write $\ell=\log n$,
+$L=\lceil\ell^{10}\rceil$. With probability tending to one
+\begin{equation}
+ \max_j E_j\le 3\ell,\qquad \max_j E_j\ge\ell-2\log\ell .
+ \label{typical}
+\end{equation}
+These follow by the union bound and the maximum of $m$ independent
+exponentials. Also all $E_j$ within cyclic distance $3L$ of $0$ or
+the point $n/2$ are $O(\log\ell)$ simultaneously with probability
+tending to one. The latter follows from the same union bound with a
+sufficiently large constant. Distance to the latter point is understood
+on the real circle also when $n$ is odd.
+
+\section*{Enlargement and localization}
+Put $q=\lceil n/\ell^4\rceil$. Use a weight $w$ equal to one on the
+row interval $[0,p-1]$ and decreasing linearly from one to zero over
+$q$ steps beyond each end. If $p+2q\ge n$, use $w=1$ everywhere.
+Let $S=\sum_k w_k=p+O(q)$ and define
+\[
+ \tilde u_j=(\sqrt{w_k/S}\,e^{2\pi i kj/n})_{k=0}^{n-1},
+ \qquad \tilde G_{ij}=\tilde u_i^*\tilde u_j=\tilde g(j-i).
+\]
+The Gram matrices satisfy $G\preceq (S/p)\tilde G$ in positive
+semidefinite order and $\|\tilde G\|\le n/S=O(1)$ by Fourier
+orthogonality. Thus on \eqref{typical}, for $A=D^{1/2}\tilde G D^{1/2}$,
+\[
+ \lambda\le(S/p)\|A\|\le\|A\|+O(\ell^{-3}).
+\]
+The following estimates hold for $h\ne0$, $d=|h|_n$:
+\[
+ |g(h)|,\ |\tilde g(h)|\le C_1/d,\qquad
+ |\tilde g(h)|\le C_2\ell^4/d^2,\qquad
+ \sum_h\big||g(h)|^2-|\tilde g(h)|^2\big|=O(\ell^{-2}).
+\]
+For the first two use cyclic summation by parts once or twice.
+The total variations of the original and new weights are at most two,
+and the sum of absolute second differences of $w$ is at most $4/q$.
+Each difference introduces a Fourier factor of modulus
+$2|\sin(\pi h/n)|\ge4d/n$. For the last estimate, Parseval gives
+$\sum_h|g(h)-\tilde g(h)|^2
+=n\sum_k|\mathbf1_{\{0\le k<p\}}/p-w_k/S|^2=O(q/n)$.
+Both coefficient sequences have bounded $\ell^2$ norm, so
+Cauchy--Schwarz applies.
+Moreover for a fixed $\alpha<1$ and all large $n$,
+\begin{equation}
+ \max_{h\ne0}\max(|g(h)|^2,|\tilde g(h)|^2)\le\alpha .
+ \label{sep}
+\end{equation}
+Indeed, use the $C_1/d$ estimate outside a fixed range. For each
+fixed nonzero $h$, both moduli tend to $|\sin(\pi ch)/(\pi ch)|<1$.
+
+Sum over all cyclic intervals $I$ of $L$ consecutive frequencies.
+If $P_I$ denotes coordinate restriction as a diagonal projection,
+then $\bar A=L^{-1}\sum_I P_I A P_I$ has entries
+$A_{ij}(1-|i-j|_n/L)_+$. The absolute row sums of $A-\bar A$ are
+bounded on \eqref{typical} by
+\[
+ C_3 \ell^5\sum_{d\ge1}d^{-2}\min(d/L,1)
+   =O(\ell^5(1+\log L)/L)=o(1).
+\]
+As $\sum_I\|P_I v\|^2=L\|v\|^2$, this proves
+\begin{equation}
+ \lambda\le\max_I\|P_I A P_I\|+o(1). \label{local}
+\end{equation}
+
+\section*{One dominant frequency}
+A window meeting the $L$-neighborhood of $0$ or $n/2$ has norm
+$O(\log\ell)$ with high probability by the boundary estimate and
+$\|\tilde G\|=O(1)$. Each other window consists of distinct independent
+exponential variables. No independence between windows is required.
+
+Put $b=14\log\ell$, $X_i=(E_i-b)_+$. For a mean-one exponential
+and $s=1-1/\ell$,
+$\E e^{sX_i}=1+e^{-b}(\ell-1)$.
+Therefore, simultaneously over the latter windows with probability
+tending to one,
+\begin{equation}
+ S_I:=\sum_{i\in I}X_i\le\ell+4\log\ell . \label{excess}
+\end{equation}
+The probability of failure is at most
+$n\exp(-s(\ell+4\log\ell)+L e^{-b}(\ell-1))=o(1)$.
+All remaining arguments up to the distributional limit are deterministic
+on the stated high probability events.
+
+Take a maximizing window in \eqref{local}. Its norm is at least
+$\ell-O(\log\ell)$ by \eqref{typical}, since $M\ge\max E_j$.
+This norm equals the norm of $H=\sum_{i\in I}E_i\tilde u_i\tilde u_i^*$.
+Replacing $E_i$ by $X_i$ gives $B$ with
+$\|H-B\|\le b\|\tilde G\|=O(\log\ell)$. In particular
+$\|B\|\ge\ell-O(\log\ell)$. By \eqref{sep},
+\[
+ \|B\|^2\le\tr B^2\le
+ S_I^2-(1-\alpha)\left(S_I^2-\sum_{i\in I}X_i^2\right).
+\]
+Together with \eqref{excess} and $S_I\ge\|B\|$, this implies
+$S_I-\max_{i\in I}X_i=O(\log\ell)$, since
+$\sum X_i^2\le S_I\max X_i$. Choose $j$ attaining this maximum.
+Then $H=E_j u u^*+R$, with $u=\tilde u_j$,
+$E_j\ge\ell-O(\log\ell)$ and $\|R\|=O(\log\ell)$, by the excess sum
+off $j$ and the same bound on the capped terms.
+
+Write $a=u^*H u$. For a unit vector with perpendicular component
+of length $t$ relative to $u$, its Rayleigh quotient is at most
+$a+2\|R\|t-(a-\|R\|)t^2$. Maximizing over $t$ gives
+\[
+ \|H\|\le a+\frac{\|R\|^2}{a-\|R\|}
+ \le \sum_i E_i|\tilde g(i-j)|^2+O((\log\ell)^2/\ell)\le M+o(1).
+\]
+The last comparison uses \eqref{typical} and the sum of differences
+of the squared moduli. This proves $\lambda-M=o_{\PP}(1)$.
+
+\section*{Extremes of the test values}
+By reflection symmetry it suffices to maximize over $0\le j\le n/2$.
+Terms at cyclic distances greater than $L$ contribute uniformly
+$O(\ell/L)=o(1)$ on \eqref{typical}, by the $C_1/d$ bound.
+Centers within $L$ of either endpoint have truncated values
+$O(\log\ell)$ by the boundary estimate and Parseval. The remaining
+centers $J$ have truncated test values
+\[
+ Y_j=E_j+Z_j,\qquad Z_j=\sum_{1\le |h|\le L}|g(h)|^2 E_{j+h}.
+\]
+All indices used here are in $1,\ldots,m$. For some $\delta>0$,
+$\E e^{(1+\delta)Z_j}=O(1)$ by
+$(1+\delta)\alpha<1$ and the bounded sum of the coefficients.
+Also $\E e^{Z_j}\to e^{\theta_c}$ by the exponential moment product
+and dominated convergence for its logarithm, using the $O(h^{-2})$
+bound. Thus for $v=\log(n/2)+x$, independence of $E_j$ and $Z_j$ gives
+\[
+ \PP(Y_j>v)=e^{-v}\E[e^{Z_j}\mathbf1_{\{Z_j\le v\}}]
+              +\PP(Z_j>v)
+      \sim (2/n)e^{\theta_c-x}.
+\]
+
+For distinct $j,k\in J$ each coefficient in $Y_j+Y_k$ is at most
+$1+\alpha$ and the coefficient sum is bounded. Fix
+$1/2<t<1/(1+\alpha)$. The same product estimate gives
+$\PP(Y_j>v,Y_k>v)\le C_4 e^{-2tv}=O(n^{-1-\epsilon})$
+for $\epsilon=2t-1>0$. For separations greater than $2L$ the windows
+are independent.
+
+For clarity, let $N$ count exceedances on $J$. In its factorial moment
+of fixed order $k$, join a pair of centers when separated by at most
+$2L$. Tuples of isolated centers contribute
+$(1+o(1))|J|^k\PP(Y_j>v)^k\to(e^{\theta_c-x})^k$.
+For a pattern with $u$ singleton components and $w\ge1$ larger
+components there are $O_k(n^{u+w}L^{k-u-w})$ choices, by choosing
+one center per component and then its other centers along a spanning
+tree. Disjoint components use independent inputs. Their joint
+probability is $O_k(n^{-u-(1+\epsilon)w})$ by using one pair in
+each larger component. The product tends to zero.
+The factorial moments therefore give the Poisson limit of mean
+$e^{\theta_c-x}$, equivalently by the inclusion-exclusion bounds
+for $\PP(N=0)$. Removing the truncation and using the comparison
+with $\lambda$ proves the theorem. \hfill$\square$
+
+\paragraph{Source.} A. Onatski, \emph{Precise asymptotics for the norm of
+large random rectangular Toeplitz matrices},
+\href{https://arxiv.org/abs/2509.04349v1}{arXiv:2509.04349v1},
+Section 6, equations (43)--(46) and Lemma 21.
+\end{document}
