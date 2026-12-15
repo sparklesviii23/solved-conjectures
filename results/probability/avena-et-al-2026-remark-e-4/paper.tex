@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Mixing from a uniform degree-two configuration under rewiring}
+\author{A proof of the conjecture in Avena et al., Remark E.4}
+\date{}
+\begin{document}
+\maketitle
+Give each of $n\ge2$ vertices two distinguishable half-edges. Start from
+a uniform perfect matching of the $2n$ half-edges. At each step choose
+two distinct matched pairs uniformly and choose uniformly between
+the two alternative pairings of those four ends. The infinite-speed
+walk starts uniformly on the cycle of a specified vertex $v$ and
+averages its mass over each current cycle after each step.
+Cycles include loops and double edges. Let $D_t$ denote total variation
+distance from the uniform distribution on vertices, conditional on
+the matching history.
+\begin{theorem}
+For a vertex $v$ specified independently of the matching history,
+uniformly in $n$ and $t\ge1$,
+\[
+ \E D_t\le\frac{2}{t+1}+
+    \sqrt{\frac{2(3+\log(t+1))(\log 2+1/2)}{t}}.
+\]
+Thus for each fixed $\varepsilon>0$ the first time
+$\tau_n(\varepsilon)$ with $D_t\le\varepsilon$ is bounded in
+probability uniformly in $n$. In particular
+$\tau_n(\varepsilon)/n\to0$ in probability.
+\end{theorem}
+
+\paragraph{Two averaging facts.}
+The switching transition on matchings is symmetric, so the matching
+has the uniform law at each time. Write $X$ for the fraction of vertices
+in the cycle of one fixed vertex under this law. Follow that cycle
+from one of the two ends of the vertex. When $k$ distinct vertices
+have been seen and the cycle has not yet closed, exactly one of
+the $2(n-k)+1$ possible partners closes it. Thus
+\[
+ \PP(X=k/n)\le 1/n\qquad (k\le n/2).
+\]
+In particular $\PP(X<b)\le b$ for $0<b\le1/2$, and
+$\E\log(1/X)\le\log 2+1/2$ by integrating the tail.
+
+At time $s$ index the cycles by $i$ and write $x_i$ for their
+vertex fractions and $m_i$ for their walk masses. Put $z_i=m_i/x_i$.
+The expected total fraction of cycles of size fraction below $b$
+(counting their vertices) is $\PP(X<b)$. The expected number
+$N_b$ of cycles of fraction at least $b$ is at most
+\[
+ 2+\sum_{\lceil bn\rceil\le k\le n/2}1/k\le3+\log(1/b).
+\]
+Indeed the expected number of $k$-cycles is $(n/k)\PP(X=k/n)$.
+For estimates invariant under relabeling we may average the fixed
+start over a uniform vertex, by exchangeability. Conditional on the
+entire matching history, this averaging gives mean $m_i=x_i$ and
+mean $z_i=1$, since each cycle-averaging matrix is doubly stochastic.
+We use this identity only for expressions linear in the walk masses
+with coefficients determined by the matching history.
+
+\paragraph{Entropy lost at a merger.}
+Write $H_s=\sum_i x_i z_i\log z_i$, with $0\log0=0$.
+This is the relative entropy with respect to uniform and
+$H_0=\log(1/X)$ in distribution. A switch within one cycle leaves
+the vertex distribution unchanged, even if it splits the cycle.
+A switch between two cycles always merges them. If their new density
+is $z=(x_i z_i+x_j z_j)/(x_i+x_j)$, the entropy loss is at least
+\[
+ x_i(\sqrt{z_i}-\sqrt z)^2+x_j(\sqrt{z_j}-\sqrt z)^2
+ \ \ge\ h_{ij}(\sqrt{z_i}-\sqrt{z_j})^2,\qquad
+ h_{ij}=\frac{x_i x_j}{x_i+x_j}.
+\]
+The first bound follows from
+$u\log(u/z)-u+z\ge(\sqrt u-\sqrt z)^2$, by applying
+$w\log w-w+1\ge0$ to $w=\sqrt{u/z}$, with zero cases by continuity.
+The second minimizes the weighted sum of squares over the common
+center. Each cycle has as many edges as vertices. Thus the conditional
+probability of merging $i,j$ is $2n x_i x_j/(n-1)$ for $i<j$.
+With $\mathcal F_s$ the matching history, this gives
+\[
+ B_s:=\E[H_s-H_{s+1}\mid\mathcal F_s]\ge
+ \sum_{i,j} x_i x_j h_{ij}(\sqrt{z_i}-\sqrt{z_j})^2 .
+\]
+
+\paragraph{Control of total variation.}
+As $\sum_jx_j z_j=1$, the triangle inequality gives
+$2D_s\le\sum_{i,j}x_i x_j|z_i-z_j|$.
+For pairs with $x_i<b$ or $x_j<b$, use $|z_i-z_j|\le z_i+z_j$.
+Averaging over the initial vertex and then over histories bounds
+the expected contribution of these pairs by $4b$.
+For the remaining pairs, denoted by a prime on a sum, factor the
+difference into the difference and sum of square roots.
+Cauchy--Schwarz over pairs and histories bounds their expected
+contribution by
+\[
+ \sqrt{\E B_s}\,
+ \left(\E\sum_{i,j}' x_i x_j(1/x_i+1/x_j)
+                  (\sqrt{z_i}+\sqrt{z_j})^2\right)^{1/2}
+ \le\sqrt{8\,\E B_s\,\E N_b}.
+\]
+For the last inequality bound the square by $2(z_i+z_j)$ and use
+the conditional average over starting vertices. The remaining sum
+of $x_i+x_j$ is at most $2N_b$. The bound for $\E B_s$ is used
+after taking expectation, so no independence from $N_b$ is needed.
+
+Averaging on a partition contracts total variation to uniform.
+Average the bounds on $\E D_s$ over $0\le s<t$ and use
+$\sum_{s<t}\E B_s\le\E H_0$. Cauchy--Schwarz gives
+\[
+ \E D_t\le 2b+\sqrt{2(3+\log(1/b))\,\E H_0/t}.
+\]
+Take $b=1/(t+1)$. The mixing assertions follow by Markov's inequality
+and monotonicity of $D_t$. In particular the profile tends to zero
+uniformly on scaled times $u\ge u_0$ for every $u_0>0$ in probability.
+\hfill$\square$
+
+\paragraph{Scope.}
+The fixed-start convention matters. If a starting loop can be selected
+after seeing the matching, it remains isolated until one of its edges
+is selected. The number of initial loops has mean $n/(2n-1)$ and
+second factorial moment $n(n-1)/((2n-1)(2n-3))$, so a loop is present
+with probability bounded away from zero. A selected loop is untouched
+for $\lfloor un\rfloor$ steps with probability
+$(1-2/n)^{\lfloor un\rfloor}\to e^{-2u}$. Thus the analogous
+worst-start statement fails.
+
+\paragraph{Source.} L. Avena, R. van der Hofstad, F. den Hollander and
+O. Nagy, \emph{Mixing of fast random walks on dynamic random permutations},
+\href{https://doi.org/10.1007/s00440-025-01375-8}{Probability Theory
+and Related Fields 194 (2026)}, Definitions E.1--E.2, Theorem E.3
+and Remark E.4.
+\end{document}
