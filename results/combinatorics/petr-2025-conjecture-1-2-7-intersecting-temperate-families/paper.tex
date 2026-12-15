@@ -1,0 +1,721 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\W}{\mathcal W}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\cp}[1]{\overline{#1}}
+\newcommand{\EF}{\E_{\!f}}
+\title{Intersecting temperate families on an even ground set\\
+\large The exact maximum for all sufficiently large ground sets\\
+and a bound with a rank restriction for every size}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\F$ be an intersecting family of subsets of $[2k]$. Suppose each $A\in\F$
+contains at most $|A|$ proper members of $\F$. The size bound in Jan Petr's
+Conjecture 1.2.7 holds for all sufficiently large $k$. It also holds without restrictions for $k=2,3$, and for every
+$k\ge2$ if the members have size at least $k$. The latter result includes the
+three-rank question on page 48 of the thesis. The proof uses two steps of
+averaging on the subset lattice. A count on a chain and its reverse treats the
+ranks outside the middle. This argument does not give a checked cutoff for
+the unrestricted assertion.
+\end{abstract}
+
+\section{Statements and notation}
+Put $N_i=\bin{2k}{i}$. A family satisfying the proper-subset condition
+in the abstract is called temperate. Use $\F_i$ for its members of size $i$.
+The complement of $A$ in $[2k]$ is $\cp A$. Intersecting means that
+any two different members meet.
+\begin{theorem}\label{main}
+The maximum size of an intersecting temperate family on $[2k]$ is
+\[
+             \frac12 N_k+N_{k+1}+\bin{2k-1}{k+2}                         \tag{1}
+\]
+for $k=2,3$ and for all sufficiently large $k$.
+\end{theorem}
+\begin{theorem}\label{cut}
+If every member must have size at least $k$, the maximum is (1) for every
+$k\ge2$.
+\end{theorem}
+The lower bound in each case is the lightning of \cite{P}. Take all $k$-sets
+containing 1, all $(k+1)$-sets and all $(k+2)$-sets avoiding 1. The $k$-sets
+meet at 1. Every other required intersection follows by size. A selected
+$(k+2)$-set contains exactly its $k+2$ immediate predecessors from the
+family, and a $(k+1)$-set has at most $k+1$ selected predecessors.
+Throughout, a set is selected if it belongs to $\F$.
+
+All ranks carry the uniform probability measure. A uniform chain is obtained
+by taking the successive prefixes of a uniform permutation. Averages
+on incident ranks use this coupling. Write $D,X,U$ for sets at ranks
+$k,k+1,k+2$, respectively. Set
+\[
+ f=\ind_{\F_k},\quad s=\E f\le\tfrac12,\quad
+ g(U)=\E(f(D)\mid U),\quad
+ a=\frac{k}{k+2},\quad \lambda=\frac{k-2}{k+2}=2a-1.
+\]
+Complementary pairs give the bound on $s$. Define
+\[
+        T=as-\E g^2,\qquad
+        B=\frac{N_{k+1}}{N_{k+2}}=\frac{k+2}{k-1},\qquad
+        C=\frac{N_k}{N_{k+2}}=\frac{k+1}{a(k-1)} .
+\]
+In particular $C-1/a=2/(a(k-1))$.
+
+\section{Two averaging steps}
+For a function at rank $t$ let $P_t$ average it over the $t$-subsets of a
+$(t+1)$-set. Its adjoint $P_t^*$ averages in the other direction.
+At rank $k$, let $J$ average over the $k^2$ neighbors obtained by exchanging
+one point. Put $P=P_{k+1}P_k$.
+\begin{lemma}\label{spec}
+There is an orthogonal decomposition at rank $k$ with indices $0\le i\le k$.
+For $l_i=i(2k+1-i)$ the eigenvalues on part $i$ are
+\[
+\begin{array}{c|c}
+ I-J&l_i/k^2\\
+ P_k^*P_k & \sigma_i=1-l_i/(k(k+1))\\
+ P^*P&\lambda_i=\sigma_i(1-l_i/((k+2)(k-1))).
+\end{array}
+\]
+Part zero consists of constants. The sum of parts zero and one consists of
+affine functions of the membership indicators. Complementation preserves
+each part. In particular $\lambda_1=\lambda$, and
+\[
+          T\ge \frac{2s(1-2s)}{k+2}\ge 0.                              \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Counting one-point exchanges gives
+\[
+ P_t^*P_t=c_t I+(1-c_t)P_{t-1}P_{t-1}^*,\qquad
+ c_t=\frac{2k-2t}{(t+1)(2k-t)} .
+\]
+Start at rank zero. At each rank $t\le k$ take the images of the preceding
+parts and put the orthogonal complement in part $t$. The displayed identity
+gives the eigenvalues $1-l_i/((t+1)(2k-t))$ by induction, including $c_t$
+on the new part. All the preceding eigenvalues are positive before rank $k$,
+so there is no loss there. The image of rank one together with constants
+gives exactly the affine functions. At rank $k$ one also has
+$P_k^*P_k=(I+kJ)/(k+1)$. The same identity at $t=k+1$ gives the last
+line of the table after multiplication on both sides by the adjacent
+operators. On the kernel of $P_k$ this product vanishes. Complementation
+commutes with $J$, whose listed eigenvalues are distinct.
+For $i\ge1$ the maximum of $\lambda_i$ is $\lambda_1$, since the two
+factors decrease down to zero and the last product is zero. Thus
+$\E g^2\le s^2+\lambda s(1-s)$, which gives (2).
+\end{proof}
+
+\section{The rank restriction}
+\begin{proof}[Proof of Theorem \ref{cut}]
+Let $w(U)=2g(U)/a-g(U)^2/a^2$. Then $w\le1$ and $\E w\ge s/a$.
+On a uniform chain consider
+\[
+      w(U)+B\ind_{\{X\in\F\}}+
+          \#\{\text{selected chain sets of size at least }k+2\}.
+\]
+Its expectation is at most $1+B$. This is pointwise if the last count
+is zero. Otherwise condition on the largest selected chain set $A$, of
+size $m\ge k+2$. The chain below $A$ is still uniform. The top contributes
+one. Using $w\le2g/a$, the remaining contributions per proper selected
+subset of size $k,k+1$ or $j\ge k+2$ are bounded respectively by
+\[
+       \frac{2}{a\bin{m}{k}},\qquad
+       \frac{B}{\bin{m}{k+1}},\qquad \frac{1}{\bin{m}{j}}.
+\]
+Each is at most $B/m$. For the first bound $m/\bin{m}{k}$ is largest at
+$k+2$ and $4(k-1)\le k(k+1)$. There are at most $m$ proper selected
+subsets. This proves the expectation bound.
+
+As $N_j\le N_{k+2}$ for $j\ge k+2$, division of the family size by
+$N_{k+2}$ gives at most $1+B+(C-1/a)s$. Substitution of $s=1/2$
+gives (1).
+\end{proof}
+\subsection*{Two small unrestricted cases}
+For $k=2$ the target is seven. If the full set belongs to the family,
+temperateness gives at most five members. Otherwise complementary pairs
+give at most seven, since a family containing the empty set has size at
+most one.
+
+For $k=3$ the target is 26. The full set would allow at most seven
+members. Without it, ranks two through four contribute at most
+$15+10=25$ by complementary pairs. There is at most one singleton.
+If a singleton and a five-set both occur, the members inside the
+five-set number at most six. All others must contain both the singleton
+point and the point outside the five-set. There are at most 16 such
+sets. With at least three five-sets, fix three of them. At most 18
+members are inside one of the three. All others contain the three
+omitted points, giving at most eight more. With exactly two five-sets,
+at most 12 members are inside one of them. Of the 16 sets containing
+both omitted points, the full set and the four other five-sets are
+absent. This proves the claim in every case.
+
+\section{Setup for the unrestricted problem}
+Suppose Theorem \ref{main} fails along a sequence $k\to\infty$.
+For each such $k$ choose a largest counterexample and, subject to that,
+maximize the sum of its members' sizes. All asymptotic estimates below
+refer to this sequence. A bound $O(T/k)$ means at most a fixed constant
+times $T/k$ in absolute value, including when $T=0$.
+
+Every interval between two selected sets lies in $\F$. Indeed, if
+$L\subsetneq D'\subsetneq A$ with $L,A$ selected, $D'$ absent and
+$|D'|=|A|-1$, replace $L$ by $D'$. The number of proper selected subsets
+cannot increase for any retained member. At $D'$ there are at most
+$|A|-1$ after removal of $L$. Intersection is preserved and the sum of
+sizes increases. Descending in the interval proves the claim. This uses
+the bubbling-up argument in \cite[Lemma 3.2.2]{P}. In particular
+$2^{|A|-|L|}\le |A|+1$ for any selected $L\subseteq A$.
+
+Let $\Y=\F_{k-1}$. A missing $(k+1)$-set $X$ is of exactly one of three types.
+\begin{itemize}
+\item Its complement belongs to $\Y$.
+\item It has no selected subset and its complement does not belong to $\Y$.
+Write $\W$ for this class.
+\item It contains a selected subset. Write $\J$ for this class.
+\end{itemize}
+The classes are disjoint by intersection. Use $y,w,j$ for the three
+densities, so the two ranks $k-1,k+1$ together contribute $B(1-w-j)$
+in units of $N_{k+2}$. Let
+\[
+  h(U)=\ind_{\{\exists A\in\F,\ U\subseteq A\}},\quad
+  M=\bin{k+2}{2},\quad e(U)=M g(U),\quad u=\E[hg].
+\]
+If $h=1$ and $U$ is missing, it has no selected subset, by the interval
+property. If $U$ is selected, at least $e(U)$ immediate predecessors
+are missing, by temperateness. None of these can contain a selected
+subset. In both cases $e(U)\le k+2$ on $h=1$, and hence
+\[
+                        u\le\frac{2}{k+1}(w+y).                      \tag{3}
+\]
+
+A $k$-set is called a hole if neither it nor its complement is selected.
+Write $\ell=1-f-f\circ\mathrm{comp}$ for its indicator, $\theta=1-2s$
+for its density and $\rho=P\ell$. Put $v=f-f\circ\mathrm{comp}$. The
+even and odd parts under complementation are orthogonal and remain
+orthogonal after applying $P$, by Lemma \ref{spec}. Expanding
+$2g=1-\rho+Pv$ gives
+\[
+  4T=\E\rho(1-\rho)+\lambda\|v\|_2^2-\|Pv\|_2^2.                      \tag{4}
+\]
+Both terms on the right, grouping the last two together, are nonnegative.
+Define the nonnegative quantities
+\[
+  R=\E(g-a(1-h))^2,\qquad
+  R_*=\E\big[(g-a(1-h))^2-a^2(1-h)\rho^2\big]_+ ,
+\]
+where $[x]_+=\max(x,0)$. Direct expansion gives
+\[
+ a^2\big(\E h-(1-s/a)\big)=2au-T-R.                                  \tag{5}
+\]
+Since $g+\rho\le1$, one has $a-g\ge a\rho-(1-a)g$. Consequently
+\[
+ R_*\le R-a^2\E[(1-h)\rho^2]+O(T/k),                                 \tag{6}
+\]
+using $\E\rho g\le\E\rho(1-\rho)\le4T$. This estimate will keep track
+of the cost of the small ranks.
+
+\section{Counting the ranks outside the middle}
+For each $X$ let $m_X$ denote the number of $\Y$-sets it contains and
+put $Y_X=m_X/\bin{k+1}{2}$. Use $W_X$ for the fraction of its
+$(k-1)$-subsets whose complements belong to $\W$.
+Thus $\E Y_X=y$, $\E W_X=w$ and $Y_X+W_X\le1$. Define
+\[
+ A_0=\Prob(X\in\F,\ m_X\ge2),\qquad
+ \eta=\E[\ind_{\{X\in\F,\ m_X\ge2\}}Y_X^2].
+\]
+Certainly $Y_X\le2/k$ on selected $X$ and it vanishes on missing
+$X\notin\J$. Write $Z$ for the contribution in units of $N_{k+2}$
+of all selected ranks outside $\{k-1,k,k+1\}$, and $r=(k-2)/(k+3)$.
+\begin{lemma}\label{tails}
+Along the sequence of counterexamples,
+\begin{align*}
+ Z\le {}&\E h+\E[(1-h)\rho^2]\\
+        &+r(1+2/k+O(k^{-2}))w+(r+(2+o(1))/k)j\\
+        &+O\big(\eta+w/k^2+(A_0+\theta)/k^2\big).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+A pair estimate will be useful twice. On $n$ points, suppose a fraction $z$
+of all pairs are marked. Two uniform ordered disjoint pairs are both
+marked with probability at most $z^2+O(z/n^2)$. In fact, if there are $m$
+marked edges with degrees $d_i$, the number of ordered disjoint marked
+pairs is $m^2+m-\sum_i d_i^2\le m^2(1-4/n)+m$. Divide by
+$\bin n2\bin{n-2}2$, or equivalently by the same polynomial
+$m^2(1-4/n)+m$ at $m=\bin n2$.
+
+Use a uniform permutation. Count high sets of size at least $k+2$ on
+the forward chain and low sets of size at most $k-2$ on the chain of
+prefixes in reverse order. A selected rank $i$ has weight $N_i/N_{k+2}$.
+The expected sum of weights is $Z$. In this proof, $K,Q,D,X,U$ denote
+the \emph{reverse} chain members of sizes $k-2,k-1,k,k+1,k+2$.
+
+\subsection*{High ranks}
+One unit on chains with a high member costs at most $\E h$, using the
+forward rank $k+2$. If the largest high member is $A$ of size $m\ge k+3$,
+let $b_A$ count its selected $(k+1)$-subsets. Conditional on $A$ being
+the largest selected set of the forward chain, the chain inside $A$ is
+uniform. The top has weight at most $r$. Each proper high subset contributes
+at most $1/m$ in expectation and there are at most $m-b_A$ of them.
+The expected excess above one is thus at most $r-b_A/m$.
+
+For a comparison, let $K_0$ be the reverse set of size $k-3$.
+Split the four elements of $X\setminus K_0$ in order into two pairs,
+and adjoin each pair to $K_0$. The first result is $Q$. The complements
+of these two results are $(k+1)$-subsets of $A$, each uniform in $A$
+under the conditioning just used. This follows by permuting the $m$
+elements of $A$, with the order outside it fixed. Both complements
+are missing with probability at least $1-2b_A/\bin{m}{k+1}$.
+Since $2r/\bin{m}{k+1}\le1/m$, the expected excess is bounded by $r$
+times that probability. Every missing subset of $A$ has no selected
+subset. Thus each of the two results must be in $\Y$ or have complement
+in $\W$. If the largest high member has size $k+2$, there is no excess.
+
+Remove the top conditioning and retain just this necessary two-pair event.
+Conditional on $X$ the deleted pairs are uniform and disjoint. On
+$X\notin\J$ the event has probability at most
+\[
+    (Y_X+W_X)^2+O((Y_X+W_X)/k^2)
+    \le (1+2/k)W_X+Y_X^2+O((Y_X+W_X)/k^2).
+\]
+Here $Y_X\le2/k$. If $m_X\ge2$, the term $Y_X/k^2$ is $O(Y_X^2)$.
+If $m_X=1$, the two distinct results cannot both belong to $\Y$.
+The probability of two $\W$ complements is at most $W_X$.
+The probability of a mixed pair of types is at most
+$2W_X/\bin{k-1}{2}$, by exposing the $\W$ complement first in either
+order. Thus this case costs at most $(1+O(k^{-2}))W_X$. On $X\in\J$ retain only the requirement on the
+first result $Q$. This costs $W_X+\Prob(Q\in\Y\mid X)$. After
+averaging, the high contribution is at most
+\[
+ \E h+r(1+2/k)w+r\Prob(X\in\J,\ Q\in\Y)
+   +O\big(\eta+w/k^2\big).                \tag{7}
+\]
+
+\subsection*{Low ranks}
+If $X$ is selected and contains any low member, the interval property
+gives at least three $\Y$-subsets. All low members in $X$ have size
+at least $k+1-\log_2(k+2)$ and at most $k-2$. Each has conditional
+probability at most $1/\bin{k+1}{3}$ on this chain for large $k$.
+Temperateness gives total cost $O(A_0/k^2)$. A missing $X$ containing
+any low member belongs to $\J$.
+
+For $X\in\J$ and $D$ selected, put $p_D=\Prob(Q\in\Y\mid D)$.
+At most $k(1-p_D)$ low members lie in $D$, since its other proper
+members already include $kp_D$ sets. The conditional expected low
+weight is at most $k(1-p_D)/\bin k2$ by the interval property.
+Even twice this is at most $r(1-p_D)$ for large $k$.
+
+Suppose $X\in\J$ and $D$ is missing. Reserve the largest low chain
+member, if present, for a separate count. If $Q$ is selected, all
+remaining low chain members have size at most $k-3$. Their conditional
+expected weight is at most $(k-1)/\bin{k-1}{2}$ by the same argument
+inside $Q$. If $Q$ is absent, allow $r$ for the second low member.
+For any further ones condition on the largest low member of size $m$.
+They have size at most $m-2$. If $m\ge k-k^{3/4}$, their expected
+weight is at most $m/\bin m2=(2+o(1))/k$. For smaller $m$ all
+weights are exponentially small in $\sqrt{k}$, by the product of the
+successive binomial coefficient ratios. There are at most $2k+1$ ranks. These conditionings fix only the chain above the set used to
+bound its subsets.
+
+It remains to pay for the reserved member $L\subseteq K$ when $D$
+is missing and $X\in\J$. Now $D$ is a hole, since $\cp D$ misses $L$.
+Also $h(U)=0$, since a selected superset of $U$ would force $D$ into
+the family. In the reverse chain replace $D$ by
+$D'=K\cup(U\setminus D)$. This is an exchange of two successive
+two-point blocks, and preserves uniformity of the permutation.
+It keeps $K$ and $L$. If $D'$ is selected, the probability of such a low hit has the same bounds
+as the preceding counts for selected $D$ or selected $X$, since those
+bounds used weights at most one and counted all hits. Thus the
+second copy already allowed above, plus $O(A_0/k^2)$, suffices.
+If $D'$ is absent it too is a hole. Conditional on $U$, the two deleted
+pairs are uniform and disjoint. The pair estimate gives the bound
+$\E[(1-h)\rho^2]+O(\theta/k^2)$ for this event.
+
+The low contribution is therefore bounded above by
+\[
+ r\Prob(X\in\J,\ Q\notin\Y)+(2+o(1))j/k+
+       \E[(1-h)\rho^2]+O((A_0+\theta)/k^2).
+\]
+Adding (7) proves the lemma.
+\end{proof}
+\section{Consequences of a strict excess}
+The size divided by $N_{k+2}$ is $Cs+B(1-w-j)+Z$. It exceeds
+$B+1+(C-1/a)/2$ by assumption. Apply Lemma \ref{tails} and
+(5)--(6). Since $B=1+3/k+O(k^{-2})$ and $r=1-5/k+O(k^{-2})$, this gives
+\[
+ T+R_*+\frac{6+o(1)}{k}(w+j)+\frac{a\theta}{k-1}
+  <2au+O\left(\frac{T}{k}+\eta+\frac{A_0+\theta}{k^2}\right).          \tag{8}
+\]
+For an initial estimate use $\eta\le4/k^2$, $A_0\le1$ and
+$y\le j+2/k$. By (3) the right side is at most
+$4(w+j)/k+O(T/k+k^{-2})$. Hence
+\[
+ T+R_*+(w+j+\theta)/k=O(k^{-2}),\qquad s\longrightarrow 1/2.          \tag{9}
+\]
+In particular $\theta=O(kT)$ by (2).
+
+The next step removes the additive $O(k^{-2})$ error. It matters even if
+the excess over (1) is only one set.
+\begin{lemma}\label{close}
+There is a coordinate indicator $f_0(D)=\ind_{\{i\in D\}}$ or its
+complement such that, for $z=f-f_0$,
+\[
+           V=\E\Var(z(D)\mid X)=O(T).
+\]
+\end{lemma}
+\begin{proof}
+Write $f_{(i)}$ for the orthogonal parts in Lemma \ref{spec}. The exact
+spectral expression is
+\[
+ T=\frac{2s(1-2s)}{k+2}+\sum_{i\ge2}(\lambda-\lambda_i)\|f_{(i)}\|_2^2.
+\]
+The gap $\lambda-\lambda_2$ is of
+order $1/k$. Thus the squared norm off constants and linear functions
+is $O(kT)=o(1)$.
+
+For clarity, the Boolean rounding step is given here. Write $n=2k$ and
+$\epsilon_i=2\ind_{\{i\in D\}}-1$. The mean-zero linear projection
+of $2f-1$ has form $L=\sum c_i\epsilon_i$ with $\sum c_i=0$.
+Its squared norm is $n\sum c_i^2/(n-1)$ and tends to one. The sixth
+moments are bounded. Indeed, generate the signs by a uniform pairing of
+the coordinates and put independent opposite signs on each pair.
+Conditional on the pairing, $L$ is a sum of independent signed differences
+of coefficients, with sum of squares at most $2\sum c_i^2$. Expanding
+the sixth moment bounds it by 15 times the cube of this sum of squares.
+As $L-(2f-1)$ tends to zero in $L^2$, it also tends to zero in $L^4$
+by interpolation. Thus $\E L^4\to1$.
+
+For different indices the two-sign expectation is $-1/(n-1)$, and
+the four-sign expectation is $3/((n-1)(n-3))$. These follow successively
+by multiplying $\sum\epsilon_i=0$ by one or three distinct signs and
+taking expectations. Consequently
+\[
+       \E L^4=3\Big(\sum c_i^2\Big)^2-2\sum c_i^4+O(1/n).
+\]
+In this expansion the sums of monomials with exponent patterns $(3,1)$,
+$(2,1,1)$ and $(1,1,1,1)$ are bounded, since $\sum c_i=0$.
+For example, for fixed $i$ the sum of $c_jc_l$ over distinct $j,l$
+outside $i$ is $2c_i^2-\sum c_j^2$, with ordered pairs. The last pattern
+then follows by expanding $(\sum c_i)^4$. It follows that
+$\sum c_i^4\to1$ and $\max c_i^2\to1$. Therefore $f$ differs from
+a coordinate or its complement on a set of measure $\mu=o(1)$.
+
+For this choice of $f_0$, the squared norm of the affine projection
+of $z$ is $O(\mu^{3/2})$. Indeed any unit affine function has bounded
+fourth moment by the pairing argument, so its inner product with $z$
+is $O(\mu^{3/4})$ by H\"older's inequality. Since $\|z\|_2^2=\mu$,
+the higher parts give $\mu=O(kT)$. Finally
+$V=\sum_{i\ge1}(1-\sigma_i)\|z_i\|_2^2$. The linear part contributes
+$O(\mu/k)$. For $i\ge2$, $1-\sigma_i=O(\lambda-\lambda_i)$ uniformly.
+For example $\lambda_i\le\sigma_i$, and when $1-\sigma_i<8/k$
+one can instead use the gap at $i=2$. This proves the claim.
+\end{proof}
+
+Represent the $\Y$-subsets of a selected $X$ by the pairs deleted from
+$X$. Let $d_X$ count missing $k$-subsets, and let $v_X$ count nonisolated
+vertices in this graph. By the interval property and temperateness,
+\[
+              v_X\le k+1-d_X,\qquad m_X\le d_X.                        \tag{10}
+\]
+If $m_X\ge2$, both the number of selected $k$-subsets and the number
+of missing ones are at least two. The coordinate or its complement is
+constant on these subsets except possibly at one of them. Discarding
+that exception shows that
+\[
+         \Var(z(D)\mid X)\ \ge\ c\,\min(v_X,m_X)/k                     \tag{11}
+\]
+for an absolute $c>0$. Indeed the variance is half the mean squared
+difference of two independent samples. Use pairs where $f$ differs
+and $f_0$ is constant. Since $m_X\le k+1$ and
+$m_X\le\bin{v_X}{2}$, (11) gives
+\[
+  A_0=O(kT),\quad
+  \E[\ind_{\{X\in\F,\ m_X\ge2\}}Y_X]=O(T/\sqrt k),\quad
+  \eta=O(T/k^{3/2}).
+\]
+Thus (8) simplifies to
+\[
+ T+R_*+\frac{6+o(1)}{k}(w+j)+\frac{a\theta}{k-1}
+                      < 2au+O(T/k).                                  \tag{12}
+\]
+
+\section{Restricting the count of selected pairs of ranks}
+For $Q\in\Y$ let $m(Q)$ be the number of points $x$ outside $Q$ such
+that $Q\cup\{x\}$ contains a second member of $\Y$. Call these points
+marked for $Q$. For a fixed integer $L$ to be chosen, call $Q$ good
+if $m(Q)\le L$. All densities of exceptional $Q$ below are measured
+in the entire rank $k-1$.
+
+\begin{lemma}\label{exception}
+For a sufficiently large fixed $L$ and all sufficiently large $k$, the
+density of members of $\Y$ that are not good is at most $1.1j+O(T)$.
+Moreover, the probability for a uniform incident pair $Q\subset X$
+that $Q$ is good and both extra points are marked is $O((j+T)/k^2)$.
+\end{lemma}
+\begin{proof}
+For a uniform incident pair $Q\subset X$, the event that $Q\in\Y$
+and exactly one extra point is marked has probability $O((j+T)/k)$.
+To see this, condition on $X$. In the graph of deleted pairs the edge
+for $Q$ has precisely one endpoint of degree one. There are at most
+$\min(v_X,m_X)$ such edges and at least two edges if any qualify.
+Use (11) on selected $X$. On $X\in\J$ use at most $k+1$ such edges.
+All other missing $X$ have none. The probability of two marked points
+with $Q\in\Y$ is at most $j+O(T/\sqrt k)$ by the preceding estimates.
+
+Fix a small $\varepsilon>0$. If $m(Q)\ge(1-\varepsilon)(k+1)$,
+the conditional probability of two marked points is at least
+$(1-\varepsilon)^2-o(1)$. Choose $\varepsilon$ so that the reciprocal
+is less than $1.05$ for large $k$. For
+$L<m(Q)<(1-\varepsilon)(k+1)$ the conditional probability of exactly
+one marked point is at least $\varepsilon L/(k+1)$. The estimate for
+that event, with $L$ now fixed sufficiently large, bounds the additional
+density by $0.05j+O(T)$. For good $Q$ the ratio of the two-mark probability
+to the one-mark probability is at most $L/(2(k+1-L))$ when the latter
+is positive. It is zero in both counts when there are no marks.
+This proves both assertions.
+\end{proof}
+
+Let $n(U)$ count the good $(k-1)$-sets of the form $\cp U\cup\{i\}$
+for $i\in U$. If $n(U)>0$ then $n(U)\le L+1$, since each other such
+set supplies a different mark. Define $H(U)$ to be one when
+\[
+  h(U)=1,\qquad 1\le e(U)\le5n(U),\qquad \rho(U)\le\tfrac12,
+\]
+and zero otherwise. In particular $e(U)\le 5(L+1)$ on $H=1$.
+Write $u_0=\E Hg$. If $h=1$ and $e>5n$, at least $4e/5$ immediate
+predecessors are in $\W$ or have exceptional complement. The average
+contribution to $u$ from these $U$ is at most
+$\frac{5}{4}\frac{2}{k+1}(w+1.1j+O(T))$. For the remaining positive
+$e$ excluded by $\rho>1/2$, it is at most $10(L+1)\theta/M=O(T/k)$.
+Consequently
+\[
+  2a(u-u_0)\le (5w+5.5j)/k+O(T/k).
+\]
+For all large $k$, (12) now implies
+\[
+      T+R_*+0.4(w+j)/k+\frac{a\theta}{k-1}
+                        < 2a u_0+O(T/k).                             \tag{13}
+\]
+\section{An estimate using exchanges of one point}
+For a function $b$ on rank $k$ put $\EF b=\E[f(D)b(D)]$, without
+renormalizing the measure. For each selected $D$ write $E=\cp D$ and set
+\[
+ q(D)=\Prob(H(U)=1\mid D),\quad b(D)=Jf(E),\quad d(D)=1-Jf(D).
+\]
+Here and below the notation $Jf$ uses the averaging operator, whereas
+$\J$ is the class of missing sets. One has $d\ge b$ by intersection
+and $u_0=\EF q$.
+
+\begin{lemma}\label{gradient}
+The following estimates hold with constants independent of $k$.
+\[
+      \EF\sqrt q=O(T),\qquad \EF(q-b^2)_+=O(T/k),\qquad
+      T\ge 2u_0+\tfrac14\E\rho(1-\rho)-O(T/k).
+\]
+\end{lemma}
+\begin{proof}
+Put $t=\bin k2$. For a selected $D$ mark the $tq$ pairs $I$ in $E$
+such that $H(D\cup I)=1$. If there are $r_D$ active points, then
+$\bin{r_D}2\ge tq$. For each active $i$ the set $X=D\cup\{i\}$
+has at most $5(L+1)$ selected $k$-subsets, by using a marked pair
+containing $i$. Except possibly for the point defining $f_0$, the
+difference between $f_0(D)$ and its mean over the $k$-subsets of $X$
+has absolute value at most $1/(k+1)$. Indeed deleting a uniform
+point of $X$ changes the coordinate of interest only when that point
+is the coordinate. Thus
+\[
+      z(D)-\E(z\mid X)\ge 1-\frac{5(L+1)+1}{k+1}
+\]
+for all but at most one active point. For $r_D>0$ there are at least
+$r_D/2$ such points. Averaging the squared differences over incident
+$D,X$ bounds $\EF\sqrt q$ by a constant times $V$, proving the first
+estimate.
+
+For $i\in E$ let $b_i$ count points $x\in D$ for which
+$(E\setminus\{i\})\cup\{x\}$ is selected. Then $\sum b_i=k^2 b$.
+On a marked pair $I=\{i,l\}$ with $U=D\cup I$, each of the $2k$
+corresponding exchanged sets on the $D$ side is a $k$-subset of $U$.
+They are distinct. If a set on the $E$ side is absent, its complement
+on the $D$ side is selected or is a hole. Thus
+\[
+  (k-b_i)+(k-b_l)\le e(U)+M\rho(U),\qquad
+  k^2-b_i b_l\le k\big(e(U)+M\rho(U)\big).
+\]
+The mean of $b_i b_l$ over all distinct pairs is at most $(kb)^2$
+by the sum of squares inequality. Sum over the marked pairs and then
+average over selected $D$. This gives
+\[
+ \EF(q-b^2)_+
+ \ \le\ \frac{5(L+1)}{k}u_0+
+          \frac{M}{k}\E[H g\rho]
+ \ \le\ O(T/k)+\frac{10(L+1)}k\E\rho(1-\rho)=O(T/k),
+\]
+where the second inequality uses $H=1\Rightarrow\rho\le1/2$ and (4).
+
+For the last assertion of the lemma the odd part in (4) suffices.
+With $\gamma=1/k$, define $c_k=\lambda k^2/(k-1)^2=1-O(1/k)$.
+On parts $i\ge1$ of Lemma \ref{spec},
+\[
+        \lambda-\lambda_i\ \ge\
+                 c_k\left(\frac{l_i}{k^2}-2\gamma\right)^2 .
+\]
+Indeed $\lambda_i$ is quadratic in $l_i$. After division by
+$(l_i-l_1)^2$ for $i>1$, the ratio on the left decreases with $l_i$
+and the minimum occurs at $l_k=k(k+1)$, where $\lambda_k=0$.
+The case $i=1$ is equality. The mean of $v$ is zero, so
+\[
+ \lambda\|v\|^2-\|Pv\|^2\ge c_k\|(I-J-2\gamma I)v\|^2 .
+\]
+At a selected $D$ the function inside the norm equals $d+b-2\gamma$.
+At its complement it has the opposite value. In particular (4) gives
+\[
+     T\ge 2c_k\EF(b-\gamma)_+^2+\tfrac14\E\rho(1-\rho).
+\]
+Now $q-(b-\gamma)_+^2\le(q-b^2)_++2\gamma\sqrt q$.
+The first two estimates of the lemma give the result.
+\end{proof}
+
+From (13) and Lemma \ref{gradient} it follows that
+\[
+ R_*+\E\rho(1-\rho)=O(T/k),\qquad
+ w+j+\theta=O(T),\qquad T\le 2a u_0+O(T/k).                           \tag{14}
+\]
+In particular $T>0$ along the sequence for all sufficiently large $k$.
+Otherwise $\EF\sqrt q=0$ and (13) gives a strict impossibility.
+Two further consequences are
+\[
+ u-u_0=O(T/k),\qquad
+ \E\big[(1-\rho)(g-a(1-h))^2\big]=O(T/k).                             \tag{15}
+\]
+For the latter bound, use $R_*$ and
+$(1-\rho)\rho^2\le\rho(1-\rho)$.
+
+\section{Excluding intermediate values of the conditional probability}
+For selected $D$ write
+\[
+ p(D)=\Prob(h(U)=1\mid E\subset U),\qquad
+ q_1(D)=\Prob(h(U)=1\mid D\subset U).
+\]
+Here $E=\cp D$ is held fixed and each superseding $U$ is chosen
+uniformly. In particular $\EF(q_1-q)=u-u_0$. Fix any $0<\alpha<1/2$.
+
+For $I\subset E$ and $P'\subset D$ of size two put
+$U=D\cup I$, $U'=E\cup P'$. If $H(U)=h(U')=1$, the complementary
+$k$-sets
+\[
+                (D\setminus P')\cup I,\qquad
+                (E\setminus I)\cup P'
+\]
+have a selected member or are holes. For fixed $I$ the first set
+is selected in at most $5(L+1)$ choices of $P'$, and a hole in
+at most $M\rho(U)$ choices. For fixed $P'$ the second is selected
+in at most $k+2$ choices of $I$. Consequently, with $t=\bin k2$,
+\[
+ qp\le 5(L+1)q/t+(k+2)p/t+
+           (M/t)\E[H(U)\rho(U)\mid D].
+\]
+On $q\ge\alpha$ move the term with $p/t$ to the left for large $k$.
+The last conditional mean, averaged over selected $D$, is
+$\E Hg\rho\le5(L+1)\theta/M$. Hence
+\[
+                 \EF[\ind_{\{q\ge\alpha\}}p]=O_\alpha(T/k^2).          \tag{16}
+\]
+
+Let $r_D$ and $r_E$ now denote the means of $a(1-h)-g$ above $D$
+and $E$, respectively. Both $D$ and $E$ are nonholes. Jensen's
+inequality and (15) give
+$\EF(r_D^2+r_E^2)=O(T/k)$, since the two averages on the left
+together use exactly the nonholes on rank $k$.
+The sum of the means of $g$ above the two sets is at most one.
+Indeed $P^*P$ commutes with complementation by Lemma \ref{spec},
+and $P^*P(f+f\circ\mathrm{comp})\le1$. Therefore
+\[
+              r_D+r_E\ge a(2-q_1-p)-1.
+\]
+On $\alpha\le q\le 1-\alpha$ the right side is bounded away from
+zero for sufficiently large $k$ unless $q_1-q$ or $p$ exceeds
+$\alpha/4$. The measure of these exceptions there is $O_\alpha(T/k)$
+by (15)--(16). The squared mean estimate proves
+\[
+       \EF\ind_{\{\alpha\le q\le1-\alpha\}}=O_\alpha(T/k).              \tag{17}
+\]
+\section{Excluding concentration near one}
+Let $m_X^g$ be the number of good $Q\subset X$. If $I\subset E$
+is marked in the proof of Lemma \ref{gradient}, then some
+$Q=(E\setminus I)\cup\{x\}$ is good, with $x\in U=D\cup I$.
+Since $Q$ must meet $D$, necessarily $x\in D$. Counting such
+possibilities gives
+\[
+                        tq(D)\le\sum_{x\in D} m^g_{E\cup\{x\}}.          \tag{18}
+\]
+Different $I$ give different deleted pairs in this sum.
+For any $X$ put $d_X=\#\{D'\subset X:|D'|=k,\ f(D')=0\}$.
+Then
+\[
+              \sum_{x\in D}d_{E\cup\{x\}}=k+k^2(1-b(D)),
+\]
+since $E$ is missing. On selected $X$ use $m_X^g\le d_X$.
+
+Fix $0<\beta<1/4$. For $X\in\J$ divide good edges into those
+with two marked extra points and the rest. The latter have an endpoint
+of degree one in the deleted-pair graph, and thus number at most $k+1$.
+If $d_X\ge\beta k$, this is at most $2d_X/\beta$. For $d_X<\beta k$
+retain the count as an error. Missing $X$ outside $\J$ contribute
+nothing. After division by $t$, (18) gives
+\[
+         q(D)\le \frac{2}{\beta t}\big(k+k^2(1-b(D))\big)+Z_D,\qquad
+         \EF Z_D\le O(\beta j)+O((j+T)/k).                              \tag{19}
+\]
+Here $Z_D$ is nonnegative. For the first error, a fixed $X\in\J$
+with $d_X<\beta k$ can occur in the sum for at most $\beta k$ choices
+of $E$ because $E$ is missing. Multiply by $k+1$, divide by $t$,
+and use $N_{k+1}/N_k\le1$. For the two-mark error there are at most
+$k+1$ choices of $E$. The mean count of these edges per $X$ is at
+most $\bin{k+1}{2}O((j+T)/k^2)$ by Lemma \ref{exception}. This gives
+the second bound. The constants in the errors are independent of
+$\beta$.
+
+Choose $0<\delta<\beta/100$. For fixed $\beta$ and large $k$, the
+explicit term in (19) is below $1/4$ if $b>1-\delta$. Thus
+\[
+       \EF\ind_{\{q>1/2,\ b>1-\delta\}}\le O(\beta T)+O(T/k)
+\]
+by (14). If $0<\alpha<\delta/2$, the set where $q>1-\alpha$
+but $b\le1-\delta$ has measure $O_\delta(T/k)$ by the second
+estimate of Lemma \ref{gradient}. On $q<\alpha$ one has
+$\EF[q\ind_{\{q<\alpha\}}]\le\sqrt\alpha\,\EF\sqrt q$.
+Combining these estimates with (17) gives
+\[
+             \limsup_{k\to\infty}\frac{u_0}{T}
+                     \le O(\beta)+O(\sqrt\alpha).
+\]
+The constants here are absolute once $L$ has been fixed. First take
+$\beta$ arbitrarily small, and for each such $\beta$ fix $\delta$
+and take $\alpha$ arbitrarily small as above. The limit superior
+is zero. This contradicts $T\le 2a u_0+O(T/k)$ in (14) and completes
+the proof of Theorem \ref{main}. \hfill$\square$
+
+\section*{Scope}
+This proves the formula for all sufficiently large $k$ and establishes
+the restricted statement with no size threshold. The argument by a
+sequence of counterexamples does not resolve every finite value in
+Conjecture 1.2.7. Neither theorem asserts uniqueness.
+
+\begin{thebibliography}{1}
+\bibitem{P} Jan Petr, \emph{Colourings, dominating sets and wreaths},
+doctoral thesis, University of Cambridge, April 2025,
+Conjecture 1.2.7 and Section 3.2, pp.\ 13--15 and 45--48.
+Chapter 3 is based on joint work with Pavel Turek.
+\href{https://www.repository.cam.ac.uk/bitstreams/6cb328d0-6f50-4e7b-9c7e-25c7f12d4d57/download}{Thesis}.
+\end{thebibliography}
+\end{document}
