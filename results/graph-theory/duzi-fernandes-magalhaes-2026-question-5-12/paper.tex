@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A scattered end subspace that no subgraph realizes}
+\author{On Question 5.12 of Duzi, Fernandes and Magalh\~aes J\'unior}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+There is a countable scattered subspace $X$ of the end space of the
+rooted binary tree $G$ such that no subgraph $H\subseteq G$ has end
+space homeomorphic to $X$.
+\end{theorem}
+
+\begin{proof}
+A ray is a one-way infinite simple path. Two rays represent the same
+end if their tails lie in the same component after every finite vertex
+deletion. The sets of ends with tails in a specified component after
+such a deletion form a basis.
+
+In a rooted tree each end has a unique ray starting at the root.
+Indeed the unique paths from the root to a given ray give a rooted
+ray with the same tail, while distinct rooted rays are separated by
+deleting their last common vertex. Finite initial segments specify
+basic neighborhoods: delete the parent of the last vertex of a
+nonempty segment to separate the corresponding descendant tree.
+Conversely a sufficiently long segment puts the whole descendant tree
+beyond any prescribed finite deletion. In particular for the tree of
+finite binary words, with edges given by appending one digit, the end
+space is the space of infinite binary strings with its prefix topology.
+
+Write $o=0^\infty$. For $i,j\ge0$ put
+\[
+ x_{ij}=0^i1\,0^j1\,0^\infty,\qquad
+ D_i=\{x_{ij}:j\ge0\},\qquad X=\{o\}\cup\bigcup_{i\ge0}D_i .
+\]
+Each $x_{ij}$ is isolated in $X$ by the prefix ending at its second
+one. Every nonempty subset of $X$ either contains such an isolated
+point or is $\{o\}$. Thus $X$ is scattered.
+
+The prefix $0^i1$ cuts out exactly $D_i$ in $X$, so $D_i$ is both open
+and closed there. It is infinite and discrete, hence noncompact by its
+singleton cover. Every neighborhood of $o$ contains the intersection
+of $X$ with the cylinder of some prefix $0^m$, and so contains $D_m$.
+If that neighborhood were compact, its closed subspace $D_m$ would
+be compact. Thus $o$ has no compact neighborhood.
+
+Now let $H$ be any subgraph of $G$. Every component of $H$ is a
+locally finite tree. Its ends form an open subspace of $\Omega(H)$
+by taking the empty deletion, with exactly the end topology of the
+component since deletions elsewhere have no effect. This subspace is
+compact. To see this, root the component at any vertex and suppose an
+open cover has no finite subcover. At least one child cylinder has
+no finite subcover, since there are finitely many children. Iterating
+gives a rooted ray all of whose cylinders have no finite subcover.
+A cover member containing its end contains one such cylinder, a
+contradiction. Components without ends contribute the empty space.
+
+Consequently every end of $H$ has a compact open neighborhood. This
+property is preserved by homeomorphisms and fails at $o$ in $X$.
+\end{proof}
+
+This answers both parts of \cite[Question 5.12]{D} negatively.
+The requirement that $H$ be a subgraph of the given $G$ is essential
+to the obstruction. The conclusion is consistent with the abstract
+end-space realization in \cite[Theorem 5.10]{D}.
+
+\begin{thebibliography}{1}
+\bibitem{D} M. Duzi, G. Fernandes and P. Magalh\~aes J\'unior,
+\emph{Ray and end spaces: characterizations and classification up to
+homeomorphism}, 2026,
+\href{https://arxiv.org/abs/2607.11561v2}{arXiv:2607.11561v2}.
+\end{thebibliography}
+\end{document}
