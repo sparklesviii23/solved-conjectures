@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\kap}{\mathcal K}
+\newcommand{\sig}{\sigma}
+\title{The largest component just above the critical window in a growing random graph}
+\author{A proof of Jorritsma, Maillard and M\"orters, Conjecture 2.6}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Fix $0\le\gamma<1/2$. For $1\le i<j\le n$ include the edge $ij$
+independently with probability $\min(1,\beta_n i^{-\gamma}j^{\gamma-1})$.
+Write $b=1/2-\gamma$, $\beta_c=b/2$, and
+$\nu_n^2=2b(\beta_n-\beta_c)$. Suppose $\beta_n\to\beta_c$ and
+$\liminf \nu_n^2(\log n)^2>\pi^2$.
+Then for the largest component size $L_n$,
+\[
+ \frac{L_n}{n\exp(-\pi/(2\nu_n))}\ \xrightarrow{\ \PP\ }\ c_\gamma
+\]
+with $0<c_\gamma<\infty$ given by \eqref{constant} below.
+\end{theorem}
+
+The argument has two parts. First we compute the multiplicative
+constant in a continuous fixed point problem. Then a finite exploration
+with independent vertex thresholds compares the graph to this problem.
+The strict window assumption provides a polynomial number of vertices
+in the region where the continuous solution first becomes large.
+
+\section{The continuous equation}
+Write $K(x,y)=(x\wedge y)^{-\gamma}(x\vee y)^{\gamma-1}$ for
+$0<x,y\le1$, and $(\kap u)(x)=\int_0^1 K(x,y)u(y)\,dy$.
+Set $g(z)=1-e^{-z}$. For $\beta>\beta_c$, use the maximal solution
+$\rho_\beta=g(\beta\kap\rho_\beta)$ in $[0,1]$, obtained by decreasing
+iteration from one. The kernel is integrable in $y$ for each $x>0$,
+so this iteration gives a solution. It is nonincreasing in $x$.
+Put $t=-\log x$ and $f(t)=\beta(\kap\rho_\beta)(e^{-t})$.
+In these variables
+\begin{equation}
+ f(t)=\beta\int_0^\infty e^{(t-s)/2-b|t-s|}g(f(s))\,ds.
+ \label{inteq}
+\end{equation}
+This solution is nonzero. Put $\nu^2=2b\beta-b^2$ and
+choose $0<\omega<\nu$. On $[0,\pi/\omega]$ the function
+$u(t)=e^{t/2}\sin(\omega t)$, extended by zero, is expanded
+by the linear operator on the right of \eqref{inteq} with $g$
+replaced by the identity, by a factor at least
+$2b\beta/(b^2+\omega^2)>1$. Indeed the integral of
+$e^{-b|t-s|}\sin(\omega s)$ over that interval equals
+\[
+ \frac{2b\sin(\omega t)+\omega(e^{-bt}+e^{-b(\pi/\omega-t)})}
+      {b^2+\omega^2}.
+\]
+Thus a small positive multiple of $u$ is a subsolution of
+\eqref{inteq}. Its image under $g$ is a subsolution for $\rho_\beta$,
+which proves positivity.
+
+Splitting the integral at $t$ gives
+\begin{align}
+ f''-f'+\gamma(1-\gamma)f+2b\beta g(f)&=0,
+ &f'(0)&=(1-\gamma)f(0), \label{ode}\\
+ f'(t)-\gamma f(t)
+ &=2b\beta\int_t^\infty e^{-(1-\gamma)(s-t)}g(f(s))\,ds .
+ \label{der}
+\end{align}
+In particular $f$ is increasing, $f'\le(1-\gamma)f$ and
+\begin{equation}
+ \frac{2b\beta}{1-\gamma}g(f(t))
+ \le f'(t)-\gamma f(t)\le\frac{2b\beta}{1-\gamma}.
+ \label{bounds}
+\end{equation}
+It tends to infinity, and $e^{-t/2}f(t)\to0$.
+At $\beta=\beta_c$ a nonzero solution is impossible. Indeed
+$U=e^{-t/2}f$ would satisfy
+$U''=b^2 e^{-t/2}(f-g(f))\ge0$, with $U'(0)=bU(0)>0$,
+contradicting decay. By monotone convergence of the maximal solutions
+as $\beta\downarrow\beta_c$, $f(t)\to0$ for fixed $t$.
+
+\section{The position of the transition}
+For $\beta$ close enough to $\beta_c$ let $f(\tau)=1$, so
+$\tau\to\infty$. Write $F_\beta(s)=f(\tau+s)$ on $[-\tau,\infty)$,
+and $U_\beta(s)=e^{-s/2}F_\beta(s)$.
+By \eqref{bounds}, uniformly for these $\beta$,
+\[
+ F_\beta(s)\le C(1+s)e^{\gamma s}\quad(s\ge0),
+ \qquad F_\beta(s)\le e^{c s}\quad(-\tau\le s\le0)
+\]
+for some $c>0$. The latter uses $g(x)\ge(1-e^{-1})x$ on $[0,1]$.
+Local compactness from \eqref{ode} and the derivative bounds gives
+subsequential $C^1$ limits on $\R$ solving the critical equation
+with $F(0)=1$. This limit $F$ is unique among such nonnegative
+solutions with $e^{-s/2}F(s)\to0$ at $+\infty$.
+Indeed $Z=e^{-s/2}(F_1-F_2)$ solves
+$Z''=b^2(1-a(s))Z$, where $a\in[0,1]$ is the divided difference
+of $g$, with the derivative at coincidence. As $Z(0)=0$, a positive
+or negative initial derivative precludes decay by convexity or
+concavity until a first return, which is itself impossible.
+Uniqueness for the initial value problem gives equality everywhere.
+Thus $F_\beta\to F$ locally.
+
+Define, with the right side set to zero below $-\tau$,
+\[
+ G_\beta(s)=2b\beta e^{-s/2}\big(F_\beta(s)-g(F_\beta(s))\big).
+\]
+Then $U_\beta''+\nu^2 U_\beta=G_\beta$ on its domain.
+The $G_\beta$ have an integrable common majorant with all polynomial
+moments. For $s\ge0$ use the positive-side bound above.
+For $s\le0$, variation of constants from zero, the bound
+$|\sin(\nu u)|/\nu\le |u|$ and $0\le x-g(x)\le x^2/2$ give
+\[
+ U_\beta(s)\le C(1+|s|)+
+ C\int_s^0 (r-s)e^{cr} U_\beta(r)\,dr .
+\]
+Divide by $1+|s|$ and use the integral Gronwall inequality with
+integrable coefficient $C(1+|r|)e^{cr}$. This gives
+$U_\beta(s)\le C'(1+|s|)$, whence
+$G_\beta(s)\le C''e^{s/2}(1+|s|)^2$ for $s\le0$.
+Write $G(s)=b^2 e^{-s/2}(F(s)-g(F(s)))$. In particular
+\[
+ A_\beta=\int_\R\cos(\nu r)G_\beta(r)\,dr\to A=\int_\R G(r)\,dr>0,
+ \quad B_\beta=\int_\R\frac{\sin(\nu r)}{\nu}G_\beta(r)\,dr
+     \to B=\int_\R rG(r)\,dr .
+\]
+
+Both $U_\beta$ and its derivative decay at $+\infty$ by
+\eqref{bounds}. Solving backward gives
+\begin{equation}
+ U_\beta(s)=\int_s^\infty\frac{\sin(\nu(r-s))}{\nu}G_\beta(r)\,dr,
+ \qquad U_\beta'(s)=-\int_s^\infty\cos(\nu(r-s))G_\beta(r)\,dr.
+ \label{back}
+\end{equation}
+In particular $\nu\tau<3\pi/2$ eventually. Otherwise evaluating
+$\nu U_\beta$ at $-3\pi/(2\nu)$ along a subsequence gives limit
+$-A$ by dominated convergence, contrary to positivity.
+At $s=-\tau$, put $z=\nu\tau$. The boundary condition reads
+\[
+ b\left(A_\beta\frac{\sin z}{\nu}+B_\beta\cos z\right)
+   =-A_\beta\cos z+\nu B_\beta\sin z>0.
+\]
+Thus $\sin z=O(\nu)$ and $z\to\pi$ since the alternative $z\to0$
+makes the right side negative. Substitution gives
+\[
+ \tau=\frac{\pi}{\nu}-\frac1b-\frac BA+o(1),\qquad
+ U_\beta(-\tau)\to A/b,\qquad
+ f(0)=e^{-\tau/2} U_\beta(-\tau).
+\]
+For each fixed $t\ge0$, $f(t)/f(0)\to e^{t/2}(1+bt)$ by the
+linearized critical initial value problem in \eqref{ode}.
+Indeed $g(f)/f\to1$ uniformly on fixed compact intervals.
+Also $f(t)/f(0)\le C e^{t/2}(1+t)$ for all $t\ge0$ by the
+uniform derivative bound in \eqref{back} and $U_\beta(-\tau)\to A/b$.
+Consequently, with $\sig(\beta)=e^{-\pi/(2\nu)}$, dominated
+convergence gives
+\begin{equation}
+ \int_0^1 \rho_\beta(x)\,dx\ \sim\ c_\gamma\sig(\beta),
+ \qquad
+ c_\gamma=(2+4b)\frac Ab\exp\left(\frac1{2b}+\frac{B}{2A}\right).
+ \label{constant}
+\end{equation}
+Here $2+4b=\int_0^\infty e^{-t/2}(1+bt)\,dt$.
+
+\section{Exploration by independent thresholds}
+Write $\ell=\log n$, $\beta=\beta_n$, $\nu=\nu_n$,
+$\sig=\sig(\beta)$ and $\eta=\ell^{-4}$.
+By the strict hypothesis there is a constant $0<\delta<1/8$ with
+$\pi/\nu\le (1-5\delta)\ell$ eventually. Thus
+\begin{equation}
+ n\sig^2\ge n^{5\delta},\qquad m:=\lfloor n^\delta\rfloor .
+ \label{gap}
+\end{equation}
+For $|\beta'-\beta|\le 3\eta$, the corresponding $\nu'$ satisfies
+$|1/\nu'-1/\nu|=O(\eta/\nu^3)=o(1)$.
+Hence $\sig(\beta')\sim\sig$ and $\tau(\beta')=\pi/\nu+O(1)$.
+Since $f'\ge c>0$ whenever $f\ge1$ by \eqref{bounds}, for a constant
+$c'>0$ and all these parameters,
+\begin{equation}
+ 1-\rho_{\beta'}(m/n)\le n^{-c'} .
+ \label{old}
+\end{equation}
+Indeed $\log(n/m)-\tau(\beta')\ge3\delta\ell$ for large $n$.
+
+Consider a graph at parameter $\lambda=\beta$ or $\beta-\eta$.
+Set $x_i=i/n$, $K_{ij}=K(x_i,x_j)/n$ and
+$w_{ij}=-\log(1-\lambda K_{ij})$. These quantities are finite for
+large $n$. We can use the same formula on the diagonal, since a
+vertex never needs to activate itself.
+Given a seed set $S$, assign independent mean-one exponential
+thresholds $E_i$ to the vertices. Start with $S$ active and repeatedly
+add any inactive $i$ with
+\[
+ E_i\le \sum_{j\ \mathrm{active}} w_{ij}.
+\]
+The final set has the distribution of the union of graph components
+meeting $S$. To verify this, process active vertices one at a time,
+adding their weights to all still inactive vertices, and activating
+each vertex when its threshold is reached. The residual thresholds
+are independent exponentials by memorylessness at each processing
+step. The new activations therefore have precisely the independent
+edge probabilities $1-e^{-w_{ij}}$ in an exploration of the graph.
+The final set is the least closed set containing $S$, by monotonicity,
+where closed means that no inactive threshold is reached. This proof
+also explains why no coupling of different seed explorations by the
+same thresholds is required.
+
+We prove the following two estimates for each $\lambda$. With
+probability tending to one the union meeting $S_0=\{1,\ldots,m\}$
+has size at least $(c_\gamma-o(1))n\sig$. With probability tending
+to one, simultaneously for every vertex $v$, the union meeting
+$S_0\cup\{v\}$ has size at most $(c_\gamma+o(1))n\sig$.
+
+\subsection*{Uniform estimates on the threshold sums}
+Use either $\beta'=\lambda+\eta$ or $\beta'=\lambda-\eta$, and set
+$f_i=\beta'(\kap\rho_{\beta'})(x_i)$, $\rho_i=g(f_i)$.
+For $i>m$ put
+\[
+ D_i=\sum_{j\le m}K_{ij}=i^{\gamma-1}\sum_{j\le m}j^{-\gamma},
+ \quad
+ B_i=\sum_j K_{ij}\rho_j,\qquad
+ A_i=\sum_{j\le m}w_{ij}.
+\]
+For these $i$ the following estimates are uniform:
+\begin{align}
+ A_i&\asymp D_i,\qquad \max_{j>m}w_{ij}\le C A_i/m, \label{maxw}\\
+ 0&\le f_i/\beta'-B_i\le
+       i^{\gamma-1}/(1-\gamma)=O(m^{\gamma-1}D_i), \label{riemann}\\
+ w_{ij}&=\lambda K_{ij}(1+O(m^{\gamma-1}))\quad\text{for all }j .
+ \label{edge}
+\end{align}
+Indeed $K_{ij}$ is nonincreasing in $j$, with maximum
+$i^{\gamma-1}\le m^{\gamma-1}$. This proves \eqref{edge} and
+\eqref{maxw}. For \eqref{riemann} use the right endpoint sum for
+the decreasing integrand $K(x_i,y)\rho_{\beta'}(y)$. The deficit
+is at most its integral over $[0,1/n]$, bounded as displayed.
+By \eqref{old}, $B_i\ge(1-n^{-c'})D_i$.
+In particular $A_i\le C f_i$, and all the relative errors above
+are $o(\eta)$.
+
+For $0\le s\le1$ let
+\[
+ S_s^*=S_0\cup\{j>m:E_j\le s f_j\},\qquad
+ Z_i(s)=\sum_{j\in S_s^*}w_{ij},\quad M_i(s)=\E Z_i(s).
+\]
+For $s=1$, \eqref{old} and the preceding estimates give
+\begin{equation}
+ M_i(1)=\frac{\lambda}{\beta'}f_i(1+o(\eta)).
+ \label{mean}
+\end{equation}
+In fact the extra weight from seeding the first $m$ vertices in
+place of using $\rho_j$ is at most $n^{-c'}A_i$.
+Concavity of $g$ gives
+\begin{equation}
+ M_i(s)\ge s M_i(1)+(1-s) A_i .
+ \label{concave}
+\end{equation}
+
+For any fixed small $a>0$, with failure probability smaller
+than any inverse power of $n$,
+\begin{equation}
+ |Z_i(s)-M_i(s)|\le a\eta M_i(s)
+ \quad\text{for all }i>m,\ 0\le s\le1 .
+ \label{uniform}
+\end{equation}
+For fixed $i,s$ the random summands are independent weighted
+indicators. Their variance sum is at most $C(A_i/m)M_i(s)$ by
+\eqref{maxw}. Since $M_i(s)\ge A_i$, Bernstein's inequality with
+relative tolerance $a\eta/2$ gives failure probability at most
+$2e^{-c_a m\eta^2}$. To make the estimate simultaneous, for each
+$i$ take a deterministic grid including 0 and 1 on which consecutive
+values of the continuous increasing mean differ by a factor at most
+$1+a\eta/8$. Such a grid needs only $O(1+\eta^{-1}\log n)$ points
+because $M_i(1)/A_i\le C n$ by \eqref{maxw}.
+Monotonicity between grid points proves \eqref{uniform}.
+
+\subsection*{Upper and lower comparisons}
+For $\beta'=\lambda+\eta$, equations \eqref{mean} and
+\eqref{uniform} give $Z_i(1)\le(1-c\eta) f_i$ with a fixed $c>0$
+if $a$ is small enough. Adding a single arbitrary vertex costs at
+most $C A_i/m=o(\eta)f_i$ if it was not already a seed.
+Consequently $S_1^*\cup\{v\}$ is closed for the exploration from
+$S_0\cup\{v\}$: any vertex outside has $E_i>f_i$.
+For $\beta'=\lambda-\eta$, equations \eqref{mean}--\eqref{uniform}
+give instead
+\[
+ Z_i(s)\ge (1-a\eta)\big(s M_i(1)+(1-s)A_i\big)>s f_i
+ \qquad(0\le s\le1).
+\]
+This implies that the least closed set containing $S_0$ contains
+$S_1^*$. Indeed, if some vertex of $S_1^*$ were missing, choose a
+missing one minimizing $s=E_i/f_i$. For every $r<s$ all vertices
+of $S_r^*$ are present in the final set. Its total weight at $i$
+is therefore at least
+$(1-a\eta)(s M_i(1)+(1-s)A_i)>E_i$ by taking the limit from below.
+This contradicts closure. Almost surely all thresholds are positive.
+The comparison for all $s$ avoids assuming that an arbitrary
+subsolution is contained in the least fixed point.
+
+Finally, by a monotone Riemann sum and \eqref{constant},
+\[
+ \E |S_1^*|=n\int_0^1\rho_{\beta'}(x)\,dx+O(m+1)
+             =(c_\gamma+o(1))n\sig .
+\]
+An independent indicator bound with relative tolerance $1/\ell$
+has failure probability smaller than any inverse power of $n$ by
+\eqref{gap}. This proves both asserted size estimates, using a union
+bound over $v$ for the upper estimate. In particular at $\lambda=\beta$
+each component is bounded above by taking a seed in that component.
+
+\section{Joining the components}
+At parameter $\beta-\eta$ let $U$ be the union of components meeting
+$S_0$. With high probability $|U|\ge(c_\gamma-o(1))n\sig$, and
+there are at most $m$ components in this union. Complete the graph to
+parameter $\beta$ by adding edges independently, with conditional
+probability $\eta K_{ij}/(1-(\beta-\eta)K_{ij})\ge\eta/n$
+on each absent pair. Fix $0<\epsilon<1/3$. For any division of the
+components of $U$ into two groups each with at least $\epsilon |U|$
+vertices, the chance of no new edge across the division is at most
+$\exp(-\eta\epsilon^2 |U|^2/n)$. Summing over at most $2^m$
+divisions gives $o(1)$ since $\eta n\sig^2/m\to\infty$.
+Unless a joined component contains at least $(1-\epsilon)|U|$
+vertices, such a division with no crossing edge exists. Indeed take
+a component between the two sizes, or accumulate components of size
+below $\epsilon |U|$ until reaching that threshold.
+This proves the required lower bound after letting $\epsilon$
+decrease to zero. Together with the upper estimate it proves the
+theorem. \hfill$\square$
+
+\paragraph{Source.} J. Jorritsma, P. Maillard and P. M\"orters,
+\emph{The critical percolation window in growing random graphs},
+\href{https://arxiv.org/abs/2512.18937v1}{arXiv:2512.18937v1},
+Definition 2.1 and Conjecture 2.6.
+\end{document}
