@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\lp}{\log^+}
+\newcommand{\Var}{\operatorname{Var}}
+\allowdisplaybreaks
+\title{Transience and the vertex-degree threshold for the dyadic
+Liouville square graph\\
+\large Pfeffer, Conjecture 5.6.5}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $\sqrt2\le Q<2$ the simple random walk is almost surely
+well defined and transient. For $0<Q<\sqrt2$ there are almost
+surely infinitely many vertices of infinite degree. This prevents
+a uniform choice of a neighbor on the graph as defined. Throughout
+$0<Q<2$, the unit-conductance graph admits a finite-energy flow
+of one unit from every vertex to infinity. The flow uses random
+line segments aimed at a measure on the omitted set. A separate
+one-dimensional estimate along the side of a dyadic square
+accounts for the degree obstruction.
+\end{abstract}
+
+\section{The graph and the distinction between the two questions}
+
+Let $h$ be a whole-plane Gaussian free field with unit circle
+average $h_1(0)=0$, in the logarithmic covariance convention
+of \cite{P}. For a closed dyadic square $S$ of side $l$ and
+center $v_S$ put
+\[
+ H(S)=h_{l/2}(v_S),\qquad M(S)=e^{H(S)}l^Q .
+\]
+Use the dyadic grid at all integer scales. Keep $S$ when
+$M(S)\le1$ and every strict dyadic ancestor has $M>1$.
+Join two kept squares by one edge if they have a common
+nondegenerate boundary segment. Write $\cS$ for the resulting
+graph. This is (5.1.1)--(5.1.2) of \cite{P} at threshold one.
+The simple walk chooses uniformly among adjacent squares.
+
+\begin{theorem}\label{th:main}
+For every fixed $0<Q<2$, almost surely the following hold.
+\begin{enumerate}
+\item From each vertex there is a unit flow to infinity with
+finite sum of squared edge currents and absolutely summable
+currents at each vertex.
+\item If $Q\ge\sqrt2$, every degree is finite and simple
+random walk is transient from every start.
+\item If $Q<\sqrt2$, infinitely many vertices have infinite
+degree. There is no simple random walk with the stated uniform
+transition rule on this graph.
+\end{enumerate}
+\end{theorem}
+
+Thus the full-range formulation of the simple-walk conjecture
+in \cite{P} has a definition obstruction. With
+$\mathbf c=25-6Q^2$, the walk conclusion holds for
+$1<\mathbf c\le13$, and the obstruction occurs for
+$13<\mathbf c<25$. The first assertion is an electrical
+statement valid on both sides. No transition probabilities
+at infinite-degree vertices are supplied by that assertion.
+
+\section{Circle averages and preliminary facts}
+
+For a circle $C$ write $\sigma_C$ for uniform probability on it.
+The covariance of averages is the double integral against
+$\sigma_C,\sigma_{C'}$ of
+\begin{equation}\label{eq:kernel}
+ \log\frac1{|z-w|}+\lp|z|+\lp|w| .
+\end{equation}
+Indeed use the whole-plane logarithmic kernel on the two
+zero-mass differences obtained by subtracting unit circle
+measure, and use
+$\int\log|z-w|\dd\sigma_{\partial B_r(v)}(z)
+=\log(r\vee|v-w|)$. In particular the unpinned logarithmic
+term for two circles of radii $r,r'$ and centers $v,w$
+is
+\begin{equation}\label{eq:circles}
+ -\log(r\vee r'\vee|v-w|)+O(1)
+\end{equation}
+with an absolute constant. If the center separation is at least
+four times the larger radius, compare distances directly.
+Otherwise average first over the larger circle and use the
+same circle identity. For a circle paired with itself this
+term is exactly $-\log r$.
+
+We use two elementary properties of the Gaussian realization.
+With the Dirichlet norm
+$\|\varphi\|_\nabla^2=(2\pi)^{-1}\int|\nabla\varphi|^2$,
+a smooth compactly supported unit vector $\varphi$ of zero
+unit circle average gives a standard normal coordinate with
+coefficient $\int\varphi\dd\sigma_C$ in $h(C)$. Subtracting
+that coordinate leaves independent Gaussian residuals. Also
+the field can be expanded along an orthonormal basis of such
+vectors. For clarity, these follow by taking the isonormal
+Gaussian process on the Dirichlet completion of test functions
+modulo constants. The representer of
+$\sigma_C-\sigma_{\partial B_1(0)}$ is its logarithmic potential,
+by $-\Delta\log(1/|z|)=2\pi\delta_0$; it has finite energy by
+the circle formula. The compact test functions with zero unit
+circle average are dense. One can subtract a multiple of a
+cutoff equal to one on the unit disk, decreasing to zero
+logarithmically out to radius $R$, of energy $O(1/\log R)$,
+with smooth ends. Apply Gram--Schmidt to a countable dense
+set. The countably many circle averages used below are thus
+given simultaneously by convergent Gaussian series.
+
+For a fixed point in a bounded region, and a specified nested
+chain of dyadic squares containing it on one side if needed,
+the small-scale variances are $j\log2+O(1)$ at side $2^{-j}$.
+At large sides $2^j$ the containing squares eventually have
+a corner at the origin and the variance is again $j\log2+O(1)$
+by \eqref{eq:kernel}. Gaussian tails and Borel--Cantelli
+show that $M$ tends to zero at the small end and to infinity
+at the large end of such a chain. Consequently:
+\begin{itemize}
+\item The kept squares have disjoint interiors. Almost surely
+every fixed point off the grid lines belongs to one of them.
+\item On each dyadic side segment, almost every point in
+length measure belongs to a kept square from either prescribed
+side, in the sense of the corresponding fine-scale chain
+and its ancestors. This follows by Fubini, simultaneously
+for the countable collection of segments. In particular at
+almost every point of a kept side there is an adjacent square
+across it. An ancestor containing the original square cannot
+itself be kept.
+\end{itemize}
+
+The graph is connected almost surely by Proposition 5.1.8
+of \cite{P}: for any two fixed distinct points the graph
+distance at threshold $\epsilon$ is finite for all sufficiently
+small $\epsilon$ almost surely. Apply this to a countable dense
+set of points off all dyadic lines, using a countable sequence
+of thresholds tending to zero. A finer kept square is contained
+in its first stopping ancestor at threshold one, possibly
+itself. Adjacent squares then map to equal or adjacent squares.
+Every kept square contains one of the dense points in its
+interior. This gives connectivity. The flow proof below also
+works component by component.
+
+\paragraph{Finite degrees for $Q\ge\sqrt2$.}
+Fix a dyadic square and one side. There are $O(2^j)$ squares
+of side $2^{-j}$ abutting that side from outside. Uniformly
+among them \eqref{eq:kernel} gives variance $j\log2+O(1)$.
+Hence the probability that at least one has $M>1$ is at most
+\[
+ C 2^j j^{-1/2}2^{-j Q^2/2}\longrightarrow0,
+\]
+including at equality. Infinitely many kept neighbors would
+require arbitrarily small ones since the side intervals have
+disjoint relative interiors. For every sufficiently fine level
+$j$, an even smaller such neighbor has an ancestor at that
+level abutting the side, and this ancestor has $M>1$. The
+probability of this eventual event is zero by the displayed
+limit. Countably many sides suffice.
+
+\section{A measure on paths of large circle averages}
+
+We give a second moment estimate usable both inside a square
+and on one of its sides. A compact set $D\subset(1/4,3/4)^m$
+of positive $m$-dimensional volume can be chosen to avoid
+all points having a dyadic coordinate. For instance remove
+open strips of summably small total volume around the countably
+many coordinate hyperplanes and take a compact remainder.
+Let $m=1$ or $2$, $t_i=i\log2$. Consider centered Gaussian
+variables $Y_i(x)$ for $x\in D$, constant on each dyadic
+cell of level $i$ there, with
+\begin{equation}\label{eq:cov}
+ \operatorname{Cov}(Y_i(x),Y_j(y))=
+ \min(t_i,t_j,\lp(1/|x-y|))+O(1).
+\end{equation}
+At $x=y$ the last bound in the minimum is infinite. Assume
+the error bound is uniform. Define the logarithmic energy of
+a finite measure by
+\[
+ I(\nu)=\iint \lp(1/|x-y|)\dd\nu(x)\dd\nu(y).
+\]
+
+\begin{lemma}\label{le:paths}
+If $Q<\sqrt{2m}$, then there are constants $b<\infty$ and
+$p>0$, uniform for the given covariance bound and $D$, such
+that with probability at least $p$ there is a probability
+measure of finite logarithmic energy on $D$ carried by
+\[
+ \{x:Y_i(x)\ge Q t_i-b\text{ for every }i\ge0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $Q<\alpha<\sqrt{2m}$ and $\alpha<\beta<2\alpha$
+close enough to $\alpha$ that
+$\zeta=\alpha^2-(2\alpha-\beta)^2/2<m$.
+For a terminal level $n$ use the measure
+\[
+ \nu_n(\dd x)=
+ e^{\alpha Y_n(x)-\alpha^2\Var(Y_n(x))/2}
+ \one_{\{Q t_i-b\le Y_i(x)\le\beta t_i+b,\ 0\le i\le n\}}
+ \one_D(x)\dd x .
+\]
+Here $\Var$ denotes variance. Tilting at $x$ by the exponential
+changes the mean at level $i\le n$ to $\alpha t_i+O(1)$ and
+leaves variance $t_i+O(1)$. Gaussian tails summed over $i$
+give $\E\nu_n(D)\ge |D|/2$ for a sufficiently large fixed $b$.
+
+For $x\ne y$ let $u=\min(t_n,\lp(1/|x-y|))$ and take $i$
+with $t_i\le u<t_i+\log 2$. The product tilt has total
+factor at most $C e^{\alpha^2 u}$ by \eqref{eq:cov}.
+Under the normalized tilt $Y_i(x)$ has mean $2\alpha t_i+O(1)$.
+Its upper barrier costs a factor at most
+$C_b\exp(-(2\alpha-\beta)^2 u/2)$ by the Gaussian bound.
+Indeed the variance is $t_i+O(1)$, so the error in the
+exponent is bounded for large $i$, and small $i$ can be
+absorbed in the constant. Thus the product density in
+expectation is bounded by $C_b(1+|x-y|^{-\zeta})$.
+It follows that
+\[
+ \sup_n\E\big(\nu_n(D)^2+I(\nu_n)\big)<\infty .
+\]
+With probability bounded below uniformly in $n$ the mass is
+between two fixed positive constants and the energy is
+bounded by another constant, by the second moment inequality
+and Markov's inequality. With at least this probability such
+levels occur infinitely often, by the limsup inequality for
+events. Take a weakly convergent subsequence on $D$. Energy
+is lower semicontinuous by truncation, and each finite list
+of constraints defines a closed set in $D$ because it avoids
+dyadic coordinates. The limit, normalized by its positive
+mass, proves the assertion. The event of existence with a
+fixed energy bound is measurable by compactness, testing
+successive finite levels. One may take a countable union
+over energy bounds.
+\end{proof}
+\section{Distant pairs of unit squares}\label{sec:distant}
+
+Put $R_j=2^j$ and consider the unit squares
+\[
+ A_j=[-1,0]\times[R_j,R_j+1],\qquad
+ B_j=[0,1]\times[R_j,R_j+1] .
+\]
+We prove the following for $m=2$ if $Q<2$ and for $m=1$
+if $Q<\sqrt2$. For $m=2$ embed the set $D$ of the preceding
+section inside $B_j$ by translation. For $m=1$ embed it in
+the common side by $x\mapsto(0,R_j+x)$, using the descendants
+on the $B_j$ side in defining the chains. Let $S_{j,i}(x)$ be
+the level $i$ descendant of $B_j$ at this embedded point, with
+$S_{j,0}=B_j$.
+
+\begin{lemma}\label{le:distant}
+Almost surely, infinitely many $j$ have all three properties:
+\begin{enumerate}
+\item $-2\le H(A_j)\le-1$;
+\item all strict ancestors of $A_j$ and $B_j$ have $M>1$;
+\item there is a probability measure of finite logarithmic
+energy on the embedded $D$ carried by points for which
+$\log M(S_{j,i}(x))\ge1$ for every $i\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Denote the event by $G_j$. The main point is to make the value
+in $A_j$ adjustable separately from the entire collection
+of right-hand descendants and the ancestors.
+
+\paragraph{A local Gaussian coordinate.}
+Take a smooth unit Dirichlet vector $\varphi_j$ supported in
+the interior of $A_j$, with nonzero average $a_0$ on its
+inscribed circle, whose support misses the circles of all
+strict ancestors of both squares. For all large $j$ it can
+be taken as a translate of the same bump. Indeed for ancestor
+sides $2^l$ with $1\le l\le j$ the two squares have the common
+bottom corner $(0,R_j)$ on the vertical axis. The distance
+from that corner to the inscribed circle is
+$(\sqrt2-1)2^{l-1}$. Only a bounded number of these circles
+meet the unit square. For $l>j$ the bottom corner is the
+origin and their centers are $(\pm 2^{l-1},2^{l-1})$;
+for $l=j+1$ the left circle is tangent to the common side
+at height $R_j$, so it can meet $A_j$. At heights
+$R_j+v$, $0\le v\le1$, its rightmost coordinate is
+$-R_j+\sqrt{R_j^2-v^2}=O(1/R_j)$.
+For $l\ge j+2$ at these heights the distance from the axis
+is bounded below by a positive constant times $2^{l-1}$
+for large $j$. Thus choose a subarc strictly in the unit
+square away from the axis and the finitely many fixed
+translated circle intersections. A bump positive on that
+subarc suffices. Its unit circle average at the origin is
+zero.
+
+With $U_j$ the associated standard Gaussian coordinate, write
+\[
+ H(A_j)=Z_j+a_0 U_j .
+\]
+The entire family of other averages used in $G_j$, together
+with $Z_j$, is independent of $U_j$. In particular
+$\Var Z_j=2j\log2+O(1)$ by \eqref{eq:kernel}.
+
+\paragraph{Conditioning at unit scale.}
+Write $H_i(x)=H(S_{j,i}(x))$ for this paragraph.
+Uniformly in $i,l,x,y$ and large $j$,
+\begin{align*}
+ \operatorname{Cov}(H_i(x),H_l(y))
+ &=2j\log2+\min(t_i,t_l,\lp(1/|x-y|))+O(1),\\
+ \operatorname{Cov}(H_i(x),Z_j)&=2j\log2+O(1).
+\end{align*}
+These follow from \eqref{eq:kernel}--\eqref{eq:circles}
+since the centers are within $C2^{-i}$ of the indicated
+points and the first square has fixed radius $1/2$.
+Subtracting the linear regression on $Z_j$ gives a centered
+residual family with covariance \eqref{eq:cov} uniformly in
+$j$. By Lemma~\ref{le:paths}, with conditional probability
+at least $p$ a finite-energy probability measure has all
+the residual lower bounds of that lemma. If $Z_j=z$ with
+$z\in[L,L+1]$ for fixed sufficiently large $L$, the conditional
+mean at every descendant is $z(1+O(1/j))\ge b+1$ for large
+$j$. This gives property 3 with probability at least $p$.
+
+Let $F_l$ denote the average on either ancestor of side
+$2^l$, $l\ge1$. Uniformly for both choices,
+\[
+ \Var(F_l-Z_j)\le C(1+l),\qquad
+ |\operatorname{Cov}(F_l-Z_j,Z_j)|\le C(1+l).
+\]
+For the variance of the difference the two pinning terms
+cancel for the original circle differences; use radii $1/2$
+and $2^{l-1}$, center distance $O(2^l)$ and \eqref{eq:circles}.
+Removing the local coordinate costs only a bounded term.
+For the covariance with the unit circle at $A_j$, the
+change in the logarithmic term is $O(1+l)$ and the change
+in the pinning average is $O(1+l)$, since the distances
+to the origin on the ancestor circles are of order
+$2^j+2^l$ up to fixed factors. Thus, for $z$ in the same
+interval and large $j$, the conditional mean of
+$F_l+Ql\log2$ is at least $L/2+(Q\log2)l/2$ for all $l$.
+Its conditional variance is at most $C(1+l)$. The probability
+of failure of property 2, conditional on $z$, is bounded by
+\[
+ C\sum_{l\ge1}\exp\left(-c_Q\frac{(L+l)^2}{1+l}\right).
+\]
+Choose $L$ so large that this is below $p/2$. This gives
+properties 2 and 3 together with conditional probability at
+least $p/2$, without any independence assumption between them.
+
+Given $Z_j=z\in[L,L+1]$, the independent variable $a_0 U_j$
+puts $H(A_j)$ in $[-2,-1]$ with a probability bounded below
+by a positive constant depending on $L,a_0$. Since
+$\Pp(Z_j\in[L,L+1])\ge c_L/\sqrt j$ for all large $j$,
+we obtain
+\begin{equation}\label{eq:G}
+ \Pp(G_j)\ge c/\sqrt j .
+\end{equation}
+
+\paragraph{Infinitely many occurrences.}
+For $j<k$, \eqref{eq:kernel}--\eqref{eq:circles} give
+\[
+ \operatorname{Cov}(H(A_j),H(A_k))=j\log2+O(1)
+\]
+uniformly, because the two unit circles have separation of
+order $2^k$. Each variance is twice its own index times
+$\log2$ plus a bounded error. Thus for all large indices the
+correlation is bounded away from one in absolute value.
+Property 1 and the bivariate Gaussian density bound give
+$\Pp(G_j\cap G_k)\le C/\sqrt{jk}$.
+By \eqref{eq:G}, the number of successes between $J$ and
+$2J$ has mean at least $c\sqrt J$ and second moment at most
+$CJ$. The probability of infinitely many successes is
+therefore positive by the second moment inequality and the
+limsup bound.
+
+Finally, every circle used in $G_j$ lies outside a disk
+about zero of radius $c2^j$ for a fixed $c>0$. This follows
+for the ancestors from the corner locations above, and is
+immediate for the unit squares and descendants. In the compact
+basis realization of the field, any fixed finite initial
+list of coordinates makes zero contribution on all such
+circles once $j$ is sufficiently large. The infinitely-often
+event belongs, up to null sets, to the tail sigma field
+of the independent coordinates. The zero-one law proves
+the lemma.
+\end{proof}
+
+\paragraph{The degree obstruction.}
+Apply Lemma~\ref{le:distant} with $m=1$ when $Q<\sqrt2$.
+The square $A_j$ is kept. At a point of property 3 no kept
+square across the common side contains that point: all
+ancestors and all descendants in its right-hand chain have
+$M>1$, and its height is not dyadic. But almost every point
+of that side has an adjacent square across it by Section 2.
+If there were only finitely many neighbors, the closed side
+intervals of the neighbors would cover the entire side,
+a contradiction. This proves part 3 of Theorem~\ref{th:main}.
+The vertices form a countable set, so a uniform distribution
+on an infinite neighbor set is impossible. By connectivity
+even a walk started at a finite-degree site can reach such
+an obstruction: follow a finite path up to its first
+infinite-degree vertex.
+\section{A finite-energy flow}
+
+Use Lemma~\ref{le:distant} with $m=2$, valid for every
+$0<Q<2$. Fix a realization with the conclusions above.
+There is a compactly supported probability measure $\nu$
+of finite logarithmic energy carried by points off all
+dyadic lines in no kept square: take the embedded measure
+from property 3 and use property 2 for the larger scales.
+
+The following construction is deterministic given the squares
+and $\nu$. For a chosen starting square $S_0$, take a random
+point $Z$ uniform in a closed disk in its interior, and take
+$Y$ independently with law $\nu$. Orient the segment from
+$Z$ to $Y$. For an adjacent pair $S,S'$ assign
+\[
+ i(S,S')=\Pp(\text{cross from }S\text{ into }S')
+          -\Pp(\text{cross from }S'\text{ into }S)
+\]
+across their shared segment, with probabilities over $Z,Y$.
+Almost surely the line meets no square corner and crosses
+no uncovered portion of a kept side. Indeed conditional on
+$Y=y$ off the grid lines the direction from $y$ to $Z$ has
+a density in angle, bounded uniformly for $y$ in the bounded
+target set by polar integration in the disk. Projection to
+angles from $y$ sends a length-zero portion of a fixed side
+to an angle-null set, since $y$ is off its supporting line.
+Apply the countable union bound and the side coverage proved
+above.
+
+For each square the segment has at most one entrance and one
+exit by convexity. Its net outward crossing count equals one
+at $S_0$ and zero at every other square, since the terminal
+point is in none of them. In particular with $p_S$ the
+probability of meeting $S$,
+\begin{equation}\label{eq:div}
+ \sum_{S'\sim S} |i(S,S')|\le 2p_S,\qquad
+ \sum_{S'\sim S}i(S,S')=\one_{\{S=S_0\}} .
+\end{equation}
+This reasoning is local to each square. It does not require
+the entire segment to pass through a sequence of squares
+indexed in order by the positive integers.
+
+Let $l$ be the side of $S$. For every $x\in S$, the angular
+bound and the apparent size of $S$ from $y$ give
+\[
+ p_S\le C l\,U(x),\qquad U(x)=\int\frac{\dd\nu(y)}{|x-y|}.
+\]
+In fact if $|x-y|\le3l$ use the trivial bound one; otherwise
+the square subtends an angle at most $C l/|x-y|$. Squaring
+and averaging over the square yields $p_S^2\le C\int_S U^2$.
+All the segments lie in a bounded disk. The squares of side
+at most one meeting it lie in a larger fixed disk $D_0$.
+There are only finitely many larger squares meeting the
+first disk, by disjoint interiors and the dyadic grid.
+Moreover
+\[
+ \int_{D_0}U(x)^2\dd x\le C_{D_0,\nu}(1+I(\nu))<\infty .
+\]
+For the last estimate expand the square by Tonelli. For
+$y\ne z$ put $r=|y-z|$. The integral of
+$1/(|x-y||x-z|)$ within distance $2r$ of $y$ is bounded
+by an absolute constant by rescaling, with integrable
+singularities at two unit-separated points. Outside that
+disk integrate $2/|x-y|^2$ in annuli up to the bounded
+diameter. The result is at most $C(1+\lp(1/r))$, and $\nu$
+has no atoms by finite energy.
+
+Thus $\sum_S p_S^2<\infty$ and \eqref{eq:div} implies
+$\sum_{\{S,S'\}}i(S,S')^2<\infty$. This proves part 1.
+
+For completeness, in the finite-degree case let $f$ be any
+finitely supported real function equal to one at $S_0$.
+Summing \eqref{eq:div} against $f$ and using Cauchy--Schwarz
+gives
+\[
+ 1\le\left(\sum_{\{S,S'\}}i(S,S')^2\right)
+          \left(\sum_{\{S,S'\}}(f(S)-f(S'))^2\right).
+\]
+On a finite exhaustion set take $f$ to be the probability of
+hitting $S_0$ before exiting, with value one at $S_0$ and
+zero outside. By harmonicity away from $S_0$, its energy
+is the degree at $S_0$ times the probability from $S_0$
+of exiting before the first positive return. These probabilities
+are therefore bounded away from zero. On exhaustion this gives
+a positive escape probability, so the simple walk is transient.
+Together with the finite-degree estimate this proves part 2
+and completes the proof. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{P}
+J. W. Pfeffer.
+\emph{Frontiers of Liouville Quantum Gravity}.
+Massachusetts Institute of Technology, PhD thesis, 2020.
+\href{https://dspace.mit.edu/server/api/core/bitstreams/3616d613-b621-4195-81af-120786d5927c/content}{Chapter 5},
+equations (5.1.1)--(5.1.2), Proposition 5.1.8 and
+Conjecture 5.6.5. The chapter is joint work with
+E. Gwynne, N. Holden and G. Remy.
+\end{thebibliography}
+\end{document}
