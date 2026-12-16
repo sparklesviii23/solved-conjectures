@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Om}{\Omega}
+\newcommand{\N}{N}
+\newcommand{\de}{\delta}
+\newcommand{\f}{f}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{Unequal parts in the tripartite Zarankiewicz problem}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed positive integers $t\le s\le r$, consider the excess above
+$n$ in the minimum degree of a tripartite graph with parts of size $n$.
+The bound conjectured by Di Braccio and Illingworth holds for
+$t\ge2$ and $s\le2t-2$, with no further restriction on $r$.
+A bound for larger $s$ follows from the same argument. The principal
+step uses two choices for the number of vertices on the sparse side
+of a pair. The scale of their common neighbourhood determines the choice.
+\end{abstract}
+
+\begin{theorem}\label{main}
+There is a constant $K=K(t,s,r)$ such that minimum degree at least
+$n+Kn^\alpha$ forces a $K_{t,s,r}$, with the three target parts
+allowed in any order. The following exponents suffice:
+\[
+\begin{array}{c|c}
+\text{parameters}&\alpha\\ \hline
+2\le t\le s &\displaystyle\max\{1-1/t,\ 1-2/s+2/s^2\}\\[2pt]
+1=t<s &\displaystyle\max\{1/3,\ (s-1)/(2s)\}\\[2pt]
+1=t=s & 0 .
+\end{array}
+\]
+\end{theorem}
+
+For $t\ge2$, the first exponent is $1-1/t$ exactly when
+$s^2-2ts+2t\le0$. For integral $s\ge t$, this says $s\le2t-2$.
+Indeed the polynomial is nondecreasing there, is nonpositive at
+$2t-2$ and equals one at $2t-1$.
+For $s>2t-2$ and $s>1$, the theorem leaves the conjectured exponent open.
+
+\section{Setup and counting}
+
+The orientation, the initial dichotomy and the use of concentrations
+of neighbourhoods follow Di Braccio and Illingworth \cite{di}.
+The dense case below uses a direct count of a signed difference.
+The last section uses one threshold in the third part to keep a
+constant fraction of the vertices on the sparse side.
+
+Use a contradiction sequence with surplus
+$\tau=\de(G)-n$ such that $\tau/n^\alpha\to\infty$.
+This is sufficient since the absence of a uniform constant would
+give such a sequence, and $\tau\le n$. Write
+$p=1-1/t$ and $m=n^p$. In particular $\tau/m\to\infty$.
+All statements about sufficiently large sizes refer to this sequence.
+Constants may depend on the fixed parameters. Write $a\gg b$ for
+$a/b\to\infty$ and $a=\Om(b)$ for a positive constant lower bound
+on this ratio. Passing to subsequences is implicit if needed.
+
+Orient all edges cyclically between the parts. Write $f(v)$ for the
+number of neighbours in the preceding part. There are at most
+$f(v)-\tau$ missed vertices in the next part, and $f(v)\ge\tau$.
+For an edge $a\to b$, let $d(a,b)$ be its number of common neighbours
+in the third part. Then
+\[
+ d(a,b)\ge f(a)-f(b)+\tau .
+\]
+An edge with $f(a)\ge f(b)$ is called a booster as in \cite{di}.
+Taking an incoming edge at a vertex of least $f$ resolves $t=s=1$,
+since $\tau\ge r$ suffices. Henceforth $s\ge2$.
+
+Here are the counting facts used below. In a bipartite graph on $U,V$
+with no $j$ vertices of $U$ joined to $r$ vertices of $V$,
+\begin{equation}\label{kst}
+ e(U,V)=O_{j,r}(|U||V|^{1-1/j}+|V|).
+\end{equation}
+Indeed, summing $\bin{d_U(v)}j$ over $v\in V$ gives at most
+$(r-1)\bin{|U|}j$. For $d_U(v)\ge2j$, the summand is at least
+$(d_U(v)/(2j))^j$. The power mean inequality gives \eqref{kst}.
+For $j=1$ one has the stronger bound $(r-1)|U|$.
+A useful consequence for $j=t$ is as follows:
+\begin{equation}\label{lift}
+ \begin{gathered}
+ |U|\gg m,\quad |V|\le n,\quad
+ \text{each of a set of edges }E\subset U\times V
+ \text{ has at least }\eta|W|\\
+ \text{common neighbours in a third set }W,\quad
+ |W|\to\infty,\quad \eta>0\text{ fixed}
+ \quad\Longrightarrow\quad |E|=O(|U|m).
+ \end{gathered}
+\end{equation}
+In fact, averaging over $r$-subsets of $W$ retains a constant
+fraction of $E$. A $K_{t,r}$ with $t$ in $U$ among them would finish
+the proof, since $r\ge s$. Use \eqref{kst} and $m^2\ge n$ when $t\ge2$,
+and use the stronger bound when $t=1$.
+
+We also use the following concentration observation. Suppose
+$A\to B$ has a subgraph $J$ of density at least a constant $\lambda>0$,
+$|A|\gg m$, $|B|\to\infty$ and $f(b)\le D$ on $B$.
+For any $C$ in the remaining part, there are $A_0\subseteq A$,
+$C_0\subseteq C$ with
+\begin{equation}\label{conc}
+ |A_0|=\Om(|A|),\qquad |C_0|\le rD,\qquad
+ d_J(a,B)\ge\lambda |B|/2,\quad d(a,C\setminus C_0)=O(m)
+ \quad(a\in A_0).
+\end{equation}
+Here $d(a,S)$ counts neighbours in $S$. A constant fraction of $A$
+has the required $J$-degree. A random $r$-set of $B$ retains a
+constant fraction of these vertices as common $J$-neighbours in
+expectation. Take such a set and let $C_0$ be the vertices in $C$
+it misses at least once. The retained vertices and $C\setminus C_0$
+have no $K_{t,r}$ with $t$ on the retained side. Their average
+degree into $C\setminus C_0$ is $O(m)$ by \eqref{kst} or its
+one-vertex version. Keep the lower half by this degree.
+\section{A dense set of boosters is impossible}
+
+Suppose a graph $J$ of booster edges from $A$ to $B$ has density
+at least $\lambda>0$, with $|A|,|B|\gg m$. We may take
+$\lambda\le1$. We first restrict the two sides, each to at least a
+constant fraction of its size, so that
+\begin{itemize}
+\item each degree is at least $\lambda/4$ times the opposite size,
+\item each pair of subsets of relative sizes at least
+$\rho=\lambda^2/100$ has density at least $\lambda/2$.
+\end{itemize}
+For completeness, as long as a subrectangle with both relative
+sizes at least $\rho/2$ has density less than $\lambda/2$, partition
+by its two sides. The deficit in that rectangle relative to the
+current mean is at least $\lambda\rho^2/8$ times the current area.
+One of the other three rectangles has surplus at least
+$\lambda\rho^2/24$ times that area. Restrict to it. Its relative area
+and the increase of density are both at least $\lambda\rho^2/24$,
+so there are boundedly many steps. On termination discard, on
+both sides at once, vertices of degree below $\lambda/3$ times
+the opposite size. Fewer than a fraction $\rho/2$ on each side
+are discarded. This gives both properties. Use $A,B$ for the
+restricted sides.
+
+For $c$ in the remaining part, put $X=N(c)\cap A$, $Y=N(c)\cap B$.
+Define the difference
+\[
+ D_c=e_J(X,Y)-e_J(A\setminus X,B\setminus Y).
+\]
+On each booster $ab$, summation over $c$ gives the contribution
+$\deg^-(a)+\deg^+(b)-n\ge\tau$. Hence
+$\sum_c D_c\ge\tau e(J)$.
+
+Put $\eta=\lambda\rho^2/8$. Let $P_c$ be the set of $a\in X$ with
+at least $\eta|B|$ $J$-neighbours in $Y$, and let $Q_c$ be the set
+of $b\in Y$ with at least $\eta|A|$ $J$-neighbours in $X$.
+We claim that
+\[
+ D_c\le 2\big(|B||P_c|+|A||Q_c|\big).
+\]
+Only positive $D_c$ need be considered. If both relative sizes
+are at least $\rho$, the first edge count is at least
+$(\lambda\rho^2/2)|A||B|$. Vertices outside $P_c$ account for
+at most $\eta |A||B|$ of this, as required.
+If $|X|<\rho|A|$, positivity implies
+\[
+ (\lambda/4-\rho)|A||B\setminus Y|
+ \le e_J(A\setminus X,B\setminus Y)<\rho |A||B|.
+\]
+Consequently $|B\setminus Y|<(\lambda/8)|B|$ and $P_c=X$.
+If $|Y|<\rho|B|$ the same argument gives $Q_c=Y$.
+
+Now \eqref{lift} on the edges $ac$ with $a\in P_c$ gives
+$\sum_c|P_c|=O(|A|m)$, and likewise $\sum_c|Q_c|=O(|B|m)$.
+This contradicts $\tau\gg m$. This argument includes $t=1$.
+
+\section{From large common neighbourhoods to a degree jump}
+
+Here and below $k$ denotes the scale of the initial dichotomy in
+\cite[Lemma 5.1, version 1]{di}. We give the reduction with slack
+in the constants so that integer cutoffs cause no problem.
+
+List the $f$-values in nondecreasing order. Take the first index
+$k$ whose value $q$ is at most $100k$. Such an index exists,
+$k\ge\tau/100$, and $q>100(k-1)$. Choose $A$ consisting of
+vertices in one part among positions $\lceil k/2\rceil$ through $k$,
+with $k/6\le |A|\le k$. Their values lie in $[48k,q]$ for large $k$.
+Let $B$ in the next part have values in $[q,q+k/50]$, and $C$
+in the preceding part have values in $[q,q+k/100]$, taking all
+vertices in the respective intervals.
+
+We claim that in some part $\Om(k)$ vertices with $f\le101k$ each
+have $\Om(k)$ incoming edges of codegree $\Om(k)$.
+If $k/20$ vertices of $A$ have at least $10k$ incoming edges from
+outside $C$, the claim follows. Fewer than $k$ vertices have
+$f<q$, and the remaining outside vertices have values above
+$q+k/100$. The same reasoning applies to $k/20$ vertices of $C$
+with $10k$ incoming edges from outside $B$.
+Otherwise discard these exceptional vertices of $A,C$, leaving
+$A',C'$. Thus $|A'|\ge k/10$, each $a\in A'$ has at least $30k$
+neighbours in $C'$, and each $c\in C'$ has at least $80k$ in $B$.
+
+If $40k$ vertices of $B$ have at least $k/100$ neighbours in $A'$,
+either the claim follows or one such $b$ has at least $k/200$
+edges to $A'$ of codegree less than $k$. Each of their other
+endpoints then sees at least $29k$ vertices of $C'\setminus N(b)$,
+a set of size at most $101k$. These edges from $C'$ are boosters,
+contrary to the dense case.
+Otherwise discard fewer than $40k$ vertices of $B$ to get $B'$
+with each vertex seeing fewer than $k/100$ vertices of $A'$.
+The booster graph between $C'$ and $A'$ has density below $1/200$
+for large $n$. Thus at least half the vertices $c\in C'$ see
+at most $k/100$ vertices of $A'$. Each such $c$ has at least
+$40k$ neighbours $b\in B'$. In the first part outside $A'$ the
+two neighbourhoods overlap in at least
+\[
+ (q-k/100)+(n-q-2k/100)-(n-|A'|)\ge 7k/100
+\]
+vertices. This proves the claim.
+
+Relabel cyclically and choose a set $B$ of $\Om(k)$ vertices with
+$f\le101k$ and at least $h=\lfloor\gamma k\rfloor$ incoming edges
+per vertex of codegree at least $h$. Here $\gamma>0$ is fixed
+and small enough that $|B|\ge h$. Call these edges marked.
+Fix $L=8r$. We seek a part containing at least
+$u=\lfloor h/100\rfloor$ vertices of value at most $R$,
+each with at least $8u$ incoming neighbours of value at least $LR$,
+for some $R\ge101k$. Call this property $\mathcal P(R)$.
+Put $R_0=101k$, $R_1=LR_0$. Unless $\mathcal P(R_0)$ holds,
+at least $h-u$ vertices of $B$ have at least $h/2$ marked edges
+from vertices $a$ with $f(a)<R_1$. Keep those vertices of $B$ and
+those marked edges. In the next part let $C=\{c:f(c)<LR_1\}$.
+
+If $|C|\ge 2R_0$, the density from $B$ to $C$ is at least $1/2$.
+Use \eqref{conc} on this pair, taking as third set all the retained
+sources $a$. This leaves $\Om(k)$ vertices $b$ with at least
+$h/3$ marked edges each from a common set of $O(k)$ sources.
+These marked edges have constant density on this pair. Apply
+\eqref{conc} again, now to the marked edges from the sources to
+these vertices $b$, using the whole remaining part as third set.
+On the resulting sources each retained marked edge has at least
+$h-O(m)\ge h/2$ common neighbours in a fixed set of size $O(k)$.
+The constant density contradicts \eqref{lift}.
+
+If $|C|<2R_0$ and some retained $b$ has at least $u$ marked
+edges with at least $8u$ common neighbours outside $C$, their
+other endpoints give $\mathcal P(R_1)$. Otherwise each retained
+$b$ has at least $h/3$ marked edges with at least $h-8u$ common
+neighbours in $C$. Use \eqref{lift} with the retained vertices
+$b$ as $U$ and $C$ as $W$, again a contradiction.
+This proves the existence of the required $R$.
+
+\section{Choosing the two smaller part sizes}
+
+Take the largest real $R\ge R_0$ with $\mathcal P(R)$. This exists
+by finiteness, the weak inequalities and $LR\le n$. Write
+$V_1\to V_2\to V_3\to V_1$ for the parts, with witnesses $B\subset V_2$
+of size $u$. Let $A$ be all vertices of $V_1$ of value at least $LR$.
+In $V_3$ let $D$ be the value in position $\lceil 2R\rceil$ in
+nondecreasing order. This index exists since $LR\le n$.
+The set $C$ of the first $\lceil 2R\rceil$ vertices has density at
+least $1/2$ from $B$. By \eqref{conc}, there are $B_0\subset B$
+of size $\Om(k)$ and $A_0\subset A$ of size at most $rD$ with
+at least $7u$ neighbours in $A_0$ per $b\in B_0$.
+
+Fewer than $u$ vertices in $A_0$ have $f(a)\le D/L$.
+Indeed, if even one has that property, $D/L\ge LR>R$.
+Each such vertex has at least $LR-2R\ge8u$ incoming neighbours
+of value at least $D$, since fewer than $2R$ vertices in $V_3$
+have smaller value. Thus $u$ such vertices would give
+$\mathcal P(D/L)$. Discard them. We have obtained sets $X,Y$
+in $V_1,V_2$ with
+\begin{equation}\label{end}
+ \begin{gathered}|X|\le rD,\quad |Y|=\Om(k),\quad d(b,X)\ge6u\ (b\in Y),\\
+ \quad f(a)\ge\max(LR,D/L)\ (a\in X),\quad f(b)\le R\ (b\in Y).\end{gathered}
+\end{equation}
+In particular $D=\Om(k)$ and $k\gg n^\alpha$.
+
+First let $t\ge2$. For either $j=t$ or $j=s$ some $j$ vertices
+of $Y$ have a common neighbourhood $X_j$ in $X$ of size
+\begin{equation}\label{avg}
+ |X_j|=\Om(k^jD^{1-j}).
+\end{equation}
+In fact the mean degree from $X$ to $Y$ is
+$\Om(k|Y|/|X|)=\Om(k^2/n)$, which tends to infinity.
+Counting $j$-sets in the neighbourhoods of $X$ and using convexity
+gives \eqref{avg}. Every vertex of $X_j$ has at least
+$f(a)-jR\ge D/(2L)$ neighbours in the common neighbourhood
+of the chosen vertices in $V_3$.
+For the other small size $i$ (so $\{i,j\}=\{t,s\}$ with multiplicity),
+\eqref{kst} now gives a contradiction as soon as
+\begin{equation}\label{tests}
+ D\gg n^{1-1/i},\qquad k^jD^{2-j}\gg n .
+\end{equation}
+
+Set $D_*=n^{1-1/s}$. If $D/D_*$ tends to infinity, choose
+$j=t,\ i=s$. The second condition follows from
+$k^t D^{2-t}\ge k^t n^{2-t}\gg n$.
+Otherwise pass to a subsequence with $D=O(D_*)$. Choose
+$j=s,\ i=t$. The first condition now follows from $D=\Om(k)$.
+For the second, use
+\[
+ k^s D^{2-s}=\Om(k^s D_*^{2-s})\gg n,
+ \qquad
+ s(1-2/s+2/s^2)+(2-s)(1-1/s)=1 .
+\]
+This proves the first line of the theorem.
+
+For $t=1<s$, no $a\in X$ can see $s$ vertices of $Y$, as these
+would have at least $f(a)-sR\ge (L-s)R$ common neighbours
+with $a$ in $V_3$. Thus \eqref{end} gives $D=\Om(k^2)$.
+Choose just one $b\in Y$. Each of its $\Om(k)$ neighbours in $X$
+has at least $D/(2L)$ neighbours in $V_3\cap N(b)$.
+Now $D\gg n^{1-1/s}$ and $kD\gg n$, so \eqref{kst} with $j=s$
+gives a $K_{s,r}$ there. Together with $b$ this finishes the proof.
+
+\paragraph{Limit of the estimate.}
+For $t\ge2$ and $s\ge2t-1$, the second test at $D_*$ with $j=s$
+does not follow from the proposed surplus alone. This is a gap
+in this method. It gives no counterexample to the conjecture.
+
+\begin{thebibliography}{1}
+\bibitem{di} F. Di Braccio and F. Illingworth,
+\emph{The Zarankiewicz problem on tripartite graphs},
+\href{https://doi.org/10.1112/jlms.70621}{doi:10.1112/jlms.70621}.
+See also \href{https://arxiv.org/abs/2412.03505v1}{the first preprint},
+Sections 4--6, especially the paragraph after Problem 6.1.
+\end{thebibliography}
+\end{document}
