@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Third-order sum-freedom of the Welch function\\and a binary Kloosterman sum}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For odd $n=2m+1\ge5$ we count the three-dimensional binary
+subspaces of $\F_{2^n}$ through $1$ on which the Welch function
+$x^{2^m+3}$ sums to zero. The answer is $(2^n+1-3K(1))/24$ with
+the unnormalized binary Kloosterman sum. An elementary second-moment
+bound makes this positive for every odd $n\ge7$, proving
+Conjecture 5.10 of Hou and Zhao. This treats one family in their
+more general Conjecture 5.11.
+\end{abstract}
+
+\section{Statement and slope reduction}
+
+Write $q=2^n$, $F=\F_q$, $\sigma=2^m$ and $\theta=2^{m+1}$.
+Superscripts $\sigma,\theta$ give inverse automorphisms of $F$,
+and $x^{\theta^2}=x^2$. Both automorphisms have fixed field $\F_2$,
+since $\gcd(m,n)=\gcd(m+1,n)=1$. Write $\Tr$ for the absolute trace,
+$\psi(x)=(-1)^{\Tr(x)}$, and
+\[
+ K(a)=\sum_{x\in F^\times}\psi(x+a/x).
+\]
+Third-order sum-freedom means that the sum of the function on
+every three-dimensional affine $\F_2$-subspace is nonzero.
+
+\begin{theorem}\label{main}
+For odd $n=2m+1\ge5$ the number of three-dimensional linear
+$\F_2$-subspaces of $F$ containing $1$ and having zero sum for
+$W(x)=x^{\sigma+3}$ is
+\[
+ \frac{q+1-3K(1)}{24}.
+\]
+It is positive for all odd $n\ge7$.
+\end{theorem}
+
+For $1,x,y$ independent over $\F_2$, summing $W$ on their span
+gives
+\[
+ (x^2+x)(y^\sigma+y)+(x^\sigma+x)(y^2+y).
+\]
+Indeed, expand the product of the three Frobenius powers of a
+binary linear combination. Summing over the three bits keeps
+exactly the terms involving every bit. A translation changes none of
+these terms. Scaling any nonzero vector of a linear subspace to
+$1$ also preserves vanishing by homogeneity.
+
+Thus the relevant slopes are
+\[
+ b=\frac{x^\sigma+x}{x^2+x},\qquad x\notin\F_2.
+\]
+They are nonzero. For fixed $b\ne0$, the equation
+\begin{equation}\label{slope}
+ x^\sigma+x=b(x^2+x)
+\end{equation}
+defines a binary subspace containing $\F_2$. We will count the
+slopes for which this space has dimension three, and show that it
+never has larger dimension. Each such slope yields one subspace in
+Theorem \ref{main}. Conversely a zero-sum subspace through $1$ has
+a basis $1,x,y$ of the indicated form with equal slopes, so it
+determines this slope uniquely.
+
+\section{A kernel and a trace test}
+
+Let $x=X^2$, $z=X^2+X$ and $u=bz$. Equation \eqref{slope} becomes
+\[
+ X^\theta+X=z+bz^2=\frac{u+u^2}{b}=:w.
+\]
+Applying the automorphism $\theta$ and adding the original
+equation gives $z=w^\theta+w$. Substitution gives
+$u^2/b=(u+u^2)^\theta/b^\theta$, or equivalently, after raising
+to $\sigma$,
+\begin{equation}\label{kernel}
+ u+u^2=b^{1-\sigma}u^\theta .
+\end{equation}
+Let $E_b$ be this binary kernel. For each $u\in E_b$, solutions
+to $X^\theta+X=w$ exist exactly when $\Tr(w)=0$, and then there
+are two. This follows by the fixed-field statement and the trace
+of $X^\theta+X$. Every such solution has $X^2+X=w^\theta+w=u/b$,
+so there is no further restriction. In particular \eqref{slope}
+modulo $\F_2$ corresponds bijectively to the kernel of the linear
+functional $u\mapsto\Tr((u+u^2)/b)$ on $E_b$.
+
+A nonzero $u\in E_b$ cannot be $1$. Conversely each $u\ne0,1$
+determines one $b$ by \eqref{kernel}. Indeed
+$(1-\sigma)(2+\theta)\equiv1\pmod{q-1}$, so
+\begin{equation}\label{b}
+ b=((u+1)u^{1-\theta})^{2+\theta}
+   =(u+1)^{2+\theta}u^{-\theta}.
+\end{equation}
+Consequently $w=(u/(u+1))^{\theta+1}$.
+
+\begin{lemma}
+For $u\ne0,1$ and $b$ from \eqref{b}, $E_b$ has dimension two if
+$\Tr((1/u)^{\theta+1})=0$ and dimension one otherwise.
+\end{lemma}
+\begin{proof}
+Write a second element as $u v$. By \eqref{kernel}, membership
+in $E_b$ is equivalent to
+\[
+ v^\theta+v=\frac{u}{u+1}(v^2+v).
+\]
+If $s=v^\theta+v$, then $s^\theta+s=v^2+v$, so this is equivalent
+to $s^\theta=s/u$. Apart from zero there is exactly one possible
+$s$, namely $(1/u)^{\theta+1}$, since
+$(\theta-1)(\theta+1)\equiv1\pmod{q-1}$.
+The value zero gives the two choices $0,1$ for $v$. The other
+value gives two more choices exactly when its trace is zero.
+\end{proof}
+
+\section{Counting simultaneous trace zeros}
+
+Put $l=1/u$ and $a=\theta+1$. The preceding argument gives two
+tests on $l\in F\setminus\{0,1\}$:
+\begin{align*}
+ \dim E_b=2 &\quad\Longleftrightarrow\quad \Tr(l^a)=0,\\
+ u\text{ passes the functional test} &\quad\Longleftrightarrow\quad
+ \Tr((1+l)^{-a})=0 .
+\end{align*}
+Since $a$ is invertible modulo $q-1$ and $\Tr(1)=1$, the first
+test holds for $q/2-1$ choices. Each two-dimensional $E_b$
+contributes three nonzero $u$'s, so there are $(q-2)/6$ such
+kernels, counted by $b$.
+
+The number $M$ passing both tests is
+\[
+ 4M=\sum_{l\ne0,1}(1+\psi(l^a))(1+\psi((1+l)^{-a})).
+\]
+Each single character sum is zero, since the maps permute
+$F\setminus\{0,1\}$ and $\psi(0)+\psi(1)=0$.
+In the cross term write $t=1+l$. The equality
+$\Tr((1+t)^a)=1+\Tr(t^a)$ follows from
+$\Tr(t^\theta+t)=0$. Thus the cross term is
+\[
+ -\sum_{t\ne0,1}\psi(t^a+t^{-a})=1-K(1).
+\]
+This gives $M=(q-1-K(1))/4$.
+On a two-dimensional $E_b$, a nonzero binary functional accepts
+one nonzero element and a zero functional accepts three.
+Hence the number of zero functionals on these kernels is
+\[
+ \frac{1}{2}\left(M-\frac{q-2}{6}\right)=\frac{q+1-3K(1)}{24}.
+\]
+These are exactly the slopes with a three-dimensional solution
+space in \eqref{slope}. The lemma excludes any larger solution
+space.
+\section{Positivity}
+
+An elementary estimate suffices. Expand $K(1)^2$ and group
+the pairs $x,y\ne0$ by $s=x+y$. The contribution at $s=0$ is
+$q-1$. For $s\ne0$, set $x=sv$, $y=s(v+1)$. After removing the
+factor $\psi(s)$ the remaining sum is
+\[
+ \sum_{v\ne0,1}\psi\left(\frac{1}{s(v^2+v)}\right)
+ =\sum_{t\ne0}(1+\psi(t))\psi\left(\frac{1}{st}\right)
+ =-1+K(1/s).
+\]
+Here $1+\psi(t)$ counts the preimages of $t$ under $v\mapsto
+v^2+v$. Thus
+\[
+ K(1)^2=q+\sum_{s\ne0}\psi(s)K(1/s).
+\]
+By character orthogonality,
+\[
+ \sum_{a\in F}K(a)^2
+ =\sum_{x,y\ne0}\psi(x+y)\sum_{a\in F}\psi(a(1/x+1/y))
+ =q(q-1).
+\]
+Cauchy--Schwarz gives
+\[
+ K(1)^2\le q+(q-1)\sqrt q< q^2/9\qquad(q\ge128)
+\]
+because $1/q+1/\sqrt q<1/9$ in this range. Therefore $3K(1)<q$,
+which proves positivity and completes the proof of Theorem \ref{main}.
+
+\section{Comparison with the source}
+
+Write $A=(q+1-3K(1))/24$. The degree in (5.7) of \cite{HZ} is
+$2+6A$. In fact, for $x\notin\F_2$ the rank criterion in
+\cite[\S5.3]{HZ} counts $x$ precisely when it belongs to a
+zero-sum three-dimensional subspace through $1$. Such an $x$
+determines the slope, hence the subspace uniquely. Each such subspace
+has six elements outside $\F_2$, and the two elements of $\F_2$ are
+always roots. The polynomial $X^q+X$ is square-free.
+The formula gives $2,44,134,464,2186,7988$ for
+$n=5,7,9,11,13,15$, respectively, as in Table~1 of \cite{HZ}.
+
+The proof concerns Conjecture 5.10. For the larger family in
+Conjecture 5.11, the same expansion on three basis vectors gives a
+test by the projective pairs
+\[
+ [x^{2^i}+x:x^{2^j}+x]\qquad (0<i<j<n).
+\]
+Take one representative of each nonzero coset modulo $\F_2$.
+A zero pair, or a repeated projective pair, gives an independent
+triple with zero sum. Conversely, if all pairs are nonzero and
+distinct, all three-dimensional affine sums are nonzero. The
+accompanying computation checks this test against the proposed
+classification through $n=17$. This finite check does not prove
+the general classification.
+
+\begin{thebibliography}{1}
+\bibitem{HZ} X.-d. Hou and S. Zhao, \emph{Further Results on
+Sum-Freedom of Binary and $q$-ary Functions}, 2026,
+\href{https://arxiv.org/abs/2609.31489v1}{arXiv:2609.31489v1},
+\S\S5.3--5.4, Table~1 and Conjectures 5.10--5.11.
+\end{thebibliography}
+\end{document}
