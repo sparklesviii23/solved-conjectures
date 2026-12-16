@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dc}[2]{d_{#1}(#2)}
+\title{The minimum degree for a strong $1/k$-majority\\edge colouring with $k+1$ colours}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each integer $k\ge2$ the least sufficient minimum degree is
+$k^2+1$. The complete bipartite graph $K_{k^2,k^2+1}$ gives the
+lower bound. For the upper bound we first limit the colour degrees
+outside a selected set of vertices. We balance pairs of colours on
+the selected set and then move each remaining excess at a vertex of
+degree $1$ modulo $k$ across a single edge.
+\end{abstract}
+
+\section{Statement}
+
+All graphs here are finite and simple. Write $d(v)$ for the degree
+of $v$ and $d_c(v)$ for the number of incident edges of colour $c$.
+A strong $1/k$-majority edge colouring $\varphi$ requires, for every
+edge $uv$ and every colour $c$,
+\begin{equation}\label{test}
+ d_c(u)+d_c(v)-2\mathbf 1_{\{\varphi(uv)=c\}}
+ \le \left\lfloor\frac{d(u)+d(v)-2}{k}\right\rfloor .
+\end{equation}
+The edge $uv$ itself is excluded from the count. The condition also
+applies to colours different from $\varphi(uv)$.
+
+\begin{theorem}\label{main}
+Let $k\ge2$ be an integer. Every graph of minimum degree at least
+$k^2+1$ has a strong $1/k$-majority edge colouring with at most $k+1$
+colours. The graph $K_{k^2,k^2+1}$ has no such colouring.
+\end{theorem}
+
+Thus $\delta_k=k^2+1$ in Problem~12 of P\k eka\l a and Przyby\l o
+\cite{PP}, version 1. For $k=2$ the example $K_{4,5}$ gives negative
+answers to Conjectures 10 and 11 of that version, and the degree
+threshold five in their Theorem 4 is sharp.
+
+\section{Lower bound}
+
+Let $m=k^2$. In $K_{m,m+1}$ the right side of \eqref{test} is
+$2k-1$ on every edge. Fix a colour $c$ and write $M$ for the number
+of edges of that colour. We show
+\begin{equation}\label{cap}
+ M\le m(k-1)+k .
+\end{equation}
+If a vertex has colour degree $D\ge k+1$, sum \eqref{test} over
+the $s$ vertices opposite it. This gives
+\[
+ M\le s(2k-1-D)+2D
+ \le s(k-2)+2(k+1)
+ \le (m+1)(k-2)+2(k+1)\le m(k-1)+k,
+\]
+since $s\ge4$ and $m\ge2k$. Otherwise all colour degrees are at
+most $k$. If a vertex on the side of size $m+1$ has colour degree
+$k$, every vertex of colour degree $k$ opposite it must be joined
+to it by an edge of colour $c$. There are at most $k$ such vertices.
+Summing on the side of size $m$ proves \eqref{cap}. If no vertex
+on the larger side has colour degree $k$, use
+$M\le(m+1)(k-1)$. Now
+\[
+ (k+1)\bigl(m(k-1)+k\bigr)=m^2+k<m(m+1).
+\]
+The available colours cannot cover all the edges.
+
+\section{An initial colouring and a minimum}
+
+Assume $d(v)\ge k^2+1$ throughout. Set $q=k+1$ and write
+\[
+ d(v)=k f(v)+1+s(v),\qquad 0\le s(v)\le k-1 .
+\]
+Then $f(v)\ge k$, and
+\[
+ q f(v)-d(v)= f(v)-1-s(v)\ge0.
+\]
+Let $T$ consist of the vertices with equality. These are precisely
+the vertices of degree $k(k+1)$, with $f=k$, $s=k-1$. Let
+$B=\{v:s(v)=0\}$. In particular $B\cap T=\varnothing$.
+The right side of \eqref{test} is
+\begin{equation}\label{right}
+ f(u)+f(v)+\left\lfloor\frac{s(u)+s(v)}{k}\right\rfloor .
+\end{equation}
+A vertex of $T$ can therefore have one extra edge of a colour
+on an edge to a vertex outside $B$, provided that the other endpoint
+has no excess of that colour.
+
+Let $U$ be a maximal independent set in the subgraph induced by
+the vertices of $T$ with no neighbor in $B$. Set
+$W=B\cup U$ and $Q=V(G)\setminus W$. Every vertex of $T\cap Q$
+has a neighbor in $W$. Therefore
+\[
+ d_{G[Q]}(v)\le qf(v)-1\qquad(v\in Q).
+\]
+We use the Hakimi--Kariv bound for the $f$-chromatic index, stated
+as Theorem 1.1 in \cite{HK}. For positive integer capacities $f(v)$
+on a simple graph $J$, at most
+$\max_v\lceil(d_J(v)+1)/f(v)\rceil$ colours suffice to keep each
+colour degree at most $f(v)$. Apply it to $G[Q]$, using the capacities
+from the original graph. Then colour all edges from $Q$ to $W$
+one by one, using a colour with room at the endpoint in $Q$.
+Such a colour exists since $d(v)\le qf(v)$. Colour edges inside $W$
+arbitrarily. This proves that a $q$-colouring subject to
+\begin{equation}\label{Q}
+ d_c(v)\le f(v)\qquad(v\in Q,\ \text{all } c)
+\end{equation}
+exists, also when $Q$ is empty.
+
+Among colourings satisfying \eqref{Q}, choose one minimizing
+\[
+ \Phi=\sum_{v\in W}\sum_c d_c(v)^2 .
+\]
+Subject to this, minimize the number of vertices of $B$ at which
+some colour degree exceeds $f(v)$. Call these latter vertices
+exceptional. All statements until the final recolouring concern this
+one choice.
+
+\section{Two-colour components}
+
+For two different colours $a,b$, consider a connected component
+of the graph of the edges with these colours. If it has vertices of
+odd degree, its edges can be coloured with $a,b$ so that the two
+counts differ by at most one everywhere. Add an auxiliary vertex
+adjacent to all odd vertices and alternate along an Euler tour
+starting there, then remove the added edges. If all degrees are even,
+alternate on an Euler tour. This gives equal counts unless the
+number of edges is odd. In that case the counts differ by two at
+one freely chosen starting vertex, with either colour larger, and are
+equal elsewhere.
+
+For each vertex on such a component the sum of its two counts is
+fixed. The contribution of those counts to a sum of squares is half
+the sum of the squares of their sum and difference. Thus a difference
+of two in place of zero costs two units. In a component meeting $W$,
+the possible exceptional start of an Euler tour can always be taken
+in $W$, so rebalancing does not violate \eqref{Q}. Minimality of
+$\Phi$ now implies
+\begin{equation}\label{spread}
+ |d_a(v)-d_b(v)|\le2 \qquad(v\in W).
+\end{equation}
+Indeed, if an odd vertex exists, each difference at $W$ can reach
+its parity minimum. Otherwise at most two units above the sum of
+the parity minima are necessary.
+
+At a vertex of $U$, \eqref{spread} and the average $f(v)$ imply
+that all counts are at most $f(v)+1$. At an exceptional vertex $v$
+of $B$, one count is at least $f(v)+1$ and all others are at least
+$f(v)-1$. Since $d(v)=kf(v)+1$ and $f(v)\ge k$, summing shows
+that necessarily $f(v)=k$ and the counts are
+\begin{equation}\label{exception}
+ d_a(v)=k+1,\qquad d_b(v)=k-1\quad(b\ne a)
+\end{equation}
+for a unique $a$.
+\begin{lemma}\label{rigid}
+Let $v\in B$ be exceptional with colour $a$ as in
+\eqref{exception}. For every $b\ne a$, the component $H_b$ of
+colours $a,b$ through $v$ is Eulerian with an odd number of edges.
+It avoids $U$. At every $z\in V(H_b)\setminus\{v\}$,
+\[
+ d_a(z)=d_b(z)=f(z).
+\]
+\end{lemma}
+\begin{proof}
+If $H_b$ had an odd vertex, or if it were Eulerian with an even number
+of edges, rebalancing would strictly decrease $\Phi$ because of the
+difference two at $v$. Thus it is Eulerian with an odd number of
+edges. Every other vertex of $W$ there has equal counts, since
+otherwise putting the only difference at $v$ would decrease $\Phi$.
+
+Every vertex of $Q$ there has total degree $2f(z)$ in $H_b$.
+Indeed a smaller total would be at most $2f(z)-2$, so the difference
+two could be moved there while preserving \eqref{Q}, strictly
+decreasing $\Phi$. This proves the assertion at $Q$.
+
+If there were a vertex of $U$ in $H_b$, moving the difference
+there would keep $\Phi$ unchanged and remove the exception at $v$.
+The same is true for another vertex of $B$ whose two equal counts
+are strictly below its capacity. This contradicts the secondary
+minimum. Finally two equal counts at a vertex of $B$ cannot both
+exceed its capacity by \eqref{exception}.
+\end{proof}
+
+\section{Moving the excess}
+
+\begin{lemma}\label{port}
+Let $v$ be exceptional with excess colour $a$, and let $vx$ be
+any edge of colour $a$. Then $x\in T\cap Q$ and every neighbor of
+$x$ other than $v$ is also in $T\cap Q$.
+\end{lemma}
+\begin{proof}
+The vertex $x$ belongs to every $H_b$ of Lemma \ref{rigid}.
+Thus all its counts equal $f(x)$, so $x\in T$, and it is not in $U$.
+
+Take a neighbor $y\ne v$ of $x$ and let $t$ be the colour of $xy$.
+If $t=a$, the same argument applies to $y$. Otherwise $y$ belongs to
+$H_t$, so $y\notin U$ and $d_a(y)=d_t(y)=f(y)$. If $y$ is not in $T$,
+some colour $b$ has $d_b(y)<f(y)$. Necessarily $b\ne a,t$ and
+$y\notin V(H_b)$.
+
+Recolour $vx$ with $t$ and $xy$ with $b$. On the old $H_b$ with
+$vx$ removed, use an Euler trail from $x$ to $v$ and alternate
+$a,b$ starting with $a$. The trail exists since an edge in a
+connected Eulerian graph is not a bridge. Its length is even,
+so it ends with $b$. The new counts at $x$ in the trail are
+$f(x)$ of colour $a$ and $f(x)-1$ of colour $b$. The edge $xy$
+adds the other $b$, and the change in colour $t$ cancels at $x$.
+All other internal vertices keep their counts. At $v$ the counts
+in colours $a,b,t$ change from $(k+1,k-1,k-1)$ to $(k-1,k,k)$.
+At $y$ one edge moves from $t$ at capacity to $b$ below capacity.
+Consequently \eqref{Q} is preserved and $\Phi$ drops by at least two,
+a contradiction. This proves that $y\in T\cap Q$.
+\end{proof}
+
+For each exceptional $v$, choose one edge $vx_v$ of its excess
+colour $a_v$. Lemma \ref{port} makes the $x_v$ distinct, and none
+has a neighbor in $U$. Moreover if $x_v x_w$ is an edge for distinct
+exceptional $v,w$, then $a_v\ne a_w$. Otherwise write $a$ for the
+common colour and take $b$ to be the colour of $x_v x_w$ if it is
+different from $a$, or any colour other than $a$ if it is $a$.
+The path $v x_v x_w w$ lies in $H_b$ through $v$, contradicting
+Lemma \ref{rigid} at $w$.
+
+Fix a cyclic permutation $\sigma$ of the $q$ colours in a single
+cycle. Simultaneously change the colour of $vx_v$ from $a_v$ to
+$\sigma(a_v)$ for every exceptional vertex. Now all counts at each
+vertex of $B$ are at most its capacity. Each $x_v$ exceeds its
+capacity by one only in $\sigma(a_v)$, and adjacent such vertices
+have different excess colours. The only other possible excesses are
+at $U$. These are at most one per colour. The set $U$ is independent
+and has no edge to any $x_v$.
+
+To check \eqref{test}, on any edge and in any colour the sum of
+the two counts is at most the sum of the capacities plus one.
+An excess can occur only at a vertex of $T$, whose remainder $s$
+is $k-1$. If its neighbor is outside $B$, \eqref{right} allows the
+extra unit. A vertex of $U$ has no neighbor in $B$. For $x_v$ the
+only edge to $B$ is $x_vv$, and its new colour is precisely the
+excess colour. The subtraction in \eqref{test} handles this last case.
+This completes the proof of Theorem \ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{PP} P. P\k eka\l a and J. Przyby\l o,
+\emph{On Strong Majority Edge Colourings with Few Colours},
+\href{https://arxiv.org/abs/2608.04122v1}{arXiv:2608.04122v1}
+(2026), Sections 4--5, Conjectures 10 and 11 and Problem 12.
+\bibitem{HK} S. L. Hakimi and O. Kariv, bound for the $f$-chromatic
+index, as stated in S. Akbari et al.,
+\emph{Australasian Journal of Combinatorics} 75 (2019), 32--49,
+\href{https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p032.pdf#page=3}{Theorem 1.1, p.~34}.
+\end{thebibliography}
+\end{document}
