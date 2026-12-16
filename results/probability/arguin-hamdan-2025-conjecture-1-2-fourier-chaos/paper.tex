@@ -1,0 +1,806 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\cc}{\mathbb C}
+\newcommand{\law}{\xrightarrow{\mathrm{law}}}
+\allowdisplaybreaks
+\title{A limiting law for Fourier coefficients of Gaussian multiplicative
+chaos when $1/\sqrt2<\gamma<\sqrt2$\\
+\large Arguin and Hamdan, Conjecture 1.2}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the scale decomposition in the conjecture, the normalized
+complex Fourier coefficients converge in distribution, and the
+modulus of the limit has unbounded support. The argument reduces
+the coefficient to a centered difference over a fixed window
+of scales. A logarithmic barrier controls pairs of high sites.
+Telescoping a conditional characteristic function reduces the
+convergence problem to a fixed number of neighboring sites.
+Their weighted law is treated using a one-dimensional killed
+Brownian bridge. No identification of the full limiting law is
+needed.
+\end{abstract}
+
+\section{Setting and statement}
+
+Use the interval field of Arguin and Hamdan \cite{AH},
+equation (2.1). Thus $(X_s(x):s\ge0,\ 0\le x\le1)$ is a centered
+Gaussian field with
+\[
+ \E X_s(x)X_v(y)=\int_0^{s\wedge v} k(e^u(x-y))\dd u .
+\]
+The kernel $k$ is even, continuously differentiable, supported
+in $[-1,1]$ and $k(0)=1$. Its absolute value is at most one by
+the covariance of the increments. We use a continuous version
+on bounded time intervals, available by the Gaussian moment
+bounds. At each point the field is Brownian motion. The
+increments after $s$ are independent of the past $\F_s$ of
+the field, and on sets at distance at least $e^{-s}$ they are
+independent of each other.
+
+Write
+\[
+ q=\sqrt2,\qquad c=\frac{3}{2q},\qquad q/2<\gamma<q,\qquad
+ W_s(x)=e^{\gamma X_s(x)-\gamma^2s/2}.
+\]
+Let $\mu_\gamma$ be the limit of $W_s(x)\dd x$ and
+$c_n=\int_0^1 e^{\ii\omega n x}\mu_\gamma(\dd x)$ with
+$\omega>0$ fixed. The integer-frequency convention has
+$\omega=2\pi$. Changing the sign of the frequency conjugates
+the answer. Define
+\begin{align*}
+ g_s(u)&=c\log\frac{1+s}{1+s-u}\quad(0\le u\le s),&
+ m_s&=qs-c\log(1+s),\\
+ D_s&=e^{(1+\gamma^2/2)s-\gamma m_s}
+      =(1+s)^{c\gamma}e^{(q-\gamma)^2s/2}.
+\end{align*}
+
+\begin{theorem}\label{th:main}
+For some finite complex random variable $V$,
+\[
+ (\log n)^{3\gamma/(2\sqrt2)}
+ n^{(\sqrt2-\gamma)^2/2} c_n\ \law\ V .
+\]
+For every $R>0$, $\Pp(|V|>R)>0$. In particular the modulus
+converges in law to a nontrivial random variable.
+\end{theorem}
+
+Put $t=\log n$. The normalization $D_t$ is asymptotically
+equivalent to the one in the theorem. The following elementary
+estimates also justify use of the terminal measure. The total
+mass martingale is uniformly integrable. Indeed, retain points
+whose paths stay below $qu+b$ up to time $s$. Under the tilt
+by $W_s(x)$, the path at $x$ acquires drift $\gamma$, so the
+expected removed mass is at most $e^{-2(q-\gamma)b}$ by the
+Brownian hitting formula. For points at distance $h$ put
+$u=s\wedge\log(1/h)$. Drop the restrictions after $u$, condition
+at $u$ and use independence of future increments when $u<s$.
+Cauchy--Schwarz bounds the two-point expectation of the retained
+densities by
+\[
+ \E[W_u(x)^2\one_{\{X_u(x)\le qu+b\}}]
+ \le C_b e^{(\gamma^2-(2\gamma-q)^2/2)u}
+ = C_b e^{(1-(q-\gamma)^2)u}.
+\]
+Here the extra Gaussian tilt has drift $2\gamma>q$. This bound
+is integrable in $h$, uniformly in $s$. Thus the retained
+integrals are bounded in $L^2$ for fixed $b$, and the discarded
+ones tend to zero in $L^1$ uniformly as $b\to\infty$.
+Martingale convergence on a countable dense set of continuous
+tests, including the constant one, gives the finite limiting
+measure with mean Lebesgue measure. In particular it has no
+atoms at prescribed points almost surely.
+
+\section{A curved barrier}
+
+For terminal time $s$ put
+\[
+ F_s(x)=X_s(x)-m_s,\qquad
+ P_s(x)=\max_{0\le u\le s}\{X_u(x)-qu+g_s(u)\},\qquad
+ E_b(s)=\{\sup_x P_s(x)\le b\}.
+\]
+The symbol $P_s$ here denotes a path maximum. In particular
+$P_s\ge F_s$. Constants below may depend on $k,\gamma,\omega$.
+
+\paragraph{One-dimensional estimates.}
+For a standard Brownian motion $B$, the probability of staying
+below $z+c\log(1+v)$ for $0\le v\le T$ is at most
+$C(1+z)/\sqrt{1+T}$ for $z\ge0$. To see this, let $f(T)$
+be the survival probability and $\tau$ the first hitting time.
+For $z>0$ optional stopping at $T\wedge\tau$ gives the expected
+gap on survival,
+\[
+ H(T)=z+\int_0^T \frac{c f(v)}{1+v}\dd v .
+\]
+After $T/2$ enlarge the boundary to its constant final height.
+Reflection gives $f(T)\le C(H(T/2)+1)/\sqrt{1+T}$ for $T\ge1$,
+since the boundary increases by at most $c\log 2$ in that half.
+The bound extends to shorter times by a change in $C$. Thus
+$H'(T)\le C(H(T)+1)(1+T)^{-3/2}$ and integration proves the
+claim. Monotonicity treats $z=0$.
+
+For $1\le v\le s$, under the constraint
+$B_u\le b-g_s(u)$ for $0\le u\le v$, the density of the final
+gap $y=b-g_s(v)-B_v\ge0$ is bounded by
+\begin{equation}\label{eq:ballot}
+ C(1+b)(1+y)(1+v)^{-3/2},\qquad b\ge0 .
+\end{equation}
+Use the constant barrier $b$ on the first third. Reverse the
+last third from the specified endpoint and use
+$g_s(v)-g_s(v-l)\le c\log(1+l)$. The two survival probabilities
+are multiplied by a bound $C/\sqrt v$ on the middle transition
+density. This follows by integrating the Brownian transition
+kernels, using symmetry for the reversed piece.
+
+For the original field, tilt by $e^{qX_v(x)-v}$ at one site.
+Then $B_u=X_u(x)-qu$ is Brownian up to $v$ and the inverse
+density at final gap $y$ is
+\begin{equation}\label{eq:tilt}
+ e^{-v-qb+qg_s(v)+qy}.
+\end{equation}
+In particular for $b\ge1$, $p>q$ and $L\ge0$,
+\begin{align}
+ \Pp(P_s(x)\le b,\ F_s(x)\ge-L)&\le C_{b,L} e^{-s},\label{eq:high}\\
+ \E[e^{pF_s(x)}\one_{\{P_s(x)\le b\}}]
+   &\le C_p (1+b)e^{(p-q)b}e^{-s},\label{eq:p}\\
+ \E[e^{pF_s(x)}\one_{\{P_s(x)\le b,\ F_s(x)<-L\}}]
+   &\le C_{b,p}(1+L)e^{-(p-q)L}e^{-s}.\label{eq:low}
+\end{align}
+Indeed take $v=s$, use $e^{qg_s(s)}=(1+s)^{3/2}$ and
+$F_s=b-y$, and integrate. Small times $s\le1$ follow directly
+from the Gaussian moments and the height restriction.
+
+\begin{lemma}\label{le:bar}
+Uniformly in $s\ge0$, $\Pp(E_b(s)^c)\le C(1+b)e^{-qb}$ for
+$b\ge1$. Also if $\rho=e^s|h|\le1$ and both sites lie in
+$[0,1]$, then for some constants $C,C_1$,
+\begin{equation}\label{eq:diff}
+ \E\left[\one_{E_b(s)}
+  |e^{\gamma F_s(x+h)}-e^{\gamma F_s(x)}|^2\right]
+ \le C e^{C_1 b}\rho e^{-s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first assertion use the integer intervals $[j,j+1]$
+up to $s$, truncating the last. For $j\ge1$ cover space by
+at most $2e^j$ intervals $I$ of length at most $e^{-j}$ with
+left endpoints $x$. On each rectangle let
+$U=\sup_{z\in I,\ j\le v\le(j+1)\wedge s}|X_v(z)-X_j(x)|$.
+If the first barrier violation occurs here and $l\le U<l+1$
+for an integer $l\ge0$, then at $x$ the path satisfies the
+barrier through $j$ and its gap there is at most $l+1+c$.
+This uses $g_s'\le c$. On this event the inverse tilt in
+\eqref{eq:tilt} at $j$ is at most
+$e^{-j-qb+qg_s(j)+q(l+1+c)}$.
+
+Under that tilt the probability of the two path conditions
+together with $U\ge l$ is bounded, for any fixed $p>q$, by
+\begin{equation}\label{eq:net}
+ C_p e^{-p l}(1+b)(1+l)^2(1+j)^{-3/2}.
+\end{equation}
+Here are details of the spatial and temporal control. In
+coordinates rescaled to a unit rectangle take dyadic nets, join
+each point at level $m$ to a nearest parent at level $m-1$ and
+the level-zero corners to $(x,j)$. There are at most $C4^m$
+such differences $\xi$ at each $m\ge0$. Their variances and
+their absolute covariances with $X_u(x)$ for $u\le j$ are
+bounded by $C2^{-m}$, using bounded $k'$ and the covariance
+formula. Their tilted means have the same bound. For $l\ge1$,
+$U\ge l$ requires some $|\xi|\ge c_0 l2^{-m/4}$, by continuity
+and summation, for a sufficiently small $c_0>0$.
+A further tilt by either sign of $D2^{m/2}\xi$ has bounded
+normalizing factor depending on $D$ and shifts the path up to
+$j$ by a uniformly bounded deterministic function. Enlarge the
+barrier and gap interval by constants depending on $D$, apply
+\eqref{eq:ballot}, and multiply by $e^{-Dc_0 l2^{m/4}}$.
+Summing and choosing $D$ large gives \eqref{eq:net}. For $l=0$
+use \eqref{eq:ballot} alone.
+
+Undo the tilt and sum over $l,I,j$. The remaining sum is bounded
+since
+\[
+ \sum_{1\le j\le s}
+ \left(\frac{1+s}{(1+j)(1+s-j)}\right)^{3/2}\le C
+\]
+by splitting at $s/2$. On the first time interval the same
+dyadic argument without any path restriction gives a bound
+$C_p e^{-p b}$ after increasing the constant, since $g_s(u)\le c$
+there. This proves the barrier estimate.
+
+For \eqref{eq:diff}, assume $\rho>0$. The variable
+$V=(X_s(x+h)-X_s(x))/\sqrt\rho$ has bounded variance and
+covariance with $X_u(x)$ bounded in absolute value by
+$C\sqrt\rho$ for $u\le s$. The squared difference is at most
+$C\rho e^{2\gamma F_s(x)}(e^{C V}+e^{-C V})$. Either exponential
+tilt of $V$ shifts the path at $x$ by a bounded amount. Drop
+the other path restrictions, enlarge $b$ by this amount in
+\eqref{eq:p} and use $2\gamma>q$. This proves the assertion.
+\end{proof}
+\begin{lemma}\label{le:pairs}
+Fix $b\ge1,L\ge0$. Call a site high if $P_s\le b$ and
+$F_s\ge-L$. For two different sites at distance $h$ put
+$u=s\wedge\log(1/h)$. Then
+\begin{equation}\label{eq:pairs}
+ \Pp(\text{both high})
+ \le C_{b,L} e^{-2s+u}
+       \left(\frac{1+s}{(1+u)(1+s-u)}\right)^{3/2}.
+\end{equation}
+On a grid of spacing $\kappa e^{-s}$ with $\kappa>0$ fixed,
+the number of high sites has bounded second moment, uniformly
+in $s$. The expected number of high pairs with
+$r\le u\le s-H$ is $O_{b,L,\kappa}((1+r)^{-1/2}+(1+H)^{-1/2})$
+for $r,H\ge0$.
+\end{lemma}
+\begin{proof}
+From time $u$ the two continuations are independent if $u<s$.
+Given survival through $u$ with current gap $z\ge0$, the
+barrier for the new Brownian increments has initial allowance
+$z$ and the same function $g_{s-u}$, since
+$g_s(u+w)-g_s(u)=g_{s-u}(w)$. The final gap must lie in
+$[0,b+L]$. By \eqref{eq:ballot} and \eqref{eq:tilt} the
+conditional probability is at most
+$C_{b,L}e^{-(s-u)}(1+z)e^{-qz}$. For $s-u<1$ the same bound
+follows by tilting and bounding the tilted probability by one,
+including the deterministic case $u=s$.
+Multiply for the two sites, using Cauchy--Schwarz on the past.
+At one site, \eqref{eq:ballot} and \eqref{eq:tilt} bound the
+expectation of $(1+z)^2e^{-2qz}$ on survival to $u$ by
+$C_b e^{-u+qg_s(u)}(1+u)^{-3/2}$, integrating in $z$.
+For $u<1$ the estimate follows by boundedness. This proves
+\eqref{eq:pairs}. There are $O_\kappa(e^{2s-j})$ grid pairs
+with $j\le u<j+1$, also for the last bin. Sum the displayed
+estimate on unit bins, splitting at $s/2$, and use
+\eqref{eq:high} on the diagonal.
+\end{proof}
+
+\section{Reduction to a bounded time window}\label{sec:window}
+
+For fixed $n$, put $\lambda=\omega n$ and
+$C_s=\int_0^1 e^{\ii\lambda x}W_s(x)\dd x$.
+This continuous complex martingale has terminal value $c_n$.
+For real functions extended by zero to the line let
+\[
+ Q_s(f,g)=\iint e^{\ii\lambda(x-y)}e^s k(e^s(x-y))f(x)g(y)
+             \dd x\dd y .
+\]
+The trace bracket (sum for the real and imaginary parts)
+has density
+\begin{equation}\label{eq:br}
+ \frac{\dd\br{C,\overline C}_s}{\dd s}
+ =\gamma^2 e^{-s}Q_s(W_s,W_s)\ge0 .
+\end{equation}
+This follows by It\^o's formula at each site and the covariance
+of the increments. One may first take finite spatial sums and
+pass to the limit on bounded time intervals using mean-square
+continuity, bounded moments there and the martingale maximal
+inequality.
+
+For $\tau_h f(x)=f(x+h)$ and $h=\pi/\lambda$,
+\begin{equation}\label{eq:half}
+ |Q_s(f,f)|\le C\min\{\|f\|_2^2,\,
+       \|f-\tau_h f\|_2^2+e^s h\|f\|_2^2\}.
+\end{equation}
+The first bound is Young's inequality. Translation of both
+arguments by $h$ leaves $Q_s$ unchanged. For translation of
+one argument the phase changes sign and the kernel has $L^1$
+translation difference at most $C e^s h$. Expand
+$Q_s(f-\tau_h f,f-\tau_h f)$ to obtain the second bound.
+
+For an integer $j\ge0$ take $b_j=b+\epsilon|j-t|$, $b\ge1$.
+By Lemma~\ref{le:bar} the event
+$\mathcal H=\bigcap_{j\ge0}E_{b_j}(j+1)$ has probability
+tending to one with $b$, uniformly in $t$, for any fixed
+$\epsilon>0$. For $j\le s\le j+1$ it implies
+$E_{b_j+c\log2}(s)$ because $g_s(u)-g_{j+1}(u)\le c\log 2$
+on $[0,s]$. As $W_s=e^s D_s^{-1}e^{\gamma F_s}$,
+\eqref{eq:p}, \eqref{eq:diff}, \eqref{eq:br} and \eqref{eq:half}
+give
+\begin{equation}\label{eq:tails}
+ D_t^2\,\E\left[\one_\mathcal H
+      \frac{\dd\br{C,\overline C}_s}{\dd s}\right]
+ \le C e^{C_1 b_j}\frac{D_t^2}{D_s^2}\min(1,e^{s-t}).
+\end{equation}
+In the translation estimate the intervals at the ends cost
+at most $C e^{C_1b_j}|h| e^{-s}$ for the squared norm of the
+difference of $e^{\gamma F_s}$, by \eqref{eq:p}. If $e^s h>1$
+use the first bound of \eqref{eq:half}, adjusting the constant
+for $\omega$. The event in \eqref{eq:tails} multiplies a
+nonnegative bracket estimate, so there is no predictability
+requirement on that event.
+
+Here $0<\delta=(q-\gamma)^2<1$ and
+\[
+ D_t^2/D_s^2=((1+t)/(1+s))^{2c\gamma} e^{\delta(t-s)} .
+\]
+The polynomial factor is at most $(1+|t-s|)^{2c\gamma}$.
+Choose $\epsilon$ so small that $C_1\epsilon<
+\min(\delta,1-\delta)/2$. The right side of \eqref{eq:tails}
+is then integrable in $s$ with exponentially decreasing tails
+in $|s-t|$, uniformly for fixed $b$. For any deterministic
+time interval and any $\zeta>0$, the probability that the
+scaled martingale increment exceeds $\eta$ in modulus is at
+most the probability that its scaled trace bracket exceeds
+$\zeta$, plus $\zeta/\eta^2$. This follows by stopping at
+bracket $\zeta$ and using the second moment isometry. It
+extends to an infinite right endpoint by convergence.
+Since $|C_0|\le2/\lambda$ and $D_t/\lambda\to0$, we obtain
+for every $\eta>0$
+\begin{equation}\label{eq:window}
+ \lim_{A\to\infty}\limsup_{n\to\infty}
+ \Pp\{|D_t c_n-D_t(C_{t+A}-C_{t-A})|>\eta\}=0 .
+\end{equation}
+
+\section{A finite grid in the window}\label{sec:grid}
+
+Fix $A>0$, put $s=t-A$ and let
+\[
+ U_s(x)=\exp\{\gamma(X_{s+2A}(x)-X_s(x))-\gamma^2 A\}-1 .
+\]
+This centered field is independent of $\F_s$, has bounded
+second moments for fixed $A$, and has independence range
+$e^{-s}$. The normalized window difference is
+\begin{equation}\label{eq:win}
+ D_t(C_{t+A}-C_{t-A})=
+ (D_t/D_s)e^s\int_0^1 e^{\ii\lambda x}e^{\gamma F_s(x)}
+ U_s(x)\dd x .
+\end{equation}
+The ratio tends to $e^{\delta A/2}$. Choose a positive integer
+$M$ and grid spacing
+\[
+ d_s=\frac{2\pi}{\omega n M}=\kappa e^{-s},\qquad
+ \kappa=\frac{2\pi e^{-A}}{\omega M},\qquad x_j=j d_s .
+\]
+Take $M$ large enough that $\kappa\le1$. Use the left endpoint
+on each grid interval in \eqref{eq:win}, retaining the actual
+length at the last interval.
+
+We justify the approximation uniformly as $n\to\infty$.
+On $E_b(s)$, the mean squared difference of the integrand at
+$x$ and its left endpoint, with the event indicator inside the
+expectation, is at most $C_{A,b}\kappa e^{-s}$. Indeed the phase
+difference is at most $\omega e^A\kappa$, the coarse density
+uses \eqref{eq:p} and \eqref{eq:diff}, and
+$\E|U_s(x)-U_s(y)|^2\le C_A e^s|x-y|$ by the Gaussian moment
+formula and the Lipschitz bound on $k$. Conditional on $\F_s$
+these differences are centered and independent at distances
+larger than $3e^{-s}$. Thus the squared error of the scaled
+integral, in expectation on $E_b(s)$, is at most $C_{A,b}\kappa$
+by Cauchy--Schwarz on the strip of dependent pairs.
+Omitting the last incomplete interval costs $o(1)$ in the
+same estimate by \eqref{eq:p}.
+
+Take continuous cutoffs $0\le\phi_L,\chi_b\le1$ with
+$\phi_L=0$ on $(-\infty,-L-1]$, $\phi_L=1$ on $[-L,\infty)$,
+$\chi_b=1$ on $(-\infty,b]$ and $\chi_b=0$ on $[b+1,\infty)$,
+linear in between. The resulting grid sum is
+\begin{equation}\label{eq:sum}
+ \sum_j V_{s,j},\qquad
+ V_{s,j}=\kappa(D_t/D_s)e^{2\pi\ii j/M}
+ e^{\gamma F_s(x_j)}\phi_L(F_s(x_j))\chi_b(P_s(x_j))U_s(x_j),
+\end{equation}
+where $j$ runs over complete grid intervals. On $E_b(s)$ only
+the low cutoff changes the sum. By conditioning on $\F_s$ and
+using the independence range of $U_s$ again, the expected
+squared change times $\one_{E_b(s)}$ is at most
+$C_{A,b,\kappa}(1+L)e^{-(2\gamma-q)L}$ by \eqref{eq:low}.
+Thus for fixed $A$ the window difference can be approximated
+arbitrarily well in probability, uniformly for large $n$, first
+choosing $b$ large, then $M$ large, then $L$ large. Each fixed
+sum \eqref{eq:sum} is tight: the factors outside $U_s$ are
+bounded and nonzero only at high sites for parameters
+$b+1,L+1$. Use \eqref{eq:high} and independence of $U_s$ from
+the past.
+\section{The local limit needed for a high site}\label{sec:local}
+
+The grid in this section has fixed parameters $A,M,b,L$.
+Fix a coarse time $r>0$ and condition on the field up to $r$.
+Let $R$ be a fixed nonnegative integer. Use a grid index $j$
+with $j\ge R$, so $j,j-1,\ldots,j-R$ are all available.
+
+\begin{lemma}\label{le:local}
+Let $\Psi:\cc^{R+1}\to\cc$ be bounded and continuous, and
+zero whenever its first argument is zero. For almost every
+coarse field, the quantities
+\begin{equation}\label{eq:local}
+ e^s\,\E\big[\Psi(V_{s,j},V_{s,j-1},\ldots,V_{s,j-R})
+                   \mid\F_r\big]
+\end{equation}
+are bounded for all sufficiently large $n$. Along any sequence
+with $x_j\to x$ and $j$ in a fixed residue class modulo $M$,
+they have a limit depending only on the coarse field, $x$ and
+the residue. For each residue the limit is continuous in $x$.
+\end{lemma}
+
+\begin{proof}
+Fix a continuous realization of the coarse field and a sequence
+as stated. Write $B=b+1$, $T=s-r$ and set
+\[
+ a_s=B+qr-g_s(r)-X_r(x_j),\qquad
+ Y_u=B+qu-g_s(u)-X_u(x_j).
+\]
+Only paths at the first site with $Y_u\ge0$ on $[0,s]$ and
+$y=Y_s\in[0,B+L+1]$ contribute. If the coarse maximum
+$\max_{u\le r}(X_u(x)-qu)$ is greater than $B$, the quantity
+eventually vanishes. We treat the case of equality below.
+If it is less, the coarse part satisfies the barrier for large
+$n$ and $a_s$ converges to $a=B+qr-X_r(x)>0$.
+
+\paragraph{The path measure at the first site.}
+Tilt the increments at this site from $r$ to $s$ by
+$\exp(q(X_s-X_r)-T)$. The gap then evolves as a Brownian
+motion with drift $-g_s'(u)$. The inverse tilt at terminal
+gap $y$ is
+\[
+ e^{-T}(1+T)^{3/2} e^{q(y-a_s)} .
+\]
+Under the tilted law, use as reference a driftless Brownian
+path starting at $a_s$, killed at zero. Its terminal density is
+\[
+ p_T^+(a_s,y)=\frac{e^{-(a_s-y)^2/(2T)}-e^{-(a_s+y)^2/(2T)}}
+                    {\sqrt{2\pi T}}\quad(y>0).
+\]
+Conditional on the endpoint take the corresponding positive
+bridge. The change to drift $-g_s'$ has weight, by Gaussian
+change of drift and integration by parts,
+\begin{equation}\label{eq:weight}
+ \Lambda_T=\exp\left(-cy+\frac{c a_s}{1+T}
+  +\int_0^T\frac{c\,Y_{s-l}}{(1+l)^2}\dd l
+  -\frac{c^2}{2}\left(1-\frac{1}{1+T}\right)\right).
+\end{equation}
+Indeed the stochastic integral in the log weight is
+$-\int_r^s g_s'(u)\dd Y_u$ under the driftless law.
+Other field variables can be generated by conditional Gaussian
+regression given the first path, since both tilts use that path
+only. We have therefore expressed \eqref{eq:local} as an integral
+over $0<y<B+L+1$ with scalar density
+\begin{equation}\label{eq:scalar}
+ e^r(1+T)^{3/2} e^{q(y-a_s)}p_T^+(a_s,y)
+\end{equation}
+times the conditional positive-bridge expectation of
+$\Lambda_T\Psi$, including the residual fields. The density is
+bounded uniformly for bounded $a_s,y$ and tends to
+$e^r e^{q(y-a)}\sqrt{2/\pi}\,a y$.
+
+\paragraph{Two ends of the bridge.}
+We record the path convergence under the positive bridge in
+some detail. The bridge has the law of the norm of a
+three-dimensional Brownian bridge from a vector of length
+$a_s$ to a vector of length $y$ with random direction.
+To see this, integrate the three-dimensional Gaussian transition
+density over a sphere of radius $z$. From radius $w>0$ the radial
+transition density is $(z/w)p_v^+(w,z)$ at elapsed time $v$.
+The ratios telescope on conditioning at the final radius.
+The final direction has density proportional to
+$\exp(a_s y\cos\theta/T)$ relative to uniform direction, with
+$\theta$ measured from the initial vector.
+
+In particular, for fixed $H$, the gap paths on $[r,r+H]$ and
+in reverse time on $[s-H,s]$ converge jointly to independent
+norms of three-dimensional Brownian motions started at radii
+$a$ and $y$. This follows from the linear means and covariances
+of the vector bridges, whose centered parts have component
+covariance $\min(v,w)-vw/T$ in elapsed time. The cross
+covariances between the two pieces vanish, and the increment
+moment bounds give tightness. The direction of the second
+starting vector has no effect on the radial law.
+
+The weights \eqref{eq:weight} have uniformly bounded moments
+of every fixed positive order for bounded endpoint radii.
+Indeed $Y_{s-l}$ is bounded by the maximum endpoint radius
+plus the norm of a centered Gaussian vector with component
+variance at most $l$. Use Jensen's inequality for the integral
+in the exponent with normalized weight proportional to
+$\sqrt{1+l}/(1+l)^2$, whose integral is bounded. The part of
+the integral with $l>H$ tends to zero in mean uniformly as
+$H\to\infty$, by the same first moment bound.
+Thus the weights have a joint limit with the two end paths,
+by approximation with fixed $H$ and uniform integrability.
+
+There is also a uniform estimate for the middle. For fixed $K$
+the probability that the gap comes below $K$ on $[r+H,s-H]$
+is $O_K(H^{-1/2})$ for bounded endpoints, $T\ge2H\ge2$.
+On the first half, the vector bridge with fixed endpoints has
+bounded density relative to three-dimensional Brownian motion
+up to time $T/2$, by the ratio of Gaussian transition densities.
+Starting at time $H$, the chance for the latter ever to hit the
+ball of radius $K$ is at most
+$\E\min(1,K/|B_H^{(3)}|)=O(K/\sqrt H)$, using the harmonic
+function $1/|z|$ outside the ball and Gaussian scaling (with
+the given starting point). Reverse time for the second half.
+All bounds hold uniformly in the direction and hence also
+after averaging it.
+
+\paragraph{Neighboring paths.}
+For a displacement $w e^{-s}$ with
+$w\in\{0,-\kappa,\ldots,-R\kappa\}$ put
+$\Delta_u(w)=X_u(x_j+w e^{-s})-X_u(x_j)$.
+The increments after $r$ have the exact regression
+\begin{align}
+ \Delta_v(w)&=\Delta_r(w)+
+   \int_r^v f_w(u)\dd X_u(x_j)+Z_v(w),\quad r\le v\le s,\label{eq:reg}\\
+ f_w(u)&=k(w e^{u-s})-1 .
+\end{align}
+The centered Gaussian residual $Z$ is independent of the
+coarse field and the first path after $r$. Its infinitesimal
+covariance between $w,w'$ is
+\[
+ \left[k((w-w')e^{u-s})-
+          k(w e^{u-s})k(w'e^{u-s})\right]\dd u,
+\]
+with independent increments. This follows by orthogonal
+projection of each increment onto the first coordinate.
+In reverse distance $l=s-u$ the covariance density depends
+only on $l$ and is $O_R(e^{-l})$ for fixed grid parameters.
+Thus on every fixed final window the residuals have a limiting
+law, by integrating the Gaussian noise from reverse distance
+$T$ down to the indicated distance and letting $T\to\infty$.
+The part with $l>H$ is negligible uniformly in the running
+endpoint in mean square by the martingale maximal inequality.
+
+In the regression integral use
+$\dd X_u(x_j)=(q-g_s'(u))\dd u-\dd Y_u$ and integrate by parts
+against the deterministic $f_w$. Both $|f_w(u)|$ and
+$|f_w'(u)|$ are at most $C_R e^{u-s}$. Hence the contribution
+from $[r,s-H]$, uniformly over its partial integrals, tends
+to zero in probability as $H\to\infty$, uniformly for large
+$T$. To check the endpoint terms, the expectation of the
+supremum of $Y_{s-l}$ on $j'\le l\le j'+1$, cut off at $T$,
+is at most $C(1+\sqrt{j'+1})$ for bounded endpoints. This
+follows by writing the centered vector bridge in reverse time
+as $B_l^{(3)}-(l/T)B_T^{(3)}$. Summation against $e^{-j'}$
+gives the stated bound. On a fixed final window the integrals
+are continuous functions of the reverse gap path by the same
+integration by parts. The term $\Delta_r(w)$ and the entire
+coarse difference path tend to zero by uniform continuity.
+
+These observations give joint convergence of the terminal
+heights $F_s(x_j+w e^{-s})=B-y+\Delta_s(w)$ and the maxima
+$P_s(x_j+w e^{-s})$, together with the weight. Here is the
+detail for the maxima. On $[r,s]$ the expression being
+maximized is $B-Y_u+\Delta_u(w)$. The suprema of all the
+$|\Delta_u(w)|$ are tight by the preceding bounds. For any
+large fixed bound on these suprema, a contribution from the
+middle interval to the maximum requires a bounded gap there,
+since the expression at time zero is zero. The middle estimate
+therefore allows us to retain just the two end windows and
+the fixed coarse segment, with error probability tending to
+zero as $H\to\infty$. On the first end window the differences
+vanish in probability. On the final window the joint limit
+follows from \eqref{eq:reg} by first cutting its integrals
+at a still larger reverse distance. The coarse maximum converges
+by uniform continuity and $g_s\to0$ on $[0,r]$.
+This proves convergence by approximation, also with the weights
+in expectation by their bounded second moments.
+
+The future variables $U_s$ at these sites are independent of
+the paths through $s$ and have a fixed joint law by scaling.
+The phases are fixed by the residue and $D_t/D_s$ converges.
+Thus for each $y>0$ in the integration interval the bridge
+expectation in \eqref{eq:scalar} converges. Boundedness of
+$\Psi$ and the weight estimate permit dominated convergence.
+
+Finally, when the limiting coarse maximum equals $B$, use
+continuity of $\chi_b$ and $\chi_b(B)=0$. Along sequences that
+still satisfy the barrier, the preceding scalar density and
+weight bounds are uniform even as $a_s\downarrow0$. The
+factor $\chi_b$ at the first site tends uniformly to zero,
+and the first future variable has a fixed tight law. All
+other coordinates in $\Psi$ are tight under the integrated
+finite measures because $e^{\gamma F}\chi_b(P)$ is bounded
+and the future variables have a fixed law. Uniform continuity
+on compact sets and the vanishing property of $\Psi$ prove
+the zero limit. A start at zero gap has zero survival probability
+over positive time. This also handles sequences on which the
+barrier already failed. The argument for every converging
+sequence of grid sites gives continuity of the limit and
+uniform convergence on each residue grid by compactness:
+otherwise choose a violating subsequence with convergent
+positions (or approximate a sequence of putative discontinuity
+points on successively finer grids). This proves the lemma.
+\end{proof}
+\section{From local expectations to convergence}
+
+Fix the parameters in \eqref{eq:sum}. For a real linear
+functional $\ell$ on $\cc$ consider the characteristic function
+of the grid sum with this test. For a large fixed $r$ take
+blocks in $[0,1]$ of length $e^{-r/2}$ separated by gaps of
+length $2e^{-r}$, discarding a last incomplete block. The
+discarded length is $O(e^{-r/2})$. The probability of a
+nonzero summand in the discarded part is at most
+$C e^{-r/2}+o(1)$ as $n\to\infty$ at fixed $r$ by
+\eqref{eq:high}. Here and below constants may depend on the
+fixed grid parameters. Conditional on $\F_r$, the vectors of
+summands in distinct blocks are independent for $s>r$.
+
+For one block with index set $I$ in increasing order we have
+the exact identity
+\[
+ e^{\ii\sum_{j\in I}\ell(V_{s,j})}
+ =1+\sum_{j\in I}
+    (e^{\ii\ell(V_{s,j})}-1)
+       e^{\ii\sum_{l\in I,\ l<j}\ell(V_{s,l})}.
+\]
+In each term keep only $j-R\le l<j$ in the last exponential
+for a fixed large integer $R$. The absolute error is at most
+four times the number of pairs of high sites in the block
+with index difference greater than $R$, using the parameters
+$b+1,L+1$. The sum of expected errors over all blocks is
+\begin{equation}\label{eq:block}
+ O\big((1+r)^{-1/2}+(1+\log(\kappa R))^{-1/2}\big)
+ \qquad(\kappa R>1).
+\end{equation}
+Indeed, for these pairs $r/2\le u\le s-\log(\kappa R)$ in
+Lemma~\ref{le:pairs}. Dropping the first $R$ terms of each
+block also costs $o(1)$ for fixed $r,R$ by \eqref{eq:high}.
+
+Take conditional expectations of the truncated identities
+and project each resulting complex number onto the closed
+unit disk by nearest point. Projection cannot increase its
+distance from the true conditional characteristic function.
+The difference of products of factors in that disk is bounded
+by the sum of their individual errors, so \eqref{eq:block}
+bounds the expected product error up to $o(1)$.
+
+For fixed $r,R$ the projected product has a limit in expectation.
+In fact the test in each summand is bounded and continuous and
+vanishes when the first argument is zero. Lemma~\ref{le:local}
+applies, and the sums of conditional expectations are Riemann
+sums on each residue class, with factor $e^{-s}$ and spacing
+$M\kappa e^{-s}$. There are finitely many blocks, and projection
+is continuous. Bounded convergence now gives the assertion.
+Sending $r$ and $R$ to infinity shows that the original
+characteristic function is Cauchy at every $\ell$. Tightness
+proved in Section~\ref{sec:grid} and uniqueness of characteristic
+functions give convergence in law of \eqref{eq:sum}.
+
+For each fixed $A$, the approximation in Section~\ref{sec:grid}
+therefore gives convergence in law of \eqref{eq:win}, and then
+\eqref{eq:window} gives convergence in law of $D_t c_n$.
+For example at each passage, two random variables within $\eta$
+with probability at least $1-\eta$ have expectations differing
+by at most $3\eta$ on tests bounded by one with Lipschitz
+constant one. The approximations give tightness and uniqueness
+of all subsequential limits. Denote the final limit by $V$.
+
+\section{A separate nondegeneracy argument}
+
+We show that the modulus has unbounded support. The argument
+uses a Gaussian increment localized near one high site, with
+no sign assumption on the kernel outside a neighborhood of zero.
+
+\paragraph{Finding the site.}
+At time $t=\log n$ use the grid $i/n$, $0\le i<n$, restricting
+to $[1/4,3/4]$. Count sites with $P_t\le1$ and
+$-1\le F_t\le0$. Their expected number is bounded below by
+a positive constant for large $n$. Indeed in the one-point
+formula \eqref{eq:scalar} take $r=0$, barrier $B=1$,
+$a_s=1$, $s=t$, and integrate over $1\le y\le2$. The scalar
+density has a positive limit there and \eqref{eq:weight}
+is bounded below by $e^{-2c-c^2/2}$. The second moment of
+the count is bounded by Lemma~\ref{le:pairs}.
+
+For any fixed $K_0>0$ we can impose also
+\begin{equation}\label{eq:flat}
+ \sup_{|z|\le K_0}|X_t(x+z/n)-X_t(x)|\le K
+\end{equation}
+at the counted site and retain a positive lower bound on
+the expected count by taking $K$ large. Here are details.
+Use the dyadic nets of the proof of Lemma~\ref{le:bar} in
+space at time $t$, over this rescaled interval with base
+point $x$. A difference $\xi$ at level $m$ has variance
+and covariance in absolute value with $X_v(x)$, $v\le t$,
+bounded by $C_{K_0}2^{-m}$. Tilting by either sign of
+$2^{m/2}\xi$ shifts the path at $x$ by a bounded amount.
+Thus the tilted probability of the two counting conditions
+is bounded by $C_{K_0}e^{-t}$ by \eqref{eq:high} with enlarged
+constants. Summing the tail bounds for
+$|\xi|\ge c_0 K2^{-m/4}$ shows that the expected count lost is
+$O_{K_0}(e^{-c'K})$. Cauchy--Schwarz now gives a probability
+bounded below of at least one such site. Choose the first
+one, $x$, measurably from $\F_t$ on this event.
+
+\paragraph{Varying a single Gaussian coordinate.}
+Fix $a_0>0$ large enough that
+$\cos(\omega z)\ge1/2$ on $|z|\le e^{-a_0}$, and use
+$K_0=e^{-a_0}$ above. Conditional on $\F_t$ let
+\[
+ H=X_{t+a_0+1}(x)-X_{t+a_0}(x),\qquad
+ b_0(z)=\int_{a_0}^{a_0+1} k(e^u z)\dd u .
+\]
+Then $H$ is standard normal. In coordinates $z=n(y-x)$ the
+projection of the future field at $y$ onto $H$, once the
+specified time interval is over, is $b_0(z)H$.
+It vanishes outside $|z|\le K_0$, and $b_0(0)=1$.
+Subtract the projection at every time. The entire residual
+Gaussian field is independent of $H$, conditional on $\F_t$.
+
+On $|z|\le K_0$, the limiting future chaos in rescaled
+coordinates has the form
+\[
+ e^{\gamma b_0(z)H-\gamma^2 b_0(z)^2/2}\,\nu(\dd z)
+\]
+where the finite positive measure $\nu$ is independent of $H$
+and its conditional law is fixed, independent of $t$ and of
+the selected site. To verify this, use the same factorization
+at every finite cutoff after $t+a_0+1$, normalizing the
+residual exponential by its own variance. The future covariance
+after time $t$ in the variable $z$ is the original scale
+covariance. Convergence on this interval follows as at the
+start of the proof (or by partition into unit intervals).
+Dividing by the fixed continuous positive factor gives the
+residual limit, measurable in the residual field. Its mean
+is Lebesgue measure by independence, the unit mean of the
+factor and the first moment of the future chaos. Off this
+interval the terminal measure is independent of $H$ jointly
+with the residual field. Endpoint masses vanish almost surely.
+
+Conditional on the coarse and residual fields, the real part
+of $e^{-\ii\lambda x}D_t c_n$ as a function of $H=h$ is
+\begin{equation}\label{eq:convex}
+ f(h)=C_0'+\int_{|z|\le K_0}
+ \cos(\omega z)\,e^{\gamma F_t(x+z/n)}
+ e^{\gamma b_0(z)h-\gamma^2 b_0(z)^2/2}\nu(\dd z).
+\end{equation}
+In fact $D_t W_t(x+z/n)/n=e^{\gamma F_t(x+z/n)}$.
+Choose a fixed interval $J$ around zero in this range with
+$b_0\ge1/2$. For some $\epsilon>0$ the conditional probability
+that $\nu(J)>\epsilon$ is positive, uniformly, by its fixed
+law and positive mean. Together with the selected-site event
+this gives probability at least $p_0>0$ independent of large
+$n$. On this event $f$ is convex everywhere and $f''(h)\ge c_*>0$
+for $|h|\le1$, with a deterministic constant, by \eqref{eq:flat}
+and \eqref{eq:convex}.
+
+Either $f'(1)\ge c_*$ or $f'(-1)\le-c_*$. On the corresponding
+outward ray $[1,\infty)$ or $(-\infty,-1]$, the set where
+$|f|\le R$ has length at most $2R/c_*$. On the part of that
+ray of length $2R/c_*+1$ starting at $1$ or $-1$, the standard
+normal density has a positive lower bound depending only on
+$R,c_*$. Therefore for each $R>0$,
+$\liminf_n\Pp(|D_t c_n|>R)>0$. Applying the closed-set
+inequality to $\{|z|\ge R+1\}$ proves $\Pp(|V|>R)>0$.
+This completes the proof of Theorem~\ref{th:main}.
+\hfill$\square$
+
+\paragraph{Circular distance convention.}
+If the distance in the covariance is taken to be the shorter
+circular distance and the resulting covariance defines a field,
+the proof is unchanged with the following details. Use circular
+distance in the pair bound and in the independence range, and
+discard an initial gap of length $2e^{-r}$ as well in the block
+decomposition. The bounded grids of offsets in the local lemma
+have ordinary distances for large $n$. In \eqref{eq:half} retain
+zero extension of the densities. For $s\ge\log 2$ extend the
+scaled kernel on the difference interval $[-1,1]$ as a sum of
+translates centered at $-1,0,1$. Its $L^1$ norm and translation
+bounds increase by at most a factor three. For earlier times
+use any compactly supported Lipschitz extension with uniform
+bounds, for example by linear interpolation to zero at $\pm2$.
+The support of the local variation in \eqref{eq:convex} lies
+strictly inside the original interval. These modifications
+also cover the periodic convention.
+
+\begin{thebibliography}{1}
+\bibitem{AH}
+L.-P. Arguin and J. Hamdan.
+\emph{On the Fourier coefficients of critical Gaussian multiplicative
+chaos}. \href{https://arxiv.org/abs/2510.24424}{arXiv:2510.24424}
+(2025), Conjecture 1.2 and Section 2.1.
+\end{thebibliography}
+\end{document}
