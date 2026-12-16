@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}[1]{(#1)_+}
+\title{A cubic range for Roberts's max-lex conjecture\\on the number of unions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\A$ consist of $m$ distinct $k$-sets on an arbitrary finite ground set.
+For $m\le\binom{k+3}{3}$ the first $m$ sets in max-lex order minimize the
+number of distinct unions of nonempty subfamilies. The proof uses
+intersections of sets of indices, a rank bound from alternating forms,
+and a triangle estimate. A small integer computation is included.
+The argument leaves larger families open.
+\end{abstract}
+
+\section{Statement and the count for the initial segment}
+
+Write $\U(\A)$ for the set of unions of one or more members of $\A$.
+Max-lex order first compares the largest element, then orders sets
+with the same largest element lexicographically. At a tie in the
+largest element, the set containing the least element of the symmetric
+difference comes first.
+
+\begin{theorem}\label{main}
+Let $k\ge1$ and $0\le m\le\binom{k+3}{3}$. If $\A$ is any family of
+$m$ distinct $k$-sets and $\B$ is the initial segment of max-lex order
+of size $m$, then $|\U(\A)|\ge|\U(\B)|$.
+\end{theorem}
+
+This is a range of Conjecture 11 in Ran{\dj}elovi\'c \cite{R}, attributed
+there to Roberts. There is no bound on the size of the ground set of $\A$.
+The theorem does not address all sizes in that conjecture.
+
+Write $a_+=\max(a,0)$. For $b\ge0$ write
+$b=\binom{p+1}{2}+q$, $0\le q\le p$, and put
+\[
+ F(b)=\C p3+\C{\pos{q-1}}2,\qquad
+ L(b)=\C{p+1}3+\C q2 .
+\]
+Use zero for binomial coefficients with nonnegative upper index
+smaller than the lower one, and put $F(b)=0$ for negative $b$.
+
+By Kruskal--Katona \cite{KK}, $L(b)$ is the largest number of triangles
+on $b$ edges. Also $F(b)$ is the largest possible number of triples for
+which the number of distinct pairs and singletons in the shadow,
+added together, is at most $b$. Indeed the first triples in colex
+minimize both counts simultaneously. The complete triples on $p$
+points use $\binom{p+1}{2}$ places when $p\ge3$. Then a further point
+costs one place and each new pair through it costs one more.
+The same formula gives zero for $b<6$. In particular $F$ is
+nondecreasing and $F(a+b)\ge F(a)+F(b)$ for $a,b\ge0$, by taking
+disjoint families.
+
+Set $B_k=\binom{k+2}{2}$ and $t(\A)=|\U(\A)|-m$. For $m=0,1$ there is
+nothing to prove. The proposed lower bounds for $t=t(\A)$ are
+\begin{equation}\label{goal}
+\begin{array}{ll}
+1 & (2\le m\le k+1),\\[2pt]
+2+\min\{a:\binom a2\ge m-k-1\} & (k+1<m\le B_k),\\[2pt]
+k+4+\min\{b:F(b)\ge m-B_k\} & (B_k<m\le\binom{k+3}3).
+\end{array}
+\end{equation}
+The minima are over nonnegative integers. For the first range every
+pair in $\B$ has the same union. In the next two ranges, let $N$ be
+$k+2$ or $k+3$, respectively. Start with all $k$-sets in $[N-1]$.
+Complements in $[N]$ of the additional sets in $\B$ are the first
+pairs or triples in colex on $[N-1]$ after reversing its labels.
+Unions involving $N$ correspond exactly to subsets of these complements.
+Indeed any superset of an additional $k$-set can be obtained by
+adjoining one old $k$-set for each extra point, using its $k-1$ old
+points. The proper subsets of the complements thus contribute the
+empty set and all the singletons, or the empty set and all the
+singletons and pairs. The old non-generator unions number $1$ or
+$k+3$, respectively. This proves equality in \eqref{goal} for $\B$.
+
+\section{Intersections of sets of indices}
+
+Let $\A=\{A_i:i\in[m]\}$, $m\ge2$. For each point $x$ in its union set
+$S_x=\{i:x\notin A_i\}$. Ignore empty $S_x$ and retain one label
+$x$ per distinct $S_x$. The nonempty intersections of these sets of
+indices, including $[m]$ from the empty list, correspond bijectively
+to $\U(\A)$. A union $U$ gives $\{i:A_i\subseteq U\}$ by intersecting
+over points outside $U$. Conversely a nonempty intersection $I$ gives
+$\bigcup_{i\in I}A_i$, which recovers $I$ by that rule. The singletons
+correspond to the generators, by uniformity.
+
+For each intersection choose the shortest list of labels giving it,
+breaking ties by lexicographic order in a fixed ordering of labels.
+Treat each list as a set. Every subset of a chosen list is also chosen
+for its intersection. A shorter or earlier replacement would shorten
+or improve the whole list, with repetitions removed if necessary.
+
+Let $h$ count singleton labels and let $s$ count labels with
+$|S_x|\ge2$. There are $t$ non-singleton intersections, including
+$[m]$. Of these, let $e$ have chosen lists of length two and $g$ of
+length at least three. Thus
+\[
+ t=1+s+e+g .
+\]
+The chosen pairs for non-singletons are the edges of a graph $G$
+on the $s$ labels. A singleton with chosen list of length at least
+three uses only labels of $G$. Its pairs are all edges of $G$.
+
+\subsection*{The first two ranges}
+
+Certainly $t\ge1$. If all singletons have one-label lists, each set
+contains at least $m-1$ distinct points, so $m\le k+1$. Otherwise take
+a singleton $\{i\}$ with a longer list, and let $\mu$ of the $s$ labels
+contain $i$ in their sets of indices. Then $\mu\ge2$ and
+$h+s-\mu\le k$ by counting points of $A_i$.
+
+Each of the $m-h$ singletons with longer lists is the intersection of
+two incomparable proper non-singleton intersections. Split off one
+label of its chosen list to see this. These unordered pairs are
+distinct. Among pairs of the $\mu$ labels at most one pair can be used,
+since their intersections all contain $i$. Furthermore, each of the
+$e+g$ proper non-singletons with longer lists is strictly contained in
+at least two of the $s$ labels. These give $2(e+g)$ further excluded
+pairs, all different from the first exclusions. Thus
+\[
+ m\le k-s+\mu+\C{t-1}2-\C{\mu}2+1-2(e+g)
+ \le k+1+\C{t-2}2
+\]
+since $\mu-\binom{\mu}{2}\le1$ and $t=1+s+e+g$.
+Here $t\ge3$ whenever such a singleton exists. This proves the
+second line of \eqref{goal}.
+\section{Triangles after deleting one vertex}
+
+\begin{lemma}\label{graph}
+In any graph with $e$ edges, some vertex meets all but at most
+$F(e)$ triangles, with one exception up to isolated vertices.
+The exception is $2K_4$ with $e=12$. For a graph with no vertices
+the assertion means just that there are no triangles.
+\end{lemma}
+
+\begin{proof}
+Delete isolated vertices and vertices of degree one. This changes
+no triangles. The exceptional graph has five triangles left after
+deleting a vertex, and $F(13)=5$, so adding even one edge to the edge
+count covers that case. Assume henceforth minimum degree at least two.
+
+Write $e=\binom{p+1}{2}+q$, $0\le q\le p$. If some degree is at least
+$p+1$, deleting this vertex leaves at most $\binom p2+q-1$ edges,
+which suffices by the bound $L$ (for $q=0$ use just $\binom p2$).
+Suppose the maximum degree is $p$. Delete a vertex $v$ of degree $p$,
+and call the remaining graph $J$. It has $\binom p2+q$ edges. If
+$q\le1$ the ordinary bound $L$ suffices. For $p=2$ the case $q=2$
+also follows since a graph of maximum degree two on five edges
+has at most one triangle, which a vertex can meet. Assume $p\ge3$
+and $q\ge2$.
+
+If the maximum degree of $J$ is at most $p-1$, the bounded-degree
+clique theorem of Chakraborti and Chen \cite{CC} gives at most
+$\binom p3+L(q)$ triangles. The theorem places as many complete
+$p$-vertex components as possible, then takes a colex graph on the
+remaining edges. Here $q\le p\le\binom p2$.
+Also $L(q)\le\binom{q-1}2$, since after marking one edge each triangle
+still has a distinct pair of unmarked edges. This gives the bound.
+
+Suppose instead $w$ has degree $p$ in $J$. No vertex of $J$ is isolated.
+If it has a vertex of degree $1\le d\le q-1$, the triangle count in $J$
+is at most
+\[
+ \C p3+\C{q-d}2+\C d2\le\C p3+\C{q-1}2
+\]
+by deleting that vertex and using $L$. We may thus assume minimum
+degree at least $q$. Write $j=\binom{p-1}2+q-1$ for the number of
+edges of $J-w$. If $w$ has a nonneighbor in $J$, at least $q$ of those
+edges cannot complete triangles at $w$. The number of triangles in $J$
+is at most
+\[
+ L(j)+j-q
+ =\C{p-1}3+\C{q-1}2+\C{p-1}2-1\le F(e).
+\]
+Here the colex formula holds also at $q=p$.
+
+It remains that $w$ is universal in $J$, so $J$ has $p+1$ vertices.
+The vertices $v,w$ are nonadjacent in the original graph and are both
+adjacent to all other $p$ vertices. On those $p$ vertices let $M$
+be the graph of missing edges. Its minimum degree is at least one
+and it has $b=p-q$ edges, hence at least $q$ components. There are at
+least $\binom q2$ disjoint pairs of missing edges. By inclusion-exclusion
+the triangle count in $J$ is at most
+\[
+ \C{p+1}3-b(p-1)+\C b2-\C q2
+ \le \C p3+\C{q-1}2 .
+\]
+Indeed only incident pairs of missing edges can remove the same
+triangle.
+
+Finally suppose all degrees are at most $p-1$, so $p\ge3$. Let $T$
+be the triangle count and let $D$ be the largest number through a
+vertex. Summing the local bounds $\min(D,\binom d2)$ at degrees $d$
+and using the degree sum gives
+\[
+ \begin{aligned} T-D&\le
+ \max_{1\le d\le p-1}
+ \left(\frac{2e}{3d}\min\left(D,\C d2\right)-D\right)
+ \\ &\le\max_{1\le d\le p-1}\left(\frac{e(d-1)}3-\C d2\right)
+ =\frac{e(p-2)}3-\C{p-1}2 .\end{aligned}
+\]
+The second inequality uses $2e\ge3d$. For the last equality use
+$e\ge3(p-2)$. Six times the excess of this last bound over $F(e)$ is
+\[
+ (2q-p+3)(p-2)-3(q-1)_+(q-2)_+ .
+\]
+It is less than six except at $(p,q)=(4,2),(5,2),(5,3),(6,3)$,
+where it is six. To check this, for $q\ge1$ maximize the quadratic
+over real $q$ to get $(2p+5)^2/12-(p-3)(p-2)-6$, less than six for
+$p\ge7$, then substitute $3\le p\le6$. For $q=0$ the expression
+is nonpositive.
+
+A failure must therefore give equality throughout at an exceptional
+pair. The maximizing degree is uniquely $p-1$ in each of these
+four cases, and $2e>3(p-1)$. Thus $D=\binom{p-1}2$, every degree is
+$p-1$, and every neighborhood is complete. This forces a disjoint
+union of copies of $K_p$. Only $(4,2)$ has $\binom p2$ dividing $e$,
+giving two copies of $K_4$.
+\end{proof}
+\section{The rank bound}
+
+Let $H$ count the singletons with chosen list of length at least four.
+We claim that
+\begin{equation}\label{rank}
+ m\le h+\C{k-h+2}2+F(e)+H
+\end{equation}
+if $m>k+1$. In this case $h<m$. Every $A_i$ corresponding to a
+singleton with list of length at least two contains all $h$ points
+chosen for the singleton labels. Remove those points from these sets.
+They are now distinct $k'=k-h$ element sets $A_i'$. In particular
+$h\le k$.
+
+Give each remaining ground point $x$ a vector $v_x$ in $\R^{k'+2}$ so
+that every set of at most $k'+2$ such vectors is independent. For
+example take distinct points on the moment curve with first
+coordinate one. Define the alternating bilinear form
+\[
+ b_i(u,v)=\det\big((v_a)_{a\in A_i'},u,v\big),
+\]
+with a fixed column order for $A_i'$. These forms lie in a space of
+dimension $\binom{k'+2}2$. For distinct retained labels $x,y$ of $G$,
+$b_i(v_x,v_y)\ne0$ exactly when $i\in S_x\cap S_y$.
+
+Any singleton with a chosen pair gives a form independent of all the
+other forms, since evaluation at that pair isolates its coefficient.
+Fix a vertex $x$ of $G$. The forms of the singletons with chosen
+triples through $x$ are linearly independent among themselves. Indeed,
+for such a triple $xyz$, evaluation at $v_y,v_z$ isolates this form
+among those through $x$. Only $i$ omits all three labels. These triples
+are triangles of $G$. By Lemma \ref{graph}, after discarding at most
+$F(e)$ triples the other triple forms can be taken independent, except
+possibly for $2K_4$.
+
+In the exception $F(12)=4$. If a triangle is missing from the list of
+chosen triples, use a vertex in the other component, leaving at most
+four chosen triples. If all eight triangles occur, the eight forms
+have rank at least four. Otherwise their span has dimension at most
+three. For each vertex $x$ of the first component, the map
+$b\mapsto b(v_x,\cdot)$ on this span has rank at least two. To see
+this, take two triangles through $x$ in the first component. Their
+forms after contraction vanish at different vertices of that
+component other than $x$, since the fourth vertex cannot be omitted
+along with all three of the chosen triple. Thus the images are
+nonproportional. The kernel has dimension at most one, and contains
+the form for the opposite triangle. No other form can be proportional
+to it, since the radical of $b_i$ is the span of the vectors of
+$A_i'$ and these spans are distinct by independence. Every set from
+the second component must therefore omit $x$. As this holds for
+all four vertices of the first component, it contradicts the unique
+intersection for a chosen triple there. This proves \eqref{rank}.
+
+There is also a direct count. Of the $\binom s2$ possible pairs, $e$
+are used for non-singletons. The number of chosen triples for
+singletons is at most $L(e)$. Hence
+\begin{equation}\label{direct}
+ m\le h+\C s2-e+L(e)+H .
+\end{equation}
+
+Set $D=(k+3-s)_+$. The two estimates imply
+\begin{equation}\label{combined}
+ m\le B_k+F(e-D)-\C D2+H.
+\end{equation}
+For $D=0$, use \eqref{rank} and
+$B_k-h-\binom{k-h+2}2=hk-\binom h2\ge0$. If $D>0$ then
+$e\le\binom s2$ and the increments of $F$ up to $e$ are at most
+$(s-2)_+$ by the formula for $F$. When $h\ge D$, the same saving is
+at least
+\[
+ Dk-\C D2=D(s-2)+\C D2
+\]
+since $s=k+3-D\ge3$ in this case. This gives \eqref{combined}.
+
+When $h<D$, we have $s\ge2$ because $m>k+1$ and some singleton
+needs more than one label. Use $L(e)-e\le F(e-1)$, which follows
+by substituting $e=\binom{p+1}2+q$ (including $e=0$). Since
+$k+2=s+D-1$,
+\[
+ B_k-\C s2-h\ge(D-1)(s-2)+\C D2.
+\]
+Together with $F(e-1)-F(e-D)\le(D-1)(s-2)$, this proves
+\eqref{combined} from \eqref{direct}.
+\section{Longer lists}
+
+We finish by proving
+\begin{equation}\label{long}
+ H\le F(e-D+g)-F(e-D)+\C D2 .
+\end{equation}
+This holds immediately if $H=0$. Otherwise $e\ge6$ because all
+pairs in a chosen list of length at least four are edges. For $d\ge4$
+let $H_d$ count the chosen singleton lists of size $d$ and let $g_d$
+be the number of distinct $(d-1)$-sets in their shadow. These are
+chosen lists for non-singletons. Consequently $\sum_d g_d\le g$.
+
+We record the numerical estimates needed below.
+\begin{align}
+ H &\le F(g)+1, \label{alpha}\\
+ H &\le F(x+g)-F(x) &&(x\ge3), \label{beta}\\
+ H &\le F(g-\ell)+\C{\ell+6}2 &&(\ell\ge1). \label{gamma}
+\end{align}
+Here $x,\ell$ are integers. To bound large $g$, take a uniformly
+random ordered list from all $d!H_d$ orderings for a nonempty
+level. Each deletion has at most $(d-1)!g_d$ outcomes. The sum of
+the entropies of the $d$ deletions is at least $d-1$ times the full
+entropy. Indeed, expand each entropy by the chain rule in position
+order. Each position occurs $d-1$ times with at most its full set of
+predecessors for conditioning. Thus
+\[
+ H_d\le \frac{((d-1)!)^{1/(d-1)}}d\,g_d^{d/(d-1)}
+ \le \frac12 g_d^{4/3},\qquad H\le\frac12 g^{4/3}.
+\]
+The second inequality uses the arithmetic mean of $1,\ldots,d-1$.
+
+For $g\ge512$ and $0\le\ell\le g^{2/3}$, let
+$g-\ell=\binom{p+1}2+q$ as before. Then
+\[
+ p-2>\sqrt{2(g-\ell)}-\tfrac72
+ \ge \sqrt{7g/4}-\tfrac72>\tfrac98\sqrt g .
+\]
+Hence $F(g-\ell)\ge\binom p3>g^{3/2}/5\ge g^{4/3}/2$.
+For larger $\ell$, $\binom{\ell+6}2>g^{4/3}/2$.
+This proves \eqref{alpha}--\eqref{gamma} for large $g$, using
+superadditivity for \eqref{beta}.
+
+\subsection*{Finite part of the proof}
+
+The following integer calculation is reproduced by
+\texttt{check\_bounds} in \texttt{verify.py}. For $64\le a<512$ use
+$B(a)=\lfloor a^{4/3}/2\rfloor$. For $0\le a<64$ use the sharper
+bound below. Write $K_r(b)$ for the number of complete $(r+1)$-sets
+in the first $b$ colex $r$-sets. In the binomial expansion
+$b=\sum_i\binom{n_i}i$ obtained greedily starting with $i=r$, this is
+$\sum_i\binom{n_i}{i+1}$. By Kruskal--Katona,
+$H_d\le K_{d-1}(g_d)$. If $H_d>0$ then $g_d\ge d$. Set
+\[
+ \begin{aligned}W(b)&=\max_{4\le d\le b}K_{d-1}(b),\\
+ B(a)&=\max\left(\{0\}\cup
+ \{B(a-1):a\ge1\}\cup
+ \{B(a-b)+W(b):4\le b\le a\}\right).\end{aligned}
+\]
+Here the middle term is omitted for $a=0$. This allows every
+allocation of the available shadow sizes, even allowing repeated
+levels. Thus $H\le B(g)$ whenever $g<512$.
+
+For $0\le a<512$ the calculation gives $B(a)\le F(a)+1$, with
+$B(a)>F(a)$ exactly for the following values:
+\[
+\begin{array}{c|rrrrrrrrr}
+a&4&5&7&8&9&10&11&12&13\\ \hline
+B(a)&1&1&2&2&3&5&5&5&6
+\end{array}
+\]
+It checks $B(a)\le F(a-\ell)+\binom{\ell+6}2$ for every
+$1\le\ell\le a$ (larger $\ell$ only increase the right side).
+For each of the nine exceptions it checks
+$B(a)\le F(x+a)-F(x)$ for $3\le x<100$. For $x\ge100$ the parameter
+$p$ is at least 13. Within a block the increments as $q$ runs
+from $1$ to $p$ are $0,0,1,2,\ldots,p-2$, and the increment into
+the next block is $p-1$. Any interval of at most 13 increments
+crossing a block boundary includes an increment of at least 12.
+Inside a block the first $a$ increments already suffice for each
+entry of the table. For all other $a$ use superadditivity.
+This completes the proof of \eqref{alpha}--\eqref{gamma}.
+
+To obtain \eqref{long}, put $x=e-D$. If $x\ge3$, use \eqref{beta}.
+If $0\le x<3$, then $D\ge4$ and \eqref{alpha} and superadditivity
+suffice. If $x<0$, put $\ell=-x$, so $D\ge\ell+6$, and apply
+\eqref{gamma}.
+
+Combining \eqref{long} and \eqref{combined} now gives
+\[
+ m\le B_k+F(e+g-D)\le B_k+F(t-k-4),
+\]
+since $t=1+s+e+g$. This proves the last line of \eqref{goal}, and
+therefore Theorem \ref{main}. Beyond $m=\binom{k+3}3$ the inequality
+remains a bound, but the count for the initial segment changes.
+
+\begin{thebibliography}{9}
+\bibitem{R} \v Z. Ran{\dj}elovi\'c, \emph{Minimizing the Number of
+Unions}, Electronic Journal of Combinatorics 33(1) (2026), P1.47,
+p.~14, Conjecture~11. \href{https://doi.org/10.37236/13702}{doi:10.37236/13702}.
+\bibitem{KK} J. B. Kruskal, \emph{The number of simplices in a
+complex}, Mathematical Optimization Techniques (1963), 251--278.
+See also the Kruskal--Katona theorem in \cite{R}.
+\bibitem{CC} D. Chakraborti and D. Q. Chen, \emph{Many cliques with
+few edges and bounded maximum degree}, Journal of Combinatorial
+Theory, Series B 151 (2021), 1--20.
+\href{https://doi.org/10.1016/j.jctb.2021.05.005}{doi:10.1016/j.jctb.2021.05.005}.
+\end{thebibliography}
+\end{document}
