@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ord}{\operatorname{ord}_0}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{Transcendence and rational approximation\\of the Penney-Ante constant}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\alpha$ be the limiting proportion of optimal first-player
+strings in the ordinary Penney-Ante game. We prove that $\alpha$
+is transcendental and has irrationality exponent two. The proof
+uses the Phillips--Hildebrand recurrence, an auxiliary polynomial,
+and a quadratic equation over the field of two elements. It gives
+a restriction on binary repetitions but leaves base-two normality
+undecided.
+\end{abstract}
+
+\section{Statement and functional equation}
+
+For each $n$ let $c_n$ be the number of binary strings of length $n$
+that maximize the first player's minimum winning probability in
+the ordinary game. Phillips and Hildebrand \cite{PH} prove that
+$\alpha=\lim c_n/2^n$ exists and is positive. In Section 7 they
+suggest that it is irrational, and more strongly that it is
+normal in base two. For irrational $\xi$ let $\mu(\xi)$ be the
+supremum of $\gamma$ such that $|\xi-p/q|<q^{-\gamma}$ for infinitely
+many rational numbers $p/q$ in lowest terms with $q>0$.
+
+\begin{theorem}
+The constant $\alpha$ is transcendental and $\mu(\alpha)=2$.
+\end{theorem}
+
+We use Theorems 1 and 3 of \cite{PH}:
+\[
+ c_4=c_5=2,\qquad
+ c_n=2c_{n-1}-(-1)^n c_{\lfloor n/2\rfloor+1}\quad(n\ge6),
+ \qquad
+ \alpha=\frac1{16}-2\sum_{n\ge4}\frac{c_n}{4^n}.
+\]
+Define
+\[
+ D(z)=\sum_{j\ge0}\frac{c_{j+4}}2 z^j,\qquad
+ T(z)=\frac{z^2}2\bigl(1+(1-z)D(z)\bigr).
+\]
+The series converge for $|z|<1/2$ since $c_n\le2^n$.
+All the coefficients of $D$ are odd integers by induction in the
+recurrence. Thus $T$ has integer coefficients. Separating even and
+odd indices in the recurrence gives
+\[
+ (1-2z)D(z)=(1-z)(1-z^2D(z^2)).
+\]
+Substitution yields
+\begin{equation}\label{mahler}
+ C(z)T(z)=A(z)-B(z)T(z^2),\qquad
+ C(z)=(1+z)(1-2z),\quad A(z)=z^2(1-z-z^2),\quad B(z)=1-z .
+\end{equation}
+The value of interest is
+\begin{equation}\label{value}
+ \alpha=\frac1{16}-\frac{D(1/4)}{64}
+       =\frac1{12}-\frac23 T(1/4).
+\end{equation}
+
+\paragraph{Numerical convention.}
+The recurrence and series imply
+\[0.04062582064001969<\alpha<0.04062582064001970.\]
+This differs from the decimal in (1.3) of \cite{PH}. Also, prefixing
+two zero bits after the binary point to the digits displayed in
+(7.1) there gives the prefix for the limit defined above. To check
+the bounds, truncate $D(1/4)$ after indices $0,\ldots,J-1$.
+The omitted contribution to $\alpha$ in absolute value is at most
+$2^{-J}/4$, since $c_{j+4}/2\le 8\cdot 2^j$. The companion program
+uses this interval with $J=2049$. The insertion of two leading zero bits in the binary expansion
+preserves all limiting block frequencies.
+
+\section{Transcendence}
+
+First, $T$ is transcendental over $\Q(z)$. The equation for $D$
+continues it meromorphically to $|z|<1$ by repeated squaring.
+At $1/2$ there is a pole since $0<D(1/4)<3/2$, the upper bound
+following from the equation at $1/4$ and $D(1/16)>0$. Every positive
+square root of such a pole inside the unit disc is another pole,
+because the multiplying factor $-z^2(1-z)/(1-2z)$ is finite and
+nonzero at that root. These infinitely many poles also occur for
+$T$. In a nontrivial polynomial identity with polynomial coefficients
+the leading coefficient would have to vanish at each pole.
+
+Write $L_j=4^{2^j}$, $z_j=1/L_j$ and $\theta=T(z_0)$.
+Let $a_j,b_j,c'_j$ denote $L_j^4$ times the values of $A,B,C$
+at $z_j$, respectively. These are integers of absolute value
+at most $3L_j^4$, and $b_j,c'_j$ are positive. Equation
+\eqref{mahler} reads
+\[
+ T(z_{j+1})=(a_j-c'_jT(z_j))/b_j .
+\]
+As $\prod_{i<j} L_i=L_j/4$, iteration gives
+\[
+ T(z_j)=(u_j+v_j\theta)/w_j,\qquad
+ u_j,v_j,w_j\in\Z,\quad w_j>0,\quad
+ \max(|u_j|,|v_j|,w_j)\le L_j^6
+\]
+for all sufficiently large $j$. Indeed each step multiplies this
+maximum by at most $6L_j^4$.
+
+Suppose $\theta$ is algebraic of degree $h$. Choose a positive integer
+$b$ such that $b\theta$ is an algebraic integer. For a positive integer
+$N$ there exists a nonzero polynomial $P\in\Z[X,Y]$ of degree at most
+$N$ in each variable such that $E(z)=P(z,T(z))$ vanishes at zero to
+order at least $(N+1)^2-1$. There are that many homogeneous rational
+linear equations in $(N+1)^2$ coefficients. By transcendence of the
+function, $E$ is not identically zero. Thus, for fixed $N$ and all
+sufficiently large $j$,
+\[
+ 0<|E(z_j)|\le C_N L_j^{-N^2-2N}.
+\]
+The number $(L_j b w_j)^N E(z_j)$ is a nonzero algebraic integer.
+Every conjugate has absolute value at most $C_{N,\theta} L_j^{7N}$
+by expanding the polynomial after clearing denominators. Its norm
+is a nonzero integer. Bounding all factors except the given embedding
+and dividing by $(L_j b w_j)^N$ gives
+\[
+ |E(z_j)|\ge c_{N,\theta} L_j^{-7Nh}.
+\]
+Take $N>7h$ and let $j$ tend to infinity. This is a contradiction.
+It proves the transcendence of $\theta$ and hence of $\alpha$.
+\section{Control of approximation orders}
+
+The normalization in \eqref{mahler} makes the reduction modulo two
+useful. Write $S$ for the reduction of $T$ in $\mathbb F_2[[z]]$.
+Since $S(z^2)=S(z)^2$, we obtain
+\begin{equation}\label{quad}
+ S^2+S=\frac{z^2(1+z+z^2)}{1+z}.
+\end{equation}
+The right side has a simple pole at $1$, whereas every pole of
+$R^2+R$ for a rational function $R$ has even order. Hence $S$ is not
+rational.
+
+\begin{lemma}\label{order}
+For each integer $N\ge4$ there exist $P_N,Q_N\in\Z[z]$ of degree
+at most $N$, with $Q_N(0)\ne0$, such that
+\[
+ 2N-2\le m_N:=\ord(T-P_N/Q_N)\le 2N+4.
+\]
+\end{lemma}
+\begin{proof}
+First, for any nonzero pair $P,Q$ of degree at most $D$ with integer
+coefficients of joint greatest common divisor one,
+\begin{equation}\label{bound}
+ \ord(QT-P)\le2D+4 .
+\end{equation}
+Write $p,q$ for their reductions and $W=qS+p$. By \eqref{quad},
+\[
+ (1+z)W(W+q)=(1+z)(p^2+pq)+z^2(1+z+z^2)q^2 .
+\]
+This polynomial is nonzero, since $p,q$ do not both vanish and
+neither $W$ nor $W+q$ can vanish by irrationality of $S$. Its degree
+is at most $2D+4$. The order of $QT-P$ cannot exceed the order of its
+nonzero reduction $W$. This proves \eqref{bound}.
+
+Now choose a nonzero primitive pair $P,Q$ of degree at most $N$ such
+that $\ord(QT-P)\ge 2N+1$, by solving $2N+1$ homogeneous equations
+in $2N+2$ unknowns. Then $Q\ne0$. Let $s=\ord Q\le N$. Both
+polynomials are divisible by $z^s$. After removing it, \eqref{bound}
+gives $2N+1-s\le 2(N-s)+4$, whence $s\le3$. The divided pair gives
+the stated approximation.
+\end{proof}
+
+\section{Rational approximations at the value}
+
+For fixed $N$ and sufficiently large $j$, start from the rational
+number $P_N(z_j)/Q_N(z_j)$. Use the maps $x\mapsto
+(a_i-b_i x)/c'_i$ for $i=j-1,\ldots,0$ in that order. Write the result
+as $r_{N,j}$ and its positive reduced denominator as $q_{N,j}$.
+Clearing denominators at the start costs at most a constant times
+$L_j^N$, and the subsequent denominators multiply by at most
+$\prod_{i<j}c'_i\le L_j^4$, because $0<C(z_i)<1$. Also
+$\prod_{i<j}B(z_i)/C(z_i)$ is bounded above and below by positive
+constants independent of $j$, since each factor is positive and
+$1+O(z_i)$, and $\sum_i z_i<\infty$.
+Consequently
+\begin{equation}\label{approx}
+ q_{N,j}\le C_N L_j^{N+4},\qquad
+ c_N L_j^{-m_N}\le|\theta-r_{N,j}|\le C_N L_j^{-m_N}.
+\end{equation}
+The last two bounds use the nonzero leading term at order $m_N$
+in Lemma \ref{order}.
+
+Fix an integer $M>7$ and allow $M\le N\le 2M-6$.
+In \eqref{approx} the constants can now be taken uniform over
+this finite range, say $C\ge1$ and $c>0$. For any sufficiently large
+integer $q$ choose $N,j$ in this range of $N$ such that
+\begin{equation}\label{choice}
+ X=\log_4(2C^2 q)\le (N-6)2^j\le
+ \left(1+\frac1{M-6}\right)X .
+\end{equation}
+Indeed, choose a dyadic scale so $X/2^j\in[M-6,2(M-6)]$, then round
+up. As $q$ increases, $j$ tends to infinity. The lower bound on $m_N$
+now gives $q q_{N,j}|\theta-r_{N,j}|\le1/2$.
+
+For any integer $p$, if $p/q\ne r_{N,j}$, separation of rational
+numbers implies
+\[
+ |\theta-p/q|\ge \frac1{2q q_{N,j}}
+ \ge (2Cq)^{-1} L_j^{-(N+4)} .
+\]
+In the equality case the lower bound in \eqref{approx} gives at
+least $c L_j^{-(2N+4)}$. By \eqref{choice}, in both cases
+$|\theta-p/q|\ge c_M q^{-\gamma_M}$ for a positive constant
+$c_M$, where one may take
+\[
+ \gamma_M=
+ \max\left\{1+\left(1+\frac{10}{M-6}\right)
+                 \left(1+\frac1{M-6}\right),
+ \left(2+\frac{16}{M-6}\right)
+                 \left(1+\frac1{M-6}\right)\right\}.
+\]
+Thus $\mu(\theta)\le2$ by letting $M$ increase. The reverse bound
+is Dirichlet's approximation theorem. A rational affine change with
+nonzero slope preserves the exponent, since in each direction the
+new denominator is at most a fixed multiple of the old one.
+Equation \eqref{value} proves the theorem.
+
+\section{Consequence for the digits}
+
+Suppose the first $a+b$ binary digits consist of a prefix of length
+$a$ and then $b$ digits following a periodic pattern of period $p\ge1$.
+Repeating this pattern forever gives a rational of denominator at most
+$2^a(2^p-1)$ within $2^{-a-b}$ of $\alpha$. For every $\varepsilon>0$
+and sufficiently large $a+p$ the exponent bound implies
+\[
+ a+b\le(2+\varepsilon)(a+p).
+\]
+Here bounded reduced denominators also satisfy the claim eventually,
+by irrationality. This limits long repetitions. It does not determine
+the asymptotic frequencies of binary words, as required for normality.
+
+\begin{thebibliography}{1}
+\bibitem{PH} R. Phillips and A. J. Hildebrand,
+\emph{The Number of Optimal Strategies in the Penney-Ante Game},
+Integers 21 (2021), \href{https://math.colgate.edu/~integers/v27/v27.pdf}{A27},
+Theorems 1--3 and Section~7.
+\end{thebibliography}
+\end{document}
