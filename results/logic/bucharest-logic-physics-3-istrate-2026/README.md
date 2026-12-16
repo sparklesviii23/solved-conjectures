@@ -12,7 +12,7 @@ Text as it appears in the source (copied from the PDF text layer; formulas can b
 
 ## Result
 
-Graph case settled: on a connected graph, w2 is reachable from w1 iff w2 = w1, or w1 != 0, |w2| <= |w1| and |w2| = |w1| mod 2 (slides of unlabelled particles connect all configurations of equal size; adjacent pairs annihilate), so reachability on graphs is decidable in linear time. For hypergraphs: complement duality (w1 =>* w2 iff complement(w2) =>* complement(w1)); in random hypergraphs with all edges of size >= 3 the coset condition plus w1 != 0, w2 != all-ones decided reachability in every tested case, but the paper's sunflower example shows small closed sets from degree-one vertices. General hypergraph complexity remains open.
+Graph case settled: on a connected graph, w2 is reachable from w1 iff w2 = w1, or w1 != 0, |w2| <= |w1| and |w2| = |w1| mod 2 (slides of unlabelled particles connect all configurations of equal size; adjacent pairs annihilate), so reachability on graphs is decidable in linear time. For hypergraphs: complement duality (w1 =>* w2 iff complement(w2) =>* complement(w1)); in random hypergraphs with all edges of size >= 3 the coset condition plus w1 != 0, w2 != all-ones decided reachability in every tested case, but the paper's sunflower example shows small closed sets from degree-one vertices. General hypergraph complexity remains open. New (2026-12-16): undoable moves = an F2 transvection group Gamma (flip a bichromatic edge); a polynomial-time conjugation closure gives Gamma-orbits as components of a guarded flip graph; Theorem: if the closure is full (poly-time checkable; e.g. under an explicit splitting-connectivity condition), reachability is exactly w1 = w2 or (same coset, w1 != 0, w2 != all-ones). Conjectured full for twin-free H with edges >= 3 and min degree >= 2 (2472 cases, n <= 16).
 
 ## Files
 
@@ -26,5 +26,5 @@ Graph case settled: on a connected graph, w2 is reachable from w1 iff w2 = w1, o
 Run from this folder:
 
 ```bash
-cd code && python3 -I graph_check.py && python3 -I hyp.py 7 400 8
+cd code && python3 -I graph_check.py && python3 -I thm_check.py 11 3000 7 && python3 -I lc_big.py 1 4000 8 16 && python3 -I cstar.py 1 4000 14
 ```
