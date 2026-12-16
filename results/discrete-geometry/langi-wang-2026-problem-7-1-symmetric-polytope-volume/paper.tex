@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\title{An algebraic formula for the least volume of a symmetric\\polytope containing an $n$-vertex polytope}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For L\'angi and Wang's Problem 7.1, a finite root formula gives the
+minimum in every dimension in the question. It uses integer
+polynomials in one variable, real root ordering and sign variations.
+The degree bound comes from $d(n-d)$ coordinates and determinants
+of degree at most $n-d$. The formula is large. It gives an exact
+algebraic value without a classification of optimal polytopes.
+\end{abstract}
+
+\section{The value}
+
+Write $k=n-d$, $m=dk$ and $N=(2k+1)^m$. The range in the question
+is $3\le k\le d-1$. The formula also works for $1\le k<d$.
+Use
+\[
+ U=\min_{\substack{b_1+\cdots+b_k=d\\b_i\ge1}}
+          \prod_{i=1}^k {b_i\choose \lfloor b_i/2\rfloor}.
+\]
+This small minimum is over integer compositions only.
+Sections \ref{det} and \ref{root} below specify a finite list
+$\mathcal L$ of univariate integer polynomials and a nonnegative
+integer $C(u)$ obtained by sign tests on that list at a rational $u$.
+Remove identically zero polynomials for root extraction.
+Let
+\[
+ 1=\rho_0<\rho_1<\cdots<\rho_l=U+1
+\]
+be the endpoints together with the distinct real roots in $(1,U+1)$
+of the list. In each gap take any rational $u_j\in(\rho_j,\rho_{j+1})$,
+for example the first dyadic rational in order of increasing denominator
+and then increasing numerator.
+
+\begin{theorem}\label{value}
+The minimum volume of an origin-symmetric convex polytope in
+$\RR^d$ containing a unit-volume convex polytope with exactly $n$
+vertices is
+\begin{equation}\label{answer}
+ \boxed{\displaystyle
+ 1+\sum_{j=0}^{l-1}(\rho_{j+1}-\rho_j)\,\ind_{\{C(u_j)=0\}} .}
+\end{equation}
+Equivalently it is the left endpoint of the first gap with
+$C(u_j)>0$. With
+$h_0=1+2^d\binom nd(1+2k)$, each polynomial in the list has degree
+at most $N(2+8km+4kh_0)$. The value is attained.
+\end{theorem}
+In particular the rule in \eqref{answer} uses no unknown geometric
+parameters, multivariate root selection, limit or feasibility oracle.
+The length of the list and the matrix size $N$ make this a theoretical
+formula. No claim of efficient evaluation is intended.
+
+\section{Normalization and bounds}
+
+For a list $v=(v_1,\ldots,v_n)$ set
+\[
+ P(v)=\co\{v_i\},\qquad B(v)=\co\{\pm v_i\}.
+\]
+The smallest origin-symmetric convex set containing $P(v)$ is $B(v)$.
+Thus the objective before volume normalization is the ratio
+$|B(v)|/|P(v)|$, with $|\cdot|$ denoting $d$-volume.
+We may initially allow redundant points. Choose $d$ columns of
+largest absolute determinant and map them to the coordinate vectors.
+The others lie in $[-1,1]^d$ by Cramer's rule. The reciprocal ratio
+is continuous on this compact box, since $B$ contains the coordinate
+cross-polytope. It has a positive maximum.
+
+We verify that exactly $n$ vertices are possible at this maximum.
+In the fixed maximizing body $B$, the volume of the convex hull of
+the list is convex in each point separately. For a full-dimensional
+hull of the other points this follows by adding the pyramids on
+visible facets, each contributing a positive part of an affine
+function. For affine dimension $d-1$ use the absolute height,
+and in lower dimension the volume is zero. Replace the points
+successively by vertices of $B$ without decreasing the volume.
+The symmetric hull of the new list is contained in $B$, so optimality
+forces equality of both volumes and of both symmetric hulls.
+If there are repeats, replace extra copies by unused vertices
+of $B$. A full-dimensional symmetric polytope has at least $2d$
+vertices, and each selected vertex remains extreme. This proves
+attainment with $n$ vertices, and also shows that the minimum
+exceeds one when $n<2d$. A dilation gives the required unit volume.
+
+For the upper bound, consider in dimension $b$ a centered simplex
+$S$ whose vertices are the coordinate vectors and the negative of their sum. Its symmetrization
+has volume $\binom b{\lfloor b/2\rfloor}|S|$.
+For a direct check, its polar is
+$[-1,1]^b\cap\{|\sum x_i|\le1\}$.
+If $b$ is even the polar vertices are the balanced sign vectors
+and the vectors with one zero and remaining signs summing to
+$\pm1$. Each gives a simplex facet in the primal with cone
+determinant one. Their count is
+$(b+1)\binom b{b/2}$. If $b$ is odd, the polar vertices are just
+the signs summing to $\pm1$. Each primal facet consists of $b+1$
+signed simplex vertices with balanced signs in the original
+$b+1$ labels. Their unique affine relation has coefficients
+$\pm1$ with equal counts. Omitting each positive label in turn
+triangulates the facet. Indeed in any convex representation one
+can subtract the relation until the least coefficient among the
+positive labels reaches zero, uniquely except for ties on boundaries.
+Each of these $(b+1)/2$ simplices again gives cone determinant one.
+The segment case follows directly. Since $b!|S|=b+1$, both counts
+give the asserted ratio.
+
+Take such simplices in complementary coordinate spaces and form the
+convex hull of their union. This free sum has $\sum(b_i+1)=n$
+vertices. Symmetrization commutes with the free sum, and normalized
+volumes (volume times dimension factorial) multiply under it.
+For example, triangulate each factor into cones from zero and
+take the convex hulls of one cone simplex from each factor.
+These partition the sum up to boundaries, by writing its points
+as tuples whose factor gauges sum to at most one. The determinants
+multiply. This gives the bound.
+
+\section{The determinant list}\label{det}
+
+Use the $d$ by $n$ array
+$V=[I_d\mid X]$, where the $m$ entries of $X$ are variables.
+No box constraint is needed from now on. For each increasing
+$d$-set $F$ of column indices and each assignment of signs to it,
+write $w_1,\ldots,w_d$ for the resulting signed columns in order.
+Form the polynomials
+\[
+ D=\det(w_1,\ldots,w_d),\qquad
+ D_b=\det(w_1-b,\ldots,w_d-b)
+ \quad\big(b=\pm v_j,\ j\notin F\big).
+\]
+The signs and $F$ are implicit in this notation. These polynomials
+are nonzero as formal polynomials. Any selected signed set without
+opposite pairs can be made linearly independent for $d$ columns,
+or affinely independent for $d+1$, by freely choosing the variable
+columns. The determinant expansion has degree at most $k$, since
+the repeated translation column $b$ can occur at most once.
+Use the full indexed list $D,D_b$, retaining repetitions if desired.
+
+Assign each listed polynomial $D'$ a sign $s(D')=\pm1$ in all
+possible ways. For this assignment let $[D']=s(D')D'$.
+Perform the following two sums:
+\begin{itemize}
+\item In $f_s$ sum $[D]$ over all signed $F$ for which every
+$s(D_b)$ equals $s(D)$.
+\item In $g_s$ take only all-positive $F$ avoiding index $1$.
+If all $s(D_{v_j})$ for $j\notin F$ agree, include $[D_{v_1}]$.
+\end{itemize}
+Create the list of polynomials in $X$ and a scalar $u$
+\begin{equation}\label{gs}
+ q=(q_1,\ldots,q_h)=
+ \big( ([D'])_{D'\ \mathrm{listed}},\ u g_s-f_s \big).
+\end{equation}
+Here $h\le h_0$. An inconsistent sign assignment will contribute zero.
+
+Where all determinant signs are correct and strict, $f_s=d!|B|$
+and $g_s=d!|P|$. Indeed $D_b/D$ is affine in $b$, equals one
+at zero and vanishes on the signed face plane. It equals two at
+the opposites of the selected vertices. Testing the other signed
+columns therefore detects precisely the facets of $B$. Each facet
+is simplicial and cannot contain opposite points. Cone from zero.
+For $P$, test only positive columns on one side and cone from $v_1$,
+which omits precisely the zero contributions. These calculations
+also apply with interior redundant points.
+
+Let $a$ be the minimum already shown to exist. For a real $u$,
+\begin{equation}\label{iff}
+ u>a\quad\Longleftrightarrow\quad
+ \text{for some }s\text{ all polynomials in \eqref{gs} are
+ strictly positive at a common }X.
+\end{equation}
+For the forward implication perturb a normalized maximizer of the
+reciprocal ratio. The strict ratio persists by continuity and the
+finite union of zero sets of the nonzero determinants has empty
+interior. This is why no zero signs, even at nonsimplicial optima,
+are needed. The reverse implication follows from the volume sums.
+\section{Univariate polynomials and the sign count}\label{root}
+
+The rest of the rule uses only the integer coefficients in
+\eqref{gs}. Use a formal variable $e$. For each sign assignment and
+each subset $A\subseteq\{1,\ldots,h\}$ use the following substitutions,
+one for each of the $m$ variables, written $X_i$ in any fixed order:
+\begin{equation}\label{reduce}
+ X_i^{2k+1}\ \longmapsto\
+ -\frac{\sum_{a\in A}(q_a-e)\,\partial_i q_a}{(k+1)e^3}.
+\end{equation}
+Expand and repeat until no power on the left divides a term.
+Each step lowers total $X$-degree. The result is a linear combination
+of the $N$ monomials $X^\alpha$ with $0\le\alpha_i\le 2k$.
+
+For a polynomial $b$ let $M_b$ be the $N$ by $N$ matrix whose column
+$\alpha$ is this reduction of $bX^\alpha$. For every
+$\eta\in\{1,2\}^h$ put $b=\prod_a q_a^{\eta_a}$ and form the
+symmetric matrix
+\begin{equation}\label{trace}
+ T_{s,A,\eta}=\left(\tr M_{bX^{\alpha+\beta}}\right)_{\alpha,\beta}.
+\end{equation}
+One can equivalently use the reductions of
+$bX^{\alpha+\beta}$ followed by the trace of multiplication by
+each basis monomial. More simply, a diagonal entry contributing
+to the trace is the coefficient of $X^\gamma$ in the reduction of
+$bX^{\alpha+\beta+\gamma}$. Set $L=6km+2kh_0$. Multiply the
+matrix by $((k+1)e^3)^L$ before forming its characteristic
+polynomial in a new variable $y$. This multiplier clears
+denominators and is positive for $e>0$.
+
+For each coefficient of the characteristic polynomial in $y$, expand
+in powers of $e$. Append all resulting coefficients in $\ZZ[u]$
+to $\mathcal L$, remembering their positions. At a proposed sample
+$u$ assign each coefficient of $y$ the sign of the first nonzero
+entry in increasing powers of $e$ after evaluation, or zero if none.
+Let $V_+$ count variations of these signs in decreasing powers of
+$y$, omitting zeros. Let $V_-$ do the same after multiplying the
+sign for $y^i$ by $(-1)^i$. The promised count is
+\begin{equation}\label{count}
+ C(u)=\sum_s\ \sum_{A\subseteq [h]}\ 2^{-h}
+               \sum_{\eta\in\{1,2\}^h}(V_+-V_-)_{s,A,\eta}.
+\end{equation}
+The formulas specify all the inputs to \eqref{answer}.
+Univariate real roots may for instance be ordered by ordinary
+square-free factorization and Sturm isolation.
+
+For the degree bound, use the product $M_b M_{X^{\alpha+\beta}}$
+or the direct reduction above. In a direct reduction contributing
+to a diagonal entry, the initial degree is at most $6km+2kh_0$.
+Each substitution lowers it by at least two, so no branch uses
+more than $3km+kh_0$ substitutions. Each introduces degree at
+most two in $u$, and $b$ contributes at most two since only the
+last $q_a$ depends on $u$. Taking the characteristic polynomial
+therefore gives even the bound $N(2+6km+2kh_0)$.
+
+\section{Why the formula selects the minimum}
+
+We include the justification of the algebraic sign test to cover
+singular critical points and parameter specializations.
+
+\begin{lemma}\label{sample}
+For fixed $s,u$, there is a point with all $q_a>0$ if and only
+if for every sufficiently small $e>0$ at least one of the systems
+obtained by setting the two sides of \eqref{reduce} equal
+has a real solution with all $q_a>0$.
+\end{lemma}
+\begin{proof}
+The backward implication is immediate. For the other, fix a witness
+$x$. Consider the differentiable, coercive function
+\[
+  \sum_{a=1}^h\min(0,q_a(X)-e)^2
+                  +e^3\sum_{i=1}^{m} X_i^{2k+2}.
+\]
+At $x$ it is $O(e^3)$ as $e$ decreases to zero. At a global
+minimum it is therefore less than $e^2$ for all sufficiently small
+positive $e$. This implies $q_a>0$ for every $a$ there. Taking
+$A$ to consist of the indices with $q_a<e$ at this minimum, the
+gradient equations are exactly \eqref{reduce}. At equality the
+derivative of the squared negative part is zero.
+\end{proof}
+
+\begin{lemma}\label{sig}
+For real $u$ and $e>0$, the signature of \eqref{trace} is the sum
+of $\sg b(x)$ over the distinct real solutions of the corresponding
+system \eqref{reduce}.
+\end{lemma}
+\begin{proof}
+Put $D=2k+1$ and denote the right sides by $R_i$. The quotient
+by $X_i^D-R_i$ has precisely the indicated monomial basis.
+Indeed the reductions terminate, and the only ambiguities
+in a monomial come from two distinct indices. Factoring off
+$X_i^D X_j^D$, either order admits the further reduction to the
+same product $R_iR_j$ times the remaining monomial. Induction on
+degree now gives a unique normal form, extended linearly.
+Each monomial multiple of a relation reduces to zero, proving
+independence as well as spanning. This argument works at every
+specialization with $e>0$.
+
+Consequently $M_b$ is multiplication in this finite-dimensional
+real algebra, and \eqref{trace} is the matrix of the form
+$(f,g)\mapsto\tr M_{bfg}$. For completeness, over the complex
+numbers simultaneously triangularize the commuting multiplication
+matrices. Each diagonal position defines a character, hence
+evaluation at a common zero. Conversely each common zero occurs,
+since its evaluation functional is a simultaneous left eigenvector
+and a linear combination of the coordinates separates the finitely
+many distinct characters and any proposed extra one. Thus the
+trace form is a sum of weighted evaluations
+\[
+ \sum_x m_x b(x) f(x)g(x),
+\]
+where the $m_x$ are positive integer multiplicities.
+Evaluation onto the distinct points is surjective by polynomial
+interpolation, including over the reals for conjugation-compatible
+values by averaging a polynomial with its conjugate.
+The kernel contributes zero. A real point supplies the sign
+of $b(x)$. Each pair of nonreal conjugate points contributes zero
+signature, since the form on its complex coordinate is a real
+part of a complex scalar times a square. This proves the lemma.
+\end{proof}
+
+For a real symmetric matrix the positive and negative eigenvalue counts
+are $V_+$ and $V_-$ for its characteristic polynomial. Indeed
+Descartes' sign rule is exact when all roots are real, as is seen
+by applying it to both signs of the variable and omitting any
+factor of $y$. The signs used in Section \ref{root} are precisely
+the signs for sufficiently small positive $e$ at fixed $u$.
+All the lists are finite, so this holds simultaneously.
+
+At each real solution the sum over $\eta$ in \eqref{count}, including
+the factor $2^{-h}$, contributes
+\[
+ \prod_{a=1}^h\frac{\sg(q_a)+\sg(q_a)^2}{2}
+   =\ind_{\{q_1>0,\ldots,q_h>0\}} .
+\]
+Thus $C(u)$ is a nonnegative integer. Solutions in different
+systems can be counted more than once, which does not affect
+positivity. Lemmas \ref{sample} and \ref{sig} and \eqref{iff} show
+that $C(u)>0$ exactly for $u>a$. The count is constant in each
+listed gap because all the input signs are constant there. Since
+$1<a\le U$, the first positive gap starts at $a$. This proves
+Theorem \ref{value}.
+
+\paragraph{Scope of the computation.}
+The accompanying checks compare the determinant sums to exact
+volumes in small examples and test the sign rule on smaller
+polynomial systems. They do not enumerate the full list for
+$3\le n-d\le d-1$. The argument above gives a finite expression
+for those parameters regardless of the computational cost.
+
+\begin{thebibliography}{1}
+\bibitem{lw}
+Z. L\'angi and S. Wang, \emph{Variants of a theorem of Macbeath
+in finite-dimensional normed spaces},
+\href{https://doi.org/10.1112/mtk.70078}{Mathematika},
+Problem 7.1, p.~16. See also Theorem 3.4 for $n=d+1,d+2$.
+\end{thebibliography}
+\end{document}
