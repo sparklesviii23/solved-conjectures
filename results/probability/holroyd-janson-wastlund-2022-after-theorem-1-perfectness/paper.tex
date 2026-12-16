@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\title{Perfectness of all minimal Poisson matchings for finite powers\\
+\large Holroyd, Janson and W\"astlund, question after Theorem 1}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite skew matrix bounds the number of points that different minimal
+matchings could leave exposed. Its Pfaffian cofactors give a separate
+approximate null vector for each such point. An auxiliary finite matching
+bounds the dimension available for these vectors. A count over nested cubes
+then shows that the bound has zero density.
+\end{abstract}
+
+\begin{theorem}
+Fix $d\ge 2$ and $\gamma\in\R$. Take one Poisson process of intensity one
+in $\R^d$, or two independent such processes, red and blue. Allow all
+pairs in the first case and only red--blue pairs in the second.
+Almost surely every $\gamma$-minimal matching is perfect.
+\end{theorem}
+Here $c_{ij}=f(|i-j|)$, where $f(r)=r^\gamma$ for $\gamma>0$,
+$f(r)=\log r$ for $\gamma=0$, and $f(r)=-r^\gamma$ for $\gamma<0$.
+On a finite set the objective first minimizes the number of exposed
+(unmatched) points and then minimizes total edge cost. A matching on the
+process is minimal if it meets this requirement on the points of every
+finite collection of its edges and any finite selection of its exposed
+points. No rule for picking a matching, and no invariance of that choice,
+is assumed. The result concerns perfectness whenever a minimal matching
+exists.
+
+\section{A finite bound with different witnesses}
+
+Work on a locally finite configuration with distinct costs for distinct
+finite matchings. This property holds almost surely for the stated
+parameters by Proposition 9 of \cite{hjw}, applied to the union in the
+two-color case. To see the tie exclusion directly, condition on the
+number of points in a bounded cube and vary a vertex at which two
+matchings differ. If it has two different partners, the gradients of the
+two incident costs are nonparallel off their common line. If it has only
+one partner, the corresponding gradient is nonzero. Thus the equality
+set is null. A countable exhaustion suffices.
+
+Let $Q$ be a bounded cube and $V$ the points in it. Fix a distance
+$R>0$ and put $L=f(R)$. Write $D$ for the points of $V$ within distance
+$R$ of the boundary. Choose a matching $P$ on $V$ minimizing
+\begin{equation}\label{aux}
+\sum_{ij\in P}(c_{ij}-L)
+\end{equation}
+over \emph{all} partial matchings. Let $Y$ be its covered set and $U=V\setminus Y$.
+
+Call $x\in V$ eligible if there is a finite odd set $S_x$ of points of
+the configuration with the following properties.
+\begin{enumerate}
+\item It contains $x$ and every point of $V$ in the one-color case.
+In the two-color case it contains $x$ and all points in $V$ of the color
+opposite to $x$.
+\item Its minimum-cost matching among matchings with exactly one exposed
+point exists and leaves $x$ exposed.
+\end{enumerate}
+The witness may extend arbitrarily far outside $Q$. Any point left
+exposed by a minimal matching is eligible. Indeed there can be at most
+one exposed point for one color, and no two opposite exposed points for
+two colors. Take the required matched points with their partners, and add $x$.
+
+\begin{lemma}\label{finite}
+The set $A$ of eligible points satisfies
+\[
+|A|\le |U|+|D|.
+\]
+\end{lemma}
+\begin{proof}
+Fix an order on the configuration. For $\beta>0$ use the skew matrix
+$K$ with upper triangular entries $e^{-\beta c_{ij}}$ on allowed pairs
+and zero otherwise. Only finite submatrices will be used. For a finite
+set $S$ write $K_S$ for the principal submatrix. The Pfaffian on an
+even set is a signed sum of the exponentials of minus $\beta$ times
+the costs of perfect matchings, with the empty Pfaffian equal to one.
+If any term occurs, the unique least-cost term dominates as
+$\beta\to\infty$.
+
+On $S_x$ take the vector with component at position $j$ equal to
+$(-1)^{j+1}\Pf K_{S_x\setminus\{j\}}$, with $j$ here identified with
+its vertex. This vector is killed by $K_{S_x}$, by expanding a Pfaffian
+with a repeated row and corresponding column. Divide it by its component
+at $x$ and extend by zero to the other points. The resulting vector
+$g_x$ exists for all sufficiently large $\beta$, and $g_x\to e_x$ by the
+strict minimum in the witness. In the two-color case its support has
+the color of $x$, since deleting a point of the opposite color leaves
+unequal color counts. Consequently the equation $(K g_x)_i=0$ holds at
+\emph{every} $i\in V$, including any omitted vertices of the same color.
+
+Let $h_x$ be the restriction of $g_x$ to $V$. At $i\in V\setminus D$,
+all omitted terms have distance strictly greater than $R$. Since each
+witness is fixed and finite and $f$ is strictly increasing,
+\begin{equation}\label{small}
+(K_V h_x)_i=o(e^{-\beta L}).
+\end{equation}
+This estimate also holds for negative $L$.
+
+The matrix $K_Y$ is invertible for large $\beta$ because $P$ is the
+unique cheapest perfect matching on $Y$. Every entry of its inverse is
+$O(e^{\beta L})$. Indeed an off-diagonal entry is, up to sign,
+\[
+\frac{\Pf K_{Y\setminus\{i,j\}}}{\Pf K_Y}.
+\]
+This cofactor identity follows by Pfaffian expansion, with a repeated
+row and column for the off-diagonal zeros of the matrix product. If the
+numerator has a term of cost $b$, optimality in \eqref{aux} gives
+$b-L(|P|-1)\ge c(P)-L|P|$, hence $b\ge c(P)-L$. The diagonal is zero.
+
+If $|A|>|U|+|D|$, for each large $\beta$ form a linear combination
+$h=\sum_{x\in A}a_x h_x$, with $\max_x |a_x|=1$, satisfying the homogeneous
+linear conditions
+\[
+h|_U=0,\qquad (K_V h)|_{D\cap Y}=0.
+\]
+There are fewer conditions than coefficients. Now
+$K_Y(h|_Y)=(K_V h)|_Y=o(e^{-\beta L})$ entrywise by \eqref{small}.
+The inverse bound gives $h|_Y=o(1)$, so $h=o(1)$. But $h_x\to e_x$
+on this fixed finite set, which gives $\|h\|_\infty\ge 1-o(1)$.
+This contradiction proves the claim.
+\end{proof}
+\section{The cost of leaving points exposed}
+
+The auxiliary problem has two elementary properties. Two allowed exposed
+points cannot be at distance less than $R$, since adding the edge would
+decrease \eqref{aux}. If $x$ is exposed and $b$ is an allowed partner at
+distance less than $R$, then $b$ has a partner at distance at most
+$|b-x|$. Otherwise replacing its edge by $bx$ would decrease \eqref{aux}.
+
+Fix integers $a\ge 1$, $m>2\sqrt d$ and $k\ge 1$. Put $s_j=a m^j$ for
+$0\le j\le k$ and $R=2\sqrt d\,s_k$. Tile $Q=[0,n)^d$ at all these
+scales, using half-open cubes, where $n$ is any multiple of $s_k$.
+The tilings are nested. For one color each cube of side $a$ has at
+most one point of $U$, so $|U|/n^d\le a^{-d}$.
+
+For two colors let $U_r$ denote the red points of $U$. Call a tile
+occupied if it contains a point of $U_r$. Let $B_j$ be the total number
+of blue points in occupied tiles at level $j$. For any tile $C$, write
+$r(C),b(C)$ for its red and blue counts. Consider an occupied parent $C$
+at level $j+1$. Every blue point in an occupied child at level $j$ has
+a partner within distance $\sqrt d\,s_j$, by the second property above.
+Except for points in the inner boundary strip of the parent of this
+width, all these partners are in $C$. They are distinct red points
+outside $U_r$. Therefore
+\[
+|U_r\cap C|
+\le |r(C)-b(C)|+
+\sum_{\substack{H\text{ child of }C\\ H\text{ unoccupied}}} b(H)
+ + b(\text{boundary strip of }C).
+\]
+Summing over occupied parents gives the middle term $B_{j+1}-B_j$.
+For the other terms one can sum over all parents. A tile of volume $v$
+has $\E |r(C)-b(C)|\le \sqrt{2v}$, and the strip occupies at most the
+fraction $2d\sqrt d/m$ of its parent. Sum over $j=0,\ldots,k-1$ and
+use $B_k-B_0\le b(Q)$ to obtain
+\[
+\frac{\E |U_r|}{n^d}
+\le \sqrt{2}\,a^{-d/2}+\frac1k+\frac{2d\sqrt d}{m}.
+\]
+The same bound holds for blue. The estimates need no independence
+between occupancy and the counts in a tile. A measurable minimizer of
+\eqref{aux} can be chosen by a finite enumeration with a fixed tie rule.
+
+\section{From density to all matchings}
+
+To avoid any selection of infinite matchings, mark a point if it is
+eligible for \emph{every} half-open cube of integer side and integer
+lower corner containing it. These marks are measurable. There are only
+countably many cubes, and a finite witness can be sought among the
+finite subsets of a measurable enumeration of the process. The marked
+set is stationary under integer translations. It contains every
+possible exposed point, even when the matchings witnessing exposure
+differ from point to point.
+
+Let $\rho$ be the expected number of marks in $[0,1)^d$. Lemma
+\ref{finite} gives
+\[
+\rho\le \frac{\E |U|}{n^d}+\frac{\E |D|}{n^d}.
+\]
+At fixed $a,m,k$ the last term tends to zero as $n$ tends to infinity
+through multiples of $s_k$. The bounds in the preceding section can
+then be made arbitrarily small by increasing $a,m,k$. Thus $\rho=0$.
+Almost surely there is no mark in any integer unit cube. This proves
+the theorem.
+
+\paragraph{Extension to the decreasing lexicographic objective.}
+The same conclusion holds for $\gamma=+\infty$ when costs are compared
+by the decreasing list of lengths. Almost surely all pair distances are
+distinct and no distance equals one of the countably many cutoffs used
+above. For each fixed finite argument, include all witness vertices and
+rank all distances and $R$ together in increasing order starting with
+rank one. Replace each distance of rank $j$ by cost $2^j$. The largest
+edge of a symmetric difference determines the cost comparison, so
+the witnesses are unchanged. Apply Lemma \ref{finite} with the rank
+cost of $R$ as $L$. For the auxiliary problem take a matching of
+maximum cardinality among edges shorter than $R$ and break ties by the
+decreasing list. This implements \eqref{aux} because the sum of all the shorter
+costs is less than $L$. Longer edges are excluded and every extra
+shorter edge takes priority. This choice
+depends only on the finite cube, and both elementary properties still
+hold. The density argument now applies unchanged. This extension gives
+no existence assertion.
+
+\begin{thebibliography}{1}
+\bibitem{hjw} A.~E. Holroyd, S. Janson and J. W\"astlund,
+\emph{Minimal matchings of point processes}, Probability Theory and
+Related Fields \textbf{184} (2022), 571--611.
+\href{https://doi.org/10.1007/s00440-022-01151-y}{doi:10.1007/s00440-022-01151-y}.
+See the question after Theorem 1 and Section 2.2.
+\end{thebibliography}
+\end{document}
