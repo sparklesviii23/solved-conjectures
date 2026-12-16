@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\dist}{\operatorname{dist}}
+\title{A real dual Banach space with a unique but not strongly unique
+isometric predual\\
+\large Godefroy, Problem (2)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two weak-star topologies on a countable $\ell_1$ space are distinguished
+by the limits of rows in a double sequence. A Hilbert space summand
+allows every convex set compact in both topologies to be recovered
+from translates of a single unit ball. The resulting dual space has
+exactly two concrete isometric preduals. An isometry exchanges them.
+\end{abstract}
+
+\begin{theorem}
+There is a real Banach space $X$ with exactly two concrete isometric
+preduals, and these preduals are linearly isometric.
+\end{theorem}
+
+A concrete isometric predual is a closed subspace $Y\subset X^*$ for
+which evaluation maps $X$ isometrically onto $Y^*$. Every surjective
+linear isometry $T:X\to F^*$ identifies $F$ isometrically with such a
+subspace by $f\mapsto [x\mapsto (Tx)(f)]$. Strong uniqueness requires
+all these subspaces to coincide. Uniqueness up to linear isometry
+requires only that they be isometric. These are the definitions in
+\cite{acv}. The example below answers the question in \cite{god}
+in the negative. It uses a nonseparable Hilbert space.
+
+\section{Two topologies}
+
+Write $E=\ell_1(S)$, where the distinct unit vectors are labeled
+\[
+a,\quad e_i,\quad f_i,\quad d_{ij}\qquad (i,j\in\NN=\{1,2,\ldots\}).
+\]
+Use the usual pairing with $\ell_\infty(S)$. Let $F_0$ consist of all
+$y\in\ell_\infty(S)$ satisfying
+\begin{align}
+y(e_i)&\longrightarrow y(a),\qquad y(f_i)\longrightarrow 0,\label{e}\\
+y(d_{ij})&\longrightarrow y(e_i)\quad(j\to\infty,\ i\text{ fixed}),\label{row}\\
+\sup_j |y(d_{ij})-y(a)|&\longrightarrow 0\quad(i\to\infty).\label{diag}
+\end{align}
+Let $S_0$ interchange $e_i$ with $f_i$ and fix the other vectors.
+Put $F_1=S_0^* F_0$.
+
+Both are concrete isometric preduals of $E$. Indeed, take the
+one-point compactification $K$ of the disjoint topological sum over $i$
+of the convergent sequences $(d_{ij})_j$ with limits $e_i$, using $a$
+as the added point. Then $F_0=C(K)\oplus_\infty c_0(\{f_i\})$.
+Every finite regular measure on this countable compact space is
+atomic, so the Riesz representation theorem gives exactly the stated
+$\ell_1$ dual. The same holds after the swap. Write $\tau_b=\sigma(E,F_b)$,
+$b=0,1$, and $B_E$ for the usual $\ell_1$ unit ball.
+
+\section{A norm that retains the common compact convex sets}
+
+Let $\cK$ be the set of all convex subsets of $B_E$ that contain zero
+and are compact in both $\tau_0$ and $\tau_1$. This is a set of subsets
+of $E$, defined before the new norm is chosen. It includes $B_E$.
+Use $H=\ell_2(\cK)$ with unit vectors $u_C$ and coordinates $h_C$.
+On $X=E\oplus H$ use the unit ball $B$ defined by
+\begin{equation}\label{ball}
+\begin{split}
+\|x\|_1 &\le 1,\qquad \|h\|_2\le 1,\\
+\dist_1(x,C)&\le 1-h_C,\qquad
+\dist_1(-x,C)\le 1+h_C\qquad (C\in\cK).
+\end{split}
+\end{equation}
+The distances are in the original $\ell_1$ norm. This is a closed,
+convex, symmetric ball. It contains $\tfrac12 B_E\times\tfrac12 B_H$
+since $0\in C$ for every $C$. Its gauge is therefore an equivalent
+complete norm. In particular $X^*$ is algebraically $E^*\oplus H$,
+using the Hilbert space identification.
+
+For $b=0,1$, $B$ is compact for the product of $\tau_b$ and the weak
+topology of $H$. Indeed the product of the two original balls is
+compact. Distance to $C$ is $\tau_b$ lower semicontinuous since its
+sublevel at $s\ge0$ is $C+sB_E$, a compact set. For the sublevel
+identity, the distance minimum is attained by compactness of $C$
+and weak-star lower semicontinuity of the norm. Thus all the
+inequalities in \eqref{ball} define closed conditions on the product.
+
+It follows that
+\[
+Y_b=F_b\oplus H\ \subset X^*
+\]
+with its inherited norm is a concrete isometric predual of $X$.
+In detail, the old product norm gives the same continuous linear
+functionals on $Y_b$, so evaluation is onto and injective. The
+evaluation image of $B$ is weak-star compact and absolutely convex.
+Its polar in $Y_b$ is the inherited unit ball, so the bipolar theorem
+gives the isometry.
+
+Now take \emph{any} concrete isometric predual $Y$ of $X$. Write
+$\tau$ for the restriction of $\sigma(X,Y)$ to $E\times\{0\}$, which
+is identified with $E$. The following identities hold as equalities
+of sets, with $w_C=(0,u_C)$:
+\begin{align}
+ B_E\times\{0\}&=(B-w_{B_E})\cap(B+w_{B_E}),\label{slice1}\\
+ C\times\{0\}&=(B-w_C)\cap(B_E\times\{0\}) \quad(C\in\cK).\label{slice2}
+\end{align}
+For \eqref{slice1}, $\|h\pm u_{B_E}\|_2\le1$ implies $h=0$ by adding
+squares. The two slices at $\pm u_{B_E}$ allow the whole of $B_E$.
+For \eqref{slice2}, at $h=u_C$ the first distance bound at $C$
+is zero. All other restrictions hold for $x\in C$ because every
+index set contains zero. Since $B$ is $\sigma(X,Y)$ compact,
+\eqref{slice1}--\eqref{slice2} show that $B_E$ and every $C\in\cK$
+are $\tau$ compact. By translating a point to zero and scaling, the
+same conclusion holds for every bounded nonempty convex set compact
+in both original topologies.
+\section{Determination of all preduals}
+
+\begin{lemma}\label{seg}
+Let $(z_n)$ be a bounded sequence in $E$ with $\tau_b$ limit $v_b$
+for $b=0,1$. Every $\tau$ cluster point of the sequence belongs to
+the segment $[v_0,v_1]$. If $v_0=v_1$, the sequence converges to this
+point for $\tau$.
+\end{lemma}
+\begin{proof}
+For each $k$ use the convex set of all
+\[
+\sum_{n\ge k}\lambda_n z_n+\alpha v_0+\beta v_1,
+\qquad \lambda_n,\alpha,\beta\ge0,\qquad
+\sum_{n\ge k}\lambda_n+\alpha+\beta=1 .
+\]
+The series converge in norm. This set is compact for $\tau_0$.
+Indeed take probability measures on the compact index space consisting
+of the tail with a limit point labeled $v_0$ and a separate isolated
+point labeled $v_1$. The displayed map is continuous from the weak-star
+topology on measures to $\tau_0$ by testing against each element of
+$F_0$. Interchanging the roles of the labels gives compactness for
+$\tau_1$. The preceding section therefore gives $\tau$ compactness.
+Every $\tau$ cluster point belongs to every such set. Their intersection
+is the segment, since any point outside the segment can be strictly
+separated from it by a member of $F_0$, and eventually that same
+separation excludes the tail convex combinations. For equal limits,
+compactness of a sufficiently large multiple of $B_E$ gives convergence.
+\end{proof}
+
+Apply the lemma to $d_{i,j(i)}$ for \emph{each} function
+$j:\NN\to\NN$. The common limit is $a$. Consequently, for every
+$y\in Y$ its restriction to $E$ satisfies \eqref{diag}. Otherwise
+a choice of $j(i)$ on a subsequence would contradict this convergence.
+
+In the product of copies of the $\tau$ compact ball $B_E$ take any
+convergent subnet of the sequence of tuples
+\[
+\big(e_n,f_n,(d_{in})_{i\ge1}\big).
+\]
+The lemma applied to $e_n$, to $e_n+f_n$, and to each row gives
+limits of the form
+\[
+t a,\qquad (1-t)a,\qquad s_i e_i+(1-s_i)f_i
+\quad(0\le t,s_i\le1).
+\]
+Apply it also to $e_n+d_{in}$. Its limit belongs to
+$[a+e_i,f_i]$. Comparing coordinates gives $s_i=t$ for every $i$.
+The uniform assertion \eqref{diag} for restrictions of $y\in Y$
+now gives, as $i\to\infty$,
+\begin{equation}\label{outer}
+t e_i+(1-t)f_i\ \longrightarrow\ a\quad\text{for }\tau.
+\end{equation}
+Indeed, for each fixed $i$ the evaluation of the left side is a
+subnet limit of $y(d_{ij})$ as $j\to\infty$. Its difference from
+$y(a)$ is bounded by the supremum in \eqref{diag}.
+
+Take any convergent subnet of the tuples, with parameter $t'$.
+Along those indices the left side of \eqref{outer} tends to
+$\big(tt'+(1-t)(1-t')\big)a$. Hence
+\[
+1=tt'+(1-t)(1-t'),\qquad
+0=t(1-t')+(1-t)t'.
+\]
+Thus $t=t'=0$ or $t=t'=1$. In particular the tuple has a unique
+cluster point and converges by compactness. When $t=1$ the restrictions
+of all $y\in Y$ satisfy \eqref{e}--\eqref{diag}. When $t=0$ they
+satisfy the swapped conditions. Hence $Y\subset Y_0$ or $Y\subset Y_1$.
+
+Two concrete preduals cannot be properly nested. If $Y$ were a
+proper closed subspace of $Y_b$, a nonzero functional on $Y_b$
+vanishing on $Y$ would be evaluation at a nonzero $x\in X$, contrary
+to separation by $Y$. This proves that the two listed preduals
+exhaust the possibilities.
+
+\section{Isometry and failure of strong uniqueness}
+
+The swap $S_0$ interchanges the original two topologies and acts by
+a permutation $C\mapsto S_0 C$ of $\cK$. Combine $S_0$ on $E$ with
+$u_C\mapsto u_{S_0 C}$ on $H$. This is an involutive linear isometry
+of $X$ by \eqref{ball}. Its adjoint interchanges $Y_0$ and $Y_1$, so
+they are isometric. They are distinct, since $e_i$ converges weak-star
+to $a$ for $Y_0$ and to zero for $Y_1$. Equivalently, the involution
+is not weak-star continuous for $Y_0$. This proves the theorem.
+
+\begin{thebibliography}{2}
+\bibitem{god} G. Godefroy, \emph{Existence and uniqueness of isometric
+preduals: a survey}, Contemp. Math. \textbf{85} (1989), 131--193.
+Problem (2), p.~186.
+\bibitem{acv} R.~J. Aliaga, M. C\'uth and F. Vico,
+\emph{Lipschitz-free spaces are strongly unique preduals},
+\href{https://arxiv.org/abs/2609.24392v1}{arXiv:2609.24392v1},
+introduction and Section 2.
+\end{thebibliography}
+\end{document}
