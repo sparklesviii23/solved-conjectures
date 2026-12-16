@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ci}[3]{(#1#2\mid #3)}
+\title{Finite forbidden minors for algebraic Gaussian conditional\\ independence over prime fields and over $\F_4$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Over a fixed prime field, the marginal dependence graph of a
+principally regular symmetric matrix has bounded component size.
+This gives a finite forbidden-minor characterization of algebraic
+Gaussian conditional independence. Over the four-element field,
+components may be arbitrarily large, but tests on four variables
+suffice and are necessary. These cases answer part of Question 4.49
+in Boege's dissertation. Other nonprime finite fields remain untreated.
+\end{abstract}
+
+\section{Statements and conventions}
+
+A pattern specifies which statements $\ci ijK$ hold, for distinct
+$i,j$ in a finite set and $K$ disjoint from $\{i,j\}$.
+The pair is unordered. Deletion of a variable restricts to statements
+avoiding it. Conditioning on $v$ gives the pattern in which
+$\ci ijK$ has the old value of $\ci ij{K\cup\{v\}}$. A minor is
+obtained by these two operations and relabelling.
+
+A symmetric matrix $M$ over a field is principally regular if all
+its principal minors are nonzero. Its pattern has $\ci ijK$ precisely
+when $\det M_{iK,jK}=0$. A realization must give exactly the pattern.
+These are the conventions of \cite[Definitions 1.7 and 3.2]{b}.
+Deletion restricts the matrix and conditioning takes its Schur
+complement. Indeed the almost-principal determinant factors as
+$\det M_{K,K}$ times the $ij$ entry after eliminating $K$.
+The same factorization for principal determinants proves that the
+Schur complement is principally regular.
+
+\begin{theorem}\label{main}
+For every prime $p$, there is $k(p)$ such that a pattern is realizable
+over $\F_p$ if and only if every minor on at most $k(p)$ variables is.
+Over $\F_4$ the least such bound is four.
+\end{theorem}
+There are finitely many patterns of each fixed size, so this is a
+finite forbidden-minor statement. For ground sets at least as large
+as the bound, it suffices to check minors of exactly the indicated
+size because smaller minors factor through them.
+Boege treats $\F_2,\F_3$ in Section 4.5 of \cite{b}.
+
+\section{Prime fields}
+
+The marginal graph has edge $ij$ precisely when $\ci ij\varnothing$
+fails. In a realization this means $M_{ij}\ne0$.
+First let the field have any finite size $q$.
+
+\begin{lemma}
+An induced path in the marginal graph of a realization over $\F_q$
+has at most $q-1$ vertices.
+\end{lemma}
+\begin{proof}
+In path order the matrix on the path is tridiagonal, with diagonal
+$d_1,\ldots,d_m$ and nonzero successive entries
+$e_1,\ldots,e_{m-1}$. Put $e_0=e_m=1$.
+Consider the two-dimensional solution space of
+\[
+ e_{i-1}x_{i-1}+d_i x_i+e_i x_{i+1}=0,\qquad 1\le i\le m,
+\]
+with free initial values $x_0,x_1$. Any two consecutive values
+determine the solution. Two zero entries at indices $a<b$ with a
+nonempty interval between them force that whole interval to vanish,
+by invertibility of its principal matrix. Thus a nonzero solution
+cannot have two zero entries. The kernels of the $m+2$ evaluation
+functionals are distinct lines in the solution space, which has
+only $q+1$ lines.
+\end{proof}
+
+\begin{lemma}
+Over $\F_p$ for prime $p$, marginal degrees are bounded in terms
+of $p$ alone.
+\end{lemma}
+\begin{proof}
+Fix a vertex $v$. Colour each neighbour $i$ by the pair
+$(M_{ii},M_{vi})$, and each pair of neighbours $i,j$ by $M_{ij}$.
+If there are sufficiently many neighbours, the pigeonhole principle
+and the finite Ramsey theorem give $p$ of one vertex colour $(a,b)$
+and one pair colour $c$. Here $a,b\ne0$.
+If $c\ne0$, one can choose an integer $2\le l\le p$ with
+$a+(l-1)c=0$. On $l$ of these vertices the all-ones vector is in
+the kernel. If $c=0$, take $1\le l\le p-1$ with
+$M_{vv}-l b^2/a=0$. Eliminating the $l$ neighbours in the
+principal matrix including $v$ gives this zero pivot. Both cases
+contradict principal regularity.
+\end{proof}
+
+Let $D$ bound the degree. Each component has size at most
+$B=\sum_{i=0}^{p-2} D^i$ by the path lemma, since a shortest path
+is induced. Take $k(p)=\max\{3,B+1\}$.
+Suppose all minors up to this size have realizations.
+No component of the marginal graph can be larger than $B$, as
+otherwise a connected induced subgraph of order $B+1$ gives a
+contradiction by deletion.
+
+It remains to show that realizing each component separately and taking
+the block diagonal sum gives all the prescribed conditional statements.
+In any three-variable minor in which $\ci iv\varnothing$ or
+$\ci jv\varnothing$ holds, $\ci ij\varnothing$ and $\ci ij{\{v\}}$
+have the same truth value. This follows from the Schur update
+$m_{ij}-m_{iv}m_{vj}/m_{vv}$.
+By induction on $|K|$, variables in different marginal components
+are independent given $K$. Indeed, remove $v\in K$, condition on
+the remaining variables of $K$ and restrict to $i,j,v$. At least
+one of $i,j$ is in a different original component from $v$, so
+the induction hypothesis permits the update rule just stated.
+For variables in the same component the same rule removes any
+outside variable from their conditioning set. This proves the
+block diagonal assertion and the prime-field case.
+
+The second lemma requires a prime field. For example, on any number
+of vertices take diagonal $1$ and constant off-diagonal
+$c\in\F_4\setminus\F_2$. On $l$ vertices the determinant is
+$(1-c)^{l-1}(1+(l-1)c)$, always nonzero in this case.
+\section{The four-element field}
+
+Write $\F_4=\{0,1,\omega,\omega^2\}$, with $\omega^2+\omega+1=0$.
+Scale rows and the corresponding columns together to set the diagonal
+equal to one. This is possible since squaring is bijective. Such
+scaling preserves vanishing of every minor. On an edge the normalized
+entry must be $\omega$ or $\omega^2$ by the two-variable determinant.
+Regard these as two colours.
+
+\begin{lemma}\label{rigid}
+On any realizable triple the pattern determines which incident
+edges have the same colour. Consequently any two normalized
+realizations with the same patterns on all sets of at most three
+vertices differ at most by interchanging the colours independently
+in each marginal component.
+\end{lemma}
+\begin{proof}
+A two-edge path with entries $a,b$ has determinant
+$1+a^2+b^2$, which vanishes when the colours differ.
+In a triangle with entries $a,b,c$, conditioning the endpoints
+of edge $a$ on the third vertex gives independence exactly when
+$a=bc$. With all three equal none of these statements holds.
+With two colours present exactly the edge whose colour occurs once
+has this conditional independence. This specifies all comparisons.
+They propagate from edge to edge within each connected component.
+A colour interchange on a component is the field automorphism
+$x\mapsto x^2$ there. It preserves principal regularity and the
+whole pattern, by the block diagonal form.
+\end{proof}
+
+In particular the comparison argument also applies if a proposed
+matrix is known to have the right patterns and principal regularity
+only on its triples and smaller restrictions. If it agrees there
+with a full normalized realization, it is itself a full realization.
+
+Suppose now that all minors on at most four variables are realizable.
+Construct a normalized candidate $M$ by solving the prescribed
+comparisons simultaneously. The marginal graph $G$ has no induced
+path on four vertices by the first lemma with $q=4$. For each
+nonisolated vertex $v$, fix a reference edge incident to it.
+Give every incident edge $e$ a bit $\lambda_{v,e}$ according
+as its colour should agree with that reference (zero) or differ
+(one). For any two incident edges, their prescribed difference
+is the sum modulo two of their bits. This is consistent because
+the two edges and the reference involve at most four vertices.
+
+To choose the absolute colours one needs bits $s_v$ satisfying
+\[
+ s_v+s_w=\lambda_{v,e}+\lambda_{w,e}\pmod 2
+ \qquad(e=vw).
+\]
+Around every chordless cycle the right sides sum to zero. Indeed
+such a cycle has length three or four, as four consecutive vertices
+of a longer chordless cycle induce a path. On those vertices a
+realization gives the prescribed differences between consecutive
+edges, whose sum is zero. Splitting along chords gives the same
+conclusion on all cycles. Hence one can choose $s_v$ along a spanning
+tree of each component and all other equations follow. Set the
+colour of $e$ to $s_v+\lambda_{v,e}$, use zeros at nonedges
+and ones on the diagonal. Every triple now agrees with its
+realization up to componentwise colour interchange.
+
+We prove full realizability by induction on the ground set size,
+the claim being immediate through four. Every deletion has a
+realization by induction. Its normalized form and the corresponding
+restriction of $M$ agree on triples and smaller sets, so
+Lemma \ref{rigid} proves that every proper principal restriction
+of $M$ realizes the prescribed pattern. For any vertex $v$, take
+the Schur complement at $v$ and normalize it. Its diagonal was
+nonzero by the pair tests. All its triples and smaller restrictions
+are correct and principally regular, by using at most four vertices
+before elimination. The prescribed conditioned pattern also has
+a full realization by induction. Another use of Lemma \ref{rigid}
+identifies the normalized Schur complement as a full realization
+of that pattern. In particular its determinant is nonzero, proving
+$\det M\ne0$. All statements with a nonempty conditioning set are
+correct by choosing $v$ in that set, and the marginal graph was
+prescribed. This finishes the upper bound.
+
+For sharpness take the pattern on the path $1,2,3,4$ in which a
+pair is dependent given $K$ exactly when the interior vertices of
+its path all belong to $K$. Its marginal graph is the four-vertex
+path, so no realization exists. Deleting a vertex cuts the path
+there, and conditioning on it removes it and connects its two
+neighbours if present. Both rules follow from the interior-vertex
+test. The remaining components on at most three vertices are paths.
+Their matrices with ones on the diagonal, $\omega$ on the path
+edges and zero elsewhere are principally regular and realize this
+test, by direct substitution in the triple formulas. Thus every
+proper minor is realizable. This proves Theorem \ref{main}.
+
+\paragraph{Scope.}
+The proof gives neither a bound nor an infinite obstruction family
+for extension fields other than $\F_4$. The finite checks enumerate
+normalized matrices through order four and verify the small
+obstruction. They do not replace the induction.
+
+\begin{thebibliography}{1}
+\bibitem{b} T. Boege, \emph{The Gaussian conditional independence
+inference problem}, doctoral dissertation, Otto-von-Guericke-Universit\"at
+Magdeburg, 2022. \href{https://opendata.uni-halle.de/bitstream/1981185920/88227/1/Boege_Tobias_Dissertation_2022.pdf}{Section 4.5, Question 4.49}, p.~77.
+\end{thebibliography}
+\end{document}
