@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Lw}{G_{\mathrm L}}
+\DeclareMathOperator{\Bin}{Bin}
+\title{Maximum degree under a lower tail for star counts\\
+\large A counterexample to Chin's Question 5.1}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G(n,p)$ be conditioned to have at most a fixed fraction $\eta$
+of its expected number of copies of a star with at least two edges.
+When $np$ tends to infinity more slowly than $\log n$, the maximum
+degree has an explicit first-order asymptotic. It is smaller in order
+than the maximum degree in $G(n,cp)$ for any fixed $c>0$. This
+precludes the proposed lower inclusion in every coupling, also for
+$\eta$ in the replica symmetric range.
+\end{abstract}
+
+\section{Statement and consequence}
+
+Fix an integer $r\ge2$ and $0<\eta<1$. Put
+\[
+ a=\eta^{1/r},\qquad d=np,\qquad
+ b=(d^{r-1}\log n)^{1/r},\qquad
+ C_*=\left(\frac{2r a^{r-1}}{\log(1/a)}\right)^{1/r}.
+\]
+Suppose $d\to\infty$ and $d=o(\log n)$. Thus $d=o(b)$ and $b=o(\log n)$.
+All logarithms are natural. Graphs are simple and labelled.
+For a graph $G$ on $[n]$, write $D_v$ for its degree at $v$ and
+$\Delta$ for its maximum degree. Its number of copies of $K_{1,r}$
+as a subgraph is
+\[
+ W(G)=\sum_{v=1}^n\binom{D_v}{r}.
+\]
+Extra edges among the leaves are allowed. Counting labelled injections
+instead would multiply both sides of the conditioning inequality by $r!$.
+Let $\Lw$ have the law of $G(n,p)$ conditional on
+\[
+ W\le s_0,\qquad s_0=\left\lfloor a^r n\binom{n-1}{r}p^r\right\rfloor .
+\]
+
+\begin{theorem}\label{main}
+In probability, $\Delta(\Lw)/b\to C_*$.
+\end{theorem}
+
+\begin{corollary}\label{coupling}
+For every fixed $c>0$, in any coupling of $G_-\sim G(n,cp)$
+with $\Lw$, the probability of $G_-\subseteq\Lw$ tends to zero.
+Thus the answer to Question 5.1 of \cite{chin} is negative.
+\end{corollary}
+
+\begin{proof}[Deduction from Theorem~\ref{main}]
+Split the vertices into two sets of sizes $\lfloor n/2\rfloor$
+and $N'=\lceil n/2\rceil$. For the vertices in the first set the
+numbers of neighbors in the second are independent $\Bin(N',cp)$
+variables. Set $k=\lceil 2C_*b\rceil$. Each has probability at least
+\[
+ \binom{N'}k(cp)^k(1-cp)^{N'}
+ \ \ge\ \left(\frac{cd}{2k}\right)^k\exp(-2cd)=n^{-o(1)}
+\]
+of being at least $k$. Here $k\log(k/d)=o(\log n)$ since
+$\log u=o(u^{1-1/r})$ for $u=(\log n)/d\to\infty$.
+Thus $\Prob(\Delta(G_-)<k)\to0$. For any coupling,
+\[
+ \Prob(G_-\subseteq\Lw)
+ \le \Prob(\Delta(G_-)<k)+\Prob(\Delta(\Lw)\ge k)\to0 .
+\]
+In fact the argument works with any fixed positive multiple of $b$
+in the binomial estimate.
+
+Take $H=K_{1,2}$, or any of the stated stars. Its $2$-density is $1$,
+since every subgraph with at least two edges is a forest and the star
+itself is a tree. For example $p=(\log\log n)/n$ satisfies
+$p\gg n^{-1/m_2(H)}$. Choose any fixed $\eta_H<\eta<1$ in the
+range of the question. Then $q=ap$, and $c=(1-\varepsilon)a$
+works for every fixed $0<\varepsilon<1$. The lower inclusion alone
+fails with probability tending to one.
+\end{proof}
+
+\section{Weights near the threshold}
+
+Let $N=\binom n2$, $\lambda=p/(1-p)$ and $w(G)=\lambda^{e(G)}$.
+Write $Z(s)=\sum_{W(G)\le s}w(G)$, including $Z(s)=0$ for $s<0$,
+and $Z_0=Z(s_0)$. Dividing these weights by $Z_0$ gives the
+conditional probabilities on the allowed graphs.
+
+\begin{lemma}\label{regular}
+Fix $0<\tau<\min(a,1-a)/10$. Call a vertex typical if
+$(a-\tau)d\le D_v\le(a+\tau)d$. Apart from graphs of total weight
+at most $\exp(-c_\tau nd)Z_0$ for some $c_\tau>0$, every graph with
+$W\le s_0$ has, for all sufficiently large $n$,
+\begin{enumerate}
+\item at least $(1-\tau)n$ typical vertices,
+\item at least $(a-\tau)nd/2$ edges with both ends typical.
+\end{enumerate}
+All graphs with $W\le s_0$ have at most $(a+o(1))nd/2$ edges.
+\end{lemma}
+
+\begin{proof}
+Put $z_v=(D_v-r+1)_+/d$ and let a bar denote the average over vertices.
+Since $(D_v-r+1)_+^r\le r!\binom{D_v}r$,
+\[
+ \overline{z^r}\le a^r,\qquad
+ 2e(G)/(nd)\le \bar z+(r-1)/d\le a+(r-1)/d .
+\]
+For any fixed small $\delta>0$ the graphs with $2e(G)/(nd)<a-\delta$
+have exponentially small relative weight. To see this, take
+$\beta=a-\delta/3$ and $\lambda'=\beta\lambda$.
+Under the product law with odds $\lambda'$, the mean of $W$
+divided by $s_0$ tends to $(\beta/a)^r<1$.
+By Markov's inequality and concentration of the binomial edge count,
+the probability that $W\le s_0$ and $2e(G)/(nd)\ge a-2\delta/3$
+is bounded below by a positive constant. Therefore
+\[
+ Z_0\ge c(1+\lambda')^N\beta^{-(a-2\delta/3)nd/2}.
+\]
+The total original weight of all graphs with $2e(G)/(nd)<a-\delta$
+is at most $(1+\lambda')^N\beta^{-(a-\delta)nd/2}$. The ratio
+is at most $c^{-1}\beta^{\delta nd/6}$.
+
+For the other graphs, $\bar z\ge a-\delta-(r-1)/d$. The nonnegative
+function
+\[
+ f(z)=z^r-a^r-r a^{r-1}(z-a)
+\]
+has average at most $r a^{r-1}(\delta+(r-1)/d)$. On $z\ge0$ with
+$|z-a|\ge\tau/2$ it is at least $c'(1+z)$ for some $c'>0$,
+by strict convexity and growth at infinity. Every atypical vertex
+lies in this range for large $n$. Thus the fraction of atypical
+vertices and their total degree divided by $nd$ can both be made
+smaller than $\tau/4$ by choosing $\delta<\tau/2$ sufficiently small
+and then $n$ large. Removing all edges incident to them proves the lemma.
+\end{proof}
+
+Call the graphs satisfying both numbered conclusions good.
+Set
+\[
+ L_+=\frac{2(a+\tau)^{r-1}}{(r-1)!},\qquad
+ L_-=\frac{2(a-2\tau)^{r-1}}{(r-1)!}.
+\]
+In a good graph, adding a missing edge between two typical vertices
+increases $W$ by at most $L_+d^{r-1}$. Deleting an edge with two
+typical ends decreases $W$ by at least $L_-d^{r-1}$ for large $n$.
+These estimates use $\binom{j+1}r-\binom jr=\binom j{r-1}$.
+The deletion estimate applies successively to disjoint such edges.
+\section{Upper bound on the maximum degree}
+
+Take $L=\lceil L_+d^{r-1}\rceil$. For $s+L\le s_0$, add one
+nonedge with typical endpoints to a good graph counted by $Z(s)$.
+There are at least $(1-3\tau)N$ choices, since $d=o(n)$.
+The new graph has weight $\lambda$ times the old one.
+It is counted by $Z(s+L)$ and has at most $(a+\tau)nd/2$ choices
+of a marked edge for reversal. Thus, for large $n$,
+\[
+ Z(s+L)\ge A\bigl(Z(s)-\exp(-c_\tau nd)Z_0\bigr),
+ \qquad A=\frac{1-4\tau}{a+\tau}>1 .
+\]
+Here $\lambda N/(nd/2)\to1$. Iterating the rearranged inequality
+upward from $s_0-h$ for an integer $h\ge0$ gives
+\begin{equation}\label{ratio}
+ \frac{Z(s_0-h)}{Z_0}\le A^{-\lfloor h/L\rfloor}
+       +\frac{\exp(-c_\tau nd)}{1-A^{-1}} .
+\end{equation}
+
+Fix $C>C_*$ and put $k=\lceil Cb\rceil$.
+If a vertex has at least $k$ neighbors, deleting $k$ incident
+edges removes at least $\binom kr$ stars. Specifying the center
+and the $k$ neighbors reverses this operation, so
+\[
+ \Prob(\Delta(\Lw)\ge k)
+ \le n\binom{n-1}k\lambda^k
+     \frac{Z(s_0-\binom kr)}{Z_0}.
+\]
+The product $\binom{n-1}k\lambda^k$ is at most $(2ed/k)^k\le1$
+eventually. Also
+\[
+ \left\lfloor\binom kr/L\right\rfloor
+ =\left(\frac{C^r}{r!L_+}+o(1)\right)\log n .
+\]
+As $\tau\downarrow0$, $C^r\log A/(r!L_+)$ tends to
+$(C/C_*)^r>1$. Fix $\tau$ small enough to keep it greater than
+one. Equation \eqref{ratio} proves the upper bound.
+
+\section{Lower bound on the maximum degree}
+
+Fix $0<C<C_*$ and again put $k=\lceil Cb\rceil$. Start with a
+good graph counted by $Z_0$ with $\Delta<k$. The following
+construction creates exactly one vertex of degree at least $k$.
+Choose a typical vertex $v$. Delete an ordered list of
+\[
+ \ell=\left\lceil
+  \frac{(1+\tau)k^r}{r! L_- d^{r-1}}\right\rceil
+\]
+pairwise disjoint edges with typical endpoints, avoiding $v$.
+There are at least $((a-2\tau)nd/2)^\ell$ choices.
+Indeed $\ell=O(\log n)$, and after any prefix the excluded vertices
+account for $O((\ell+1)d)=o(nd)$ edges of the original typical
+subgraph. Then join $v$ to $k$ distinct typical vertices that were
+nonneighbors in the original graph. There are at least
+$\binom{\lfloor n/2\rfloor}k$ choices.
+
+The deletions free at least $(1+\tau)k^r/r!$ units of the star
+count. The cost at the center is at most
+$\binom{k+\lfloor(a+\tau)d\rfloor}r=(1+o(1))k^r/r!$.
+The leaves cost $O(kd^{r-1})=o(k^r)$. Thus the output is still
+counted by $Z_0$. Every chosen leaf has final degree at most
+$(a+\tau)d+1<k$. The unique vertex with degree at least $k$
+is $v$, and it has degree at most $2k$.
+
+For a given output, the added edges can be designated in at most
+$4^k$ ways. The ordered deleted edges can be specified in at most
+$N^\ell$ ways. These choices determine the starting graph and
+the construction. Each output weighs $\lambda^{k-\ell}$ times
+its input. If $Z_{<}$ denotes the total weight of the eligible
+starting graphs, double counting gives
+\[
+ \frac{Z_{<}}{Z_0}\le
+ \frac{4^k}{(1-\tau)n \binom{\lfloor n/2\rfloor}k\lambda^k}
+ \left(\frac{\lambda N}{(a-2\tau)nd/2}\right)^\ell .
+\]
+The first factor is at most $n^{-1+o(1)}$, using
+$k\log(k/d)=o(\log n)$ and $\lambda\ge d/n$.
+The logarithm of the second factor, divided by $\log n$, tends to
+\[
+ \frac{(1+\tau)C^r}{r! L_-}\log\frac{1}{a-2\tau}.
+\]
+As $\tau\downarrow0$ this tends to $(C/C_*)^r<1$.
+Fixing a sufficiently small $\tau$ gives $Z_{<}/Z_0=o(1)$.
+Lemma~\ref{regular} bounds the omitted graphs. This proves
+$\Prob(\Delta(\Lw)<k)\to0$ and completes Theorem~\ref{main}.
+
+\begin{thebibliography}{1}
+\bibitem{chin}
+B. Chin. \emph{Finding thresholds and structure in discrete random
+models}. PhD thesis, Massachusetts Institute of Technology, 2026.
+\href{https://dspace.mit.edu/server/api/core/bitstreams/7d81108c-f89c-43b3-a8f7-075f0b6ea89e/content}{Question 5.1, p.~107, and Definitions 5.1--5.3, pp.~109--110}.
+\end{thebibliography}
+\end{document}
