@@ -1,0 +1,694 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\law}{\xrightarrow{\mathrm{law}}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\osc}{\operatorname{osc}}
+\allowdisplaybreaks
+\title{Centered fluctuations of the empirical quadratic transport
+cost on the unit cube\\
+\large Ledoux's conjecture and Problem 3 of del Barrio,
+Gonz\'alez-Sanz, Loubes and Rodr\'iguez-V\'itores}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $P_n$ be the empirical distribution of $n$ independent uniform
+points on the unit cube, and let $P$ be uniform measure. In
+dimensions one through three, $n(W_2^2(P_n,P)-\E W_2^2(P_n,P))$
+converges in law to a series of independent centered chi-squares
+weighted by the inverse nonzero Neumann eigenvalues. In dimension
+four and higher the probability of any fixed bounded interval
+tends to zero at this normalization. The low-dimensional proof
+compares the effect of replacing one point on the transport cost
+and on a finite spectral energy. The higher-dimensional arguments
+use integration by parts on the sample space.
+\end{abstract}
+
+\section{Statement}
+
+Let $Q=[0,1]^d$, $P$ Lebesgue measure on $Q$ and
+$P_n=n^{-1}\sum_{i=1}^n\delta_{X_i}$ for independent $X_i$ of
+law $P$. Use the cost $|x-y|^2$ without a factor $1/2$. Write
+\[
+ W=W_2(P_n,P),\qquad H_n=n(W^2-\E W^2).
+\]
+For $k\in\mathbb Z_{\ge0}^d\setminus\{0\}$ set
+\[
+ e_k(x)=\prod_{j=1}^d
+ \begin{cases}
+  1,&k_j=0,\\
+  \sqrt2\cos(\pi k_j x_j),&k_j>0,
+ \end{cases}
+ \qquad \lambda_k=\pi^2 |k|^2 .
+\]
+Together with $1$ these form an orthonormal basis. In particular
+$-\Delta e_k=\lambda_k e_k$ with zero normal derivative on each
+face. Indices in sums below always exclude zero.
+
+\begin{theorem}\label{th:main}
+For $d=1,2,3$ and independent standard normal variables $G_k$,
+\[
+ H_n\ \law\ \sum_k\frac{G_k^2-1}{\lambda_k},
+ \qquad \Var(H_n)\ \longrightarrow\ 2\sum_k\lambda_k^{-2}.
+\]
+The series converges in $L^2$. For every fixed $d\ge4$ and $R>0$,
+\[
+ \Pp(|H_n|\le R)\longrightarrow0 .
+\]
+\end{theorem}
+
+For $d=2$ this gives equation (42) in \cite{survey}, attributed
+there to Ledoux \cite{Ledoux}, and identifies the law. The
+dimension statement concerns the uniform cube with the same
+normalization. A different normalization in high dimension is
+outside the claim.
+
+The proof first bounds the maximum distance in a quadratic
+optimal plan by using a comparison plan. This allows a
+second-order Taylor estimate for the transport potentials.
+In the variance comparison the expectation of the cost remains
+exact throughout. An approximation to that expectation at
+precision $o(1/n)$ is unnecessary.
+
+\section{Potentials and a displacement bound}\label{sec:displacement}
+
+For any distinct points $x_1,\ldots,x_n$ of $Q$ there are
+potentials $f$ on the source and $g$ on the target such that
+\begin{align}
+ f(y)&=\min_i\{|y-x_i|^2-g(x_i)\},&
+ g(z)&=\inf_{y\in Q}\{|y-z|^2-f(y)\},\label{eq:dual}\\
+ f(y)+g(T(y))&=|T(y)-y|^2,&
+ \nabla f(y)&=-2(T(y)-y)\quad\text{a.e.}\label{eq:map}
+\end{align}
+Here $T$ uses the minimizing index, and each cell has volume
+$1/n$. To see existence maximize
+\[
+ n^{-1}\sum_i a_i+\int_Q\min_i\{|y-x_i|^2-a_i\}\dd y .
+\]
+Normalize $\max a_i=0$. The integral is at most $d$, so a
+maximizer exists by compactness of the relevant superlevel set.
+Ties are confined to finitely many hyperplanes. Differentiating
+in $a_i$, using invariance under constant shifts, gives the
+volumes. The infimum in \eqref{eq:dual} gives $g(x_i)=a_i$
+by equality on the cells. Feasibility and equality show optimality,
+also uniqueness of the map almost everywhere. Center $f$ to
+have zero integral by adjusting the constants. This centered
+$f$ is unique since its gradient is determined. The potentials
+can be used measurably for random samples: for fixed $n$, on
+the distinct-point locus, subsequential limits of normalized
+maximizers maximize the limiting objective, giving continuity
+of the centered potentials by uniqueness. Repetitions have
+probability zero.
+
+Let $r$ be the largest distance over \emph{all} minimizing
+pairs in the first formula of \eqref{eq:dual}, including ties.
+Then $f$ is $2r$-Lipschitz by \eqref{eq:map} or restriction to
+segments. Extend the configuration by reflection across the
+cube faces and then with periods two in every coordinate.
+The extended $f$ is the minimum over the reflected sites with
+the same assigned values: in $Q$ a site is at least as close
+as its reflected copies. The infimum defining $g$ can also be
+taken on all of $\rr^d$ for this extension, by the same folding
+argument. This makes $g$ $2r$-Lipschitz by translating the
+variable of the infimum. The reflected map transports Lebesgue
+measure to the reflected target, counting multiplicities at
+the faces. The contact inequalities hold globally. In
+particular any two minimizing pairs $(y,z),(y',z')$ satisfy
+\begin{equation}\label{eq:mono}
+ (y-y')\cdot(z-z')\ge0
+\end{equation}
+by adding the two cross inequalities.
+
+\begin{lemma}\label{le:max}
+Suppose some plan from $P$ to the given empirical measure moves
+points by at most $\delta$, $0<\delta<1/2$. Then
+\[
+ r\le C_d\delta\log(2/\delta).
+\]
+\end{lemma}
+
+\begin{proof}
+First, $r^{d+2}\le C_d W^2$, where here $W$ denotes the
+optimal distance for these sites. For a maximizing pair,
+points within $r/8$ of its midpoint have displacement at least
+$c r$. Indeed in \eqref{eq:mono} place the two endpoints of
+that pair at $\pm v/2$, $|v|=r$. If the other pair is
+$(h,h+p)$, then
+$0\le |h|^2-r^2/4+(h+v/2)\cdot p$ after choosing the sign of
+$v$. This gives the bound for $|h|\le r/8$. The intersection
+of the ball with $Q$ has volume at least $c_d r^d$.
+
+Suppose the lemma fails along a sequence with unbounded ratio.
+Then $\delta\to0$, $r\to0$ since $W\le\delta$, and after
+rescaling lengths by $1/r$ the periods are
+$L=2/r\to\infty$. The comparison plan now has maximum distance
+$\epsilon=\delta/r$ with $\epsilon\log L\to0$. Use the same
+letters for the reflected rescaled potentials (divided by
+$r^2$), map and plan. Normalize source density to one, and
+denote the comparison plan on the whole space by $\pi_0$.
+The two plans have the same locally finite marginals.
+Set $p(y)=T(y)-y$. We have
+\[
+ |p|\le1,\quad \nabla f=-2p,\quad \Lip(f),\Lip(g)\le2,\qquad
+ f(y)+g(T(y))=|p(y)|^2,\quad f(y)+g(y)\le0 .
+\]
+
+For each member of the sequence write
+$E(R)=\sup_x\int_{B_R(x)}|p|^2$.
+Let $\rho$ be a nonnegative smooth radial function supported
+in the unit ball with integral one, $\rho_R(x)=R^{-d}\rho(x/R)$,
+and $G(R)=\|\nabla(f*\rho_R)\|_\infty$.
+Use $E_*(R),G_*(R)$ for their respective limsups along
+the sequence. Initially $E_*(R)\le C R^d$.
+We prove the following two bounds for dyadic $R\ge1$:
+\begin{align}
+ G_*(R)&\le C\sum_{j\ge0}
+       (2^j R)^{-d-1} E_*(3\cdot 2^j R),\label{eq:signed}\\
+ E_*(R)&\le C\frac{(1+\log R)^2}{R^2} E_*(10R)
+                   +C R^d G_*(R)^2 .\label{eq:energy}
+\end{align}
+
+\paragraph{Signed averages.}
+For a smooth test $\phi$ supported in $B_{2U}(x)$, $U\ge1$,
+equality of target marginals and Taylor's formula give
+\begin{equation}\label{eq:test}
+ \left|\int\nabla f\cdot\nabla\phi\right|
+ \le C\epsilon U^d\|\nabla\phi\|_\infty+
+ C\|D^2\phi\|_\infty\int_{B_{3U}(x)}|p|^2 .
+\end{equation}
+In fact $\int(\phi(T(y))-\phi(y))\dd y$ equals
+$\int(\phi(z)-\phi(y))\dd\pi_0(y,z)$, and both displacement
+bounds localize the integrals as asserted.
+
+There is a smooth radial $\psi$ supported in $B_2$ with
+$\Delta\psi=\rho-\rho_2$: integrate the radial Laplacian
+from the origin, using zero total integral to make the radial
+derivative vanish outside the support, and subtract the
+outer constant. Put $\psi_U=U^{2-d}\psi(\cdot/U)$.
+Use translates of $\psi_U$ and of its first derivatives in
+\eqref{eq:test} and integrate by parts. With
+$h_U=f*\rho_U-f*\rho_{2U}$, this gives
+\begin{align}
+ |h_U(x)|&\le C\epsilon U+
+     C U^{-d}\int_{B_{3U}(x)}|p|^2,\label{eq:h}\\
+ \|\nabla h_U\|_\infty&\le C\epsilon+C U^{-d-1}E(3U).
+\end{align}
+Telescope the gradient from $U=R$ up to the first dyadic
+scale at least $L^2$. At the last scale the bound is $C/L$
+since the oscillation of the periodic $f$ is $O_d(L)$.
+The accumulated $\epsilon$ term tends to zero. The other
+terms are dominated by $C/(2^jR)$, which proves
+\eqref{eq:signed}.
+
+\paragraph{Local energy.}
+For a ball centered at $x$ put $a=(f*\rho_R)(x)$. We have
+\begin{equation}\label{eq:localf}
+ \|f-a\|_{L^2(B_{3R}(x))}
+ \le C(1+\log R)\sqrt{E(10R)}
+       +C R^{1+d/2}G(R)+C_R\epsilon .
+\end{equation}
+For $f-f*\rho_1$, integrate the gradient on unit segments
+and use Jensen's inequality. For each dyadic difference up
+to $R$ use \eqref{eq:h}. The $L^2$ norm of the local average
+of $|p|^2$ is at most $C\sqrt{E(10R)}$ on this ball by
+Young's inequality and $|p|^4\le|p|^2$. The final smoothed
+part uses the definition of $G(R)$.
+
+Let $0\le\eta\le1$ equal one on $B_R(x)$, be supported in
+$B_{2R}(x)$, and have Lipschitz constant $C/R$. By the contact
+inequality at the identity and then the comparison plan,
+\begin{align*}
+ \int\eta^2 |p|^2
+ &\le\int\eta(y)^2(g(T(y))-g(y))\dd y\\
+ &\le\int(\eta(y)^2-\eta(T(y))^2)(g(T(y))+a)\dd y+C_R\epsilon .
+\end{align*}
+The error is the integral of the change in $\eta^2(g+a)$
+under $\pi_0$. This test has uniformly bounded Lipschitz
+constant for fixed $R$, since $g(T(y))+a=|p(y)|^2-f(y)+a$
+and both potentials are Lipschitz. Its change is supported
+on source points in $B_{3R}(x)$. Further,
+\[
+ |\eta(y)^2-\eta(T(y))^2|
+ \le C\eta(y)|p(y)|/R+C|p(y)|^2/R^2 .
+\]
+Use Young's inequality to absorb half the left side, bounding
+the rest by
+\[
+ C R^{-2}\int_{B_{3R}(x)}(|p|^4+|f-a|^2)+C_R\epsilon.
+\]
+Now \eqref{eq:localf}, the supremum over $x$ and the limsup
+at fixed $R$ prove \eqref{eq:energy}.
+
+If $E_*(R)\le C_a R^{d-a}$ for $R\ge1$, $a\ge0$, then
+\eqref{eq:signed} gives $G_*(R)\le C_a'R^{-1-a}$ at dyadic
+scales. Equation \eqref{eq:energy} gives
+$E_*(R)\le C_a''R^{d-a-1}$ there, using
+$(1+\log R)^2\le C R$. Extend to all $R\ge1$ by monotonicity
+and rounding up. Iterating $d+1$ times yields
+$E_*(R)\le C/R$, impossible because the midpoint argument
+for a maximizing pair of length one gives $E(1)\ge c_d$.
+This proves the lemma.
+\end{proof}
+\section{Comparison plans for a uniform sample}\label{sec:plans}
+
+Return to the unit cube. In the rest of the proof all constants
+may depend on fixed $d$. For $n\ge3$ put
+\[
+ b_n=n^{-\min(1/2,1/d)}(\log n)^3 .
+\]
+\begin{lemma}\label{le:plans}
+For any fixed $A>0$, with probability at least $1-n^{-A}$ for
+all large $n$, $r\le C_{A,d} b_n$. Also, if $d>2$, there is
+a comparison plan $\pi_0$ with
+\[
+ \E\int |z-y|^4\dd\pi_0(y,z)\le C_d n^{-4/d}.
+\]
+\end{lemma}
+
+\begin{proof}
+At dyadic level $j$ spread the observed mass in each cube
+uniformly on it, obtaining a histogram measure. Level zero
+is $P$. Between levels $j$ and $j+1$, inside a parent of
+side $\ell=2^{-j}$ with $m>0$ points and child proportions
+$\theta_i$, one can transport with displacement at most
+\[
+ C_d\ell\,\max_i|\theta_i-2^{-d}|.
+\]
+For small deviations, split in the coordinate directions in
+order. In each already assigned group the next conditional
+proportions differ from $1/2$ by at most a constant times
+the largest deviation. Use the monotone piecewise linear
+map taking the uniform coordinate to the required uniform
+mixture on its halves. Its largest shift is at most the
+side length times the deviation of the split from $1/2$.
+This also gives the correct joint law by sequential conditioning.
+For larger deviations the diameter suffices.
+
+Choose the largest level $J$ with $n2^{-Jd}\ge C_0\log n$.
+The binomial concentration bound and a union bound, with
+constants depending on $A,d$, give simultaneously at every
+level $j\le J$ counts within $C\sqrt{n2^{-jd}\log n}$ of
+their means, with failure probability at most $n^{-A}$.
+Choose $C_0$ large enough to keep all relative errors below
+$1/2$. The composition to level $J$ followed by distribution
+to the observed points in each final cube moves points by
+at most
+\[
+ C\left(2^{-J}+\sqrt{\frac{\log n}{n}}
+              \sum_{j<J}2^{j(d/2-1)}\right).
+\]
+Lemma~\ref{le:max} proves the stated bound on $r$ in all
+dimensions.
+
+For the fourth moment, instead stop at the largest $J$ with
+$n2^{-Jd}\ge1$. Given $m>0$, the fourth moment of the maximum
+child proportion error is at most $C_d/m^2$ by the fourth
+central moment of a binomial variable. The expected fourth
+power of a step inside one parent, integrated against its
+mass $m/n$, is therefore bounded by
+$C\ell^4 n^{-1}\E[\one_{\{m>0\}}/m]$ with the fraction taken
+as zero at zero. This last expectation is at most
+$2/((n+1)\ell^d)$ by $1/m\le2/(m+1)$ for $m>0$ and the
+binomial formula. Sum over $\ell^{-d}$ parents. In the
+joint $L^4$ norm over sample and transported source point
+the step costs at most $C n^{-1/2}\ell^{1-d/2}$. Compose the
+steps and use Minkowski's inequality. For $d>2$ the sum is
+$O(n^{-1/d})$, including the last move within a cube of
+side $2^{-J}$. This gives the second assertion.
+\end{proof}
+
+Since $r\le\sqrt d$, all fixed moments of $r$ have the
+corresponding bound $\|r\|_{L^p(\Pp)}=O_{p,d}(b_n)$.
+In dimension four the second assertion and optimality give
+also $\E W^4=O(n^{-1})$ without a logarithmic loss.
+
+\section{Dimensions one through three}
+
+Use $d\le3$ in this section. Put
+\[
+ a_k=P_n e_k,\qquad
+ v_K(x)=2\sum_{|k|\le K}\frac{a_k e_k(x)}{\lambda_k},
+ \qquad B_K=\sum_{|k|\le K}\frac{a_k^2}{\lambda_k}.
+\]
+The following estimates compare both versions of the target
+potential, at a new independent point and at a fitted point.
+
+\begin{lemma}\label{le:fit}
+For $K=\lfloor n^{1/10}\rfloor$,
+\[
+ \E\left[\int_Q|g-v_K|^2\dd P+
+             \int_Q|g-v_K|^2\dd P_n\right]=o(1/n).
+\]
+\end{lemma}
+\begin{proof}
+Set $p(y)=T(y)-y$. For a finite sum $h=\sum c_k e_k$ let
+$\phi=\sum (c_k/\lambda_k)e_k$. Thus $-\Delta\phi=h$ with
+zero normal derivative, and
+$\|D^2\phi\|_2^2=\sum c_k^2$ for the Hilbert--Schmidt norm,
+by sine and cosine orthogonality in each derivative.
+Taylor expansion along $y+up(y)$ gives
+\begin{equation}\label{eq:taylor}
+ \left|\int\phi\dd(P_n-P)+\frac12\int f h\dd P\right|
+ \le C_d r^2\|h\|_2 .
+\end{equation}
+Indeed the first-order term is
+$-\int\nabla f\cdot\nabla\phi/2=-\int f h/2$.
+The map $y\mapsto(1-u)y+uT(y)$ at $0\le u<1$ has density
+bounded by $(1-u)^{-d}$ when applied to $P$. On each cell
+its Jacobian determinant is $(1-u)^d$ and the images are
+disjoint up to null sets by \eqref{eq:mono}, which gives
+a lower distance bound $(1-u)|y-y'|$. Cauchy--Schwarz
+therefore bounds the integral remainder by
+\[
+ r^2\|D^2\phi\|_2 \int_0^1(1-u)^{1-d/2}\dd u .
+\]
+This is finite precisely in the range needed here.
+
+By duality in the cosine basis and $\int f=0$, \eqref{eq:taylor}
+implies
+\[
+ \left\|f+2\sum_k a_k e_k/\lambda_k\right\|_{L^2(P)}
+ \le C r^2 .
+\]
+The infinite sum is only used in $L^2(P)$, where it converges
+since the $a_k$ are bounded and $\sum_k\lambda_k^{-2}<\infty$.
+Since $\E a_k^2=1/n$,
+\begin{equation}\label{eq:f}
+ \E\|f+v_K\|_{L^2(P)}^2
+ \le C\E r^4+\frac Cn\sum_{|k|>K}\lambda_k^{-2}
+ =o(1/n).
+\end{equation}
+
+On the source, $|f(y)+g(y)|\le 3r|p(y)|$ by
+\eqref{eq:map} and the Lipschitz bound on $g$.
+At an atom use the exact equality
+\[
+ (g-v_K)(T(y))=|p(y)|^2-(f+v_K)(y)+v_K(y)-v_K(T(y)).
+\]
+To bound the last difference, the fourth root of
+$\E\Lip(v_K)^4$ is at most
+\[
+ C\sum_{|k|\le K}\frac{(\E|a_k|^4)^{1/4}}{|k|}
+ \le C n^{-1/2}K^2 ,
+\]
+using independence, zero means and uniformly bounded modes
+in dimension at most three. Hence
+$\E[r^2\Lip(v_K)^2]\le C b_n^2 K^4/n=o(1/n)$.
+Together with \eqref{eq:f} and $\E r^4=o(1/n)$ this proves
+both estimates. In particular no pointwise value of the
+infinite Green series at its own atom is required.
+\end{proof}
+
+\paragraph{Independent replacements.}
+Replace $X_i$ by an independent copy $X_i'$ and use a prime
+for the new sample quantities. Feasibility of the old and new
+potentials gives
+\[
+ \frac{g(X_i')-g(X_i)}n\ \le\ (W')^2-W^2\
+ \le\frac{g'(X_i')-g'(X_i)}n .
+\]
+On the other hand
+\[
+ B_K'-B_K=\frac{v_K(X_i')-v_K(X_i)}n+
+ \frac1{n^2}\sum_{|k|\le K}
+       \frac{(e_k(X_i')-e_k(X_i))^2}{\lambda_k}.
+\]
+The reverse expansion uses $v'_K$ and subtracts the same
+remainder. This remainder is at most $CK/n^2$ for $d\le3$
+by the shell count and bounded modes. Thus for $R_n=W^2-B_K$,
+\[
+ \E|R_n'-R_n|^2=o(n^{-3}).
+\]
+Indeed the lower and upper errors are each bounded in
+mean square by Lemma~\ref{le:fit} after division by $n$,
+using exchangeability for the old point and independence
+for the new one, and conversely for the primed law.
+The Efron--Stein inequality now gives
+\begin{equation}\label{eq:ES}
+ n^2\Var(R_n)=o(1).
+\end{equation}
+
+\paragraph{Limiting series.}
+Write $Z_k=\sqrt n\,a_k$. For a finite set $J$ of modes and
+real weights $w_k$, independence and orthogonality give
+\begin{equation}\label{eq:variance}
+ \Var\left(\sum_{k\in J} w_k (Z_k^2-1)\right)
+ =\frac{2(n-1)}n\sum_{k\in J} w_k^2+
+   \frac1n\Var_{P}\left(\sum_{k\in J}w_k e_k^2\right).
+\end{equation}
+In the expansion into pairs of observations the off-diagonal
+kernel has zero conditional mean at either argument, so only
+identical and reversed pairs contribute there. The diagonal
+part is a sample average and uncorrelated with the other part.
+For $w_k=1/\lambda_k$ and $|k|\le K$, the last term is at
+most $CK^2/n=o(1)$, uniformly for subsets. The first term
+for a tail beyond a fixed radius $m$ is at most
+$2\sum_{|k|>m}\lambda_k^{-2}$.
+On each fixed finite set the multivariate central limit
+theorem gives independent standard normals in the limit.
+Since
+\[
+ n(B_K-\E B_K)=\sum_{|k|\le K}\frac{Z_k^2-1}{\lambda_k},
+\]
+the tail bound and \eqref{eq:ES} prove both low-dimensional
+assertions of Theorem~\ref{th:main}.
+\section{Sample-space differentiation}
+
+For $d\ge4$ we use an integration by parts argument. As a
+function of the sample, $H_n$ is Lipschitz for fixed $n$.
+One can keep the old assignment to bound increases under
+a perturbation and use the reverse bound for decreases.
+At points of differentiability with distinct sites,
+\begin{equation}\label{eq:deriv}
+ \nabla_{X_i}H_n=2n\int_{\{T(y)=X_i\}}(X_i-y)\dd y
+              =2(X_i-\bar y_i),
+\end{equation}
+where $\bar y_i$ is the barycenter of the cell. Indeed keeping
+the old assignment gives the indicated upper directional
+derivative bound in every direction, and the negative direction
+gives equality. Differentiability holds almost everywhere.
+
+For a vector field $V=(V_1,\ldots,V_n)$ on the sample cube
+with zero normal component at its boundary, write
+$\partial_V H_n=\sum_i V_i\cdot\nabla_{X_i}H_n$. For bounded
+smooth $h$ with bounded derivative,
+\begin{equation}\label{eq:parts}
+ \E[h'(H_n)\partial_V H_n]=-\E[h(H_n)\diver V].
+\end{equation}
+We use smooth fields or integrate on subcubes where the field
+has zero normal component also on the new faces. In particular
+one can use $h(z)=\arctan z$, with $0<h'(z)\le1$.
+
+\section{Dimension four}
+
+Keep $Z_k=\sqrt n\,P_n e_k$. For an integer $m\ge1$ define
+\[
+ u=\sum_{|k|\le m}\frac{Z_k e_k}{\lambda_k^2},\qquad
+ A_m=\sum_{|k|\le m}\lambda_k^{-2},\qquad
+ S_m=\sum_{|k|\le m} Z_k^2/\lambda_k^2 .
+\]
+Here $A_m\to\infty$ in dimension four, by summing on dyadic
+annuli. Take $V_i=n^{-1/2}\nabla u(X_i)$, which satisfies the
+boundary condition. Differentiating also the coefficients,
+\[
+ \diver V=\sum_{|k|\le m}
+ \left(\frac{P_n|\nabla e_k|^2}{\lambda_k^2}
+                   -\frac{Z_k^2}{\lambda_k}\right).
+\]
+At fixed $m$ the first terms sum to $A_m+o_{L^2}(1)$ by the
+law of large numbers. By \eqref{eq:variance},
+\begin{equation}\label{eq:div}
+ \limsup_{n\to\infty}\E|\diver V|\le\sqrt{2A_m},\qquad
+ \limsup_{n\to\infty}\E|S_m-A_m|\le C,
+\end{equation}
+where the second estimate uses $\sum_k\lambda_k^{-4}<\infty$.
+
+We claim that with a constant independent of $m$,
+\begin{equation}\label{eq:error4}
+ \limsup_{n\to\infty}\E|\partial_V H_n-2S_m|\le C\sqrt{A_m}.
+\end{equation}
+This needs a local cost estimate, since using only the
+supremum of the Hessian would lose information as $m$ grows.
+
+\paragraph{A small centered potential.}
+First
+\begin{equation}\label{eq:small}
+ n^{1/4}\left(\E\|g\|_{L^2(P_n)}^4\right)^{1/4}\longrightarrow0.
+\end{equation}
+For a fixed mode, Taylor expansion with the supremum Hessian
+bound gives
+$|\int f e_k|\le C_k(|P_n e_k|+W^2)$
+by \eqref{eq:map} and the Neumann condition. The fourth-root
+fourth moment of this bound is $o(n^{-1/4})$ for each fixed
+$k$, by Lemma~\ref{le:plans} and $W\le r$. For modes above
+a fixed cutoff $K$ the $L^2(P)$ norm of their projection of
+$f$ is at most $C\|\nabla f\|_2/K=2CW/K$ by the cosine energy
+identity. Since $\E W^4=O(n^{-1})$, take $n\to\infty$ and
+then $K\to\infty$ to prove the analogue of \eqref{eq:small}
+for $f$ in $L^2(P)$. Finally
+$g(T(y))=|p(y)|^2-f(y)$, $p(y)=T(y)-y$, and
+$(\E r^8)^{1/4}=O(b_n^2)=o(n^{-1/4})$.
+
+\paragraph{Weighted cost comparison.}
+For a nonnegative Lipschitz function $a$ on $Q$ and the
+comparison plan $\pi_0$ of Lemma~\ref{le:plans}, put
+$W_0^2=\int |z-y|^2\dd\pi_0(y,z)$. Then
+\begin{equation}\label{eq:weighted}
+ \int a(y)|p(y)|^2\dd y
+ \le \int a(y)|z-y|^2\dd\pi_0(y,z)
+    +\Lip(a)(W+W_0)\|g\|_{L^2(P_n)} .
+\end{equation}
+Subtract dual feasibility for the comparison plan from
+equality for $T$ with weight $a(y)$. The $f$ terms cancel.
+The remaining difference of weighted $g$ integrals is unchanged
+if in each one the weight at the target is subtracted from
+the weight at the source, since the target marginals agree.
+Use Cauchy--Schwarz. This is pathwise and allows $a$ to depend
+on the sample.
+
+\paragraph{Proof of \eqref{eq:error4}.}
+By \eqref{eq:deriv},
+\[
+ \partial_V H_n=2\sqrt n\int \nabla u(T(y))\cdot p(y)\dd y,
+ \qquad 2\sqrt n\int (u(T(y))-u(y))\dd y=2S_m.
+\]
+Taylor expansion bounds the absolute difference by
+\[
+ C\sqrt n\left(\int a(y)|p(y)|^2\dd y+
+             \|D^3u\|_\infty r W^2\right),
+ \qquad a(y)=|D^2u(y)|_{\rm HS}.
+\]
+For fixed $m$, $\|D^3u\|_\infty$ and $\Lip(a)$ have bounded
+moments of every fixed order uniformly in $n$, by the bounded
+summands in the normalized sums $Z_k$. The term containing
+$rW^2$ tends to zero in expectation after multiplication by
+$\sqrt n$, by Lemma~\ref{le:plans}. The last term of
+\eqref{eq:weighted} also costs $o(1)$ in scaled expectation
+by H\"older's inequality, \eqref{eq:small} and
+$\E(W+W_0)^4=O(1/n)$. For the comparison integral use
+\[
+ \sqrt n\,\E\int a(y)|z-y|^2\dd\pi_0
+ \le \left(\E\int a(y)^2\dd y\right)^{1/2}
+      \left(n\E\int |z-y|^4\dd\pi_0\right)^{1/2}
+ \le C\sqrt{A_m}.
+\]
+Indeed $\int |D^2u|_{\rm HS}^2=S_m$ by the same orthogonality
+as before and $\E S_m=A_m$. This proves \eqref{eq:error4}.
+
+Now \eqref{eq:parts} with $h=\arctan$, \eqref{eq:div} and
+\eqref{eq:error4} imply
+\[
+ 2A_m\limsup_{n\to\infty}\E h'(H_n)
+ \le C(1+\sqrt{A_m}).
+\]
+Take $m\to\infty$. Since $h'$ has a positive minimum on each
+bounded interval, this proves the dimension-four assertion.
+
+\section{Dimensions above four}
+
+We use disjoint pairs of very close sites. Set
+$m=\lceil n^{1/d}\rceil$, $\ell=1/m$ and partition $Q$
+into $m^d$ equal cubes of side $\ell$. Fix
+\[
+ B>3(d-1)+1,\qquad a=\ell(\log n)^{-B},\qquad
+ M_n=n(a/\ell)^d .
+\]
+For a cube with exactly two sample points, labeled $X_i,X_j$
+with $i<j$, let $z=(X_i+X_j)/2$, $v=X_i-X_j$.
+Choose a smooth function $\psi$ on the unit cube in $[0,1]$
+supported in its middle half and equal to one on its middle
+quarter. Let $\psi_Q$ denote its rescaling to the current
+small cube, using the subscript only in this section.
+Let $\theta$ be a smooth function in $[0,1]$ supported in
+$(1/2,1)$ and equal to one on $[2/3,3/4]$. Set
+\[
+ w=\psi_Q(z)\theta(|v|/a),\qquad
+ V_i=-V_j=w\,v/|v|
+\]
+with value zero at coincidence. Other cubes contribute zero.
+Within each fixed allocation of labels to cubes this is a
+smooth field vanishing near the relevant faces, since $a\ll\ell$.
+Thus \eqref{eq:parts} holds by integration on the product of
+the assigned cubes and summation.
+
+Let $N_w$ be the sum of the weights $w$ over the cubes.
+Uniformly for large $n$,
+\begin{equation}\label{eq:pairs}
+ \Pp(N_w\ge c M_n)\to1,\qquad
+ \E|\diver V|\le C\sqrt{M_n}/a .
+\end{equation}
+Indeed a cube has exactly two points with probability bounded
+below by a positive constant, by the binomial law and
+$m^d\sim n$. Given two points, their conditional joint law
+is uniform in the cube. Changing variables to $z,v$ shows
+that the expected weight is between positive constant multiples
+of $(a/\ell)^d$. Replacing one sample point changes $N_w$ by
+at most two. Thus $\Var(N_w)\le Cn=o(M_n^2)$ by Efron--Stein.
+Conditional on the allocation, the cube divergences are
+independent with mean zero by the boundary condition. Each
+has magnitude at most $C/a$ and is zero unless $|v|\le a$,
+an event of conditional probability at most $C(a/\ell)^d$
+when there are two points. Summing second moments proves
+\eqref{eq:pairs}.
+
+On the displacement event of Lemma~\ref{le:plans} with $A=10$,
+all cells are contained in balls of radius
+$R_0=C\ell(\log n)^3$ about their sites. The cells of a pair
+are separated by a hyperplane perpendicular to $e=v/|v|$,
+with the cell of $i$ on the side of larger $e$-coordinate, by
+\eqref{eq:dual}. For either cell the part within distance $h$
+of this hyperplane has volume at most $C_d h R_0^{d-1}$ by
+slicing the ball. Choose $h=c_d/(nR_0^{d-1})$ so this volume
+is at most $1/(2n)$. Each barycenter therefore lies at distance
+at least $h/2$ on its own side. Thus
+\[
+ (\bar y_i-\bar y_j)\cdot e\ge h
+ \ge h_n:=c\ell(\log n)^{-3(d-1)} .
+\]
+By \eqref{eq:deriv} the pair contributes
+$2w(|v|-(\bar y_i-\bar y_j)\cdot e)$ to $\partial_V H_n$.
+For nonzero weight $|v|\le a=o(h_n)$. Hence on the good event
+$\partial_V H_n\le-h_n N_w$ for all large $n$.
+On its complement the absolute value is at most $C_d n$
+by the cube diameter.
+
+With $h(z)=\arctan z$ as before, \eqref{eq:parts} gives
+\[
+ h_n\E[h'(H_n)N_w\one_{\rm good}]
+ \le C\sqrt{M_n}/a+O(n^{-9}).
+\]
+But $h_n a\sqrt{M_n}\to\infty$ since it is a constant times
+$n^{1/2-2/d}$ up to powers of $\log n$ and a factor tending
+to one. Divide by $h_n M_n$ and use \eqref{eq:pairs} and
+$0<h'\le1$ to conclude $\E h'(H_n)\to0$. This proves the
+last case of Theorem~\ref{th:main}. \hfill$\square$
+
+\begin{thebibliography}{2}
+\bibitem{survey}
+E. del Barrio, A. Gonz\'alez-Sanz, J.-M. Loubes and
+D. Rodr\'iguez-V\'itores.
+\emph{Distributional limit theory for optimal transport}.
+\href{https://arxiv.org/abs/2505.19104v2}{arXiv:2505.19104v2}
+(2026), Section 7, Problem 3, equation (42).
+\bibitem{Ledoux}
+M. Ledoux. Optimal matching of random samples and rates of
+convergence of empirical measures.
+\emph{Mathematics Going Forward: Collected Mathematical Brushstrokes}
+(2023), cited in \cite{survey} as reference 96.
+\end{thebibliography}
+\end{document}
