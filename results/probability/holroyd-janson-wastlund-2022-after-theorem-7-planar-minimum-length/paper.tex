@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\red}{\mathcal R}
+\newcommand{\blue}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\title{Existence of a perfect minimum-length matching of two planar Poisson processes\\
+\large Holroyd, Janson and W\"astlund, question after Theorem 7}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite optimization with adjustable boundary values gives a limiting
+Lipschitz function. Every point has either a tight edge or a tight
+half-line. A simultaneous estimate on parallel strips excludes infinitely
+many parallel half-lines of one sign. If two directions occur, rotation
+invariance and a comparison of two Lipschitz functions give a perfect
+matching. Finite exceptional sets are handled by absolute continuity
+under deletion.
+\end{abstract}
+
+\begin{theorem}
+Let $\red,\blue$ be independent Poisson processes of intensity one in
+$\R^2$. Almost surely there exists a bijection of $\red$ to $\blue$ for
+which every finite collection of pairs minimizes total Euclidean length
+among pairings of its endpoints.
+\end{theorem}
+This is existence of a perfect $1$-minimal matching in the terminology
+of \cite{hjw}. There is no assertion of a translation-invariant choice.
+
+Call a pair $(r,b)\in\red\times\blue$ tight for a $1$-Lipschitz function
+$h:\R^2\to\R$ if
+\begin{equation}\label{tight}
+h(r)-h(b)=|r-b|.
+\end{equation}
+A perfect matching of tight pairs suffices. Summing the left side over
+the endpoints of any finite collection gives the same lower bound for
+every permutation of the partners.
+
+\section{A centered limit}
+
+\begin{lemma}\label{limit}
+For disjoint locally finite red and blue sets there is a $1$-Lipschitz
+function with $h(0)=h(e_1)=h(e_2)=0$, where $e_1,e_2$ are the coordinate
+unit vectors, and a partial matching of tight pairs such that each
+unpaired point has a ray of the following kind, for some unit vector $v$:
+\begin{align*}
+h(r+t v)&=h(r)-t &&\text{for an unpaired red point},\\
+h(b+t v)&=h(b)+t &&\text{for an unpaired blue point}
+\end{align*}
+for all $t\ge0$. The direction can depend on the point.
+\end{lemma}
+
+\begin{proof}
+On the closed disk of radius $n>2$ prescribe boundary data $p\cdot z$,
+$|p|\le1$. Among the $1$-Lipschitz extensions $f$ maximize
+\[
+J(f)=\sum_{r} f(r)-\sum_{b} f(b)
+\]
+over the finitely many points in the interior. Existence follows by
+compactness. Set
+\[
+u_p(x)=\min_{|z|=n}(p\cdot z+|x-z|),\qquad
+l_p(x)=\max_{|z|=n}(p\cdot z-|x-z|).
+\]
+The optimum equals that of the finite program with constraints only
+$f(r)-f(b)\le |r-b|$, $f(r)\le u_p(r)$ and $f(b)\ge l_p(b)$.
+In fact, from any feasible values in the latter program the function
+\[
+x\longmapsto\min\bigl(\{u_p(x)\}\cup\{f(b)+|x-b|: b\text{ blue}\}\bigr)
+\]
+has the prescribed boundary values, is $1$-Lipschitz, raises or preserves
+red values and lowers or preserves blue values.
+
+The dual program minimizes
+\begin{equation}\label{disk}
+\sum_{(r,b)\in M}|r-b|+
+\sum_{r\ {\rm unpaired}}u_p(r)-
+\sum_{b\ {\rm unpaired}}l_p(b)
+\end{equation}
+over partial matchings $M$. Indeed its fractional version assigns
+nonnegative weights to pairs and to singletons, with total incident
+weight one at every point. It has an integral optimum by bipartite
+matching integrality. Equivalently, sign the blue rows negatively.
+Every square submatrix of the constraint matrix has determinant
+$0,\pm1$ by expansion at a column with at most one nonzero entry, or
+by zero column sums if no such column occurs. Linear programming
+duality now gives \eqref{disk}. In particular the optimal value is
+continuous in $p$, being a finite minimum of continuous functions.
+For any maximizing $f$ and minimizing $M$, all used constraints are
+tight by equality of the objectives. An unpaired point has equality
+with a boundary point in its defining minimum or maximum.
+
+For each $n$ some $p$ and maximizing extension have
+\[
+F(f)=\big(f(e_1)-f(0),f(e_2)-f(0)\big)=0.
+\]
+Here is a continuity argument that needs no uniqueness. Triangulate
+the parameter disk with arbitrarily small mesh (using a homeomorphism
+from a polygon). At each vertex choose a maximizing extension. Interpolate
+the functions and the parameters with the same barycentric weights in
+the polygon. The resulting extension is feasible for the interpolated
+parameter. On the boundary of the disk, a vertex parameter has norm
+one, and the extension must be $p\cdot x$ by equality along every
+chord parallel to $p$. Thus the interpolated $F$ on the boundary is
+uniformly close to the identity there. It winds once around zero for
+fine meshes. Its continuous extension over the disk must take the
+value zero, since otherwise normalization would contract that loop.
+At such a zero the interpolated objective differs from the optimum
+for the interpolated parameter by $o(1)$ as the mesh tends to zero,
+by uniform continuity of the value. Compactness at this fixed $n$
+gives the claimed exact maximizer.
+
+Subtract its value at zero. Pass to a subsequence of increasing disks
+on which the functions converge locally uniformly. By a diagonal
+subsequence, each point eventually has a fixed partner or the endpoint
+of its tight segment tends to infinity in a limiting direction. Here
+the endpoint may be a boundary point. This dichotomy follows from
+local finiteness and compactness of the unit circle. Fixed partnerships
+are reciprocal. Equality on tight segments holds throughout by the
+Lipschitz inequality, so in the second case the limiting ray has the
+stated property.
+\end{proof}
+
+A centered $h$ as in Lemma \ref{limit} cannot have slope one on a
+whole straight line. In fact if $h(z+tv)=h(z)+t$ for all real $t$,
+the inequalities from $t\to\pm\infty$ force $h(x)=h(z)+v\cdot(x-z)$
+on the entire plane. Consequently only finitely many of the tight
+segments and chosen rays can meet any compact set. Otherwise distinct
+endpoints in the configuration would leave every compact set, after
+passing to a subsequence. Taking limits at the intersection with the
+compact set gives a whole line of slope one. This argument counts
+one ray per unpaired point.
+\section{Parallel strips}
+
+Write $(t,y)=(x\cdot v,x\cdot v^\perp)$ for coordinates in a direction
+$v$ and its counterclockwise normal. For transverse bounds $a<b$ put
+\[
+S(a,b;T)=\{x:M<t\le T,\ a<y<b\}.
+\]
+The following estimate allows $v$ to be chosen after seeing all the
+points.
+
+\begin{lemma}\label{strip}
+Almost surely the following situation never occurs. There is a positive
+integer $M$, a list of nine points $z_0,\dots,z_8$ in the disk of radius
+$M$, and a direction $v$ with strictly increasing
+$a_i=z_i\cdot v^\perp$, such that for some finite $K$ and integer $C\ge0$
+\begin{equation}\label{count}
+\#\big(\blue\cap S(a_{i-1},a_i;T)\big)
+\le \#\big(\red\cap S(a_{i-1},a_i;T+C)\big)+K
+\end{equation}
+for every $i=1,\ldots,8$ and every integer $T>M$.
+The same is true with the colors exchanged.
+\end{lemma}
+
+\begin{proof}
+Fix $M,C$, a nonnegative integer upper bound for $K$ and a lower
+bound $\eta>0$ for the eight widths. Condition on the configuration
+in the closed disk of radius $M$ and fix a list. All the displayed
+strips are outside that disk. At a fixed direction with widths at
+least $\eta/2$, the eight red-minus-blue counting processes in
+$S(a_{i-1},a_i;T)$, $M\le T\le N$, are independent continuous-time
+simple symmetric walks starting at zero. Each has jump rate twice
+the respective width.
+
+Use a deterministic angular net of mesh at most $N^{-3}$ with
+$O(N^3)$ points. At a closest net direction all widths are at least
+$\eta/2$ for large $N$. With conditional probability tending to one,
+uniformly for net directions, the following bounds hold.
+\begin{enumerate}
+\item For every integer $M\le T\le N$, counts up to $T$ or $T+C$
+change by at most $\lceil\log N\rceil$ per color and strip when
+passing from the net direction to any direction in its mesh interval.
+Indeed the symmetric differences are contained in an
+$O_{M,C}(N^{-2})$ neighborhood of the four sides of the net rectangle.
+The part outside the conditioned disk has area $O_{M,C}(N^{-1})$.
+\item In a net strip, each longitudinal interval from an integer $T$
+to $T+C+1$ contains at most $\lceil\log N\rceil$ points of either
+color, for $M\le T\le N$.
+\end{enumerate}
+Both claims follow by a union bound over $O(N^4)$ Poisson counts with
+bounded means, using $\Pp(X\ge l)\le(e\E X/l)^l$ for $l\ge\E X$.
+All counting sets can be intersected with the exterior of the disk.
+
+Thus \eqref{count} would imply that in some net direction all eight
+walks stay above $-K-5\lceil\log N\rceil$ throughout $[M,N]$,
+including between integers. A walk of rate at least $\eta$ has
+probability $O_{\eta,M,K}((1+\log N)/\sqrt N)$ of doing this.
+Indeed the number of jumps is at least $\eta(N-M)/2$ except with
+exponentially small probability. Conditional on $s$ jumps the reflection
+principle bounds survival above $-l$ by $(2l+2)$ times the largest
+atom of a length-$s$ symmetric walk, which is $O((s+1)^{-1/2})$.
+The union bound is therefore
+\[
+o(1)+O\left(N^3\left(\frac{1+\log N}{\sqrt N}\right)^8\right)=o(1).
+\]
+There are only finitely many lists after conditioning and a countable
+choice of parameters, taking $\eta$ reciprocal to a positive integer.
+This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{parallel}
+Almost surely, for any centered limit as in Lemma \ref{limit}, there
+cannot be infinitely many unpaired red points all with the same
+chosen direction. The same holds for blue.
+\end{lemma}
+\begin{proof}
+Suppose infinitely many red rays descend in direction $v$. Almost
+surely no three process points are collinear. Select nine of these
+rays with distinct transverse coordinates and put their initial points
+in a disk of integer radius $M$, listing them by increasing transverse
+coordinate. For $t>M$ the rays form the walls of eight half-strips.
+
+An ascending ray and a descending ray must have opposite directions:
+compare the values at distance $s$ on both and divide the Lipschitz
+inequality by $s$ as $s\to\infty$. Hence any unpaired blue point in
+these half-strips has a ray crossing the base at $t=M$. There can be
+only finitely many by the compact intersection property. Likewise
+only finitely many matched segments can cross the bases. A tight
+segment cannot cross a wall transversely at an interior point of
+both. Following the increasing part of one and the decreasing part
+of the other would contradict the strict triangle inequality.
+Endpoints on the walls account for only finitely many further
+exceptions by noncollinearity.
+
+It follows that, apart from finitely many exceptions, a blue point
+in each half-strip has its red partner in the same half-strip.
+There $h(x)+t$ is uniformly bounded, by comparison at the same $t$
+with a bounding ray. In particular $h(r)\ge h(b)$ implies
+$t_r\le t_b+C$ for some fixed integer $C$. Counting distinct partners
+gives \eqref{count}, contrary to Lemma \ref{strip}.
+\end{proof}
+\section{Comparison and deletion}
+
+Suppose that with positive probability a centered limit has two
+unpaired red points with different chosen directions $v_1,v_2$.
+All blue points must be paired, since a blue ray would have to be
+opposite to both. Put $p_i=-v_i$. The descending rays give global
+upper bounds, for constants $A_i$,
+\begin{equation}\label{up}
+h(x)\le A_i+p_i\cdot x,\qquad i=1,2.
+\end{equation}
+Indeed use the upper Lipschitz bound from a point at distance $s$
+along the ray and let $s\to\infty$.
+
+For clarity, the existence events used below are measurable in the
+completion. Enumerate the locally finite configurations by bounded
+boxes and then by coordinates. Partial matchings can be encoded by
+sequences of partner indices with an extra symbol for an unpaired
+point. Lipschitz functions normalized at zero can be encoded by
+their values on a countable dense set. Equalities and inequalities
+for the functions on the plane or along rays can be tested on
+countable dense parameter sets by continuity. The stated existence
+events are therefore projections of Borel sets of standard Borel
+spaces, hence universally measurable. The same applies to the event
+of a perfect tight matching.
+
+For any distinct points $p_1,p_2$ of the unit circle, a small positive
+rotation $D$ makes the chords $[p_1,p_2]$ and $[Dp_1,Dp_2]$ cross
+transversely in their interiors. The endpoints alternate. One can
+choose a rational angle and small open arcs $I_1,I_2$ from a countable
+base so that the crossing holds for \emph{all} choices of endpoints
+in $I_1,I_2,DI_1,DI_2$, respectively. By countability, for one such
+choice there is positive probability of an $h$ with \eqref{up},
+$p_i\in I_i$, and a tight matching covering all blue points.
+Here centering has been dropped. This last event is translation
+invariant, so it has probability one by ergodicity of the Poisson
+processes.
+
+Exchange the colors, negate the function and rotate the plane by
+$-D$ (the rotation $D$ followed by a half turn). By symmetry, almost
+surely there is also a $1$-Lipschitz function $g$ with a tight matching
+covering all red points and lower bounds
+\[
+g(x)\ge B_j+q_j\cdot x,\qquad q_j\in DI_j,\quad j=1,2 .
+\]
+The two functions and matchings may be chosen on the same configuration.
+The crossing implies that zero is interior to the parallelogram
+$[p_1,p_2]-[q_1,q_2]$. Thus for some $\delta>0$,
+\[
+h(x)-g(x)\le \max_{i,j}(A_i-B_j)+\min_{i,j}(p_i-q_j)\cdot x
+\le \max_{i,j}(A_i-B_j)-\delta |x|.
+\]
+For each real $\lambda$ the set of process points with
+$h-g\ge\lambda$ is finite. Each blue point in it has its $h$-partner
+in it by \eqref{tight} and the Lipschitz bound on $g$. Each red point
+in it has its $g$-partner in it for the reverse reason. The two
+injections between finite sets are bijections. Letting $\lambda$
+decrease shows that the $h$-matching is perfect. The same reasoning
+applies if the positive-probability event starts with two distinct
+blue directions.
+
+In the remaining case, almost surely no centered limit has two
+distinct directions of one color. Lemmas \ref{limit} and \ref{parallel}
+then give a tight matching leaving only finitely many points unpaired.
+Deleting those points gives a perfect tight matching on the remaining
+configuration. To pass to the original law, suppose the event of a
+perfect tight matching had probability zero. Almost surely it would
+still fail after \emph{any} finite deletion. Indeed in a fixed integer
+disk, condition on the two counts and enumerate the interior points
+in independent random order. Removing any fixed subsets of the indices
+leaves the Poisson law conditional on the two reduced counts, which is
+absolutely continuous with respect to the original law. Take the finite
+union over subsets and the countable union over disks and counts.
+This contradicts the deletion just obtained. The event thus has
+positive probability, and has probability one by translation ergodicity.
+This proves the theorem.
+
+\begin{thebibliography}{1}
+\bibitem{hjw} A.~E. Holroyd, S. Janson and J. W\"astlund,
+\emph{Minimal matchings of point processes}, Probability Theory and
+Related Fields \textbf{184} (2022), 571--611.
+\href{https://doi.org/10.1007/s00440-022-01151-y}{doi:10.1007/s00440-022-01151-y}.
+See the question after Theorem 7.
+\end{thebibliography}
+\end{document}
