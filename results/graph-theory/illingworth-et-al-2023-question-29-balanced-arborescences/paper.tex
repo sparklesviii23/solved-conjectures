@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Balancing two colours in a digraph\\with a common-root arborescence packing}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Question 29 of Illingworth, Powierski, Scott and Tamitegama has an
+affirmative answer. A finite digraph containing four arc-disjoint
+spanning out-arborescences with a common root admits a red and blue
+colouring with outdegree difference at most five at every vertex.
+Each colour contains a spanning out-arborescence from the given root.
+Eight arc-disjoint arborescences suffice for a difference of three.
+The proof applies the degree-bounded arborescence result of Bansal,
+Khandekar and Nagarajan separately to two disjoint arc sets.
+\end{abstract}
+
+\section{A degree bound for one packing}
+
+All arborescences in the proof are spanning and directed away from
+a specified root $r$. Let $d_J^+(v)$ count arcs with tail $v$ in $J$,
+and let $\delta_J^-(S)$ consist of arcs entering $S$ from outside $S$.
+Parallel arcs, if present, are distinct.
+
+\begin{lemma}\label{pack}
+Let $J$ consist of the union of $h\ge1$ arc-disjoint
+$r$-arborescences. There is an $r$-arborescence $T$ in $J$ such that
+\[
+ d_T^+(v)\le \left\lceil\frac{d_J^+(v)}h\right\rceil+2
+ \qquad\text{for every }v .
+\]
+\end{lemma}
+\begin{proof}
+We use the linear programming guarantee in Section~2 of \cite{BKN},
+specifically the feasibility implication of Lemma~2.2 and the
+termination proof for Theorem~2.1. For integral upper bounds $b_v$,
+a feasible vector for
+\[
+ 0\le x_e\le1,\qquad
+ x(\delta^-(S))\ge1\quad(\varnothing\ne S\subseteq V\setminus\{r\}),
+ \qquad
+ \sum_{e\text{ leaving }v} x_e\le b_v
+\]
+gives an $r$-arborescence of outdegrees at most $b_v+2$.
+Here $x(F)=\sum_{e\in F}x_e$. The fractional premise matters, since
+we do not assume an integral arborescence satisfying the bounds $b_v$
+themselves.
+
+Set $x_e=1/h$ on $J$ and $b_v=\lceil d_J^+(v)/h\rceil$.
+Each given arborescence enters every nonempty $S$ avoiding $r$,
+since the path from $r$ to any member of $S$ enters that set.
+The disjointness gives the cut constraints. The outdegree constraints
+hold by construction. If parallel arcs are to be suppressed, sum their
+weights on a single arc of the same direction. At most $h$ such arcs
+occur since each arborescence uses at most one. Lift each chosen arc
+back to one of its original copies. This proves the lemma.
+\end{proof}
+
+\section{Two colours}
+
+\begin{theorem}
+If a finite digraph $D$ contains $2h$ arc-disjoint $r$-arborescences,
+$h\ge2$, its arcs can be coloured red and blue so that both colours
+contain an $r$-arborescence and every vertex $v$ of outdegree $d$
+satisfies
+\[
+ |d_R^+(v)-d_B^+(v)|\le
+ \max\left\{d\bmod 2,\ 2\min\left(d,\left\lceil d/h\right\rceil+2\right)-d\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Divide the $2h$ arborescences into two groups of $h$ each. Apply
+Lemma~\ref{pack} to the two unions separately. Colour the resulting
+arborescences red and blue, respectively. They are arc-disjoint.
+At a vertex $v$ of outdegree $d$, the numbers $a,b$ of arcs already
+coloured red and blue at that tail satisfy
+\[
+ a+b\le d,\qquad \max(a,b)\le
+ \min\bigl(d,\lceil d/h\rceil+2\bigr).
+\]
+Each integer in $[a,d-b]$ is a possible final red outdegree. Choose
+one nearest $d/2$. This gives discrepancy
+$\max\{d\bmod 2,2a-d,2b-d\}$. The choices are independent at
+different tails, and no arc of a selected arborescence changes colour.
+\end{proof}
+
+When $h=2$, the bound is at most five, since
+$2\lceil d/2\rceil+4-d\le5$. When $h=4$, use $d$ itself for
+$d\le3$. For $d\ge4$,
+\[
+ 2\left\lceil d/4\right\rceil+4-d
+ \le (d+3)/2+4-d\le 7/2.
+\]
+The discrepancy is integral, hence at most three. This gives
+$(c,t)=(5,4)$ and $(3,8)$ in Question~29 of \cite{IPST}.
+The proof also permits extra arcs. It requires only that the two
+colour classes contain arborescences. In particular it does not
+impose a partition into $2h$ balanced arborescences, which is the
+different condition studied in Theorem~24 of \cite{IPST}.
+
+\begin{thebibliography}{9}
+\bibitem{IPST} F. Illingworth, E. Powierski, A. Scott and
+Y. Tamitegama, \emph{Balancing connected colourings of graphs},
+Electronic Journal of Combinatorics 30(1) (2023), P1.54,
+Question~29, p.~25.
+\href{https://doi.org/10.37236/11256}{doi:10.37236/11256}.
+\bibitem{BKN} N. Bansal, R. Khandekar and V. Nagarajan,
+\emph{Additive guarantees for degree-bounded directed network design},
+SIAM Journal on Computing 39(4) (2009), 1413--1431,
+Section~2, pp.~1418--1420.
+\href{https://doi.org/10.1137/080734340}{doi:10.1137/080734340}.
+\end{thebibliography}
+\end{document}
