@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cp}{\xrightarrow{\Pp}}
+\newcommand{\law}{\xrightarrow{\mathrm{law}}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\br}[1]{\langle #1\rangle}
+\allowdisplaybreaks
+\title{A Gaussian mixture limit for Fourier coefficients of chaos
+at $\gamma=1/\sqrt2$\\
+\large Arguin and Hamdan, Conjecture 1.4}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the one-dimensional scale decomposition in Arguin and Hamdan,
+the Fourier coefficient at frequency $n$, multiplied by
+$(n\log n)^{1/4}$, converges in law to a circular Gaussian times
+the square root of a constant times the critical chaos mass.
+The proof estimates the quadratic variations of the Fourier
+martingale. A translation by half a wavelength bounds the early
+scales. Conditioning a fixed number of scales back identifies the
+local products at the principal scales and removes the oscillatory
+quadratic variation.
+\end{abstract}
+
+\section{Statement}
+
+Use the centered real Gaussian field $(X_t(x):t\ge0,\ 0\le x\le1)$
+with covariance as in equation (2.1) of \cite{AH},
+\[
+ \E X_s(x)X_t(y)=K_{s\wedge t}(x-y),\qquad
+ K_s(h)=\int_0^s k(e^u h)\dd u .
+\]
+Here $k$ is even, supported on $[-1,1]$, with $k(0)=1$.
+It is enough that $k$ is Lipschitz and the displayed covariance
+defines the field. In particular $|k|\le1$ by considering
+increments. At each point $X_t$ is Brownian motion. Increments
+after $s$ are independent of the past $\F_s$ of the field and
+independent across sets at distance at least $e^{-s}$. We use a
+jointly continuous version, which exists on bounded time intervals
+by the Gaussian moment bounds and the covariance formula.
+
+Set $q=\sqrt2$, $\gamma=q/2$, $\alpha=\gamma^2=1/2$ and write
+\[
+ W_s(x)=e^{\gamma X_s(x)-\alpha s/2},\qquad
+ Z_s(x)=e^{qX_s(x)-s},\qquad A_s(x)=\sqrt{Z_s(x)} .
+\]
+Let $\mu_\gamma$ be the subcritical limit of $W_s(x)\dd x$,
+and $c_n=\int_0^1 e^{2\pi\ii nx}\mu_\gamma(\dd x)$.
+Using the other sign just conjugates the coefficient.
+Use the critical mass normalization
+\[
+ Y_s=\sqrt{s}\int_0^1 Z_s(x)\dd x,\qquad
+ Y=\lim_{s\to\infty}Y_s\quad\text{in probability}.
+\]
+We give the required convergence and positivity argument below.
+For $|z|\le1$ put
+\[
+ a(z)=\exp\left(\alpha\int_0^1(k(vz)-1)\frac{\dd v}{v}\right).
+\]
+
+\begin{theorem}\label{th:clt}
+With $G=(G_1+\ii G_2)/\sqrt2$ for independent standard real
+Gaussians independent of $Y$, one has
+\[
+ (n\log n)^{1/4} c_n\ \law\ \sqrt{a(1)Y}\,G.
+\]
+Thus the modulus has a nonzero, nonconstant limit in law.
+For the convention $e^{\ii\omega n x}$ with fixed $\omega>0$,
+replace $a(1)$ in the variance by $a(1)\sqrt{2\pi/\omega}$.
+\end{theorem}
+
+The $\sqrt{s}$ normalization of the critical measure is the one
+in Section 1.2 of \cite{AH}. The use of a barrier and of a
+nonnegative truncated derivative martingale below belongs to the
+critical chaos method of \cite{DRSV,Lacoin}. Details for the
+estimates used here are included to specify the regularity and
+normalizations.
+
+\section{Critical mass and estimates at the cutoff}
+
+For $b\ge1$ put
+\[
+ H_s(x)=b+qs-X_s(x),\quad
+ L_s(x)=\one_{\{H_u(x)\ge0,\ 0\le u\le s\}},
+\]
+\[
+ E_b(s)=\{L_s(x)=1\text{ for every }x\},\quad
+ E_b=\bigcap_{s\ge0} E_b(s).
+\]
+The following Gaussian change of measure is used repeatedly.
+Weighting by $Z_s(x)$ shifts each variable by $q$ times its
+covariance with $X_s(x)$, without changing covariances. Thus
+$B_u=X_u(x)-qu$ for $0\le u\le s$ is then Brownian motion.
+
+\begin{lemma}\label{le:bar}
+$\Pp(E_b)\to1$ as $b\to\infty$. Uniformly for $s\ge0$,
+\begin{align}
+ \E[Z_s(x)L_s(x)]&\le C_b(1+s)^{-1/2},\label{eq:first}\\
+ \E[Z_s(x)^2(1+H_s(x))^2 L_s(x)]
+ &\le C_b e^s(1+s)^{-3/2}.\label{eq:second}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first estimate is the probability that a Brownian path stays
+below $b$, by reflection. For $s\ge1$ the density of $b-B_s=y\ge0$
+with this constraint is bounded by
+\[
+ \frac{1}{\sqrt{2\pi s}}
+ \left(e^{-(b-y)^2/(2s)}-e^{-(b+y)^2/(2s)}\right)
+ \le C b y s^{-3/2}.
+\]
+The extra factor $Z_s(x)$ under the change of measure is
+$e^{s+q(b-y)}$. Integration gives \eqref{eq:second}, and small
+times follow from Gaussian moments.
+
+For completeness we give a barrier argument for the first
+assertion (compare Proposition 2.4 in \cite{AH}).
+For an integer $j\ge1$ cover $[0,1]$ by at most $2e^j$
+intervals of length at most $e^{-j}$ with left endpoint $x$.
+On such an interval $I$ put
+\[
+ U=\sup_{z\in I,\ j\le v\le j+1}|X_v(z)-X_j(x)|.
+\]
+Under the law weighted by $Z_j(x)$, denoted by $\Pp_*$ here,
+write $B_u=X_u(x)-qu$ for $0\le u\le j$. For every fixed $p>0$
+and integer $l\ge0$,
+\begin{equation}\label{eq:chain}
+ \Pp_*\{\sup_{u\le j} B_u\le b,\ B_j\ge b-l-1,\ U\ge l\}
+ \le C_p e^{-pl}(b+C_p)(l+C_p)^2 j^{-3/2}.
+\end{equation}
+To verify this, use successive dyadic nets in the rescaled
+rectangle $I\times[j,j+1]$ with base point $(x,j)$. Each point
+of level $m$ has a parent at the preceding level within
+$C2^{-m}$ in rescaled coordinates, with the level-zero corners
+joined to the base point. There are at most $C4^m$ differences
+$\xi$ at level $m\ge0$. Their variances are at most $C2^{-m}$
+and their covariances with $X_u(x)$, $u\le j$, are at most
+$C2^{-m}$ in absolute value, by Lipschitz continuity of $k$ and
+$\int_0^{j+1}e^v\dd v\le e^{j+1}$. Their means under $\Pp_*$
+are therefore $O(2^{-m})$.
+
+For $l\ge1$, continuity and summation along the nets show that
+$U\ge l$ requires some $|\xi|\ge c l 2^{-m/4}$, with a fixed
+$c>0$. Tilt by either sign of $D2^{m/2}\xi$, with $D$ fixed.
+The exponential moment is bounded by $C_D$, and under the new
+normalized tilt the path $B$ has a deterministic shift bounded by
+$C_D$. Hence its two constraints in \eqref{eq:chain} have probability
+at most $C_D(b+C_D)(l+C_D)^2 j^{-3/2}$ by the same reflection
+density estimate with enlarged barrier and endpoint interval.
+The additional factor from the tail bound is
+$e^{-Dc l2^{m/4}}$. Sum over the differences and take $D$ large
+in terms of $p$. For $l=0$ reflection alone suffices.
+This proves \eqref{eq:chain}.
+
+If the field first exceeds the barrier during $[j,j+1]$ in $I$
+and $l\le U<l+1$, the two path constraints hold and
+$Z_j(x)^{-1}\le e^{-j-qb+q(l+1)}$.
+Multiply \eqref{eq:chain} by this bound, sum over $l$ with
+$p>q$, then over the intervals and $j$. The result is
+$O((b+1)e^{-qb})$. The initial compact time interval is controlled
+by continuity. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{le:mass}
+$Y_s\cp Y$ for a finite random variable $Y>0$ almost surely.
+\end{lemma}
+\begin{proof}
+Put $D_s^b=\int Z_s H_s L_s\dd x$ and
+$Y_s^b=\sqrt{s}\int Z_s L_s\dd x$. The former is a nonnegative
+martingale of mean $b$ by the change of measure and Brownian
+motion stopped at zero. For $h=|x-y|>0$ let $u=\log(1/h)$.
+For $s\ge u$, the two future fields at $x,y$ are independent
+conditional on $\F_u$. In the second moment of $D_s^b$ the
+two-point integrand is therefore the one at $u$; for $s<u$ use
+time $s$. By Cauchy--Schwarz and \eqref{eq:second} it is bounded
+by $C_b e^{s\wedge u}(1+s\wedge u)^{-3/2}$. The pair measure
+is at most $2e^{-u}\dd u$. It follows that $D_s^b$ converges in
+$L^2$ to $D_\infty^b$, whose second moment is the integral of the
+two-point integrand at $u$. Indeed the contribution of $u>s$
+is $O_b((1+s)^{-3/2})$.
+
+For $Y_s^b$ at $u\le s$ the conditional factors at $x,y$ are
+$Z_u L_u$ times
+\[
+ \sqrt{s}\,\psi_{s-u}(H_u),\quad
+ \psi_v(y)=2\Phi(y/\sqrt v)-1\quad(y\ge0,\ v>0),
+\]
+with $\Phi$ the standard normal distribution function, and
+$\psi_0=1$. At fixed $u$ this last scaled survival probability
+tends to $\sqrt{2/\pi}\,H_u$. It is bounded by
+$C\sqrt{s}(1+H_u)/\sqrt{1+s-u}$ on survival. By
+\eqref{eq:second} the integrated second moment density for
+$u\le s$ is bounded by
+\[
+ C_b\frac{s}{(1+s-u)(1+u)^{3/2}}\dd u .
+\]
+For $s/2<u\le s$ this contributes $O_b(\log(2+s)/\sqrt{s})$
+as $s\to\infty$, and $u>s$ contributes $O_b(s^{-1/2})$ by
+\eqref{eq:second}. On $u\le s/2$ use dominated convergence.
+Thus $\E(Y_s^b)^2\to(2/\pi)\E(D_\infty^b)^2$.
+For each fixed $v$, the same conditional survival formula gives
+$\E[Y_s^b\mid\F_v]\to\sqrt{2/\pi}\,D_v^b$ in $L^2$ by domination
+for $s>2v+1$. Taking inner products against $D_v^b$ and then
+letting $v\to\infty$ proves
+$Y_s^b\to\sqrt{2/\pi}\,D_\infty^b$ in $L^2$.
+
+Since $Y_s^b=Y_s$ on $E_b$, Lemma~\ref{le:bar} gives convergence
+in probability of $Y_s$ to a finite limit $Y$ by the Cauchy
+criterion. Also $Y\ge\sqrt{2/\pi}\,D_\infty^b$ almost surely,
+so $\Pp(Y>0)>0$. Take the first and last thirds of $[0,1]$.
+After time $\log 3$ the fields of increments there are independent
+and, on rescaling each interval to unit length, each has the
+original law. The coarse density $Z_{\log 3}$ has strictly
+positive minimum by continuity. Restricting the integral to
+these thirds and passing to limits in probability gives
+$Y\ge(\min Z_{\log 3})(Y'+Y'')/3$ for independent copies
+$Y',Y''$ constructed from the two increment fields. This implies
+$\Pp(Y=0)\le\Pp(Y=0)^2$, as desired.
+\end{proof}
+\begin{lemma}\label{le:translate}
+Extend $A_s$ by zero to the line and write $\tau_h f(x)=f(x+h)$.
+For $e^s|h|\le1$,
+\begin{align}
+ \E[\one_{E_b(s)}\|A_s\|_2^2]&\le C_b(1+s)^{-1/2},\\
+ \E[\one_{E_b(s)}\|\tau_h A_s-A_s\|_2^2]
+ &\le C_b e^s|h|(1+s)^{-1/2}.\label{eq:translate}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first bound is \eqref{eq:first}. The end intervals lost
+under translation cost at most $2C_b |h|/\sqrt{1+s}$ by the
+same estimate. For the interior put $\rho=e^s|h|>0$ and
+$V=(X_s(x+h)-X_s(x))/\sqrt\rho$. Under the tilt by $Z_s(x)$
+this Gaussian has bounded second moment, and its covariance
+with $B_u=X_u(x)-qu$ is bounded in absolute value by
+$C\sqrt\rho$ for $u\le s$. These follow from
+$|K_u(h)-u|\le C e^u |h|$.
+The squared difference of the densities $A_s$ is
+\[
+ Z_s(x)(e^{\gamma\sqrt\rho V}-1)^2
+ \le C\rho\,Z_s(x)(e^{C V}+e^{-C V})
+\]
+with absolute constants. Either further exponential tilt of
+$V$ has bounded normalizing factor and shifts $B$ by a uniformly
+bounded deterministic function. The probability of staying
+below $b$ is at most $C_b/\sqrt{1+s}$ by reflection with that
+enlargement. Integrate over $x$. The case $h=0$ is immediate.
+\end{proof}
+
+\section{Local products at the Fourier scale}
+
+Use $t=\log n$, $\lambda=\omega n$, where $\omega>0$ is fixed.
+For $|z|\le1$ and $\xi\in\mathbb R$ put
+\[
+ J_s(z,\xi)=\int_{\mathbb R}e^{\ii\xi x} A_s(x) A_s(x+e^{-s}z)\dd x .
+\]
+\begin{lemma}\label{le:local}
+For fixed real $v$, $s=t+v$ and $|z|\le1$,
+\[
+ \sqrt t\, J_s(z,0)\cp a(z)Y,\qquad
+ \sqrt t\, J_s(z,2\lambda)\cp0 .
+\]
+\end{lemma}
+\begin{proof}
+Fix $L>0$, set $u=s-L$ and $h=e^{-s}z$. For large $n$,
+conditioning at $u$ gives
+\begin{align*}
+ \E[J_s(z,\xi)\mid\F_u]
+ &=a_L(z)\int e^{\ii\xi x} A_u(x)A_u(x+h)\dd x,\\
+ a_L(z)&=\exp\left(\alpha\int_{e^{-L}}^1(k(wz)-1)\frac{\dd w}{w}\right).
+\end{align*}
+Indeed the product of the two ratios of $A$ over these scales
+has the displayed mean by the Gaussian moment formula.
+
+The conditional variance, using squared modulus, is bounded by
+\[
+ C_L \iint_{|x-y|\le3e^{-u}}
+ A_u(x)A_u(x+h)A_u(y)A_u(y+h)\dd x\dd y .
+\]
+For larger separations the two pairs of increments are independent;
+for smaller ones the second moments of the ratios of products
+are bounded in terms of $L$. Multiply by $\one_{E_b(u)}$ and
+take expectations. H\"older's inequality and \eqref{eq:second}
+bound the integrand in expectation by
+$C_b e^u/(1+u)^{3/2}$, since $A_u^4=Z_u^2$. The integration area
+is $O(e^{-u})$. Consequently the difference from the conditional
+mean, times $\sqrt t$, goes to zero in probability, first on
+$E_b(u)$ by conditional Chebyshev and then without restriction
+by increasing $b$.
+
+By Cauchy--Schwarz and Lemma~\ref{le:translate}, replacing
+$A_u(x+h)$ by $A_u(x)$ in the scaled conditional mean costs
+at most $C_b\sqrt{t/(1+u)}\,e^{-L/2}$ in mean absolute value
+on $E_b(u)$. With $\xi=0$ the replacement gives
+$a_L(z)\sqrt{t/u}\,Y_u$.
+For $\xi=2\lambda$, translate by $h'=\pi/(2\lambda)$.
+The phase changes sign, so
+\[
+ 2\left|\int e^{2\ii\lambda x}A_u(x)^2\dd x\right|
+ \le 2\|A_u\|_2\,\|\tau_{h'}A_u-A_u\|_2 .
+\]
+As $e^u h'=\pi e^{v-L}/(2\omega)$, the scaled expectation
+on $E_b(u)$ is $O_{b,v,\omega}(e^{-L/2})$ for large $L$
+and then large $n$. Let $n\to\infty$ at fixed $L$, then
+$L\to\infty$, and finally $b\to\infty$. Lemma~\ref{le:mass}
+and $a_L(z)\to a(z)$ yield the claims.
+\end{proof}
+
+The convergence just proved can be integrated, in probability,
+against bounded deterministic functions of $(v,z)$ on any fixed
+rectangle $[-V,V]\times[-1,1]$. In fact $|J_s|\le\int Z_s$
+by Cauchy--Schwarz. The supremum of $\sqrt t\int Z_s$ over
+$t-V\le s\le t+V$ is tight. Its initial value is tight by
+Lemma~\ref{le:mass}, and conditional on that initial field
+the nonnegative martingale maximal inequality bounds the
+probability of exceeding $K$ by the initial value divided by
+$K$, capped at one. Thus one may truncate the integrands at a
+large fixed modulus, use bounded convergence in mean for the
+integrated differences, then remove the truncation.
+
+\section{Quadratic variations}
+
+For frequency $\lambda$ consider the continuous complex martingale
+\[
+ C_s=\int_0^1 e^{\ii\lambda x}W_s(x)\dd x .
+\]
+It is bounded in $L^2$ for each $n$, since
+$\E W_s(x)W_s(y)=e^{\alpha K_s(x-y)}\le |x-y|^{-\alpha}$
+off the diagonal. Its terminal value is the required coefficient.
+For complex martingales extend the real bracket bilinearly.
+It\^o's formula gives
+\begin{align}
+ \frac{\dd\br{C,\overline C}_s}{\dd s}
+ &=\alpha e^{-s/2}\int_{-1}^1 e^{-\ii\lambda e^{-s}z}
+             k(z)J_s(z,0)\dd z,\label{eq:br1}\\
+ \frac{\dd\br{C,C}_s}{\dd s}
+ &=\alpha e^{-s/2}\int_{-1}^1 e^{\ii\lambda e^{-s}z}
+             k(z)J_s(z,2\lambda)\dd z.\label{eq:br2}
+\end{align}
+Indeed $\dd W_s=\gamma W_s\dd X_s$ and the infinitesimal
+covariance is $k(e^s(x-y))\dd s$. Use $W_s=e^{s/4} A_s$
+and $y=x+e^{-s}z$. One can first use finite Riemann sums:
+on each bounded time interval they converge in martingale
+$L^2$ by mean-square continuity and the maximal inequality.
+The bracket integrals converge in $L^1$ by the same continuity
+and bounded moments there. The first density is nonnegative
+and dominates the modulus of the second, by positivity of the
+covariance matrix for the real and imaginary parts.
+
+Write $r_n=\sqrt{nt}$. On $s\in[t-V,t+V]$, multiplying the
+brackets by $r_n$ and using Lemma~\ref{le:local} and its integrated
+form gives limits, respectively,
+\begin{equation}\label{eq:main}
+ \alpha Y\int_{-V}^V e^{-v/2}\int_{-1}^1
+ e^{-\ii\omega e^{-v} z} k(z)a(z)\dd z\dd v,
+ \qquad 0.
+\end{equation}
+We justify passing to the entire time axis.
+
+\paragraph{Late scales.}
+By Lemma~\ref{le:translate} and $|J_s|\le\|A_s\|_2^2$,
+\[
+ r_n\E\left[\one_{E_b}\int_{t+V}^\infty \dd\br{C,\overline C}_s\right]
+ \le C_b\int_{t+V}^\infty e^{(t-s)/2}\sqrt{t/(1+s)}\dd s
+ \le C_b' e^{-V/2}.
+\]
+
+\paragraph{Early scales.}
+For a real $f$ on the line put
+\[
+ Q_s(f,g)=\iint e^{\ii\lambda(x-y)}e^s k(e^s(x-y)) f(x)g(y)\dd x\dd y.
+\]
+It has norm at most $\|k\|_1$ on $L^2\times L^2$.
+Put $h=\pi/\lambda$. Translating both arguments by $h$ leaves
+$Q_s$ unchanged. Translating just one changes the sign of the
+phase, and the shifted kernel has $L^1$ difference at most
+$C e^s h$ by Lipschitz continuity and compact support. Thus
+\[
+ 4|Q_s(f,f)|\le C\|f-\tau_h f\|_2^2+C e^s h\|f\|_2^2
+\]
+by expanding $Q_s(f-\tau_h f,f-\tau_h f)$.
+The first bracket density is $\alpha e^{-s/2} Q_s(A_s,A_s)$.
+For $V$ sufficiently large in terms of $\omega$, $e^s h\le1$
+on $0\le s\le t-V$. Lemma~\ref{le:translate} now gives
+\[
+ r_n\E\left[\one_{E_b}\br{C,\overline C}_{t-V}\right]
+ \le C_{b,\omega}\int_0^{t-V} e^{(s-t)/2}\sqrt{t/(1+s)}\dd s .
+\]
+The part up to $t/2$ tends to zero, and the rest is
+$O_{b,\omega}(e^{-V/2})$. No barrier indicator was inserted
+in the oscillatory spatial integral. It is applied to an
+estimate for the entire nonnegative bracket.
+
+By Markov's inequality and Lemma~\ref{le:bar}, both scaled tails
+are negligible in probability as $V\to\infty$ after $n\to\infty$.
+In particular $r_n\br{C,\overline C}_{t/2}\cp0$.
+
+\paragraph{The constant.}
+In \eqref{eq:main} change variables to $w=e^{-v}$. The limiting
+factor multiplying $Y$ is
+\[
+ \alpha\int_0^\infty w^{-1/2}\int_{-1}^1
+     e^{-\ii\omega w z}k(z)a(z)\dd z\dd w.
+\]
+The inner transform is $O((1+w)^{-1})$ since $ka$ is compactly
+supported and Lipschitz. Insert $e^{-\epsilon w}$, use Fubini
+and let $\epsilon\downarrow0$. The transform of
+$e^{-\epsilon w}w^{-1/2}$ is
+$\sqrt{\pi}(\epsilon+\ii\omega z)^{-1/2}$, dominated by
+$C_\omega |z|^{-1/2}$. Pair the two signs of $z$ to obtain
+\[
+ \sqrt{\frac{2\pi}{\omega}}\,\alpha\int_0^1 k(z)a(z)z^{-1/2}\dd z
+ =\sqrt{\frac{2\pi}{\omega}}\,a(1)=:\sigma^2 .
+\]
+Here $(\sqrt z\,a(z))'=\alpha z^{-1/2} k(z)a(z)$ since
+$\alpha=1/2$. This gives
+$r_n\br{C,\overline C}_\infty\cp\sigma^2Y$ and
+$r_n\br{C,C}_\infty\cp0$.
+\section{Passage to the Gaussian mixture}
+
+The initial value $\sqrt{r_n} C_0$ tends to zero since
+$|C_0|\le2/\lambda$. The early contribution
+$\sqrt{r_n}(C_{t/2}-C_0)$ tends to zero in probability as well.
+Indeed stop when its scaled trace bracket first reaches a small
+constant $\epsilon$. The stopped second moment is at most
+$\epsilon$ by the martingale isometry, and the probability of
+hitting the threshold by $t/2$ tends to zero.
+
+For $u\in\mathbb R^2$ take the scalar projection onto $u$ of
+the real and imaginary parts of $\sqrt{r_n}(C_s-C_{t/2})$
+for $s\ge t/2$. Denote this real martingale by $M_s$ and its
+terminal bracket by $B_n$. The two bracket limits show
+\[
+ B_n-\frac{|u|^2}{2}\sigma^2Y_{t/2}\cp0.
+\]
+Indeed the Hermitian bracket is the trace, while the bilinear
+bracket gives the difference of the two variances plus $\ii$
+times twice the cross bracket. Put $V_n=|u|^2\sigma^2Y_{t/2}/2$,
+which is $\F_{t/2}$-measurable.
+
+For a fixed $K>0$ stop at bracket $K$, using the terminal value
+if this level is never reached. Write $M^K$ for the stopped
+terminal value. The bounded complex exponential martingale gives
+\[
+ \E[\exp(\ii M^K+(B_n\wedge K)/2)\mid\F_{t/2}]=1 .
+\]
+Multiply by $\exp(-(V_n\wedge K)/2)$ and take expectations.
+Boundedness at fixed $K$ and $B_n-V_n\cp0$ give
+\[
+ \E e^{\ii M^K}-\E e^{-(V_n\wedge K)/2}\longrightarrow0.
+\]
+The brackets are tight. Sending $K\to\infty$ after $n\to\infty$
+identifies the limiting characteristic function as
+$\E\exp(-|u|^2\sigma^2 Y/4)$. This is precisely that of
+$\sqrt{\sigma^2Y}\,G$. For $\omega=2\pi$ this proves
+Theorem~\ref{th:clt}. Conditional on $Y$, the squared limiting
+modulus is exponential with mean $a(1)Y>0$, so the modulus is
+nondegenerate. \hfill$\square$
+
+\paragraph{Endpoints.}
+The proof above uses the ordinary interval distance of the
+covariance formula. If the scale kernel is instead taken at the
+shorter circular distance and defines a covariance, the conclusion
+is unchanged. For example restrict first to intervals of length
+less than $1/2$. Each has ordinary local covariance, and after
+scaling by its length and discarding the corresponding initial
+time, its increments have the original interval law. To see the
+critical limit on the full circle, partition into three equal arcs.
+On each, convergence of the rescaled critical integral with the
+continuous initial weight follows by approximating that weight
+uniformly by step functions. For any deterministic subinterval
+of an arc, the unweighted convergence follows directly by the
+proof of Lemma~\ref{le:mass} on that subinterval, which uses
+only upper bounds on pair measure. Tightness of the total mass
+bounds the approximation error, and positivity follows by the
+minimum of the initial weight on one arc.
+The barrier bound also holds by the finite arc cover.
+For $s\ge\log 2$ all bracket and local calculations use circular
+translations and the periodized short-range kernel. If the phase
+does not agree at the identified endpoints, one can instead use
+zero extension on the interval as above and treat the two
+across-endpoint pieces separately. Their contribution at late
+and principal scales is negligible: at scale $s$ their area is
+$O(e^{-2s})$ and Cauchy--Schwarz with \eqref{eq:first} bounds
+the expected absolute bracket density there on $E_b$ by
+$C_b e^{-3s/2}/\sqrt{1+s}$. The same bounds suffice if the endpoint pieces are separated
+for integer frequencies as well.
+For early scales with any frequency, the half-wavelength
+estimate on the line still applies to the kernel supported
+near $0,1,-1$ in the difference variable. Its scaled $L^1$
+translation bound is unchanged up to a constant by summing
+three translates. For $s<\log 2$ use a Lipschitz extension of
+$k(e^s\operatorname{dist}_{\rm circ}(0,\cdot))$ from $[-1,1]$
+to a fixed compact interval, with uniformly bounded norm and
+Lipschitz constant. These estimates give the same limits.
+
+\begin{thebibliography}{3}
+\bibitem{AH}
+L.-P. Arguin and J. Hamdan.
+\emph{On the Fourier coefficients of critical Gaussian multiplicative
+chaos}. \href{https://arxiv.org/abs/2510.24424}{arXiv:2510.24424}
+(2025), Conjecture 1.4 and Section 2.1.
+\bibitem{DRSV}
+B. Duplantier, R. Rhodes, S. Sheffield and V. Vargas.
+Critical Gaussian multiplicative chaos: convergence of the derivative
+martingale. \emph{Ann. Probab.} 42 (2014), 1769--1808.
+\bibitem{Lacoin}
+H. Lacoin. Critical Gaussian multiplicative chaos revisited.
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 60 (2024), 2328--2351.
+\end{thebibliography}
+\end{document}
