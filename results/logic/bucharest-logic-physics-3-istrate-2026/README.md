@@ -1,0 +1,30 @@
+# LOGIC_PHYSICS-3: Open problem 1
+
+**Status: PARTIAL**
+
+Source: Gabriel Istrate, Cosmin Bonchiş, Mircea Marin, *Interactive Particle Systems on Hypergraphs, Drift Analysis and the WalkSAT Algorithm* (2026), [arXiv:1909.12353](https://arxiv.org/abs/1909.12353). Field: Logic / Proof Mining / Optimization.
+
+## Statement
+
+Text as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> Open problem 1. What is the complexity of deciding the following problem: Given connected hypergraph H and two configurations w1 , w2 of an annihilating random walk on H , is w2 is reachable (recurrent) from w1 ?
+
+## Result
+
+Graph case settled: on a connected graph, w2 is reachable from w1 iff w2 = w1, or w1 != 0, |w2| <= |w1| and |w2| = |w1| mod 2 (slides of unlabelled particles connect all configurations of equal size; adjacent pairs annihilate), so reachability on graphs is decidable in linear time. For hypergraphs: complement duality (w1 =>* w2 iff complement(w2) =>* complement(w1)); in random hypergraphs with all edges of size >= 3 the coset condition plus w1 != 0, w2 != all-ones decided reachability in every tested case, but the paper's sunflower example shows small closed sets from degree-one vertices. General hypergraph complexity remains open.
+
+## Files
+
+* [`paper.pdf`](paper.pdf): the note with the full argument.
+* [`paper.md`](paper.md): the same note in Markdown.
+* [`paper.tex`](paper.tex): LaTeX source.
+* [`code/`](code/): scripts for the computations.
+
+## Replay
+
+Run from this folder:
+
+```bash
+cd code && python3 -I graph_check.py && python3 -I hyp.py 7 400 8
+```
