@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Zd}{\mathbb Z^d}
+\allowdisplaybreaks
+\title{Cutoff for the small-world torus in the long-range regime\\
+\large The conjecture on page 2 of Baran, Hermon, \v{S}arkovi\'c, Sly and Sousi}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $d\ge3$ and $0\le r<d$ be fixed. Add independent undirected
+edges to the discrete torus of side $n$, with probabilities proportional
+to distance to the power $-r$ and mean added degree one. The simple
+random walk has worst-start cutoff at $d\log n/h_d$, where $h_d>0$ is
+the entropy rate of the walk on a tree of copies of $\Zd$ with Poisson
+attachments. The location is independent of $r$ in this range. The
+proof uses a comparison of two walks after discarding paths that
+inspect a short added edge. A short preliminary exploration and
+concentration on the remaining independent edges give a simultaneous
+bound over starts.
+\end{abstract}
+
+\section{Model and result}
+Write $N=n^d$, $V=(\mathbb Z/n\mathbb Z)^d$ and let $|x-y|$ be
+nearest-neighbor graph distance on $V$. In addition to the lattice
+edges, include each unordered pair of distinct vertices independently
+with probability
+\[
+ p_{xy}=Z_n |x-y|^{-r},\qquad \sum_{y\ne x}p_{xy}=1 .
+\]
+Keep parallel edges. Write $G$ for the resulting graph, $D_x$
+for the degree, $P$ for the discrete-time walk which chooses an
+incident edge uniformly and $\pi(x)=D_x/\sum_z D_z$.
+This is Definition 1.1 of \cite{source}. Put
+\[
+ d_G(t)=\max_x\|P^t(x,\cdot)-\pi\|_{\TV},\qquad
+ t_n(\delta)=\inf\{t:d_G(t)\le\delta\}.
+\]
+All logarithms are natural. Constants may depend on $d,r$.
+
+\begin{theorem}\label{th:main}
+For fixed $d\ge3$, $0\le r<d$, there is a constant
+$0<h_d<\infty$ specified in Section~\ref{sec:tree} such that
+for every fixed $0<\delta<1$,
+\[
+ \frac{t_n(\delta)}{\log N}\ \xrightarrow{\Pp}\ \frac{1}{h_d}.
+\]
+In particular the conjecture in the introduction of \cite{source}
+holds, including the ratio limit for complementary errors.
+\end{theorem}
+
+Two features of the proof concern scales. A spectral estimate gives
+smoothing in $o(\log N)$ steps from a density bounded by a fixed
+power of $\log N$. To reach that scale, the error in an estimate
+for a meeting of two walks must be much smaller than the error
+needed for a single path. The path restriction in
+Section~\ref{sec:transfer} makes the former error at most a power
+of $\log N$ divided by $N$.
+
+Put $a=1-r/d>0$. Counting lattice shells, or summing on dyadic
+annuli, gives $Z_n\asymp n^{r-d}$ and
+\begin{equation}\label{eq:p}
+ c/N\le p_{xy}\le C N^{-a},\qquad
+ \sum_{y\in U\setminus\{x\}}p_{xy}\le C(|U|/N)^a .
+\end{equation}
+For the second inequality one can sum up to radius
+$\lceil |U|^{1/d}\rceil$ and use the probability at that radius
+for the remaining terms.
+
+\section{A spectral estimate with a small exceptional probability}
+\begin{lemma}\label{le:spec}
+Except on an event of probability at most $N^{-10}$ for large $N$,
+\[
+ \max_x D_x\le\log N,\quad \sum_xD_x\le C N,\quad
+ \max_{\lambda\ne1}|\lambda(P)|\le 1-c_1(\log N)^{-2/d}.
+\]
+Here the maximum ranges over the nonconstant eigenvalues.
+\end{lemma}
+
+\begin{proof}
+The first two bounds follow from the exponential moment bound for
+a sum of independent indicators. We also claim that the added edges
+can be oriented with outdegree at most a constant $2K$. In fact, by
+\eqref{eq:p} the expected number of added edges inside any fixed
+$k$-set is at most $Ck(k/N)^a$. The probability that some such set
+spans at least $Kk$ is at most
+\[
+ \left[\frac{eN}{k}\left(\frac{eC}{K}(k/N)^a\right)^K\right]^k .
+\]
+Choose $K$ so the bracket is at most $e^{-1}(k/N)^{30}$. The sum
+is $o(N^{-10})$ by splitting at $\sqrt N$. Delete a vertex of
+degree at most $2K$ in the remaining added graph successively, and
+orient edges toward later vertices.
+
+Use the double cover with vertices $(x,+),(x,-)$, each edge $xy$
+giving both opposite-sign edges. We prove a Poincar\'e inequality
+on this cover. The subspace of equal values on the two lifts of
+each vertex carries $P$ and that of opposite values carries $-P$.
+Hence the ordinary gap on the cover controls the absolute gap on $G$.
+
+By \eqref{eq:p} the added graph contains, by independent thinning,
+an independent-edge graph of probability $c/N$ on every pair. With
+failure probability exponentially small in $N$, the latter contains
+a matching of size $m=\lfloor\alpha N\rfloor$ for some fixed
+$\alpha>0$. Otherwise the complement of the vertices of a maximal
+matching contains an independent set of size $N-2m$. The union bound
+$\binom N{2m}(1-c/N)^{\binom{N-2m}{2}}$ suffices for small $\alpha$.
+Select uniformly among matchings of this size when possible.
+Conditional on existence this is a uniform partial matching on $V$
+by permutation symmetry.
+
+Partition the original torus into boxes of side lengths between
+$b=\lceil(C_0\log N)^{1/d}\rceil$ and $2b$ by partitioning each
+coordinate interval. In the cover the internal lattice edges of
+each box, using no wrap edges, give two disjoint copies of a grid
+box, by parity within the box. Call these copies cells. Each cell
+contains one lift of each vertex of its box.
+
+With failure probability $o(N^{-10})$, every union $U$ of cells
+of size $s\le N$ has at least $c_2 s$ lifted matching edges leaving
+it. To see this, write $s_+,s_-$ for the two sign counts in $U$.
+The expected boundary size for the uniform matching is at least
+\[
+ \frac{2m}{N}\left(s-\frac{2s_+s_-}{N-1}\right)\ge c_3 s .
+\]
+Reveal partners or unmatched status for the at most $s$ base
+vertices represented in $U$, skipping settled vertices. The
+conditional expectation martingale has bounded increments. For
+two different partners, interchange their labels in the unexposed
+matching. To couple a specified partner with unmatched status,
+in the latter case choose a uniformly random remaining matched pair
+with a uniformly chosen orientation and match the current vertex
+to its first endpoint, leaving its second endpoint unmatched.
+This gives a uniform partner by symmetry; for a specified partner
+interchange the resulting partner label with the specified label.
+These couplings change only a bounded number of edges. Thus Azuma's
+inequality gives failure probability $\exp(-c_4s)$ for a fixed union.
+There are at most $(2N)^j$ unions of $j$ cells and $s\ge jb^d$.
+Choose $C_0$ sufficiently large. This proves the assertion, and
+therefore with this probability a suitable matching exists in $G$.
+
+For a real function $f$ on the cover let $g$ be its cell averages
+and $\bar f$ its unweighted mean. Within each grid, averaging squared
+differences over pairs of points gives
+\[
+ \sum (f-g)^2\le C_d b^2 \sum_{\text{lattice edges }uv}(f_u-f_v)^2 .
+\]
+Indeed change one coordinate at a time between two independent
+uniform points and apply Cauchy--Schwarz and the interval path
+bound in each coordinate. On cell-constant functions the matching
+expansion gives
+\[
+ \sum (g-\bar f)^2\le C\sum_{\text{lifted matching }uv}(g_u-g_v)^2 .
+\]
+For a direct proof subtract a median of $g$ and take either the
+positive or negative part $w$. Integrating the boundary bound on
+the superlevel sets of $w^2$ gives $c_2\sum w^2\le\sum|w_u^2-w_v^2|$
+on matching edges. Use Cauchy--Schwarz and matching degree at most
+one, add the two estimates and minimize over constants. Replacing
+$g$ by $f$ on those edges costs at most a constant times $\sum(f-g)^2$
+in addition to their energy. Thus $\sum(f-\bar f)^2$ is bounded
+by $Cb^2$ times the full energy.
+
+Finally orient the added edges on both lifts as above. For $z=f-\bar f$
+charge $z_v^2$ at the head of each oriented edge $uv$ to
+$2z_u^2+2(z_u-z_v)^2$. Bounded outdegree gives
+\[
+ \sum_v D_v z_v^2\le C\sum_v z_v^2+2\sum_{uv}(z_u-z_v)^2 ,
+\]
+where the lifted degree is denoted by the same letter. Minimizing
+the weighted left side over the centering constant yields the
+claimed gap by the variational principle.
+\end{proof}
+
+Denote this good event by $\mathcal G$. Fix
+\[
+ 2/d<\beta<1,\qquad S=\lceil(\log N)^\beta\rceil .
+\]
+On $\mathcal G$ the $L^2(\pi)$ contraction after $S$ steps on
+mean-zero functions is at most
+\[
+ \eta_N=\exp(-c_1 S/(\log N)^{2/d}).
+\]
+This is smaller than every inverse power of $\log N$.
+In particular, reversibility gives
+\begin{equation}\label{eq:point}
+ P^S(x,y)\le\pi(y)+\eta_N\sqrt{\pi(y)/\pi(x)} .
+\end{equation}
+This bounds the probability of being in any set of size at most
+a fixed power of $\log N$ by $o(1)$, uniformly in the initial state.
+\section{Entropy and hitting probabilities on the infinite graph}
+\label{sec:tree}
+
+Start with a copy of $\Zd$, rooted at $o=0$. At each vertex attach
+a Poisson number of mean one of new copies of $\Zd$, each by one
+edge to its origin. Repeat independently at every vertex of the
+new copies, in addition to the edge to the previous copy. Denote
+the rooted graph by $\T$ and its law by $\mathsf Q$. The added
+edges are called bridges. Forget which copy was first when moving
+the root, retaining the coordinate directions within the copies.
+One may label the vertices by independent continuous marks to
+distinguish them. Write $p_\T^t(x,y)$ for the walk probabilities
+and $F(x,y)$ for the probability of ever hitting $y$ from $x$,
+including time zero, conditional on $\T$.
+
+\paragraph{Stationary law.}
+Bias $\mathsf Q$ by $D_o/(2d+1)$ to get $\mathsf Q_*$. Under this
+law the graph seen from the walker is stationary and reversible.
+Indeed the joint measure of graph and first oriented edge integrates
+the sum over neighbors under $\mathsf Q$, divided by $2d+1$.
+For lattice edges symmetry follows by translating the root.
+For bridges, summing over children adds one distinguished child
+to an ordinary Poisson collection, by $k\Pp(\mathrm{Poi}(1)=k)
+=\Pp(\mathrm{Poi}(1)=k-1)$. Deleting the distinguished bridge
+then leaves independent copies of law $\mathsf Q$ at its two ends.
+This proves reversal symmetry.
+
+The stationary path with its environment is ergodic under the
+one-step shift. In detail, for a shift-invariant event on the
+one-sided path let $u$ be its probability given the initial rooted
+environment. The conditional probabilities given the environment
+and the walk up to step $i$ are $u$ at the successive roots.
+This bounded martingale is stationary, hence constant along the
+walk by its second moments. Therefore $u$ agrees at every lattice
+neighbor almost surely. Under the equivalent law $\mathsf Q$, the
+decorations of the initial lattice sites, including the entire
+attached graphs and marks, are independent and identically distributed.
+Ergodicity of their translation action makes $u$ constant, and
+martingale convergence proves the assertion. The stationary
+two-sided extension is ergodic as well: an invariant event can be
+approximated by events depending on finite time intervals, and
+shifting the approximations forward makes it measurable in the
+one-sided future up to null sets.
+
+For the walk $(X_i)$ set
+\[
+ I_{i,j}=-\log p_\T^{j-i}(X_i,X_j),\qquad Z_i=\log D_{X_i}.
+\]
+The triangle inequality $I_{i,k}\le I_{i,j}+I_{j,k}$ follows by
+using the intermediate position. We have $0\le I_{i,j}\le
+\sum_{s=i}^{j-1}Z_s$, with $Z_0$ integrable under $\mathsf Q_*$.
+Kingman's subadditive ergodic theorem gives
+\begin{equation}\label{eq:h}
+ \frac{I_{0,t}}t\longrightarrow h_d=
+ \inf_{k\ge1}\frac1k\E_* I_{0,k}
+ \quad\text{almost surely and in }L^1 .
+\end{equation}
+Here and below expectations involving a walk include its randomness.
+The almost sure assertion also holds for $\mathsf Q$.
+
+\paragraph{Uniform transience estimates.}
+Let $e>0$ denote the probability that a simple walk on $\Zd$
+never returns after departure. Its probability of ever hitting
+a fixed point from distance $l$ tends uniformly to zero as
+$l\to\infty$. For example, the Green function is the sequence of
+Fourier coefficients of
+$(1-d^{-1}\sum_{j=1}^d\cos\theta_j)^{-1}$. This follows by first
+using a geometric discount and then dominated convergence, since
+the singularity at zero is integrable for $d\ge3$. The Green
+function is finite and its coefficients tend to zero.
+Within a copy, the walk with returning bridge excursions erased
+takes ordinary lattice steps up to a possible permanent departure:
+the lattice direction on each such step is uniform. Thus its
+within-copy hitting probabilities are bounded above by those on
+the lattice, for paths up to their first visit to the specified
+point. An excursion through any bridge can only return by that
+same bridge.
+
+Starting on one side of a specified bridge, the chance of crossing
+to the other side is at most
+\begin{equation}\label{eq:q}
+ q=(1+2d e)^{-1}<1.
+\end{equation}
+In fact at its endpoint the probability of taking it immediately
+is $1/D$, and the probability of taking a lattice step and never
+returning is at least $2d e/D$. Restart on returns. The same
+bound holds if the bridge is replaced by a single killing edge.
+More generally there are deterministic numbers $\epsilon_l\to0$
+such that
+\begin{equation}\label{eq:far}
+ \operatorname{dist}_\T(x,y)\ge l\ \Longrightarrow\
+ F(x,y)\le\epsilon_l .
+\end{equation}
+The route between the copies requires crossing $j$ specified
+bridges in order. If $j\ge\sqrt l$, use $q^j$. Otherwise some
+lattice leg has length at least $(l-j)/(j+1)$, and use the lattice
+hitting bound on that leg. This argument also applies within any
+one copy.
+
+\paragraph{Positivity and the information in a hit.}
+Count the net depth $H_t$ of the terminal copy from the original
+copy, using the tree of copies. Every bridge traversal away from
+the root has conditional probability at most $q$ of being cancelled
+by a later return. Every traversal toward the root cancels a
+distinct earlier outward move. Thus
+\[
+ \E_* H_t\ge (1-q)\E_*\#\{\text{outward moves by }t\}
+ \ge \frac{(1-q)t}{2(2d+1)} ,
+\]
+using stationarity and the bridge frequency $1/(2d+1)$.
+Since $p_\T^t(o,X_t)\le F(o,X_t)\le q^{H_t}$, this proves
+$h_d>0$ by \eqref{eq:h}.
+
+For each fixed graph, the expected number of distinct copies at
+a given depth ever visited is at most $1/(1-q)$. After visiting a
+new copy at that depth, visiting another requires going back across
+its parent bridge, with probability at most $q$. The root depth is
+immediate. In each copy the graph ball of radius $t$ about $o$
+contains at most $(2t+1)^d$ vertices. Counting distinct hits gives
+\[
+ \sum_{\operatorname{dist}_\T(o,z)\le t} F(o,z)
+ \le (t+1)(2t+1)^d/(1-q).
+\]
+The conditional expectation of $F(o,X_t)/p_\T^t(o,X_t)$ is at
+most this quantity. By Markov's inequality and \eqref{eq:h},
+\begin{equation}\label{eq:hit}
+ -t^{-1}\log F(o,X_t)\longrightarrow h_d
+ \quad\text{in probability}.
+\end{equation}
+
+\paragraph{An upper estimate determined near a single trajectory.}
+The next estimate ensures that a restriction on one trajectory
+can be tested without exposing the full graph. For $R\ge2$ let
+$F_R^+(x,y)=1$ if the distance is more than $R/2$. Otherwise set
+\[
+ F_R^+(x,y)=\min\left(1,\,
+ \Pp_x^\T\{\text{hit }y\text{ before exiting }B_\T(x,R)\}
+             +\epsilon_{\lfloor R/2\rfloor}\right).
+\]
+The rows in the ball determine this quantity. By \eqref{eq:far}
+and the strong Markov property it is at least $F(x,y)$ and, in
+the second case, at most $F(x,y)+\epsilon_{\lfloor R/2\rfloor}$.
+
+Let $b_0=o,b_1,\ldots,b_j$ be the successive entry vertices on
+the unique route of copies from the root to the terminal copy,
+and $b_{j+1}=X_t$. Then
+\[
+ F(o,X_t)=\prod_{i=0}^j F(b_i,b_{i+1}),\qquad
+ W_R=\prod_{i=0}^j F_R^+(b_i,b_{i+1})\ge F(o,X_t).
+\]
+The factorization follows by stopping on the required first
+entries. All the centers $b_i$ are visited on the path.
+\begin{lemma}\label{le:local}
+As $t\to\infty$ and $R\to\infty$ at any rates,
+$-t^{-1}\log W_R\to h_d$ in probability under $\mathsf Q$.
+\end{lemma}
+
+\begin{proof}
+Work first with the stationary two-sided walk. An arrival across
+a bridge used exactly once on the entire two-sided path has
+positive probability at each time. Indeed, given the environment
+and the oriented bridge step, the past and future are independent
+walks from its ends by reversibility, and each avoids crossing
+it with probability at least $1-q$. By ergodicity these arrivals
+occur infinitely often in both directions.
+
+Within $[0,t]$, split at the last crossings toward the terminal
+copy of each of the $j$ required bridges, using their arrival times.
+This gives intervals $[s_i,s_{i+1})$ of step indices with
+$X_{s_i}=b_i$, $s_0=0$, $s_{j+1}=t$, allowing an empty last
+interval. Every arrival just described in $(0,t]$ is a split
+point or the end. On each interval the loss
+$\log(F_R^+/F)$ is bounded by the sum of $Z_k$ over the interval,
+by following the actual path. For intervals longer than $L$, with
+$m=\lfloor L/2\rfloor$, every step index $k$ has no such arrival
+in at least one of $[k-m+1,k]$ and $[k+1,k+m]$. Consequently the
+expected total loss on long intervals divided by $t$ tends to
+zero uniformly in $t$ as $L\to\infty$, by stationarity and dominated
+convergence with integrable bound $Z_0$.
+
+For fixed $L$, the same normalized bound on intervals of length
+at most $L$ containing a departure of degree greater than $A$ is
+at most $\E_*[Z_0\one_{\{\max_{|i|\le L}D_{X_i}>A\}}]$, tending
+to zero with $A\to\infty$. On the remaining intervals
+$F\ge A^{-L}$ and for $R\ge2L$ the loss per interval is at most
+$A^L\epsilon_{\lfloor R/2\rfloor}$. Take $L$, then $A$, then $R$
+large. This proves $\log(W_R/F(o,X_t))=o_{\Pp}(t)$, which gives
+the claim by \eqref{eq:hit}. The density of $\mathsf Q$ relative
+to $\mathsf Q_*$ is bounded, so the conclusion transfers.
+\end{proof}
+\section{Transfer to the torus}\label{sec:transfer}
+
+Let
+\[
+ t_*=\frac{\log N}{h_d},\quad T=\lceil 4t_*+\log N\rceil,\quad
+ R=\max(2,\lfloor\log\log\log N\rfloor),\quad M=(\log N)^3 .
+\]
+Integer thresholds are rounded down when necessary. We expose a
+row by determining all added edges incident to a vertex. The other
+pairs, those with neither end queried, remain independent with
+their original probabilities. This holds after adaptive choices
+based on the revealed information and independent walk decisions.
+
+Consider either the unexposed graph from a fixed vertex $y$, or
+the following entrance experiment. At most $(\log N)^{20}$ vertices
+in total are queried vertices or their added neighbors. Denote
+this protected set by $A$. The starting vertex $y$ is an unqueried
+vertex with exactly one known added edge to a queried vertex.
+It is at torus distance greater than $10T$ from $A\setminus\{y\}$.
+Kill the walk on using the known edge at $y$, in either direction.
+In the infinite model add a killing edge at $o$ in this experiment.
+On paths avoiding that edge, the walk measure on the infinite
+model is dominated by that of the ordinary walk on $\T$, since
+each departure at $o$ has the larger denominator $D_o+1$.
+Compute $W_R$ on the ordinary graph with that edge removed.
+In the unexposed experiment put $A=\varnothing$ and do not kill.
+
+Here and subsequently a conditional statement for the entrance
+experiment is uniform over the allowed data. Probability or
+expectation over completions always means the product law on the
+unqueried pairs.
+
+\paragraph{One-path comparison.}
+For a trajectory of length at most $T$, expose the departure rows
+as needed and also the rows in the radius $R$ balls of the visited
+vertices, ignoring the killing edge when forming the balls.
+If killed, stop the exploration there. Count all queried sites
+and discovered neighbors in this additional exploration, stopping
+if their number exceeds $M$. A successful comparison identifies
+each visited lattice copy with a translate modulo $n$ whose origin
+is its entry vertex, starting at $y$. Ordinary steps are translations
+by coordinate vectors. Each new added edge leads to a new copy;
+the reverse traversal returns to the previous copy. Previously
+seen edges and sites keep their identifications.
+
+For precision, in the infinite experiment give each new bridge
+from a site at torus label $u$ an independent destination label
+$v$ with probabilities $p_{uv}$. The attached copy uses $v$ as
+origin. All ball queries away from an entry are performed by
+ordinary graph exploration from the walk, so all sites lie within
+lattice distance $T+R+1\le 2T$ of the origin of their own copy.
+The same is true of the discovered neighbors. Stop for contact
+if a new origin is within $5T$ of an earlier origin, including
+$y$, or of $A\setminus\{y\}$. This includes contacts among new
+origins in a single row. The entry $y$ is already separated.
+Without such a contact the translated pieces are disjoint, and
+coordinates within one piece do not wrap onto one another. A
+known added edge to a queried site is then just the edge to the
+parent at an entry, or an edge already in the exploration.
+In particular the balls used to evaluate the factors are actual
+balls in the explored tree of copies. Their rows give all
+transition probabilities up to exit. All these conditions can
+also be tested by the individual finite path exploration, using
+the translations and the recorded incidences.
+
+The following estimates justify that this works with probability
+$1-o(1)$ for one path.
+\begin{itemize}
+\item In the ordinary infinite experiment the expected size of
+the radius $R+1$ neighborhood of the path is at most
+$C(T+1)C_d^{R+1}$, by bounded density relative to the stationary
+law and stationarity. To bound one ball, count simple paths from
+the root. Each new bridge goes to a child on such a path and
+the mean number of children at each fresh site is one. There
+are at most $2d$ lattice choices per step. Under the degree bias
+at the root the mean there increases by at most one, by the
+Poisson identity. Summation gives the stated exponential bound.
+Thus exceeding $M$ costs $o(1)$ by Markov's inequality. A
+killed path can be coupled to a prefix of the ordinary walk by
+a killing decision on departures from the root.
+\item At a new row $u$, the Poisson collection of children with
+these marks gives independent Poisson counts of means $p_{uv}$.
+Compared with the Bernoulli row on still available pairs, the
+probability of a mismatch in a coupling is bounded by
+\[
+ C\sum_v p_{uv}^2+\sum_{v\text{ already queried}}p_{uv}.
+\]
+Indeed a Poisson variable of small mean $p$ differs in total
+variation from a Bernoulli of parameter $p$ by $O(p^2)$. The
+known parent, when present, is separate from the children.
+By \eqref{eq:p} the sum of mismatch probabilities over the
+budget is $o(1)$.
+\item Each new mark has probability at most
+$C N^{-a} (|A|+M+1) T^d$ of a contact by \eqref{eq:p}, so
+the total is $o(1)$. Also put
+\[
+ L_0=n/(\log N)^u,\qquad u=20/(d-r).
+\]
+The probability of a mark of length less than $L_0$ is
+$O((\log N)^{-20})$ by \eqref{eq:p}. We may discard paths
+that inspect any such new edge, with loss $o(1)$.
+\end{itemize}
+These estimates apply to the unexposed and entrance experiments.
+In particular in the latter, by \eqref{eq:q}, the probability of
+killing by any time at most $T$ is at most $q+o(1)$. The
+probability of killing after $S$ but by $T$ is $o(1)$: the
+infinite killing time has vanishing probability of being finite
+and greater than $S$.
+
+\paragraph{Lower bound at a fixed start.}
+Fix $0<\theta<1/2$ and let $t=\lfloor(1-\theta)t_*\rfloor$.
+For any $\epsilon>0$ the ordinary infinite path, with probability
+tending to one, has a partition into short time intervals on
+which the sum of the $I_{i,j}$ is at most $(h_d+\epsilon)t$.
+Indeed choose a fixed $k$ with $\E_* I_{0,k}/k<h_d+\epsilon/2$.
+Use blocks of length $k$ with an initial and a final remainder,
+averaging over the $k$ initial offsets. The contribution from
+full blocks in this average is
+$k^{-1}\sum_{i=0}^{t-k} I_{i,i+k}$. Divided by $t$ it converges
+to $\E_* I_{0,k}/k$ by the ergodic theorem. The remainders cost
+at most the sum of $Z_i$ over the first and last $k$ indices,
+which is $o_{\Pp}(t)$ by stationarity. At least one offset
+works. The assertion transfers to $\mathsf Q$ by bounded density.
+
+In the one-path comparison with no pre-exposure, all these
+block probabilities are available for large $n$ since $R\ge k$.
+Following the corresponding succession of endpoints in $G$ gives
+\[
+ P^t(y,X_t)\ge \exp(-(h_d+\epsilon)t)
+\]
+with joint probability $1-o(1)$. Choose $\epsilon$ so the right
+side is at least $N^{-1+\theta/2}$. With high probability the
+set of atoms of $P^t(y,\cdot)$ at least that large carries mass
+$1-o(1)$, by averaging. This set has at most $N^{1-\theta/2}$
+vertices and stationary mass $o(1)$ on $\mathcal G$. This proves
+$d_G(t)\to1$ in probability.
+
+\paragraph{An inverse-volume estimate for the upper bound.}
+For a subprobability $\nu$ on $V$ put
+\[
+ \Ecal_B(\nu)=\sum_{x\in V}(\nu(x)-B/N)_+
+ =\sup_{U\subset V}\{\nu(U)-B|U|/N\}.
+\]
+Put $b_0'=60+d+\lceil ur\rceil$ and $B=(\log N)^{b_0'}$.
+\begin{lemma}\label{le:entrance}
+In the entrance experiment let $\nu_G$ be the endpoint
+subprobability of the walk surviving to time $t$ in a fixed
+completion. Uniformly for $(1+\theta)t_*\le t\le T$,
+\[
+ \E\,\Ecal_B(\nu_G)=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Trim each path separately by discarding it on exceeding the
+budget, a contact, or inspection of a new edge shorter than
+$L_0$, as in the one-path comparison. On surviving paths also
+require $W_R\le N^{-1-\theta/2}$, computed in the explored
+copies. The actual sequence of traversed bridges, cancelling
+opposite traversals on the tree of copies, determines the
+successive required entries. Each factor is available from the
+balls. By Lemma~\ref{le:local}, domination of surviving paths and
+the one-path comparison, the expected mass removed from $\nu_G$
+is $o(1)$. Denote the retained law by $\nu_G^0$.
+
+The expectation of $\sum_x\nu_G^0(x)^2$ is the probability that
+two independent walks conditional on the same completion are
+both retained and meet at their terminal time. Explore the two
+records consecutively, keeping the information learned in the
+first exploration when exposing the second. The tests for each
+individual path use only its own record. The union needs at
+most $2M$ sites and neighbors on the event in question.
+The probability of a contact in this joint exploration, with
+both paths retained, is at most
+\begin{equation}\label{eq:contact}
+ C M (|A|+2M+1)T^d\,\frac{(\log N)^{ur}}{N}.
+\end{equation}
+Indeed, up to the first contact each new row has independent
+Bernoulli additions on available pairs. Each new present pair
+must have length at least $L_0$, hence has parameter at most
+$C(\log N)^{ur}/N$. For contacts with earlier origins and
+protected sites, sum this bound on their $5T$ neighborhoods
+over the rows. For two new origins in one row sum the products
+of their probabilities, using $\sum_v p_{uv}=1$ for the first
+and the neighborhood bound for the other. Previously exposed
+edges are simply reused. Disjoint translated pieces ensure that
+before the first contact no queried site in one piece can be
+mistaken for a site of another. This proves \eqref{eq:contact}.
+
+On the joint records without contact, compare their law
+\emph{multiplicatively} with that of two independent walks given
+one marked infinite graph. For a newly queried row let $J$ be
+the previously queried sites, including the initial queries,
+and $U$ its unordered set of new neighbors. With $p_{uu}=0$ the
+ratio of the finite row probability to the Poisson probability
+of exactly the distinct marks $U$ is
+\[
+ \frac{\prod_{v\in U}p_{uv}
+       \prod_{v\notin J\cup U}(1-p_{uv})}
+      {e^{-1}\prod_{v\in U}p_{uv}}
+ \le \exp\left(\sum_{v\in J\cup U}p_{uv}\right).
+\]
+Previously known edges have already been accounted for. The
+product over all the new rows is at most
+$\exp(CM((\log N)^{20}+4M)N^{-a})=1+o(1)$.
+Transition choices have the same probabilities. This comparison
+can be made with a deterministic query order and destination
+labels in sorted order. Given the marked tree and the two paths
+the explored records are determined. Conversely the union record
+without contact specifies the corresponding cylinder of the
+marked tree exploration, with no restriction on unqueried
+offspring. This includes shared portions of the two records.
+Thus summing the row comparison introduces no extra multiplicity.
+
+In the infinite experiment, conditional on the graph, marks and
+first retained trajectory, the probability for the second walk
+to hit its terminal vertex is at most $F(o,X_t)\le W_R$, using
+the ordinary graph with killing removed. Equality of endpoint
+labels on the contact-free union implies equality of the vertices
+in that graph. Therefore
+\[
+ \E\sum_x\nu_G^0(x)^2
+ \le (1+o(1))N^{-1-\theta/2}
+      +O((\log N)^{25+d+ur}/N).
+\]
+The excess is bounded by the mass removed plus
+$(N/B)\sum_x\nu_G^0(x)^2$. This proves the lemma.
+\end{proof}
+\section{Starting in a previously exposed region}
+
+The following step allows a vertex to be chosen using the
+preliminary exploration. The price is time $o(\log N)$.
+Let $t_1=\lceil(1+2\theta)t_*\rceil$ and $B'=(\log N)B$.
+
+\begin{lemma}\label{le:partial}
+Suppose an initial row exposure has at most $(\log N)^{16}$
+queried vertices and added neighbors in total, and the conditional
+probability of $\mathcal G^c$ is at most $N^{-3}$. Then uniformly
+in these data and the starting point $z$,
+\[
+ \E\big[\Ecal_{B'}(P^{t_1}(z,\cdot))\mid
+       \text{initial exposure}\big]=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a positive integer $k$. We describe up to $k$ attempts along
+one walk, revealing departure rows as needed. At the start of an
+attempt record the current queried vertices and all their added
+neighbors as $A_0$, and also record the current position $w$.
+Look for the first traversal of an added edge that was unknown
+at the start of this attempt. Allow $S$ steps for this search.
+The edge may have been revealed earlier in the same attempt.
+Use the arrival as an entrance as in Section~\ref{sec:transfer}.
+If any size or separation condition for an entrance fails, or
+if the search times out, abandon the path as an error. For a
+valid entrance, follow the walk until it returns across this
+edge or reaches time $t_1$. No return by $t_1$ is a success.
+On a return within $S$ steps after entrance start another
+attempt if available. A later return by $t_1$ is an error.
+Every attempted entrance thus takes place by time $2kS$, and
+the remaining time belongs to $[(1+\theta)t_*,T]$ for large $N$.
+
+Here are bounds for the errors. Throughout a fixed number of
+attempts up to the last entrance, at most $2kS$ extra rows are
+needed. On $\mathcal G$ all enlarged protected sets have size
+less than $(\log N)^{20}$. We may abort on exceeding this bound
+at cost at most $N^{-3}$ under the initial conditional law.
+If a search times out, the position after $S$ more steps lies
+within lattice distance $S$ of $A_0\cup\{w\}$, since only lattice
+edges and added edges known at the start of the attempt have
+been used. This is a set of size bounded by a fixed power of
+$\log N$. For each fixed completion in $\mathcal G$, conditional
+on the past of the walk at the beginning of that attempt,
+\eqref{eq:point} bounds this probability by $o(1)$. This use
+of the spectral estimate does not condition the unexplored
+edges on a successful search.
+
+During the search every departure site is within distance $S$
+of $A_0\cup\{w\}$. With probability $1-o(1)$ all newly reported
+added neighbors on unqueried pairs are farther than $20T$ from
+this set and from one another. Indeed this follows by summing
+\eqref{eq:p} over the corresponding neighborhoods for at most
+$S$ rows, up to the size cap; for a single row use also the
+product bound for two neighbors as in \eqref{eq:contact}.
+This estimate uses the original conditional product law.
+On this separation event the first traversal in question goes
+from a search site to one of the remote neighbors, which has
+just one known incident added edge and has not been queried.
+Thus the entrance conditions hold, even if the departure row
+was queried earlier during the search.
+
+Condition on all the history up to each valid entrance. The
+remaining pairs have the product law, because the history
+uses only the queried rows and the walk decisions. The
+one-path comparison shows that the probability of return by
+the end is at most $q+o(1)$, and that of a late return is
+$o(1)$. Summing errors for fixed $k$ and iterating the first
+bound shows that the total expected mass of paths without
+a success is at most $q^k+o(1)$.
+
+For clarity, the successful pieces are used as subprobabilities,
+without conditioning the walk on future success. For each fixed
+completion and each valid entrance history let $w_i$ be the
+probability of reaching that history and $\nu_i$ the remaining
+endpoint law killed on the return edge. This notation indexes
+all possible histories in the $k$ attempts. The successful law
+is $\sum_i w_i\nu_i$ and $\sum_i w_i\le k$. Thus its excess at
+$kB$ is at most $\sum_i w_i\Ecal_B(\nu_i)$ by the supremum
+formula. On averaging, each attempt contributes $o(1)$ by
+conditioning at its entrance and applying Lemma~\ref{le:entrance}.
+The other paths cost at most their mass. Since $B'\ge kB$
+eventually, the limsup is at most $q^k$ for every fixed $k$.
+\end{proof}
+
+\section{Simultaneous control over the starting positions}
+
+We give the concentration step for independent edges explicitly
+because their inclusion probabilities vary and the degrees are
+unbounded. Let $G^e$ toggle a single undetermined edge $e$ and set
+\[
+ c_e(G)=
+ \begin{cases}
+  p_e,& e\text{ absent},\\
+  1-p_e,& e\text{ present}.
+ \end{cases}
+\]
+If a function $F$ of independent Bernoulli coordinates satisfies
+$\sum_e c_e(G)(F(G^e)-F(G))^2\le V_0$ pointwise, then
+\begin{equation}\label{eq:conc}
+ \Pp(F>\E F+s)\le \exp(-s^2/(4V_0)).
+\end{equation}
+Indeed, for $g>0$ the entropy
+$\E(g\log g)-(\E g)\log(\E g)$ is bounded by the sum of expected
+one-coordinate entropies. This tensorization follows by decomposing
+entropy into mean conditional entropy and the entropy of the
+conditional mean, then using convexity of the entropy functional
+and induction. For a single coordinate Jensen's inequality bounds
+entropy by $p(1-p)(g_1-g_0)(\log g_1-\log g_0)$. Take $g=e^{\lambda F}$
+and use $(e^u-e^v)(u-v)\le(e^u+e^v)(u-v)^2$.
+The resulting bound is $\lambda^2 V_0\E e^{\lambda F}$.
+Integrating the derivative of
+$\lambda^{-1}\log\E e^{\lambda F}$ from zero and optimizing
+the exponential tail estimate yields \eqref{eq:conc}.
+
+\paragraph{Preliminary exploration.}
+For a fixed start $x$ put $\xi=(\log N)^{-12}$. Propagate
+active walk mass from $\delta_x$ at integer times $i=0,\ldots,S$.
+At each time stop the mass on vertices with active mass at most
+$\xi$ before taking another step. Denote the stopped vector at
+time $i$ by $\nu_i$. If $i<S$, query the departure rows of the
+remaining vertices as needed, and propagate their mass one step
+by $P$. At time $S$ discard the remaining heavy mass. All the
+$\nu_i$ and their sum $\nu$ are determined by this exploration;
+$\|\nu\|_\infty\le(S+1)\xi$ and $\sum_y\nu(y)\le1$.
+For a fixed graph this procedure is a stopping rule at deterministic
+sets of sites and times. The mass still active before stopping at
+$S$ is dominated pointwise by $P^S(x,\cdot)$. On $\mathcal G$,
+\eqref{eq:point} implies that no heavy mass remains at $S$.
+
+At most $S/\xi$ rows are queried. On $\mathcal G$ these rows
+and their added neighbors contain at most $(\log N)^{16}$
+vertices in total. Also, for each start the probability that
+the conditional probability of $\mathcal G^c$ given this
+exploration exceeds $N^{-3}$ is at most $N^{-7}$, by
+Lemma~\ref{le:spec} and Markov's inequality. A union bound
+therefore gives both hypotheses of Lemma~\ref{le:partial}
+simultaneously for all starts with high probability.
+
+\paragraph{Concentration after the exploration.}
+Fix an exploration and vary only the remaining edges. Put
+\[
+ F_x(G)=\Ecal_{B'}(\nu P^{t_1}),\qquad
+ b_v=\sum_{j=0}^{t_1-1}(\nu P^j)(v).
+\]
+For explorations satisfying the two hypotheses, the conditional
+mean of $F_x$ is $o(1)$ uniformly, by Lemma~\ref{le:partial}
+and convexity, including the zero measure if needed.
+For \emph{all} completions,
+\[
+ \sum_v b_v\le t_1,\qquad
+ \max_v b_v/D_v\le t_1(S+1)\xi/(2d).
+\]
+The second inequality holds since reversibility makes the density
+relative to degree evolve by the stochastic operator $P$.
+
+Toggling an unqueried pair $e=uv$ changes the transition row at
+each of its ends $z$ by total variation at most $1/D_z$, with
+degrees measured before toggling. The bound also holds when one
+of the edges is parallel to a lattice edge. Coupling steps up to
+the first discrepancy and using the supremum formula gives
+\[
+ |F_x(G^e)-F_x(G)|\le b_u/D_u+b_v/D_v.
+\]
+At a vertex $v$ the sum of the $c_e(G)$ on incident unqueried
+pairs is at most $1+D_v$, using $\sum_{u\ne v}p_{uv}=1$ for
+the absent pairs. Consequently
+\[
+ \sum_e c_e(G)(F_x(G^e)-F_x(G))^2
+ \le C\sum_v b_v^2/D_v\le C t_1^2(S+1)\xi .
+\]
+This bound needs no conditioning on $\mathcal G$. By
+\eqref{eq:conc} the chance of exceeding the conditional mean by
+$1/\log N$ is $o(1/N)$. A union bound, including the exceptional
+explorations, proves
+\begin{equation}\label{eq:all}
+ \max_{x\in V}\Ecal_{B'}(\nu P^{t_1})=o(1)
+ \quad\text{with high probability},
+\end{equation}
+where $\nu$ is the stopped law for the indicated start.
+
+\paragraph{A common deterministic time.}
+On the simultaneous events just obtained, write
+$\sigma_i=\nu_iP^{t_1}$ and clip $\sum_i\sigma_i$ at $B'/N$
+at every vertex, reducing the contributions proportionally there.
+Let $\sigma_i'$ denote these reduced vectors. The total loss
+is $o(1)$ by \eqref{eq:all}. Since $\pi\ge c/N$ on $\mathcal G$,
+each $\sigma_i'/\pi$ has $L^2(\pi)$ norm at most $C\sqrt{B'}$.
+At time $t_1+2S$ there are $2S-i\ge S$ further steps for the
+$i$th vector. The actual law is $\sum_i\sigma_iP^{2S-i}$ by
+the stopping rule. After the reduction, contraction in $L^2(\pi)$
+bounds the sum of distances to the corresponding masses times
+$\pi$ by $C(S+1)\sqrt{B'}\eta_N=o(1)$. Restoring the lost mass
+costs $o(1)$. Hence $d_G(t_1+2S)\to0$ in probability.
+
+Together with the fixed-start lower bound and $S=o(\log N)$,
+this proves Theorem~\ref{th:main} by taking $\theta$ arbitrarily
+small. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{source}
+Z. Baran, J. Hermon, A. \v{S}arkovi\'c, A. Sly and P. Sousi,
+\emph{Random walk on the small-world network model in 3 or more
+dimensions}, \href{https://arxiv.org/abs/2609.12056v1}{arXiv:2609.12056v1}
+(2026), Definition 1.1 and the conjecture in the introduction, p.~2.
+\end{thebibliography}
+\end{document}
