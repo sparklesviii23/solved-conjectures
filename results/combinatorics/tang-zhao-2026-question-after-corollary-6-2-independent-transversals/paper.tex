@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Counting independent transversals at half the part size\\by a matching polynomial}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tang and Zhao ask if every $r$-partite graph with parts of size $n$
+and maximum degree at most $n/2$ has at least $(n/2)^r$ independent
+transversals. We prove a sufficient condition using only the numbers
+of edges between pairs of parts. It proves the bound when each
+vertex has neighbors in at most one other part, with that part
+allowed to vary from vertex to vertex. It also proves the bound when
+the graph on the parts is a pseudoforest. The unrestricted question
+remains open here.
+\end{abstract}
+
+\section{An edge count criterion}
+
+Let $G$ have $r$ parts $V_i$ of size $n$, with no edges inside a part.
+An independent transversal chooses one vertex in each part and
+contains no edge. Let $J$ have the parts as vertices and join two
+parts if at least one edge runs between them. Write
+\[
+ d=n/2,\qquad p_{ij}=|E_G(V_i,V_j)|/d^2\quad(ij\in E(J)).
+\]
+The number $d$ need not be integral. Write $N(i)$ for the neighbors
+of $i$ in $J$.
+
+\begin{theorem}\label{main}
+Suppose numbers $a_{ij}$ for the two directions of each edge of $J$
+satisfy
+\begin{equation}\label{cert}
+ 0\le a_{ij}\le1,\qquad \sum_{j\in N(i)}a_{ij}\le2,\qquad
+ p_{ij}\le a_{ij}\left(2-\sum_{k\in N(j)\setminus\{i\}}a_{jk}\right).
+\end{equation}
+The last inequality is required in both directions. The number of
+independent transversals is at least
+\[
+ d^r\prod_i\left(3-\sum_{j\in N(i)}a_{ij}\right)^{1/2}\ge d^r .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cases}
+If $\Delta(G)\le n/2$, the bound $d^r$ holds in each of the following
+cases.
+\begin{enumerate}
+\item Every vertex has all its neighbors in at most one other part.
+Different vertices of a part may use different parts.
+\item Every component of $J$ contains at most one cycle.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first case let $w_{ij}$ be the number of vertices of $V_i$ with
+neighbors in $V_j$, divided by $d$. Then $\sum_j w_{ij}\le2$ and
+$p_{ij}\le w_{ij}w_{ji}$ by counting possible pairs. The degree bound
+gives $p_{ij}\le w_{ji}$. Thus $a_{ij}=\min(1,w_{ij})$ satisfies
+\eqref{cert}, since the parenthesis on its right is at least $w_{ji}$.
+
+In the second case remove parts of degree zero or one in $J$ until
+none remain. When restored in reverse order each part offers at least
+$n-d=d$ choices, since at most one previously chosen vertex can forbid
+any choices there. It suffices to handle a union of cycles. In fact if
+$\Delta(J)\le2$, take $a_{ij}=\min(1,p_{ij})$. We have $\sum_j p_{ij}
+\le nd/d^2=2$. The parenthesis in \eqref{cert} is at least $1$, and
+also at least $p_{ij}$ by the sum bound at $j$. This proves both
+cases.
+\end{proof}
+
+The general degree assumption in the question after Corollary 6.2
+of \cite{TZ} does not imply \eqref{cert}. For example, take four parts
+of size six and put a perfect matching between each pair. The degree
+is three and each $p_{ij}=2/3$.
+Let $b$ be the least $a_{ij}$. Then
+$2/3\le b(2-2b)\le1/2$, a contradiction. This is a limitation of
+the criterion.
+
+\section{Positive ratios}
+
+For a set $S$ of vertices of $J$ and $0\le z\le1$ let
+\[
+ M_S(z)=\sum_{Q\text{ matching in }J[S]}
+       2^{|S|-2|Q|}\prod_{ij\in Q}(-z p_{ij}).
+\]
+In particular $M_\varnothing=1$. Write $S-i$ for $S\setminus\{i\}$.
+Separating matchings by the edge at $i$ gives
+\begin{equation}\label{rec}
+ M_S=2M_{S-i}-z\sum_{j\in S\cap N(i)}p_{ij}M_{S-i-j}.
+\end{equation}
+
+For $0\le z<1$ define the following quantities by iteration from zero:
+\begin{equation}\label{iter}
+ b_{ij}^{(t+1)}
+   =\frac{z p_{ij}}{2-\sum_{k\in N(j)\setminus\{i\}} b_{jk}^{(t)}}.
+\end{equation}
+The denominators stay positive. In fact \eqref{cert} bounds every
+iterate by $za_{ij}$, and the iterates increase by induction. Their
+limits $b_{ij}$ satisfy the same equations. Put
+\[
+ A_i=2-\sum_{j\in N(i)}b_{ij}\ge2(1-z)>0 .
+\]
+The limits are analytic for $|z|<1$. To check this, expand
+\eqref{iter} as a geometric series. All coefficients are nonnegative,
+increase coefficientwise and stabilize in each degree because of the
+factor $z$. At each real $0<z<1$ the sums are bounded by $za_{ij}$
+throughout the iteration. Monotone convergence thus gives a power
+series for the limit with radius at least one.
+
+For $i\in S$, induction in \eqref{rec} shows $M_S>0$ and
+\begin{equation}\label{ratio}
+ R_i(S):=\frac{M_S}{M_{S-i}}
+ \ \ge\ 2-\sum_{j\in S\cap N(i)} b_{ij}\ \ge\ A_i .
+\end{equation}
+Indeed $R_j(S-i)\ge A_j+b_{ji}$, so the term subtracted in the
+ratio recurrence is $zp_{ij}/R_j(S-i)\le b_{ij}$. The one-vertex
+case starts the induction.
+
+Let $P_S(z)$ be the sum over all transversals on $S$, with a weight
+$1-z$ for each edge among the chosen vertices, divided by $d^{|S|}$.
+For fixed choices on $S-i$, the weight from the new edges at $i$ is at
+least one minus $z$ times the number of new edges. For a deduction
+corresponding to a fixed edge from $V_i$ to $V_j$, dropping the other
+weight factors incident with $V_j$ can only increase the deduction.
+Consequently
+\[
+ P_S\ge2P_{S-i}-z\sum_{j\in S\cap N(i)}p_{ij}P_{S-i-j}.
+\]
+All $P_S$ are positive for $z<1$. Dividing by $P_{S-i}$ and using
+induction in the ratio recurrence shows
+$P_S/P_{S-i}\ge R_i(S)$ for every $i\in S$. Thus $P_S\ge M_S$.
+\section{A lower bound for the full polynomial}
+
+Take $S=V(J)$ and $0<z<1$. The fixed point equations give
+\[
+ b_{ij}(A_j+b_{ji})=zp_{ij}=b_{ji}(A_i+b_{ij}).
+\]
+Thus $u_{ij}=b_{ij}/A_i=b_{ji}/A_j$ is symmetric, and
+\[
+ zp_{ij}=A_iA_j u_{ij}(1+u_{ij}),\qquad
+ A_i\left(1+\sum_{j\in N(i)}u_{ij}\right)=2 .
+\]
+Define
+\[
+ B(z)=\prod_i A_i\prod_{ij\in E(J)}(1+u_{ij}),
+\]
+where each undirected edge occurs once. We have
+\begin{equation}\label{log}
+ z\frac{d}{dz}\log B(z)=-\sum_{ij\in E(J)}u_{ij}.
+\end{equation}
+For details, write $\dot f=z f'(z)$. Logarithmic differentiation
+of $zp_{ij}$ and multiplication by $u_{ij}$ give
+\[
+ u_{ij}=u_{ij}(\dot A_i/A_i+\dot A_j/A_j)
+       +\left(2-\frac1{1+u_{ij}}\right)\dot u_{ij}.
+\]
+On summing use $(1+\sum_j u_{ij})\dot A_i/A_i=-\sum_j\dot u_{ij}$.
+The terms with $2\dot u_{ij}$ cancel, giving \eqref{log}.
+
+Differentiating $M_S$ by marking a matching edge, and then using
+\eqref{ratio}, gives
+\[
+ z\frac{d}{dz}\log M_S
+ =-\sum_{ij\in E(J)}\frac{zp_{ij}}{R_i(S)R_j(S-i)}
+ \ge-\sum_{ij\in E(J)}\frac{zp_{ij}}{A_i(A_j+b_{ji})}
+ =-\sum_{ij\in E(J)}u_{ij}.
+\]
+Since $B(0)=M_S(0)=2^r$, it follows that $M_S(z)\ge B(z)$.
+
+To estimate $B$ put $A=A_i$ for a fixed $i$. The numbers
+$b_{ij}\in[0,1]$ sum to $2-A$. At fixed sum the product
+$\prod_j(1+b_{ij}/A)$ is minimized with at most one entry
+strictly between zero and one. Indeed moving mass between any two
+such entries to an endpoint can decrease their product of factors
+by concavity along this line. If $A\ge1$ this gives
+\[
+ A^2\prod_j(1+b_{ij}/A)\ge A^2(1+(2-A)/A)=2A\ge1+A .
+\]
+If $A\le1$ it gives
+\[
+ A^2\prod_j(1+b_{ij}/A)\ge
+ A^2(1+1/A)(1+(1-A)/A)=1+A.
+\]
+Multiplying over vertices yields $B(z)^2\ge\prod_i(1+A_i)$.
+It follows that
+\[
+ P_S(z)\ge M_S(z)\ge B(z)\ge
+ \prod_i\left(3-z\sum_{j\in N(i)}a_{ij}\right)^{1/2}.
+\]
+Let $z$ increase to $1$. The polynomial $P_S(1)$ is exactly the
+number of independent transversals divided by $d^r$. This proves
+Theorem \ref{main}.
+
+\section{Exponential rate}
+
+For even $n$ and $r\ge3$ split each part into two halves $L_i,R_i$.
+Use all the edges from $R_i$ to $L_{i+1}$ with indices cyclic.
+Every vertex has degree $d$. A choice in $R_i$ forces a choice
+in $R_{i+1}$, so independent transversals use all left halves
+or all right halves. There are exactly $2d^r$. Thus no constant
+larger than $1/2$ can replace $1/2$ in a bound $(cn)^r$ uniform in
+$r$, even in the intersection of the two cases of Corollary
+\ref{cases}.
+
+\begin{thebibliography}{1}
+\bibitem{TZ} Y. Tang and Y. Zhao, \emph{Number of independent
+transversals in multipartite graphs},
+\href{https://arxiv.org/abs/2504.03950v2}{arXiv:2504.03950v2}
+(2026), Section~6, question after Corollary~6.2.
+\end{thebibliography}
+\end{document}
