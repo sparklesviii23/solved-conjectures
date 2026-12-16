@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Replay every entry in results/. Each entry ships its own verify.sh.
+# Replay discovered shell wrappers, not the full evidence ledger.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 shopt -s nullglob
@@ -10,4 +10,4 @@ for script in "${scripts[@]}"; do
   echo "################ $entry"
   bash "$script"
 done
-echo "All ${#scripts[@]} entries replayed successfully."
+echo "All ${#scripts[@]} discovered wrappers replayed successfully."

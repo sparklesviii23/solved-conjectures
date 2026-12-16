@@ -26,7 +26,7 @@ Optional: `notes/`, `replay/` (code and data), and `coverage` data in `meta.json
 5. `Proof.lean` contains no `sorry` or `admit`, compiles with `-DwarningAsError=true`, and ends with `#print axioms` for each main theorem.
 6. Run `bash results/<field>/<slug>/verify.sh` and save its output in `verification.txt` with the hashes.
 7. Add the problem to `frontier.json` while it is open. Mark it solved once the entry lands.
-8. Run `python3 scripts/build_site.py`, check the page in light and dark mode, then commit.
+8. Update the root `README.md` directly. Check that the diff preserves existing ledger IDs, entries, and artifact links. The legacy catalog rebuild is disabled.
 
 ## Ongoing problem updates
 

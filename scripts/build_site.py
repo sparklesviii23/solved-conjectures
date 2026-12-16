@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build the catalog pages, banner, paper cards and figures for Solved Conjectures.
+"""Archived catalog helpers. The legacy rebuild cannot write repository files."""
+if __name__ == "__main__":
+    raise SystemExit("Legacy catalog rebuild disabled: its inputs do not cover the evidence ledger. Edit README.md directly. No files were written.")
 
-Runs offline. Needs Python 3.9+, Pillow, and Poppler's `pdftoppm`.
-Every result lives in results/<field>/<slug>/ with a meta.json beside its paper.
-"""
 import hashlib
 import html
 import json
@@ -298,8 +297,7 @@ def root_readme(items, frontier):
           "5. **Replay.** `verify.sh` reruns everything from the archived sources. `verification.txt` records the output and the SHA-256 of every checked file.", "",
           "## Reproduce", "",
           "```sh", "bash scripts/verify_all.sh", "```", "",
-          "This runs every entry's `verify.sh`. It needs Python 3, a C++17 compiler and Lean via elan. "
-          "To rebuild this page, the cards and the figures, run `python3 scripts/build_site.py` with Pillow and Poppler installed.", "",
+          "The replay runner finds `results/*/*/verify.sh`; use each entry's own instructions for other checks. The legacy catalog rebuild is disabled. Edit the evidence ledger directly.", "",
           f"[Contributing](CONTRIBUTING.md) · Maintained by [{OWNER}](https://github.com/{OWNER})", ""]
     return "\n".join(L)
 
@@ -335,24 +333,4 @@ def entry_readme(m):
 
 
 def main():
-    items = entries()
-    frontier = json.loads((ROOT / "frontier.json").read_text(encoding="utf-8"))
-    (ROOT / "assets/cards").mkdir(parents=True, exist_ok=True)
-    (ROOT / "assets/figures").mkdir(parents=True, exist_ok=True)
-    for theme in THEME:
-        (ROOT / f"assets/banner-{theme}.svg").write_text(banner(theme), encoding="utf-8")
-    for m in items:
-        page = first_page(m["_dir"] / "paper.pdf")
-        for theme in THEME:
-            card(page, theme).save(ROOT / f"assets/cards/{m['slug']}-{theme}.png", optimize=True)
-            if m.get("coverage"):
-                svg = coverage_svg(m, theme)
-                (m["_dir"] / f"figure-{theme}.svg").write_text(svg, encoding="utf-8")
-                (ROOT / f"assets/figures/{m['slug']}-{theme}.svg").write_text(svg, encoding="utf-8")
-        (m["_dir"] / "README.md").write_text(entry_readme(m), encoding="utf-8")
-    (ROOT / "README.md").write_text(root_readme(items, frontier), encoding="utf-8")
-    print(f"Built catalog with {len(items)} result(s).")
-
-
-if __name__ == "__main__":
-    main()
+    raise SystemExit("Legacy catalog rebuild disabled: its inputs do not cover the evidence ledger. Edit README.md directly. No files were written.")

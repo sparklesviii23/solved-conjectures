@@ -449,13 +449,12 @@ Problems under active attack. Status changes only when a full entry lands in `re
 
 ## How a result is certified
 
-Each entry passes these checks before it is listed. The ledger shows which ones a given proof relies on.
+The ledger records the evidence and scope of each result. Not every entry has every type of check.
 
-1. **Statement.** The theorem is stated with every quantifier and convention, and compared with the cited source.
-2. **Written proof.** The paper gives the argument. Steps that depend on computation are marked as such.
-3. **Exact computation.** Certificates use integer arithmetic only. Critical counts are checked by a second, independent program.
-4. **Lean kernel.** Formalized parts compile with warnings as errors. `#print axioms` shows only `propext`, `Classical.choice` or `Quot.sound`.
-5. **Replay.** `verify.sh` reruns everything from the archived sources. `verification.txt` records the output and the SHA-256 of every checked file.
+1. **Statement.** Use the linked source and problem statement to check the scope.
+2. **Written proof and computation.** Follow the cited proof or counterexample and its replay instructions. A finite check covers only its stated cases unless the proof establishes that those cases suffice.
+3. **Lean.** Use the scope and axiom report for the individual entry. Some entries check only supporting lemmas. Entries that list `Lean.ofReduceBool` rely on compiler-assisted computation, not only kernel reduction.
+4. **Replay.** Use the entry's linked instructions and verification log where available.
 
 ## Reproduce
 
@@ -463,6 +462,8 @@ Each entry passes these checks before it is listed. The ledger shows which ones 
 bash scripts/verify_all.sh
 ```
 
-This runs every entry's `verify.sh`. It needs Python 3, a C++17 compiler and Lean via elan. To rebuild this page, the cards and the figures, run `python3 scripts/build_site.py` with Pillow and Poppler installed.
+This command runs shell wrappers at `results/*/*/verify.sh`. It does not replay the full ledger. For other entries, use the verification commands in the linked result folders. Requirements depend on the entry.
+
+**Catalog maintenance:** The legacy builder (`scripts/build_site.py`) is disabled. Its input files do not cover the current ledger. Edit this README directly and check that all existing ledger rows and links remain in the diff.
 
 [Contributing](CONTRIBUTING.md) · Maintained by [sparklesviii23](https://github.com/sparklesviii23)
