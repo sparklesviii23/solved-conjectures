@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\varepsilon}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\un}{\mathsf u}
+\newcommand{\BS}{B}
+\newcommand{\mx}{H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\allowdisplaybreaks
+\title{Cutoff from the entropy of the first matching step\\
+\large Baran, Hermon, \v{S}arkovi\'c and Sousi, Conjecture 7.1}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A connected bounded-degree graph is given an independent uniform perfect
+matching of weight $\e$. Suppose that the largest entropy of the first
+matching step over all starting vertices is $o(\log n)$. The weighted
+walk has total variation cutoff with high probability. For $\e\to0$
+its mixing time is asymptotic to the mean duration of a matching step
+from a uniform start, multiplied by $\log n$ divided by the average
+first-step entropy. The proof uses the chain at matching times, a
+comparison of two trajectories with a walk on a tree of copies of the
+base graph, and concentration after a short exploration from each start.
+\end{abstract}
+
+\section{Statement}
+
+Let $G$ be a connected graph on an even number $n$ of vertices with
+maximum degree bounded by a fixed $D$. Let $M$ be a uniform perfect
+matching. Original edges have weight one and the added edges have
+weight $0<\e<1$. Parallel edges are retained. Write $P$ for the
+discrete-time transition matrix obtained by choosing edges in proportion
+to weight, and $\pi$ for its stationary distribution. In particular
+$\pi(x)\propto d_x+\e$, where $d_x$ is the degree in $G$. Set
+$\bar d=n^{-1}\sum_x d_x$. All limits concern sequences of such inputs
+with $n\to\infty$.
+
+From $x$, let $h_x$ be the entropy of the position immediately after
+the first matching step for a fixed matching. This is also the entropy
+of its departure vertex, since the matching is a permutation.
+It does not depend on the matching. Use natural logarithms and set
+\[
+ h=\frac1n\sum_x h_x,\qquad H=\max_x h_x,\qquad J=\frac{\log n}{h}.
+\]
+The mixing time $t(\delta)$ is the least integer $t$ with
+$\max_x\|P^t(x,\cdot)-\pi\|_{\TV}\le\delta$.
+
+\begin{theorem}\label{th:main}
+If $H=o(\log n)$, then for every fixed $0<\delta<1$,
+\[
+ t(\delta)\asymp J/\e\quad\text{with high probability},\qquad
+ \frac{t(\delta)}{t(1-\delta)}\longrightarrow 1
+ \quad\text{in probability}.
+\]
+If also $\e\to0$, then
+\begin{equation}\label{eq:location}
+ \frac{t(\delta)}{(\bar d+\e)J/\e}\longrightarrow1
+ \quad\text{in probability}.
+\end{equation}
+\end{theorem}
+
+This gives Conjecture 7.1 and the weaker hypothesis asked about in
+Open Problem 7.2 of \cite{bhss}. It also gives Conjecture 7.3 there,
+since $H=O_D(1/\e)$ as shown below. The result uses Definition 1.1
+of that article, with a perfect matching.
+
+Two inputs for the physical walk are used from \cite{bhss}.
+Lemma 4.5 gives an absolute spectral gap at least $c_D\e$ with
+high probability in the vanishing-weight regime. For weights
+bounded below by a positive constant, cutoff follows from
+Theorem 5(a) there. In this latter case the same absolute-gap bound
+follows by the comparison in the proof of Lemma 4.5, and
+$h_x\asymp1$ uniformly. Indeed there is a positive probability to
+take the matching immediately, and also a positive probability
+to take it just after a step to a neighbor. The upper bound on
+entropy is given below. The gap bound and $\pi_{\min}\asymp1/n$
+give $t(\delta)=O_\delta(\log n)$ by the spectral theorem. The
+support has size at most $(D+1)^t$ after $t$ steps, giving the
+corresponding lower bound. Thus it suffices to prove
+\eqref{eq:location} for $\e\to0$. The cutoff conclusion for a general sequence then follows by taking
+subsequences. The final section checks that the constants in the
+order bound can be taken uniformly even for oscillating weights.
+In the intervening sections assume $\e\to0$.
+
+\section{The chain at matching times}
+
+Let $L$ be the combinatorial Laplacian of $G$. Starting at $x$,
+follow the walk until its next matching step. Write $Y$ for the
+departure vertex of this step, and $T$ for the number of physical
+steps including it. Equivalently, at $v$ stop with probability
+$\e/(d_v+\e)$ and otherwise take an ordinary step. First-step
+recursion gives
+\[
+ K(x,y)=\Pp_x(Y=y),\qquad K=\e(\e I+L)^{-1},\qquad
+ \e\E_x T=\bigl(K(d+\e\one)\bigr)_x.
+\]
+Thus $K$ is symmetric and stochastic. The matrix of the chain
+at matching times is $Q=KM$, using $M$ also for the permutation
+matrix. Write $\un$ for the uniform distribution and $U$ for the
+matrix with each row $\un$. The mean scaled duration from $\un$
+is $\mu=\bar d+\e$. Uniformly in $x$, $\E_x(\e T)^2=O_D(1)$ by
+geometric domination. Describing the stopped trajectory takes
+at most $\log(D+1)$ entropy per decision, in expectation summed
+over the decisions actually made, by the entropy chain rule.
+Consequently $H=O_D(1/\e)$.
+
+Put $\rho=\max_{x,y}K(x,y)$. Then
+\begin{equation}\label{eq:rho}
+  \rho=O(\sqrt\e+1/n).
+\end{equation}
+Indeed, by positive definiteness it suffices to bound the diagonal.
+For $l=\lfloor\min(\e^{-1/2},n)\rfloor$, every ball of radius $l$
+has at least $l$ vertices. If $f(x)=1$ and
+$\langle f,Lf\rangle<1/(4l)$, Cauchy--Schwarz on paths shows
+$|f|\ge1/2$ throughout that ball. Otherwise
+$\langle f,Lf\rangle\ge 1/(4l)\ge\e l/4$. In both cases the
+quadratic form of $\e I+L$ is at least $\e l/4$. Minimizing with
+$f(x)=1$ proves \eqref{eq:rho}. Hence $h\ge\log(1/\rho)\to\infty$,
+and $H=o(\log n)$ implies $\log(1/\e)=o(\log n)$.
+In particular $1/\e=n^{o(1)}$, $J\to\infty$, and $J\le\log n$
+eventually.
+
+\begin{lemma}\label{le:moment}
+For $I_x=-\log K(x,Y)$ under the stopped walk from $x$,
+$\E I_x^2\le C_D H h_x$ for all sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+Put $a_x(y)=-\log K(x,y)$. Hitting $y$ before stopping, then
+restarting there, gives $K(x,z)\ge K(x,y)K(y,z)$. By symmetry
+\[
+ |a_x(z)-a_x(y)|\le a_y(z).
+\]
+Also $a_x$ changes by at most $\log(D+1)$ along a base edge,
+by the first-step recursion in the first variable and symmetry.
+The initial value satisfies $a_x(x)\le\log((D+1)/\e)=O_D(H)$
+by \eqref{eq:rho}. For $u\ge0$ stop on first reaching a vertex
+with $a_x$ at least $u+4H$ before the stopping decision there,
+if such a visit occurs. Its value lies between $u+4H$ and $u+C_D H$.
+From that vertex $y$, the expected absolute change up to the
+terminal vertex is at most $H$. Thus conditionally on reaching
+the level, the terminal value is at least $u$ with probability at
+least $3/4$, and is at least $u+(C_D+4)H$ with probability at most
+$1/4$. A terminal value this large requires reaching the level.
+For $b=(C_D+4)H$ this gives
+$\Pp(I_x\ge u+b)\le \Pp(I_x\ge u)/3$.
+Integrate $2t\Pp(I_x\ge t)$ in intervals of length $b$ and sum
+the geometric bound to obtain the assertion.
+\end{proof}
+\section{A short smoothing time}
+
+Use the Euclidean operator norm with counting measure.
+We need the following estimate both to start at a worst vertex
+and to finish from a density bounded by a power of $\log n$.
+
+\begin{lemma}\label{le:spectral}
+Put $B=\lfloor\e^{-1/4}\rfloor$. With high probability,
+\[
+ \|Q^2-U\|_{2\to2}\le B^{-1/10}.
+\]
+The high-probability estimate is uniform for $B_0(D)\le B\le n^{1/10}$.
+For
+\[
+ m=2\left\lceil \frac{1000\log\log n}{\log B}\right\rceil
+\]
+this gives $\|Q^m-U\|_{2\to2}\le(\log n)^{-100}$ and $m=o(J)$.
+\end{lemma}
+
+\begin{proof}
+Partition $G$ into connected blocks of size between $B$ and
+$(D+2)B$. In a rooted spanning tree, repeatedly remove a deepest
+subtree of size at least $B$ whose child subtrees have size less
+than $B$, and join any final remainder to an adjacent block.
+Let $R$ be orthogonal projection onto functions constant on
+the blocks. Summing the path bound for differences within each block
+gives
+\[
+ \|(I-R)f\|_2^2\le C_D B^2\langle f,Lf\rangle .
+\]
+Since $\|L^{1/2}K\|\le\sqrt\e$, this implies
+$\|(I-R)K\|\le C_D B\sqrt\e=O_D(1/B)$.
+
+Here is a discrepancy estimate for block unions. Write $\zeta=B^{-1/8}$.
+With high probability, simultaneously for all two such unions $S,T$,
+\begin{equation}\label{eq:discrep}
+ \left|\#\{v\in S:Mv\in T\}-|S||T|/n\right|
+ \le\zeta\sqrt{|S||T|}.
+\end{equation}
+By symmetry suppose $s=|S|\le t=|T|$. The bound is immediate
+if $s\le\zeta^2t$. Otherwise, for each fixed $t\ge B$ the number
+of pairs to test is at most
+$\exp(C(t/B)\log(en/t))$: each union uses at most $\lfloor t/B\rfloor$
+of at most $\lfloor n/B\rfloor$ blocks.
+
+If $t\ge n/B$, expose the partners of vertices of $S$ in order,
+skipping already paired vertices. The conditional expectation
+martingale for the count has at most $s$ increments bounded by four:
+two choices for a partner are coupled by a switch of two pairs.
+Its initial expectation differs from $st/n$ by at most two, by the
+uniform partner rule. Azuma's inequality bounds the failure
+probability by $2\exp(-c\zeta^2t)$. This beats the counting bound
+and sums to $o(1)$ in this range, for $B_0$ sufficiently large.
+
+If $t<n/B$, then $st/n<\zeta\sqrt{st}$, so only an excess is
+possible. Such an excess requires at least
+$l=\lceil\zeta\sqrt{st}/2\rceil$ distinct disjoint pairs between
+the two sets, even if they overlap. A union bound over the pairs
+and the uniform matching formula give at most
+\[
+ \frac{(st)^l}{l!}\left(\frac{2}{n}\right)^l
+ \le\left(\frac{C t}{\zeta^2 n}\right)^l,\qquad
+ l\ge\zeta^2t/2 .
+\]
+For large $B_0$ this is at most
+$\exp(-c\zeta^2 t\log(en/t))$.
+After the counting bound, the sum is $o(1)$: the exponent in
+absolute value is at least a constant times
+$B^{3/4}\log(en/B)$, with $B_0$ chosen large enough. This proves
+\eqref{eq:discrep}.
+
+For completeness, \eqref{eq:discrep} implies
+$\|R(M-U)R\|\le C\zeta\log(2/\zeta)$. Take two nonnegative
+block-constant unit vectors $f,g$ and partition their nonzero
+values into levels $[2^i,2^{i+1})$ with supports $S_i,T_i$.
+For $|i-j|\le l_0=\lceil\log_2(1/\zeta)\rceil$, integration over
+superlevel sets in the two supports bounds each contribution by
+$4\zeta\,2^i\sqrt{|S_i|}\,2^j\sqrt{|T_j|}$.
+Cauchy--Schwarz at each offset gives $4\zeta(2l_0+1)$ in all.
+On the other pairs one value is at most $2^{-l_0}$ times the
+larger value. The row and column sums of $|M-U|$ are at most two,
+so those pairs contribute at most $4\cdot2^{-l_0}$.
+Splitting into positive and negative parts gives the norm estimate.
+Inserting $R$ on both sides of $M-U$ in $K(M-U)K$ now costs
+$O_D(1/B)$. Since $Q^2-U=K(M-U)KM$, the claimed bound follows
+by increasing $B_0$.
+
+Finally $m=O(\log\log n)$, which is $o(J)$ when
+$h\le\sqrt{\log n}$. Otherwise $1/\e\ge c_D h$, so
+$\log B\gtrsim\log\log n$ and $m=O(1)$. The power estimate follows
+from double stochasticity.
+\end{proof}
+
+\section{A typical start and two trajectories}
+
+It is useful to state the estimate also after a small part of the
+matching has been specified. Set $B_n=(\log n)^{40}$.
+For a subprobability $\nu$ on the vertices put
+\[
+ \mathcal E(\nu)=\sum_y(\nu(y)-B_n/n)_+ .
+\]
+For a fixed matching, let $\tau_j$ denote the number of physical
+steps taken in $j$ successive matching steps, starting before
+the first ordinary excursion.
+
+\begin{lemma}\label{le:typical}
+Allow either a uniform starting vertex independent of a uniform
+matching, or the following experiment. Fix a partial matching on at
+most $(\log n)^{20}$ vertices and a specified unmatched vertex $u$.
+Sample its partner $w$ uniformly among the available choices,
+then complete the matching uniformly and start at $w$.
+For any fixed $\gamma>0$ and integers $j\asymp J$ with
+$j\ge(1+\gamma)J$,
+\[
+ \E\,\mathcal E(\delta_w Q^j)=o(1),
+ \qquad
+ \frac{\e\tau_j}{j\mu}\ \longrightarrow\ 1
+ \quad\text{in probability}.
+\]
+Here $w$ denotes the start in either experiment. The bounds are
+uniform over the specified data. The clock assertion holds for
+all $j\asymp J$. For an independent uniform start and $j\asymp J$,
+the sum of the $j$ quantities $-\log K(x,Y)$, one per excursion
+from its own starting point $x$, divided by $jh$, tends to one
+in probability.
+\end{lemma}
+
+\begin{proof}
+We first describe an auxiliary walk. Use a tree whose nodes are
+copies of the labelled vertex set of $G$. Give the root a uniform
+entry label. Each label at a node is a port. Except at the root,
+the entry port leads back to the parent, to the port from which
+the node was entered. Every other port leads to its own child,
+whose entry label is independent and uniform. In the first
+experiment the root has all its ports leading to children. In
+the second experiment its entry port kills a path that uses it.
+At a node, starting at its current label $x$, draw $(Y,T)$ by
+the stopped base walk and use port $Y$. On returning to a node,
+the new label is the port used there for the previous exit to
+that child.
+
+\paragraph{Comparison with the matching.}
+For one trajectory, or for two conditionally independent trajectories
+in the same tree with the same start, this description agrees with
+matching exploration for $j$ steps each, up to killing or an error
+of probability
+\begin{equation}\label{eq:treeerror}
+ O\left(\frac{(j+1)^4+(j+1)^2(1+|\cP|)}{n}\right),
+\end{equation}
+where $|\cP|$ is the number of vertices of the fixed partial matching.
+In the second experiment kill a real path if it attempts to use
+the exposed pair at the root from $w$. An encounter with $u$ by
+a newly sampled port is included in the error. Agreement includes
+the property that identical terminal labels on surviving paths
+must belong to the same tree node.
+
+To see this, list nodes in order of discovery, exploring the first
+path and then the second. At most $2j+1$ nodes are needed. For
+each potential node prepare an independent uniform entry label
+and two independent chains of at most $j$ transitions of $K$
+starting at that label, with durations, independent given the
+label. A walk's visits to a node use successive transitions of
+its own chain: a return from a child puts it at exactly the
+previous departure label. The second walk also first enters every
+nonroot node it visits from its parent. Thus the lists work
+without conditioning them on their lengths of use.
+
+Every label in a prepared chain is marginally uniform since $K$ is
+doubly stochastic. Distinct lists of nodes are independent.
+A union bound for common labels between different nodes, or a label
+in the fixed forbidden set (the exposed vertices and $u$), gives
+\eqref{eq:treeerror}. Repetitions within a node cause no problem:
+a previously used port follows its existing edge. In the usual
+deferred sampling of the matching a new partner is uniform outside
+the paired labels and the port itself. Couple by using the proposed
+uniform label whenever allowed and resampling otherwise. A rejection
+is covered by the same collisions, also for the initial choice of $w$.
+This proves the comparison. For a single path the chance of killing
+is $O(\rho)$: the expected number of visits to the root is bounded
+as seen next.
+\paragraph{Returns and information along the path.}
+Fix the tree, including all its labels. To hit a specified node,
+while at positive distance from it there is only one port toward
+it. This port has probability at most $\rho$. For
+$r_0=\rho/(1-\rho)$, eventually less than one, the chance of
+ever hitting the node from distance $s$ is at most $r_0^s$.
+Indeed $r_0$ to the power of the distance, stopped upon hitting
+and set to zero after killing, is a supermartingale. Thus a visit
+followed by departure has probability at most $r_0$ of a return.
+This gives the root visit estimate and the asserted killing bound.
+
+For an edge to a specified child at port $y$, starting at the
+parent with entry label $x$, the probability ever to use the edge
+toward that child is bounded by
+\[
+  W(x,y)=\sum_{b\ge1}r_0^{b-1}K^b(x,y).
+\]
+In fact, each failed attempt that is followed by another attempt
+requires a return to the same port, with probability at most $r_0$.
+Summing over the intervening ports and dropping the exclusions on
+them gives the bound. By the strong Markov property the probability
+for a second path to hit a given node is at most the product of
+these $W$ entries along its ancestral path.
+
+For the first path, the expected number of steps to a parent
+among the first $j$ is at most $\rho j$, hence this number is
+$o_{\Pp}(j)$. Ignore the event of killing, of probability $o(1)$.
+A downward traversal to an already visited child needs a previous
+return from that child. Thus the number of departures from nodes
+that are being visited for the first time is $j-o_{\Pp}(j)$.
+In order of discovery the first departures are an initial part
+of an independent list of samples, each with a uniform starting
+label and a fresh stopped base walk. Extend this list to $j$
+samples. This assertion is about the original random tree:
+one need not condition the samples on survival or the number used.
+
+For these $j$ samples write $I_i$ for the information $-\log K(x,Y)$.
+By Lemma~\ref{le:moment},
+\[
+ \E I_i=h,\qquad \E I_i^2\le C_D Hh,\qquad
+ \frac{\sum_{i=1}^j I_i}{jh}\ \longrightarrow\ 1
+\]
+in probability, since $H/(jh)=o(1)$. Omitting an arbitrary
+$o_{\Pp}(j)$ terms need not preserve this estimate for disparate
+row entropies. The following two observations identify the omissions
+that occur here.
+
+First, the unused samples form a terminal segment of length
+$o_{\Pp}(j)$. Its sum is $o_{\Pp}(jh)$ by bounding it by the last
+$\lceil\alpha j\rceil$ observations, applying Markov's inequality
+and then taking $\alpha\downarrow0$. Second, a first departure may
+fail to designate the edge from its node along the final ancestral
+path. For a first visit to a nonroot node, an immediate move to its
+parent uses the entry port. Its expected information contribution,
+given the entry label $x$, is $-K(x,x)\log K(x,x)$, uniformly $o(1)$
+since $\rho\to0$. A first departure to a child followed by a return
+has, conditionally on that departure, return probability at most
+$r_0$. The expected sum of the information on these returning
+departures is therefore at most $r_0 jh$, by the independent list
+bound. Every first departure to a child with no subsequent return
+does lie on the final ancestral path. The root killing event has
+already been discarded.
+
+Finally $W\ge K$, the row sum of $W-K$ is $r_0/(1-r_0)$,
+and
+\[
+ \sum_y K(x,y)\log\frac{W(x,y)}{K(x,y)}
+ \le \frac{r_0}{1-r_0}.
+\]
+Thus using $-\log W$ on the retained first departures loses
+$o_{\Pp}(jh)$ by Markov's inequality. All entries of $W$ are at
+most $\rho/(1-r_0)<1$ eventually. It follows that the product
+bound for hitting the terminal node of the first path is at most
+$\exp(-(1-o_{\Pp}(1))jh)$.
+
+For the clock, the scaled durations for the list of first departures
+have mean $\mu$ and bounded second moments. The same terminal
+segment argument applies. The expected number of revisited-node
+departures is at most $2\rho j$: the arrivals at old nodes consist
+of upward steps and downward steps to previously visited children.
+Their scaled durations have uniformly bounded conditional means
+before each such decision. This proves the clock estimate using
+\eqref{eq:treeerror}. For the full information sum under an independent
+uniform start, the first departures already give a lower bound of
+$(1-o_{\Pp}(1))jh$. The full nonnegative sum in the actual graph
+has mean exactly $jh$ by stationarity of $\un$ for $Q$ for each
+matching. Hence the normalized sum tends to one in probability:
+the mean negative deviation from one tends to zero by boundedness,
+and equals the mean positive deviation.
+
+\paragraph{From a meeting probability to a density bound.}
+For clarity the trimming of paths can be performed on the actual
+matching. Start a node at $w$ and remember the port of every
+matching pair encountered along this one path. A new pair creates
+a child with entry label equal to the partner. A repeated pair
+must be used from its recorded port in the current node, leading
+to the recorded neighbor. Discard paths violating this rule, using
+a previously specified pair, or using the root pair in the second
+experiment. Also discard paths for which the product of the $W$
+entries on the resulting terminal ancestral path exceeds
+$n^{-1-\gamma/2}$. These decisions require only the individual
+path, the matching and the specified data. In the tree comparison,
+the one-path record is the subtree traversed by that path, even
+when a second trajectory is present. The previous estimates show
+that the expected discarded mass tends to zero.
+
+Write $\nu_0$ for the remaining endpoint subprobability, given
+the matching and start. Its expected sum of squared atoms is the
+probability of a meeting at step $j$ by two retained trajectories.
+Transfer to the tree with error \eqref{eq:treeerror}. Conditional on
+the tree and first trajectory, the probability of the second
+trajectory hitting its terminal node is at most $n^{-1-\gamma/2}$
+if the first was retained. Hence
+\[
+ \E\sum_y\nu_0(y)^2
+ \le n^{-1-\gamma/2}
+   +O\left(\frac{(j+1)^4+(j+1)^2(1+|\cP|)}{n}\right).
+\]
+The excess of the full law is at most the discarded mass plus
+$(n/B_n)\sum_y\nu_0(y)^2$. This proves the lemma.
+\end{proof}
+\section{Passage to all starting vertices}
+
+We use a concentration estimate for a function of a uniform matching.
+The short proof is included to specify which differences are needed.
+
+\begin{lemma}\label{le:concentration}
+For a uniform permutation $\sigma$ of $r$ objects write $\sigma^{ij}$
+for the permutation obtained by interchanging values $i,j$.
+Suppose pointwise
+\[
+  \sum_{i<j}(F(\sigma)-F(\sigma^{ij}))^2\le r V.
+\]
+Then $\Pp(F>\E F+t)\le \exp(-t^2/(8V))$ for $t>0$, with the
+constant-function case understood separately. The same holds for
+a uniform matching on $r$ unpaired vertices when the differences
+are taken by transposing their labels.
+\end{lemma}
+
+\begin{proof}
+For $g>0$ put $\ent(g)=\E(g\log g)-(\E g)\log(\E g)$ and
+$D(a,b)=(a-b)(\log a-\log b)$. We claim that
+\[
+ \ent(g)\le \frac1r \E\sum_{i<j}D(g(\sigma),g(\sigma^{ij})).
+\]
+Induct on $r$, the case $r=1$ being immediate. Condition on the
+value at one position and decompose entropy into mean conditional
+entropy and entropy of the conditional means. Average over the
+position. By induction the first part has coefficient
+$(r-2)/(r(r-1))$ on the displayed expected sum. For the second,
+the entropy of the $r$ means $u_i$ with equal weights is at most
+$(2r^2)^{-1}\sum_{i,j}D(u_i,u_j)$ by concavity of the logarithm.
+Couple the conditioning values $i,j$ by transposing them.
+Joint convexity of $D$ (the sum of two relative entropy terms)
+bounds this by the corresponding mean of the differences $D$.
+Averaging over the position counts both orientations of each
+transposition, giving coefficient $1/r^2$. The sum of the two
+coefficients is at most $1/r$.
+
+Apply this to $g=e^{sF}$ with $s>0$. Using
+$D(e^a,e^b)\le(e^a+e^b)(a-b)^2$ gives
+$\ent(e^{sF})\le2s^2 V\E e^{sF}$.
+Integrating the derivative of $s^{-1}\log\E e^{sF}$ gives
+$\log\E e^{s(F-\E F)}\le2s^2V$. Optimization gives the bound.
+Pairing successive entries of a permutation proves the matching case.
+\end{proof}
+
+Fix $0<\theta<1/2$ and let $l=\lceil(1+\theta)J\rceil$.
+The following construction uses a stopping rule at the beginning
+of the walk. It will add only $o_{\Pp}(J/\e)$ physical time.
+
+\paragraph{A diffuse distribution before revealing the remaining matching.}
+From a fixed start $x$ propagate the active mass in rounds, starting
+with $\delta_x$. In each round apply $K$. At each vertex with mass
+at most $\xi=(\log n)^{-12}$, stop this mass just before crossing
+the matching edge. At the other vertices reveal the partner if
+necessary and move the mass to it. Only this moved mass is active
+in the next round. End after $m$ rounds. Denote by $\nu$ the sum of
+the stopped masses on their departure vertices. This is a stopping
+rule for an individual path using the computed sets. It uses no
+information about its future decisions.
+
+At most $2m/\xi$ vertices are in exposed pairs, and
+$\|\nu\|_\infty\le m\xi$. Given the exploration, the remaining
+matching is uniform. In any completion satisfying Lemma~\ref{le:spectral},
+the active mass at the end is $o(1)$ uniformly: it is supported on
+at most $1/\xi$ vertices and bounded pointwise by $\delta_x Q^m$.
+Thus its total is at most
+$\xi^{-1}(n^{-1}+(\log n)^{-100})$. The expected scaled time
+of the initial stage through its stopped crossing, counting also
+the unsuccessful paths up to round $m$, is $O_D(m)$ for each
+matching. This follows by domination by the time of $m$ crossings.
+
+\paragraph{A function of the completion.}
+For each stopped point take the pending matching edge and then
+make $l$ full matching steps. Set
+\[
+ \sigma_M=\nu M Q^l,\qquad
+ F_x(M)=\mathcal E(\sigma_M)+
+ \sum_y\nu(y)\Pp_{My}\{\e\tau_l>(1+2\theta)\mu J\mid M\}.
+\]
+All dependence on the initial exploration here is fixed when
+considering completions. We show first that
+\begin{equation}\label{eq:cond}
+ \E(F_x\mid\text{exploration})=o(1)
+\end{equation}
+uniformly over explorations that admit at least one completion
+satisfying Lemma~\ref{le:spectral}.
+
+Run the pending crossing and the subsequent steps only until
+first requesting an unexposed partner, allowing up to $m$ full
+steps after the pending crossing. Failure to request one by then
+has mass $o(1)$. Indeed this event is determined using only exposed
+pairs. In a completion satisfying Lemma~\ref{le:spectral} it puts
+the position after those $m$ steps among at most $2m/\xi$ exposed
+vertices, and its mass is bounded by the mass of $\nu M Q^m$ there.
+The latter is at most $(2m/\xi)(n^{-1}+(\log n)^{-100})$.
+The scaled time up to the request, excluding the pending crossing,
+has expectation $O_D(m)$, counting failure only through these
+$m$ steps.
+
+Conditional on a history reaching the first request, its partner is
+uniform over the remaining choices. From that partner the remaining
+number of full steps is between $l-m$ and $l$. The partial matching
+has fewer than $(\log n)^{20}$ exposed vertices. Thus
+Lemma~\ref{le:typical} with $\gamma=\theta/2$ applies uniformly.
+The clock bound and $m=o(J)$ control the second term of $F_x$.
+For the first term use convexity of $\mathcal E$ on mixtures of
+probability laws, giving failed paths a cost at most their mass
+and filling any missing mixture weight with the zero measure.
+The weights of the histories up to the request are independent
+of the unexposed completion. This proves \eqref{eq:cond}.
+
+\paragraph{Concentration.}
+With the exploration fixed, let
+\[
+ b_y=\left(\nu+\sum_{s=0}^{l-1}\nu M Q^s K\right)(y).
+\]
+These are the expected counts of requests at departure vertices,
+including the pending crossing. They satisfy
+$\sum_y b_y\le l+1$ and $\max_y b_y\le(l+1)m\xi$ by double
+stochasticity. Transposing two unexposed labels $i,j$ changes
+the matching only at $i,j,Mi,Mj$. Couple the two processes
+identically up to the first request at one of these four vertices.
+Both a clock event and the excess functional change by at most
+the mass of paths that see a change. For the excess use
+$\mathcal E(\nu')=\sup_A(\nu'(A)-B_n|A|/n)$.
+Consequently
+\[
+  |F_x(M)-F_x(M^{ij})|\le 2(b_i+b_j+b_{Mi}+b_{Mj}).
+\]
+The sum of squared differences is at most
+$C n\sum_y b_y^2\le Cn(l+1)^2m\xi$.
+The number of unexposed vertices is $n-o(n)$. By
+Lemma~\ref{le:concentration} the chance of exceeding the conditional
+mean by $1/\log n$ is $o(1/n)$, uniformly in the exploration.
+A union bound over the $n$ starts needs no independence between
+their explorations. On the spectral event the actual completion
+is itself a witness to the condition in \eqref{eq:cond}. We obtain
+\begin{equation}\label{eq:all}
+ \max_x F_x(M)=o(1)\qquad\text{with high probability}.
+\end{equation}
+\section{Returning to physical time}
+
+\paragraph{Upper bound.}
+After the stage defining $\sigma_M$, take $m$ more matching steps.
+On the exceptional active paths one may stop at round $m$ of the
+initial exploration instead. This defines a stopping time $\tau$
+for the walk with the matching fixed. The law at $\tau$ is within
+$o(1)$ in total variation of $\un$, uniformly over the starts,
+on the events above. Indeed clip $\sigma_M$ at $B_n/n$, losing
+$o(1)$ mass by \eqref{eq:all}. The clipped vector $v$ has
+$\|v\|_2\le\sqrt{B_n/n}$ and
+\[
+  \|vQ^m-vU\|_1
+ \le\sqrt n\,\|v\|_2\,(\log n)^{-100}=o(1).
+\]
+Its mass is $1-o(1)$. The clock part of \eqref{eq:all} and Markov's
+inequality for the two short stages give
+\[
+ \sup_x\Pp_x\{\tau>(1+3\theta)\mu J/\e\mid M\}=o(1).
+\]
+
+Here the stopping time need not be independent of the stopped
+position. To justify the deterministic-time conclusion, recall
+the following maximal bound for a finite reversible chain:
+\begin{equation}\label{eq:maximal}
+ \left\|\sup_{k\ge s}|P^k f|\right\|_{L^2(\pi)}
+ \le 4\|P^s f\|_{L^2(\pi)} .
+\end{equation}
+For $g=P^s f$ and a stationary chain $(Z_i)$, the conditional
+expectations of $g(Z_0)$ given $(Z_j,Z_{j+1},\ldots)$ are
+$P^j g(Z_j)$ by reversibility. Apply the $L^2$ martingale maximal
+inequality backwards on a finite range and condition back on $Z_0$.
+This bounds the maximum of $|P^{2j}g|$ by $2\|g\|_2$ in $L^2$.
+Use $Pg$ for the odd powers and then increase the range to obtain
+\eqref{eq:maximal}.
+
+Take $t=\lceil(1+4\theta)\mu J/\e\rceil$ and
+$s=\lfloor\theta\mu J/\e\rfloor$. For $f=\one_A-\pi(A)$,
+the strong Markov property bounds $|P^tf(x)|$ by
+\[
+ \Pp_x\{\tau>t-s\mid M\}+
+ \E_x\left[\sup_{k\ge s}|P^k f(X_\tau)|\ \middle|\ M\right].
+\]
+The integrand is at most one, so one may replace the stopped law
+by $\un$ at cost $o(1)$. Since $\un\le C_D\pi$ pointwise, the
+second term is at most $o(1)+4C_D\exp(-c_D\e s)$ by
+\eqref{eq:maximal} and the absolute gap. Both terms vanish
+uniformly in $x,A$.
+
+\paragraph{Lower bound.}
+Let $j=\lfloor(1-\theta)J\rfloor$,
+$t=\lfloor(1-2\theta)\mu J/\e\rfloor$ and
+$t'=\lceil 2\mu J/\e\rceil$.
+By Lemma~\ref{le:typical} with an independent uniform start,
+with probability tending to one
+\[
+ t\le\tau_j\le t',\qquad
+ \sum_{i=1}^j-\log K(x^{(i)},Y_i)\le(1-\theta/2)\log n ,
+\]
+where $x^{(i)}$ is the start of excursion $i$. Averaging shows
+that with high probability over $M$ some starting vertex $x$
+gives this event probability $1-o(1)$. For that $x$ and $M$,
+each sequence of departure labels satisfying the information bound
+has probability at least $n^{-1+\theta/2}$ when durations are
+integrated out. Hence their endpoints form a set $A$ of size at
+most $n^{1-\theta/2}$. From the law at time $t$ the walk visits
+$A$ within $t'-t$ further steps with probability $1-o(1)$.
+From stationarity this probability is at most
+$(t'-t+1)\pi(A)=o(1)$ since $J/\e=n^{o(1)}$. Testing the two
+laws by this hitting probability gives total variation at least
+$1-o(1)$. Taking $\theta$ arbitrarily small proves
+\eqref{eq:location}.
+
+\paragraph{Uniformity of the order bound.}
+We give details for sequences on which the weights can oscillate.
+The lower bound of order $J/\e$ also follows without concentration.
+For any fixed $M$, start uniformly and take $j=\lfloor\kappa J\rfloor$
+for a small fixed $\kappa>0$. By stationarity at matching times
+the expected information sum is $jh$. It exceeds $(\log n)/2$
+with probability at most $2\kappa$. There are at most $\e$ expected
+matching crossings per physical step, so the probability of
+$\tau_j<\lfloor\kappa^2J/\e\rfloor$ is at most $2\kappa$ eventually.
+Also $\E\tau_j=j\mu/\e$, giving probability at most $\kappa$ for
+$\tau_j>(D+1)J/\e$. These estimates hold for the uniform mixture
+of starting points. Choose a start with success probability at
+least $1-5\kappa$ and repeat the hitting argument with $|A|\le\sqrt n$.
+Here $1/\e=n^{o(1)}$ still follows from \eqref{eq:rho}.
+Choosing $5\kappa<1-\delta$ suffices.
+
+For the upper order bound take, for example, $\theta=1/8$.
+For $B_0\le B\le n^{1/10}$ impose the following three events:
+the power bound in Lemma~\ref{le:spectral}, the absolute gap bound,
+and the simultaneous bound $F_x\le\E(F_x\mid\text{exploration})+
+1/\log n$. These events have probability tending to one uniformly
+in this range for $H=o(\log n)$. The spectral and concentration
+estimates above use $m=O(\log\log n)$, $l=O(\log n)$ in this range,
+and the gap comparison in \cite{bhss} uses the same unweighted
+graph for all positive weights.
+
+On every sequence with $\e\to0$, $H=o(\log n)$ and these events
+satisfied, the upper-bound argument is deterministic in the chosen
+matching. In particular it gives distance tending to zero by
+$\lceil(1+4\theta)\mu J/\e\rceil$. Along any input sequence of
+the theorem, there is consequently a fixed $\e_0>0$ such that
+for all large indices with $\e\le\e_0$, every matching satisfying
+the events gives distance at most $\delta$ by that time. Otherwise
+select violating indices increasing to infinity with $\e\to0$,
+a contradiction. The range of $B$ holds there by taking $\e_0$
+small and using $1/\e=n^{o(1)}$. For the remaining indices the
+bounded-below case gives the order bound with constants depending
+on $\e_0$. For cutoff, every subsequence has a further subsequence
+with either $\e\to0$ or weights bounded below, which proves
+convergence in probability on the original sequence.
+\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{bhss}
+Z. Baran, J. Hermon, A. \v{S}arkovi\'c and P. Sousi.
+\emph{Phase transition for random walks on graphs with added weighted
+random matching}.
+\href{https://doi.org/10.1007/s00440-024-01342-9}{Probability Theory
+and Related Fields}.
+\href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/4dbc3d29-8b82-4a35-8230-ad57a301f866/content}{Accepted manuscript},
+Definition 1.1, Theorem 5(a), Lemma 4.5, and Section 7.1.
+\end{thebibliography}
+\end{document}
