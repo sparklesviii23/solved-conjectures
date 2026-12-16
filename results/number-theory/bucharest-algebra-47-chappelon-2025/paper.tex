@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Conjecture 4.3 of Chappelon, Ram\'irez Alfons\'in and Stamate fails at $t=g$; the remaining range holds up to genus 46}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chappelon, Ram\'irez Alfons\'in and Stamate conjectured that $n(g,t)<n(g+1,t)$ for all $2\le t\le g$.
+For $t=g$ this is false for every $g\ge2$: $n(g,g)=n(g+1,g)=1$.
+In the range $2\le t\le g-1$ the inequality holds for all $g\le46$ by an enumeration of all numerical semigroups of genus at most $47$; the source checked $g\le32$.
+\end{abstract}
+\section{Definitions}
+For a numerical semigroup $\Lambda$, $g(\Lambda)$ is the genus, $F(\Lambda)$ the Frobenius number, and the type $t(\Lambda)$ is the number of pseudo-Frobenius numbers $x\notin\Lambda$ with $x+\ell\in\Lambda$ for all $\ell\in\Lambda\setminus\{0\}$.
+$n(g,t)$ is the number of semigroups of genus $g$ and type $t$; a \emph{leaf} of the semigroup tree is a semigroup with no minimal generator larger than $F$; $\ell(g)$ is the number of leaves of genus $g$ \cite{CRS}.
+
+\begin{conjecture}[{\cite[Conjecture 4.3]{CRS}}]
+For each $2\le t\le g$, $n(g,t)<n(g+1,t)$.
+\end{conjecture}
+\section{The case $t=g$}
+\begin{proposition}
+For every $g\ge2$, $n(g,g)=1$ and $n(g+1,g)=1$. So the conjecture fails for $t=g$.
+\end{proposition}
+\begin{proof}
+By \cite[Proposition 2.2]{CRS}, $t(\Lambda)=g(\Lambda)$ only for $\Lambda=\langle c,c+1,\dots,2c-1\rangle$, so $n(g,g)=1$.
+The value $n(g+1,g)=n(g+1,(g+1)-1)=1$ is the first column of \cite[Table 1]{CRS} (valid for $g+1\ge2$), and it is confirmed by the enumeration below for $g+1\le47$.
+For the smallest case no table is needed: the semigroups of genus $3$ are $\langle4,5,6,7\rangle$, $\langle3,5,7\rangle$, $\langle3,4\rangle$, $\langle2,7\rangle$, of types $3,2,1,1$, so $n(3,2)=1=n(2,2)$ (only $\langle3,4,5\rangle$ has genus $2$ and type $2$).
+\end{proof}
+The intended statement is probably $2\le t\le g-1$.
+\begin{proposition}
+$n(g,t)<n(g+1,t)$ for all $2\le t\le g-1$ and $g\le46$.
+\end{proposition}
+
+\section{Computation}
+The program \texttt{code/ns.c} walks the semigroup tree $\mathcal T$ (children of $\Lambda$ are $\Lambda\setminus\{x\}$ for minimal generators $x>F(\Lambda)$) and keeps, for each node, the gap set as a bit mask and the numbers of decompositions $x=y+z$, $y\le z$, $y,z\in\Lambda$; $x$ is a minimal generator if and only if this number is $1$.
+The type is the number of gaps $x$ with $x+a\in\Lambda$ for every minimal generator $a\le F$.
+Work is split over $8$ processes (\texttt{code/run.sh}); \texttt{code/agg.py} adds the outputs (\texttt{code/out/}) and checks the statements (\texttt{code/agg47.log}).
+Checks: the totals $n(g)$ agree with the known values (for example $n(30)=5{,}646{,}773$); for $g\le12$ the counts $n(g,t)$ agree with an independent Python enumeration that computes pseudo-Frobenius numbers from the definition; and the values agree with Table 1 of \cite{CRS}.
+The full run to genus $47$ visits about $6\cdot10^{10}$ semigroups and took $32$ minutes on $8$ cores.
+
+\begin{thebibliography}{9}
+\bibitem{CRS} J.~Chappelon, J.~L.~Ram\'irez Alfons\'in and D.~I.~Stamate, \emph{Numerical semigroup tree: type-representation}, arXiv:2507.15006.
+\end{thebibliography}
+\end{document}

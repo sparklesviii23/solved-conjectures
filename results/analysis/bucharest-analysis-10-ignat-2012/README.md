@@ -1,0 +1,29 @@
+# ANALYSIS-10: Introduction (general diffeomorphism)
+
+**Status: PARTIAL**
+
+Source: Liviu I. Ignat, Damián Pinasco, Julio D. Rossi, Angel San Antolin, *Decay estimates for nonlinear nonlocal diffusion problems in the whole space* (2012), [arXiv:1207.2565](https://arxiv.org/abs/1207.2565). Field: Analysis / PDE / Operator Algebras.
+
+## Statement
+
+Text as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> The extension of these results to the case of a general diffeomorphism a of Rd is left as an open problem.
+
+## Result
+
+Partial extension to nonlinear diffeomorphisms a (paper.pdf). (1) If 0 < alpha <= |det D(a^{-1})| <= beta, then lambda_{1,p}(a) >= 2 dist(1,[alpha^{1/p},beta^{1/p}])^p int psi (reverse triangle inequality after the substitution y = a(x)+z). Hence the decay estimates of Theorem 1.2 (algebraic for p > 2, exponential for 1 < p <= 2) hold whenever |det Da| stays uniformly above 1 or uniformly below 1, since their proof uses only lambda_{1,q} > 0 for q >= p, symmetry, comparison and L^1/L^infty contraction. (2) If a - A is bounded for an invertible matrix A, then lambda_{1,p}(a) <= lambda_{1,p}(A) (scaling argument of the source's Lemma 3.3 plus its minimizing sequence); if also |det Da| = |det A| everywhere, the linear formula 2| |det A|^{-1/p} - 1 |^p int psi holds exactly (e.g. a = A o (x1 + sin x2, x2, ...)). Open: Jacobian on both sides of 1, and a not asymptotically linear.
+
+## Files
+
+* [`paper.pdf`](paper.pdf): the note with the full argument.
+* [`paper.md`](paper.md): the same note in Markdown.
+* [`paper.tex`](paper.tex): LaTeX source.
+
+## Replay
+
+Run from this folder:
+
+```bash
+none (proof in paper.pdf)
+```

@@ -1,0 +1,9 @@
+# OV47-89: Question 47.89
+
+Source: Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188). Field: Complex & Differential Geometry.
+
+Bucharest open-problem index entry `OV47-89` (open problems from papers by authors at Bucharest institutions).
+
+Statement as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> Let (M, ω) be a compact Hermitian manifold, dimC M > 2, not admitting a Kähler structure. Recall that it is called SKT (from “strongly Kähler torsion”) or pluriclosed if ddc ω = 0, and balanced if d(ω dimC M −1 ) = 0. It is known that these conditions are complementary, when dimC M > 2, i.e. the same metric cannot satisfy two of them, unless it is Kähler ([U, FPS, AI]; Exercises 4.16, 4.18, 4.24). A locally homogeneous nilmanifold with a locally homogeneous SKT metric cannot admit a locally homogeneous balanced metric ([FV]).12 12 The proof given in [FV] was faulty, and applies only to 2-step nilpotent manifolds ([FV2]). However, – 695 –                              version 6.0, December 5, 2024 47.                                                                             Open qestions 1. Can an LCK manifold admit an SKT metric? Can an LCK manifold admit a balanced metric? For LCK manifolds with potential, this is impossible by Exercise 31.29. Also, some of the toric Kato manifolds cannot admit a pluri- closed Hermitian metric, as shown in [IOPR]. 2. The pluriclosed (a. k. a. SKT) condition can be generalized: let’s call a Her- mitian form ω p-pluriclosed if ddc (ω p ) = 0. An (n − 2)-pluriclosed n- manifold is called astheno-Kähler. It is not hard to see that a metric that is LCK, p-pluriclosed and q-pluriclosed at the same time, 0 < p < q < n − 1 is also Kähler (Exercise 4.28). However, the p-pluriclosedness is not exclusive with other special Hermitian conditions; for ex

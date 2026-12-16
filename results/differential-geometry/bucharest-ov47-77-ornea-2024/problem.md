@@ -1,0 +1,9 @@
+# OV47-77: Question 47.77
+
+Source: Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188). Field: Complex & Differential Geometry.
+
+Bucharest open-problem index entry `OV47-77` (open problems from papers by authors at Bucharest institutions).
+
+Statement as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> Let M be a compact LCK manifold. We are interested in the ex- istence of holomorphic Poisson structures that are of maximal rank somewhere of M . Such Poisson structures are called non-degenerate. Unlike the holomorphic symplectic LCK manifolds, that are in short supply (Exercise 31.39), the holomor- phic Poisson structures exist on (primary) Hopf surfaces ([Pym]). However, it is not clear which of the Hopf manifolds admit a non-degenerate Poisson structure in complex dimension > 2. 2n 1. The classical Hopf manifold Cλ Id\0 , |λ| > 1 admits a non-degenerate Pois- son structure i,j pi qj dpd i ∧ dqdj , where pi , qi are standard coordinates on P 2n C2n . Let H := C A\0 be a linear Hopf manifold, with A acting on C2n by a symplectic homothety. Will H be holomorphic Poisson? – 691 –                        version 6.0, December 5, 2024 47.                                                                       Open qestions 2. Let M be a quasi-regular Vaisman manifold equipped with a holomorphic Poisson structure, and X the space of leaves of its canonical foliation, that is a projective orbifold (Theorem 11.9). Denote by π : M −→ X the stan- dard projection. By Theorem 33.5, the Poisson bivector σ is Lee-invariant. This should imply that σ = π ∗ σ1 + ρ ∧ θ♯ , where σ1 is a holomorphic Poisson bivector on X, θ♯ the Lee field, and ρ ∈ T X a holomorphic vector field satisfying Lieρ σ1 = 0. Is this true? Can we classify quasi-regular Vais- man manifolds admitting non-degenerate holomo

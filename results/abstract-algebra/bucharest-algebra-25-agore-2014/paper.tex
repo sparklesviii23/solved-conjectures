@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Poisson bialgebras and Poisson Hopf algebras form locally presentable categories: completeness and cofree objects}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Agore asked whether the categories $k$-BiAlgPoiss of Poisson bialgebras and $k$-HopfPoiss of Poisson Hopf algebras are complete, and whether cofree Poisson Hopf algebras exist on every Poisson algebra and on every Poisson bialgebra.
+Both answers are positive.
+The two categories are accessible, as equifiers of inserters of finitary functors on vector spaces, and they are cocomplete by Agore's own Theorem 2.3.
+So they are locally presentable, hence complete.
+Agore's colimits are computed on underlying Poisson algebras, so the forgetful functors preserve colimits, and the adjoint functor theorem for locally presentable categories gives the right adjoints.
+The argument is standard category theory; no explicit description of the limits or of the cofree objects is given.
+\end{abstract}
+
+\section{The questions}
+We use the definitions of \cite{A}: a Poisson bialgebra is a commutative bialgebra $B$ with a Poisson bracket such that $\Delta_B$ and $\varepsilon_B$ are Poisson algebra maps ($B\otimes B$ with the bracket $[p\otimes q,r\otimes s]=pr\otimes[q,s]+[p,r]\otimes qs$); a Poisson Hopf algebra is a Poisson bialgebra that is a Hopf algebra; morphisms are Poisson algebra maps that are coalgebra maps. $k$-HopfPoiss is a full subcategory of $k$-BiAlgPoiss.
+\begin{conjecture}[Questions in {\cite[Section 3]{A}}]
+(a) Are $k$-BiAlgPoiss and $k$-HopfPoiss complete?
+(b) Do the forgetful functors $k$-HopfPoiss $\to k$-Poiss and $k$-HopfPoiss $\to k$-BiAlgPoiss have right adjoints (cofree Poisson Hopf algebras)?
+\end{conjecture}
+We write AR for \cite{AR}.
+
+\section{Accessibility}
+\begin{lemma}
+$k$-BiAlgPoiss and $k$-HopfPoiss are accessible categories.
+\end{lemma}
+\begin{proof}
+Let $\mathbf{Vect}$ be the category of vector spaces, locally finitely presentable. Consider the functors $F,G\colon\mathbf{Vect}\to\mathbf{Vect}^6$,
+\[
+F(V)=(V\otimes V,\ k,\ V\otimes V,\ V,\ V,\ V),\qquad G(V)=(V,\ V,\ V,\ V\otimes V,\ k,\ V).
+\]
+Both are finitary (they preserve filtered colimits). An object of the inserter $\mathrm{Ins}(F,G)$ is a vector space $V$ with linear maps $m,\eta,\beta,\Delta,\varepsilon,S$ of the evident types, and a morphism is a linear map commuting with all six maps. Inserters of accessible functors between accessible categories are accessible \cite[Section 2.D]{AR}.
+The axioms (associativity, unit and commutativity of $m$; antisymmetry, Jacobi and Leibniz for $\beta$; coassociativity and counit; multiplicativity of $\Delta,\varepsilon$; $\Delta\beta=[\Delta\otimes\Delta]$ and $\varepsilon\beta=0$; the antipode identities $m(S\otimes1)\Delta=\eta\varepsilon=m(1\otimes S)\Delta$) are equalities of pairs of natural transformations between finitary functors $\mathrm{Ins}(F,G)\to\mathbf{Vect}$, such as $(\Delta\otimes1)\Delta,(1\otimes\Delta)\Delta\colon U\Rightarrow U^{\otimes3}$ with $U$ the underlying-space functor. Equifiers of such pairs are accessible \cite[Section 2.D]{AR}, so the full subcategory $\mathcal H\subseteq\mathrm{Ins}(F,G)$ of models of all axioms is accessible.
+A Hopf algebra has a unique antipode and a bialgebra map between Hopf algebras commutes with the antipodes, so $\mathcal H\simeq k$-HopfPoiss. Omitting $S$ and the antipode axioms in the same construction (with $\mathbf{Vect}^5$) gives $k$-BiAlgPoiss.
+\end{proof}
+
+\section{Completeness}
+\begin{theorem}
+$k$-BiAlgPoiss and $k$-HopfPoiss are locally presentable; in particular they are complete (and cocomplete).
+\end{theorem}
+\begin{proof}
+By \cite[Theorem 2.3]{A} both categories have arbitrary coproducts and coequalizers, hence are cocomplete. An accessible cocomplete category is locally presentable, and locally presentable categories are complete \cite[Corollary 2.47, Remark 1.56]{AR}.
+\end{proof}
+
+\section{Cofree objects}
+\begin{theorem}
+The forgetful functors $k$-HopfPoiss $\to k$-Poiss and $k$-HopfPoiss $\to k$-BiAlgPoiss have right adjoints. Thus every Poisson algebra and every Poisson bialgebra has a cofree Poisson Hopf algebra.
+\end{theorem}
+\begin{proof}
+$k$-Poiss is a variety of algebras, hence locally presentable. In the proof of \cite[Theorem 2.3]{A} the coproduct of a family of Poisson bialgebras (resp. Poisson Hopf algebras) is the coproduct of the underlying Poisson algebras with induced comultiplication, counit (and antipode), and the coequalizer of $f,g\colon P\to Q$ is $Q/J$ with $J$ the Poisson ideal generated by $\{f(p)-g(p)\}$, which is also the coequalizer in $k$-Poiss. Hence both forgetful functors preserve coproducts and coequalizers, so they preserve all colimits. A colimit-preserving functor between locally presentable categories has a right adjoint \cite[Theorem 1.66]{AR}.
+\end{proof}
+
+\section{Limits}
+The construction is not explicit. An explicit description of products and of the cofree objects, in the style of the cofree coalgebra, is not given here; for ordinary Hopf algebras the corresponding explicit question is ALGEBRA-7 in this collection.
+
+\begin{thebibliography}{9}
+\bibitem{A} A.~L.~Agore, Free Poisson Hopf algebras generated by coalgebras, arXiv:1404.0170 (2014).
+\bibitem{AR} J.~Ad\'amek and J.~Rosick\'y, Locally Presentable and Accessible Categories, London Math. Soc. Lecture Note Ser. 189, Cambridge University Press, 1994.
+\end{thebibliography}
+\end{document}

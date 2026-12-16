@@ -1,0 +1,30 @@
+# OV47-124: Question 47.124
+
+**Status: PARTIAL**
+
+Source: Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188). Field: Complex & Differential Geometry.
+
+## Statement
+
+Text as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> Using the Baum–Bott theorem, it is not hard to deduce that any smooth rank 1 holomorphic foliation S on a classical Hopf manifold has a compact leaf (Exercise 27.25). Is the same true for all Hopf manifolds? Suppose that S is a rank 1 foliation on a Hopf manifold, not necessarily smooth. Will it follow that S has a leaf with compact closure?
+
+## Result
+
+First question answered for all Hopf manifolds (paper.pdf; new for non-diagonal and non-linear contractions in dimension >= 3; non-linear case via the Poincare-Dulac normal form, which commutes with the semisimple part and is weighted-homogeneous): every smooth 1-dimensional holomorphic foliation on (C^n minus 0)/<A>, A linear contraction, n >= 3, has a compact (elliptic) leaf. Proof: the foliation lifts to a field V with A V(z) = c V(Az). If V(0) != 0 the leaf through 0 closes up. Otherwise V is a polynomial, quasi-homogeneous for a positive C*-action rho in the Zariski closure of <A>. A Chern-number computation on the weighted projective space P(w), c_{n-1}(T P(w)(delta)) = (prod(w_i+delta) - prod w_i)/delta, which is never 0 under the axis condition, forces V to be parallel to the Euler field somewhere. Borel's fixed point theorem then gives an A-periodic rho-orbit, i.e. a compact leaf. n = 2 is Mall's classification, n >= 3 diagonal is Correa-Fernandez-Perez-Ferreira (arXiv:1502.00834). Not covered: secondary (finite-quotient) Hopf manifolds and the second question (singular foliations, leaves with compact closure).
+
+## Files
+
+* [`paper.pdf`](paper.pdf): the note with the full argument.
+* [`paper.md`](paper.md): the same note in Markdown.
+* [`paper.tex`](paper.tex): LaTeX source.
+* [`code/`](code/): scripts for the computations.
+
+## Replay
+
+Run from this folder:
+
+```bash
+python3 code/chern.py
+```

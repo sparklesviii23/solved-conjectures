@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Conjecture 4 of Ballantine and Merca on $6$-regular partitions: a proof of part (i) and of the corrected part (ii)}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ballantine and Merca conjectured inequalities with strictness thresholds for truncations of the identity $\sum_j\rho_jb_6(n-T_j)=\beta_n$, where $b_6$ counts $6$-regular partitions and $T_j=j(j+1)/2$.
+As printed, the strictness claim of part (ii) fails for every $k$: for example $b_6(3)-2b_6(2)+b_6(0)=0=\beta_3$.
+We prove part (i), and part (ii) with upper summation index $3k+1$ instead of $3k+2$, with exactly the printed strictness threshold.
+\end{abstract}
+\section{Statement}
+Let $\rho_j=-2$ for $j\equiv1\pmod3$ and $\rho_j=1$ otherwise; $\beta_n=(-1)^m$ if $n=m(3m-2)$ for some $m\in\mathbb Z$, else $0$.
+\begin{conjecture}[{\cite[Conjecture 4]{BM}}]
+For $n,k\ge0$:
+(i) $\sum_{j=0}^{3k}\rho_jb_6(n-T_j)\ge\beta_n$, strictly if $n\ge(3k+1)(3k+2)/2$;
+(ii) $\sum_{j=0}^{3k+2}\rho_jb_6(n-T_j)\le\beta_n$, strictly if $n\ge(3k+2)(3k+3)/2$.
+\end{conjecture}
+We use \cite[Theorem 6]{BM}: $\sum_n\beta_nq^n=B_6(q)R(q)$ with $B_6=\prod_{s\not\equiv0\ (6)}(1-q^s)^{-1}$ and $R=\sum_j\rho_jq^{T_j}$.
+
+\section{The printed part (ii)}
+\begin{proposition}
+For every $k\ge0$ and $T_{3k+2}\le n<T_{3k+3}$, the sum in (ii) equals $\beta_n$. So the strict inequality fails, for example at $k=0$, $n=3$: $b_6(3)-2b_6(2)+b_6(0)=3-4+1=0=\beta_3$.
+\end{proposition}
+\begin{proof}
+$\beta_n$ minus the sum is $[q^n]B_6\sum_{j\ge3k+3}\rho_jq^{T_j}$, which vanishes for $n<T_{3k+3}$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+Let $P(q)=\prod_{t\in T}(1-q^t)^{-1}$ for a set $T$ of positive integers with $1\in T$, and let $s\in T$, $s\ge2$. Then $(1-q^s)P(q)=\prod_{t\in T\setminus\{s\}}(1-q^t)^{-1}$ has all coefficients $\ge1$.
+\end{lemma}
+\begin{proof}
+The product still contains $(1-q)^{-1}$, and all other factors have nonnegative coefficients and constant term $1$.
+\end{proof}
+
+\begin{theorem}
+(i) holds as stated. (ii) holds with upper index $3k+1$: $\sum_{j=0}^{3k+1}\rho_jb_6(n-T_j)\le\beta_n$, strictly if $n\ge(3k+2)(3k+3)/2$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:block} with $T=\{t\ge1:t\not\equiv0\pmod6\}$.
+(i) The difference is $[q^n]B_6\sum_{m\ge k}q^{T_{3m+1}}\big[(1-q^{3m+2})+(1-q^{6m+5})\big]$; neither $3m+2$ nor $6m+5$ is a multiple of $6$, so the coefficients are $\ge0$ and the block $m=k$ gives at least $2$ for $n\ge T_{3k+1}$.
+(ii) The difference is $[q^n]B_6\sum_{m\ge k}\big[q^{T_{3m+2}}(1-q^{6m+7})+q^{T_{3m+3}}(1-q^{3m+4})\big]$; $6m+7\equiv1$ and $3m+4\equiv1,4\pmod6$, so the same argument applies, with strictness for $n\ge T_{3k+2}$.
+\end{proof}
+The weak inequality of the printed (ii) holds numerically (\texttt{code/check.py}, $k\le8$, $n\le2000$) but is not proved here.
+
+\begin{thebibliography}{9}
+\bibitem{BM} C.~Ballantine and M.~Merca, \emph{$6$-regular partitions: new combinatorial properties, congruences, and linear inequalities}, arXiv:2302.01253.
+\end{thebibliography}
+\end{document}

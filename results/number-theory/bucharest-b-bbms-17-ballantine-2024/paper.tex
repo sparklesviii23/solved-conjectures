@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{A proof of Conjecture 17 of Ballantine, Beck, Merca and Sagan on $p$-regular elementary symmetric partitions}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ballantine, Beck, Merca and Sagan conjectured that $r_{p,1}(n)-r_{p,2}(n)$ is $0$ if the prime $p$ divides $n$ and $1$ otherwise.
+Here $r_{d,k}(n)$ is the number of $d$-regular partitions in the image of the elementary symmetric map $\mathrm{pre}_k$ on partitions of $n$ with at least $k$ parts.
+We give a short proof.
+The proof uses the injectivity of $\mathrm{pre}_2$, which S.\,J.~Li proved.
+\end{abstract}
+
+\section{Definitions}
+A partition $\lambda=(\lambda_1\ge\dots\ge\lambda_\ell)$ of $n$ has length $\ell(\lambda)=\ell$.
+Let $P(n)$ be the set of partitions of $n$, and let $P_k(n)=\{\lambda\in P(n):\ell(\lambda)\ge k\}$.
+For $\lambda\in P_k(n)$, the partition $\mathrm{pre}_k(\lambda)$ has as parts the $\binom{\ell}{k}$ products $\lambda_{i_1}\cdots\lambda_{i_k}$, $1\le i_1<\dots<i_k\le\ell$ \cite{BBMS}.
+Let $\mathrm{ImP}_k(n)=\mathrm{pre}_k(P_k(n))$.
+A partition is \emph{$d$-regular} if no part is a multiple of $d$.
+The source paper defines
+\[
+r_{d,k}(n)=\bigl|\{\mu\in\mathrm{ImP}_k(n): \mu \text{ is } d\text{-regular}\}\bigr| .
+\]
+
+\begin{conjecture}[{\cite[Conjecture 17]{BBMS}}]
+If $p$ is prime, then for every $n\ge1$,
+$r_{p,1}(n)-r_{p,2}(n)=0$ if $p\mid n$, and $=1$ otherwise.
+\end{conjecture}
+
+\section{Proof}
+\begin{theorem}[Li \cite{Li}]\label{thm:li}
+For every $n\ge0$, the map $\mathrm{pre}_2:P_2(n)\to P$ is injective.
+\end{theorem}
+Theorem~\ref{thm:li} was Conjecture~1 of \cite{BBMS} for $k=2$.
+Li proves that a multiset of positive integers is determined by its sum and the multiset of its pairwise products \cite{Li}.
+This is the same statement, because all partitions in $P_2(n)$ have the sum $n$.
+
+\begin{lemma}\label{lem:reg}
+Let $p$ be prime, $k\ge1$ and $\lambda\in P_k(n)$.
+Then $\mathrm{pre}_k(\lambda)$ is $p$-regular if and only if $\lambda$ is $p$-regular.
+\end{lemma}
+\begin{proof}
+Each part of $\mathrm{pre}_k(\lambda)$ is a product of $k$ parts of $\lambda$.
+Because $p$ is prime, such a product is a multiple of $p$ if and only if one of its factors is a multiple of $p$.
+If $\lambda$ is $p$-regular, no factor is a multiple of $p$, so $\mathrm{pre}_k(\lambda)$ is $p$-regular.
+If $\lambda_i$ is a multiple of $p$, then $\ell(\lambda)\ge k$ gives a $k$-subset of indices that contains $i$.
+The product over this subset is a part of $\mathrm{pre}_k(\lambda)$ and a multiple of $p$.
+\end{proof}
+
+\begin{theorem}
+Conjecture 17 of \cite{BBMS} is true.
+\end{theorem}
+\begin{proof}
+Let $p$ be prime and $n\ge1$.
+Let $R(n)$ be the set of $p$-regular partitions of $n$.
+Because $\mathrm{pre}_1$ is the identity, Lemma~\ref{lem:reg} gives $r_{p,1}(n)=|R(n)|$.
+By Lemma~\ref{lem:reg}, the $p$-regular elements of $\mathrm{ImP}_2(n)$ are the images of the elements of $R(n)\cap P_2(n)$.
+By Theorem~\ref{thm:li}, $\mathrm{pre}_2$ is injective on this set.
+Thus $r_{p,2}(n)=|R(n)\cap P_2(n)|$.
+The difference $r_{p,1}(n)-r_{p,2}(n)$ is the number of $p$-regular partitions of $n$ of length $1$.
+The only partition of length $1$ is $(n)$, and it is $p$-regular if and only if $p\nmid n$.
+\end{proof}
+
+\begin{remark}
+The proof uses only that $p$ is prime in Lemma~\ref{lem:reg}.
+For composite $d$ the lemma fails in general (for $d=4$, the partition $(2,2)$ is $4$-regular but $\mathrm{pre}_2(2,2)=(4)$ is not).
+\end{remark}
+
+\section{Computational check}
+The script \texttt{code/check17.py} computes $r_{p,1}(n)$ and $r_{p,2}(n)$ from the definition (as sets of image partitions) for $p\in\{2,3,5,7,11\}$ and $1\le n\le 40$.
+All values agree with the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{BBMS} C.~Ballantine, G.~Beck, M.~Merca and B.~E.~Sagan, \emph{Elementary symmetric partitions}, arXiv:2409.11268 (v3, 2024).
+\bibitem{Li} S.~J.~Li, \emph{A note on multiset reconstruction from sum and pairwise products}, arXiv:2508.00971 (2025).
+\end{thebibliography}
+\end{document}

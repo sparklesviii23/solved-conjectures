@@ -1,0 +1,9 @@
+# OV47-79: Question 47.79
+
+Source: Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188). Field: Complex & Differential Geometry.
+
+Bucharest open-problem index entry `OV47-79` (open problems from papers by authors at Bucharest institutions).
+
+Statement as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> Can a non-Vaisman LCK manifold with potential support a non- degenerate holomorphic Poisson structure? What about other LCK manifolds? § 47.7        Riemannian geometry of LCK manifolds 47.7.1       Curvature of Vaisman manifolds Let R ∈ Sym2 (Λ2 M ) denote the Riemann curvature tensor. The holomorphic bi- sectional curvature R(X, IX, X, IX) of a Vaisman manifold vanishes whenever X is tangent to the canonical foliation, because it is flat and totally geodesic. Us- ing the O’Neill formulas, or computing the curvature explicitly as in Exercise 8.14, it is actually possible to show that the curvature of the Sasakian manifold and of the Vaisman manifold in the transversal direction is always smaller than the cur- vature of the corresponding Kähler leaf space. Therefore, the curvature bounds on Sasaki and Vaisman manifold should have the same or stronger consequences as for Kähler manifolds. For Kähler manifolds, curvature bounds bring bountiful fruits, such as the celebrated Frankel conjecture, solved by Siu-Yau for strictly pos- itive curvature and Mok for semi-positive, [Mok]. A work in this direction was already started for Sasakian manifolds ([HS]), but for Vaisman manifolds nothing was done yet. Since Frankel formulated his famous conjecture [Fra], there were many results relating (semi-)positive sectional and bisectional holomorphic curvature with alge- braic geometry. Frankel conjectured that any compact Kähler manifold with posi- tive bisectional curvature is biholomorph

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{A negative answer to Colţoiu's Question B for singular Stein spaces}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Colţoiu asked whether an open set on which a proper projection to a Stein space is a Stein morphism must be Stein.
+We note that the recent counterexample of Kusakabe and Ohsawa to the local Steinness problem gives a negative answer when the base is a singular Stein space of dimension $4$, for every projective manifold as fibre.
+The argument is a direct consequence of their theorem.
+The case emphasised in the question, a smooth base (in particular a smooth Stein curve), is not answered here.
+\end{abstract}
+
+\section{Question}
+\begin{conjecture}[{\cite[Question B]{C}}]
+Let $Y$ be a Stein space (even a smooth Stein curve) and $M$ a projective algebraic manifold. Consider the canonical projection $\pi:M\times Y\to Y$ and let $W\subset M\times Y$ be an open subset such that the restriction of $\pi$ to $W$ is a Stein morphism. Does it follow that $W$ is Stein?
+\end{conjecture}
+A holomorphic map $\pi|_W:W\to Y$ is a \emph{Stein morphism} if every $y\in Y$ has an open neighbourhood $V$ such that $\pi^{-1}(V)\cap W$ is Stein.
+
+\section{Answer}
+\begin{theorem}[{Kusakabe--Ohsawa \cite[Theorem 1.7]{KO}}]\label{thm:KO}
+There exist a normal Stein threefold $Z$ with exactly one singular point and a connected, locally Stein open subset $W_0\Subset\mathbb C^*\times Z$ that is contained in $(\mathbb C^*\times Z)_{\mathrm{reg}}$ and is not Stein.
+\end{theorem}
+Here $W_0$ locally Stein means that every point of $Y=\mathbb C^*\times Z$ has an open neighbourhood $V$ with $V\cap W_0$ Stein.
+
+\begin{proposition}
+Let $Y=\mathbb C^*\times Z$ and $W_0$ be as in Theorem~\ref{thm:KO}, let $M$ be a projective manifold and $U\subset M$ a nonempty affine open subset (for example the complement of a hyperplane section).
+Let $X=M\times Y$, $\pi$ the projection to $Y$, and $W=U\times W_0$.
+Then $\pi$ is proper and relatively ample, $\pi|_W$ is a Stein morphism, and $W$ is not Stein.
+\end{proposition}
+\begin{proof}
+$\pi$ is proper because $M$ is compact, and the pullback of an ample line bundle on $M$ is ample on every fibre.
+For $y\in Y$ choose $V$ with $V\cap W_0$ Stein; then $\pi^{-1}(V)\cap W=U\times(V\cap W_0)$ is a product of Stein spaces, hence Stein.
+For $u\in U$, $\{u\}\times W_0$ is a closed analytic subspace of $W$ isomorphic to $W_0$.
+A closed subspace of a Stein space is Stein, and $W_0$ is not Stein, so $W$ is not Stein.
+\end{proof}
+The projection $M\times Y\to Y$ is of the form in both questions A and B of \cite{C}.
+With $M$ a point, the proposition is the negative answer of \cite{KO} to the local Steinness problem.
+Taking products with polydisks gives counterexamples with $\dim Y\ge4$ arbitrary \cite{KO}.
+
+\section{What remains}
+The question asks the case of a smooth Stein base, ``even a smooth Stein curve''.
+The base $Y$ above is singular.
+For $\dim M=1$ and $Y$ a Stein manifold the answer is affirmative by results quoted in \cite{C}.
+For a smooth base and $\dim M\ge2$ the question stays open.
+
+\begin{thebibliography}{9}
+\bibitem{C} M.~Colţoiu, \emph{The Levi problem on Stein spaces with singularities. A survey}, arXiv:0905.2343.
+\bibitem{KO} Y.~Kusakabe and T.~Ohsawa, \emph{Holomorphic interpolation and the Levi problem}, arXiv:2611.10807.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{The free log-Sobolev inequality LSI$(1/2)$ on the circle fails: a counterexample to Conjecture 2 of Popescu}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Popescu proved the free log-Sobolev inequality LSI$(1/4)$ on the circle for the potential $Q\equiv0$ and conjectured that LSI$(1/2)$ holds.
+We show that LSI$(1/2)$ is false.
+For the densities $2\pi f=1+a\cos x+c\cos2x$ we compute the free entropy and the free Fisher information in closed form; LSI$(1/2)$ fails whenever $-a^2<c<0$.
+The failure occurs arbitrarily close to the uniform measure, at fourth order.
+A numerical search gives the bound $\rho^*\le0.462$ for the best constant.
+The companion transportation conjecture T$(1/2)$ is not affected.
+\end{abstract}
+
+\section{Statement}
+Let $\mathbb T$ be the unit circle and $\alpha$ the normalized Haar measure.
+For $Q\equiv0$ and a smooth probability measure $\mu$ on $\mathbb T$, \cite[Section 8.2]{P} uses
+\[
+E(\mu)=-\iint\log|z-w|\,\mu(dz)\mu(dw),\qquad I(\mu)=\int (H\mu)^2\,d\mu,\qquad H\mu(x)=\mathrm{p.v.}\!\int\cot\frac{x-y}{2}\,\mu(dy).
+\]
+Then $E(\alpha)=0$ and $E(\mu)\ge0$.
+LSI$(\rho)$ is the inequality $E(\mu)-E(\alpha)\le \frac{1}{4\rho}I(\mu)$ for all smooth $\mu$ \cite[(8.9)]{P}.
+Popescu proves LSI$(1/4)$ for $Q\equiv0$ \cite[Theorem 7]{P} and LSI$((1+\delta)/4)$ for some $\delta>0$ \cite[Proposition 7]{P}.
+\begin{conjecture}[{\cite[Conjecture 2]{P}}]
+For $Q\equiv0$, LSI$(1/2)$ holds, that is, $I(\mu)\ge2E(\mu)$ for every smooth probability measure $\mu$.
+\end{conjecture}
+
+\section{A two-mode family}
+\begin{proposition}\label{prop:fam}
+Let $\mu$ have density $f$ with $2\pi f(x)=1+a\cos x+c\cos2x>0$. Then
+\[
+E(\mu)=\frac{a^2}{4}+\frac{c^2}{8},\qquad I(\mu)=\frac{a^2+c^2}{2}+\frac{a^2c}{4},\qquad I(\mu)-2E(\mu)=\frac{c\,(c+a^2)}{4}.
+\]
+\end{proposition}
+\begin{proof}
+With $\hat\mu(n)=\int e^{-inx}\mu(dx)$ we have $\hat\mu(\pm1)=a/2$, $\hat\mu(\pm2)=c/2$, and $\hat\mu(n)=0$ for $|n|\ge3$.
+Since $-\log|1-e^{it}|=\sum_{n\ge1}\cos(nt)/n$, we get $E(\mu)=\sum_{n\ge1}|\hat\mu(n)|^2/n=a^2/4+c^2/8$.
+Since $\frac1{2\pi}\mathrm{p.v.}\!\int\cot\frac{x-y}{2}\cos(ny)\,dy=\sin(nx)$ and the constant has zero conjugate, $H\mu(x)=a\sin x+c\sin2x$.
+Write $\langle g\rangle=\frac1{2\pi}\int_0^{2\pi}g$. Then
+$I(\mu)=\langle (a\sin x+c\sin2x)^2(1+a\cos x+c\cos2x)\rangle$.
+The elementary averages $\langle\sin^2x\rangle=\langle\sin^22x\rangle=\frac12$, $\langle\sin x\sin2x\cos x\rangle=\frac14$, $\langle\sin^2x\cos2x\rangle=-\frac14$, and the vanishing of the other products give
+$I=\frac{a^2+c^2}{2}+2ac\cdot a\cdot\frac14+c\cdot a^2\cdot(-\frac14)=\frac{a^2+c^2}{2}+\frac{a^2c}{4}$.
+\end{proof}
+
+\begin{theorem}
+Conjecture 2 of \cite{P} is false.
+For example, $a=\frac7{10}$, $c=-\frac14$ gives a smooth density with $2\pi f\ge\frac1{20}$ and
+$E=\frac{417}{3200}$, $I=\frac{393}{1600}$, so $I/E=\frac{262}{139}<2$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:fam}, $I-2E<0$ when $-a^2<c<0$.
+For the example, with $t=\cos x\in[-1,1]$, $2\pi f=\frac54+\frac7{10}t-\frac12t^2\ge\frac54-\frac7{10}-\frac12=\frac1{20}$.
+\end{proof}
+
+\begin{remark}
+For $c=0$ one has $I=2E$, so LSI$(1/2)$ is sharp at second order around $\alpha$, as the source expects.
+The family $2\pi f=1+\varepsilon\cos x-\frac{\varepsilon^2}{2}\cos2x$ ($0<\varepsilon<\sqrt3-1$) gives $I=\frac{\varepsilon^2}{2}<\frac{\varepsilon^2}{2}+\frac{\varepsilon^4}{16}=2E$: the inequality fails arbitrarily close to $\alpha$, and the cubic term of $I$ decides.
+\end{remark}
+
+\section{Numerical bound on the best constant}
+A random search over trigonometric densities of degree $6$ (\texttt{code/lsi\_search.c}) finds a density, certified positive, with $I/E=1.84724$ by exact quadrature of the Fourier formulas (\texttt{code/verify.py}); an independent principal-value quadrature (\texttt{code/direct.py}) agrees within discretisation error.
+So the best constant $\rho^*$ in LSI$(\rho)$ for $Q\equiv0$ satisfies $\frac14<\rho^*\le\frac{1.84724}{4}<0.462$.
+The exact example of the theorem is checked in rational arithmetic by \texttt{code/simple.py}.
+
+\begin{remark}
+LSI$(\rho)$ implies the transportation inequality T$(\rho)$ \cite[Theorem 10]{P}, not conversely.
+So the conjecture T$(1/2)$ \cite[Conjecture 1]{P} is not affected by this counterexample.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{P} I.~Popescu, \emph{Free functional inequalities on the circle}, arXiv:1511.05274.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Small values on the left edge of the Z-game triangle of the positive integers}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cobeli and Zaharescu asked whether the sorted distinct values of the left edge of the Z-game triangle of the positive integers begin $1,2,3,5,6,15,17,33,55,65,70,105$, and whether there is a proof that $4$ never appears.
+The second part was later proved by Cobeli, Prunescu and Zaharescu, who also found the missing values $41$ and $57$.
+We compute the left edge exactly for the first $524289=2^{19}+1$ terms by a parity formula and a filter.
+In this range the distinct values up to $1100$ are exactly the $22$ values listed in the later paper, with nothing added.
+Completeness for all terms stays open.
+\end{abstract}
+
+\section{Statement}
+Let $W(m)$ be the left edge of the triangle with first row $1,2,3,\dots$ and rule $Z(a,b)=ab/\gcd(a,b)^2$.
+\begin{conjecture}[{\cite[Question 3]{CZ}}]
+Is the sorted list of distinct values of $W$ equal to $1,2,3,5,6,15,17,33,55,65,70,105,\dots$ up to $105$ (OEIS A222313)? Is there a proof that $4$ never appears?
+\end{conjecture}
+That $4$ never appears is \cite[Corollary 2]{CPZ}; that paper also shows $W(513)=57$ and $W(1025)=41$, so the list in the question is incomplete.
+
+\section{Method}
+For $m\le2^{19}+1$, $W(m)$ is squarefree (folder \texttt{B-CPZ-2}).
+With the parity lemma of folder \texttt{B-CPZ-3} and Lucas' theorem,
+\[
+W(m)=\prod_p p^{\varepsilon_p(m)},\qquad \varepsilon_p(m)=\Bigl(\sum_{s\subseteq m-1}v_p(s+1)\Bigr)\bmod2,
+\]
+where $s\subseteq m-1$ means that the binary digits of $s$ are a subset of those of $m-1$.
+If a prime $q>m/2$ satisfies $q-1\subseteq m-1$, then $q$ divides exactly one number $s+1\le m$, namely $q$, once; so $q\mid W(m)$ and $W(m)>m/2$.
+The program \texttt{code/filt.c} lists the $2087$ values $m\le2^{19}+1$ without such a prime.
+The script \texttt{code/wvals.py} computes $W(m)$ exactly for these $m$ and for all $m\le2200$.
+Every other $m$ has $W(m)>m/2>1100$.
+For $m\le1200$ the formula agrees with a direct big-integer computation of the triangle.
+
+\section{Result}
+\begin{proposition}
+The distinct values $W(m)\le1100$ with $1\le m\le2^{19}+1$ are
+$1,2,3,5,6,15,17,33,41,55,57,65,70,105,129,257,273,385,561,897,969,1001$.
+\end{proposition}
+This is list (6.1) of \cite{CPZ} (from $8200$ terms) with nothing added.
+So up to $105$ the values in this range are $1,2,3,5,6,15,17,33,41,55,57,65,70,105$.
+A proof of completeness for all $m$ would need control of the squarefree part of $\prod_{s\subseteq m-1}(s+1)$ for all $m$, and also Conjecture 2 of \cite{CPZ}.
+
+\begin{thebibliography}{9}
+\bibitem{CZ} C.~Cobeli and A.~Zaharescu, \emph{A game with divisors and absolute differences of exponents}, arXiv:1411.1334.
+\bibitem{CPZ} C.~Cobeli, M.~Prunescu and A.~Zaharescu, \emph{A growth model based on the arithmetic Z-game}, arXiv:1511.04315.
+\end{thebibliography}
+\end{document}

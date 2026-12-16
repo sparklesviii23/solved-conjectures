@@ -1,0 +1,7 @@
+LIB "homolog.lib";
+ring r=0,(a,b,c,d,e,f),dp;
+ideal I=a*b,a*e,a*f,b*c,b*d,c*d*f,d*e*f;
+ideal J=a*d*e,a*d*f,b*c*f,b*d*f,c*d*f,d*e*f;
+module N=modulo(I,J);
+print("depth I/J over K[x1,x4,x5,x7,x8,x9] = "+string(depth(N)));
+quit;

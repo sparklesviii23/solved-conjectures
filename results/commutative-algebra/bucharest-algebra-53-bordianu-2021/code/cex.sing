@@ -1,0 +1,13 @@
+// ALGEBRA-52 candidate (seed 1 of comb.py), K[a..f] = x(1..6)
+LIB "homolog.lib";
+ring r=0,(x(1..6)),dp;
+ideal I=x(2)*x(3)*x(5), x(1)*x(2)*x(3), x(1)*x(2)*x(6), x(1)*x(2)*x(5), x(2)*x(4)*x(5),
+        x(1)*x(4)*x(6), x(4)*x(5)*x(6), x(1)*x(3)*x(4), x(3)*x(4)*x(6), x(3)*x(5)*x(6);
+// verify linear quotients in the given order
+int j; int k; ideal C;
+for(j=2;j<=10;j++){ C=quotient(ideal(I[1..j-1]),I[j]); C=minbase(C); for(k=1;k<=ncols(C);k++){ if(deg(C[k])!=1){print("NOT LINEAR QUOTIENTS at "+string(j));} } print(C); }
+print("minimal gens: "+string(ncols(minbase(I))));
+print("depth S/I = "+string(depth(module(I))));
+int i; for(i=1;i<=6;i++){ print("depth S/(I,x("+string(i)+")) = "+string(depth(module(I+x(i))))); }
+resolution re=mres(I,0); print(betti(re),"betti");
+quit;

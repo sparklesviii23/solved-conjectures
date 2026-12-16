@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{The first nonlocal $p$-eigenvalue and decay estimates for kernels $\psi(y-a(x))$ with a nonlinear diffeomorphism $a$}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ignat, Pinasco, Rossi and San Antolin computed the first eigenvalue $\lambda_{1,p}(\mathbb R^d)$ of the nonlocal $p$-Laplacian with kernel $K(x,y)=\psi(y-a(x))+\psi(x-a(y))$ for linear $a(x)=Ax$, deduced decay estimates for the evolution problem, and left the case of a general diffeomorphism $a$ open. We give a partial extension. For every $C^1$ diffeomorphism $a$ whose inverse has Jacobian determinant between $\alpha$ and $\beta$, $\lambda_{1,p}\ge2\,\mathrm{dist}\big(1,[\alpha^{1/p},\beta^{1/p}]\big)^p\int\psi$; hence the decay estimates hold whenever $|\det Da|$ stays uniformly away from $1$. If $a-A$ is bounded for an invertible matrix $A$, then $\lambda_{1,p}(a)\le\lambda_{1,p}(A)$; if moreover $|\det Da|\equiv|\det A|$, the formula $\lambda_{1,p}=2\,\big|\,|\det A|^{-1/p}-1\big|^p\int\psi$ of the linear case holds unchanged. The general case (Jacobian taking values on both sides of $1$, or $a$ far from linear at infinity) stays open.
+\end{abstract}
+
+\section{Setting and question}
+Let $\psi\ge0$ be bounded, supported in the unit ball, with $m=\int\psi>0$, and let $a:\mathbb R^d\to\mathbb R^d$ be a $C^1$ diffeomorphism. Put $K(x,y)=\psi(y-a(x))+\psi(x-a(y))$ and, for $1\le p<\infty$,
+\[\lambda_{1,p}(a)=\inf_{0\ne u\in L^p}\frac{F(u)}{\|u\|_p^p},\qquad F(u)=\iint K(x,y)|u(x)-u(y)|^p\,dx\,dy .\]
+For $a(x)=Ax$, \cite[Theorem 1.1]{IPRS} gives $\lambda_{1,p}=2\,\big|\,|\det A|^{-1/p}-1\big|^p m$, and \cite[Theorem 1.2]{IPRS} gives decay estimates for $u_t=\int K(x,y)|u(y)-u(x)|^{p-2}(u(y)-u(x))\,dy$. The source states: \emph{``The extension of these results to the case of a general diffeomorphism $a$ of $\mathbb R^d$ is left as an open problem.''}
+
+\section{A lower bound}
+\begin{lemma}\label{lem:F}
+For $u\in L^p$ and $g_z(x)=u(a(x)+z)$, $F(u)=2\int\psi(z)\,\|u-g_z\|_p^p\,dz$, and $\|g_z\|_p^p=\int|u(w)|^p\,J(w-z)\,dw$ with $J=|\det D(a^{-1})|$.
+\end{lemma}
+\begin{proof}
+Exchanging $x$ and $y$ in the second term of $K$ gives $F(u)=2\iint\psi(y-a(x))|u(x)-u(y)|^p\,dx\,dy$; substitute $y=a(x)+z$ for fixed $x$. For the norm, substitute $w=a(x)+z$.
+\end{proof}
+
+\begin{theorem}\label{thm:lower}
+Assume $0<\alpha\le J\le\beta<\infty$ on $\mathbb R^d$. Put $\delta_p=(\alpha^{1/p}-1)^p$ if $\alpha>1$, $\delta_p=(1-\beta^{1/p})^p$ if $\beta<1$, and $\delta_p=0$ otherwise. Then $\lambda_{1,p}(a)\ge2\,\delta_p\,m$ for every $1\le p<\infty$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:F}, $\alpha^{1/p}\|u\|_p\le\|g_z\|_p\le\beta^{1/p}\|u\|_p$, so the reverse triangle inequality gives $\|u-g_z\|_p\ge\big|\|u\|_p-\|g_z\|_p\big|\ge\delta_p^{1/p}\|u\|_p$. Integrate against $\psi$.
+\end{proof}
+
+\begin{corollary}\label{cor:decay}
+Assume $0<\alpha\le J\le\beta$ and $1\notin[\alpha,\beta]$ (equivalently, $|\det Da|$ stays uniformly above $1$ or uniformly below $1$). Then the conclusions of \cite[Theorem 1.2]{IPRS} hold: for $u_0\in L^1\cap L^\infty$ and $r\in[1,\infty)$, $\|u(t)\|_r\le Ct^{-(r-1)/(p-2)}$ if $2<p<\infty$, and $\|u(t)\|_r\le Ce^{-\gamma t}$ if $1<p\le2$.
+\end{corollary}
+\begin{proof}
+The proof of \cite[Theorem 1.2]{IPRS} (Section 4 there) uses only: $K\ge0$ is symmetric and $\sup_x\int K(x,y)\,dy\le(1+\beta)m<\infty$, which give well-posedness, the comparison principle and $\|u(t)\|_1\le\|u_0\|_1$, $\|u(t)\|_\infty\le\|u_0\|_\infty$; and the positivity of $\lambda_{1,q}$ for the exponents $q\ge p$ used there. Under the hypothesis, $\delta_q>0$ for every $q\ge1$, so Theorem~\ref{thm:lower} supplies $\lambda_{1,q}(a)>0$, and the argument applies verbatim.
+\end{proof}
+
+\section{An upper bound and the exact value}
+\begin{theorem}\label{thm:upper}
+Let $A$ be invertible and assume $b=a-A$ is bounded. Then $\lambda_{1,p}(a)\le\lambda_{1,p}(A)=2\,\big|\,|\det A|^{-1/p}-1\big|^p m$. If moreover $|\det Da|\equiv|\det A|$, then equality holds.
+\end{theorem}
+\begin{proof}
+Let $\varphi$ be continuous with compact support and $\|\varphi\|_p=1$, and put $u_R(x)=\varphi(x/R)$. Substituting $x=Rx'$ and $y=a(Rx')+z$ in the formula of Lemma~\ref{lem:F} gives
+\[\frac{F(u_R)}{\|u_R\|_p^p}=2\iint\psi(z)\Big|\varphi(x')-\varphi\Big(Ax'+\tfrac{b(Rx')+z}{R}\Big)\Big|^p\,dz\,dx' .\]
+For $R\ge1$ the integrand vanishes unless $|x'|\le\|A^{-1}\|(\rho+\|b\|_\infty+1)$, where $\mathrm{supp}\,\varphi\subseteq\{|w|\le\rho\}$, and it converges pointwise as $R\to\infty$. By dominated convergence, $\lambda_{1,p}(a)\le2m\,\|\varphi-\varphi\circ A\|_p^p$. The map $\varphi\mapsto\|\varphi-\varphi\circ A\|_p$ is continuous on $L^p$, and \cite[Lemma 3.4]{IPRS} gives $L^p$-normalized $\varphi_n$ with $\|\varphi_n-\varphi_n\circ A\|_p^p\to\big|1-|\det A|^{-1/p}\big|^p$; approximating them by continuous compactly supported functions gives $\lambda_{1,p}(a)\le\lambda_{1,p}(A)$.
+If $|\det Da|\equiv|\det A|$, then $J\equiv|\det A|^{-1}$, so $\alpha=\beta=|\det A|^{-1}$ in Theorem~\ref{thm:lower}, whose bound is then $2\,\big|\,|\det A|^{-1/p}-1\big|^p m$.
+\end{proof}
+
+\begin{example}
+Let $A$ be invertible and $h(x_1,\dots,x_d)=(x_1+\sin x_2,x_2,\dots,x_d)$ ($d\ge2$). Then $a=A\circ h$ is a nonlinear diffeomorphism with $|\det Da|\equiv|\det A|$ and $a-A$ bounded, so $\lambda_{1,p}(a)=2\,\big|\,|\det A|^{-1/p}-1\big|^p\int\psi$, and, if $|\det A|\ne1$, the decay estimates hold.
+\end{example}
+
+\begin{remark}
+Not covered: diffeomorphisms whose Jacobian takes values on both sides of $1$ (then Theorem~\ref{thm:lower} gives only $\lambda_{1,p}\ge0$, and $\lambda_{1,p}$ may well vanish), and diffeomorphisms that are not a bounded perturbation of a linear map at infinity, for which no upper bound of this type is proved here. The limit $p\to\infty$ of \cite[Theorem 1.3]{IPRS} is also not treated.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{IPRS} L.~I.~Ignat, D.~Pinasco, J.~D.~Rossi and A.~San Antolin, \emph{Decay estimates for nonlinear nonlocal diffusion problems in the whole space}, arXiv:1207.2565.
+\end{thebibliography}
+\end{document}

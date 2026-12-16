@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Odd versus distinct parts in elementary symmetric partitions: a proof for $j=2$}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ballantine, Beck and Merca conjectured that among the partitions in $\mathrm{pre}_j(P(n))$, those with odd parts are at least as many as those with distinct parts, for $j=2$ and all $n$, and for $j=3$ and $n\ge21$.
+We prove the case $j=2$ using Li's injectivity theorem and Euler's theorem.
+For $j=3$ we confirm the inequality for $21\le n\le46$.
+\end{abstract}
+\section{Statement}
+For a partition $\lambda$ with at least $j$ parts, $\mathrm{pre}_j(\lambda)$ has as parts the products of the $j$-element index subsets of the parts of $\lambda$; $o_j(n)$ and $d_j(n)$ are the numbers of partitions with odd, respectively distinct, parts in the set $\mathrm{pre}_j(P(n))$ \cite{BBM}.
+\begin{conjecture}[{\cite[Conjecture 1]{BBM}}]
+(i) $o_2(n)\ge d_2(n)$ for $n\ge0$; (ii) $o_3(n)\ge d_3(n)$ for $n\ge21$.
+\end{conjecture}
+\section{The case $j=2$}
+\begin{theorem}
+$o_2(n)\ge d_2(n)$ for all $n\ge0$.
+\end{theorem}
+\begin{proof}
+For $n=0$ both are $0$. Let $n\ge1$ and let $q(n)$ be the number of partitions of $n$ into distinct parts.
+By Li's theorem \cite{Li}, $\mathrm{pre}_2$ is injective on partitions of $n$ with at least two parts, so $o_2(n)$ and $d_2(n)$ count partitions $\lambda$ of $n$ with $\ell(\lambda)\ge2$.
+A product of two integers is odd if and only if both are odd, and every part of $\lambda$ occurs in some product; so $\mathrm{pre}_2(\lambda)$ has odd parts if and only if $\lambda$ has odd parts.
+By Euler's theorem there are $q(n)$ partitions of $n$ into odd parts, and exactly one of them has one part if $n$ is odd. So $o_2(n)=q(n)-[n\text{ odd}]$.
+If a part $a$ occurs at least twice in $\lambda$ and $\ell(\lambda)\ge3$, then for another part $b$ the product $ab$ occurs twice; if $a$ occurs three times, $a^2$ occurs three times. So a partition counted by $d_2(n)$ has distinct parts, or is $(a,a)$ with $n=2a$. Hence $d_2(n)\le(q(n)-1)+[n\text{ even}]$.
+Therefore $o_2(n)-d_2(n)\ge1-[n\text{ odd}]-[n\text{ even}]=0$.
+\end{proof}
+\section{The case $j=3$}
+The script \texttt{code/od.py} computes $o_3(n)$ and $d_3(n)$ from the definition (as sets of image partitions). The inequality holds for $21\le n\le46$; it fails at $n=18$ ($41<44$), which the conjecture excludes. Output: \texttt{code/od46.log}. The case $j=3$ is not proved.
+
+\begin{thebibliography}{9}
+\bibitem{BBM} C.~Ballantine, G.~Beck and M.~Merca, \emph{Partitions and elementary symmetric polynomials -- an experimental approach}, arXiv:2408.13346.
+\bibitem{Li} S.~J.~Li, \emph{A note on multiset reconstruction from sum and pairwise products}, arXiv:2508.00971.
+\bibitem{DP} S.~DeSalvo and I.~Pak, \emph{Log-concavity of the partition function}, Ramanujan J.\ 38 (2015), 61--73.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+ring r=0,(x(1..6)),dp;
+ideal I=x(2)*x(3)*x(5), x(1)*x(2)*x(3), x(1)*x(2)*x(6), x(1)*x(2)*x(5), x(2)*x(4)*x(5),
+        x(1)*x(4)*x(6), x(4)*x(5)*x(6), x(1)*x(3)*x(4), x(3)*x(4)*x(6), x(3)*x(5)*x(6);
+int j; int k; ideal C; int bad=0;
+for(j=2;j<=10;j++){ C=minbase(quotient(ideal(I[1..j-1]),I[j])); for(k=1;k<=ncols(C);k++){ if(deg(C[k])!=1){bad=1;} } }
+print("linear quotients failures: "+string(bad));
+resolution re=mres(std(I),0); print("pd S/I = "+string(size(re))+" ; depth S/I = 6 - pd");
+int i; resolution rr;
+for(i=1;i<=6;i++){ rr=mres(std(I+x(i)),0); print("i="+string(i)+" pd S/(I,x_i) = "+string(size(rr))); }
+quit;

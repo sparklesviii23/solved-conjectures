@@ -1,0 +1,16 @@
+// usage: Singular -q tc.sing  with file in.txt lines "a1 a2 ... ae"
+LIB "sing.lib"; LIB "elim.lib";
+proc mutc(intvec a)
+{
+  int e=size(a); int i;
+  ring R1=0,(t,x(1..e)),dp;
+  ideal J; for(i=1;i<=e;i++){ J[i]=x(i)-t^a[i]; }
+  ideal T=eliminate(J,t);
+  ring R2=0,(x(1..e)),ds;
+  ideal T2=imap(R1,T);
+  ideal TC=tangentcone(T2);
+  ring R3=0,(x(1..e)),dp;
+  ideal TC3=imap(R2,TC);
+  TC3=minbase(TC3);
+  return(ncols(TC3));
+}

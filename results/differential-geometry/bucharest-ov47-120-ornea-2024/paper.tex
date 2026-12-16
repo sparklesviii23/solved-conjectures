@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{The canonical foliation of a compact Vaisman manifold never splits off holomorphically}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M$ be a compact Vaisman manifold of complex dimension $n\ge2$ with canonical foliation $\Sigma\subset TM$. Ornea and Verbitsky ask for which $M$ the exact sequence $0\to\Sigma\to TM\to TM/\Sigma\to0$ splits holomorphically, and whether it can split for elliptic fibrations over projective manifolds with ample canonical bundle (Question 47.120 of \cite{OV}). We observe that the sequence never splits. A splitting is the same as a holomorphic $1$-form that takes the value $1$ on the holomorphic Lee field. By a theorem of Tsukada, every holomorphic form on a compact Vaisman manifold vanishes on $\Sigma$. For Hopf manifolds we also give a self-contained proof by Hartogs extension. It shows that Remark 47.119 of \cite{OV}, which states that the sequence splits for linear Hopf manifolds, needs correction.
+\end{abstract}
+
+\section{Setting}
+Let $(M,I,\omega,\theta)$ be a compact Vaisman manifold of complex dimension $n\ge2$. The Lee field $\theta^\sharp$ and the anti-Lee field $I\theta^\sharp$ are holomorphic Killing fields that do not vanish anywhere, since $|\theta|$ is a non-zero constant. So
+\[
+X:=\tfrac12\big(\theta^\sharp-\sqrt{-1}\,I\theta^\sharp\big)
+\]
+is a nowhere-vanishing holomorphic vector field. The canonical foliation $\Sigma$, as a holomorphic line subbundle of $TM$, is $\mathcal O_M\cdot X$ \cite[Ch.~7--8]{OV}. Set $B:=TM/\Sigma$. The question concerns the sequence
+\begin{equation}\label{seq}
+0\to\Sigma\to TM\to B\to0 .
+\end{equation}
+
+\begin{lemma}\label{equiv}
+The sequence \eqref{seq} splits holomorphically if and only if there is a holomorphic $1$-form $\eta$ on $M$ with $\eta(X)\equiv1$.
+\end{lemma}
+\begin{proof}
+A splitting is a holomorphic projection $p\colon TM\to\Sigma$ with $p|_\Sigma=\mathrm{id}$. Since $\Sigma=\mathcal O\cdot X$ is trivial, $p(v)=\eta(v)X$ for a unique holomorphic $1$-form $\eta$, and $p|_\Sigma=\mathrm{id}$ means $\eta(X)=1$. Conversely, given such an $\eta$, the map $p(v)=\eta(v)X$ is a splitting, and $\ker\eta$ is a holomorphic complement of $\Sigma$.
+\end{proof}
+
+\section{The answer}
+\begin{theorem}\label{main}
+For every compact Vaisman manifold of dimension $n\ge2$, the sequence \eqref{seq} does not split holomorphically.
+\end{theorem}
+\begin{proof}
+By Tsukada's theorem \cite{Ts}, which is \cite[Exercise 33.3]{OV}, every holomorphic differential form on a compact Vaisman manifold is basic with respect to $\Sigma$; in particular $\eta(X)=0$ for every holomorphic $1$-form $\eta$. For closed holomorphic $1$-forms this is proved in full in \cite[Proposition 29.10]{OV}. Lemma~\ref{equiv} finishes the proof.
+\end{proof}
+
+\begin{corollary}
+The answer to the second part of Question 47.120 is negative. For a compact (quasi-)regular Vaisman manifold that is an elliptic fibration over a projective (orbifold) base with ample canonical bundle, the sequence \eqref{seq} does not split. For the first part, among compact Vaisman manifolds the sequence splits exactly in complex dimension $1$ (elliptic curves, where $B=0$).
+\end{corollary}
+
+\section{A self-contained proof for Hopf manifolds}
+Theorem~\ref{main} relies on Tsukada's theorem. The Hopf case, which is the case Remark~47.119 of \cite{OV} addresses, has an elementary proof.
+
+\begin{proposition}\label{hopf}
+Let $H=(\mathbb C^n\setminus0)/\langle A\rangle$ with $n\ge2$, $A\in GL_n(\mathbb C)$ with all eigenvalues of modulus $<1$, and let $v$ be any $A$-equivariant holomorphic vector field on $\mathbb C^n\setminus0$, that is, $v(Az)=Av(z)$, which does not vanish anywhere. Then there is no holomorphic $1$-form $\eta$ on $H$ with $\eta(v)\equiv1$. In particular, no holomorphic line subbundle of $TH$ spanned by such a field has a holomorphic complement. This includes the canonical foliation of every Vaisman-type Hopf manifold.
+\end{proposition}
+\begin{proof}
+Let $\tilde\eta=\sum_i f_i\,dz_i$ be the pullback of $\eta$ to $\mathbb C^n\setminus0$. By Hartogs' theorem ($n\ge2$), the coefficients $f_i$ and the components of $v$ extend holomorphically to $\mathbb C^n$. From $v(Az)=Av(z)$ at $z=0$ we get $(A-1)v(0)=0$, so $v(0)=0$, since $1$ is not an eigenvalue of $A$. The function $\tilde\eta(v)$ is holomorphic on $\mathbb C^n$ and equals $1$ off the origin, while at $0$ it equals $\tilde\eta_0(v(0))=0$. This contradicts continuity.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{hopf} contradicts the first sentence of \cite[Remark 47.119]{OV}, which states that \eqref{seq} splits for linear Hopf manifolds. The argument given there shows that $TH$ is a direct sum of flat line bundles when $A$ is diagonal. However, the subbundle $\Sigma$, spanned by the field $z\mapsto(\log A)z$, is not one of these flat summands, and it has no holomorphic complement. The remark's conclusion for Kodaira surfaces and Heisenberg-type Vaisman manifolds, that \eqref{seq} does not split, agrees with Theorem~\ref{main}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{OV} L.~Ornea and M.~Verbitsky, \emph{Principles of Locally Conformally K\"ahler Geometry}, arXiv:2208.07188 (v6, 2024).
+\bibitem{Ts} K.~Tsukada, Holomorphic forms and holomorphic vector fields on compact generalized Hopf manifolds, Compositio Math. 93 (1994), 1--22.
+\end{thebibliography}
+\end{document}

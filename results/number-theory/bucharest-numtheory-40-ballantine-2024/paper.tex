@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Log-concavity of $e_1p(n)$ and a check of the other cases of Conjecture 4 of Ballantine, Beck and Merca}
+\author{Pomirleanu Vlad-Andrei\\[2pt]
+\small George Emil Palade University of Medicine, Pharmacy, Science, and Technology of Târgu Mureș\\
+\small Târgu Mureș, Romania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $e_jp(n)=\sum_{\lambda\vdash n}e_j(\lambda)$. Ballantine, Beck and Merca conjectured that $e_jp(n)$ is log-concave for $n>23$ ($j=1$), $n>17$ ($j=2$) and $n>0$ ($j>2$).
+The case $j=1$ follows from the log-concavity of the partition function (DeSalvo--Pak), because $e_1p(n)=np(n)$.
+For $2\le j\le8$ we confirm the inequalities for $n\le399$; the exceptions for $j=1,2$ are exactly inside the excluded ranges.
+\end{abstract}
+\section{Statement}
+\begin{conjecture}[{\cite[Conjecture 4]{BBM}}]
+$e_1p(n)^2\ge e_1p(n-1)e_1p(n+1)$ for $n>23$; $e_2p(n)^2\ge e_2p(n-1)e_2p(n+1)$ for $n>17$; $e_jp(n)^2\ge e_jp(n-1)e_jp(n+1)$ for $j>2$, $n>0$.
+\end{conjecture}
+\section{The case $j=1$}
+\begin{theorem}
+$e_1p(n)^2\ge e_1p(n-1)e_1p(n+1)$ for all $n>23$.
+\end{theorem}
+\begin{proof}
+$e_1(\lambda)=|\lambda|$, so $e_1p(n)=np(n)$. DeSalvo and Pak proved $p(n)^2>p(n-1)p(n+1)$ for $n>25$ \cite{DP}; with $n^2>(n-1)(n+1)$ this gives the claim for $n>25$. The cases $n=24,25$ are checked directly.
+\end{proof}
+\section{Computation}
+The script \texttt{code/ejp.py} computes $e_jp(n)$ exactly from $\sum_{\lambda}\prod_i(1+t\lambda_i)q^{|\lambda|}=\prod_{m\ge1}\big(1-(1+tm)q^m\big)^{-1}$ for $j\le8$, $n\le400$.
+The only failures of log-concavity are $(j,n)=(1,n)$ for $n\in\{5,7,\dots,19,23\}$ and $(2,n)$ for $n\in\{5,7,11,13,17\}$, all inside the excluded ranges (\texttt{code/ejp400.log}).
+The same computation confirms Conjecture 5 of \cite{BBM} for $j\le8$, $2\le n\le399$.
+The cases $j\ge2$ are not proved here.
+
+\begin{thebibliography}{9}
+\bibitem{BBM} C.~Ballantine, G.~Beck and M.~Merca, \emph{Partitions and elementary symmetric polynomials -- an experimental approach}, arXiv:2408.13346.
+\bibitem{Li} S.~J.~Li, \emph{A note on multiset reconstruction from sum and pairwise products}, arXiv:2508.00971.
+\bibitem{DP} S.~DeSalvo and I.~Pak, \emph{Log-concavity of the partition function}, Ramanujan J.\ 38 (2015), 61--73.
+\end{thebibliography}
+\end{document}
