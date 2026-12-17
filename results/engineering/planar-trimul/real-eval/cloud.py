@@ -81,6 +81,9 @@ def reconcile():
         if j.get('app') in totals:
             j['billed_usd'] = str(totals[j['app']])
     state['billed_usd'] = str(sum(totals.values())) if len(totals)==len(jobs) else None
+    extra=[j for j in jobs if j['budget_phase']==6]
+    if extra and all(j['billed_usd'] is not None for j in extra):
+        state['v6_billed_usd']=str(sum(Decimal(j['billed_usd']) for j in extra))
     save()
     print('Billed USD',state['billed_usd'])
 
@@ -98,12 +101,25 @@ def launch(script, phase, gpu, seconds, spec=None):
         return sum(max(j['reserved_micro_usd'], int(Decimal(j['billed_usd'] or 0)*10**6))
                    for j in jobs if j['budget_phase']==p)
     p = max(phase,1)
-    assert used(p)+reserve <= [0,3000000,4000000,3000000][p]
-    assert sum(map(used,[1,2,3]))+reserve <= 9996218
+    if phase==6:
+        spent=sum(int(Decimal(j['billed_usd'])*10**6+1) if j.get('billed_usd') is not None
+                  else j['reserved_micro_usd'] for j in jobs if j['budget_phase']==6)
+        if spent+reserve>3000000:
+            raise RuntimeError('Incremental budget exceeded')
+    else:
+        assert used(p)+reserve <= [0,3000000,4000000,3000000][p]
+        assert sum(map(used,[1,2,3]))+reserve <= 9996218
     label = f'planar-real-p{phase}-{len(jobs)+1}'
     dest = Path('results')/label
     dest.mkdir()
-    req = dict(gpu=gpu,nucleo=phase!=3,weights={'nucleo_post_casp':weight},files=hashes,
+    if phase==6:
+        (dest/'source').mkdir()
+        for name,digest in hashes.items():
+            if name.startswith(('src/v6','experiments/exp4','tests/test_v6')):
+                content=Path(name).read_bytes()
+                assert sha(content)==digest
+                (dest/'source'/Path(name).name).write_bytes(content)
+    req = dict(gpu=gpu,nucleo=phase!=3 and (spec or {}).get("mode")!="bench",weights={'nucleo_post_casp':weight},files=hashes,
                archive_sha256=sha(raw),spec=spec or {},models=rev,command=[script],timeout=seconds,
                tail=35,max_bytes=64*1024**2)
     (dest/'request.json').write_text(json.dumps(req,indent=2))

@@ -16,17 +16,20 @@ def verify():
     for path, digest in read("source_hashes").items():
         assert hashlib.sha256((ROOT.parent / path).read_bytes()).hexdigest() == digest
     ledger = read("modal_ledger")
-    budgets = {1: 3, 2: 4, 3: 3}
+    budgets = {1: 3, 2: 4, 3: 3, 6: 3}
     total = Decimal(0)
     for job in ledger["jobs"]:
         cost = Decimal(job["billed_usd"])
         reservation = Decimal(job["reserved_micro_usd"]) / 10**6
         assert cost <= reservation
-        budgets[job["budget_phase"]] -= reservation
+        phase = job["budget_phase"]
+        assert budgets[phase] >= reservation
+        budgets[phase] -= cost if phase == 6 else reservation
         assert job["workers"] == 1 and job["retries"] == job["containers_on_exit"] == 0
         assert job["receipt"]["seconds"] < job["timeout"]
         total += cost
     assert min(budgets.values()) >= 0 and ledger["containers"] == 0
+    assert 3 - budgets[6] == Decimal(ledger["v6_billed_usd"])
     assert total == Decimal(ledger["billed_usd"]) <= 10
     assert all(read("gate")["checks"].values())
     audit = read("phase1_real_audit")
@@ -63,7 +66,7 @@ def verify():
     repeat = [r for device in read("stack_scale").values() for r in device]
     assert len(repeat) == 11 and all(r["scaled"]["finite"] for r in repeat)
     assert sum(not r["unscaled"]["finite"] for r in repeat) == 10
-    print("Verified 5 audit inputs, 155 structures, 160 benchmark rows and 10 billing records.")
+    print(f"Verified 5 audit inputs, 155 structures, 160 benchmark rows and {len(ledger['jobs'])} billing records.")
 
 
 if __name__ == "__main__":

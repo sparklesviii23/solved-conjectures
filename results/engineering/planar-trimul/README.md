@@ -369,6 +369,89 @@ On 9YN7 draw 0, the rank-16 TM-score against stock was 0.59800.
 The C1′ RMSD against stock reached 8.81 Å.
 The next test should allocate higher rank to blocks 24–47.
 
+## v6 tensor-geometry theorems (synthetic stress suite, 146 tests)
+
+The [synthetic report](RESULTS_V6.md) separates algebraic identities from measured error and execution time.
+The [20 additional tests](tests/test_v6_theorems.py) extend the 126 earlier tests.
+The [stress suite](experiments/exp15_five_theorems.py) runs five experiments on the M4 Pro.
+
+| Construction | Decision | Evidence |
+|---|---|---|
+| T1 · [Fock-H²](planar_trimul/fock_h2.py) | **FAIL** on accuracy | P1 errors were 36–73%. Standard rank-12 H² gave 6.5%. Small Gram matrices do not uniquely determine the required moments. |
+| T2 · [DC separation and Hankel balanced truncation](planar_trimul/hankel_balance.py) | **PASS** | On P2, rank-12 residual product error was 2.5% in FP64. The self-Gramian method gave 269%. The optimum was 2.1%. DC separation kept all 48 FP16 blocks finite. The original FP16 product overflowed at block 0. |
+| T3 · [Dynamic wormholes](planar_trimul/wormhole_h2.py) | **PASS** on error. **FAIL** on overhead. | Late error decreased by a factor of 13–36. At 48 blocks, drift fell from 1.13% to 0.18% at N = 512. At N = 1,024, drift fell from 1.50% to 0.74%. At N = 4,096, scoring took 41.3 ms. Table construction took 7.4–16.4 ms. The target was below 1 ms. |
+| T4 · [Fermion-boson split softmax](planar_trimul/fermion_boson_attn.py) | **PASS** on slope. **FAIL** on latency below N = 4,096. | The fitted exponents were 2.03 for split softmax and 2.98 for exact softmax. P4 error was 0.22–0.74%. Only N = 4,096 showed a speed gain (1.17×). White noise gave 25–46% error. |
+| T5 · [Recycle derivative ∂τ and ΣΔ feedback](planar_trimul/recycle_defect.py) | **FAIL** | The dense anchor reduced final error by 10%. Error did not decay over recycles. Differential-product error rose from 1.2% at recycle 2 to 6.2% at recycle 10. Full-product error was 1.1%. ΣΔ feedback increased error. |
+
+With eight channels, eight groups gave lower error than one group in all four [comparisons](results/v6_grouping.json).
+T2 used whole products. T3 used a known transition at block 24.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/v6_fock_hankel_wormhole_dark.png">
+  <img src="figures/v6_fock_hankel_wormhole_light.png" alt="Fock approximation error, balanced truncation error and drift after block promotion" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/v6_fermion_boson_attn_dark.png">
+  <img src="figures/v6_fermion_boson_attn_light.png" alt="Synthetic split softmax accuracy and execution time against exact softmax" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/v6_recycle_defect_dark.png">
+  <img src="figures/v6_recycle_defect_light.png" alt="Recycle errors for state compression, derivative updates and feedback" width="100%">
+</picture>
+
+## v6 real-weight evaluation on frozen Nucleo v1.0.4 and CUDA
+
+The [evaluation report](real-eval/RESULTS_V6_REAL.md) gives the controls, failed runs, and paired intervals.
+The [experiment](real-eval/experiments/exp4_v6_real_eval.py) used frozen weights without retraining.
+
+| Measurement | Decision | Result |
+|---|---|---|
+| Full rank on 10ZT | **PASS** | FP32 error was 0.0. TM-score against stock was 1.00000. |
+| Rank-12 update at leaf size 32 | **GO** for update error | First-recycle error fell from 19.424% to 16.859% with eight groups. DC separation and Hankel balancing gave 14.418%. Additional promotion at block 24 with α = 2 reduced error to 8.890%. |
+| Unscaled FP16 CUDA stacks | **PASS** for finite values | All 11 replays with DC separation and FP32 accumulation remained finite without external rescaling. |
+| Fixed bases over 48 blocks | **NO-GO** without basis refresh | Six FP32 comparisons gave 94.48–122.94% relative error. Memory or time limits prevented five reference checks. |
+
+### Matched folding without retraining
+
+Each multiplication method used five matched draws on each of six targets.
+The last column counts draws with more clashes than stock.
+
+| Method | Mean TM-score against stock | Mean C1′ RMSD against stock (Å) | Draws with more clashes |
+|---|---:|---:|---:|
+| Previous rank 16 | 0.97003 | 0.945 | 4/30 |
+| Hankel, eight groups | 0.97620 | 0.800 | 6/30 |
+| Hankel with wormholes | 0.99936 | 0.102 | 5/30 |
+| Reverse schedule with wormholes | 0.99928 | 0.099 | 5/30 |
+
+**NO-GO for zero regression.** The reverse schedule reduced C1′ RMSD on 9YN7 draw 0 from 8.81 Å to 1.035 Å.
+Five draws gained clashes. The reverse schedule produced no chain breaks or ring crossings.
+The uniform Hankel schedule with wormholes produced one ring crossing.
+Four shorter targets had no far-field blocks after promotion. Two already had none.
+The six-target mean therefore gives limited evidence for accuracy under sustained compression.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/v6_real_folding_dark.png">
+  <img src="figures/v6_real_folding_light.png" alt="Agreement with stock Nucleo and geometry changes for the matched folding runs" width="100%">
+</picture>
+
+### Split softmax on CUDA
+
+| Measurement | Decision | Result |
+|---|---|---|
+| Shared-key scaling | **PASS** on slope | For one head of width 32, the fitted exponent was 1.9645. Flash gave 2.7879. |
+| Latency | **NO-GO** | Flash was faster at every measured size. Split softmax took 3.36× as long at N = 8,192. |
+| Combined folding | **NO-GO** | The 15 matched draws gave a mean TM-score of 0.334645 and C1′ RMSD of 25.087 Å against stock. |
+
+The synthetic CUDA timing test used 32 shared keys. The shared-key decomposition failed on 10ZT.
+The combined folding test used a rank-4 proxy to select 64 keys. This selection requires cubic work.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/v6_real_fb_triattn_dark.png">
+  <img src="figures/v6_real_fb_triattn_light.png" alt="Split attention errors on frozen weights and CUDA execution times against Flash" width="100%">
+</picture>
+
 ## Falsified approaches and explicit negative findings
 
 The decisions apply to the tested inputs, error limits, and implementations.
@@ -407,7 +490,7 @@ The interpolation test used the true output to select pivots.
 - The packed CUDA speed comparison covers one outgoing triangle update. It excludes the full folding pipeline.
 - The rescaled FP16 stack tests establish finite outputs only.
 - The geometry checks apply before relaxation.
-- The [Modal ledger](real-eval/results/modal_ledger.json) records USD 2.08495467 (USD 2.08 rounded) and zero running containers at the final check.
+- The [Modal ledger](real-eval/results/modal_ledger.json) records USD 2.08495467 for the earlier runs and USD 2.76581699 for v6. The total was USD 4.85077166 (USD 2.08 + USD 2.77 = USD 4.85). The final check found zero running containers.
 
 ## Repository map
 
@@ -489,7 +572,7 @@ The interpolation test used the true output to select pivots.
 
 Run these commands from the PlanarTriMul directory on Apple Silicon with Python 3.12.
 The [requirements](requirements.txt) specify the tested package versions.
-The [engine suite](tests/) contains 126 tests.
+The [engine suite](tests/) contains 146 tests.
 The benchmark commands write new measurements to [results](results/).
 
 ```sh
