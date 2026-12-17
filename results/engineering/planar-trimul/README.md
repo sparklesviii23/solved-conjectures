@@ -84,7 +84,23 @@ Dense, v3, v4 and v5 come from one benchmark run with the same 1 GB allocator-ca
   - $\texttt{mx.all(mx.isfinite(.))}$ was asserted on every benchmarked output.
   - Every run had a 5 ms / 10.5 GB memory watchdog, and an 8 GB footprint estimate ran before every launch.
 
-## Figures
+## Benchmark figures
+
+All panels are drawn from the recorded JSON results by `experiments/make_figures_benchmarks.py`, in light and dark variants.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_latency_dark.png"><img src="figures/bench_latency_light.png" alt="One-block latency against N for dense, v3, v4, v5A and v5B" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_memory_dark.png"><img src="figures/bench_memory_light.png" alt="Peak active GPU memory against N, with the dense lower bound, the 10.5 GB watchdog and the 24 GB machine limit" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_n4096_dark.png"><img src="figures/bench_n4096_light.png" alt="At N = 4096: one-block latency and 48-block stack time for v3, v4, v5A and v5B" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_pareto_dark.png"><img src="figures/bench_pareto_light.png" alt="Latency at N = 2048 against 48-block drift for the fast and accurate configurations" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_stages_dark.png"><img src="figures/bench_stages_light.png" alt="Per-stage time of one block at N = 4096, v4 against v5A" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_cache_dark.png"><img src="figures/bench_cache_light.png" alt="Effect of the MLX allocator cache cap on v5A latency and on active plus cache memory at N = 4096" width="100%"></picture>
+
+## Report figures
 
 ![Measured roofline and per-stage time breakdown, v4 against v5A](figures/v5_roofline_and_breakdown.png)
 
@@ -150,6 +166,7 @@ The test run takes several minutes and prints `126 passed`. The v5 measurements 
 .venv/bin/python experiments/exp13_roofline_probe.py
 .venv/bin/python experiments/exp14_v5_benchmark.py
 .venv/bin/python experiments/make_figures_v5.py
+.venv/bin/python experiments/make_figures_benchmarks.py
 ```
 
 Each benchmark point runs in its own subprocess under the 10.5 GB watchdog (`experiments/memguard.py`). Points estimated above 8 GB are skipped. Earlier stages are replayed with the commands in the *Reproduce* section of each RESULTS file.
