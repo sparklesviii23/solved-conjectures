@@ -1,266 +1,536 @@
 # PlanarTriMul: Sub-Cubic Planar-Graph H²-Matrix Triangle Tensor Contraction
 
-Vlad-Andrei Pomirleanu · © 2026 Vlad-Andrei Pomirleanu
+© 2026 Vlad-Andrei Pomirleanu. All rights reserved where applicable.
 
-**Two experiments answer different questions.** On an A100-80GB, the packed rank-12 block ran **7.84× faster** than eager dense PyTorch at N = 4,096. On frozen Nucleo v1.0.4, rank 16 gave the closest compressed folds to stock, yet four matched draws gained clashes. The timing result applies to an isolated block. The folding experiment measures structural fidelity.
+## Technical abstract
 
-[CUDA and M4 Pro](#hardware-scaling-a100-80gb-vs-l4-vs-apple-m4-pro-fp16) · [Frozen Nucleo](#zero-shot-real-weight-evaluation-on-frozen-nucleo-v104-155-structures) · [Full evaluation](real-eval/RESULTS_REAL_EVAL.md) · [Synthetic engine](RESULTS_V5.md)
+The dense baseline for the triangle multiplicative update requires $O(N^3)$ time at fixed channel count and $O(N^2 C)$ memory.
+PlanarTriMul uses a graph permutation, exact near-field blocks, and low-rank far-field cores in an H² representation.
+At $N=8{,}192$, one block used 4.49 GB on Apple M4 Pro and 6.53 GB on both NVIDIA GPUs (A100-80GB and L4).
+Tests rejected zero-regression replacement in frozen Nucleo, QTT-MPO contraction, and Cauchy–Schwarz IM-TriAttn pruning under the tested conditions.
 
-**Problem.** The triangle multiplicative update acts on a pair representation $z \in \mathbb{R}^{N \times N \times C}$. For each channel $c$ it forms $Y^{(c)} = A^{(c)} (B^{(c)})^\top$ (outgoing) or $(A^{(c)})^\top B^{(c)}$ (incoming). Here $A$ and $B$ are gated linear maps of the normalized state. Done densely, the update costs $O(N^3 C)$ time and $O(N^2 C)$ memory. The dense MLX benchmark exceeded its launch budget at $N = 4{,}096$ and $C = 128$.
+## Target operator and exact invariants
 
-**Persistent v2–v5 representation.** The pair state lives on the interaction graph. On planar and outerplanar graphs, the graph is ordered first, by a spectral or dual-tree order. The state $z$ is then stored as an $\mathcal{H}^2$ matrix: exact near-field blocks, plus far-field blocks in nested low-rank cluster bases. The contraction, LayerNorm, gating and basis update all operate on this compressed state. The dense $N \times N \times C$ tensor is never formed.
+The pair tensor $Z$ has $N$ rows, $N$ columns, and $C$ channels.
+[The gated layer](planar_trimul/layer.py) applies LayerNorm across channels at each pair position.
+Let $X=\operatorname{LayerNorm}(Z)$, $D$ denote the pair mask, and $\sigma$ denote the sigmoid function.
+The symbol $\odot$ denotes elementwise multiplication.
+The projection maps include their configured biases.
 
-**Synthetic benchmark (Apple M4 Pro, 24 GB, MLX + native Metal `simdgroup_matrix` kernels, fp16, $C = 128$).**
-- `v5A` reproduces the dense block exactly at full rank. Its error is $\le 1.3 \times 10^{-7}$ in fp32.
-- At $N = 4{,}096$, one `v5A` block runs in 565 ms with a 1.71 GB peak. Dense needs at least 16 GB.
-- At $N = 8{,}192$, one `v5A` block runs in 1,759 ms with a 4.49 GB peak. Dense needs at least 64 GB.
-- The native Level-2 variant `v5B` runs at $N = 16{,}384$ in 2.1 s with a 7.29 GB peak. `v5B` is a different model, not a drop-in replacement for dense.
-- Many speed and memory targets set for the project were **not** met. [Scope and limitations](#scope-limitations-and-negative-findings) lists them.
+$$
+\begin{aligned}
+A &= D\odot \sigma(W_{ag}X)\odot W_{ap}X,\\
+B &= D\odot \sigma(W_{bg}X)\odot W_{bp}X,\\
+\Delta Z &= \sigma(W_gX)\odot W_z\operatorname{LayerNorm}(Y).
+\end{aligned}
+$$
 
-## Hardware scaling: A100-80GB vs. L4 vs. Apple M4 Pro (FP16)
+The direction determines the product for each hidden channel $c$.
 
-At **N = 4,096** on the A100-80GB, rank-12 packed H² reduced median time from 499.50 to 63.69 ms and peak allocation from 34.39 to 2.50 GB. This gives a **7.84× speedup and 92.73% less allocated memory**. On both CUDA devices, **N = 1,024** was the first tested size at which rank 12 beat dense on both measures.
+- `TriangleMultiplicationOutgoing` computes $Y^{(c)}=A^{(c)}(B^{(c)})^\top$.
+- `TriangleMultiplicationIncoming` computes $Y^{(c)}=(A^{(c)})^\top B^{(c)}$.
 
-Each cell gives **median milliseconds / peak GB** for one outgoing block with 128 channels and 64-residue leaves. CUDA measurements use two warm-ups and ten synchronized trials. CUDA reports peak allocated memory and Metal reports peak active memory.
+### Permutation invariance
 
-| N | A100 dense | A100 rank 12 | L4 rank 12 | M4 Pro v5A-fast |
-|---:|---:|---:|---:|---:|
-| 1,024 | 29.94 / 2.18 | 15.68 / 0.53 | 31.79 / 0.53 | 78 / 0.41 |
-| 2,048 | 123.72 / 8.62 | 27.83 / 1.18 | 82.72 / 1.18 | 215 / 0.74 |
-| 4,096 | 499.50 / 34.39 | **63.69 / 2.50** | 207.13 / 2.50 | 565 / 1.71 |
-| 8,192 | OOM | 145.90 / 6.53 | **529.91 / 6.53** | 1,759 / 4.49 |
-| 16,384 | OOM | **435.31 / 22.70** | OOM | — (v5B alone: 2,100 / 7.29) |
+A simultaneous permutation of both pair axes preserves the result after inverse permutation.
+For a permutation matrix $P$, orthogonality gives both identities.
 
-At 8,192 and 16,384 the dense implementation exhausted A100 memory. The packed block completed both sizes. On the L4, dense first exhausted memory at 4,096. The [complete measurements](real-eval/RESULTS_REAL_EVAL.md#q4--cuda-scaling) include both precisions, rank 16, wall times and throughput.
+$$
+P(A^{(c)}(B^{(c)})^\top)P^\top
+=(PA^{(c)}P^\top)(PB^{(c)}P^\top)^\top
+$$
+
+$$
+P((A^{(c)})^\top B^{(c)})P^\top
+=(PA^{(c)}P^\top)^\top(PB^{(c)}P^\top)
+$$
+
+The channel maps commute with the permutation.
+The mask sets padded operands to zero.
+One permutation before 48 blocks and its inverse after the stack reproduced the original order within $10^{-10}$ in FP64.
+
+A graph edge can span $|u-v|=O(N)$ sequence positions.
+A fixed sequence window can therefore exclude adjacent graph vertices.
+Sequence order remains valid if the near-field rule protects these edges.
+At full leaf capacity, the dual-tree order can equal sequence order.
+
+## Mathematical architecture and component stack
+
+Let $b$ denote the leaf size and $M$ the number of leaves after padding.
+Then $N_{\mathrm{pad}}=Mb$.
+Let $r$ denote the basis rank and $p$ the number of interpolation points per axis.
+
+### Outerplanar dual-tree centroid bisection
+
+[planar_layout.py](planar_trimul/planar_layout.py) separates nested arcs from crossing edges in $O(E\log E)$ time for $E$ edges.
+The nested outerplanar graph has treewidth at most 2.
+The algorithm constructs the vertex tree in $O(N)$ time.
+Each recursive cut minimizes edge crossings subject to the weight constraint $1/3\leq w_{\mathrm{left}}/w\leq2/3$.
+
+[admissibility.py](planar_trimul/admissibility.py) protects diagonal blocks and all blocks that contain graph edges.
+This rule includes crossing edges.
+Treewidth alone does not bound the number of adjacent blocks for every interval.
+
+| Family A, $b=32$ | 1,024 | 2,048 | 4,096 | 8,192 |
+|---|---:|---:|---:|---:|
+| Spectral sparsity constant | 13 | 30 | 66 | 163 |
+| Dual-tree sparsity constant | 9 | 12 | 17 | 14 |
+| Maximum dual-tree near-field degree | 7 | 8 | 10 | 10 |
+
+The dual-tree sparsity constant stayed between 14 and 17 at the two largest sizes.
+
+### Hackbusch–Börm H² representation
+
+[h2_trimul.py](planar_trimul/h2_trimul.py) represents a far-field block as $A_{f,uk}=U_u S^A_{uk} V_k^\top$.
+The operands share the orthonormal basis $V_k$ on the contracted axis.
+Subscripts $n$ and $f$ identify the near-field and far-field contributions.
+Each contribution is zero outside its assigned blocks.
+
+$$
+\widetilde Y =
+\underbrace{A_n B_n^\top}_{T_1}+
+\underbrace{A_n B_f^\top}_{T_2}+
+\underbrace{A_f B_n^\top}_{T_3}+
+\underbrace{A_f B_f^\top}_{T_4}.
+$$
+
+The expansion is exact for the represented operands.
+All four terms are necessary.
+Transposing both inputs gives the incoming product.
+
+[persistent_h2.py](planar_trimul/persistent_h2.py) retains near-field blocks, far-field cores, and cluster bases between updates.
+For bounded near-field degree, flat storage per channel costs $O(Mb^2+M^2r^2+Mbr)$.
+[grouped_htree.py](planar_trimul/grouped_htree.py) reduces far-field storage to $O(M)$ blocks in the storage experiment.
+At $N=8{,}192$, storage fell from 495.4 MB to 30.5 MB with reconstruction error $2.4\times10^{-3}$.
+The production contraction uses flat far-field cores.
+
+### Single matrix product and exact correction
+
+The v5 engine inserts $R^A_{uk}=Q_u^\top A_{n,uk}Q_k$ at near-field positions in the packed matrix $H_A$.
+It inserts the far-field cores at all other positions.
+The same rule defines $H_B$.
+One general matrix multiplication (GEMM) computes $G=H_AH_B^\top$.
+
+For a near-field output $(u,v)$, define $M_2$ and $M_3$ by $T_2=M_2Q_v^\top$ and $T_3=Q_uM_3$.
+Let $C_1$ sum the projected products over common near-field neighbors.
+
+$$
+\begin{aligned}
+C_1 &= \sum_{k\in\mathcal N(u)\cap\mathcal N(v)}R^A_{uk}(R^B_{vk})^\top,\\
+T_{4c} &= G_{uv}-Q_u^\top M_2-M_3Q_v-C_1,\\
+\widetilde Y_{uv} &= T_1+(M_2+Q_uT_{4c})Q_v^\top+Q_uM_3.
+\end{aligned}
+$$
+
+This correction removes a second $O((Mr)^3)$ GEMM.
+The remaining GEMM still has cubic cost at fixed $b$ and $r$.
+The v1 flat contraction had measured time exponents of 1.8–2.0 from 512 to 4,096.
+The dense baseline had exponents of 2.9–3.1 over the same range.
+At $r=p=b$, the FP32 error did not exceed $1.3\times10^{-7}$ in the one-block and two-block tests.
+Both directions passed across all three synthetic graph families.
+
+### Drmač–Gugercin oversampled output-basis QDEIM
+
+[qdeim.py](planar_trimul/qdeim.py) selects pivot rows by column-pivoted QR.
+Channel groups share the pivot sets $I_u$ and $I_v$.
+For group $g$, the input basis $Q$ restricts the input to a $p\times p$ sample.
+The output basis $W$ defines the oblique lift.
+
+$$
+\begin{aligned}
+X[I_u,I_v]&=Q_{g,u}[I_u,:] S_{uv} Q_{g,v}[I_v,:]^\top,\\
+P_{g,u}&=(W_{g,u}[I_u,:])^+,\\
+\widetilde S_{uv}&=P_{g,u}\,\Phi(X[I_u,I_v])\,P_{g,v}^\top.
+\end{aligned}
+$$
+
+The map $\Phi$ applies LayerNorm, linear projections, and sigmoid gates to the sampled positions.
+The far-field channel maps cost $O(M^2p^2C^2)$ without a dense pair tensor.
+The lift recovers the exact output at $r=p=b$.
+The conditioning check added pivots in 19 of 78 trials.
+At $p\geq1.5r$, it added at most two pivots per trial.
+
+### Koch–Lubich dynamical low-rank approximation and Cross-BUG
+
+[dlra_bug.py](planar_trimul/dlra_bug.py) samples row and column fibers from $s$ far-field partners per cluster.
+For fiber matrices $F$, the basis update uses the leading eigenvectors of the Gram matrix.
+
+$$
+K_u=\sum_F FF^\top,\qquad W_u=\operatorname{eig}_{r}(K_u).
+$$
+
+The sampled channel maps cost $O(MsbpC^2)$.
+This cost is linear in $N$ for fixed sampling parameters and channel count.
+The 48-block stack updates the bases without constructing an $N\times N$ pair matrix.
+Cross-BUG uses the basis update and truncation principle of the BUG integrator.
+It does not integrate a Galerkin differential equation.
+
+The FP32 orthogonality error was at most $10^{-7}$.
+For family A at $r=16$ and $p=24$, 48-block drift was 2.4% with three partners and 1.7% with six.
+
+### Hardware kernels and memory controls
+
+[v5_csr.py](planar_trimul/v5_csr.py) uploads compressed sparse row tables before the contraction.
+The warm contraction required no index uploads.
+The rest of the block still made 357 host-to-device `mx.array` calls.
+
+[simdgroup_metal.py](planar_trimul/simdgroup_metal.py) and [v5_metal.py](planar_trimul/v5_metal.py) use `<metal_simdgroup_matrix>`.
+The kernel multiplies `simdgroup_half8x8` operands and accumulates in `simdgroup_float8x8`.
+The near-field product costs $O(Md^2b^3)$ per channel for maximum near-field degree $d$.
+[v5_engine.py](planar_trimul/v5_engine.py) combines the near-field output terms.
+At $N=4{,}096$, `mx.eval` calls fell from 282 to 135 per block.
+
+The M4 Pro sustained 6.06 TFLOPS for FP16 GEMM and 217 GB/s for FP32 copy.
+The [watchdog](experiments/memguard.py) samples memory every 5 ms with a 10.5 GB limit.
+The benchmark rejects estimates above 8 GB before launch.
+A sample interval cannot prevent a single large allocation.
+
+### Native Level-2 architecture
+
+[alpert_native.py](planar_trimul/alpert_native.py) constructs a discrete orthonormal Legendre basis on each leaf.
+The Alpert scaling functions span the polynomials of degree below $r$.
+The basis satisfies $Q^\top Q=\operatorname{Id}_r$ in exact arithmetic.
+The measured FP64 orthogonality error was $4.4\times10^{-16}$ at ranks 8 and 16.
+
+The v5B model uses $C_h=32$ hidden channels and zero fiber passes.
+It evaluates the far-field maps at $r^2$ positions per block.
+**v5B is a separate model.** Its reduced-rank output does not reproduce the dense baseline.
+
+## Chronological development log
+
+| Version | Target and change | Measured result | Defect or limit and corrective action | Cumulative tests |
+|---|---|---|---|---:|
+| [v1](RESULTS.md) | Test graph ordering and the four-term product. | MLX FP32 rank-8 contraction ran 1.81× faster at 8,192. | Dense inputs and outputs retained quadratic storage. v2 retained compressed state. | 48 |
+| [v2](RESULTS_V2.md) | Bound near-field degree with the dual tree. | Maximum degree reached 10 at 8,192. | FP16 far-field cores overflowed at 1,024 and 2,048. v3 repeated the tests with FP32 cores. | 66 |
+| [v3](RESULTS_V3.md) | Replace dense channel maps with QDEIM. | Six partners gave 1.7% drift on family A. | Input bases could not reproduce all outputs. The lift now uses output bases. | 83 |
+| [v4](RESULTS_V4.md) | Fuse near-field products and test state compression. | The watchdog stopped a run at 16.56 GB. | The launch omitted the footprint check. The revised launcher rejects estimates above 8 GB. | 105 |
+| [v5](RESULTS_V5.md) | Remove one GEMM and cache index tables. | v5A-fast used 4.49 GB at 8,192. | FP32 far-field operands prevented overflow. Unit-norm scaling in `factor_cores` prevented underflow. The report excludes the invalid runs. | 126 |
+| [Frozen Nucleo](real-eval/RESULTS_REAL_EVAL.md) | Compare matched predictions and test a separate CUDA block. | Rank-16 added clashes in four draws. | The FP16 gate now tests relative error or binary16 spacing. Invalid CUDA stack timings remain excluded. | Separate gate |
+
+## Hardware scaling benchmarks on Apple M4 Pro, NVIDIA L4, and NVIDIA A100-80GB
+
+### One FP16 outgoing block
+
+Each cell gives **milliseconds / GB** for $C=128$.
+CUDA reports median event time and peak allocated memory after two warm-up runs and ten measured runs.
+The M4 Pro reports elapsed time and peak active memory with a 1 GB cache limit.
+OOM indicates that the allocation failed.
+The dash indicates that the footprint check prevented a launch.
+
+| $N$ | A100 dense baseline | A100 packed rank-12 | L4 packed rank-12 | M4 Pro v5A-fast | M4 Pro v5B (separate model) |
+|---:|---:|---:|---:|---:|---:|
+| 512 | 6.441 / 0.571 | 14.887 / 0.271 | 29.039 / 0.271 | 31.9 / 0.30 | 11.6 / 0.24 |
+| 1,024 | 29.936 / 2.181 | 15.677 / 0.530 | 31.786 / 0.530 | 78.0 / 0.41 | 22.2 / 0.35 |
+| 2,048 | 123.719 / 8.624 | 27.833 / 1.179 | 82.721 / 1.179 | 215 / 0.74 | 53.3 / 0.79 |
+| 4,096 | 499.502 / 34.393 | 63.692 / 2.500 | 207.127 / 2.500 | 565 / 1.71 | 137 / 1.69 |
+| 8,192 | OOM | 145.902 / 6.533 | 529.906 / 6.533 | 1,759 / 4.49 | 391 / 3.38 |
+| 16,384 | OOM | 435.308 / 22.702 | OOM | — | 2,100 / 7.29 |
+
+At $N=4{,}096$, the A100 packed rank-12 block ran **7.84× faster** and used **92.73% less allocated memory** than the dense baseline.
+Both CUDA devices first improved time and memory at the tested size **$N=1{,}024$**.
+The A100 dense baseline exhausted memory at 8,192 and 16,384.
+An allocation failure gives no speed ratio.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/a100_l4_m4_benchmark_dark.png">
-  <img src="figures/a100_l4_m4_benchmark_light.png" alt="FP16 latency and peak memory by sequence length for A100 dense, A100 and L4 rank 12, and M4 Pro v5A" width="100%">
+  <img src="figures/a100_l4_m4_benchmark_light.png" alt="Single-block latency and memory on A100, L4, and M4 Pro" width="100%">
 </picture>
 
-**Scope of the comparison.** The CUDA benchmark starts from fixed-basis packed H² on synthetic family A layouts. The Nucleo wrapper materializes full pair tensors and estimates bases from current inputs. The [M4 Pro implementation](RESULTS_V5.md) also uses different basis updates and kernels. These results establish neither a whole-model speedup nor a pure hardware comparison.
+### Scope of the measurements
 
-**Numerical stability.** Eleven FP16 stack configurations returned nonfinite outputs. In paired repeats with fresh inputs, ten of eleven failed without rescaling and all eleven stayed finite after rescaling. Accuracy after rescaling remains unverified. At N = 8,192 the rank-12 BF16 stack completed 48 outgoing and incoming pairs in 17.058 s on A100 and 54.682 s on L4.
+The CUDA benchmark uses fixed-basis packed H².
+The folding wrapper materializes dense pair tensors for the H² contraction.
+The scaling benchmark starts in a compressed representation with fixed bases.
+Its peaks and speedups cannot be attributed to the whole Nucleo pipeline.
 
-## Zero-shot real-weight evaluation on frozen Nucleo v1.0.4 (155 structures)
+The CUDA dense baseline uses eager PyTorch.
+The benchmark does not measure a fused dense baseline.
+Different representations and timing methods prevent a direct comparison of hardware efficiency.
 
-The folding experiment replaced both TriMul directions in all 48 Pairformer blocks without retraining. Five draws for each of six RNAs and five main arms yielded 150 structures. Five additional full-rank controls on 10ZT brought the total to **155**. Corresponding arms used identical initial diffusion noise, verified by SHA-256.
+Ten of eleven unscaled repeat cases produced nonfinite outputs.
+All eleven returned finite values after rescaling.
+The accuracy of the rescaled FP16 stacks remains unverified.
+The original FP16 benchmark rows remain disqualified.
 
-**Full-rank gate on 10ZT.** At r = b = 32, maximum FP32 errors were 7.63e−6 outgoing, 1.91e−5 incoming and 9.77e−4 for final Z₄₈. The matched structure scored **1.00000 TM and 0.000145 Å C1′ RMSD** against stock. Both FP16 directions passed the revised relative Frobenius criterion. The [gate record](real-eval/results/gate.json) retains the original absolute errors.
+### Apple M4 Pro memory and latency
 
-<details>
-<summary>Full-rank tolerances and drift over ten recycles</summary>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/bench_memory_dark.png">
+  <img src="figures/bench_memory_light.png" alt="Peak active memory on M4 Pro by sequence length" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/bench_latency_dark.png">
+  <img src="figures/bench_latency_light.png" alt="Median block latency on M4 Pro by sequence length" width="100%">
+</picture>
+
+## Real-weight evaluation on frozen Nucleo v1.0.4 (155 matched structures)
+
+### Phase 0. Full-rank exactness gate
+
+The [gate](real-eval/results/gate.json) used 10ZT, seed 101, $r=b=32$, ten recycles, and 200 diffusion steps.
+The two runs used identical initial diffusion noise.
+The isolated tests compared block 0 updates before residual addition in the last recycle.
+
+| Update | Maximum absolute error | Relative Frobenius error | Result |
+|---|---:|---:|---|
+| Outgoing FP32 | 0.00000762939453125 | 3.3275196642534866e-7 | Pass |
+| Incoming FP32 | 0.000019073486328125 | 2.4481806804033113e-7 | Pass |
+| Outgoing FP16 | 0.00390625 | 2.200373273808509e-5 | Pass |
+| Incoming FP16 | 0.03125 | 2.047829912044108e-5 | Pass |
+
+FP32 requires a maximum absolute error below $10^{-4}$.
+FP16 requires relative Frobenius error below 0.005 or a difference of at most one unit in the last place (ULP) per entry.
+Both FP16 directions passed the relative error test.
+The previous absolute limit rejected 17 incoming entries.
+The worst pair differed by one ULP.
+The archive does not establish the maximum ULP distance.
+
+| Final comparison with the dense baseline | Measurement | Requirement |
+|---|---:|---:|
+| Maximum absolute $Z_{48}$ error | 0.0009765625 ($9.77\times10^{-4}$) | < 0.001 |
+| USalign TM-score | 1.00000 | ≥ 0.999 |
+| C1′ RMSD | 0.000145 Å | Descriptive |
+
+The final recycle passed.
+Recycles 1, 3, and 9 each had a maximum absolute error of 0.0010986328125.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/exactness_gate_dark.png">
-  <img src="figures/exactness_gate_light.png" alt="Single-layer tolerance ratios and final pair tensor errors for each recycle of 10ZT" width="100%">
+  <img src="figures/exactness_gate_light.png" alt="Full-rank update errors and error by recycle" width="100%">
 </picture>
 
-</details>
+### Phase 1. Rank-12 update error by block
 
-The first two columns compare with native structures. The final two compare each prediction with the corresponding stock draw. Each row averages 30 structures.
+The [audit](real-eval/results/phase1_real_audit.json) measured both directions across 48 blocks.
+At $b=32$, the dual-tree representation retained 99.694% of the pair tensor energy.
+Mean rank-12 update error was 19.424%.
 
-| Arm | Native TM | Native lDDT | TM vs stock | C1′ RMSD vs stock |
-|---|---:|---:|---:|---:|
-| Stock | 0.42211 | 0.62520 | 1.00000 | 0.000 Å |
-| **Rank 16** | **0.41705** | **0.62460** | **0.97003** | **0.945 Å** |
-| Rank 12 | 0.41175 | 0.62367 | 0.94450 | 1.572 Å |
-| Rank 8 | 0.37175 | 0.60683 | 0.84691 | 6.497 Å |
-| Adaptive | 0.40832 | 0.62217 | 0.94023 | 1.875 Å |
+| Blocks | Mean rank-12 update error |
+|---|---:|
+| 0–23 | 10.891% (10.89%) |
+| 24–47 | 27.956% (27.96%) |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/end2end_3d_retention_dark.png">
-  <img src="figures/end2end_3d_retention_light.png" alt="Native TM-score, TM-score against stock and C1′ RMSD across five folding arms" width="100%">
-</picture>
-
-**NO-GO for a zero-regression drop-in.** Rank 16 changed mean native TM by −0.00506 (paired 95% bootstrap interval −0.01646 to +0.00042). Four draws gained clashes. The worst 9YN7 draw scored 0.598 TM against stock. The two shortest RNAs had no admissible far tiles. Across the four targets with compression, rank-16 agreement averaged 0.95504 TM and 1.41725 Å C1′ RMSD.
-
-**Later layers are harder to compress.** On five inputs spanning 100–1,024 residues, mean dual-tree rank-12 update error rose from **10.89% in blocks 0–23 to 27.96% in blocks 24–47**. This reverses the pattern motivating the synthetic dense-first schedule. That schedule compressed the more sensitive half and trailed uniform rank 12. Higher rank in blocks 24–47 is the next experiment to test.
+The later blocks had higher error.
+This pattern reverses the early emphasis of the synthetic rank schedule.
+The adaptive arm retained the dense baseline for blocks 0–23 and applied rank-12 compression to the harder half.
+Its mean native TM-score and lDDT fell below those of uniform rank-12 compression.
+The experiment did not test the reverse schedule.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/real_nucleo_spectra_dark.png">
-  <img src="figures/real_nucleo_spectra_light.png" alt="Rank-12 update error by block and relative singular values of the pair tensor by ordering" width="100%">
+  <img src="figures/real_nucleo_spectra_light.png" alt="Rank-12 error by block and singular values by ordering" width="100%">
 </picture>
 
-At rank 12, the dual-tree basis captured 99.694% of pair-tensor energy, yet the complete gated update had 19.424% mean error. Spectral ordering reduced whole-update error while keeping more tiles exact. The [ordering comparison](real-eval/RESULTS_REAL_EVAL.md#q1--frozen-pair-representations) does not establish an advantage at equal far-field coverage.
+### Phase 2. Matched folding results
 
-## Falsifier results: QTT-MPO and Cauchy–Schwarz IM-TriAttn
+The [folding experiment](real-eval/results/phase2_folding.json) replaced both update directions in all 48 Pairformer blocks without retraining.
+Each main arm used five draws for each of six RNAs.
+Five additional full-rank controls used 10ZT alone.
+Matching SHA-256 digests verified identical initial noise across arms for each target.
 
-**IM-TriAttn · NO-GO as proposed.** On frozen Nucleo triangle attention, Cauchy–Schwarz interval bounds left **84.44% of starting-node and 79.10% of ending-node** far-field query–head–node triples requiring exact refinement. At leaf size 32, tail gap 8 and spread limit 1, the bounded-spread case certified zero triples in either orientation. Even with 24 pivots per axis selected from the true outputs, far-field interpolation errors reached 14.89% and 18.61%. [Full attention verdict](real-eval/PHASE1_IM_TRIATTN_VERDICT.md)
+Stock denotes the frozen dense baseline.
+Native scores compare predictions with the reference structure.
+Stock scores compare each prediction with the corresponding stock draw.
+The clashes column gives total clashes and the number of draws with additional clashes.
+
+| Arm | Draws | Native TM-score | Native lDDT | TM-score vs. stock | C1′ RMSD vs. stock (Å) | Clashes / worse draws | Chain breaks | Ring crossings |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Stock | 30 | 0.422107 | 0.625200 | 1.000000 | 0.000000 | 231 / 0 | 0 | 0 |
+| Rank-16 | 30 | 0.417046 | 0.624600 | 0.970025 | 0.944842 | 199 / 4 | 0 | 0 |
+| Rank-12 | 30 | 0.411749 | 0.623667 | 0.944497 | 1.571780 | 220 / 5 | 0 | 0 |
+| Rank-8 | 30 | 0.371748 | 0.606833 | 0.846907 | 6.497431 | 223 / 6 | 0 | 0 |
+| Adaptive | 30 | 0.408319 | 0.622167 | 0.940226 | 1.875232 | 205 / 3 | 0 | 0 |
+| Full rank (10ZT) | 5 | 0.474496 | 0.723200 | 1.000000 | 0.000024 | 12 / 0 | 0 | 0 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/end2end_3d_retention_dark.png">
+  <img src="figures/end2end_3d_retention_light.png" alt="Native TM-score and agreement with stock by arm" width="100%">
+</picture>
+
+### Paired differences from stock
+
+Each difference equals the arm score minus the stock score.
+The 95% percentile confidence intervals use 20,000 paired bootstrap resamples with seed 20261217.
+The procedure resamples targets first and draws within each target second.
+The intervals describe six targets and do not establish equivalence.
+
+| Arm | Native TM-score difference | 95% CI | Native lDDT difference | 95% CI |
+|---|---:|---:|---:|---:|
+| Rank-16 | -0.005060 | -0.016463, +0.000419 | -0.000600 | -0.004300, +0.001600 |
+| Rank-12 | -0.010358 | -0.027245, +0.000941 | -0.001533 | -0.005733, +0.001500 |
+| Rank-8 | -0.050359 | -0.145747, +0.001043 | -0.018367 | -0.053667, +0.000933 |
+| Adaptive | -0.013788 | -0.035744, +0.000478 | -0.003033 | -0.008500, +0.001100 |
+
+**NO-GO for zero-regression drop-in replacement.**
+Rank-16 had the highest mean native TM-score among the compressed arms.
+Four rank-16 draws had additional clashes.
+On 9YN7 draw 0, the rank-16 TM-score against stock was 0.59800.
+The C1′ RMSD against stock reached 8.81 Å.
+The next test should allocate higher rank to blocks 24–47.
+
+## Falsified approaches and explicit negative findings
+
+The decisions apply to the tested inputs, error limits, and implementations.
+
+| Approach | Measurement | Reason for rejection |
+|---|---|---|
+| Quantics tensor train matrix product operator (QTT-MPO) | At tolerance $10^{-2}$, family A bond dimension grew as $\chi\sim N^{0.75}$. It reached 680 at 8,192. | The estimated crossover requires $\chi\lesssim59$ at 8,192. |
+| Cauchy–Schwarz interval-multipole triangle attention (IM-TriAttn) | Exact refinement remained necessary for 84.44% of starting-node pairs and 79.10% of ending-node pairs. | With 24 oracle pivots per axis, far-field errors were 14.89% and 18.61%, respectively. |
+| INT4 near-field quantization | Drift reached 25% after 48 blocks. | The [v4 study](RESULTS_V4.md) found no material benefit from Hadamard rotation. It tabulates rotation separately for INT8. |
+| $16\times16$ near-field sub-blocks | Rank-4 storage fell to 0.58–0.65 of the original size, approximately 1.5–1.7× compression. | Errors ranged from 1.01% to 2.06%. Rank-8 saved no storage. |
+| Fixed far-field core factorization | After eight exact blocks, family A used rank-32 cores. | Drift reached 8.2% at $k=2$ and 2.2% at $k=4$. |
+
+### Triangle attention
+
+The [attention audit](real-eval/PHASE1_IM_TRIATTN_VERDICT.md) used 32-residue leaves, a tail gap of 8, and a spread limit of 1 for this comparison.
+The denominator counts far-field query–node pairs.
+No pair passed the bounded-spread test.
+The interpolation test used the true output to select pivots.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/im_triattn_audit_dark.png">
-  <img src="figures/im_triattn_audit_light.png" alt="Exact refinement rates for starting and ending nodes across six Pairformer blocks" width="100%">
+  <img src="figures/im_triattn_audit_light.png" alt="Exact refinement by block and node orientation" width="100%">
 </picture>
 
-**QTT-MPO · NO-GO for these pair tensors.** At tolerance 0.01, the QTT bond dimension grew approximately as $N^{0.75}$ on synthetic families A and B. At N = 8,192 the observed bond dimension was 680, versus a break-even value near 59. The product representation requires the square of the bond dimension. [QTT measurements](RESULTS_V4.md)
+### QTT-MPO bond dimension
 
-![QTT bond dimension against N for synthetic graph families](figures/v4_qtt_entanglement.png)
+![Measured bond dimensions by graph family and tolerance](figures/v4_qtt_entanglement.png)
 
-## Mathematical formulation
+## Explicit limitations
 
-**Exact permutation invariance.** For any permutation matrix $P$,
-$$P\,\bigl(A^{(c)} (B^{(c)})^\top\bigr) P^\top = (P A^{(c)} P^\top)(P B^{(c)} P^\top)^\top .$$
-LayerNorm, the gates and the channel projections act entrywise in $(i, j)$, so they commute with $P$. Reordering the graph therefore changes cost and compressibility, never the result ([RESULTS.md](RESULTS.md), Theorem 1).
-
-**Outerplanar dual-tree centroid bisection.** For outerplanar graphs (treewidth $\le 2$), the nested-chord structure defines a dual vertex tree. Its preorder is bisected recursively, with each cut within $1/6$ of the weighted centroid. The sparsity constant $C_{sp}$ (family A, $b = 32$) is:
-
-| N | 1,024 | 2,048 | 4,096 | 8,192 |
-|---|---:|---:|---:|---:|
-| 2D spectral order (v1) | 13 | 30 | 66 | 163 |
-| dual-tree order (v2) | 9 | 12 | 17 | 14 |
-
-The bound is empirical. At most 10 near blocks per row were measured for $N \le 8{,}192$. Treewidth $\le 2$ bounds the separators, but it does not by itself give $O(1)$ interfaces for every interval cluster ([RESULTS_V2.md](RESULTS_V2.md), Upgrade 1).
-
-**Hierarchical $\mathcal{H}^2$ decomposition.** The representation follows Hackbusch and Börm. Split $A = A_{\text{near}} + \tilde A_{\text{far}}$ and $B$ the same way. The product then expands exactly into four terms, $Y = T_1 + T_2 + T_3 + T_4$:
-- $T_1$: near × near;
-- $T_2$, $T_3$: the two cross terms, through $r \times r$ cores;
-- $T_4$: far × far, in nested bases.
-
-All four terms are needed: removing any one fails an independent float64 check. In `v5`, one $(Mr) \times (Mr)$ GEMM per channel chunk produces $Z$, which serves both far and near outputs. An exact correction removes the near-pair overcount:
-$$T_{4,c} = Z[u, v] - Q_u^\top M_2 - M_3 Q_v - \textstyle\sum R_A R_B^\top .$$
-At $r = p = b$ the result equals the dense block to $7.6 \times 10^{-8}$ to $1.3 \times 10^{-7}$ in fp32. This holds for all three graph families and both directions ([RESULTS_V5.md](RESULTS_V5.md), §1 and §4).
-
-**Oversampled QDEIM cross interpolation.** The method follows Drmač and Gugercin. The nonlinearity $\Phi$ (LayerNorm, gating) is evaluated only on $p \times p$ skeletons $Y[I_u, I_v]$. The skeleton is lifted with the output basis: $\tilde S = P_u\, Y[I_u, I_v]\, P_v^\top$, with $P = E^{+}$. This gives
-$$\|Y - W_u \tilde S W_v^\top\|_F \le (1 + \|P_u\|_2 \|P_v\|_2)\,\|R\|_F ,$$
-where $R$ is the best-approximation residual in the bases $W_u, W_v$. The map is exact at $p = r = b$.
-
-Shared pivots across channel groups need oversampling of about $p \approx 1.5\,r$. The median $\kappa(E)$ was 1.0–2.9 over 78 ablation runs. No $N \times N$ evaluation of $\Phi$ is performed ([RESULTS_V3.md](RESULTS_V3.md), Theorem 1).
-
-**Cross-fiber basis update.** Each new cluster basis is fitted to output fibers sampled exactly at $s$ far partners. Evaluation costs $O(M s b p C^2)$, linear in $N$. A randomized Rayleigh–Ritz step follows. This is one augment-and-truncate step in the spirit of the BUG integrator for dynamical low-rank approximation (Koch–Lubich; Ceruti–Lubich). It is **not** a Galerkin BUG step: each block is a fresh nonlinear map, and no tangent-space ODE is integrated. Over 48 stacked blocks the bases evolve without materializing an $N \times N$ slice ([RESULTS_V3.md](RESULTS_V3.md), Proposition 2).
-
-**Alpert multiwavelet native Level-2 formulation (`v5B`).** `v5B` uses fixed, orthonormal piecewise-Legendre (Alpert) bases. The measured orthonormality error is $\le 4.4 \times 10^{-16}$. It needs no fiber passes and no host eigensolves, and it uses $C_h = 32$ hidden channels, rank $r = 8$ and int8 near blocks. `v5B` defines its own model: it is not dense-equivalent ([RESULTS_V4.md](RESULTS_V4.md), [RESULTS_V5.md](RESULTS_V5.md) §7).
-
-**Falsifier: quantics tensor trains.** The QTT route was tested with an exact TT-SVD and an MPO × MPO contraction. At an untruncated bond, the relative error is $\le 6.9 \times 10^{-7}$. On outerplanar and genus-1 graphs at $\varepsilon = 10^{-2}$, the bond dimension grows as $\chi \sim N^{0.75}$, reaching 680 at $N = 8{,}192$. On the 2D grid, the Delaunay family and white noise it sits at the rank bound $4^{L/2}$.
-
-The $A B^\top$ MPO needs bond $\chi^2$ ($4.6 \times 10^5$ at $N = 8{,}192$), while break-even is $\chi^\ast \approx 59$. On these planar interaction graphs, $\mathcal{H}^2$ dominates QTT ([RESULTS_V4.md](RESULTS_V4.md), T4).
-
-## Results (Apple M4 Pro, fp16, $C = 128$, family A)
-
-**Measured roofline** (`experiments/exp13_roofline_probe.py`):
-- MLX fp16 GEMM: 6.06 TFLOPS at $4096^3$, 4.06 TFLOPS at $1024^3$.
-- bf16 GEMM: 5.96 TFLOPS. fp32 GEMM: 5.37 TFLOPS.
-- Memory: 217 GB/s DRAM copy, 308 GB/s fp16 add.
-
-Dense, v3, v4 and v5 come from one benchmark run with the same 1 GB allocator-cache cap.
-
-| Method, one block | $N = 2{,}048$ | $N = 4{,}096$ | $N = 8{,}192$ | $N = 16{,}384$ | 48-block drift |
-|---|---|---|---|---|---|
-| dense MLX | 728 ms · 6.32 GB | cannot run (≥ 16 GB) | cannot run (≥ 64 GB) | cannot run (≥ 256 GB) | 0 |
-| v2 persistent, $r = 8$ | 1,904 ms · 2.03 GB | 7,185 ms · 5.57 GB | — | — | 5.5% (RESULTS_V2 setting) |
-| v3-fast | 365 ms · 0.74 GB | 1,099 ms · 2.17 GB | 3,568 ms · 6.85 GB | — | 9.95% ($b = 64$) |
-| v4-fast | 341 ms · 0.81 GB | 903 ms · 1.76 GB | 2,697 ms · 5.21 GB | — | 9.95% ($b = 64$) |
-| **v5A-fast** | **215 ms · 0.74 GB** | **565 ms · 1.71 GB** | **1,759 ms · 4.49 GB** | not launched (est. 18–83 GB) | **9.94%** |
-| v5A-accurate (full cores) | 1,960 ms · 1.94 GB | 7,253 ms · 7.81 GB | not run (est. > 8 GB) | — | **0.47%** |
-| **v5B** (own model) | **53 ms · 0.79 GB** | **137 ms · 1.69 GB** | **391 ms · 3.38 GB** | **2.1 s · 7.29 GB** | n/a |
-
-- **v5A vs v4.**
-  - Speed: 1.60× faster at $N = 4{,}096$, 1.53× at $8{,}192$.
-  - Hardware use: 20–22% of the measured fp16 GEMM roofline, counting useful work only (695 GFLOP per block at $4{,}096$). v4 reached 13%.
-  - Without the 1 GB cache cap the $4{,}096$ block runs in 475 ms, but uses about 7 GB of allocator cache.
-- **48-block stacks.**
-  - v5A-fast-q8: 31.7 s at $4{,}096$ and 99 s at $8{,}192$ (5.35 GB peak).
-  - v5B: 9.2 s and 25.4 s.
-  - All stacks stayed finite after every block.
-- **v5B against dense.** 13.7× faster at $N = 2{,}048$.
-- **Verification.**
-  - 126 of 126 tests pass (v1 48, v2 18, v3 17, v4 22, v5 21).
-  - $\texttt{mx.all(mx.isfinite(.))}$ was asserted on every benchmarked output.
-  - Every run had a 5 ms / 10.5 GB memory watchdog, and an 8 GB footprint estimate ran before every launch.
-
-## Benchmark figures
-
-All panels are drawn from the recorded JSON results by `experiments/make_figures_benchmarks.py`, in light and dark variants.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_latency_dark.png"><img src="figures/bench_latency_light.png" alt="One-block latency against N for dense, v3, v4, v5A and v5B" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_memory_dark.png"><img src="figures/bench_memory_light.png" alt="Peak active GPU memory against N, with the dense lower bound, the 10.5 GB watchdog and the 24 GB machine limit" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_n4096_dark.png"><img src="figures/bench_n4096_light.png" alt="At N = 4096: one-block latency and 48-block stack time for v3, v4, v5A and v5B" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_pareto_dark.png"><img src="figures/bench_pareto_light.png" alt="Latency at N = 2048 against 48-block drift for the fast and accurate configurations" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_stages_dark.png"><img src="figures/bench_stages_light.png" alt="Per-stage time of one block at N = 4096, v4 against v5A" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/bench_cache_dark.png"><img src="figures/bench_cache_light.png" alt="Effect of the MLX allocator cache cap on v5A latency and on active plus cache memory at N = 4096" width="100%"></picture>
-
-## Report figures
-
-![Measured roofline and per-stage time breakdown, v4 against v5A](figures/v5_roofline_and_breakdown.png)
-
-![Speed-up and peak memory against N, all methods from one run](figures/v5_speedup_and_vram.png)
-
-![Dual-tree partition scaling, family A](figures/v2_familyA_dualtree_scaling.png)
-
-## Scope, limitations and negative findings
-
-- **Synthetic v1–v5 experiments.** The original benchmarks use four synthetic graph families: outerplanar (A), genus-1 (B), 2D grid / Delaunay (C) and a white-noise falsifier. The separate frozen-weight study uses RNA inputs and Nucleo v1.0.4.
-- **The fast setting is lossy at $b = 64$.**
-  - `v5A-fast` drifts 9.9% after 48 blocks at $b = 64$, the block size of every speed benchmark. The 3.93% figure holds at $b = 32$.
-  - The settings that keep drift at or below 0.5% take 7–10 s per block at $N = 4{,}096$.
-- **Factored far cores do not rescue the accurate setting.**
-  - Rank 2 drifts 8.2% after 48 blocks; rank 4 drifts 2.2%.
-  - The accurate setting fits at $N = 4{,}096$ but not at $8{,}192$ (estimate 14.7 GB).
-- **Missed targets.**
-  - Speed: 4–8× over v4 at $N = 4{,}096$ (FAIL; 1.60× measured).
-  - Memory: ≤ 650–900 MB at $N = 4{,}096$ (FAIL; 1.71 GB).
-  - Memory: ≤ 1.8 GB at $N = 8{,}192$ (FAIL; 4.49 GB).
-  - $N = 16{,}384$ fits only with `v5B` under the M4 Pro watchdog.
-- **`v5B` is a native architecture.** It does not reproduce a dense layer.
-- **Forward inference only on MLX/Metal.** The MLX/Metal path (v2–v5) runs forward inference only. Gradients are verified in the v1 PyTorch implementation: `gradcheck` passes in float64, and over 48 blocks the weight gradients have cosine ≥ 0.9999998 with dense.
-- **Where dense still wins.**
-  - At $N = 512$, dense takes 27 ms and `v5A` 32 ms.
-  - At $N = 1{,}024$, v3 and v4 are at parity with dense (132–134 ms vs 136 ms); `v5A` is faster (78 ms).
-  - In the original synthetic tests, for a random ordering or white-noise input there is no admissible low-rank far field, so the hierarchical formats give no advantage.
-- **M4 Pro measurement conditions.** The v5 timings are from one machine with a load average of 2.2–2.9. One external CPU-bound process ran throughout.
-- **No formal verification.** The exactness statements are proved in the RESULTS reports and checked numerically. They are not formalized in Lean.
+- The measured sub-cubic range does not establish asymptotically sub-cubic time for the flat implementation.
+- Dense pair input and output require at least quadratic storage per channel.
+- The Metal implementation has no backward pass. The PyTorch gradient tests cover the reference implementation.
+- The synthetic v5A-fast setting had 9.9% drift after 48 blocks on family A at $N=1{,}024$ and $b=64$.
+- Synthetic kernels do not establish accuracy on frozen RNA weights.
+- The packed CUDA speed comparison covers one outgoing triangle update. It excludes the full folding pipeline.
+- The rescaled FP16 stack tests establish finite outputs only.
+- The geometry checks apply before relaxation.
+- The [Modal ledger](real-eval/results/modal_ledger.json) records USD 2.08495467 (USD 2.08 rounded) and zero running containers at the final check.
 
 ## Repository map
 
-```
-planar-trimul/
-├── planar_trimul/   source: layouts, H² operators, v2–v5 engines, Metal kernels (v5_metal.py)
-├── tests/           126 tests: exactness, drift, complexity slopes, falsifiers
-├── experiments/     experiment, figure and table scripts (exp1–exp14, make_figures_*)
-├── real-eval/       frozen RNA study, CUDA benchmarks, scripts and compact evidence
-├── figures/         synthetic and frozen-weight figures, including theme variants
-├── results/         compact JSON results and Markdown tables
-├── RESULTS.md       v1: flat H² and H-tree, theorems, spectral order
-├── RESULTS_V2.md    v2: dual-tree partition, persistent H² state, Metal kernels
-├── RESULTS_V3.md    v3: QDEIM skeletons, cross-fiber bases, grouped H²
-├── RESULTS_V4.md    v4: drift and quantization, QTT falsifier, Alpert bases
-├── RESULTS_V5.md    v5: roofline, fused Metal near output, single far GEMM
-└── requirements.txt
-```
+| Evidence | Report |
+|---|---|
+| v1 | [Operator identities, error bounds, and synthetic baselines](RESULTS.md) |
+| v2 | [Dual-tree partition and persistent storage](RESULTS_V2.md) |
+| v3 | [QDEIM, cross fibers, and grouped bases](RESULTS_V3.md) |
+| v4 | [Metal kernels, quantization, QTT-MPO, and Alpert bases](RESULTS_V4.md) |
+| v5 | [Single GEMM, hardware limits, and stack tests](RESULTS_V5.md) |
+| Frozen weights | [Exactness, folding, paired intervals, and CUDA measurements](real-eval/RESULTS_REAL_EVAL.md) |
+| Triangle attention | [Interpolation errors and refinement counts](real-eval/PHASE1_IM_TRIATTN_VERDICT.md) |
 
-## Reproduction
+### Source modules and tests
 
-[Real-weight study and CUDA verification](real-eval/RESULTS_REAL_EVAL.md#reproduction-and-data-provenance) · [Compact evidence](real-eval/results/)
+**[Engine](planar_trimul/)**
 
-Requirements: macOS on Apple Silicon and Python 3.12. Run the commands from the repository root.
+[Package exports](planar_trimul/__init__.py) · [admissibility](planar_trimul/admissibility.py) · [alpert_native](planar_trimul/alpert_native.py) · [bcr_htree_engine](planar_trimul/bcr_htree_engine.py) · [dlra_bug](planar_trimul/dlra_bug.py) · [fast_jl](planar_trimul/fast_jl.py) · [grouped_h2](planar_trimul/grouped_h2.py) · [grouped_htree](planar_trimul/grouped_htree.py) · [h2_trimul](planar_trimul/h2_trimul.py) · [htree_trimul](planar_trimul/htree_trimul.py) · [layer](planar_trimul/layer.py) · [metal_kernels](planar_trimul/metal_kernels.py) · [mlx_kernels](planar_trimul/mlx_kernels.py) · [native_skeleton](planar_trimul/native_skeleton.py) · [near_compress](planar_trimul/near_compress.py) · [persistent_h2](planar_trimul/persistent_h2.py) · [planar_layout](planar_trimul/planar_layout.py) · [qdeim](planar_trimul/qdeim.py) · [qtt_trimul](planar_trimul/qtt_trimul.py) · [simdgroup_metal](planar_trimul/simdgroup_metal.py) · [triton_kernels](planar_trimul/triton_kernels.py) · [v3_engine](planar_trimul/v3_engine.py) · [v3_metal](planar_trimul/v3_metal.py) · [v4_engine](planar_trimul/v4_engine.py) · [v5_csr](planar_trimul/v5_csr.py) · [v5_engine](planar_trimul/v5_engine.py) · [v5_metal](planar_trimul/v5_metal.py)
 
-```bash
-cd results/engineering/planar-trimul
-python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest tests/ -q
-```
+**[Engine experiments](experiments/)**
 
-The test run takes several minutes and prints `126 passed`. The v5 measurements are replayed with:
+[exp10_htree_native](experiments/exp10_htree_native.py) · [exp10_v4_drift_and_quant](experiments/exp10_v4_drift_and_quant.py) · [exp11_qtt_vs_h2](experiments/exp11_qtt_vs_h2.py) · [exp12_v4_full_benchmark](experiments/exp12_v4_full_benchmark.py) · [exp13_alpert_training](experiments/exp13_alpert_training.py) · [exp13_roofline_probe](experiments/exp13_roofline_probe.py) · [exp14_v5_benchmark](experiments/exp14_v5_benchmark.py) · [exp1_spectral_audit](experiments/exp1_spectral_audit.py) · [exp2_accuracy_vs_rank](experiments/exp2_accuracy_vs_rank.py) · [exp3_scaling_benchmark](experiments/exp3_scaling_benchmark.py) · [exp4_deep_stack_stability](experiments/exp4_deep_stack_stability.py) · [exp5_persistent_metal_bench](experiments/exp5_persistent_metal_bench.py) · [exp6_dualtree_scaling](experiments/exp6_dualtree_scaling.py) · [exp7_v2_memory_audit](experiments/exp7_v2_memory_audit.py) · [exp8_v3_ablation](experiments/exp8_v3_ablation.py) · [exp9_v3_benchmark](experiments/exp9_v3_benchmark.py) · [graph_families](experiments/graph_families.py) · [make_figures](experiments/make_figures.py) · [make_figures_benchmarks](experiments/make_figures_benchmarks.py) · [make_figures_v2](experiments/make_figures_v2.py) · [make_figures_v3](experiments/make_figures_v3.py) · [make_figures_v4](experiments/make_figures_v4.py) · [make_figures_v5](experiments/make_figures_v5.py) · [make_tables](experiments/make_tables.py) · [make_tables_v2](experiments/make_tables_v2.py) · [make_tables_v3](experiments/make_tables_v3.py) · [memguard](experiments/memguard.py) · [memtrack](experiments/memtrack.py)
 
-```bash
+**[Engine tests](tests/)**
+
+[conftest](tests/conftest.py) · [test_complexity](tests/test_complexity.py) · [test_exactness](tests/test_exactness.py) · [test_falsifier](tests/test_falsifier.py) · [test_v2](tests/test_v2.py) · [test_v3](tests/test_v3.py) · [test_v4](tests/test_v4.py) · [test_v5](tests/test_v5.py)
+
+**[Evaluation](real-eval/src/)**
+
+[audit_math](real-eval/src/audit_math.py) · [cuda_block](real-eval/src/cuda_block.py) · [frozen](real-eval/src/frozen.py) · [graph_families](real-eval/src/graph_families.py) · [health](real-eval/src/health.py) · [nucleo_planar_wrapper](real-eval/src/nucleo_planar_wrapper.py) · [shared](real-eval/src/shared.py)
+
+**[Evaluation experiments](real-eval/experiments/)**
+
+[exp1_real_nucleo_audit](real-eval/experiments/exp1_real_nucleo_audit.py) · [exp2_end2end_folding](real-eval/experiments/exp2_end2end_folding.py) · [exp3_a100_l4_benchmark](real-eval/experiments/exp3_a100_l4_benchmark.py) · [flash_check](real-eval/experiments/flash_check.py) · [stack_scale](real-eval/experiments/stack_scale.py)
+
+**[Evaluation tests](real-eval/tests/)**
+
+[test_audit](real-eval/tests/test_audit.py) · [test_cuda_block](real-eval/tests/test_cuda_block.py) · [test_geometry](real-eval/tests/test_geometry.py) · [test_layout](real-eval/tests/test_layout.py) · [test_nucleo_exact_dropin](real-eval/tests/test_nucleo_exact_dropin.py)
+
+**[Evaluation tools](real-eval/)**
+
+[bench_summary](real-eval/bench_summary.py) · [cloud](real-eval/cloud.py) · [fold_sensitivity](real-eval/fold_sensitivity.py) · [fold_summary](real-eval/fold_summary.py) · [panel](real-eval/panel.py) · [prepare](real-eval/prepare.py) · [score_folds](real-eval/score_folds.py) · [summarize_audit](real-eval/summarize_audit.py) · [validate_flash](real-eval/validate_flash.py) · [verify](real-eval/verify.py) · [worker_entry](real-eval/worker_entry.py)
+
+[Evaluation data](real-eval/results/)
+
+### Figure index
+
+| Figure | Files |
+|---|---|
+| a100 l4 m4 benchmark | [Dark](figures/a100_l4_m4_benchmark_dark.png) · [Light](figures/a100_l4_m4_benchmark_light.png) |
+| bench cache | [Dark](figures/bench_cache_dark.png) · [Light](figures/bench_cache_light.png) |
+| bench latency | [Dark](figures/bench_latency_dark.png) · [Light](figures/bench_latency_light.png) |
+| bench memory | [Dark](figures/bench_memory_dark.png) · [Light](figures/bench_memory_light.png) |
+| bench n4096 | [Dark](figures/bench_n4096_dark.png) · [Light](figures/bench_n4096_light.png) |
+| bench pareto | [Dark](figures/bench_pareto_dark.png) · [Light](figures/bench_pareto_light.png) |
+| bench stages | [Dark](figures/bench_stages_dark.png) · [Light](figures/bench_stages_light.png) |
+| deep stack stability | [PNG](figures/deep_stack_stability.png) |
+| end2end 3d retention | [Dark](figures/end2end_3d_retention_dark.png) · [Light](figures/end2end_3d_retention_light.png) |
+| error vs rank | [PNG](figures/error_vs_rank.png) |
+| exactness gate | [Dark](figures/exactness_gate_dark.png) · [Light](figures/exactness_gate_light.png) |
+| im triattn audit | [Dark](figures/im_triattn_audit_dark.png) · [Light](figures/im_triattn_audit_light.png) |
+| real nucleo spectra | [Dark](figures/real_nucleo_spectra_dark.png) · [Light](figures/real_nucleo_spectra_light.png) |
+| singular value decay | [PNG](figures/singular_value_decay.png) |
+| speedup and vram | [PNG](figures/speedup_and_vram.png) |
+| v2 familyA dualtree scaling | [PNG](figures/v2_familyA_dualtree_scaling.png) |
+| v2 speedup and vram | [PNG](figures/v2_speedup_and_vram.png) |
+| v3 pareto drift vs speed | [PNG](figures/v3_pareto_drift_vs_speed.png) |
+| v3 speedup and vram | [PNG](figures/v3_speedup_and_vram.png) |
+| v3 stage breakdown | [PNG](figures/v3_stage_breakdown.png) |
+| v4 drift to zero | [PNG](figures/v4_drift_to_zero.png) |
+| v4 qtt entanglement | [PNG](figures/v4_qtt_entanglement.png) |
+| v4 speedup and vram | [PNG](figures/v4_speedup_and_vram.png) |
+| v5 roofline and breakdown | [PNG](figures/v5_roofline_and_breakdown.png) |
+| v5 speedup and vram | [PNG](figures/v5_speedup_and_vram.png) |
+
+## Reproduction commands
+
+### Apple Silicon tests and benchmarks
+
+Run these commands from the PlanarTriMul directory on Apple Silicon with Python 3.12.
+The [requirements](requirements.txt) specify the tested package versions.
+The [engine suite](tests/) contains 126 tests.
+The benchmark commands write new measurements to [results](results/).
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest tests -q
 .venv/bin/python experiments/exp13_roofline_probe.py
 .venv/bin/python experiments/exp14_v5_benchmark.py
 .venv/bin/python experiments/make_figures_v5.py
 .venv/bin/python experiments/make_figures_benchmarks.py
 ```
 
-Each benchmark point runs in its own subprocess under the 10.5 GB watchdog (`experiments/memguard.py`). Points estimated above 8 GB are skipped. Earlier stages are replayed with the commands in the *Reproduce* section of each RESULTS file.
+### Offline evaluation checks
 
-## References
+Run these commands from the same directory.
+The [exactness gate](real-eval/tests/test_nucleo_exact_dropin.py) checks stored measurements.
+The [archive verifier](real-eval/verify.py) checks the published data without launching a GPU job.
 
-- W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer, 2015.
-- S. Börm, *Efficient Numerical Methods for Non-local Operators: $\mathcal{H}^2$-Matrix Compression, Algorithms and Analysis*, EMS, 2010.
-- Z. Drmač and S. Gugercin, A new selection operator for the discrete empirical interpolation method, *SIAM J. Sci. Comput.* 38 (2016).
-- O. Koch and C. Lubich, Dynamical low-rank approximation, *SIAM J. Matrix Anal. Appl.* 29 (2007).
-- G. Ceruti and C. Lubich, An unconventional robust integrator for dynamical low-rank approximation, *BIT* 62 (2022).
-- B. Alpert, A class of bases in $L^2$ for the sparse representation of integral operators, *SIAM J. Math. Anal.* 24 (1993).
+```sh
+cd real-eval
+PYTHONPATH=.:.. ../.venv/bin/python -B -m pytest -q tests
+../.venv/bin/python -B verify.py
+```
+
+### CUDA benchmark reproduction
+
+The public archive supports offline verification only.
+A new run requires a separate budget, the external Modal image, the checkpoint, the input files, and the scoring tools.
+Use a separate evaluation copy with an empty results directory.
+Follow the [cloud procedure](real-eval/RESULTS_REAL_EVAL.md#original-cloud-procedure) through the full-rank gate, audit, folding, and attention checks.
+Run the following commands from the fresh evaluation directory.
+They reproduce the benchmark stage in that sequence.
+The directory numbers assume the original procedure for a fresh copy.
+These commands incur charges.
+
+```sh
+set -e
+export PY=python3 PYTHONPATH=.:.. PYTHONDONTWRITEBYTECODE=1
+"$PY" -Bu cloud.py bench A100-80GB 1200
+"$PY" -Bu cloud.py bench L4 1450
+"$PY" -Bu cloud.py scale A100-80GB 420 results/planar-real-p3-5/out
+"$PY" -Bu cloud.py scale L4 870 results/planar-real-p3-6/out
+"$PY" -B cloud.py billing
+```
