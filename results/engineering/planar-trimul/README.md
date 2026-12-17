@@ -13,7 +13,7 @@ Tests rejected zero-regression replacement in frozen Nucleo, QTT-MPO contraction
 
 The pair tensor $Z$ has $N$ rows, $N$ columns, and $C$ channels.
 [The gated layer](planar_trimul/layer.py) applies LayerNorm across channels at each pair position.
-Let $X=\operatorname{LayerNorm}(Z)$, $D$ denote the pair mask, and $\sigma$ denote the sigmoid function.
+Let $X=\mathrm{LayerNorm}(Z)$, $D$ denote the pair mask, and $\sigma$ denote the sigmoid function.
 The symbol $\odot$ denotes elementwise multiplication.
 The projection maps include their configured biases.
 
@@ -21,7 +21,7 @@ $$
 \begin{aligned}
 A &= D\odot \sigma(W_{ag}X)\odot W_{ap}X,\\
 B &= D\odot \sigma(W_{bg}X)\odot W_{bp}X,\\
-\Delta Z &= \sigma(W_gX)\odot W_z\operatorname{LayerNorm}(Y).
+\Delta Z &= \sigma(W_gX)\odot W_z\mathrm{LayerNorm}(Y).
 \end{aligned}
 $$
 
@@ -156,7 +156,7 @@ At $p\geq1.5r$, it added at most two pivots per trial.
 For fiber matrices $F$, the basis update uses the leading eigenvectors of the Gram matrix.
 
 $$
-K_u=\sum_F FF^\top,\qquad W_u=\operatorname{eig}_{r}(K_u).
+K_u=\sum_F FF^\top,\qquad W_u=\mathrm{eig}_{r}(K_u).
 $$
 
 The sampled channel maps cost $O(MsbpC^2)$.
@@ -189,7 +189,7 @@ A sample interval cannot prevent a single large allocation.
 
 [alpert_native.py](planar_trimul/alpert_native.py) constructs a discrete orthonormal Legendre basis on each leaf.
 The Alpert scaling functions span the polynomials of degree below $r$.
-The basis satisfies $Q^\top Q=\operatorname{Id}_r$ in exact arithmetic.
+The basis satisfies $Q^\top Q=\mathrm{Id}_r$ in exact arithmetic.
 The measured FP64 orthogonality error was $4.4\times10^{-16}$ at ranks 8 and 16.
 
 The v5B model uses $C_h=32$ hidden channels and zero fiber passes.
