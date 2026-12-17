@@ -35,7 +35,7 @@ At 8,192 and 16,384 the dense implementation exhausted A100 memory. The packed b
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/a100_l4_m4_benchmark_dark.png">
-  <img src="figures/a100_l4_m4_benchmark_light.png" alt="Latency, memory, speedup and BF16 stack time on A100 and L4 with M4 Pro reference measurements" width="100%">
+  <img src="figures/a100_l4_m4_benchmark_light.png" alt="FP16 latency and peak memory by sequence length for A100 dense, A100 and L4 rank 12, and M4 Pro v5A" width="100%">
 </picture>
 
 **Scope of the comparison.** The CUDA benchmark starts from fixed-basis packed H² on synthetic family A layouts. The Nucleo wrapper materializes full pair tensors and estimates bases from current inputs. The [M4 Pro implementation](RESULTS_V5.md) also uses different basis updates and kernels. These results establish neither a whole-model speedup nor a pure hardware comparison.
@@ -70,7 +70,7 @@ The first two columns compare with native structures. The final two compare each
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/end2end_3d_retention_dark.png">
-  <img src="figures/end2end_3d_retention_light.png" alt="Pair drift, paired native TM and lDDT differences, and agreement with stock by RNA" width="100%">
+  <img src="figures/end2end_3d_retention_light.png" alt="Native TM-score, TM-score against stock and C1′ RMSD across five folding arms" width="100%">
 </picture>
 
 **NO-GO for a zero-regression drop-in.** Rank 16 changed mean native TM by −0.00506 (paired 95% bootstrap interval −0.01646 to +0.00042). Four draws gained clashes. The worst 9YN7 draw scored 0.598 TM against stock. The two shortest RNAs had no admissible far tiles. Across the four targets with compression, rank-16 agreement averaged 0.95504 TM and 1.41725 Å C1′ RMSD.
@@ -79,7 +79,7 @@ The first two columns compare with native structures. The final two compare each
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/real_nucleo_spectra_dark.png">
-  <img src="figures/real_nucleo_spectra_light.png" alt="Singular spectra and rank-dependent TriMul error by layer and ordering on frozen RNA inputs" width="100%">
+  <img src="figures/real_nucleo_spectra_light.png" alt="Rank-12 update error by block and relative singular values of the pair tensor by ordering" width="100%">
 </picture>
 
 At rank 12, the dual-tree basis captured 99.694% of pair-tensor energy, yet the complete gated update had 19.424% mean error. Spectral ordering reduced whole-update error while keeping more tiles exact. The [ordering comparison](real-eval/RESULTS_REAL_EVAL.md#q1--frozen-pair-representations) does not establish an advantage at equal far-field coverage.
@@ -90,7 +90,7 @@ At rank 12, the dual-tree basis captured 99.694% of pair-tensor energy, yet the 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/im_triattn_audit_dark.png">
-  <img src="figures/im_triattn_audit_light.png" alt="Attention output rank, interpolation errors, exponential bias spectra and exact refinement fractions" width="100%">
+  <img src="figures/im_triattn_audit_light.png" alt="Exact refinement rates for starting and ending nodes across six Pairformer blocks" width="100%">
 </picture>
 
 **QTT-MPO · NO-GO for these pair tensors.** At tolerance 0.01, the QTT bond dimension grew approximately as $N^{0.75}$ on synthetic families A and B. At N = 8,192 the observed bond dimension was 680, versus a break-even value near 59. The product representation requires the square of the bond dimension. [QTT measurements](RESULTS_V4.md)
