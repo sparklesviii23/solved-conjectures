@@ -1,0 +1,330 @@
+..F.FFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_______________________ test_3_sample_modes_snr_and_time _______________________
+tests/test_invariants.py:220: in test_3_sample_modes_snr_and_time
+    assert ms < Cr.SVD_MS_MAX
+E   assert 5.232143000000633 < 5.0
+E    +  where 5.0 = Cr.SVD_MS_MAX
+___________________ test_5_stress_equivariance_cayley_menger ___________________
+tests/test_invariants.py:306: in test_5_stress_equivariance_cayley_menger
+    Xo, _ = predict(model, prepare(ex, model.cfg))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_contextlib.py:120: in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:38: in predict
+    o=m.eval()(b.inp)
+      ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+___________________________ test_6_gpu_only_forward ____________________________
+tests/test_invariants.py:332: in test_6_gpu_only_forward
+    model(b.inp)
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:324: in __torch_dispatch__
+    result=func(*args,**(kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/_ops.py:829: in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+___________________ test_6b_chunked_forward_matches_default ____________________
+tests/test_invariants.py:342: in test_6b_chunked_forward_matches_default
+    a, c = (model(b.inp, lean=q) for q in (False, True))
+    ^^^^
+tests/test_invariants.py:342: in <genexpr>
+    a, c = (model(b.inp, lean=q) for q in (False, True))
+            ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+__________________ test_7_finite_nonzero_gradients[KBC-Full] ___________________
+tests/test_invariants.py:354: in test_7_finite_nonzero_gradients
+    loss, rows = grad_report(model, prepare(ex, model.cfg))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:42: in grad_report
+    loss,_=loss_terms(m,b)
+           ^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:16: in loss_terms
+    return _terms(model, b.inp, b.Dt, b.mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:20: in _terms
+    out = model(inp, lean=False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+_______________ test_7_finite_nonzero_gradients[KBC-NoCondense] ________________
+tests/test_invariants.py:354: in test_7_finite_nonzero_gradients
+    loss, rows = grad_report(model, prepare(ex, model.cfg))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:42: in grad_report
+    loss,_=loss_terms(m,b)
+           ^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:16: in loss_terms
+    return _terms(model, b.inp, b.Dt, b.mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:20: in _terms
+    out = model(inp, lean=False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:437: in forward
+    out = self.geometry(h, sup, inp["start"], lean, record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:404: in geometry
+    X, _ = Kr.schoenberg(Kr.distance_operator(C, W, Sd, sup), C @ probe)
+                                                              ^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+________________ test_7_finite_nonzero_gradients[KBC-NoTriAtt] _________________
+tests/test_invariants.py:354: in test_7_finite_nonzero_gradients
+    loss, rows = grad_report(model, prepare(ex, model.cfg))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:42: in grad_report
+    loss,_=loss_terms(m,b)
+           ^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:16: in loss_terms
+    return _terms(model, b.inp, b.Dt, b.mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:20: in _terms
+    out = model(inp, lean=False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+________________ test_7_finite_nonzero_gradients[KBC-NoSMACOF] _________________
+tests/test_invariants.py:354: in test_7_finite_nonzero_gradients
+    loss, rows = grad_report(model, prepare(ex, model.cfg))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:42: in grad_report
+    loss,_=loss_terms(m,b)
+           ^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:16: in loss_terms
+    return _terms(model, b.inp, b.Dt, b.mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:20: in _terms
+    out = model(inp, lean=False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+_______________ test_7_finite_nonzero_gradients[KBC-NoKreinMDS] ________________
+tests/test_invariants.py:354: in test_7_finite_nonzero_gradients
+    loss, rows = grad_report(model, prepare(ex, model.cfg))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:42: in grad_report
+    loss,_=loss_terms(m,b)
+           ^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:16: in loss_terms
+    return _terms(model, b.inp, b.Dt, b.mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:20: in _terms
+    out = model(inp, lean=False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:434: in forward
+    h, sup, aux = self.condense(h, inp, sup, lean)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:274: in forward
+    cand, ok, ci, cj = self.candidates(z, inp, N)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:251: in candidates
+    s = mx.detach(z[0] + z[1]) @ inp["probe"]                             # (G, probes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+________________ test_7_finite_nonzero_gradients[KBC-NoSparse] _________________
+tests/test_invariants.py:354: in test_7_finite_nonzero_gradients
+    loss, rows = grad_report(model, prepare(ex, model.cfg))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_invariants.py:42: in grad_report
+    loss,_=loss_terms(m,b)
+           ^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:16: in loss_terms
+    return _terms(model, b.inp, b.Dt, b.mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/train.py:20: in _terms
+    out = model(inp, lean=False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:437: in forward
+    out = self.geometry(h, sup, inp["start"], lean, record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/kbc_torch/model.py:404: in geometry
+    X, _ = Kr.schoenberg(Kr.distance_operator(C, W, Sd, sup), C @ probe)
+                                                              ^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/torch/utils/_device.py:103: in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: Expected all tensors to be on the same device, but got mat2 is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_mm)
+=========================== short test summary info ============================
+FAILED tests/test_invariants.py::test_3_sample_modes_snr_and_time - assert 5....
+FAILED tests/test_invariants.py::test_5_stress_equivariance_cayley_menger - R...
+FAILED tests/test_invariants.py::test_6_gpu_only_forward - RuntimeError: Expe...
+FAILED tests/test_invariants.py::test_6b_chunked_forward_matches_default - Ru...
+FAILED tests/test_invariants.py::test_7_finite_nonzero_gradients[KBC-Full] - ...
+FAILED tests/test_invariants.py::test_7_finite_nonzero_gradients[KBC-NoCondense]
+FAILED tests/test_invariants.py::test_7_finite_nonzero_gradients[KBC-NoTriAtt]
+FAILED tests/test_invariants.py::test_7_finite_nonzero_gradients[KBC-NoSMACOF]
+FAILED tests/test_invariants.py::test_7_finite_nonzero_gradients[KBC-NoKreinMDS]
+FAILED tests/test_invariants.py::test_7_finite_nonzero_gradients[KBC-NoSparse]
+10 failed, 3 passed in 10.07s

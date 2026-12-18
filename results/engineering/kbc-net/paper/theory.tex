@@ -1,0 +1,154 @@
+\section{Introduction}
+\subsection{The problem}
+\kind{Written proof} Let $Z$ assign a vector of width $C$ to each ordered pair of $N$ indices. Explicit storage takes $N^2C$ scalars. Direct evaluation of $\sum_k A_{ik}B_{jk}$ takes $N$ products per output and channel. The total is $N^3C$. A complete explicit output alone rules out linear storage. The object of study is a different representation. It gives access to any pair and updates a prescribed subset.
+
+\subsection{Results}
+\begin{table}[ht]
+\centering\small
+\caption{Statement families. Appendix A separates the individual checks.}
+\begin{tabular}{llll}\toprule
+Statement & Kind & Verification & Section\\\midrule
+Distance representation & Written proof & Factorization & 2\\
+Active values and rank & Written proof & Substitution & 3\\
+Contraction and modes & Written proof & Expansion & 4\\
+Selection and attention & Written proof & Counting & 5\\
+Metric and refinement & Written proof & Quadratic bound & 6\\
+Earlier gates & Negative result & Frozen reports & 7\\
+I1--I7 & Numerical invariant check & Device tests & 8\\
+Gradient parity & Negative result & Repeat witnesses & 8\\
+A, B and D & Empirical benchmark & Seed tables & 9\\
+R1 and R2 & Empirical benchmark & Split audit & 10\\
+C & Empirical benchmark & Timed traces & 11\\
+Integrity and cost & Numerical invariant check & Hashes and sum & 12\\
+Generalization & Open problem & Further tests & 13\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to earlier work}
+\kind{Written proof: context} AlphaFold uses pair updates and triangle operations \cite{af,afthree}. Pairmixer studies the role of multiplication \cite{pm}. EGNN propagates equivariant messages \cite{eg}. The comparisons below use local implementations. Hierarchical interpolation uses nested bases \cite{h}. A single shared cross has no such hierarchy. Maximal volume and Q-DEIM motivate row selection \cite{cur,q}. The actual selection uses fixed midpoints and high energy within strata. No maximal-volume guarantee follows. Schoenberg gives the Euclidean test \cite{sch}. Guttman's transformation and de Leeuw's majorization analysis motivate the coordinate step \cite{gut,leeuw}.
+
+\subsection{Method in one paragraph}
+\kind{Written proof: construction} A common pivot set fixes rows and columns. Sparse values correct the cross. Products reuse these factors. Sample modes supply initial couplings. A score threshold changes the support between blocks. A signed operator then supplies centered coordinates. Local and pivot distances drive the final updates.
+
+\clearpage
+\subsection{Dependency diagram}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,font=\small,fill=black!3},arr/.style={-{Stealth[length=2mm]},thin}]
+\node[box] (d) at (0,0) {Definitions and support};
+\foreach \x/\i/\t in {-5.4/1/Cross,-1.8/2/Products,1.8/3/Selection,5.4/4/Geometry}{
+\node[box,minimum width=30mm] (l\i) at (\x,-1.5) {Law \i\\\t};
+\draw[arr] (d.south) -- (0,-.7) -| (l\i.north);}
+\node[box] (t) at (0,-3.1) {Numerical checks I1--I7};
+\foreach \i in {1,...,4}{\draw (l\i.south) |- (0,-2.4);}
+\draw[arr] (0,-2.4)--(t);
+\foreach \x/\i in {-5/A,-3/B,-1/C,1/D,3/R1,5/R2}{
+\node[box,minimum width=14mm] (b\i) at (\x,-4.5) {\i};
+\draw[arr] (t.south) -- (0,-3.8) -| (b\i.north);}
+\end{tikzpicture}
+\caption{Logical dependencies. Test success permits comparison. It gives no accuracy bound.}
+\end{figure}
+
+\subsection{How to check this paper}
+\kind{Numerical invariant check} The release contains the original SHA-256 manifests. Section 12 gives commands for the package and the device suites. The dense limit checks the contraction. Random off-support data test the scope of interpolation. Repeated gradients check the reference itself. The high-dimensional target tests the output rank restriction.
+
+\section{Definitions and elementary facts}
+\begin{definition}[Pair state]
+Fix one channel. Let $P$ contain $p$ distinct indices. The rectangular array $\mathrm{nbr}\in\{1,\ldots,N\}^{N\times K}$ has Boolean mask $\mathrm{valid}$. Each valid slot identifies a distinct neighbor in its row. The valid pairs form $E$. The represented matrix is
+\[
+ Z=S_{\rm nbr}+UV^\top,\qquad U,V\in\mathbb R^{N\times p},\quad
+ \operatorname{supp} S_{\rm nbr}\subseteq E.
+\]
+At $(i,j)\in E$, the tables $\mathrm{tri}_a,\mathrm{tri}_b$ give slot pairs for a common neighbor $k$. A mask removes padding. Reverse slots implement transposition on symmetric support.
+\end{definition}
+\begin{definition}[Metric state]
+Let $Q=D^{(2)}$ denote entrywise squared distances. Put $J=I-\mathbf1\mathbf1^\top/N$ and $B(Q)=-JQJ/2$. The real space with form $\operatorname{diag}(1,-I_{D+1})$ has signature $(1,D+1)$. Here $D$ in the signature denotes coordinate dimension.
+\end{definition}
+\begin{lemma}[Centering]\label{center}
+For coordinates $X$ with squared distances $Q$, $B(Q)=(JX)(JX)^\top$. Conversely, for hollow symmetric $Q$, a positive semidefinite $B(Q)$ of rank $r$ gives a realization in $\mathbb R^r$.
+\end{lemma}
+\begin{proof}
+Set $q_i=\|x_i\|^2$. Multiplication by $J$ removes both outer sums in $Q=q\mathbf1^\top+\mathbf1q^\top-2XX^\top$. Conversely factor $B=YY^\top$. The squared distances of $Y$ have the same double centering. The symmetric difference has form $a\mathbf1^\top+\mathbf1 a^\top$ by expansion of $J$. Its zero diagonal forces $a=0$.
+\end{proof}
+\begin{remark}
+All proofs concern exact real arithmetic unless a statement specifies storage. Each empirical section labels the verification type. A measurement concerns only the listed runs.
+\end{remark}
+
+\part{The four mathematical laws of KBC-Net}
+\section{Exact-residual shared-pivot cross-CUR nonlinearity}
+\kind{Written proof} Let $H$ denote the transformed pair values. Write $L=H_{:P}$, $R=H_{P:}$ and $M=H_{PP}$. For a chosen inverse surrogate $W$, set $U=LW$, $V=R^\top$. The same pivots serve every channel. The transformation can mix channels before the cross step.
+\begin{proposition}[Active residual]
+The background has rank at most $p$. Set $S_{ij}=H_{ij}-U_iV_j^\top$ on $E$ and zero elsewhere. The represented value equals $H_{ij}$ on $E$. For $K=O(p)$ the cross construction costs $O(Np^2 C)$ for $C$ channels and a fixed refinement count.
+\end{proposition}
+\begin{proof}
+The columns of $UV^\top$ lie in the range of $U$. Substitution cancels the dot product on each active pair. A pivot solve costs $O(p^3)$ per channel. The product $LW$ costs $O(Np^2)$. The residual costs $O(NKp)$. Use $p\le N$. The state takes $O(N(p+K)C)$ scalars.
+\end{proof}
+\kind{Negative result} A direct copy of the stored active value preserves its bits. Subtraction and addition give no such guarantee. In binary precision with unit roundoff $u$, choose a power of two $b$ with $ub>2$ and no overflow. Rounding $1-b$ to $-b$ loses the unit. Adding $b$ returns zero. Check I2 measures this distinction. A random matrix supported outside both the cross and $E$ can also escape detection entirely.
+
+\kind{Written proof} For $W=(M^\top M+\lambda^2 I)^{-1}M^\top$, the gain in a singular direction is $\sigma/(\sigma^2+\lambda^2)$. Multiplication by $M$ leaves shrinkage $\sigma^2/(\sigma^2+\lambda^2)$. This calculation explains why the exact inverse limit needs separate treatment.
+
+\section{Sparse-plus-low-rank triangle multiplication and sample-axis coupling}
+\begin{theorem}[Selected triangle product]
+Let $A=S_a+U_aV_a^\top$ and $B=S_b+U_bV_b^\top$. On every requested pair with complete common-neighbor incidence,
+\[
+ AB^\top=S_aS_b^\top+
+ [S_aV_b+U_a(V_a^\top V_b)]U_b^\top+
+ U_a(S_bV_a)^\top .
+\]
+The cost is linear in $N$ for fixed widths. For $p=N$ and exact Moore--Penrose inverses of consistent full crosses, the formula gives the dense product.
+\end{theorem}
+\begin{proof}
+Distribute the two factors. Associate the inner product of the tall factors first. It costs $O(Np^2)$ per channel. The sparse products cost $O(NKp)$. The two remaining factored terms cost $O(N(p+K)p)$ at the requested entries. Each active sparse dot costs at most $K$ operations up to a constant. Pivot rows without residuals need no sparse dot. For full pivots, relabel the indices in pivot order. Then $HH^\dagger H=H$ and both residuals vanish. Transposition gives the incoming case.
+\end{proof}
+\begin{remark}
+A truncated incidence list omits the sum of residual products over missing common neighbors. The absolute error is at most the product of the two omitted Euclidean norms by Cauchy--Schwarz. The linear estimate fixes $p$. The dense limit allows $p$ to grow.
+\end{remark}
+\subsection{Sample-axis SVD}
+\kind{Written proof} Flatten the samples to $A\in\mathbb R^{s\times Nc}$. Let $T$ contain the leading $r_s$ orthonormal eigenvectors of $AA^\top$. For site block $H_i$, put $F_i=T^\top H_i/\sqrt{s}$. The pair coupling is $F_i^\top F_j$. Its difference from $H_i^\top H_j/s$ is the negative of
+\[
+ s^{-1}[(I-TT^\top)H_i]^\top[(I-TT^\top)H_j].
+\]
+The spectral norm is bounded by the product of the discarded block norms divided by $s$. The Gram matrix costs $O(Ncs^2)$ and the solve costs $O(s^3)$. The implementation uses a finite number of Jacobi sweeps.
+\kind{Numerical invariant check} At $r_s=\vnum{modes}$ the measured segment signal-to-noise ratio (SNR) is \vnum{snr}\% of the original. The M4 timing is \vnum{ms} ms at $N=\vnum{size}$. A ratio can increase when the noise falls. It is not a fraction of preserved energy.
+
+\section{Mid-stack Bose--Einstein pair condensation and Flash pivot attention}
+\kind{Written proof: construction} A candidate of score $s$ receives logit $\exp(\kappa)(s-\mu)$. The name refers to a threshold analogy. No equilibrium law is assumed. The support update ranks eligible positive logits, limits the number of slots and checks reciprocal selection. The new state retains fixed window and chord slots.
+\begin{proposition}[Threshold and storage]
+No selected dynamic edge has $s\le\mu$ for finite real parameters. For fixed widths the attention pass takes linear work and storage.
+\end{proposition}
+\begin{proof}
+The multiplier is positive. Each local query uses at most $K+p$ keys. The $N$ groups have at most $K+p$ such queries each. Pivot rows add $Np$ queries on $p$ keys. At head width $h$ the work is $O(Nh((K+p)^2+p^2))$. For each row a streaming softmax keeps a maximum $m$, a sum $z$ and a weighted sum $v$. A new score $a$ changes the maximum to $m'=\max(m,a)$. Rescale $z,v$ by $\exp(m-m')$ before adding $\exp(a-m')$ and its value product. Induction gives the same quotient as dense softmax for nonempty rows.
+\end{proof}
+\kind{Negative result} Scaled dot-product attention permits tiled execution \cite{flash}. Dispatch depends on the device. The threshold cannot certify a contact. The measured seed-zero condensate precision is \vnum{precision}. Sorting candidate projections can require $O(N\log N)$ comparisons. The contraction bound excludes this search and full pair scoring.
+
+\section{Krein geometry, spectral initialization and stress}
+\begin{theorem}[Signed lift and rank]
+For $x\in\mathbb R^D$, set $\phi(x)=((q+1)/\sqrt2,(q-1)/\sqrt2,\sqrt2 x)$ with $q=\|x\|^2$. The signed Gram matrix gives squared distances. The bordered Cayley--Menger matrix has rank at most $D+2$.
+\end{theorem}
+\begin{proof}
+The signed product equals $q_x+q_y-2x^\top y$. Append the vector $(1,-1,0)/\sqrt2$ to the lift. Its signed norm is zero and each cross term is one. The bordered matrix therefore factors through $D+2$ coordinates. In three dimensions the bound is five. The ordinary triangle inequality follows from the norm of $(x-y)+(y-z)$. This conclusion applies to decoded coordinates.
+\end{proof}
+\subsection{Schoenberg spectral jump}
+\kind{Written proof} For the surrogate $Q=CWC^\top+S$, apply $J$, then $C(W(C^\top v))+Sv$, then $-J/2$. Each application costs $O(N(p+K)+p^2)$ per vector. Fixed block width and iteration count give a linear spectral start. Lemma~\ref{center} interprets the positive part. An indefinite estimate may contain negative modes. A fixed iteration count gives no uniform eigenspace accuracy without a gap and a suitable starting subspace.
+
+\subsection{Differentiable Guttman--SMACOF step}
+\kind{Written proof} Fix a weighted undirected multigraph. Each vertex has positive degree $d_i=\sum_j w_{ij}$ with nonnegative weights. Include each pivot reaction. Let $a_{ij}\ge0$ denote target lengths. Define $\ell(e)=\sqrt{\|e\|^2+\epsilon^2}$ with $\epsilon>0$. At the current state $X$ set $t_{ij}=a_{ij}(x_i-x_j)/\ell(x_i-x_j)$ and
+\[
+ y_i=d_i^{-1}\sum_j w_{ij}(x_j+t_{ij}),\qquad \Delta_i=y_i-x_i .
+\]
+\begin{theorem}[Conditional strict descent and rigid motions]
+For $F(X)=\sum_{i<j} w_{ij}(\ell(x_i-x_j)-a_{ij})^2$ with parallel contributions counted separately,
+\[
+ F(X)-F(Y)\ \ge\ \sum_{i<j} w_{ij}\|\Delta_i+\Delta_j\|^2 .
+\]
+If each positive component contains an odd cycle, every nonstationary step strictly decreases stress. The map is smooth and commutes with rigid motions in $\mathrm{SE}(3)$.
+\end{theorem}
+\begin{proof}
+Cauchy--Schwarz bounds $\ell(e')$ below by $(e^\top e'+\epsilon^2)/\ell(e)$ with equality at $e'=e$. Substitute in the negative linear length term. The resulting tangent upper bound has change
+\[
+ 2\sum_i\left\langle\sum_jw_{ij}(x_i-x_j-t_{ij}),\Delta_i\right\rangle
+ +\sum_{i<j} w_{ij}\|\Delta_i-\Delta_j\|^2 .
+\]
+The inner sum equals $-d_i\Delta_i$. Expansion gives the stated decrease. Equality in the zero lower bound requires alternating displacements along every positive edge. An odd cycle forces zero throughout its component. Positive denominators ensure smoothness. Under $x_i\mapsto Rx_i+b$, each $t_{ij}$ rotates by $R$. The weighted average adds exactly $b$.
+\end{proof}
+\kind{Negative result} A single edge can swap endpoints without decreasing stress for zero target length. The code adds a small denominator safeguard. It changes the translation coefficient to $d_i/(d_i+\delta)$. Changing neighbor sets, stopped gradients and repulsive terms also lie outside this theorem. I5 tests a finite trajectory.

@@ -1,0 +1,368 @@
+{
+ "G": [
+  [
+   "I1",
+   "SE(3) equivariance of the full network",
+   "PASS"
+  ],
+  [
+   "I2",
+   "Cayley\u2013Menger: output is a 3D Euclidean distance matrix",
+   "PASS"
+  ],
+  [
+   "I3",
+   "Associative coupling M\u1d40(W(MV)) = (M\u1d40WM)V",
+   "PASS"
+  ],
+  [
+   "I4",
+   "Multipole field parity with direct summation, N = 512 and 1,024",
+   "PASS"
+  ],
+  [
+   "I5",
+   "Finite, non-zero gradient for every parameter",
+   "PASS"
+  ],
+  [
+   "A1",
+   "GMT-Full Kabsch RMSD below Dense (matched parameters and wall clock)",
+   "FAIL"
+  ],
+  [
+   "A2",
+   "GMT-Full distance agreement above Dense",
+   "FAIL"
+  ],
+  [
+   "A3",
+   "GMT-Full overlap rate below Dense",
+   "PASS"
+  ],
+  [
+   "A4",
+   "GMT-Full inference latency below Dense at N = 256",
+   "PASS"
+  ],
+  [
+   "A5",
+   "GMT-Full time per epoch below Dense",
+   "PASS"
+  ],
+  [
+   "A6",
+   "GMT-Full peak training memory below Dense",
+   "PASS"
+  ],
+  [
+   "B",
+   "Removing the dimensional annealing (R\u00b9\u2076 \u2192 R\u00b3) lowers accuracy",
+   "PASS"
+  ],
+  [
+   "B",
+   "Removing the associative ensemble coupling and E_corr edges lowers accuracy",
+   "PASS"
+  ],
+  [
+   "B",
+   "Removing the multipole field and k-NN proximity edges lowers accuracy",
+   "PASS"
+  ],
+  [
+   "B",
+   "Removing the K = 8 fiber ensemble with energy selection lowers accuracy",
+   "PASS"
+  ],
+  [
+   "T",
+   "Annealing: GMT-Full final leading-3 RMSD below GMT-3DOnly",
+   "PASS"
+  ],
+  [
+   "C1",
+   "GMT-Net forward time is O(N log N)",
+   "FAIL"
+  ],
+  [
+   "C2",
+   "Multipole field alone is O(N log N)",
+   "PASS"
+  ],
+  [
+   "C3",
+   "GMT-Net peak memory is O(N) at a fixed fiber chunk",
+   "PASS"
+  ],
+  [
+   "C4",
+   "Dense baseline time is cubic",
+   "PASS"
+  ],
+  [
+   "C5",
+   "GMT-Net runs at N = 32,768 inside the memory guard",
+   "PASS"
+  ],
+  [
+   "D1",
+   "Falsifier consistency: GMT-Full squared-distance error is at or above the rank-5 floor",
+   "PASS"
+  ],
+  [
+   "D2",
+   "Falsifier: GMT-Full comes near the best 3D fit of a rank-12 10D target",
+   "FAIL"
+  ],
+  [
+   "D3",
+   "Falsifier: GMT-Full beats Dense (after MDS) on the 10D target",
+   "PASS"
+  ]
+ ],
+ "B": [
+  [
+   "I1",
+   "Light-cone identity",
+   "PASS"
+  ],
+  [
+   "I2",
+   "Woodbury dual inverse (N = 256, K_s = 64)",
+   "PASS"
+  ],
+  [
+   "I3",
+   "Bose-Einstein commutation M~^T M~ = P (M^T M) P^T",
+   "PASS"
+  ],
+  [
+   "I4",
+   "Analytic field force against central differences",
+   "PASS"
+  ],
+  [
+   "I5",
+   "GPU hash k-NN recall at N = 1,024 and 4,096; NumPy calls in forward",
+   "PASS"
+  ],
+  [
+   "I6",
+   "SE(3) equivariance (R^3 stage); Cayley-Menger rank; triangle inequality",
+   "PASS"
+  ],
+  [
+   "I7",
+   "Every BMH-Net gradient finite and non-zero",
+   "PASS"
+  ],
+  [
+   "A1",
+   "BMH-Full RMSD below Dense (3-seed mean)",
+   "FAIL"
+  ],
+  [
+   "A2",
+   "BMH-Full distance agreement above Dense (3-seed mean)",
+   "FAIL"
+  ],
+  [
+   "A3",
+   "BMH-Full contact recovery (3-seed mean)",
+   "FAIL"
+  ],
+  [
+   "A4",
+   "BMH-Full overlap rate (3-seed mean)",
+   "FAIL"
+  ],
+  [
+   "A5",
+   "BMH-Full inference latency at N = 256 below Dense",
+   "PASS"
+  ],
+  [
+   "A6",
+   "BMH-Full peak training memory below Dense",
+   "PASS"
+  ],
+  [
+   "B1",
+   "BMH-Full agreement above BMH-NoWoodbury (seed 0)",
+   "FAIL"
+  ],
+  [
+   "B2",
+   "BMH-Full agreement above BMH-NoBoseSmooth (seed 0)",
+   "FAIL"
+  ],
+  [
+   "B3",
+   "BMH-Full agreement above BMH-NoSpectralInit (seed 0)",
+   "FAIL"
+  ],
+  [
+   "B4",
+   "BMH-Full agreement above BMH-NoDilated (seed 0)",
+   "FAIL"
+  ],
+  [
+   "B5",
+   "BMH-Full agreement above BMH-3DOnly (seed 0)",
+   "FAIL"
+  ],
+  [
+   "C1",
+   "BMH-Net forward time exponent, N \u2265 2,048 through 32,768",
+   "PASS"
+  ],
+  [
+   "C2",
+   "BMH-Net peak memory exponent at a fixed fiber chunk",
+   "PASS"
+  ],
+  [
+   "C3",
+   "E_corr preprocessing time exponent (GPU, no O(N^2) path)",
+   "FAIL"
+  ],
+  [
+   "D1",
+   "Falsifier consistency: squared-distance error at or above the rank-5 floor",
+   "PASS"
+  ],
+  [
+   "D2",
+   "Falsifier: BMH-Full near the best 3D fit",
+   "FAIL"
+  ],
+  [
+   "D3",
+   "Falsifier: BMH-Full beats Dense after MDS",
+   "PASS"
+  ]
+ ],
+ "K": [
+  [
+   "I1",
+   "Cross factorisation and triangle products against dense products, p = N = 32",
+   "PASS"
+  ],
+  [
+   "I2",
+   "Exact residual on every active edge",
+   "PASS"
+  ],
+  [
+   "I3",
+   "Segment-pair SNR kept by r_s = 32 sample modes; time at N = 32,768",
+   "PASS"
+  ],
+  [
+   "I4",
+   "Krein operator against D^2; spectral start, Kabsch RMSD",
+   "PASS"
+  ],
+  [
+   "I5",
+   "Stress decrease; SE(3) equivariance; Cayley-Menger rank; triangle inequality",
+   "PASS"
+  ],
+  [
+   "I6",
+   "NumPy calls and host transfers in forward; CPU-stream uses in source",
+   "PASS"
+  ],
+  [
+   "I7",
+   "Finite, non-zero gradients, 6 variants",
+   "PASS"
+  ],
+  [
+   "A1",
+   "RMSD below Dense (3-seed mean)",
+   "FAIL"
+  ],
+  [
+   "A2",
+   "Distance agreement above Dense (3-seed mean)",
+   "PASS"
+  ],
+  [
+   "A3",
+   "Near-pair recovery (3-seed mean)",
+   "PASS"
+  ],
+  [
+   "A4",
+   "Overlap rate (3-seed mean)",
+   "PASS"
+  ],
+  [
+   "A5",
+   "Inference latency at N = 256 below Dense",
+   "PASS"
+  ],
+  [
+   "A6",
+   "Peak training memory below Dense",
+   "FAIL"
+  ],
+  [
+   "B1",
+   "KBC-Full agreement above KBC-NoCondense (seed 0)",
+   "PASS"
+  ],
+  [
+   "B2",
+   "KBC-Full agreement above KBC-NoTriAtt (seed 0)",
+   "PASS"
+  ],
+  [
+   "B3",
+   "KBC-Full agreement above KBC-NoSMACOF (seed 0)",
+   "PASS"
+  ],
+  [
+   "B4",
+   "KBC-Full agreement above KBC-NoKreinMDS (seed 0)",
+   "PASS"
+  ],
+  [
+   "B5",
+   "KBC-Full agreement above KBC-NoSparse (seed 0)",
+   "PASS"
+  ],
+  [
+   "C1",
+   "Forward time exponent, N \u2265 2,048 through 32,768",
+   "PASS"
+  ],
+  [
+   "C2",
+   "Peak memory exponent; N = 32,768 inside the limit",
+   "PASS"
+  ],
+  [
+   "C3",
+   "Preprocessing time exponent",
+   "PASS"
+  ],
+  [
+   "D1",
+   "Falsifier: squared-distance error at or above the output rank bound",
+   "PASS"
+  ],
+  [
+   "D2",
+   "Falsifier: distance error \u2264 1.25 \u00d7 SMACOF",
+   "PASS"
+  ],
+  [
+   "D3",
+   "Falsifier: distance error below Dense after MDS",
+   "PASS"
+  ]
+ ]
+}

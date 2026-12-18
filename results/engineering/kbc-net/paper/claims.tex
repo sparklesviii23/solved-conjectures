@@ -1,0 +1,118 @@
+\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{5.3cm}llll}
+\toprule ID & Statement & Scope & Status & JSON & Verifier\\\midrule\endhead
+L2 & Double centering & Hollow symmetric & Proved & -- & Sec. 2\\
+P3 & Active residual and cost & Real cross & Proved & -- & Sec. 3\\
+N3 & Bitwise reconstruction & Rounded sum & Refuted & K & I2\\
+T4 & Selected contraction & Full incidence & Proved & -- & Sec. 4\\
+S4 & Mode error identity & Projection & Proved & -- & Sec. 4\\
+P5 & Threshold and attention & Fixed widths & Proved & -- & Sec. 5\\
+N5 & Perfect selection & Seed zero & Refuted & KA & Precision\\
+T6a & Signed rank bound & Coordinates & Proved & -- & Sec. 6\\
+T6b & Strict descent and motion & Fixed graph & Conditional & -- & Sec. 6\\
+N6 & Universal strict descent & Single edge & Refuted & -- & Sec. 6\\
+G1 & SE(3) equivariance of the full network & GMT & PASS & Gates & I1\\
+G2 & Cayley–Menger, output is a 3D Euclidean distance matrix & GMT & PASS & Gates & I2\\
+G3 & Associative coupling M$^\top$(W(MV)) = (M$^\top$WM)V & GMT & PASS & Gates & I3\\
+G4 & Multipole field parity with direct summation, N = 512 and 1,024 & GMT & PASS & Gates & I4\\
+G5 & Finite, non-zero gradient for every parameter & GMT & PASS & Gates & I5\\
+G6 & GMT-Full Kabsch RMSD below Dense (matched parameters and wall clock) & GMT & FAIL & Gates & A1\\
+G7 & GMT-Full distance agreement above Dense & GMT & FAIL & Gates & A2\\
+G8 & GMT-Full overlap rate below Dense & GMT & PASS & Gates & A3\\
+G9 & GMT-Full inference latency below Dense at N = 256 & GMT & PASS & Gates & A4\\
+G10 & GMT-Full time per epoch below Dense & GMT & PASS & Gates & A5\\
+G11 & GMT-Full peak training memory below Dense & GMT & PASS & Gates & A6\\
+G12 & Removing the dimensional annealing (R16 $\to$ R3) lowers accuracy & GMT & PASS & Gates & B\\
+G13 & Removing the associative ensemble coupling and E\_corr edges lowers accuracy & GMT & PASS & Gates & B\\
+G14 & Removing the multipole field and k-NN proximity edges lowers accuracy & GMT & PASS & Gates & B\\
+G15 & Removing the K = 8 fiber ensemble with energy selection lowers accuracy & GMT & PASS & Gates & B\\
+G16 & Annealing, GMT-Full final leading-3 RMSD below GMT-3DOnly & GMT & PASS & Gates & T\\
+G17 & GMT-Net forward time is O(N log N) & GMT & FAIL & Gates & C1\\
+G18 & Multipole field alone is O(N log N) & GMT & PASS & Gates & C2\\
+G19 & GMT-Net peak memory is O(N) at a fixed fiber chunk & GMT & PASS & Gates & C3\\
+G20 & Dense baseline time is cubic & GMT & PASS & Gates & C4\\
+G21 & GMT-Net runs at N = 32,768 inside the memory guard & GMT & PASS & Gates & C5\\
+G22 & Falsifier consistency, GMT-Full squared-distance error is at or above the rank-5 floor & GMT & PASS & Gates & D1\\
+G23 & Falsifier, GMT-Full comes near the best 3D fit of a rank-12 10D target & GMT & FAIL & Gates & D2\\
+G24 & Falsifier, GMT-Full beats Dense (after MDS) on the 10D target & GMT & PASS & Gates & D3\\
+B1 & Light-cone identity & BMH & PASS & Gates & I1\\
+B2 & Woodbury dual inverse (N = 256, K\_s = 64) & BMH & PASS & Gates & I2\\
+B3 & Bose-Einstein commutation M$\sim$\textasciicircum{}T M$\sim$ = P (M\textasciicircum{}T M) P\textasciicircum{}T & BMH & PASS & Gates & I3\\
+B4 & Analytic field force against central differences & BMH & PASS & Gates & I4\\
+B5 & GPU hash k-NN recall at N = 1,024 and 4,096, NumPy calls in forward & BMH & PASS & Gates & I5\\
+B6 & SE(3) equivariance (R\textasciicircum{}3 stage), Cayley-Menger rank, triangle inequality & BMH & PASS & Gates & I6\\
+B7 & Every BMH-Net gradient finite and non-zero & BMH & PASS & Gates & I7\\
+B8 & BMH-Full RMSD below Dense (3-seed mean) & BMH & FAIL & Gates & A1\\
+B9 & BMH-Full distance agreement above Dense (3-seed mean) & BMH & FAIL & Gates & A2\\
+B10 & BMH-Full contact recovery (3-seed mean) & BMH & FAIL & Gates & A3\\
+B11 & BMH-Full overlap rate (3-seed mean) & BMH & FAIL & Gates & A4\\
+B12 & BMH-Full inference latency at N = 256 below Dense & BMH & PASS & Gates & A5\\
+B13 & BMH-Full peak training memory below Dense & BMH & PASS & Gates & A6\\
+B14 & BMH-Full agreement above BMH-NoWoodbury (seed 0) & BMH & FAIL & Gates & B1\\
+B15 & BMH-Full agreement above BMH-NoBoseSmooth (seed 0) & BMH & FAIL & Gates & B2\\
+B16 & BMH-Full agreement above BMH-NoSpectralInit (seed 0) & BMH & FAIL & Gates & B3\\
+B17 & BMH-Full agreement above BMH-NoDilated (seed 0) & BMH & FAIL & Gates & B4\\
+B18 & BMH-Full agreement above BMH-3DOnly (seed 0) & BMH & FAIL & Gates & B5\\
+B19 & BMH-Net forward time exponent, N $\ge$ 2,048 through 32,768 & BMH & PASS & Gates & C1\\
+B20 & BMH-Net peak memory exponent at a fixed fiber chunk & BMH & PASS & Gates & C2\\
+B21 & E\_corr preprocessing time exponent (GPU, no O(N\textasciicircum{}2) path) & BMH & FAIL & Gates & C3\\
+B22 & Falsifier consistency, squared-distance error at or above the rank-5 floor & BMH & PASS & Gates & D1\\
+B23 & Falsifier, BMH-Full near the best 3D fit & BMH & FAIL & Gates & D2\\
+B24 & Falsifier, BMH-Full beats Dense after MDS & BMH & PASS & Gates & D3\\
+K1 & Cross factorisation and triangle products against dense products, p = N = 32 & KBC & PASS & Gates & I1\\
+K2 & Exact residual on every active edge & KBC & PASS & Gates & I2\\
+K3 & Segment-pair SNR kept by r\_s = 32 sample modes, time at N = 32,768 & KBC & PASS & Gates & I3\\
+K4 & Krein operator against D\textasciicircum{}2, spectral start, Kabsch RMSD & KBC & PASS & Gates & I4\\
+K5 & Stress decrease, SE(3) equivariance, Cayley-Menger rank, triangle inequality & KBC & PASS & Gates & I5\\
+K6 & NumPy calls and host transfers in forward, CPU-stream uses in source & KBC & PASS & Gates & I6\\
+K7 & Finite, non-zero gradients, 6 variants & KBC & PASS & Gates & I7\\
+K8 & RMSD below Dense (3-seed mean) & KBC & FAIL & Gates & A1\\
+K9 & Distance agreement above Dense (3-seed mean) & KBC & PASS & Gates & A2\\
+K10 & Near-pair recovery (3-seed mean) & KBC & PASS & Gates & A3\\
+K11 & Overlap rate (3-seed mean) & KBC & PASS & Gates & A4\\
+K12 & Inference latency at N = 256 below Dense & KBC & PASS & Gates & A5\\
+K13 & Peak training memory below Dense & KBC & FAIL & Gates & A6\\
+K14 & KBC-Full agreement above KBC-NoCondense (seed 0) & KBC & PASS & Gates & B1\\
+K15 & KBC-Full agreement above KBC-NoTriAtt (seed 0) & KBC & PASS & Gates & B2\\
+K16 & KBC-Full agreement above KBC-NoSMACOF (seed 0) & KBC & PASS & Gates & B3\\
+K17 & KBC-Full agreement above KBC-NoKreinMDS (seed 0) & KBC & PASS & Gates & B4\\
+K18 & KBC-Full agreement above KBC-NoSparse (seed 0) & KBC & PASS & Gates & B5\\
+K19 & Forward time exponent, N $\ge$ 2,048 through 32,768 & KBC & PASS & Gates & C1\\
+K20 & Peak memory exponent, N = 32,768 inside the limit & KBC & PASS & Gates & C2\\
+K21 & Preprocessing time exponent & KBC & PASS & Gates & C3\\
+K22 & Falsifier, squared-distance error at or above the output rank bound & KBC & PASS & Gates & D1\\
+K23 & Falsifier, distance error $\le$ 1.25 $\times$ SMACOF & KBC & PASS & Gates & D2\\
+K24 & Falsifier, distance error below Dense after MDS & KBC & PASS & Gates & D3\\
+KI1 & Full rank & MLX & PASS & K & Sec. 8\\
+KI2 & Residual & MLX & PASS & K & Sec. 8\\
+KI3 & Sample modes & MLX & PASS & K & Sec. 8\\
+KI4 & Metric & MLX & PASS & K & Sec. 8\\
+KI5 & Geometry & MLX & PASS & K & Sec. 8\\
+KI6 & Transfers & MLX & PASS & K & Sec. 8\\
+KI6b & Chunks & MLX & PASS & K & Sec. 8\\
+KI7 & All variants & MLX & PASS & K & Sec. 8\\
+CI1 & Full rank & CUDA & PASS & C & Sec. 8\\
+CI2 & Residual & CUDA & PASS & C & Sec. 8\\
+CI3 & Sample modes & CUDA & PASS & C & Sec. 8\\
+CI4 & Metric & CUDA & PASS & C & Sec. 8\\
+CI5 & Geometry & CUDA & PASS & C & Sec. 8\\
+CI6 & Transfers & CUDA & PASS & C & Sec. 8\\
+CI6b & Chunks & CUDA & PASS & C & Sec. 8\\
+CI7 & All variants & CUDA & PASS & C & Sec. 8\\
+P0 & Initial device suite & L4 & FAIL & Test & Sec. 8\\
+P1 & Original parity & FP32 & FAIL & Parity & Sec. 8\\
+P2 & Revised forward limits & FP32 & PASS & Parity & Sec. 8\\
+P3r & Common gradient bound & Repeats & Conflict & Repeat & Sec. 8\\
+P4 & Pivot sensitivity & CPU & Observed & Solver & Sec. 8\\
+A & Agreement lead & M4 and L4 & Observed & Bench & Means\\
+B & Removal effects & M4 & Descriptive & KA & Seed zero\\
+D & Rank control & M4 and L4 & Observed & Bench & Errors\\
+R1 & Agreement lead & RNA & Observed & Bench & Means\\
+R1n & Long-range recovery & RNA & Zero & Bench & Recall\\
+R2 & Bond error lead & QM9 & Observed & Bench & Means\\
+C & Forward and step limits & All devices & Measured & Scale & Grid\\
+Cp & Matched speed ratio & PCIe & Measured & Scale & Ratio\\
+L & Historical billing & Snapshot & Checked & Cost & Sum\\
+O1 & Broad transfer & New splits & Open & -- & Sec. 13\\
+O2 & Gradient stability & New solvers & Open & -- & Sec. 13\\
+\bottomrule\end{longtable}\normalsize

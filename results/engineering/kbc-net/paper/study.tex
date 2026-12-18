@@ -1,0 +1,125 @@
+\part{Predecessor diagnostics and falsified architectures}
+\section{From GMT-Net to BMH-Net and KBC-Net}
+\kind{Empirical benchmark} The original GMT-Net v1 report records \vnum{Gpass}/\vnum{Gtotal} successful gates. Its original contact score is \vnum{gmt}. The CPU tree construction and correlation search add work outside the field evaluation. The field passes its timing criterion. The entire pass misses its exponent target. The original run also misses the RMSD, agreement and near-reference distance goals.
+
+\kind{Negative result} BMH-Net passes \vnum{Bpass}/\vnum{Btotal} gates and obtains \vnum{bmh} contact recovery. RMSD, agreement, contacts and overlap miss their goals. Each removal matches or improves the measured agreement. The preprocessing slope and the near-reference test also fail. On the diagnostic set, \vnum{false}\% of the selected static edges are false positives. Segment SNR falls from \vnum{raw} to \vnum{wood} after smoothing and Woodbury processing. Marchenko--Pastur theory describes a limiting noise spectrum under distributional assumptions \cite{mp}. The measurements do not establish those assumptions or a causal explanation.
+
+\kind{Negative result} KBC-Net passes \vnum{Kpass}/\vnum{Ktotal} original gates. It misses RMSD and training memory against the historical Dense reference. The later comparison changes the Dense runs and adds seeds for GMT. Each gate keeps its original reference. Appendix A indexes the exact verdicts in report order.
+
+\part{Verification, benchmarks and cross-hardware scaling}
+\section{Numerical invariants and parity}
+\kind{Numerical invariant check} MLX and L4 CUDA each pass \vnum{count}/\vnum{count} checks. I1 measures the worst dense-limit relative error. I2 gives absolute error. I3 reports the segment ratio and time. I4 checks the operator and aligned start. I5 measures motion error and the sixth-to-first singular value ratio. Every recorded stress change is negative. I6 counts transfers and compares chunks. I7 counts bad tensors over tested tensors.
+\input{checks}
+\kind{Negative result} The initial CUDA run passed only \vnum{initial} checks. The revision changes device placement and parallelizes Jacobi rotations. The archive retains the failed attempt. A separate EGNN recomputation diagnostic failed in backward propagation. The timed implementation uses direct propagation.
+
+\subsection{Original gate and revised acceptance}
+\kind{Negative result} For each output the error divides the maximum absolute difference by the maximum absolute reference entry. A zero denominator requires exact equality. All sizes fail the original \vnum{limit} limit. The final columns count failed and tested gradient tensors.
+\input{cross}
+\kind{Numerical invariant check} The revised rule was approved after inspection. It requires the complete CUDA suite, both pair errors below \vnum{pairgate} and position and distance errors below \vnum{forwardgate}. Every row passes these forward limits. Gradient disclosure replaces gradient acceptance. The inputs and probes are shared. The comparison excludes preprocessing.
+
+\subsection{Repeated references and solver control}
+\kind{Negative result} Repeated MLX gradient maxima range from \vnum{low} to \vnum{high}. For two measured gradients $a,b$ and any common candidate $c$, the triangle inequality gives
+\[
+ \max\left\{\frac{\|a-c\|_\infty}{\|a\|_\infty},
+ \frac{\|b-c\|_\infty}{\|b\|_\infty}\right\}
+ \ge \frac{|a_j-b_j|}{\|a\|_\infty+\|b\|_\infty}.
+\]
+The right side uses a recorded witness index. These pairs exclude simultaneous compliance. They do not exclude agreement with one frozen reference.
+\begingroup\renewcommand{\arraystretch}{.88}\input{repeat}\endgroup
+\kind{Numerical invariant check} The CPU control fixes distances, support, weights and probes. Pair differences vanish. Pivot inversion and the spectral start still show differences. This control identifies sensitivity. It cannot attribute all CUDA differences to the solver.
+\enlargethispage{.5\baselineskip}
+\input{control}
+\clearpage
+\section{Locked synthetic benchmarks}
+\subsection{Benchmark A}
+\kind{Empirical benchmark} Each primary run has a \vnum{budget} s training budget. Reflection is allowed in the synthetic Kabsch fit. Agreement averages threshold tests for local distance error. Recall uses the synthetic centroid proxy. Overlap is a percentage. The first table per platform gives means and peak training memory. The second gives mean steps, elapsed seconds, sample standard deviations for the quality columns and mean latency in milliseconds. The design file specifies the thresholds. A dash denotes an unavailable statistic.
+
+\paragraph{Apple M4 Pro, MLX and Metal.}
+\input{M4A}\input{M4Asd}
+\paragraph{NVIDIA L4, CUDA.}
+\input{L4A}\input{L4Asd}
+\kind{Empirical benchmark} KBC-Net leads agreement on both platforms. Pairmixer gives the smallest mean RMSD on each. The overlap factors divide Dense means by KBC-Net means. Small denominators amplify these ratios. The absolute rates give the scale of the effect. The L4 KBC-Net memory peak exceeds each comparator.
+
+\chart{fig2_symmetric_baselines_benchA}{Benchmark A. The individual marks show seed variation.}
+\clearpage
+\subsection{Benchmark B}
+\kind{Empirical benchmark} The M4 ablations remove one mechanism at a time. Each uses the same seed and elapsed budget. The number of updates changes with cost. The full model leads agreement. Removal of stress refinement improves RMSD and increases overlap. These are paired observations at one seed. They provide no estimate of between-seed variation.
+\input{variants}
+\chart{kbc_accuracy_contacts_ablations}{Historical accuracy and controlled removals. The archived gates use the historical Dense reference.}
+
+\subsection{Benchmark D}
+\kind{Empirical benchmark} A ten-dimensional target gives a squared distance matrix of rank twelve. Each primary run uses \vnum{dbudget} s. The columns give relative Frobenius errors for distances and their entrywise squares. The singular tail beyond rank five gives the squared-matrix lower bound \vnum{floor}. The SMACOF distance value \vnum{ref} is a numerical reference. Its global optimality remains unknown.
+\paragraph{M4 Pro.}
+\input{M4D}\input{M4Dsd}
+\paragraph{L4.}
+\input{L4D}\input{L4Dsd}
+\kind{Written proof} For a rank-at-most-five approximation $Y$, project onto the complement of its column space. This projection annihilates $Y$ and contracts the Frobenius norm. The retained target energy is at least the tail energy because the removed subspace captures at most the sum of the leading five squared singular values. Division by total energy and a square root give the relative bound.
+\chart{fig4_falsifier_and_pareto}{Rank control and the cost of the observed accuracy.}
+\clearpage
+\section{Public three-dimensional benchmarks}
+\kind{Empirical benchmark} R1 uses \vnum{structures} experimental RNA structures from the Protein Data Bank \cite{pdb}. R2 uses \vnum{mol} QM9 equilibrium structures \cite{qm}. Each seed receives \vnum{short} s on L4. Gaussian fields use a regularized graph Laplacian with independent noise. The sequence graph and noncrossing canonical chords supply RNA information. Bond order supplies molecular weights. Target coordinates do not enter these fields.
+\input{splits}
+\subsection{R1. RNA}
+\kind{Empirical benchmark} Global alignment counts identical columns over alignment length. Maximum cross-split identity is \vnum{identity}\%. Test lengths lie below all training lengths. The length shift limits interpretation. The rigid fit uses C4$'$ sites. The TM score uses fixed correspondence and length normalization. The table convention follows Benchmark A. Coordinate errors use \AA.
+\input{L4R1}\input{L4R1sd}
+\kind{Negative result} KBC-Net leads agreement. Pairmixer leads RMSD. All models miss every eligible long-range pair. The \vnum{hits}/\vnum{eligible} result rules out an inference of successful contact recovery from agreement alone. Synthetic fields provide no measured restraints.
+\subsection{R2. QM9}
+\kind{Empirical benchmark} Scaffolds are disjoint. The sample excludes empty scaffolds and duplicate graphs. Size filters and a bounded prefix restrict coverage. MAE averages absolute distance error across unique pairs. The bond column restricts the calculation to bonds. Length errors use \AA. Overlap measures nonbonded pairs.
+\input{L4R2}\input{L4R2sd}
+\kind{Negative result} KBC-Net minimizes bond error and overlap. Dense minimizes RMSD. Pairmixer minimizes all-pair MAE. Accurate local lengths alone do not determine the global fit.
+\chart{fig3_real_public_benchmarks}{Public tests with disjoint splits. The short budgets constrain the comparison.}
+\clearpage
+\section{Cross-hardware scaling}
+\subsection{Matched A100 comparison}
+\kind{Empirical benchmark} A matched A100 PCIe FP32 pass at $N=\vnum{paired}$ gives the following readings. Memory uses decimal GB. The time ratio divides Dense time by KBC-Net time. The saving divides the peak difference by the Dense peak.
+\input{matched}
+Both steps exhaust memory in this paired run. Forward times give a factor of \vnum{speed}. Peak allocation falls by \vnum{saving}\%. The separate sweep uses an SXM4 Dense rerun at this size after a timeout. The largest KBC-Net forward pass uses \vnum{gb} GB. Its step hits a memory limit. EGNN remains faster at the largest size.
+\chart{fig1_cross_hardware_scaling}{Forward time and peak memory. A successful forward measurement gives no guarantee for a training step.}
+\clearpage
+\subsection{Power fits}
+\kind{Empirical benchmark} For each metric the fit uses available positive observations from $N=\vnum{fit}$ upward. With $x=\log N$ and $y=\log m$, the estimated slope is $\sum(x-\bar x)(y-\bar y)/\sum(x-\bar x)^2$. Columns give forward time, preparation time and peak forward memory. PM means Pairmixer. KBC means KBC-Net. FP16 and BF16 denote mixed precision. A missing slope indicates insufficient observations.
+\input{fits}
+\kind{Negative result} The sample contains few sizes. Capacity limits censor the slow or large configurations. Each timed forward observation follows warm-up. The fits describe this grid. They cannot establish asymptotic complexity.
+
+\subsection{Complete measured grid}
+\kind{Empirical benchmark} Times use milliseconds. The GB columns follow the corresponding time. Stage identifies the last recorded operation. OOM denotes allocation failure. A limit can stop a run before allocation. A missing cell gives no capacity measurement. The step includes a quadratic output objective, backward propagation, clipping and an optimizer update. It excludes validation.
+\begingroup\renewcommand{\arraystretch}{.93}\input{grid}\endgroup
+\clearpage
+\part{Reproducibility, limitations and claim ledger}
+\section{Code lock, cost and replay}
+\kind{Numerical invariant check} The SHA-256 lock covers the original KBC source. The protected manifest refers to the original workspace. It includes excluded checkpoints and historical filenames. The release inventory separately covers the distributed files. The cost ledger records \vnum{jobs} jobs, USD \vnum{usd} and \vnum{live} running containers at the recorded check. One interrupted attempt lacks an exact function duration. The sum includes its charge. This account is historical.
+
+\subsection{CPU replay from the release directory}
+\begin{verbatim}
+shasum -a 256 -c SHA256SUMS
+python3 scripts/verify_tex_numbers.py
+python3 scripts/make_neurips_report.py
+bash paper/build.sh
+\end{verbatim}
+\kind{Numerical invariant check} The verifier reconstructs the numerical tables. It checks the within-run summaries, fits, witness bounds, paired ratios and billing sum. The historical verdict index comes from the archived report rows. It is a transcription check. The package digest applies before a rebuild.
+
+\subsection{Device checks in disposable copies}
+\begin{verbatim}
+source env.sh
+python3 -m pytest -q tests --ignore=tests/test_cuda.py
+\end{verbatim}
+The separate CUDA environment requires the matching validation file. The first command below runs in the original MLX environment to materialize the validation split. The CUDA copy uses that file at the same relative path.
+\begin{verbatim}
+python3 -c "from benchmarks.data import load; load('val')"
+python3 -m pytest -q tests/test_cuda.py
+\end{verbatim}
+\kind{Negative result} A fresh checkpoint can change the reference gradients. The full historical comparison needs the original saved tensors. The archive supplies measurements and split manifests. The README lists the external inputs and execution entry points.
+
+\clearpage
+\section{Limitations and attribution}
+\kind{Negative result}
+\begin{enumerate}
+\item This manuscript has no peer review. The evidence covers specific implementations.
+\item Small-size RMSD and L4 training memory favor other implementations.
+\item The initial FP32 gradient criterion fails. The revised criterion follows inspection.
+\item Single-seed removals confound update count and operator choice.
+\item Synthetic RNA Laplacian features and the length shift limit external validity.
+\item A linear state bound excludes explicit dense output, unrestricted rank and unrestricted support.
+\end{enumerate}
+\kind{Open problem} Does the agreement advantage persist across independent length-balanced splits with measured features? Can a stable pivot solve reduce gradient variation at a matched time budget?
+\par\medskip\noindent Vlad-Andrei Pomirleanu is the sole author. The cited works supply the mathematical and experimental context.

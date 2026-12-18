@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,amsmath,amsthm,amssymb,booktabs,longtable,tikz,graphicx,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Vlad-Andrei Pomirleanu},pdftitle={Krein--Bose Pair Condensate Algebra}}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.2em}}
+\renewcommand*\l@part{\@dottedtocline{0}{0em}{2.2em}}
+\makeatother
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\theoremstyle{remark}\newtheorem{remark}[definition]{Remark}
+\newcommand{\vnum}[1]{\csname kbc#1\endcsname}
+\newcommand{\kind}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\chart}[2]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../figures/#1_light.pdf}\caption{#2}\end{figure}}
+\input{values}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\title{Krein--Bose Pair Condensate Algebra: Linear-Memory All-to-All Pair-Tensor Operators and Cross-Hardware Geometric Evaluation}
+\author{Vlad-Andrei Pomirleanu\thanks{GitHub user \texttt{sparklesviii23}. Repository \url{https://github.com/sparklesviii23/solved-conjectures}, directory \texttt{results/engineering/kbc-net}.}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dense triangle products require a cubic sum and quadratic storage. Four rules replace the dense state. A pivot cross stores active residuals. A factored contraction couples sample modes. A threshold selects new edges for pivot attention. An indefinite distance operator initializes stress refinement. Written proofs give linear storage for fixed widths.
+
+\textit{Empirical benchmarks.} On A100 PCIe at $N=\vnum{paired}$, the FP32 forward pass gives a $\vnum{speed}\times$ speed ratio over Dense and uses \vnum{saving}\% less peak memory. A separate forward pass reaches $N=\vnum{largest}$ in \vnum{gb} GB. Across \vnum{seeds} seeds on M4 Pro and L4, KBC-Net leads Benchmark A agreement (\vnum{ma} and \vnum{la}). Dense overlap rates exceed its rates by factors of \vnum{mratio} and \vnum{lratio}. On the ten-dimensional control, relative errors reach \vnum{md} and \vnum{ld} against a SMACOF reference of \vnum{ref}. RNA agreement reaches \vnum{rna}. QM9 bond mean absolute error reaches \vnum{bond}~\AA.
+
+\textit{Negative results.} Small inputs show RMSD and training memory costs. The original FP32 gradient check fails. RNA long-range recovery is \vnum{hits}/\vnum{eligible} in \vnum{short} s.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{theory}
+\input{study}
+\appendix
+\clearpage
+\section{Complete claim ledger}
+\input{ledger}
+\clearpage
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
