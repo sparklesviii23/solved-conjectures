@@ -66,5 +66,6 @@ Where multiple catalog entries share one proof project, their individual landing
 | — | [Four-color caterpillar reconstruction: Bingham et al., Conjecture 6.1](caterpillar-reconstruction/README.md) | [#70](https://github.com/sparklesviii23/solved-conjectures/issues/70) | Open; scoped results and replay files |
 | — | [Isbell’s conjecture for Gordon’s game](gordon-game/README.md) | [#69](https://github.com/sparklesviii23/solved-conjectures/issues/69) | Open; scoped results and replay files |
 | 77 | [r-descents for all pairs of length-three patterns](../results/combinatorics/erz-r-descents/README.md) | [#72](https://github.com/sparklesviii23/solved-conjectures/issues/72) | All 15 length-three pairs covered; four singleton classes also covered; general problem not settled here |
+| 461 | [Sankar, Conjecture 6.2: Topological Turán lower bound for 2-complexes](../results/combinatorics/sankar-2024-topological-turan-lower-bound/README.md) | [#73](https://github.com/sparklesviii23/solved-conjectures/issues/73) | Proved in full; written proof |
 
 Other open leads without a public proof workspace remain in the [frontier](../README.md#frontier).
