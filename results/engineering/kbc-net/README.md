@@ -28,7 +28,7 @@ The matched A100 PCIe FP32 forward pass at 4,096 sites takes 2.461 s for KBC-Net
 
 ## Scope and negative results
 
-The manuscript has no peer review. The original reports record 20/24 GMT, 13/24 BMH and 22/24 KBC passes. The later comparison changes the Dense reference. The original KBC gates fail for RMSD and training memory. The L4 peak also exceeds the other models. The five removals use one seed each.
+The original reports record 20/24 GMT, 13/24 BMH and 22/24 KBC passes. The later comparison changes the Dense reference. The original KBC gates fail for RMSD and training memory. The L4 peak also exceeds the other models. The five removals use one seed each.
 
 The MLX and final L4 suites each pass 13 checks. The original FP32 gradient gate fails at every size. The revised gate follows inspection. It accepts pair errors below 0.0002 and coordinate and full distance errors below 0.005 with full gradient disclosure. [Repeated references](results/sensitivity.json) constrain any common gradient. [CPU controls](results/solver_control.json) show pivot sensitivity.
 
