@@ -2,7 +2,7 @@
 
 Each result links to its written proof, manuscript, or counterexample. Code, data and replay instructions accompany the results where available. The ledger distinguishes written proofs, computation used in the argument, and checks by the Lean kernel.
 
-**463 numbered research results and scoped findings** · **19 work-in-progress entries**
+**464 numbered research results and scoped findings** · **19 work-in-progress entries**
 
 [AutoPrize challenge proofs](challenge-proofs/autoprize/README.md): 965 accepted Lean proofs of standalone challenge models, counted separately from the research ledger.
 
@@ -504,6 +504,7 @@ Research entries have their own consecutive numbers. The [AutoPrize archive](cha
 | ✅ | 461 | [Sankar, Conjecture 6.2: Topological Turán lower bound for 2-complexes](results/combinatorics/sankar-2024-topological-turan-lower-bound/README.md) · [Source](https://arxiv.org/html/2408.09029v2#S6.SS2) | Proved. Every fixed finite two-dimensional simplicial complex without free edges has topological Turán number Ω(n^{5/2}). | ● | ○ | Not formalized | [Readme](results/combinatorics/sankar-2024-topological-turan-lower-bound/README.md) · [Proof](results/combinatorics/sankar-2024-topological-turan-lower-bound/PROOF.md) |
 | ✅ | 462 | [Erdős Problem #892 - Primitive sequences with prescribed growth and density](results/number-theory/erdos-892-primitive-sequences/README.md) · [Problem](results/number-theory/erdos-892-primitive-sequences/problem.md) · [Source](https://www.erdosproblems.com/892) | Proved. A weighted test characterizes termwise domination by a primitive sequence. A linear programming test characterizes positive density at prescribed cutoffs. The gcd case is prior work. | ● | ○ | Not formalized | [Proof](results/number-theory/erdos-892-primitive-sequences/PROOF.md) |
 | ✅ | 463 | [Erdős Problem #691 - A quotient series for Behrend sequences](results/number-theory/erdos-691-behrend-sequences/README.md) · [Problem](results/number-theory/erdos-691-behrend-sequences/problem.md) · [Source](https://www.erdosproblems.com/691) | Proved. Divergence of a series of harmonic ratios characterizes density one. Any fixed positive power of the generator rank suffices as the cutoff. The order condition is sharp for this test with nondecreasing cutoffs. | ● | ○ | Not formalized | [Proof](results/number-theory/erdos-691-behrend-sequences/PROOF.md) |
+| ✅ | 464 | [Erdős Problem #332 - Bounded gaps in recurring differences and Bohr neighborhoods](results/additive-combinatorics/erdos-332-recurring-differences/README.md) · [Problem](results/additive-combinatorics/erdos-332-recurring-differences/problem.md) · [Source](https://www.erdosproblems.com/332) | Proved. Dense images of symmetric convex sets of lattice points in the differences of tails force bounded gaps. Dimension d gives at most d − 1 Bohr frequencies, and the bound is sharp. A finite set of offsets gives an equivalent test for bounded gaps. | ● | ○ | Not formalized | [Proof](results/additive-combinatorics/erdos-332-recurring-differences/PROOF.md) |
 
 Written: written proof is part of the argument · Exact computation: used in the proof or to check examples; see the linked evidence for scope · ● yes · ○ not indicated
 
