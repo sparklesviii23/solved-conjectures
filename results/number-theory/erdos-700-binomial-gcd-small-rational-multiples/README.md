@@ -10,7 +10,7 @@ Fix $A>0$ and put $L=\log n$. Suppose a sufficiently large $n$ fails the bound $
 
 For each prime $q\mid n$, test the bound at the row $n/q$, with the same $L$. The product of all primes that fail this test is at most $L^{C_A}$. Thus division by a single prime gives the bound for all but $O_A(\log L/\log\log L)$ of the prime divisors.
 
-A second theorem treats small rational multiples $an/d$. It bounds the number of denominators that can give a failure for even one allowed numerator.
+A second theorem treats all composite rows $m=an/d$ with $d$ dividing $n$, $a$ and $d$ coprime, and $1\le a,d\le L^B$ for any fixed $B>0$. There is one divisor $H$ of $n$ with $H\le L^{C(A,B)}$ such that $f(m)\le m/L^A$ whenever $d$ does not divide $H$.
 
 **The original pointwise question remains open here.** The proof permits an exception at $n$ itself.
 

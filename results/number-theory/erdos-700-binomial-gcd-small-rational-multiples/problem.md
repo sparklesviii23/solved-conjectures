@@ -20,7 +20,7 @@ P. Erdős and G. Szekeres asked this question after (9) in *Some number theoreti
 
 Theorem 1 bounds the product of prime factors $q$ at which division of an exceptional $n$ by $q$ still leaves an exception.
 
-For Theorem 2, replace the row by $m=an/d$, where $d$ divides $n$, $a$ and $d$ are coprime, and both are bounded by a fixed power of $\log n$. The proof bounds the number of denominators for which even one composite row $m$ fails the estimate $f(m)\le m/(\log n)^A$. It allows a failure at $a=d=1$.
+For Theorem 2, replace the row by $m=an/d$, where $d$ divides $n$, $a$ and $d$ are coprime, and both are bounded by a fixed power of $\log n$. The proof bounds the least common multiple of the denominators for which even one composite row $m$ fails the estimate $f(m)\le m/(\log n)^A$. It allows a failure at $a=d=1$.
 
 ## Relation to earlier work
 
