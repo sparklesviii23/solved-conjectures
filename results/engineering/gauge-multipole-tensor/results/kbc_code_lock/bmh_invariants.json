@@ -1,0 +1,247 @@
+{
+ "1_lightcone": {
+  "N": 512,
+  "by_dim": {
+   "3": {
+    "rel_error_gpu_f32": 1.0895805502286748e-07,
+    "rel_error_f64": 2.0295017998957219e-16,
+    "null_norm_max": 1.3322676295501878e-15
+   },
+   "16": {
+    "rel_error_gpu_f32": 3.89542975653967e-07,
+    "rel_error_f64": 4.3534817845992125e-16,
+    "null_norm_max": 5.551115123125783e-16
+   }
+  },
+  "worst": 3.89542975653967e-07,
+  "threshold": 1e-06
+ },
+ "1b_nystrom_supporting": {
+  "N": 200,
+  "landmarks": 32,
+  "rel_dist_error": 0.000226615115952398
+ },
+ "2_woodbury": {
+  "N": 256,
+  "K_s": 64,
+  "lambda_rel": 0.1,
+  "rel_error": 7.813764744702758e-07,
+  "threshold": 1e-05,
+  "validation_N256_Ks256_rel_error": [
+   1.1007031658987423e-05,
+   2.1296548611548918e-05,
+   2.7917435092176304e-05
+  ]
+ },
+ "3_bose_commutation": {
+  "N": 256,
+  "betas": [
+   0.5,
+   2.0,
+   6.0
+  ],
+  "rel_error": [
+   1.7133402252511587e-07,
+   1.811859249301051e-07,
+   1.941569394148246e-07
+  ],
+  "worst": 1.941569394148246e-07,
+  "threshold": 1e-05,
+  "chebyshev_degree": 24,
+  "chebyshev_vs_expm_rel_error": [
+   3.760970880345773e-08,
+   5.725914929660023e-08,
+   8.251783729881989e-08
+  ]
+ },
+ "3b_contact_snr": {
+  "structures": 48,
+  "mean": {
+   "snr_raw": 2.0330448624860735,
+   "snr_bose": 1.382835299190364,
+   "snr_bose_woodbury": 0.08461726302348287,
+   "seg_snr_raw": 12.438896969973612,
+   "seg_snr_bose": 5.973960786155203,
+   "seg_snr_bose_woodbury": 2.931360701130514,
+   "prec_bmh": 0.08553059895833333,
+   "rec_bmh": 1.0,
+   "prec_v1_k4": 0.08498128255208333,
+   "rec_v1_k4": 0.8229166666666666,
+   "prec_v1_k6": 0.13046603732638887,
+   "rec_v1_k6": 0.9444444444444445,
+   "snr_gain_bose": 0.6801794317019586,
+   "snr_gain_bose_woodbury": 0.041620952190897606,
+   "seg_snr_gain_bose": 0.4802645122454034,
+   "seg_snr_gain_bose_woodbury": 0.2356608233195079
+  },
+  "by_N": {
+   "64": {
+    "snr_raw": 1.6463036500553527,
+    "snr_bose": 0.8401323192655865,
+    "snr_bose_woodbury": 0.08480054627238096,
+    "seg_snr_raw": 22.6033827628802,
+    "seg_snr_bose": 9.719711103773697,
+    "seg_snr_bose_woodbury": 3.2511650457431505,
+    "prec_bmh": 0.1611328125,
+    "rec_bmh": 1.0,
+    "prec_v1_k4": 0.2119140625,
+    "rec_v1_k4": 1.0,
+    "prec_v1_k6": 0.2989908854166667,
+    "rec_v1_k6": 1.0
+   },
+   "128": {
+    "snr_raw": 1.92111544686435,
+    "snr_bose": 1.1286432203545178,
+    "snr_bose_woodbury": 0.05649055230192334,
+    "seg_snr_raw": 7.485785531505607,
+    "seg_snr_bose": 3.587861118414372,
+    "seg_snr_bose_woodbury": 2.1951219758613565,
+    "prec_bmh": 0.078125,
+    "rec_bmh": 1.0,
+    "prec_v1_k4": 0.0299072265625,
+    "rec_v1_k4": 0.6979166666666667,
+    "prec_v1_k6": 0.06559244791666666,
+    "rec_v1_k6": 0.875
+   },
+   "256": {
+    "snr_raw": 2.531715490538518,
+    "snr_bose": 2.179730357950988,
+    "snr_bose_woodbury": 0.11256069049614428,
+    "seg_snr_raw": 7.227522615535025,
+    "seg_snr_bose": 4.614310136277544,
+    "seg_snr_bose_woodbury": 3.3477950817870363,
+    "prec_bmh": 0.017333984375,
+    "rec_bmh": 1.0,
+    "prec_v1_k4": 0.01312255859375,
+    "rec_v1_k4": 0.7708333333333333,
+    "prec_v1_k6": 0.026814778645833332,
+    "rec_v1_k6": 0.9583333333333333
+   }
+  },
+  "note": "vertex-pair SNR = (mean score on realised contact blocks - mean on background) / std of background; background excludes |i - j| <= 4 and +-16 around chords. Segment-pair SNR uses block means over segment pairs b >= a + 2 that are not chord-paired. Edge precision: share of E_corr edges inside realised contact blocks; recall: share of realised contact pairs with at least one edge."
+ },
+ "4_field": {
+  "force_vs_central_difference": {
+   "3": 2.771588274660487e-07,
+   "16": 1.4556756276103055e-06
+  },
+  "worst": 1.4556756276103055e-06,
+  "threshold": 0.0001,
+  "gaussian_terms": 5,
+  "weights": [
+   0.04694685408578683,
+   0.07451094180078865,
+   0.15957632880380768,
+   0.3249598674714081,
+   0.38273636300721464
+  ],
+  "exponents": [
+   0.00040355340137482044,
+   0.005047073390091274,
+   0.02917069596595292,
+   0.15917219133335528,
+   0.8813221392504227
+  ],
+  "fit_max_rel_error": 0.014189659783782838,
+  "fit_spec": 0.002,
+  "fit_meets_spec": false,
+  "features_per_scale": 32,
+  "kernel_error": {
+   "512": {
+    "rel_l2_phi_vs_exact_kernel": 0.3738735616207123,
+    "rel_l2_grad_vs_exact_kernel": 2.591529130935669,
+    "rel_l2_phi_vs_gaussian_sum": 0.3740527331829071,
+    "rel_l2_gaussian_sum_vs_exact": 0.005370208527892828
+   },
+   "1024": {
+    "rel_l2_phi_vs_exact_kernel": 0.6432045102119446,
+    "rel_l2_grad_vs_exact_kernel": 3.604450225830078,
+    "rel_l2_phi_vs_gaussian_sum": 0.6442596912384033,
+    "rel_l2_gaussian_sum_vs_exact": 0.007449802476912737
+   }
+  }
+ },
+ "5_gpu_hash": {
+  "recall": {
+   "1024": {
+    "bmh_gpu_hash": 0.9510498046875,
+    "bmh_hash_only_no_refine": 0.8472900390625,
+    "gmt_v1_morton": 0.6287841796875,
+    "bmh_gpu_hash_R16": 0.9041748046875
+   },
+   "4096": {
+    "bmh_gpu_hash": 0.95806884765625,
+    "bmh_hash_only_no_refine": 0.8594970703125,
+    "gmt_v1_morton": 0.61688232421875,
+    "bmh_gpu_hash_R16": 0.89691162109375
+   }
+  },
+  "worst": 0.9510498046875,
+  "threshold": 0.9,
+  "numpy_calls_in_forward": 0,
+  "host_transfers_in_forward": 0,
+  "names": [],
+  "cpu_stream_uses_in_source": 0,
+  "k": 8,
+  "probes": 4,
+  "scan": 16
+ },
+ "6_se3_cayley_menger": {
+  "N": 192,
+  "K": 4,
+  "rel_error": 2.5133669790724853e-07,
+  "relative_displacement_by_blocks": 0.03588552799473976,
+  "blocks": "6-7 (R^3 frame stage)",
+  "threshold": 1e-05,
+  "sigma6_over_sigma1": 7.154479800978599e-17,
+  "sigma": [
+   8312.8766624262,
+   5367.7506614611075,
+   1777.530587569229,
+   938.3161404054288,
+   229.2792729904376,
+   5.947430816935464e-13,
+   4.1846199259309174e-13,
+   3.1727170672973517e-13
+  ],
+  "cm_threshold": 1e-06,
+  "triangle_violations": 0,
+  "triples": 2097152
+ },
+ "7_gradients_BMH-Full": {
+  "loss": 3.817016839981079,
+  "parameters": 467,
+  "bad": [],
+  "checked_groups": {
+   "funnel": 3,
+   "spec_scale": 2,
+   "z_raw": 1,
+   "z_prec": 1,
+   "size": 2
+  }
+ },
+ "7_gradients_BMH-NoSpectralInit": {
+  "loss": 6.135634422302246,
+  "parameters": 461,
+  "bad": [],
+  "checked_groups": {
+   "funnel": 3,
+   "spec_scale": 0,
+   "z_raw": 0,
+   "z_prec": 0,
+   "size": 0
+  }
+ },
+ "7_gradients_BMH-3DOnly": {
+  "loss": 3.652836799621582,
+  "parameters": 464,
+  "bad": [],
+  "checked_groups": {
+   "funnel": 0,
+   "spec_scale": 2,
+   "z_raw": 1,
+   "z_prec": 1,
+   "size": 2
+  }
+ }
+}

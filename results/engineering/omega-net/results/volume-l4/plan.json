@@ -1,0 +1,88 @@
+{
+  "name": "volume-l4",
+  "gpu": "L4",
+  "timeout": 550,
+  "tasks": [
+    "A",
+    "D"
+  ],
+  "references": true,
+  "scaledata": true,
+  "commands": [
+    [
+      "tests",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      135
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "compare"
+      ],
+      120
+    ],
+    [
+      "step256",
+      [
+        "omega.profile",
+        "cuda",
+        "256",
+        "--task",
+        "A",
+        "--steps",
+        "3"
+      ],
+      50
+    ],
+    [
+      "graph20",
+      [
+        "omega.probe",
+        "20",
+        "R2"
+      ],
+      60
+    ],
+    [
+      "graph48",
+      [
+        "omega.probe",
+        "48",
+        "R1"
+      ],
+      60
+    ],
+    [
+      "trainingA",
+      [
+        "omega.benchmark",
+        "cuda",
+        "A",
+        "0",
+        "--development",
+        "24"
+      ],
+      180
+    ],
+    [
+      "trainingD",
+      [
+        "omega.benchmark",
+        "cuda",
+        "D",
+        "0",
+        "--development",
+        "12"
+      ],
+      95
+    ]
+  ]
+}

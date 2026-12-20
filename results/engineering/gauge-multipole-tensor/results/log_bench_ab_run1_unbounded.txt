@@ -1,0 +1,75 @@
+== Dense: 762,049 parameters, budget 600 s
+  t=    91s step=  233 loss=3.581 val_agreement=0.3588
+  t=   181s step=  467 loss=3.084 val_agreement=0.3967
+  t=   272s step=  714 loss=2.513 val_agreement=0.4343
+  t=   362s step=  941 loss=2.791 val_agreement=0.4444
+  t=   452s step= 1212 loss=2.727 val_agreement=0.4189
+  t=   543s step= 1437 loss=2.865 val_agreement=0.4499
+  t=   600s step= 1588 loss=2.389 val_agreement=0.4394
+   test: rmsd 4.51  agreement 0.447  overlap 2.373%  contacts 0.98  latency 78 ms  epochs 8.4
+guard peaks {'mlx_peak_gb': 4.619361856020987, 'rss_peak_gb': 0.453369140625}
+== GMT-Full: 747,134 parameters, budget 600 s
+  t=    90s step= 1034 loss=4.656 val_agreement=0.2206
+  t=   180s step= 2080 loss=4.838 val_agreement=0.2934
+  t=   270s step= 3141 loss=15.449 val_agreement=0.1702
+  t=   360s step= 4220 loss=101.521 val_agreement=0.0019
+  t=   450s step= 5278 loss=12.361 val_agreement=0.3150
+  t=   540s step= 6328 loss=6.846 val_agreement=0.1810
+  t=   600s step= 6933 loss=164.363 val_agreement=0.0045
+   test: rmsd 8.16  agreement 0.323  overlap 0.201%  contacts 0.70  latency 50 ms  epochs 36.5
+guard peaks {'mlx_peak_gb': 2.8357160603627563, 'rss_peak_gb': 0.5230255126953125}
+== GMT-3DOnly: 733,718 parameters, budget 600 s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/embedding_bench.py", line 107, in <module>
+    main()
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/embedding_bench.py", line 99, in main
+    res[name] = run(name, a.budget, splits, lambda m: print(m, flush=True))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/embedding_bench.py", line 69, in run
+    info = train(model, tr, va, budget, log=log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/train.py", line 157, in train
+    assert np.isfinite(loss.item()) and np.isfinite(gnorm.item()), "non-finite loss or gradient"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: non-finite loss or gradient
+FAILED GMT-3DOnly exit 1
+== GMT-NoEnsemble: 711,158 parameters, budget 600 s
+  t=    90s step= 1209 loss=10.900 val_agreement=0.0876
+  t=   180s step= 2406 loss=5.274 val_agreement=0.2611
+  t=   270s step= 3593 loss=62.909 val_agreement=0.1138
+  t=   360s step= 4823 loss=1812.869 val_agreement=0.0000
+  t=   450s step= 6042 loss=69.686 val_agreement=0.0004
+  t=   540s step= 7240 loss=5298.324 val_agreement=0.0000
+  t=   600s step= 7939 loss=22186.675 val_agreement=0.0000
+   test: rmsd 8.52  agreement 0.259  overlap 0.191%  contacts 0.34  latency 49 ms  epochs 41.8
+guard peaks {'mlx_peak_gb': 2.578150778077543, 'rss_peak_gb': 0.494903564453125}
+== GMT-NoMultipole: 743,230 parameters, budget 600 s
+  t=    90s step= 2164 loss=4.941 val_agreement=0.4103
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/embedding_bench.py", line 107, in <module>
+    main()
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/embedding_bench.py", line 99, in main
+    res[name] = run(name, a.budget, splits, lambda m: print(m, flush=True))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/embedding_bench.py", line 69, in run
+    info = train(model, tr, va, budget, log=log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vii/Projects/math/gauge-multipole-tensor/src/benchmarks/train.py", line 157, in train
+    assert np.isfinite(loss.item()) and np.isfinite(gnorm.item()), "non-finite loss or gradient"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: non-finite loss or gradient
+FAILED GMT-NoMultipole exit 1
+== GMT-SingleFiber: 732,462 parameters, budget 600 s
+  t=    90s step= 1935 loss=5.903 val_agreement=0.2540
+  t=   180s step= 3877 loss=5.084 val_agreement=0.3130
+  t=   270s step= 5798 loss=5.310 val_agreement=0.2907
+  t=   360s step= 7463 loss=5.792 val_agreement=0.2894
+  t=   450s step= 9281 loss=6.873 val_agreement=0.2693
+  t=   540s step=11151 loss=6.183 val_agreement=0.2900
+  t=   600s step=12438 loss=20.895 val_agreement=0.0870
+   test: rmsd 8.16  agreement 0.316  overlap 0.529%  contacts 0.66  latency 16 ms  epochs 65.5
+guard peaks {'mlx_peak_gb': 0.39526178780943155, 'rss_peak_gb': 0.4563446044921875}

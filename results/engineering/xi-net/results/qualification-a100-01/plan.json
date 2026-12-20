@@ -1,0 +1,73 @@
+{
+  "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+  "name": "qualification-a100-01",
+  "gpu": "A100-80GB",
+  "timeout": 700,
+  "commands": [
+    [
+      "legacy",
+      [
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "base/tests",
+        "--engine",
+        "cuda"
+      ],
+      120
+    ],
+    [
+      "components",
+      [
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "tests",
+        "--engine",
+        "cuda"
+      ],
+      135
+    ],
+    [
+      "gate",
+      [
+        "gate",
+        "cuda"
+      ],
+      30
+    ],
+    [
+      "duality",
+      [
+        "duality",
+        "cuda"
+      ],
+      100
+    ],
+    [
+      "initial",
+      [
+        "remote",
+        "initial"
+      ],
+      80
+    ],
+    [
+      "fitted",
+      [
+        "remote",
+        "fitted"
+      ],
+      80
+    ],
+    [
+      "capture",
+      [
+        "capture_graph"
+      ],
+      100
+    ]
+  ]
+}

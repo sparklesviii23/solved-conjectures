@@ -1,0 +1,72 @@
+{
+  "gpu": "L4",
+  "timeout": 480,
+  "commands": [
+    [
+      "legacy",
+      [
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "legacy",
+        "--engine",
+        "cuda"
+      ],
+      120
+    ],
+    [
+      "components",
+      [
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "tests",
+        "--engine",
+        "cuda"
+      ],
+      60
+    ],
+    [
+      "gate",
+      [
+        "gate",
+        "cuda"
+      ],
+      30
+    ],
+    [
+      "padding",
+      [
+        "padding",
+        "cuda"
+      ],
+      60
+    ],
+    [
+      "initial",
+      [
+        "remote",
+        "initial"
+      ],
+      80
+    ],
+    [
+      "fitted",
+      [
+        "remote",
+        "fitted"
+      ],
+      80
+    ],
+    [
+      "capture",
+      [
+        "capture_graph"
+      ],
+      45
+    ]
+  ],
+  "name": "rotation-l4"
+}

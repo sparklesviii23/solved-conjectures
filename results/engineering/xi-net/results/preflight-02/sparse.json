@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "payload": [
+    [
+      "aten.add.Tensor",
+      "aten.mul.Tensor",
+      "aten.clamp.default",
+      "aten.ge.Scalar",
+      "aten.unsqueeze.default",
+      "aten.slice.Tensor",
+      "aten.expand.default",
+      "aten.add.Tensor",
+      "aten.where.self",
+      "aten.zeros.default",
+      "aten.add.Tensor",
+      "aten.scatter.src"
+    ],
+    "Traceback (most recent call last):\n  File \"/work/src/xi/training.py\", line 172, in capture\n    out=fn()\n        ^^^^\n  File \"/work/src/xi/training.py\", line 159, in <lambda>\n    fn=(lambda:self.step.predict(b)) if y is None else (lambda:self.step.torch_step(b,y))\n                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/xi/training.py\", line 90, in torch_step\n    obj=self.evaluate(v,b,y)\n        ^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/xi/training.py\", line 85, in evaluate\n    return loss(self.o,b,forward(self.o,w,b,self.prior,True),y)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/xi/model.py\", line 126, in forward\n    s,slots,context,read,mass,trop,u,sketch,defect=trunk(o,w,b,explicit,promotion,rescue)\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/xi/trunk.py\", line 185, in trunk\n    s=initial(o,b,explicit)\n      ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/xi/junction.py\", line 19, in initial\n    return topology(o,o.clip(idx,0,n-1),idx>=0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/src/xi/algebra.py\", line 36, in topology\n    lookup=dest.scatter(1,keys,slots)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/scripts/inspect_cuda.py\", line 24, in __torch_dispatch__\n    return func(*args,**(kwargs or {}))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/torch/_ops.py\", line 829, in __call__\n    return self._op(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.AcceleratorError: CUDA error: operation not permitted when stream is capturing\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/work/scripts/inspect_cuda.py\", line 32, in probe\n    bank.capture(packet)\n  File \"/work/src/xi/training.py\", line 171, in capture\n    with cuda.graph(graph,stream=self.stream,pool=self.pool):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/torch/cuda/graphs.py\", line 222, in __exit__\n    self.cuda_graph.capture_end()\n  File \"/usr/local/lib/python3.12/site-packages/torch/cuda/graphs.py\", line 104, in capture_end\n    super().capture_end()\ntorch.AcceleratorError: CUDA error: operation failed due to a previous error during capture\nCUDA kernel errors might be asynchronously reported at some other API call, so th"
+  ],
+  "key": "sparse",
+  "duration_ns": 8705798780
+}

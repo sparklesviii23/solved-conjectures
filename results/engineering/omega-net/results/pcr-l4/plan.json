@@ -1,0 +1,89 @@
+{
+  "name": "pcr-l4",
+  "gpu": "L4",
+  "timeout": 390,
+  "tasks": [
+    "A"
+  ],
+  "references": true,
+  "scaledata": true,
+  "commands": [
+    [
+      "tests",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      80
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "compare"
+      ],
+      120
+    ],
+    [
+      "step20",
+      [
+        "omega.profile",
+        "cuda",
+        "20",
+        "--task",
+        "R2",
+        "--steps",
+        "3"
+      ],
+      50
+    ],
+    [
+      "step48",
+      [
+        "omega.profile",
+        "cuda",
+        "48",
+        "--task",
+        "R1",
+        "--steps",
+        "3"
+      ],
+      50
+    ],
+    [
+      "step256",
+      [
+        "omega.profile",
+        "cuda",
+        "256",
+        "--task",
+        "A",
+        "--steps",
+        "3"
+      ],
+      50
+    ],
+    [
+      "graph20",
+      [
+        "omega.probe",
+        "20",
+        "R2"
+      ],
+      60
+    ],
+    [
+      "graph48",
+      [
+        "omega.probe",
+        "48",
+        "R1"
+      ],
+      60
+    ]
+  ]
+}

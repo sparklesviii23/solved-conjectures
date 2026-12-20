@@ -1,0 +1,50 @@
+{
+  "name": "dense-l4",
+  "gpu": "L4",
+  "tasks": [
+    "A"
+  ],
+  "references": true,
+  "scaledata": true,
+  "timeout": 330,
+  "commands": [
+    [
+      "tests",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      135
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "compare"
+      ],
+      120
+    ],
+    [
+      "graph20",
+      [
+        "omega.probe",
+        "20",
+        "R2"
+      ],
+      60
+    ],
+    [
+      "graph48",
+      [
+        "omega.probe",
+        "48",
+        "R1"
+      ],
+      60
+    ]
+  ]
+}

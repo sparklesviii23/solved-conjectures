@@ -1,0 +1,183 @@
+{
+  "source_sha256": {
+    "RESULTS_KBC.md": "a03e3be2b117d9fcec9480ce933d4edceffd331e9beea321dc758e9de55789ac",
+    "results/kbc_ab.json": "e71b0ede4c22319902a12dfd75c2fb2764d9a703b8cdcda50b0125718a95b941",
+    "results/kbc_dev_log.json": "9e117f7b2ec7a19ba229a8f486a43607d51f05f64399a27eb41bf36936be1079",
+    "results/kbc_falsifier.json": "61b5b66951b865da2036e0c43fabf2cc6c038dd311e30f510e6cfba511e06a3f",
+    "results/kbc_invariants.json": "68bc00e20957e36d25906ecade056b20bd4547bab528d4abc79b47b914fe4965",
+    "results/kbc_references.json": "1f4e9b5efe6bd06e612674dd0b3626f39d4a331018a94b860905cd88ee9480ce",
+    "results/kbc_scaling.json": "9c5e29ae91544df914099d6a9f7d74622b763757c57c63f716ee0aceb63efcea",
+    "src/benchmarks/make_kbc_report.py": "e4c539c26a137a535752d54445021918fc9e4cd2df7bb282d72e203dd943dc88",
+    "src/kbc/criteria.py": "4c1f9252a6b52c9447876564f8881e10e2d1cfb34dba6e7b5bf627f7bad27f28"
+  },
+  "decisions": [
+    {
+      "key": "I1",
+      "label": "Cross factorisation and triangle products against dense products, p = N = 32",
+      "limit": "< 1e-05",
+      "value": "3.16e-06",
+      "passed": true
+    },
+    {
+      "key": "I2",
+      "label": "Exact residual on every active edge",
+      "limit": "< 1e-06",
+      "value": "2.38e-07",
+      "passed": true
+    },
+    {
+      "key": "I3",
+      "label": "Segment-pair SNR kept by r_s = 32 sample modes; time at N = 32,768",
+      "limit": "> 90%; < 5 ms",
+      "value": "112%; 4.51 ms",
+      "passed": true
+    },
+    {
+      "key": "I4",
+      "label": "Krein operator against D^2; spectral start, Kabsch RMSD",
+      "limit": "< 1e-06; < 0.001",
+      "value": "8.19e-08; 2.47e-07",
+      "passed": true
+    },
+    {
+      "key": "I5",
+      "label": "Stress decrease; SE(3) equivariance; Cayley-Menger rank; triangle inequality",
+      "limit": "strict; < 1e-05; < 1e-06; 0 of ≥ 2,000,000",
+      "value": "strict; 2.24e-07; 9.51e-16; 0 of 2,097,152",
+      "passed": true
+    },
+    {
+      "key": "I6",
+      "label": "NumPy calls and host transfers in forward; CPU-stream uses in source",
+      "limit": "0; 0",
+      "value": "0; 0",
+      "passed": true
+    },
+    {
+      "key": "I7",
+      "label": "Finite, non-zero gradients, 6 variants",
+      "limit": "0 bad tensors",
+      "value": "0 of 2104",
+      "passed": true
+    },
+    {
+      "key": "A1",
+      "label": "RMSD below Dense (3-seed mean)",
+      "limit": "< 4.50761",
+      "value": "4.50965 ± 0.06002",
+      "passed": false
+    },
+    {
+      "key": "A2",
+      "label": "Distance agreement above Dense (3-seed mean)",
+      "limit": "> 0.447",
+      "value": "0.495 ± 0.001",
+      "passed": true
+    },
+    {
+      "key": "A3",
+      "label": "Near-pair recovery (3-seed mean)",
+      "limit": "> 0.9",
+      "value": "0.99 ± 0.01",
+      "passed": true
+    },
+    {
+      "key": "A4",
+      "label": "Overlap rate (3-seed mean)",
+      "limit": "< 0.3%",
+      "value": "0.000057 ± 0.000050%",
+      "passed": true
+    },
+    {
+      "key": "A5",
+      "label": "Inference latency at N = 256 below Dense",
+      "limit": "< 193.3 ms",
+      "value": "76.7 ± 4.4 ms",
+      "passed": true
+    },
+    {
+      "key": "A6",
+      "label": "Peak training memory below Dense",
+      "limit": "< 2.85 GiB",
+      "value": "2.93 ± 0.00 GiB",
+      "passed": false
+    },
+    {
+      "key": "B1",
+      "label": "KBC-Full agreement above KBC-NoCondense (seed 0)",
+      "limit": "Δ > 0",
+      "value": "0.494683 vs 0.492526; Δ +0.002157 (|Δ| < 0.03)",
+      "passed": true
+    },
+    {
+      "key": "B2",
+      "label": "KBC-Full agreement above KBC-NoTriAtt (seed 0)",
+      "limit": "Δ > 0",
+      "value": "0.494683 vs 0.493053; Δ +0.001630 (|Δ| < 0.03)",
+      "passed": true
+    },
+    {
+      "key": "B3",
+      "label": "KBC-Full agreement above KBC-NoSMACOF (seed 0)",
+      "limit": "Δ > 0",
+      "value": "0.494683 vs 0.475590; Δ +0.019093 (|Δ| < 0.03)",
+      "passed": true
+    },
+    {
+      "key": "B4",
+      "label": "KBC-Full agreement above KBC-NoKreinMDS (seed 0)",
+      "limit": "Δ > 0",
+      "value": "0.494683 vs 0.493621; Δ +0.001062 (|Δ| < 0.03)",
+      "passed": true
+    },
+    {
+      "key": "B5",
+      "label": "KBC-Full agreement above KBC-NoSparse (seed 0)",
+      "limit": "Δ > 0",
+      "value": "0.494683 vs 0.479519; Δ +0.015164 (|Δ| < 0.03)",
+      "passed": true
+    },
+    {
+      "key": "C1",
+      "label": "Forward time exponent, N ≥ 2,048 through 32,768",
+      "limit": "α ≤ 1.15",
+      "value": "α = 1.05",
+      "passed": true
+    },
+    {
+      "key": "C2",
+      "label": "Peak memory exponent; N = 32,768 inside the limit",
+      "limit": "β ≤ 1.05; < 10.5 GiB",
+      "value": "β = 0.68; 6.17 GiB",
+      "passed": true
+    },
+    {
+      "key": "C3",
+      "label": "Preprocessing time exponent",
+      "limit": "α ≤ 1.15",
+      "value": "α = 0.99",
+      "passed": true
+    },
+    {
+      "key": "D1",
+      "label": "Falsifier: squared-distance error at or above the output rank bound",
+      "limit": "≥ 0.179",
+      "value": "0.383",
+      "passed": true
+    },
+    {
+      "key": "D2",
+      "label": "Falsifier: distance error ≤ 1.25 × SMACOF",
+      "limit": "≤ 0.2773",
+      "value": "0.2402 (ratio 1.08)",
+      "passed": true
+    },
+    {
+      "key": "D3",
+      "label": "Falsifier: distance error below Dense after MDS",
+      "limit": "< 0.421",
+      "value": "0.240",
+      "passed": true
+    }
+  ]
+}

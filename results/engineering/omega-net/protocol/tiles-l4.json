@@ -1,0 +1,81 @@
+{
+  "name": "tiles-l4",
+  "gpu": "L4",
+  "timeout": 330,
+  "tasks": [
+    "A"
+  ],
+  "references": true,
+  "scaledata": true,
+  "commands": [
+    [
+      "tests",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      80
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "compare"
+      ],
+      110
+    ],
+    [
+      "step20",
+      [
+        "omega.profile",
+        "cuda",
+        "20",
+        "--task",
+        "R2",
+        "--steps",
+        "3"
+      ],
+      40
+    ],
+    [
+      "step48",
+      [
+        "omega.profile",
+        "cuda",
+        "48",
+        "--task",
+        "R1",
+        "--steps",
+        "3"
+      ],
+      40
+    ],
+    [
+      "step256",
+      [
+        "omega.profile",
+        "cuda",
+        "256",
+        "--task",
+        "A",
+        "--steps",
+        "3"
+      ],
+      40
+    ],
+    [
+      "tape256",
+      [
+        "omega.profile",
+        "cuda",
+        "256",
+        "--tape"
+      ],
+      40
+    ]
+  ]
+}

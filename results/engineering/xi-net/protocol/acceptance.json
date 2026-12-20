@@ -1,0 +1,179 @@
+{
+  "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+  "parameters": [
+    740000,
+    765000
+  ],
+  "inherited": 85,
+  "tests": 40,
+  "engines": [
+    "cpu",
+    "mlx",
+    "metal",
+    "L4",
+    "A100-80GB"
+  ],
+  "parity": {
+    "primary": [
+      "cpu",
+      "L4",
+      "A100-80GB"
+    ],
+    "supplemental": [
+      "mlx"
+    ],
+    "reference": "metal",
+    "relative_strict": 0.00001,
+    "absolute_strict": 0.000001,
+    "repeats": 3,
+    "orders": [
+      64,
+      128,
+      256
+    ],
+    "groups": [
+      "val",
+      "challenge"
+    ],
+    "states": [
+      "initial",
+      "fitted"
+    ],
+    "zero_scale": "exact",
+    "index": "exact"
+  },
+  "l4": {
+    "orders": [
+      20,
+      48
+    ],
+    "buckets": [
+      32,
+      64
+    ],
+    "replay_ms_strict": 8,
+    "estimator": "median",
+    "repeats": 41,
+    "eager": 5,
+    "peak_mib_strict": 320
+  },
+  "apple": {
+    "max_bytes": 10500000000,
+    "cache_bytes": 2000000000,
+    "scaling_cache_bytes": 250000000
+  },
+  "modal": {
+    "increment_cap_usd": "5.00",
+    "workers": 1,
+    "min_containers": 0,
+    "max_containers": 1,
+    "scaledown_window": 2,
+    "retries": 0
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": {
+    "A": 600,
+    "D": 300,
+    "R1": 60,
+    "R2": 60,
+    "Holdout": 60
+  },
+  "selection": {
+    "A": "agreement",
+    "D": "dist",
+    "R1": "agreement",
+    "R2": "mae",
+    "Holdout": "agreement"
+  },
+  "optimizer": {
+    "algorithm": "Adam",
+    "lr": 0.001,
+    "epsilon": 1e-8,
+    "clip": 1,
+    "warmup_steps": 100,
+    "cosine_floor": 0.05,
+    "ema_floor": 0.002
+  },
+  "A": {
+    "omega_rmsd": 4.414,
+    "pairmixer_rmsd": 4.303,
+    "agreement": 0.485,
+    "peak_mib": 350
+  },
+  "D": {
+    "near": 0.2773,
+    "target": 0.245,
+    "criteria": [
+      "D1",
+      "D2",
+      "D3"
+    ]
+  },
+  "R1": {
+    "rmsd": 15.64,
+    "agreement": 0.348,
+    "reflected": 0.25,
+    "steps": 3000,
+    "pairs": 52,
+    "groups": 9
+  },
+  "R2": {
+    "rmsd": 1.15,
+    "mae": 0.358,
+    "bond": 0.142,
+    "reflected": 0.25,
+    "step_ms": 8,
+    "steps": 8000
+  },
+  "Holdout": {
+    "models": [
+      "Dense",
+      "Pairmixer",
+      "Omega-Net",
+      "Xi-Net"
+    ],
+    "minimum_distinct": 20,
+    "max_identity": 0.4
+  },
+  "contacts": {
+    "distance_strict": 8,
+    "min_gap": 12,
+    "null": "within-input hypergeometric, fixed predicted count",
+    "zero_calls": "undefined"
+  },
+  "ablations": {
+    "seed": 0,
+    "split": "val",
+    "tasks": [
+      "A",
+      "R1",
+      "R2"
+    ],
+    "labels": [
+      "full",
+      "no_rescue",
+      "no_plaquette",
+      "no_promotion",
+      "no_cartan",
+      "explicit"
+    ]
+  },
+  "scaling": {
+    "start": 256,
+    "end": {
+      "M4": 32768,
+      "L4": 32768,
+      "A100-80GB": 65536
+    },
+    "fit_start": 2048,
+    "repeats": 3,
+    "target_ms": 1000,
+    "profile": "unrecorded forward and full gradient of the mean square coordinate functional with one Adam update"
+  },
+  "dispersion": "sample standard deviation across seeds",
+  "missing": "unavailable"
+}

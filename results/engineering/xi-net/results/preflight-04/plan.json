@@ -1,0 +1,52 @@
+{
+  "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+  "name": "preflight-04",
+  "gpu": "L4",
+  "timeout": 470,
+  "commands": [
+    [
+      "capture",
+      [
+        "capture_graph"
+      ],
+      110
+    ],
+    [
+      "components",
+      [
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "tests",
+        "--engine",
+        "cuda"
+      ],
+      140
+    ],
+    [
+      "duality",
+      [
+        "duality",
+        "cuda"
+      ],
+      60
+    ],
+    [
+      "initial",
+      [
+        "remote",
+        "initial"
+      ],
+      60
+    ],
+    [
+      "fitted",
+      [
+        "remote",
+        "fitted"
+      ],
+      60
+    ]
+  ]
+}

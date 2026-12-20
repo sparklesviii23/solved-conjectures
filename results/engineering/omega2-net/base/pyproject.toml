@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omega-net-geometry"
+version = "0.1.2"
+description = "Bounded pair operators and oriented metric refinement"
+authors = [{name = "Vlad-Andrei Pomirleanu"}]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.8"]
+apple = ["mlx>=0.32.5"]
+test = ["pytest>=8.4"]
+plots = ["matplotlib>=3.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

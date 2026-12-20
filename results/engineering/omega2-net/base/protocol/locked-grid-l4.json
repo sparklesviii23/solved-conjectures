@@ -1,0 +1,68 @@
+{
+  "name": "locked-grid-l4",
+  "commands": [
+    [
+      "tests_cuda",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      180
+    ],
+    [
+      "word_cuda",
+      [
+        "omega.parity",
+        "cuda",
+        "word"
+      ],
+      30
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "initialized"
+      ],
+      80
+    ],
+    [
+      "challenge",
+      [
+        "omega.parity",
+        "cuda",
+        "initialized",
+        "--challenge"
+      ],
+      80
+    ],
+    [
+      "fit_parity",
+      [
+        "omega.parity",
+        "cuda",
+        "fitted"
+      ],
+      80
+    ],
+    [
+      "fit_challenge",
+      [
+        "omega.parity",
+        "cuda",
+        "fitted",
+        "--challenge"
+      ],
+      80
+    ]
+  ],
+  "gpu": "L4",
+  "timeout": 560,
+  "tasks": [],
+  "references": true,
+  "challenge": true
+}

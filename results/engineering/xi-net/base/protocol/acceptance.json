@@ -1,0 +1,142 @@
+{
+  "name": "Omega-Net",
+  "author": "Vlad-Andrei Pomirleanu",
+  "training": {
+    "corpora": [
+      "A",
+      "D",
+      "R1",
+      "R2"
+    ],
+    "device": "L4",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "precision": "FP32",
+    "budgets_s": {
+      "A": 600,
+      "D": 300,
+      "R1": 60,
+      "R2": 60
+    },
+    "selection": {
+      "A": "maximum validation agreement",
+      "D": "minimum validation dist",
+      "R1": "maximum validation agreement",
+      "R2": "minimum validation mae",
+      "tie": "First best score"
+    },
+    "archived_baselines": "protocol/benchmarks.json",
+    "count": "one observation at a time",
+    "parameter_min": 735000,
+    "parameter_max": 765000,
+    "additional": "Repeat A and D on M4 Pro. Only L4 has archived public controls."
+  },
+  "parity": {
+    "order": [
+      64,
+      128,
+      256
+    ],
+    "input": "First validation example per size in A. Seed zero.",
+    "relative_error_strict": 1e-05,
+    "zero_reference": "exact",
+    "repeats": 3,
+    "challenge": "Second validation example per size in A. Seed one. No development trials.",
+    "discrete": "Exact equality for both candidate and output indices and masks.",
+    "reduction": "Maximum absolute difference divided by the maximum absolute reference entry of each tensor."
+  },
+  "systems": {
+    "small_N": [
+      20,
+      48
+    ],
+    "step_ms_strict": 8,
+    "forward_ms_strict": 5,
+    "memory_MiB_max": 350,
+    "memory_factor_min": 14,
+    "training_order": 256,
+    "scale_N": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "A100_last_limit_bytes": 64900000000,
+    "fit_min": 2048,
+    "scope": "Fixed shape, single input after warm-up. Graph replay separately. Full training memory includes optimizer, validation and input buffers.",
+    "step20_ms_strict": 5,
+    "relative_step_factor_min": 17,
+    "comparison": "Use the matched per-seed A allocation peak for the memory ratio. Measure actual step time from training seconds divided by steps. The archived R1 and R2 latency is the forward latency.",
+    "local_devices": [
+      "Apple M4 Pro"
+    ],
+    "remote_devices": [
+      "NVIDIA L4",
+      "NVIDIA A100"
+    ],
+    "max_apple_bytes": 10500000000,
+    "cache_bytes": 2000000000,
+    "watchdog_s": 0.005,
+    "modal_total_usd": 12,
+    "modal_public_usd": 5,
+    "postjob_containers": 0,
+    "statistics": "For each model, take the three-seed mean of the per-run peak or mean step duration. The strict replay limits use median step duration.",
+    "ceiling_GB": 65,
+    "replay_20_ms_strict": 5
+  },
+  "metrics": {
+    "R1": "Original long-range recall on test pairs. Report the total predicted calls and precision alongside it.",
+    "R2": "Original rigid fit, bond and pair distance errors, nonbonded overlap.",
+    "D": "Original distance and squared-distance relative errors.",
+    "A": "Original reflection-permitted RMSD, agreement, centroid contact recovery and overlap.",
+    "goals": "Compare each mean against archived KBC-Net, Dense and Pairmixer under the same test protocol. Report losses independently.",
+    "denominator": "Count unordered long-range pairs. If there are no predicted pairs, precision is undefined.",
+    "comparator": "Three original seeds per model and task on the same device. Use the arithmetic mean and sample standard deviation. Preserve the original task units.",
+    "fit": "Unweighted least squares of log measurement on log order. Retain all measured points above the lower cutoff and record missing points separately."
+  },
+  "validation_controls": {
+    "selection": "Only the full model validation metric selects a checkpoint.",
+    "split": "val",
+    "tasks": {
+      "A": [
+        "transport",
+        "condensation",
+        "chirality",
+        "preconditioner",
+        "spans"
+      ],
+      "R1": [
+        "transport",
+        "condensation",
+        "chirality",
+        "preconditioner"
+      ],
+      "R2": [
+        "transport",
+        "condensation",
+        "chirality",
+        "preconditioner"
+      ]
+    },
+    "scope": "Disable one inference component after training. Keep the weights fixed. Restore the complete model before testing."
+  },
+  "publication": {
+    "model": "Ω-Net",
+    "reference": "KBC-Net",
+    "controls": [
+      "Dense",
+      "Pairmixer",
+      "EGNN",
+      "KBC-Net"
+    ],
+    "new_gate_scope": "Evaluate numeric targets on the specified hardware without pooling compute budgets. Report the original KBC gates separately."
+  }
+}

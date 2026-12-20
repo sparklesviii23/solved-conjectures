@@ -1,0 +1,144 @@
+# (c) 2026 Vlad-Andrei Pomirleanu
+"""Rational frame connection and positive low-rank Poisson form."""
+from omega.linalg import tridiagonal
+from omega.ops import cross
+from omega.geometry import _qr3
+from .algebra import cols,transpose
+from .capacity import total
+
+
+def cayley(o,x):
+    a,b,c=x[...,0],x[...,1],x[...,2]
+    zero=a*0
+    skew=o.stack((zero,-c,b,c,zero,-a,-b,a,zero)).reshape(*a.shape,3,3)
+    q=(x*x).sum(-1)[...,None,None]
+    return ((1.-q)*o.eye(3)+2.*skew+2.*x[...,None]*x[...,None,:])/(1.+q)
+
+
+def poisson(o,b,rhs):
+    """Apply (T+UU^T)^-1 with the stored positive Schur complement."""
+    x=tridiagonal(o,b["diag"],b["off"],rhs)
+    return x-b["wood"]@(b["u"].T@x)
+
+
+def synchronize(o,b,s,omega,weight):
+    n=len(omega)
+    relative=cayley(o,omega)
+    rotation=b["tree"]
+    # Each iteration retracts the skew part of a weighted consistency residual.
+    for _ in range(2):
+        agreement=cols(o,rotation,s)@relative.swapaxes(-1,-2)
+        update=rotation.swapaxes(-1,-2)@(weight[...,None,None]*agreement).sum(1)
+        skew=update-update.swapaxes(-1,-2)
+        axis=o.stack((skew[:,2,1],skew[:,0,2],skew[:,1,0]))
+        rotation=rotation@cayley(o,.125*axis)
+    return rotation
+
+
+def cartan(o,b,s,read,valid,d):
+    xp=o.xp
+    raw=xp.tanh(read[...,3:9])
+    conf=(.05+xp.sigmoid(read[...,9]))*valid
+    conf=.5*(conf+transpose(o,conf,s))
+    mass=1e-4+conf.sum(1)
+    w=conf*xp.rsqrt(mass[:,None]*cols(o,mass,s)+1e-8)
+    q=synchronize(o,b,s,.5*raw[...,:3],w)
+    direct=(raw[...,3:]*d[...,None])@q.swapaxes(1,2)
+    vector=.5*(direct-transpose(o,direct,s))
+    divergence=(w[...,None]*vector).sum(1)
+    return poisson(o,b,divergence),q
+
+
+def center(o,x,live):
+    weight=live.reshape(len(live),*([1]*(x.ndim-1)))
+    return (x-(x*weight).sum(0)/live.sum())*weight
+
+
+def spectral(o,b,s,d,base,probe):
+    """Schoenberg action, two shifted subspace steps and a positive energy map."""
+    live=o.float(b["live"])
+    n=len(live)
+    count=live.sum()
+    def centered(x):return center(o,x,live)
+    if n<=512:
+        if n<=64:
+            q=d*d
+        else:
+            width=s.nbr.shape[1]
+            j=o.xp.where(s.valid,s.nbr,n+o.ids(width)[None,:])
+            init=o.cat((base*base,o.zeros((n,width))))
+            if o.is_torch:q=init.scatter(1,j,d*d)[:,:n]
+            else:q=o.xp.put_along_axis(init,j,d*d,1)[:,:n]
+        q=.5*(q+q.T)*(live[:,None]*live[None,:])
+        shift0=q.sum()/(count*count)
+        def apply(z):
+            return -.5*centered(q@centered(z))
+    else:
+        # Fixed landmark partition of unity and an exact observed-edge correction.
+        l=o.softmax(-b["landmarks"]*.5)
+        r=1.85**2*(b["landmarks"]+.1)*.5
+        pred=(l[:,None]*cols(o,r,s)+r[:,None]*cols(o,l,s)).sum(-1)
+        residual=(d*d-pred)*o.float(s.valid)
+        shift0=(2*(l.sum(0)*r.sum(0)).sum()+residual.sum())/(count*count)
+        def apply(v):
+            z=centered(v)
+            y=l@(r.T@z)+r@(l.T@z)+(residual[...,None]*cols(o,z,s)).sum(1)
+            return -.5*centered(y)
+    basis=_qr3(o,centered(probe))
+    if b["task"]=="D":
+        measured=centered(b["modes"].reshape(n,-1))
+        def action(v):
+            z=centered(v)
+            gram=62.5*(.25*(measured@(measured.T@z))-.09*z)
+            return .75*gram+.25*apply(z)
+        shift=.005
+    else:
+        action=apply
+        shift=.05
+    for _ in range(2):
+        basis=_qr3(o,action(basis)+shift*count*shift0*basis)
+    energy=(basis*action(basis)).sum(0)
+    power=.5*(energy+o.xp.sqrt(energy*energy+1e-4))
+    return basis*o.xp.sqrt(power+1e-4),basis
+
+
+def oriented_deltas(o,b,x):
+    """Local stars and chord quartets. The input has shape (N,M,3)."""
+    n,sheets=x.shape[:2]
+    if "stencil" in b:
+        stencil=b["stencil"].reshape(-1,n)
+        delta=(stencil@x.reshape(n,-1)).reshape(n,2,3,sheets,3)
+        def adjoint(y):
+            return (stencil.T@y.reshape(n*6,-1)).reshape(n,sheets,3)
+    else:
+        from omega.pairs import _vjp1
+        def pull(z):
+            table=z[b["quads"]]
+            return table[:,:,1:]-table[:,:,:1]
+        def adjoint(y):
+            value=o.cat((-y.sum(2,keepdims=True),y),2).reshape(-1,sheets,3)
+            return o.cat((value,o.zeros((1,sheets,3))),0)[b["incidence"]].sum(1)
+        delta=_vjp1(o,x,pull,adjoint)
+    return delta,adjoint
+
+
+def oriented(o,b,x):
+    v,adjoint=oriented_deltas(o,b,x)
+    a,d,e=[v[:,:,j] for j in range(3)]
+    p=cross(o,d,e)
+    return (a*p).sum(-1)/6.,(p,cross(o,e,a),cross(o,a,d)),adjoint
+
+
+def torque(o,b,x,target,length):
+    v,j,adjoint=oriented(o,b,x/length)
+    t=o.xp.tanh(v)
+    factor=((t-target[...,None])*(1.-t*t)*b["turn"][...,None])/6.
+    y=adjoint(o.stack(j,2)*factor[:,:,None,:,None])
+    return length*y*o.xp.rsqrt(1.+(y*y).sum(-1,keepdims=True))
+
+
+def orient(o,b,x,target,length):
+    v=oriented(o,b,o.stop(x[:,None])/length)[0][...,0]
+    score=(o.xp.tanh(v)*o.stop(target)*b["turn"]).sum()
+    return o.xp.where(score<0.,-x,x)
+

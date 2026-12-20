@@ -1,0 +1,13 @@
+{
+ "_note": "Changes made before the locked runs. Every decision used the train and validation splits only; no test structure was evaluated before the code lock (results/bmh_code_lock/sha256_before_runs.txt).",
+ "entries": [
+  {"id": 1, "component": "Nystrom warm start", "observed": "non-finite coordinates on validation structures: two Newton-Schulz passes for |K_mm|^{-1/2} diverged on the rank-deficient landmark Gram", "change": "W = (K+^2 + eps^2 I)^{-1} K+ with a Newton-Schulz inverse; subspace iteration in R^N with Cholesky of the Rayleigh quotient"},
+  {"id": 2, "component": "Nystrom warm start", "observed": "hop-distance landmark Gram is indefinite; Rayleigh quotient eigenvalue on one validation structure", "value": -0.588, "change": "positive part K+ = (K_mm + |K_mm|) / 2, so the Gram hypothesis is positive semidefinite"},
+  {"id": 3, "component": "random-feature field", "observed": "NumPy calls inside forward counted by the profiler (conversion of the fitted weights)", "value": 8, "change": "fitted weights and exponents cached as MLX arrays at import"},
+  {"id": 4, "component": "GPU proximity hash", "observed": "recall with P = 4 probes and w = 16 only, N = 1,024 and 4,096", "value": [0.8473, 0.8595], "change": "one round of neighbour-of-neighbour descent (k^2 extra candidates, GPU)"},
+  {"id": 5, "component": "energy head", "observed": "gradient of the energy-head bias is exactly zero in some runs (a shared shift cancels in the softmax over fibers)", "change": "bias removed"},
+  {"id": 6, "component": "random-feature force", "observed": "global gradient norm at initialisation, BMH-Full vs GMT-Net v1 (same batches); with clipping at 1.0 every update shrinks by this factor", "value": {"bmh_before": 59239.0, "gmt_v1": 160.49, "bmh_after": 103.0}, "change": "stop-gradient on the force direction grad(phi) / rms; the amplitudes a_h(g) and the charges stay trainable"},
+  {"id": 7, "component": "random-feature force", "observed": "best validation agreement after 120 s of training (one run each; difference below the resolution)", "value": {"before": 0.3602, "after": 0.3707}, "change": "force head initialised at zero (the field force starts switched off)"},
+  {"id": 8, "component": "all", "observed": "best validation agreement after 120 s of training before change 6", "value": 0.2821, "change": "see entry 6"}
+ ]
+}

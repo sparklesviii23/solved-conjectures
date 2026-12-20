@@ -1,0 +1,23 @@
+{
+  "name": "A checkpoint",
+  "purpose": "A separate full-duration validation fit. Save the selected moving-average parameters for offline inference and parity measurement. Exclude this fit from all held-out performance estimates.",
+  "seed": 0,
+  "task": "A",
+  "device": "metal",
+  "split": "val",
+  "clock_s": 600,
+  "timeout_s": 1400,
+  "command": [
+    "omega.benchmark",
+    "metal",
+    "A",
+    "0",
+    "--development",
+    "600",
+    "--save",
+    "example/weights.npz"
+  ],
+  "inputs": "First and second A validation case per primary order. The same fitted weights apply to both cases.",
+  "decisions": "Keep all original parity limits. Evaluate repeatability separately. Disclose every failed output, mask, index and derivative. No retuning or acceptance rule changes.",
+  "repeats": 3
+}

@@ -1,0 +1,57 @@
+{
+  "name": "implicit-l4",
+  "gpu": "L4",
+  "timeout": 465,
+  "tasks": [
+    "A",
+    "D"
+  ],
+  "references": true,
+  "scaledata": true,
+  "commands": [
+    [
+      "tests",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      135
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "compare"
+      ],
+      120
+    ],
+    [
+      "trainingA",
+      [
+        "omega.benchmark",
+        "cuda",
+        "A",
+        "0",
+        "--development",
+        "24"
+      ],
+      180
+    ],
+    [
+      "trainingD",
+      [
+        "omega.benchmark",
+        "cuda",
+        "D",
+        "0",
+        "--development",
+        "12"
+      ],
+      95
+    ]
+  ]
+}

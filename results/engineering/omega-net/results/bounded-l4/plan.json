@@ -1,0 +1,79 @@
+{
+  "name": "bounded-l4",
+  "gpu": "L4",
+  "timeout": 330,
+  "tasks": [
+    "A",
+    "D",
+    "R1",
+    "R2"
+  ],
+  "references": true,
+  "scaledata": true,
+  "commands": [
+    [
+      "tests",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      80
+    ],
+    [
+      "parity",
+      [
+        "omega.parity",
+        "cuda",
+        "compare"
+      ],
+      120
+    ],
+    [
+      "smokeA",
+      [
+        "omega.benchmark",
+        "cuda",
+        "A",
+        "0",
+        "--smoke"
+      ],
+      55
+    ],
+    [
+      "smokeD",
+      [
+        "omega.benchmark",
+        "cuda",
+        "D",
+        "0",
+        "--smoke"
+      ],
+      55
+    ],
+    [
+      "smokeR1",
+      [
+        "omega.benchmark",
+        "cuda",
+        "R1",
+        "0",
+        "--smoke"
+      ],
+      55
+    ],
+    [
+      "smokeR2",
+      [
+        "omega.benchmark",
+        "cuda",
+        "R2",
+        "0",
+        "--smoke"
+      ],
+      55
+    ]
+  ]
+}

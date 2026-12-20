@@ -2,7 +2,9 @@
 
 **Vlad-Andrei Pomirleanu** · `(c) 2026 Vlad-Andrei Pomirleanu`
 
-[Complete Results & Decision Table](RESULTS_THETA.md) · [Mathematical Specification](MATHEMATICS_THETA.md) · [Development Trials & Diagnostics](research.md) · [Handoff & Next Steps](handoff.md) · [KBC-Net Predecessor](../kbc-net/README.md) · [Aggregate Data (`theta_measurements.json`)](results/theta_measurements.json)
+**Architecture Lineage:** [1. PlanarTriMul](../planar-trimul/README.md) → [2. GMT-v1 & BMH-Net](../gauge-multipole-tensor/README.md) → [3. KBC-Net](../kbc-net/README.md) → [4. Ω-Net](../omega-net/README.md) → [5. Ω²-Net](../omega2-net/README.md) → [6. Ξ-Net](../xi-net/README.md) → [7. Σ-Net](../sigma-net/README.md) → **[8. Θ-Net (v1.0)](README.md)**
+
+[Complete Results & Decision Table](RESULTS_THETA.md) · [Mathematical Specification](MATHEMATICS_THETA.md) · [Development Trials & Diagnostics](research.md) · [Handoff & Next Steps](handoff.md) · [Aggregate Data (`theta_measurements.json`)](results/theta_measurements.json)
 
 ---
 
@@ -38,31 +40,31 @@ We evaluate Θ-Net honestly against every preregistered threshold in [`protocol/
 
 ## 2. Where We Started and What Changed Across 11 Architectures
 
-Θ-Net was not designed in a single jump. It is the eighth custom architecture in an eleven-model sequence (`3` external baselines + `8` successive mathematical iterations), all tested on the same frozen data splits and parameter scale (`~746k–764k` parameters). Understanding what failed in each earlier model explains why every piece of Θ-Net exists:
+Θ-Net was not designed in a single jump. Beginning from low-rank planar triangle multiplication ([`PlanarTriMul`](../planar-trimul/README.md)), it is the eighth 3D coordinate architecture in an eleven-model benchmark sequence (`3` external baselines + `8` successive mathematical iterations), all tested on the same frozen data splits and parameter scale (`~746k–764k` parameters). Understanding what failed in each earlier model explains why every piece of Θ-Net exists:
 
 1. **External Baselines (`Dense`, `Pairmixer`, `EGNN`):**
    - `Dense` (`O(N^3)` explicit triangle updates + spectral MDS readout) established the dense pair baseline (`4.665 Å` on `A`, `17.795 Å` on `R1`, `1.184 Å` on `R2`), but failed on `10D Falsifier D` (`0.39806`) and exhausted memory after $N = 2,048$ (forward) and $N = 256$ (training update).
    - `Pairmixer` improved `A` RMSD to `4.442 Å` and reduced `N = 2,048` forward latency to `11.954 s`, yet still scaled super-quadratically, failed `Falsifier D` (`0.40734`), and stopped training updates after $N = 512$.
    - `EGNN` gave true linear forward speed (`30.023 ms` at $N = 2,048$; `452.256 ms` at $N = 32,768$), but lacked global distance triangulation (`7.512 Å` on `A`, `#11` of `11`).
-2. **`GMT-v1` (Gauge Multipole Tensor v1 — `6.781 Å` on `A`, `19.073 s` at $N = 32,768$):**
+2. **`GMT-v1` (Gauge Multipole Tensor v1 — `6.781 Å` on `A`, `19.073 s` at $N = 32,768$, [`../gauge-multipole-tensor`](../gauge-multipole-tensor/README.md)):**
    - *What we tried:* Replaced the $N \times N$ pair matrix with k-d tree multipole expansions, associative fiber couplings, and local coordinate steps.
    - *What broke:* Three bottlenecks emerged. First, checking pairwise correlations one isolated site at a time drowned weak segment-level contact signals under per-site noise (`49%` contact recovery vs. `98%` for `Dense`). Second, small local coordinate nudges (`0.25` units per block) could not transport rigid segments across a 30-unit box. Third, rebuilding k-d trees on the CPU inside the forward pass broke gradients and inflated the scaling exponent to `1.250`.
-3. **`BMH-Net` (Bose–Minkowski Holographic Tensor — `6.400 Å` on `A`, `3.663 s` at $N = 32,768$):**
+3. **`BMH-Net` (Bose–Minkowski Holographic Tensor — `6.400 Å` on `A`, `3.663 s` at $N = 32,768$, [`../gauge-multipole-tensor`](../gauge-multipole-tensor/README.md)):**
    - *What changed:* Moved all locality-sensitive hashing, neighbor-of-neighbor expansion, and kernel interactions onto the GPU (`forward slope 0.927`, `5.2×` faster at $N = 32,768$).
    - *What broke:* Random-feature coordinate forces caused gradient spikes unless detached, and local updates still missed global distance geometry (`6.400 Å` on `A`, `0.39353` on `D`).
 4. **`KBC-Net` (Krein–Schoenberg Bipartite Cross Network — `4.510 Å` on `A`, `0.24028` on `D`, [../kbc-net](../kbc-net)):**
    - *What changed:* Represented the implicit pair matrix through `8` shared pivot rows, `8` shared pivot columns, and sparse dynamic residual edges, paired with closed-form gather adjoints for restricted triangle contractions and global Guttman stress majorization.
    - *What worked and what broke:* `KBC-Net` cut `Benchmark A` RMSD from `6.400 Å` to `4.510 Å` (`#1` agreement at `0.49507`) and cut `Falsifier D` error from `0.39353` to `0.24028`. However, it still trailed `Pairmixer` on `A` RMSD (`4.442 Å`), failed strict cross-hardware FP32 gradient parity (`0.202` max relative gradient discrepancy caused by ill-conditioned pivot matrix inversion and non-associative floating-point reductions), and recovered `0 / 52` long-range contacts on `R1`.
-5. **`Ω-Net` (Dyadic Common-Grid & Reversible Integer Shears — `4.420 Å` on `A`, `15.678 Å` on `R1`, `1.183 Å` on `R2`):**
+5. **`Ω-Net` (Dyadic Common-Grid & Reversible Integer Shears — `4.420 Å` on `A`, `15.678 Å` on `R1`, `1.183 Å` on `R2`, [`../omega-net`](../omega-net/README.md)):**
    - *What changed:* Replaced floating-point reductions with order-independent **30-bit dyadic integer grid sums**, replaced activation-storing residual layers with **algebraically reversible shears over $\mathbb{Z}/2^{64}\mathbb{Z}$**, stabilized small-matrix solves via explicit **augmented Householder QR**, added signed-volume chirality checks, and preconditioned chain backbones with an $O(N)$ tridiagonal-Woodbury solver.
    - *What worked and what broke:* Reached `4.41987 Å` on `Benchmark A` and passed initialized/fitted GPU parity, yet drifted to `0.25549` on `Falsifier D` and remained at `0` excess grouped hits on `R1`.
-6. **`Ω²-Net` (Capped Sinkhorn Transport & Exact Integer Interval Proof — `4.699 Å` on `A`, `1.668 s` at $N = 32,768$):**
+6. **`Ω²-Net` (Capped Sinkhorn Transport & Exact Integer Interval Proof — `4.699 Å` on `A`, `1.668 s` at $N = 32,768$, [`../omega2-net`](../omega2-net/README.md)):**
    - *What changed:* Introduced low-rank Sinkhorn valence transport for contact pairing. During verification, an exact $10^{30}$-scale integer interval proof uncovered a counterexample showing that four raw Sinkhorn iterations can exceed a `0.5` site capacity bound (`0.519844 > 0.5`). We derived a symmetric double-sided diagonal cap (`S' = T S T`) that guarantees `<= 0.5` (`0.484204` on the counterexample) in linear time.
    - *What broke:* Simplifying the pair update by removing explicit triangle contractions and spectral seeding degraded `A` RMSD to `4.699 Å` and `D` error to `0.36617`.
-7. **`Ξ-Net` (Nilpotent Jet & Ihara Cycle Trunk — `4.845 Å` on `A`, `0.23365` on `D`, `964.671 ms` at $N = 32,768$):**
+7. **`Ξ-Net` (Nilpotent Jet & Ihara Cycle Trunk — `4.845 Å` on `A`, `0.23365` on `D`, `964.671 ms` at $N = 32,768$, [`../xi-net`](../xi-net/README.md)):**
    - *What changed:* Restored eigenvalue shrinkage on `D` (`0.23365`) and pushed $N = 32,768$ forward inference below `1.0 s` (`964.671 ms`) with full 32,768-site training steps (`3.954 s`, `8.491 GB`).
    - *What broke:* Splitting the fixed `~750k` parameter budget across multi-component jet channels starved the primary pair representation on `Benchmark A` (`4.845 Å`).
-8. **`Σ-Net` (Sub-Millisecond C++ Stack Partition, Fatgraph Cohomology & 4-Sheet Rigid Cylinder Origami — `4.421 Å` on `A`, `0.23211` on `D`, `15.440 Å` on `R1`, `1.178 Å` on `R2`):**
+8. **`Σ-Net` (Sub-Millisecond C++ Stack Partition, Fatgraph Cohomology & 4-Sheet Rigid Cylinder Origami — `4.421 Å` on `A`, `0.23211` on `D`, `15.440 Å` on `R1`, `1.178 Å` on `R2`, [`../sigma-net`](../sigma-net/README.md)):**
    - *What changed:* Unified the reversible 32-slot pair sheaf with a `< 0.7 ms` compiled C++ cooperative stack partition, planar fatgraph boundary cycles, unimodular dual-cut cohomology ($B R^\top = I_m$), a 4-sheet rigid Cayley cylinder origami solver, and 4-frame James–Stein shrunk spectral majorization.
    - *What worked and what still failed:* `Σ-Net` ranked `#1` on `Falsifier D` (`0.23211`), `#1` on `R1` RMSD (`15.440 Å`), `#1` on `R2` RMSD (`1.17827 Å`) and bond MAE (`0.01460 Å`, `19×` lower bond error than `Dense`), and ran $N = 32,768$ forward in `713.274 ms`. Yet it missed `#1` on `Benchmark A` by `0.00085 Å` (`4.42072` vs. `4.41987`) and still scored `0 / 52` on `R1` long-range contacts (`5` hits vs. `9.31` uniform expected on `R1-Scratch`).
    - *Diagnostic autopsy of `Σ-Net`:* Auditing the contact shortlist revealed four structural bugs:

@@ -1,0 +1,62 @@
+{
+  "name": "locked-range-l4",
+  "gpu": "L4",
+  "timeout": 1020,
+  "tasks": [
+    "R1"
+  ],
+  "commands": [
+    [
+      "tests_cuda",
+      [
+        "pytest",
+        "-q",
+        "--engine",
+        "cuda",
+        "--tb=short"
+      ],
+      190
+    ],
+    [
+      "R1_0",
+      [
+        "omega.benchmark",
+        "cuda",
+        "R1",
+        "0",
+        "--controls"
+      ],
+      360
+    ],
+    [
+      "R1_1",
+      [
+        "omega.benchmark",
+        "cuda",
+        "R1",
+        "1",
+        "--controls"
+      ],
+      360
+    ],
+    [
+      "R1_2",
+      [
+        "omega.benchmark",
+        "cuda",
+        "R1",
+        "2",
+        "--controls"
+      ],
+      360
+    ]
+  ],
+  "design": "Separate range correction after the primary lock. Keep all primary comparisons and files. Hold each seed, training budget, data, selection rule and target metric fixed.",
+  "change": "Only for contraction at separation at least twelve, continue the map in log length with its derivative at zero. Clip the residual below minus thirty-two. No tuning on the test or validation outcomes.",
+  "decisions": [
+    "Report the three held-out recalls and precision with the unmodified threshold and case counts. Report the case-conditional uniform expectation.",
+    "Report every change in RMSD, agreement, TM score, overlap, timing and memory against the primary implementation.",
+    "Count represented positives, mean directed distances below threshold, positive proposal scores and top N hits by score, negative distance and coordinates. These are exploratory diagnostics. They cannot change the official test score."
+  ],
+  "scope": "Post hoc sensitivity check. The original public split has been evaluated before. This check is not independent confirmation on a new split."
+}
