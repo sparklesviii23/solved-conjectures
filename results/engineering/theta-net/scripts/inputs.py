@@ -16,7 +16,20 @@ ARCHIVES = {k: SOURCE / "data/jobs" / (k + ".pkl") for k in SETS if k != "Scratc
 }
 
 
+ASSIGNMENTS = frozenset(("scratch.json","pdb_rna_splits.json","mol3d_splits.json"))
+
+
+def assignment_access():
+    from seal import LOCK,verify
+    if not LOCK.is_file():
+        raise ValueError("Assignment manifest requires the verified source inventory")
+    return verify()
+
+
 def read(p):
+    if Path(p).name in ASSIGNMENTS:
+        assignment_access()
+
     def invalid(_):
         raise ValueError("Nonfinite JSON")
 

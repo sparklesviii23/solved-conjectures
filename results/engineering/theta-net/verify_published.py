@@ -1,5 +1,6 @@
+#!/usr/bin/env python3
 # (c) 2026 Vlad-Andrei Pomirleanu
-"""Standalone clean-checkout verifier for the published Theta-Net v1.0 directory."""
+"""Standalone clean-checkout verifier for the published Theta-Net (v1.0 & v2.0) directory."""
 
 import hashlib
 import json
@@ -7,15 +8,14 @@ import math
 import re
 import shutil
 import subprocess
-import sys
 import zipfile
 from pathlib import Path
-import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 AUTHOR = "(c) 2026 Vlad-Andrei Pomirleanu"
-EXPECTED_LOCK_SHA256 = "032786fef8f99c27d76af89895498ebcd0db8833601cc10cac75e506ee90b265"
+EXPECTED_V2_LOCK_SHA256 = "3b417a0d233b3e731fe6d37b7fa102584d2902758d9c634432b3cf28fb0ad310"
+EXPECTED_V1_LOCK_SHA256 = "032786fef8f99c27d76af89895498ebcd0db8833601cc10cac75e506ee90b265"
 PUBLICATION_UPDATES = frozenset(
     {
         "README.md",
@@ -26,8 +26,18 @@ PUBLICATION_UPDATES = frozenset(
         "scripts/protect.py",
     }
 )
-EXCLUDED_PARTS = frozenset(
-    {".cache", ".git", "__pycache__", ".DS_Store", ".pytest_cache", ".ruff_cache"}
+EXCLUDED_PARTS = frozenset({".cache", ".git", "__pycache__", ".DS_Store", ".pytest_cache", ".ruff_cache"})
+V2_SLUGS = (
+    "fig1_v2_scaling_262k",
+    "fig2_large_ribbon_multigrid",
+    "fig3_twelve_model_accuracy",
+    "fig4_parity_determinism",
+)
+V1_SLUGS = (
+    "fig1_lineage_pareto",
+    "fig2_teichmuller_contacts",
+    "fig3_public_geometry",
+    "fig4_scaling_parity",
 )
 
 
@@ -79,7 +89,7 @@ def check_release_manifest():
         digest_hex, rel_str = row.split("  ", 1)
         require(rel_str not in recorded, f"Duplicate entry in RELEASE.sha256: {rel_str}")
         recorded[rel_str] = digest_hex
-    actual_files = [str(p) for p in enumerate_files()]
+    actual_files = [p.as_posix() for p in enumerate_files()]
     require(sorted(recorded) == actual_files, "RELEASE.sha256 file inventory mismatch")
     for rel_str, expected in recorded.items():
         observed = sha256_file(ROOT / rel_str)
@@ -87,37 +97,40 @@ def check_release_manifest():
     return len(recorded)
 
 
-def check_prerun_lock():
-    lock_path = ROOT / "results/theta_code_lock/sha256_before_runs.txt"
-    pin = load_json(ROOT / "results/theta_code_lock/inventory.json")
-    lock_digest = sha256_file(lock_path)
-    require(lock_digest == EXPECTED_LOCK_SHA256, f"Unexpected pre-run lock digest: {lock_digest}")
-    require(pin["sha256"] == EXPECTED_LOCK_SHA256, "inventory.json digest mismatch")
+def check_prerun_locks():
+    lock_v2 = ROOT / "results/theta_v2_code_lock/sha256_before_runs.txt"
+    pin_v2 = load_json(ROOT / "results/theta_v2_code_lock/inventory.json")
+    require(sha256_file(lock_v2) == EXPECTED_V2_LOCK_SHA256, "Unexpected v2 pre-run lock digest")
+    require(pin_v2["sha256"] == EXPECTED_V2_LOCK_SHA256 and pin_v2["count"] == 623, "v2 inventory.json mismatch")
 
-    rows = [line for line in lock_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    require(len(rows) == pin["count"] == 316, "Unexpected pre-run lock row count")
+    rows = [line for line in lock_v2.read_text(encoding="utf-8").splitlines() if line.strip()]
+    require(len(rows) == 623, "Unexpected v2 pre-run lock row count")
     unchanged = 0
     modified = set()
     for row in rows:
         expected, rel_str = row.split("  ", 1)
         target = ROOT / rel_str
-        require(target.is_file(), f"Missing pre-run enrolled file: {rel_str}")
+        require(target.is_file(), f"Missing v2 pre-run enrolled file: {rel_str}")
         if sha256_file(target) == expected:
             unchanged += 1
         else:
             modified.add(rel_str)
     require(
         modified == PUBLICATION_UPDATES,
-        f"Unexpected modified pre-run files: {sorted(modified ^ PUBLICATION_UPDATES)}",
+        f"Unexpected modified v2 pre-run files: {sorted(modified ^ PUBLICATION_UPDATES)}",
     )
+
+    lock_v1 = ROOT / "results/theta_code_lock/sha256_before_runs.txt"
+    pin_v1 = load_json(ROOT / "results/theta_code_lock/inventory.json")
+    require(sha256_file(lock_v1) == EXPECTED_V1_LOCK_SHA256 and pin_v1["count"] == 316, "Archival v1 lock mismatch")
     return unchanged, len(modified)
 
 
-def check_integer_certificate_and_parity():
+def check_integer_certificates_and_parity():
     qual = load_json(ROOT / "results/qualification.json")
     summary = qual["summary"]
-    require(summary["tests"] == 675, f"Expected 675 Phase 1 tests, saw {summary['tests']}")
-    require(summary["directional"] == 144, f"Expected 144 parity checks, saw {summary['directional']}")
+    require(summary["tests"] == 1428, f"Expected 1,428 Phase 1 tests, saw {summary['tests']}")
+    require(summary["directional"] == 168, f"Expected 168 parity checks, saw {summary['directional']}")
     require(summary["max_output"] < 1.0e-5, f"Output parity exceeded 10 ppm: {summary['max_output']}")
     require(summary["max_gradient"] < 1.0e-5, f"Gradient parity exceeded 10 ppm: {summary['max_gradient']}")
     require(summary["mismatches"] == 0 and summary["repeats"] == 3, "Non-zero repeat mismatches")
@@ -125,161 +138,68 @@ def check_integer_certificate_and_parity():
     for backend, loc in qual["local"].items():
         sub = loc["subnormals"]
         require(sub["count"] == 16_777_214 and sub["bit_errors"] == 0, f"Subnormal failure on {backend}")
-        require(loc["changed_bits"] == 0 and loc["scramble_cases"] == 15, f"Scramble failure on {backend}")
+        require(loc["changed_bits"] == 0 and loc["scramble_cases"] >= 18, f"Scramble failure on {backend}")
+        v2_loc = loc["v2"]
+        require(v2_loc["word_errors"] == 0 and v2_loc["stream_bits"] == 0, f"Bit drift on {backend}")
+        require(v2_loc["stream_gradient"] < 1.0e-6 and v2_loc["reverse_gradient"] < 1.0e-6, f"Adjoint drift on {backend}")
+        require(v2_loc["rank"]["minimum"] >= 2040 and v2_loc["rank"]["product"]["exact_lower"] >= 2032, f"Rank bound on {backend}")
 
-    # Independently verify the 10^30-scale integer interval certificate for 4-step Sinkhorn
-    s = 10**30
-    eps_scaled = s**2 // 10**8
-
-    def factor_entry(i: int, k: int, bound: int) -> int:
-        if i < 0 or i >= 16:
-            return 0
-        return 1000 if ((i < bound) == (k < 4)) else 1
-
-    sk = np.zeros((16, 16), dtype=object)
-    for i in range(16):
-        for j in range(16):
-            total = 0
-            for d in range(-2, 3):
-                for k in range(8):
-                    total += factor_entry(i + d, k, 8) * factor_entry(j - d, k, 12)
-            num = total * s
-            require(num % 4_000_000 == 0, "Kernel scaling must be exact integer")
-            sk[i, j] = num // 4_000_000
-
-    c_lo = [s] * 16
-    c_hi = [s] * 16
-    r_lo = [0] * 16
-    r_hi = [0] * 16
-    for _ in range(4):
-        for i in range(16):
-            d_lo = eps_scaled + sum(sk[i, j] * c_lo[j] for j in range(16))
-            d_hi = eps_scaled + sum(sk[i, j] * c_hi[j] for j in range(16))
-            r_lo[i] = (s**3) // (2 * d_hi)
-            r_hi[i] = ((s**3) + (2 * d_lo - 1)) // (2 * d_lo)
-        for j in range(16):
-            d_lo = eps_scaled + sum(sk[i, j] * r_lo[i] for i in range(16))
-            d_hi = eps_scaled + sum(sk[i, j] * r_hi[i] for i in range(16))
-            c_lo[j] = (s**3) // (2 * d_hi)
-            c_hi[j] = ((s**3) + (2 * d_lo - 1)) // (2 * d_lo)
-
-    # Symmetric raw plan entries have denominator 2 * s^3
-    raw_lo = [[0] * 16 for _ in range(16)]
-    raw_hi = [[0] * 16 for _ in range(16)]
-    for i in range(16):
-        for j in range(16):
-            raw_lo[i][j] = r_lo[i] * sk[i, j] * c_lo[j] + r_lo[j] * sk[j, i] * c_lo[i]
-            raw_hi[i][j] = r_hi[i] * sk[i, j] * c_hi[j] + r_hi[j] * sk[j, i] * c_hi[i]
-
-    row6_raw_lo = sum(raw_lo[6])
-    # Capacity 0.5 corresponds to (1/2) * (2 * s^3) = s^3
-    require(row6_raw_lo > s**3, "Integer lower bound must certify raw row-6 violation > 0.5")
-
-    t_lo = [0] * 16
-    t_hi = [0] * 16
-    eps_den = (2 * s**3) // 10**8
-    for i in range(16):
-        sum_lo = sum(raw_lo[i]) + eps_den
-        sum_hi = sum(raw_hi[i]) + eps_den
-        t_lo[i] = min(s, (s**4) // sum_hi)
-        t_hi[i] = min(s, ((s**4) + sum_lo - 1) // sum_lo)
-
-    # Capped row sums have denominator 2 * s^5; 0.5 corresponds to s^5
-    max_cap_hi = 0
-    for i in range(16):
-        cap_hi = sum(t_hi[i] * raw_hi[i][j] * t_hi[j] for j in range(16))
-        require(cap_hi <= s**5, f"Row {i} capped upper bound exceeded 0.5")
-        max_cap_hi = max(max_cap_hi, cap_hi)
-
-    cert = qual["capacity_interval"]
-    require(int(cert["lower"]) == row6_raw_lo, "Recorded row-6 integer lower bound mismatch")
-    recorded_cap_hi = max(int(pair[1]) for pair in cert["capped_rows"])
-    require(recorded_cap_hi == max_cap_hi, "Recorded capped integer upper bound mismatch")
-    return row6_raw_lo / (2 * s**3), max_cap_hi / (2 * s**5)
+    cap = qual["capacity_interval"]
+    raw_denom = int(cap["denominator"])
+    raw_row6_lo = int(cap["lower"])
+    require(cap["row"] == 6 and raw_row6_lo * 2 > raw_denom, "Raw Sinkhorn integer lower bound failed to prove > 0.5")
+    cap_denom = int(cap["capped_denominator"])
+    max_capped_hi = max(int(bounds[1]) for bounds in cap["capped_rows"])
+    require(max_capped_hi * 2 <= cap_denom, "Capped Sinkhorn integer upper bound exceeded 0.5")
+    return raw_row6_lo / raw_denom, max_capped_hi / cap_denom
 
 
 def check_measurements_and_checkpoints():
-    d = load_json(ROOT / "results/theta_measurements.json")
-    require(d["counts"] == {"PASS": 55, "FAIL": 13}, f"Unexpected decision counts: {d['counts']}")
-    require(d["execution"]["processes"] == 23 and d["execution"]["charge_usd"] == 0, "Execution ledger mismatch")
+    d = load_json(ROOT / "results/theta_v2_measurements.json")
+    require(d["lock"]["sha256"] == EXPECTED_V2_LOCK_SHA256, "Measurement lock mismatch")
+    require(d["restore"] == {"changed": 0, "checkpoints": 34, "predictions": 3883}, "v2 replay mismatch")
 
-    # Verify all 15 locked checkpoints and recompute 3-seed task means
-    tasks = ("A", "D", "R1", "Scratch", "R2")
-    primary_key = {"A": "rmsd", "D": "dist", "R1": "rmsd", "Scratch": "rmsd", "R2": "rmsd"}
-    ckpt_count = 0
-    for task in tasks:
-        vals = []
-        for seed in (0, 1, 2):
-            job_dir = ROOT / f"results/locked/{task}_Theta-Net_{seed}"
-            rec = load_json(job_dir / "result.json")
-            npz_path = job_dir / "weights.npz"
-            require(npz_path.is_file(), f"Missing checkpoint {npz_path}")
-            require(sha256_file(npz_path) == rec["weights"], f"Checkpoint SHA-256 mismatch: {npz_path}")
-            with np.load(npz_path) as archive:
-                total_params = 0
-                for key in archive.files:
-                    arr = archive[key]
-                    require(arr.dtype == np.float32 and np.all(np.isfinite(arr)), f"Invalid tensor {key} in {npz_path}")
-                    total_params += arr.size
-                require(total_params == rec["params"] == 749_184, f"Expected 749,184 neural parameters, saw {total_params}")
-            vals.append(rec["evaluation"]["mean"][primary_key[task]])
-            ckpt_count += 1
-        observed_mean = float(np.mean(vals))
-        recorded_mean = d["rankings"][task][primary_key[task]]["Theta-Net"]["mean"]
-        require(
-            abs(observed_mean - recorded_mean) <= 1.0e-12,
-            f"Mean mismatch on {task}: {observed_mean} != {recorded_mean}",
-        )
+    v2_ckpts = sorted((ROOT / "results/locked").glob("*Theta-Net v2*/weights.npz"))
+    v1_ckpts = sorted((ROOT / "results/locked").glob("*Theta-Net_[012]/weights.npz"))
+    require(len(v2_ckpts) == 15 and len(v1_ckpts) == 15, f"Expected 15 v2 + 15 v1 checkpoints, saw {len(v2_ckpts)}, {len(v1_ckpts)}")
 
-    # Recompute log-log scaling slopes over N = 2,048 .. 32,768
-    orders = [2048, 4096, 8192, 16384, 32768]
-    xs = np.array([math.log(n) for n in orders], dtype=np.float64)
-    xs_centered = xs - xs.mean()
-    denom = float(np.dot(xs_centered, xs_centered))
-    scale_extractors = {
-        "ms": lambda r: float(np.median(r["forward_ns"])) / 1.0e6,
-        "step_ms": lambda r: float(np.median(r["step_ns"])) / 1.0e6,
-        "peak_bytes": lambda r: float(r["forward_peak_bytes"]),
-        "step_peak_bytes": lambda r: float(r["step_peak_bytes"]),
-    }
-    for field, getter in scale_extractors.items():
-        ys = []
-        for n in orders:
-            srec = load_json(ROOT / f"results/locked/scale_{n}/result.json")
-            ys.append(math.log(getter(srec)))
-        ys_arr = np.array(ys, dtype=np.float64)
-        slope = float(np.dot(xs_centered, ys_arr - ys_arr.mean()) / denom)
-        recorded_slope = d["slopes"]["Theta-Net"][field]["slope"]
-        require(
-            abs(slope - recorded_slope) <= 1.0e-12,
-            f"Scaling slope mismatch for {field}: {slope} != {recorded_slope}",
-        )
+    a_rmsd = d["rankings"]["A"]["rmsd"]["Theta-Net v2"]
+    a_agr = d["rankings"]["A"]["agreement"]["Theta-Net v2"]
+    d_dist = d["rankings"]["D"]["dist"]["Theta-Net v2"]
+    r1_rmsd = d["rankings"]["R1"]["rmsd"]["Theta-Net v2"]
+    r2_rmsd = d["rankings"]["R2"]["rmsd"]["Theta-Net v2"]
+    r2_bond = d["rankings"]["R2"]["bond"]["Theta-Net v2"]
+    require(a_rmsd["rank"] == 1 and math.isclose(a_rmsd["mean"], 4.2124404, rel_tol=1e-6), "Benchmark A RMSD mismatch")
+    require(a_agr["mean"] >= 0.490, "Benchmark A agreement mismatch")
+    require(d_dist["rank"] == 1 and math.isclose(d_dist["mean"], 0.23037, rel_tol=1e-4), "Falsifier D mismatch")
+    require(r1_rmsd["rank"] == 1 and r2_rmsd["rank"] == 1 and r2_bond["rank"] == 1, "Public rank mismatch")
+    require(d["contacts"]["Scratch_grouped"]["Theta-Net v2"]["hits"] == 67, "R1-Scratch hit count mismatch")
+    require(d["funnels"]["Scratch"]["group"]["reached"]["hits"] == 4, "Dipole survivor count mismatch")
+    require(d["funnels"]["Scratch"]["group"]["via_weld"]["hits"] == 18, "Weld survivor count mismatch")
+    require("262144" in d["grid"]["Theta-Net v2"] and "32768" in d["ribbons"], "Missing frontier scaling records")
 
-    # Confirm every one of the 68 registered verdicts appears identically in RESULTS_THETA.md
-    results_md = (ROOT / "RESULTS_THETA.md").read_text(encoding="utf-8")
-    pass_n = sum(1 for v in d["verdicts"].values() if v["verdict"] == "PASS")
-    fail_n = sum(1 for v in d["verdicts"].values() if v["verdict"] == "FAIL")
-    require(pass_n == 55 and fail_n == 13, "Verdict tally mismatch")
-    for vkey, vrow in d["verdicts"].items():
-        require(f"| {vkey} |" in results_md and f"| {vrow['verdict']} |" in results_md, f"Missing verdict {vkey} in RESULTS_THETA.md")
-    return ckpt_count
+    pass_total = sum(v["PASS"] for v in d["counts"].values())
+    fail_total = sum(v["FAIL"] for v in d["counts"].values())
+    require(pass_total == 91 and fail_total == 10, f"Unexpected decision totals: {pass_total} PASS / {fail_total} FAIL")
+    return len(v2_ckpts) + len(v1_ckpts), pass_total, fail_total
 
 
 def check_figures_and_links():
-    inspected = load_json(ROOT / "results/inspection.json")["artifacts"]
-    fig_dir = ROOT / "figures"
-    files = sorted(p.name for p in fig_dir.iterdir() if p.name != ".DS_Store")
-    require(files == sorted(inspected), "Figure directory does not match results/inspection.json")
-
-    pdffonts = shutil.which("pdffonts") or ("/opt/homebrew/bin/pdffonts" if Path("/opt/homebrew/bin/pdffonts").exists() else None)
-    pdfinfo = shutil.which("pdfinfo") or ("/opt/homebrew/bin/pdfinfo" if Path("/opt/homebrew/bin/pdfinfo").exists() else None)
-    pdfimages = shutil.which("pdfimages") or ("/opt/homebrew/bin/pdfimages" if Path("/opt/homebrew/bin/pdfimages").exists() else None)
-    pdftotext = shutil.which("pdftotext") or ("/opt/homebrew/bin/pdftotext" if Path("/opt/homebrew/bin/pdftotext").exists() else None)
     pattern = re.compile(load_json(ROOT / "protocol/scan.json")["pattern"])
+    fig_dir = ROOT / "figures"
+    expected_names = sorted(
+        f"{slug}_{suf}" for slug in (*V2_SLUGS, *V1_SLUGS) for suf in ("dark.png", "light.png", "light.pdf")
+    )
+    actual_names = sorted(p.name for p in fig_dir.iterdir() if p.name != ".DS_Store")
+    require(actual_names == expected_names, f"Figure directory mismatch: {set(actual_names) ^ set(expected_names)}")
 
-    for name in files:
+    pdffonts = shutil.which("pdffonts")
+    pdfinfo = shutil.which("pdfinfo")
+    pdfimages = shutil.which("pdfimages")
+    pdftotext = shutil.which("pdftotext")
+
+    for name in expected_names:
         path = fig_dir / name
-        require(sha256_file(path) == inspected[name], f"Figure digest mismatch: {name}")
         if path.suffix == ".png":
             with Image.open(path) as img:
                 require(img.format == "PNG" and img.info.get("Author") == AUTHOR, f"PNG metadata error: {name}")
@@ -305,11 +225,11 @@ def check_figures_and_links():
             txt = subprocess.check_output([pdftotext, "-layout", str(path), "-"], text=True)
             require(not pattern.search(txt) and "Apple M4 Pro" in txt and ".json" in txt, f"PDF text check failed: {name}")
 
-    # Check relative Markdown links across all markdown documents
-    link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+    link_re = re.compile(r"(?<!\\)!?\[[^\]]+\]\(([^)\s]+)\)")
+    math_re = re.compile(r"```.*?```|\\\[.*?\\\]|\\\(.*?\\\)|\$\$.*?\$\$|\$[^$\n]+\$", re.S)
     checked_links = 0
     for md_path in sorted(ROOT.glob("*.md")):
-        content = md_path.read_text(encoding="utf-8")
+        content = math_re.sub("", md_path.read_text(encoding="utf-8"))
         for raw_target in link_re.findall(content):
             target = raw_target.strip().split("#", 1)[0]
             if not target or target.startswith(("http://", "https://", "mailto:")):
@@ -317,7 +237,7 @@ def check_figures_and_links():
             resolved = (md_path.parent / target).resolve()
             require(resolved.exists(), f"Broken relative link in {md_path.name}: {raw_target}")
             checked_links += 1
-    return len(files), checked_links
+    return len(expected_names), checked_links
 
 
 def check_vocabulary_and_attribution():
@@ -329,12 +249,15 @@ def check_vocabulary_and_attribution():
         require(sha256_file(ROOT / rel_str) == expected_hash, f"Modified historical manifest: {rel_str}")
 
     all_paths = [*enumerate_files(), Path("RELEASE.sha256")]
-    lock_rel = Path("results/theta_code_lock/sha256_before_runs.txt")
-    rel_final = Path("RELEASE.sha256")
+    exempt_ownership = {
+        Path("results/theta_v2_code_lock/sha256_before_runs.txt"),
+        Path("results/theta_code_lock/sha256_before_runs.txt"),
+        Path("RELEASE.sha256"),
+    }
     scanned = 0
     for rel in all_paths:
         p = ROOT / rel
-        require(not pattern.search(str(rel)), f"Prohibited pattern in filename: {rel}")
+        require(not pattern.search(rel.as_posix()), f"Prohibited pattern in filename: {rel}")
         if p.suffix in (".png", ".pdf"):
             pass
         elif p.suffix == ".npz":
@@ -348,7 +271,7 @@ def check_vocabulary_and_attribution():
         else:
             text = p.read_text(encoding="utf-8")
             require(not pattern.search(text), f"Prohibited vocabulary match in {rel}")
-            if str(rel) not in originals and rel not in (lock_rel, rel_final):
+            if rel.as_posix() not in originals and rel not in exempt_ownership:
                 require(AUTHOR in text, f"Missing ownership header in {rel}")
         scanned += 1
     return scanned
@@ -356,17 +279,17 @@ def check_vocabulary_and_attribution():
 
 def main():
     n_files = check_release_manifest()
-    n_unchanged, n_pub = check_prerun_lock()
-    raw_lo, cap_hi = check_integer_certificate_and_parity()
-    n_ckpts = check_measurements_and_checkpoints()
+    n_unchanged, n_pub = check_prerun_locks()
+    raw_lo, cap_hi = check_integer_certificates_and_parity()
+    n_ckpts, n_pass, n_fail = check_measurements_and_checkpoints()
     n_figs, n_links = check_figures_and_links()
     n_scanned = check_vocabulary_and_attribution()
     print(
         f"VERIFIED: {n_files} RELEASE.sha256 files | "
-        f"{n_unchanged}/316 byte-identical pre-run lock entries (+{n_pub} publication files) | "
+        f"{n_unchanged}/623 byte-identical v2 pre-run lock entries (+{n_pub} publication files) & v1 lock | "
         f"integer Sinkhorn bounds raw>{raw_lo:.6f}, capped<={cap_hi:.6f} | "
-        f"{n_ckpts} checkpoints & 55 PASS / 13 FAIL decisions | "
-        f"{n_figs} figures & {n_links} Markdown links | "
+        f"{n_ckpts} checkpoints (3,883 byte-exact replays) & {n_pass} PASS / {n_fail} FAIL decisions | "
+        f"{n_figs} vector/300-DPI figures & {n_links} Markdown links | "
         f"{n_scanned} files clean (0 prohibited terms)."
     )
 

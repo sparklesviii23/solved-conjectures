@@ -1,713 +1,535 @@
-# Θ-Net research record
+# Θ-Net v2 experimental record
+
+## Frozen verification failure
+
+The frozen command `./verify_release.py --replay` fails at line 317 of
+`scripts/negatives.py`. All 188 altered records were rejected. The 188 labels
+contain 187 distinct strings. Lines 179 and 304 both use `Wrong graph order`.
+The first changes `n` to 16,000. The second changes `rank.graph.order` to 16,384.
+The required equality of label counts is false. See `results/frozen_verifier.json`.
+
+The frozen sources and the 34 execution records are unchanged. The separate
+post-run command `./verify_evidence.py --replay` checks the evidence inventory.
+It records the failure, compares the full rejection sequence with the declared
+cases, and runs the remaining replay and publication checks. The command does
+not certify a successful frozen release. The evidence inventory includes this
+additional reporting program. The pre-run inventory excludes it.
 
 (c) 2026 Vlad-Andrei Pomirleanu
 
-## Goal and scope
+## Scope and host
 
-Measure whether an oriented two-scale chain model recovers long-range contacts while a shared spectral solver reduces A error. Preserve the D certificate, local numerical reproducibility and the one-process memory bound.
+The target is a two-level reversible pair operator on the local Apple M4 Pro with 25,769,803,776 bytes of unified memory. FP32 is the model precision. An exclusive file lock serializes numerical work. A Python audit hook rejects network calls. The archive reader cuts each development stream before the held-out records. For R2 it seeks past the held-out prefix and supplies only schema constants. Raw archive digests require no decoding.
 
-Each development record uses training or validation observations. A registered checksum permits verification of the full file. No development trial is a held-out result. Changes to the implementation invalidate the use of earlier timings as final benchmarks. Earlier records include the program digest at collection. Later records use the digest at startup.
+The directory contained a partial implementation at the start of this continuation. Its original receipt in `results/start.json` matched a new bytewise check. The first six inventory lengths are 663, 487, 158, 809, 190 and 358. The two Θ-Net source and publication lengths are 316 and 400. The separate Scratch archive digest is checked explicitly. The source and release pins are in `scripts/protect.py`. The external charge is USD 0.00.
 
-## Complete development chronology
+## Development observations
 
-| Receipt | Observation | Decision or interpretation |
-| --- | --- | --- |
-| [elastic](results/development/elastic.json) | 150 diagnostic cells. | Screened the elastic prior and covariance powers on A. The shape score suggested a separate radius fit. |
-| [radius](results/development/radius.json) | 30 records or split tables. | Compared radius models by length class. The selected rule uses three training coefficients and covariance power 0.625. |
-| [spectral01](results/development/spectral01.json) | 1,750 of 3,500 steps. RMSD 4.213808. Agreement 0.493372. | The first low-rank flow improved the A baseline estimate. Subsequent arithmetic tests found sensitivity in the backward pass. |
-| [a600_01](results/development/a600_01.json) | 3,162 of 21,058 steps. RMSD 4.211046. Agreement 0.492532. | The early agreement checkpoint led the final update. The first implementation failed the precision screen. |
-| [audit01](results/development/audit01.json) | 126 task and input combinations. | A direct self-affinity at zero lag was null. The observed mode rank lost one direction. |
-| [parity01](results/development/parity01.json) | 46 of 144 directions failed. Output 6.3604098e-05. Gradient 0.00058141385. | The first force and spectral implementation failed the fitted derivative tolerance. |
-| [parity02](results/development/parity02.json) | 46 of 144 directions failed. Output 0.00012326124. Gradient 0.0003550997. | A scalar shift preserved the spectral subspace. This change alone was insufficient. |
-| [spectral_issue](results/development/spectral_issue.json) | 12 records or split tables. | Separated the operator, block powers, alignment and force errors. Near-zero displacements and weak subspace directions amplified FP32 differences. |
-| [chain_metric01](results/development/chain_metric01.json) | 9 settings. 0 updates per fit. | An unrestricted duplex field constrained too many weak spans. It degraded the scaffold. |
-| [parity03](results/development/parity03.json) | 6 of 144 directions failed. Output 5.1741467e-06. Gradient 1.5059969e-05. | Bounded the force ratio and composed the proper frame analytically. Some comparisons still exceeded the threshold. |
-| [chain_reference](results/development/chain_reference.json) | 1 settings. Stored updates per fit. | Restored the three preceding states on the permitted observations. Training scores are in sample. They cannot replace held-fold controls. |
-| [parity04](results/development/parity04.json) | 16 of 144 directions failed. Output 4.1268442e-06. Gradient 7.3173683e-05. | Reduced duplex pressure. A low-temperature sheet mixture retained unstable derivatives. |
-| [parity05](results/development/parity05.json) | 4 of 144 directions failed. Output 4.4406567e-06. Gradient 1.1520771e-05. | Used a discrete energy minimizer in both modes. Normalized the long support. Residual errors still crossed the limit. |
-| [spectral02](results/development/spectral02.json) | 2,100 of 2,100 steps. RMSD 4.182670. Agreement 0.493842. | Tested a bounded distance ratio and a smaller spectral blend. The results motivated the longer clock check. |
-| [audit02](results/development/audit02.json) | 126 task and input combinations. | Substituted the local occupancy variance and a conditional fluctuation. Recomputed all ranks, timing and shift diagnostics. |
-| [chain_metric02](results/development/chain_metric02.json) | 9 settings. 0 updates per fit. | Reserved a single duplex valence in supported runs. Compared bridge lengths, stack sizes, face weights and orientation. |
-| [parity06](results/development/parity06.json) | 4 of 144 directions failed. Output 6.8179429e-06. Gradient 1.3727612e-05. | Reduced the blend and adjusted the tether. The bias reduction still exceeded the limit. |
-| [chain_cv01](results/development/chain_cv01.json) | 1 settings. 320 updates per fit. | Fitted each of five complementary folds and one full training set for each task. Saved states for paired parameter changes. |
-| [parity07](results/development/parity07.json) | 0 of 144 directions failed. Output 6.8179429e-06. Gradient 4.8555544e-06. | Reduced the broadcast adjoint in a fixed order on a 30-bit grid. This two-repeat screen preceded the three-repeat qualification. |
-| [distance01](results/development/distance01.json) | 2 records or split tables. | Checked alternative D shrinkage strengths. The validation difference was small and the training order differed. Retain the registered coefficient. |
-| [chain_barrier01](results/development/chain_barrier01.json) | 14 settings. 320 updates per fit. | A long-tailed repulsion displaced too many unsupported pairs. The term was rejected. |
-| [chain_energy01](results/development/chain_energy01.json) | 18 settings. 320 updates per fit. | Varied the two Ising coefficients, recruitment threshold, sheet binding and compliance. High binding often increased false calls. |
-| [chain_barrier02](results/development/chain_barrier02.json) | 14 settings. 320 updates per fit. | Restricted repulsion to a compact interval and tested centroid weights. Long-range precision and the number of short calls traded off. |
-| [chain_cv02](results/development/chain_cv02.json) | 8 settings. 320 updates per fit. | Fixed-state checks removed each geometry component separately. Some removals improved one stratum. No component has a universal empirical dominance claim. |
-| [scale01](results/development/scale01.json) | Forward 672.819 ms. Step 2610.741 ms. Peak 8.2307 GB. | Tested the largest order with a full supervised step. The result is a memory preflight only. |
-| [a600_02](results/development/a600_02.json) | 3,002 of 20,472 steps. RMSD 4.167272. Agreement 0.494421. | The revised blend used 0.03 and the tether used 0.29. The fixed-weight zero-blend control had lower RMSD and lower agreement. |
-| [chain_pressure01](results/development/chain_pressure01.json) | 20 settings. 320 updates per fit. | Crossed clearance, force, log-odds slope and orientation controls on fixed states. |
-| [chain_sigmaCV](results/development/chain_sigmaCV.json) | 1 settings. 320 updates per fit. | Fitted a separate matched Σ-Net control on each permitted training complement. Official historical rows remain unchanged. |
-| [phasecheck01](results/development/phasecheck01.json) | MLX CPU exceeded the projection tolerance by 0.00000009944. One polar correction retained the original threshold. | The full record gives the numerical checks. |
-| [phasecheck02](results/development/phasecheck02.json) | All three suites passed. Three repeats matched. Maximum output and gradient errors were 0.000005861043 and 0.000004437205. | The full record gives the numerical checks. |
-| [chain_cv03](results/development/chain_cv03.json) | 1 settings. 800 updates per fit. | Increased the fit to 800 updates. The strongest pressure eliminated the few short Scratch hits. |
-| [chain_balance01](results/development/chain_balance01.json) | 31 settings. 800 updates per fit. | Reused the 800-update states for the pressure and centroid grid. A compact, weaker penalty retained short contacts in both tasks. |
-| [chain_sigma800](results/development/chain_sigma800.json) | 1 settings. 800 updates per fit. | Repeated the matched control with 800 updates, identical folds, deterministic sampling and fold-only calibration. |
-| [sheet_precision](results/development/sheet_precision.json) | Direct evaluation on Metal detected a one-bit background change on the independent patch. Sheet-specific reductions restored exact equality. All original tolerances remained in force. | Independent dyadic scales removed a one-bit background dependence on other sheet forces. |
-| [orientation01](results/development/orientation01.json) | 2 state families. 72 orientation settings. | Evaluated the two proper charts separately for each input at both fit lengths. The initial distortion margin could cause a second preference for the same sign. |
-| [orientation60](results/development/orientation60.json) | Complete measurements in the linked record. | Measured both possible chart outcomes at the selected timed states. A repeated input changed the entry-weighted reflection diagnostic. |
-| [rehearsal02](results/development/rehearsal02.json) | 90 rejected faults. 771 restored predictions. | Recomputed every development score and restored the selected state. Integer division removed a rounding error in the development budget check. |
-| [orientation02](results/development/orientation02.json) | Downweight the centroid vote. A repeated input with twelve realizations changed the validation fraction by twelve entries. Retain the distinct-input counts. | Compared the two sign decisions on the stored charts and retained the small centroid weight. |
-| [chain_cv04](results/development/chain_cv04.json) | 1 settings. 800 updates per fit. | Repeated the 800-update grouped comparison with a smaller centroid term, separate sheet exponents and compact pressure. |
-| [rehearsal03](results/development/rehearsal03.json) | 105 rejected faults. 771 restored predictions. | Repeated each validation trial with the final chart and verified the criterion at every saved state. |
-| [phasecheck03](results/development/phasecheck03.json) | All 672 tests passed. The initialized R1 polarity error between the CPU paths reached 1.17759661e-5. Subtraction of two mean square costs lost precision. Factor the difference before reduction and keep the original limit. | The full record gives the numerical checks. |
-| [phasecheck04](results/development/phasecheck04.json) | All 675 tests passed. Factored orientation costs preserved the local margin. All 144 comparison directions passed. Maximum output error was 5.86104211e-6. Maximum parameter-gradient error was 4.70481097e-6. Three repeats had zero byte differences. | The full record gives the numerical checks. |
-| [chain_cv05](results/development/chain_cv05.json) | 8 settings. 800 updates per fit. | Repeated the grouped 800-update comparison with factored orientation differences and eight fixed-state conditions. |
-| [a600_03](results/development/a600_03.json) | 3,207 of 21,376 steps. RMSD 4.172587. Agreement 0.493144. | Repeated the complete training clock with the corrected Householder frame. |
-| [scale02](results/development/scale02.json) | Forward 632.649 ms. Step 2444.893 ms. Peak 8.2307 GB. | Repeated the largest-order preflight on the final model. The registered schedule uses an independent clock. |
+Numbers in this section are exploratory. Use the enrolled measurements for decisions. Timings use synchronization before and after each operation.
 
-Development logs for incomplete unit checks remain outside the enrolled outputs. The chronology includes the numerical failures, corrections and successive screens. A measurement at a fixed state gives a conditional difference. A change to a fitting parameter requires a new state for confirmation.
+1. Direct Schur subtraction does not imply orthogonality. For one block and one scalar, three nonzero real factors cannot be mutually orthogonal. The implementation removes the remaining local component along the restricted global action. A two-column least-squares fit then makes the exact active residual orthogonal to both factors. Each fitted amplitude is constant over a channel. Disjoint leaf supports preserve the first orthogonality after fitting.
+2. At order 32,768 the first native graph preparation used 12.7 to 15.0 ms after warmup. The eight pivots matched a normalized double-precision reference. The spectral filter uses three applications of a tridiagonal inverse with an eight-column Woodbury correction. The trajectory depends on the observations only.
+3. At order 8,192 the first 32-slot forward used 167.6 ms. The full step used 775.1 ms and 2.71 GB of active memory. The modified large-order quotient uses 16 slots. A stored anchor carries distinct row and column features. Each direction has four channels for a triangle operand. A residual slot has an explicit transpose partner.
+4. An attempted eager evaluation inside one outer differentiation trace retained the intermediates. The memory monitor stopped this experiment. A separate tape now evaluates the interfaces and calls a local vector-Jacobian product per tile. The first 32,768-row step used 1.998 GB. The time was 1,420 ms. A fused pair of integer shears then reduced that time to 1,064 ms. The fused operation uses eight slot vectors per SIMD group and reverses the word sequence in registers.
+5. The first 64-row tile comparison failed. The reduction over 2,496 bank columns and the 160-column shape projection used different reduction trees at small row counts. Separate 64-column bank products and separate node and summary projections removed this difference. At order 4,160 all seven output fields had zero changed bits with tiles of 64, 2,048 and 4,096 rows. The maximum relative parameter-gradient difference was 5.16 × 10⁻⁷ in this development check.
 
-## Spectral initialization and checkpoint selection
+6. The first large graph sweep used 5.216 GB of active memory for one 131,072-row Adam step. A 262,144-row forward used 6.414 GB. Both values are development observations. They predate the final endpoint calculation. A large-order graph stores every residual edge in both directions. The row adjoint uses the reciprocal edge and a separate reduction for repeated anchors.
+7. For 2,048 rows, three pairs of planted operators gave a relative product-error ratio between 9.1 and 10.3. The same support served both methods. A separate missing-entry witness gives different dense products from identical sampled data. No uniform error ratio follows for unobserved completions.
+8. The 210 s A pilot with tether 0.20 and decay 0.02 reached validation RMSD 4.17623 and agreement 0.49451 at 3,380 steps. At 15,637 steps those values were 4.40078 and 0.47806. A check at the end of the budget alone would miss the earlier optimum. The R2 pilot gave 1.17244 Å and 0.014537 Å at 32 bond steps. The states are fixed during a geometric intervention. See `results/development/a210c1.json` and `results/development/r2grid1.json`.
+9. The 900-update R1 training folds gave 7.9% short-chain reflections for a gap of at most two sites, against 34.9% for adjacent ends only. The corresponding RMSD values were 17.095 and 17.705 Å. At medium order the extended seam reduced neither validation RMSD nor reflection frequency. Initial short-chain recruitment reached 14 of 40 true patch members in the final coordinates. The validation partition contained only medium chains and had no true patch members in this run.
 
-The covariance fit estimates a shape and a separate norm. The norm parameters use only training observations. The held validation score controls checkpoint choice. The final update is included for each full clock.
+10. The shared-endpoint witness exposed a residual error. Applying relief only to candidates left ordinary background forces on both moving arcs. The largest distance was 7.573 Å for a required value below 7.5 Å in the original regression test. The active hinge now attenuates all unsupported background springs in the width-three corridor. Bond, stack and weld springs retain their strength. The witness then passed. The transport uses one contact column per patch and a common drive coefficient of 0.82.
+11. In the first CPU comparison, the bank modulation changed at tile boundaries. The number of leaves changed the multiplication algorithm. One leaf per CPU bank evaluation fixed the primal mismatch. The MLX CPU reduction of 260 partial parameter products then gave a maximum relative difference of 1.26423 × 10⁻⁶. A balanced reduction of consecutive blocks gave 5.103 × 10⁻⁷. The corresponding PyTorch CPU comparison gave 3.552 × 10⁻⁷. The CPU reference no longer requests early evaluation within an outer derivative trace. That request had caused a memory stop in one development run.
+12. For the 4,160-site Metal witness, the seven forward fields and the loss had identical bytes. The maximum relative gradient error was 3.872 × 10⁻⁷. This check uses the entire row path, including the two local metric corrections. Eager evaluation within each geometry derivative increased the 32,768-site step peak to 5.99 GB. Deferring the geometry kernels and evaluating at the interface reduced this peak to 1.71 GB. The two measured step times were 753 and 762 ms.
+13. An unregularized A fit selected 3,780 updates at 48.04 s of its 96 s budget. RMSD was 4.16909 with agreement 0.49444. The schedule for a 600 s cosine horizon gave 4.33979 at 96 s. A second fit with decay 0.04, tether 0.16 and spectral blend 0.045 selected 2,568 updates at 36.01 s. The selected RMSD was 4.16748 with agreement 0.49489. Neither fit supports a claim that decay alone prevents late drift. The sampling rule includes the earlier transient in the set of possible validation checkpoints.
+14. In the initial three-backend probe, four of 168 directional comparisons exceeded 10⁻⁵. The largest discrepancy was 1.1010 × 10⁻⁵ for the metric input projection of the 256-site A case. Replacing the thin QR alone did not remove the discrepancy. In the subsequent calibrated configuration all 168 comparisons passed with a maximum of 6.152 × 10⁻⁶. This probe uses one evaluation per backend. The full qualification uses three.
+15. A free-arc constraint before scaffold orientation increased agreement but frequently changed the sign decision. An eight-step projected stress correction after orientation gave 35 hits from 1,120 calls on the short R1 folds. The uniform expectation was 4.41 hits. It retained 18 hits in imposed patches. The projection preserves rigid cylinder distances. The validation agreement changed from 0.3770 to 0.4001. The validation RMSD increased from 25.78 to 26.34 Å. The records are `arc1.json` and `contour01.json` in the development directory.
 
-| Study | Elapsed (s) | Update | Validation RMSD | Agreement | Selected |
-| --- | --- | --- | --- | --- | --- |
-| spectral01 | — | 0 | 4.4344176 | 0.4796360 |  |
-| spectral01 | — | 875 | 4.2147907 | 0.4882681 |  |
-| spectral01 | — | 1,750 | 4.2138085 | 0.4933716 | Yes |
-| spectral01 | — | 2,625 | 4.2272538 | 0.4932829 |  |
-| spectral01 | — | 3,500 | 4.2511765 | 0.4918903 |  |
-| a600_01 | 90.012 | 3,162 | 4.2110456 | 0.4925319 | Yes |
-| a600_01 | 180.033 | 6,328 | 4.3048190 | 0.4896406 |  |
-| a600_01 | 270.059 | 9,513 | 4.3709754 | 0.4857930 |  |
-| a600_01 | 360.076 | 12,688 | 4.3957193 | 0.4862325 |  |
-| a600_01 | 450.083 | 15,836 | 4.4129419 | 0.4856806 |  |
-| a600_01 | 540.099 | 19,029 | 4.4267811 | 0.4854605 |  |
-| a600_01 | 600.010 | 21,058 | 4.4315063 | 0.4854647 |  |
-| spectral02 | — | 0 | 4.2730195 | 0.4713492 |  |
-| spectral02 | — | 525 | 4.2080800 | 0.4897717 |  |
-| spectral02 | — | 1,050 | 4.1816842 | 0.4906488 |  |
-| spectral02 | — | 1,575 | 4.1706577 | 0.4927115 |  |
-| spectral02 | — | 2,100 | 4.1826702 | 0.4938420 | Yes |
-| a600_02 | 90.010 | 3,002 | 4.1672725 | 0.4944210 | Yes |
-| a600_02 | 180.026 | 6,017 | 4.2045650 | 0.4909973 |  |
-| a600_02 | 270.087 | 9,068 | 4.3285351 | 0.4842592 |  |
-| a600_02 | 360.096 | 12,151 | 4.3688454 | 0.4820183 |  |
-| a600_02 | 450.110 | 15,289 | 4.3755775 | 0.4801162 |  |
-| a600_02 | 540.140 | 18,416 | 4.3845900 | 0.4803993 |  |
-| a600_02 | 600.019 | 20,472 | 4.3906867 | 0.4800191 |  |
-| a600_03 | 90.004 | 3,207 | 4.1725867 | 0.4931442 | Yes |
-| a600_03 | 180.020 | 6,436 | 4.2579494 | 0.4873712 |  |
-| a600_03 | 270.050 | 9,657 | 4.3768401 | 0.4830403 |  |
-| a600_03 | 360.057 | 12,872 | 4.4172682 | 0.4800967 |  |
-| a600_03 | 450.072 | 16,103 | 4.4306474 | 0.4781273 |  |
-| a600_03 | 540.085 | 19,274 | 4.4365427 | 0.4779490 |  |
-| a600_03 | 600.008 | 21,376 | 4.4370659 | 0.4777811 |  |
+16. The median R2 distances of 25 sufficiently sampled bond classes were computed on training examples only. A 0.35 blend with the predicted metric gave a validation RMSD of 1.17757 Å and bond MAE of 0.011227 Å after 60 seconds. The record is `r2blend1.json`. Counts and lengths are reproducible from `scripts/bond_control.py`.
+17. A screened A contour correction increased validation agreement for both stored training states in `spans1.json`. A four-step correction raised the derivative discrepancy to 1.72 × 10⁻⁴ at order 256. A soft radius of 0.8 in both numerator and denominator preserves the zero-stress radius and reduces the local derivative. Three such corrections passed the 168-direction probe in `diag04.json`. The two subsequent pilot selections had RMSD 4.21506 and 4.21889 with agreement 0.49904 and 0.49689. Both trajectories had later drift.
+18. The first complete qualification rehearsal passed all 840 unit cases. Repeat signatures then differed in the Metal node, residual and endpoint gradients at five orders and input combinations. The cause was a repeated-index broadcast of leaf endpoints. A single gather per leaf followed by a fixed reduction over its sites removed the discrepancy. In an independent development check all 336 R1 and 348 R1-Scratch validation predictions replayed exactly. The same check rejected 137 corruptions. See `rehearse01.json`. These measurements precede enrollment.
 
-The following fixed-weight interventions use each clock's selected state. The same coefficient can be present at more than one grid position. Identical settings appear once.
+19. The local grammar preserves the comparison ordering with a bounded integer predecessor index. Six finite controls match the full probability band, open marginal, long-range probabilities, mate table and both log normalizers byte for byte. The cases include a periodic word and a 32,768-site boundary ladder. A second check reconstructs the final ribbon feature basis before global pivot selection. The initial prototype selected pivots before writing the last eight cut and site coordinates.
+20. In the 120 s D fit, the original twelve-step projection gave validation error 0.2327156. The same fitted state with 64 overrelaxed steps gave 0.2311893. The projection relaxation was 1.65. The maximum directional gradient differences were below 4 × 10⁻⁶ in the focused check for both weight states. The development table is `stress1.json`.
+21. The A time multiplier used a positive floor plus an inverse cubic transition. Over 180 s with a 600 s horizon the first candidate with transition time 39 s reached RMSD 4.33418 at 156.11 s. A second candidate with transition time 13.8 s reached 4.24115 at 156.11 s. The selected checkpoints occurred earlier in both runs. The stronger reduction reduced drift. It did not remove the need for a validation criterion. See `a180calm.json` and `a180calm2.json`.
+22. On the fixed 900-update states the conditional exponential family increased short R1 true plaque members from 40 to 62 and surviving imposed hits from 18 to 30. The same trial increased surviving hits on medium Scratch folds from 10 to 22. The short and medium strata use disjoint group identifiers. The training sample for one fold excludes both that fold and validation. The validation results differ from the fold estimates. In particular the first intensity fit retained one true Scratch validation hit and no true R1 validation hit inside an imposed plaque. The records are `contacts1.json`, `sheets1.json` and `fusion1.json`.
+23. A free fit to all measured within-stem spans overemphasized rare long offsets on Scratch. It reached its lower pitch bound. The bounded fit uses up to four same-strand steps and up to two offsets between antiparallel strands. On R1 the short-fold agreement increased from 0.4234 to 0.4829. The corresponding reflection fraction increased from 0.079 to 0.222. The geometry and the sign rule therefore require a joint check. The records are `shape1.json`, `shape2.json`, `shapehelix1.json` and `shapehelix2.json`.
 
-| Study | Blend | Tether | RMSD | Agreement |
-| --- | --- | --- | --- | --- |
-| a600_01 | 0.000 | 0.000 | 4.2545795 | 0.4985812 |
-| a600_01 | 0.000 | 0.160 | 4.2135542 | 0.4940337 |
-| a600_01 | 0.000 | 0.260 | 4.1960628 | 0.4906563 |
-| a600_01 | 0.000 | 0.330 | 4.1866537 | 0.4878516 |
-| a600_01 | 0.030 | 0.000 | 4.2611970 | 0.4998398 |
-| a600_01 | 0.030 | 0.160 | 4.2204122 | 0.4951200 |
-| a600_01 | 0.030 | 0.260 | 4.2029149 | 0.4917508 |
-| a600_01 | 0.030 | 0.330 | 4.1934396 | 0.4891410 |
-| a600_01 | 0.060 | 0.000 | 4.2695531 | 0.5006390 |
-| a600_01 | 0.060 | 0.160 | 4.2287558 | 0.4959003 |
-| a600_01 | 0.060 | 0.260 | 4.2110456 | 0.4925319 |
-| a600_01 | 0.060 | 0.330 | 4.2013792 | 0.4900100 |
-| a600_01 | 0.120 | 0.000 | 4.2885016 | 0.5011638 |
-| a600_01 | 0.120 | 0.160 | 4.2478081 | 0.4968986 |
-| a600_01 | 0.120 | 0.260 | 4.2297960 | 0.4935454 |
-| a600_01 | 0.120 | 0.330 | 4.2198067 | 0.4910235 |
-| a600_02 | 0.000 | 0.000 | 4.2476910 | 0.4965610 |
-| a600_02 | 0.000 | 0.160 | 4.1886596 | 0.4961523 |
-| a600_02 | 0.000 | 0.290 | 4.1553689 | 0.4938035 |
-| a600_02 | 0.000 | 0.330 | 4.1471996 | 0.4926296 |
-| a600_02 | 0.030 | 0.000 | 4.2618877 | 0.4968467 |
-| a600_02 | 0.030 | 0.160 | 4.2015692 | 0.4968252 |
-| a600_02 | 0.030 | 0.290 | 4.1672725 | 0.4944210 |
-| a600_02 | 0.030 | 0.330 | 4.1588026 | 0.4935762 |
-| a600_02 | 0.120 | 0.000 | 4.3069138 | 0.4971137 |
-| a600_02 | 0.120 | 0.160 | 4.2433474 | 0.4976392 |
-| a600_02 | 0.120 | 0.290 | 4.2064355 | 0.4962569 |
-| a600_02 | 0.120 | 0.330 | 4.1971738 | 0.4954334 |
-| a600_03 | 0.000 | 0.000 | 4.2483794 | 0.4962567 |
-| a600_03 | 0.000 | 0.160 | 4.1924280 | 0.4952578 |
-| a600_03 | 0.000 | 0.290 | 4.1607552 | 0.4924589 |
-| a600_03 | 0.000 | 0.330 | 4.1529686 | 0.4913768 |
-| a600_03 | 0.015 | 0.000 | 4.2552439 | 0.4963170 |
-| a600_03 | 0.015 | 0.160 | 4.1986867 | 0.4954607 |
-| a600_03 | 0.015 | 0.290 | 4.1665356 | 0.4927974 |
-| a600_03 | 0.015 | 0.330 | 4.1586056 | 0.4917818 |
-| a600_03 | 0.030 | 0.000 | 4.2623252 | 0.4964292 |
-| a600_03 | 0.030 | 0.160 | 4.2051943 | 0.4958376 |
-| a600_03 | 0.030 | 0.290 | 4.1725867 | 0.4931442 |
-| a600_03 | 0.030 | 0.330 | 4.1645191 | 0.4922072 |
-| a600_03 | 0.120 | 0.000 | 4.3064709 | 0.4966804 |
-| a600_03 | 0.120 | 0.160 | 4.2464337 | 0.4967639 |
-| a600_03 | 0.120 | 0.290 | 4.2114411 | 0.4948497 |
-| a600_03 | 0.120 | 0.330 | 4.2026448 | 0.4939486 |
+24. The 1,200-update training-fold comparison used 12 independent fits. The state for a held-out training fold excluded both that fold and validation. The validation state used all training groups. On the short R1 folds, the 27-column control retained 12 true imposed pairs. The dipole retained 23. The two-level fit produced 36 total hits against 5.52 expected hits. On R1 validation the 38 total hits included no surviving recruited member. This was a transfer failure. The data are in `cv1200b.json`.
+25. The initial fitted geometry gave a reflection fraction of 0.7931 on Scratch validation. A half interpolation of the reference and fitted screw parameters before projection reduced this value to 0.0690. The comparison used the final fitted shape for the local star tests. On short R1 folds the same intervention gave a reflection fraction of 0.1746 and agreement of 0.4756. The intervention held the original fitted intensity and each weight state fixed. See `gauge1.json`.
+26. The original complete training groups had few short examples with fewer than three stems. A secondary experiment cut 279 distinct R1 and 113 distinct Scratch windows from training groups. Every input had a unique word at the selected length in its training partition. The window inherited its parent fold. In the 65 R1 windows with one or two stems, the initial model reached agreement 0.5231 and a reflection fraction 0.3729. The low stem count disables the far vote. It does not resolve global handedness. See `frag1.json`.
+27. With intensity fitted again for the half-interpolated scaffold, sixteen contour iterations at ridge 0.20 and translation multiplier 0.76 gave short-fold R1 agreement 0.4844, reflection fraction 0.1905 and proper RMSD 17.067 Å. A stronger contraction raised agreement and increased RMSD. The shortest R1 training word had 53 symbols. Fold and independent validation errors have different length distributions. See `arc2.json`.
+28. The seam comparison fixed the fit and changed only the junction rules. On the short R1 folds a two-position bridge with asymmetric bulges reduced the RMSD relative to a unit gap. In the medium R1 stratum, that larger bridge increased the reflection count. On the Scratch validation set this family produced no true weld hit. See `weld2.json`.
 
-### Shrinkage for D
+29. The next comparison recorded every output and gradient on all three devices. An index check expected 32-bit columns. PyTorch returned its native 64-bit index representation. The values were between 0 and 599. The certificate rejected this format. The exporter now casts all reported indices, including sparse columns, to a common 32-bit representation. The checker retained the original strict type test.
+30. An expanded support study used the low-rank vertex decoder outside the pair cross for orders through 512. The stored residuals remained restricted to the represented entries. On medium Scratch folds a conditional penalty of 0.4 and a trunk coefficient of 1.3 increased true recruited pairs from 54 to 222. Only 14 reached the distance threshold. See `support1.json`.
+31. In a separate geometric experiment the inverse on the admissible translation subspace supplied the three Schur columns. With a normalized radial correction of 0.98, ridge 0.015 and binding 42, 93 imposed hits survived on medium Scratch folds. This intervention increased the reflection fraction to 0.467. The stored summaries in `coupled1.json` include the displacement from sheet zero. The change did not have a uniform benefit.
+32. The development sweep ran all eleven graph orders and eight planted words with one warmup and three measured repetitions. Graph order 32,768 used 11.659 ms to prepare, 178.122 ms to evaluate and 734.027 ms to train. Peak active device memory was 1,712,617,067 bytes for that step. The 131,072-site step and 262,144-site evaluation used 5,285,905,687 and 6,449,392,696 active bytes. The two largest words retained the boundary contact. The clock series is `graphpilot1.json`. These trials preceded the frozen runs.
+33. Three stored A states gave the data for an orthogonally equivariant response fitted to training coordinates after alignment. A direct six-coefficient response reduced validation RMSD to 4.0299 and agreement to 0.43824. Smoothing with a screened path inverse only partly recovered agreement. A correction at three quarters strength followed by eight short-distance restoration steps gave 4.14138 and 0.49623. See `axes1.json`, `smooth1.json` and `elastic1.json`.
 
-| Split | Shrinkage | Relative distance | Relative squared error |
-| --- | --- | --- | --- |
-| train | 128.0 | 0.23328975 | 0.39204710 |
-| train | 176.0 | 0.23309689 | 0.39167252 |
-| train | 208.0 | 0.23303375 | 0.39162792 |
-| train | 240.0 | 0.23302067 | 0.39162611 |
-| train | 256.0 | 0.23301971 | 0.39164430 |
-| train | 288.0 | 0.23301530 | 0.39171457 |
-| train | 344.0 | 0.23305264 | 0.39185589 |
-| train | 416.0 | 0.23308249 | 0.39203365 |
-| val | 128.0 | 0.23283051 | 0.39004328 |
-| val | 176.0 | 0.23270873 | 0.38984590 |
-| val | 208.0 | 0.23271558 | 0.38991386 |
-| val | 240.0 | 0.23274002 | 0.38997775 |
-| val | 256.0 | 0.23275876 | 0.39002628 |
-| val | 288.0 | 0.23289628 | 0.39069434 |
-| val | 344.0 | 0.23293449 | 0.39078871 |
-| val | 416.0 | 0.23294934 | 0.39097888 |
+34. An eight-step correction with expansion 0.035 at a length of six gave 4.15696 Å and 0.49810 agreement on two held validation state evaluations (`radial1.json`). With expansion 0.032 applied during fitting, seeds 1 and 2 reached 4.20200 Å and 4.20575 Å by 132 s. A learning rate multiplier with transition at 9.6 s and floor 0.0015 reduced late drift. The 180 s seed 1 observation was 4.18074 Å with agreement 0.49890 (`gentle1.json`).
+35. In the fixed 1,200-update geometry study (`bound1.json`), a binding coefficient of 28 on the full support gave 85 grouped medium Scratch hits, 57 surviving imposed hits, F1 0.0299 and reflection fraction 0.233. At binding 3.6 these counts were 30 and 17. The validation set had 26 hits with one surviving imposed hit at the larger coefficient. The combined profile was less useful on the short R1 training folds. A larger radial update with a small ridge could improve the number of imposed contacts on the medium folds but increased the reflection count.
+36. A Metal permutation combined the slot reversal and channel swap. At order 32,768 it reduced the forward peak from 1.22 GB to 1.09 GB in a development profile. A compiled product adjoint increased the step peak to 1.93 GB. Separate differentiation of the two pivot factors reduced the same peak to 1.53 GB but sometimes exceeded 900 ms. Combining the 224-column projection with attention in one threadgroup increased warm forward times from 176–184 ms to 194–199 ms. These timings used the 16-vector implementation and a separate warmup. They are diagnostic values.
 
-## Chain calibration
 
-Five folds use disjoint observable digests within each task. A separate permutation for each size stratum assigns fold numbers cyclically. The short stratum has at most 85 sites. The full fit uses the training partition and evaluates validation once per candidate. Multiple comparisons use the same validation register. They can overestimate transfer.
+37. The paired chart reduces the 16 physical positions to eight canonically conjugate vectors without discarding any of the 16 observation slots. In a 32,768-site development test the warm graph passes used 132.1 and 135.2 ms. The two update times were 550.3 and 544.8 ms. The 168 directional comparisons in `diag08.json` had maximum relative error 6.528 × 10⁻⁶ after rounding upward. The additional position and momentum checks covered zero masks, asymmetric residual reversal and the exponent of the greatest finite binary32 value.
+38. On the 300 R2 validation structures, the paired covariance response with coefficients 0.08 and 0.20 followed by 16 local steps reduced the mean RMSD over three stored states from 1.17812 to 1.17499 Å. All three states used seed 0. The independent 60 s runs `covbond1.json`, `covbond2.json` and `covbond3.json` used seeds 1, 2 and 0. Their means were 1.17963 Å and 0.011320 Å for proper RMSD and bond MAE.
 
-| Task | Fold | Short digests | Medium digests |
-| --- | --- | --- | --- |
-| R1 | Validation | 0 | 14 |
-| R1 | 0 | 6 | 10 |
-| R1 | 1 | 6 | 9 |
-| R1 | 2 | 6 | 9 |
-| R1 | 3 | 5 | 9 |
-| R1 | 4 | 5 | 9 |
-| Scratch | Validation | 2 | 6 |
-| Scratch | 0 | 1 | 6 |
-| Scratch | 1 | 1 | 5 |
-| Scratch | 2 | 1 | 5 |
-| Scratch | 3 | 1 | 5 |
-| Scratch | 4 | 0 | 5 |
+39. Twelve new 1,200-update fits used the revised geometric field (`cv1200c.json`). The five held folds for short R1 words gave 31 grouped hits against 4.80 expected. Eighteen were reached on imposed pairs. The entry means were 17.208 Å, 0.4807 agreement and 0.127 reflection fraction. The matrix comparison retained four imposed hits. Removing the seams increased RMSD to 17.9 Å and the reflection fraction to 0.29. The separate medium Scratch folds retained 47 imposed hits. These are development observations.
+40. The rank check now includes the full triangle. All 512 blocks in each channel had nonzero determinant residues on each backend. The guaranteed product rank was at least 2,032. The smallest numerical count after the same deduction was 2,018. The separate local operator check gave the lower bound 2,040 after the global term. See `scripts/two_scale.py` and the independent small determinants in `tests/test_v2_rank.py`.
+41. Additional fields encoded 149 partition features, 183 surface features and 256 symbol triplets. Using all three increased the short training-fold conditional gain from 1.432 to 1.778 natural units per contact. The gain for the R1 validation groups decreased from −0.414 to −0.855. The same direction occurred on Scratch validation. A regional improvement in the training folds did not persist at larger orders (`basis1.json`).
+42. In the disjoint fragment study (`frag2.json`), the short R1 windows with fewer than three rigid stems had agreement 0.5244 but reflection fraction 0.398. The local rule and the full rule selected the same results in this stratum. A unit weight on the raw volume reduced this fraction to 0.373. A window cut from a larger word can omit long-range partners. Its label does not represent an independently folded short word.
+43. The paired chart was tested again with synchronization of all output fields (`graphpilot2.json`). At order 32,768 the graph median preparation, forward and step times were 11.559, 128.018 and 506.221 ms. The active step peak was 1.182 GB. The active peaks for training at 131,072 and evaluation at 262,144 were 3.751 and 3.977 GB. The fitted forward exponent was 0.8703 for orders from 2,048. At 30,000 and 32,768 the complete four-sheet medians were 1,077.981 and 1,184.358 ms. The selected configurations had zero and two nonbond clashes. All 19 cases included the warm pass and three timed passes. Each had a separate replay on the same host.
+44. The normalized symbol-diversity weights and stronger ridge raised the validation conditional gain on Scratch from −0.206 to 0.342 natural units in the base design. The best R1 validation gain among the same settings was 0.164 at ridge 32. The number of surviving contacts was small for both settings. A conditional likelihood improvement alone did not establish a geometric improvement (`concentration1.json`).
+45. The fields were combined at fixed trunk states (`mixture1.json`). With short coefficients 0.75 and 3, the R1 short training folds gave 39 hits, 26 surviving imposed hits, agreement 0.4875 and reflection fraction 0.175. With coefficients 1.5 and 2, the medium Scratch folds gave 61 hits and 40 surviving hits. The Scratch validation set gave 26 and 7. These values use the earlier sign margin. On R1 validation the second setting gave 38 grouped hits and zero on imposed dipoles.
+46. The three 60 s R2 pilots `r2fitb0.json` to `r2fitb2.json` gave mean RMSD 1.17708 Å and mean bond error 0.01233 Å. The individual RMSDs were 1.17806, 1.17184 and 1.18134 Å. A response fitted to 2,000 training structures for each state gave 1.16750 Å with only three columns. Unrestricted fits of local displacements reduced RMSD further but violated local distances. The follow-up (`screen1.json`) measured coupling, the number of steps and a nonbond floor at fixed states. At 16 columns, ridge 0.1, amplitude 0.7, 14 steps and a floor of 1.36 Å, the validation means were 1.16219 Å for RMSD and 0.01165 Å for bonds. No nonbond pair had distance below 1 Å. The mean absolute error over all pair distances was 0.32353 Å.
+47. For D the validation distance error with 64 overrelaxed steps and no momentum was 0.231189. On the observed metric alone, the error fell to 0.23085 with momentum 0.85 and 64 steps. At 192 steps it was 0.23073. With twelve possible starting powers it was 0.23061. The retained set has four starts. See `dseries1momentum.json`, `dseries1shrinkage.json` and `dseries1angles.json`.
+48. The window study `gaugebook1.json` chose lengths 45, 48 and 52. The score for a possible interval counts internal matched sites with a penalty of two for each external mate. It uses no target coordinates. The sign predictions came from states trained without any member of the parent group. In the 56 R1 window entries with at most two stems, the earlier local score gave 15.61 Å and 26.8% reflections. At raw correlation weight ten, the corresponding values were 15.38 Å and 17.9%. In 293 windows with more stems, emphasis on the centroid vote lowered the reflection fraction from 50.9% to approximately 40%. The same preference gave 9.5% for complete short R1 training entries. Cutting windows and observing complete words are distinct experiments.
+49. With tether 0.24 and spectral coefficient 0.006, the 160 s trial reached validation RMSD 4.18088 and agreement 0.49805 at the selected checkpoint. The final RMSD was near 4.178. The mean step took 14.8 ms. With tether 0.22 and coefficient 0.015, the earlier trial on the same seed gave 4.18074 and 0.49890 (`astead1.json` and `gentle1.json`).
+50. A longer advance of the D starts exposed nearly tied stresses. The two lowest fitted stresses in the older control were 6.3026786 and 6.3026780 on Metal. Rounding changed their order on the other backends (`diag10.json`). The registered small index term fixed the frame ambiguity. The 32-step unrolled derivative still exceeded the relative bound (`diag11.json`). With 192 preparatory steps, an independent twelve-step fit gave one relative gradient difference of 0.0000102074. At four fitted steps, the worst discrepancy across five D states was below 0.0000045 (`condition4.json`).
+51. A change of the ridge alone failed to stabilize the sparse triangle derivatives (`condition2.json`). Scaling the contraction as an empirical mean, with weight one over the number of sites, reduced the discrepancy on the two affected stored states from 0.00001664 and 0.00001366 to less than 0.0000021 (`condition3.json`). The fitted and initial comparisons then passed in all 168 directions. The largest relative discrepancy in this rehearsal was 0.000007986 (`diag13.json`). The subsequent independent qualification uses three fresh repeats per case.
 
-Only four short Scratch training digests exist. One held fold therefore has no short group. The short Scratch comparison can change when a single contact changes. The Scratch validation register includes more than one length stratum.
+52. The three 60 s R2 pilots with the bounded 16-term strain response gave mean selected validation RMSD 1.16408 Å, agreement 0.92617 and bond error 0.011862 Å. At fixed states, 32 initial bond updates reduced the latter value to 0.011719 Å with little change in RMSD. Seven updates specified the retained initial solve (`r2fitc0.json`, `r2fitc1.json` and `r2fitc2.json`).
+53. The initialized order-32,768 graph had at least 24 rows per leaf with no active residual outside that leaf. The first 16 such rows on each side gave a numerical triangle count of at least 7,999 before subtracting the rank allowance of 16. The pure leaf factors gave a minimum of 2,007 singular values above the relative cutoff. Using only the four leaf anchors on each side lowered the numerical bound to 1,558. All 512 of the four-by-four determinants were nonzero for every channel pair under exact dyadic evaluation. This gives an algebraic lower bound of 2,032. The qualification program repeats these calculations on each backend.
 
-### Field diagnostics
 
-| Task | Stratum | Min mode rank | Min row rank | Old exclusions | Shared hits | True pairs | Median bond | Median rung | Duplex hits / calls | Information | Permuted |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | short | 64 | 67 | 75 | 162 | 202 | 6.1010 | 15.0463 | 0 / 71 | 0.00036279 | 0.00013334 |
-| R1 | medium | 64 | 86 | 529 | 879 | 906 | 6.1239 | 15.1667 | 0 / 103 | 0.00033147 | 0.00003154 |
-| R1 | val | 64 | 161 | 328 | 641 | 683 | 6.1286 | 15.1529 | 0 / 72 | 0.00005989 | 0.00003159 |
-| Scratch | short | 64 | 71 | 17 | 23 | 29 | 6.0816 | 15.1086 | 1 / 9 | 0.00145491 | 0.00176390 |
-| Scratch | medium | 64 | 94 | 355 | 570 | 583 | 6.1124 | 15.3104 | 0 / 62 | 0.00044597 | 0.00006128 |
-| Scratch | val | 64 | 69 | 64 | 142 | 157 | 6.1233 | 15.0825 | 0 / 31 | 0.00014598 | 0.00008500 |
+54. Boundary exception for metadata. A manual check of public split sizes also parsed the separate `protocol/scratch.json` assignment file. The opening 400 characters contained held-out group identifiers and symbol strings. This exposed sequence metadata. It did not decode an example in a frozen data archive or reveal any coordinate target. No string from the display entered a fit, a hyperparameter, a split choice or a scoring rule. The subsequent reader requires the complete source inventory for all three sequence or structure assignment manifests. The preliminary inventory uses only their digests. The distinction between archive isolation and metadata visibility applies to this study.
 
-The first rank uses 64 mode columns. The second uses one row per site. The minima use lengths of at least 64. Information uses the binned Frobenius norm against the contact indicator. A within-input random permutation gives the control. The statistics measure association. They do not prove a sufficient statistic for distance. A duplex target is a prior. The short Scratch sample contains an exception.
 
-### Half-pitch control
+55. The 12 fits in `cv1200d.json` used a fresh 1,200-update state for each fold and each sequence family. The R1 short training folds gave 35 grouped hits against 5.84 expected for a matched call count. Of these, 25 were imposed contacts. The matrix control retained six imposed contacts. Proper RMSD was 17.203 Å, agreement was 0.4867 and the reflection fraction was 0.111. Disabling welds raised the reflection fraction to 0.317. The longer R1 validation groups had 36 hits against 16.87 expected, with no surviving imposed hit. The medium Scratch folds gave 43 hits, 34 imposed. The matrix control gave 74 hits, 60 imposed. The independent Scratch validation score gave 22 hits, six imposed, compared with 24 and six for the matrix control. Thus the dipole construction did not dominate that control on all splits.
+56. The training replay in `responses1.json` reconstructed the six graph coefficients and all sixteen R2 response coefficients. Each fit used three stored training states from `controls/states/`. The maximum absolute coefficient difference was zero. In particular, the stored numerical responses can be reconstructed without validation or held-out coordinates. The training of the auxiliary states and the statistical fits are development costs outside the final training clocks.
+57. The graph study `strain1.json` fitted nine robust regressions on 798,000 sampled training pairs across three stored states. On validation, a half-strength 29-coefficient response with radius parameter 4.5 gave 4.18795 and 0.50472 agreement after six screening steps. The same six-step procedure without the learned response gave 4.14903 and 0.49697. The study distinguishes the local agreement objective from aligned coordinate error.
+58. In the first test with a single site on the last leaf (`tails1mlx.json` and `tails1cpu.json`) the forward fields changed by 24,326 and 27,838 bits. The changes first occurred in the paired input projection on MLX CPU and the stage mixture on PyTorch CPU. Keeping the last batch of slot projections, attention and the chunked shear at a fixed width eliminated those changes. The test with seven valid final sites still failed in the site head (`tails2mlx.json` and `tails2cpu.json`). The implemented padding extends each CPU panel to the next multiple of 64, including a partial panel in the untiled reference. Only the valid sites enter the mean, the exponent reduction and the returned arrays.
 
-The score-only check selects the first twelve proposals from each field. Folds fit the nonnegative shift weights on their complements. The validation fold uses the full training partition. The final kernel uses equal weights. The fitted kernel did not show a stable advantage.
 
-| Task | Fold | Training groups | Held groups | Center hits | Equal shifts | Fitted shifts | Uniform |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | -1 | 74 | 14 | 0 | 2 | 2 | 0.3991 |
-| R1 | 0 | 58 | 16 | 0 | 0 | 0 | 0.9052 |
-| R1 | 1 | 59 | 15 | 2 | 1 | 1 | 0.7811 |
-| R1 | 2 | 59 | 15 | 0 | 0 | 0 | 0.8113 |
-| R1 | 3 | 60 | 14 | 1 | 0 | 0 | 0.8075 |
-| R1 | 4 | 60 | 14 | 0 | 0 | 0 | 0.7067 |
-| Scratch | -1 | 30 | 8 | 0 | 2 | 2 | 0.3401 |
-| Scratch | 0 | 23 | 7 | 0 | 0 | 0 | 0.4882 |
-| Scratch | 1 | 24 | 6 | 0 | 0 | 0 | 0.3642 |
-| Scratch | 2 | 24 | 6 | 0 | 0 | 0 | 0.3429 |
-| Scratch | 3 | 24 | 6 | 1 | 0 | 0 | 0.4423 |
-| Scratch | 4 | 25 | 5 | 0 | 0 | 0 | 0.2933 |
+59. After padding, the graph tests at orders 4,097, 4,098, 4,099, 4,103, 4,111, 4,127, 4,133 and 4,159 gave zero changed bits in the seven output fields and the objective. Across 72 comparisons the maximum relative tensor errors were 4.763 × 10⁻⁷ on Metal, 4.718 × 10⁻⁷ on MLX CPU and 5.182 × 10⁻⁷ on PyTorch CPU. Each comparison covered 38 parameter tensors. See `tails3metal.json`, `tails3mlx.json` and `tails3cpu.json`.
 
-### Training complements and validation
 
-Each entry below is a contact count on distinct inputs. Geometry retains entry weights. The earlier stored states include three seeds. The matched controls use one independent fit per fold. Quantities from the two control designs have different denominators.
+60. The joint fixed-state study `balance1.json` combined the six coordinate columns and the 29 pair columns on the same three A predictors. With gain 1.35, five relaxation steps and pair weight 0.35, the validation scores were 4.13765 and 0.49858. Increasing the pair weight to 0.70 gave 4.16048 and 0.50189. Removing two relaxation steps at weight 0.35 gave 4.08596 and 0.48573. A low coordinate error alone was insufficient for the joint objective.
+61. Adding this response to the training path exposed a numerical failure. The first 168 directional trials in `diag14.json` had six failures at the strict \(10^{-5}\) limit. The largest error was \(2.4903\times10^{-5}\) in the metric output gradient on the order-256 A validation graph. Decreasing the spectral coefficient to 0.006 left four failures with a new fitted state in `diag15.json`. The decomposition in `gradient1.json` identified the bond term as the largest contributor. For the dense A objective, use the same softened chord on each side of the bond residual. Increase the direct latent distance weight from 0.25 to 2. The tests with fixed predictors in `condition8.json` then gave a maximum error of \(6.02\times 10^{-6}\) or less on the two order-256 controls at spectral coefficient 0.006. With a fresh 160-update state, `diag16.json` passed all 168 comparisons. The largest error was \(4.622\times10^{-6}\) or less. The scoring code still uses ordinary distances.
 
-| Study | Task | Group | Hits | Calls | Uniform | Precision | Recall | RMSD | Agreement | Reflections |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| chain_metric01 | R1 | short | 12 | 402 | 1.594 | 2.99% | 5.94% | 17.5553 | 0.43139 | 66.67% |
-| chain_metric01 | R1 | medium | 20 | 2,862 | 12.149 | 0.70% | 2.21% | 20.0236 | 0.39566 | 39.06% |
-| chain_metric01 | R1 | val | 53 | 7,275 | 17.649 | 0.73% | 7.76% | 27.9570 | 0.39742 | 75.00% |
-| chain_metric01 | Scratch | short | 1 | 30 | 0.126 | 3.33% | 3.45% | 16.6848 | 0.38816 | 75.00% |
-| chain_metric01 | Scratch | medium | 5 | 2,066 | 8.974 | 0.24% | 0.86% | 20.9201 | 0.36318 | 46.67% |
-| chain_metric01 | Scratch | val | 18 | 1,393 | 2.759 | 1.29% | 11.46% | 22.9069 | 0.42653 | 55.17% |
-| chain_reference | R1 | short | 34 | 324 | 1.364 | 10.49% | 5.61% | 18.9510 | 0.38660 | 69.31% |
-| chain_reference | R1 | medium | 35 | 1,879 | 8.103 | 1.86% | 1.29% | 19.9974 | 0.36541 | 51.04% |
-| chain_reference | R1 | val | 6 | 5,740 | 13.425 | 0.10% | 0.29% | 28.3155 | 0.37436 | 89.29% |
-| chain_reference | Scratch | short | 0 | 41 | 0.116 | 0.00% | 0.00% | 18.9394 | 0.36740 | 100.00% |
-| chain_reference | Scratch | medium | 30 | 1,272 | 5.435 | 2.36% | 1.72% | 20.3595 | 0.33209 | 28.89% |
-| chain_reference | Scratch | val | 9 | 894 | 1.582 | 1.01% | 1.91% | 23.3602 | 0.40225 | 87.36% |
-| chain_metric02 | R1 | short | 6 | 221 | 0.844 | 2.71% | 2.97% | 18.7014 | 0.41414 | 69.84% |
-| chain_metric02 | R1 | medium | 28 | 1,286 | 5.894 | 2.18% | 3.09% | 20.0515 | 0.37962 | 32.81% |
-| chain_metric02 | R1 | val | 35 | 2,765 | 6.838 | 1.27% | 5.12% | 27.5200 | 0.38703 | 35.71% |
-| chain_metric02 | Scratch | short | 1 | 24 | 0.079 | 4.17% | 3.45% | 18.1921 | 0.38979 | 75.00% |
-| chain_metric02 | Scratch | medium | 14 | 886 | 4.039 | 1.58% | 2.40% | 21.2061 | 0.34368 | 36.67% |
-| chain_metric02 | Scratch | val | 13 | 578 | 1.336 | 2.25% | 8.28% | 21.9334 | 0.41974 | 13.79% |
-| chain_cv01 | R1 | short | 28 | 544 | 2.142 | 5.15% | 13.86% | 18.1128 | 0.40797 | 55.56% |
-| chain_cv01 | R1 | medium | 34 | 1,906 | 8.920 | 1.78% | 3.75% | 20.9475 | 0.37460 | 67.19% |
-| chain_cv01 | R1 | val | 26 | 2,856 | 6.932 | 0.91% | 3.81% | 26.4769 | 0.38251 | 57.14% |
-| chain_cv01 | Scratch | short | 3 | 50 | 0.256 | 6.00% | 10.34% | 17.4251 | 0.38083 | 50.00% |
-| chain_cv01 | Scratch | medium | 18 | 1,240 | 5.673 | 1.45% | 3.09% | 22.3432 | 0.34300 | 80.00% |
-| chain_cv01 | Scratch | val | 14 | 682 | 1.510 | 2.05% | 8.92% | 21.8732 | 0.41456 | 58.62% |
-| chain_barrier01 | R1 | short | 28 | 544 | 2.142 | 5.15% | 13.86% | 18.1128 | 0.40797 | 55.56% |
-| chain_barrier01 | R1 | medium | 34 | 1,906 | 8.920 | 1.78% | 3.75% | 20.9475 | 0.37460 | 67.19% |
-| chain_barrier01 | R1 | val | 26 | 2,856 | 6.932 | 0.91% | 3.81% | 26.4769 | 0.38251 | 57.14% |
-| chain_barrier01 | Scratch | short | 3 | 50 | 0.256 | 6.00% | 10.34% | 17.4251 | 0.38083 | 50.00% |
-| chain_barrier01 | Scratch | medium | 18 | 1,240 | 5.673 | 1.45% | 3.09% | 22.3432 | 0.34300 | 80.00% |
-| chain_barrier01 | Scratch | val | 14 | 682 | 1.510 | 2.05% | 8.92% | 21.8732 | 0.41456 | 58.62% |
-| chain_energy01 | R1 | short | 28 | 544 | 2.142 | 5.15% | 13.86% | 18.1128 | 0.40797 | 55.56% |
-| chain_energy01 | R1 | medium | 34 | 1,906 | 8.920 | 1.78% | 3.75% | 20.9475 | 0.37460 | 67.19% |
-| chain_energy01 | R1 | val | 26 | 2,856 | 6.932 | 0.91% | 3.81% | 26.4769 | 0.38251 | 57.14% |
-| chain_energy01 | Scratch | short | 3 | 50 | 0.256 | 6.00% | 10.34% | 17.4251 | 0.38083 | 50.00% |
-| chain_energy01 | Scratch | medium | 18 | 1,240 | 5.673 | 1.45% | 3.09% | 22.3432 | 0.34300 | 80.00% |
-| chain_energy01 | Scratch | val | 14 | 682 | 1.510 | 2.05% | 8.92% | 21.8732 | 0.41456 | 58.62% |
-| chain_barrier02 | R1 | short | 27 | 449 | 1.758 | 6.01% | 13.37% | 18.4509 | 0.41079 | 69.84% |
-| chain_barrier02 | R1 | medium | 24 | 1,588 | 7.372 | 1.51% | 2.65% | 19.9745 | 0.37249 | 34.38% |
-| chain_barrier02 | R1 | val | 30 | 2,654 | 6.568 | 1.13% | 4.39% | 26.4741 | 0.38165 | 17.86% |
-| chain_barrier02 | Scratch | short | 2 | 36 | 0.108 | 5.56% | 6.90% | 17.7843 | 0.38909 | 75.00% |
-| chain_barrier02 | Scratch | medium | 16 | 1,032 | 4.753 | 1.55% | 2.74% | 20.9734 | 0.34189 | 43.33% |
-| chain_barrier02 | Scratch | val | 7 | 584 | 1.291 | 1.20% | 4.46% | 21.1688 | 0.41173 | 0.00% |
-| chain_cv02 | R1 | short | 27 | 449 | 1.758 | 6.01% | 13.37% | 18.4509 | 0.41079 | 69.84% |
-| chain_cv02 | R1 | medium | 24 | 1,588 | 7.372 | 1.51% | 2.65% | 19.9745 | 0.37249 | 34.38% |
-| chain_cv02 | R1 | val | 30 | 2,654 | 6.568 | 1.13% | 4.39% | 26.4741 | 0.38165 | 17.86% |
-| chain_cv02 | Scratch | short | 2 | 36 | 0.108 | 5.56% | 6.90% | 17.7843 | 0.38909 | 75.00% |
-| chain_cv02 | Scratch | medium | 16 | 1,032 | 4.753 | 1.55% | 2.74% | 20.9734 | 0.34189 | 43.33% |
-| chain_cv02 | Scratch | val | 7 | 584 | 1.291 | 1.20% | 4.46% | 21.1688 | 0.41173 | 0.00% |
-| chain_pressure01 | R1 | short | 27 | 449 | 1.758 | 6.01% | 13.37% | 18.4509 | 0.41079 | 69.84% |
-| chain_pressure01 | R1 | medium | 24 | 1,588 | 7.372 | 1.51% | 2.65% | 19.9745 | 0.37249 | 34.38% |
-| chain_pressure01 | R1 | val | 30 | 2,654 | 6.568 | 1.13% | 4.39% | 26.4741 | 0.38165 | 17.86% |
-| chain_pressure01 | Scratch | short | 2 | 36 | 0.108 | 5.56% | 6.90% | 17.7843 | 0.38909 | 75.00% |
-| chain_pressure01 | Scratch | medium | 16 | 1,032 | 4.753 | 1.55% | 2.74% | 20.9734 | 0.34189 | 43.33% |
-| chain_pressure01 | Scratch | val | 7 | 584 | 1.291 | 1.20% | 4.46% | 21.1688 | 0.41173 | 0.00% |
-| chain_sigmaCV | R1 | short | 7 | 77 | 0.306 | 9.09% | 3.47% | 19.2591 | 0.38679 | 68.25% |
-| chain_sigmaCV | R1 | medium | 11 | 706 | 3.084 | 1.56% | 1.21% | 20.3170 | 0.36856 | 48.44% |
-| chain_sigmaCV | R1 | val | 2 | 2,055 | 4.845 | 0.10% | 0.29% | 28.2901 | 0.37361 | 89.29% |
-| chain_sigmaCV | Scratch | short | 0 | 9 | 0.034 | 0.00% | 0.00% | 19.4888 | 0.36749 | 100.00% |
-| chain_sigmaCV | Scratch | medium | 7 | 462 | 2.047 | 1.52% | 1.20% | 20.5521 | 0.33224 | 30.00% |
-| chain_sigmaCV | Scratch | val | 2 | 345 | 0.620 | 0.58% | 1.27% | 23.1600 | 0.39739 | 75.86% |
-| chain_cv03 | R1 | short | 14 | 85 | 0.334 | 16.47% | 6.93% | 18.2689 | 0.40654 | 60.32% |
-| chain_cv03 | R1 | medium | 12 | 397 | 1.645 | 3.02% | 1.32% | 20.2940 | 0.36902 | 39.06% |
-| chain_cv03 | R1 | val | 9 | 938 | 2.183 | 0.96% | 1.32% | 25.8856 | 0.36444 | 14.29% |
-| chain_cv03 | Scratch | short | 0 | 5 | 0.024 | 0.00% | 0.00% | 17.6298 | 0.37793 | 50.00% |
-| chain_cv03 | Scratch | medium | 9 | 283 | 1.222 | 3.18% | 1.54% | 22.4364 | 0.33153 | 86.67% |
-| chain_cv03 | Scratch | val | 3 | 193 | 0.400 | 1.55% | 1.91% | 21.8302 | 0.40381 | 55.17% |
-| chain_balance01 | R1 | short | 14 | 85 | 0.334 | 16.47% | 6.93% | 18.2689 | 0.40654 | 60.32% |
-| chain_balance01 | R1 | medium | 12 | 397 | 1.645 | 3.02% | 1.32% | 20.2940 | 0.36902 | 39.06% |
-| chain_balance01 | R1 | val | 9 | 938 | 2.183 | 0.96% | 1.32% | 25.8856 | 0.36444 | 14.29% |
-| chain_balance01 | Scratch | short | 0 | 5 | 0.024 | 0.00% | 0.00% | 17.6298 | 0.37793 | 50.00% |
-| chain_balance01 | Scratch | medium | 9 | 283 | 1.222 | 3.18% | 1.54% | 22.4364 | 0.33153 | 86.67% |
-| chain_balance01 | Scratch | val | 3 | 193 | 0.400 | 1.55% | 1.91% | 21.8302 | 0.40381 | 55.17% |
-| chain_sigma800 | R1 | short | 5 | 75 | 0.280 | 6.67% | 2.48% | 19.2478 | 0.38521 | 68.25% |
-| chain_sigma800 | R1 | medium | 15 | 693 | 3.025 | 2.16% | 1.66% | 20.2047 | 0.36670 | 50.00% |
-| chain_sigma800 | R1 | val | 2 | 1,994 | 4.668 | 0.10% | 0.29% | 28.3038 | 0.37310 | 89.29% |
-| chain_sigma800 | Scratch | short | 0 | 11 | 0.034 | 0.00% | 0.00% | 19.3608 | 0.36812 | 100.00% |
-| chain_sigma800 | Scratch | medium | 7 | 447 | 1.944 | 1.57% | 1.20% | 20.3986 | 0.33144 | 30.00% |
-| chain_sigma800 | Scratch | val | 5 | 302 | 0.565 | 1.66% | 3.18% | 23.1354 | 0.40359 | 79.31% |
-| chain_cv04 | R1 | short | 31 | 240 | 0.921 | 12.92% | 15.35% | 17.9294 | 0.40592 | 39.68% |
-| chain_cv04 | R1 | medium | 15 | 1,000 | 4.492 | 1.50% | 1.66% | 19.8580 | 0.37457 | 28.12% |
-| chain_cv04 | R1 | val | 18 | 1,926 | 4.612 | 0.93% | 2.64% | 25.7214 | 0.37336 | 14.29% |
-| chain_cv04 | Scratch | short | 1 | 24 | 0.079 | 4.17% | 3.45% | 17.5391 | 0.38278 | 50.00% |
-| chain_cv04 | Scratch | medium | 10 | 628 | 2.841 | 1.59% | 1.72% | 20.7056 | 0.33863 | 43.33% |
-| chain_cv04 | Scratch | val | 9 | 435 | 0.875 | 2.07% | 5.73% | 21.1427 | 0.40444 | 13.79% |
-| chain_cv05 | R1 | short | 31 | 240 | 0.921 | 12.92% | 15.35% | 17.9294 | 0.40592 | 39.68% |
-| chain_cv05 | R1 | medium | 15 | 1,000 | 4.492 | 1.50% | 1.66% | 19.8580 | 0.37457 | 28.12% |
-| chain_cv05 | R1 | val | 18 | 1,926 | 4.612 | 0.93% | 2.64% | 25.7214 | 0.37336 | 14.29% |
-| chain_cv05 | Scratch | short | 1 | 24 | 0.079 | 4.17% | 3.45% | 17.5391 | 0.38278 | 50.00% |
-| chain_cv05 | Scratch | medium | 10 | 628 | 2.841 | 1.59% | 1.72% | 20.7056 | 0.33863 | 43.33% |
-| chain_cv05 | Scratch | val | 9 | 435 | 0.875 | 2.07% | 5.73% | 21.1427 | 0.40444 | 13.79% |
 
-### Fixed-state variations
+62. The 180 s A trial `acurve1.json` used tether 0.22, spectral coefficient 0.006, decoupled weight decay 0.04 and the two changes in the loss. It completed 12,497 updates in 180.016505886 s on the synchronized clock. The mean step took 14.405 ms. The earliest maximum of agreement minus 0.034 times RMSD occurred at update 5,877. The validation scores were 4.16540 and 0.50171. The last checkpoint gave 4.16943 and 0.50138. The decay clock had a 600 s horizon. This truncated trial gives no observation of the last 420 s.
 
-In each cell, the first two counts are hits and calls. The next values are RMSD and the reflection fraction. The linked records give every fold, entry count, individual input and parameter dictionary. The background controls in early pilots also changed the attenuation field. The enrolled sheet-zero control isolates the sheet.
 
-#### chain_metric01
+63. The replay of the three coordinate or length regressions used all nine saved training states. It reproduced 51 of 51 coefficients exactly. The pair fit used seven weighted normal equations with a positive ridge. The coefficient check compares the serialized numerical values. A separate digest check covers all nine training states.
+64. For the selected state of `acurve1.json`, the fixed-state grid `trade1.json` gave 4.15056 and 0.50018 at gain 1.5, pair weight 0.35, expansion 0.032 and five steps. With expansion 0.018 the scores were 4.13833 and 0.49909. With four steps, gain 1.35 and expansion 0.032 they were 4.13396 and 0.49869. A second grid over the kernel width and exponent (`trade2.json`) gave no clear simultaneous improvement.
+65. On D, a training regression for ten eigenvalues used 128 examples with ten responses each (`shrink1.json`). With 22 columns and ridge 0.01, the validation relative distance error before the rank restriction was 0.04115 compared with 0.04160 for scalar shrinkage. After the four-start projection the errors were 0.23062 and 0.23073. The best sheet chosen with reference distances would have given 0.23045 and 0.23052, respectively. That comparison was a diagnostic bound. Inference uses only observed stress.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | full | 12 / 402 · 17.555 · 66.67% | 20 / 2862 · 20.024 · 39.06% | 53 / 7275 · 27.957 · 75.00% |
-| R1 | large | 13 / 402 · 17.558 · 66.67% | 20 / 2862 · 20.024 · 39.06% | 53 / 7275 · 27.957 · 75.00% |
-| R1 | light | 12 / 416 · 17.570 · 66.67% | 20 / 2897 · 20.017 · 39.06% | 54 / 7284 · 27.957 · 75.00% |
-| R1 | long_bridge | 19 / 465 · 17.191 · 52.38% | 22 / 2949 · 20.510 · 53.12% | 55 / 7511 · 27.913 · 75.00% |
-| R1 | no_chiral | 14 / 456 · 17.036 · 34.92% | 23 / 3079 · 19.647 · 21.88% | 45 / 7675 · 27.702 · 71.43% |
-| R1 | no_lam | 10 / 209 · 17.381 · 68.25% | 20 / 2446 · 20.148 · 54.69% | 40 / 7239 · 27.851 · 75.00% |
-| R1 | no_weld | 8 / 384 · 17.778 · 69.84% | 8 / 2556 · 19.815 · 37.50% | 54 / 7099 · 27.803 · 75.00% |
-| R1 | short | 12 / 402 · 17.555 · 66.67% | 21 / 2854 · 20.059 · 34.38% | 53 / 7275 · 27.957 · 75.00% |
-| R1 | stiff | 12 / 394 · 17.553 · 66.67% | 20 / 2833 · 20.030 · 39.06% | 53 / 7266 · 27.955 · 75.00% |
-| Scratch | full | 1 / 30 · 16.685 · 75.00% | 5 / 2066 · 20.920 · 46.67% | 18 / 1393 · 22.907 · 55.17% |
-| Scratch | large | 1 / 30 · 16.685 · 75.00% | 5 / 2066 · 20.920 · 46.67% | 18 / 1393 · 22.907 · 55.17% |
-| Scratch | light | 1 / 30 · 16.675 · 75.00% | 5 / 2089 · 20.918 · 46.67% | 18 / 1390 · 22.895 · 55.17% |
-| Scratch | long_bridge | 1 / 32 · 16.631 · 75.00% | 5 / 2102 · 21.210 · 53.33% | 11 / 1479 · 23.285 · 58.62% |
-| Scratch | no_chiral | 1 / 44 · 16.550 · 50.00% | 5 / 2139 · 19.627 · 23.33% | 17 / 1664 · 23.082 · 65.52% |
-| Scratch | no_lam | 0 / 13 · 16.653 · 75.00% | 4 / 1857 · 20.694 · 46.67% | 11 / 1444 · 23.251 · 82.76% |
-| Scratch | no_weld | 1 / 26 · 17.467 · 100.00% | 5 / 1906 · 20.363 · 40.00% | 14 / 1450 · 22.924 · 58.62% |
-| Scratch | short | 1 / 30 · 16.685 · 75.00% | 5 / 2066 · 20.920 · 46.67% | 18 / 1393 · 22.907 · 55.17% |
-| Scratch | stiff | 1 / 30 · 16.692 · 75.00% | 5 / 2043 · 20.924 · 46.67% | 18 / 1396 · 22.917 · 55.17% |
 
-#### chain_metric02
+66. The D comparison in `frames1.json` used 128 held training cases across five folds and 24 validation cases. The spectral fit excluded the current fold. At 192 steps and four starts the errors on these two samples were 0.231434 and 0.230729 with scalar shrinkage, 0.231479 and 0.230619 with 22 fitted terms, and 0.231337 and 0.230677 with 12 terms. In the 12-term case, adding 20 other starting frames gave 0.231240 and 0.230729. The ranking of starts by stress on the observed metric did not generally match the ranking by error on the true metric.
+67. With the same 1,200-update states as `cv1200d.json`, a projected contour target of 5.82 Å for immediate neighbors and a factor of 0.97 on the next three chord lengths gave 38 grouped hits, 27 surviving imposed hits, RMSD 17.15 Å and agreement 0.491 on the short R1 training folds. The change gave 23 hits on Scratch validation. A stronger drive of 1 in place of 0.18 gave 56 hits on the medium Scratch folds and 45 surviving imposed hits. On short R1 the stronger drive increased the reflection fraction. See `translation3.json`.
+68. For the input partition in `seams1.json`, the short and medium R1 folds contained two and five true continuations, respectively, and R1 validation contained three. Every one occurred at gap one. Before the weld matching step, Scratch had zero true continuations at gap at most two on all 38 training or validation groups. Raising the diagnostic gap bound to eight left the count at zero, even when shorter stems were eligible. A more favorable energy assigned to this set of candidates cannot create a true continuation within the set. This statement concerns the available samples only.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | full | 6 / 221 · 18.701 · 69.84% | 28 / 1286 · 20.052 · 32.81% | 35 / 2765 · 27.520 · 35.71% |
-| R1 | large | 5 / 220 · 18.705 · 69.84% | 28 / 1286 · 20.052 · 32.81% | 35 / 2765 · 27.520 · 35.71% |
-| R1 | light | 6 / 234 · 18.719 · 69.84% | 28 / 1325 · 20.046 · 32.81% | 34 / 2788 · 27.538 · 42.86% |
-| R1 | long_bridge | 7 / 260 · 18.317 · 69.84% | 30 / 1397 · 21.060 · 53.12% | 25 / 2817 · 27.164 · 32.14% |
-| R1 | no_chiral | 8 / 253 · 18.581 · 58.73% | 18 / 1430 · 20.439 · 35.94% | 29 / 2946 · 26.975 · 35.71% |
-| R1 | no_lam | 3 / 75 · 18.642 · 69.84% | 17 / 808 · 20.314 · 51.56% | 10 / 2436 · 26.796 · 28.57% |
-| R1 | no_weld | 2 / 193 · 19.025 · 76.19% | 6 / 1024 · 19.782 · 31.25% | 15 / 2316 · 27.790 · 67.86% |
-| R1 | short | 6 / 221 · 18.701 · 69.84% | 28 / 1295 · 20.100 · 32.81% | 35 / 2765 · 27.520 · 35.71% |
-| R1 | stiff | 6 / 217 · 18.685 · 69.84% | 28 / 1252 · 20.061 · 32.81% | 33 / 2727 · 27.504 · 35.71% |
-| Scratch | full | 1 / 24 · 18.192 · 75.00% | 14 / 886 · 21.206 · 36.67% | 13 / 578 · 21.933 · 13.79% |
-| Scratch | large | 1 / 24 · 18.192 · 75.00% | 14 / 886 · 21.206 · 36.67% | 13 / 578 · 21.933 · 13.79% |
-| Scratch | light | 1 / 28 · 18.167 · 75.00% | 14 / 908 · 21.202 · 36.67% | 13 / 580 · 21.943 · 20.69% |
-| Scratch | long_bridge | 1 / 30 · 18.086 · 75.00% | 14 / 937 · 21.905 · 50.00% | 6 / 570 · 23.170 · 41.38% |
-| Scratch | no_chiral | 0 / 26 · 17.544 · 25.00% | 4 / 972 · 20.829 · 30.00% | 18 / 690 · 23.259 · 55.17% |
-| Scratch | no_lam | 0 / 4 · 18.303 · 75.00% | 9 / 637 · 21.178 · 36.67% | 4 / 464 · 21.641 · 31.03% |
-| Scratch | no_weld | 1 / 23 · 18.184 · 75.00% | 3 / 721 · 20.581 · 23.33% | 6 / 444 · 22.514 · 55.17% |
-| Scratch | short | 1 / 24 · 18.192 · 75.00% | 14 / 886 · 21.206 · 36.67% | 13 / 578 · 21.933 · 13.79% |
-| Scratch | stiff | 1 / 23 · 18.211 · 75.00% | 15 / 864 · 21.214 · 36.67% | 11 / 566 · 21.932 · 13.79% |
 
-#### chain_barrier01
+69. The joint geometric intervention in `translation4.json` used contraction 0.80, trace-free moment coefficient 1.25, immediate chord 5.82 Å, extension 0.90 and drive 0.18. On short R1 training folds it gave 39 hits against 4.659 expected, with 30 surviving imposed members. The coordinate scores were 17.01274 Å, 0.48695 agreement and 0.12698 reflections. The 39 short windows with at most two rigid stems gave 14.65641 Å, 0.51872 agreement, 0.17857 reflections and seven surviving imposed hits. The other 170 windows gave 16.84729 Å, 0.50721 agreement, 0.45734 reflections and 24 surviving imposed hits. These windows are overlapping subsets of training examples. They do not represent 209 independent trials. On medium Scratch the settings 0.72, 0.75, 5.82 Å, 0.97 and 0.60 gave 56 hits against 20.48 expected and 46 surviving imposed hits. The same intervention without a size change on validation gave 22 hits and six surviving imposed hits.
+70. The 78 perturbations of the discrete stack weights in `partition1.json` had a union of 356 candidate seams on the medium Scratch folds and 290 on Scratch validation. Two members of each union were true. With a fixed setting, the maximum number of matching true seams on either set was one. The candidate matching used a minimum stem length of two and admitted a single intervening site and asymmetric degree-two bulges. On short R1 training folds the count reached five with at least one perturbation. An alteration to the partition affects the whole coordinate estimate. The union of the proposed seams can contain incompatible junctions and cannot itself serve as a prediction.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | clear 11.0/0.5 | 16 / 178 · 18.859 · 55.56% | 22 / 615 · 21.764 · 67.19% | 8 / 774 · 28.136 · 57.14% |
-| R1 | clear 11.0/1.2 | 8 / 73 · 20.340 · 57.14% | 17 / 293 · 23.619 · 67.19% | 4 / 455 · 32.223 · 57.14% |
-| R1 | clear 11.0/2.4 | 3 / 33 · 24.602 · 57.14% | 13 / 145 · 28.423 · 65.62% | 3 / 207 · 43.133 · 57.14% |
-| R1 | clear 8.5/0.5 | 23 / 319 · 18.692 · 55.56% | 25 / 1002 · 21.616 · 67.19% | 20 / 1255 · 27.870 · 57.14% |
-| R1 | clear 8.5/1.2 | 15 / 166 · 20.069 · 57.14% | 22 / 564 · 23.141 · 67.19% | 15 / 685 · 31.683 · 57.14% |
-| R1 | clear 8.5/2.4 | 6 / 64 · 23.424 · 58.73% | 15 / 261 · 27.422 · 65.62% | 7 / 362 · 42.562 · 57.14% |
-| R1 | clear 9.5/0.5 | 22 / 260 · 18.720 · 55.56% | 24 / 817 · 21.672 · 67.19% | 16 / 1052 · 27.966 · 57.14% |
-| R1 | clear 9.5/1.2 | 14 / 130 · 20.184 · 57.14% | 19 / 418 · 23.354 · 67.19% | 9 / 579 · 31.862 · 57.14% |
-| R1 | clear 9.5/2.4 | 4 / 53 · 23.694 · 58.73% | 15 / 204 · 27.825 · 65.62% | 5 / 294 · 42.710 · 57.14% |
-| R1 | coarse 0.0 | 26 / 581 · 18.328 · 68.25% | 34 / 1726 · 20.000 · 34.38% | 32 / 2752 · 26.530 · 17.86% |
-| R1 | coarse 0.2 | 26 / 572 · 18.372 · 68.25% | 34 / 1781 · 19.994 · 34.38% | 29 / 2760 · 26.302 · 14.29% |
-| R1 | coarse 10.0 | 29 / 555 · 17.985 · 46.03% | 31 / 1956 · 20.884 · 60.94% | 26 / 2856 · 26.477 · 57.14% |
-| R1 | coarse 3.0 | 29 / 561 · 18.024 · 53.97% | 33 / 1924 · 20.989 · 64.06% | 26 / 2856 · 26.477 · 57.14% |
-| R1 | full | 28 / 544 · 18.113 · 55.56% | 34 / 1906 · 20.948 · 67.19% | 26 / 2856 · 26.477 · 57.14% |
-| Scratch | clear 11.0/0.5 | 0 / 4 · 18.520 · 50.00% | 9 / 321 · 23.711 · 83.33% | 2 / 141 · 22.894 · 58.62% |
-| Scratch | clear 11.0/1.2 | 0 / 2 · 20.404 · 50.00% | 6 / 175 · 26.314 · 83.33% | 0 / 73 · 26.119 · 55.17% |
-| Scratch | clear 11.0/2.4 | 0 / 2 · 24.490 · 50.00% | 4 / 113 · 32.403 · 80.00% | 0 / 20 · 35.010 · 58.62% |
-| Scratch | clear 8.5/0.5 | 3 / 13 · 18.392 · 50.00% | 14 / 488 · 23.447 · 83.33% | 10 / 270 · 22.832 · 58.62% |
-| Scratch | clear 8.5/1.2 | 0 / 4 · 19.820 · 50.00% | 11 / 303 · 25.444 · 83.33% | 6 / 151 · 25.560 · 55.17% |
-| Scratch | clear 8.5/2.4 | 0 / 2 · 23.675 · 50.00% | 5 / 168 · 31.264 · 80.00% | 4 / 80 · 34.125 · 55.17% |
-| Scratch | clear 9.5/0.5 | 2 / 7 · 18.435 · 50.00% | 10 / 407 · 23.568 · 83.33% | 6 / 208 · 22.861 · 58.62% |
-| Scratch | clear 9.5/1.2 | 0 / 4 · 19.941 · 50.00% | 8 / 236 · 25.809 · 83.33% | 5 / 120 · 25.750 · 55.17% |
-| Scratch | clear 9.5/2.4 | 0 / 2 · 23.980 · 50.00% | 5 / 142 · 31.667 · 80.00% | 3 / 44 · 34.431 · 55.17% |
-| Scratch | coarse 0.0 | 3 / 34 · 17.430 · 75.00% | 19 / 1132 · 20.819 · 36.67% | 6 / 601 · 21.216 · 3.45% |
-| Scratch | coarse 0.2 | 3 / 50 · 17.425 · 50.00% | 18 / 1218 · 21.013 · 43.33% | 14 / 682 · 21.873 · 58.62% |
-| Scratch | coarse 10.0 | 0 / 68 · 17.324 · 0.00% | 18 / 1251 · 22.371 · 80.00% | 14 / 682 · 21.873 · 58.62% |
-| Scratch | coarse 3.0 | 0 / 68 · 17.324 · 0.00% | 18 / 1251 · 22.371 · 80.00% | 14 / 682 · 21.873 · 58.62% |
-| Scratch | full | 3 / 50 · 17.425 · 50.00% | 18 / 1240 · 22.343 · 80.00% | 14 / 682 · 21.873 · 58.62% |
 
-#### chain_energy01
+71. A D trial with a 300 s objective stopped with a nonfinite update after a validation score of 0.2308365 at 45 s. A repeat with additional controls (`traced1.json`) captured the input of update 7,208 at 60.824535893 s. Training example 108 gave finite outputs and loss 1.82385993. Both compiled and ordinary differentiation gave nonfinite entries in eight parameter gradients. The four affected columns of the first attention derivative were 4 to 7, inclusive.
+72. For the corresponding detail channel the squared norm after restriction and removal of the global column was \(2.1451\times10^{-20}\) on Metal. On MLX CPU it was \(1.2538\times10^{-9}\). The global squared norm was 483.48 in both cases (`tracegeo1.json` and `tracegeo1m.json`). The derivative of the direct quotient involved a squared denominator in the binary32 subnormal range. Scaling numerator and denominator by the same power of two eliminated the nonfinite derivative (`tracegeo2.json`). The relative gradient discrepancy still exceeded 2,200 (`traces1.json`). Suppressing the small direction below relative norm \(2^{-16}\) reduced the maximum output discrepancy to \(1.90\times10^{-6}\) and the maximum gradient discrepancy to \(5.01\times10^{-5}\) (`traces2.json`). This was still a failed gradient comparison.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | Ising 0.0 | 28 / 568 · 18.115 · 55.56% | 30 / 1829 · 20.911 · 67.19% | 27 / 2933 · 26.478 · 57.14% |
-| R1 | Ising 0.12 | 29 / 538 · 18.133 · 55.56% | 33 / 1870 · 20.949 · 67.19% | 26 / 2849 · 26.476 · 57.14% |
-| R1 | Ising 0.35 | 30 / 564 · 18.113 · 55.56% | 33 / 1916 · 20.983 · 67.19% | 25 / 2879 · 26.503 · 57.14% |
-| R1 | binding 1.0 | 32 / 453 · 18.220 · 55.56% | 29 / 1714 · 20.989 · 67.19% | 26 / 2857 · 26.485 · 57.14% |
-| R1 | binding 13.0 | 27 / 615 · 18.110 · 55.56% | 39 / 2160 · 20.845 · 67.19% | 26 / 2901 · 26.461 · 57.14% |
-| R1 | binding 20.0 | 27 / 656 · 18.099 · 55.56% | 37 / 2226 · 20.824 · 67.19% | 26 / 2914 · 26.467 · 57.14% |
-| R1 | binding 7.0 | 25 / 566 · 18.092 · 55.56% | 38 / 2052 · 20.873 · 67.19% | 26 / 2891 · 26.466 · 57.14% |
-| R1 | compliance 0.03 | 28 / 548 · 18.109 · 55.56% | 31 / 1864 · 21.000 · 67.19% | 27 / 2851 · 26.479 · 57.14% |
-| R1 | compliance 0.22 | 28 / 553 · 18.111 · 55.56% | 36 / 1918 · 20.921 · 67.19% | 25 / 2870 · 26.468 · 57.14% |
-| R1 | compliance 0.45 | 30 / 538 · 18.106 · 55.56% | 38 / 1900 · 20.881 · 67.19% | 29 / 2886 · 26.461 · 57.14% |
-| R1 | disjoint | 29 / 376 · 18.168 · 55.56% | 30 / 1636 · 20.937 · 64.06% | 27 / 2866 · 26.434 · 57.14% |
-| R1 | full | 28 / 544 · 18.113 · 55.56% | 34 / 1906 · 20.948 · 67.19% | 26 / 2856 · 26.477 · 57.14% |
-| R1 | sheet0 | 9 / 191 · 18.294 · 57.14% | 23 / 1362 · 21.039 · 65.62% | 24 / 2690 · 26.471 · 57.14% |
-| R1 | threshold 0.15 | 32 / 537 · 18.127 · 55.56% | 33 / 1935 · 20.965 · 67.19% | 26 / 2884 · 26.478 · 57.14% |
-| R1 | threshold 0.45 | 29 / 537 · 18.122 · 55.56% | 33 / 1951 · 20.947 · 67.19% | 26 / 2882 · 26.479 · 57.14% |
-| R1 | threshold 1.25 | 30 / 526 · 18.126 · 55.56% | 31 / 1865 · 20.957 · 65.62% | 26 / 2889 · 26.510 · 57.14% |
-| R1 | threshold 1.65 | 28 / 510 · 18.110 · 55.56% | 31 / 1845 · 20.935 · 65.62% | 27 / 2879 · 26.495 · 57.14% |
-| R1 | threshold 2.1 | 25 / 475 · 18.152 · 57.14% | 28 / 1804 · 20.914 · 65.62% | 26 / 2879 · 26.378 · 57.14% |
-| Scratch | Ising 0.0 | 3 / 40 · 17.261 · 50.00% | 15 / 1184 · 22.367 · 83.33% | 14 / 694 · 21.888 · 58.62% |
-| Scratch | Ising 0.12 | 3 / 40 · 17.261 · 50.00% | 17 / 1209 · 22.365 · 83.33% | 14 / 682 · 21.873 · 58.62% |
-| Scratch | Ising 0.35 | 2 / 47 · 17.905 · 50.00% | 18 / 1234 · 22.344 · 80.00% | 14 / 728 · 21.932 · 58.62% |
-| Scratch | binding 1.0 | 2 / 37 · 17.691 · 50.00% | 15 / 1157 · 22.378 · 83.33% | 14 / 669 · 21.778 · 58.62% |
-| Scratch | binding 13.0 | 3 / 50 · 17.499 · 50.00% | 26 / 1369 · 22.102 · 80.00% | 14 / 729 · 21.972 · 55.17% |
-| Scratch | binding 20.0 | 3 / 50 · 17.499 · 50.00% | 26 / 1373 · 22.110 · 80.00% | 15 / 716 · 21.666 · 55.17% |
-| Scratch | binding 7.0 | 3 / 50 · 17.499 · 50.00% | 24 / 1327 · 22.182 · 80.00% | 14 / 683 · 21.912 · 55.17% |
-| Scratch | compliance 0.03 | 2 / 49 · 17.416 · 50.00% | 18 / 1228 · 22.348 · 80.00% | 14 / 684 · 21.867 · 58.62% |
-| Scratch | compliance 0.22 | 3 / 37 · 17.342 · 50.00% | 17 / 1236 · 22.347 · 80.00% | 14 / 685 · 21.886 · 58.62% |
-| Scratch | compliance 0.45 | 2 / 38 · 17.337 · 50.00% | 16 / 1231 · 22.371 · 80.00% | 14 / 684 · 21.927 · 55.17% |
-| Scratch | disjoint | 1 / 36 · 17.741 · 50.00% | 8 / 1119 · 22.375 · 80.00% | 14 / 675 · 21.816 · 58.62% |
-| Scratch | full | 3 / 50 · 17.425 · 50.00% | 18 / 1240 · 22.343 · 80.00% | 14 / 682 · 21.873 · 58.62% |
-| Scratch | sheet0 | 1 / 32 · 17.956 · 50.00% | 10 / 953 · 22.464 · 83.33% | 14 / 625 · 21.740 · 55.17% |
-| Scratch | threshold 0.15 | 1 / 35 · 17.300 · 50.00% | 16 / 1228 · 22.192 · 80.00% | 14 / 682 · 22.008 · 58.62% |
-| Scratch | threshold 0.45 | 1 / 48 · 17.376 · 50.00% | 17 / 1234 · 22.311 · 80.00% | 14 / 684 · 21.919 · 55.17% |
-| Scratch | threshold 1.25 | 2 / 45 · 17.645 · 50.00% | 17 / 1206 · 22.351 · 80.00% | 14 / 685 · 21.886 · 58.62% |
-| Scratch | threshold 1.65 | 2 / 40 · 17.721 · 50.00% | 16 / 1192 · 22.359 · 80.00% | 14 / 672 · 21.833 · 58.62% |
-| Scratch | threshold 2.1 | 0 / 47 · 17.457 · 50.00% | 17 / 1182 · 22.389 · 80.00% | 14 / 681 · 21.730 · 55.17% |
 
-#### chain_barrier02
+73. With the new projection rule a 100 s D run completed 11,752 updates with finite states (`traces3.json`). The shorter decay horizon prevents a direct comparison of the update trajectories. The sensitivity grid in `limit1.json` then compared the same state that caused the derivative failure in trial 71. A gain of 1/8 before both uses of the 224-column attention input and the 12 fitted spectral terms gave maximum output and gradient discrepancies of \(9.48\times10^{-7}\) and \(7.72\times10^{-6}\) or less in `traces4.json`. The saved state is in `controls/finite_state.npz`. The replay check differentiates the complete loss again on each of the three devices. The finite-state test concerns that earlier state, with the corrected forward and reverse operations.
+74. With five A relaxation steps and coordinate gain 1.5, `diag17.json` gave a metric derivative discrepancy \(1.00483\times10^{-5}\) at order 256. The strict limit excluded this setting. With four steps, gain 1.35 and pair strength 0.35, `diag18.json` passed all 168 comparisons with a maximum below \(4.622\times10^{-6}\). A separate repeat on the exceptional D case in `traces5.json` reproduced all six directional comparisons exactly.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | clear 11.0/0.5 | 15 / 204 · 18.499 · 69.84% | 15 / 792 · 20.050 · 34.38% | 14 / 1118 · 26.479 · 17.86% |
-| R1 | clear 11.0/1.2 | 12 / 153 · 18.517 · 69.84% | 16 / 555 · 20.093 · 34.38% | 12 / 857 · 26.526 · 14.29% |
-| R1 | clear 11.0/2.4 | 10 / 119 · 18.503 · 69.84% | 14 / 407 · 20.128 · 35.94% | 9 / 763 · 26.567 · 14.29% |
-| R1 | clear 8.5/0.5 | 22 / 344 · 18.461 · 69.84% | 23 / 1277 · 20.021 · 34.38% | 25 / 1900 · 26.429 · 17.86% |
-| R1 | clear 8.5/1.2 | 21 / 293 · 18.483 · 69.84% | 18 / 1052 · 20.016 · 34.38% | 19 / 1523 · 26.410 · 17.86% |
-| R1 | clear 8.5/2.4 | 19 / 257 · 18.498 · 69.84% | 16 / 904 · 20.026 · 34.38% | 17 / 1319 · 26.414 · 17.86% |
-| R1 | clear 9.5/0.5 | 20 / 282 · 18.480 · 69.84% | 21 / 1031 · 20.038 · 34.38% | 18 / 1497 · 26.428 · 17.86% |
-| R1 | clear 9.5/1.2 | 17 / 223 · 18.501 · 69.84% | 14 / 802 · 20.032 · 34.38% | 14 / 1170 · 26.434 · 17.86% |
-| R1 | clear 9.5/2.4 | 16 / 182 · 18.511 · 69.84% | 16 / 640 · 20.061 · 34.38% | 10 / 977 · 26.450 · 14.29% |
-| R1 | coarse 0.0 | 27 / 449 · 18.451 · 69.84% | 24 / 1588 · 19.975 · 34.38% | 30 / 2654 · 26.474 · 17.86% |
-| R1 | coarse 0.2 | 30 / 445 · 18.486 · 69.84% | 25 / 1625 · 19.969 · 34.38% | 26 / 2705 · 26.245 · 14.29% |
-| R1 | coarse 10.0 | 28 / 434 · 18.093 · 46.03% | 23 / 1717 · 20.942 · 60.94% | 25 / 2829 · 26.475 · 57.14% |
-| R1 | coarse 3.0 | 31 / 446 · 18.140 · 55.56% | 24 / 1693 · 21.038 · 64.06% | 25 / 2829 · 26.475 · 57.14% |
-| R1 | full | 27 / 449 · 18.451 · 69.84% | 24 / 1588 · 19.975 · 34.38% | 30 / 2654 · 26.474 · 17.86% |
-| Scratch | clear 11.0/0.5 | 0 / 9 · 17.841 · 75.00% | 9 / 443 · 21.089 · 43.33% | 0 / 189 · 21.089 · 0.00% |
-| Scratch | clear 11.0/1.2 | 0 / 4 · 17.842 · 75.00% | 10 / 333 · 21.150 · 40.00% | 0 / 143 · 21.146 · 0.00% |
-| Scratch | clear 11.0/2.4 | 0 / 4 · 17.843 · 75.00% | 10 / 275 · 21.206 · 40.00% | 0 / 117 · 21.200 · 0.00% |
-| Scratch | clear 8.5/0.5 | 1 / 20 · 17.839 · 75.00% | 14 / 728 · 21.013 · 43.33% | 2 / 370 · 21.138 · 0.00% |
-| Scratch | clear 8.5/1.2 | 0 / 13 · 17.832 · 75.00% | 10 / 610 · 21.031 · 43.33% | 2 / 304 · 21.128 · 0.00% |
-| Scratch | clear 8.5/2.4 | 0 / 9 · 17.827 · 75.00% | 9 / 509 · 21.048 · 43.33% | 1 / 248 · 21.137 · 0.00% |
-| Scratch | clear 9.5/0.5 | 0 / 11 · 17.836 · 75.00% | 12 / 581 · 21.035 · 43.33% | 1 / 283 · 21.155 · 0.00% |
-| Scratch | clear 9.5/1.2 | 0 / 9 · 17.831 · 75.00% | 9 / 444 · 21.068 · 43.33% | 0 / 206 · 21.041 · 0.00% |
-| Scratch | clear 9.5/2.4 | 0 / 4 · 17.828 · 75.00% | 10 / 372 · 21.090 · 40.00% | 0 / 175 · 21.068 · 0.00% |
-| Scratch | coarse 0.0 | 2 / 36 · 17.784 · 75.00% | 16 / 1028 · 20.922 · 40.00% | 7 / 584 · 21.169 · 0.00% |
-| Scratch | coarse 0.2 | 2 / 37 · 17.691 · 50.00% | 16 / 1076 · 21.122 · 46.67% | 14 / 674 · 21.834 · 55.17% |
-| Scratch | coarse 10.0 | 0 / 30 · 17.167 · 0.00% | 14 / 1156 · 22.419 · 83.33% | 14 / 674 · 21.834 · 55.17% |
-| Scratch | coarse 3.0 | 0 / 30 · 17.167 · 0.00% | 14 / 1156 · 22.419 · 83.33% | 14 / 674 · 21.834 · 55.17% |
-| Scratch | full | 2 / 36 · 17.784 · 75.00% | 16 / 1032 · 20.973 · 43.33% | 7 / 584 · 21.169 · 0.00% |
 
-#### chain_cv02
+75. The 18 candidate geometries in `modes1.json` used the same saved fold states and the same base intensities. On the short R1 training folds, a wobble weight 0.50, initiation factor 0.005 and stack factor 2.8 raised agreement from 0.4869 to 0.5133. The grouped hit count increased from 39 to 60. Surviving imposed hits increased from 30 to 45. The two weld hits increased to four. Proper RMSD increased from 17.013 to 17.073 Å. The fraction of reflections increased from 0.127 to 0.143. The same change was unfavorable on the longer R1 folds. It also gave a high reflection fraction on Scratch validation.
+76. The mode with pair weights 2.0, 4.4 and 0, minimum stem length two and the extended junction rule gave one true weld in the medium Scratch folds and one in Scratch validation. The validation score fell from 22 total hits to five. The reflection fraction rose from 0.138 to 0.517. The same geometry had no surviving imposed hit on validation. A weld hit alone did not justify this substitution.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | disjoint | 23 / 346 · 18.398 · 69.84% | 28 / 1500 · 19.967 · 32.81% | 29 / 2660 · 26.496 · 17.86% |
-| R1 | full | 27 / 449 · 18.451 · 69.84% | 24 / 1588 · 19.975 · 34.38% | 30 / 2654 · 26.474 · 17.86% |
-| R1 | no_chiral | 25 / 478 · 18.326 · 58.73% | 20 / 1662 · 20.367 · 37.50% | 27 / 2844 · 26.931 · 35.71% |
-| R1 | no_lam | 17 / 210 · 18.075 · 65.08% | 18 / 939 · 20.028 · 46.88% | 11 / 2331 · 26.529 · 21.43% |
-| R1 | no_shift | 24 / 468 · 18.473 · 69.84% | 24 / 1581 · 19.935 · 32.81% | 33 / 2679 · 26.672 · 21.43% |
-| R1 | no_weld | 18 / 414 · 18.737 · 77.78% | 13 / 1315 · 19.691 · 32.81% | 12 / 2291 · 25.482 · 10.71% |
-| R1 | old_modes | 27 / 488 · 18.605 · 68.25% | 27 / 1519 · 19.886 · 29.69% | 29 / 2686 · 27.083 · 28.57% |
-| R1 | sheet0 | 6 / 205 · 18.511 · 69.84% | 27 / 1251 · 19.976 · 32.81% | 26 / 2556 · 26.514 · 17.86% |
-| Scratch | disjoint | 1 / 35 · 17.834 · 75.00% | 10 / 984 · 20.974 · 43.33% | 7 / 562 · 21.117 · 3.45% |
-| Scratch | full | 2 / 36 · 17.784 · 75.00% | 16 / 1032 · 20.973 · 43.33% | 7 / 584 · 21.169 · 0.00% |
-| Scratch | no_chiral | 0 / 29 · 17.260 · 25.00% | 9 / 1125 · 20.535 · 30.00% | 18 / 695 · 23.218 · 55.17% |
-| Scratch | no_lam | 0 / 15 · 17.731 · 75.00% | 15 / 708 · 20.835 · 36.67% | 4 / 458 · 21.665 · 31.03% |
-| Scratch | no_shift | 1 / 33 · 17.888 · 75.00% | 12 / 1001 · 20.991 · 43.33% | 7 / 580 · 20.997 · 0.00% |
-| Scratch | no_weld | 2 / 35 · 17.773 · 75.00% | 13 / 855 · 20.167 · 20.00% | 7 / 470 · 20.673 · 3.45% |
-| Scratch | old_modes | 5 / 42 · 17.767 · 75.00% | 11 / 980 · 20.978 · 40.00% | 7 / 591 · 20.991 · 0.00% |
-| Scratch | sheet0 | 1 / 31 · 18.064 · 75.00% | 12 / 883 · 21.016 · 40.00% | 7 / 533 · 21.037 · 0.00% |
 
-#### chain_pressure01
+77. The 300 s D trial `d300c.json` used 12 fitted spectral terms, attention gain 1/8, a peak rate of 0.0002, a decay transition at 18 s, and a tail multiplier of 0.015. All 35,218 updates were finite. The mean step took 8.519 ms. The 45 s validation checkpoint gave distance error 0.2307371. The 300 s checkpoint gave 0.2307509.
+78. An extra streaming comparison (`ritile1metal.json`) measured the four-sheet calculation at 4,097 and 4,160 sites with seeds 42 for the word and 1 for the weights. All 14 returned arrays, including the loss, were bit-identical at widths 64, 2,048 and 4,096. The largest relative gradient error on Metal was below \(4.184\times10^{-7}\). The subsequent MLX CPU reference process reached a sampled high-water sum of 10,530,108,458 bytes. The two components were 5,197,804,586 bytes of active and cached arrays and 5,332,303,872 bytes of resident memory. The guard terminated the process with status three. This exploratory measurement exceeded the combined limit by 30,108,458 bytes. No result or score from that stopped process was accepted.
+79. The change to a proper alignment in the large-order ribbon training loss was tested in `diag19.json`. All 168 comparisons passed. In `seamconf1.json`, two of three additional true candidate seams on the Scratch training set were compatible with all the reference pairs and welds. On Scratch validation, neither of the two additional true seams satisfied this condition. The smaller of the two conflicts required removing eleven original rungs.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | binding -0.5 | 15 / 119 · 18.284 · 60.32% | 10 / 479 · 20.203 · 42.19% | 6 / 1093 · 25.877 · 10.71% |
-| R1 | binding -1.5 | 4 / 69 · 18.326 · 60.32% | 10 / 441 · 20.205 · 40.62% | 6 / 1093 · 25.877 · 10.71% |
-| R1 | binding 0.0 | 15 / 134 · 18.286 · 60.32% | 10 / 485 · 20.203 · 42.19% | 6 / 1093 · 25.877 · 10.71% |
-| R1 | binding 2.0 | 20 / 189 · 18.264 · 58.73% | 15 / 629 · 20.195 · 42.19% | 6 / 1132 · 25.875 · 10.71% |
-| R1 | contact 10.0/0.0 | 18 / 154 · 18.291 · 60.32% | 11 / 392 · 20.243 · 42.19% | 8 / 927 · 25.941 · 10.71% |
-| R1 | contact 10.0/0.4 | 18 / 151 · 18.298 · 60.32% | 12 / 409 · 20.236 · 42.19% | 7 / 909 · 25.927 · 10.71% |
-| R1 | contact 10.0/0.85 | 18 / 159 · 18.295 · 60.32% | 13 / 470 · 20.238 · 42.19% | 7 / 924 · 25.911 · 10.71% |
-| R1 | contact 11.0/0.0 | 14 / 110 · 18.293 · 60.32% | 11 / 344 · 20.294 · 42.19% | 7 / 799 · 26.021 · 10.71% |
-| R1 | contact 11.0/0.4 | 15 / 115 · 18.304 · 60.32% | 12 / 365 · 20.280 · 42.19% | 7 / 812 · 26.008 · 10.71% |
-| R1 | contact 11.0/0.85 | 15 / 128 · 18.298 · 60.32% | 12 / 392 · 20.270 · 42.19% | 8 / 822 · 25.992 · 10.71% |
-| R1 | contact 9.5/0.0 | 19 / 179 · 18.282 · 60.32% | 13 / 538 · 20.226 · 42.19% | 6 / 1100 · 25.892 · 10.71% |
-| R1 | contact 9.5/0.4 | 18 / 179 · 18.282 · 60.32% | 12 / 557 · 20.210 · 42.19% | 6 / 1093 · 25.877 · 10.71% |
-| R1 | contact 9.5/0.85 | 19 / 189 · 18.287 · 60.32% | 14 / 633 · 20.198 · 42.19% | 6 / 1115 · 25.866 · 10.71% |
-| R1 | full | 27 / 449 · 18.451 · 69.84% | 24 / 1588 · 19.975 · 34.38% | 30 / 2654 · 26.474 · 17.86% |
-| R1 | pole 0.0 | 15 / 174 · 18.507 · 69.84% | 13 / 575 · 20.075 · 34.38% | 9 / 954 · 26.461 · 14.29% |
-| R1 | pole 0.2 | 17 / 182 · 18.536 · 69.84% | 13 / 561 · 20.080 · 34.38% | 5 / 996 · 26.247 · 14.29% |
-| R1 | pole 0.85 | 18 / 174 · 18.231 · 57.14% | 12 / 580 · 20.884 · 60.94% | 7 / 1113 · 25.942 · 14.29% |
-| R1 | pole 1.3 | 17 / 180 · 18.282 · 58.73% | 12 / 582 · 21.130 · 70.31% | 7 / 1107 · 26.485 · 57.14% |
-| R1 | pole 1.8 | 18 / 179 · 18.170 · 55.56% | 11 / 584 · 21.144 · 68.75% | 7 / 1107 · 26.485 · 57.14% |
-| R1 | pole 2.5 | 18 / 179 · 18.170 · 55.56% | 11 / 582 · 21.137 · 64.06% | 7 / 1107 · 26.485 · 57.14% |
-| Scratch | binding -0.5 | 0 / 4 · 17.740 · 50.00% | 4 / 354 · 22.106 · 70.00% | 3 / 220 · 21.827 · 55.17% |
-| Scratch | binding -1.5 | 0 / 4 · 17.740 · 50.00% | 4 / 354 · 22.106 · 70.00% | 3 / 220 · 21.827 · 55.17% |
-| Scratch | binding 0.0 | 0 / 4 · 17.740 · 50.00% | 5 / 357 · 22.102 · 70.00% | 3 / 223 · 21.849 · 55.17% |
-| Scratch | binding 2.0 | 0 / 4 · 17.740 · 50.00% | 8 / 372 · 22.094 · 70.00% | 3 / 238 · 21.947 · 55.17% |
-| Scratch | contact 10.0/0.0 | 0 / 4 · 17.745 · 50.00% | 6 / 296 · 22.152 · 70.00% | 3 / 204 · 21.894 · 55.17% |
-| Scratch | contact 10.0/0.4 | 0 / 4 · 17.744 · 50.00% | 8 / 293 · 22.150 · 70.00% | 3 / 190 · 21.898 · 55.17% |
-| Scratch | contact 10.0/0.85 | 0 / 4 · 17.743 · 50.00% | 8 / 302 · 22.144 · 70.00% | 2 / 190 · 21.901 · 55.17% |
-| Scratch | contact 11.0/0.0 | 0 / 4 · 17.757 · 50.00% | 8 / 262 · 22.205 · 70.00% | 2 / 174 · 21.967 · 55.17% |
-| Scratch | contact 11.0/0.4 | 0 / 4 · 17.755 · 50.00% | 6 / 248 · 22.203 · 70.00% | 2 / 170 · 21.973 · 55.17% |
-| Scratch | contact 11.0/0.85 | 0 / 4 · 17.755 · 50.00% | 6 / 253 · 22.197 · 70.00% | 2 / 166 · 21.976 · 55.17% |
-| Scratch | contact 9.5/0.0 | 0 / 5 · 17.742 · 50.00% | 7 / 364 · 22.095 · 70.00% | 4 / 243 · 21.819 · 55.17% |
-| Scratch | contact 9.5/0.4 | 0 / 4 · 17.740 · 50.00% | 8 / 372 · 22.094 · 70.00% | 3 / 237 · 21.824 · 55.17% |
-| Scratch | contact 9.5/0.85 | 0 / 4 · 17.738 · 50.00% | 6 / 368 · 22.088 · 70.00% | 3 / 229 · 21.827 · 55.17% |
-| Scratch | full | 2 / 36 · 17.784 · 75.00% | 16 / 1032 · 20.973 · 43.33% | 7 / 584 · 21.169 · 0.00% |
-| Scratch | pole 0.0 | 0 / 4 · 17.830 · 75.00% | 12 / 380 · 21.046 · 36.67% | 0 / 175 · 21.061 · 0.00% |
-| Scratch | pole 0.2 | 0 / 4 · 17.740 · 50.00% | 10 / 353 · 21.281 · 46.67% | 3 / 237 · 21.824 · 55.17% |
-| Scratch | pole 0.85 | 0 / 4 · 17.740 · 50.00% | 8 / 379 · 22.533 · 83.33% | 3 / 237 · 21.824 · 55.17% |
-| Scratch | pole 1.3 | 0 / 4 · 17.263 · 25.00% | 8 / 379 · 22.533 · 83.33% | 3 / 237 · 21.824 · 55.17% |
-| Scratch | pole 1.8 | 0 / 4 · 17.263 · 25.00% | 7 / 386 · 22.559 · 80.00% | 3 / 237 · 21.824 · 55.17% |
-| Scratch | pole 2.5 | 0 / 11 · 17.270 · 0.00% | 7 / 386 · 22.559 · 80.00% | 3 / 237 · 21.824 · 55.17% |
 
-#### chain_balance01
+80. The monitor recorded four combined resident and device samples above 10,500,000,000 bytes before it stopped the corresponding development processes. In tag order the readings were 10,714,600,512 (`packed01`), 10,530,108,458 (`ritile1`), 10,506,548,473 (`trace01`) and 10,545,982,539 (`v2mlx0`). The first excess was 214,600,512 bytes. `protocol/limits.json` records each diagnostic and its file digest. None contributes a timed result. The sample period is 5 ms. A hard bound between observations does not follow from these samples.
+81. The direct full-width reverse trace on MLX CPU retained about 3.40 GB at 2,048 ribbon sites. Separate traces for the trunk and geometry reduced this to about 1.01 GB (`mr1mlx2048.json`). With the same inputs `ritualmlx.json` compared the direct result against the separate traces and the three row widths. No bit changed. The maximum relative derivative error was below \(2.685\times10^{-7}\). At orders 4,097 and 4,160 the MLX CPU reference used those separate full-width traces. `ritile2mlx.json` and `ritile2cpu.json` gave maxima below \(4.59\times10^{-7}\) and \(4.43\times10^{-7}\), respectively. Both comparisons gave zero bit changes. Qualification includes the partial leaf of order 4,097 on all backends.
+82. The 180 s A trial in `acurve2.json` completed 12,794 updates at 14.07 ms per step. The fitted length response and four strain updates used the controls in `Config`. The maximum validation merit at 6,030 updates gave 4.13278 RMSD and 0.49932 agreement. At 12,794 updates the measures were 4.13483 and 0.49936. The separate sensitivity grid did not select the validation state. All 63 fitted coefficients for A, D and R2 reproduced from training observations and retained states.
+83. In `gauref.json` the 209 distinct R1 windows gave 16.4957 Å, 0.5091 agreement, 0.4126 reflections and 54 hits against a matched expectation of 20.45. For the 39 windows with fewer than three stems, the corresponding values were 14.6564 Å, 0.5187, 0.1786 and 12 against 3.75. Seven hits involved an imposed patch and two involved a weld. Counts of stems depend on the pairing rule. A paired test therefore kept the reference window membership fixed. The same 39 windows in `gaul2.json`, `gaul3.json`, `gauh2.json` and `gaul4.json` gave RMSD above 15.36 Å and at least 0.3214 reflections in each case. The low initiation model improved the complete short group, but the paired window test did not support a change for all short inputs. The parent of each window stayed outside its training fold. Window statistics can depend on the crop and do not estimate results on independent short molecules.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | field 0.04/0.0 | 23 / 405 · 18.406 · 69.84% | 30 / 1488 · 19.892 · 31.25% | 27 / 2660 · 26.248 · 17.86% |
-| R1 | field 0.04/0.75 | 24 / 220 · 18.451 · 69.84% | 19 / 1014 · 19.936 · 31.25% | 20 / 1678 · 26.244 · 17.86% |
-| R1 | field 0.04/1.5 | 18 / 129 · 18.462 · 69.84% | 16 / 641 · 19.926 · 32.81% | 17 / 1219 · 26.252 · 17.86% |
-| R1 | field 0.04/2.4 | 14 / 100 · 18.469 · 69.84% | 16 / 498 · 19.969 · 32.81% | 10 / 938 · 26.282 · 14.29% |
-| R1 | field 0.04/3.2 | 9 / 75 · 18.472 · 69.84% | 16 / 394 · 20.001 · 32.81% | 8 / 815 · 26.320 · 14.29% |
-| R1 | field 0.15/0.0 | 26 / 405 · 18.375 · 68.25% | 27 / 1527 · 19.885 · 31.25% | 28 / 2644 · 25.930 · 10.71% |
-| R1 | field 0.15/0.75 | 26 / 223 · 18.421 · 68.25% | 17 / 1022 · 19.931 · 31.25% | 20 / 1717 · 25.909 · 10.71% |
-| R1 | field 0.15/1.5 | 20 / 132 · 18.433 · 68.25% | 13 / 631 · 19.924 · 31.25% | 16 / 1230 · 25.905 · 10.71% |
-| R1 | field 0.15/2.4 | 16 / 102 · 18.440 · 68.25% | 13 / 481 · 19.969 · 31.25% | 8 / 970 · 25.933 · 10.71% |
-| R1 | field 0.15/3.2 | 11 / 77 · 18.444 · 68.25% | 13 / 377 · 20.004 · 31.25% | 8 / 829 · 25.968 · 10.71% |
-| R1 | field 0.32/0.0 | 28 / 378 · 18.411 · 66.67% | 26 / 1544 · 19.860 · 29.69% | 26 / 2752 · 25.982 · 14.29% |
-| R1 | field 0.32/0.75 | 26 / 222 · 18.460 · 66.67% | 16 / 1011 · 19.910 · 29.69% | 18 / 1849 · 25.967 · 14.29% |
-| R1 | field 0.32/1.5 | 22 / 136 · 18.471 · 66.67% | 12 / 639 · 19.929 · 29.69% | 15 / 1331 · 25.964 · 14.29% |
-| R1 | field 0.32/2.4 | 20 / 111 · 18.476 · 66.67% | 12 / 483 · 19.976 · 29.69% | 9 / 1057 · 25.994 · 14.29% |
-| R1 | field 0.32/3.2 | 14 / 86 · 18.474 · 65.08% | 12 / 392 · 20.010 · 29.69% | 9 / 895 · 26.032 · 14.29% |
-| R1 | field 0.45/0.0 | 28 / 369 · 18.200 · 61.90% | 26 / 1552 · 20.138 · 39.06% | 25 / 2836 · 25.832 · 14.29% |
-| R1 | field 0.45/0.75 | 26 / 217 · 18.252 · 61.90% | 16 / 1015 · 20.190 · 39.06% | 17 / 1938 · 25.818 · 14.29% |
-| R1 | field 0.45/1.5 | 22 / 133 · 18.264 · 61.90% | 12 / 652 · 20.211 · 39.06% | 14 / 1404 · 25.815 · 14.29% |
-| R1 | field 0.45/2.4 | 20 / 110 · 18.270 · 61.90% | 12 / 495 · 20.258 · 39.06% | 8 / 1129 · 25.845 · 14.29% |
-| R1 | field 0.45/3.2 | 14 / 85 · 18.269 · 60.32% | 12 / 397 · 20.294 · 39.06% | 9 / 938 · 25.886 · 14.29% |
-| R1 | field 0.65/0.0 | 28 / 355 · 18.152 · 58.73% | 26 / 1578 · 20.347 · 43.75% | 25 / 2843 · 26.369 · 57.14% |
-| R1 | field 0.65/0.75 | 26 / 213 · 18.203 · 58.73% | 16 / 1025 · 20.393 · 43.75% | 18 / 1915 · 26.397 · 57.14% |
-| R1 | field 0.65/1.5 | 22 / 130 · 18.215 · 58.73% | 12 / 663 · 20.412 · 43.75% | 15 / 1380 · 26.412 · 57.14% |
-| R1 | field 0.65/2.4 | 20 / 108 · 18.220 · 58.73% | 12 / 501 · 20.457 · 43.75% | 9 / 1109 · 26.458 · 57.14% |
-| R1 | field 0.65/3.2 | 14 / 84 · 18.218 · 57.14% | 12 / 400 · 20.492 · 43.75% | 10 / 925 · 26.509 · 57.14% |
-| R1 | field 1.0/0.0 | 29 / 373 · 18.169 · 57.14% | 24 / 1616 · 20.946 · 60.94% | 25 / 2843 · 26.369 · 57.14% |
-| R1 | field 1.0/0.75 | 26 / 227 · 18.228 · 57.14% | 16 / 1065 · 20.985 · 60.94% | 18 / 1915 · 26.397 · 57.14% |
-| R1 | field 1.0/1.5 | 22 / 137 · 18.246 · 58.73% | 13 / 711 · 21.019 · 60.94% | 15 / 1380 · 26.412 · 57.14% |
-| R1 | field 1.0/2.4 | 18 / 111 · 18.252 · 58.73% | 12 / 543 · 21.061 · 60.94% | 9 / 1109 · 26.458 · 57.14% |
-| R1 | field 1.0/3.2 | 12 / 85 · 18.251 · 57.14% | 12 / 435 · 21.089 · 60.94% | 10 / 925 · 26.509 · 57.14% |
-| R1 | full | 14 / 85 · 18.269 · 60.32% | 12 / 397 · 20.294 · 39.06% | 9 / 938 · 25.886 · 14.29% |
-| Scratch | field 0.04/0.0 | 1 / 30 · 17.729 · 75.00% | 12 / 930 · 20.794 · 40.00% | 7 / 600 · 21.031 · 0.00% |
-| Scratch | field 0.04/0.75 | 1 / 27 · 17.496 · 75.00% | 9 / 646 · 20.849 · 43.33% | 2 / 348 · 21.008 · 3.45% |
-| Scratch | field 0.04/1.5 | 0 / 11 · 17.706 · 75.00% | 12 / 454 · 20.896 · 43.33% | 0 / 234 · 21.028 · 3.45% |
-| Scratch | field 0.04/2.4 | 0 / 5 · 17.709 · 75.00% | 12 / 352 · 20.948 · 43.33% | 0 / 182 · 21.073 · 3.45% |
-| Scratch | field 0.04/3.2 | 0 / 5 · 17.716 · 75.00% | 12 / 288 · 21.004 · 43.33% | 0 / 150 · 21.066 · 0.00% |
-| Scratch | field 0.15/0.0 | 1 / 31 · 17.639 · 50.00% | 11 / 966 · 20.956 · 46.67% | 11 / 678 · 21.211 · 10.34% |
-| Scratch | field 0.15/0.75 | 1 / 28 · 17.407 · 50.00% | 9 / 638 · 21.010 · 46.67% | 6 / 428 · 21.186 · 13.79% |
-| Scratch | field 0.15/1.5 | 0 / 11 · 17.618 · 50.00% | 9 / 431 · 21.064 · 46.67% | 5 / 300 · 21.206 · 13.79% |
-| Scratch | field 0.15/2.4 | 0 / 5 · 17.622 · 50.00% | 9 / 327 · 21.124 · 46.67% | 2 / 231 · 21.278 · 13.79% |
-| Scratch | field 0.15/3.2 | 0 / 5 · 17.630 · 50.00% | 9 / 266 · 21.184 · 46.67% | 2 / 189 · 21.273 · 10.34% |
-| Scratch | field 0.32/0.0 | 1 / 31 · 17.639 · 50.00% | 13 / 999 · 21.762 · 70.00% | 14 / 719 · 21.645 · 55.17% |
-| Scratch | field 0.32/0.75 | 1 / 28 · 17.407 · 50.00% | 10 / 660 · 21.806 · 70.00% | 8 / 451 · 21.695 · 58.62% |
-| Scratch | field 0.32/1.5 | 0 / 11 · 17.618 · 50.00% | 9 / 462 · 21.846 · 70.00% | 8 / 311 · 21.739 · 58.62% |
-| Scratch | field 0.32/2.4 | 0 / 5 · 17.622 · 50.00% | 9 / 346 · 21.891 · 70.00% | 4 / 234 · 21.828 · 58.62% |
-| Scratch | field 0.32/3.2 | 0 / 5 · 17.630 · 50.00% | 9 / 280 · 21.935 · 70.00% | 3 / 193 · 21.830 · 55.17% |
-| Scratch | field 0.45/0.0 | 1 / 31 · 17.639 · 50.00% | 13 / 998 · 22.272 · 86.67% | 14 / 719 · 21.645 · 55.17% |
-| Scratch | field 0.45/0.75 | 1 / 28 · 17.407 · 50.00% | 10 / 665 · 22.319 · 86.67% | 8 / 451 · 21.695 · 58.62% |
-| Scratch | field 0.45/1.5 | 0 / 11 · 17.618 · 50.00% | 9 / 465 · 22.357 · 86.67% | 8 / 311 · 21.739 · 58.62% |
-| Scratch | field 0.45/2.4 | 0 / 5 · 17.622 · 50.00% | 9 / 350 · 22.398 · 86.67% | 4 / 234 · 21.828 · 58.62% |
-| Scratch | field 0.45/3.2 | 0 / 5 · 17.630 · 50.00% | 9 / 283 · 22.436 · 86.67% | 3 / 193 · 21.830 · 55.17% |
-| Scratch | field 0.65/0.0 | 1 / 31 · 17.639 · 50.00% | 13 / 1009 · 22.240 · 83.33% | 14 / 719 · 21.645 · 55.17% |
-| Scratch | field 0.65/0.75 | 1 / 28 · 17.407 · 50.00% | 8 / 672 · 22.289 · 83.33% | 8 / 451 · 21.695 · 58.62% |
-| Scratch | field 0.65/1.5 | 0 / 11 · 17.618 · 50.00% | 7 / 464 · 22.332 · 83.33% | 8 / 311 · 21.739 · 58.62% |
-| Scratch | field 0.65/2.4 | 0 / 5 · 17.622 · 50.00% | 7 / 349 · 22.375 · 83.33% | 4 / 234 · 21.828 · 58.62% |
-| Scratch | field 0.65/3.2 | 0 / 5 · 17.630 · 50.00% | 8 / 282 · 22.416 · 83.33% | 3 / 193 · 21.830 · 55.17% |
-| Scratch | field 1.0/0.0 | 0 / 44 · 17.237 · 25.00% | 13 / 1009 · 22.240 · 83.33% | 14 / 719 · 21.645 · 55.17% |
-| Scratch | field 1.0/0.75 | 0 / 17 · 17.117 · 25.00% | 8 / 672 · 22.289 · 83.33% | 8 / 451 · 21.695 · 58.62% |
-| Scratch | field 1.0/1.5 | 0 / 11 · 17.116 · 25.00% | 7 / 464 · 22.332 · 83.33% | 8 / 311 · 21.739 · 58.62% |
-| Scratch | field 1.0/2.4 | 0 / 6 · 17.120 · 25.00% | 7 / 349 · 22.375 · 83.33% | 4 / 234 · 21.828 · 58.62% |
-| Scratch | field 1.0/3.2 | 0 / 5 · 17.125 · 25.00% | 8 / 282 · 22.416 · 83.33% | 3 / 193 · 21.830 · 55.17% |
-| Scratch | full | 0 / 5 · 17.630 · 50.00% | 9 / 283 · 22.436 · 86.67% | 3 / 193 · 21.830 · 55.17% |
 
-#### chain_cv05
+84. The sparse destination sum now uses the three possible source rows of each plaque. Integer sums at \(c-1,c,c+1\) replace a sorted reduction over all column indices. Tests with repeated column destinations, empty patches and clipped endpoints used orders 1, 4, 19, 600 and 4,097. The sums and their incidence adjoints agreed exactly with the sorted reference on each of the three backends. The guard now stops a process when a sample exceeds 9,500,000,000 bytes. This leaves 1,000,000,000 bytes below the requested combined ceiling.
+85. In `completion1.json` the proposed scaffold used stack multiplier 5. Each added seam required four supported rungs, at least two at each of its ends. The candidate could only add free pairs. No old pair or opposing seam could be lost. A minimum marginal probability of 0.20 gave 41 short R1 hits, three from welds, and 64 medium Scratch hits, one from a weld. Scratch validation went from 22 hits to 12. Requiring a mean probability of 0.60 and a minimum of 0.30 in the medium regime gave 58 medium Scratch hits and restored all 22 validation hits (`completion2.json`). The respective R1 medium counts were 70 and 35. This trial reused the intensity estimates and screw fits of the primary ensemble.
+86. Re-estimation of the screw and intensity on the completed discrete folds in `gaucomp1.json` gave 72 hits in medium Scratch training folds but only one surviving imposed hit on validation. The same calculation with primary-ensemble control fitting in `gaucomp2.json` gave 44 surviving imposed hits in the medium Scratch folds and six on validation. It used the same fold states. Short R1 gave 41 total hits, 31 imposed and three from welds. On the 39 few-stem R1 windows the result remained 14.6564 Å, 0.5187 agreement and 0.1786 reflections. The family of 170 windows with three or more stems remained difficult at 16.8473 Å and 0.4573 reflections.
+87. The comparison in `diag20.json` included the endpoint sums, the seam completion and the primary-ensemble controls. The 168 initialized and fitted comparisons passed with maximum error \(4.622\times10^{-6}\) rounded up. The eight additional scalar controls for completing the short and medium terminations brought the registered count to 758,047. The completion tests check the preservation of every selected rung, marginal probability, opposite seam and genus, the addition of a new pair, and the disabled path at large orders.
 
-| Task | Setting | Short | Medium | Validation |
-| --- | --- | --- | --- | --- |
-| R1 | disjoint | 23 / 192 · 17.917 · 39.68% | 16 / 975 · 19.858 · 29.69% | 15 / 1887 · 25.780 · 14.29% |
-| R1 | full | 31 / 240 · 17.929 · 39.68% | 15 / 1000 · 19.858 · 28.12% | 18 / 1926 · 25.721 · 14.29% |
-| R1 | no_chiral | 24 / 251 · 18.347 · 58.73% | 14 / 1081 · 20.334 · 35.94% | 18 / 1948 · 26.828 · 35.71% |
-| R1 | no_lam | 20 / 137 · 18.079 · 60.32% | 18 / 642 · 20.617 · 62.50% | 6 / 1503 · 26.280 · 17.86% |
-| R1 | no_shift | 31 / 249 · 17.927 · 39.68% | 14 / 1006 · 19.867 · 28.12% | 16 / 1874 · 25.751 · 14.29% |
-| R1 | no_weld | 23 / 232 · 18.210 · 44.44% | 7 / 714 · 19.774 · 23.44% | 7 / 1356 · 25.602 · 21.43% |
-| R1 | old_modes | 19 / 231 · 18.617 · 53.97% | 13 / 1132 · 19.841 · 26.56% | 16 / 1911 · 25.756 · 14.29% |
-| R1 | sheet0 | 12 / 123 · 18.016 · 39.68% | 14 / 911 · 19.864 · 28.12% | 16 / 1864 · 25.752 · 14.29% |
-| Scratch | disjoint | 1 / 15 · 17.650 · 50.00% | 7 / 628 · 20.705 · 43.33% | 9 / 428 · 21.146 · 13.79% |
-| Scratch | full | 1 / 24 · 17.539 · 50.00% | 10 / 628 · 20.706 · 43.33% | 9 / 435 · 21.143 · 13.79% |
-| Scratch | no_chiral | 0 / 32 · 17.195 · 25.00% | 6 / 689 · 20.448 · 26.67% | 9 / 446 · 23.110 · 55.17% |
-| Scratch | no_lam | 0 / 6 · 18.166 · 50.00% | 13 / 462 · 21.996 · 76.67% | 1 / 235 · 21.768 · 34.48% |
-| Scratch | no_shift | 1 / 19 · 17.730 · 50.00% | 10 / 603 · 20.724 · 43.33% | 10 / 418 · 21.253 · 10.34% |
-| Scratch | no_weld | 1 / 23 · 17.530 · 50.00% | 4 / 456 · 20.677 · 36.67% | 7 / 283 · 20.525 · 13.79% |
-| Scratch | old_modes | 0 / 14 · 17.475 · 25.00% | 7 / 601 · 21.630 · 36.67% | 10 / 376 · 21.400 · 13.79% |
-| Scratch | sheet0 | 1 / 15 · 17.650 · 50.00% | 6 / 616 · 20.709 · 43.33% | 9 / 411 · 21.260 · 13.79% |
 
-### Fit and chart evidence
+88. In `cv1200e.json`, five new training folds and one training-only validation fit per sequence task used 1,200 updates each. The 28 short R1 training groups gave 44 hits (4.6312 expected), 33 surviving imposed hits, three welds, 17.0844 Å RMSD, agreement 0.48494 and reflection fraction 0.1111. The 27-dimensional extension retained nine imposed hits. Zero relief gave 46 total hits and 17.006 Å. The two-position linker improved RMSD relative to a unit gap. Disabling welds raised RMSD to 17.826 Å. The longer R1 validation groups gave 40 hits (15.2750 expected) with three welds but zero imposed hits at the final radius.
+89. In that run the medium Scratch folds gave 62 hits (19.6420 expected), of which 43 were on imposed contacts and one on a weld. The Scratch validation groups gave 22 hits (3.6901 expected), of which six were imposed. Agreement was 0.48240 and the reflection fraction was 0.13793. Four hits on short Scratch words included one weld but no imposed hit. The adverse short Scratch reflection fraction of 0.50 did not recur on the medium or validation groups. In the high binding control the medium folds gave 64 hits, with validation reflection fraction 0.10345. This control also reduced the short Scratch hit count to three.
+90. In `interior1.json`, 24 independent synthetic words had nested and disjoint interior ladders. The orders were 513, 1,025, 4,097, 10,000, 16,384, 30,000, 32,768 and 32,867. The seeds were 2, 11 and 101. Every one of the 1,761 planted rungs was present. The longest exact separation was 32,768. The maximum genus was zero. The two implementations gave equal partition logs and equal counts. Five arrays per word had zero byte differences. Each optimized run used a warmup and three timings. The slowest median was 19.545708 ms. The result is a finite test of long-span support and tie ordering.
 
-The first orientation pass minimizes the residual of a proper screw fit. The second pass compares the local and coarse signed-volume predictions on two fitted charts. The final weight of the coarse term is 0.01. The weight for the raw correlation is 0.18. The repeated fit-margin weight is 0.0. The compact pressure uses a cutoff of 8.5 Å and a coefficient of 0.75. The full orientation grid stores both candidate outcomes for each input. A second use of the local fit margin favored one orientation even when the predicted volumes opposed it.
 
-| Study | Task | Group | Hits | Calls | Uniform | Precision | Recall | RMSD | Agreement | Reflections |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| chain_cv01 · 0.04/0.18/0.0 | R1 | medium | 17 | 1,197 | 5.538 | 1.42% | 1.88% | 20.1069 | 0.37196 | 34.38% |
-| chain_cv01 · 0.04/0.18/0.0 | R1 | short | 31 | 319 | 1.221 | 9.72% | 15.35% | 17.8687 | 0.40210 | 38.10% |
-| chain_cv01 · 0.04/0.18/0.0 | R1 | val | 17 | 1,903 | 4.521 | 0.89% | 2.49% | 25.7712 | 0.37564 | 14.29% |
-| chain_cv01 · 0.15/0.18/0.15 | R1 | medium | 19 | 1,137 | 5.193 | 1.67% | 2.10% | 20.0062 | 0.37225 | 34.38% |
-| chain_cv01 · 0.15/0.18/0.15 | R1 | short | 21 | 309 | 1.190 | 6.80% | 10.40% | 18.4782 | 0.40834 | 69.84% |
-| chain_cv01 · 0.15/0.18/0.15 | R1 | val | 21 | 1,725 | 4.165 | 1.22% | 3.07% | 26.2320 | 0.37523 | 14.29% |
-| chain_cv01 · 0.04/0.18/0.0 | Scratch | medium | 8 | 684 | 3.038 | 1.17% | 1.37% | 20.7782 | 0.33735 | 40.00% |
-| chain_cv01 · 0.04/0.18/0.0 | Scratch | short | 0 | 17 | 0.070 | 0.00% | 0.00% | 17.2510 | 0.37455 | 25.00% |
-| chain_cv01 · 0.04/0.18/0.0 | Scratch | val | 8 | 439 | 0.876 | 1.82% | 5.10% | 21.3832 | 0.40694 | 13.79% |
-| chain_cv01 · 0.15/0.18/0.15 | Scratch | medium | 8 | 667 | 2.997 | 1.20% | 1.37% | 21.0342 | 0.33856 | 43.33% |
-| chain_cv01 · 0.15/0.18/0.15 | Scratch | short | 1 | 20 | 0.076 | 5.00% | 3.45% | 17.7460 | 0.38157 | 50.00% |
-| chain_cv01 · 0.15/0.18/0.15 | Scratch | val | 6 | 417 | 0.848 | 1.44% | 3.82% | 21.3218 | 0.40692 | 10.34% |
-| chain_cv03 · 0.04/0.18/0.0 | R1 | medium | 16 | 1,051 | 4.592 | 1.52% | 1.77% | 19.9239 | 0.37500 | 32.81% |
-| chain_cv03 · 0.04/0.18/0.0 | R1 | short | 30 | 227 | 0.896 | 13.22% | 14.85% | 17.8471 | 0.40624 | 36.51% |
-| chain_cv03 · 0.04/0.18/0.0 | R1 | val | 17 | 1,913 | 4.587 | 0.89% | 2.49% | 25.6907 | 0.37268 | 14.29% |
-| chain_cv03 · 0.15/0.18/0.15 | R1 | medium | 17 | 1,022 | 4.544 | 1.66% | 1.88% | 19.9305 | 0.37199 | 31.25% |
-| chain_cv03 · 0.15/0.18/0.15 | R1 | short | 26 | 223 | 0.856 | 11.66% | 12.87% | 18.4214 | 0.41065 | 68.25% |
-| chain_cv03 · 0.15/0.18/0.15 | R1 | val | 20 | 1,717 | 4.204 | 1.16% | 2.93% | 25.9089 | 0.37232 | 10.71% |
-| chain_cv03 · 0.04/0.18/0.0 | Scratch | medium | 8 | 644 | 2.897 | 1.24% | 1.37% | 21.5884 | 0.33697 | 66.67% |
-| chain_cv03 · 0.04/0.18/0.0 | Scratch | short | 1 | 28 | 0.089 | 3.57% | 3.45% | 17.4072 | 0.37794 | 50.00% |
-| chain_cv03 · 0.04/0.18/0.0 | Scratch | val | 8 | 453 | 0.897 | 1.77% | 5.10% | 21.2488 | 0.40885 | 17.24% |
-| chain_cv03 · 0.15/0.18/0.15 | Scratch | medium | 9 | 638 | 2.862 | 1.41% | 1.54% | 21.0100 | 0.33898 | 46.67% |
-| chain_cv03 · 0.15/0.18/0.15 | Scratch | short | 1 | 28 | 0.089 | 3.57% | 3.45% | 17.4072 | 0.37794 | 50.00% |
-| chain_cv03 · 0.15/0.18/0.15 | Scratch | val | 6 | 428 | 0.866 | 1.40% | 3.82% | 21.1857 | 0.40871 | 13.79% |
+91. The contact support check in `catalog1.json` enumerated local completions with two consecutive pairs at each of two ends, minimum rung marginal 0.015 and a one- or two-position join. Each trial preserved existing welds. Loss of primary rung mass was limited to 1.5. Deletion of isolated single rungs was included in this loss. The short complete R1 words admitted 40 additional opposing pairs without deletion, of which four were true. In 209 R1 windows none of 75 such candidates was true. All five additional true window choices in the wider search required loss of at least three original rungs. On Scratch validation the one compatible true extension ranked sixteenth in its word and its smallest marginal was 0.023. This comparison did not support relaxing the posterior guard. A true coaxial continuation cannot be assumed for every input.
 
-### Validation rehearsal rehearsal02
 
-| Task | Variant | Grouped hits | Calls | Uniform | Precision | Recall | RMSD | Agreement | Reflections |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | disjoint | 16 | 1,857 | 4.428 | 0.86% | 2.34% | 25.7662 | 0.37807 | 10.71% |
-| R1 | full | 16 | 1,864 | 4.466 | 0.86% | 2.34% | 25.7643 | 0.37816 | 10.71% |
-| R1 | no_shift | 16 | 1,881 | 4.486 | 0.85% | 2.34% | 25.6972 | 0.37643 | 10.71% |
-| R1 | no_weld | 7 | 1,286 | 3.111 | 0.54% | 1.02% | 25.8749 | 0.36789 | 32.14% |
-| R1 | old_modes | 16 | 1,925 | 4.597 | 0.83% | 2.34% | 26.0327 | 0.37609 | 21.43% |
-| R1 | sheet_zero | 16 | 1,840 | 4.391 | 0.87% | 2.34% | 25.6952 | 0.37666 | 10.71% |
-| Scratch | disjoint | 8 | 423 | 0.868 | 1.89% | 5.10% | 21.6831 | 0.41077 | 55.17% |
-| Scratch | full | 8 | 431 | 0.868 | 1.86% | 5.10% | 21.6788 | 0.41043 | 55.17% |
-| Scratch | no_shift | 8 | 422 | 0.846 | 1.90% | 5.10% | 21.6693 | 0.41055 | 55.17% |
-| Scratch | no_weld | 7 | 281 | 0.485 | 2.49% | 4.46% | 20.5981 | 0.40180 | 13.79% |
-| Scratch | old_modes | 9 | 407 | 0.781 | 2.21% | 5.73% | 21.7953 | 0.41010 | 55.17% |
-| Scratch | sheet_zero | 8 | 423 | 0.868 | 1.89% | 5.10% | 21.6904 | 0.41105 | 55.17% |
+92. The paired test `flanks2.json` used the states in `cv1200e.json`. At relief 0.96 the few-stem windows gave 14.999 Å RMSD, agreement 0.5183 and 0.2143 reflections. At relief 0.20 with unchanged binding the values were 14.862 Å, 0.5200 and 0.1786. The complete short R1 groups gave 45 hits with 34 surviving imposed hits. At relief 0.50 the medium Scratch groups gave 66 hits and 46 surviving imposed hits. Scratch validation gave 23 hits, six surviving imposed hits and 0.1034 reflections. The control changed the local release factor only on enabled sheets. Holding weights fixed does not measure a change after refitting.
+93. The body translation calculation in `motion1.json` used 30 vector fields, groupwise proper fits to both scaffold signs and a ridge penalty on the change of adjacent translations. The response from the full basis at gain 0.80 gave 14 few-stem hits with 1,320 calls. Their matched expectation was about 6.4. The F1 score increased from 0.014 to 0.019. Short R1 on the complete groups had a lower F1 of 0.037 against 0.063. Excluding the first three columns and reducing the gain to 0.35 gave 49 complete short hits, with 37 imposed. Restriction to four local chord scales at gain 0.35 gave 76 medium Scratch hits, 53 surviving imposed hits, 19.22 Å RMSD and F1 about 0.032. A separate control solves each recorded normal system from its three stored sufficient statistics.
 
-### Validation rehearsal rehearsal03
 
-| Task | Variant | Grouped hits | Calls | Uniform | Precision | Recall | RMSD | Agreement | Reflections |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | disjoint | 17 | 1,852 | 4.428 | 0.92% | 2.49% | 25.7735 | 0.37746 | 14.29% |
-| R1 | full | 19 | 1,901 | 4.572 | 1.00% | 2.78% | 25.8057 | 0.37542 | 14.29% |
-| R1 | no_shift | 20 | 1,880 | 4.526 | 1.06% | 2.93% | 25.8620 | 0.37848 | 14.29% |
-| R1 | no_weld | 10 | 1,365 | 3.287 | 0.73% | 1.46% | 25.6378 | 0.36949 | 25.00% |
-| R1 | old_modes | 17 | 2,037 | 4.877 | 0.83% | 2.49% | 25.7620 | 0.37733 | 14.29% |
-| R1 | sheet_zero | 16 | 1,842 | 4.398 | 0.87% | 2.34% | 25.7541 | 0.37682 | 14.29% |
-| Scratch | disjoint | 8 | 447 | 0.952 | 1.79% | 5.10% | 21.3158 | 0.40966 | 17.24% |
-| Scratch | full | 8 | 443 | 0.888 | 1.81% | 5.10% | 21.2929 | 0.41009 | 17.24% |
-| Scratch | no_shift | 8 | 439 | 0.881 | 1.82% | 5.10% | 21.2123 | 0.41082 | 13.79% |
-| Scratch | no_weld | 7 | 271 | 0.474 | 2.58% | 4.46% | 20.6745 | 0.40266 | 13.79% |
-| Scratch | old_modes | 8 | 406 | 0.791 | 1.97% | 5.10% | 21.3389 | 0.41102 | 13.79% |
-| Scratch | sheet_zero | 8 | 429 | 0.871 | 1.86% | 5.10% | 21.2238 | 0.41101 | 13.79% |
+94. In `win1200a.json` every third R1 update used an interval of length 42, 48 or 54 if available. Each interval was unique within the training pool. Its score was the count of internally matched sites minus twice the number of external mates. The held windows were scored independently. No derived training digest matched a scored word in that fold. On the 39 few-stem windows there were 15 hits against 4.66 expected, including ten imposed hits, with RMSD 14.422 Å, agreement 0.5260 and 0.1964 reflections. Many-stem windows still gave 16.695 Å and 0.413 reflections. On complete short R1 there were 46 hits and 30 surviving imposed hits. On medium R1 the corresponding values were 60 and 16.
+95. In `winboot1.json`, 5,000 paired resamples of the 19 parents of the few-stem windows gave an RMSD change of −0.5775 Å with a 95% percentile interval from −1.0830 to −0.0611 Å. Changes in agreement and F1 were 0.0078 and 0.0131. The corresponding intervals were [0.0029, 0.0134] and [0.0041, 0.0243]. The 46 complete medium parents lost 13 surviving imposed hits with interval [−22, −4]. The resampling unit was the parent. All its selected windows had one multiplicity. These are exploratory intervals conditional on the fitted states, cohort and selection criterion.
 
-## Enrollment and final interpretation
 
-The full training archives supplied the prevalence intercepts. The same six operators acted in the matched configurations. The tests separated mathematical identities, finite-precision checks and empirical forecasts. The complete historical comparison uses the original budgets and the immutable snapshots.
+96. In `joint1.json` the short R1 training folds gave 47 hits and 35 hits from imposed contacts with relief 0.20 and response gain 0.35 after excluding the first three columns. The base values were 44 and 33. RMSD was 17.08 Å for both cases to two decimals. The 39 few-stem windows changed from 7 to 12 hits and from 15.00 to 14.89 Å. The 170 other windows changed from 45 to 53 hits and from 16.70 to 16.68 Å. On medium Scratch chains a response from the 24 chord columns with gain 0.80 and relief 0.50 gave 76 hits and 50 imposed hits. The base values were 62 and 43. The same coefficient choice gave 24 hits and six imposed hits in Scratch validation.
+97. `joint2.json` retained the states from `win1200a.json`. The 24 chord columns with gain 0.80 and relief 0.50 gave 20 hits on few-stem windows and 57 on the other windows. In those two sets, 13 and 37 hits remained on imposed contacts. The reflection fractions were 0.214 and 0.426. The full short chains gave 40 hits and a reflection fraction of 0.079. This dependence on the length and type of support limits the use of cut intervals as substitutes for complete chains. All ensembles remained disjoint by parent.
 
-The enrollment digest is `032786fef8f99c27d76af89895498ebcd0db8833601cc10cac75e506ee90b265`. The held-out schedule completed 23 jobs with USD 0.00 remote spend. All 3,009 restored predictions matched. See [the main results](RESULTS_THETA.md) for all thresholds, per-seed scores, confidence intervals, source paths and exceptions.
 
-## Remaining uncertainty
+98. `win1200b.json` substituted one interval at every sixth step if a unique interval existed. Each training fold completed 1,200 updates. The few-stem windows gave 14.626 Å, agreement 0.5253, reflections 0.125 and 16 hits, nine from imposed contacts. The complete short chains gave 17.271 Å, agreement 0.4878 and reflections 0.286. Relative to full-word training, `winboot2.json` gave a gain of nine few-stem hits with a 95% parent interval of four to 15. The corresponding change in the medium group was −11 with an interval of −22 to zero. The change in medium imposed hits was −8.
+99. `gauwin1.json` and `gauwin2.json` give both proper fits and the two reflection votes per validation or training-fold input. For training with every sixth step eligible for an interval, the complete short group changed from 0.286 to 0.127 reflections when the far weight decreased from 0.25 to 0.01. For every third step, the same change increased reflections from 0.111 to 0.222. The near rule kept its coefficient on the raw scaffold at eight on inputs with fewer than three stems. These observations show sensitivity to the training sequence.
+100. The first independent integer check of the product ratio used the damped pivot solve. It gave a minimum lower ratio of 8.774 for exact products of stored factors and 9.038 for computed FP32 products at seeds 13, 29 and 79. Seven small tests include direct arbitrary precision products for signed inputs, an overflow rejection, native matrix multiplication and both norm bounds. The small test compares squared errors before taking any square root.
+101. `pivots1.json` used native pivot selection before drawing the two random skew operators. The two-level advantage was small. For zero leakage and noise 0.002, the minimum gain at equal storage was 1.0305. A cross with a large spread in its singular values retained a large ridge bias even at full numerical rank. A polynomial in the damped inverse residual gave regular and continuous corrections while preserving the original damped solve on deficient blocks. Degrees 8, 16, 32 and 64 were compared on the two scales in `refine1d8.json` through `refine1d64.json`. At degree 16 the minimum gain at equal storage reached 3.0719.
+102. Uniform correction of all orders had adverse effects. In `diag21.json` the largest parity error was below \(8.615\times10^{-6}\). A separate repeat on the earlier D failure state gave \(2.0564\times10^{-5}\) for the largest gradient discrepancy. The local count of the first graph projection also decreased to 1,952 at order 32,768. The correction was restricted to the large-order path above 512. The stored training-response controls use the damped solve of the original calibration. The earlier finite state recovered the same six discrepancies as in `traces4.json`. An extra test of the transition on an eight-column diagonal block detected absolute error above \(6\times10^{-6}\). One residual correction of the damped normal equations reduced this error. The seven derivative and endpoint tests passed on each backend.
+103. In `refine2d16l0.json`, `refine2d16l4.json`, `refine2d16l8.json` and `refine2d32l0.json` the leaf correction varied independently of the global correction. With the leaf correction off, the weakest gain at equal storage was 2.25 for global degree 16. A separate control at leaf degree four and gate 0.0625 restored the scheduled local count of 2,007, but the same count at initializations one and two was 1,214 and 2,031. All three full-product counts exceeded 7,800.
+104. A trace-normalized polynomial raised the weak directions of each factor without adding columns. Re-apply the orthogonal projection after this operation. With five matrix squarings and gain four, the local counts were 2,048, 2,044 and 2,048. `diag23.json` gave a maximum discrepancy below \(4.622\times10^{-6}\) on the four sparse probes at order 600. With identical storage at the five feature-selected seeds, the minimum computed ratio was 2.8107 and the integer lower ratio for the represented product was 2.784. See `refine3.json`. With an additional 64 seeds in `extra1.json`, 57 gains were at least 2.5 at equal storage. The seven failures preclude a general lower bound.
 
-Use new independent sequence groups. Register the orientation and sheet controls before fitting. Measure true contacts at recruitment and after relaxation separately. Compare the spectral blend and a zero-blend control on independent training folds. Keep the agreement criterion and record the RMSD at each checkpoint. Measure the angular and signed-volume residuals on a separate R2 training fold. Record bond error and proper RMSD together.
 
-A surrogate sign decision does not prove global recovery. Training-set optimization and finite validation reuse can induce a selection effect. New validation data and additional groups are necessary to test stability across different input lengths.
+105. With global degree 32, leaf degree eight, a gate of 0.25, six squarings and gain five, `extra2.json` gave 62 gains of at least 2.5 in 64 cases. The median gain was 6.103 at equal storage. The new state failed the initial sparse ribbon comparison in `diag24.json`, with a derivative discrepancy of \(2.986\times10^{-5}\) rounded up. Across 15 choices in `condition10.json`, degree 16 passed both states on the two sparse ribbon probes. Degree 32 failed on the second initial word for each choice of detail controls.
+106. At seed 1,018 the active least-squares fit gave global amplitudes 1.0493 and 1.0388. Its product error was 0.0896. Holding both amplitudes at one without another correction gave 0.0170, but lost orthogonality. Projecting the restriction of the global field back through the leaf factor supplies a second direction. A scalar quadratic then gives orthogonality and exact interpolation at unit global amplitude when feasible. With this adjustment the same case gave 0.0202. See `extra3.json` and `refine5.json`. The 64 additional pairs gave 63 gains above 2.5. All 48 directions on the four sparse probes in `diag25.json` passed.
+107. `condition11.json` tested 14 residual bounds and powers in the global pivot map on the second initial word. A degree of 32 with a squared norm threshold of 1/64 passed this one probe. The corresponding experiment in `extra4.json` gave 64 gains above 2.5. All 128 subsequent pairs in `spread128.json` also met that level. However, the full comparison in `diag26.json` gave eight derivative discrepancies above \(10^{-5}\) on two fitted sparse examples. The largest was \(1.8521\times10^{-5}\) rounded up.
+108. `condition12.json` evaluated the fixed fitted state on all four sparse examples. A squared residual bound of 1/256 with degree 32 retained the global correction only below residual norm 1/16. This choice passed all 24 directed comparisons. The normal equation correction and squaring of the final two residuals reduced the influence of cancellation in the small diagonal tests. The 32 tests in `test_v2_polynomial.py`, `test_v2_constrained.py` and `test_v2_integer_product.py` passed on each backend. These include transition derivatives, a null direction, a deficient pivot, a redundant direction, a constrained adjoint and independent singular value responses.
 
-## Replay
+
+109. At the selected settings, `diag27.json` gave 168 passing directions with largest error \(4.622\times10^{-6}\) rounded up. The full integer product replay matched all 24 cases. At the three original seeds the lower ratios were at least 9.857 for the factors and 10.189 for the computed outputs. At the five equal-storage seeds the corresponding bounds were 9.425 and 9.616. The full-product interior count exceeded 7,900 in every graph test. The minimum local counts at initializations zero, one and two were 2,047, 2,035 and 2,048 on each processor.
+110. `extra5.json` and `spread128b.json` re-evaluated both development sets. All 64 and 128 equal-storage comparisons exceeded 2.5. The minimum ratios were 6.0744 and 5.8784. The second sample was first inspected for `spread128.json`. Its repeat is a sensitivity test. In `refine7.json` the weakest of five equal-storage ratios at interface amplitude 0.1 was above 2.61. At amplitude 0.5 the weakest ratio was about 1.14. At unit amplitude a case dropped below one. At noise 0.02 and zero leakage the weakest gain was below 1.96.
+111. A direct, unpartitioned differentiation trace at 12,288 graph sites reached a combined sample of 9,707,884,892 bytes in `longtiles1`. The 9.5 GB early stop took effect. In `longtiles2.json` at 8,193 sites the staged terminal derivative at full width had no changed entry. The three tiled variants had zero changed output bits. The maximum relative derivative discrepancy was below \(5.264\times10^{-7}\). `longtiles3.json` extended the comparison with a full-width staged reference through 16,384 sites.
+112. In `longtiles4.json` at 32,768 sites, plain sequential accumulation at width 64 gave relative discrepancies of \(1.1451\times10^{-6}\) on `c2` and \(1.016\times10^{-6}\) on `attend0`. Compensated summation gave a worst discrepancy below \(4.938\times10^{-7}\) at this width in `longtiles5.json`. The worst across all three widths and 65,536 sites was below \(5.48\times10^{-7}\) in `longtiles6.json`.
+113. At 131,072 sites, a width of 64 exhausted the Metal limit of 499,000 resources in the endpoint pullback. Asynchronous evaluation inside a graph transformation was invalid. Synchronous evaluation after every tile increased time and memory. Evaluation after a group of tiles reached the same resource limit at smaller order. The endpoint tape now schedules one operation at a time outside graph transformations. On 8,193 graph sites in `longtiles11.json` its full-width derivative differed from the direct trace by at most \(2.273\times10^{-7}\). The largest discrepancy through 65,536 sites was below \(5.84\times10^{-7}\) in `longtiles12.json`.
+114. At 131,072 sites and reference width 32,768, `longtiles13.json` gave zero changed bits and a worst relative discrepancy below \(2.829\times10^{-7}\). The combined sample maximum was 5.9881 GB. `width1.json` compared thirteen forward fields of the 30,000- and 32,768-site words against full-width execution. It also compared all seven fields on the 262,144-site graph against width 16,384. No bit changed at widths 64, 2,048 and 4,096. The maximum combined reading was 6.7293 GB.
+
+115. The staged reference at full width reached 98,304 graph sites in `longtiles14.json` and 131,072 sites in `longtiles15.json`. At 131,072, the largest relative parameter derivative error was \(3.040\times10^{-7}\) rounded up. There were no changed output or loss bits. The largest observed sum of resident, active and cached bytes was 8,071,885,574, with peak active memory of 6,885,356,294 bytes. These high-water marks include the reference. They do not measure an isolated optimization step.
+
+116. The third paired shift study, `joint3.json`, used the one-in-six interval schedule. At relief 0.50 and chord gain 0.80 the few-stem windows gave 14.74 Å RMSD, agreement 0.529 and reflection fraction 0.161. There were 19 hits against 5.2 in expectation. Fifteen survived on imposed contacts. The complete short group gave 17.29 Å, agreement 0.489 and reflections 0.254. The same geometry with the one-in-three schedule in `joint2.json` gave 17.06 Å, agreement 0.487 and reflections 0.079 on that group. The two schedules did not give a common ordering of the orientation errors.
+
+117. In `win1200c.json` every third training step used a unique interval, when available. Lexicographic minimization of external mates and center offset preceded the internal rung count. The short complete words gave 17.013 Å, agreement 0.4875, 0.127 reflections, 46 hits and 32 imposed hits. On the few-stem windows, 17 hits included 12 imposed hits. RMSD was 14.652 Å and the reflection fraction was 0.232. On the remaining windows the reflection fraction was 0.464. The next comparison kept the internally paired criterion from `win1200a.json`.
+118. The normalized determinant of the cross covariance with a training target provides a smooth orientation label for the two initial fields. The determinant is proportional to a sum of products of signed tetrahedral volumes. Ten controls in `tests/test_v2_polarity.py` checked this identity, both orientation signs and the vote derivative. Nine other tests in `tests/test_v2_targets.py` extended target replacement to six training intervals and three 4,097-site inputs. All 19 passed on each backend.
+
+119. At weight 0.015, `sign1200a.json` gave 14.930 Å and 0.179 reflections in the few-stem windows. The complete short group gave 17.247 Å, agreement 0.4829 and 0.175 reflections. Both the complete medium group and the separate validation group lost orientation accuracy relative to `win1200a.json`. The paired coordinates in `margins1.json` permit a diagnostic that uses the target sign of the initial fields. This diagnostic gives reflections 0.071 on few-stem windows, 0.160 on other windows, 0.079 on short words and 0.047 on medium words. It cannot be used for prediction. The sign of the starting field is informative. Supervision through the scalar margin did not transfer to all groups. The extra weight was set to zero.
+120. The next controlled comparison fixed relief at 0.50. It retained only the 24 chord columns of the body displacement design. The short gain was 0.35 to limit the cost in RMSD against the gain in survival. The medium gain was 0.80. In `joint1.json` the latter choice gave 76 hits on complete medium Scratch words, of which 50 were on imposed contacts. The validation words gave 24 hits, including six on imposed contacts. The selected geometric controls require 3,682 stored scalars for both tasks together. Independent recomputation reproduced the serialized table. The complete numerical count was 758,128.
+
+121. The preliminary 160-update comparison in `diag28.json` passed all 168 directed checks. The largest relative discrepancy was \(4.622\times10^{-6}\) rounded up. The full correction replay reproduced six axis terms, 29 distance response terms, 16 bond response terms and 12 spectral terms. For the difficult D state, the maximum discrepancy over six directions was \(7.718\times10^{-6}\) rounded up. This calculation used the archived training states, independently of the timed fits.
+122. With the new flanking coefficient, `ritile3metal.json`, `ritile3mlx.json` and `ritile3cpu.json` compared two four-sheet orders at all three tile widths. There were no changed bits. The largest relative errors over parameter tensors were at most \(4.429\times10^{-7}\), \(4.381\times10^{-7}\) and \(4.184\times10^{-7}\), respectively. The MLX CPU reference separated the trunk and geometric derivatives at full width. The peak combined samples were 4.672, 4.394 and 2.187 GB rounded up.
+
+123. The 63 graph orders 4,097 through 4,159 cover each nonempty partial leaf once. At the widths 64, 2,048 and 4,096 the 567 comparisons across all three backends gave zero changed bits in output and loss. The worst relative tensor errors were \(5.823\times10^{-7}\) at 4,155 sites on Metal, \(4.974\times10^{-7}\) at 4,156 sites on MLX CPU and \(5.252\times10^{-7}\) at 4,141 sites on PyTorch CPU, all rounded up. The Metal and PyTorch CPU maxima used width 64. The MLX CPU maximum used width 2,048. The records are `tails4metal.json`, `tails4mlx.json` and `tails4cpu.json`.
+
+124. The additional word study `boundaries1.json` used 24 random backgrounds at each of orders 30,000 and 32,768. Model initialization cycled over the three seeds. All 1,584 planted rungs occurred in the primary matchings. All 192 sheet endpoints were within 8 Å. The largest selected distance was 5.900116 Å rounded up. At the two orders the maximum selected clash fractions were 11/30,000 and 22/32,768. The independent single-thread tree count bracketed each count using radii 3.59999 and 3.60001 Å. The median forward times were 1,084.062 and 1,162.840 ms. The two maximum active peaks were 0.958 and 0.904 GB rounded up. Input generation, the independent search and statistical analysis followed separate clocks. The registered timing experiment retained its original word seed of 42.
+
+125. On three stored A states, the additional stiffness regressions in `gresponse1.json` reduced the validation mean RMSD from 4.12906 to 4.03765 in the lowest RMSD case. Agreement fell from 0.49726 to 0.43608. In `gproject1.json`, restoring local lengths gave 4.12351 and 0.49788 after twelve extra steps in one case. The largest joint merit gave 4.16415 and 0.50143. These exploratory corrections were excluded from the model. The selected controls remained unchanged.
+126. Training-only exploration ended before the official three-backend qualification. The frozen procedure uses the measured controls of items 120 and 121. The five-fold interval studies used seed zero. The timed schedule uses three separate seeds.
+
+## Final enrollment and observations
+
+The development inventory has 229 records. The pre-run inventory was `3b417a0d233b3e731fe6d37b7fa102584d2902758d9c634432b3cf28fb0ad310`. It includes the mathematical specification, code, tests, native libraries, development records, qualification results and protocol.
+
+The implementation contains 758,128 trainable parameters and registered numeric controls in total. The qualification used 1,428 successful tests and 168 directional comparisons. The largest output and gradient errors were 4.6211e-06 and 2.9857e-06.
+
+The mean A RMSD was 4.21244 with rank 1 of 12. The mean A agreement was 0.49156. The D relative distance error was 0.23037.
+
+R1 had 0 grouped hits from 634 calls. The conditional expectation was 1.46. 0 hits belonged to imposed dipoles. 0 hits belonged to coaxial welds.
+
+R1-Scratch had 67 grouped hits from 13,667 calls. The conditional expectation was 33.43. 4 hits belonged to imposed dipoles. 18 hits belonged to coaxial welds.
+
+The proper R1 RMSD was 15.075 Å. Agreement was 0.56546. The reflection fractions were 27.45% for R1 and 31.88% for R1-Scratch. The R2 proper RMSD and bond MAE were 1.15403 Å and 0.01178 Å.
+
+At order 32,768 the graph took 11.00 ms to prepare, 134.17 ms to evaluate and 544.31 ms per optimizer update. Peak active memory during the update was 1.286 GB. The 131,072-site update used 4.162 GB. The 262,144-site evaluation used 3.874 GB.
+
+The four-sheet pipeline took 1,151.78 ms at order 32,768. The selected boundary distance was 5.900 Å. The number of nonbonded clashes per site was 0.0002136.
+
+| Check set | Pass | Fail |
+|:---|---:|---:|
+| Qualification | 31 | 0 |
+| Primary | 40 | 8 |
+| Design | 8 | 0 |
+| Diagnostics | 4 | 0 |
+| Integrity | 8 | 2 |
+
+## Scope of the result
+
+The following required checks failed. The complete specification is therefore unproved.
+
+| Quantity | Observed | Required |
+|:---|---:|---:|
+| R1 grouped hits | 0 | > 0 |
+| R1 grouped hits over expectation | 0 | > 1.456743754 |
+| R1 entry hits | 0 | > 0 |
+| R1 entry hits over expectation | 0 | > 5.200352001 |
+| R1 grouped hits on imposed dipoles | 0 | > 0 |
+| R1 grouped hits on coaxial welds | 0 | > 0 |
+| R1 reflection fraction | 0.2745098039 | ≤ 0.2 |
+| R1-Scratch reflection fraction | 0.3188405797 | < 0.3 |
+| Largest interrupted development sample in bytes | 10,714,600,512 | ≤ 10,500,000,000 |
+| Distinct rejection labels in the frozen verifier | 187 | = 188 |
+
+The 10.5 GB limit covers development as well as the timed schedule. Four development processes exceeded that limit and stopped. The highest sample was 10,714,600,512 bytes. The two memory checks use separate records.
+
+The pre-run boundary protected target coordinates. A manual inspection of the Scratch assignment file exposed several held-out identifiers and symbol strings before enrollment. Those strings had no role in the fit or in selection of numerical controls. The metadata check used no coordinates. This rules out a claim of complete input blindness.
+
+A finite bit comparison is evidence for its listed states and shapes. It does not bound all possible floating-point inputs. The planted matrix and corridor examples test specified families. An arbitrary unobserved matrix, a dense set of contacts or a spatial cell with unbounded occupancy requires a different bound.
+
+The grouped intervals depend on the observed distinct sequences. A true contact recovered in several conformations can change several entry counts. Such counts must not be interpreted as independent evidence.
+
+## Integrity and replay
+
+The source inventory includes 623 entries. The SHA-256 digest of `results/theta_v2_code_lock/sha256_before_runs.txt` is `3b417a0d233b3e731fe6d37b7fa102584d2902758d9c634432b3cf28fb0ad310`. The protected inventory contained 2,665 historical entries, 316 first-edition source entries and 400 first-edition release entries. The final comparison required equality with the initial digest inventory.
+
+The verifier rejected 188 controlled corruptions. The restore check covered 34 execution records and 3,883 predictions. The recorded byte difference was 0. Network events were 0. The external charge was USD 0.00.
+
+| Historical directory | Release SHA-256 |
+|:---|---:|
+| sigma-net | `b3b8a0c799bd621e1c27b272b13e3032e47c2b8269f1696a90ff9f9a775c2bda` |
+| theta-net | `fd61ee577f4a5b0db64d5cf5a8ae49e9d955f211f975dbfca4e5f4387c637fff` |
+| xi-net | `40c3383529c4e8bc151735f132204ad8fa131842c8a4bd5df93cf59311b246da` |
+
+The numerical source is `results/theta_v2_measurements.json`. The independent verification record is `results/verification.json`. The release inventory is `RELEASE.sha256`. Run the following command in the release directory.
 
 ```sh
-.cache/env/bin/python -B verify_release.py --replay
+./verify_release.py --replay
+```
+
+## Development index
+
+The following records are in `results/development/`. Each record contains its source digest, run time stamp, host, partition and measured data. An exploratory trial is evidence for that state only. The final test estimates use only the enrolled implementation.
+
+| Record | SHA-256 |
+|:---|---:|
+| `a180calm.json` | `c0b7d0c257e61a84c83fdc7bf42d86f4bab8a4d8a10235bb127609a69e7ed225` |
+| `a180calm2.json` | `8b76de3b69d5b85e6eba937ed0a215aab7e8d31d00fb759b285233bfe318eba5` |
+| `a210c1.json` | `1bd9933c2d95e46b3bbbf00e8685a40a68e93ac73adf5407d6bead79991693e0` |
+| `a96d0.json` | `fd39c237151c2ef382e2d386f4f8cafe1e639c7edc61392bca3ae1710bae783f` |
+| `a96d4.json` | `7a959007a084fa3c32a638a67fde0b750fbf292250acf7a317effd98498e4bd5` |
+| `a96seed1.json` | `330f42488f8b6ffc3c0f9edddd8710e426662d3b9294608be786c257bcb36157` |
+| `a96soft.json` | `e07afef383bc3450aa9ca5bb50c60f628142f639c3326871575f6987e59c173e` |
+| `a96soft1.json` | `ab25a3927b608f171b589b66f4bf640914021c3d2131e5aa64f37291d7d31a10` |
+| `a96span1.json` | `e30e74e447137b44b1d43a8170e9d66a294d4cfe237c1b45f74511b091951dc1` |
+| `acurve1.json` | `6419e1082310ddabfa14707be5e9d081964dcaf0c3041ad44f77b9f3f89db41a` |
+| `acurve2.json` | `6cd4d34e3f3ea7fd2e1e6fd890f005216305409e3303983f339f5a0c55d1809f` |
+| `angle1.json` | `425be9a504d6982e8b9b96e4c56c431845039a269488ae5efdba064a5670ebab` |
+| `arc1.json` | `4e4b1ef38bacced85ee22efc16d439cd9f0769963ddebf0c471fadf9a8f033c4` |
+| `arc2.json` | `e2e2dc64e2953c3b267e81679d6deab9c25e22af0f2ac8f9af0d9116d0629680` |
+| `astead1.json` | `47893617f2131bc23c498aef6af5cde6b2fe35d383f578cdea246b4ce1c0c4bf` |
+| `axes1.json` | `87325a52f69dd69df4b17c7ddf10791b02632518e2bd73bcccedf1d9ec48e068` |
+| `axisfit1.json` | `4cc30d6536a3e9f381c754a2f9f1e379003d6783cf223e0b8a13500283c94d4e` |
+| `axisfit2.json` | `87ba91eb0f4998d233b3469ea0751c403ce27d97ea4a137d1df5e5c4d1a5c9af` |
+| `balance1.json` | `b8002f687fbdbae4bdfd237da3621a069cb332d18cfb3c4c852769b506ac8471` |
+| `basis1.json` | `a9adfc5f56e3bc332a008c71bc7875a91dda975cdaed92999c62624cc4f06b73` |
+| `bondang1.json` | `547a14534e81322169771d6872163102c7caa5ba75bbc6269750be96f5632128` |
+| `bondiso1.json` | `63257201f5b6737b2ff6fbe1a3cf58dd9bf3118627c2c28b7b363484a5445e64` |
+| `bonds1.json` | `954a0679f6f98e7207e9fc2d82841caa0a19e24fdb4792f96dffcbbd42f7e66f` |
+| `bound1.json` | `daff5b483fda2e2e3660a680ec2a0d26c1da7f6bfea4f1d24964639cbca72492` |
+| `boundaries1.json` | `ab8e8ab423d59f9afcc0da5af6d514f7b88fe2509f7283b361d43fba83eff9cd` |
+| `catalog1.json` | `28dcbc101c51632e91f202089cd1faa15055350210a451e36411b1b4d6e5acf4` |
+| `completion1.json` | `7e6bcd4b84ec5507f66f6e2805e6c033492f871845d78d17c6d13d0a4b565a71` |
+| `completion2.json` | `5b957c54ee635fccd9a753e53f253caee210be06ee8d920765141c7a59dfb822` |
+| `concentration1.json` | `995199fc05a33cac6491809c1609026f4df32f312031d6b6574d85a246665a23` |
+| `condition1.json` | `95a09a59a7ed90cb6a315ede425fec70e39b280b765125239c22b389f485112e` |
+| `condition10.json` | `12703d5575879e52f5b6f95ae4ca0d009171969a2d68c130d096702949a71c0a` |
+| `condition11.json` | `41945e105388a8a91b9346bea2e598512146f9943a9f1ebd75b93f8436c3336f` |
+| `condition12.json` | `bc01bff20a542e9dfb9732be1cc9d39f71cfd475c10f94e0fdc150514e78a53e` |
+| `condition2.json` | `519f16a1a6bcb753af4755f41a5390a502939d67c8560f7a69c076420bbd3496` |
+| `condition3.json` | `47a7917ff6caee788515a345b9b9007fd3b9d1564036aa5c3d1102842673c8fd` |
+| `condition4.json` | `51d414df1ee0b7db00786fae8a2baf2115cfc4dc2defb15a171785db733249ec` |
+| `condition5.json` | `ab5f1786728f01305b70b6f87fbcf3d19cd05dd1559f997f05cee185d92fa847` |
+| `condition6.json` | `a1422bf390a2595e61ba7cf4f039d46e49832757fcc49fcd708f0fa4c01a8e88` |
+| `condition7.json` | `034fce03dd9b9ba2a2881426f8d54273bf320ea219ac30a0ea4f5cd8d2e66c52` |
+| `condition8.json` | `ad7141c328bdec4ff023b5f914cc1e12c41d3493ea32bbf35dd1c7902a858f2e` |
+| `contacts1.json` | `adfdf83ac2bbce746b930ee2e1957a3588302e73e9081ee2b08371495ac39558` |
+| `contour01.json` | `a9ae21176841f5ac07498f8f96007cf92a7f6fd0f6d4e2a3e3b847319b3c4e90` |
+| `coupled1.json` | `bdfd702c596c40f0a2c457f22a31d3eb0dafcb1cdf6a77ae03dc6be506753309` |
+| `covbond1.json` | `35df522e41b9625757306fa8a69b94628544545c9cc2dd7dc6920b6cc7520fc7` |
+| `covbond2.json` | `71d2c7758c9d209514de30f6a7589869b9c6570615b00a2537bfeedd7dfcdcbc` |
+| `covbond3.json` | `3ec4429080393104bc7e0b803a7b3b6c65c80fa6e2746b926b4b86ff37033d3b` |
+| `covcheck.json` | `1bb24cc59558d0beb00ca8e5406b97ade5a5591af747fe26f29dce878abc6a23` |
+| `cv1200b.json` | `c0915bcb7492ca9b1d69ef39d47ba3044823933745c83b58211e0192c9f75f99` |
+| `cv1200c.json` | `4f2641fea8969861d78ee963c17c241c013601a0580b21dcd42d918be81671b8` |
+| `cv1200d.json` | `dc9840a4e7a926caaa3347c65c3d04f1a9af9c45abf8e7775bb0b91811680170` |
+| `cv1200e.json` | `9dbbf5162f639315c65ac7cf2d708955326bcda23526c0fd94aaf24f17c9f6e3` |
+| `cv900a.json` | `cd7f08c83a9bfb0d512d86572e16a1e740e8a340735cd4dae5eaf1413d042f26` |
+| `cvfit1.json` | `28feda9629d4bfc4853c052dc4000b9c49befac6407d6a7dd0527428741b897d` |
+| `d120a.json` | `b847c9a3b25fd40dd824843a166610e40714cc5dbcbffd0a28547fa328309f15` |
+| `d300c.json` | `3408e550c8b6d9ea5668a59c75ea6fd9352651387bad77bbf6cf33cfac20ae8c` |
+| `diag01.json` | `cac111b26a6c687849eff91ad51d4e4c2013df3fc137774f8d7ff7f7dc70c263` |
+| `diag02.json` | `0c67e3ea664abb93d20c23f2077ad1b901082039f434ec44d78f35eb3d27d8a3` |
+| `diag03.json` | `7ad86ca3899b6d02c017583b07c07ce1f60d776505f1814c690ef8dee9832e1f` |
+| `diag04.json` | `7aa4236b50e5b46530c1df5285d394655954e2c94c3acdd6bbe4513f90d24df6` |
+| `diag05.json` | `6e69e3b8efa201fff687000350484a176ed23df3648c81ba2143b94568f1bb34` |
+| `diag06.json` | `37567120acb62d9270aa3fb1c00ad1e852fb6faad50fa90259da90a55c2e33a8` |
+| `diag07.json` | `4251341f9a319073ee035e97da6ac47a5343a8e9436e9705d655f9e444371b37` |
+| `diag08.json` | `cfff62c125c1360be2f41bfb6dd6be0d4d4aa3d68f9fc5570fea78784b42e199` |
+| `diag09.json` | `6c947cd326cb4f427e080fa80ebbec1c393a51c8f1695717a882c309032d60e0` |
+| `diag10.json` | `913e14237566fc7b4bfcddeb2d1fb54f93e7298e3a7cac6e554d3a9368abec70` |
+| `diag11.json` | `72bd3f3beff70283e2a4cd036c356aa96f596c7600c4e7cf5ffc625f0a342d45` |
+| `diag12.json` | `d07891db35e1796965774161904905752c8962768983d2a4bbbf2fa0da55a4ce` |
+| `diag13.json` | `31744cdc8237a63e082644f01b679731ba156fd55d66a1cc705e4605bf58db72` |
+| `diag14.json` | `e55888a715d07efb85e37af12f2d07539f47ed69612a554d7bb690ec47aeee1b` |
+| `diag15.json` | `610965951ce763bab19e74170acfac47ec2723a1812fc89a78d8cae142aeb487` |
+| `diag16.json` | `e9dfba222e26fdc101acc2c4c6022911a7e99bf660d70baea6bd997d0905ea4e` |
+| `diag17.json` | `2b8610e96384d0d11ad8d0225fdfb6fdc31eca5fdc13ae8112ab88d5a8758de4` |
+| `diag18.json` | `9c8244533d1a6e00547497148a1b762869d5b2bc4cf2d2ef57da84693261aa7d` |
+| `diag19.json` | `d3c660c86b93db6ed4edb93aa93e44d55928bb4d9bc4c59848c48aa5c039a70c` |
+| `diag20.json` | `b7a1de78fcbc7480a6c914970871568133b7ef4cee66c9892aa48eec24a29917` |
+| `diag21.json` | `6221d4854706af1edeadb0f88b19853dcddc7d98f338912a1c48bce19e4d4ae8` |
+| `diag22.json` | `33011555bfd7c02af988d1adddea5b1e289c576252f3d89d9b0c7e761482c278` |
+| `diag23.json` | `d00bb91871ab649dabf7d5a1391837b66b4e04cde4c3d6bdf464ba8d2c4de7c4` |
+| `diag24.json` | `3098f2517f831ffbda3c29ade6c40f5caa06e98983dc0f86125ce52050e76d2f` |
+| `diag25.json` | `69891dcf33294271348477ec8556ac3c367db7a9ab7714578b10ba6e41b4d80c` |
+| `diag26.json` | `4a817cebe8e877dc54278c96891bef8514910b8abe75ba436ef522afb4d553a7` |
+| `diag27.json` | `7c3ce7a603380c7ee8ceae990de31d5cc0ab5da3fa4293ffbb269e1560a01ba4` |
+| `diag28.json` | `300590ca579517924611b71ce1847b9f36f288d76887568979b5306467c04840` |
+| `dseries1angles.json` | `4e2accf031100ba45cd6628db9ba990f71a830935e655b123c4614d94fd1917e` |
+| `dseries1momentum.json` | `f2ad579ea9cfb3bb46aa0895662c464ecae45b8d0e2b96b9540ec673083c513b` |
+| `dseries1shrinkage.json` | `dbc43b37576af81082345cbd5463606e23a8f6a4c204580e082e5e7db16530d9` |
+| `effort1.json` | `714b5133355924313086752bfb1d8181047510a4a34145ad6bcc78383060aaef` |
+| `elastic1.json` | `259cde1d3c1a2d2d9205a8f8a9009efcbf256daff6a888a34701190af47570cd` |
+| `extra1.json` | `dc837222485129b60c0d77149ea29a1b198d5e277b1861713ce4e91bd05ab197` |
+| `extra2.json` | `c518166e263679e8f6c3c6b67ace713cd5d3b9469282eb39040d30a59db920b5` |
+| `extra3.json` | `09a4757d35fc6b946b1216510f79d46454580a952397e997fb5d2f6740525def` |
+| `extra4.json` | `5f884c6495bc22b40afdf734e1de664ccae82948490350360d81d5f00cbe5270` |
+| `extra5.json` | `f107d089800aa388961a133bc6e4911589d3b0edda0b352f9b716633ab09cb2b` |
+| `flanks2.json` | `3f1072e54290d60ceb9476ea86fa838a5a48c46debea3d37ea617e8b890a7001` |
+| `frag1.json` | `6e9cffa91ca135ff04c3a7e092c8f2d768c0c3e81437c032ac4ab3c790ca5593` |
+| `frag2.json` | `afb2ebb83143c4638e63c285c47abbded3fc2eb8ccda8b2fd7584deca8ca2443` |
+| `frames1.json` | `81f216467aa3fa04548e6726b046886ba070058f220dae4240640e35f5b22ae1` |
+| `fusion1.json` | `cbe3fe93046cc6abeb572ba7b72e9eb219e0dd472339411ac6422805c1626cfd` |
+| `gaucomp1.json` | `5d35a9e21f9457d456cd4e913974b987f93f8e8a4f384ceb9971d8f97e7b93ff` |
+| `gaucomp2.json` | `4cf8670cc0f51a27a06734b7187b193d48e119781a357a8cb2b6542bbada19a5` |
+| `gauge1.json` | `704cc820e06de6984e41e2d19fa8077717988b42fffa0a61ac258cdd150973ab` |
+| `gaugebook1.json` | `300e3d71eb915778b85ccb80b99d8003d1f6a2b4a27a7dfc1673c63b751e82f0` |
+| `gaugebook2.json` | `75c8726f92cf6062ad18e57f0320b733dd93a572a67903def10811127230bebc` |
+| `gauh2.json` | `658d2023f24b4b255c41079e91b9191775f217bd1e2073e626d80c8b98cc0fc3` |
+| `gaul2.json` | `45dc946b2795b958e765113c963f0fc18dc4c9bded4966bb849a315123cacfb9` |
+| `gaul3.json` | `fda5378a08a000e0150b5d805ae1560aa4abec1304f09b55c7151f8ccacc08fe` |
+| `gaul4.json` | `4318d87e3a694ec11a079fe63f2410bc0b9ea57c8077ecc8f1518c0c3d48cb50` |
+| `gauref.json` | `aee0f4e408a4cb5aa1bf4843682a36fe2319d118b6f11a2d81e39a11fc7d5980` |
+| `gauwin1.json` | `bc4ff42061d343eda41b4d811a5e34e098dabc74ad51ca35a4f3727f270bf13b` |
+| `gauwin2.json` | `216d5cee41271e86fc551bc37ac0a41d007ddb95870e8437e44c0068d281c8f9` |
+| `gentle1.json` | `99b41ba718e1069069631597e429cbe177f62215ebae3bfab1e6649de8cae1f5` |
+| `gentle2.json` | `9561a1f261b6e5ac186d4c2b4ecaed5196de22fb984f4059658bd199a244032e` |
+| `gproject1.json` | `56e9eed55ed714574b7b4a4098fd36efa9917cac7d37c3fe118a7baf00980d10` |
+| `gradient1.json` | `2ddd1d8caf8f02dcbafc210f7fc2deb82aa4be58960b66f82ec16eb132bf85ef` |
+| `graphpilot1.json` | `b35e227a3f832c8228b04c441c2b575032ed7dab4c167494bf8e400bb4db28ed` |
+| `graphpilot2.json` | `cd00afccfc19e3eb1635478eb8a7dbd8af99066efabc79c359c3dc03d92cad87` |
+| `gresponse1.json` | `ed32ebcb150d6159983d7c8c595c5d5371a371831a180a2debbaa65563949bf3` |
+| `interior1.json` | `a61506f5cf432de1989552a3691341b16a62df7370e7bb7c359d054252c0e724` |
+| `joint1.json` | `ae56aa8954190832204c9655467a0a620157445e1dd33b8763713284aee11268` |
+| `joint2.json` | `54fd9789f3be7c9dd4a67769bd39b342add962e95a6cbf00758989ac3446db69` |
+| `joint3.json` | `4e5877d4847895e534052007c0ec00d5d73b76baef985c70f279bf84806d2b2b` |
+| `limit1.json` | `9f7d898a49ea3f79bc74e4a60c2c3fea17daa04cf9f00fb426b44a6b57284f5d` |
+| `longtiles11.json` | `5f83d5c4af4dfcb6fa4b4f472fe9b33b71e0b3835b956b180c319738ac3f6804` |
+| `longtiles12.json` | `19ef3561614faf05dca22a6771f5b6ae67ef7aca9ee60f3818dd98a66cd598fa` |
+| `longtiles13.json` | `de7f55c5dc72ba06ecdc5cebe8463721e98465ee00eab94c112be663f31dfd71` |
+| `longtiles14.json` | `71421b04fcc9dc046294ae8cc812d9c0c950fe41341d648ca6bcb2756d6d6696` |
+| `longtiles15.json` | `0469c38a63bae041b02d38f60485c05b22985445a48752b8bf70cda1f201f5f3` |
+| `longtiles2.json` | `ce5230e5ab3744f5e9a97808ee8aad6b0693ca7eeba951f1355e1b87b4f0e7e7` |
+| `longtiles3.json` | `8f87eb907e269a4c662b7f76c3c7e4863b48c2316c3ac54f2803eeeafd2e3a66` |
+| `longtiles4.json` | `0d7ed5a78e9a9efd809beaeda9607b0bdf57a40e70476f21775479f761579631` |
+| `longtiles5.json` | `47855c021c61553b1c93dbf842c12e43eedb0d6a90ce16411dfbbcb9622b8da6` |
+| `longtiles6.json` | `40bbe34905f3c2920ca07cb8d775399927496cd8e6714a7d233a1c598c3936af` |
+| `longtiles9.json` | `c798523af0fbc12d607b2875e626269003f4b17395d8cab4f6655b0160ee58bf` |
+| `margins1.json` | `6f7a402b54c117ca55c694608e8b32efd5e4e2a321f90692f32a9722daca613a` |
+| `mixture1.json` | `f1389787324af7ac7d082931029811317cae1e81367e276e1093a98fbc0f2bfd` |
+| `modes1.json` | `9f35613b10369ee4509b8b2904883da9e743874d5b67f33504d0605dfc6c5902` |
+| `motion1.json` | `b36120a8b8bf6dac45f11ac36ac59f46c636950582e11b5c44b07839e2e0759a` |
+| `mr1mlx1024.json` | `44b22ec869bab6a9e897caefae90655b1512562371026a18b16cd65efa086d83` |
+| `mr1mlx2048.json` | `626497e71eaaa22b062d16374ac42d2de5482c486bb86f8817ed691493309bbf` |
+| `partition1.json` | `9fc32507d98f7b264613b77699370d66ee78f50b2f41815153ecddd647fce198` |
+| `pivots1.json` | `2c879518469a87e4d2f640e224a68fa4139566883f83ed7f0351d1776398e8a4` |
+| `r2blend1.json` | `9bf4f44aaf707b41b6d3b9511ea375c42149d629df65793cffbd53e1cd68a62a` |
+| `r2fitb0.json` | `ec17cacb63364360f09f85aa35642520571470730f0b3acd4d681d635c6aa666` |
+| `r2fitb1.json` | `40c4ed74f72b9e55f057fb5c1ae5ac0dc35d06e47dfb0046b65519e610b66620` |
+| `r2fitb2.json` | `d7eac1dfdf25e5d44419fc43d5b436bba268effc56c1deaccdd206c4fa1841fb` |
+| `r2fitc0.json` | `6224ab4161fdacc25bd13c963505f44647b046c58d2973674670030b9dfa67f6` |
+| `r2fitc1.json` | `3e9c8df7dc53e1da26b148c7246912ccdf50d6a1742dd39894914acae10bcda5` |
+| `r2fitc2.json` | `329bd655daefc478e70d55f3d218e023b17ea21a8a0179d7621aa4a9bd3ed9a8` |
+| `r2grid1.json` | `a908a2dea6a318f53e55fa193a383b4401bdcd433427442af0b9cae3423bd9e4` |
+| `r2grid2.json` | `b1348dc6b1c47e07a70e0374703eb562b61fd090516ea69a986f8f5347427be0` |
+| `radial1.json` | `73105daf93f5ccce7546c82c49c7493bfef9e9fbb624a78da7505055d19ed64f` |
+| `refine1d16.json` | `c4035b555a371d2b99c527a17ce26be8c4662bc838f37d2d777ce35494c65d7b` |
+| `refine1d32.json` | `e9c9483f3ebc0b71defe5aebc85049cfd9465ba6276e116d9fbae3ec204f8111` |
+| `refine1d64.json` | `a35c39aea2c7c36bb70d27fd0c326d5ef4d0b46b448aed45ebebd75db22884d5` |
+| `refine1d8.json` | `88ff5e5efda687a16e2698f7a459a559544ae761d5d4aa3f4617dc39ad3a76c6` |
+| `refine2d16l0.json` | `31e01aba4103c99218589d29d8f4e2a43c125c1a64b12c19df7ecfaedf075f7d` |
+| `refine2d16l4.json` | `f08b6a5c5edad76a7465e64bbb257bd966622bfc0302e4eddf283b4dac165bbd` |
+| `refine2d16l8.json` | `ba0dc2916e1fe9461dac4b51c70f293dc09466127b5e65b0ec74de30505ab708` |
+| `refine2d32l0.json` | `ed8ce959b2bbc74cc579d95a14ea1953b6c3ef081af8c244c660742855f9edef` |
+| `refine3.json` | `051c4efbedd8ec960d479640b1e3f725639a78fd1b6f219a5b74303ad053a928` |
+| `refine4.json` | `d1529f0967e535b99448c2b2ab2373426f1e08fddf1d624c8406a779962d0abd` |
+| `refine5.json` | `9813c2508ae8c3e52f95660494a8253840b2450d0f2cd8be2a94c76653b5d68c` |
+| `refine6.json` | `c855ab21077a1ef310ef3203511c2790403ad10ba078452c711bf9ea9a638957` |
+| `refine7.json` | `bddf4db854a3b76340c0eed9e8d7427c1b2284641165f1e09210bf2b366eba8b` |
+| `rehearse01.json` | `42015acaf0324bb24b81c81806c6c50ca71ef4b43c5664132b9cd0c83ef46940` |
+| `rehearse02.json` | `a197a1adf9899f5d7ad0d6e8a59f49e3f7e047939ee491699030e7c4685431ba` |
+| `responses1.json` | `a196ff5f2a4b980a93c2ac0ab09ba897a5aa2f9c85652b48a95cb5b1f2470a96` |
+| `ritile1metal.json` | `0020c90e8c2b91e43f26cf6d6eede2dc3ca12d96169e0e065a3dbf188ef3ec36` |
+| `ritile2cpu.json` | `ed6790a382f92f0f7fe7603f2d26c44fbc8fdb1694b00b2db1264ed90ec64fbb` |
+| `ritile2mlx.json` | `de1248d75e847ae4d3d6711ff6e38c625ae93c306184e694837f22ef946f4055` |
+| `ritile3cpu.json` | `7c505113608484280299dfc77732bed26b468776fc324c3c9f980ac9b8af897e` |
+| `ritile3metal.json` | `8be3d1c6f261f3cc4e287de929211b81a95655bac269efde43bd0f3f16e69d31` |
+| `ritile3mlx.json` | `2baf195741ecd34cfcd34c675d90098665bf6f204396d47aeecd51433cfc0b4a` |
+| `ritualmlx.json` | `fea87f1ea375390019d6f590f7b2a6c8267f0a58944b9bc734168cf621d00349` |
+| `screen1.json` | `9f504cab3711c8df0ba9d38c5c502ef308abe67406f7b6a06e3223f045907d10` |
+| `seamconf1.json` | `5a105b2abd3471416abdaa17f9b5aa947d3c08389fef4fa6298d9526baf302cb` |
+| `seams1.json` | `6321e236194eff8de1f8600ef0332e1da501544838b72bbd987f4decdff91689` |
+| `shape1.json` | `a00019c01faaa7a6d3cafedaa8ca82be35cb93cd4fec476b68ad6ab65e717ee4` |
+| `shape2.json` | `3ce49752bd8bd1da30b4f25d73d360ddb75ea498db26ba66ce21139013d637a0` |
+| `shapehelix1.json` | `9a01f1849cd707ec4f80192cde425b8664b3151238c44b005782bc214cf1fbdd` |
+| `shapehelix2.json` | `bd23c5043bb6ceceeca368f8adbfde0a997afd73819c71138777936f1dbf003d` |
+| `sheets1.json` | `d6539b72a79106359eeed19879fe51cbee992f543f0fb0285a9579b61df659d0` |
+| `shrink1.json` | `f5038c31fc3f3c07e1790d4d0f789e56afe85574777967d86809daece1a28967` |
+| `sign1200a.json` | `bdd3cf2aaf472faf009804d8aaeeeecebbc7442f51aed8b8ae2eb914648ff911` |
+| `smooth1.json` | `79831db551f5ed2c0c77d8a9acca2800e52a6a6ae663b9a33ac844c66e9c5842` |
+| `spans1.json` | `336e164cb80bb9f092d62dd4ad3cceccf25712a6c4aef957829789f7a7353ae3` |
+| `spanstats1.json` | `472f6028f959aa44047beb05c46a60cf7780c668d77b9c6768e64bbc661590d5` |
+| `spread128.json` | `e23392d886c82547bd67959943034bfc636e07c53461d2074de77e7b2234143b` |
+| `spread128b.json` | `b0d3887ac6795f42778d257a1a6d47522eacf29a4b87a7d8244770cd279098b6` |
+| `strain1.json` | `9f5b2d0cd88b83007ec55c1e7bcfd0d9093a8ad62d6752b7a3358c45bed33faf` |
+| `stress1.json` | `4d32245a83ac950edb9d966cb9ca60c6b825d8a7a407936e9e6b59668146c4ac` |
+| `support1.json` | `0d70c49667607a33490df58895a7d8161ccb2d223a09c93b107d0bb52fa8948c` |
+| `tails1cpu.json` | `4e5ff90dfbcc808f9fc2346133588ff40811c36950a60b2d37c92eb646617a64` |
+| `tails1metal.json` | `a4a6c5436c337a75dd5aa8f3df817e344dcf04804629e7424236b972fa375d8e` |
+| `tails1mlx.json` | `b137b4d572e0dd5bf4c7054ecc1fec3c453ed7438cb04a4ed3e8c376914de35b` |
+| `tails2cpu.json` | `9392867b61adeafc430aa7e5e5b22e0b03c494334fd2e328aa67d709af5daa34` |
+| `tails2metal.json` | `02feca7c809090b20e47473405a1d4d83fece78954f1f77f5985a72285732ff1` |
+| `tails2mlx.json` | `b185cca2996658d54be24547e6e9d5de8fff69e2f9612828c0b934189654fc15` |
+| `tails3cpu.json` | `874f9a9e03f50c8ecf92de10eab94451674c064c5373664f6e6bc8dca74f558b` |
+| `tails3metal.json` | `f0f019f96a52b8b5d377ea7a34c40c4bd705bcdb6319c1c0b78a3afbbe9b1b1f` |
+| `tails3mlx.json` | `4d6250da83aa370cde12d0456d32afa586e7986d7e1960f3dd646d56a8c7d2ba` |
+| `tails4cpu.json` | `97c696278fa3f383a9ad079620bcd4da87ccbd3a142736d18fe71b5315b358b8` |
+| `tails4metal.json` | `b0edf80e86fef21fd78a62b0cbbbb16a2680887def865c37bd3ce960ab0ee5e9` |
+| `tails4mlx.json` | `cf539a1aaf93f8952722013d306a648f0fc16df96441dc32428692b481a97a0d` |
+| `tangent1.json` | `a73098d09f8d49fdc04cec14f4f3092d3a19a420f7d06f61b13ddbb8273c3b73` |
+| `temp1.json` | `c966a20c0502e588188fb074f12f02443aad9c9a7797b120dcc587d09d58c0e7` |
+| `traced1.json` | `6738646376549cf180edb82d923b96914f660719299a13097362caf4a83ec4ee` |
+| `tracegeo1.json` | `d12eef23e02eb61746ccc24c9194f1ec3b2169e15a4585f125c456456f27c3b7` |
+| `tracegeo1m.json` | `cd269d5dd0668f0329e6273908e6f7115ed07cdc83bc1da712605d45d7ffbb32` |
+| `tracegeo2.json` | `fa8236a713dfa6f98400c4c81c6181c09fb1b8c6f9f8adccc5bcae41cf94ce72` |
+| `tracegeo2m.json` | `1fca478a1ad8210d3234ad2904d3ead57b244cb0eee512a68b41ef10086f9dc8` |
+| `traces1.json` | `3df74b981cdd8673cf47430fb09a2b8ac5132642291189082d532eb19fac5838` |
+| `traces2.json` | `75f139eba3054009da3c620d60f32eb2e7e490c53c1cf23a8eaa672749b1b5e4` |
+| `traces3.json` | `ccb2442317dc01f2033fc4fc72ab26ca8e1d3b977b757bcfc18392ab85ccf6e7` |
+| `traces4.json` | `9a51d50c6daad18f9dd7ce10aedb85f656d9ad2d7eba0678a833bd6396dab9d9` |
+| `traces5.json` | `3feb9ce6c610819b1251781de91b3e8e1aab7a41b74dcd86d168cef51fd77584` |
+| `trade1.json` | `b74281bf6eb6775c82ad51e9b0b9cbb79620daeaa29fad3ec52948f5cdc03924` |
+| `trade2.json` | `db5c02bf1508fbfb314dd08260955fa7779302ca7cfc471469f07dac9cd11793` |
+| `translation1.json` | `cd46d1ee5ccf14e89d1006ee7d7a43929c97ca3211b35b9943aadce0dad336fd` |
+| `translation2.json` | `d7905b4810926381515e419bf581ae05864ef26665561de6fafe381f615c4628` |
+| `translation3.json` | `6474ce6e64e9ba4f63d67778f1481fb61c4115052477f61c0ed54042f97c0cf1` |
+| `translation4.json` | `7a8dee769b2da901ea581a3c9269b88d4c9700bb1750418d72252dd2338ad963` |
+| `weld2.json` | `6799f121b236d74a493c98f3378e30cffce48d2e77d347fb9a871de76b79c4b3` |
+| `width1.json` | `55344fb9dee6b4e6e89a6c5304448a1cc2fc4d0679d01c11168818b3104c7a9c` |
+| `win1200a.json` | `0ca77ce8c4d0c0696c414a7b9deef90ad89cf7042a8ccf348960eb0b327545fd` |
+| `win1200b.json` | `baba3ea24837604f79a4f4c33c2483f6a23ec179136fafd66ff455d8db840bd3` |
+| `win1200c.json` | `78d02ef1e93c41921d895b219b56c9ed3dd22cb3251577b770b267dec21be6e3` |
+| `winboot1.json` | `75703b2ae129842de16bd374b6912506a092559de409ea08bfc07c265d81087c` |
+| `winboot2.json` | `de84b78134808a53c60c77a22c41c6fc4705c80bc7dffc93a821a94bd76d2141` |
+
+## Next test
+
+In a separate study, resample complete training groups and keep the fold assignments fixed. Measure the conditional change in proper rotation error and the transition from patch recruitment to selected contacts for each number of rigid stems. Validate the sign rule and the patch closure on a new split.
+
+## Evidence replay
+
+The original command reproduces the label failure. Use the separate command below to check the subsequent measurements and the evidence inventory.
+
+```sh
+./verify_evidence.py --replay
 ```

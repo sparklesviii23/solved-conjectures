@@ -1,5 +1,5 @@
 # (c) 2026 Vlad-Andrei Pomirleanu
-import hashlib, json, os, sys
+import hashlib, json, sys
 from pathlib import Path
 
 base = Path(__file__).resolve().parents[2]
@@ -28,9 +28,8 @@ def previous():
             if digest(folder / key) != h:
                 raise ValueError(key)
         records[file.name] = [len(rows), digest(file)]
-    data_dir = Path(os.environ.get("OMEGA_INPUT", str(base / "kbc-net/data/jobs")))
     for task in ("A", "D", "R1", "R2"):
-        actual = digest(data_dir / (task + ".pkl"))
+        actual = digest(base / "kbc-net/data/jobs" / (task + ".pkl"))
         if (
             actual
             != json.loads(
@@ -66,7 +65,7 @@ def previous():
 
 AUTHOR = "(c) 2026 Vlad-Andrei Pomirleanu"
 XI = base / "xi-net"
-SOURCE = Path(os.environ.get("OMEGA_INPUT", str(base / "kbc-net/data/jobs"))).parents[1]
+SOURCE = base / "kbc-net"
 LOCK = XI / "results/xi_code_lock/sha256_before_runs.txt"
 ARCHIVE = XI / "RELEASE.sha256"
 
@@ -83,7 +82,7 @@ def verify_list(file, root, expected, size):
     return dict(count=len(rows), sha256=expected)
 
 
-def check():
+def prior_check():
     lock = verify_list(
         LOCK, XI, "9529b61591b925fbe6afebc7831daf98861d2ec129f7d45cb8f059a8a1743db8", 158
     )
@@ -122,6 +121,27 @@ def check():
         publication=inventory,
         scratch=scratch,
     )
+
+
+THETA1 = base / "theta-net"
+V1_LOCK = "032786fef8f99c27d76af89895498ebcd0db8833601cc10cac75e506ee90b265"
+V1_RELEASE = "fd61ee577f4a5b0db64d5cf5a8ae49e9d955f211f975dbfca4e5f4387c637fff"
+
+
+def check():
+    source = verify_list(THETA1/"results/theta_code_lock/sha256_before_runs.txt", THETA1, V1_LOCK, 316)
+    table = verify_list(THETA1/"RELEASE.sha256", THETA1, V1_RELEASE, 400)
+    receipt = json.loads((THETA1/"results/verification.json").read_text())
+    if not (receipt["restore"] == dict(checkpoints=15, changed=0, predictions=3009)
+            and receipt["inspected"] == 12 and receipt["prohibited_matches"] == 0
+            and receipt["inventory"] == V1_LOCK and receipt["before_after"] == "identical"
+            and receipt["external_charge_usd"] == 0 and receipt["rejected_corruptions"] >= 90):
+        raise ValueError("Missing or incomplete first release verification")
+    result = prior_check()
+    if any(json.loads((THETA1/"results"/(part+".json")).read_text()) != result for part in ("start","end")):
+        raise ValueError("First release historical reference")
+    return dict(result, counts=[*result["counts"],source["count"],table["count"]],
+                theta_source=source, theta_release=table, theta_confirmation=digest(THETA1/"results/verification.json"))
 
 
 if __name__ == "__main__":

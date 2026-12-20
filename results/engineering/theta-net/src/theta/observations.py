@@ -212,15 +212,27 @@ def alpha_features(x, modes, kind, depth, task):
     return compact(site)
 
 
-def prepare(e, task="A", cfg=Config()):
+def prepare(e, task="A", cfg=Config(), ribbon_control=None):
+    family = task
     if task == "Scratch":
         task = "R1"
     if task not in LENGTH:
         raise ValueError("Unknown observation family")
     v = None
     n = len(e["feats"])
+    if n > 512:
+        if task == "A":
+            from .fast_prep import large
+            return large(e["feats"], e["M"], e["chords"], cfg)
+        if task == "R1":
+            from .sparse_origami import prepare_ribbon
+            return prepare_ribbon(e["feats"], cfg)
+        raise ValueError("Large geometry requires a graph or a ribbon")
     layout = cfg.layout(n)
     if task == "R1":
+        if cfg.ribbon_fit:
+            from .contact_prior import profile
+            cfg,ribbon_control = profile(cfg,family,n,ribbon_control)
         x, modes, links, v = chain_observation(e["feats"], cfg)
     else:
         x = np.array(e["feats"], dtype=np.float32, copy=True)
@@ -264,7 +276,13 @@ def prepare(e, task="A", cfg=Config()):
         )
     piv = np.arange(n, dtype=np.int32) if layout.dense else schur(node, layout.p)
     chosen = shortlist(v, cfg.dynamic) if v is not None else set()
-    rows, cols, nbr, valid = storage(layout, graph, piv, chosen, cfg)
+    extended = {}
+    if not layout.dense and layout.local:
+        from .multigrid import small_plan
+
+        extended, rows, cols, nbr, valid = small_plan(node, layout, piv, graph, chosen)
+    else:
+        rows, cols, nbr, valid = storage(layout, graph, piv, chosen, cfg)
     if v is not None:
         from .teichmuller import metric_graph
 
@@ -287,6 +305,7 @@ def prepare(e, task="A", cfg=Config()):
         chiral=cfg.screw,
         cavity=cfg.cavity,
     )
+    b.update(extended)
     if nbr is not None:
         b.update(nbr=nbr)
     if n <= 512:
@@ -304,14 +323,15 @@ def prepare(e, task="A", cfg=Config()):
         if task != "A":
             raise ValueError("Large-order scaling is defined on A")
         i = np.arange(n, dtype=np.int32)[:, None]
-        j = np.column_stack((cols[:, :p], cols[:, 2 * p :]))
+        a = layout.a
+        j = np.column_stack((cols[:, :a], cols[:, 2 * a :]))
         # Two-hop landmark upper bound with an exact contour fallback.
         short = np.abs(i - j)
         for t in range(p):
             short = np.minimum(short, path[:, t, None] + path[j, t])
         short[:, :p] = path
         b["col"] = j
-        b["keep"] = np.column_stack((j[:, :p] != i, nbr >= 0))
+        b["keep"] = np.column_stack((valid[:, :a], nbr >= 0))
         bond = np.abs(i - j) == 1
         link = contains(i, j, links, n)
         bridge = contains(i, j, bridges, n)
@@ -319,47 +339,103 @@ def prepare(e, task="A", cfg=Config()):
     gap = np.abs(i - j)
     local = np.zeros_like(path, float)
     if task == "A":
+        b.update(metric_weight=cfg.metric_weight,bond_softening=cfg.bond_softening)
+        if cfg.span_steps:
+            from .contour_a import factors
+            b["span"] = factors(x,links,cfg.span_ridge,cfg.span_depth,cfg.span_link)
         prior, near = chain_metric(x, path, i, j, link, bridge)
         local = np.where(bond, 1.0, np.where(bridge, 0.72, np.where(link | near, 0.24, 0.0)))
         initial = elastic_seed(x, links, bridges, cfg.covariance_power, cfg.radius_rule)
     elif task == "D":
-        prior, starts = observation_metric(modes)
+        from .priors import prepare_stress
+        prior, starts = observation_metric(modes,cfg.spectral_rule)
+        starts = prepare_stress(prior,starts,cfg)
         initial = starts[0]
         b["starts"] = compact(starts)
         bond[:] = False
     elif task == "R2":
         prior, local, initial = graph_metric(x, path, bond)
+        from .covalent import metric
+        b["covalent"] = metric(x,bond,prior)
+        b["hydrogen"] = compact(x[:,0:1])
     else:
         prior, local = ribbon_metric(v, path, gap, cfg.screw)
         from .teichmuller import apply_metric
-        from .chirality import scaffolds, coarse
+        from .chirality import scaffolds, coarse, reference_shape
 
-        prior, local = apply_metric(prior, local, v.geometry)
+        target = cfg.short_shape if n<=85 else cfg.medium_shape
+        reference = reference_shape(cfg,n)
+        prior, local = apply_metric(prior,local,v.geometry,reference)
+        arc_weight = cfg.arc_weight if n<=85 else cfg.medium_arc_weight
+        if arc_weight>0.:
+            # Unpaired consecutive triples require a finite bending radius.
+            free = v.graph.body<0
+            loose = free[:,None] | free[None,:]
+            span = (gap>=2)&(gap<=cfg.arc_extent)&loose&(local==0)
+            local[span] = arc_weight/(gap[span]-1.)
+            prior[span] *= cfg.arc_scale
+            prior[bond&loose] = cfg.arc_bond
         # Supported antiparallel rungs have a duplex span and a soft stiffness.
         center = v.duplex & (local == 0) & (v.kind > 0) & (v.weld == 0)
         prior[center] = 15.15
         local[center] = 0.09
         initial, other, scaffold, hand_score = scaffolds(prior, bond, local, v.geometry, cfg)
+        if target and target!=reference:
+            from .priors import fit_stacks
+            if cfg.deferred_vote:
+                b.update(vote_initial=compact(initial),vote_other=compact(other))
+            initial,other = (fit_stacks(z,v.geometry.cylinders,target) for z in (initial,other))
+            prior,local = apply_metric(prior,local,v.geometry,target)
+        if cfg.contour_steps:
+            from .contour import factors
+            b["contour"] = factors(v,cfg)
+            if n>85:
+                b["anisotropy"]=cfg.medium_anisotropy
+            else:
+                b["anisotropy"]=cfg.short_anisotropy
+        if cfg.signed_weight>0.:
+            b.update(signed_weight=cfg.signed_weight,signed_floor=cfg.signed_floor,
+                     signed_near=cfg.signed_near,signed_far=cfg.signed_far)
         eligible = v.kind > 0
         available = np.zeros_like(eligible)
         available[rows[valid], cols[valid]] = True
         if not np.array_equal(available, available.T):
             raise ValueError("Asymmetric live support")
-        active = eligible & available & (~center) & (v.weld == 0)
+        # A dense geometric query can use the vertex term outside the cross support.
+        full = cfg.short_read_all if n<=85 else cfg.read_all
+        use = eligible if full else eligible & available
+        active = use & (~center) & (v.weld == 0)
+        if full:
+            b["represented"] = active & available
+        if cfg.ribbon_fit:
+            from .contact_prior import correction
+            b.update(correction(v,initial,other,active,ribbon_control,cfg))
+            if cfg.body_response and "contour" in b:
+                from .body_response import response
+                table=ribbon_control["responses"]
+                gain=cfg.short_motion if n<=85 else cfg.medium_motion
+                sample=dict(contour=b["contour"],initial=initial,other=other)
+                b["shifts"]=np.float32(gain)*response(sample,table[cfg.motion_basis])
         exposure = v.part.open[:, None] * v.part.open[None, :]
         b.update(
             body=body_controls(v),
             joined=body_controls(v, True),
             welded=bool(v.geometry.seams),
-            coarse=coarse(v.graph),
+            coarse=coarse(v.graph,b.get("vote_initial",initial)),
             sector=v.kind,
             other=compact(other),
             scaffold=compact(scaffold),
             hand_score=hand_score,
             orient=cfg.orient,
-            angle_weight=cfg.angle_weight,
-            barrier=cfg.barrier,
-            raw_weight=cfg.raw_weight,
+            angle_weight=cfg.short_angle_weight if n<=85 else cfg.angle_weight,
+            barrier=cfg.short_barrier if n <= 85 else cfg.barrier,
+            dipoles=cfg.dipoles,
+            beta=cfg.short_beta if n<=85 else cfg.beta,
+            flank=cfg.flank,
+            relief_width=cfg.relief_width,
+            collective=cfg.collective,
+            mobile=cfg.mobile,
+            raw_weight=cfg.local_raw_weight if n<=85 and len(v.graph.stacks)<3 else cfg.raw_weight,
             hand_weight=cfg.hand_weight,
             clearance=cfg.clearance,
             support_slope=cfg.support_slope,
@@ -368,8 +444,12 @@ def prepare(e, task="A", cfg=Config()):
             center=center,
             plaque=(cfg.parallel, cfg.square, cfg.threshold_patch, cfg.separation),
             disjoint=cfg.disjoint,
-            binding=cfg.binding,
+            binding=cfg.binding if n<=85 else cfg.medium_binding,
             compliance=cfg.compliance,
+            closure=cfg.short_closure if n<=85 else cfg.closure,
+            closure_ridge=cfg.closure_ridge,
+            clearance_rate=cfg.clearance_rate,
+            clearance_radius=cfg.clearance_radius,
             score=compact(v.score),
             log_prior=compact(v.prior),
             exposure=compact(exposure),
@@ -399,6 +479,10 @@ def prepare(e, task="A", cfg=Config()):
         bond=bond,
         local=compact(local),
     )
+    if task in ("A","R2") and n<=512:
+        # The geometry is fixed during fitting. Assemble its small inverse once.
+        base,z,c,diag,off=b["wood"]
+        b["wood"] = (compact(base-z@c), z[:,:0], c[:0], diag, off)
     b.update(pair_fields(rows, cols, valid, b, path, jumps, links, bridges, v))
     return b
 
@@ -408,7 +492,7 @@ def preprocess(o, e, task="A", cfg=Config()):
 
 
 def pair_fields(i, j, valid, b, path, jumps, links, bridges, v):
-    n, p = b["layout"].n, b["layout"].p
+    n, p = b["layout"].n, b["layout"].a
 
     def slots(q):
         if n <= 512:
@@ -464,8 +548,9 @@ def pair_fields(i, j, valid, b, path, jumps, links, bridges, v):
             )
         ):
             out[..., 18 + k] = data
-        live = b["active"][i, j] & valid
-        if not np.all(b["active"] <= incidence(n, list(zip(i[live], j[live])))):
+        represented = b.get("represented",b["active"])
+        live = represented[i,j] & valid
+        if not np.all(represented <= incidence(n, list(zip(i[live], j[live])))):
             raise ValueError("Missing selected pair")
         injection = np.stack(
             (

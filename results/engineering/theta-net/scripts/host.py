@@ -17,7 +17,7 @@ HOST = Path("protocol/host.json")
 
 
 def describe():
-    packages = ("numpy", "scipy", "mlx", "torch", "biopython", "matplotlib", "pillow", "pytest")
+    packages = ("numpy", "scipy", "mlx", "torch", "biopython", "matplotlib", "pillow", "pytest", "reportlab", "charset-normalizer")
 
     def sysctl(key):
         return subprocess.check_output(["/usr/sbin/sysctl", "-n", key], text=True).strip()
@@ -30,7 +30,7 @@ def describe():
         macos=platform.mac_ver()[0],
         python=platform.python_version(),
         libraries={p: version(p) for p in packages},
-        partition=digest(Path("native/partition.dylib")),
+        native={p.name:digest(p) for p in sorted(Path("native").glob("*.dylib"))},
     )
 
 

@@ -6,7 +6,7 @@ from dataclasses import replace
 import numpy as np
 from omega.runtime import info, memory, reset_peak
 from omega.scoring import dmat
-from register import THETA, PUBLIC, CRITERIA, CALIBRATION, ABLATIONS
+from register import THETA, PUBLIC, CRITERIA, CALIBRATION, ABLATIONS, cadence
 from inputs import dataset, signature, read, AUTHOR
 from evaluation import score_one, group_by_input, contact_table, class_summary
 from theta.config import Config
@@ -23,18 +23,15 @@ class Unified:
         self.params = self.tr.params
 
     def prepare(self, e, variant="full"):
-        cfg = Config()
         mapping = {
-            "no_weld": "coaxial",
-            "no_shift": "shift",
-            "old_modes": "ensemble",
-            "disjoint": "disjoint",
-            "sheet_zero": "cavity",
+            "full": {},
+            "no_weld": dict(coaxial=False),
+            "matrix": dict(dipoles=False),
+            "no_flank": dict(flank=0.),
+            "flat": dict(local_pivots=0),
+            "sheet_zero": dict(cavity=False),
         }
-        if variant in mapping:
-            cfg = replace(cfg, **{mapping[variant]: variant == "disjoint"})
-        elif variant != "full":
-            raise ValueError("Invalid variant")
+        cfg = replace(Config(),**mapping[variant])
         return prepare(e, self.task, cfg)
 
     def update(self, b, y, rate):
@@ -68,11 +65,16 @@ def method(o, task, name, seed):
     raise ValueError("Reference fits are closed")
 
 
-def rate(step, t, budget, s):
+def rate(step,t,budget,s,task=None):
     warm = min(1.0, step / s["warmup_steps"])
     minimum = s["final_fraction"]
     decay = minimum + 0.5 * (1.0 - minimum) * (1.0 + np.cos(np.pi * t / budget))
-    return float(s["peak_rate"] * warm * decay)
+    if task in ("A","D") and s.get("relax_"+task,0.)>0.:
+        tau = max(s["relax_"+task]*budget,1.)
+        tail = s["tail_"+task]
+        decay *= tail + (1.-tail)/(1.+(t/tau)**3)
+    peak=s.get("peak_"+str(task),s["peak_rate"])
+    return float(peak * warm * decay)
 
 
 def evaluate(tr, task, examples, cache, state, save=False):
@@ -108,8 +110,18 @@ def evaluate(tr, task, examples, cache, state, save=False):
     return result
 
 
+def score_selection(r,key):
+    if key=="shape":
+        return r["agreement"]-.034*r["rmsd"]
+    if key=="bonds":
+        return r["rmsd"]+4.*r["bond"]
+    if key=="orientation":
+        return r["agreement"]-.0025*r["rmsd"]-.018*r["reflected"]
+    return r[key]
+
+
 def selection(trace, key):
-    sign = 1 if key == "agreement" else -1
+    sign = 1 if key in ("agreement","shape","orientation") else -1
     return max(range(len(trace)), key=lambda i: sign * trace[i]["metric"])
 
 
@@ -118,7 +130,7 @@ def train(o, task, name, seed, folder, lock, dev=None):
         raise ValueError("Archived family")
     controls = read(CRITERIA)
     budget = round((dev or controls["budgets"][task]) * 1.0e9)
-    threshold = min(controls["max_interval"] * 10**9, budget // controls["minimum_marks"])
+    threshold = cadence(task,0,budget)
     objective = controls["selection"][task]
     data = dataset(task)
     rng = np.random.default_rng(seed)
@@ -126,8 +138,19 @@ def train(o, task, name, seed, folder, lock, dev=None):
     samples = data["train"]
     validation = data["val"]
     started = time.perf_counter_ns()
-    dense = name in ("Dense", "Pairmixer")
-    cache = [(tr.prepare(e), dmat(e["X"]).astype("f") if dense else e["X"]) for e in samples]
+    cache = [(tr.prepare(e),e["X"]) for e in samples]
+    intervals=None
+    windows={}
+    if task=="R1" and name==THETA and Config().window_period:
+        from segments import intervals as plan,part,choice
+        cfg=Config()
+        intervals=plan(task,samples,cfg.window_sizes,cfg.window_rule)
+        parents=[signature(e,task) for e in samples]
+        counts={str(k):0 for k in (0,*cfg.window_sizes)}
+        for e,q in zip(samples,parents,strict=True):
+            for span in intervals[q]:
+                if (q,span) not in windows:
+                    windows[q,span]=tr.prepare(part(e,span))
     val_cache = [tr.prepare(e) for e in validation]
     o.sync()
     prep = time.perf_counter_ns() - started
@@ -141,20 +164,27 @@ def train(o, task, name, seed, folder, lock, dev=None):
     while total < budget:
         index = int(rng.integers(len(cache)))
         b, y = cache[index]
-        lr = rate(len(steps) + 1, total, budget, controls["optimizer"])
+        if intervals is not None:
+            parent=parents[index]
+            span=choice(index,len(steps),intervals,parent,cfg.window_period)
+            counts[str(span[1] if span else 0)]+=1
+            if span:
+                start,n=span
+                b,y=windows[parent,span],y[start:start+n]
+        lr = rate(len(steps)+1,total,budget,controls["optimizer"],task)
         tick = time.perf_counter_ns()
         loss = tr.update(b, y, lr)
         o.sync(loss)
         ns = time.perf_counter_ns() - tick
         total += ns
         steps.append([index, ns])
-        if total - last >= threshold or total >= budget:
-            last = total
+        if total >= threshold:
+            threshold = cadence(task,total,budget)
             peaks.append(int(memory(o)))
             current = tr.snapshot()
             o.finite(current)
             rows = evaluate(tr, task, validation, val_cache, current)
-            observations = [s[objective] for s in rows]
+            observations = [score_selection(s,objective) for s in rows]
             value = float(np.mean(observations))
             trace.append(
                 dict(
@@ -165,6 +195,7 @@ def train(o, task, name, seed, folder, lock, dev=None):
                     if task != "D"
                     else None,
                     values=observations,
+                    validation=rows,
                     loss=float(loss.item()),
                 )
             )
@@ -194,6 +225,8 @@ def train(o, task, name, seed, folder, lock, dev=None):
         best_step=trace[best_idx]["step"],
         criterion=objective,
     )
+    if intervals is not None:
+        results["intervals"]=dict(plan=intervals,counts=counts)
     from seal import save_weights
 
     path = folder / "weights.npz"
@@ -207,8 +240,8 @@ def train(o, task, name, seed, folder, lock, dev=None):
                 val_cache if variant == "full" else [tr.prepare(e, variant) for e in validation]
             )
             validation_results[variant] = evaluate(tr, task, validation, blocks, best, True)
-        results.update(ablations=validation_results)
-        if validation_results["full"]["mean"][objective] != trace[best_idx]["metric"]:
+        results.update(validation_ablations=validation_results)
+        if [item["scores"] for item in validation_results["full"]["rows"]] != trace[best_idx]["validation"]:
             raise ValueError("Selected validation score changed")
     del val_cache
     final = validation if dev else dataset(task, include_test=True)["test"]
@@ -217,4 +250,9 @@ def train(o, task, name, seed, folder, lock, dev=None):
         tr.predict(b, best)
     report = evaluate(tr, task, final, blocks, best, True)
     results.update(split="val" if dev else "test", evaluation=report)
+    if task in ("R1","Scratch"):
+        results["ablations"] = {"full":report}
+        for variant in ABLATIONS[1:]:
+            alt = [tr.prepare(e,variant) for e in final]
+            results["ablations"][variant] = evaluate(tr,task,final,alt,best,True)
     return results

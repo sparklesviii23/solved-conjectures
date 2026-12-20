@@ -3,22 +3,13 @@
 
 from math import sqrt
 from omega import pairs
-from omega.linalg import cross_inverse
 from omega.dyadic import gather
 
 
 def support(o, b):
-    layout = b["layout"]
-    if layout.dense:
-        return pairs.Support(layout, b["piv"], None, None, None, None)
-    if o.device != "metal":
-        return pairs.support(o, dict(layout=layout, piv=b["piv"], static=b["nbr"]))
-    from .metal import incidence
+    from .multigrid import plan
 
-    valid = b["nbr"] >= 0
-    nbr = o.xp.where(valid, b["nbr"], 0)
-    reverse, tri = incidence(nbr, valid)
-    return pairs.Support(layout, b["piv"], nbr, valid, reverse.reshape(-1), tri)
+    return plan(o, b)
 
 
 def sample_product(o, modes, s):
@@ -30,8 +21,13 @@ def sample_product(o, modes, s):
     cross = (
         (m @ modes[s.piv].swapaxes(1, 2).reshape(p * 4, 64).T).reshape(n, 4, p, 4).swapaxes(1, 2)
     )
+    if s.layout.local:
+        idx = s.lp[o.ids(n) // 64]
+        local = modes.swapaxes(1, 2)[:, None] @ modes[idx]
+        cross = o.cat((cross, local), 1)
+        p = s.layout.a
     if o.device == "metal":
-        from .metal import sample
+        from .metal_v2 import sample
 
         edge = sample(modes, s.nbr)
     else:
@@ -48,6 +44,15 @@ def lift(o, x, s):
         return x[:, None], x[None, :]
     point = o.xp.broadcast_to(x[:, None], (n, p + k, size))
     anchor = o.xp.broadcast_to(gather(o, x, s.piv)[None], (n, p, size))
+    if s.layout.local:
+        idx = s.lp.reshape(-1)
+        # A leaf broadcasts one gather. The transpose is a fixed reduction over 64 rows.
+        local = gather(o,x,idx).reshape(-1,s.layout.local,size)
+        local = o.xp.broadcast_to(local[:,None],(len(local),64,s.layout.local,size))
+        local = local.reshape(-1,s.layout.local,size)[:n]
+        anchor = o.cat((anchor, local), 1)
+        p = s.layout.a
+        point = o.xp.broadcast_to(x[:, None], (n, p + k, size))
     return o.cat((point[:, :p], anchor, point[:, p:]), 1), o.cat(
         (anchor, point[:, :p], pairs.neighbors(o, x, s)), 1
     )
@@ -55,7 +60,7 @@ def lift(o, x, s):
 
 def contractions(o, s, cfg):
     if o.device == "metal":
-        from .metal import products
+        from .metal_v2 import products
 
         return products(s)
     return (
@@ -66,44 +71,26 @@ def contractions(o, s, cfg):
 
 
 def triangle(o, a, b, s, cfg):
-    """Evaluate the exact restricted product of the two represented matrices."""
-    if s.layout.dense:
-        return (a.moveaxis(-1, 0) @ b.moveaxis(-1, 0).swapaxes(1, 2)).moveaxis(0, -1)
-    p = s.layout.p
-    edge, times, common = contractions(o, s, cfg)
-    d = a.shape[-1]
-    z = o.cat((a, b))
-    c = z[:, :p].swapaxes(1, 2)
-    v = z[:, p : 2 * p].swapaxes(1, 2)
-    pivot = gather(o, c, s.piv).swapaxes(0, 1)
-    inv = cross_inverse(o, pivot, cfg)
-    u = (c.swapaxes(0, 1) @ inv).swapaxes(0, 1)
-    r = (z[:, 2 * p :] - edge(u, v)) * o.float(s.valid)[..., None]
-    ua, ub = u[:, :d], u[:, d:]
-    va, vb = v[:, :d], v[:, d:]
-    sv = times(r, o.cat((vb, va), 1))
-    middle = va.moveaxis(0, -1) @ vb.swapaxes(0, 1)
-    left = o.cat((sv[:, :d] + (ua.swapaxes(0, 1) @ middle).swapaxes(0, 1), ua))
-    right = o.cat((ub, sv[:, d:]))
+    from .multigrid import restricted
 
-    def anchors(x, y):
-        yp = gather(o, y, s.piv)
-        return (x.swapaxes(0, 1) @ yp.moveaxis(0, -1)).moveaxis(0, -1)
-
-    active = edge(left, right) + common(r[..., :d], r[..., d:])
-    return o.cat((anchors(left, right), anchors(right, left), active), 1)
+    return restricted(o, a, b, s, cfg)
 
 
 def attention(o, h, valid, cfg):
     """Mask self-pairs and padding before the row normalization."""
+    if o.device == "metal":
+        from .metal_v2 import attention as resident
+
+        return resident(h, valid)
+    return attention_reference(o, h, valid, cfg)
+
+
+def attention_reference(o, h, valid, cfg):
     n, m = h.shape[:2]
     d = cfg.head_dim
     z = h.reshape(n, m, 3, cfg.heads, d)
     q, k, v = [z[:, :, t].swapaxes(1, 2) for t in range(3)]
     mask = o.xp.where(valid[:, None, None, :], 0.0, -1.0e6)
-    if n > 512 and o.device == "metal":
-        out = o.attention(q, k, v, mask)
-    else:
-        weights = o.softmax((q @ k.swapaxes(2, 3)) * (1 / sqrt(d)) + mask, -1)
-        out = weights @ v
+    weights = o.softmax((q @ k.swapaxes(2, 3)) * (1 / sqrt(d)) + mask, -1)
+    out = weights @ v
     return out.swapaxes(1, 2).reshape(n, m, d * cfg.heads) * o.float(valid)[..., None]

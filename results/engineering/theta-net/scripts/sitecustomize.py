@@ -29,9 +29,7 @@ def audit(event, args):
     ):
         ATTEMPTS.append("import")
         raise PermissionError("External runtime disabled")
-    if event in DENIED_EVENTS or (
-        event == "socket.__new__" and len(args) > 1 and args[1] in (2, 30)
-    ):
+    if event in DENIED_EVENTS or event == "socket.__new__":
         ATTEMPTS.append(event)
         raise PermissionError("Local experiment only")
 

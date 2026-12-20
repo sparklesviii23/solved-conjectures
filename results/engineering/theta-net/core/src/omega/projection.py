@@ -11,13 +11,24 @@ def block_product(o, x, g, tile=256):
     n = groups * tile
     u = a[:n].reshape(groups, tile, -1)
     v = b[:n].reshape(groups, tile, -1)
-    partial = (u.swapaxes(1, 2) @ v).sum(0)
+    blocks = u.swapaxes(1, 2) @ v
+    if not o.is_torch and o.device=="cpu" and groups>2:
+        # Keep adjacent block sums balanced on the CPU vector path.
+        while len(blocks)>1:
+            end = 2*(len(blocks)//2)
+            val = blocks[:end:2]+blocks[1:end:2]
+            blocks = val if end==len(blocks) else o.cat((val,blocks[-1:]),0)
+        partial = blocks[0]
+    else:
+        partial = blocks.sum(0)
     if n != len(a):
         partial = partial + a[n:].T @ b[n:]
     return partial
 
 
 def project(o, x, w):
+    if x.ndim == 2 and len(x) == 1:
+        return project(o, o.cat((x, x), 0), w)[:1]
     if o.is_torch:
         if not o.xp.is_grad_enabled():
             return x @ w

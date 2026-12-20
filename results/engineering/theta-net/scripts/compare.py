@@ -21,8 +21,10 @@ CASES = tuple(label + str(n) for label in ("val", "challenge") for n in SIZES) +
     "R1",
     "Scratch",
     "R2",
+    "ribbon600",
+    "duplex600",
 )
-TASKS = ("A", "D", "R1", "R2")
+TASKS = ("A", "D", "R1", "Scratch", "R2")
 
 
 def cases():
@@ -39,6 +41,13 @@ def cases():
                 else next(i for i, r in enumerate(archive["val"]) if len(r["feats"]) <= 85)
             )
             yield task, task, 0, archive["val"][probe], bias
+            if task == "R1":
+                from words import planted
+                for seed,label in enumerate(("ribbon600","duplex600")):
+                    word = planted(600,42+seed)
+                    j = np.arange(600,dtype=np.float32)
+                    word["X"] = np.column_stack((6*np.sin(.29*j),6*np.cos(.29*j),.02*j+seed))
+                    yield label,task,seed,word,bias
             continue
         for seed, group in enumerate(("val", "challenge")):
             for n in SIZES:
@@ -63,11 +72,17 @@ def cases():
                 yield group + str(n), task, seed, e, bias
 
 
-def capture(o, b, weights, y, prior):
+def capture(o, b, weights, y, prior, cfg=None):
     def objective(w):
-        result = forward(o, w, b, prior, True)
+        result = forward(o, w, b, prior, True,**({} if cfg is None else dict(cfg=cfg)))
         val = loss(o, b, result, y)
-        result["distances"] = distances(o, result["X"])
+        if b["layout"].n > 512:
+            from omega.ops import norm
+            z = result["X"]
+            result["distances"] = norm(o,z[:,None]-z[b["col"]],1.e-6)
+            result["columns"] = o.cast(b["col"],o.i32)
+        else:
+            result["distances"] = distances(o, result["X"])
         result["edge_index"] = o.cast(b["nbr"] if "nbr" in b else o.ids(len(y)), o.i32)
         result["mask"] = o.cast(b["valid"], o.i32)
         return val, result

@@ -16,9 +16,9 @@ __all__ = ("initialize", "count", "prepare", "preprocess", "forward", "stress_pr
 
 def expand(o, b, raw):
     layout = b["layout"]
-    if layout.dense:
+    if layout.dense or layout.folded:
         return raw
-    p = layout.p
+    p = layout.a
     if layout.n > 512:
         return o.cat((raw[:, :p], raw[:, 2 * p :]), 1)
 
@@ -34,15 +34,26 @@ def channels(o, s, v):
     if s.layout.n <= 512:
         return v[None]
     p = s.layout.p
-    anchored = o.xp.broadcast_to(v[s.piv][None], (len(v), p, v.shape[1]))
+    from .multigrid import points
+    anchored = o.xp.broadcast_to(points(o, v, s.piv)[None], (len(v), p, v.shape[1]))
+    if s.layout.local:
+        local = points(o, v, s.lp).reshape(-1, s.layout.local, v.shape[1])
+        local = o.xp.broadcast_to(local[:,None],(len(local),64,*local.shape[1:]))
+        local = local.reshape(-1, s.layout.local, v.shape[1])[:len(v)]
+        return o.cat((anchored, local, neighbors(o, v, s)), 1)
     return o.cat((anchored, neighbors(o, v, s)), 1)
 
 
-def decode(o, b, s, site, raw, prior, w):
+def decode(o, b, s, site, raw, prior, w, cfg=Config()):
+    if b["layout"].folded:
+        from .geometry_rows import decode as row_decode
+        return row_decode(o,b,s,site,raw,prior,cfg)
+    return pair_fields(o,b,site,channels(o,s,site),expand(o,b,raw),prior)
+
+
+def pair_fields(o,b,site,u,v,prior):
     xp = o.xp
     task = b["task"]
-    v = expand(o, b, raw)
-    u = channels(o, s, site)
     z = 0.5 * (site[:, None, :8] + u[..., :8])
     low = (site[:, None, 8:] * u[..., 8:]).sum(-1) * 0.35
     rough = v[..., 0] + z[..., 0] + low
@@ -74,25 +85,32 @@ def decode(o, b, s, site, raw, prior, w):
     return out
 
 
-def stress_projection(o, starts, metric, observed, steps=12):
+def stress_projection(o, starts, metric, observed, steps=12, relaxation=1.):
     """Four complete simultaneous projections with least-squares dilation."""
     x = starts
     n = len(metric)
     for _ in range(steps):
         w = metric[None] / distances(o, x)
-        x = laplace_action(w, x) / n
+        nxt = laplace_action(w,x)/n
+        x = nxt if relaxation==1. else x+relaxation*(nxt-x)
     delta = x[:, :, None] - x[:, None]
     d = o.xp.sqrt((delta * delta).sum(-1) + o.eye(n)) * (1.0 - o.eye(n))
     rr = (d * d).sum(-1).sum(-1)
     scale = (d * observed).sum(-1).sum(-1) / o.clip(rr, 1.0e-12, 1.0e30)
     sheets = scale[:, None, None] * x
     stress = ((distances(o, sheets) - observed) ** 2).mean(-1).mean(-1)
+    # Resolve coincident minima in a fixed order after near-convergence.
+    tolerance = (2.**-18)*o.stop(o.clip(o.max(stress),1.,1.e12))
+    stress = stress + tolerance*o.float(o.ids(4))
     index = o.xp.argmin(stress)
     best = o.float(o.ids(4) == index)
     return (sheets * best[:, None, None]).sum(0), stress, sheets
 
 
-def force(o, b, s, x, d0, confidence, elastic):
+def force(o, b, s, x, d0, confidence, elastic, cfg=Config()):
+    if b["layout"].folded:
+        from .geometry_rows import force as row_force
+        return row_force(o,b,s,x,d0,confidence,elastic,cfg)
     n = len(x)
     small = n <= 512
     if small:
@@ -123,7 +141,10 @@ def force(o, b, s, x, d0, confidence, elastic):
     return total(o, delta * w[..., None], 1)
 
 
-def local_refinement(o, b, s, x, d0):
+def local_refinement(o, b, s, x, d0, cfg=Config()):
+    if b["layout"].folded:
+        from .geometry_rows import refine
+        return refine(o,b,s,x,d0,cfg)
     # A short-range spring corrector acts on the same live geometry columns.
     n = len(x)
     j = s.columns(o)
@@ -147,8 +168,20 @@ def local_refinement(o, b, s, x, d0):
 
 def forward(o, w, b, prior=0.0, training=False, cfg=Config(), sheet_zero=False):
     s, site, raw = trunk(o, w, b, cfg)
-    fields = decode(o, b, s, site, raw, prior, w)
+    return geometry(o, w, b, s, site, raw, prior, training, cfg, sheet_zero)
+
+
+def geometry(o, w, b, s, site, raw, prior, training, cfg, sheet_zero):
+    fields = decode(o, b, s, site, raw, prior, w, cfg)
     task = b["task"]
+    if task=="A" and b["layout"].folded:
+        from .geometry_rows import graph
+        return graph(o,b,s,fields,cfg)
+    if b.get("sparse_ribbon",False):
+        from .sparse_origami import collapse as sparse_collapse
+        if sheet_zero:
+            b = dict(b,cavity=False)
+        return sparse_collapse(o,b,s,fields,prior)
     d0 = fields["d0"]
     length = LENGTH[task]
     x = b["initial"]
@@ -157,12 +190,15 @@ def forward(o, w, b, prior=0.0, training=False, cfg=Config(), sheet_zero=False):
 
         x = spectral_seed(o, s, d0, x, cfg.alpha)
     if task == "D":
-        x, energy, states = stress_projection(o, b["starts"], d0, b["prior"])
+        x, energy, states = stress_projection(o,b["starts"],d0,b["prior"],cfg.stress_steps,cfg.stress_relaxation)
         return dict(X=x, E=energy, sheets=states, **fields)
     if task == "R1":
         from .chirality import orient as orient_chain
 
         x, polarity = orient_chain(o, b, fields["chi"], fields["global_chi"])
+        if "shifts" in b:
+            shifts=b["shifts"]
+            b=dict(b,body_shift=o.xp.where(o.stop(polarity)>=0.,shifts[0],shifts[1]))
     if task in ("A", "R2"):
         x = orient(o, x, b["stars"], fields["chi"], b["star_valid"], length)
     if task != "R1" or b["chiral"]:
@@ -197,18 +233,32 @@ def forward(o, w, b, prior=0.0, training=False, cfg=Config(), sheet_zero=False):
     root = x
     elastic = fields["elastic"]
     for _ in range(cfg.iterations):
-        f = force(o, b, s, x, d0, fields["confidence"], elastic)
+        f = force(o, b, s, x, d0, fields["confidence"], elastic, cfg)
         if task == "A":
             f = f + cfg.tether * (root - x)
         x = x + 0.69 * woodbury(o, b["wood"], f[None])[0]
     if task == "A":
-        x = local_refinement(o, b, s, x, d0)
+        x = local_refinement(o, b, s, x, d0, cfg)
+        if cfg.span_steps and "span" in b:
+            from .contour_a import apply
+            x = apply(o,x,b["span"],cfg.span_ridge,cfg.span_steps,cfg.span_softening)
+        if cfg.axis_steps and len(x)<=512:
+            from .contour_a import filter_axes
+            x = filter_axes(o,b,x,cfg,fields)
     if task == "R2":
+        x = x - x.mean(0)
+        if cfg.bond_shrink or cfg.bond_response:
+            cov = (x.T@x)/((x*x).sum()+1.e-6)
+            x = (1.-cfg.bond_shrink)*x + cfg.bond_response*(x@cov)
         bonds = o.float(b["bond"])
         scale = 0.82 / o.clip(bonds.sum(1, keepdims=True), 1.0, 4.0)
-        for _ in range(10):
+        target = d0 + cfg.bond_blend*(b["covalent"]-d0)
+        for _ in range(cfg.bond_steps):
             delta = x[:, None] - x[None]
-            w = bonds * (d0 / norm(o, delta, 1.0e-6) - 1)
+            w = bonds * (target / norm(o, delta, 1.0e-6) - 1)
             x = x + scale * (w[..., None] * delta).sum(1)
+        if cfg.bond_rule:
+            from .covalent import polish
+            x = polish(o,b,x,bonds,d0,target,scale,cfg)
     x = x - x.mean(0)
     return dict(X=x, **fields)

@@ -9,7 +9,7 @@ from inputs import AUTHOR, SETS, read, dataset, serialize, signature
 from evaluation import score_one, class_summary, contact_table, group_by_input
 from evidence import require
 from register import (
-    schedule,
+    schedule, cadence, RIBBONS, V1,
     CRITERIA,
     LINEAGE_FILE,
     SEEDS,
@@ -23,7 +23,7 @@ from register import (
     PREFIX,
 )
 from protect import digest
-from local_trial import selection
+from local_trial import selection, score_selection
 from protect import base
 from uncertainty import bootstrap
 from funnel import inventory, ALL, unpack
@@ -50,7 +50,7 @@ def receipt(r, job, root, c, lower):
         and lower <= t["start_ns"] < t["end_ns"],
         "Process order",
     )
-    cache = c["scale_cache_bytes" if job.startswith("scale_") else "cache_bytes"]
+    cache = c["scale_cache_bytes" if job.startswith(("scale_","ribbon_")) else "cache_bytes"]
     require(
         t["memory_limit"] == guards.LIMIT == c["active_bytes"]
         and t["cache_cap"] == cache <= guards.CACHE
@@ -60,6 +60,9 @@ def receipt(r, job, root, c, lower):
         and 0 < t["combined_peak"] <= guards.LIMIT,
         "Memory policy",
     )
+    if root is not None or "stop_bytes" in t:
+        require(t["stop_bytes"]==guards.STOP==c["stop_bytes"]<guards.LIMIT
+                and t["combined_peak"]<=guards.STOP and t["rss_peak"]<=guards.STOP,"Memory reserve")
     info = r["info"]
     require(
         info["backend"] == "mlx"
@@ -100,13 +103,13 @@ def check_trace(r, key, c, ntrain, nval):
         r["step_mean_ms"] == total / len(steps) / 1.0e6 and 0 < r["peak_bytes"] <= guards.LIMIT,
         "Resources",
     )
-    mark = min(c["max_interval"] * 10**9, target // c["minimum_marks"])
+    mark = cadence(task,0,target)
     elapsed_ns = last = 0
     expected = []
     for i, ns in enumerate(elapsed, 1):
         elapsed_ns += ns
-        if elapsed_ns - last >= mark or elapsed_ns >= target:
-            last = elapsed_ns
+        if elapsed_ns >= mark:
+            mark = cadence(task,elapsed_ns,target)
             expected.append((i, elapsed_ns))
     for (i, t), row in zip(expected, r["trace"], strict=True):
         require(
@@ -123,6 +126,8 @@ def check_trace(r, key, c, ntrain, nval):
         )
         require(
             math.isfinite(row["loss"])
+            and [score_selection(q,r["criterion"]) for q in row["validation"]]==row["values"]
+            and (task=="D" or float(np.mean([q["rmsd"] for q in row["validation"]]))==row["validation_rmsd"])
             and np.isfinite(row["values"]).all()
             and row["metric"] == float(np.mean(row["values"])),
             "Validation metric",
@@ -277,25 +282,55 @@ def summarize_trial(r, final):
     return result
 
 
+def check_intervals(r,c,data):
+    if r["task"]!="R1" or r["method"]!=THETA or not c["config"]["window_period"]:
+        require("intervals" not in r,"Unregistered training intervals")
+        return None
+    from inputs import signature
+    from segments import intervals
+    cfg=c["config"]
+    samples=data["train"]
+    plan=intervals("R1",samples,cfg["window_sizes"],cfg["window_rule"])
+    keys=[signature(e,"R1") for e in samples]
+    counts={str(k):0 for k in (0,*cfg["window_sizes"])}
+    used=set()
+    period=cfg["window_period"]
+    for step,(index,ns) in enumerate(r["steps"]):
+        catalog=plan[keys[index]]
+        span=None
+        if catalog and step%period==period-1:
+            span=catalog[(index+step//period)%len(catalog)]
+            begin,n=span
+            data_=samples[index]["feats"][begin:begin+n]
+            used.add(signature(dict(feats=data_),"R1"))
+        counts[str(span[1] if span else 0)]+=1
+    require(r.get("intervals")==dict(plan={k:list(map(list,v)) for k,v in plan.items()},counts=counts),
+            "Training intervals")
+    common={s:len(used.intersection(signature(e,"R1") for e in data[s]))
+            for s in ("val","test") if s in data}
+    return dict(counts=counts,segments=len(used),matches=common)
+
+
 def verify_trial(r, key, c, data, folder, split="test"):
     task = r["task"]
     method = r["method"]
     require(r["split"] == split, "Evaluation split")
     check_trace(r, key, c, len(data["train"]), len(data["val"]))
     check_weights(r, folder / "weights.npz")
+    intervals=check_intervals(r,c,data)
     needs = task in ("R1", "Scratch") and method == THETA
     require(
         set(r.get("ablations", {})) == (set(ABLATIONS) if needs else set()), "Ablation schedule"
     )
+    require(set(r.get("validation_ablations",{}))==(set(ABLATIONS) if needs else set()),"Validation controls")
     if needs:
-        for mode, view in r["ablations"].items():
-            verify_table(view, data["val"], task, method, mode)
-        require(
-            r["ablations"]["full"]["mean"]["rmsd"] == r["trace"][r["best"]]["validation_rmsd"],
-            "Checkpoint validation RMSD",
-        )
-        vals = [row["scores"][r["criterion"]] for row in r["ablations"]["full"]["rows"]]
-        require(vals == r["trace"][r["best"]]["values"], "Ablation checkpoint")
+        for mode,view in r["validation_ablations"].items():
+            verify_table(view,data["val"],task,method,mode)
+        for mode,view in r["ablations"].items():
+            verify_table(view,data[split],task,method,mode)
+        require(r["ablations"]["full"]==r["evaluation"],"Fixed full state")
+        restored = [row["scores"] for row in r["validation_ablations"]["full"]["rows"]]
+        require(restored==r["trace"][r["best"]]["validation"],"Independent checkpoint")
     count = None
     if split == "test" and task in ("R1", "Scratch"):
         count = c["contacts"]["grouped_distinct" if task == "R1" else "scratch_distinct"]
@@ -306,7 +341,10 @@ def verify_trial(r, key, c, data, folder, split="test"):
                 "Grouped truth",
             )
     verify_table(r["evaluation"], data[split], task, method, group_count=count)
-    return summarize_trial(r, data[split])
+    result=summarize_trial(r,data[split])
+    if intervals is not None:
+        result["intervals"]=intervals
+    return result
 
 
 def scale_row(r, job, c):
@@ -316,16 +354,19 @@ def scale_row(r, job, c):
         and job == "scale_" + str(r["n"])
         and r["seed"] == 0
         and r["status"] == "complete"
-        and r["mode"] == "eager",
+        and r["mode"] == ("stream" if r["method"]==THETA else "eager"),
         "Scale identity",
     )
     require(
-        r["repeats"] == c["checks_per_point"] and r["warmup"] == c["warmup"] and r["slots"] == 32,
+        r["repeats"] == c["checks_per_point"] and r["warmup"] == c["warmup"] and r["slots"] == ((36 if r["n"]<=512 else 16) if r["method"]==THETA else 32),
         "Scale protocol",
     )
     out = {"status": r["status"], "slots": r["slots"]}
     total = 0
-    for p in ("prep", "forward", "step"):
+    phases = ("prep","forward") if r["n"]==262144 else ("prep","forward","step")
+    if r["method"]==THETA:
+        require(r["updates"]==(0 if len(phases)==2 else r["warmup"]+r["repeats"]),"Optimizer count")
+    for p in phases:
         times = r[p + "_ns"]
         warm = r[p + "_warm_ns"]
         require(
@@ -370,7 +411,7 @@ def log_text(r):
                 )
             )
     else:
-        for name in ("forward", "step"):
+        for name in (("forward","step") if "step_ns" in r else ("forward",)):
             lines.append(
                 " ".join(
                     map(
@@ -479,25 +520,28 @@ def historical(c, root):
     require(xi["author"] == AUTHOR)
     groups = {k: xi["groups"][k] for k in ("M4_A", "M4_D")}
     grid = xi["grids"]["M4"]
-    require(set(grid) == set(LINEAGE[:-2]))
-    for model in LINEAGE[:-2]:
-        require(set(grid[model]) == set(map(str, ORDERS)), "Historical scaling orders")
+    require(set(grid) == set(LINEAGE[:-3]))
+    for model in LINEAGE[:-3]:
+        require(set(grid[model]) == set(map(str, ORDERS[:8])), "Historical scaling orders")
     for key, methods in groups.items():
-        require(set(methods) == set(LINEAGE[:-2]))
+        require(set(methods) == set(LINEAGE[:-3]))
         for model, entries in methods.items():
             n = 1 if key == "M4_D" and model in ("GMT-v1", "BMH-Net") else 3
             require(len(entries) == n, "Reference seeds")
     for task in PUBLIC:
         groups["M4_" + task] = {m: {} for m in METHODS}
     grid[SIGMA] = {}
-    views = {t: {m: [] for m in METHODS} for t in ("R1", "Scratch")}
+    grid[V1] = {}
+    views = {t:{m:[] for m in (METHODS if t in PUBLIC else (SIGMA,V1,THETA))} for t in SETS}
+    for t in ("R1","Scratch"):
+        views[t].update({k:[] for k in ABLATIONS if k!="full"})
     for task in SETS:
         final = dataset(task, include_test=True)["test"]
         group = groups["M4_" + task]
-        for name in METHODS[:-1] if task in PUBLIC else (SIGMA,):
+        for name in METHODS[:-1] if task in PUBLIC else (SIGMA,V1):
             for seed in SEEDS:
                 key = f"{task}_{name}_{seed}"
-                r = open_checked("sigma-net", f"results/locked/{key}/result.json")
+                r = open_checked("theta-net" if name==V1 else "sigma-net", f"results/locked/{key}/result.json")
                 require(
                     (r["method"], r["seed"], r["task"], r["split"]) == (name, seed, task, "test")
                 )
@@ -506,7 +550,7 @@ def historical(c, root):
                 )
                 require(
                     r["budget_ns"] == c["budgets"][task] * 10**9
-                    and r["criterion"] == c["selection"][task]
+                    and r["criterion"] == dict(A="agreement",D="dist",R1="agreement",Scratch="agreement",R2="mae")[task]
                 )
                 require(r["training_ns"] >= r["budget_ns"] and r["receipt"]["charge_usd"] == 0)
                 view = r["evaluation"]
@@ -514,10 +558,16 @@ def historical(c, root):
                 if task in views:
                     views[task][name].append(view)
                 group.setdefault(name, {})[str(seed)] = summarize_trial(r, final)
-    for n in ORDERS:
+    for n in ORDERS[:8]:
         k = f"scale_{n}"
         r = open_checked("sigma-net", f"results/locked/{k}/result.json")
         grid[SIGMA][str(n)] = scale_row(r, k, c)
+        r = open_checked("theta-net",f"results/locked/{k}/result.json")
+        require(r["method"]==V1 and r["n"]==n and r["status"]=="complete")
+        grid[V1][str(n)] = dict(status="complete",slots=r["slots"],
+                      prep_ms=median(r["prep_ns"])/1.e6,ms=median(r["forward_ns"])/1.e6,
+                      step_ms=median(r["step_ns"])/1.e6,peak_bytes=r["forward_peak_bytes"],
+                      step_peak_bytes=r["step_peak_bytes"])
     grid[THETA] = {}
     return groups, grid, views, {key: xi["samples"][key] for key in ("M4_A", "M4_D")}
 
@@ -526,7 +576,7 @@ def inspect_runs(root, splits):
     c = read(CRITERIA)
     progress = read(PREFIX / "progress.json")
     require(
-        c["schedule"] == schedule()
+        c["jobs"] == schedule()
         and progress["author"] == AUTHOR
         and progress["inventory"] == root
         and progress["charge_usd"] == 0
@@ -541,6 +591,7 @@ def inspect_runs(root, splits):
     data = None
     current = None
     models = []
+    ribbons = {}
     versions = set()
     for key, entry in zip(schedule(), progress["jobs"], strict=True):
         folder = PREFIX / key
@@ -552,8 +603,13 @@ def inspect_runs(root, splits):
         versions.add(r["info"]["version"])
         require(entry == dict(r["receipt"], sha256=digest(f), log_sha256=digest(log)), "Receipt")
         require(log_text(r) == log.read_text(), "Timing log")
-        if key.startswith("scale_"):
-            grid[THETA][str(r["n"])] = scale_row(r, key, c)
+        if key.startswith(("scale_","ribbon_")):
+            pred = check_prediction(r,folder)
+            if key.startswith("ribbon_"):
+                ribbons[str(r["n"])] = ribbon_row(r,key,c,pred)
+            else:
+                grid[THETA][str(r["n"])] = scale_row(r,key,c)
+            del pred
         else:
             task = r["task"]
             if current != task:
@@ -562,6 +618,9 @@ def inspect_runs(root, splits):
             result = verify_trial(r, key, c, data, folder)
             if task in views:
                 views[task][THETA].append(r["evaluation"])
+                for mode,view in r.get("ablations",{}).items():
+                    if mode!="full":
+                        views[task][mode].append(view)
             models.append(r["weights"])
             g = groups["M4_" + task].setdefault(r["method"], {})
             require(str(r["seed"]) not in g, "Duplicate model")
@@ -570,6 +629,7 @@ def inspect_runs(root, splits):
         len(versions) == 1 and len(models) == len(set(models)) and len(grid[THETA]) == len(ORDERS)
     )
     require(len(models) == len(SEEDS) * len(SETS))
+    require(tuple(map(int,ribbons))==RIBBONS,"Ribbon orders")
     for k, counts in counts_by_task.items():
         require(
             counts == {s: v["count"] for s, v in splits["parts"][k[3:]].items()}, "Sample count"
@@ -579,6 +639,7 @@ def inspect_runs(root, splits):
         processes=len(ledger),
         trials=len(models),
         scaling=len(grid[THETA]),
+        ribbons=len(ribbons),
         mlx=versions.pop(),
         charge_usd=sum(e["charge_usd"] for e in ledger),
         blocked=sum(e["blocked_events"] for e in ledger),
@@ -590,7 +651,7 @@ def inspect_runs(root, splits):
         ),
     )
     uncertainty = {
-        task: bootstrap(records, c["bootstrap"], THETA, SIGMA) for task, records in views.items()
+        task: bootstrap(records,c["bootstrap"],THETA,V1) for task, records in views.items()
     }
     for task in SETS:
         keys = METHODS if task in PUBLIC else LINEAGE
@@ -598,6 +659,58 @@ def inspect_runs(root, splits):
     return dict(
         pack(groups, grid),
         execution=totals,
+        ribbons=ribbons,
         uncertainty=uncertainty,
         source_sha256={k: v["release"] for k, v in lineage["archives"].items()},
     )
+
+def check_prediction(r,folder):
+    from compare import signature as tensor_signature
+    from evidence import archive
+    p = folder/"prediction.npz"
+    require(digest(p)==r["prediction"],"Scale archive")
+    data = archive(p)
+    table=r["output_digests"]
+    names={"X","P","d0","d1","elastic","confidence","chi"}
+    if r["mode"]=="ribbon":
+        names.update({"order","sheets","E","global_chi","log_ratio"})
+        names.add("clashes" if r["n"]>512 else "polarity")
+    require(set(table)==names and all(len(x)==64 and int(x,16)>=0 for x in table.values()),
+            "Output field inventory")
+    require(r["matching_outputs"]==1+r["repeats"],"Warm and measured output repeats")
+    require(all(tensor_signature({name:a})==table[name] for name,a in data.items()),"Archived field bytes")
+    keys = {"X","sheets","E"} if r["mode"]=="ribbon" else {"X"}
+    require(set(data)==keys and data["X"].shape==(r["n"],3),"Scale coordinates")
+    require(all(v.dtype==np.float32 and np.isfinite(v).all() for v in data.values()),"Scale precision")
+    require(tensor_signature(data)==r["coordinates"],"Coordinate digest")
+    if len(keys)>1:
+        require(data["E"].shape==(4,) and data["sheets"].shape==(4,r["n"],3),"Sheet extent")
+    return data
+
+
+def ribbon_row(r,job,c,arrays):
+    from words import planted
+    from compare import signature as tensor_signature
+    from local_scale import sheet_record
+    from theta.partition import inside
+    from theta.ribbon import decompose
+    n = r["n"]
+    require(job==f"ribbon_{n}" and n in RIBBONS and r["method"]==THETA and r["seed"]==0)
+    require(r["mode"]=="ribbon" and r["status"]=="complete" and r["slots"]==(36 if n<=512 else 16))
+    require(r["warmup"]==1 and r["repeats"]==c["checks_per_point"])
+    w = planted(n)
+    require(r["word"]==tensor_signature({"feats":w["feats"]}),"Synthetic word")
+    p = inside(w["feats"].argmax(1))
+    require(r["topology"]==dict(genus=int(decompose(p.mates).genus),span=int(p.mates[0]),
+                                statistics=list(p.statistics),duplex=int((p.mates[:18]==n-55-np.arange(18)).sum())))
+    details = sheet_record(arrays)
+    require(r["details"]==[details]*r["repeats"],"Ribbon geometry")
+    require(r["forward_values"]==[float((arrays["X"]**2).mean())]*r["repeats"],"Ribbon statistic")
+    require(len(r["forward_ns"])==r["repeats"] and positive(r["forward_warm_ns"]))
+    for a,b in zip(r["preparation_ns"],r["forward_ns"],strict=True):
+        require(positive(a) and positive(b) and a<b,"End-to-end time")
+    require(sum(r["forward_ns"])+r["forward_warm_ns"]<=r["receipt"]["end_ns"]-r["receipt"]["start_ns"])
+    require(0<r["forward_peak_bytes"]<=guards.LIMIT,"Ribbon peak")
+    return dict(details,topology=r["topology"],slots=r["slots"],ms=median(r["forward_ns"])/1.e6,
+                prep_ms=median(r["preparation_ns"])/1.e6,peak_bytes=r["forward_peak_bytes"])
+

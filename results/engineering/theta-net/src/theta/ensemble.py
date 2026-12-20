@@ -12,7 +12,7 @@ AFFINITY = np.array(
 PHASE = (-5, -3, -1, 0, 1, 2, 4, 6)
 
 
-def transport(x, a):
+def transport(x, a, factors_only=False):
     """Eight asymmetric factors. Stack context runs in opposite directions."""
     z = np.eye(4)[x]
     u = a.astype(float)
@@ -23,6 +23,8 @@ def transport(x, a):
     l, r = scale(Array(), u, left * u[:, None], right * u[:, None], cap=True)
     s = np.sqrt((np.linalg.norm(r, axis=0) + 1.0e-14) / (np.linalg.norm(l, axis=0) + 1.0e-14))
     l, r = l * s, r / s
+    if factors_only:
+        return l, r
     z = l @ r.T
     z = 0.5 * (z + z.T)
     if np.max(z.sum(1) - u) > 1.0e-9:
@@ -50,26 +52,33 @@ def routes(v):
     return np.tanh(route @ basis / np.sqrt(1.0 + width))
 
 
-def modes(v, opposite=None):
+def modes(v, opposite=None, sparse=None):
     """Return N by 64 by 4. The first two diagonal products differ by transport mass."""
     n = len(v.symbols)
     x = np.eye(4)[v.symbols]
     a = v.part.open[:, None].astype(float)
+    if sparse is None:
+        p = v.part.entries(np.arange(n)[:,None],np.arange(n)[None,:]).astype(float)
     if opposite is None:
-        opposite = v.part.p @ x
+        if sparse is not None:
+            raise ValueError("Missing sparse transport")
+        opposite = p @ x
     # Conditional second regime from escort probabilities. Occupancy includes
     # the unpaired state in the normalization.
-    p = v.part.p.astype(float)
-    heat = p * p
-    norm = heat.sum(1, keepdims=True) + a * a + 1.0e-12
-    cold = heat @ x / norm
-    free = a * a / norm
+    if sparse is None:
+        heat = p * p
+        norm = heat.sum(1, keepdims=True) + a * a + 1.0e-12
+        cold = heat @ x / norm
+        free = a * a / norm
+    else:
+        cold, free, cut = sparse
     lam = np.zeros((n, 4))
     if v.geometry.edges:
         i, j = np.array(v.geometry.edges).T
         lam[i] = x[j]
         lam[j] = x[i]
-    cut = routes(v)
+    if sparse is None:
+        cut = routes(v)
     # Local antidiagonal competition, occupancy, and chord contrast.
     env = (x @ (AFFINITY / 1.66)) * a
     q = np.column_stack((x, opposite, cold, free, a, lam, cut, env))

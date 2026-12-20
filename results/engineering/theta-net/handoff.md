@@ -1,71 +1,101 @@
-# Θ-Net handoff
+# Θ-Net v2 · Handoff
+
+## Frozen verification failure
+
+The frozen command `./verify_release.py --replay` fails at line 317 of
+`scripts/negatives.py`. All 188 altered records were rejected. The 188 labels
+contain 187 distinct strings. Lines 179 and 304 both use `Wrong graph order`.
+The first changes `n` to 16,000. The second changes `rank.graph.order` to 16,384.
+The required equality of label counts is false. See `results/frozen_verifier.json`.
+
+The frozen sources and the 34 execution records are unchanged. The separate
+post-run command `./verify_evidence.py --replay` checks the evidence inventory.
+It records the failure, compares the full rejection sequence with the declared
+cases, and runs the remaining replay and publication checks. The command does
+not certify a successful frozen release. The evidence inventory includes this
+additional reporting program. The pre-run inventory excludes it.
 
 (c) 2026 Vlad-Andrei Pomirleanu
 
 ## Goal
 
-Measure the spectral initialization, proper orientation, short-contact recovery and scaling under one frozen local protocol.
+Test exact reversible state recovery, row-streamed differentiation, two-level matrix products and four-sheet contact geometry under a fixed local memory ceiling. Compare the fitted model with the available frozen measurements.
 
 ## Assumptions
 
-The source archives and host signatures remain fixed. A uses unrestricted alignment. R1, R1-Scratch and R2 require proper rotations. D compares unsquared errors and checks squared-distance bounds separately. The independent sampling unit for the sequence bootstrap is one observed input.
+The inputs, sample counts, grouping convention and software versions are fixed. The rank certificate applies to the specified factors. The linear storage and work bounds use fixed channel counts, bounded support and bounded cell occupancy. The two-state sign decision uses only observable data and registered training controls.
 
 ## Result
 
-The decision table has **55 PASS** and **13 FAIL**. It includes dependent decisions and earlier targets. These decisions are not independent experiments.
+The implementation contains 758,128 trainable parameters and registered numeric controls in total. The qualification used 1,428 successful tests and 168 directional comparisons. The largest output and gradient errors were 4.6211e-06 and 2.9857e-06.
 
-**Failed checks** include `a_prior`, `R1_hits`, `R1_excess`, `R1_grouped_hits`, `R1_grouped_excess`, `R1_rmsd`, `R1_rmsd_rank`, `R1_agreement`, `R1_agreement_rank`, `R1_mirror`, `scratch_best_hits`, `R2_rmsd_rank`, `R2_bond_rank`.
+The mean A RMSD was 4.21244 with rank 1 of 12. The mean A agreement was 0.49156. The D relative distance error was 0.23037.
 
-A has mean RMSD 4.266102 ± 0.011969 and agreement 0.483219 ± 0.002808. The RMSD rank is 1 of 11. D has mean relative distance error 0.2320219 ± 0.0001752. The distance rank is 1 of 11. The unified accuracy decision is PASS. The joint first-rank decision is PASS.
+R1 had 0 grouped hits from 634 calls. The conditional expectation was 1.46. 0 hits belonged to imposed dipoles. 0 hits belonged to coaxial welds.
 
-R1 has 0 grouped hits in 69 calls. The uniform expectation is 0.205. The grouped F1 is 0.00000. The entry calculation gives 0 hits in 205 calls against 0.742 expected. The mean reflection fraction is 45.10%.
+R1-Scratch had 67 grouped hits from 13,667 calls. The conditional expectation was 33.43. 4 hits belonged to imposed dipoles. 18 hits belonged to coaxial welds.
 
-R1-Scratch has 30 grouped hits in 3,628 calls. The uniform expectation is 8.395. The grouped F1 is 0.01206. The entry calculation gives 30 hits in 3,638 calls against 8.411 expected. The mean reflection fraction is 26.09%.
+The proper R1 RMSD was 15.075 Å. Agreement was 0.56546. The reflection fractions were 27.45% for R1 and 31.88% for R1-Scratch. The R2 proper RMSD and bond MAE were 1.15403 Å and 0.01178 Å.
 
-R2 has mean proper RMSD 1.17932 ± 0.00493 Å and bond MAE 0.014616 ± 0.000533 Å.
+At order 32,768 the graph took 11.00 ms to prepare, 134.17 ms to evaluate and 544.31 ms per optimizer update. Peak active memory during the update was 1.286 GB. The 131,072-site update used 4.162 GB. The 262,144-site evaluation used 3.874 GB.
 
-At N = 32,768, the median forward time is 641.896 ms. The median full update takes 2,404.331 ms. Peak step allocation is 8.2307 GB. The combined process limit uses a separate monitor.
+The four-sheet pipeline took 1,151.78 ms at order 32,768. The selected boundary distance was 5.900 Å. The number of nonbonded clashes per site was 0.0002136.
 
-The qualification passed 675 tests. The largest output and gradient errors were 5.86104211e-06 and 4.70481097e-06. 23 isolated processes completed. The replay changed 0 of 3009 predictions. The local schedule charged USD 0.00.
+| Check set | Pass | Fail |
+|:---|---:|---:|
+| Qualification | 31 | 0 |
+| Primary | 40 | 8 |
+| Design | 8 | 0 |
+| Diagnostics | 4 | 0 |
+| Integrity | 8 | 2 |
 
-## Failed attempts and unresolved tests
+## Scope of the result
 
-The raw four-update transport exceeded capacity. The symmetric projection restored the bound. An uncorrected thin QR exceeded its projection tolerance on MLX CPU. A polar correction removed the leading defect. A common rounding exponent across four sheets changed a background coordinate. Separate exponents removed the dependence. Subtraction of two mean costs lost precision in the orientation vote. Factoring each difference before the reduction restored parity.
+The following required checks failed. The complete specification is therefore unproved.
 
-The failed registered conditions were A agreement, earlier target, Entry R1 hits, Entry R1 hits above uniform, Grouped R1 hits, Grouped R1 hits above uniform, R1 RMSD (Å), R1 RMSD (Å) rank, R1 agreement, R1 agreement rank, R1 reflection fraction, Grouped Scratch hits against best reference, R2 RMSD rank, R2 bond MAE rank.
+| Quantity | Observed | Required |
+|:---|---:|---:|
+| R1 grouped hits | 0 | > 0 |
+| R1 grouped hits over expectation | 0 | > 1.456743754 |
+| R1 entry hits | 0 | > 0 |
+| R1 entry hits over expectation | 0 | > 5.200352001 |
+| R1 grouped hits on imposed dipoles | 0 | > 0 |
+| R1 grouped hits on coaxial welds | 0 | > 0 |
+| R1 reflection fraction | 0.2745098039 | ≤ 0.2 |
+| R1-Scratch reflection fraction | 0.3188405797 | < 0.3 |
+| Largest interrupted development sample in bytes | 10,714,600,512 | ≤ 10,500,000,000 |
+| Distinct rejection labels in the frozen verifier | 187 | = 188 |
+
+The 10.5 GB limit covers development as well as the timed schedule. Four development processes exceeded that limit and stopped. The highest sample was 10,714,600,512 bytes. The two memory checks use separate records.
+
+The pre-run boundary protected target coordinates. A manual inspection of the Scratch assignment file exposed several held-out identifiers and symbol strings before enrollment. Those strings had no role in the fit or in selection of numerical controls. The metadata check used no coordinates. This rules out a claim of complete input blindness.
+
+A finite bit comparison is evidence for its listed states and shapes. It does not bound all possible floating-point inputs. The planted matrix and corridor examples test specified families. An arbitrary unobserved matrix, a dense set of contacts or a spatial cell with unbounded occupancy requires a different bound.
+
+The grouped intervals depend on the observed distinct sequences. A true contact recovered in several conformations can change several entry counts. Such counts must not be interpreted as independent evidence.
+
+## Failed attempt
+
+In the first qualification rehearsal, repeated-index accumulation in the Metal endpoint gradient changed repeat signatures. One gather per leaf and a fixed reduction removed that source of variation. The early development trials and their failures are described in `research.md`.
 
 ## Evidence
 
-The [results](RESULTS_THETA.md), [derivations](MATHEMATICS_THETA.md), [development log](research.md), [measurements](results/theta_measurements.json) and [inventory](RELEASE.sha256) give the complete record.
+The lock file is `results/theta_v2_code_lock/sha256_before_runs.txt`. The digest is `3b417a0d233b3e731fe6d37b7fa102584d2902758d9c634432b3cf28fb0ad310`. The tests are in `results/phase/`. The per-run records are in `results/locked/`. The checked tables are in `results/theta_v2_measurements.json`. The mathematical claims and their limits are in `MATHEMATICS_THETA_V2.md`.
 
-The source digest is `032786fef8f99c27d76af89895498ebcd0db8833601cc10cac75e506ee90b265`. The release preserves the locked schedule. Do not select a new checkpoint with these test observations.
-
-## Replay
+## Replay command
 
 ```sh
-.cache/env/bin/python -B verify_release.py --replay
+./verify_release.py --replay
 ```
 
 ## Next test
 
-Use new independent sequence groups. Register the orientation and sheet controls before fitting. Measure true contacts at recruitment and after relaxation separately. Compare the spectral blend and a zero-blend control on independent training folds. Keep the agreement criterion and record the RMSD at each checkpoint. Measure the angular and signed-volume residuals on a separate R2 training fold. Record bond error and proper RMSD together.
+In a separate study, resample complete training groups and keep the fold assignments fixed. Measure the conditional change in proper rotation error and the transition from patch recruitment to selected contacts for each number of rigid stems. Validate the sign rule and the patch closure on a new split.
 
-## R1 grouped stages
+## Evidence replay
 
-| Scope | Calls | True pairs | Hits | False calls | Uniform hits | Precision | Recall | F1 | Uniform F1 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| proposals | 17,556 | 42 | 42 | 17,514 | 38.6500 | 0.24% | 100.00% | 0.004773 | 0.004393 |
-| live | 17,520 | 42 | 42 | 17,478 | 38.6135 | 0.24% | 100.00% | 0.004783 | 0.004397 |
-| plaques | 287 | 42 | 4 | 283 | 0.6527 | 1.39% | 9.52% | 0.024316 | 0.003968 |
-| reached | 50 | 42 | 0 | 50 | 0.1485 | 0.00% | 0.00% | 0.000000 | 0.003228 |
-| final | 69 | 42 | 0 | 69 | 0.2050 | 0.00% | 0.00% | 0.000000 | 0.003693 |
+The original command reproduces the label failure. Use the separate command below to check the subsequent measurements and the evidence inventory.
 
-## R1-Scratch grouped stages
-
-| Scope | Calls | True pairs | Hits | False calls | Uniform hits | Precision | Recall | F1 | Uniform F1 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| proposals | 548,682 | 1,347 | 1,329 | 547,353 | 1,320.8905 | 0.24% | 98.66% | 0.004832 | 0.004803 |
-| live | 95,097 | 1,347 | 303 | 94,794 | 281.7722 | 0.32% | 22.49% | 0.006283 | 0.005843 |
-| plaques | 215 | 1,347 | 0 | 215 | 0.7413 | 0.00% | 0.00% | 0.000000 | 0.000949 |
-| reached | 30 | 1,347 | 0 | 30 | 0.0935 | 0.00% | 0.00% | 0.000000 | 0.000136 |
-| final | 3,628 | 1,347 | 30 | 3,598 | 8.3955 | 0.83% | 2.23% | 0.012060 | 0.003375 |
+```sh
+./verify_evidence.py --replay
+```

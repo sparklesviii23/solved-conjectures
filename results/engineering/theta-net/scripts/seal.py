@@ -12,10 +12,12 @@ import numpy as np
 from inputs import AUTHOR, read, serialize, manifest, REGISTER
 from protect import digest, check
 
-LOCK = Path("results/theta_code_lock/sha256_before_runs.txt")
+LOCK = Path("results/theta_v2_code_lock/sha256_before_runs.txt")
 PIN = LOCK.with_name("inventory.json")
 ENROLLED = (
     "core",
+    "native",
+    "pyproject.toml",
     "src",
     "controls",
     "scripts",
@@ -29,7 +31,7 @@ EVIDENCE = (
     "results/development",
     "results/start.json",
     "results/qualification.json",
-    "MATHEMATICS_THETA.md",
+    "MATHEMATICS_THETA_V2.md",
     "README.md",
 )
 
@@ -70,11 +72,11 @@ def sha(text):
 
 
 def sources():
-    return table(files((*ENROLLED, "native/partition.dylib")))
+    return table(files(ENROLLED))
 
 
 def inventory():
-    return table(files((*ENROLLED, "native/partition.dylib", *EVIDENCE)))
+    return table(files((*ENROLLED, *EVIDENCE)))
 
 
 def verify():
@@ -90,14 +92,12 @@ def verify():
 def freeze():
     if LOCK.exists() or PIN.exists():
         raise ValueError("Lock already present")
-    from evidence import phasecheck
-    from register import verify_plans
-
-    verify_plans()
-    if read(REGISTER) != manifest() or read("results/start.json") != check():
-        raise ValueError("Reference check failed")
-    if phasecheck() != read("results/qualification.json"):
-        raise ValueError("Phase 1 is incomplete")
+    if str(Path.cwd()) not in sys.path:
+        sys.path.insert(0,str(Path.cwd()))
+    from verify_release import before
+    _, _, local = before()
+    if local != read("results/qualification.json"):
+        raise ValueError("Phase 1 mismatch")
     data = inventory()
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     with LOCK.open("x") as f:

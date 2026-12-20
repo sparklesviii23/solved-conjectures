@@ -66,17 +66,33 @@ def anchored(o, cross_squared, s, ridge=0.0004):
     """C W* C^T with a symmetric Tikhonov inverse, plus the exact slot residual."""
     p = s.layout.p
     c = cross_squared[:, :p]
-    block = c[s.piv]
+    from omega.dyadic import gather
+    block = gather(o, c, s.piv)
     block = 0.5 * (block + block.T)
     damp = ridge * ((block * block).sum() / p + 1.0e-9)
     inv = ridge_inverse(o, block, damp, True)
     h = c @ (0.5 * (inv + inv.T))
     predicted = (h[:, None, :] * neighbors(o, c, s)).sum(-1)
-    residual = (cross_squared[:, p:] - predicted) * o.float(s.valid)
+    a = getattr(s.layout, "a", p)
+    residual = (cross_squared[:, a:] - predicted) * o.float(s.valid)
+    if a > p:
+        ids = s.lp.reshape(-1)
+        local_index = o.ids(len(c)) // 64
+
+        def local(v):
+            z = gather(o, v, ids).reshape(-1, a - p, v.shape[1])
+            z = o.xp.broadcast_to(z[:,None],(len(z),64,*z.shape[1:]))
+            return z.reshape(-1,a-p,v.shape[1])[:len(v)]
+
+        local_delta = (cross_squared[:, p:a] - (h[:, None, :] * local(c)).sum(-1)) * o.float(
+            s.lv[local_index]
+        )
 
     def product(v):
         a = center(v)
         correction = (residual[..., None] * neighbors(o, a, s)).sum(1)
+        if getattr(s.layout, "local", 0):
+            correction = correction + (local_delta[..., None] * local(a)).sum(1)
         return -0.5 * center(h @ (c.T @ a) + correction)
 
     return product
@@ -95,8 +111,13 @@ def spectral_seed(o, s, d0, initial, alpha):
     # eigenvectors. The final Ritz lengths use the unshifted operator.
     shift = 0.16 * (x * x).sum()
     q = x
-    for _ in range(2):
-        q = qr_frame(o, apply(q) + shift * q)
+    if o.device == "metal" and len(x) <= 512:
+        from .metal_small import frame
+        for _ in range(2):
+            q = frame(apply(q) + shift*q)
+    else:
+        for _ in range(2):
+            q = qr_frame(o, apply(q) + shift*q)
     ray = (q * apply(q)).sum(0)
     trace = (x * x).sum()
     delta = 0.01 * trace
@@ -104,6 +125,9 @@ def spectral_seed(o, s, d0, initial, alpha):
     y = center(q * xp.sqrt(positive + 1.0e-4 * trace)[None, :])
     # Normalize the signed Ritz solution before mixing to keep the metric scale.
     y = y * xp.sqrt(trace / ((y * y).sum() + 1.0e-9))
+    if o.device == "metal":
+        from .metal_small import polar
+        return initial + alpha * (y @ polar(x.T@y).T - x)
     source, target, r = proper_pair(o, x, y)
     # Compose the inverse proper frame change analytically. The common
     # translation leaves every displacement and oriented volume invariant.

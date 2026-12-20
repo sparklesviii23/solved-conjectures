@@ -8,6 +8,13 @@ from omega.dyadic import reduce_sum
 from omega.projection import project
 
 
+def full_panel(o,x):
+    """Keep the CPU matrix and batched attention paths for a short final leaf."""
+    if o.device!="cpu" or len(x)%64==0:
+        return x
+    return o.cat((x,o.zeros(((-len(x))%64,*x.shape[1:]),x.dtype)),0)
+
+
 def bias(o, v, b):
     """Broadcast adjoint with local row reductions and a common-grid outer sum."""
 
@@ -26,7 +33,7 @@ def force(o, q, drive, a, b):
 
 
 def tile(o, p, cfg):
-    if o.is_torch and p.ndim == 3:
+    if p.ndim == 3:
         return min(cfg.chunk, max(1, 4096 // p.shape[1]))
     return cfg.chunk
 
@@ -38,7 +45,9 @@ def drift(o, p, w, c, cfg):
     gain = 1 / o.clip(bound, 8.0 * cfg.expansion, 1e30)
 
     def step(v):
-        return -gain * (project(o, o.xp.tanh(bias(o, project(o, v, w), c)), w.T))
+        u = full_panel(o,v) if v.ndim==3 and v.shape[1]==8 else v
+        z = -gain * project(o,o.xp.tanh(bias(o,project(o,u,w),c)),w.T)
+        return z if len(u)==len(v) else z[:len(v)]
 
     if len(p) <= tile(o, p, cfg):
         return step(p)

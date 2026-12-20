@@ -102,6 +102,9 @@ def scrambling(log):
             from scaledata import make
 
             expected = [ordered[0], ordered[-1], make(600)]
+        if task in ("R1","Scratch"):
+            from words import planted
+            expected.extend(planted(n) for n in ((301,600) if task=="R1" else (512,)))
         for r, e in zip(rows, expected, strict=True):
             require(r["source"] == input_signature(e, task) and r["n"] == len(e["feats"]))
             require(len(r["sha256"]) == (4 if task in ("R1", "Scratch") else 3))
@@ -177,7 +180,7 @@ def evidence(path, engine):
         )
         require(times[k]["worst_median_ms"] < bound, k + " latency")
     counts = {}
-    for suite in ("base", "sigma", "theta"):
+    for suite in ("base", "sigma", "theta","v2"):
         log = (path / f"{suite}_{engine}.log").read_text()
         matches = re.findall(r"(\d+) passed in ", log)
         require(
@@ -185,9 +188,14 @@ def evidence(path, engine):
             and not re.search(r"failed|skipped|xfailed|error|warning", log.lower())
         )
         counts[suite] = int(matches[0])
-    require(counts["base"] == 85 and counts["sigma"] == 79 and counts["theta"] >= 26)
+    require(counts["base"] == 85 and counts["sigma"] == 79 and counts["theta"] >= 61)
+    require(counts["v2"]>=35 and sum(counts.values())>=260)
+    v2 = proof_check(d["witnesses"])
+    require(d["witnesses"]["ribbon_stream"]["staged_reference"]==(engine=="mlx"))
+    require(all(d["witnesses"][t]["reference_width"]==0 for t in ("stream","ribbon_stream")))
     return dict(
         tests=counts,
+        v2=v2,
         patch=patch,
         timing=times,
         hinge=h,
@@ -208,6 +216,10 @@ def tensor_certificate(x, w, n, record, label):
         more = {"polarity", "global_chi", "log_ratio", "order", "E", "sheets"}
     if label == "D":
         more = {"E", "sheets"}
+    if label in ("ribbon600","duplex600"):
+        more = {"clashes","global_chi","log_ratio","order","E","sheets"}
+    if n > 512:
+        more.add("columns")
     if "sheets" in more:
         require(x["sheets"].shape == (4, n, 3) and x["E"].shape == (4,))
     require(
@@ -229,14 +241,21 @@ def tensor_certificate(x, w, n, record, label):
         | more
     )
     require(x["X"].shape == (n, 3) and x["loss"].shape == ())
-    require(x["distances"].shape == (n, n) and x["chi"].shape == (n,))
+    require(x["distances"].shape == (n, n if n<=512 else 16) and x["chi"].shape == (n,))
     require(
         all(
-            x[k].shape == (n, n if n <= 512 else 24)
+            x[k].shape == (n, n if n <= 512 else 16)
             for k in ("d0", "P", "d1", "confidence", "elastic")
         )
     )
-    require(np.max(abs(dmat(x["X"]) - x["distances"]) * (1.0 - np.eye(n))) < 1.0e-4)
+    if n<=512:
+        require(np.max(abs(dmat(x["X"]) - x["distances"]) * (1.0 - np.eye(n))) < 1.0e-4)
+    else:
+        ids = x["columns"]
+        require(ids.shape==(n,16) and ids.dtype==np.int32 and ids.min()>=0 and ids.max()<n)
+        diff = x["X"][:,None]-x["X"][ids]
+        d = np.sqrt((diff*diff).sum(-1)+1.e-6)
+        require(np.max(np.abs(d-x["distances"])) < 1.e-4)
     require(
         np.min(x["P"]) > 0
         and np.max(x["P"]) < 1
@@ -256,23 +275,26 @@ def compare_all(folder, mode, fitted):
         require(set(d["records"]) == set(CASES) and d["author"] == AUTHOR)
     from compare import cases
 
-    sizes = {label: len(e["feats"]) for label, task, seed, e, p in cases()}
+    sizes = {label: (len(e["feats"]),seed) for label, task, seed, e, p in cases()}
     for label in CASES:
-        ref = initialize(int(label.startswith("challenge"))) if mode == "initial" else fitted
-        n = sizes[label]
+        n,seed = sizes[label]
+        ref = initialize(seed) if mode == "initial" else fitted
         entries = {}
         for engine, document in docs.items():
             arrays = archive(folder / f"{mode}_{engine}_{label}.npz")
             tensor_certificate(arrays, ref, n, document["records"][label], label)
             entries[engine] = arrays
         for a, b in combinations(ENGINES, 2):
-            out, grads = {}, {}
+            out, grads, directions = {}, {}, []
             for h, j in ((a, b), (b, a)):
                 trial = compare(entries[h], entries[j])
                 require(
                     trial["pass_strict"] and set(trial["gradients"]) == set(ref),
                     label + " " + a + " " + b,
                 )
+                directions.append(dict(reference=h,comparison=j,
+                                       output=max(trial["outputs"].values()),
+                                       gradient=max(trial["gradients"].values())))
                 for key, val in trial["outputs"].items():
                     out[key] = max(out.get(key, 0.0), val)
                 for key, val in trial["gradients"].items():
@@ -280,6 +302,7 @@ def compare_all(folder, mode, fitted):
             audits[label + "_" + a + "_" + b] = dict(
                 case=label,
                 engines=[a, b],
+                directions=directions,
                 outputs=out,
                 gradients=grads,
                 max_output=max(out.values()),
@@ -294,7 +317,7 @@ def phasecheck(folder=Path("results/phase")):
         meta["author"] == AUTHOR and meta["charge_usd"] == 0 and meta["source"] == sha(sources())
     )
     expected = (
-        [k + "_" + s for s in ENGINES for k in ("base", "sigma", "theta", "record")]
+        [k + "_" + s for s in ENGINES for k in ("base", "sigma", "theta", "v2", "record")]
         + ["fit"]
         + ["compare_" + e for e in ENGINES]
     )
@@ -314,7 +337,7 @@ def phasecheck(folder=Path("results/phase")):
     )
     require(
         fit["prior"]
-        == {k: v["logit"] for k, v in read(CALIBRATION)["by_task"].items() if k != "Scratch"}
+        == {k: v["logit"] for k, v in read(CALIBRATION)["by_task"].items()}
         and set(fitted) == set(initial)
     )
     require(
@@ -329,7 +352,7 @@ def phasecheck(folder=Path("results/phase")):
 
     rng = np.random.default_rng(413)
     counts = {t: len(dataset(t)["train"]) for t in TASKS}
-    indices = [(t, int(rng.integers(counts[t]))) for t in TASKS * 40]
+    indices = [(t, int(rng.integers(counts[t]))) for t in TASKS * 32]
     require([(t, i) for t, i, v in fit["steps"]] == indices)
     require(all(math.isfinite(v) and v > 0 for t, i, v in fit["steps"]))
     all_pairs = {mode: compare_all(folder, mode, fitted) for mode in MODES}
@@ -347,15 +370,116 @@ def phasecheck(folder=Path("results/phase")):
     )
     require(
         summary["comparisons"] == len(CASES) * 6
-        and summary["comparisons"] >= 36
+        and summary["directional"] >= 168
+        and summary["tests"] >= 780
         and max(summary["max_output"], summary["max_gradient"]) < 1.0e-5
     )
+    from numerical_replay import inventory
     return dict(
         author=AUTHOR,
         source=meta["source"],
+        reconstruction=inventory(folder),
         local=local,
         parity=all_pairs,
         summary=summary,
         capacity_interval=interval(),
         steps={k: sum(1 for t, i in indices if t == k) for k in TASKS},
     )
+
+def proof_check(z):
+    """Check all primal and reverse directions on the prescribed finite witnesses."""
+    w = initialize(0)
+    require(set(z)=={"stack","fused","stream","ribbon_stream","corridor","ribbon","hierarchy","matched","rank","unseen"})
+    shear = z["stack"]
+    require(shear["word_errors"]==shear["wrap_errors"]==0 and shear["layers"]==4)
+    require([v["tile_rows"] for v in shear["comparisons"]]==[0,64,2048,4096])
+    for part in shear["comparisons"]:
+        require(part["changed_bits"]==0 and len(part["errors"])==18)
+        require(0<=min(part["errors"])<=max(part["errors"])<1.e-6)
+    fuse = z["fused"]
+    require(fuse["terminal"]==fuse["reversed"]==fuse["forward"]==0 and len(fuse["errors"])==10)
+    require(0<=min(fuse["errors"])<=max(fuse["errors"])<1.e-6)
+    streams={}
+    for name,n,seed in (("stream",4160,0),("ribbon_stream",4097,1)):
+        stream = z[name]
+        require(stream["order"]==n and stream["seed"]==seed)
+        require(type(stream["staged_reference"]) is bool)
+        require(name=="ribbon_stream" or not stream["staged_reference"])
+        require(stream["terms"]==sum(a.size for a in w.values()))
+        require([q["tile_rows"] for q in stream["rows"]]==[64,2048,4096])
+        fields={"X","loss","chi","d0","d1","P","elastic","confidence"}
+        if name=="ribbon_stream":
+            fields |= {"E","order","sheets","clashes","global_chi","log_ratio"}
+        for q in stream["rows"]:
+            require(set(q["bits"])==fields)
+            require(all(type(v) is int and v==0 for v in q["bits"].values()))
+            require(set(q["relative"])==set(w))
+            require(all(0<=e<1.e-6 for e in q["relative"].values()))
+        streams[name]=max(max(q["relative"].values()) for q in stream["rows"])
+    c = z["corridor"]
+    require(c["order"]==10000 and c["rungs"]==18 and c["span"]>9900 and c["genus"]==0)
+    require(len(c["milliseconds"])==4 and min(c["milliseconds"])>0)
+    require(c["median"]==np.median(c["milliseconds"][1:])<25.)
+    r = z["ribbon"]
+    require(r["order"]==32768 and r["slots"]==16 and len(r["seam"])==4)
+    require(r["shapes"]["output.sheets"]==[4,32768,3])
+    from allocation_audit import required,MODULES
+    trace = r["trace"]
+    require(trace["order"]==32768 and trace["witness"]==required(32768))
+    require(set(trace["largest"])==set(trace["observed"])<=MODULES)
+    require({"theta.sparse_origami","theta.fast_prep","theta.multigrid","theta.streaming"}<=set(trace["observed"]))
+    require(min(trace["observed"].values())>0 and trace["observed"]["theta.sparse_origami"]>=16)
+    require(all(sum(u>=32768 for u in shape)<2 for shape in trace["largest"].values()))
+    require(all(sum(u>=32768 for u in shape)<2 for shape in r["shapes"].values()))
+    require(np.isfinite(r["seam"]).all() and len(r["clashes"])==4 and 0<=r["sheet"]<4)
+    require([item["seed"] for item in z["hierarchy"]]==[13,29,79])
+    from product_bound import validate as certified_product
+    from pivot_sensitivity import equal_support
+    require([item["seed"] for item in z["matched"]]==[103,107,109,113,127])
+    for h in z["matched"]:
+        facts=h["selection"]
+        require(facts==equal_support(h["seed"])[0],"Feature pivots")
+        require(facts["global_boundary"]==8 and facts["local_boundary"]==0)
+        require(facts["flat"]==dict(width=28,residual=12*48*32))
+        require(facts["two_level"]==dict(width=28,residual=4*48*32))
+    for h in z["hierarchy"]+z["matched"]:
+        require(certified_product(h["enclosure"]), "Product enclosure")
+        require(h["order"]==2048 and h["ratio"]==h["flat"]/h["two_level"]>=2.5)
+        require(h["contracted"]<1.e-5 and h["interpolation"]<1.e-5)
+        require(len(h["scaled_inner_products"])==6 and max(h["scaled_inner_products"])<1.e-5)
+    rank = z["rank"]
+    require(rank["order"]==32768 and len(rank["leaf_ranks"])==8)
+    require(rank["minimum"]==min(rank["leaf_ranks"])-8>2000)
+    product = rank["product"]
+    require(product["block_count"]==512 and product["rank_cost"]==16 and product["modulus"]==65521)
+    require(len(product["nonzero"])==len(product["restricted_counts"])==len(product["cutoffs"])==4)
+    require(all(t>0. for t in product["cutoffs"]) and max(product["nonzero"])<=512)
+    require(product["exact_lower"]==4*min(product["nonzero"])-16>2000)
+    require(product["numerical_lower"]==min(product["restricted_counts"])-16>2000)
+    require(max(product["restricted_counts"])<=2048)
+    require(len(rank["additional"])==2)
+    for k,graph in enumerate([rank["graph"],*rank["additional"]]):
+        require(graph["order"]==32768 and graph["stage"]==0 and graph["seed"]==k)
+        anchor = graph["anchor"]
+        require(anchor["modulus"]==65521 and anchor["rank_cost"]==16 and anchor["block_count"]==512)
+        require(len(anchor["nonzero"])==len(anchor["cutoffs"])==len(anchor["restricted_counts"])==4)
+        require(min(anchor["cutoffs"])>0 and np.isfinite(anchor["cutoffs"]).all())
+        require(0<=min(anchor["restricted_counts"])<=max(anchor["restricted_counts"])<=2048)
+        require(max(anchor["nonzero"])<=512)
+        require(anchor["exact_lower"]==4*min(anchor["nonzero"])-16>2000)
+        require(anchor["numerical_lower"]==min(anchor["restricted_counts"])-16)
+        interior = graph["interior"]
+        require(interior["order"]==32768 and interior["rank_cost"]==16 and interior["cap"]==16)
+        require(16<=interior["minimum_sites"]<=64 and interior["kept"]==8192)
+        require(len(interior["counts"])==len(interior["cutoffs"])==len(interior["local_counts"])==4)
+        require(max(interior["counts"])<=interior["kept"] and min(interior["cutoffs"])>0)
+        require(np.isfinite(interior["cutoffs"]).all())
+        require(interior["lower"]==min(interior["counts"])-16>2000)
+        require(min(interior["local_counts"])>2000 and max(interior["local_counts"])<=2048)
+    require(z["unseen"]["same_samples"] and z["unseen"]["product_gap"]>0)
+    return dict(word_errors=0,stream_bits=0,
+                stream_gradient=max(streams.values()),stream_controls=streams,
+                reverse_gradient=max([max(fuse["errors"])]+[max(q["errors"]) for q in shear["comparisons"]]),
+                corridor=c,ribbon=dict(seam=r["seam"],clashes=r["clashes"],trace=trace),
+                hierarchy=z["hierarchy"],matched=z["matched"],rank=rank)
+

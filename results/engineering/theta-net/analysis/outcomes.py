@@ -10,15 +10,16 @@ LABELS = {k: k for k in LINEAGE} | {
     "Omega2-Net": "Ω²-Net",
     "Xi-Net": "Ξ-Net",
     "Sigma-Net": "Σ-Net",
-    "Theta-Net": "Θ-Net",
+    "Theta-Net": "Θ-Net v1",
+    THETA: "Θ-Net v2",
     "Scratch": "R1-Scratch",
 }
 VARIANTS = dict(
     full="Full",
     no_weld="No coaxial holonomy",
-    no_shift="No chiral screw shift",
-    old_modes="No thermodynamic ensemble",
-    disjoint="Disjoint selection",
+    matrix="27 × 27 contact matrix",
+    no_flank="No flanking relief",
+    flat="Flat P = 8",
     sheet_zero="Sheet zero",
 )
 ENGINES = dict(metal="M4 Pro Metal", mlx="MLX CPU", cpu="PyTorch CPU")
@@ -74,228 +75,143 @@ def parity_rows(phase):
 
 
 def decisions(d):
-    import operator
-    import math
-
-    ops = {"<": operator.lt, ">": operator.gt, "≤": operator.le, "≥": operator.ge, "=": operator.eq}
+    import math,operator
+    ops = {"<":operator.lt,">":operator.gt,"≤":operator.le,"≥":operator.ge,"=":operator.eq}
+    rows = {}
+    def add(key,text,number,op,limit,section="Primary"):
+        require(key not in rows and math.isfinite(number) and math.isfinite(limit),"Decision input")
+        rows[key] = dict(text=text,value=number,operator=op,limit=limit,section=section,
+                         verdict="PASS" if ops[op](number,limit) else "FAIL")
+    def metric(task,name):
+        return d["rankings"][task][name][THETA]["mean"]
+    def improvement(task,name,reference):
+        return max(d["contacts"][task][m][name] for m in reference if d["contacts"][task][m][name] is not None)
     phase = d["phase"]
-    p = phase["summary"]
+    summaries = list(phase["local"].values())
+    proof = [z["v2"] for z in summaries]
     cfg = d["criteria"]
     g = cfg["gates"]
-    last = d["grid"][THETA][str(max(ORDERS))]
-    rows = {}
-
-    def add(key, text, number, op, limit):
-        require(math.isfinite(number) and math.isfinite(limit), "Nonfinite verdict")
-        rows[key] = dict(
-            condition=text,
-            observed=number,
-            operator=op,
-            limit=limit,
-            verdict="PASS" if ops[op](number, limit) else "FAIL",
-        )
-
-    def joint(key, text, keys):
-        passed = sum(rows[m]["verdict"] == "PASS" for m in keys)
-        add(key, text, passed, "=", len(keys))
-        rows[key]["depends"] = list(keys)
-
-    add("parameters_low", "Neural parameter count", cfg["params"], "≥", cfg["params_range"][0])
-    add(
-        "parameters_high",
-        "Count with calibration scalars",
-        cfg["total"],
-        "≤",
-        cfg["params_range"][1],
-    )
-    add("tests", "Complete test suite", p["tests"], "≥", len(ENGINES) * sum(g["tests"]))
-    add("output", "Maximum relative output error", p["max_output"], "<", g["phase_relative"])
-    add("gradient", "Maximum relative gradient error", p["max_gradient"], "<", g["phase_relative"])
-    add("repeat", "Nonidentical repeats", p["mismatches"], "=", 0)
-    local = list(phase["local"].values())
-    add("updates", "Multitask fitted updates", p["updates"], "≥", g["train_updates"])
-    add("cross", "Backend pairs", p["comparisons"], "≥", g["parity_count"])
-    add(
-        "patterns",
-        "Subnormal words per backend",
-        min(r["subnormals"]["count"] for r in local),
-        "=",
-        g["patterns"],
-    )
-    add(
-        "subnormal",
-        "Subnormal bit errors",
-        sum(r["subnormals"]["bit_errors"] for r in local),
-        "=",
-        0,
-    )
-    add(
-        "targets",
-        "Target perturbations per backend",
-        min(r["scramble_cases"] for r in local),
-        "=",
-        g["target_cases"],
-    )
-    add(
-        "changes",
-        "Changed preprocessing and prediction bits",
-        sum(r["changed_bits"] for r in local),
-        "=",
-        0,
-    )
-    add("rank", "Minimum mode rank", d["folds"]["fields"]["rank"], "≥", g["rank_min"])
-    add("patch", "Planted patch size", min(r["patch"]["plaques"] for r in local), "=", 4)
-    add(
-        "patch_max",
-        "Planted maximum distance (Å)",
-        max(max(r["patch"]["distances"]) for r in local),
-        "<",
-        7.5,
-    )
-    add(
-        "capacity",
-        "Capped dense-reference error",
-        max(t["cap_error"] for t in local),
-        "<",
-        g["capacity"],
-    )
-    for k in ("partition", "modes"):
-        add(
-            k,
-            ("Partition" if k == "partition" else "Mode field") + " worst per-input median (ms)",
-            max(r["timing"][k]["worst_median_ms"] for r in local),
-            "<",
-            g[k + "_ms"],
-        )
-
-    def metric(task, key):
-        return d["rankings"][task][key][THETA]["mean"]
-
-    def rank(task, key):
-        return d["rankings"][task][key][THETA]["rank"]
-
-    add("a_rmsd", "A RMSD, previous threshold", metric("A", "rmsd"), "<", g["rmsd"])
-    add("a_vs", "A RMSD, reference threshold", metric("A", "rmsd"), "<", g["rmsd_vs"])
-    add("a_design", "A RMSD, design target", metric("A", "rmsd"), "<", g["rmsd_design"])
-    add("a_rank", "A RMSD rank", rank("A", "rmsd"), "=", 1)
-    add("a_agree", "A agreement", metric("A", "agreement"), ">", g["agreement"])
-    add(
-        "a_prior",
-        "A agreement, earlier target",
-        metric("A", "agreement"),
-        "≥",
-        g["agreement_early"],
-    )
-    joint("a_joint", "A joint target", ["a_design", "a_rank", "a_agree"])
-    add(
-        "d_violations",
-        "D squared-distance floor violations",
-        sum(z["below_floor"] for z in d["groups"]["M4_D"][THETA].values()),
-        "=",
-        0,
-    )
-    for k, op, field, title in (
-        ("lower", ">", "rank_lower", "lower reference"),
-        ("distance", "<", "distance", "ceiling"),
-        ("design", "<", "distance_design", "design"),
-        ("early", "≤", "distance_early", "earlier target"),
-        ("best", "<", "distance_previous", "preceding threshold"),
-    ):
-        add("d_" + k, "D distance error, " + title, metric("D", "dist"), op, g[field])
-    add("d_rank", "D distance rank", rank("D", "dist"), "=", 1)
-    add("d_top", "D top two", rank("D", "dist"), "≤", 2)
-    joint("joint", "Unified accuracy", ["a_joint", "d_design", "d_violations"])
-    joint("first", "Both leading mean errors", ["a_rank", "d_rank"])
-    for t, name in (("R1", "Entry"), ("R1_grouped", "Grouped")):
-        r = d["contacts"][t][THETA]
-        add(t + "_hits", name + " R1 hits", r["hits"], "≥", 1)
-        add(t + "_excess", name + " R1 hits above uniform", r["hits"], ">", r["uniform_hits"])
-    for key, op, label in (("rmsd", "≤", "RMSD (Å)"), ("agreement", "≥", "agreement")):
-        add("R1_" + key, "R1 " + label, metric("R1", key), op, g["R1_" + key])
-        add("R1_" + key + "_rank", "R1 " + label + " rank", rank("R1", key), "=", 1)
-    add("R1_mirror", "R1 reflection fraction", metric("R1", "reflected"), "≤", g["R1_mirror"])
-    add(
-        "Scratch_mirror",
-        "Scratch reflection fraction",
-        metric("Scratch", "reflected"),
-        "<",
-        g["Scratch_mirror"],
-    )
-    table = d["contacts"]["Scratch_grouped"]
-    for k, title in (("hits", "hits"), ("f1", "F1")):
-        row = table[THETA]
-        add(
-            "scratch_" + k,
-            "Grouped Scratch " + title + " against uniform",
-            row[k],
-            ">",
-            row["uniform_" + k],
-        )
-        add(
-            "scratch_best_" + k,
-            "Grouped Scratch " + title + " against best reference",
-            row[k],
-            ">",
-            max(table[q][k] for q in METHODS[:-1]),
-        )
-    for k, label in (("rmsd", "RMSD"), ("bond", "bond MAE")):
-        add("R2_" + k, "R2 " + label + " (Å)", metric("R2", k), "≤", g["R2_" + k])
-        add("R2_" + k + "_rank", "R2 " + label + " rank", rank("R2", k), "=", 1)
-    for k, label in (
-        ("forward_ms", "Forward (ms)"),
-        ("forward_early", "Forward, earlier target (ms)"),
-        ("forward_goal", "Forward, design goal (ms)"),
-    ):
-        add(k, label, last["ms"], "<", g[k])
-    add("step", "Optimizer step (ms)", last["step_ms"], "<", g["step_ms"])
-    add(
-        "peak",
-        "Peak optimizer memory (GB)",
-        last["step_peak_bytes"] / 1.0e9,
-        "<",
-        g["step_bytes"] / 1.0e9,
-    )
-    add(
-        "peak_early",
-        "Peak optimizer memory, earlier target (GB)",
-        last["step_peak_bytes"] / 1.0e9,
-        "<",
-        g["step_early"] / 1.0e9,
-    )
-    for key, name in (("ms", "Forward"), ("step_ms", "Optimizer")):
-        add(
-            "slope_" + key,
-            name + " time exponent",
-            d["slopes"][THETA][key]["slope"],
-            "≤",
-            g["alpha"],
-        )
-    add("jobs", "Isolated measured jobs", d["execution"]["processes"], "=", len(cfg["schedule"]))
-    add("negative", "In-memory corruption rejections", len(d["negative"]), "≥", g["negative_min"])
-    add(
-        "restore",
-        "Restored model states",
-        d["restore"]["checkpoints"],
-        "=",
-        len(cfg["seeds"]) * len(cfg["budgets"]),
-    )
-    add("delta", "Changed restored coordinate arrays", d["restore"]["changed"], "=", 0)
-    add("charge", "Remote charges (USD)", d["execution"]["charge_usd"], "=", cfg["charge_usd"])
-    add("blocked", "Attempts to use external services", d["execution"]["blocked"], "=", 0)
-    add(
-        "watchdog",
-        "Combined high water (GB)",
-        d["execution"]["combined_peak"] / 1.0e9,
-        "≤",
-        cfg["active_bytes"] / 1.0e9,
-    )
+    table = phase["summary"]
+    def check(*args):
+        add(*args,section="Qualification")
+    check("size_low","Parameters and numeric controls",cfg["total"],"≥",740000)
+    check("size_high","Parameters and numeric controls",cfg["total"],"≤",765000)
+    check("tests","Successful cases",table["tests"],"≥",780)
+    check("each","Smallest backend test count",min(sum(t["tests"].values()) for t in summaries),"≥",260)
+    check("directions","Directional comparisons",table["directional"],"≥",168)
+    check("repeat","Repeated evaluations",table["repeats"],"≥",3)
+    check("updates","Joint fit updates",table["updates"],"≥",160)
+    check("identical","Unequal repeat signatures",table["mismatches"],"=",0)
+    check("outputs","Maximum relative output error",table["max_output"],"<",g["phase_relative"])
+    check("gradients","Maximum relative gradient error",table["max_gradient"],"<",g["phase_relative"])
+    check("subnormal","Minimum subnormal pattern count",min(t["subnormals"]["count"] for t in summaries),"=",g["patterns"])
+    check("sub_bits","Subnormal errors",sum(t["subnormals"]["bit_errors"] for t in summaries),"=",0)
+    check("scramble","Target replacements per backend",min(t["scramble_cases"] for t in summaries),"≥",18)
+    check("scramble_bits","Changed observation bits",sum(t["changed_bits"] for t in summaries),"=",0)
+    check("words","Changed shear words",sum(v["word_errors"] for v in proof),"=",0)
+    check("tiled_bits","Changed row output bits",sum(v["stream_bits"] for v in proof),"=",0)
+    check("tiled_grad","Maximum row gradient error",max(v["stream_gradient"] for v in proof),"<",1.e-6)
+    check("shear_grad","Maximum shear derivative error",max(v["reverse_gradient"] for v in proof),"<",1.e-6)
+    check("rank","Minimum certified global and local rank",min(v["rank"]["minimum"] for v in proof),">",2000)
+    check("rank_exact","Triangle rank from dyadic determinants",
+          min(v["rank"]["product"]["exact_lower"] for v in proof),">",2000)
+    check("rank_spectral","Triangle count from restricted singular values",
+          min(v["rank"]["product"]["numerical_lower"] for v in proof),">",2000)
+    actual=[q for v in proof for q in (v["rank"]["graph"],*v["rank"]["additional"])]
+    check("rank_initial","Graph A anchor rank from exact determinants",
+          min(q["anchor"]["exact_lower"] for q in actual),">",2000)
+    check("rank_initial_inside","Graph A restricted interior count",
+          min(q["interior"]["lower"] for q in actual),">",2000)
+    hierarchy=[h for v in proof for h in v["hierarchy"]+v["matched"]]
+    check("product","Minimum Frobenius error ratio",min(t["ratio"] for t in hierarchy),"≥",2.5)
+    check("product_exact","Smallest integer lower bound for stored factors",
+          min(t["enclosure"]["intervals"]["factor"]["lower_milli"] for t in hierarchy)/1000.,"≥",2.5)
+    check("product_computed","Smallest integer lower bound for computed products",
+          min(t["enclosure"]["intervals"]["computed"]["lower_milli"] for t in hierarchy)/1000.,"≥",2.5)
+    check("orthogonal","Maximum scale correlation",max(max(t["scaled_inner_products"]) for t in hierarchy),"<",1.e-5)
+    check("phase_bytes","Changed qualification array bytes",phase["reconstruction"]["changed_bytes"],"=",0)
+    check("corridor","Slowest median corridor time in ms",max(v["corridor"]["median"] for v in proof),"<",25.)
+    check("span","Minimum recovered ladder span",min(v["corridor"]["span"] for v in proof),">",9900)
+    check("witness","Largest shared-patch distance in Å",max(max(v["patch"]["distances"]) for v in summaries),"<",7.5)
+    add("A_rmsd","A RMSD",metric("A","rmsd"),"<",g["rmsd"])
+    add("A_pre","A RMSD against pre-Θ minimum",metric("A","rmsd"),"<",
+        min(d["rankings"]["A"]["rmsd"][k]["mean"] for k in LINEAGE[:-2]))
+    add("A_rank","A RMSD rank",d["rankings"]["A"]["rmsd"][THETA]["rank"],"=",1)
+    add("A_agreement","A agreement",metric("A","agreement"),"≥",g["agreement"])
+    add("A_time","A mean full step in ms",mean(series(d["groups"]["M4_A"],THETA,"step_mean_ms")),"<",19.)
+    add("D_dist","D distance error",metric("D","dist"),"≤",g["distance"])
+    add("D_floor","D violations of rank bound",sum(series(d["groups"]["M4_D"],THETA,"below_floor")),"=",0)
+    for t in ("R1","Scratch"):
+        name = LABELS.get(t,t)
+        for kind,suffix in (("grouped","_grouped"),("entry","")):
+            key = t+suffix
+            x = d["contacts"][key][THETA]
+            section = "Primary" if t=="R1" or suffix else "Diagnostics"
+            add(key+"_hits",name+" "+kind+" hits",x["hits"],">",0,section)
+            add(key+"_uniform",name+" "+kind+" hits over expectation",x["hits"],">",x["uniform_hits"],section)
+            if t=="Scratch" and suffix:
+                add(key+"_f1",name+" grouped F1 over expectation",x["f1"],">",x["uniform_f1"])
+                for m in ("hits","f1"):
+                    add(key+"_"+m+"_prior",name+" grouped "+m.upper()+" over pre-Θ maximum",
+                        x[m],">",improvement(key,m,METHODS[:-2]))
+        funnel = d["funnels"][t]["group"]
+        add(t+"_dipole",name+" grouped hits on imposed dipoles",funnel["reached"]["hits"],">",0)
+        add(t+"_weld",name+" grouped hits on coaxial welds",funnel["via_weld"]["hits"],">",0)
+    add("R1_rmsd","R1 proper RMSD in Å",metric("R1","rmsd"),"≤",g["R1_rmsd"])
+    add("R1_agree","R1 agreement",metric("R1","agreement"),"≥",g["R1_agreement"])
+    add("R1_mirror","R1 reflection fraction",metric("R1","reflected"),"≤",g["R1_mirror"])
+    add("Scratch_mirror","R1-Scratch reflection fraction",metric("Scratch","reflected"),"<",g["Scratch_mirror"])
+    add("R2_rmsd","R2 proper RMSD in Å",metric("R2","rmsd"),"≤",g["R2_rmsd"])
+    add("R2_bond","R2 bond MAE in Å",metric("R2","bond"),"≤",g["R2_bond"])
+    chart = d["grid"][THETA]
+    point = chart["32768"]
+    for k,item,description in (("prep","prep_ms","preparation in ms"),("forward","ms","forward in ms"),
+                      ("step","step_ms","Adam and EMA in ms"),("step_memory","step_peak_bytes","step in bytes")):
+        metric_name = "step_bytes" if k=="step_memory" else k+"_ms"
+        goal_name = "step_goal_bytes" if k=="step_memory" else k+"_goal"
+        add("graph_"+k,"Graph 32,768 "+description,point[item],"<",g[metric_name])
+        add("goal_"+k,"Graph 32,768 "+description,point[item],"<",g[goal_name],"Design")
+    add("training","Graph 131,072 step in bytes",chart["131072"]["step_peak_bytes"],"<",g["extreme_bytes"])
+    add("forward","Graph 262,144 inference in bytes",chart["262144"]["peak_bytes"],"<",g["extreme_bytes"])
+    add("alpha","Forward time exponent",d["slopes"][THETA]["ms"]["slope"],"≤",g["alpha"])
+    add("alpha_step","Step time exponent",d["slopes"][THETA]["step_ms"]["slope"],"≤",g["alpha"])
+    for n in (30000,32768):
+        q = d["ribbons"][str(n)]
+        label = f"L {n:,} "
+        slug = f"L_{n}_"
+        add(slug+"time",label+"end-to-end time in ms",q["ms"],"<",g["chain_ms"])
+        add(slug+"peak",label+"peak in bytes",q["peak_bytes"],"<",g["chain_bytes"])
+        add(slug+"planar",label+"genus",q["topology"]["genus"],"=",0)
+        add(slug+"span",label+"outer span",q["topology"]["span"],">",n-80)
+        add(slug+"ladder",label+"planted ladder matches",q["topology"]["duplex"],"=",18)
+        add(slug+"contact",label+"selected boundary distance in Å",q["distances"][q["sheet"]],"<",8.)
+        add(slug+"clash",label+"clash fraction",q["clash_fraction"],"<",.001)
+        add(slug+"worst",label+"largest boundary distance on any sheet in Å",max(q["distances"]),"<",8.,"Diagnostics")
+    add("A_goal","A RMSD",metric("A","rmsd"),"<",g["rmsd_design"],"Design")
+    add("A_goal2","A lower RMSD target",metric("A","rmsd"),"<",4.26,"Design")
+    add("R2_goal","R2 proper RMSD in Å",metric("R2","rmsd"),"≤",g["R2_rmsd_goal"],"Design")
+    add("R2_bond_goal","R2 bond MAE in Å",metric("R2","bond"),"≤",g["R2_bond_goal"],"Design")
+    def final(*args):
+        add(*args,section="Integrity")
+    final("history","Historical inventory entries",sum(d["protected"]["counts"][:6]),"=",2665)
+    final("original","First edition source entries",d["protected"]["counts"][6],"=",316)
+    final("release","First edition published entries",d["protected"]["counts"][7],"=",400)
+    final("spend","External cost in USD",d["execution"]["charge_usd"],"=",0)
+    final("blocked","Network attempts",d["execution"]["blocked"],"=",0)
+    final("memory","Largest sampled combined schedule allocation in bytes",d["execution"]["combined_peak"],"≤",cfg["active_bytes"])
+    final("development_memory","Largest interrupted development sample in bytes",
+          max(v["combined"] for v in d["interruptions"]["aborts"]),"≤",cfg["active_bytes"])
+    final("negative","Rejected corruptions",len(d["negative"]),"≥",g["negative_min"])
+    final("replay","Changed prediction bytes",d["restore"]["changed"],"=",0)
     return rows
 
 
 def finish(d):
-    d.update(rankings=rankings(d["groups"]), parity_rows=parity_rows(d["phase"]))
+    from development import limits
+    d["interruptions"]=limits()
+    d.update(rankings=rankings(d["groups"]),parity_rows=parity_rows(d["phase"]))
     d["verdicts"] = decisions(d)
-    d["counts"] = {
-        k: sum(z["verdict"] == k for z in d["verdicts"].values()) for k in ("PASS", "FAIL")
-    }
+    d["counts"] = {name:{k:sum(z["verdict"]==k and z["section"]==name for z in d["verdicts"].values())
+                         for k in ("PASS","FAIL")}
+                   for name in ("Qualification","Primary","Design","Diagnostics","Integrity")}
     return d

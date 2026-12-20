@@ -4,7 +4,7 @@
 from pathlib import Path
 import subprocess, re, zipfile
 from PIL import Image
-from inputs import AUTHOR, serialize, read
+from inputs import AUTHOR, serialize, read, ASSIGNMENTS, assignment_access
 from protect import digest
 from seal import table, LOCK
 from evidence import require
@@ -101,8 +101,15 @@ def scan(paths):
     for k, h in originals.items():
         require(digest(Path(k)) == h)
     counts = dict(text=0, arrays=0, images=0)
+    sealed = not LOCK.exists()
+    if not sealed:
+        assignment_access()
     for p in paths:
         require(not PATTERN.search(str(p)), "Filename")
+        if p.name in ASSIGNMENTS and sealed:
+            require(str(p) in originals, "Unregistered split manifest")
+            counts["digest_only"] = counts.get("digest_only",0)+1
+            continue
         if p.suffix in (".pdf", ".png"):
             counts["images"] += 1
         elif p.suffix == ".npz":
@@ -113,13 +120,13 @@ def scan(paths):
                 )
             counts["arrays"] += 1
         elif p.suffix == ".dylib":
-            require(p == Path("native/partition.dylib"))
+            require(p.parent==Path("native") and p.stem in ("partition","corridor","prep","cells"))
             data = p.read_bytes()
             require(not PATTERN.search(data.decode("latin1")))
-            require(AUTHOR.encode() in data and b"@rpath/partition.dylib" in data)
+            require(AUTHOR.encode() in data and ("@rpath/"+p.name).encode() in data)
             require(b"/" + b"Users/" not in data)
         else:
-            require(p.suffix in (".md", ".txt", ".py", ".cpp", ".json", ".log", ".sha256"), str(p))
+            require(p.suffix in (".md", ".txt", ".py", ".cpp", ".json", ".log", ".sha256", ".toml"), str(p))
             text = p.read_text()
             require(not PATTERN.search(text), f"Vocabulary check in {p}")
             if str(p) not in originals and p not in (LOCK, FINAL):

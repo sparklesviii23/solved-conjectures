@@ -27,7 +27,10 @@ def record(engine, folder):
     from theta.holonomy import propose
     from theta.config import Config
 
+    from certify_v2 import witness
     o = setup(engine)
+    if not o.is_torch:
+        o.xp.set_cache_limit(250000000)
     arrays = []
     for task in ("R1", "Scratch"):
         for split in ("train", "val"):
@@ -38,9 +41,10 @@ def record(engine, folder):
         author=AUTHOR,
         info=info(o),
         capacity=measure(engine),
+        witnesses=witness(o),
         interval=interval(),
         subnormals=patterns(o),
-        invariance=scramble(o),
+        invariance=scramble(o,extended=True),
         timings=latency(arrays, 9),
         patch=patch(o),
         hinge=[hinge(o, k) for k in ("joint", "impossible", "single")],
@@ -84,10 +88,12 @@ def collect(folder):
         base = ["-m", "pytest", "-q", "-p", "no:cacheprovider"]
         command("base_" + engine, [*base, "core/tests", "--engine", engine], engine)
         all_files = sorted(Path("tests").glob("test_*.py"))
-        legacy = [str(p) for p in all_files if not p.name.startswith("test_theta")]
+        legacy = [str(p) for p in all_files if not p.name.startswith(("test_theta","test_v2"))]
         extra = [str(p) for p in all_files if p.name.startswith("test_theta")]
+        v2 = [str(p) for p in all_files if p.name.startswith("test_v2")]
         command("sigma_" + engine, [*base, *legacy], engine)
         command("theta_" + engine, [*base, *extra], engine)
+        command("v2_" + engine, [*base, *v2], engine)
         command("record_" + engine, ["scripts/qualify.py", "--record", engine, str(folder)])
     command("fit", ["scripts/compare.py", str(folder), "fit"])
     for engine in ENGINES:

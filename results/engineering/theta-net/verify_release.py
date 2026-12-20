@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # (c) 2026 Vlad-Andrei Pomirleanu
 """Verify the frozen implementation, all primary measurements and publication files."""
 
@@ -21,37 +22,48 @@ import artifacts
 from development import study
 
 
+def inherited_tests():
+    """Bind the complete earlier suites to the original source inventory."""
+    from protect import THETA1,V1_LOCK,digest
+    source=THETA1/"results/theta_code_lock/sha256_before_runs.txt"
+    require(digest(source)==V1_LOCK,"Earlier source list")
+    rows=[line.split("  ",1) for line in source.read_text().splitlines()]
+    older={Path(q):h for h,q in rows if q.startswith(("core/tests/","tests/")) and q.endswith(".py")}
+    current={q for folder in ("core/tests","tests") for q in Path(folder).rglob("*.py")
+             if not q.name.startswith("test_v2")}
+    require(set(older)==current and len(current)==23,"Original tests")
+    require(all(digest(q)==h for q,h in older.items()),"Original test content")
+    return len(current)
+
+
 def before():
     from host import require_host
 
     require_host()
+    inherited_tests()
     verify_plans()
     require(manifest() == read(REGISTER))
     protected = check()
     require(read("results/start.json") == protected)
     require(protected["counts"] == read(CRITERIA)["gates"]["protected"])
-    conditional = study()
+    from bond_control import verify as bonds
     register = read(CRITERIA)
-    for task, cells in conditional["fields"]["improvement"].items():
-        for stratum in ("short", "val"):
-            require(all(cells[stratum].values()), "Development score " + task + " " + stratum)
-    from pilots import fingerprint
-
-    a = read("results/development/a600_03.json")
-    implementation = fingerprint()
-    for name in (register["development"]["paired"], "a600_03", "scale02"):
-        require(conditional["pilots"][name]["source"] == implementation, "Development source")
-    require(a["start_source"] == implementation, "A pilot startup digest")
-    require(
-        a["config"] == register["config"] and a["budget_ns"] == register["budgets"]["A"] * 10**9,
-        "A validation clock and configuration",
-    )
-    best = conditional["pilots"]["a600_03"]["best"]
-    require(
-        best["rmsd"] < register["gates"]["rmsd_design"]
-        and best["agreement"] > register["gates"]["agreement_early"],
-        "A development criterion",
-    )
+    require(bonds() == register["calibration_scalars"]["bond_centers"],"Training metric")
+    if register["config"]["ribbon_fit"]:
+        from ribbon_control import verify as ribbon
+        require(ribbon()==register["calibration_scalars"]["ribbon_controls"],"Ribbon control training")
+    require(740000 <= register["total"] <= 765000,"Capacity")
+    from calibration_replay import verify as responses
+    require(responses()==63,"Training responses")
+    conditional = study()
+    from development import tile_coverage
+    require(len(tile_coverage(conditional))==6,"Final leaf coverage")
+    require(conditional["win1200a"]["intervals"]["period"]==3 and conditional["cv1200e"]["steps"]==1200,"Grouped training controls")
+    for task in ("R1","Scratch"):
+        require(any(study.get("groups",{}).get(task,{}).get("settings",0)>1
+                    for study in conditional.values()),"Grouped controls")
+    for task in ("A","R2"):
+        require(any(study.get("task")==task for study in conditional.values()),"Validation controls")
     local = phasecheck()
     require(sitecustomize.ACTIVE and not sitecustomize.ATTEMPTS)
     return protected, conditional, local
@@ -60,6 +72,12 @@ def before():
 def qualify():
     require(not LOCK.exists())
     _, _, result = before()
+    from calibration_replay import verify as responses
+    require(responses(True)==63,"Training response replay")
+    from product_bound import replay as products
+    require(products(result["local"])==24,"Integer product replay")
+    from numerical_replay import verify as reconstruct
+    require(reconstruct()==result["reconstruction"],"Numerical replay")
     artifacts.scan(artifacts.release_files())
     artifacts.ensure(Path("results/qualification.json"), serialize(result), True)
     print(result["summary"], flush=True)
@@ -82,9 +100,16 @@ def final(mode):
     records = inspect_runs(root, splits)
     print("All clocks, arrays, coordinates and scores passed.", flush=True)
     negative = audit(root)
+    require(len(negative)>=read(CRITERIA)["gates"]["negative_min"],"Corruption coverage")
     print(len(negative), "corruptions rejected", flush=True)
     build = mode == "--build"
     if (build and not TARGET.exists()) or mode == "--replay":
+        from calibration_replay import verify as responses
+        require(responses(True)==63,"Training response replay")
+        from product_bound import replay as products
+        require(products(phase["local"])==24,"Integer product replay")
+        from numerical_replay import verify as reconstruct
+        require(reconstruct()==phase["reconstruction"],"Numerical replay")
         restored = replay(root)
     else:
         restored = validate(read(TARGET), root)
@@ -103,8 +128,8 @@ def final(mode):
             restore=restored,
         )
     )
-    artifacts.ensure(Path("results/theta_measurements.json"), serialize(d), build)
-    artifacts.ensure(Path("RESULTS_THETA.md"), results(d), build)
+    artifacts.ensure(Path("results/theta_v2_measurements.json"), serialize(d), build)
+    artifacts.ensure(Path("RESULTS_THETA_V2.md"), results(d), build)
     artifacts.ensure(Path("handoff.md"), handoff(d), build)
     artifacts.ensure(Path("research.md"), research(d), build)
     print(d["counts"], flush=True)

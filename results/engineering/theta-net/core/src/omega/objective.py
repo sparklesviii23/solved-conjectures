@@ -56,6 +56,9 @@ def proper_rotation(o, x, y):
         from .cuda_grid import principal_quaternion
 
         quat = principal_quaternion(k)
+    elif o.device == "metal":
+        from theta.metal_small import horn
+        quat = horn(k)
     elif o.is_torch:
         quat = o.xp.linalg.eigh(k)[1][:, -1]
     else:

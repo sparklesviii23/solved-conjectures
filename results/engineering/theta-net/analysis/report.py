@@ -1,862 +1,675 @@
 # (c) 2026 Vlad-Andrei Pomirleanu
-"""Build the written release from the enrolled measurements."""
+"""Produce reproducible tables directly from the checked run records."""
 
+from pathlib import Path
 from statistics import mean
-from register import LINEAGE, THETA, METHODS, PUBLIC, ORDERS, ABLATIONS
 from inputs import AUTHOR, SETS
 from outcomes import LABELS, VARIANTS, ENGINES
-from funnel import STAGES
-from evidence import require
+from register import LINEAGE, PUBLIC, METHODS, ORDERS, RIBBONS, ABLATIONS, THETA, V1
+from funnel import STAGES, EXTRA
 
-VERIFY = ".cache/env/bin/python -B verify_release.py --replay"
-FILES = "results/theta_measurements.json"
-LOCK = "results/theta_code_lock/sha256_before_runs.txt"
-NAME = lambda k: LABELS.get(k, k)
+LOCK = "results/theta_v2_code_lock/sha256_before_runs.txt"
+FILE = "results/theta_v2_measurements.json"
+VERIFY = "./verify_release.py --replay"
 CHAINS = ("R1", "Scratch")
-SCORES = ("rmsd", "agreement", "mae", "bond", "overlap", "reflected")
+STAGE_NAMES = dict(proposals="1 · Geometric support",live="2 · Live support",
+                   plaques="3 · Recruited patches",reached="4 · Imposed and below 8 Å",
+                   final="5 · All pairs below 8 Å",imposed="Imposed on selected sheet",
+                   coaxial="Weld support",via_weld="Welds below 8 Å",
+                   via_plaques="All recruited pairs below 8 Å")
 
 
-def table(head, rows):
-    def row(values):
-        items = [str(x) for x in values]
-        require(len(items) == len(head), "Table width")
-        return "| " + " | ".join(items) + " |"
-
-    return "\n".join([row(head), row(["---"] * len(head)), *(row(r) for r in rows)])
+def label(k):
+    return LABELS.get(k,VARIANTS.get(k,k))
 
 
-def f(x, n=5):
+def f(x,n=5):
     if x is None:
         return "—"
-    if type(x) is int:
-        return f"{x:,}"
-    if x != 0 and abs(x) < 10 ** (-n):
-        return f"{x:.4g}"
+    if 0 < abs(x) < .5*10**(-n):
+        return f"{x:.3e}"
     return f"{x:,.{n}f}"
 
 
-def significant(x):
-    return f(x) if type(x) is int else f"{x:.10g}"
+def exact(x):
+    return f"{x:,}" if isinstance(x,int) else f"{x:.10g}"
 
 
 def pct(x):
-    return "—" if x is None else f"{100 * x:.2f}%"
+    return f(100*x,2)+"%"
 
 
 def bounds(ci):
-    a, b, n = ci
-    return f"[{f(a)}, {f(b)}] ({n:,})"
+    left,right,used = ci
+    return "["+f(left)+", "+f(right)+"]"+("" if used==5000 else f" ({used:,})")
 
 
-def estimate(d, t, m, k, digits=5):
-    s = d["rankings"][t][k][m]
-    return f(s["mean"], digits) + (
-        " ± " + f(s["sd"], digits) if s["sd"] is not None else " (single)"
-    )
+def table(head,rows):
+    lines = ["| "+" | ".join(head)+" |","|:---|"+"---:|"*(len(head)-1)]
+    for row in rows:
+        if len(row)!=len(head):
+            raise ValueError("Table columns")
+        lines.append("| "+" | ".join(map(str,row))+" |")
+    return "\n".join(lines)
 
 
-def main_points(d):
-    ranks = d["rankings"]
-    count = d["counts"]
-    g = d["criteria"]
-    execs = d["execution"]
-    last = d["grid"][THETA][str(max(ORDERS))]
+def metric(d,t,k,m=THETA):
+    return d["rankings"][t][k][m]["mean"]
+
+
+def estimate(d,t,k,m=THETA,n=5):
+    v = d["rankings"][t][k][m]
+    value = f(v["mean"],n)
+    return value+(" ± "+f(v["sd"],n) if v["sd"] is not None else " (1 run)")
+
+
+def section_counts(d):
+    return table(["Check set","Pass","Fail"],(
+        [k,r["PASS"],r["FAIL"]] for k,r in d["counts"].items()))
+
+
+def summary(d):
     v = d["verdicts"]
-    text = [
-        f"# Θ-Net on {g['device']}",
-        AUTHOR,
-        "## Main results",
-        f"The decision table has **{count['PASS']} PASS** and **{count['FAIL']} FAIL**. "
-        "It includes dependent decisions and earlier targets. These decisions are not independent experiments.",
-        f"A has mean RMSD {estimate(d, 'A', THETA, 'rmsd', 6)} and agreement {estimate(d, 'A', THETA, 'agreement', 6)}. "
-        f"The RMSD rank is {ranks['A']['rmsd'][THETA]['rank']} of {len(LINEAGE)}. "
-        f"D has mean relative distance error {estimate(d, 'D', THETA, 'dist', 7)}. "
-        f"The distance rank is {ranks['D']['dist'][THETA]['rank']} of {len(LINEAGE)}. "
-        f"The unified accuracy decision is {v['joint']['verdict']}. The joint first-rank decision is {v['first']['verdict']}.",
-    ]
-    for task in CHAINS:
-        r = d["contacts"][task + "_grouped"][THETA]
-        actual = d["contacts"][task][THETA]
-        text.append(
-            f"{NAME(task)} has {r['hits']} grouped hits in {r['calls']:,} calls. "
-            f"The uniform expectation is {f(r['uniform_hits'], 3)}. The grouped F1 is {f(r['f1'])}. "
-            f"The entry calculation gives {actual['hits']} hits in {actual['calls']:,} calls against {f(actual['uniform_hits'], 3)} expected. "
-            f"The mean reflection fraction is {pct(ranks[task]['reflected'][THETA]['mean'])}."
-        )
-    text.extend(
-        [
-            f"R2 has mean proper RMSD {estimate(d, 'R2', THETA, 'rmsd')} Å and bond MAE {estimate(d, 'R2', THETA, 'bond', 6)} Å.",
-            f"At N = {max(ORDERS):,}, the median forward time is {f(last['ms'], 3)} ms. The median full update takes {f(last['step_ms'], 3)} ms. "
-            f"Peak step allocation is {f(last['step_peak_bytes'] / 1.0e9, 4)} GB. The combined process limit uses a separate monitor.",
-            f"The local schedule completed {execs['processes']} isolated processes. Remote cost was USD {execs['charge_usd']:.2f}. "
-            f"The loader required the enrolled source table before any held-out record could be decoded. "
-            f"The SHA-256 digest of that table is `{d['lock']['sha256']}`.",
-            "The tables use unrounded inputs for ranks and comparisons. A dash marks an undefined rate or an absent measurement. "
-            "The term ± gives the sample standard deviation over seeds. Contact counts pool the indicated seeds.",
-            "## Registered decisions",
-            table(
-                ["Key", "Quantity", "Observed", "Test", "Limit", "Decision"],
-                [
-                    (
-                        key,
-                        z["condition"],
-                        significant(z["observed"]),
-                        z["operator"],
-                        significant(z["limit"]),
-                        z["verdict"],
-                    )
-                    for key, z in v.items()
-                ],
-            ),
-            "For a joint decision, the observation is the number of satisfied conditions. "
-            + " ".join(
-                f"`{key}` requires " + ", ".join("`" + q + "`" for q in z["depends"]) + "."
-                for key, z in v.items()
-                if "depends" in z
-            ),
-            "The earlier thresholds remain visible. A threshold decision is separate from the rank against actual unrounded historical means.",
-        ]
-    )
-    if count["FAIL"]:
-        text.insert(
-            4,
-            "**Failed checks** include "
-            + ", ".join("`" + k + "`" for k, r in v.items() if r["verdict"] == "FAIL")
-            + ".",
-        )
-    return text
-
-
-def parity(d):
-    phase = d["phase"]
-    summary = phase["summary"]
-    l = phase["local"]
-    interval = phase["capacity_interval"]
-    raw = interval["lower"] / interval["denominator"]
-    maximum = max(r[1] for r in interval["capped_rows"]) / interval["capped_denominator"]
+    g = d["grid"][THETA]
+    point = g["32768"]
+    chain = d["ribbons"]["32768"]
+    p = d["phase"]["summary"]
+    lines = []
+    for t in CHAINS:
+        r = d["contacts"][t+"_grouped"][THETA]
+        a = d["funnels"][t]["group"]
+        lines.append(f'{label(t)} had {r["hits"]:,} grouped hits from {r["calls"]:,} calls. '
+                     f'The conditional expectation was {f(r["uniform_hits"],2)}. '
+                     f'{a["reached"]["hits"]} hits belonged to imposed dipoles. '
+                     f'{a["via_weld"]["hits"]} hits belonged to coaxial welds.')
     return [
-        "## Phase 1 numerical certificates",
-        table(
-            [
-                "Backend",
-                "Ω",
-                "Σ",
-                "Θ",
-                "Subnormal words",
-                "Bit errors",
-                "Perturbation cases",
-                "Changed bits",
-            ],
-            [
-                (
-                    ENGINES[k],
-                    r["tests"]["base"],
-                    r["tests"]["sigma"],
-                    r["tests"]["theta"],
-                    f(r["subnormals"]["count"]),
-                    r["subnormals"]["bit_errors"],
-                    r["scramble_cases"],
-                    r["changed_bits"],
-                )
-                for k, r in l.items()
-            ],
-        ),
-        table(
-            [
-                "Backend",
-                "Partition (ms)",
-                "Modes (ms)",
-                "Raw maximum",
-                "Capped maximum",
-                "Dense error",
-                "Patch maximum (Å)",
-                "Disjoint / patch",
-            ],
-            [
-                (
-                    ENGINES[k],
-                    f(r["timing"]["partition"]["worst_median_ms"], 4),
-                    f(r["timing"]["modes"]["worst_median_ms"], 4),
-                    f(r["raw_max"], 7),
-                    f(r["cap_max"], 7),
-                    f(r["cap_error"], 9),
-                    f(max(r["patch"]["distances"]), 4),
-                    f"{r['patch']['disjoint']} / {r['patch']['plaques']}",
-                )
-                for k, r in l.items()
-            ],
-        ),
-        "The latency statistic is the largest per-input median over the training and validation sequence registers. "
-        "The partition timer excludes collection overhead. The mode timer starts with the marginal and transport tables available.",
-        f"The uncapped four-step counterexample has raw row {interval['row']} mass {raw:.6f}. "
-        f"The maximum after double-sided projection is {maximum:.6f}. The acceptance check uses the matching capped dense reference. "
-        "The two integer enclosures and the complete row table are in `results/qualification.json`. "
-        "The derivation is in [the mathematical specification](MATHEMATICS_THETA.md).",
-        f"The suite recorded {summary['tests']} passes. For each state, each of {summary['tensors']} parameter tensors has an independent denominator. "
-        f"The fitted state used {summary['updates']} updates. "
-        + ", ".join(f"{k} used {n}" for k, n in phase["steps"].items())
-        + ". "
-        f"{summary['comparisons']} pairs give {summary['directional']} directional comparisons. "
-        f"The maximum errors are {summary['max_output']:.9g} for outputs and {summary['max_gradient']:.9g} for gradients. "
-        f"{summary['repeats']} evaluations on each path gave {summary['mismatches']} byte mismatches.",
-        "The two smaller-order groups use separate A validation observations. At order 600, two deterministic graph probes use analytic coordinates. "
-        "These probes exercise sparse derivatives. They supply no accuracy measurement.",
-        table(
-            ["State", "Case", "Worst output", "Worst gradient"],
-            [
-                (r["mode"], r["case"], f(r["output"], 10), f(r["gradient"], 10))
-                for r in d["parity_rows"]
-            ],
-        ),
+        f'The implementation contains {d["criteria"]["total"]:,} trainable parameters and registered numeric controls in total. '
+        f'The qualification used {p["tests"]:,} successful tests and {p["directional"]} directional comparisons. '
+        f'The largest output and gradient errors were {p["max_output"]:.4e} and {p["max_gradient"]:.4e}.',
+        f'The mean A RMSD was {f(metric(d,"A","rmsd"))} with rank {v["A_rank"]["value"]} of 12. '
+        f'The mean A agreement was {f(metric(d,"A","agreement"))}. '
+        f'The D relative distance error was {f(metric(d,"D","dist"))}.',
+        *lines,
+        f'The proper R1 RMSD was {f(metric(d,"R1","rmsd"),3)} Å. '
+        f'Agreement was {f(metric(d,"R1","agreement"))}. The reflection fractions were '
+        f'{pct(metric(d,"R1","reflected"))} for R1 and {pct(metric(d,"Scratch","reflected"))} for R1-Scratch. '
+        f'The R2 proper RMSD and bond MAE were {f(metric(d,"R2","rmsd"))} Å and {f(metric(d,"R2","bond"))} Å.',
+        f'At order 32,768 the graph took {f(point["prep_ms"],2)} ms to prepare, '
+        f'{f(point["ms"],2)} ms to evaluate and {f(point["step_ms"],2)} ms per optimizer update. '
+        f'Peak active memory during the update was {f(point["step_peak_bytes"]/1.e9,3)} GB. '
+        f'The 131,072-site update used {f(g["131072"]["step_peak_bytes"]/1.e9,3)} GB. '
+        f'The 262,144-site evaluation used {f(g["262144"]["peak_bytes"]/1.e9,3)} GB.',
+        f'The four-sheet pipeline took {f(chain["ms"],2)} ms at order 32,768. '
+        f'The selected boundary distance was {f(chain["distances"][chain["sheet"]],3)} Å. '
+        f'The number of nonbonded clashes per site was {f(chain["clash_fraction"],7)}.',
     ]
+
+
+def checks(d):
+    lines = ["## Decision register",
+             "Each comparison uses the unrounded value. The design objectives have separate rows. "
+             "A failed performance check remains in the record. The inventory and replay checks test reproducibility."]
+    for name in d["counts"]:
+        lines += ["### "+name,table(["Quantity","Value","Rule","Limit","Result"],(
+            [x["text"],exact(x["value"]),x["operator"],exact(x["limit"]),x["verdict"]]
+            for x in d["verdicts"].values() if x["section"]==name))]
+    return lines
 
 
 def protocol(d):
     c = d["criteria"]
-    parts = d["splits"]["parts"]
-    source = d["source_sha256"]
-    cp = d["groups"]
-    counts = c["calibration_scalars"]
+    s = d["splits"]["parts"]
+    x = d["execution"]
     return [
-        "## Protocol and provenance",
-        "Training and validation used separate loader views. Each digest fixes the archive layout. "
-        "Only the eligible frames were decoded during development. The source table also covers the deployment criteria, mathematical notes and qualification evidence. "
-        "The comparison imports the historical states through two release tables. No historical timing was imputed.",
-        table(
-            ["Release", "SHA-256 of release table"], [(k, "`" + r + "`") for k, r in source.items()]
-        ),
-        "The A and D lineage uses `xi-net/results/measurements.json`. The next generation and the four public controls use `sigma-net/results/locked/`. "
-        "All local comparator scores on the public tasks were recomputed from registered coordinate arrays. "
-        "A historical rank uses the available seeds. The table identifies single-seed comparisons.",
-        table(
-            ["Task", "Partition", "Entries", "Input digests", "Minimum N", "Maximum N"],
-            [
-                (NAME(k), split, v["count"], v["distinct"], v["min"], v["max"])
-                for k in SETS
-                for split, v in parts[k].items()
-            ],
-        ),
-        "R1 uses the archived PDB RNA observations. R1-Scratch uses the registered stratified split. "
-        "The sequence models read the four observed symbols. No alignment of related sequences enters a prediction. "
-        "R2 uses the registered QM9 connectivity and attributes. Score reporting uses proper rotation on the public tasks. "
-        "A uses the historical unrestricted alignment.",
-        "R1 pairwise split checks use the registered global-alignment convention. "
-        "The R2 splits have no common identifier, scaffold or canonical string. The Scratch audit checks exclusions and the original sequence groups.",
-        table(
-            ["R1 split pair", "Maximum identity", "Identical", "Aligned"],
-            [
-                (k, pct(v["maximum"]), v["identical"], v["aligned"])
-                for k, v in d["splits"]["archives"]["R1"].items()
-            ],
-        ),
-        f"The trainable model has {c['params']:,} scalars. A conservative count of {c['total']:,} includes all registered numeric controls. "
-        + "The additional count includes "
-        + ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in counts.items())
-        + ". "
-        "The control count also includes fixed dimensions. It overstates the number of fitted degrees of freedom.",
-        "The local clock includes conversion, the loss, reverse propagation, gradient clipping, Adam, the moving average and synchronization. "
-        "It excludes preparation, validation and reporting. The clock stops at the first whole update that reaches the budget. "
-        "The first best moving average determines the checkpoint. Agreement is maximized on A and the two sequence tasks. D minimizes distance error. R2 minimizes pair MAE.",
-        table(
-            [
-                "Task",
-                "Seed",
-                "Budget (s)",
-                "Measured (s)",
-                "Updates",
-                "Selected",
-                "Validation score",
-                "Validation RMSD",
-                "Mean step (ms)",
-            ],
-            [
-                (
-                    NAME(t),
-                    i,
-                    c["budgets"][t],
-                    f(r["seconds"], 3),
-                    f(r["steps"]),
-                    f(r["selection_step"]),
-                    f(r["selection_value"], 6),
-                    f(r["validation_rmsd"]),
-                    f(r["step_mean_ms"], 3),
-                )
-                for t in SETS
-                for i, r in cp["M4_" + t][THETA].items()
-            ],
-        ),
-        "### A validation trace",
-        "The selection uses the largest unrounded agreement. The RMSD column is diagnostic. Each row uses the moving average at the indicated update.",
-        table(
-            ["Seed", "Elapsed (s)", "Update", "Agreement", "RMSD", "Selected"],
-            [
-                (
-                    i,
-                    f(z["train_ns"] / 1.0e9, 3),
-                    f(z["step"]),
-                    f(z["metric"], 7),
-                    f(z["validation_rmsd"], 6),
-                    "Yes" if z["step"] == r["selection_step"] else "—",
-                )
-                for i, r in cp["M4_A"][THETA].items()
-                for z in r["verification_trace"]
-            ],
-        ),
+        "## Protocol and sample units",
+        f'The host was an Apple M4 Pro with MLX {x["mlx"]}. The fits used FP32. '
+        'Each fit ran in a separate process under an exclusive file lock. The clock included synchronized transfers, '
+        'forward evaluation, the loss, reverse propagation, gradient clipping, the Adam update and the exponential moving average. '
+        'Preparation and validation had separate clocks. The budget ended at the first complete step at or after the stated limit.',
+        table(["Task","Train","Validation","Test","Distinct test inputs","Test order","Seconds per seed"],(
+              [label(t),s[t]["train"]["count"],s[t]["val"]["count"],s[t]["test"]["count"],
+               s[t]["test"]["distinct"],f'{s[t]["test"]["min"]}–{s[t]["test"]["max"]}',c["budgets"][t]]
+              for t in SETS)),
+        "An observed input defines a group. For the two sequence tasks only the four symbols define this input. "
+        "All conformations of one input use the same predicted coordinates. "
+        "The training groups were assigned to five folds within each length stratum. "
+        "The short stratum ends at 85 sites. Training and validation records were available before enrollment. "
+        "The archive readers skipped every held-out example before deserialization until enrollment.",
+        "A preliminary metadata check parsed the separate Scratch assignment manifest. "
+        "Its opening text displayed several held-out identifiers and symbol strings. "
+        "No coordinate record was exposed. No displayed string entered a model or calibration decision. "
+        "The final reader also gates assignment manifests on the verified inventory. "
+        "The boundary evidence establishes archive isolation. It does not establish complete blindness to sequence metadata.",
+        f'The model has {c["params"]:,} trainable scalars. The register adds {c["total"]-c["params"]:,} numerical controls. '
+        'Each method has its original evaluation budget. A single historical run has no estimate of dispersion. '
+        'Only methods with published records for the specified task enter the comparison.',
+        "The numerical controls were fixed before the timed runs. Training of the auxiliary states, "
+        "regressions on training examples and selection of the controls were separate development costs. "
+        "The release replay reconstructs the six axis, 29 pair and 16 bond response coefficients using nine "
+        "archived states and the corresponding training observations. It also recovers the 12 spectral terms from D training data. "
+        "The separate finite-state comparison uses a saved D state from a failed development trial.",
+        table(["Register entry","Scalars"],([k.replace("_"," "),v] for k,v in c["calibration_scalars"].items())),
+        "The checkpoint rule uses the earliest optimum on validation data. "
+        "For A the objective is agreement minus 0.034 times RMSD. "
+        "For each ribbon task it is agreement minus 0.0025 times RMSD minus 0.018 times the reflection fraction. "
+        "D minimizes the relative distance error. R2 minimizes RMSD plus four times bond MAE.",
+        "The A fit allows an orthogonal alignment. The two sequence tasks and R2 require a proper rotation. "
+        "A reflection is recorded when the unconstrained optimum has negative determinant. "
+        "Agreement is the mean of four fractions over true distances below 15. The absolute error limits are 0.5, 1, 2 and 4. "
+        "The geometric units for the ribbon and bond tasks are ångströms. A uses its reference length unit. "
+        "The D errors are dimensionless Frobenius ratios.",
+        f'The measured training clock was {f(x["training_seconds"],3)} s over {x["trials"]} fits. '
+        f'The {x["processes"]} processes took {f(x["process_seconds"],3)} s in total. '
+        f'In the registered schedule the largest sampled sum of resident, active and cached bytes was {x["combined_peak"]:,}. '
+        'Memory values in GB use 10⁹ bytes. The limit was 10.5 GB. The guard stops the run above 9.5 GB. The scaling runs limited the cache to 250 MB.',
+        'Four earlier development runs exceeded the combined limit. The guard stopped each run. '
+        'The samples were 10,714,600,512, 10,530,108,458, 10,506,548,473 and 10,545,982,539 bytes. '
+        'The interruption record in `protocol/limits.json` gives the resident and device terms. '
+        'No stopped trial entered the schedule. The 5 ms sample interval permits short unobserved peaks.',
     ]
 
 
-def benchmarks(d):
-    ranks = d["rankings"]
-    groups = d["groups"]
+def sensitivities(d):
+    records=d["folds"]
+    stress=records["refine7"]["pivot_study"]
+    levels=zip((0.,.1,.5,1.,0.),(.002,.002,.002,.002,.02),
+               stress["same_mask"],stress["same_slots"],strict=True)
+    broad=[]
+    for key in ("extra5","spread128b"):
+        z=records[key]["pivot_study"]
+        for k,name in (("same_mask","Common edges"),("same_slots","Common width")):
+            row=z[k]
+            broad.append([key,name,row["count"],row["passed"],f(row["minimum"],3),f(row["median"],3),
+                          f(row["peak"],3)])
+    rows=[]
+    for key in ("longtiles11","longtiles12","longtiles14","longtiles15"):
+        z=records[key]["stream"]
+        for r in z["details"]:
+            rows.append([key,f'{r["order"]:,}',"Staged" if r["staged"] else "Direct",r["directions"],
+                         r["changed"],f'{r["worst"]:.5e}',f(z["combined"]/1.e9,3)])
+    final=records["width1"]["outputs"]
+    from development import tile_coverage
+    coverage=tile_coverage(records)
     return [
-        "## Joint accuracy on A and D",
-        table(
-            [
-                "Method",
-                "A seeds",
-                "A RMSD",
-                "Rank",
-                "Agreement",
-                "D seeds",
-                "D distance",
-                "Rank",
-                "D squared",
-            ],
-            [
-                (
-                    NAME(m),
-                    len(groups["M4_A"][m]),
-                    estimate(d, "A", m, "rmsd", 6),
-                    ranks["A"]["rmsd"][m]["rank"],
-                    estimate(d, "A", m, "agreement"),
-                    len(groups["M4_D"][m]),
-                    estimate(d, "D", m, "dist", 7),
-                    ranks["D"]["dist"][m]["rank"],
-                    estimate(d, "D", m, "sq", 6),
-                )
-                for m in LINEAGE
-            ],
-        ),
-        "D uses the rank constraint on squared distances from three-dimensional points. The violation count applies to individual targets before averaging. "
-        "The floor does not certify the error on unsquared distances.",
-        table(
-            [
-                "Seed",
-                "A RMSD",
-                "A agreement",
-                "D distance",
-                "D squared",
-                "Target rank",
-                "Mean floor",
-                "Minimum margin",
-                "Violations",
-            ],
-            [
-                (
-                    k,
-                    f(groups["M4_A"][THETA][k]["rmsd"], 7),
-                    f(groups["M4_A"][THETA][k]["agreement"], 7),
-                    f(r["dist"], 8),
-                    f(r["sq"], 7),
-                    r["rank"],
-                    f(r["floor"], 7),
-                    f(r["minimum_margin"], 7),
-                    r["below_floor"],
-                )
-                for k, r in groups["M4_D"][THETA].items()
-            ],
-        ),
-        "[Accuracy and cost figure](figures/fig1_lineage_pareto_light.pdf)",
+        "### Sensitivity to model error",
+        "These development tests have no independent integer enclosure. Each cell below gives the smallest "
+        "flat to two-level error ratio for five feature seeds. Leakage multiplies the local feature component "
+        "at an interface. The noise column scales the dense perturbation. The first comparison uses the same "
+        "active edge set at both depths. The second gives both representations the same number of stored slots. "
+        "Strong interface mixing and high noise gave ratios below the required factor of 2.5. "
+        "The result at zero leakage does not extend to an arbitrary input.",
+        table(["Leakage","Noise","Common edges","Common width"],
+              ([a,b,f(c,3),f(e,3)] for a,b,c,e in levels)),
+        "Two additional sets of seeds used zero leakage and a noise coefficient of 0.002. "
+        "Their first runs informed development. The table gives repeated computations on the same seeds. "
+        "A pass requires a ratio of at least 2.5.",
+        table(["Record","Control","Cases","Pass","Minimum","Median","Maximum"],broad),
+        "### Additional development checks of row widths",
+        "The Graph A check covers all final leaf sizes from 1 to 63. Orders run from 4,097 through 4,159. "
+        "The four-sheet check uses 4,097 and 4,160 sites, with one and 64 sites in the last leaf. "
+        "Every test compares three tile widths with full-width evaluation. The maximum gradient error "
+        "is over every tensor, order and width in the row.",
+        table(["Record","Backend","Task","Orders","Comparisons","Changed bits","Gradient error","Combined GB"],
+              ([q["record"],ENGINES[q["backend"]],label(q["family"]),q["orders"],q["comparisons"],
+                q["bits"],f'{q["gradient"]:.5e}',f(q["bytes"]/1.e9,3)] for q in coverage)),
+        "The following Metal runs used the large graph generator and an analytic coordinate target. "
+        "The reference used a single interval over all rows. Direct differentiation kept the entire graph. "
+        "Staged differentiation released the trunk before the geometric pullback. "
+        "Each order used widths 64, 2,048 and 4,096. Order 8,193 also compared the staged calculation "
+        "at full width with direct differentiation. Changed bits include the loss. "
+        "The maximum combined memory in GB covers the complete record, including the reference.",
+        table(["Record","Sites","Reference","Widths","Changed bits","Gradient error","Combined GB"],rows),
+        "The separate forward test used all fields of a prediction. It compared each of the same three widths "
+        "with the stated reference width. A full-width comparison at 262,144 sites lay outside the memory plan.",
+        table(["Task","Sites","Reference width","Fields","Changed bits"],
+              ([label(r["task"]),f'{r["order"]:,}',f'{r["reference"] or r["order"]:,}',r["fields"],r["changed"]]
+               for r in final)),
     ]
 
 
-def public_geometry(d):
-    out = [
-        "## Public geometry",
-        "The overlap fraction uses nonadjacent pairs below 3 Å on the sequence tasks. R2 uses nonbonded pairs below 1 Å. "
-        "The reflection fraction counts negative determinants in the unrestricted alignment. Each RMSD column uses proper rotation.",
+def grouped_controls(d):
+    use=d["criteria"]["config"]["window_period"]
+    queries=d["groups"]["M4_R1"][THETA]
+    extra=[]
+    if use:
+        extra=["### Interval use in each timed fit",
+               "Counts for complete words and intervals refer to updates. Match counts compare the distinct "
+               "intervals actually used with the observed sequences of complete validation and test inputs. "
+               "The test comparison takes place after the source lock. These counts do not test partial sequence similarity.",
+               table(["Seed","Complete","42","48","54","Distinct intervals","Validation matches","Test matches"],
+                     ([key,*[v["intervals"]["counts"][str(k)] for k in (0,42,48,54)],
+                       v["intervals"]["segments"],v["intervals"]["matches"]["val"],
+                       v["intervals"]["matches"].get("test","—")] for key,v in sorted(queries.items())))]
+    return [
+        "### Training folds and separate validation",
+        "The training controls used five grouped folds with seed zero. A separate fit on all training "
+        "words evaluated the validation set. Each fit in `cv1200e.json` used 1,200 updates. "
+        "The paired geometry studies `joint1.json` and `joint2.json` kept the state fixed for each set of "
+        "interventions. The latter used the interval training states in `win1200a.json`. "
+        "The short and medium strata meet at 85 sites. Internal windows have 45, 48 or 52 sites. "
+        "The 5,000 resamples in `winboot1.json` kept the windows of each parent together. "
+        "See the experimental record for the calibration values and differences. "
+        "The timed R1 fit used an internally paired interval when available at every third update. "
+        "R1-Scratch used complete words.",
+        *extra,
+    ]
+
+
+def qualification(d):
+    p = d["phase"]
+    a = p["summary"]
+    rows = []
+    proof = []
+    products = []
+    graph_rank = []
+    for engine,q in p["local"].items():
+        tests = q["tests"]
+        name = ENGINES[engine]
+        v = q["v2"]
+        rows.append([name,*[tests[k] for k in ("base","sigma","theta","v2")],sum(tests.values()),
+                     q["scramble_cases"],q["subnormals"]["bit_errors"]])
+        proof.append([name,v["word_errors"],v["stream_bits"],f'{v["reverse_gradient"]:.4e}',
+                      f'{v["stream_gradient"]:.4e}',v["rank"]["minimum"],v["rank"]["product"]["exact_lower"],
+                      v["rank"]["product"]["numerical_lower"],f(v["corridor"]["median"],3)])
+        for graph in [v["rank"]["graph"],*v["rank"]["additional"]]:
+            inside = graph["interior"]
+            witness = graph["anchor"]
+            graph_rank.append([name,graph["seed"],witness["exact_lower"],witness["numerical_lower"],
+                               min(inside["local_counts"]),inside["kept"],inside["lower"]])
+        for h in v["hierarchy"]+v["matched"]:
+            bounds = h["enclosure"]["intervals"]
+            products.append([name,h["seed"],f(h["flat"]),f(h["two_level"]),f(h["ratio"],3),
+                             f(bounds["factor"]["lower_milli"]/1000,3),
+                             f(bounds["computed"]["lower_milli"]/1000,3),
+                             f'{max(h["scaled_inner_products"]):.3e}',f'{h["interpolation"]:.3e}',
+                             f'{h["contracted"]:.3e}'])
+    z = p["capacity_interval"]
+    return [
+        "## Qualification before the lock",
+        table(["Backend","Base","Σ","Θ v1","Θ v2","Total","Target swaps","Subnormal errors"],rows),
+        "The 23 files of the three inherited test suites have the same SHA-256 digests as the original source inventory. "
+        "The exhaustive test covered both signs of each of the 8,388,607 nonzero FP32 subnormal significands per backend. "
+        "The preparation checks compare raw output bits after replacement of the target coordinates. "
+        "Nine additional tests per backend applied the same comparisons to R1 and Scratch intervals "
+        "of 42, 48 and 54 symbols and to graph, R1 and Scratch inputs of 4,097 sites. "
+        "These nine tests are in the test totals and separate from the target swap column.",
+        table(["Backend","Shear words changed","Row bits changed","Shear gradient","Row gradient","Operator","Product exact","Product numerical","Corridor ms"],proof),
+        "The row check used a 4,160-site graph and a 4,097-site four-sheet ribbon with tile sizes 64, 2,048 and 4,096. "
+        "The table gives the worst error over both checks. The ribbon reference on MLX CPU used a full-width "
+        "reverse pass with a boundary between the trunk and geometry to limit retained memory. "
+        "The partial-leaf tests use 4,097 and 4,103 sites at the same three widths. "
+        "The shear check included a four-layer direct reference, modular overflow and terminal reconstruction. "
+        "The row derivative error divides the maximum absolute difference by the smaller of the two maximum absolute tensor values. "
+        "The corridor time is the median after a warmup on a 10,000-symbol word.",
+        f'The integer interval certificate for Sinkhorn row {z["row"]} has lower numerator `{z["lower"]}` '
+        f'and upper numerator `{z["upper"]}` over denominator `{z["denominator"]}`. '
+        'The cap test checks all rows after projection. The full integer endpoints are in the qualification record.',
+        "### Planted products and rank",
+        "The table gives relative Frobenius errors for order 2,048. Seeds 13, 29 and 79 use fixed pivots and identical "
+        "active edges. Seeds 103, 107, 109, 113 and 127 use native pivoted Cholesky on features and a fixed budget of "
+        "28 slots per row in both methods. Operators are drawn after pivot selection. "
+        "The ratio is the flat error divided by the two-level error. The last three columns give the largest normalized "
+        "inner product between scales, the active interpolation error and the restricted product error. "
+        "Two lower bounds divide a lower flat error by an upper two-level error. Both use an independent integer "
+        "enclosure of the real target product. The first uses exact products of stored factors. The second uses "
+        "the computed FP32 product. Each lower bound rounds down to the nearest 0.001. "
+        "At order 32,768 the first rank bound uses the global and leaf sum. "
+        "The next two bounds include active residuals in the full triangle product. "
+        "The integer test counts nonzero determinants of restricted blocks modulo 65,521. "
+        "The numerical test counts singular values above 0.00001 times the largest restricted value in each channel. "
+        "Both product bounds deduct up to 16 ranks for global terms. "
+        "Neither experiment gives a uniform approximation guarantee for unobserved matrix entries.",
+        table(["Backend","Seed","Flat","Two levels","Ratio","Factor lower","FP32 lower","Correlation","Interpolation","Contraction"],products),
+        "### First triangle of the initialized Graph A model",
+        "This test uses the first 32,768-site projection at three initializations. The first compression takes four "
+        "anchor rows per leaf. The second keeps sixteen rows with no foreign residual per leaf. "
+        "It includes the active residual inside each leaf. Each numerical cutoff refers to its own "
+        "compression. The local count omits global and sparse terms. All counts take the minimum over four channels.",
+        table(["Backend","Seed","Anchor exact","Anchor numerical","Local count","Interior rows","Interior bound"],graph_rank),
+        *sensitivities(d),
+        *grouped_controls(d),
+        "### Directional parity",
+        f'The common fitted state used {a["updates"]} updates, with {min(p["steps"].values())} updates per task. '
+        f'The tests compared {a["tensors"]} parameter tensors. Each backend repeated each case {a["repeats"]} times. '
+        f'The number of inconsistent signatures was {a["mismatches"]}. Each row reports the maximum of six directions.',
+        f'The independent reconstruction repeated all {p["reconstruction"]["training_steps"]} updates and '
+        f'compared the full training trace and final averaged state. A single additional pass per backend repeated '
+        f'the {p["reconstruction"]["cases"]} combinations of state, input and backend. Across the saved weights, '
+        f'outputs, losses and gradients, {p["reconstruction"]["arrays"]:,} arrays contained '
+        f'{p["reconstruction"]["bytes"]:,} bytes. The changed byte count was '
+        f'{p["reconstruction"]["changed_bytes"]}.',
+        table(["State","Case","Output","Parameter gradient"],(
+              [x["mode"],x["case"],f'{x["output"]:.5e}',f'{x["gradient"]:.5e}'] for x in d["parity_rows"])),
+    ]
+
+
+def accuracy(d):
+    rows = []
+    for m in LINEAGE:
+        a = d["rankings"]["A"]["rmsd"][m]
+        v = d["rankings"]["D"]["dist"][m]
+        rows.append([label(m),a["rank"],estimate(d,"A","rmsd",m),estimate(d,"A","agreement",m),
+                     estimate(d,"A","overlap",m),v["rank"],estimate(d,"D","dist",m),estimate(d,"D","sq",m)])
+    lines = [
+        "## Accuracy",
+        "### A and D",
+        "Values give the mean and sample standard deviation over available seeds. "
+        "Ranks use the unrounded means. Lower RMSD and lower distance error have better ranks.",
+        table(["Method","A rank","A RMSD","Agreement","Overlap","D rank","D distance","D squared distance"],rows),
+    ]
+    certs = d["groups"]["M4_D"][THETA]
+    lines += [
+        "Squared distances for points in three dimensions have rank at most five. "
+        "The tail of the target singular spectrum bounds the relative squared-distance error from below. "
+        "The bound concerns the squared-distance matrix only.",
+        table(["Seed","Target rank","Mean lower bound","Smallest margin","Violations"],(
+               [s,x["rank"],f(x["floor"],8),f(x["minimum_margin"],8),x["below_floor"]]
+               for s,x in sorted(certs.items()))),
     ]
     for t in PUBLIC:
-        out.extend(
-            [
-                "### " + NAME(t),
-                table(
-                    [
-                        "Method",
-                        "RMSD (Å)",
-                        "Rank",
-                        "Agreement",
-                        "Rank",
-                        "Pair MAE (Å)",
-                        "Bond MAE (Å)",
-                        "Overlap",
-                        "Reflections",
-                    ],
-                    [
-                        (
-                            NAME(m),
-                            estimate(d, t, m, "rmsd", 4),
-                            d["rankings"][t]["rmsd"][m]["rank"],
-                            estimate(d, t, m, "agreement", 4),
-                            d["rankings"][t]["agreement"][m]["rank"],
-                            estimate(d, t, m, "mae", 4),
-                            estimate(d, t, m, "bond", 5),
-                            pct(d["rankings"][t]["overlap"][m]["mean"]),
-                            pct(d["rankings"][t]["reflected"][m]["mean"]),
-                        )
-                        for m in METHODS
-                    ],
-                ),
-                table(
-                    [
-                        "Θ seed",
-                        "RMSD",
-                        "Agreement",
-                        "Pair MAE",
-                        "Bond MAE",
-                        "Overlap",
-                        "Reflections",
-                    ],
-                    [
-                        (k, *(f(r[q]) for q in SCORES))
-                        for k, r in d["groups"]["M4_" + t][THETA].items()
-                    ],
-                ),
-            ]
-        )
-    out.append("[Public geometry figure](figures/fig3_public_geometry_light.pdf)")
-    return out
+        lines += [
+            "### "+label(t),
+            table(["Method","Proper RMSD (Å)","Agreement","Distance MAE (Å)","Bond MAE (Å)","Reflections","Overlap"],(
+                [label(m)]+[estimate(d,t,k,m) for k in ("rmsd","agreement","mae","bond","reflected","overlap")]
+                for m in METHODS)),
+        ]
+    lines += [
+        "### Selected states and clocked updates",
+        "The seed table shows the total number of completed updates and the validation checkpoint used for scoring. "
+        "The median and 95th percentile are calculated from each synchronized update trace.",
+        table(["Task","Seed","Updates","Selected","Budget used (s)","Mean (ms)","Median (ms)","p95 (ms)","Validation score"],(
+            [label(t),s,q["steps"],q["selection_step"],f(q["seconds"],3),f(q["step_mean_ms"],3),
+             f(q["step_p50_ms"],3),f(q["step_p95_ms"],3),f(q["selection_value"],6)]
+            for t in SETS for s,q in sorted(d["groups"]["M4_"+t][THETA].items()))),
+        "### Paired uncertainty",
+        "Each of 5,000 draws resamples the distinct observed inputs with replacement. All seeds, "
+        "entries and method pairs for a sampled input remain together. Linear empirical quantiles at 2.5% and "
+        "97.5% give a percentile interval. A difference is the Θ-Net v2 value minus the comparison value. "
+        "A smaller error or reflection fraction favors Θ-Net v2 when this difference is negative. "
+        "These intervals describe input sampling conditional on the fitted states. They do not measure variation over new training runs.",
+    ]
+    metrics = dict(A=("rmsd","agreement"),D=("dist","sq"),
+        R1=("rmsd","agreement","reflected","hits","excess","f1","excess_f1","entry_hits","entry_excess"),
+        Scratch=("rmsd","agreement","reflected","hits","excess","f1","excess_f1","entry_hits","entry_excess"),
+        R2=("rmsd","bond","mae"))
+    rows = []
+    for t in SETS:
+        q = d["uncertainty"][t]
+        for k in metrics[t]:
+            rows.append([label(t),q["inputs"],k.replace("_"," "),bounds(q["methods"][THETA]["intervals"][k]),
+                        bounds(q["paired"][k])])
+    lines += [table(["Task","Groups","Quantity","Θ-Net v2 interval","Difference from Θ-Net v1"],rows),
+              "The unqualified hit, excess and F1 rows use grouped inputs. Excess subtracts the expectation "
+              "at the observed call count. Each hit total pools all three seeds. The measurement record contains all paired differences."]
+    return lines
 
 
-def contact_rows(rows):
-    return table(
-        [
-            "Scope",
-            "Calls",
-            "True pairs",
-            "Hits",
-            "False calls",
-            "Uniform hits",
-            "Precision",
-            "Recall",
-            "F1",
-            "Uniform F1",
-        ],
-        [
-            (
-                label,
-                f(m["calls"]),
-                f(m["pairs"]),
-                f(m["hits"]),
-                f(m["fp"]),
-                f(m["uniform_hits"], 4),
-                pct(m["precision"]),
-                pct(m["recall"]),
-                f(m["f1"], 6),
-                f(m["uniform_f1"], 6),
-            )
-            for label, m in rows
-        ],
-    )
+def contact_row(name,q):
+    return [name,q["hits"],q["calls"],q["pairs"],f(q["uniform_hits"],3),f(q["precision"]),
+            f(q["recall"]),f(q["f1"]),f(q["uniform_f1"])]
 
 
-def contact_detail(d):
-    c = d["criteria"]
-    b = c["bootstrap"]
-    out = [
-        "## Contact audit",
-        f"Use the strict distance cutoff of {c['contacts']['threshold']:.1f} Å and contour separation of at least {c['contacts']['min_separation']}. "
-        "The entry calculation retains all realizations. The digest calculation counts each observable sequence once per seed and takes the union of its true pairs. "
-        "Each uniform control samples without replacement at the observed call count for that input. "
-        "The last stage includes all contacts in the final coordinates. Some arise outside the recruited support. "
-        "The number of imposed edges before relaxation is a separate diagnostic.",
-        f"The paired cluster bootstrap uses {b['repeats']:,} resamples and seed {b['seed']}. "
-        f"Each interval contains the central {100 * (1 - 2 * b['tail']):g}% of finite resamples. Parentheses give the usable count. "
-        "One draw includes all coordinate realizations and seeds for each sampled digest. Tail probabilities use the exact finite-population law per seed. "
-        "Repeated seeds do not increase the number of distinct inputs.",
+def contacts(d):
+    head = ["Set","Hits","Calls","True pairs","Expected hits","Precision","Recall","F1","Expected F1"]
+    lines = [
+        "## Long-range contacts",
+        "A contact requires index separation of at least 12 and a distance strictly below 8.0 Å. "
+        "Each grouped truth set is the union over all conformations for that input. "
+        "The entry analysis uses each conformation separately. One call set is counted for each group and seed in the grouped analysis. "
+        "All counts pool the three seeds. A dash denotes an undefined ratio.",
+        "The control samples the observed number of pairs uniformly without replacement within each input. "
+        "For Q calls and H true pairs among P possible pairs the expected hit count is QH/P. "
+        "Expected F1 uses the sum of those expectations and the fixed pooled denominator. "
+        "The tail probability for each seed follows from the convolution of the input hypergeometric laws. "
+        "The three probabilities are separate because seeds share the same inputs.",
     ]
     for t in CHAINS:
-        group = d["groups"]["M4_" + t][THETA]
-        uncertainty = d["uncertainty"][t]
-        stages = d["funnels"][t]["group"]
-        final = stages["final"]
-        reached = stages["reached"]
-        excess = uncertainty["methods"][THETA]["intervals"]["excess"]
-        if excess[0] is None or excess[1] is None:
-            interpretation = "The resamples do not define an interval for excess hits."
-        elif excess[0] > 0:
-            interpretation = "The interval for excess hits lies above zero."
-        elif excess[1] < 0:
-            interpretation = "The interval for excess hits lies below zero."
-        else:
-            interpretation = "The interval for excess hits includes zero."
-        out.extend(
-            [
-                "### " + NAME(t) + f" on {uncertainty['inputs']} distinct inputs",
-                contact_rows(
-                    [
-                        (NAME(m) + " · " + kind, d["contacts"][t + suffix][m])
-                        for m in METHODS
-                        for kind, suffix in (("entry", ""), ("digest", "_grouped"))
-                    ]
-                ),
-                contact_rows(
-                    [
-                        (f"Seed {k} · {kind}", v[key])
-                        for k, v in group.items()
-                        for kind, key in (("entry", "pairs_table"), ("digest", "distinct_table"))
-                    ]
-                ),
-                "#### Five stages",
-                contact_rows(
-                    [
-                        (kind + " · " + label, d["funnels"][t][level][stage])
-                        for level, kind in (("entry", "Entry"), ("group", "Digest"))
-                        for label, stage in (
-                            ("1 Proposals", "proposals"),
-                            ("2 Live slots", "live"),
-                            ("3 Recruited", "plaques"),
-                            ("Imposed", "imposed"),
-                            ("4 Imposed and reached", "reached"),
-                            ("5 Final", "final"),
-                            ("Final calls within recruited patches", "via_plaques"),
-                            ("Weld proposals", "coaxial"),
-                        )
-                    ]
-                ),
-                f"Of {final['hits']} grouped hits, {reached['hits']} were on imposed edges. "
-                f"The remaining {final['hits'] - reached['hits']} hits were outside that set. "
-                f"Of {stages['imposed']['calls']:,} imposed edges, {reached['calls']:,} reached the distance threshold. "
-                "These intersections describe the final coordinates. They cannot establish a causal effect of a patch.",
-                "#### Input uncertainty",
-                f"{interpretation} The point comparison and the uncertainty calculation answer separate questions. "
-                "The uniform control fixes each call count. It does not preserve geometric dependencies.",
-                table(
-                    [
-                        "Method",
-                        "Proper RMSD",
-                        "Reflections",
-                        "Grouped hits",
-                        "Hits less uniform",
-                        "Grouped F1",
-                    ],
-                    [
-                        (
-                            NAME(m),
-                            *(
-                                bounds(v["intervals"][k])
-                                for k in ("rmsd", "reflected", "hits", "excess", "f1")
-                            ),
-                        )
-                        for m, v in uncertainty["methods"].items()
-                    ],
-                ),
-                table(
-                    ["Method", "Precision", "Recall", "Right tail by seed"],
-                    [
-                        (
-                            NAME(m),
-                            bounds(v["intervals"]["precision"]),
-                            bounds(v["intervals"]["recall"]),
-                            " / ".join(f(q, 6) for q in v["grouped_tail"]),
-                        )
-                        for m, v in uncertainty["methods"].items()
-                    ],
-                ),
-                "The following paired differences subtract Σ-Net from Θ-Net.",
-                table(
-                    ["Quantity", "Interval"],
-                    [(k, bounds(v)) for k, v in uncertainty["paired"].items()],
-                ),
-                "#### Fixed-state validation controls",
-                "Every variant uses the same selected weights within a seed. These are validation comparisons. The table pools grouped counts across seeds. "
-                "The figure gives the mean of defined seed rates. The two estimators can differ.",
-                table(
-                    [
-                        "Variant",
-                        "Hits",
-                        "Calls",
-                        "Uniform hits",
-                        "Precision",
-                        "Recall",
-                        "F1",
-                        "Proper RMSD",
-                        "Sheets 0 / 1 / 2 / 3",
-                    ],
-                    [
-                        (
-                            VARIANTS[k],
-                            m["hits"],
-                            f(m["calls"]),
-                            f(m["uniform_hits"], 4),
-                            pct(m["precision"]),
-                            pct(m["recall"]),
-                            f(m["f1"], 6),
-                            f(mean(a["rmsd"] for a in v["seeds"].values()), 4),
-                            " / ".join(map(str, v["sheets"])),
-                        )
-                        for k in ABLATIONS
-                        for v in [d["ablations"][t][k]]
-                        for m in [v["grouped"]]
-                    ],
-                ),
-            ]
-        )
-    out.append("[Contact figure](figures/fig2_teichmuller_contacts_light.pdf)")
-    return out
+        lines.append("### "+label(t))
+        for suffix,unit in (("_grouped","Grouped inputs"),("","Individual entries")):
+            lines += ["#### "+unit,table(head,(contact_row(label(m),d["contacts"][t+suffix][m]) for m in METHODS))]
+        methods = d["uncertainty"][t]["methods"]
+        lines += [
+            "#### Upper-tail probabilities for grouped hits",
+            table(["Method","Seed 0","Seed 1","Seed 2"],(
+                [label(m)]+[f(x,6) for x in methods[m]["grouped_tail"]] for m in METHODS)),
+            "#### Five-stage contact record",
+            "Stages 1 to 3 trace support and recruitment. Stage 2 counts eligible pairs after site decoding "
+            "and the removal of central duplex rungs and welded pairs. For short words each candidate must also "
+            "have a represented pair slot. Stage 4 intersects the imposed pairs with the "
+            "final distance calls. Stage 5 includes all calls, including those outside the patches. "
+            "The four following rows measure support and overlap. The rows are not additive.",
+        ]
+        for group,unit in (("group","Grouped"),("entry","Entry")):
+            a = d["funnels"][t][group]
+            lines += [table([unit]+head[1:],(contact_row(STAGE_NAMES[k],a[k]) for k in STAGES+EXTRA))]
+        lines += ["#### Fixed-state comparisons",
+                  "Each comparison uses the same fitted parameters and seed. The four sheet counts are in order from zero to three. "
+                  "A change to the flat representation has no effect on a dense quotient."]
+        rows,paired = [],[]
+        for k in ABLATIONS:
+            v = d["ablations"][t][k]
+            z = v["grouped"]
+            q = v["seeds"].values()
+            rows.append([label(k),f(mean(i["rmsd"] for i in q),3),f(mean(i["agreement"] for i in q)),
+                       pct(mean(i["reflected"] for i in q)),z["hits"],z["calls"],f(z["f1"]),
+                       v["pooled"]["hits"]," / ".join(map(str,v["sheets"]))])
+            if k!="full":
+                bound = d["uncertainty"][t]["contrasts"][k]
+                paired.append([label(k)]+[bounds(bound[m]) for m in ("rmsd","agreement","hits","f1")])
+        lines += [table(["Variant","RMSD (Å)","Agreement","Reflections","Group hits","Group calls",
+                         "Group F1","Entry hits","Sheet counts"],rows),
+                  table(["Full minus variant","RMSD (Å)","Agreement","Group hits","Group F1"],paired)]
+    return lines
+
+
+def supplementary_ribbon(d):
+    study=d["folds"]["boundaries1"]["words"]
+    rows=[]
+    for n,z in sorted(study.items()):
+        count=z["words"]
+        rows.append([f"{int(n):,}",count,f'{z["first"]}/{18*count}',f'{z["last"]}/{15*count}',
+                     f'{z["selected"]}/{count}',f'{z["all_sheets"]}/{4*count}',f(z["maximum"],3),
+                     pct(z["max_clash"]),f'{z["passing"]}/{count}',f(z["median_ms"],2),f(z["peak"]/1.e9,3)])
+    return [
+        "### Additional boundary words",
+        "This development calculation used word seeds 0 through 23 at each order. The model seed was "
+        "the word seed modulo three. Each order used one warmup, followed by one complete forward "
+        "calculation per word. The timing column is the median across words. The memory column is the "
+        "largest active peak. Neither statistic replaces the three-repeat measurement on the registered word.",
+        table(["Sites","Words","Long rungs","Short rungs","Selected hits","All sheet hits","Max selected Å",
+               "Max clashes","Clash passes","Median ms","Peak GB"],rows),
+        "The two rung columns count the expected primary partners on the 18- and 15-site strands. "
+        "A hit requires a distance below 8 Å between the first and last site. "
+        "A clash pass requires fewer than 0.001 nonconsecutive pairs per site within 3.6 Å on the selected sheet. "
+        "An independent spatial tree bracketed the reported clash counts on every sheet with radii "
+        "3.59999 Å and 3.60001 Å. The tree ran after the forward clock.",
+    ]
 
 
 def speed(d):
-    g = d["grid"]
-    nmax = max(ORDERS)
-    c = d["criteria"]
-    start = c["slope_min"]
-
-    def point(r, k, div=1.0):
-        return f(r[k] / div, 3) if r.get(k) else "—"
-
-    def slope(m, k):
-        r = d["slopes"][m].get(k)
-        return f"{r['slope']:.4f} ({r['n']})" if r else "—"
-
-    out = [
-        "## Scaling and resource use",
-        f"The eager FP32 sweep uses {c['warmup']} warmup and {c['checks_per_point']} timed samples at each order. "
-        "Each phase synchronizes before and after the operation. Forward time excludes preparation. "
-        "The full update includes a supervised analytic-helix loss, derivatives, clipping, both Adam moments and the moving average. "
-        "The earlier Σ-Net scaling step used a coordinate-energy objective. This difference limits optimizer comparisons. "
-        "Device peaks use decimal GB. The watchdog sums resident memory, active allocation and cached allocation.",
-        table(
-            [
-                "Order",
-                "Preparation (ms)",
-                "Forward (ms)",
-                "Peak (GB)",
-                "Step (ms)",
-                "Step peak (GB)",
-            ],
-            [
-                (
-                    f(n),
-                    point(r, "prep_ms"),
-                    point(r, "ms"),
-                    point(r, "peak_bytes", 1.0e9),
-                    point(r, "step_ms"),
-                    point(r, "step_peak_bytes", 1.0e9),
-                )
-                for n in ORDERS
-                for r in [g[THETA][str(n)]]
-            ],
-        ),
-        f"Fit slopes on the log scale from N = {start:,} through {nmax:,}. Parentheses give the number of measured points. "
-        "A fit requires at least three observations. Missing series receive no extrapolation.",
-        table(
-            ["Method", "Preparation", "Forward", "Forward peak", "Step", "Step peak"],
-            [
-                (
-                    NAME(m),
-                    *(
-                        slope(m, k)
-                        for k in ("prep_ms", "ms", "peak_bytes", "step_ms", "step_peak_bytes")
-                    ),
-                )
-                for m in LINEAGE
-            ],
-        ),
-        "### Median forward time in milliseconds",
-        table(
-            ["Method", *(f(n) for n in ORDERS)],
-            [(NAME(m), *(point(g[m].get(str(n), {}), "ms") for n in ORDERS)) for m in LINEAGE],
-        ),
-        "### Peak forward allocation in GB",
-        table(
-            ["Method", *(f(n) for n in ORDERS)],
-            [
-                (NAME(m), *(point(g[m].get(str(n), {}), "peak_bytes", 1.0e9) for n in ORDERS))
-                for m in LINEAGE
-            ],
-        ),
-        "[Scaling and parity figure](figures/fig4_scaling_parity_light.pdf)",
+    lines = [
+        "## Graph scaling",
+        "Each order uses a fresh process. One warmup precedes three timed observations per phase. "
+        "The table gives median times and peak active device allocations. Each step includes the loss, "
+        "reverse pass, clipping, both moments and the exponential moving average. The largest order uses an evaluation only.",
     ]
-    for k, label in (
-        ("step_ms", "Update time (ms)"),
-        ("step_peak_bytes", "Peak update allocation (GB)"),
-    ):
-        out.extend(
-            [
-                "### " + label,
-                table(
-                    ["Method", *(f(n) for n in ORDERS)],
-                    [
-                        (
-                            NAME(m),
-                            *(
-                                point(
-                                    g[m].get(str(n), {}), k, 1.0e9 if k.endswith("bytes") else 1.0
-                                )
-                                for n in ORDERS
-                            ),
-                        )
-                        for m in LINEAGE
-                    ],
-                ),
-            ]
-        )
-    return out
+    rows = []
+    for n in ORDERS:
+        k = d["grid"][THETA][str(n)]
+        rows.append([f"{n:,}",k["slots"],f(k["prep_ms"],3),f(k["ms"],3),f(k.get("step_ms"),3),
+                     f(k["peak_bytes"]/1.e9,4),f(k["step_peak_bytes"]/1.e9,4) if "step_peak_bytes" in k else "—"])
+    lines += [
+        table(["Order","Slots","Prepare (ms)","Forward (ms)","Step (ms)","Forward (GB)","Step (GB)"],rows),
+        "The fitted exponent is the least-squares slope of log time or log bytes against log order. "
+        f'The lower order is {d["criteria"]["slope_min"]:,}. At least three measurements are required. '
+        'Each fit uses available points only. The largest graph has 68,719,476,736 ordered positions. '
+        'Its pair operator is implicit. There is no measured training step at that order.',
+    ]
+    rows = []
+    for m in LINEAGE:
+        series = d["grid"][m]
+        point = series.get("32768",{})
+        fit = d["slopes"][m]
+        def scalar(k,unit=1):
+            v = point.get(k)
+            return "—" if v is None else f(v/unit,3)
+        rows.append([label(m),scalar("prep_ms"),scalar("ms"),scalar("step_ms"),
+                     scalar("step_peak_bytes",1.e9)]+[f(fit.get(k,{}).get("slope"),4)
+                            for k in ("ms","step_ms","step_peak_bytes")])
+    lines += [
+        "### Historical measurements at 32,768 and fitted exponents",
+        table(["Method","Prepare (ms)","Forward (ms)","Step (ms)","Step (GB)","Forward α","Step α","Step memory α"],rows),
+        "The historical curves stop at the last available measurement. The timing comparisons are conditional on "
+        "the recorded hardware and software. A fitted exponent is an empirical statistic. "
+        "The complexity proof and the storage assumptions appear in `MATHEMATICS_THETA_V2.md`.",
+        "## Four-sheet ribbon scaling",
+        "One deterministic four-symbol word is used at each order. Times include partitioning, ribbon construction, "
+        "the mode field, preparation, the trunk and all four geometric sheets. "
+        "The planted first ladder has 18 rungs. The boundary distance joins the first and last symbols at the coaxial seam. "
+        "A clash is a nonconsecutive pair below 3.6 Å. The reported rate divides the count by the number of sites.",
+    ]
+    rows = []
+    for n in RIBBONS:
+        q = d["ribbons"][str(n)]
+        t = q["topology"]
+        rows.append([f"{n:,}",t["genus"],t["span"],t["duplex"],f(q["prep_ms"],2),f(q["ms"],2),
+                     f(q["peak_bytes"]/1.e9,3),q["sheet"],f(q["distances"][q["sheet"]],3),
+                     q["clashes"][q["sheet"]],f(q["clash_fraction"]*100,5)+"%"])
+    both = [d["ribbons"][str(n)] for n in (30000,32768)]
+    lines += [
+        table(["Order","Genus","Span","Rungs","Prepare (ms)","Total (ms)","Peak (GB)","Sheet",
+               "Seam (Å)","Clashes","Rate"],rows),
+        table(["Order","Sheet 0 (Å)","Sheet 1 (Å)","Sheet 2 (Å)","Sheet 3 (Å)","Clashes by sheet"],(
+              [f"{n:,}"]+[f(x,4) for x in q["distances"]]+[" / ".join(map(str,q["clashes"]))]
+              for n,q in zip((30000,32768),both))),
+        f'The selected boundary contact was recovered on {sum(int(q["contact"]) for q in both)} of the two largest words. '
+        'The repeated timings reuse each word. The table gives no population recovery rate for unplanted sequences.',
+    ]
+    return lines
 
 
-def checks(d):
+def evidence(d):
+    x = d["restore"]
     e = d["execution"]
-    c = d["criteria"]
-    r = d["restore"]
-    p = d["protected"]["counts"]
+    checks = d["protected"]["counts"]
     return [
-        "## Verification and limits",
-        f"All {sum(p):,} historical inventory entries matched. The count includes overlaps between tables. "
-        f"The six counts are {', '.join(map(str, p))}. The check also covers the source pins and separate Scratch archive. "
-        f"The Θ-Net enrollment contains {d['lock']['count']:,} files.",
-        f"Byte replay covered {r['checkpoints']} saved states and {r['predictions']:,} predictions, including the validation controls. "
-        f"The changed prediction count was {r['changed']}. The verifier rejected {len(d['negative'])} in-memory corruptions. "
-        "All five byte-preserved input manifests belong to each complete release scan.",
-        f"The device process count was limited to {c['parallelism']}. The training cache cap was {c['cache_bytes'] / 1.0e9:g} GB. "
-        f"The scaling cache cap was {c['scale_cache_bytes'] / 1.0e6:g} MB. The largest combined reading was {e['combined_peak'] / 1.0e9:.5f} GB. "
-        f"The combined limit was {c['active_bytes'] / 1.0e9:g} GB. The number of blocked network attempts was {e['blocked']}. "
-        f"Training consumed {e['training_seconds']:.2f} measured seconds. The sum of worker intervals was {e['process_seconds']:.2f} s.",
-        "R1-Scratch reuses a stratified registered pool. It is an independent fit within its own partition. It does not establish transfer to a new source population. "
-        "Small numbers of distinct observations and repeated inputs limit inference. The selection rule uses validation agreement on both sequence tasks. "
-        "The validation controls describe one selected state per seed. They do not estimate the effect of retraining a reduced model.",
-        f"The machine-readable release is [the aggregate]({FILES}). The enrolled inputs are in [the source table]({LOCK}). "
-        "The [research record](research.md) includes unsuccessful numerical trials. "
-        "Run the following command at the workspace root.",
-        "```sh\n" + VERIFY + "\n```",
+        "## Integrity and replay",
+        f'The source inventory includes {d["lock"]["count"]:,} entries. The SHA-256 digest of `{LOCK}` is '
+        f'`{d["lock"]["sha256"]}`. The protected inventory contained {sum(checks[:6]):,} historical entries, '
+        f'{checks[6]} first-edition source entries and {checks[7]} first-edition release entries. '
+        'The final comparison required equality with the initial digest inventory.',
+        f'The verifier rejected {len(d["negative"]):,} controlled corruptions. The restore check covered '
+        f'{x["checkpoints"]} execution records and {x["predictions"]:,} predictions. The recorded byte difference was '
+        f'{x["changed"]}. Network events were {e["blocked"]}. The external charge was USD {e["charge_usd"]:.2f}.',
+        table(["Historical directory","Release SHA-256"],([k,"`"+h+"`"] for k,h in sorted(d["source_sha256"].items()))),
+        f'The numerical source is `{FILE}`. The independent verification record is `results/verification.json`. '
+        'The release inventory is `RELEASE.sha256`. Run the following command in the release directory.',
+        "```sh\n"+VERIFY+"\n```",
     ]
 
 
-def calibration_notes(d):
-    from chronology import calibration
+def failures(d,classes=("Primary",)):
+    return [v for v in d["verdicts"].values() if v["section"] in classes and v["verdict"]=="FAIL"]
 
-    return calibration(d, table, f, pct)
+
+def limits(d):
+    missing = failures(d,("Primary","Qualification","Integrity"))
+    goals = failures(d,("Design",))
+    lines = ["## Scope of the result"]
+    if missing:
+        lines.append("The following required checks failed. The complete specification is therefore unproved.")
+        lines.append(table(["Quantity","Observed","Required"],(
+            [x["text"],exact(x["value"]),x["operator"]+" "+exact(x["limit"])] for x in missing)))
+    else:
+        lines.append("All required inequalities held on the registered observations.")
+    if goals:
+        lines.append("The following design objectives were outside their target intervals. "+
+                     ", ".join(x["text"] for x in goals)+".")
+    lines += [
+        "The 10.5 GB limit covers development as well as the timed schedule. Four development processes exceeded "
+        "that limit and stopped. The highest sample was 10,714,600,512 bytes. The two memory checks use separate records.",
+        "The pre-run boundary protected target coordinates. A manual inspection of the Scratch assignment file exposed "
+        "several held-out identifiers and symbol strings before enrollment. Those strings had no role in the fit or in "
+        "selection of numerical controls. The metadata check used no coordinates. This rules out a claim of complete input blindness.",
+        "A finite bit comparison is evidence for its listed states and shapes. It does not bound all possible floating-point inputs. "
+        "The planted matrix and corridor examples test specified families. An arbitrary unobserved matrix, a dense set of contacts "
+        "or a spatial cell with unbounded occupancy requires a different bound.",
+        "The grouped intervals depend on the observed distinct sequences. A true contact recovered in several conformations can "
+        "change several entry counts. Such counts must not be interpreted as independent evidence.",
+    ]
+    return lines
 
 
 def results(d):
-    parts = [
-        main_points,
-        protocol,
-        calibration_notes,
-        parity,
-        benchmarks,
-        public_geometry,
-        contact_detail,
-        speed,
-        checks,
-    ]
-    return "\n\n".join(z for part in parts for z in part(d)) + "\n"
+    return "\n\n".join([
+        "# Θ-Net v2 · Measured results",AUTHOR,"Version 2.0.0 · Apple M4 Pro · FP32",
+        "## Main measurements",*summary(d),section_counts(d),*limits(d),*protocol(d),
+        *qualification(d),*accuracy(d),*contacts(d),*speed(d),*supplementary_ribbon(d),*checks(d),*evidence(d),
+        "## Figures",
+        "1. [Graph scaling and device memory](figures/fig1_v2_scaling_262k_light.pdf)\n"
+        "2. [Ribbon scaling, products and contact dipoles](figures/fig2_large_ribbon_multigrid_light.pdf)\n"
+        "3. [Accuracy and contact survival](figures/fig3_twelve_model_accuracy_light.pdf)\n"
+        "4. [Parity, repeatability and reconstruction](figures/fig4_parity_determinism_light.pdf)",
+    ])+"\n"
 
 
 def next_test(d):
-    failed = {k for k, row in d["verdicts"].items() if row["verdict"] == "FAIL"}
-    tests = []
-    if any(k.lower().startswith(("scratch", "r1_")) for k in failed):
-        tests.append(
-            "Use new independent sequence groups. Register the orientation and sheet controls before fitting. Measure true contacts at recruitment and after relaxation separately."
-        )
-    if any(k.startswith("a_") for k in failed):
-        tests.append(
-            "Compare the spectral blend and a zero-blend control on independent training folds. Keep the agreement criterion and record the RMSD at each checkpoint."
-        )
-    if any(k.startswith("d_") for k in failed):
-        tests.append(
-            "Compare the four D frames and the covariance shrinkage on a new training split. Keep the rank bound and the original score before any new test."
-        )
-    if any(k.startswith("R2_") for k in failed):
-        tests.append(
-            "Measure the angular and signed-volume residuals on a separate R2 training fold. Record bond error and proper RMSD together."
-        )
-    if failed & {
-        "step",
-        "peak",
-        "peak_early",
-        "slope_ms",
-        "slope_step_ms",
-        "forward_ms",
-        "forward_goal",
-        "forward_early",
-    }:
-        tests.append(
-            "Repeat the fixed-order sweep on an independent local run. Separate allocation, dispatch and arithmetic time."
-        )
-    if not tests:
-        tests.append(
-            "Replicate the grouped contact comparison on additional independent inputs. Use fixed thresholds and a larger number of observation groups."
-        )
-    return " ".join(tests)
+    keys = [k for k,v in d["verdicts"].items() if v["verdict"]=="FAIL" and v["section"]=="Primary"]
+    if any(k.startswith(("R1","Scratch")) for k in keys):
+        return ("In a separate study, resample complete training groups and keep the fold assignments fixed. "
+                "Measure the conditional change in proper rotation error and the transition from patch recruitment to "
+                "selected contacts for each number of rigid stems. Validate the sign rule and the patch closure on a new split.")
+    if any(k.startswith("A_") for k in keys):
+        return ("In a separate training study, compare identical initial weights with at least three decay transition times. "
+                "Measure the paired agreement and RMSD at 12 s intervals on the validation partition.")
+    if any(k.startswith("R2_") for k in keys):
+        return ("In a separate training study, compare the fitted edge lengths with order-specific torsion constraints. "
+                "Use the same validation molecules to measure both bond MAE and proper RMSD.")
+    if any(k.startswith("D_") for k in keys):
+        return ("In a separate study, compare the stress decrease with the spectral lower bound for each validation example. "
+                "Vary the relaxation coefficient under the original time limit.")
+    if any(k.startswith(("graph","training","forward","alpha","L_")) for k in keys):
+        return ("In a separate run, measure the memory and execution time of each transition between the two levels. "
+                "Compare 2,048 and 4,096 rows at the same clock and cache limit.")
+    return ("Test more than one independent planted word per order in a separate study. "
+            "Vary repeat density and cell occupancy. Check the genus, support recall, proper alignment and peak bytes independently.")
 
 
 def handoff(d):
-    e = d["execution"]
-    s = d["phase"]["summary"]
-    r = d["restore"]
-    headline = main_points(d)
-    failed = [v["condition"] for v in d["verdicts"].values() if v["verdict"] == "FAIL"]
-    lines = [
-        "# Θ-Net handoff",
-        AUTHOR,
+    return "\n\n".join([
+        "# Θ-Net v2 · Handoff",AUTHOR,
         "## Goal",
-        "Measure the spectral initialization, proper orientation, short-contact recovery and scaling under one frozen local protocol.",
+        "Test exact reversible state recovery, row-streamed differentiation, two-level matrix products and four-sheet "
+        "contact geometry under a fixed local memory ceiling. Compare the fitted model with the available frozen measurements.",
         "## Assumptions",
-        "The source archives and host signatures remain fixed. A uses unrestricted alignment. R1, R1-Scratch and R2 require proper rotations. "
-        "D compares unsquared errors and checks squared-distance bounds separately. The independent sampling unit for the sequence bootstrap is one observed input.",
-        "## Result",
-        *headline[3 : headline.index("## Registered decisions") - 2],
-        f"The qualification passed {s['tests']} tests. The largest output and gradient errors were {s['max_output']:.9g} and {s['max_gradient']:.9g}. "
-        f"{e['processes']} isolated processes completed. The replay changed {r['changed']} of {r['predictions']} predictions. "
-        f"The local schedule charged USD {e['charge_usd']:.2f}.",
-        "## Failed attempts and unresolved tests",
-        "The raw four-update transport exceeded capacity. The symmetric projection restored the bound. "
-        "An uncorrected thin QR exceeded its projection tolerance on MLX CPU. A polar correction removed the leading defect. "
-        "A common rounding exponent across four sheets changed a background coordinate. Separate exponents removed the dependence. "
-        "Subtraction of two mean costs lost precision in the orientation vote. Factoring each difference before the reduction restored parity.",
-        ("The failed registered conditions were " + ", ".join(failed) + ".")
-        if failed
-        else "All registered decision rows passed.",
+        "The inputs, sample counts, grouping convention and software versions are fixed. The rank certificate applies to "
+        "the specified factors. The linear storage and work bounds use fixed channel counts, bounded support and bounded cell occupancy. "
+        "The two-state sign decision uses only observable data and registered training controls.",
+        "## Result",*summary(d),section_counts(d),*limits(d),
+        "## Failed attempt",
+        "In the first qualification rehearsal, repeated-index accumulation in the Metal endpoint gradient changed repeat signatures. "
+        "One gather per leaf and a fixed reduction removed that source of variation. "
+        "The early development trials and their failures are described in `research.md`.",
         "## Evidence",
-        f"The [results](RESULTS_THETA.md), [derivations](MATHEMATICS_THETA.md), [development log](research.md), [measurements]({FILES}) and [inventory](RELEASE.sha256) give the complete record.",
-        "The source digest is `"
-        + d["lock"]["sha256"]
-        + "`. The release preserves the locked schedule. Do not select a new checkpoint with these test observations.",
-        "## Replay",
-        "```sh\n" + VERIFY + "\n```",
-        "## Next test",
-        next_test(d),
-    ]
-    for task in CHAINS:
-        rows = d["funnels"][task]["group"]
-        lines.extend(
-            ["## " + NAME(task) + " grouped stages", contact_rows([(k, rows[k]) for k in STAGES])]
-        )
-    return "\n\n".join(lines) + "\n"
+        f'The lock file is `{LOCK}`. The digest is `{d["lock"]["sha256"]}`. '
+        f'The tests are in `results/phase/`. The per-run records are in `results/locked/`. The checked tables are in `{FILE}`. '
+        'The mathematical claims and their limits are in `MATHEMATICS_THETA_V2.md`.',
+        "## Replay command","```sh\n"+VERIFY+"\n```",
+        "## Next test",next_test(d),
+    ])+"\n"
 
 
 def research(d):
-    from chronology import diagnostic
-
-    lines = diagnostic(d, table, f, pct)
-    lines.extend(
-        [
-            "## Enrollment and final interpretation",
-            "The full training archives supplied the prevalence intercepts. The same six operators acted in the matched configurations. "
-            "The tests separated mathematical identities, finite-precision checks and empirical forecasts. "
-            "The complete historical comparison uses the original budgets and the immutable snapshots.",
-            f"The enrollment digest is `{d['lock']['sha256']}`. "
-            f"The held-out schedule completed {d['execution']['processes']} jobs with USD {d['execution']['charge_usd']:.2f} remote spend. "
-            f"All {d['restore']['predictions']:,} restored predictions matched. "
-            "See [the main results](RESULTS_THETA.md) for all thresholds, per-seed scores, confidence intervals, source paths and exceptions.",
-            "## Remaining uncertainty",
-            next_test(d),
-            "A surrogate sign decision does not prove global recovery. Training-set optimization and finite validation reuse can induce a selection effect. "
-            "New validation data and additional groups are necessary to test stability across different input lengths.",
-            "## Replay",
-            "```sh\n" + VERIFY + "\n```",
-        ]
-    )
-    return "\n\n".join(lines) + "\n"
+    lines = [Path("protocol/notebook.md").read_text().rstrip(),
+             "## Final enrollment and observations",
+             f'The development inventory has {len(d["folds"])} records. The pre-run inventory was '
+             f'`{d["lock"]["sha256"]}`. It includes the mathematical specification, code, tests, '
+             'native libraries, development records, qualification results and protocol.',
+             *summary(d),section_counts(d),*limits(d),*evidence(d),
+             "## Development index",
+             "The following records are in `results/development/`. Each record contains its source digest, "
+             "run time stamp, host, partition and measured data. An exploratory trial is evidence for that state only. "
+             "The final test estimates use only the enrolled implementation.",
+             table(["Record","SHA-256"],(["`"+k+".json`","`"+r["sha256"]+"`"] for k,r in sorted(d["folds"].items()))),
+             "## Next test",next_test(d)]
+    return "\n\n".join(lines)+"\n"

@@ -18,7 +18,7 @@ def fingerprint():
             str(p) + digest(p)
             for p in sorted(
                 p
-                for d in ("src/theta", "scripts", "core")
+                for d in ("src/theta", "scripts", "core", "native")
                 for p in Path(d).rglob("*")
                 if p.suffix in (".py", ".cpp")
             )

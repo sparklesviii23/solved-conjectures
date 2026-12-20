@@ -6,7 +6,7 @@ import numpy as np
 from .ensemble import transport, AFFINITY
 from .ribbon import decompose, boundary_basis
 from .partition import inside
-from .teichmuller import decorate_and_weld
+from .teichmuller import augment, decorate_and_weld
 
 
 @dataclass
@@ -120,10 +120,21 @@ def receptors(x, graph):
 
 def propose(symbols, cfg):
     x = np.asarray(symbols, dtype=np.int32)
-    part = inside(x)
+    setting = cfg.short_partition if len(x)<=85 else cfg.medium_partition
+    if setting and len(x)<=512:
+        from .partition import WEIGHTS
+        wc,gc,wobble,init,stack=setting
+        weights=WEIGHTS.copy()
+        weights[0,3]=weights[3,0]=wc
+        weights[1,2]=weights[2,1]=gc
+        weights[2,3]=weights[3,2]=wobble
+        part=inside(x,weights,init,stack)
+    else:
+        part = inside(x)
     g = decompose(part.mates)
+    part,g,preferred = augment(part,g,x,cfg)
     cut = boundary_basis(part, g)
-    geometry = decorate_and_weld(g, x, cfg)
+    geometry = decorate_and_weld(g, x, cfg, preferred)
     l, r, mass = transport(x, part.open)
     dist = cut.distance[g.face[:, None], g.face[None, :]]
     separation = dist / (1.0 + len(part.pairs))

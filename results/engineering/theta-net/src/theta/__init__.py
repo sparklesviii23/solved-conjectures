@@ -2,3 +2,5 @@
 from omega.guards import install
 
 install()
+
+__version__ = "2.0.0"

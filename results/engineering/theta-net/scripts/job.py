@@ -34,7 +34,10 @@ def job(key, dev=None):
     if info(o)["device"] != "Apple M4 Pro":
         raise RuntimeError("Unexpected device")
     if key.startswith("scale_"):
-        rec = profile(o, int(key.split("_")[1]), frozen, dev is not None and dev < 1)
+        rec = profile(o, int(key.split("_")[1]), frozen, directory, dev is not None and dev < 1)
+    elif key.startswith("ribbon_"):
+        from local_scale import ribbon
+        rec = ribbon(o,int(key.split("_")[1]),frozen,directory,dev is not None and dev<1)
     else:
         task, name, seed = key.split("_")
         rec = train(o, task, name, int(seed), directory, frozen, dev)
@@ -51,7 +54,8 @@ def job(key, dev=None):
         end_ns=time.time_ns(),
         pid=os.getpid(),
         memory_limit=guards.LIMIT,
-        cache_cap=250000000 if key.startswith("scale_") else guards.CACHE,
+        stop_bytes=guards.STOP,
+        cache_cap=250000000 if key.startswith(("scale_","ribbon_")) else guards.CACHE,
         rss_peak=rss,
         combined_peak=guards.high_water,
         watch_seconds=guards.WATCH,

@@ -43,30 +43,36 @@ def rigid(o, x, y, proper):
     return o.xp.sqrt((diff * diff).sum(-1).mean() + 1.0e-6)
 
 
-def loss(o, b, out, y):
+def polarity_target(o, x, y, floor):
+    """Smooth sign of the normalized, centered cross covariance."""
+    from omega.geometry import cross
+    a=x-x.mean(0,keepdims=True)
+    b=y-y.mean(0,keepdims=True)
+    h=a.T@b/o.xp.sqrt((a*a).sum()*(b*b).sum()+1.e-12)
+    det=(h[0]*cross(o,h[1],h[2])).sum()
+    return det/o.xp.sqrt(det*det+floor*floor)
+
+
+def polarity_cost(o, b, out, y):
+    """Compare two proper fits. The discrete sheet choice has no derivative."""
+    active=o.float(b["coarse"][2]).sum()
+    far=o.float(active>0.)
+    sigma=b["signed_near"]+b["signed_far"]*b["angle_weight"]*far
+    sign=out["polarity"]/sigma
+    first=polarity_target(o,b["initial"],y,b["signed_floor"])
+    second=polarity_target(o,b["other"],y,b["signed_floor"])
+    z=o.stop(.5*(first-second))
+    return o.xp.sqrt(1.+sign*sign)-z*sign
+
+
+def loss(o, b, out, y, tile_rows=4096):
     xp = o.xp
     task = b["task"]
     length = LENGTH[task]
     x = out["X"]
     if len(x) > 512:
-        from .sheaf import support
-        from .model import channels
-
-        s = support(o, b)
-
-        def sparse(z):
-            diff = z[:, None, :] - channels(o, s, z)
-            return xp.sqrt((diff * diff).sum(-1) + 1.0e-6)
-
-        mask = o.float(b["keep"])
-        d = sparse(y)
-        r = sparse(x)
-        shape = weighted(xp.sqrt(((d - out["d0"]) / length) ** 2 + 0.04), mask)
-        err = weighted(xp.sqrt(((d - r) / length) ** 2 + 0.04), mask)
-        contact = o.float(d < 8.0)
-        prob = out["P"]
-        binary = -weighted(contact * xp.log(prob) + (1.0 - contact) * xp.log1p(-prob), mask)
-        return 0.25 * shape + 0.13 * err + 0.67 * rigid(o, x, y, False) / length + 0.24 * binary
+        from .geometry_rows import objective
+        return objective(o,b,out,y,length,tile_rows)
     d = distances(o, y)
     pred = distances(o, x)
     valid = 1.0 - o.eye(len(x))
@@ -82,7 +88,13 @@ def loss(o, b, out, y):
 
         return 6.0 * rel(pred, d) + 0.75 * rel(pred * pred, d * d) + 0.32 * metric
     discrepancy = weighted(smooth((pred - d) / length), valid)
-    bond = weighted(smooth((pred - d) / length), o.float(b["bond"]))
+    if task=="A" and b.get("bond_softening",0.):
+        # The chord derivative remains bounded near a coincident pair.
+        e = b["bond_softening"]**2
+        residual = xp.sqrt(pred*pred+e)-xp.sqrt(d*d+e)
+    else:
+        residual = pred-d
+    bond = weighted(smooth(residual / length),o.float(b["bond"]))
     idx = o.ids(len(x))
     far = o.float(idx[None, :] - idx[:, None] >= 12)
     hit = o.float(d < 8.0)
@@ -113,6 +125,9 @@ def loss(o, b, out, y):
             )
 
         detection = balanced(far) + 0.25 * balanced(o.float(b["active"]))
+        order_loss=0.
+        if b.get("signed_weight",0.)>0.:
+            order_loss=b["signed_weight"]*polarity_cost(o,b,out,y)
         return (
             0.36 * metric
             + 0.36 * discrepancy
@@ -123,6 +138,7 @@ def loss(o, b, out, y):
             + 0.45 * logloss
             + 0.55 * detection
             + 0.15 * orientation
+            + order_loss
         )
     if task == "R2":
         return (
@@ -134,7 +150,7 @@ def loss(o, b, out, y):
             + 2.1 * weighted(smooth(2.0 * (out["d0"] - d) / length), o.float(b["bond"]))
         )
     return (
-        0.25 * metric
+        b.get("metric_weight",.25) * metric
         + 0.13 * discrepancy
         + 0.67 * rigidity
         + 0.3 * bond

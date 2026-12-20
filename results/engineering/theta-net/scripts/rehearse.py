@@ -9,13 +9,14 @@ from pathlib import Path
 import sys, subprocess, json
 from seal import LOCK
 from inputs import dataset, read, SETS
-from records import verify_trial, receipt, scale_row, log_text
+from records import verify_trial, receipt, scale_row, log_text, check_prediction, ribbon_row
 from register import CRITERIA, THETA
 from evidence import require
 from negatives import audit
 from pilots import begin, record
 
 ROOT = Path(".cache/checks")
+SYSTEMS = ("scale_256","ribbon_512","ribbon_1024")
 
 
 def verify_rows():
@@ -32,10 +33,13 @@ def verify_rows():
         summary = verify_trial(row, key, opts, dataset(task), folder, "val")
         results[task] = dict(summary=summary, trace=row["trace"], time_ns=row["training_ns"])
         print(task, summary.get("rmsd", summary.get("dist")), summary.get("agreement"), flush=True)
-    s = read(ROOT / "scale_256/result.json")
-    receipt(s, "scale_256", None, opts, 0)
-    log_text(s)
-    results["scale_256"] = scale_row(s, "scale_256", opts)
+    for key in SYSTEMS:
+        s = read(ROOT/key/"result.json")
+        receipt(s,key,None,opts,0)
+        log_text(s)
+        arrays = check_prediction(s,ROOT/key)
+        results[key] = (scale_row(s,key,opts) if key.startswith("scale_") else
+                        ribbon_row(s,key,opts,arrays))
     return results
 
 
@@ -43,15 +47,15 @@ def run(name, phase, seconds):
     require(not LOCK.exists())
     env = environment()
     restore = {}
-    for task in [*SETS, "scale"]:
-        key = task + "_" + THETA + "_0" if task != "scale" else "scale_256"
+    for task in [*SETS,*SYSTEMS]:
+        key = task + "_" + THETA + "_0" if task in SETS else task
         file = ROOT / key / "result.json"
         if not file.exists():
             budget = seconds if task in ("R1", "Scratch") else 3
             subprocess.run(
                 [str(PYTHON), "-B", "scripts/job.py", key, str(budget)], env=env, check=True
             )
-        if task != "scale":
+        if key in SYSTEMS or task in SETS:
             data = subprocess.check_output(
                 [str(PYTHON), "-B", "scripts/replay.py", "--dev", key], env=env, text=True
             )

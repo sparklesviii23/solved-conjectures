@@ -55,7 +55,7 @@ def check(o, task, ex, w, prior):
     )
 
 
-def scramble(o):
+def scramble(o, extended=False):
     w = o.convert(initialize(0))
     log = {}
     for task in SETS:
@@ -70,5 +70,11 @@ def scramble(o):
             ex = make(600)
             ex["X"] = np.zeros((600, 3), np.float32)
             rows = [ordered[0], ordered[-1], ex]
+        if extended and task in ("R1","Scratch"):
+            from words import planted
+            for n in ((301,600) if task=="R1" else (512,)):
+                ex = planted(n)
+                ex["X"] = np.arange(3*n,dtype=np.float32).reshape(n,3)
+                rows.append(ex)
         log[task] = [check(o, task, e, w, bias) for e in rows]
     return log

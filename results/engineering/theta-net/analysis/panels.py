@@ -1,13 +1,14 @@
 # (c) 2026 Vlad-Andrei Pomirleanu
 """DeepMind-style publication panels with strict bounding-box overlap verification."""
 
-import os, math
+import math
+import os
 from pathlib import Path
 
 os.environ.setdefault("MPLBACKEND", "Agg")
-import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.patches import FancyBboxPatch, Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator, NullLocator
 
@@ -27,34 +28,24 @@ COLORS = {
     "Omega2-Net": "#06B6D4",
     "Xi-Net": "#C47D4E",
     "Sigma-Net": "#607D94",
-    "Theta-Net": "#2D8CFF",
+    "Theta-Net": "#FF6B35",
+    "Theta-Net v2": "#1A73E8",
 }
 NAMES = {k: k for k in COLORS} | {
     "Omega-Net": "Ω-Net",
     "Omega2-Net": "Ω²-Net",
     "Xi-Net": "Ξ-Net",
     "Sigma-Net": "Σ-Net",
-    "Theta-Net": "Θ-Net",
-}
-ABBR = {
-    "KBC-Net": "KBC-Net",
-    "BMH-Net": "BMH-Net",
-    "Omega-Net": "Ω-Net",
-    "Omega2-Net": "Ω²-Net",
-    "Xi-Net": "Ξ-Net",
-    "Sigma-Net": "Σ-Net",
-    "Theta-Net": "Θ-Net",
-    "GMT-v1": "GMT-v1",
-    "Pairmixer": "Pairmixer",
-    "Dense": "Dense",
-    "EGNN": "EGNN",
+    "Theta-Net": "Θ-Net v1",
+    "Theta-Net v2": "Θ-Net v2",
 }
 SHORT = {
     "Dense": "Dense",
     "Pairmixer": "Pairmix.",
     "Omega-Net": "Ω-Net",
     "Sigma-Net": "Σ-Net",
-    "Theta-Net": "Θ-Net",
+    "Theta-Net": "Θ-v1",
+    "Theta-Net v2": "Θ-v2",
 }
 
 mpl.rcParams.update(
@@ -83,7 +74,16 @@ def duration(x):
     return fmt(x, 1) + " ms" if x < 1000 else fmt(x / 1000, 2) + " s"
 
 
-def spread(ys, gap, low=0.03, high=0.97):
+def order_str(n):
+    n = int(round(n))
+    if n < 1024:
+        return str(n)
+    if n % 1024 == 0:
+        return f"{n // 1024}k"
+    return f"{n:,}"
+
+
+def spread(ys, gap, low=0.02, high=0.98):
     p = np.asarray(ys, dtype=float)
     order = np.argsort(p, kind="stable")
     if len(ys) < 2:
@@ -105,19 +105,35 @@ def spread(ys, gap, low=0.03, high=0.97):
 
 
 class Figure:
-    def __init__(self, slug, theme, folder, title, subtitle, sources, footnote, size=(19.0, 12.6)):
+    def __init__(self, slug, theme, folder, title, subtitle, sources, footnote, size=(19.2, 12.6), num=1):
         self.slug = slug
         self.theme = theme
         self.folder = Path(folder)
         self.bg, self.ink, self.muted, self.grid, self.spine, self.floor = THEMES[theme]
+        self.primary = "#4DA3FF" if theme == "dark" else "#1A73E8"
+        self.v1_col = "#FF8559" if theme == "dark" else "#EA580C"
+        self.teal = "#2DD4BF" if theme == "dark" else "#00897B"
         self.fig = plt.figure(figsize=size, facecolor=self.bg)
         self.texts = []
-        self.title(0.032, 0.968, title, 15.6, True)
-        self.title(0.032, 0.933, subtitle, 10.0, color=self.muted)
-        self.title(0.032, 0.050, footnote, 8.7, color=self.muted)
+        self.title(0.032, 0.982, f"Θ-Net v2   ·   APPLE M4 PRO / FP32", 8.8, True, color=self.primary)
+        self.title(0.968, 0.982, f"PLATE  {num:02d} / 04", 8.8, True, color=self.muted, ha="right")
+        self.title(0.032, 0.955, title, 15.8, True)
+        self.title(0.032, 0.920, subtitle, 9.8, color=self.muted)
+        self.title(0.032, 0.048, footnote, 8.6, color=self.muted)
         self.title(
-            0.032, 0.026, "Sources:  " + "   ·   ".join(sources), 8.3, color=self.muted
+            0.032,
+            0.024,
+            "Sources:  " + "   ·   ".join(sources) + f"   ·   {AUTHOR}",
+            8.2,
+            color=self.muted,
         )
+
+    def color_of(self, name):
+        if name == "Theta-Net v2":
+            return self.primary
+        if name == "Theta-Net":
+            return self.v1_col
+        return COLORS.get(name, name)
 
     def title(self, x, y, label, size, bold=False, color=None, **kw):
         t = self.fig.text(
@@ -135,13 +151,11 @@ class Figure:
 
     def axis(self, box, title, grid_axis="y"):
         ax = self.fig.add_axes(box, facecolor=self.bg)
-        self.title(box[0], box[1] + box[3] + 0.027, title, 11.0, True)
-        ax.tick_params(which="both", length=0, pad=5, colors=self.muted, labelsize=8.7)
+        self.title(box[0], box[1] + box[3] + 0.026, title, 10.9, True)
+        ax.tick_params(which="both", length=0, pad=5, colors=self.muted, labelsize=8.6)
         for k, v in ax.spines.items():
             if grid_axis == "x":
                 v.set_visible(k == "left")
-            elif grid_axis == "both":
-                v.set_visible(k == "bottom")
             else:
                 v.set_visible(k == "bottom")
             v.set_linewidth(0.85)
@@ -149,7 +163,7 @@ class Figure:
         ax.set_axisbelow(True)
         if grid_axis == "both":
             ax.grid(axis="both", color=self.grid, lw=0.7)
-        else:
+        elif grid_axis in ("x", "y"):
             ax.grid(axis=grid_axis, color=self.grid, lw=0.75)
         ax.xaxis.set_minor_locator(NullLocator())
         ax.yaxis.set_minor_locator(NullLocator())
@@ -161,7 +175,7 @@ class Figure:
         xunit = ax.bbox.width / (ax.get_xlim()[1] - ax.get_xlim()[0])
         yunit = ax.bbox.height / (ax.get_ylim()[1] - ax.get_ylim()[0])
         height = y - base
-        radius = min(0.135, 0.42 * height * yunit / xunit)
+        radius = min(0.125, 0.40 * height * yunit / xunit)
         aspect = xunit / yunit
         cap = aspect * radius
         patch = FancyBboxPatch(
@@ -178,78 +192,50 @@ class Figure:
         patch.set_clip_path(Rectangle((i - width / 2, base), width, height, transform=ax.transData))
         ax.add_patch(patch)
 
-    def add_hbar(self, ax, i, x, color, base=0.0, height=0.60):
-        if not x > base:
-            return
-        ax.barh(
-            i,
-            x - base,
-            left=base,
-            height=height,
-            color=color,
-            edgecolor="none",
-            zorder=2,
-        )
-
-    def bars(
-        self,
-        ax,
-        series,
-        nd=3,
-        rule=None,
-        percent=False,
-        showdots=True,
-        labels=SHORT,
-        ymin=0.0,
-    ):
+    def bars(self, ax, series, nd=3, rule=None, percent=False, showdots=True, labels=SHORT, ymin=0.0, fontsize=8.0):
         allvals = [float(v) for _, vlist, _ in series for v in vlist if v is not None]
         high = max([ymin + 1e-6, *allvals, rule or ymin])
         span = high - ymin
-        cap = ymin + 1.33 * span if span > 0 else ymin + 1.0
+        cap = ymin + 1.35 * span if span > 0 else ymin + 1.0
         ax.set_ylim(ymin, cap)
         ax.set_xlim(-0.58, len(series) - 0.42)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4, min_n_ticks=3))
-        ax.yaxis.set_major_formatter(
-            FuncFormatter(lambda x, _: fmt(x, 4) + ("%" if percent else ""))
-        )
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: fmt(x, 4) + ("%" if percent else "")))
         if percent:
             ticks = MaxNLocator(nbins=4, min_n_ticks=3).tick_values(ymin, min(cap, 100.0))
-            ax.yaxis.set_major_locator(
-                FixedLocator([q for q in ticks if ymin <= q <= min(cap, 100.0)])
-            )
+            ax.yaxis.set_major_locator(FixedLocator([q for q in ticks if ymin <= q <= min(cap, 100.0)]))
         if rule is not None:
             ax.axhline(rule, color=self.floor, linestyle=(0, (4, 3)), lw=1.0, zorder=1)
-        ax.set_xticks(
-            np.arange(len(series)), labels=[labels.get(k, k) for k, _, _ in series], fontsize=8.3
-        )
+        ax.set_xticks(np.arange(len(series)), labels=[labels.get(k, k) for k, _, _ in series], fontsize=fontsize)
         for tick, (key, _, color) in zip(ax.get_xticklabels(), series, strict=True):
-            if color == "Theta-Net" or key == "Theta-Net":
+            if color == "Theta-Net v2" or key == "Theta-Net v2":
                 tick.set_color(self.ink)
                 tick.set_weight("bold")
         for i, (category, raw, key) in enumerate(series):
             vals = [float(v) for v in raw if v is not None]
             top = max(vals, default=ymin)
             value = float(np.mean(vals)) if vals else ymin
-            self.add_bar(ax, i, value, COLORS.get(key, key), base=ymin)
+            self.add_bar(ax, i, value, self.color_of(key), base=ymin)
             if vals and showdots:
-                dx = np.linspace(-0.14, 0.14, len(vals)) if len(vals) > 1 else np.zeros(1)
+                dx = np.linspace(-0.13, 0.13, len(vals)) if len(vals) > 1 else np.zeros(1)
                 ax.scatter(
                     i + dx,
                     vals,
-                    s=19,
+                    s=17,
                     color=self.ink,
                     edgecolor=self.bg,
-                    linewidth=0.85,
-                    alpha=0.80,
+                    linewidth=0.8,
+                    alpha=0.82,
                     clip_on=False,
                     zorder=4,
                 )
-            offset = 7.0 if showdots else 4.8
+            offset = (6.5 + (6.0 if (i % 2 == 1 and fontsize < 7.6) else 0.0)) if showdots else 4.5
             if rule is not None and rule > top:
                 delta = (rule - top) * ax.bbox.height / (cap - ymin) * 72 / self.fig.dpi
-                if delta < 16:
+                if delta < 15:
                     offset = max(offset, delta + 3.0)
             label = (f"{value:.{nd}f}" + ("%" if percent else "")) if vals else "—"
+            is_v2 = key == "Theta-Net v2" or category == "Theta-Net v2"
             t = ax.annotate(
                 label,
                 (i, top),
@@ -257,137 +243,13 @@ class Figure:
                 textcoords="offset points",
                 va="bottom",
                 ha="center",
-                fontsize=8.3,
-                bbox=dict(facecolor=self.bg, edgecolor="none", pad=0.45),
-                fontweight="bold" if (key == "Theta-Net" or category == "Theta-Net") else "normal",
+                fontsize=fontsize,
+                bbox=dict(facecolor=self.bg, edgecolor="none", pad=0.25),
+                fontweight="bold" if is_v2 else "normal",
                 color=self.ink if vals else self.muted,
                 clip_on=False,
             )
             self.texts.append(t)
-
-    def lines(self, ax, series, key, maximum, show_limits=True, extra_series=()):
-        memory = key.endswith("bytes")
-        ax.set_xscale("log", base=2)
-        ax.set_yscale("log", base=10)
-        ax.set_xlim(220, maximum * 1.15)
-        right_markers = []
-        early_markers = []
-        for name in COLORS:
-            rows = series.get(name, {})
-            data = sorted(
-                (int(n), r[key] / (1e9 if memory else 1.0))
-                for n, r in rows.items()
-                if r.get(key) and r[key] > 0 and 256 <= int(n) <= maximum
-            )
-            if not data:
-                continue
-            u, v = zip(*data)
-            is_theta = name == "Theta-Net"
-            ax.plot(
-                u,
-                v,
-                color=COLORS[name],
-                lw=2.7 if is_theta else 1.9,
-                marker="o",
-                ms=6.4 if is_theta else 5.2,
-                mec=self.bg,
-                mew=1.35,
-                alpha=1.0 if is_theta or u[-1] < maximum else 0.90,
-                zorder=6 if is_theta else (4 if u[-1] < maximum else 3),
-            )
-            if u[-1] == maximum:
-                right_markers.append((NAMES[name], u[-1], v[-1], COLORS[name], is_theta))
-            elif show_limits:
-                ax.scatter(
-                    [u[-1]],
-                    [v[-1]],
-                    marker="X",
-                    s=54,
-                    color=COLORS[name],
-                    edgecolors=self.bg,
-                    linewidths=0.9,
-                    zorder=7,
-                )
-                early_markers.append((NAMES[name], u[-1], v[-1], COLORS[name]))
-        for label_name, u, v, col, dashed in extra_series:
-            ax.plot(
-                u,
-                v,
-                color=col,
-                lw=2.0,
-                ls=(0, (4, 2.5)) if dashed else "-",
-                marker="o",
-                ms=5.2,
-                mfc=self.bg,
-                mec=col,
-                mew=1.4,
-                zorder=5,
-            )
-            right_markers.append((label_name, u[-1], v[-1], col, True))
-
-        ax.margins(y=0.14)
-        ax.set_xticks([256, 1024, 4096, 16384, maximum])
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda n, _: f"{n:,.0f}"))
-        ax.xaxis.set_minor_locator(NullLocator())
-        ax.yaxis.set_minor_locator(NullLocator())
-        ax.tick_params(axis="x", labelsize=8.3)
-        ax.set_xlabel("Graph order N", color=self.muted, fontsize=8.8, labelpad=6)
-        lo, hi = ax.get_ylim()
-        p = np.arange(math.floor(math.log10(lo)), math.ceil(math.log10(hi)) + 1)
-        ticks = [10.0**q for q in p if lo <= 10.0**q <= hi]
-        if len(ticks) < 3:
-            ticks = sorted(x for q in p for x in (10.0**q, 3.0 * 10.0**q) if lo <= x <= hi)
-        ax.yaxis.set_major_locator(FixedLocator(ticks))
-        ax.yaxis.set_major_formatter(
-            FuncFormatter(lambda x, _: fmt(x, 3) + " GB" if memory else duration(x))
-        )
-
-        # Annotate right-edge curves in right gutter
-        xy = [
-            ax.transAxes.inverted().transform(ax.transData.transform((x, y)))
-            for _, x, y, _, _ in right_markers
-        ]
-        levels = spread([q[1] for q in xy], 13.5 * self.fig.dpi / (72 * ax.bbox.height))
-        for (label_name, _, val, col, bold), (x, y), level in zip(
-            right_markers, xy, levels, strict=True
-        ):
-            ax.plot(
-                [x, 1.012, 1.038],
-                [y, level, level],
-                color=self.floor,
-                lw=0.65,
-                alpha=0.85,
-                clip_on=False,
-                transform=ax.transAxes,
-                zorder=1,
-            )
-            ax.scatter(
-                [1.052],
-                [level],
-                s=22,
-                marker="s",
-                color=col,
-                edgecolors="none",
-                transform=ax.transAxes,
-                clip_on=False,
-                zorder=4,
-            )
-            val_str = f"{val:.2f} GB" if memory else duration(val)
-            text = ax.text(
-                1.070,
-                level,
-                f"{label_name}  {val_str}",
-                ha="left",
-                va="center",
-                color=self.ink if bold else self.muted,
-                fontsize=8.1,
-                weight="bold" if bold else "normal",
-                clip_on=False,
-                transform=ax.transAxes,
-            )
-            self.texts.append(text)
-
-        return early_markers
 
     def save(self):
         self.fig.canvas.draw()

@@ -46,6 +46,8 @@ def identity(left, right, original=False):
 
 
 def archived(task):
+    from seal import verify
+    verify()
     p = Path("core/protocol") / ("pdb_rna_splits.json" if task == "R1" else "mol3d_splits.json")
     reg = read("protocol/public.json")["splits"][task]
     require(digest(p) == reg["sha256"])
@@ -134,6 +136,8 @@ def metadata():
 
 
 def replay():
+    from seal import verify
+    verify()
     out = metadata()
     out["parts"] = {}
     for task in SETS:

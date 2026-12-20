@@ -35,7 +35,7 @@ def step(count=1):
     )
 
 
-def junctions(g, max_gap=1, min_short=2, min_long=3):
+def junctions(g, max_gap=1, min_short=2, min_long=3, bulges=False):
     n = len(g.body)
     minimum = min_short if n <= 75 else min_long
     exits = {}
@@ -50,7 +50,11 @@ def junctions(g, max_gap=1, min_short=2, min_long=3):
         entries[int(v)] = (k, 1, int(u))
         exits[int(u)] = (k, 1, int(v))
     candidates = []
-    for i, (a, side, u) in exits.items():
+    outer = next((f for f,row in enumerate(g.boundary) if n in row),-1)
+    for i in range(n):
+        if i not in exits:
+            continue
+        a,side,u = exits[i]
         for gap in range(1, max_gap + 1):
             j = i + gap
             if j not in entries:
@@ -62,27 +66,39 @@ def junctions(g, max_gap=1, min_short=2, min_long=3):
                 continue
             face = g.face[j]
             # Both termini must enter the same open junction boundary.
-            if g.degree[face] < 3 and n not in g.boundary[face]:
+            asymmetric = bulges and g.degree[face] == 2 and g.branch[face]
+            if g.degree[face] < 3 and face!=outer and not asymmetric:
                 continue
             candidates.append(Seam((i, j), tuple(sorted((u, v))), ((a, side), (b, end)), gap))
-    return sorted(
-        candidates, key=lambda s: (s.gap, -sum(len(g.stacks[k]) for k, _ in s.ends), s.strand)
-    )
+    if not candidates:
+        return []
+    # The input order already resolves ties by strand. The gap bound is two.
+    answer = []
+    for gap in range(1,max_gap+1):
+        lengths = {}
+        for seam in candidates:
+            if seam.gap==gap:
+                extent = sum(len(g.stacks[k]) for k,_ in seam.ends)
+                lengths.setdefault(extent,[]).append(seam)
+        for k in range(max(lengths,default=0),0,-1):
+            if k in lengths:
+                answer.extend(lengths[k])
+    return answer
 
 
 def weld(stacks, candidates):
-    """Select an acyclic matching of ends. Reverse and exchange both strands together."""
+    """Match open ends. Each acyclic component is a path with two free ends."""
     links = {}
-    component = list(range(len(stacks)))
+    opposite = {(k,t):(k,1-t) for k in range(len(stacks)) for t in (0,1)}
     kept = []
     for seam in candidates:
         a, b = seam.ends
-        old, new = component[a[0]], component[b[0]]
-        if a in links or b in links or old == new:
+        if a in links or b in links or opposite[a]==b:
             continue
+        left,right = opposite[a],opposite[b]
+        opposite[left],opposite[right] = right,left
         links[a] = b
         links[b] = a
-        component = [new if x == old else x for x in component]
         kept.append(seam)
     seen = set()
     bodies = []
@@ -165,8 +181,62 @@ def decorate(g, symbols, weight=4.2, shear=0.42):
     return tuple(edges), np.asarray(lengths), marks
 
 
-def decorate_and_weld(g, x, cfg):
-    choices = junctions(g, cfg.bridge, cfg.short_stack, cfg.long_stack) if cfg.coaxial else ()
+def seam_candidates(g, cfg):
+    short = len(g.body) <= 85
+    gap = cfg.bridge if short else cfg.medium_bridge
+    bulges = cfg.bulges if short else cfg.medium_bulges
+    return junctions(g, gap, cfg.short_stack, cfg.long_stack, bulges) if cfg.coaxial else ()
+
+
+def augment(part, g, x, cfg):
+    """Complete a planar scaffold with supported pairs at two free stem ends."""
+    from dataclasses import replace
+    from .partition import WEIGHTS, inside
+    from .ribbon import decompose
+    setting = cfg.short_completion if len(x) <= 85 else cfg.medium_completion
+    if not cfg.coaxial or not setting or len(x) > 512:
+        return part, g, None
+    wobble, stack, bound = setting[:3]
+    mean = setting[3] if len(setting)>3 else 0.
+    w = WEIGHTS.copy()
+    w[2,3] = w[3,2] = wobble
+    other = decompose(inside(x,w,stack=stack).mates)
+    original, _ = weld(g.stacks,seam_candidates(g,cfg))
+    selected = [z.opposite for z in original]
+    preferred = None
+    for z in junctions(other,2,2,2,True):
+        if z.opposite in selected:
+            continue
+        rungs = []
+        for body,end in z.ends:
+            row = other.stacks[body]
+            rungs.extend(row[-2:] if end else row[:2])
+        i,j = np.array(rungs,dtype=np.int32).T
+        mass = part.entries(i,j)
+        if np.min(mass)<bound or np.mean(mass)<mean:
+            continue
+        mates = part.mates.copy()
+        if np.any((mates[i]>=0)&(mates[i]!=j)) or np.any((mates[j]>=0)&(mates[j]!=i)):
+            continue
+        mates[i],mates[j] = j,i
+        trial = decompose(mates)
+        if trial.genus:
+            continue
+        by_pair = {edge.opposite:edge for edge in junctions(trial,2,2,2,True)}
+        target = selected + [z.opposite]
+        if not all(p in by_pair for p in target):
+            continue
+        seams,_ = weld(trial.stacks,[by_pair[p] for p in target])
+        if [edge.opposite for edge in seams]!=target:
+            continue
+        # The posterior and partition function still describe the primary ensemble.
+        part = replace(part,mates=mates)
+        g,preferred,selected = trial,seams,target
+    return part,g,preferred
+
+
+def decorate_and_weld(g, x, cfg, preferred=None):
+    choices = seam_candidates(g,cfg) if preferred is None else preferred
     seams, cylinders = weld(g.stacks, choices)
     edges, h, dec = decorate(g, x, cfg.lam_weight, cfg.shear)
     if not cfg.lamination:
@@ -187,10 +257,10 @@ def metric_graph(n, part, geometry):
     return shortest_path(csr_matrix(a + a.T), method="D", directed=False)
 
 
-def apply_metric(d, stiffness, geom):
+def apply_metric(d, stiffness, geom, shape=()):
     for row in geom.cylinders:
         ix = row.ravel()
-        ideal = screw(len(row)).reshape(-1, 3)
+        ideal = screw(len(row),shape).reshape(-1, 3)
         mask = np.ix_(ix, ix)
         d[mask] = cdist(ideal, ideal)
     for seam in geom.seams:

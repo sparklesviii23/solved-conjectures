@@ -14,16 +14,12 @@ HEIGHT = -7.095760346157815
 PITCH = 2.8
 
 
-def screw(length):
+def screw(length,shape=()):
+    r,t,phase,height,pitch = shape or (RADIUS,TWIST,PHASE,HEIGHT,PITCH)
     q = np.arange(length)
-
-    def curve(theta, h):
-        return np.stack(
-            (RADIUS * np.cos(q * TWIST + theta), RADIUS * np.sin(q * TWIST + theta), PITCH * q + h),
-            1,
-        )
-
-    return np.stack((curve(0, 0), curve(PHASE, HEIGHT)), 1)
+    def curve(theta,h):
+        return np.stack((r*np.cos(q*t+theta),r*np.sin(q*t+theta),pitch*q+h),1)
+    return np.stack((curve(0,0),curve(phase,height)),1)
 
 
 def proper(template, anchors):
@@ -49,13 +45,27 @@ def metric_seed(d):
     return polarity(q[:, ::-1]) * np.sqrt(np.maximum(w[::-1], 1.0e-4))
 
 
-def observation_metric(modes):
+def spectral_columns(n,s):
+    """Normalized invariants of the ten measured eigenvalues."""
+    x=(s-.09)*10./n-1.
+    z=x-x.mean()
+    c=np.full_like(x,x.mean())
+    h=np.full_like(x,n/(n+208.))
+    r=np.linspace(-1.,1.,10,dtype=x.dtype)
+    return np.stack((np.ones_like(s),x,h*x,c,h*c,h,r,r*h,z*z,(z*z)*h,x*x,x*x*h),-1)
+
+
+def observation_metric(modes,rule=()):
     n = len(modes)
     z = modes.reshape(n, -1).astype(float) / 2
     s, q = eigh(z @ z.T, subset_by_index=(n - 10, n - 1))
     # Pool the projected covariance with its isotropic ten-dimensional mean.
     h = n / (n + 208.0)
-    scale = np.sqrt(np.maximum((1 - h) * (s - 0.09) + h * n / 10, 1.0e-5))
+    if rule:
+        eigenvalues=(1.+spectral_columns(n,s)@np.asarray(rule))*n/10.
+    else:
+        eigenvalues=(1.-h)*(s-.09)+h*n/10.
+    scale = np.sqrt(np.maximum(eigenvalues, 1.0e-5))
     y = 2.5 * np.sqrt(10) * q * scale
     y -= y.mean(0)
     radius = np.linalg.norm(y, axis=1, keepdims=True)
@@ -68,6 +78,23 @@ def observation_metric(modes):
             a *= radius / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1.0e-10)
         starts.append(a - a.mean(0))
     return cdist(y, y), np.stack(starts)
+
+
+def prepare_stress(prior,starts,cfg):
+    """Advance the observed metric with a fixed momentum before the fitted steps."""
+    if cfg.stress_start==0:
+        return starts
+    x = np.ascontiguousarray(starts,"f")
+    d = np.ascontiguousarray(prior,"f")
+    m = np.zeros_like(x)
+    for _ in range(cfg.stress_start):
+        r = (x*x).sum(-1,keepdims=True)
+        squared = r+r.swapaxes(-1,-2)-2.*(x@x.swapaxes(-1,-2))
+        a = d/np.sqrt(np.maximum(squared,1.e-6))
+        nxt = (a.sum(-1,keepdims=True)*x-a@x)/len(d)
+        m = cfg.stress_momentum*m + (nxt-x)
+        x = x+m
+    return x
 
 
 def covariance(x, links, bridges, tension=2.4, ridge=0.02, pull=0.15):
@@ -152,16 +179,16 @@ def ribbon_metric(v, path, gap, asymmetric=True):
     return prior, strength
 
 
-def fit_stacks(z, stacks):
+def fit_stacks(z, stacks, shape=()):
     out = z.copy()
     for row in stacks:
         ids = row.reshape(-1)
         if len(ids) >= 4:
-            out[ids] = proper(screw(len(row)).reshape(-1, 3), z[ids])
+            out[ids] = proper(screw(len(row),shape).reshape(-1, 3), z[ids])
     return out
 
 
-def project_metric(d, bond, local, stacks=None, rounds=10, minimum=3.6, seed=None):
+def project_metric(d, bond, local, stacks=None, rounds=10, minimum=3.6, seed=None, shape=()):
     """Majorization on the initial metric, followed by proper body alignment."""
     n = len(d)
     y = metric_seed(d) if seed is None else seed.copy()
@@ -171,14 +198,14 @@ def project_metric(d, bond, local, stacks=None, rounds=10, minimum=3.6, seed=Non
     t = solve(system, np.eye(n), assume_a="pos")
     for _ in range(rounds):
         if stacks:
-            y = fit_stacks(y, stacks)
+            y = fit_stacks(y,stacks,shape)
         r = np.maximum(cdist(y, y), 0.01)
         a = w * (d / r - 1) + 0.12 * np.maximum(minimum / r - 1, 0) * (~bond)
         np.fill_diagonal(a, 0)
         reaction = a.sum(1)[:, None] * y - a @ y
         y += t @ reaction
         y -= y.mean(0)
-    return fit_stacks(y, stacks) if stacks else y
+    return fit_stacks(y,stacks,shape) if stacks else y
 
 
 def preconditioner(n, chain, couplings, lam, mu):

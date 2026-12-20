@@ -7,7 +7,7 @@ from scipy.spatial.distance import cdist
 from evaluation import control, contact_table
 
 STAGES = ("proposals", "live", "plaques", "reached", "final")
-EXTRA = ("imposed", "coaxial", "via_plaques")
+EXTRA = ("imposed", "coaxial", "via_plaques","via_weld")
 ALL = STAGES + EXTRA
 
 
@@ -61,6 +61,7 @@ def masks(row):
     a["final"] = np.triu(cdist(coord, coord) < 8.0, 12)
     a["reached"] = a["final"] & a["imposed"]
     a["via_plaques"] = a["final"] & a["plaques"]
+    a["via_weld"] = a["final"] & a["coaxial"]
     return a
 
 
