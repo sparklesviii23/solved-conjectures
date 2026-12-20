@@ -1,4 +1,4 @@
-# The binomial gcd bound after division by one prime
+# The binomial gcd bound under division and multiplication
 
 For a composite integer $m$ put
 
@@ -31,13 +31,15 @@ $$
 
 In particular, for every fixed $\epsilon>0$ there are fewer than $L^\epsilon$ exceptional denominators for large $n$. Indeed, an integer of polynomial size in $L$ has $L^{o(1)}$ divisors. Outside this set the bound holds simultaneously for all the indicated numerators, even when the numerator is chosen after the denominator.
 
-**Limit of both results.** The denominator $1$ may be exceptional. These theorems do not prove or disprove the pointwise estimate in part (iii).
+**Two further results.** Section 5 treats a set of rows obtained by independently including or omitting each of a list of rational multipliers. Section 6 gives a quantitative bound for the fraction of failures along a geometric progression.
+
+**Scope.** The denominator $1$ may be exceptional. These results do not prove or disprove the pointwise estimate in part (iii).
 
 ### Proof plan
 
 For each failing row, a previous digit result supplies a small residue at almost every sufficiently large prime divisor. Group the rows for which this occurs at the same digit position. Each prime then gives a vector of small integers. Modulo a power of that prime the vector is a scalar multiple of a fixed rational vector.
 
-Section 2 shows that many such moduli force a small common denominator for the rational coordinates. Section 3 states the digit input and checks its application. Section 4 combines the two arguments.
+Section 2 shows that many such moduli force a small common denominator for the rational coordinates. Section 3 states the digit input and checks its application. Section 4 combines the two arguments. Sections 5 and 6 can be read separately after Section 3. They use a rank bound for arrays of small residues.
 
 ## 2. A lemma on small residues
 
@@ -227,7 +229,7 @@ Here residues are least nonnegative. To prove this, take an integer $t>2A+2$, $\
 
 Group these primes by $e$ and by intervals $[P,2P)$ starting at $L^{1/2}$ and doubling through $L^A$. Failure of (3) implies that for every $j$ in the block the digit in position $e+j-1$ is at least $pL^{-\delta}-1\ge P^{1-\lambda}$ for large $L$. This follows by division of the residue by $p^{j-1}$. There must be fewer than $P^\theta$ failures in each group, since $P^t>L^A$. Summing gives (3) with the stated exception count.
 
-## 4. Proofs of the two theorems
+## 4. Proofs of Theorems 1 and 2
 
 First prove Theorem 2. Take $J,\delta$ from (3). Apply the lemma with
 
@@ -261,3 +263,200 @@ The distinct primes give at least $L^{1/2}$ distinct moduli. By the lemma, the d
 Finally suppose $D(n)<L^A$. Section 3 gives the bound $L^A$ on each exact prime power in $n$. Consequently $n$ has at least $L/(A\log L)$ distinct prime divisors. In particular every quotient $n/q$ is composite for large $n$. Each prime $q$ in the product in Theorem 1 is an exceptional denominator in Theorem 2 with $B=A$ and numerator $1$. Their product divides the least common multiple just bounded. This proves Theorem 1.
 
 A single exceptional denominator equal to one has least common multiple one. The argument gives no contradiction in that case, which includes the original pointwise question.
+
+## 5. Exceptional rows in products of independent choices
+
+Write $H(z)=\max(a,b)$ for the height of a positive rational $z=a/b$ in lowest terms. In Sections 5 and 6 an exceptional integer means a composite $m$ with $D(m)<(\log m)^A$. Here each row is tested at its own logarithm.
+
+**Theorem 3.** Fix $A>0$, $\epsilon>0$ and $0<\theta<1$. Let $z_1,\ldots,z_k$ be positive rationals. Suppose all the numbers
+
+$$
+ m_I=m_\varnothing\prod_{i\in I}z_i,\qquad I\subseteq\{1,\ldots,k\},
+$$
+
+are composite integers. Set $M=\max_I m_I$, $L=\log M$. If
+
+$$
+ L^\epsilon\le H(z_i)\le\exp(L^{1-\theta})\quad(1\le i\le k),
+ \tag{4}
+$$
+
+then for large $M$ the fraction of the $2^k$ choices that are exceptional is $O_{A,\epsilon,\theta}(k^{-c})$ for some $c=c(A,\epsilon,\theta)>0$. Here $k\ge1$. The ratios may repeat or cancel. Equal integers are counted with their multiplicities.
+
+For example, the theorem allows a list of integer multipliers with the stated sizes. There is no assumption on the distribution of their prime factors. Theorem 2 by itself gives no restriction on multiplication by integers.
+
+### 5.1. A local statement
+
+Fix $C,\delta,\gamma>0$. Choose a positive integer $r$ with $(r+1)\delta>C$. There is an integer $t$ depending only on these constants with the following property for large $L$. Let $d$ be a power of a prime $p$, with $2\le d\le L^C$. Suppose an array of integers indexed by subsets of $[t]=\{1,\ldots,t\}$ satisfies
+
+$$
+ |v_S|\le d L^{-\delta},\qquad v_S\equiv u\prod_{i\in S}x_i\pmod d,
+ \tag{5}
+$$
+
+where $u$ is a unit modulo $d$. Then for some $i$ there is a nonzero integer polynomial $F$ of degree at most $r$ and coefficients of absolute value at most $L^\gamma$ such that
+
+$$
+ F(x_i)\equiv0\pmod p.
+ \tag{6}
+$$
+
+In (6) the modulus is the prime itself. The proof first finds a block of directions in which the entries satisfy linear equations with small coefficients. A determinant in that block gives (6).
+
+**A lattice fact.** A lattice of rank at most $r$ in a Euclidean space has an integral basis $b_1,\ldots,b_s$ such that for every real vector $v=\sum c_j b_j$ in its span,
+
+$$
+ |c_j|\|b_j\|\le C_r \|v\|.
+$$
+
+Here an integral basis means a basis over $\mathbb Z$ of the lattice. Take a shortest nonzero lattice vector $b_1$. It is primitive, so it extends to a lattice basis by the integer Euclidean algorithm. Orthogonal projection along $b_1$ gives a lattice of rank one less. Lift a basis obtained there by induction, reducing each component along $b_1$ to length at most $\|b_1\|/2$. Each lifted vector has length at least $\|b_1\|$. Its projection therefore has length at least $\sqrt{3}/2$ times its length. This proves the desired bound for all lifted vectors by induction. Subtract their contributions from $v$ and apply the triangle inequality for the remaining coefficient. Rank one starts the induction.
+
+**Blocks and coefficients.** Take $\kappa=\gamma/(2r)$, choose $g$ with $g\kappa>C$, and set $t=gr$. Divide the $t$ directions into $g$ blocks of size $r$. In each block $B$ form a matrix with rows indexed by subsets of $B$ and columns by subsets of the remaining directions. The entry at $(S,T)$ is $v_{S\cup T}$. Its rank over $\mathbb Q$ is at most $r$. Indeed, (5) makes the matrix an outer product modulo $d$. Expanding a minor of size $r+1$ by multilinearity in its columns shows divisibility by $d^r$. All terms taking two columns from the outer product vanish. Its absolute value is at most
+
+$$
+ (r+1)!(d L^{-\delta})^{r+1}<d^r.
+$$
+
+Let $U_B$ be the rational column space and $\Lambda_B=U_B\cap\mathbb Z^{2^r}$. Choose a basis $b_{B,j}$ for this lattice by the lattice fact. This basis stays linearly independent modulo $p$. In fact if an integer combination is divisible entrywise by $p$, dividing it by $p$ gives another member of $\Lambda_B$. Thus each coefficient is divisible by $p$.
+
+Expand the array in products of these bases, one basis in each block. Explicitly,
+
+$$
+ v_S=\sum_{(j_B)} c_{(j_B)} \prod_B b_{B,j_B}(S\cap B).
+$$
+
+All coefficients are integers. To see this, expand one column at a time in the first block. The entries of the resulting arrays are integers. In each other block their columns still lie in its rational column space, since taking a basis coefficient is a rational linear operation. Continue through the blocks. At each step the lattice bound and the fixed column length $2^r$ give
+
+$$
+ |c_{(j_B)}|\prod_B\|b_{B,j_B}\|
+ \le (C_r 2^{r/2})^g\max_S |v_S|.
+ \tag{7}
+$$
+
+In particular no nonzero coefficient can use a vector longer than $L^\kappa$ in every block.
+
+In block $B$, the vector $w_B(S)=\prod_{i\in S}x_i$ modulo $p$ is in the span of the reduced basis. Use the column indexed by the empty set and divide by $u$. Reduction of (5) modulo $p$ gives a product of the $w_B$ times $u$. By uniqueness of expansion in independent vectors over the field, its coefficients are $u$ times the products of the individual coefficients of the $w_B$. If every block used a long vector with nonzero coefficient modulo $p$, these choices together would contradict (7). Thus in at least one block $w_B$ is in the span modulo $p$ of basis vectors of length at most $L^\kappa$.
+
+**Extraction of one polynomial.** In that block order the directions as $1,\ldots,r$ for this paragraph. Form the matrix of the short basis vectors as columns. For $0\le i\le r$ let $A_i$ consist of its rows labeled by subsets of the first $i$ directions. The rank modulo $p$ starts at one because the product vector starts with one. The final rank is at most $r$. There is a step $i$ with no increase.
+
+Let the common rank be $s$. Choose $s$ rows and $s$ columns giving an invertible submatrix $R$ of $A_{i-1}$ modulo $p$. Let $S$ be the integer submatrix with the same columns and with each selected row label enlarged by direction $i$. The chosen columns span the image of $A_i$ modulo $p$. In particular some coefficient vector $y$ expresses the restriction of the product vector to the first $i$ directions as a combination of these columns. Hence
+
+$$
+ Sy=x_i R y\pmod p,\qquad Ry\ne0\pmod p.
+$$
+
+The nonvanishing follows since these rows determine a vector in the column space of $A_{i-1}$, and the empty coordinate is one. Now $F(T)=\det(S-TR)$ is nonzero modulo $p$ by its leading coefficient. It satisfies (6). Its coefficients have absolute value at most $2^s s!L^{s\kappa}\le L^\gamma$ for large $L$. This proves the local statement.
+### 5.2. Two counting facts
+
+First suppose $y_1,\ldots,y_h$ are vectors of norm at least one in a finite dimensional real normed space. A uniformly random sum over a subset of them has probability $O(h^{-1/2})$ of lying in any given set of diameter less than one.
+
+Here is a partition argument for this form of the Littlewood–Offord bound. After $j$ vectors, partition the labeled subset sums into groups of mutually separated points at distance at least one. Start at $j=0$ with one point. When adding a vector $y$, choose a linear functional of norm one taking value $\|y\|$ on $y$. For each old group of size $s$, take a point maximizing the functional in that group. Adjoin its translate by $y$ to the old group. The other translates form a group of size $s-1$, omitted when empty. Separation holds because the new point exceeds the old maximum by at least one in the functional. Thus a group of size $s$ gives groups of sizes $s+1$ and $s-1$. The number of groups of size $j+1-2i>0$ is $\binom ji-\binom j{i-1}$ by induction, with the second coefficient zero for $i=0$. The total is $\binom j{\lfloor j/2\rfloor}$. At most one label per group lies in the prescribed set, proving the bound.
+
+For positive rational numbers define
+
+$$
+ \nu(z)=(v_p(z)\log p)_p,\qquad
+ \log H(z)\le\|\nu(z)\|_1\le 2\log H(z).
+$$
+
+Only finitely many coordinates occur in any application. If $U,V$ are independent uniform subsets of a group of $h$ indices satisfying (4), put
+
+$$
+ z(U,V)=\frac{\prod_{i\in V}z_i}{\prod_{i\in U}z_i}.
+$$
+
+Conditional on $U$, apply the counting fact with $y_i=\nu(z_i)/(\epsilon\log L)$. A ratio of height below $L^{\epsilon/8}$ requires the sum over $V$ to lie in a ball of radius $1/4$. Thus
+
+$$
+ \Pr\big(H(z(U,V))<L^{\epsilon/8}\big)\ll h^{-1/2}.
+ \tag{8}
+$$
+
+The second fact counts the primes in (6). Keep $r$ fixed and choose $\gamma$ with
+
+$$
+ 0<\gamma<\min\{\epsilon/8,\theta/(8(r+1))\}.
+$$
+
+For any positive rational $x=a/b$ in lowest terms with
+
+$$
+ L^{\epsilon/8}\le H(x)\le\exp(L^{1-\theta/2}),
+$$
+
+there are at most $O_{r,\gamma}(L^{1-3\theta/8})$ primes $p\nmid b$ at which (6) holds for $x$ and some nonzero polynomial of the stated size. Indeed, no such polynomial has $x$ as a rational root. After removing any power of $T$, the rational root theorem bounds the numerator and denominator of a nonzero root by $L^\gamma$. For each polynomial, all the primes in question divide the nonzero integer $b^r F(a/b)$, whose absolute value is at most $(r+1)L^\gamma H(x)^r$. This yields $O_r(L^{1-\theta/2})$ primes per polynomial. There are at most $(2L^\gamma+1)^{r+1}$ choices.
+
+### 5.3. Averaging over the product
+
+For every exceptional $m\in[M^{1/3},M]$ the digit conclusion (3) holds with the same $J,\delta$ and $O_A(\sqrt L)$ exceptions, using $L=\log M$. Indeed $D(m)<L^A$, $m$ cannot be a prime power for large $M$, and the single prime argument bounds each exact prime power by $L^A$. The rest of the proof of (3) groups the primes in $[\sqrt L,L^A]$ and applies the digit theorem using these bounds. No comparison closer than the one stated is needed.
+
+Set $C=1+AJ$ and choose $r,\gamma,t$ in that order as in Sections 5.1 and 5.2. Put
+
+$$
+ h=\left\lfloor \min(k,L^{\theta/2})/t\right\rfloor.
+$$
+
+We can suppose $k\ge2t$ since otherwise the result follows by increasing its constant. Select $th$ directions and freeze the others for the moment. The selected directions are divided into $t$ groups of $h$.
+
+Consider a choice of frozen directions for which some row is at least $M^{5/12}$. All rows in these selected directions are at least $M^{1/3}$, since the total log height of their ratios is at most $th L^{1-\theta}\le L^{1-\theta/2}$. If there is no exceptional row, no estimate is needed. Otherwise one such row has at least $L/(3A\log L)$ different prime divisors. Discard those at most $\sqrt L$ and those dividing a numerator or denominator of a selected ratio. This discards at most $\sqrt L+O(L^{1-\theta/2}/\log L)$ primes. There remains a set $\mathcal P$ of size $\gg_A L/\log L$ of primes dividing every row to the same exact exponent for that prime.
+
+Let $\rho$ be the exceptional fraction for the selected directions. For $p\in\mathcal P$ and $1\le j\le J$ let $E_{p,j}$ be the set of exceptional choices of subsets for which (3) holds at that $p,j$. Write $\rho_{p,j}$ for its density. The digit bound gives
+
+$$
+ \sum_{p\in\mathcal P}\sum_{j=1}^J \rho_{p,j}
+ \ge \rho (|\mathcal P|-O_A(\sqrt L)).
+ \tag{9}
+$$
+
+Choose independent uniform subsets $U_i,V_i$ of each group $i$. Use one of the two subsets in each group in all $2^t$ possible ways. For fixed $p,j$, the probability that **all** the choices belong to $E_{p,j}$ is at least $\rho_{p,j}^{2^t}$. This follows by successively duplicating the groups. At each step, conditional on the choices in the other groups, the success probability is squared by taking two independent copies. Averaging gives at least the square of the preceding average. By (9) and convexity, the probability of success for uniform $p,j$ and the random subsets is at least $(\rho/(2J))^{2^t}$ for large $L$.
+
+For an upper bound put $x_i=z(U_i,V_i)$ within group $i$. With probability $1-O_t(h^{-1/2})$ all ratios have height at least $L^{\epsilon/8}$ by (8). Each has log height at most $L^{1-\theta/2}$. Fix such subsets. On success, take $d=p^j$, and use as $v_S$ the least residue modulo $d$ of the row divided by its exact power $p^e$, where $S$ specifies those groups using $V_i$. This is precisely (5), with $u$ the residue for the all-$U_i$ choice. All denominators are invertible. Section 5.1 gives (6) for some ratio. By Section 5.2 and the size of $\mathcal P$, the probability of such a prime is $O(L^{-\theta/4})$, uniformly in the chosen subsets. Consequently
+
+$$
+ \left(\frac{\rho}{2J}\right)^{2^t}
+ \ll h^{-1/2}+L^{-\theta/4}.
+ \tag{10}
+$$
+
+It remains to account for the frozen directions. Write $z_i=a_i/b_i$ in lowest terms. Then $m_\varnothing/\prod_i b_i$ is a positive integer. At a given prime this follows by taking the subset of all indices for which the denominator contains that prime. It follows that $M$ equals this integer times $\prod_i H(z_i)$. Thus $\sum_i\log H(z_i)\le L$, and $k\le L/(\epsilon\log L)$.
+
+For a uniform random subset $I$, the mean of $\log m_I$ is at least $L/2$. Its variance is at most
+
+$$
+ \frac14\sum_i(\log z_i)^2\le L^{2-\theta}/4.
+$$
+
+By Chebyshev's inequality, $\Pr(m_I<M^{5/12})\ll L^{-\theta}$. A frozen choice with no row reaching that cutoff contributes only to this probability.
+
+Average (10) in the form of its bound on $\rho$ over all other frozen choices. Since $k\le L$ for large $L$ and $h\gg_t k^{\theta/2}$, the exceptional fraction is $O_{A,\epsilon,\theta}(k^{-c})$, for example with $c=\theta/(4\cdot 2^t)$. This proves Theorem 3.
+## 6. Consequence for geometric progressions
+
+**Theorem 4.** Let $m_i=m_0 z^i$, $0\le i<N$, be a nonconstant geometric progression of composite integers, with $N\ge2$. Put $M=\max_i m_i$, $L=\log M$, $H=H(z)$ and
+
+$$
+ T=N\min\left(1,\frac{\log H}{\log L}\right).
+$$
+
+For every fixed $A>0$ the fraction of terms satisfying $D(m_i)<(\log m_i)^A$ is $O_A(T^{-c_A})$ for some $c_A>0$. In particular, if **all** terms are exceptional and $N$ exceeds a constant depending only on $A$, then $H^{N-1}\le L^{C_A}$ for a constant depending only on $A$.
+
+Reverse the progression so $z=a/b>1$ in lowest terms, with $H=a$. Since $b^{N-1}\mid m_0$, one has $H^{N-1}\mid M$ and $N\le 1+L/\log 2$. We can assume $T$ is sufficiently large, as the assertion for bounded $T$ holds with a larger constant.
+
+If there are at most $8A+3$ exceptional terms, the assertion follows immediately. Otherwise take two exceptional terms with index difference $d>8A$. If the later one is $m$, then $a^d\mid m$. Every exact prime power of $m$ is at most $L^A$ by the single prime argument in Section 3, unless $m$ is a prime power. In the latter case $\sqrt m\le D(m)<L^A$ gives $m<L^{2A}$. Thus in either case each prime power of $a$ is at most $L^{2A/d}\le L^{1/4}$. It follows that $\log H\le L^{1/4}\log L$.
+
+Set $s=\lceil \log L/\log H\rceil$. Then
+
+$$
+ L\le H^s,\qquad \log H^s\le(1+L^{1/4})\log L,\qquad T/2\le N/s\le T.
+$$
+
+Put $k=\lfloor\sqrt T\rfloor$. For each starting index $i$ with $N T^{-1/4}\le i\le N-1-ks$, consider the $2^k$ choices of terms
+
+$$
+ m_{i+s|I|},\qquad I\subseteq\{1,\ldots,k\}.
+$$
+
+Their maximum has logarithm $L_i$ between $L T^{-1/4}$ and $L$. This follows by linear interpolation of $\log m_i$ in the index. Since $T\le N\le1+L/\log 2$, we have $\log H^s\le\sqrt{L_i}$ for large $L$. These choices therefore satisfy Theorem 3 with all ratios $z^s$, with $\epsilon=1$ and $\theta=1/2$. For each start their exceptional fraction is $O_A(k^{-c})$ for a fixed $c>0$.
+
+Sum these fractions over the starting indices. Every exceptional index between $\lceil NT^{-1/4}\rceil+ks$ and $N-1-ks$ contributes exactly one to the sum. Indeed each subset determines the unique starting index for this term. The fraction outside this range is $O(T^{-1/4}+ks/N+1/N)=O(T^{-1/4})$. This proves the claimed estimate. If the fraction is one then $T$ is bounded, which gives the last assertion for sufficiently large $N$.
+
+These product and progression estimates allow individual exceptions. They leave the pointwise assertion of Erdős and Szekeres unresolved.
