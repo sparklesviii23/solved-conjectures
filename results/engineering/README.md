@@ -48,20 +48,20 @@ All timings below were measured on an **Apple M4 Pro (24 GB)** at **`$0.00` clou
 | **7** | [`sigma-net`](sigma-net/README.md) | `< 0.7 ms` C++ stack partition, 4-sheet rigid chain solver | `4.4207` | `0.23211` | `15.440` / `15.7%` | `0.01460` | `713.3 ms` / `7.40 GB` @ `32k` |
 | **8a** | [`theta-net` (`v1.0`)](theta-net/README.md) | Dual spectral QR seed, rigid stem welds, rank-64 ensemble | `4.2661` | `0.23202` | `16.030` / `45.1%` | `0.01462` | `641.9 ms` / `8.23 GB` @ `32k` |
 | **8b** | [`theta-net` (`v2.0`)](theta-net/README.md) | Two-level global+leaf Schur (`16` slots), row-tiled streaming | `4.2124` | **`0.23037`** | `15.075` / `27.5%` | `0.01178` | `134.2 ms` / `1.29 GB` @ `32k`; `262k` fwd in `1.04 s` |
-| **9** | [`theta-net-v3`](theta-net-v3/README.md) | Two-tile `16 MiB` Metal arena, `int32` shears, FP16 sliced matmul, portable `SM75` CUDA | **`4.2047`** | `0.23040` | `15.849` / `65.7%` | `0.00783` | **`649.2 ms` / `1.124 GB` @ `1.05M` step; `2.26 s` @ `10.48M` fwd** *(gen. graph)* |
-| **10** | [`theta-net-v4`](theta-net-v4/README.md) | Unified per-site operator (`81,920` tangent rank lower bound), covalent chirality, 4 real macro-datasets | — | — | `14.558` / `18.6%` | **`0.00664`** | **`0.542 s` / `42.5 MB` buf. (`2.23 GB` comb.) @ `1.05M` real scan step** |
+| **9** | [`theta-net/v3`](theta-net/v3/README.md) | Two-tile `16 MiB` Metal arena, `int32` shears, FP16 sliced matmul, portable `SM75` CUDA | **`4.2047`** | `0.23040` | `15.849` / `65.7%` | `0.00783` | **`649.2 ms` / `1.124 GB` @ `1.05M` step; `2.26 s` @ `10.48M` fwd** *(gen. graph)* |
+| **10** | [`theta-net/v4`](theta-net/v4/README.md) | Unified per-site operator (`81,920` tangent rank lower bound), covalent chirality, 4 real macro-datasets | — | — | `14.558` / `18.6%` | **`0.00664`** | **`0.542 s` / `42.5 MB` buf. (`2.23 GB` comb.) @ `1.05M` real scan step** |
 | **11** | [`theta-tok`](theta-tok/README.md) | Lossless modular lifting codec (`0` bit errors), causal prefix tree, dense Metal `100M`-byte step | — | — | `15.672` *(lifted)* | — | **`225–271 MB/s` codec; `21.23 s` / `0.649 GB` @ `100M`-B causal step** |
 
 ---
 
 ## 3. What Was Tested in `Θ-Net v3`, `Θ-Net v4`, and `Θ-Tok`
 
-### [`theta-net-v3`](theta-net-v3/README.md) — Two-Tile Metal Arena & 10.48M Generated-Graph Scaling
+### [`theta-net/v3`](theta-net/v3/README.md) — Two-Tile Metal Arena & 10.48M Generated-Graph Scaling
 - **Measured scaling (generated graphs):** `32,768` supervised step in `27.54 ms` (`0.213 GB` active); `1,048,576` supervised step in `649.21 ms` (`1.124 GB` active, `1.682 GB` combined); `10,485,760` forward pass in `2.257 s` including preparation (`6.355 GB` combined, using a reduced 16-mode projection).
 - **Numerical verification:** `3,384 / 3,384` tests passed across Metal, MLX CPU, and PyTorch CPU; `325 / 325` unique corruption traps rejected; `0` changed output bits across tile widths; worst cross-backend parity error `5.86 ppm`. Direct frozen replay passed (`28 / 44` preregistered criteria passed).
 - **Known limits in `v3`:** At `N > 512`, transport used a shared `10,048`-scalar map on a generated analytic target. The `77.7%` dictionary allocation hurt generalization on small sets. `R1` had `0 / 42` grouped hits and `65.69%` mirror reflections because cross-rung signed volumes flipped on mis-paired stems.
 
-### [`theta-net-v4`](theta-net-v4/README.md) — Real-World Macro-Scale Benchmarks (`10k` to `1,048,576` Real Sites)
+### [`theta-net/v4`](theta-net/v4/README.md) — Real-World Macro-Scale Benchmarks (`10k` to `1,048,576` Real Sites)
 Evaluated six parameter-matched families (`749,760` trainable scalars each; `762,916` total with shared controls, 3 seeds each = `126` fits) on real public datasets under a frozen source lock (`16 / 17` registered thresholds met; `2,016` tests; `599` unique corruptions rejected; `1.527 ppm` worst parity error; certified tangent rank lower bound `81,920` across `182/182` active blocks).
 - **`M1` Macromolecular Assemblies (RCSB PDB):** `7K00` polymer (`10,133` sites): `3.562 Å` RMSD, `0.897` agreement (`0%` refl.). `7K00` all-atom (`142,090` heavy atoms): `2.704 Å` RMSD, `0.930` interface F1 (`0.788 s` end-to-end, `29.2 ms` operator). `4V88` all-atom (`208,282` heavy atoms): `4.584 Å` RMSD, `0.903` interface F1 (`1.213 s`, `36.9 ms` operator).
 - **`M2` Chromatin Geometry (`IMR90` Hi-C + `4DN` DNA-FISH):** `chr2` (`242,194` loci): Spearman `ρ = 0.8190` (`3,160` probe pairs). Whole genome (`1,000,000` loci): `ρ = 0.7744` (`25,624` probe pairs).
@@ -100,7 +100,7 @@ We keep every failed threshold, negative ablation, and methodological caveat vis
 
 ## 5. GitHub Repository Note on Large Binary Assets
 
-To keep repository clones lightweight while preserving complete auditability, downloaded public raw datasets (`data/`), local scratch caches (`.work/`, `tmp/`), and large binary checkpoint/coordinate dumps (`*.npz`) in `theta-net-v3`, `theta-net-v4`, and `theta-tok` are excluded from Git tracking. All source code, native Metal/C++/CUDA kernels, protocols, SHA-256 locks, JSON measurement records, verification scripts, reports, and vector figures are included in full.
+To keep repository clones lightweight while preserving complete auditability, downloaded public raw datasets (`data/`), local scratch caches (`.work/`, `tmp/`), and large binary checkpoint/coordinate dumps (`*.npz`) in `theta-net/v3`, `theta-net/v4`, and `theta-tok` are excluded from Git tracking. All source code, native Metal/C++/CUDA kernels, protocols, SHA-256 locks, JSON measurement records, verification scripts, reports, and vector figures are included in full.
 
 ---
 
