@@ -1,0 +1,227 @@
+{
+  "ablations": [
+    "leaf",
+    "jump",
+    "chirality"
+  ],
+  "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+  "changed_bits": 0,
+  "chiral_limits": {
+    "atom": 0.2,
+    "bond_strict": 0.012,
+    "group_hits_minimum": 1,
+    "polymer": 0.2,
+    "posterior": 0.85,
+    "ribbon": 0.2
+  },
+  "controls": {
+    "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+    "chemical": 1825,
+    "controls": 13156,
+    "families": {
+      "Dense Pairformer": 749760,
+      "EGNN": 749760,
+      "EquivVec-Net": 749760,
+      "GeoLinFormer": 749760,
+      "Pairmixer": 749760,
+      "Θ-Net v4": 749760
+    },
+    "head": 340160,
+    "literals": {
+      "__init__.py": 0,
+      "assembly.py": 122,
+      "atlas.metal": 200,
+      "atlas.mm": 238,
+      "chirality.py": 255,
+      "chromatin.py": 346,
+      "contacts.cpp": 80,
+      "continuity.py": 390,
+      "core.py": 117,
+      "cuda_sm75.cu": 356,
+      "families.py": 228,
+      "geometry.py": 112,
+      "guards.py": 16,
+      "hierarchy.py": 70,
+      "metrics.py": 77,
+      "metrology.cpp": 67,
+      "pairs.metal": 44,
+      "pairs.mm": 108,
+      "partition.cpp": 113,
+      "pipeline.py": 55,
+      "schur.cpp": 365,
+      "separation.metal": 24,
+      "solid.py": 106,
+      "stress.cpp": 93,
+      "surface.py": 120,
+      "training.py": 74,
+      "update.cpp": 17
+    },
+    "registered": 762916,
+    "ribbon": 7538,
+    "trainable": 749760,
+    "trunk": 409600
+  },
+  "cuda_execution": "Unexecuted on Apple hardware",
+  "device_goal": 2500000000,
+  "families": [
+    "Dense Pairformer",
+    "Pairmixer",
+    "EGNN",
+    "EquivVec-Net",
+    "GeoLinFormer",
+    "Θ-Net v4"
+  ],
+  "heap_bytes": 7999995904,
+  "max_cache": 900000000,
+  "max_combined": 9250000000,
+  "max_workspace": 2200000000,
+  "minimum_free": 6442450944,
+  "minimum_gradient_blocks": 182,
+  "observations": {
+    "assembly": "Unit topology, noisy short-range and sparse wide-range measurements",
+    "chromatin": "Physical bins in GRCh38. Omit 180 to 1300 kb before any contact reduction.",
+    "continuity": "First four observed symbols on R1. Covalent observations on R2.",
+    "imaging": "Mean physical distances per probe pair. Interval centroids. Intrachromosomal pairs only.",
+    "loops": "10 kb pixels, spans 25 through 110, top 0.1 percent within each chromosome and span",
+    "safeguards": "A dedicated Metal heap caps the pair tables. No forced system exhaustion.",
+    "solid": "Topological graph and perturbed positions. All reference pairs below 15 angstrom.",
+    "surface": "Measured quotient complex, signed bending and 16 range columns with fractional deviation 0.015"
+  },
+  "pair_ceiling": {
+    "Dense Pairformer": 7904,
+    "Pairmixer": 11176
+  },
+  "parity_strict": 1e-05,
+  "rank_floor": 10048,
+  "rank_order": 32768,
+  "rank_relative_singular_tolerance": 1e-06,
+  "raw": "d36e778ab7320110aa17125ba7aa1004dd35c6fa0445a235a4982c703fca76b4",
+  "rejections": 325,
+  "scalars": [
+    740000,
+    765000
+  ],
+  "seconds": {
+    "M1-AllAtom": 90.0,
+    "M1-Polymer": 90.0,
+    "M2": 90.0,
+    "M3": 90.0,
+    "M4": 90.0,
+    "R1": 45.0,
+    "R2": 45.0
+  },
+  "seeds": [
+    13,
+    29,
+    53
+  ],
+  "splits": {
+    "assembly": {
+      "test": [
+        "7K00",
+        "4V88"
+      ],
+      "train": [
+        "1AON",
+        "1XCK"
+      ],
+      "validation": [
+        "3WU2"
+      ]
+    },
+    "chromatin": {
+      "test": [
+        [
+          2,
+          1000
+        ],
+        [
+          6,
+          5000
+        ],
+        [
+          8,
+          10000
+        ],
+        [
+          0,
+          3000
+        ]
+      ],
+      "train": [
+        [
+          21,
+          1000
+        ],
+        [
+          3,
+          5000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "validation": [
+        [
+          4,
+          5000
+        ]
+      ]
+    },
+    "continuity": {
+      "R1": "15578b15dee9df7f7d86ec53f9f24281424d71d34c4127a74161ec6b231e6d40",
+      "R2": "cd4028c52079bbcd8b2b344cc81f7807eb6f29a6ed473ec20d72f5cabe1aa1e0"
+    },
+    "solid": {
+      "orders": [
+        4096,
+        32768,
+        131072,
+        262144
+      ],
+      "test": [
+        "aSi"
+      ],
+      "train": [
+        "diamond",
+        "silica"
+      ],
+      "validation": [
+        "halite"
+      ]
+    },
+    "surface": {
+      "orders": [
+        32768,
+        131072,
+        524288,
+        1048576
+      ],
+      "sources": {
+        "test": "dragon",
+        "train": "manuscript",
+        "validation": "Armadillo"
+      }
+    }
+  },
+  "steps": 160,
+  "stress_restriction_tolerance": 4e-06,
+  "task_order": [
+    "M1-Polymer",
+    "M1-AllAtom",
+    "M2",
+    "M3",
+    "M4",
+    "R1",
+    "R2"
+  ],
+  "tiles": [
+    64,
+    1024,
+    4096
+  ],
+  "train_rows": 512,
+  "unit_minimum": 2000,
+  "weights": 749760
+}

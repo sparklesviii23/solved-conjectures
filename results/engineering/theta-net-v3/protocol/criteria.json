@@ -1,0 +1,293 @@
+{
+  "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+  "name": "Theta-Net v3",
+  "orders": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262144,
+    524288,
+    1048576,
+    2097152,
+    4194304,
+    10485760
+  ],
+  "ribbons": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "moment_order": 160,
+  "trainable": 748160,
+  "total_range": [
+    740000,
+    765000
+  ],
+  "tile": 4096,
+  "leaf": 64,
+  "halo_words": 128,
+  "mode_bytes": [
+    258,
+    66
+  ],
+  "ring_bits": 32,
+  "mantissa": 24,
+  "controlled_reductions": 30,
+  "phase": {
+    "per_backend": 540,
+    "total": 1620,
+    "subnormal": 16777214,
+    "bit_errors": 0,
+    "sinkhorn": "1000000000000000000000000000000",
+    "integer_dot_changes": 0,
+    "negative_count": 200,
+    "unique_labels": true,
+    "precheck": true,
+    "source_enrollment": "immediately after the successful qualification",
+    "reference_orders": [
+      4160,
+      8255
+    ],
+    "widths": [
+      64,
+      1024,
+      4096
+    ],
+    "changed_outputs": 0,
+    "relative_gradient_lt": 5e-7,
+    "matrix_relative_lt": 0.000002,
+    "directions_min": 168,
+    "gradient_and_output_lt": 0.00001,
+    "repeat_mismatches": 0,
+    "mirror_recovery": 1,
+    "calibration_folds": 5
+  },
+  "hardware": {
+    "machine": "Apple M4 Pro",
+    "device": "metal",
+    "ram": 25769803776,
+    "option": "CPUAndNeuralEngine",
+    "cuda": "SM75",
+    "active_32k_lt": 450000000,
+    "active_256k_lt": 1300000000,
+    "active_1m_forward_lt": 1800000000,
+    "active_1m_step_lt": 6800000000,
+    "active_1m_step_goal": 2500000000,
+    "combined_lt": 9500000000,
+    "guard_stop": 9250000000
+  },
+  "limits": {
+    "runs": 12,
+    "network": 0,
+    "charge_usd": 0,
+    "diagnostic_max_materialized_rows": 4096,
+    "witness_limit": 8255,
+    "max_training_order": 1048576,
+    "validation_fits_per_task": 1
+  },
+  "scaling": {
+    "32768": {
+      "prep_ms_lt": 5,
+      "forward_ms_lt": 55,
+      "forward_ms_goal": 35,
+      "step_ms_lt": 220,
+      "step_ms_goal": 160
+    },
+    "262144": {
+      "step_ms_lt": 1800
+    },
+    "1048576": {
+      "forward_ms_lt": 2400,
+      "checks": [
+        "two engines",
+        "three engines"
+      ]
+    },
+    "10485760": {
+      "end_to_end_ms_lt": 25000,
+      "combined_bytes_lt": 9500000000
+    },
+    "repeat": 3,
+    "finite_fraction": 1,
+    "byte_repeat": true,
+    "order_rule": "Synchronize each pass. Use the median of three measured repetitions after warmup. Include target generation in setup and all Adam operations and a readout in the update.",
+    "ribbon": {
+      "32768": {
+        "ms_lt": 500
+      },
+      "131072": {
+        "ms_lt": 2300,
+        "active_lt": 2500000000,
+        "boundary_fraction": 1
+      }
+    }
+  },
+  "budgets": {
+    "A": 600,
+    "D": 300,
+    "R1": 60,
+    "Scratch": 60,
+    "R2": 60
+  },
+  "budget_unit": "seconds of synchronized optimizer time",
+  "selection": {
+    "A": "shape",
+    "D": "dist",
+    "R1": "orientation",
+    "Scratch": "orientation",
+    "R2": "bonds"
+  },
+  "selection_rule": "Earliest best validation checkpoint. Restore its row norms and use the registered curvature interpolation.",
+  "cadence": {
+    "A": [
+      12,
+      20,
+      28,
+      36,
+      45,
+      60,
+      75,
+      90,
+      120,
+      165,
+      210,
+      270,
+      330,
+      390,
+      450,
+      510,
+      570,
+      600
+    ],
+    "D": [
+      30,
+      60,
+      90,
+      120,
+      180,
+      240,
+      300
+    ],
+    "public": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ]
+  },
+  "optimizer": {
+    "peak_rate": 0.001,
+    "peak_D": 0.0002,
+    "warmup_steps": 100,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-8,
+    "max_norm": 1,
+    "decay_A": 0.04,
+    "ema_ceiling": 0.998,
+    "final_fraction": 0.05,
+    "relax_A": 0.016,
+    "tail_A": 0.0015,
+    "relax_D": 0.06,
+    "tail_D": 0.015,
+    "gauge_period": 100,
+    "lambda_min": -0.2,
+    "lambda_max": 1
+  },
+  "accuracy": {
+    "A": {
+      "rmsd_lt": 4.205,
+      "agreement_min": 0.492,
+      "rank": 1
+    },
+    "D": {
+      "distance_lt": 0.2303,
+      "floor_violations": 0,
+      "rank": 1
+    },
+    "R1": {
+      "rmsd_max": 14.95,
+      "reflections_max": 0.18,
+      "grouped_hits_min": 1,
+      "uniform_excess_gt": 0,
+      "plaque_hits_gt": 1,
+      "rank": 1
+    },
+    "Scratch": {
+      "f1_gt": 0.0125,
+      "dipole_gt": 0,
+      "weld_gt": 0,
+      "cluster_lower_gt": 0,
+      "reflections_lt": 0.24,
+      "rank_rmsd": 1,
+      "rank_f1": 1
+    },
+    "R2": {
+      "rmsd_max": 1.152,
+      "bond_max": 0.0116,
+      "rank": 1
+    }
+  },
+  "metrics": {
+    "A": "O(3) RMSD and agreement",
+    "D": "relative Frobenius distance error. Check the rank-five floor on squared distances.",
+    "R1": "proper SO(3) RMSD and grouped micro-F1",
+    "Scratch": "proper SO(3) RMSD and grouped micro-F1",
+    "R2": "proper SO(3) RMSD and mean absolute edge error"
+  },
+  "contacts": {
+    "separation": 12,
+    "threshold": 8,
+    "cluster_replicates": 10000,
+    "cluster_seed": 5943,
+    "rule": "Group identical observable inputs and take the union of truth. Pool the three seed call counts, resampling each input with its three predictions.",
+    "R1_distinct": 9,
+    "R1_entry_truth": 52,
+    "R1_group_truth": 14,
+    "Scratch_distinct": 21
+  },
+  "lineage": [
+    "Dense",
+    "Pairmixer",
+    "EGNN",
+    "GMT-v1",
+    "BMH-Net",
+    "KBC-Net",
+    "Omega-Net",
+    "Omega2-Net",
+    "Xi-Net",
+    "Sigma-Net",
+    "Theta-Net",
+    "Theta-Net v2",
+    "Theta-Net v3"
+  ],
+  "figures": {
+    "count": 12,
+    "dpi": 300,
+    "pages": 1,
+    "light": "#FFFFFF",
+    "dark": "#141618",
+    "font": "Helvetica Neue",
+    "embedded_rasters": 0
+  }
+}

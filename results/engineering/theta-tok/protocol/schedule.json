@@ -1,0 +1,47 @@
+{
+  "author": "(c) 2026 Vlad-Andrei Pomirleanu",
+  "seeds": [13, 29, 53],
+  "prior_word_states": [0, 1, 2],
+  "T1": {
+    "domains": ["text", "reference", "speech", "coordinates", "scan"],
+    "sizes": [32768, 131072, 1048576, 8388608, 33554432, 100000000],
+    "shifts": [1, 2, 3, 5, 7, 13, 31],
+    "score": "Fraction of complete interior intervals retained, with both endpoints identical in aligned coordinates. All baselines use the same physical exclusion zone.",
+    "threshold_percent": 98,
+    "baseline_block": 65536,
+    "warm_scale": "One contiguous stream per extent and seed, periodic extension from a seed-selected offset. Byte lengths on the common scale. Native typed extent measured separately.",
+    "rate_targets": [50000000, 100000000]
+  },
+  "T2": {
+    "seconds_per_fit": 90,
+    "parameter_count": 995968,
+    "subword_vocabulary": 32768,
+    "prefix_bytes_subword": 32,
+    "train_per_domain": 786432,
+    "held_bytes_per_domain": 32768,
+    "equations_per_operation": 256,
+    "supervision": "Next byte given the observed prefix. Greedy complete arithmetic answer terminated by newline. Arithmetic prompts and targets are disjoint between training and scoring.",
+    "selection": "Minimum mean validation nats over the reserved training tails at 0.5 s then every 5 s."
+  },
+  "T3": {
+    "split": "Sort readers with at least three complete recordings. Reserve the last quarter for scoring and the preceding quarter for validation. Round down with at least one per group. Use the first twelve complete recordings per reader or all when fewer.",
+    "sample_hz": 16000,
+    "chunk_samples": 32000,
+    "payload_bits_sample": 0.5,
+    "ram_bytes": 200000000
+  },
+  "T4": {
+    "cases": ["7K00", "4V88", "dragon", "R1", "Scratch"],
+    "orders": {"dragon": 1048576},
+    "scores": "Proper rotation, edge-length absolute error, orientation preference and grouped long contacts. No physical length in angstroms is assigned to scan units.",
+    "comparison": "Pair within case and seed. Include geometric preparation, routing, trunk, synthesis and refinement in wall time. Report graph bytes independently from process and device high water.",
+    "prior": "v4 for M1, M4 and the transferred EGNN comparison. v3 for both four-symbol partitions. Check overlap of transferred training words."
+  },
+  "stream": {
+    "n": 100000000,
+    "criterion_bytes": 2500000000,
+    "target_bytes": 2200000000,
+    "label": "Eight summary bytes of the current span. Only spans through t-2 enter its context."
+  },
+  "limits": {"workspace": 1100000000, "combined": 6500000000, "free_gib": 5.2, "transfer": 120000000}
+}
