@@ -67,8 +67,8 @@ class Body:
 S0 = 16.                                                              # design value of the squared frequency
 def light(s, x0=.5, j=.02): q = S0*x0/(x0-j*S0); return j*s*q/(q-s)   # light rotor with a resonance, X(S0) = x0
 def double(s, S=(9., 25.), p=14., x0=.5): return x0*(1-(1-s/S[0])*(1-s/S[1])/(1-s/p))
-def heavy(e=.1, s1=6.25, s2=36.): j = (1-e*e)/(2*e)*(1/s1-1/s2); return j, 1/(1/(j*s2)+e/(1-e))      # inertia (11) and x of Theorem 8, divided by k
-def unsuitable(chi, x): return (chi > 0) & (chi < x/(1+x))              # range in which the effective material is not elliptic
+def heavy(e=.1, s1=6.25, s2=36.): j = (1-e*e)/(2*e)*(1/s1-1/s2); return j, 1/(1/(j*s2)+e/(1-e))      # inertia (13) and x of Theorem 8, divided by k
+def unsuitable(chi, x): return (chi > 0) & (chi < x/(1+x))              # range in which the effective material is not strongly elliptic
 def errors(om, phys, virt):
     s = om*om; ref = virt.outside(virt.solve(om)); n = lambda u: np.linalg.norm(phys.outside(u)-ref)/np.linalg.norm(ref); j, x0 = heavy()
     return [n(phys.solve(om, bare=True)), n(phys.solve(om, light(s), .5)), n(phys.solve(om, double(s), .5)), n(phys.solve(om, j*s, x0)), n(phys.solve(om))]
@@ -88,6 +88,6 @@ if __name__ == '__main__':
         for name, chi, x0 in (('light rotors', light, .5), ('two-frequency rotors', double, .5), ('heavy rotors', lambda s: j*s, x)):
             bad = unsuitable(chi(f*f), x0); e = np.flatnonzero(np.diff(bad.astype(int))); lim[name] = f[e]; up = [f[i] for i in e if bad[i]]
             below, above = [BODIES[0].least_rank_one(chi((g-.004)**2), x0) for g in up], [BODIES[0].least_rank_one(chi((g+.02)**2), x0) for g in up]
-            print(f'{name}: not elliptic near and below {", ".join(f"{g:.2f}" for g in up)}; limits {np.round(f[e], 2)}; least rank-one energy below {np.round(below, 3)}, above {np.round(above, 4)}'); assert max(below) < 0 < min(above)
+            print(f'{name}: not strongly elliptic near and below {", ".join(f"{g:.2f}" for g in up)}; limits {np.round(f[e], 2)}; least rank-one energy below {np.round(below, 3)}, above {np.round(above, 4)}'); assert max(below) < 0 < min(above)
         coarse = errors(4., Body('physical', 3, 2, 13), Body('virtual', 4, 2, 12)); print(f'coarse mesh, frequency 4: light rotors {coarse[1]:.1e}'); tol = 1e-3
         assert R[4.][1] < tol and R[3.][2] < tol and R[5.][2] < tol and max(R[o][4] for o in R) < tol and max(R[o][3] for o in R) < .1 and min(R[o][0] for o in R) > .1 and coarse[1] > 5*R[4.][1]; print('WAVES PASS')

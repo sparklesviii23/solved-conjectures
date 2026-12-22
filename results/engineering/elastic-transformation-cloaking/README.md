@@ -35,7 +35,7 @@ The proof needs a solid that is free, passive and exact at all frequencies. The 
 |---|---|---|
 | No initial stress | No, if the initial stress is in equilibrium without external loads (Theorem 5) | – |
 | Free solid | Yes, for each cavity shape (Theorem 6) | A support must supply torque. For given radii of the hole, the cavity and the cloak, the energy has a lower bound that does not depend on the shape or on the map |
-| All frequencies | Yes, for each cavity shape, at any finite set of nonzero frequencies. No, in a frequency band, for solids without damping or gyroscopes (Theorem 7 gives the exact conditions) | Internal resonators |
+| All frequencies | Yes, for each cavity shape, at any finite set of nonzero frequencies. No, at infinitely many frequencies and thus in a band, for solids without damping or gyroscopes (Theorem 7 gives the exact conditions) | Internal resonators. An exact cloak must have a resonance below its first design frequency and between each two design frequencies |
 | Exact | In a band, an approximate cloak with material error ε is possible (Theorem 8) | Rotational inertia of at least k(1 − ε²)/(2ε)·(1/ω₁² − 1/ω₂²) per unit volume, where k is the rotational stiffness of the ideal cloak. This is necessary and sufficient. It is infinite if ω₁ goes to zero |
 | Solid background | Yes, for a fluid, for each cavity shape and at all frequencies (Theorem 9) | A known type of material (Norris 2008) |
 
@@ -43,7 +43,7 @@ The proof needs a solid that is free, passive and exact at all frequencies. The 
 
 ![Wave fields and error against frequency](figure_waves.png)
 
-*A calculated example in two dimensions. A pressure wave comes from the left. (b) A free cloak with rotors hides the cavity at its design frequency 4. (d) Light rotors are exact only at the design frequencies. Heavy rotors have an error of at most 6.2 % in the full band from 2.5 to 6, but they fail near zero frequency. On the dotted parts, the rotors are too light for the frequency. The effective material is then not elliptic, and the values depend on the mesh and are not reliable.*
+*A calculated example in two dimensions. A pressure wave comes from the left. (b) A free cloak with rotors hides the cavity at its design frequency 4. (d) Light rotors are exact only at the design frequencies. Heavy rotors have an error of at most 6.2 % in the full band from 2.5 to 6, but they fail near zero frequency. On the dotted parts, the rotors are too light for the frequency. The effective material is then not strongly elliptic, and the values depend on the mesh and are not reliable.*
 
 ## Limits
 
@@ -53,7 +53,7 @@ The proof needs a solid that is free, passive and exact at all frequencies. The 
 - The cloak imitates a body with a very small hole, and not a body without a hole. This is also the definition in the sources.
 - The ideas of a support, of rotational resonance and of the fluid cloak are not new. The paper gives the credits.
 - The observation that a transformed solid resists rigid rotation was known. The paper gives the credits. A search found no earlier proof of the two conjectures, but two doctoral theses from the group of the authors could not be opened.
-- The proofs were checked by automated reviewers, not by a proof assistant or by an independent human referee. There were three rounds. The last round examined part 2 of Theorem 3 and Theorems 5 to 9. It refuted no theorem, but it found missing conditions and a wrong statement about the wave simulation. These are corrected. Part 3 of Theorem 7 and the exact constant in Theorem 8 were added in this correction and had no further review. The authors of the source papers have not been contacted.
+- The proofs were checked by automated reviewers, not by a proof assistant or by an independent human referee. There were four rounds. The third round examined part 2 of Theorem 3 and Theorems 5 to 9. It refuted no theorem, but it found missing conditions and a wrong statement about the wave simulation. The fourth round examined the final text of Lemma 7, parts 3 and 4 of Theorem 7, and Theorem 8. It refuted nothing, found missing conditions, and gave a stronger form of part 4. All these points are corrected, and the reviewers checked the corrected text. The authors of the source papers have not been contacted.
 
 ## Replay
 
