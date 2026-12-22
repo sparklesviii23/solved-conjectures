@@ -98,6 +98,7 @@ To keep repository clones lightweight while preserving complete auditability, do
 
 ## 6. Physics & Inverse-Problem Identifiability Packages
 
+- [`beamforming-potdc-convexity`](beamforming-potdc-convexity/README.md) — Convexity conjecture for the POTDC beamforming algorithm: exact counterexamples, unbounded loss from the usual start, and a safe rank-one case.
 - [`cable-capacity-concavity`](cable-capacity-concavity/README.md) — Concavity of submarine cable capacity in launch power: false peaks for uneven gain, including load-dependent gain, and an explicit condition for exactly one peak.
 - [`dark-row-frog`](dark-row-frog/README.md) — Minimal fixed scalar intensity measurements and zero-delay omission analysis for noiseless aperiodic SHG FROG pulse recovery.
 - [`ghost-fringe-identifiability`](ghost-fringe-identifiability/README.md) — Exact sampling and identifiability bounds separating molecular absorption lines from parasitic etalon echoes in calibrated dual-comb spectroscopy.
