@@ -6,6 +6,8 @@
 \newtheorem{proposition}[lemma]{Proposition}
 \newtheorem*{thmA}{Theorem A}
 \newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{thmD}{Theorem D}
 \newtheorem{corollary}[lemma]{Corollary}
 \newcommand{\snr}{\mathrm{SNR}}
 \newcommand{\var}{\mathrm{Var}}
@@ -17,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent Cho et al.\ conjectured that the capacity of a submarine cable link is a concave function of the launch power distribution. This paper examines the conjecture in a simplified model: a chain of amplifiers with constant total output power and a fixed gain shape. In this model, the conjecture is true when the gain is flat. It is false in general when the gain is uneven. Exact rational counterexamples are given for 2 channels and for 40 channels over 12 spans. A positive result is also proved. When power is measured in dB, capacity is concave on an explicit region of high signal-to-noise ratio. A peak in the interior of this region is the only peak in it. For 12 test links with parameters close to those of Cho et al., the computed best profile is inside the region. The measured link of Cho et al.\ is not modelled, and the results do not refute their observations.
+\noindent Cho et al.\ conjectured that the capacity of a submarine cable link is a concave function of the launch power distribution. If this is true, a search for the best distribution cannot stop at a false peak. This paper examines the conjecture for chains of amplifiers with constant total output power. As a general statement, it is false. For any uneven gain in a simple family, however small the unevenness, some long links have a false peak: a strict local maximum that is not the global maximum. Exact examples with 40 channels are given for 12, 50 and 100 spans. The failure also occurs when the gain shape changes with the load; this is certified with interval arithmetic for four examples. A positive result is also proved. If the unevenness that builds up along the link is small enough, there is exactly one peak over all launch profiles. An explicit test is given. It holds for 12-span test links close to that of Cho et al.\ with up to 1.3\,dB of uneven gain per amplifier. The measured link of Cho et al.\ is not modelled, because no numerical gain data for it were found. The results do not refute their observations.
 \end{abstract}
 
 \section{The question in plain words}
@@ -29,13 +31,14 @@ A function is \emph{concave} if the straight chord between any two points on its
 
 Cho et al.~\cite{cho} started such a search from many launch profiles. The searches ended at almost the same capacity. From this observation, the authors ``conjecture that the capacity surface is a concave function of the transmit signal power distribution''. The body of their paper is more careful and calls the surface nearly concave within the experimental conditions.
 
-\paragraph{Answer in the simplified model.}
+\paragraph{Answer.} For chains of amplifiers with constant output power:
 \begin{enumerate}
-\item If all frequencies have the same gain, capacity is concave (Proposition~\ref{flat}).
+\item If all frequencies have the same gain, capacity is concave (Proposition~\ref{flat}). For a given link, this stays true for sufficiently small unevenness (Proposition~\ref{small}).
 \item If the gain is uneven, capacity is not concave in general (Section~\ref{counter}).
-\item If power is measured in dB, capacity is concave where each channel has a sufficiently high signal-to-noise ratio (Theorems A and B).
+\item If the unevenness that builds up along the link is small, there is exactly one peak (Theorem C). A search then cannot stop at a false peak, also when capacity is not known to be concave.
+\item If the unevenness that builds up is large, false peaks can exist (Theorem D). This also occurs with gain that depends on the load (Section~\ref{load}).
 \end{enumerate}
-The third result gives a possible reason for the observed convergence.
+The conjecture is therefore false as a general statement. Its practical consequence is true for links with small unevenness. This gives a possible reason for the convergence that Cho et al.\ observed.
 
 \section{The model}
 Table~\ref{symbols} lists the symbols. All powers are divided by the total output power $P$ of one amplifier, so they have no unit.
@@ -66,7 +69,7 @@ One span does three things in sequence:
 \end{enumerate}
 The third step is the effect of constant output power. A constant factor that is common to all $a_b$ has no effect, because the third step removes it.
 
-\paragraph{Assumptions.} The gains $a_b$ do not change with the launch profile. This is the strongest assumption: in a real erbium-doped amplifier, the gain shape changes with the load. Kerr nonlinearity and Raman tilt are not included. Noise is treated as Gaussian, which gives the logarithmic capacity formula. The factor $2R_s$ of Cho et al.\ ($R_s$ is the symbol rate) does not affect concavity.
+\paragraph{Assumptions.} The gains $a_b$ do not change with the launch profile. In a real erbium-doped amplifier, the gain shape changes with the load. Section~\ref{load} removes this assumption. Kerr nonlinearity and Raman tilt are not included. Noise is treated as Gaussian, which gives the logarithmic capacity formula. The factor $2R_s$ of Cho et al.\ ($R_s$ is the symbol rate) does not affect concavity.
 
 \section{An exact formula for the signal-to-noise ratio}
 \idea The common factors from step 3 look complicated. Their inverses, however, are linear functions of $p$. This makes each SNR a ratio of two linear functions.
@@ -212,6 +215,140 @@ Assume that condition (ii) holds with strict inequality. Let $p^*$ be a launch p
 A common factor in $p$ does not change $C$, so $p^*$ is also a local maximum in the space of $u$. A local maximum of a concave function on a convex set is a global maximum on that set. Suppose that $p\in R_S$ has the same capacity. Then $F$ is constant on the segment between the two points in $u$, so its second derivative there is zero. By step 4 with strict inequality, $V=0$, and all $d_k$ are equal. The two profiles then differ by a common factor. Both sum to 1, so they are equal.
 \end{proof}
 
+\section{One peak over all launch profiles}
+Corollary~\ref{one} applies only inside the region $R_S$. The next result removes this limit when the gain is sufficiently even.
+
+\begin{thmC}
+Let $r\,v_kq_j\le M_{kj}\le v_kq_j$ for all $k,j$, as in Theorem B. Put
+\[ S_0=\frac{r^2}{K\max_kM_{kk}}-1 . \]
+Assume that $S_0>0$, that $S_0$ satisfies condition (i), and that it satisfies condition (ii) with strict inequality. Then $C$ has exactly one local maximum over all launch profiles. At this maximum, each channel has $\snr_k\ge S_0$.
+\end{thmC}
+\idea At a peak, power cannot be moved with profit from one channel to another. This balance forces almost equal weighted powers. No channel can then have a low SNR, so each peak is inside the region of Theorem B, and that region has only one.
+\begin{proof}
+\emph{Step 1: the balance condition.} Let $p$ be a local maximum. The derivative of $F$ is
+\[ \frac{\partial F}{\partial p_j}=\frac1{p_j+\ell_j}-\lambda_j,\qquad \lambda_j=\sum_kM_{kj}\frac{p_k}{\ell_k(p_k+\ell_k)} . \]
+A common factor in $p$ does not change $F$, so $\sum_jp_j\,\partial F/\partial p_j=0$. At a local maximum on the set $\sum_kp_k=1$, it follows that $\partial F/\partial p_j\le0$ for each $j$, with equality if $p_j>0$.
+
+\emph{Step 2: bounds.} Let $T=\sum_jq_jp_j$, $\pi_j=q_jp_j/T$, $\Lambda=\sum_kv_kp_k/(\ell_k(p_k+\ell_k))$ and $A=1/(\Lambda T)$. The bounds on $M$ give $r\,q_j\Lambda\le\lambda_j\le q_j\Lambda$. By step 1, $p_j+\ell_j\ge1/\lambda_j$ for each $j$, with equality if $p_j>0$. After multiplication by $q_j/T$,
+\[ \pi_j+\frac{q_j\ell_j}{T}\ge A\ \text{ for each }j,\qquad \pi_j\le\frac Ar\ \text{ for each }j . \]
+The second bound and $\sum_j\pi_j=1$ give $A\ge r/K$. Also, $q_j\ell_j/T\le v_jq_j\le M_{jj}/r$. Hence
+\[ \pi_j\ge\frac rK-\frac{M_{jj}}r . \]
+
+\emph{Step 3: a lower bound for the SNR.} Since $\ell_j\le v_jT$,
+\[ \snr_j=\frac{p_j}{\ell_j}\ge\frac{\pi_j}{v_jq_j}\ge\frac{r\,\pi_j}{M_{jj}}\ge\frac{r^2}{KM_{jj}}-1\ge S_0 . \]
+The third inequality uses $\pi_j>0$, which follows from step 2 and $S_0>0$. Thus each local maximum is in $R_{S_0}$.
+
+\emph{Step 4: only one.} $F$ is continuous on a closed and bounded set, so a maximum exists. Suppose that there are two different local maxima. Both are in the convex set $R_{S_0}$, and $F$ is concave there by Theorem B. Each of them is then a maximum on the segment between them in $u$, so $F$ is constant on that segment. As in the proof of Corollary~\ref{one}, the two profiles are equal. This is a contradiction.
+\end{proof}
+
+Table~\ref{certC} applies Theorem C to 40-channel links with 12 spans and the data of Section 4.2. All conditions were checked with exact fractions. With 1.4\,dB, the test does not apply. This does not show that a second peak exists.
+
+\begin{table}[ht]\centering\small
+\caption{Links with exactly one peak, from Theorem C. Conditions checked with exact fractions.}\label{certC}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Tilt} & \multicolumn{2}{c}{Narrow peak}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Gain per amplifier & $r$ & $S_0$ & $r$ & $S_0$\\\midrule
+0.5 dB & 0.927 & 39.74 & 0.931 & 40.29\\
+1.0 dB & 0.748 & 25.25 & 0.759 & 26.36\\
+1.3 dB & 0.623 & 17.04 & 0.637 & 18.22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Small unevenness]\label{small}
+Fix $K$, $N$, $c$ and the number of bins. There is a $\delta>0$ such that $C$ is concave on the set of launch profiles if $|a_b-1|<\delta$ for each bin.
+\end{proposition}
+\begin{proof}
+For $a_b=1$, each $\ell_k$ equals one constant $\ell>0$ on the set of launch profiles. For a direction $d$ with $\sum_kd_k=0$, the second derivative of $F$ is $-\sum_kd_k^2/(\ell+p_k)^2$. For $|d|=1$ this is at most $-1/(\ell+1)^2$. The second derivative depends continuously on $a$, $p$ and $d$. The set of all $p$ and $d$ with $|d|=1$ is closed and bounded. The second derivative therefore stays negative for all $a$ sufficiently near 1.
+\end{proof}
+The number $\delta$ depends on the link. Theorem D shows that no single $\delta$ is sufficient for all links.
+
+\section{False peaks}\label{false}
+\subsection{A simple trap}
+Suppose that all power is in channel 1, and that channel 1 has the highest gain. The other channels lose a little power, relative to channel 1, at each amplifier. After many spans, a small signal in another channel is below the noise. A small transfer of power to that channel then gives almost nothing, and it reduces the SNR of channel 1. Each small step from this profile makes the capacity smaller. A large step, however, can make it much larger.
+
+\begin{lemma}[Trap test]\label{trap}
+Let $e_1$ be the profile with all power in channel 1. If
+\[ M_{j1}M_{1j}>M_{11}(1+M_{11})\quad\text{for each }j\ne1, \]
+then $e_1$ is a strict local maximum of $C$.
+\end{lemma}
+\begin{proof}
+At $e_1$, $\ell_j=M_{j1}$. The formula in step 1 of Theorem C gives, for $j\ne1$,
+\[ \frac{\partial F}{\partial p_j}(e_1)=\frac1{M_{j1}}-\frac{M_{1j}}{M_{11}(1+M_{11})}<0, \]
+and $\partial F/\partial p_1=0$. $F$ has continuous first derivatives near $e_1$. A nearby profile has $p_j=h_j\ge0$ for $j\ne1$ and $p_1=1-\sum_jh_j$. The change of $F$ is at most $-g\sum_jh_j$ plus a term that is small compared with $\sum_jh_j$, for some $g>0$. It is therefore negative for small $h\ne0$.
+\end{proof}
+
+\subsection{Any unevenness is sufficient}
+\begin{thmD}
+Let channel 1 have the gain $x>1$. Let $m\ge2$ other channels have the gain 1, and let all remaining bins have gains in $(0,1]$. For each sufficiently small $c$, there is a number of spans $N$ for which $e_1$ is a strict local maximum of $C$, but not a global maximum.
+\end{thmD}
+\idea The disadvantage of the other channels grows as $x^N$, but the noise in channel 1 grows only as $N$. A moderate $N$ is thus sufficient for the trap. At that $N$, the shared profile still works well.
+\begin{proof}
+Let $B$ be the number of bins. Let $N$ be the smallest integer with $N\ge2$ and $c\,x^{N-1}\ge3N$. It exists. As $c\to0$, $N$ grows without limit, but only as a multiple of $\ln(1/c)$, so $cN\to0$. For small $c$, $N>2$ and the choice of $N$ gives $c\,x^{N-2}<3(N-1)$, so $c\,x^N<3x^2N$.
+
+\emph{Step 1: $e_1$ is a trap.} A common factor in the gains does not change $M$. Divide all gains by $x$ in this step. Channel 1 then has gain 1, and all others have gains of at most $1/x$. For the launch profile $e_1$, the recursion of Lemma~\ref{reduction} gives $1\le s_i\le1+Bc\sum_{l<i}s_l$, so $1\le s_i\le(1+Bc)^i\le e^{BcN}$. Hence $M_{11}\le cNe^{BcN}$. The last term in the sum for $M_{j1}$ gives $M_{j1}\ge c\,x^{N-1}$, and the first term in the sum for $M_{1j}$ gives $M_{1j}\ge c$. Thus
+\[ M_{j1}M_{1j}\ge c^2x^{N-1}\ge3cN>cNe^{BcN}\big(1+cNe^{BcN}\big)\ge M_{11}(1+M_{11}) \]
+for small $c$, because $cN\to0$. Lemma~\ref{trap} applies.
+
+\emph{Step 2: another profile is better.} Use the original gains. Let $q$ give the power $1/m$ to each of the $m$ channels with gain 1. For this profile, $s_i\le1+Bc\sum_{l=1}^{i}x^{i-l+1}s_{l-1}$. Put $h_i=x^{-i}s_i$. Then $h_i\le x^{-i}+Bc\sum_{l<i}h_l$. The discrete Gronwall inequality gives
+\[ h_i\le x^{-i}+Bc\,e^{BcN}\frac{x}{x-1},\qquad\text{so}\qquad s_i\le1+D\,c\,x^i,\quad D=\frac{Bx}{x-1}e^{BcN}. \]
+For each of the $m$ channels, the noise term is
+\[ \ell(q)=c\sum_{i=0}^{N-1}s_i\le cN+\frac{D\,c^2x^N}{x-1}\le G\,cN,\qquad G=1+\frac{3Dx^2}{x-1}. \]
+$G$ stays bounded as $c\to0$. Therefore $F(q)\ge m\ln\frac1{m\,G\,cN}$. For the trap, $M_{11}\ge cN$ gives $F(e_1)\le\ln\big(1+\frac1{cN}\big)$. As $cN\to0$, the difference $F(q)-F(e_1)$ is at least $(m-1)\ln\frac1{cN}$ minus a bounded number. It is positive for small $c$, because $m\ge2$.
+\end{proof}
+
+A strict local maximum that is not a global maximum cannot occur for a concave function. It also cannot occur for a quasi-concave function, and a change of the power scale (for example, to dB) does not remove it. Theorem D thus refutes the general conjecture in a strong sense.
+
+\subsection{Exact examples}
+Table~\ref{traps} shows four traps. The test of Lemma~\ref{trap} and the comparison of capacities were done with exact fractions. In the 40-channel examples, one channel has a higher gain than all other bins, and $c$ has the value of Section 4.2.
+
+\begin{table}[ht]\centering\small
+\caption{Traps in the model with fixed gain shape. ``Other channels'' means equal power in all channels except channel 1.}\label{traps}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Capacity $C$ (bits)}\\\cmidrule(l){3-4}
+Link & Extra gain of channel 1 & at the trap & other channels\\\midrule
+3 channels, 12 spans, $c=1/400$ & factor 2 & 5.08 & 5.61\\
+40 channels, 12 spans & 5 dB & 10.92 & 154.21\\
+40 channels, 50 spans & 1 dB & 8.85 & 94.48\\
+40 channels, 100 spans & 0.5 dB & 7.83 & 46.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 12-span trap needs a gain step that is larger than the 2.5\,dB excursion of Cho et al. Floating-point tests (\texttt{scans.py}) also examined blocks of 1 to 20 strong channels. For 12 spans, the smallest step that gave a trap was 3.3\,dB; for 100 spans, it was 0.3\,dB. This agrees with the convergence that Cho et al.\ observed on 12 spans. It also shows that long links with uncorrected gain differences need care.
+
+\section{Gain that depends on the load}\label{load}
+In a real amplifier, the gain shape changes with the load. The standard model for a homogeneously broadened amplifier describes this with one number $\nu$, the average inversion. The net gain of bin $b$ over one span is
+\[ g_b(\nu)=\exp(\alpha_b+\beta_b\nu),\qquad\beta_b>0 . \]
+After each span, $\nu$ takes the value for which the total output power is 1. If all $\beta_b$ are equal, this is the model with fixed gain shape. If they differ, the gain shape changes with the launch profile.
+
+\begin{proposition}\label{loadprop}
+Take 40 channels and 39 empty bins, with $c=42846\times10^{-9}$. Number the bins $b=0,\dots,78$, with channel 1 in bin 0. Let $\alpha_0=\Delta\ln(10)/10$, let $\alpha_b=0$ for all other bins, and let $\beta_b=1+\sigma(2b/78-1)$. For each row of Table~\ref{loadtab}, $e_1$ is a strict local maximum of $C$, but not a global maximum.
+\end{proposition}
+\begin{proof}[Proof (computer-assisted)]
+Let $S_i$ be the signal power in channel $k$ after $i$ amplifiers. In each span, the ratio of noise to signal in channel $k$ increases by $c/S_i$, because gain does not change that ratio. For any gain law, therefore, $1/\snr_k=c\sum_{i=0}^{N-1}1/S_i$. Move a small power $\varepsilon$ from channel 1 to channel $j$. The derivative of $F$ at $\varepsilon=0$ is
+\[ \Big(c\sum_{i=0}^{N-1}\frac1{Y_i}\Big)^{-1}-\frac{R_1'}{R_1(1+R_1)},\qquad R_1=\frac1{\snr_1}, \]
+where $Y_i$ is the net gain of channel $j$ over the first $i$ spans at the profile $e_1$. The derivative $R_1'$ follows from the chain rule, and the derivative of $\nu$ follows from the condition of constant output power. The program encloses each $\nu$ between two values with certified signs. It computes all quantities in interval arithmetic. For each of the 39 channels $j$, the derivative is certified to be negative. As in Lemma~\ref{trap}, $e_1$ is a strict local maximum. The program also certifies that equal power in the other 39 channels gives a higher capacity.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{Certified traps with load-dependent gain. Values are rounded.}\label{loadtab}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+& & & Largest & \multicolumn{2}{c}{Capacity $C$ (bits)}\\\cmidrule(l){5-6}
+Spans $N$ & $\Delta$ (dB) & $\sigma$ & derivative & at the trap & other channels\\\midrule
+12 & 5.0 & 0.3 & $-0.082$ & 10.92 & 106.73\\
+50 & 1.0 & 0.3 & $-0.048$ & 8.86 & 65.83\\
+50 & 1.0 & 0 & $-0.038$ & 8.85 & 94.54\\
+100 & 0.5 & 0.3 & $-0.052$ & 7.84 & 23.34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The values of $\alpha_b$ and $\beta_b$ are test values, not erbium data. The certified inequalities are strict, so they stay true for all sufficiently small changes of these values. The failure is therefore not a special effect of the chosen numbers, or of a fixed gain shape.
+
 \section{Test links}
 Table~\ref{links} applies Theorem B to 12 links with the data of Section 4.2. The gain in dB per amplifier is either a linear tilt over the band or the narrow peak. The column ``gain'' gives the total range. A linear program finds the largest $r$. A standard uphill search then finds the best profile from 6 random starts.
 
@@ -239,27 +376,31 @@ The computed best profile is inside the region in all 12 cases. The smallest mar
 \item Lemma~\ref{reduction} agrees with a span-by-span simulation: exactly for a 3-channel example with fractions, and to $10^{-15}$ for the 12 test links.
 \item Lemma~\ref{hessian} agrees with finite differences to $3.3\times10^{-8}$.
 \item Random tests found no violation of Theorem A at 11\,957 points or of Theorem B at 5\,944 points. The same test found 6\,383 non-concave points outside both regions. The test can therefore detect a failure.
+\item For Theorem C, 2\,404 random small links with 2 to 5 channels met the conditions. A search from 4 starts found only one peak value for each (\texttt{scans.py}).
+\item A separate floating-point simulation gave the same derivatives and capacities as Table~\ref{loadtab}.
 \end{itemize}
 
 \paragraph{Limits.}
 \begin{itemize}
-\item The measured link of Cho et al.\ is not modelled. These results do not show that their capacity surface is non-concave.
-\item A gain shape that changes with the load can give a different result.
+\item The measured link of Cho et al.\ is not modelled. No numerical gain data for it were found. These results do not show that their capacity surface is non-concave.
+\item Theorems A to D use a fixed gain shape. The load-dependent result is a set of certified examples, not a general theorem.
+\item The amplifiers have constant total output power. A model with constant pump power was not studied.
 \item Kerr nonlinearity and Raman tilt are not included.
-\item Corollary~\ref{one} applies only inside $R_S$. No example with two separate peaks was found, and none was excluded.
+\item Between the range of Theorem C and the range of the traps, the number of peaks is not known. For 2 channels, a scan of 16\,128 random links found no false peak; this is not a proof.
 \item The entries of Table~\ref{links} are numerical and are not certified bounds.
+\item The interval arithmetic relies on the Arb library.
 \item No proof assistant, referee or other outside reader has checked the proofs.
 \end{itemize}
 
 \section{Prior work}
-Perin et al.~\cite{perin} study a more detailed problem. Their gain depends on the launch profile, they include Kerr noise, and they also optimize the fiber length in the amplifier. They state that this problem is not convex, and they argue that the objective is locally concave. The idea of non-convexity is therefore not new. The additions here are exact counterexamples in a simple model and explicit regions of concavity in dB power.
+Perin et al.~\cite{perin} study a more detailed problem. Their gain depends on the launch profile, they include Kerr noise, and they also optimize the fiber length in the amplifier. They state that this problem is not convex, and they argue that the objective is locally concave. The idea of non-convexity is therefore not new. The additions here are exact counterexamples, a proof that arbitrarily small unevenness can cause false peaks, and explicit conditions for a single peak.
 
 Roberts et al.~\cite{roberts} treat convex optimization of channel powers with a Gaussian noise model. Only the bibliographic record of that paper was checked here. Yankov et al.~\cite{yankov} optimize links with uneven gain. A text search of that paper found no statement about concavity.
 
 A search on 22 December 2026 covered GitHub, Zenodo, arXiv, the web, and the titles of 21 papers that cite Cho et al. It found no earlier solution. The search was not complete. In particular, the full text of these papers was not available: Bononi et al., \emph{A State-Variable Approach to Submarine Links Capacity Optimization} (\href{https://doi.org/10.1109/JLT.2021.3091286}{doi:10.1109/JLT.2021.3091286}); \emph{On Sparse Gain Flattening in Pump-Constrained Submarine Links}; and \emph{Pump-Constrained Capacity Maximization: to Flatten or not to Flatten?} They can contain related results. No priority is claimed.
 
 \section{Replay}
-The command \texttt{python3 verify.py} repeats the exact counterexamples and needs only the Python standard library. The command \texttt{bash verify.sh} repeats all checks and needs NumPy and SciPy.
+The command \texttt{python3 verify.py} repeats the exact counterexamples and needs only the Python standard library. The command \texttt{python3 verify\_peaks.py} repeats the exact traps of Table~\ref{traps}, also with the standard library only. The command \texttt{bash verify.sh} repeats all checks and needs NumPy, SciPy and python-flint.
 
 \begin{thebibliography}{9}
 \bibitem{cho} J.~Cho, S.~Chandrasekhar, E.~Sula, S.~Olsson, E.~Burrows, G.~Raybon, R.~Ryf, N.~Fontaine, J.-C.~Antona, S.~Grubb, P.~Winzer, A.~Chraplyvy, Supply-power-constrained cable capacity maximization using multi-layer neural networks, \emph{J.\ Lightwave Technol.} (2020), \href{https://doi.org/10.1109/jlt.2020.2977569}{doi:10.1109/jlt.2020.2977569}, \href{https://arxiv.org/abs/2002.09297v1}{arXiv:2002.09297v1}.

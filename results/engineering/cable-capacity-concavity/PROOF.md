@@ -12,7 +12,7 @@ All powers are divided by the constant total output power $`P`$ of one amplifier
 - $`\mathrm{SNR}_k`$ is the signal power divided by the noise power in channel $`k`$ after $`N`$ spans.
 - $`C=\sum_k\log_2(1+\mathrm{SNR}_k)`$ and $`F=C\ln 2`$.
 
-A factor that is common to all gains has no effect. The gains do not depend on $`p`$. The model has no Kerr nonlinearity and no Raman tilt.
+A factor that is common to all gains has no effect. In Sections 1 to 12, the gains do not depend on $`p`$. The model has no Kerr nonlinearity and no Raman tilt.
 
 ## 2. Lemma 1: exact formula
 
@@ -131,8 +131,111 @@ Condition (ii) makes this at most zero. ∎
 
 **Proof.** A common factor in $`p`$ does not change $`C`$, so $`p^{\ast}`$ is also a local maximum in the space of $`u`$. A local maximum of a concave function on a convex set is a global maximum on that set. Suppose that $`p`$ in $`R_S`$ has the same capacity. Then $`F`$ is constant on the segment between the two points in $`u`$, and its second derivative there is zero. By step 4 with strict inequality, $`V=0`$, so all $`d_k`$ are equal. The two profiles differ by a common factor, and both sum to 1. They are equal. ∎
 
-## 9. What is not proved
+## 9. Theorem C: one peak over all profiles
 
-- The proofs do not cover profiles outside $`R_S`$. More than one peak over all profiles is not excluded.
-- The proofs do not cover a gain shape that depends on the launch profile.
+**Statement.** Let $`r v_k q_j\le M_{kj}\le v_k q_j`$ as in Theorem B. Put $`S_0=r^2/(K\max_k M_{kk})-1`$. Assume that $`S_0>0`$, that $`S_0`$ satisfies (i), and that it satisfies (ii) with strict inequality. Then $`C`$ has exactly one local maximum over all launch profiles. There, $`\mathrm{SNR}_k\ge S_0`$ for each $`k`$.
+
+**Proof.** *Step 1.* Let $`p`$ be a local maximum. The derivative of $`F`$ is
+
+```math
+\frac{\partial F}{\partial p_j}=\frac{1}{p_j+\ell_j}-\lambda_j,\qquad \lambda_j=\sum_k M_{kj}\frac{p_k}{\ell_k(p_k+\ell_k)}.
+```
+
+A common factor in $`p`$ does not change $`F`$, so $`\sum_j p_j\,\partial F/\partial p_j=0`$. Therefore $`\partial F/\partial p_j\le 0`$ for each $`j`$, with equality if $`p_j>0`$.
+
+*Step 2.* Let $`T=\sum_j q_j p_j`$, $`\pi_j=q_j p_j/T`$, $`\Lambda=\sum_k v_k p_k/(\ell_k(p_k+\ell_k))`$ and $`A=1/(\Lambda T)`$. The bounds on $`M`$ give $`r q_j\Lambda\le\lambda_j\le q_j\Lambda`$. By step 1, $`p_j+\ell_j\ge 1/\lambda_j`$, with equality if $`p_j>0`$. Hence $`\pi_j+q_j\ell_j/T\ge A`$ and $`\pi_j\le A/r`$ for each $`j`$. Since $`\sum_j\pi_j=1`$, it follows that $`A\ge r/K`$. Also, $`q_j\ell_j/T\le v_j q_j\le M_{jj}/r`$. Hence
+
+```math
+\pi_j\ge\frac{r}{K}-\frac{M_{jj}}{r}.
+```
+
+This is positive, because $`S_0>0`$.
+
+*Step 3.* Since $`\ell_j\le v_j T`$,
+
+```math
+\mathrm{SNR}_j\ge\frac{\pi_j}{v_j q_j}\ge\frac{r\,\pi_j}{M_{jj}}\ge\frac{r^2}{K M_{jj}}-1\ge S_0.
+```
+
+Each local maximum is therefore in $`R_{S_0}`$.
+
+*Step 4.* $`F`$ is continuous on a closed and bounded set, so a maximum exists. Suppose that there are two different local maxima. Both are in the convex set $`R_{S_0}`$, where $`F`$ is concave in $`u`$. Each is a maximum on the segment between them, so $`F`$ is constant there. As in Corollary 5, the two profiles are equal. This is a contradiction. ∎
+
+`verify_peaks.py` checks the conditions with exact fractions for six 40-channel links with 12 spans: tilt and narrow peak, with 0.5, 1.0 and 1.3 dB per amplifier.
+
+## 10. Proposition 6: small unevenness
+
+**Statement.** Fix $`K`$, $`N`$, $`c`$ and the number of bins. There is a $`\delta>0`$ such that $`C`$ is concave on the set of launch profiles if $`|a_b-1|<\delta`$ for each bin.
+
+**Proof.** For $`a_b=1`$, each $`\ell_k`$ equals one constant $`\ell>0`$ on the set of launch profiles. For a direction $`d`$ with $`\sum_k d_k=0`$ and $`|d|=1`$, the second derivative of $`F`$ is $`-\sum_k d_k^2/(\ell+p_k)^2\le-1/(\ell+1)^2`$. It depends continuously on $`a`$, $`p`$ and $`d`$. The set of all such $`p`$ and $`d`$ is closed and bounded. The second derivative therefore stays negative for all $`a`$ sufficiently near 1. ∎
+
+## 11. Lemma 7: trap test
+
+**Statement.** Let $`e_1`$ be the profile with all power in channel 1. If $`M_{j1}M_{1j}>M_{11}(1+M_{11})`$ for each $`j\ne 1`$, then $`e_1`$ is a strict local maximum of $`C`$.
+
+**Proof.** At $`e_1`$, $`\ell_j=M_{j1}`$. The derivative in Section 9 gives, for $`j\ne 1`$,
+
+```math
+\frac{\partial F}{\partial p_j}(e_1)=\frac{1}{M_{j1}}-\frac{M_{1j}}{M_{11}(1+M_{11})}<0,
+```
+
+and $`\partial F/\partial p_1=0`$. $`F`$ has continuous first derivatives near $`e_1`$. A nearby profile has $`p_j=h_j\ge 0`$ for $`j\ne 1`$ and $`p_1=1-\sum_j h_j`$. For some $`g>0`$, the change of $`F`$ is at most $`-g\sum_j h_j`$ plus a term that is small compared with $`\sum_j h_j`$. It is negative for small $`h\ne 0`$. ∎
+
+## 12. Theorem D: any unevenness can give a false peak
+
+**Statement.** Let channel 1 have the gain $`x>1`$. Let $`m\ge 2`$ other channels have the gain 1, and let all remaining bins have gains in $`(0,1]`$. For each sufficiently small $`c`$, there is an $`N`$ for which $`e_1`$ is a strict local maximum of $`C`$, but not a global maximum.
+
+**Proof.** Let $`B`$ be the number of bins. Let $`N\ge 2`$ be the smallest integer with $`c x^{N-1}\ge 3N`$. As $`c\to 0`$, $`N`$ grows without limit, but only as a multiple of $`\ln(1/c)`$. Thus $`cN\to 0`$. For small $`c`$, the choice of $`N`$ gives $`c x^{N-2}<3(N-1)`$, so $`c x^N<3x^2N`$.
+
+*Step 1: $`e_1`$ is a strict local maximum.* A common factor in the gains does not change $`M`$. In this step, divide all gains by $`x`$. Channel 1 then has gain 1, and all others have gains of at most $`1/x`$. For $`e_1`$, the recursion of Lemma 1 gives $`1\le s_i\le 1+Bc\sum_{l<i}s_l`$, so $`1\le s_i\le(1+Bc)^i\le e^{BcN}`$. Hence $`M_{11}\le cNe^{BcN}`$. The last term of $`M_{j1}`$ gives $`M_{j1}\ge c x^{N-1}`$. The first term of $`M_{1j}`$ gives $`M_{1j}\ge c`$. For small $`c`$,
+
+```math
+M_{j1}M_{1j}\ge c^2x^{N-1}\ge 3cN>cNe^{BcN}\left(1+cNe^{BcN}\right)\ge M_{11}(1+M_{11}).
+```
+
+Lemma 7 applies.
+
+*Step 2: another profile is better.* Use the original gains. Let $`q`$ give the power $`1/m`$ to each of the $`m`$ channels with gain 1. Then $`s_i\le 1+Bc\sum_{l=1}^{i}x^{i-l+1}s_{l-1}`$. Put $`h_i=x^{-i}s_i`$, so $`h_i\le x^{-i}+Bc\sum_{l<i}h_l`$. The discrete Gronwall inequality gives
+
+```math
+s_i\le 1+D c x^i,\qquad D=\frac{Bx}{x-1}e^{BcN}.
+```
+
+For each of the $`m`$ channels,
+
+```math
+\ell(q)=c\sum_{i=0}^{N-1}s_i\le cN+\frac{D c^2x^N}{x-1}\le G\,cN,\qquad G=1+\frac{3Dx^2}{x-1}.
+```
+
+$`G`$ stays bounded as $`c\to 0`$. Thus $`F(q)\ge m\ln\frac{1}{mGcN}`$. Since $`M_{11}\ge cN`$, $`F(e_1)\le\ln(1+\frac{1}{cN})`$. The difference $`F(q)-F(e_1)`$ is at least $`(m-1)\ln\frac{1}{cN}`$ minus a bounded number. It is positive for small $`c`$, because $`m\ge 2`$. ∎
+
+A concave or quasi-concave function has no strict local maximum that is not global. The conjecture is therefore false as a general statement. `verify_peaks.py` gives four examples with exact fractions.
+
+## 13. Proposition 8: gain that depends on the load
+
+**Model.** The net gain of bin $`b`$ over one span is $`g_b(\nu)=\exp(\alpha_b+\beta_b\nu)`$ with $`\beta_b>0`$. After each span, $`\nu`$ takes the value for which the total output power is 1. Equal values of $`\beta_b`$ give the model of Section 1.
+
+**Statement.** Take 40 channels, 39 empty bins and $`c=42846\times 10^{-9}`$. Channels and empty bins alternate in the bins $`b=0,\dots,78`$, and channel 1 is in bin 0. Let $`\alpha_0=\Delta\ln(10)/10`$, $`\alpha_b=0`$ for $`b>0`$, and $`\beta_b=1+\sigma(2b/78-1)`$. For $`(N,\Delta,\sigma)`$ equal to $`(12,5,0.3)`$, $`(50,1,0.3)`$, $`(50,1,0)`$ and $`(100,0.5,0.3)`$, the profile $`e_1`$ is a strict local maximum of $`C`$, but not a global maximum.
+
+**Proof (computer-assisted).** Let $`S_i`$ be the signal power in channel $`k`$ after $`i`$ amplifiers. Gain does not change the ratio of noise to signal, and each span adds $`c/S_i`$ to it. For any gain law,
+
+```math
+\frac{1}{\mathrm{SNR}_k}=c\sum_{i=0}^{N-1}\frac{1}{S_i}.
+```
+
+Move a small power from channel 1 to channel $`j`$. The derivative of $`F`$ at $`e_1`$ is
+
+```math
+\Big(c\sum_{i=0}^{N-1}\frac{1}{Y_i}\Big)^{-1}-\frac{R_1'}{R_1(1+R_1)},\qquad R_1=\frac{1}{\mathrm{SNR}_1},
+```
+
+where $`Y_i`$ is the net gain of channel $`j`$ over the first $`i`$ spans at $`e_1`$. The chain rule gives $`R_1'`$. The condition of constant output power gives the derivative of $`\nu`$. The function `load()` in `verify_peaks.py` encloses each $`\nu`$ between two values with certified signs, and computes all quantities in interval arithmetic. All 39 derivatives are certified negative in each case. As in Lemma 7, $`e_1`$ is a strict local maximum. The program also certifies that equal power in the other 39 channels gives a higher capacity. ∎
+
+All inequalities are strict. They stay true for sufficiently small changes of $`\alpha_b`$, $`\beta_b`$ and $`c`$.
+
+## 14. What is not proved
+
+- The measured link of the source paper is not modelled.
+- Between the range of Theorem C and the range of the traps, the number of peaks is not known.
+- Theorems A to D use a fixed gain shape. The load-dependent result is a set of certified examples.
 - The proofs have not been formalized or externally reviewed.

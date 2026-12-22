@@ -8,6 +8,21 @@ Control, flat gain, same pair (must be False): flat: F(mid)^2/(F(p)F(q)) = 24.42
 Hessian vs finite difference: 3.309568955001119e-08
 Theorem A points 11957, Theorem B points 5944, violations 0; control: non-concave points outside both regions 6383
 PASS
+3 channels, gain 2:1:1, N=12, c=1/400: strict local peak True; capacity there 5.08, with equal power in the other channels 5.61 bits; lower True
+40 channels, 12 spans, 5 dB: strict local peak True; capacity there 10.92, with equal power in the other channels 154.21 bits; lower True
+40 channels, 50 spans, 1 dB: strict local peak True; capacity there 8.85, with equal power in the other channels 94.48 bits; lower True
+40 channels, 100 spans, 0.5 dB: strict local peak True; capacity there 7.83, with equal power in the other channels 46.85 bits; lower True
+12 spans, 40 channels, tilt 0.5 dB: r = 0.927, S = 39.74; exactly one peak True
+12 spans, 40 channels, tilt 1.0 dB: r = 0.748, S = 25.25; exactly one peak True
+12 spans, 40 channels, tilt 1.3 dB: r = 0.623, S = 17.04; exactly one peak True
+12 spans, 40 channels, peak 0.5 dB: r = 0.931, S = 40.29; exactly one peak True
+12 spans, 40 channels, peak 1.0 dB: r = 0.759, S = 26.36; exactly one peak True
+12 spans, 40 channels, peak 1.3 dB: r = 0.637, S = 18.22; exactly one peak True
+load-dependent, 12 spans, 5 dB, slope spread 0.3: largest directional slope -0.0819 (all negative True); capacity 10.92 against 106.73 bits; lower True
+load-dependent, 50 spans, 1 dB, slope spread 0.3: largest directional slope -0.0479 (all negative True); capacity 8.86 against 65.83 bits; lower True
+load-dependent, 50 spans, 1 dB, slope spread 0.0: largest directional slope -0.0377 (all negative True); capacity 8.85 against 94.54 bits; lower True
+load-dependent, 100 spans, 0.5 dB, slope spread 0.3: largest directional slope -0.0518 (all negative True); capacity 7.84 against 23.34 bits; lower True
+PASS
 c = 4.2846e-05
 shape  dB/amp      r  threshold dB  optimum min SNR dB  in B  in A  model error  spread (bits)
 tilt     0.00  1.000          9.68               16.79   yes   yes      4.4e-16        0.0e+00
@@ -41,16 +56,18 @@ peak    2.00  +7.6679  non-concave point found
 
 Exit status: 0
 
-PROOF.md SHA256 052f469f6784d4deb6096ac032e6fed067298f55512d847eccff48c712fd584a
-README.md SHA256 9019ebde4c869ae271cad817ddb8ff3e81d2ce6936abe09bd260bf443a4081dd
+PROOF.md SHA256 fc1da498e0ea4745396bcda0fdca890264c7f117baba772471192dccf1e9545b
+README.md SHA256 231c94cbe1bac8611d76605946f69cd24f3b9e93bab32032d1b3fd5a3057ab43
 figure.pdf SHA256 e8a8a0a518482a9132470af249d0c2da57ca6931f32c4f501854707e4fffd158
 figure.py SHA256 94bb9d2ccbfee2804a8c774e485d80f391f52664364b14c2e3258a48fd326e30
 link_table.py SHA256 36e4033c97e440409d4676d5cbf30272bfe7db2e6c0d15e22a55648d94fd5ae8
-meta.json SHA256 bbec57af766084065711ed6981f2b6946503b46f38d6e97da699dce429edf202
-notes/research-record.md SHA256 d428fe3a65a0f0711edfa556f83c7b9e72f794e4ab2956ec8b8d15f03590b672
-paper.pdf SHA256 8c39b18f7f7d1c1d9e0e77a0abc991db4915dfbc6b8331c8f380087a0e4b790e
-paper.tex SHA256 406b5beefe31ec59cfeaab5bb51cdd4816952af7d8517909b3b87b6a9989e0b7
-problem.md SHA256 d0dd4b1600d1555abb881ead1d3c077d9b92e00a89b9f9eaabf0fddc086271f0
+meta.json SHA256 95690dfdb84811842204689d6aafa74574bd1d044f0afb0157506c8d132e7195
+notes/research-record.md SHA256 59615e51afdf540894e16d2ec4ccbe7fd94d554a58b48b05a414eabc91b0eb1e
+paper.pdf SHA256 7fadba06000a59565097d25580a9ae9b1cdf38c437165e148afcdb71213b2dc4
+paper.tex SHA256 dc9555754e3535f0283e1c9b49a7f6f7e5224320f810ea35afe76637688c734e
+problem.md SHA256 5199da6bd8df08f411fa5ce77fa1e2e948c45757be9f9c760457a0d5ba8d17dc
 sample_curvature.py SHA256 570aa3c26bff47526f3ae6398c2ae7de2bb0d3b6c7c9624bfb626939a4794f78
+scans.py SHA256 06b5f7d7f50c88d4cdbc1b20e3d64909b17ee5ee160ac636dae383fa75d467a9
 verify.py SHA256 f97472ec577ef8c9915e68924985c49fbe990eb17644ff54f7e8c3cec90b28ff
-verify.sh SHA256 7d5c42775c6c18e4ce696688a1e8d81d504995576c14522c0b05100f58e5e401
+verify.sh SHA256 ae8b1e93cc7795320c553e8d64a646c4ab982a49f88a90b5f4582b39a6d320b2
+verify_peaks.py SHA256 ced53259c859e5316409ee38e4e8cdfc22ac56868907f929b07c52296b694e40

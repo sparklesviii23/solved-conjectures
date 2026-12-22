@@ -12,8 +12,12 @@ Each amplifier has the same constant total output power. The launch profile $`p`
 
 > Is $`C(p)=\sum_k\log_2(1+\mathrm{SNR}_k(p))`$ concave in $`p`$, for all $`K`$, $`N`$, $`a`$ and $`c`$?
 
+The source uses concavity to explain why a search always finds the same maximum. A second question is therefore also examined:
+
+> Can $`C`$ have a strict local maximum that is not a global maximum?
+
 ## Scope
 
-- The gain shape $`a`$ is fixed. It does not change with the channel load.
+- The main theorems use a fixed gain shape $`a`$. A second model lets the gain shape change with the channel load.
 - The model has no Kerr nonlinearity and no Raman tilt.
 - The source does not state this exact model. Its experiment used a measured link and a neural network. The measured link is not modelled here.

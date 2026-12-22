@@ -2,6 +2,8 @@
 
 Source of the gap: J. Cho et al., "Supply-Power-Constrained Cable Capacity Maximization Using Multi-Layer Neural Networks", arXiv:2002.09297, doi:10.1109/jlt.2020.2977569. The abstract conjectures "that the capacity surface is a concave function of the transmit signal power distribution". The body is more careful: nearly concave within the experimental conditions.
 
+> This is the record of the first stage. Theorems C and D and the load-dependent examples were added later; see [PROOF.md](../PROOF.md).
+
 ## Result
 
 In the standard linear chain model below:
