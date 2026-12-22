@@ -21,6 +21,7 @@ Date: 22 December 2026.
 9. After publication, the four limits in the README were studied as problems of their own (PROOF.md, section 5). Initial stress does not help (Theorem 5). A support, a finite set of frequencies, and a fluid background permit exact cloaks for each shape (Theorems 6, 7 and 9). A band permits approximate cloaks at a price in inertia (Theorem 8).
 10. Two more automated reviewers examined Theorems 5 to 9 and Theorem 3, part 2, with their own programs. No theorem was refuted. Corrections: the cavity must fit in a ball inside the body; the meaning of a free cavity under pressure; the conditions of Theorem 7, part 2; the wrong statement that the light-rotor curves depend on the mesh only below frequency 2.5 (the correct limit is 3.48, below which the effective material is not strongly elliptic). Improvements: the constant in Theorem 8 is exact, and Theorem 7, part 3, covers solids with zero-energy twists.
 11. A first proof of Theorem 7, part 4, showed that an exact wave field in a band is not possible if the effective energy is bounded. Two more automated reviewers examined Theorems 7 and 8. They refuted nothing. One of them proposed the stronger statement that is now in part 4 (only finitely many frequencies). It is proved with weaker conditions than in the proposal, and its local form includes solids whose resonances change from point to point. Both reviewers then checked the corrected text.
+12. The cases that Theorem 7, part 4, did not include were studied next (PROOF.md, section 5.6). Internal masses, damping, and gyroscopes with springs or with real wheel inertia do not change the result (Theorem 10). Three model solids are exact at each nonzero frequency (Theorem 11). Each exact cloak for a band must have additional internal momentum (Theorem 12). The same two automated reviewers examined the text with separate programs. They refuted no theorem. Corrections: free gyroscopes are exact only in the limit of infinitely fast wheels, because a real wheel has inertia against the rotation of its frame (this is now Theorem 10, part 4); a statement about small cells was too general and was replaced by the local formula (17); a missing condition for resonances that depend on the position; missing reasons in the proof of Theorem 12, part 2. One reviewer found a numerical example of an exact cloak at one frequency without internal motions. A proof for each enclosed cavity was then added.
 
 ## Points that needed care
 
@@ -29,17 +30,20 @@ Date: 22 December 2026.
 - The exceptional materials are real solutions of the 108 equations. Thus an assumption on the shear energy is necessary.
 - A first test of the rotor formula failed with a residual of 4e-4. The cause was rounding for nearly singular maps. The same case with 60 digits has a residual of 1e-52.
 - A cloak with rotors only has zero-energy strains in statics. The resonators in Theorem 7 also act on the strain and do not have this defect.
+- The first sign of the support torque in Theorem 6 was wrong. The torque on the solid is minus the derivative of the energy. This did not change a result. A calculated wave agrees with the correct sign to 3e-9.
 - The first finite-element meshes converged slowly, because the field changes quickly near the cavity. Meshes with small elements there removed the problem.
 - Norris and Parnell (2012) make cloaks with initial stress. Their designs are for plane motions and need tractions on the hole that keep their direction, so they do not contradict Theorem 5.
 
 ## Evidence
 
-`verify.py` (exact and numerical checks), `check_gradient.py` (comparison with the printed equations), `check_tensor.py` (chiral constants, both values of beta), `check_complete.py` (complete gradient model), `check_modes.py` (numerical search for exponential solutions), `check_extensions.py` (section 5), `check_band.py` (Lemma 7 and Theorem 7, part 4), `waves.py` and `figure_waves.py` (wave simulation), `figure.py` (rotation test for an irregular cavity), `verification.txt` (recorded output).
+`verify.py` (exact and numerical checks), `check_gradient.py` (comparison with the printed equations), `check_tensor.py` (chiral constants, both values of beta), `check_complete.py` (complete gradient model), `check_modes.py` (numerical search for exponential solutions), `check_extensions.py` (section 5), `check_band.py` (Lemma 7 and Theorem 7, part 4), `check_wider.py` (Theorems 10 to 12), `waves.py` and `figure_waves.py` (wave simulation), `figure.py` (rotation test for an irregular cavity), `verification.txt` (recorded output).
 
 ## Open points
 
 - Theorem 7, part 4, uses all solutions of the virtual body. It is not known if a solid with zero-energy twists can be exact in a band for the six rigid boundary displacements only. Such a solid is not a cloak.
 - The continuum models of section 5 have no microstructure design.
+- It is not known if a passive solid with gradients of internal motions can be exact in a band when each part has a real position and mass inside the cloak. Solid 2 of Theorem 11 is only a model.
+- The local formula (17) is proved for the solids of Theorem 10. For materials with gradients or long-range forces, only the total (16) is proved.
 - No independent human referee and no proof assistant has checked the proofs.
 - The authors of the source papers have not been contacted.
 - The arXiv versions of the sources were used. The journal texts were not compared line by line.
