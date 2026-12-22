@@ -1,0 +1,37 @@
+# Research record: exact elastic cloaking
+
+Date: 22 December 2026.
+
+**Goal.** Prove or disprove Conjecture 5.11 of arXiv:1807.10403: exact transformation cloaking is not possible in linear generalized Cosserat solids in three dimensions, for a cavity of any shape.
+
+**Result.** Proved. The same method proves Conjecture 4.4 of arXiv:2101.00697 for non-centrosymmetric gradient solids. See ../PROOF.md.
+
+**Assumptions.** Linear elasticity about a stress-free state; virtual body with uniform directors and with energy that is positive except for rigid rotations; the cloaking map is C1 (C2 for gradient solids) and is the identity on the outer boundary of the cloak.
+
+## Path
+
+1. The equations (5.171) were entered from the page images of the source. The count agrees with the source: 108 equations, 27 unknowns.
+2. A numerical test with random positive materials gave a zero residual only if the inverse gradient M is a multiple of the identity.
+3. The contraction of the equations with a skew matrix shows that they say one thing: a rigid rotation of the physical body stores no energy. With positive energy this gives Theorem 1 in a few lines.
+4. The split into trace, shear and skew parts gives an exact description of the solutions without sign conditions (Lemma 3, Theorem 2). An exact rank calculation confirmed the dimensions 1, 6 and 9 of the space of permitted matrices M.
+5. The literature search found that the 2021 paper contains a second open conjecture. Its balance laws give 27 equations. That paper uses nine of them.
+6. Theorem 4 states the principle without a constitutive formula.
+7. Four automated reviewers examined the draft. No theorem was refuted. Changes after the review: Theorem 4 now states that the virtual body is also free of stress in a rigid motion (the first draft used this without saying it); the chiral tensor printed in the 2021 paper is not symmetric in its last two indices, and Theorem 3 now covers the corrected tensor; earlier work on the rotation argument is credited.
+8. Two more reviewers examined the new version. They confirmed Theorems 3 and 4. They found that a remark on the omitted third derivatives was wrong, because its example used a different definition of the stress. The correct analysis gave a stronger result: Theorem 3, part 2, for the complete stress.
+
+## Points that needed care
+
+- The source says that the energy is positive for each nonzero pair of gradients. This cannot be exact, because the minor symmetry of the virtual constants gives zero energy to a rotation. PROOF.md uses positive energy for all other gradients.
+- The printed equations (4.51) and (4.52) of the 2021 paper agree with the calculation here if their constant beta is three times 8 b0. The value of beta is not used in the proof.
+- The exceptional materials are real solutions of the 108 equations. Thus an assumption on the shear energy is necessary.
+
+## Evidence
+
+`verify.py` (exact and numerical checks), `check_gradient.py` (comparison with the printed equations), `check_tensor.py` (chiral constants, both values of beta), `check_complete.py` (complete gradient model), `check_modes.py` (numerical search for exponential solutions), `figure.py` (rotation test for an irregular cavity), `verification.txt` (recorded output).
+
+## Open points
+
+- No independent human referee and no proof assistant has checked the proofs.
+- The authors of the source papers have not been contacted.
+- The arXiv versions of the sources were used. The journal texts were not compared line by line.
+- The theses of A. Golgoon (2020) and F. Sozio could not be opened, because the repository did not answer. The 2023 list of results by Sozio, Faghih Shojaei and Yavari is later than the first thesis and gives only the two-dimensional result and the sphere.
