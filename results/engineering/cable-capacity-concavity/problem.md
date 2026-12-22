@@ -6,14 +6,14 @@
 
 ## Statement examined here
 
-Fix integers $K\ge 2$ (channels) and $N\ge 1$ (spans). Fix a gain $a_b>0$ for each frequency bin $b$, and a noise ratio $c>0$. Channels use $K$ of the bins. The other bins carry noise only.
+Fix integers $`K\ge 2`$ (channels) and $`N\ge 1`$ (spans). Fix a gain $`a_b>0`$ for each frequency bin $`b`$, and a noise ratio $`c>0`$. Channels use $`K`$ of the bins. The other bins carry noise only.
 
-Each amplifier has the same constant total output power. The launch profile $p$ gives the share of that power in each channel, so $p_k\ge 0$ and $\sum_k p_k=1$. Section 1 of [PROOF.md](PROOF.md) defines $\mathrm{SNR}_k(p)$ after $N$ spans.
+Each amplifier has the same constant total output power. The launch profile $`p`$ gives the share of that power in each channel, so $`p_k\ge 0`$ and $`\sum_k p_k=1`$. Section 1 of [PROOF.md](PROOF.md) defines $`\mathrm{SNR}_k(p)`$ after $`N`$ spans.
 
-> Is $C(p)=\sum_k\log_2(1+\mathrm{SNR}_k(p))$ concave in $p$, for all $K$, $N$, $a$ and $c$?
+> Is $`C(p)=\sum_k\log_2(1+\mathrm{SNR}_k(p))`$ concave in $`p`$, for all $`K`$, $`N`$, $`a`$ and $`c`$?
 
 ## Scope
 
-- The gain shape $a$ is fixed. It does not change with the channel load.
+- The gain shape $`a`$ is fixed. It does not change with the channel load.
 - The model has no Kerr nonlinearity and no Raman tilt.
 - The source does not state this exact model. Its experiment used a measured link and a neural network. The measured link is not modelled here.
