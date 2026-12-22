@@ -55,6 +55,9 @@ class Body:
         we = 2*df/2*gw; last = (s.nr-1)*s.nt+(np.arange(nf)[:, None]*P+np.arange(P+1)) % s.nt; rhs = np.zeros(2*s.n, complex); Kb = -1j*om*np.einsum('p,fpij,pa,pb->faibj', we, Z, LQ, LQ); fb = np.einsum('p,fpi,pa->fai', we, ti-1j*om*np.einsum('fpij,fpj->fpi', Z, ui), LQ)
         db = (2*last[..., None]+np.arange(2)).reshape(nf, -1); np.add.at(rhs, db.ravel(), fb.reshape(-1)); A = A+sps.csc_matrix((Kb.ravel(), (np.repeat(db, 2*(P+1), axis=1).ravel(), np.tile(db, (1, 2*(P+1))).ravel())), shape=A.shape)
         return sla.splu(A, permc_spec='MMD_AT_PLUS_A', options=dict(SymmetricMode=True), diag_pivot_thresh=.01).solve(rhs).reshape(s.nr, s.nt, 2)
+    def least_rank_one(s, chi, x):                                    # least value of 2 Q_s(a x b) / mu over unit vectors a, b in the cloak
+        A = s.Q[s.inn]; k = s.k[s.inn]; b = A[:, :, 3]; q = 1/(1/x-1/chi) if chi != x else np.inf; C = (G2E.T@(A-b[:, :, None]*b[:, None, :]/(k*(1+q))[:, None, None])@G2E).reshape(-1, 2, 2, 2, 2)
+        return min(np.linalg.eigvalsh(np.einsum('nijkl,j,l->nik', C, v, v))[:, 0].min() for t in np.linspace(0, np.pi, 90, endpoint=False) for v in [np.array([np.cos(t), np.sin(t)])])/MU
     def nodes(s):
         ne = (s.nr-1)//P; nc = ne-s.no; t = np.concatenate([[0.]]+[(e+(xi[1:]+1)/2)/nc for e in range(nc)]+[1+(e+(xi[1:]+1)/2)/s.no for e in range(s.no)]); f = np.concatenate([(e+(xi[:-1]+1)/2)*2*np.pi/s.nf for e in range(s.nf)])
         T, Fi = np.meshgrid(t, f, indexing='ij'); h = rc(Fi)*(1 if s.kind == 'physical' else DELTA); b = {'physical': 3., 'virtual': 3.5}[s.kind]; r = np.where(T < 1, h+(1-h)*np.expm1(b*T)/np.expm1(b), T); return np.stack([r*np.cos(Fi), r*np.sin(Fi)], -1)
@@ -64,7 +67,8 @@ class Body:
 S0 = 16.                                                              # design value of the squared frequency
 def light(s, x0=.5, j=.02): q = S0*x0/(x0-j*S0); return j*s*q/(q-s)   # light rotor with a resonance, X(S0) = x0
 def double(s, S=(9., 25.), p=14., x0=.5): return x0*(1-(1-s/S[0])*(1-s/S[1])/(1-s/p))
-def heavy(e=.1, s1=6.25, s2=36.): j = (1+e)/(2*e)*(1/s1-1/s2); return j, 2*j/(1/s1+1/s2)
+def heavy(e=.1, s1=6.25, s2=36.): j = (1-e*e)/(2*e)*(1/s1-1/s2); return j, 1/(1/(j*s2)+e/(1-e))      # inertia (11) and x of Theorem 8, divided by k
+def unsuitable(chi, x): return (chi > 0) & (chi < x/(1+x))              # range in which the effective material is not elliptic
 def errors(om, phys, virt):
     s = om*om; ref = virt.outside(virt.solve(om)); n = lambda u: np.linalg.norm(phys.outside(u)-ref)/np.linalg.norm(ref); j, x0 = heavy()
     return [n(phys.solve(om, bare=True)), n(phys.solve(om, light(s), .5)), n(phys.solve(om, double(s), .5)), n(phys.solve(om, j*s, x0)), n(phys.solve(om))]
@@ -76,9 +80,14 @@ if __name__ == '__main__':
         oms = np.unique(np.round(np.concatenate([np.linspace(.5, 7, 66), [c+t for c in (3, 4, 5) for t in (-.03, -.01, -.003, 0, .003, .01, .03)]]), 4))
         with get_context('spawn').Pool(6, init) as pool: E = np.array(pool.map(one, oms, chunksize=2))
         init(); u = [BODIES[0].solve(4., bare=True), BODIES[0].solve(4., .5, .5), BODIES[1].solve(4.)]
-        np.savez_compressed('waves.npz', om=oms, E=E.astype(np.float32), **{f'{k}{i}': v.astype(np.float32) for i, (b, w) in enumerate(((0, u[0]), (0, u[1]), (1, u[2]))) for k, v in (('xy', BODIES[b].nodes()), ('u', w.real))}); band = (oms >= 2.5) & (oms <= 6); print(f'{len(oms)} frequencies; on the band 2.5 to 6: heavy rotors at most {E[band, 3].max():.3f}, bare cavity at least {E[band, 0].min():.3f}')
+        np.savez_compressed('waves.npz', om=oms, E=E.astype(np.float32), **{f'{k}{i}': v.astype(np.float32) for i, (b, w) in enumerate(((0, u[0]), (0, u[1]), (1, u[2]))) for k, v in (('xy', BODIES[b].nodes()), ('u', w.real))}); band = (oms >= 2.5) & (oms <= 6); print(f'{len(oms)} frequencies; on the band 2.5 to 6: heavy rotors at most {E[band, 3].max():.4f}, bare cavity at least {E[band, 0].min():.3f}')
     else:
         init(); print('relative difference from the virtual body, 1.05 < r < 1.95'); print('frequency  bare cavity  light rotors  two-frequency  heavy rotors  ideal cloak'); R = {}
         for om in (3., 4., 5.): R[om] = one(om); print(f'{om:9.1f}'+''.join(f'{v:14.1e}' for v in R[om]))
+        j, x = heavy(); f = np.linspace(.3, 7, 67001); lim = {}
+        for name, chi, x0 in (('light rotors', light, .5), ('two-frequency rotors', double, .5), ('heavy rotors', lambda s: j*s, x)):
+            bad = unsuitable(chi(f*f), x0); e = np.flatnonzero(np.diff(bad.astype(int))); lim[name] = f[e]; up = [f[i] for i in e if bad[i]]
+            below, above = [BODIES[0].least_rank_one(chi((g-.004)**2), x0) for g in up], [BODIES[0].least_rank_one(chi((g+.02)**2), x0) for g in up]
+            print(f'{name}: not elliptic near and below {", ".join(f"{g:.2f}" for g in up)}; limits {np.round(f[e], 2)}; least rank-one energy below {np.round(below, 3)}, above {np.round(above, 4)}'); assert max(below) < 0 < min(above)
         coarse = errors(4., Body('physical', 3, 2, 13), Body('virtual', 4, 2, 12)); print(f'coarse mesh, frequency 4: light rotors {coarse[1]:.1e}'); tol = 1e-3
         assert R[4.][1] < tol and R[3.][2] < tol and R[5.][2] < tol and max(R[o][4] for o in R) < tol and max(R[o][3] for o in R) < .1 and min(R[o][0] for o in R) > .1 and coarse[1] > 5*R[4.][1]; print('WAVES PASS')

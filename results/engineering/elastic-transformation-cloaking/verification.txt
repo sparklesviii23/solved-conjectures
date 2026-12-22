@@ -41,13 +41,13 @@ b0 != 0, 8 random materials of any sign, half with c3 = c4: least sigma 0.481
 b0 = 0, c3 = c4 (the known exception): least sigma 8.2e-13
 == check_extensions
 PASS Section 5.4: free solid with rotors = ideal cloak at the design frequency  [largest relative error 9.4e-15]
-PASS Section 5.4: the energy of this solid is not negative  [-1.8e-16]
-PASS Theorem 8: error at most e on the whole band when j = k(1+e)/(2e) (1/s1-1/s2)  [margin -9.4e-16, largest error / e = 1.000]
+PASS Section 5.4: the energy of this solid is not negative  [-2.5e-16]
+PASS Theorem 8: error at most e on the whole band when j >= k(1-e^2)/(2e) (1/s1-1/s2)  [margin -4.2e-15, largest error / e = 1.000]
 PASS Section 5.4: nearly singular map, 60 digits  [9.6e-53; double precision 2.3e-09]
-PASS Theorem 8: least inertia for any free solid with internal parts  [2818 cases, least ratio 1.0000]
+PASS Theorem 8: least inertia for any free solid with internal parts  [2369 cases, least ratio 1.000000, matrix form differs by at most 5e-09]
 PASS Lemma 6: compound resonators, 1 to 4 frequencies, x > 0 and x < 0
-PASS Theorem 7: free solid with resonators is exact at 4 frequencies and has the given static energy  [largest relative error 1.5e-14]
-PASS Theorem 7: energy not negative, rotations with the internal parts cost nothing  [-1.5e-17, 1.1e-16]
+PASS Theorem 7: free solid with resonators is exact at 4 frequencies and has the given static energy  [largest relative error 7.0e-15]
+PASS Theorem 7: energy not negative, rotations with the internal parts cost nothing  [-1.8e-17, 7.5e-17]
 PASS Section 5.4: with rotors only, three strains cost no energy in statics
 PASS Theorem 6: average over directions = |H|^2/5 + |W|^2/3
 PASS Theorem 6: total energy of three rotations, radial maps  [least ratio to the bound 5.44]
@@ -59,14 +59,17 @@ EXTENSIONS PASS
 == waves
 relative difference from the virtual body, 1.05 < r < 1.95
 frequency  bare cavity  light rotors  two-frequency  heavy rotors  ideal cloak
-      3.0       4.9e-01       7.2e-01       2.5e-05       5.1e-03       2.5e-05
-      4.0       4.5e-01       7.8e-05       5.4e-01       1.3e-02       7.8e-05
-      5.0       4.9e-01       3.5e-01       2.0e-04       3.1e-02       2.0e-04
+      3.0       4.9e-01       7.2e-01       2.5e-05       3.5e-03       2.5e-05
+      4.0       4.5e-01       7.8e-05       5.4e-01       1.7e-02       7.8e-05
+      5.0       4.9e-01       3.5e-01       2.0e-04       3.8e-02       2.0e-04
+light rotors: not elliptic near and below 3.48; limits [3.48]; least rank-one energy below [-4849.028], above [0.0598]
+two-frequency rotors: not elliptic near and below 2.63, 4.66; limits [2.63 4.23 4.66]; least rank-one energy below [-3732.401 -2299.401], above [0.0595 0.0591]
+heavy rotors: not elliptic near and below 1.15; limits [1.15]; least rank-one energy below [-5688.492], above [0.06]
 coarse mesh, frequency 4: light rotors 8.0e-04
 WAVES PASS
 == figure
 points in cloak 17948, energy / mu_eff: min 5.20e-09, median 0.471, max 8.033; least ratio to the bound of Proposition 1: 1.1002
 == sweep
-84 frequencies; on the band 2.5 to 6: heavy rotors at most 0.050, bare cavity at least 0.407
+84 frequencies; on the band 2.5 to 6: heavy rotors at most 0.0612, bare cavity at least 0.407
 figure_waves written
 VERIFY OK

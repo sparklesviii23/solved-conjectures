@@ -21,28 +21,33 @@ err = pos = up = 0.; tight = 0.
 for _ in range(400):
     Q = ideal(sample()); n = np.linalg.norm(Q); k = np.linalg.eigvalsh(split(Q)[2])[-1]; x0 = k*10**rng.uniform(-1.5, 1.5); V = rotor_solid(Q, x0)
     err = max(err, np.linalg.norm(effective(V, x0)-Q)/n); pos = min(pos, np.linalg.eigvalsh(V)[0]/n)
-    e = rng.uniform(.02, .6); r = rng.uniform(1.05, 4); s1, s2 = 1., r; j = k*(1+e)/(2*e)*(1/s1-1/s2); x0 = 2*j/(1/s1+1/s2); V = rotor_solid(Q, x0)
+    e = rng.uniform(.02, .6); r = rng.uniform(1.05, 4); s1, s2 = 1., r; j = k*(1-e*e)/(2*e)*(1/s1-1/s2)*(1 if rng.random() < .5 else 10**rng.uniform(0, 2)); x0 = 1/(1/(j*s2)+e/(k*(1-e))); V = rotor_solid(Q, x0)
     for s in np.linspace(s1, s2, 7):
         if abs(j*s-x0) < 1e-9*x0: continue
         E = effective(V, j*s); up = min(up, np.linalg.eigvalsh(E-(1-e)*Q)[0]/n, np.linalg.eigvalsh((1+e)*Q-E)[0]/n)
         tight = max(tight, abs(np.linalg.eigvalsh(np.linalg.pinv(np.linalg.cholesky(Q+1e-13*n*np.eye(9)))@(E-Q)@np.linalg.pinv(np.linalg.cholesky(Q+1e-13*n*np.eye(9))).T)).max()/e)
 check('Section 5.4: free solid with rotors = ideal cloak at the design frequency', err < 1e-9, f'largest relative error {err:.1e}')
 check('Section 5.4: the energy of this solid is not negative', pos > -1e-12, f'{pos:.1e}')
-check('Theorem 8: error at most e on the whole band when j = k(1+e)/(2e) (1/s1-1/s2)', up > -1e-9, f'margin {up:.1e}, largest error / e = {tight:.3f}')
+check('Theorem 8: error at most e on the whole band when j >= k(1-e^2)/(2e) (1/s1-1/s2)', up > -1e-9, f'margin {up:.1e}, largest error / e = {tight:.3f}')
 # the first version of this test used nearly singular F; the residual there is rounding: repeat one such case with 60 digits
 mp.mp.dps = 60; F = np.array([[1., .2, .1], [.3, 1., .2], [1.3, 1.2, .3+1e-3]]); F[2] *= np.sign(np.linalg.det(F)); Q = mp.matrix(ideal(F).tolist()); Q = (Q+Q.T)/2; x0 = mp.mpf('.1'); I3 = mp.eye(3)
 A, B, K = Q[:6, :6], Q[:6, 6:], Q[6:, 6:]; R = (x0*I3+K)**-1; KV = K-K*R*K; BV = x0*B*R; AV = A-B*R*B.T; D = (x0*I3-KV)**-1
 res = max(mp.norm(AV+BV*D*BV.T-A), mp.norm(x0*BV*D-B), mp.norm(x0*KV*D-K))/mp.norm(Q); dbl = np.linalg.norm(effective(rotor_solid(ideal(F), .1), .1)-ideal(F))/np.linalg.norm(ideal(F))
 check('Section 5.4: nearly singular map, 60 digits', res < mp.mpf(10)**-40, f'{mp.nstr(res, 2)}; double precision {dbl:.1e}')
 # general bound on the inertia: f(s) = stationary value of a(v,z) - s m(z), with f(0) = 0
-worst = np.inf; used = 0
+worst = np.inf; used = 0; same = 0.
 for _ in range(4000):
-    n = rng.integers(1, 5); L = rng.normal(size=(n, n)); A = L@L.T+.05*np.eye(n); m = np.diag(10**rng.uniform(-1.5, 1, n)); b = rng.normal(size=n); a0 = b@np.linalg.solve(A, b)
-    f = lambda s: a0-b@np.linalg.solve(A-s*m, b); J = b@np.linalg.solve(A, m@np.linalg.solve(A, b)); p = np.linalg.eigvals(np.linalg.solve(m, A)).real.max()
+    n = rng.integers(1, 5); T = rng.normal(size=(n, n)); aa = rng.uniform(.05, 1, n); bb = 10**rng.uniform(-1.5, 1, n); c = rng.normal(size=n); free0 = n > 1 and rng.random() < .3
+    if free0: aa[0] = c[0] = 0                                          # an internal motion without stiffness
+    if n > 2 and rng.random() < .3: bb[1] = 0                          # an internal motion without inertia
+    A, m, b = T.T@np.diag(aa)@T, T.T@np.diag(bb)@T, T.T@c; on = aa > 0; a0 = np.sum(c[on]**2/aa[on])
+    f = lambda s: -np.sum(c[on]**2*s*bb[on]/(aa[on]*(aa[on]-s*bb[on])))  # diagonal form, no cancellation; the matrix form is compared below
+    J = np.sum(c[on]**2*bb[on]/aa[on]**2); p = np.max(aa/np.maximum(bb, 1e-2))
     s1 = p*10**rng.uniform(-1.5, 1); s2 = s1*rng.uniform(1.02, 1.6); v = np.array([f(s) for s in np.linspace(s1, s2, 60)])
     if v.min() <= 0 or np.any(np.diff(v) > 0): continue               # f must be positive and without a pole on the band
+    same = max(same, abs(a0-b@np.linalg.solve(A-s1*m, b)-v[0])/(a0+v[0]))
     used += 1; k = 2*v[0]*v[-1]/(v[0]+v[-1]); e = (v[0]-v[-1])/(v[0]+v[-1]); k = (v[0]+v[-1])/2; worst = min(worst, J/(k*(1-e*e)/(2*e)*(1/s1-1/s2)))
-check('Theorem 8: least inertia for any free solid with internal parts', worst >= 1-1e-9 and used > 300, f'{used} cases, least ratio {worst:.4f}')
+check('Theorem 8: least inertia for any free solid with internal parts', worst >= 1-1e-9 and used > 300 and same < 1e-6, f'{used} cases, least ratio {worst:.6f}, matrix form differs by at most {same:.0e}')
 s = sp.symbols('s')                                                    # Lemma 6
 def resonator(S, x, P):
     f = sp.prod([1-s/q for q in S])/sp.prod([1-s/q for q in P]); chi = sp.together(x*(1-f)); m = [sp.simplify(-sp.residue(chi, s, q)/q**2) for q in P]
