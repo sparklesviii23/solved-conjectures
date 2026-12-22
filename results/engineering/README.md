@@ -98,6 +98,7 @@ To keep repository clones lightweight while preserving complete auditability, do
 
 ## 6. Physics & Inverse-Problem Identifiability Packages
 
+- [`cable-capacity-concavity`](cable-capacity-concavity/README.md) — Concavity of submarine cable capacity in launch power for a fixed-gain-shape amplifier chain: exact counterexamples, and a high-SNR region of concavity in dB power.
 - [`dark-row-frog`](dark-row-frog/README.md) — Minimal fixed scalar intensity measurements and zero-delay omission analysis for noiseless aperiodic SHG FROG pulse recovery.
 - [`ghost-fringe-identifiability`](ghost-fringe-identifiability/README.md) — Exact sampling and identifiability bounds separating molecular absorption lines from parasitic etalon echoes in calibrated dual-comb spectroscopy.
 - [`sagnac-mirror`](sagnac-mirror/README.md) — Signed rotation and scale-factor identifiability under known bias reversal in scalar Sagnac interferometry.

@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\snr}{\mathrm{SNR}}
+\newcommand{\var}{\mathrm{Var}}
+\newcommand{\idea}{\par\smallskip\noindent\textbf{Idea.} }
+\setlength{\parskip}{3pt}
+\title{On the concavity of submarine cable capacity\\in the launch power distribution}
+\author{}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Cho et al.\ conjectured that the capacity of a submarine cable link is a concave function of the launch power distribution. This paper examines the conjecture in a simplified model: a chain of amplifiers with constant total output power and a fixed gain shape. In this model, the conjecture is true when the gain is flat. It is false in general when the gain is uneven. Exact rational counterexamples are given for 2 channels and for 40 channels over 12 spans. A positive result is also proved. When power is measured in dB, capacity is concave on an explicit region of high signal-to-noise ratio. A peak in the interior of this region is the only peak in it. For 12 test links with parameters close to those of Cho et al., the computed best profile is inside the region. The measured link of Cho et al.\ is not modelled, and the results do not refute their observations.
+\end{abstract}
+
+\section{The question in plain words}
+A submarine cable carries many channels. Each channel uses its own light frequency. The light becomes weak along the fiber, so an amplifier follows each fiber span. The amplifiers get their electrical power from the shore, and that power is limited.
+
+The operator can choose how much of the available optical power each channel gets at the start. This choice is the \emph{launch profile}. The \emph{capacity} is the total data rate that the channels can carry. The design task is to find the launch profile with the largest capacity.
+
+A function is \emph{concave} if the straight chord between any two points on its graph is never above the graph. A concave surface can have only one peak height. A simple uphill search then cannot stop at a false peak. Concavity is therefore useful to a designer.
+
+Cho et al.~\cite{cho} started such a search from many launch profiles. The searches ended at almost the same capacity. From this observation, the authors ``conjecture that the capacity surface is a concave function of the transmit signal power distribution''. The body of their paper is more careful and calls the surface nearly concave within the experimental conditions.
+
+\paragraph{Answer in the simplified model.}
+\begin{enumerate}
+\item If all frequencies have the same gain, capacity is concave (Proposition~\ref{flat}).
+\item If the gain is uneven, capacity is not concave in general (Section~\ref{counter}).
+\item If power is measured in dB, capacity is concave where each channel has a sufficiently high signal-to-noise ratio (Theorems A and B).
+\end{enumerate}
+The third result gives a possible reason for the observed convergence.
+
+\section{The model}
+Table~\ref{symbols} lists the symbols. All powers are divided by the total output power $P$ of one amplifier, so they have no unit.
+
+\begin{table}[ht]\centering\small
+\caption{Symbols. All quantities are dimensionless, except $P$, $n$ and $L$ as noted.}\label{symbols}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+Symbol & Meaning\\\midrule
+$K$, $N$ & Number of channels; number of spans\\
+$P$ & Total output power of each amplifier, in W (signal and noise)\\
+$p_k$ & Share of $P$ given to channel $k$ at launch, with $\sum_k p_k=1$\\
+$a_b$ & Relative power gain of frequency bin $b$ in one span; $a_k$ is the gain of channel $k$\\
+$c$ & Noise added in one bin before each amplifier, $c=nL/P$; $n$ is the input noise power in W, $L$ the span loss (a ratio)\\
+$\snr_k$ & Signal power divided by noise power in channel $k$ after $N$ spans\\
+$C$ & Capacity, $\sum_k\log_2(1+\snr_k)$, in bits per symbol and polarization\\
+$F$ & The same quantity with the natural logarithm, $F=C\ln 2$\\
+$u_k$ & $\ln p_k$; the power in dB is $u_k$ multiplied by $10/\ln 10$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One span does three things in sequence:
+\begin{enumerate}
+\item It adds noise $c$ to each bin. Empty bins also receive noise.
+\item It multiplies the power in bin $b$ by $a_b$.
+\item It multiplies all powers by one common factor, so that the total power is again 1.
+\end{enumerate}
+The third step is the effect of constant output power. A constant factor that is common to all $a_b$ has no effect, because the third step removes it.
+
+\paragraph{Assumptions.} The gains $a_b$ do not change with the launch profile. This is the strongest assumption: in a real erbium-doped amplifier, the gain shape changes with the load. Kerr nonlinearity and Raman tilt are not included. Noise is treated as Gaussian, which gives the logarithmic capacity formula. The factor $2R_s$ of Cho et al.\ ($R_s$ is the symbol rate) does not affect concavity.
+
+\section{An exact formula for the signal-to-noise ratio}
+\idea The common factors from step 3 look complicated. Their inverses, however, are linear functions of $p$. This makes each SNR a ratio of two linear functions.
+
+\begin{lemma}\label{reduction}
+There is a $K\times K$ matrix $M$ with positive entries, which depends only on $a$, $c$ and $N$, such that for each launch profile $p$
+\[\snr_k(p)=\frac{p_k}{\ell_k(p)},\qquad \ell_k(p)=\sum_j M_{kj}p_j .\]
+\end{lemma}
+\begin{proof}
+Let $G_i$ be the product of the common factors of the first $i$ amplifiers. Put $s_i=1/G_i$ and $s_0=\sum_k p_k=1$. After amplifier $i$, the signal in channel $k$ is $G_ia_k^ip_k$. The noise that was added before amplifier $l\le i$ has become $c\,a_b^{\,i-l+1}G_i s_{l-1}$ in bin $b$. The total power is 1. Division by $G_i$ gives
+\[ s_i=\sum_k a_k^ip_k+\sum_{l=1}^{i}c\Big(\sum_b a_b^{\,i-l+1}\Big)s_{l-1}. \]
+By induction, each $s_i$ is a linear function of $p$ with positive coefficients. At the end of the link,
+\[ \snr_k=\frac{G_Na_k^Np_k}{\sum_{l=1}^{N}c\,a_k^{N-l+1}G_Ns_{l-1}}=\frac{p_k}{c\sum_{l=1}^{N}a_k^{1-l}s_{l-1}(p)} .\]
+The denominator is linear in $p$ with positive coefficients.
+\end{proof}
+
+The formula has a useful property. If all $p_k$ are multiplied by the same number, then no SNR changes. Thus $F(p)=\sum_k\ln(1+p_k/\ell_k(p))$ can be studied for all positive $p$, and the condition $\sum_k p_k=1$ is only a choice of scale.
+
+\begin{proposition}[Flat gain]\label{flat}
+If all bins have the same gain, then $C$ is concave on the set of launch profiles.
+\end{proposition}
+\begin{proof}
+Take $a_b=1$ for all $b$. Each $s_i$ is then a constant times $\sum_kp_k$, so it is constant on the set of launch profiles. Each $\ell_k$ is a positive constant there. Each term $\log_2(1+p_k/\ell_k)$ is concave, and so is the sum.
+\end{proof}
+
+\section{Uneven gain: counterexamples}\label{counter}
+\subsection{Two channels, with numbers}
+Take $K=2$, $N=12$, $a=(3/2,\,1)$ and $c=1/500$, with no empty bins. Let $x$ be the share of channel 1. Table~\ref{two} compares the middle profile $x=0.60$ with the two end profiles.
+
+\begin{table}[ht]\centering\small
+\caption{Two channels. Values are rounded; the test below is exact.}\label{two}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profile & $\snr_1$ & $\snr_2$ & $\log_2(1+\snr_1)$ & $\log_2(1+\snr_2)$ & $C$\\\midrule
+$x=0.25$ & 23.475 & 4.932 & 4.613 & 2.569 & 7.182\\
+$x=0.95$ & 40.552 & 0.100 & 5.377 & 0.137 & 5.514\\
+Mean of the two rows & & & 4.995 & 1.353 & 6.348\\
+$x=0.60$ (middle) & 35.215 & 1.224 & 5.179 & 1.153 & 6.332\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a concave function, the last value cannot be smaller than the mean of the ends. Here $6.332<6.348$, so $C$ is not concave.
+
+The table also shows the cause. Channel 1 has the higher gain and gains 0.18 bits in the middle, compared with the mean. Channel 2 loses 0.20 bits. When channel 1 gets more power at launch, it also takes a larger share at each amplifier. The SNR of channel 2 falls quickly at first and then slowly. In this example,
+\[\snr_2=\frac{1-x}{M_{21}x+M_{22}(1-x)},\qquad M_{21}\approx0.526,\quad M_{22}\approx0.027 .\]
+This is a convex function of $x$, because $M_{21}>M_{22}$. Its upward bend is stronger here than the downward bend of the logarithm.
+
+\subsection{Forty channels over twelve spans}
+The second example uses link data close to those of Cho et al.: 12 spans with 16.5\,dB loss, 40 channels in bins of 50\,GHz, 39 empty bins, and 13\,dBm output power. The noise figure is 4.75\,dB, from their range of 4.5 to 5\,dB. With a carrier at 193.5\,THz, these data give $c\approx4.2846\times10^{-5}$.
+
+The gain has one narrow peak of 1.5\,dB per amplifier at the center of the band. Its value in dB at position $x\in[-1,1]$ is $1.5\,e^{-x^2/0.02}$. This shape is a test shape, not a measured one. For comparison, Cho et al.\ report a gain excursion of up to 2.5\,dB for one amplifier.
+
+In profile $p$, the 4 channels at the gain peak have weight 40. In profile $q$, they have weight 300. All other channels have weight 100 in both profiles. The weights are then scaled to sum to 1.
+
+\subsection{The exact test}
+Let $\Phi(p)=\prod_k(1+\snr_k(p))=2^{C(p)}$. If $C$ is concave, then $\Phi\big(\tfrac{p+q}2\big)^2\ge\Phi(p)\Phi(q)$. If the ratio of the two sides is below 1, then $C$ is not concave. All inputs are rational numbers (the gains are rounded to $10^{-4}$), so the ratio is computed with exact fractions. The program simulates the link span by span and does not use Lemma~\ref{reduction}.
+
+\begin{table}[ht]\centering\small
+\caption{Exact test. A ratio below 1 disproves concavity.}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Case & Ratio & Concave?\\\midrule
+2 channels, Table~\ref{two} & 0.977862 & No\\
+40 channels, gain peak, no empty bins & 0.239273 & No\\
+40 channels, gain peak, 39 empty bins with noise & 0.249316 & No\\
+Control: as the row above, but flat gain & 24.424103 & No violation, as Proposition~\ref{flat} requires\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.72\textwidth]{figure.pdf}
+\caption{Capacity minus the chord between profiles $p$ and $q$, for 40 channels with 39 empty bins. A concave function is never below zero in this plot. The curve for the 1.5\,dB gain peak goes below zero.}
+\end{figure}
+
+The effect is small in this example. In the middle, the capacity is approximately 0.025 bits per channel below the chord. Floating-point samples also gave non-concave points for a peak of 1.0\,dB. No such point was found for a peak or tilt of 0.75\,dB or less. That last statement is an observation from 600 random profiles for each shape and gain value (\texttt{sample\_curvature.py}). It is not a proof.
+
+\section{Power in dB: where capacity is concave}
+Launch power is usually set in dB. Write $u_k=\ln p_k$, which is the dB value up to a constant factor. A function can be non-concave in $p$ and concave in $u$. The use of logarithmic power at high SNR is a known technique; the results below give explicit conditions for this model.
+
+\subsection{The second derivative}
+Let $W_{kj}=M_{kj}p_j/\ell_k(p)$. Each row of $W$ is positive and sums to 1, so it is a set of weights. Choose a direction $d\in\mathbb R^K$ in the space of $u$. Let $m_k$ and $\var_k$ be the mean and the variance of the numbers $d_1,\dots,d_K$ with the weights of row $k$. Let $g_k=\snr_k/(1+\snr_k)$.
+
+\begin{lemma}\label{hessian}
+Along the direction $d$, the second derivative of $F$ is
+\[ d^{\mathsf T}(\nabla_u^2F)\,d=\sum_k g_k\left[\frac{(d_k-m_k)^2}{1+\snr_k}-\var_k\right]. \]
+Also, $\ln\snr_k$ is a concave function of $u$. For each choice of numbers $t_k$, the set $\{u:\snr_k\ge t_k\text{ for all }k\}$ is therefore convex.
+\end{lemma}
+\begin{proof}
+The definition gives $\ln\snr_k=u_k-\ln\sum_jM_{kj}e^{u_j}$. The first derivative of the last term along $d$ is $m_k$, and its second derivative is $\var_k\ge0$. Hence $\ln\snr_k$ has first derivative $d_k-m_k$ and second derivative $-\var_k$, and it is concave. The function $y\mapsto\ln(1+e^y)$ has first derivative $g=e^y/(1+e^y)$ and second derivative $g/(1+e^y)$. The chain rule gives the formula. A set on which concave functions are at or above given values is convex.
+\end{proof}
+
+The formula shows a competition. The first term can bend the surface upward, but a high SNR makes it small. The second term always bends the surface downward. The two theorems state when the second term is sufficient.
+
+\subsection{Theorem A: a test for each channel}
+\begin{thmA}
+$F$ is concave in $u$ on the convex set of points where $(1+\snr_k)^2\ge1+1/M_{kk}$ for each $k$.
+\end{thmA}
+\idea Channel $k$ is itself one of the entries in its own weighted mean. If its weight is not too small, then $d_k$ cannot be far from the mean unless the variance is large.
+\begin{proof}
+Put $w=W_{kk}=M_{kk}\snr_k$, so $0<w<1$. The number $m_k-d_k=\sum_{j\ne k}W_{kj}(d_j-d_k)$ has weights with sum $1-w$. The Cauchy--Schwarz inequality gives
+\[(d_k-m_k)^2\le(1-w)\sum_jW_{kj}(d_j-d_k)^2=(1-w)\big[\var_k+(d_k-m_k)^2\big].\]
+Thus $(d_k-m_k)^2\le\var_k(1-w)/w$. Term $k$ in Lemma~\ref{hessian} is at most zero if $1/w-1\le1+\snr_k$. This is the same as $\snr_k(2+\snr_k)\ge1/M_{kk}$, which is the stated condition. The set is convex by Lemma~\ref{hessian}.
+\end{proof}
+
+\subsection{Theorem B: a test for all channels together}
+Theorem A requires a high SNR when $M_{kk}$ is small, which is typical for many channels. Theorem B compares the sum of all terms. In Table~\ref{links}, it covers cases that Theorem A does not cover. It measures how close $M$ is to a product form $v_kq_j$. For flat gain, $M$ has exactly this form.
+
+\begin{thmB}
+Suppose that $v,q$ are positive vectors, $0<r\le1$, and
+\[ r\,v_kq_j\le M_{kj}\le v_kq_j\quad\text{for all }k,j. \]
+Let $S>0$ satisfy both conditions
+\[\text{(i)}\quad 1+S\ge\frac{2(1-r)}{r},\qquad\qquad \text{(ii)}\quad S(1+S)\ge\frac{2}{K\,r^2\min_kM_{kk}} .\]
+Then $F$ is concave in $u$ on the convex set $R_S=\{u:\snr_k\ge S\text{ for all }k\}$.
+\end{thmB}
+\idea When $M$ is close to a product form, all rows of $W$ are close to one common set of weights $\pi$. All channels then share almost the same mean and variance. The downward terms of all $K$ channels add up and compensate for the upward terms.
+\begin{proof}
+Let $T=\sum_jq_jp_j$ and $\pi_j=q_jp_j/T$. Let $\mu$ and $V$ be the mean and the variance of $d$ with weights $\pi$.
+
+\emph{Step 1: a lower bound for $\var_k$.} Since $\ell_k\le v_kT$, each weight satisfies $W_{kj}\ge r\pi_j$. If $r<1$, write row $k$ of $W$ as $r\pi+(1-r)\rho$, where $\rho$ is also a set of weights, with mean $\mu_\rho$. The variance of a mixture is at least $rV+r(1-r)(\mu_\rho-\mu)^2$, and $m_k-\mu=(1-r)(\mu_\rho-\mu)$. Therefore
+\[\var_k\ge rV+\frac{r}{1-r}(m_k-\mu)^2 .\]
+If $r=1$, then $m_k=\mu$ and $\var_k=V$, and the terms with $m_k-\mu$ below are absent.
+
+\emph{Step 2: remove $m_k$.} Use $(d_k-m_k)^2\le2(d_k-\mu)^2+2(m_k-\mu)^2$. Term $k$ in Lemma~\ref{hessian} is then at most
+\[ \frac{2g_k}{1+\snr_k}(d_k-\mu)^2+g_k\Big[\frac{2}{1+\snr_k}-\frac{r}{1-r}\Big](m_k-\mu)^2-r\,g_kV .\]
+Condition (i) and $\snr_k\ge S$ make the square bracket at most zero.
+
+\emph{Step 3: compare with $V$.} Put $t_k=g_k/(1+\snr_k)$. Since $\sum_k\pi_k(d_k-\mu)^2=V$, it follows that
+\[ \sum_k2t_k(d_k-\mu)^2\le2V\max_k\frac{t_k}{\pi_k} .\]
+From $\ell_k\ge r\,v_kT$ it follows that $\snr_k\le\pi_k/(r\,v_kq_k)$. Also $v_kq_k\ge M_{kk}$. Hence
+\[ \frac{t_k}{\pi_k}=\frac{\snr_k}{(1+\snr_k)^2\,\pi_k}\le\frac{1}{(1+S)^2\,r\,\min_jM_{jj}} .\]
+
+\emph{Step 4: add all channels.} Since $\sum_kg_k\ge KS/(1+S)$, the second derivative is at most
+\[ V\left[\frac{2}{(1+S)^2\,r\min_jM_{jj}}-\frac{r\,K\,S}{1+S}\right], \]
+and condition (ii) makes this at most zero. The set $R_S$ is convex by Lemma~\ref{hessian}.
+\end{proof}
+
+\begin{corollary}[One peak in the region]\label{one}
+Assume that condition (ii) holds with strict inequality. Let $p^*$ be a launch profile in the interior of $R_S$, and a local maximum of $C$. Then $C(p^*)>C(p)$ for each other launch profile $p$ in $R_S$.
+\end{corollary}
+\begin{proof}
+A common factor in $p$ does not change $C$, so $p^*$ is also a local maximum in the space of $u$. A local maximum of a concave function on a convex set is a global maximum on that set. Suppose that $p\in R_S$ has the same capacity. Then $F$ is constant on the segment between the two points in $u$, so its second derivative there is zero. By step 4 with strict inequality, $V=0$, and all $d_k$ are equal. The two profiles then differ by a common factor. Both sum to 1, so they are equal.
+\end{proof}
+
+\section{Test links}
+Table~\ref{links} applies Theorem B to 12 links with the data of Section 4.2. The gain in dB per amplifier is either a linear tilt over the band or the narrow peak. The column ``gain'' gives the total range. A linear program finds the largest $r$. A standard uphill search then finds the best profile from 6 random starts.
+
+\begin{table}[ht]\centering\small
+\caption{Test links. Theorem B applies if the lowest SNR is above the threshold $S$. Values come from floating-point computation.}\label{links}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Tilt} & \multicolumn{3}{c}{Narrow peak}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Gain (dB) & $r$ & $S$ (dB) & lowest SNR (dB) & $r$ & $S$ (dB) & lowest SNR (dB)\\\midrule
+0.00 & 1.000 & 9.68 & 16.79 & 1.000 & 9.68 & 16.79\\
+0.10 & 0.997 & 9.69 & 16.78 & 0.997 & 9.69 & 16.77\\
+0.25 & 0.981 & 9.77 & 16.73 & 0.982 & 9.77 & 16.68\\
+0.50 & 0.927 & 10.03 & 16.59 & 0.931 & 10.02 & 16.32\\
+1.00 & 0.747 & 11.01 & 16.04 & 0.759 & 10.95 & 14.88\\
+1.50 & 0.542 & 12.46 & 15.13 & 0.557 & 12.34 & 12.52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The computed best profile is inside the region in all 12 cases. The smallest margin is 0.18\,dB, for the 1.5\,dB peak. The capacities from the 6 starts agree to $10^{-13}$ bits. Theorem A covers it only in the cases with 0.5\,dB or less. The 1.5\,dB peak is also the gain shape of the counterexample. Capacity there is not concave in linear power, but the computed best profile is inside the region where it is concave in dB power.
+
+\section{Checks and limits}
+\paragraph{Checks.}
+\begin{itemize}
+\item Lemma~\ref{reduction} agrees with a span-by-span simulation: exactly for a 3-channel example with fractions, and to $10^{-15}$ for the 12 test links.
+\item Lemma~\ref{hessian} agrees with finite differences to $3.3\times10^{-8}$.
+\item Random tests found no violation of Theorem A at 11\,957 points or of Theorem B at 5\,944 points. The same test found 6\,383 non-concave points outside both regions. The test can therefore detect a failure.
+\end{itemize}
+
+\paragraph{Limits.}
+\begin{itemize}
+\item The measured link of Cho et al.\ is not modelled. These results do not show that their capacity surface is non-concave.
+\item A gain shape that changes with the load can give a different result.
+\item Kerr nonlinearity and Raman tilt are not included.
+\item Corollary~\ref{one} applies only inside $R_S$. No example with two separate peaks was found, and none was excluded.
+\item The entries of Table~\ref{links} are numerical and are not certified bounds.
+\item No proof assistant, referee or other outside reader has checked the proofs.
+\end{itemize}
+
+\section{Prior work}
+Perin et al.~\cite{perin} study a more detailed problem. Their gain depends on the launch profile, they include Kerr noise, and they also optimize the fiber length in the amplifier. They state that this problem is not convex, and they argue that the objective is locally concave. The idea of non-convexity is therefore not new. The additions here are exact counterexamples in a simple model and explicit regions of concavity in dB power.
+
+Roberts et al.~\cite{roberts} treat convex optimization of channel powers with a Gaussian noise model. Only the bibliographic record of that paper was checked here. Yankov et al.~\cite{yankov} optimize links with uneven gain. A text search of that paper found no statement about concavity.
+
+A search on 22 December 2026 covered GitHub, Zenodo, arXiv, the web, and the titles of 21 papers that cite Cho et al. It found no earlier solution. The search was not complete. In particular, the full text of these papers was not available: Bononi et al., \emph{A State-Variable Approach to Submarine Links Capacity Optimization} (\href{https://doi.org/10.1109/JLT.2021.3091286}{doi:10.1109/JLT.2021.3091286}); \emph{On Sparse Gain Flattening in Pump-Constrained Submarine Links}; and \emph{Pump-Constrained Capacity Maximization: to Flatten or not to Flatten?} They can contain related results. No priority is claimed.
+
+\section{Replay}
+The command \texttt{python3 verify.py} repeats the exact counterexamples and needs only the Python standard library. The command \texttt{bash verify.sh} repeats all checks and needs NumPy and SciPy.
+
+\begin{thebibliography}{9}
+\bibitem{cho} J.~Cho, S.~Chandrasekhar, E.~Sula, S.~Olsson, E.~Burrows, G.~Raybon, R.~Ryf, N.~Fontaine, J.-C.~Antona, S.~Grubb, P.~Winzer, A.~Chraplyvy, Supply-power-constrained cable capacity maximization using multi-layer neural networks, \emph{J.\ Lightwave Technol.} (2020), \href{https://doi.org/10.1109/jlt.2020.2977569}{doi:10.1109/jlt.2020.2977569}, \href{https://arxiv.org/abs/2002.09297v1}{arXiv:2002.09297v1}.
+\bibitem{perin} J.~Krause Perin, J.~M. Kahn, J.~D. Downie, J.~Hurley, K.~Bennett, Importance of amplifier physics in maximizing the capacity of submarine links, \href{https://arxiv.org/abs/1803.07905v3}{arXiv:1803.07905v3}.
+\bibitem{roberts} I.~Roberts, J.~M. Kahn, D.~W. Boertjes, Convex channel power optimization in nonlinear WDM systems using Gaussian noise model, \emph{J.\ Lightwave Technol.} (2016), \href{https://doi.org/10.1109/jlt.2016.2569073}{doi:10.1109/jlt.2016.2569073}.
+\bibitem{yankov} M.~P. Yankov, P.~M. Kaminski, H.~E. Hansen, F.~Da~Ros, SNR optimization of multi-span fiber optic communication systems employing EDFAs with non-flat gain and noise figure, \emph{J.\ Lightwave Technol.} (2021), \href{https://arxiv.org/abs/2106.03639v1}{arXiv:2106.03639v1}.
+\end{thebibliography}
+\end{document}
