@@ -7,7 +7,7 @@ Source: A. Khabbazibasmenj and S. A. Vorobyov, arXiv:1212.3624v1. Equation numbe
 Let $`A=\hat R+\gamma I\succ0`$, $`G=Q^HQ\succeq0`$ and $`0<\eta<\sqrt{\lambda_{\max}(G)}`$. Write $`s=\sqrt\alpha`$ and $`C(\alpha)=(\sqrt\alpha-1)^2/\eta^2`$. The function in (24) is
 
 ```math
-k(\alpha)=\min\{\operatorname{tr}(AW):\ \operatorname{tr}(GW)=\alpha,\ \operatorname{tr}W\le C(\alpha),\ W\succeq0\},\qquad \theta_1\le\alpha\le\theta_2,
+k(\alpha)=\min\{\mathrm{tr}(AW):\ \mathrm{tr}(GW)=\alpha,\ \mathrm{tr}\,W\le C(\alpha),\ W\succeq0\},\qquad \theta_1\le\alpha\le\theta_2,
 ```
 
 with $`\theta_1=(1-\eta/\sqrt{\lambda_{\max}(G)})^{-2}`$ and $`\theta_2=\lambda_{\max}(A^{-1}G)\,w_0^HAw_0`$. Here $`w_0`$ is any point with $`\|Qw_0\|-\eta\|w_0\|\ge1`$.
@@ -16,15 +16,15 @@ with $`\theta_1=(1-\eta/\sqrt{\lambda_{\max}(G)})^{-2}`$ and $`\theta_2=\lambda_
 
 The minimum of $`k`$ is the optimal value of the beamforming problem. The worst-case SINR is its reciprocal.
 
-**Algorithm 1 of the source.** From the current point $`\alpha_c=r^2`$, replace $`\sqrt\alpha`$ by its tangent at $`\alpha_c`$. The trace bound becomes $`\operatorname{tr}W\le C_r(\alpha):=[\alpha(1-1/r)+1-r]/\eta^2`$. Minimise over $`(W,\alpha)`$ with $`\theta_1\le\alpha\le\theta_2`$, and repeat. The source permits any start in $`[\theta_1,\theta_2]`$. Its simulations start at $`(\theta_1+\theta_2)/2`$ unless stated otherwise. This point is called the *default start* here. It depends on the choice of $`w_0`$. Because $`\sqrt\alpha`$ is concave, $`C_r\le C`$, with equality at $`\alpha_c`$.
+**Algorithm 1 of the source.** From the current point $`\alpha_c=r^2`$, replace $`\sqrt\alpha`$ by its tangent at $`\alpha_c`$. The trace bound becomes $`\mathrm{tr}\,W\le C_r(\alpha):=[\alpha(1-1/r)+1-r]/\eta^2`$. Minimise over $`(W,\alpha)`$ with $`\theta_1\le\alpha\le\theta_2`$, and repeat. The source permits any start in $`[\theta_1,\theta_2]`$. Its simulations start at $`(\theta_1+\theta_2)/2`$ unless stated otherwise. This point is called the *default start* here. It depends on the choice of $`w_0`$. Because $`\sqrt\alpha`$ is concave, $`C_r\le C`$, with equality at $`\alpha_c`$.
 
 ## 1. Tools
 
 **Lemma 1 (lower bounds).** For $`\mu\ge0`$ let $`\nu(\mu)=1/\lambda_{\max}((A+\mu I)^{-1}G)`$ and $`f_\mu(\alpha)=\nu(\mu)\alpha-\mu C(\alpha)`$. Then $`k\ge f_\mu`$. For $`\alpha>\theta_1`$, $`k(\alpha)=\max_{\mu\ge0}f_\mu(\alpha)`$. Every $`f_\mu`$ is concave in $`\alpha`$, and strictly concave if $`\mu>0`$.
 
-*Proof.* By definition $`A+\mu I-\nu(\mu)G\succeq0`$. For feasible $`W`$, $`\operatorname{tr}(AW)\ge\nu(\mu)\operatorname{tr}(GW)-\mu\operatorname{tr}W\ge f_\mu(\alpha)`$. If $`\alpha>\theta_1`$, then $`\alpha/\lambda_{\max}(G)<C(\alpha)`$, so a strictly feasible $`W\succ0`$ exists, and strong duality with attainment holds. Last, $`f_\mu(\alpha)=(\nu-\mu/\eta^2)\alpha+2\mu\sqrt\alpha/\eta^2-\mu/\eta^2`$. ∎
+*Proof.* By definition $`A+\mu I-\nu(\mu)G\succeq0`$. For feasible $`W`$, $`\mathrm{tr}(AW)\ge\nu(\mu)\mathrm{tr}(GW)-\mu\mathrm{tr}\,W\ge f_\mu(\alpha)`$. If $`\alpha>\theta_1`$, then $`\alpha/\lambda_{\max}(G)<C(\alpha)`$, so a strictly feasible $`W\succ0`$ exists, and strong duality with attainment holds. Last, $`f_\mu(\alpha)=(\nu-\mu/\eta^2)\alpha+2\mu\sqrt\alpha/\eta^2-\mu/\eta^2`$. ∎
 
-**Lemma 2 (diagonal case).** Let $`A=\operatorname{diag}(a_i)`$ and $`G=\operatorname{diag}(g_i)`$. Then $`k(\alpha)=\alpha\,M(C(\alpha)/\alpha)`$, where $`M(c)=\min\{\sum v_ia_i/g_i:\sum v_i/g_i\le c,\ \sum v_i=1,\ v\ge0\}`$.
+**Lemma 2 (diagonal case).** Let $`A=\mathrm{diag}(a_i)`$ and $`G=\mathrm{diag}(g_i)`$. Then $`k(\alpha)=\alpha\,M(C(\alpha)/\alpha)`$, where $`M(c)=\min\{\sum v_ia_i/g_i:\sum v_i/g_i\le c,\ \sum v_i=1,\ v\ge0\}`$.
 
 *Proof.* The diagonal part of a feasible $`W`$ is feasible with the same cost. Put $`w_i=\alpha v_i/g_i`$. (Indices with $`g_i=0`$ only add cost and trace.) ∎
 
@@ -51,7 +51,7 @@ and the iterates converge to the false or true local minimum $`s_i^2`$.
 
 ## 2. The conjecture is false
 
-**Theorem 1.** Let $`A=\operatorname{diag}(1/2,5)`$, $`Q=\operatorname{diag}(1,2)`$, $`\eta=1/2`$. Then $`\theta_1=16/9`$, $`\theta_2\ge4`$ for every $`w_0`$, and
+**Theorem 1.** Let $`A=\mathrm{diag}(1/2,5)`$, $`Q=\mathrm{diag}(1,2)`$, $`\eta=1/2`$. Then $`\theta_1=16/9`$, $`\theta_2\ge4`$ for every $`w_0`$, and
 
 ```math
 k(\alpha)=-\tfrac52\alpha+8\sqrt\alpha-4\ \ (16/9\le\alpha\le4),\qquad k(\alpha)=\alpha/2\ \ (\alpha\ge4).
@@ -69,14 +69,14 @@ So $`k(16/9)=20/9<k(64/25)=12/5>k(4)=2`$. The function is not convex and not qua
 
 ## 3. The loss has no bound
 
-**Theorem 3.** Let $`\eta=1`$, $`Q=\operatorname{diag}(2,5)`$, $`A=\operatorname{diag}(1,t)`$ with $`t\ge16`$. The optimal value is 1. For every start with $`5/4\le\sqrt\alpha\le4/3`$, Algorithm 1 converges to $`\theta_1=25/16`$, where the value is $`t/16`$.
+**Theorem 3.** Let $`\eta=1`$, $`Q=\mathrm{diag}(2,5)`$, $`A=\mathrm{diag}(1,t)`$ with $`t\ge16`$. The optimal value is 1. For every start with $`5/4\le\sqrt\alpha\le4/3`$, Algorithm 1 converges to $`\theta_1=25/16`$, where the value is $`t/16`$.
 
 *Proof.* The corners are $`s=5/4`$ (value $`t/16`$) and $`s=2`$ (value 1). On the edge, $`\mu=(4t-25)/21`$ and $`\nu=(t-1)/21`$. By (1), $`k`$ increases for $`s<\mu/(\mu-\nu)=(4t-25)/(3t-24)`$, and this number exceeds $`4/3`$. For $`\sqrt\alpha>5/4`$ use Lemma 3 with the first corner. The start $`\sqrt\alpha=5/4`$ is $`\theta_1`$ itself. There the slope of the convex function $`l`$ to the right is $`\nu-\mu/5=(t+20)/105>0`$, so the algorithm stays at $`\theta_1`$. The start is admissible, because $`\theta_2\ge4`$. ∎
 
 **Theorem 4 (default start).** Let $`V\ge2`$, $`S=4V`$, $`\eta=1`$ and
 
 ```math
-Q=\operatorname{diag}\Big(2,\frac{S}{S-1},\frac{2S}{2S-1}\Big),\qquad A=\operatorname{diag}\Big(1,\frac{V}{(S-1)^2},\frac{2}{(2S-1)^2}\Big).
+Q=\mathrm{diag}\Big(2,\frac{S}{S-1},\frac{2S}{2S-1}\Big),\qquad A=\mathrm{diag}\Big(1,\frac{V}{(S-1)^2},\frac{2}{(2S-1)^2}\Big).
 ```
 
 Let $`w_0`$ be the feasible principal eigenvector of $`Q^HQ`$ with the smallest length. (It is also an optimal point, so it gives the smallest possible $`\theta_2`$.) The optimal value is 1. Algorithm 1 from its default start $`(\theta_1+\theta_2)/2`$ converges to $`\alpha=S^2`$, where the value is $`V`$.
@@ -98,11 +98,11 @@ So all three points are corners, and the minimum of $`k`$ is the smallest corner
 
 *Start.* $`\theta_1=4`$, $`\lambda_{\max}(A^{-1}G)=2S^2`$ and $`w_0^HAw_0=1`$, so $`\theta_2=2S^2`$ and the start is $`S^2+2`$. Because $`S\ge8`$, $`(S+\frac14)^2>S^2+2`$. Lemma 3 applies to corner $`S`$. ∎
 
-A smaller example with $`V=4`$ has $`S=12`$: $`Q=\operatorname{diag}(2,\frac{12}{11},\frac{24}{23})`$, $`A=\operatorname{diag}(1,\frac4{121},\frac2{529})`$. The start is 146, the limit is $`\alpha=144`$, the value is 4 and the optimum is 1. `verify.py`, check 4, tests the same inequalities for it exactly.
+A smaller example with $`V=4`$ has $`S=12`$: $`Q=\mathrm{diag}(2,\frac{12}{11},\frac{24}{23})`$, $`A=\mathrm{diag}(1,\frac4{121},\frac2{529})`$. The start is 146, the limit is $`\alpha=144`$, the value is 4 and the optimum is 1. `verify.py`, check 4, tests the same inequalities for it exactly.
 
 The choice of $`w_0`$ matters. Let $`c\ge1`$ be the cost of $`w_0`$. Then $`\theta_2=2cS^2`$ and the default start is $`cS^2+2`$. By Lemma 3, the limit and the loss do not change while this start is left of the local maximum on the second edge (for $`V=4`$, $`S=16`$, up to about $`c=1.38`$). In numerical runs with larger $`c`$, the algorithm stopped at $`\theta_2`$ or at $`4S^2`$, with a value between 2 and $`V`$.
 
-**Proposition 4a (two antennas are sufficient).** Let $`S\ge25`$, $`\eta=1`$, $`Q=\operatorname{diag}(2,\frac S{S-1})`$, $`A=\operatorname{diag}(1,\frac{25}{16(S-1)^2})`$, and choose $`w_0`$ as in Theorem 4. The optimal value is 1. From the default start, Algorithm 1 goes in one step to $`\theta_2=16S^2/25`$ and stays there. The value at $`\theta_2`$ is larger than $`8S/75`$.
+**Proposition 4a (two antennas are sufficient).** Let $`S\ge25`$, $`\eta=1`$, $`Q=\mathrm{diag}(2,\frac S{S-1})`$, $`A=\mathrm{diag}(1,\frac{25}{16(S-1)^2})`$, and choose $`w_0`$ as in Theorem 4. The optimal value is 1. From the default start, Algorithm 1 goes in one step to $`\theta_2=16S^2/25`$ and stays there. The value at $`\theta_2`$ is larger than $`8S/75`$.
 
 *Proof.* The corners are $`s=2`$ (value 1) and $`s=S`$ (value $`25/16`$), so the optimal value is 1. Further $`\theta_1=4`$, $`\lambda_{\max}(A^{-1}G)=16S^2/25`$ and $`w_0^HAw_0=1`$. So $`\theta_2=16S^2/25<S^2`$, and the default start is $`8S^2/25+2`$. On the edge, (1) gives
 
@@ -122,7 +122,7 @@ The limit here is the end of the search interval, not an interior false minimum.
 
 **Theorem 5 (point source).** If $`G`$ has rank one, then $`s\mapsto k(s^2)`$ is convex. Every local minimum of $`k`$ is then global.
 
-*Proof.* Let $`G=gg^H`$ and let $`W`$ be feasible at $`\alpha=s^2`$, so $`g^HWg=s^2>0`$. Put $`w=Wg/s`$. By the Cauchy-Schwarz inequality for the form $`W`$, $`|x^HWg|^2\le(x^HWx)(g^HWg)`$ for all $`x`$, so $`ww^H\preceq W`$. Hence $`g^Hw=s`$, $`\|w\|^2\le\operatorname{tr}W`$ and $`w^HAw\le\operatorname{tr}(AW)`$. So a rank-one solution is optimal, also at $`\theta_1`$. Then $`k(s^2)=\min\{w^HAw: g^Hw=s,\ \eta\|w\|\le s-1\}`$. This is a partial minimum of a jointly convex problem in $`(w,s)`$. ∎
+*Proof.* Let $`G=gg^H`$ and let $`W`$ be feasible at $`\alpha=s^2`$, so $`g^HWg=s^2>0`$. Put $`w=Wg/s`$. By the Cauchy-Schwarz inequality for the form $`W`$, $`|x^HWg|^2\le(x^HWx)(g^HWg)`$ for all $`x`$, so $`ww^H\preceq W`$. Hence $`g^Hw=s`$, $`\|w\|^2\le\mathrm{tr}\,W`$ and $`w^HAw\le\mathrm{tr}(AW)`$. So a rank-one solution is optimal, also at $`\theta_1`$. Then $`k(s^2)=\min\{w^HAw: g^Hw=s,\ \eta\|w\|\le s-1\}`$. This is a partial minimum of a jointly convex problem in $`(w,s)`$. ∎
 
 The function $`k`$ itself can still be non-convex in $`\alpha`$ here. The survey found this numerically.
 
@@ -152,10 +152,10 @@ This is the dual form of the lower bound in Section IV-B of the source. The sour
 
 Y. Huang, Z. Huang, S. A. Vorobyov and Z.-Q. Luo (arXiv:2604.14713v1, Theorem III.10) state that the maximin and minimax SINR problems have the same value for convex closed uncertainty sets.
 
-**Proposition 8.** Let $`A=\operatorname{diag}(1/2,5)`$ be known exactly, and let $`\|Q-\operatorname{diag}(1,2)\|_F\le1/2`$. The maximin SINR is $`1/2`$, and the minimax SINR exceeds $`3/5`$.
+**Proposition 8.** Let $`A=\mathrm{diag}(1/2,5)`$ be known exactly, and let $`\|Q-\mathrm{diag}(1,2)\|_F\le1/2`$. The maximin SINR is $`1/2`$, and the minimax SINR exceeds $`3/5`$.
 
-*Proof.* The inner minimum of $`\|Qw\|`$ is $`\max(\|\operatorname{diag}(1,2)w\|-\|w\|/2,0)`$. So the maximin value is $`1/\min k=1/2`$ by Theorem 1. For a fixed $`Q`$, the largest SINR over $`w`$ is at least $`2\|Qe_1\|^2`$ and at least $`\|Qe_2\|^2/5`$. If both were at most $`3/5`$, then $`|Q_{11}|\le\sqrt{0.3}`$ and $`|Q_{22}|\le\sqrt3`$. The squared error would be at least $`(1-\sqrt{0.3})^2+(2-\sqrt3)^2>0.27>1/4`$. The set of allowed $`Q`$ is compact, so the minimum is attained and exceeds $`3/5`$. ∎
+*Proof.* The inner minimum of $`\|Qw\|`$ is $`\max(\|\mathrm{diag}(1,2)w\|-\|w\|/2,0)`$. So the maximin value is $`1/\min k=1/2`$ by Theorem 1. For a fixed $`Q`$, the largest SINR over $`w`$ is at least $`2\|Qe_1\|^2`$ and at least $`\|Qe_2\|^2/5`$. If both were at most $`3/5`$, then $`|Q_{11}|\le\sqrt{0.3}`$ and $`|Q_{22}|\le\sqrt3`$. The squared error would be at least $`(1-\sqrt{0.3})^2+(2-\sqrt3)^2>0.27>1/4`$. The set of allowed $`Q`$ is compact, so the minimum is attained and exceeds $`3/5`$. ∎
 
-That paper writes $`QQ^H`$ where this text writes $`Q^HQ`$. The map $`Q\mapsto Q^H`$ sends the ball $`\|Q-\operatorname{diag}(1,2)\|_F\le1/2`$ onto itself, so both conventions give the same two values. In the notation of that paper, $`N=M=2`$, the signal set is this ball, and the noise set is the single positive definite matrix $`\operatorname{diag}(1/2,5)`$. Both sets are convex and closed, and the ball does not contain zero. So the example appears to satisfy the hypotheses of the theorem as printed.
+That paper writes $`QQ^H`$ where this text writes $`Q^HQ`$. The map $`Q\mapsto Q^H`$ sends the ball $`\|Q-\mathrm{diag}(1,2)\|_F\le1/2`$ onto itself, so both conventions give the same two values. In the notation of that paper, $`N=M=2`$, the signal set is this ball, and the noise set is the single positive definite matrix $`\mathrm{diag}(1/2,5)`$. Both sets are convex and closed, and the ball does not contain zero. So the example appears to satisfy the hypotheses of the theorem as printed.
 
-The minimax value is the smaller root $`t=0.62348\ldots`$ of $`(1-\sqrt{t/2})^2+(2-\sqrt{5t})^2=1/4`$. Indeed, a largest SINR of at most $`t`$ requires $`|Q_{11}|\le\sqrt{t/2}`$ and $`|Q_{22}|\le\sqrt{5t}`$, and the ball excludes this for smaller $`t`$. At the root the only allowed matrix is $`Q=\operatorname{diag}(\sqrt{t/2},\sqrt{5t})`$. There $`A^{-1/2}Q^HQA^{-1/2}=tI`$, so the largest eigenvalue is repeated. An eigenvector of a repeated eigenvalue need not give a saddle point, and this looks like the place where the argument needs an extra condition. This remark has not been discussed with the authors.
+The minimax value is the smaller root $`t=0.62348\ldots`$ of $`(1-\sqrt{t/2})^2+(2-\sqrt{5t})^2=1/4`$. Indeed, a largest SINR of at most $`t`$ requires $`|Q_{11}|\le\sqrt{t/2}`$ and $`|Q_{22}|\le\sqrt{5t}`$, and the ball excludes this for smaller $`t`$. At the root the only allowed matrix is $`Q=\mathrm{diag}(\sqrt{t/2},\sqrt{5t})`$. There $`A^{-1/2}Q^HQA^{-1/2}=tI`$, so the largest eigenvalue is repeated. An eigenvector of a repeated eigenvalue need not give a saddle point, and this looks like the place where the argument needs an extra condition. This remark has not been discussed with the authors.
