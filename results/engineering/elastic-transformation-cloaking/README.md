@@ -1,6 +1,6 @@
 # Can an elastic cloak hide a cavity of any shape?
 
-**Status: proved.** Exact transformation cloaking is not possible in the two solid models below, for a cavity of any shape in three dimensions. This entry proves Conjecture 5.11 of [Yavari and Golgoon, arXiv:1807.10403](https://arxiv.org/abs/1807.10403) and Conjecture 4.4 of [Sozio, Golgoon and Yavari, arXiv:2101.00697](https://arxiv.org/abs/2101.00697).
+**Status: proved.** Exact transformation cloaking is not possible in the two solid models below, for a cavity of any shape in three dimensions. The entry also finds what is possible if one of the assumptions is removed. This entry proves Conjecture 5.11 of [Yavari and Golgoon, arXiv:1807.10403](https://arxiv.org/abs/1807.10403) and Conjecture 4.4 of [Sozio, Golgoon and Yavari, arXiv:2101.00697](https://arxiv.org/abs/2101.00697).
 
 - [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
 - [Problem statement](problem.md) · [Full proofs](PROOF.md)
@@ -16,7 +16,7 @@ Turn the complete body, with its cloak, as a rigid object. No stress occurs, and
 
 ![Rotation test for an irregular cavity](figure.png)
 
-*Panel c shows the least energy that rigid rotations store in the calculated cloak material, per unit volume of the physical body, for the best directors at each point. In a real solid it must be zero.*
+*Rotation test. Panel c shows the least energy that rigid rotations store in the calculated cloak material, per unit volume of the physical body, for the best directors at each point. In a real solid it must be zero.*
 
 ## Results
 
@@ -27,14 +27,31 @@ Turn the complete body, with its cloak, as a rigid object. No stress occurs, and
 | Which isotropic Cosserat solids escape? | Only those with a shear motion that costs no energy, in a precisely specified way. A fluid is the simplest example | Written proof, exact checks, explicit director fields |
 | Does the answer depend on the material model? | No, if three basic properties are true (PROOF.md, section 4) | Written proof |
 
+## What each exception costs
+
+The proof needs a solid that is free, passive and exact at all frequencies. The second part of this entry removes these conditions one at a time (PROOF.md, section 5).
+
+| Condition that is removed | Is an exact cloak possible? | Price |
+|---|---|---|
+| No initial stress | No, if the initial stress is in equilibrium without external loads (Theorem 5) | – |
+| Free solid | Yes, for each cavity shape (Theorem 6) | A support must supply torque. The energy has a lower bound that does not depend on the shape or on the map |
+| All frequencies | Yes, for each cavity shape, at any finite set of frequencies. No, in a frequency band (Theorem 7) | Internal resonators |
+| Exact | In a band, an approximate cloak with material error ε is possible (Theorem 8) | Rotational inertia of approximately k/(2ε)·(1/ω₁² − 1/ω₂²) per unit volume. This is necessary and sufficient up to the factor 1 − ε. It is infinite if ω₁ goes to zero |
+| Solid background | Yes, for a fluid, for each cavity shape and at all frequencies (Theorem 9) | A known type of material (Norris 2008) |
+
+![Wave fields and error against frequency](figure_waves.png)
+
+*A calculated example in two dimensions. A pressure wave comes from the left. (b) A free cloak with rotors hides the cavity at its design frequency 4. (d) Light rotors are exact only at the design frequencies. Heavy rotors have an error of at most 5 % in the full band from 2.5 to 6, but they fail near zero frequency. The curves of the light rotors depend on the mesh below frequency 2.5, and that for two frequencies also near 4.5.*
+
 ## Limits
 
-- The result is about exact cloaking. Approximate cloaks can exist.
-- The solid must be free and without initial stress. A solid that is attached to a support, or that has external torques, is not included. The polar lattice cloak of [Xu et al. (2020)](https://doi.org/10.1103/PhysRevLett.124.114301) is of this type.
-- The background solid must have positive energy. Fluids are not included.
-- The general principle (Theorem 4) uses static motions. It does not exclude cloaks that work at one nonzero frequency only, such as the resonant media of [Nassar et al. (2020)](https://doi.org/10.1103/PhysRevLett.124.084301).
+- The results are for small motions of passive solids. Active materials, gyroscopes and large deformations are not included.
+- The resonators and rotors are part of a continuum model. This entry does not design a microstructure. Theorem 8 shows that a wide band needs a large rotational inertia, which is difficult with small unit cells.
+- The impossibility results are about transformation cloaks, in which the motion inside the cloak also corresponds to the virtual body. A coating that hides the cavity only for an observer outside is not excluded.
+- The cloak imitates a body with a very small hole, and not a body without a hole. This is also the definition in the sources.
+- The ideas of a support, of rotational resonance and of the fluid cloak are not new. The paper gives the credits.
 - The observation that a transformed solid resists rigid rotation was known. The paper gives the credits. A search found no earlier proof of the two conjectures, but two doctoral theses from the group of the authors could not be opened.
-- The proofs were checked by automated reviewers, not by a proof assistant or by an independent human referee. Part 2 of Theorem 3 was added after this review and was checked only by the two scripts `check_complete.py` and `check_modes.py`. The authors of the source papers have not been contacted.
+- The proofs were checked by automated reviewers, not by a proof assistant or by an independent human referee. Part 2 of Theorem 3 was added after this review and was checked only by the two scripts `check_complete.py` and `check_modes.py`. Theorems 5 to 9 were also added later and were checked only by `check_extensions.py` and `waves.py`. The authors of the source papers have not been contacted.
 
 ## Replay
 

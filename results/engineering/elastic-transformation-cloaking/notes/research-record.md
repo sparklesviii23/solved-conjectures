@@ -18,19 +18,26 @@ Date: 22 December 2026.
 6. Theorem 4 states the principle without a constitutive formula.
 7. Four automated reviewers examined the draft. No theorem was refuted. Changes after the review: Theorem 4 now states that the virtual body is also free of stress in a rigid motion (the first draft used this without saying it); the chiral tensor printed in the 2021 paper is not symmetric in its last two indices, and Theorem 3 now covers the corrected tensor; earlier work on the rotation argument is credited.
 8. Two more reviewers examined the new version. They confirmed Theorems 3 and 4. They found that a remark on the omitted third derivatives was wrong, because its example used a different definition of the stress. The correct analysis gave a stronger result: Theorem 3, part 2, for the complete stress.
+9. After publication, the four limits in the README were studied as problems of their own (PROOF.md, section 5). Initial stress does not help (Theorem 5). A support, a finite set of frequencies, and a fluid background permit exact cloaks for each shape (Theorems 6, 7 and 9). A band permits approximate cloaks at a price in inertia (Theorem 8).
 
 ## Points that needed care
 
 - The source says that the energy is positive for each nonzero pair of gradients. This cannot be exact, because the minor symmetry of the virtual constants gives zero energy to a rotation. PROOF.md uses positive energy for all other gradients.
 - The printed equations (4.51) and (4.52) of the 2021 paper agree with the calculation here if their constant beta is three times 8 b0. The value of beta is not used in the proof.
 - The exceptional materials are real solutions of the 108 equations. Thus an assumption on the shear energy is necessary.
+- A first test of the rotor formula failed with a residual of 4e-4. The cause was rounding for nearly singular maps. The same case with 60 digits has a residual of 1e-52.
+- A cloak with rotors only has zero-energy strains in statics. The resonators in Theorem 7 also act on the strain and do not have this defect.
+- The first finite-element meshes converged slowly, because the field changes quickly near the cavity. Meshes with small elements there removed the problem.
+- Norris and Parnell (2012) make cloaks with initial stress. Their design needs external tractions, so it does not contradict Theorem 5.
 
 ## Evidence
 
-`verify.py` (exact and numerical checks), `check_gradient.py` (comparison with the printed equations), `check_tensor.py` (chiral constants, both values of beta), `check_complete.py` (complete gradient model), `check_modes.py` (numerical search for exponential solutions), `figure.py` (rotation test for an irregular cavity), `verification.txt` (recorded output).
+`verify.py` (exact and numerical checks), `check_gradient.py` (comparison with the printed equations), `check_tensor.py` (chiral constants, both values of beta), `check_complete.py` (complete gradient model), `check_modes.py` (numerical search for exponential solutions), `check_extensions.py` (section 5), `waves.py` and `figure_waves.py` (wave simulation), `figure.py` (rotation test for an irregular cavity), `verification.txt` (recorded output).
 
 ## Open points
 
+- Theorems 5 to 9 have had no separate review, only script checks.
+- The continuum models of section 5 have no microstructure design.
 - No independent human referee and no proof assistant has checked the proofs.
 - The authors of the source papers have not been contacted.
 - The arXiv versions of the sources were used. The journal texts were not compared line by line.

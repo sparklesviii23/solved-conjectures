@@ -203,4 +203,158 @@ In words: turn the complete physical body, with its cloak, as a rigid object. Th
 
 **Consequences.** By case 2 of Lemma 4, Theorem 4 gives both conjectures again, as a statement about equivalent boundary-value problems. For Cosserat solids, (b) follows from the rules of YG for traction and micro-traction. For gradient solids, (b) includes the continuity of traction and double traction across the outer boundary of the cloak, and SGY do not state the second condition. Theorem 3 does not need it. Theorem 4 also applies to classical elasticity, to gradient solids of higher order, and to Cosserat solids with rigid directors, also if the energy depends on the micro-rotation itself.
 
-**What is not excluded.** The theorem gives no conclusion if one of the assumptions is false. Examples are a solid that is anchored to the ground or driven by external torques (not (a)), a cavity surface that carries a load, for example a cavity held open by pressure (not (a)), a background with zero-energy modes such as a fluid (not (c)), approximate cloaking (not (b)), and an equivalence at one nonzero frequency only (not (b), which is about static solutions).
+**If an assumption is false.** The theorem gives no conclusion in these cases: a solid that is held by a support or by external torques (not (a)), a cavity surface with a load that keeps its direction (not (a)), a background with strains that cost no energy, such as a fluid (not (c)), approximate cloaking (not (b)), and equivalence at nonzero frequencies only (not (b), which is about static solutions). The next section studies each case. An initial stress in equilibrium is not an exception. A coating that hides the cavity only for an observer outside, without the relation (b) in the cloak, is also not excluded.
+
+## 5. What each exception costs
+
+Theorem 4 gives no conclusion if one of its assumptions is false. This section finds what occurs in each of these cases. The virtual body is now a uniform classical elastic solid in three dimensions. Its energy for the strain $`E`$ is a quadratic form $`\tilde W(E)`$, with $`\tilde W(E)>0`$ for $`E\neq0`$, and its density is $`\tilde\rho`$. Put $`s=\omega^2`$ for the squared frequency.
+
+**The ideal cloak.** Let $`M=(\nabla\Xi)^{-1}`$ and $`J=\det\nabla\Xi>0`$. Write $`\nabla U=e+[\varphi]`$. Here $`e`$ is the strain, $`\varphi`$ is the rotation vector, and $`[\varphi]v=\varphi\times v`$. Define the energy and the density
+
+```math
+Q(e,\varphi)=J\,\tilde W\big(\mathrm{sym}\,((e+[\varphi])M)\big),\qquad \rho=J\tilde\rho. \tag{8}
+```
+
+A change of variables shows that $`U=\tilde U\circ\Xi`$ solves the equations with (8) if and only if $`\tilde U`$ solves the equations of the virtual body at the same frequency. This is true for each frequency, also for zero, and it is known (Brun, Guenneau and Movchan 2009; Norris and Shuvalov 2011). The vector $`\partial Q/\partial\varphi`$ is the external torque per unit volume that this material needs. Let $`K`$ be the matrix in $`Q(0,\varphi)=\tfrac12\varphi\cdot K\varphi`$, and let $`k`$ be its largest eigenvalue. Both depend on the point.
+
+**Lemma 5.** At a point of the cloak, $`\partial Q/\partial\varphi=0`$ for each $`e,\varphi`$ if and only if $`M`$ is a multiple of $`I`$.
+
+*Proof.* If the derivative is always zero, then $`Q(0,\varphi)=0`$, so $`\mathrm{sym}(\Omega M)=0`$ for each skew $`\Omega`$. Lemma 1 gives $`M=pI`$. Conversely, $`\mathrm{sym}((e+[\varphi])pI)=pe`$ does not contain $`\varphi`$. ∎
+
+**One map for each shape.** Let the cavity have any shape inside a ball of radius $`a`$, and let $`0<h<a<b`$. Put $`\Xi(X)=g(|X|)\,X/|X|`$ with $`g(r)=hr/a`$ for $`r\le a`$, $`g`$ linear from $`h`$ to $`b`$ for $`a\le r\le b`$, and $`g(r)=r`$ for $`r\ge b`$. This map reduces the cavity by the factor $`h/a`$, which can be as small as necessary. It is continuous and piecewise smooth, its gradient is symmetric, and the weak form of the equations transforms as in (8). So the constructions below are possible for each cavity shape. They also apply to each other map with $`J>0`$.
+
+### 5.1 Initial stress
+
+**Theorem 5.** Let the physical body have an initial stress $`\sigma_0`$ that is in equilibrium without external forces and torques. The cavity can be free, or it can carry a pressure that stays normal to its surface. Then assumption (a) is true for the physical body. Thus, if (a) is also true for the virtual body, and (b) and (c) are true, the cloaking map is the identity.
+
+*Proof.* Use the stressed state as the reference state. The energy does not change in a rotation, so the stress obeys $`P(R)=R\sigma_0`$ for each rotation $`R`$. For $`U=t+\Omega X`$ the change of the stress is $`\Omega\sigma_0`$. Its divergence is $`\Omega\,\mathrm{div}\,\sigma_0=0`$. On a free cavity surface with normal $`n`$, the change of the traction is $`\Omega\sigma_0n=0`$. If a pressure $`p`$ acts, then $`\sigma_0n=-pn`$, and the change of the traction is $`-p\,\Omega n`$. This is the change of a pressure load that turns with the surface. So the rigid motion is a static solution. Theorem 4 gives the result. ∎
+
+Parnell (2012) and Norris and Parnell (2012) make cloak materials with initial stress. There is no contradiction. The first paper treats antiplane motions only, and a rigid rotation is not such a motion in general. The design of Norris and Parnell needs given tractions on the inner and on the outer surface of the cloak. These are external loads. If they keep their direction when the body turns, they apply a torque, and (a) is false.
+
+### 5.2 Supports and external torque
+
+**Theorem 6.**
+
+1. For each cavity shape, a solid with (8) whose material points are held against rotation by a support is an exact cloak at each frequency and in statics.
+2. The support applies no torque in every motion only at points where $`\nabla\Xi`$ is a multiple of $`I`$.
+3. Let $`\tilde W`$ be isotropic with shear modulus $`\mu>0`$ and $`3\lambda+2\mu>0`$. Let three concentric balls have the radii $`h<a<R`$. The virtual hole is inside the first ball, the cavity contains the second ball, and the cloak is inside the third ball, which is inside the outer surface of the body. Hold the body in a rigid rotation by a unit small angle, around each of three perpendicular axes in turn. In a free solid this needs no energy. Here, the sum of the three stored energies, which external loads must supply, is at least
+
+```math
+\frac{5\pi}{6}\,\mu\,\frac{(a-h)^3(a+3h)}{R}. \tag{9}
+```
+
+*Proof.* Part 1 is the property of (8). Part 2 is Lemma 5. For part 3, let $`Y=\Xi^{-1}`$, $`M=\nabla Y=pI+N`$ and $`N=H+W`$ as in Proposition 1. Let $`\nu`$ be a unit vector, and let $`L`$ be a line in the direction $`\nu`$ at the distance $`r`$ from the centre, $`h<r<a`$. The part of $`L`$ in the ball of radius $`R`$ does not meet the virtual hole, and $`Y`$ is the identity at its two ends. So its image is a curve in the physical body, and this curve crosses the plane through the centre normal to $`\nu`$. The crossing point is not in the cavity, so its distance from the centre is at least $`a`$. The projection of the curve on this plane starts at distance $`r`$, reaches a distance of at least $`a`$, and returns. Its length is at least $`2(a-r)`$. The derivative of the projected curve is $`(I-\nu\nu^{\mathsf T})M\nu=(I-\nu\nu^{\mathsf T})N\nu`$. The part of $`L`$ has a length of at most $`2R`$, so the Cauchy–Schwarz inequality gives
+
+```math
+\int_L|(I-\nu\nu^{\mathsf T})N\nu|^2\ge\frac{2(a-r)^2}{R}.
+```
+
+Integrate over the lines with $`h<r<a`$. The integral over the ball of radius $`R`$ without the hole is at least
+
+```math
+\int_h^a 2\pi r\,\frac{2(a-r)^2}{R}\,dr=\frac{\pi(a-h)^3(a+3h)}{3R}.
+```
+
+The mean value of $`|(I-\nu\nu^{\mathsf T})N\nu|^2`$ over all directions $`\nu`$ is $`\tfrac15|H|^2+\tfrac13|W|^2`$. So the integral of this quantity has the same lower bound. By Proposition 1 without directors, the energy of the three rotations per unit volume of the virtual body is at least $`\mu(\tfrac32|H|^2+\tfrac56|W|^2)\ge\tfrac52\mu(\tfrac15|H|^2+\tfrac13|W|^2)`$. ∎
+
+The bound (9) does not depend on the shape of the cavity or on the map. It does not become small when the virtual hole becomes small.
+
+### 5.3 Selected frequencies
+
+**Free solids with internal parts.** At each point the solid has internal motions $`z`$, for example rotations of small rotors. The stored energy per unit volume is a non-negative quadratic form $`a(y,z)`$ of $`y=(e,\varphi)`$ and $`z`$. The kinetic energy is that of $`\rho`$ and a quadratic form $`\tfrac12m(\dot z)`$ with $`m\ge0`$. The solid is *free* if for each rotation $`\varphi`$ there is a $`z=Z\varphi`$ with $`a((0,\varphi),Z\varphi)=0`$: the internal parts can turn with the body, and no external torque is necessary. At the squared frequency $`s`$, the elimination of $`z`$ gives the effective energy
+
+```math
+Q_s(y)=\underset{z}{\mathrm{stat}}\,\big[a(y,z)-\tfrac12 s\,m(z)\big].
+```
+
+**Lemma 6 (compound resonator).** Let $`0<s_1<\dots<s_N`$ and $`x\neq0`$. There are positive numbers $`m_1,\dots,m_N`$ and $`q_1,\dots,q_N`$ such that no $`q_j`$ is equal to an $`s_i`$ and
+
+```math
+\chi(s)=\sum_{j=1}^N\frac{s\,m_jq_j}{q_j-s}\quad\text{has the value }x\text{ at each }s_i. \tag{10}
+```
+
+*Proof.* Select $`q_j`$ that alternate with the $`s_i`$: $`s_1<q_1<s_2<\dots<s_N<q_N`$ if $`x>0`$, and $`0<q_1<s_1<q_2<\dots<q_N<s_N`$ if $`x<0`$. Put $`f(s)=\prod_i(1-s/s_i)\big/\prod_j(1-s/q_j)`$ and $`\chi=x(1-f)`$. Then $`\chi(s_i)=x`$ and $`\chi(0)=0`$. The poles of $`f`$ are simple, and $`f`$ is bounded for $`s\to\infty`$. Immediately to the left of $`q_j`$, the number of negative factors in $`f`$ is $`j+(j-1)`$ if $`x>0`$ and $`2(j-1)`$ if $`x<0`$. So $`-xf`$ goes to $`+\infty`$ there in both cases. The partial fractions with $`\chi(0)=0`$ are therefore $`\chi(s)=\sum_j\gamma_j\big(\tfrac1{q_j-s}-\tfrac1{q_j}\big)`$ with $`\gamma_j>0`$. Put $`m_j=\gamma_j/q_j^2`$. ∎
+
+The function $`\chi`$ has a simple mechanical meaning. An internal part $`z`$ with inertia $`m`$ that is connected to a motion $`\zeta`$ by a spring of stiffness $`mq`$ has $`\mathrm{stat}_z[\tfrac12mq|z-\zeta|^2-\tfrac12sm|z|^2]=-\tfrac12\,\tfrac{smq}{q-s}|\zeta|^2`$. A set of $`N`$ such parts gives $`-\tfrac12\chi(s)|\zeta|^2`$.
+
+**Theorem 7.**
+
+1. *Each finite set of frequencies is possible.* Let $`0<s_1<\dots<s_N`$, and let $`W_0(e)`$ be the energy of any ordinary elastic solid, positive for $`e\ne0`$. For each cavity shape there is a free solid with internal parts, with non-negative energy and positive inertia, that has the static energy $`W_0`$ and is an exact cloak at each of the frequencies $`\omega_i=\sqrt{s_i}`$.
+2. *No frequency band is possible.* Let the two bodies be bounded, with given displacement on the outer surface. In each of them, let the kinetic energy be positive for each motion that is not zero, let the stored energy be a closed non-negative form on the space of motions with finite kinetic energy, and let a motion with zero energy that is zero on the outer surface have zero displacement. Let the physical body be free, and let $`I`$ be a band of $`s`$ in which both problems have a unique solution that depends continuously on the data (no point of $`I`$ is in the spectrum). If $`U_s=\tilde U_s\circ\Xi`$ in the cloak for each rigid boundary displacement and for infinitely many $`s`$ that have a limit point in $`I`$, then $`\Xi`$ is the identity.
+
+*Proof of part 1.* At each point, $`Q(y)-W_0(e)`$ is a quadratic form of the nine components of $`y`$. Its positive and negative parts give matrices $`L_+,L_-`$ with $`Q(y)-W_0(e)=\tfrac12|L_+y|^2-\tfrac12|L_-y|^2`$. Connect one family of compound resonators to the motion $`\zeta=L_+y`$, with $`\chi_+(s_i)=-1`$, and one to $`\zeta=L_-y`$, with $`\chi_-(s_i)=1`$. Lemma 6 gives both. The effective energy is
+
+```math
+Q_s(y)=W_0(e)-\tfrac12\chi_+(s)|L_+y|^2-\tfrac12\chi_-(s)|L_-y|^2 ,
+```
+
+so $`Q_{s_i}=Q`$ and $`Q_0=W_0`$. The internal parts can follow each rotation with $`z=\zeta`$ and zero energy, so the solid is free. By (8), $`U`$ is a motion of this solid at the frequency $`\omega_i`$ if and only if its image is a motion of the virtual body.
+
+*Proof of part 2.* Let $`\mathcal A\ge0`$ be the self-adjoint operator of the energy, relative to the kinetic energy, for motions that are zero on the outer surface. Take the boundary displacement $`\omega\times X`$. The physical body is free, so $`u_0=\omega\times X`$, with the internal parts turned, has zero energy and is a static solution. The solution at $`s`$ is $`u_s=u_0+s(\mathcal A-s)^{-1}u_0`$. It is analytic in $`s`$ outside the spectrum, which is a closed subset of $`[0,\infty)`$. The complement of the spectrum is connected and contains $`I`$ and the negative numbers. The same is true for the virtual body with $`\omega\times x`$. The equality at infinitely many points with a limit point in $`I`$ thus continues to each $`s<0`$. For $`s\to0`$ through negative numbers, $`s(\mathcal A-s)^{-1}u_0`$ converges to a motion with zero energy that is zero on the outer surface, up to the sign. Its displacement is zero. The limit of the equality is $`\omega\times X=\omega\times\Xi(X)`$ for each $`\omega`$, so $`\Xi(X)=X`$. ∎
+
+Part 1 is an existence result for a continuum model. It does not give a microstructure. The use of rotational resonance for a cloak near one frequency is due to Nassar, Chen and Huang (2020).
+
+### 5.4 Frequency bands and approximate cloaks
+
+A band is not possible exactly, but it is possible approximately. The cost is rotational inertia. A *free solid with rotors* has one rotor at each point, with the rotation vector $`\theta`$, the inertia $`j`$ per unit volume, and a stored energy $`V(e,\varphi-\theta)\ge0`$.
+
+**Theorem 8.** Let $`0<s_1<s_2`$ and $`0<\varepsilon<1`$.
+
+1. *Sufficient.* If at each point
+
+```math
+j\ \ge\ \frac{k\,(1+\varepsilon)}{2\varepsilon}\Big(\frac1{s_1}-\frac1{s_2}\Big), \tag{11}
+```
+
+there is a free solid with rotors with $`(1-\varepsilon)Q\le Q_s\le(1+\varepsilon)Q`$ for each $`s`$ in $`[s_1,s_2]`$.
+
+2. *Necessary, for each design of this type.* Take any free solid with finitely many internal motions $`z`$ at a point, for which $`a(0,z)>0`$ if $`z\neq0`$. Let $`v`$ be a unit vector with $`Kv=kv`$, and let $`j_v=m(Zv)`$ be the moment of inertia of the internal parts, per unit volume, in a slow rigid rotation around $`v`$. If $`(1-\varepsilon)Q(0,v)\le Q_s(0,v)\le(1+\varepsilon)Q(0,v)`$ for each $`s`$ in $`[s_1,s_2]`$, and $`k>0`$, then
+
+```math
+j_v\ \ge\ \frac{k\,(1-\varepsilon^2)}{2\varepsilon}\Big(\frac1{s_1}-\frac1{s_2}\Big). \tag{12}
+```
+
+3. *Error of the wave field.* Let the bodies be bounded, with given displacement on the outer surface, and let $`\lambda_1,\lambda_2,\dots`$ be the squared eigenfrequencies of the virtual body. Put $`d=\inf_n|1-s/\lambda_n|`$. If the material error is at most $`\varepsilon<d`$ as in part 1, then the difference between the field and the field of the ideal cloak, in the energy norm, is at most $`\varepsilon/(d-\varepsilon)`$ times the energy norm of the ideal field.
+
+*Proof of part 1.* Select $`x`$ with $`\tfrac1x=\tfrac1{2j}\big(\tfrac1{s_1}+\tfrac1{s_2}\big)`$ and put $`V(e,\psi)=\min_t[Q(e,\psi+t)+\tfrac12x|t|^2]\ge0`$. Then $`Q_s(e,\varphi)`$ is the stationary value of $`Q(e,\varphi-\theta+t)+\tfrac12x|t|^2-\tfrac12js|\theta|^2`$ for $`t`$ and $`\theta`$. Put $`\tau=t-\theta`$, and eliminate $`\theta`$ for a constant $`\tau`$. The result is
+
+```math
+Q_s(e,\varphi)=\underset{\tau}{\mathrm{stat}}\,\big[Q(e,\varphi+\tau)+\tfrac12q|\tau|^2\big]=Q-\tfrac12\,\beta\cdot(K+qI)^{-1}\beta,\qquad \frac1q=\frac1x-\frac1{js},\quad \beta=\frac{\partial Q}{\partial\varphi}.
+```
+
+If $`js=x`$, then $`\tau=0`$ and $`Q_s=Q`$. Because $`Q\ge0`$ is quadratic, $`\beta`$ is in the range of $`K`$ and $`Q\ge\tfrac12\beta\cdot K^{-1}\beta`$ with the inverse on this range. Therefore $`0\le Q-Q_s\le\tfrac{k}{k+q}Q`$ if $`q>0`$, and $`0\le Q_s-Q\le\tfrac{k}{|q|-k}Q`$ if $`q<-k`$. On the band, $`\big|\tfrac1q\big|\le\tfrac1{2j}\big(\tfrac1{s_1}-\tfrac1{s_2}\big)\le\tfrac{\varepsilon}{k(1+\varepsilon)}`$ by (11). Thus $`|q|-k\ge k/\varepsilon`$, and both fractions are at most $`\varepsilon`$.
+
+*Proof of part 2.* Put $`f(s)=2Q_s(0,v)`$. The elimination of $`z`$ gives $`f(s)=\alpha-\beta\cdot(A-sB)^{-1}\beta`$ with matrices $`A>0`$ and $`B\ge0`$. The solid is free, so $`f(0)=0`$, and $`f'(0)=-j_v`$. The function $`-f`$ is rational, and its imaginary part is not negative if the imaginary part of $`s`$ is positive. The same is true for $`1/f=-1/(-f)`$. If $`j_v=0`$, then $`BA^{-1}\beta=0`$ and $`f`$ is zero everywhere, which is not possible because $`k>0`$. So $`j_v>0`$, and the partial fractions of $`1/f`$ are
+
+```math
+\frac1{f(s)}=-\frac1{j_v\,s}+c_0+c_1s+\sum_i\frac{\gamma_i}{p_i-s},\qquad c_1\ge0,\ \gamma_i>0 .
+```
+
+The poles are the zeros of $`f`$, and none is in the band. So the derivative of $`1/f`$ on the band is at least $`1/(j_vs^2)`$, and
+
+```math
+\frac1{j_v}\Big(\frac1{s_1}-\frac1{s_2}\Big)\le\frac1{f(s_2)}-\frac1{f(s_1)}\le\frac1k\Big(\frac1{1-\varepsilon}-\frac1{1+\varepsilon}\Big)=\frac{2\varepsilon}{k(1-\varepsilon^2)} .
+```
+
+*Proof of part 3.* On the motions that are zero on the outer surface, use the energy of the ideal cloak as the scalar product. The equations of the ideal cloak have the operator $`I-s\mathcal K`$, where $`\mathcal K`$ is compact and self-adjoint with the eigenvalues $`1/\lambda_n`$. Its inverse has the norm $`1/d`$. The change of the material adds an operator with a norm of at most $`\varepsilon`$, and a load with a norm of at most $`\varepsilon`$ times that of the ideal field. ∎
+
+The two bounds (11) and (12) differ only by the factor $`1-\varepsilon`$. So the law for the inertia is almost sharp. It has three consequences.
+
+* For an error of zero, the inertia is infinite. No free solid of this type has the ideal effective energy in a band at a point with $`k>0`$.
+* For $`s_1\to0`$, the inertia is infinite. A free cloak of this type always fails near zero frequency, in agreement with Theorem 4.
+* For each other band and each $`\varepsilon`$, a finite inertia is sufficient. Very heavy rotors almost do not turn, and they replace the support of Theorem 6.
+
+A compound rotor can replace the simple rotor. Then $`js`$ becomes a function $`\chi(s)`$ as in (10), and the solid is an exact cloak at each frequency with $`\chi(s)=x`$. Near a resonance $`\chi`$ is large, so a very small inertia is sufficient for one frequency, but not for a band.
+
+In statics, the energy of the solid in part 1 is the least value of $`Q`$ over $`\varphi`$. It is zero for some strains at each point where $`M`$ is not a multiple of $`I`$. This has no effect on the band $`[s_1,s_2]`$. Part 2 does not include gyroscopes, active parts, or a coupling between internal motions of different points. Cassier and Milton (2017) use functions of the same type for bounds on the cloaking of electromagnetic fields.
+
+### 5.5 Backgrounds with strains that cost no energy
+
+**Theorem 9.** Let $`\tilde W\ge0`$, and let $`\mathcal N`$ be the space of strains with $`\tilde W=0`$.
+
+1. The ideal cloak (8) needs no external torque if and only if $`\mathrm{sym}(\Omega M)\in\mathcal N`$ for each skew $`\Omega`$, at each point. In this case it is an ordinary elastic solid.
+2. For an ideal compressible fluid, $`\tilde W(E)=\tfrac12\kappa(\mathrm{tr}\,E)^2`$, the condition is $`M^{\mathsf T}=M`$. For each cavity shape there is an exact free cloak at all frequencies.
+
+*Proof.* The torque $`\partial Q/\partial\varphi`$ is always zero if and only if $`Q(0,\varphi)=0`$ for each $`\varphi`$, because $`Q\ge0`$ is quadratic. This is the condition in part 1, and then $`Q`$ depends only on $`e`$. For the fluid, $`\mathcal N`$ is the space of traceless strains, and $`\mathrm{tr}(\Omega M)=0`$ for each skew $`\Omega`$ if and only if $`M`$ is symmetric. The map at the start of this section has a symmetric gradient and applies to each cavity shape. ∎
+
+The material in part 2 is the pentamode cloak of Norris (2008). For $`\mathcal N=\{0\}`$, Lemma 1 gives again $`M=pI`$. For isotropic Cosserat solids, Theorem 2 gives the complete list of the exceptions.

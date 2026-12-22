@@ -1,4 +1,4 @@
-== verify.py
+== verify
 PASS 108 equations = reduced form; positive energy  [rank 35, dim of M-space 1]
 PASS 108 equations = reduced form; indefinite, S nonsingular  [rank 32, dim of M-space 1]
 PASS 108 equations = reduced form; S singular, K_C > 0  [rank 35, dim of M-space 1]
@@ -15,20 +15,20 @@ PASS least rotation energy >= mu_eff ( 3/2 |H|^2 + 5/6 |W|^2 )  [least ratio 1.0
 PASS gradient solid: polynomial inverse maps of degree <= 4  [solution space dimension 4 = scaling + translations]
 PASS gradient solid: no exponential inverse map
 ALL PASS
-== check_gradient.py
+== check_gradient
 4.51 classical part = 3 x mine: True
 4.51 chiral part ratio paper/mine: 1
 4.52 classical part = 3 x mine: True
 4.52 chiral part ratio paper/mine: 1
 stress of image of rotation = lam div U I + 2 sym grad(mu U - beta curl U): True
-== check_tensor.py
+== check_tensor
 components that break B^{aAbBC} = B^{aAbCB}: printed 42 , corrected 0
 symmetry in the first pair (balance of angular momentum): both forms
 printed: symmetric part of the stress = lam div U I + 2 sym grad(mu U - 8 b0 curl U): True; stress symmetric: True
 corrected: symmetric part of the stress = lam div U I + 2 sym grad(mu U - 5 b0 curl U): True; stress symmetric: False
 printed: 27 equations, 18 independent
 corrected: 27 equations, 26 independent
-== check_complete.py
+== check_complete
 stress of the complete model = formula (6): True
 axial vector of the skew part = formula (7): True
 trace, trace of curl in i, curl in j: True True True
@@ -36,9 +36,37 @@ b0 != 0, c3 = c4: polynomial solutions of degree <= 4, dimension 4
 b0 = 0, c3 != c4: polynomial solutions of degree <= 4, dimension 4
 b0 = 0, c3 = c4 = l^2 mu: non-affine map with zero stress for every rotation: True
 its sixth-order energy is positive-definite, least eigenvalue: 0.5838
-== check_modes.py
+== check_modes
 b0 != 0, 8 random materials of any sign, half with c3 = c4: least sigma 0.481
 b0 = 0, c3 = c4 (the known exception): least sigma 8.2e-13
-== figure.py
+== check_extensions
+PASS Section 5.4: free solid with rotors = ideal cloak at the design frequency  [largest relative error 9.4e-15]
+PASS Section 5.4: the energy of this solid is not negative  [-1.8e-16]
+PASS Theorem 8: error at most e on the whole band when j = k(1+e)/(2e) (1/s1-1/s2)  [margin -9.4e-16, largest error / e = 1.000]
+PASS Section 5.4: nearly singular map, 60 digits  [9.6e-53; double precision 2.3e-09]
+PASS Theorem 8: least inertia for any free solid with internal parts  [2818 cases, least ratio 1.0000]
+PASS Lemma 6: compound resonators, 1 to 4 frequencies, x > 0 and x < 0
+PASS Theorem 7: free solid with resonators is exact at 4 frequencies and has the given static energy  [largest relative error 1.5e-14]
+PASS Theorem 7: energy not negative, rotations with the internal parts cost nothing  [-1.5e-17, 1.1e-16]
+PASS Section 5.4: with rotors only, three strains cost no energy in statics
+PASS Theorem 6: average over directions = |H|^2/5 + |W|^2/3
+PASS Theorem 6: total energy of three rotations, radial maps  [least ratio to the bound 5.44]
+PASS Theorem 6: the same for maps with a twist  [least ratio to the bound 8.19]
+PASS Theorem 6: torque is not zero for a radial map, zero for a similarity
+PASS Theorem 5: with initial stress in equilibrium, a rigid rotation is a static solution
+PASS Theorem 9: fluid, radial map: no torque; map with a gradient that is not symmetric: torque
+EXTENSIONS PASS
+== waves
+relative difference from the virtual body, 1.05 < r < 1.95
+frequency  bare cavity  light rotors  two-frequency  heavy rotors  ideal cloak
+      3.0       4.9e-01       7.2e-01       2.5e-05       5.1e-03       2.5e-05
+      4.0       4.5e-01       7.8e-05       5.4e-01       1.3e-02       7.8e-05
+      5.0       4.9e-01       3.5e-01       2.0e-04       3.1e-02       2.0e-04
+coarse mesh, frequency 4: light rotors 8.0e-04
+WAVES PASS
+== figure
 points in cloak 17948, energy / mu_eff: min 5.20e-09, median 0.471, max 8.033; least ratio to the bound of Proposition 1: 1.1002
+== sweep
+84 frequencies; on the band 2.5 to 6: heavy rotors at most 0.050, bare cavity at least 0.407
+figure_waves written
 VERIFY OK
