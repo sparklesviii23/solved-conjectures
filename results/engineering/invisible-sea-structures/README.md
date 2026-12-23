@@ -42,6 +42,17 @@ In two dimensions there are only two incident waves (from the left, from the rig
 - The result does not say how small the scattering can become. The very good designs in the literature do not contradict it.
 - Real water has viscosity and breaks. The computed invisible circles have a gap of 0.2% to 2% of the depth, and the gap goes to zero along the sequence. There, linear theory is a poor model.
 
+## Later results
+
+[OPEN_CASES.md](OPEN_CASES.md) treats a part of the cases that the list above leaves open (not peer reviewed). In short, these structures are not invisible from all directions:
+
+- dug parts and tunnels that open into the water outside the outline of the bodies;
+- a body with a vertical or round edge above a trench of any depth;
+- a body above a trench whose edges close smoothly or as wedges, unless trench and body are in one special balance at the edge;
+- a flat plate on the surface, and most hulls that are tangent to the surface at the waterline, with no trench below that edge.
+
+Two more results: the beds constructed in the proof that hide a thin post of radius $`a`$ scatter an amplitude of order at least $`a`$ from the worst direction (the post alone: $`a^2`$), and a structure that absorbs energy is not exactly invisible to any wave. Still open: one direction in infinitely deep water, large bodies, the balanced edges, some other edge shapes, and a general lower bound for the scattering.
+
 ## Files
 
 | File | Content |
@@ -55,4 +66,6 @@ In two dimensions there are only two incident waves (from the left, from the rig
 | `figure.py`, `figure_onedir.py` | the figures |
 | `verification.txt` | output of the last run |
 | `paper.tex`, `paper.pdf` | the paper: introduction and the same proofs |
+| `OPEN_CASES.md` | later results A to H with proofs, and what is still open |
+| `check_trench.py`, `check_steep.py`, `check_wedge.py` | tests for the later results (about 15 s, 3 s and 20 s; not part of `verify.sh`) |
 | `notes/research-record.md` | record of the work |
