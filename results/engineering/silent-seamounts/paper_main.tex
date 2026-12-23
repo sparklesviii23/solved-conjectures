@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,calc,graphicx}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\emergencystretch=4em
+\title{Seamounts that the tide cannot hear}
+\author{Vlad-Andrei Pomirleanu}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The tide moves the water of the ocean to and fro. When this water is stratified and flows over a seamount, it makes internal tides: large waves inside the ocean that carry energy away. In two dimensions, Maas (2011) found ridges that make no internal tide at all. It was open if this is possible for an isolated seamount in three dimensions on a rotating Earth. This text shows that it is possible in the standard linear model. For each rotation rate below the tidal frequency and for each ratio of the two depths, there are round seamounts with a flat top that make exactly no internal tide, for every direction and every ellipse of the tidal current. A proof with the help of a computer gives a radius that is sufficient: 11 scaled depths. There is also a lower limit. Every silent topography contains a disc whose diameter is one wavelength of the longest internal tide. The text then removes the restrictions of the model one by one: a stratification that changes with depth, two tidal frequencies at once, seabeds that are steeper than the wave rays, friction, and the first nonlinear effects. Friction makes exact silence impossible, but for a linear drag the loss is at most proportional to the drag. Nonlinear effects make weak waves at the double frequency. Two separate numerical solvers agree with the results. Several cases stay open, and they are listed.
+\end{abstract}
+
+\section{The question}
+\textbf{Internal tides.} The density of sea water increases with depth. Because of this, waves can travel inside the ocean, far below the surface. The tide makes such waves when it pushes water over an uneven seabed. These waves are the \emph{internal tide}. They can be more than 100\,km long. They take energy from the tide, carry it across the ocean, and mix the water where they break. So it is useful to know which seabeds make strong internal tides, and which make weak ones.
+
+\textbf{Silent ridges.} Maas \cite{maas} found something surprising in 2011. In two dimensions there are ridges over which the tide makes no internal tide at all. The waves from different parts of the ridge cancel each other exactly. Llewellyn Smith \cite{ls} asked in a comment if this is special to two dimensions. The method of Maas uses functions of one horizontal coordinate, so it does not work for a seamount. C.~Wunsch and J.~Wunsch \cite{ww} gave a further discussion of the two-dimensional case. Le Dizes, Grisouard, Thual and Mercier \cite{ld} computed the waves of three-dimensional seamounts and found some with very weak waves. The computed waves are weak but not exactly zero.
+
+\textbf{The question of this text.} Is there an isolated seamount in three dimensions, on a rotating Earth, that makes exactly no internal tide?
+
+\textbf{Why it is difficult.} A tidal current turns along an ellipse. Each ellipse is the sum of two currents that turn in circles in opposite senses. Without rotation of the Earth, a round seamount treats the two in the same way. On a rotating Earth it does not. Each of the two needs its own silent seabed, and one seabed must be silent for both.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{silent_seamount.png}
+\caption{An ordinary seamount and a silent seamount (case 4 in Table~\ref{cases}) for the M$_2$ tide, a depth of 4.5\,km, $N=10^{-3}\,\mathrm{s^{-1}}$ and the latitude 29$^\circ$. Computed fields.}\label{fig}\end{figure}
+
+\section{The model in short}
+The tidal frequency is $\omega$, the Coriolis parameter is $f$, the buoyancy frequency is $N$, and $|f|<\omega<N$. The equations are linear, without friction, with a rigid surface. All fields oscillate with the frequency $\omega$. Put $F=f/\omega$ and use the scaled vertical coordinate
+\[t=z\sqrt{\frac{N^2-\omega^2}{\omega^2-f^2}} .\]
+It has the unit of a horizontal length: $|t|$ is the horizontal distance that an internal wave ray travels between the surface and the depth $z$. The scaled depth of the sea floor is $H$. The first internal tide mode has the wavelength $2H$. The pressure amplitude $p$ satisfies a wave equation in which $t$ has the role of time:
+\[\begin{aligned}p_{tt}&=\Delta p&&\text{in the water},\\ p_t&=0&&\text{at the surface},\\ p_t+(\nabla p-iF\,\hat z\times\nabla p)\cdot\nabla\tau&=0&&\text{at the seabed }t=\tau(x).\end{aligned}\]
+Far away, the tide is $p=a\cdot x$. The complex vector $a$ gives the direction and the ellipse of the current. A topography is \emph{silent} for this tide if the pressure outside a disc does not depend on depth. Then the conversion of tidal energy into internal tides is exactly zero (Lemma 1, Appendix~\ref{A}). The seabed is \emph{subcritical} if it is less steep than the wave rays: $|\nabla\tau|<1$.
+
+\textbf{Example of the units.} For the M$_2$ tide, $N=10^{-3}\,\mathrm{s^{-1}}$, a depth of 4.5\,km and the latitude 29$^\circ$, the scaled depth is $H=36.6$\,km.
+
+\section{Results}
+\textbf{Size limit (Theorem 1).} \emph{Let an isolated, subcritical topography be silent for one tide $a\neq0$, and let it be not flat. Then the topography, with its holes counted as filled, contains a disc of radius $H$.}
+
+So a silent topography is at least one wavelength wide in each direction. A narrow ridge of finite length always makes internal tides. In the example, the limit is 73\,km.
+
+\textbf{No rotation, or one circular tide (Theorem 2).} \emph{There are smooth, round silent topographies whose radius is as close to $H$ as desired.} So the size limit is sharp in this case. The construction needs one formula and one ordinary differential equation.
+
+\textbf{Rotation, all tides (Theorem 3).} \emph{Let $0<|F|<1$, $0<h<H$ and $k\ge2$. There is a radius $R_0$ such that for every $R\geq R_0$ there is a round, subcritical seabed of class $C^k$ that has a flat top at the scaled depth $h$ out to the radius $R-h$, is flat at the scaled depth $H$ outside, has a flank of bounded width, and is silent for every tide $a\in\mathbb C^2$ at once.}
+
+\textbf{A number for the radius (Theorems A and B).} \emph{Let $|F|<1$ and $1<H/h\leq10$. For every foot radius $R_f\geq11H$ there is a round, subcritical, flat-topped seabed with a continuous slope and bounded curvature that is silent for every tide. For $|F|=\frac12$ and $H/h=3$ the foot radius $R_f\ge7H$ is sufficient.} For the ocean of the example, $7H$ is 256\,km. The proof uses a computer: it checks with interval arithmetic that a map takes a box of functions into itself. A fixed-point theorem then gives the exact seabed.
+
+\textbf{Stratification that changes with depth (Theorems 4 and 7).} Let $N(z)>\omega$ be smooth. The length $H$ is now the horizontal distance that a ray travels between the surface and the sea floor. The size limit stays the same. It also holds for seabeds that are steeper than the rays, if the seabed has bounded curvature, the solution has continuous first derivatives up to the seabed, and the current does not go to and fro on one line. Silent seamounts exist as well: \emph{each sufficiently wide smooth round seamount with a flat top becomes exactly silent, for all tides of one frequency, after a correction of the sea floor in two rings around it. The correction is smaller than any power of the slope.}
+
+\textbf{Two tidal frequencies at once (Theorem 8, Proposition 1).} \emph{Let $N$ be constant and $0<|f|<\omega_1<\omega_2<N$. For each $k$ there are round seamounts of class $C^k$ that are silent for all tidal ellipses of both frequencies.} An example of such a pair is M$_2$ and S$_2$. For any finite number of frequencies, and also for $N(z)$, a finite number of vertical modes can be made exactly zero if their wavenumbers are all different.
+
+\textbf{Steep seabeds and hills (Theorem 5).} Without rotation, or for one circular tide, there are silent seabeds that are steeper than the wave rays by any factor. For constant $N$ there are also silent hills without a moat around them.
+
+\textbf{Friction (Theorem 6).} With linear friction or viscosity, and constant or analytic $N(z)$, no seabed is exactly silent except the flat one. But the effect is small. If the friction is $\rho\omega$ in the equations for the momentum and for the buoyancy, the power that a silent seabed takes from the tide is at most $C\rho$.
+
+\textbf{Nonlinear effects (Theorems N3 to N7).} These results are for the formal expansion in the strength of the tide. At a silent seabed the waves start at the second order, with the frequency $2\omega$, and their power starts at the fourth power of the current. At an ordinary seabed the power starts at the second power. The waves at $2\omega$ are not zero in general. For low seabeds, all harmonics can be cancelled at the leading order in the height.
+
+\textbf{Is the size limit sharp for all tides on a rotating Earth? (Theorem 9)} Not for round seamounts that grow from the flat sea floor in a family that depends analytically on a parameter, together with its solutions. These need a radius of at least $2H$. This is twice the limit in Theorem 1.
+
+\section{Why it works}
+\begin{enumerate}
+\item A tidal ellipse is the sum of two circular tides. On a rotating Earth each of them gives its own condition for the seabed.
+\item If the seamount is very wide, its flank is almost a straight ridge. A straight ridge can be silent for both circular tides at once. Maas \cite{maas} described all such ridges.
+\item The flank is curved, and the curvature $1/R$ gives a correction. It is different for the two tides. To the first order in $1/R$, the difference is a quadratic expression $W$ of the function that describes the flank.
+\item The flank can be chosen so that $W$ is constant. The solution is explicit and contains a logarithm. Then the difference makes no waves at this order.
+\item What remains is a small error. The derivative of $W$ has a bounded inverse, so the implicit function theorem removes the error exactly for every large $R$.
+\end{enumerate}
+For two frequencies there are four circular tides. The seamount then needs two flat terraces in its slope. The four currents change in four different ways from terrace to terrace, and small ripples on the terraces can cancel the waves of all four.
+
+\section{Numerical examples}
+The computed seabeds are approximations: a finite number of vertical modes is cancelled. They show that the effect exists at much smaller radii than the proofs give.
+
+\begin{table}[h]\centering\caption{Computed silent seamounts. The ordinary flank has the same height and width.}\label{cases}
+\begin{tabular}{ccccc}\toprule
+case & top depth : floor depth & $f/\omega$ & radius of the top$/h$ & power relative to an ordinary flank\\\midrule
+0 & 1 : 3 & 0.5 & 4 & $2\cdot10^{-7}$\\
+1 & 1 : 1.6 & 0.5 & 1 & $1\cdot10^{-8}$\\
+2 & 1 : 1.6 & 0.9 & 4 & $5\cdot10^{-9}$\\
+3 & 1 : 1.6 & 0.5 & 39 & $1\cdot10^{-10}$\\
+4 & 1 : 3 & 0.5 & 0.2 & $8\cdot10^{-8}$\\\bottomrule
+\end{tabular}\end{table}
+
+The design cancels the modes 1 to 18, and the power in Table~\ref{cases} is the sum over the modes 1 to 30. The remaining power is in the high modes. In case 4 it falls from $9\cdot10^{-7}$ to $2\cdot10^{-11}$ of the tide when the design cancels 24 modes and not 4. Two solvers that use different equations agree to five digits for the ordinary flanks. For the silent flanks they give the same order of magnitude.
+
+\textbf{M$_2$ and S$_2$.} One seabed with the top at 1.5\,km, the sea floor at 4.5\,km and a foot radius of 310\,km (constant $N$) or 340\,km ($N$ falls with depth) leaves less than $2\cdot10^{-6}$ of the power of an ordinary flank, for both tides and all ellipses.
+
+\textbf{Friction.} In the computed examples a friction of 0.1\,\% of the tidal frequency gives waves with 0.1\,\% to 0.3\,\% of the amplitude at an ordinary flank.
+
+\textbf{Double frequency.} In case 4, with a straight M$_2$ tide of 5\,cm/s, the ordinary seamount sends out 4.7\,MW at the tidal frequency. The silent one sends out 3.2\,kW at the double frequency.
+
+\textbf{Checks.} The programs that come with this text run 100 checks. One proof (Theorems A and B) depends on a program. A second implementation of the same map was written for its tests. In a trial, eighteen single errors were put into the proof program, and the tests found all of them.
+
+\section{What is not proved}
+\begin{itemize}\tightlist
+\item All modes exactly zero for three or more frequencies, for two frequencies without rotation, and for two frequencies when $N$ changes with depth. In Theorem 8, a seabed with derivatives of all orders at one fixed width.
+\item Steep seabeds that are silent for all tides on a rotating Earth.
+\item The smallest possible radius for all tides on a rotating Earth, and a proof for radii below $7H$ and $11H$. The seabeds of Theorems A and B have bounded curvature, but not more.
+\item The size limit for a current on one line over a steep seabed.
+\item The convergence of the nonlinear expansion. One condition in Theorem N3 was checked only with the computer. It is not known if a seabed of finite height can be silent at $\omega$ and at $2\omega$.
+\item The model has a rigid surface and a constant Coriolis parameter. Real seabeds are rough, and the ocean currents change the stratification. So the results say what is possible in the model. They do not say that a real seamount is silent.
+\end{itemize}
+
+This text is not peer reviewed. A search of the literature, of Zenodo and of GitHub did not find an earlier solution. Such a search can miss one, so no priority is claimed.
+
+\textbf{How to read the appendices.} The appendices contain the complete proofs. A section number or an equation number inside an appendix refers to the same appendix, if no other one is named. The equations (1) to (22) are in Appendix~\ref{A}, and (23) to (37) in Appendix~\ref{B}. Appendices~\ref{C} and~\ref{D} have their own numbers.
+
+\begin{thebibliography}{99}
+\bibitem{maas} L.~R.~M. Maas, Topographies lacking tidal conversion, \emph{J. Fluid Mech.} \textbf{684}, 5--24 (2011). \href{https://doi.org/10.1017/jfm.2011.245}{doi:10.1017/jfm.2011.245}
+\bibitem{ls} S.~G. Llewellyn Smith, A conundrum in conversion, \emph{J. Fluid Mech.} \textbf{684}, 1--4 (2011). \href{https://doi.org/10.1017/jfm.2011.301}{doi:10.1017/jfm.2011.301}
+\bibitem{ww} C. Wunsch and J. Wunsch, Baroclinic tidal conversion: note on a paper of L.R.M. Maas, \emph{J. Fluid Mech.} \textbf{946}, A47 (2022). \href{https://doi.org/10.1017/jfm.2022.637}{doi:10.1017/jfm.2022.637}
+\bibitem{ld} C. Le Dizes, N. Grisouard, O. Thual and M.~J. Mercier, Three-dimensional modelling of internal tide generation over isolated seamounts in a rotating ocean, \emph{J. Fluid Mech.} \textbf{1022}, A5 (2025). \href{https://doi.org/10.1017/jfm.2025.10647}{doi:10.1017/jfm.2025.10647}
+\bibitem{bell} T.~H. Bell, Topographically generated internal waves in the open ocean, \emph{J. Geophys. Res.} \textbf{80}, 320--327 (1975). \href{https://doi.org/10.1029/jc080i003p00320}{doi:10.1029/jc080i003p00320}
+\bibitem{kh} S. Khatiwala, Generation of internal tides in an ocean of finite depth: analytical and numerical calculations, \emph{Deep-Sea Res. I} \textbf{50}, 3--21 (2003). \href{https://doi.org/10.1016/s0967-0637(02)00132-2}{doi:10.1016/s0967-0637(02)00132-2}
+\bibitem{ze} E. Zehnder, Generalized implicit function theorems with applications to some small divisor problems, I, \emph{Comm. Pure Appl. Math.} \textbf{28}, 91--140 (1975). \href{https://doi.org/10.1002/cpa.3160280104}{doi:10.1002/cpa.3160280104}
+\bibitem{ha} R.~S. Hamilton, The inverse function theorem of Nash and Moser, \emph{Bull. Amer. Math. Soc.} \textbf{7}, 65--222 (1982). \href{https://doi.org/10.1090/s0273-0979-1982-15004-2}{doi:10.1090/s0273-0979-1982-15004-2}
+\bibitem{es} I. Ekeland and \'E. S\'er\'e, A surjection theorem for maps with singular perturbation and loss of derivatives, \emph{J. Eur. Math. Soc.} \textbf{23}, 3323--3349 (2021). \href{https://doi.org/10.4171/jems/1086}{doi:10.4171/jems/1086}
+\end{thebibliography}
+
+\appendix
+\section{Proofs of Theorems 1 to 3}\label{A}
+\input{appA}
+\section{Proofs of Theorems 4 to 9}\label{B}
+\input{appB}
+\section{Proof of Theorems A and B: an explicit radius}\label{C}
+\input{appC}
+\section{Nonlinear effects: results N1 to N7}\label{D}
+\input{appD}
+\end{document}

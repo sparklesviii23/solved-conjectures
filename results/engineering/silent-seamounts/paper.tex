@@ -1,0 +1,1509 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,calc,graphicx}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\emergencystretch=4em
+\title{Seamounts that the tide cannot hear}
+\author{Vlad-Andrei Pomirleanu}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The tide moves the water of the ocean to and fro. When this water is stratified and flows over a seamount, it makes internal tides: large waves inside the ocean that carry energy away. In two dimensions, Maas (2011) found ridges that make no internal tide at all. It was open if this is possible for an isolated seamount in three dimensions on a rotating Earth. This text shows that it is possible in the standard linear model. For each rotation rate below the tidal frequency and for each ratio of the two depths, there are round seamounts with a flat top that make exactly no internal tide, for every direction and every ellipse of the tidal current. A proof with the help of a computer gives a radius that is sufficient: 11 scaled depths. There is also a lower limit. Every silent topography contains a disc whose diameter is one wavelength of the longest internal tide. The text then removes the restrictions of the model one by one: a stratification that changes with depth, two tidal frequencies at once, seabeds that are steeper than the wave rays, friction, and the first nonlinear effects. Friction makes exact silence impossible, but for a linear drag the loss is at most proportional to the drag. Nonlinear effects make weak waves at the double frequency. Two separate numerical solvers agree with the results. Several cases stay open, and they are listed.
+\end{abstract}
+
+\section{The question}
+\textbf{Internal tides.} The density of sea water increases with depth. Because of this, waves can travel inside the ocean, far below the surface. The tide makes such waves when it pushes water over an uneven seabed. These waves are the \emph{internal tide}. They can be more than 100\,km long. They take energy from the tide, carry it across the ocean, and mix the water where they break. So it is useful to know which seabeds make strong internal tides, and which make weak ones.
+
+\textbf{Silent ridges.} Maas \cite{maas} found something surprising in 2011. In two dimensions there are ridges over which the tide makes no internal tide at all. The waves from different parts of the ridge cancel each other exactly. Llewellyn Smith \cite{ls} asked in a comment if this is special to two dimensions. The method of Maas uses functions of one horizontal coordinate, so it does not work for a seamount. C.~Wunsch and J.~Wunsch \cite{ww} gave a further discussion of the two-dimensional case. Le Dizes, Grisouard, Thual and Mercier \cite{ld} computed the waves of three-dimensional seamounts and found some with very weak waves. The computed waves are weak but not exactly zero.
+
+\textbf{The question of this text.} Is there an isolated seamount in three dimensions, on a rotating Earth, that makes exactly no internal tide?
+
+\textbf{Why it is difficult.} A tidal current turns along an ellipse. Each ellipse is the sum of two currents that turn in circles in opposite senses. Without rotation of the Earth, a round seamount treats the two in the same way. On a rotating Earth it does not. Each of the two needs its own silent seabed, and one seabed must be silent for both.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{silent_seamount.png}
+\caption{An ordinary seamount and a silent seamount (case 4 in Table~\ref{cases}) for the M$_2$ tide, a depth of 4.5\,km, $N=10^{-3}\,\mathrm{s^{-1}}$ and the latitude 29$^\circ$. Computed fields.}\label{fig}\end{figure}
+
+\section{The model in short}
+The tidal frequency is $\omega$, the Coriolis parameter is $f$, the buoyancy frequency is $N$, and $|f|<\omega<N$. The equations are linear, without friction, with a rigid surface. All fields oscillate with the frequency $\omega$. Put $F=f/\omega$ and use the scaled vertical coordinate
+\[t=z\sqrt{\frac{N^2-\omega^2}{\omega^2-f^2}} .\]
+It has the unit of a horizontal length: $|t|$ is the horizontal distance that an internal wave ray travels between the surface and the depth $z$. The scaled depth of the sea floor is $H$. The first internal tide mode has the wavelength $2H$. The pressure amplitude $p$ satisfies a wave equation in which $t$ has the role of time:
+\[\begin{aligned}p_{tt}&=\Delta p&&\text{in the water},\\ p_t&=0&&\text{at the surface},\\ p_t+(\nabla p-iF\,\hat z\times\nabla p)\cdot\nabla\tau&=0&&\text{at the seabed }t=\tau(x).\end{aligned}\]
+Far away, the tide is $p=a\cdot x$. The complex vector $a$ gives the direction and the ellipse of the current. A topography is \emph{silent} for this tide if the pressure outside a disc does not depend on depth. Then the conversion of tidal energy into internal tides is exactly zero (Lemma 1, Appendix~\ref{A}). The seabed is \emph{subcritical} if it is less steep than the wave rays: $|\nabla\tau|<1$.
+
+\textbf{Example of the units.} For the M$_2$ tide, $N=10^{-3}\,\mathrm{s^{-1}}$, a depth of 4.5\,km and the latitude 29$^\circ$, the scaled depth is $H=36.6$\,km.
+
+\section{Results}
+\textbf{Size limit (Theorem 1).} \emph{Let an isolated, subcritical topography be silent for one tide $a\neq0$, and let it be not flat. Then the topography, with its holes counted as filled, contains a disc of radius $H$.}
+
+So a silent topography is at least one wavelength wide in each direction. A narrow ridge of finite length always makes internal tides. In the example, the limit is 73\,km.
+
+\textbf{No rotation, or one circular tide (Theorem 2).} \emph{There are smooth, round silent topographies whose radius is as close to $H$ as desired.} So the size limit is sharp in this case. The construction needs one formula and one ordinary differential equation.
+
+\textbf{Rotation, all tides (Theorem 3).} \emph{Let $0<|F|<1$, $0<h<H$ and $k\ge2$. There is a radius $R_0$ such that for every $R\geq R_0$ there is a round, subcritical seabed of class $C^k$ that has a flat top at the scaled depth $h$ out to the radius $R-h$, is flat at the scaled depth $H$ outside, has a flank of bounded width, and is silent for every tide $a\in\mathbb C^2$ at once.}
+
+\textbf{A number for the radius (Theorems A and B).} \emph{Let $|F|<1$ and $1<H/h\leq10$. For every foot radius $R_f\geq11H$ there is a round, subcritical, flat-topped seabed with a continuous slope and bounded curvature that is silent for every tide. For $|F|=\frac12$ and $H/h=3$ the foot radius $R_f\ge7H$ is sufficient.} For the ocean of the example, $7H$ is 256\,km. The proof uses a computer: it checks with interval arithmetic that a map takes a box of functions into itself. A fixed-point theorem then gives the exact seabed.
+
+\textbf{Stratification that changes with depth (Theorems 4 and 7).} Let $N(z)>\omega$ be smooth. The length $H$ is now the horizontal distance that a ray travels between the surface and the sea floor. The size limit stays the same. It also holds for seabeds that are steeper than the rays, if the seabed has bounded curvature, the solution has continuous first derivatives up to the seabed, and the current does not go to and fro on one line. Silent seamounts exist as well: \emph{each sufficiently wide smooth round seamount with a flat top becomes exactly silent, for all tides of one frequency, after a correction of the sea floor in two rings around it. The correction is smaller than any power of the slope.}
+
+\textbf{Two tidal frequencies at once (Theorem 8, Proposition 1).} \emph{Let $N$ be constant and $0<|f|<\omega_1<\omega_2<N$. For each $k$ there are round seamounts of class $C^k$ that are silent for all tidal ellipses of both frequencies.} An example of such a pair is M$_2$ and S$_2$. For any finite number of frequencies, and also for $N(z)$, a finite number of vertical modes can be made exactly zero if their wavenumbers are all different.
+
+\textbf{Steep seabeds and hills (Theorem 5).} Without rotation, or for one circular tide, there are silent seabeds that are steeper than the wave rays by any factor. For constant $N$ there are also silent hills without a moat around them.
+
+\textbf{Friction (Theorem 6).} With linear friction or viscosity, and constant or analytic $N(z)$, no seabed is exactly silent except the flat one. But the effect is small. If the friction is $\rho\omega$ in the equations for the momentum and for the buoyancy, the power that a silent seabed takes from the tide is at most $C\rho$.
+
+\textbf{Nonlinear effects (Theorems N3 to N7).} These results are for the formal expansion in the strength of the tide. At a silent seabed the waves start at the second order, with the frequency $2\omega$, and their power starts at the fourth power of the current. At an ordinary seabed the power starts at the second power. The waves at $2\omega$ are not zero in general. For low seabeds, all harmonics can be cancelled at the leading order in the height.
+
+\textbf{Is the size limit sharp for all tides on a rotating Earth? (Theorem 9)} Not for round seamounts that grow from the flat sea floor in a family that depends analytically on a parameter, together with its solutions. These need a radius of at least $2H$. This is twice the limit in Theorem 1.
+
+\section{Why it works}
+\begin{enumerate}
+\item A tidal ellipse is the sum of two circular tides. On a rotating Earth each of them gives its own condition for the seabed.
+\item If the seamount is very wide, its flank is almost a straight ridge. A straight ridge can be silent for both circular tides at once. Maas \cite{maas} described all such ridges.
+\item The flank is curved, and the curvature $1/R$ gives a correction. It is different for the two tides. To the first order in $1/R$, the difference is a quadratic expression $W$ of the function that describes the flank.
+\item The flank can be chosen so that $W$ is constant. The solution is explicit and contains a logarithm. Then the difference makes no waves at this order.
+\item What remains is a small error. The derivative of $W$ has a bounded inverse, so the implicit function theorem removes the error exactly for every large $R$.
+\end{enumerate}
+For two frequencies there are four circular tides. The seamount then needs two flat terraces in its slope. The four currents change in four different ways from terrace to terrace, and small ripples on the terraces can cancel the waves of all four.
+
+\section{Numerical examples}
+The computed seabeds are approximations: a finite number of vertical modes is cancelled. They show that the effect exists at much smaller radii than the proofs give.
+
+\begin{table}[h]\centering\caption{Computed silent seamounts. The ordinary flank has the same height and width.}\label{cases}
+\begin{tabular}{ccccc}\toprule
+case & top depth : floor depth & $f/\omega$ & radius of the top$/h$ & power relative to an ordinary flank\\\midrule
+0 & 1 : 3 & 0.5 & 4 & $2\cdot10^{-7}$\\
+1 & 1 : 1.6 & 0.5 & 1 & $1\cdot10^{-8}$\\
+2 & 1 : 1.6 & 0.9 & 4 & $5\cdot10^{-9}$\\
+3 & 1 : 1.6 & 0.5 & 39 & $1\cdot10^{-10}$\\
+4 & 1 : 3 & 0.5 & 0.2 & $8\cdot10^{-8}$\\\bottomrule
+\end{tabular}\end{table}
+
+The design cancels the modes 1 to 18, and the power in Table~\ref{cases} is the sum over the modes 1 to 30. The remaining power is in the high modes. In case 4 it falls from $9\cdot10^{-7}$ to $2\cdot10^{-11}$ of the tide when the design cancels 24 modes and not 4. Two solvers that use different equations agree to five digits for the ordinary flanks. For the silent flanks they give the same order of magnitude.
+
+\textbf{M$_2$ and S$_2$.} One seabed with the top at 1.5\,km, the sea floor at 4.5\,km and a foot radius of 310\,km (constant $N$) or 340\,km ($N$ falls with depth) leaves less than $2\cdot10^{-6}$ of the power of an ordinary flank, for both tides and all ellipses.
+
+\textbf{Friction.} In the computed examples a friction of 0.1\,\% of the tidal frequency gives waves with 0.1\,\% to 0.3\,\% of the amplitude at an ordinary flank.
+
+\textbf{Double frequency.} In case 4, with a straight M$_2$ tide of 5\,cm/s, the ordinary seamount sends out 4.7\,MW at the tidal frequency. The silent one sends out 3.2\,kW at the double frequency.
+
+\textbf{Checks.} The programs that come with this text run 100 checks. One proof (Theorems A and B) depends on a program. A second implementation of the same map was written for its tests. In a trial, eighteen single errors were put into the proof program, and the tests found all of them.
+
+\section{What is not proved}
+\begin{itemize}\tightlist
+\item All modes exactly zero for three or more frequencies, for two frequencies without rotation, and for two frequencies when $N$ changes with depth. In Theorem 8, a seabed with derivatives of all orders at one fixed width.
+\item Steep seabeds that are silent for all tides on a rotating Earth.
+\item The smallest possible radius for all tides on a rotating Earth, and a proof for radii below $7H$ and $11H$. The seabeds of Theorems A and B have bounded curvature, but not more.
+\item The size limit for a current on one line over a steep seabed.
+\item The convergence of the nonlinear expansion. One condition in Theorem N3 was checked only with the computer. It is not known if a seabed of finite height can be silent at $\omega$ and at $2\omega$.
+\item The model has a rigid surface and a constant Coriolis parameter. Real seabeds are rough, and the ocean currents change the stratification. So the results say what is possible in the model. They do not say that a real seamount is silent.
+\end{itemize}
+
+This text is not peer reviewed. A search of the literature, of Zenodo and of GitHub did not find an earlier solution. Such a search can miss one, so no priority is claimed.
+
+\textbf{How to read the appendices.} The appendices contain the complete proofs. A section number or an equation number inside an appendix refers to the same appendix, if no other one is named. The equations (1) to (22) are in Appendix~\ref{A}, and (23) to (37) in Appendix~\ref{B}. Appendices~\ref{C} and~\ref{D} have their own numbers.
+
+\begin{thebibliography}{99}
+\bibitem{maas} L.~R.~M. Maas, Topographies lacking tidal conversion, \emph{J. Fluid Mech.} \textbf{684}, 5--24 (2011). \href{https://doi.org/10.1017/jfm.2011.245}{doi:10.1017/jfm.2011.245}
+\bibitem{ls} S.~G. Llewellyn Smith, A conundrum in conversion, \emph{J. Fluid Mech.} \textbf{684}, 1--4 (2011). \href{https://doi.org/10.1017/jfm.2011.301}{doi:10.1017/jfm.2011.301}
+\bibitem{ww} C. Wunsch and J. Wunsch, Baroclinic tidal conversion: note on a paper of L.R.M. Maas, \emph{J. Fluid Mech.} \textbf{946}, A47 (2022). \href{https://doi.org/10.1017/jfm.2022.637}{doi:10.1017/jfm.2022.637}
+\bibitem{ld} C. Le Dizes, N. Grisouard, O. Thual and M.~J. Mercier, Three-dimensional modelling of internal tide generation over isolated seamounts in a rotating ocean, \emph{J. Fluid Mech.} \textbf{1022}, A5 (2025). \href{https://doi.org/10.1017/jfm.2025.10647}{doi:10.1017/jfm.2025.10647}
+\bibitem{bell} T.~H. Bell, Topographically generated internal waves in the open ocean, \emph{J. Geophys. Res.} \textbf{80}, 320--327 (1975). \href{https://doi.org/10.1029/jc080i003p00320}{doi:10.1029/jc080i003p00320}
+\bibitem{kh} S. Khatiwala, Generation of internal tides in an ocean of finite depth: analytical and numerical calculations, \emph{Deep-Sea Res. I} \textbf{50}, 3--21 (2003). \href{https://doi.org/10.1016/s0967-0637(02)00132-2}{doi:10.1016/s0967-0637(02)00132-2}
+\bibitem{ze} E. Zehnder, Generalized implicit function theorems with applications to some small divisor problems, I, \emph{Comm. Pure Appl. Math.} \textbf{28}, 91--140 (1975). \href{https://doi.org/10.1002/cpa.3160280104}{doi:10.1002/cpa.3160280104}
+\bibitem{ha} R.~S. Hamilton, The inverse function theorem of Nash and Moser, \emph{Bull. Amer. Math. Soc.} \textbf{7}, 65--222 (1982). \href{https://doi.org/10.1090/s0273-0979-1982-15004-2}{doi:10.1090/s0273-0979-1982-15004-2}
+\bibitem{es} I. Ekeland and \'E. S\'er\'e, A surjection theorem for maps with singular perturbation and loss of derivatives, \emph{J. Eur. Math. Soc.} \textbf{23}, 3323--3349 (2021). \href{https://doi.org/10.4171/jems/1086}{doi:10.4171/jems/1086}
+\end{thebibliography}
+
+\appendix
+\section{Proofs of Theorems 1 to 3}\label{A}
+\subsection{The model}
+
+The model is the standard linear model of internal tide generation. The fluid is inviscid, Boussinesq and uniformly stratified. The buoyancy frequency is \(N\), the Coriolis parameter is \(f\) and the tidal frequency is \(\omega\), with \(|f|<\omega<N\). The surface is a rigid lid. All fields are proportional to \(e^{-i\omega t_{\rm phys}}\), and \(p\) is the pressure amplitude divided by the density. The linear equations give
+
+\[\mathbf u_h=-\frac{i\omega}{\omega^2-f^2}\left(\nabla p-iF\,\hat z\times\nabla p\right),\qquad w=\frac{i\omega}{N^2-\omega^2}\,\partial_zp,\qquad F=\frac f\omega,\quad |F|<1 .\]
+
+Here \(\nabla\) is the horizontal gradient. Use the scaled vertical coordinate
+
+\[t=z\sqrt{\frac{N^2-\omega^2}{\omega^2-f^2}} .\]
+
+It has the unit of a horizontal length. The letter \(t\) is chosen because \(t\) enters like a time. The seabed is \(t=\tau(x)\) with \(\tau<0\), \(x\in\mathbb R^2\). Then
+
+\[p_{tt}=\Delta p\ \ (\tau<t<0),\qquad p_t=0\ \ (t=0),\qquad p_t+(\nabla p-iF\,\hat z\times\nabla p)\cdot\nabla\tau=0\ \ (t=\tau). \tag{1}\]
+
+The seabed is \emph{subcritical} if \(\tau\) is Lipschitz with a constant smaller than 1. This says that the seabed is less steep than the internal wave rays. The topography is \emph{isolated} if \(\tau=-H\) outside a disc. \(H\) is the scaled depth of the ocean.
+
+\textbf{Solutions.} A solution of (1) has finite energy in each bounded part of the fluid: \(p\), \(p_t\) and \(\nabla p\) are square integrable there, and (1) holds in the weak sense,
+
+\[\int\left[p_t\,\varphi_t-(\nabla p-iF\,\hat z\times\nabla p)\cdot\nabla\varphi\right]dx\,dt=0\quad\text{for all }\varphi\in C_c^\infty(\mathbb R^2\times\mathbb R).\]
+
+The solutions that we construct are classical.
+
+\textbf{Tide.} The tide over a flat seabed is \(p_0=a\cdot x\) with a constant vector \(a\in\mathbb C^2\), \(a\neq0\). This is a current that is uniform in space, with an arbitrary tidal ellipse.
+
+\textbf{Internal tide.} Over the flat seabed outside the disc the pressure is a sum of vertical modes \(\cos(n\pi t/H)\), \(n\ge0\). Mode \(n=0\) does not depend on depth: it is the barotropic part, and it is harmonic in \(x\). The modes \(n\geq1\) are the internal tide. Their horizontal wavenumbers are \(k_n=n\pi/H\). The wavelength of mode 1 is \(\lambda_1=2H\).
+
+\textbf{Definition.} The topography is \emph{silent} for the tide \(a\) if (1) has a solution \(p\) which, outside a disc, does not depend on \(t\), with \(p-a\cdot x\to0\) at infinity.
+
+\textbf{Lemma 1 (what silence means).} Let the topography be silent for the tide \(a\). Then every solution of (1) with this tide, whose modes \(n\ge1\) are outgoing waves and whose mode 0 is \(a\cdot x\) plus a decaying function, has no internal tide outside the disc. The conversion of tidal energy into internal tides is exactly zero.
+
+\emph{Proof.} Let \(q\) be the difference of the given solution and the silent one. It solves (1) without a tide at infinity. The time-averaged energy flux \(\mathrm{Re}(\bar q\,\mathbf u)\) has zero divergence, and no flux goes through the lid or the seabed. (In the weak form: take \(\varphi=\chi\bar q\) with a cutoff function \(\chi(|x|)\). The terms without \(\nabla\chi\) are real.) So the flux of \(q\) through a large vertical cylinder is zero. The modes are orthogonal in \(t\). The mode-0 part of \(q\) is harmonic and decays, so it is \(O(1/r)\) with a gradient \(O(1/r^2)\), and its flux tends to zero. For mode \(n\geq1\) and the angular dependence \(e^{im\theta}\), the term with \(F\) in the radial part of \(\mathbf u_h\) adds an imaginary number times \(m|q|^2/r\) to \(\bar q\,\mathbf u\). Its real part is zero. What remains is a sum over \(n\ge1\) and \(m\) of positive multiples of the squared far-field amplitudes. So all these amplitudes vanish. By Rellich's lemma the modes \(n\ge1\) of \(q\) vanish outside the disc. \(\square\)
+
+\subsection{Results}
+
+\textbf{Theorem 1 (size limit).} Let an isolated, subcritical topography be silent for one tide \(a\ne0\), and let it be not flat. Let \(K\) be the support of \(\tau+H\) together with the bounded holes of this set. Then \(K\) contains a disc of radius \(H\).
+
+So a silent topography is at least \(2H=\lambda_1\) wide, one wavelength of the mode-1 internal tide, in each horizontal direction. There is no other assumption on the shape. In particular, a ridge of finite length that is narrower than \(\lambda_1\) is never silent.
+
+\textbf{Theorem 2 (no rotation, or one circular tide).} Let \(g\in C_c^\infty(\mathbb R^2)\) be a real radial function that is not zero, with support in the disc of radius \(\varrho\). There is a number \(\eta_0(g,H,F)>0\) such that for \(0<|\eta|<\eta_0\) the ordinary differential equation (5) below gives a smooth, axisymmetric, isolated topography, which is not flat and has support in the disc of radius \(\varrho+H\), such that:
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  if \(f=0\), it is silent for every tide \(a\) at once;
+\item
+  if \(0<|F|<1\), there is one such topography that is silent for the tides that rotate clockwise and another one that is silent for the tides that rotate counterclockwise. So the size limit in Theorem 1 cannot be improved for \(f=0\), or for circular tides. These topographies are hills with a hollow around them: to first order in \(\eta\) their total volume is zero. We do not know if the size limit is sharp for \(0<|F|<1\) and all tides at once.
+\end{enumerate}
+
+\textbf{Theorem 3 (with rotation, all tides).} Let \(0<|F|<1\), let \(0<h<H\) and let \(k\geq2\) be an integer. There is a radius \(R_0\) such that for every \(R\ge R_0\) there is an axisymmetric subcritical seamount of class \(C^{k}\) with these properties:
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  it has a flat top at the scaled depth \(h\), out to the radius \(R-h\);
+\item
+  the ocean floor outside is flat at the scaled depth \(H\), and the flank between the two has a width that stays bounded when \(R\to\infty\);
+\item
+  it is silent for every tide \(a\in\mathbb C^2\) at once: for each direction and each ellipticity of the tidal current.
+\end{enumerate}
+
+The ratio \(H/h>1\) is arbitrary. So the seamount can be low or it can fill most of the water column.
+
+\textbf{Shape of the flank.} When \(R\to\infty\), the flank tends to a profile that can be chosen as close as desired, in \(C^1\), to an explicit one. With \(\kappa=(H/h-1)/2\) and \(e_0=2h/(\mathrm e-1)\), where \(\mathrm e=2.718\ldots\), let
+
+\[Z(\vartheta)=0\ (\vartheta\le0),\qquad Z(\vartheta)=(\vartheta+e_0)\ln\left(1+\frac{\vartheta}{e_0}\right)-\vartheta\ (0\le\vartheta\le2h),\qquad Z(\vartheta)=\vartheta-2h+e_0\ (\vartheta\ge2h), \tag{2}\]
+
+and \(\sigma(\vartheta)=\vartheta+2\kappa Z(\vartheta)\). The profile is the curve
+
+\[r-R=\tfrac12\left[\sigma(\vartheta)+\sigma(\vartheta+2h)\right]+\text{const},\qquad -\tau=\tfrac12\left[\sigma(\vartheta+2h)-\sigma(\vartheta)\right]. \tag{3}\]
+
+The idea of Theorem 3 is as follows. A tidal ellipse is a sum of two circular tides that rotate in opposite senses. On a rotating Earth the two parts feel different seabed conditions. For a straight ridge the difference disappears after a normalisation, and Maas (2011) described all silent straight ridges. For a round seamount of large radius \(R\) the difference has the relative size \(1/R\). We compute this difference to leading order. It vanishes if and only if the function that describes the ridge satisfies one quadratic equation, \(W=\text{const}\). The flank (2) satisfies it. The derivative of \(W\) has a bounded right inverse, and the implicit function theorem then gives an exact solution for every large \(R\).
+
+\subsection{Proof of Theorem 1}
+
+Let \(U\) be the unbounded component of the complement of the support of \(\tau+H\). Then \(K=\mathbb R^2\setminus U\), and \(K\) is compact. Let the topography be silent, let \(p\) be the silent solution, and let \(K\) contain no disc of radius \(H\). We show that \(\tau=-H\) everywhere. For each \(x\) the closed disc of radius \(H\) around \(x\) contains a point of the open set \(U\). So \(\mathrm{dist}(x,U)<H\). Because \(K\) is compact, there is \(\delta>0\) with \(\mathrm{dist}(x,U)\le H-\delta\) for all \(x\).
+
+\emph{Step 1.} Over \(U\) the pressure is \(p=p_b(x)\): it does not depend on \(t\). (It is so outside a large disc by definition. Over \(U\) the seabed is flat, so each mode \(n\ge1\) solves \(\Delta p_n+k_n^2p_n=0\) in \(U\). It vanishes outside the large disc, and \(U\) is connected, so it vanishes in \(U\).) Continue \(p\) to \(t>0\) as an even function. The continued function is a weak solution of the wave equation in \(\{|t|<|\tau(x)|\}\), and \(u=p_t\) is one too. We have \(u=0\) for \(x\in U\), \(|t|<H\).
+
+\emph{Step 2.} Let \(x_0\in U\). Because \(|\tau(x_0)|=H\) and \(\tau\) has a Lipschitz constant smaller than 1, we have \(|\tau(y)|\ge H-|y-x_0|\). So the double cone \(\{|y-x_0|+|t|<H\}\) is in the domain. The function \(u\) vanishes near the axis \(\{x_0\}\times(-H,H)\). By the unique continuation theorem of Holmgren and John for the wave equation, which holds for distributions, \(u\) vanishes in the double cone. (Apply it in the cones \(\{|y-x_0|+|t|<T'\}\) with \(T'<H\), and let \(T'\to H\).)
+
+\emph{Step 3.} Each point \(x\) has a distance of at most \(H-\delta\) to \(U\). So \(u(x,t)=0\) for \(|t|<\delta\) and all \(x\). Hence, near \(t=0\), \(p=p_b(x)\) for all \(x\in\mathbb R^2\), where \(p_b\) is now defined on the whole plane, and the wave equation gives \(\Delta p_b=0\). Then \(p_b-a\cdot x\) is harmonic in the plane and tends to zero, so \(p_b=a\cdot x\).
+
+\emph{Step 4.} Both \(p\) and \(a\cdot x\) solve the wave equation with the same data at \(t=0\). For a point \((x,t)\) in the fluid the backward cone \(\{|y-x|\le|t|-|t'|\}\) is in the fluid, because \(\tau\) has a Lipschitz constant smaller than 1. So \(p=a\cdot x\) in the whole fluid.
+
+\emph{Step 5.} The seabed condition in (1) becomes \(c\cdot\nabla\tau=0\) with \(c=a-iF\,\hat z\times a\). The map \(a\mapsto a-iF\hat z\times a\) has the eigenvalues \(1\pm F\ne0\), so \(c\neq0\). The real part or the imaginary part of \(c\) is a nonzero real vector \(c'\), and \(c'\cdot\nabla\tau=0\). These equations hold almost everywhere, and \(\tau\) is Lipschitz. So \(\tau\) is constant on each line parallel to \(c'\). Each line leaves the bounded set \(K\), so \(\tau=-H\). \(\square\)
+
+\subsection{Proof of Theorem 2, and the reduction to two circular tides}
+
+\textbf{Reduction.} For an axisymmetric seabed \(\tau=\tau(r)\) write a tide as
+
+\[a\cdot x=\alpha_+\,re^{i\theta}+\alpha_-\,re^{-i\theta}.\]
+
+The two parts are the circular tides. For \(p=P(r,t)e^{is\theta}\), \(s=\pm1\), the radial component of \(\nabla p-iF\hat z\times\nabla p\) is \((P_r-sFP/r)e^{is\theta}\). So (1) becomes
+
+\[P_{tt}=P_{rr}+\frac{P_r}r-\frac P{r^2},\qquad P_t|_{t=0}=0,\qquad P_t+\left(P_r-sF\frac Pr\right)\tau'(r)=0\ \text{ at }t=\tau(r), \tag{4}\]
+
+and \(P=O(r)\) at \(r=0\). The function \(P=r\) solves the first two equations. An axisymmetric seabed is silent for every tide if and only if it is silent for \(s=1\) and for \(s=-1\). It is silent for \(s\) if and only if (4) has a solution that is equal to \(c_1r+c_2/r\) outside a disc, with \(c_1\neq0\): divide it by \(c_1\).
+
+\textbf{Proof of Theorem 2.} Let \(q(r,t)e^{i\theta}\) be the solution of the wave equation in \(\mathbb R^2\times\mathbb R\) with the data \(q\,e^{i\theta}=(\partial_1+i\partial_2)g\) and \(\partial_tq=0\) at \(t=0\). It is smooth and even in \(t\), and it vanishes for \(r\ge\varrho+|t|\). Take \(P=r+\eta q\). It satisfies the first two equations in (4). The third equation is the ordinary differential equation
+
+\[\tau'(r)=-\frac{\eta\,q_t(r,\tau)}{1-sF+\eta\left(q_r-sFq/r\right)(r,\tau)} . \tag{5}\]
+
+The functions \(q_t/r\), \(q_r\) and \(q/r\) are smooth functions of \(r^2\) and \(t\). For small \(\eta\) the denominator is larger than \((1-|F|)/2\). Solve (5) from \(r=\varrho+2H\), \(\tau=-H\) towards \(r=0\). For small \(\eta\) the solution exists, it stays near \(-H\), \(|\tau'|<1\), and it is a smooth function of \(r^2\). So it defines a smooth seabed. For \(r\ge\varrho+H\) it is \(\tau=-H\), because there \(q_t(r,-H)=0\). The pressure outside is \(P=r\). So the seabed is silent for the tide \(re^{is\theta}\). If \(F=0\), equation (5) does not contain \(s\), so the same seabed is silent for \(s=\pm1\), hence for every tide.
+
+The seabed is not flat for small \(\eta\neq0\): if \(\tau\equiv-H\) then \(q_t(\cdot,-H)=0\). The Hankel transform of \(q_t(\cdot,-H)\) is \(k\sin(kH)\) times the one of \(q(\cdot,0)\). The latter is analytic and not zero, so this is impossible. \(\square\)
+
+\subsection{\texorpdfstring{Straight ridges and the quadratic form \(W\)}{Straight ridges and the quadratic form W}}
+
+This section contains the limit \(R=\infty\). It is a computation with functions of one variable.
+
+\textbf{Notation.} For a function \(y\) on \(\mathbb R\) write \(y^+(\vartheta)=y(\vartheta+2h)\), and \(y_j(\vartheta)=y(\vartheta+2hj)\) for \(j\in\mathbb Z\). \(\mathbb T=\mathbb R/2h\mathbb Z\). The spaces \(C^{k,1}\) contain the functions whose \(k\)-th derivative is Lipschitz.
+
+Let \(\rho\) be a function with \(\rho=0\) for \(\vartheta\le0\) and with \(\rho'\) constant for \(\vartheta\ge4h\), and let \(1-2\rho'>0\). Put \(\sigma=\vartheta-2\rho\). Consider the seabed
+
+\[x=\tfrac12(\sigma+\sigma^+),\qquad\tau=\tfrac12(\sigma-\sigma^+). \tag{6}\]
+
+It is a graph over \(x\), and \(|d\tau/dx|<1\), because \(\sigma'>0\). The point with label \(\vartheta\) is joined to the surface by two rays. They reach the surface at \(x+\tau=\sigma(\vartheta)\) and at \(x-\tau=\sigma(\vartheta+2h)\). So the labels \(\vartheta+2hj\) describe a chain of rays. This is Maas's description of silent ridges in another notation: define \(G\) by \(G(\sigma(\vartheta))=\rho(\vartheta)\); then \(v=G(x+t)+G(x-t)\) solves \(v_{tt}=v_{xx}\), \(v_t(x,0)=0\) and \(v_t+(1+v_x)\tau'=0\) on the seabed, because (6) is the same as \(G(x+\tau)-G(x-\tau)+\tau=-h\).
+
+Define, for such \(\rho\),
+
+\[W\rho=\sum_{j\in\mathbb Z}(\rho_j+\rho_{j+1})(\rho_{j+1}-\rho_j)'(\vartheta). \tag{7}\]
+
+The sum is finite, because \((\rho_{j+1}-\rho_j)'=0\) for large \(|j|\). \(W[\rho]\) is a function on \(\mathbb T\).
+
+\textbf{Lemma 2 (profiles).} For each \(\eta>0\) there is a function \(\zeta\in C^\infty(\mathbb R)\) and there are numbers \(a\in(0,2h)\) and \(e=2h-a+e_0\) such that \(\zeta=0\) for \(\vartheta\le a/2\), \(\zeta=\vartheta-4h+e\) for \(\vartheta\geq4h\), \(W[\zeta]=e_0\) (a constant), and \(|\zeta-Z(\cdot-a)|+|\zeta'-Z'(\cdot-a)|\le\eta\) everywhere.
+
+\emph{Proof.} Write \(\zeta_0(\theta)=\zeta(\theta)\) and \(\zeta_1(\theta)=\zeta(\theta+2h)\) for \(\theta\in[0,2h]\), and \(\zeta_2=\theta+e\). If \(\zeta\) vanishes for \(\vartheta\leq0\) and is \(\vartheta-4h+e\) for \(\vartheta\ge4h\), then three terms of (7) are not zero, and with \(u=\zeta_2-\zeta_0\), \(R=\zeta_1\) they give
+
+\[W[\zeta]=\zeta_0\zeta_0'+(\zeta_0+\zeta_1)(\zeta_1-\zeta_0)'+(\zeta_1+\zeta_2)(1-\zeta_1')=\theta+e-(uR'-Ru'). \tag{8}\]
+
+So \(W[\zeta]=e_0\) if and only if \(uR'-Ru'=L\) with \(L=\theta+e-e_0>0\). Where \(u>0\) this is \((R/u)'=L/u^2\).
+
+\emph{The explicit profile.} The function \(Z\) in (2) is of class \(C^{1,1}\), with \(Z'(\vartheta)=\ln(1+\vartheta/e_0)\) on \([0,2h]\), which increases from 0 to \(\ln(1+(\mathrm e-1))=1\). Also \(Z(2h)=\mathrm e\,e_0-2h=e_0\). The function \(\zeta_*=Z(\cdot-a)\) has the form above with \(e=2h-a+e_0\). For \(\theta\in[a,2h]\) put \(\vartheta=\theta-a\). The chain has the one interior value \(Z(\vartheta)\) and the later values \(\vartheta+e_0,\ \vartheta+2h+e_0,\dots\). So
+
+\[W=ZZ'+(Z+\vartheta+e_0)(1-Z')=Z+(\vartheta+e_0)(1-Z')=e_0,\]
+
+by (2). For \(\theta\in[0,a]\) the same computation applies with \(\vartheta=\theta+2h-a\). So \(W[\zeta_*]=e_0\).
+
+\emph{Smoothing.} Let \(u_*,R_*\) be the functions of \(\zeta_*\). Then \(u_*=\theta+e\) on \([0,a]\), \(u_*\) is smooth on \([a,2h]\), \(u_*\ge e>0\) because \(u_*(0)=e\) and \(u_*'=1-\zeta_*'\ge0\), and \((R_*/u_*)'=L/u_*^2\). Choose smooth functions \(u^{(\nu)}\) that are equal to \(u_*\) outside \((a-\nu,a+\nu)\) and that tend to \(u_*\) in \(C^1\) when \(\nu\to0\). Let \(b\in C_c^\infty((a/2,a))\) with \(b\geq0\), \(b\not\equiv0\). Put \(u=u^{(\nu)}-sb\) and
+
+\[R=u\left(\frac{R_*(0)}{u_*(0)}+\int_0^\theta\frac{L}{u^2}\right).\]
+
+The number \(\int_0^{2h}L/u^2\) is increasing in \(s\), with a derivative that is bounded from below. For \(\nu\to0\) and \(s=0\) it tends to \(\int_0^{2h}L/u_*^2\). So there is a small \(s=s(\nu)\to0\) for which it is equal to \(\int_0^{2h}L/u_*^2\). With this \(s\), \(R\) is smooth, \(R\to R_*\) in \(C^1\), and \(R=R_*\) near \(\theta=0\) and near \(\theta=2h\). Now \(\zeta_0=\theta+e-u\) and \(\zeta_1=R\) define \(\zeta\). Near \(\vartheta=0\), \(2h\) and \(4h\) it is equal to \(\zeta_*\), which is smooth there. So \(\zeta\in C^\infty\), and \(W[\zeta]=e_0\) by (8). \(\square\)
+
+\textbf{Lemma 3 (right inverse).} Let \(\kappa>0\), let \(\eta\) be small, let \(\zeta\) be as in Lemma 2 and \(\rho_0=-\kappa\zeta\). Let \(k\ge1\). For functions \(\delta\in C^{k,1}\) with support in \([0,4h]\),
+
+\[W[\rho_0+\delta]=\kappa^2e_0+\Lambda\delta+W[\delta],\qquad\Lambda\delta=\sum_j(\mu_j\delta_j'-\mu_j'\delta_j),\qquad\mu=\rho_0(\cdot-2h)-\rho_0(\cdot+2h). \tag{9}\]
+
+There is a bounded linear map \(\mathcal R:C^{k-1,1}(\mathbb T)\to C^{k,1}(\mathbb R)\) whose values have support in \([0,4h]\), and a bounded linear functional \(c\), such that \(\Lambda\mathcal Rf=f-c(f)\) for all \(f\).
+
+\emph{Proof.} Expand (7). The bilinear part is \(\sum_j(\delta_j+\delta_{j+1})(\rho_{0,j+1}-\rho_{0,j})'+(\rho_{0,j}+\rho_{0,j+1})(\delta_{j+1}-\delta_j)'\). Shift the index in the terms with \(\delta_{j+1}\). The factor of \(\delta_j\) is \(\rho_{0,j+1}'-\rho_{0,j-1}'=-\mu_j'\), and the factor of \(\delta_j'\) is \(\rho_{0,j-1}-\rho_{0,j+1}=\mu_j\). This is (9).
+
+On \([0,4h]\) we have \(\mu=\kappa[\zeta(\vartheta+2h)-\zeta(\vartheta-2h)]\). For the explicit profile this is positive: \(\zeta_*\) does not decrease, so for \(\vartheta\le2h\) the bracket is at least \(\zeta_*(2h)=Z(2h-a)>0\), and for \(\vartheta\geq2h\) it is at least \(\zeta_*(4h)-\zeta_*(2h)>0\). So \(\mu\geq\mu_{\min}>0\) on \([0,4h]\) if \(\eta\) is small. Choose \(\chi_0\in C_c^\infty((0,4h))\), \(\chi_0\ge0\), with \(\sum_j\chi_0(\vartheta+2hj)=1\). Put \(m=\chi_0/\mu^2\) and
+
+\[\mathcal Rf=\mu\,y,\qquad y(\vartheta)=\int_0^\vartheta m\,(f-c(f)),\qquad c(f)=\frac{\int mf}{\int m} .\]
+
+Then \(y=0\) outside \([0,4h]\), \(y\in C^{k,1}\), and \(\Lambda(\mu y)=\sum_j\mu_j^2y_j'=\sum_j\chi_{0,j}(f-c(f))=f-c(f)\). \(\square\)
+
+\subsection{Proof of Theorem 3}
+
+Fix \(F,h,H,k\) and put \(\kappa_0=(H/h-1)/2>0\). Fix \(\zeta\) from Lemma 2 with \(\eta<1/(8\kappa_0)\), and with \(\eta\) so small that Lemma 3 applies. Put \(\varepsilon=1/R\) and \(r=R+x\). All estimates are for \(|x|\) and \(|t|\) bounded by a fixed large number \(X\), for \(0\le\varepsilon\le\varepsilon_0\), and uniform in \(\varepsilon\). All formulas below are smooth in \(\varepsilon\) in a two-sided interval \((-\varepsilon_0,\varepsilon_0)\), because \(1+\varepsilon x>0\) for \(|x|\le X\). So the implicit function theorem can be used at the interior point \(\varepsilon=0\).
+
+\textbf{6.1 Equations.} For \(s=\pm1\) write
+
+\[P_s=r+(1-sF)\,q_s,\qquad q_s=\varpi^{-1}v_s,\qquad\varpi=(r/R)^{1/2}=(1+\varepsilon x)^{1/2}.\]
+
+Then (4) is equivalent to
+
+\[\partial_t^2v_s=\partial_x^2v_s-\tfrac34\varepsilon^2\varpi^{-4}v_s,\qquad\partial_tv_s|_{t=0}=0, \tag{10}\]
+
+\[\partial_tv_s+\left[\varpi+\partial_xv_s-\varepsilon\left(\tfrac12+sF\right)\varpi^{-2}v_s\right]\tau'=0\quad\text{at }t=\tau. \tag{11}\]
+
+(Use \(1/r=\varepsilon\varpi^{-2}\) and \(\partial_rq=\varpi^{-1}\partial_xv-\frac\varepsilon2\varpi^{-3}v\), and multiply the seabed condition by \(\varpi/(1-sF)\).) We look for solutions with \(v_s=0\) over the flat top, so that \(P_s=r\) there.
+
+The solution of (10) with \(v(x,0)=2G(x)\) is, by the Riemann function,
+
+\[v(x,t)=G(x+t)+G(x-t)+\varepsilon^2\mathcal KG,\qquad\mathcal KG=\int_{x-|t|}^{x+|t|}K(x,y,t)G(y)\,dy, \tag{12}\]
+
+with the kernel, for \(t\le0\),
+
+\[K(x,y,t)=t\,\varpi(x)^{-2}\varpi(y)^{-2}\,P_{1/2}'\left(1+\varepsilon^2\,\frac{(x-y)^2-t^2}{2\,\varpi(x)^2\varpi(y)^2}\right).\]
+
+\(P_{1/2}\) is the Legendre function, which is analytic near 1. So \(K=K_\varepsilon\) is smooth in all variables and in \(\varepsilon\).
+
+\textbf{6.2 Labels along rays.} We describe the seabed by a strictly increasing function \(\sigma\) and (6). We describe \(G_s\) by \(\rho_s(\vartheta)=G_s(\sigma(\vartheta))\). At the seabed point with the label \(\vartheta\) we have \(x+\tau=\sigma\) and \(x-\tau=\sigma^+\), so there
+
+\[v_s=\rho_s+\rho_s^++\varepsilon^2k_s,\qquad k_s(\vartheta)=\int_\vartheta^{\vartheta+2h}K(x,\sigma(\vartheta'),\tau)\,\rho_s(\vartheta')\,\sigma'(\vartheta')\,d\vartheta' .\]
+
+Multiply (11) by \(dx/d\vartheta\). The main part of \(\partial_tv+\tau'\partial_xv\) becomes \(\frac d{d\vartheta}[G(x+\tau)-G(x-\tau)]=(\rho_s-\rho_s^+)'\). So (11) is equivalent to
+
+\[\left(\rho_s-\rho_s^+\right)'+\tfrac12\left(\sigma-\sigma^+\right)'=\varepsilon\,b_s, \tag{13}\]
+
+\[b_s=\left[-\frac{\varpi-1}\varepsilon+\left(\tfrac12+sF\right)\varpi^{-2}v_s\right]\tau_\vartheta-\varepsilon\left(x_\vartheta\,\partial_t\mathcal K[G_s]+\tau_\vartheta\,\partial_x\mathcal K[G_s]\right). \tag{14}\]
+
+The derivatives of \(\mathcal K[G_s]\) at the seabed are boundary terms \(K\rho_s\), \(K\rho_s^+\) and integrals of the same kind as \(k_s\). So no function is composed with an unknown function, except the smooth functions \(K\) and \(\varpi\). Hence
+
+\begin{quote}
+\begin{enumerate}
+\def\labelenumi{(\Alph{enumi})}
+\setcounter{enumi}{17}
+\tightlist
+\item
+  the map \((\rho_s,\sigma,\varepsilon)\mapsto b_s\) is of class \(C^1\) from \(C^{k,1}\times C^{k,1}\times[0,\varepsilon_0]\) to \(C^{k-1,1}\), on bounded intervals of \(\vartheta\).
+\end{enumerate}
+\end{quote}
+
+(The spaces \(C^{k,1}\) on an interval are Banach algebras, and composition from the left with a smooth function is a smooth map on them. For the integrals put \(\vartheta'=\vartheta+\xi\), \(0\le\xi\le2h\). For each \(\xi\) the integrand \(K(x(\vartheta),\sigma(\vartheta+\xi),\tau(\vartheta))\,\rho_s(\vartheta+\xi)\,\sigma'(\vartheta+\xi)\), and the same expression with a derivative of \(K\), is a \(C^1\) map into \(C^{k-1,1}\). The bounds and the remainders are uniform in \(\xi\), because the translation by \(\xi\) is linear and bounded. Then integrate over \(\xi\).)
+
+Suppose that \(\rho_s=0\) and \(\sigma=\vartheta\) for \(\vartheta\le0\). Then \(b_s=0\) for \(\vartheta\leq-2h\). Sum (13) over the shifts \(\vartheta-2hi\), \(i\ge1\). Because \(\sigma'+2\rho_s'=1\) on the far left, (13) is equivalent to
+
+\[\sigma'+2\rho_s'=1-2\varepsilon\,\mathcal S\,b_s,\qquad\mathcal Sb(\vartheta)=\sum_{i\geq1}b(\vartheta-2hi). \tag{15}\]
+
+The value of \(\mathcal Sb_s\) at \(\vartheta\) uses \(\rho_s\) and \(\sigma\) only up to \(\vartheta\).
+
+\textbf{6.3 The seabed is chosen so that \(s=+1\) is silent.} Unknowns: \(\delta\in C^{k,1}\) with support in \([0,4h]\), and a number \(\kappa\) near \(\kappa_0\). Put \(\rho=-\kappa\zeta+\delta\) and \(\lambda=1/(1+2\kappa)\). For \(\vartheta\ge4h\) we have \(\rho=-\kappa(\vartheta-\vartheta_0)\) with \(\vartheta_0=4h-e\). Let \(\mathrm{St}=\mathrm{St}_{\varepsilon,\kappa}\) be the solution of
+
+\[\mathrm{St}''=\tfrac34\varepsilon^2\varpi^{-4}\,\mathrm{St},\qquad\mathrm{St}(\vartheta_0)=0,\quad\mathrm{St}'(\vartheta_0)=-\kappa\lambda .\]
+
+The functions \(v(x,t)=2\,\mathrm{St}(x)\) solve (10) and do not depend on \(t\). They are the static fields \(q=c_1r+c_2/r\). At \(\varepsilon=0\), \(\mathrm{St}(y)=-\kappa\lambda(y-\vartheta_0)\). If \(y=\sigma(\vartheta)=\vartheta+2\kappa(\vartheta-\vartheta_0)\), this is equal to \(-\kappa(\vartheta-\vartheta_0)\).
+
+Let \(\chi\in C^\infty(\mathbb R)\) be nondecreasing with \(\chi=0\) for \(\vartheta\le4h\) and \(\chi=1\) for \(\vartheta\ge5h\). Put
+
+\[\rho_+=(1-\chi)\rho+\chi\,\mathrm{St}(\sigma). \tag{16}\]
+
+Then (15) for \(s=+1\), integrated from \(\vartheta=0\), is the equation
+
+\[\sigma+2(1-\chi)\rho+2\chi\,\mathrm{St}(\sigma)+2\varepsilon\int_0^\vartheta\mathcal Sb_+=\vartheta \tag{17}\]
+
+for \(\sigma\) in the closed affine subspace \(\{\sigma\in C^{k,1}[-4h,12h]:\ \sigma=\vartheta\text{ on }[-4h,0]\}\). On this subspace \(b_+=0\) for \(\vartheta\le-2h\), so the sum \(\mathcal Sb_+\) is finite, and the left side of (17) minus \(\vartheta\) vanishes for \(\vartheta\le0\). At \(\varepsilon=0\) and \(\delta=0\), \(\kappa=\kappa_0\) it has the solution \(\sigma=\vartheta+2\kappa_0\zeta\). The derivative of the left side with respect to \(\sigma\) at \(\varepsilon=0\) is the multiplication by \(1-2\chi\kappa\lambda=1-\chi(1-\lambda)\geq\lambda>0\). This is an isomorphism of the space of functions in \(C^{k,1}[-4h,12h]\) that vanish on \([-4h,0]\). By (R) and the implicit function theorem, (17) has a unique solution \(\sigma=\sigma[\delta,\kappa,\varepsilon]\in C^{k,1}\) near the first one, for small \(\delta\), \(\kappa-\kappa_0\), \(\varepsilon\), and it depends on them in a \(C^1\) way. (Small \(\delta\) is meant in \(C^{k,1}\).) At \(\varepsilon=0\),
+
+\[\sigma=\vartheta-2\rho,\qquad\rho_+=\rho,\qquad\tau_\vartheta=(\rho^+-\rho)'. \tag{18}\]
+
+Because \(1+2\kappa\zeta'\ge1-2\kappa\eta>0\), \(\sigma'\) is positive. So \(\sigma\) defines a subcritical seabed.
+
+\emph{Flatness on the right.} For \(\vartheta\ge5h\) the field \(v_+\) is static at the seabed point with the label \(\vartheta\), because \(G_+=\mathrm{St}\) on \([\sigma(\vartheta),\sigma(\vartheta+2h)]\). So \(\partial_tv_+=0\) in (11). The factor of \(\tau'\) in (11) is close to \(1+2\,\mathrm{St}'=\lambda\ne0\). So \(\tau'=0\) there: the seabed is flat for \(\vartheta\geq5h\) (and we continue it as a flat seabed to \(r=\infty\)), with a depth \(H'[\delta,\kappa,\varepsilon]\), and \(H'[\delta,\kappa,0]=h(1+2\kappa)\).
+
+\textbf{6.4 The other circular tide.} Take the same seabed and \(s=-1\). Equation (15) for \(\rho_-\) is linear. Put \(\rho_-=\rho_++\varepsilon e\). Subtract the two equations (15):
+
+\[e'=\mathcal S\left(b_+-b_-\right),\qquad e=0\ \text{ for }\vartheta\leq0. \tag{19}\]
+
+From (14),
+
+\[b_+-b_-=\left[2Fv_+-\varepsilon\left(\tfrac12-F\right)v_e\right]\varpi^{-2}\tau_\vartheta+\varepsilon^2\left(x_\vartheta\partial_t\mathcal K[E]+\tau_\vartheta\partial_x\mathcal K[E]\right), \tag{20}\]
+
+where \(E(\sigma(\vartheta))=e(\vartheta)\) and \(v_e=e+e^++\varepsilon^2\mathcal K[E]\). The unknown \(e\) is on the right side only with the factor \(\varepsilon\). So (19) has a unique solution \(e=e[\delta,\kappa,\varepsilon]\in C^{k,1}[-4h,12h]\) with \(e=0\) on \([-4h,0]\), for small \(\varepsilon\), which depends on its arguments in a \(C^1\) way. At \(\varepsilon=0\), by (18),
+
+\[e'=2F\,\mathcal S\left[(\rho+\rho^+)(\rho^+-\rho)'\right],\qquad\text{so}\qquad e'(\vartheta)=2F\,W\rho\ \text{ for }\vartheta\geq5h. \tag{21}\]
+
+The second statement holds because \((\rho^+-\rho)'=0\) for \(\vartheta\ge4h\), so that \(\mathcal S\) contains all terms of (7).
+
+\textbf{6.5 The conditions.} Let \(\varphi_1,\varphi_2\) be the solutions of \(\varphi''=\frac34\varepsilon^2\varpi^{-4}\varphi\) with \(\varphi_1=1,\varphi_1'=0\) and \(\varphi_2=0,\varphi_2'=1\) at the point \(\vartheta_0\). For numbers \(c_1,c_2\) put
+
+\[D=e-c_1\varphi_1(\sigma)-c_2\varphi_2(\sigma),\qquad z=D'\qquad\text{on }[5h,9h].\]
+
+Choose \(\chi_1\in C_c^\infty((5h,9h))\) with \(\sum_j\chi_1(\vartheta+2hj)=1\) and define \(\mathcal Z\in C^{k-1,1}(\mathbb T)\) by \(\mathcal Z=\sum_j(\chi_1z)(\cdot+2hj)\). We solve the system
+
+\[\mathcal Z=0,\qquad D(6h)=0,\qquad H'=H \tag{22}\]
+
+for \(\delta=\mathcal Rf\), with \(f\in C^{k-1,1}(\mathbb T)\) of mean value zero, and for the numbers \(c_1,c_2,\kappa\).
+
+\emph{The case} \(\varepsilon=0\): we have \(\varphi_1=1\), \(\varphi_2=y-\vartheta_0\), and \(\sigma'=1/\lambda\) for \(\vartheta\geq4h\). By (21) and Lemma 3 the system is
+
+\[2F\left(\kappa^2e_0+W\text{-terms}\right)-c_2(1+2\kappa)=0,\qquad e(6h)-c_1-c_2(\sigma(6h)-\vartheta_0)=0,\qquad h(1+2\kappa)=H,\]
+
+where the first bracket is \(W[-\kappa\zeta+\mathcal Rf]\). It has the solution \(f=0\), \(\kappa=\kappa_0\), \(c_2=2F\kappa_0^2e_0/(1+2\kappa_0)\), and a suitable \(c_1\). The derivative of the left sides at this solution, in the direction \((\dot f,\dot c_1,\dot c_2,\dot\kappa)\), is
+
+\[\left(2F(\dot f-c(\dot f))-(1+2\kappa_0)\dot c_2+C_1\dot\kappa,\quad-\dot c_1+\ell(\dot f,\dot c_2,\dot\kappa),\quad2h\dot\kappa\right)\]
+
+with a constant \(C_1\) and a bounded functional \(\ell\). (The derivative of \(W\) in \(\kappa\) at \(-\kappa\zeta\) is a constant function, because \(W[-\kappa\zeta]=\kappa^2e_0\). The map \(\mathcal R\) is kept fixed, with \(\kappa=\kappa_0\) in its definition.) This is an isomorphism onto \(C^{k-1,1}(\mathbb T)\times\mathbb R\times\mathbb R\): the third component gives \(\dot\kappa\); in the first component the part with mean value zero gives \(\dot f\), because \(F\neq0\), and the mean value then gives \(\dot c_2\); the second component gives \(\dot c_1\). By the implicit function theorem (22) has a solution for every \(\varepsilon\in[0,\varepsilon_1]\), with an \(\varepsilon_1>0\), and it tends to the solution at \(\varepsilon=0\) in \(C^{k-1,1}(\mathbb T)\times\mathbb R^3\) when \(\varepsilon\to0\).
+
+\textbf{6.6 The conditions imply silence.} Let (22) hold. We show that \(z=0\) on \([5h,9h]\) if \(\varepsilon\) is small. The seabed is flat for \(\vartheta\ge5h\). The field with the data \(E\) is \(\varepsilon^{-1}(v_--v_+)\). It satisfies (10), and there it satisfies \(\partial_t(\cdot)=0\) at the seabed, by (11) with \(\tau'=0\). The static fields satisfy the same equations. So the field with the data \(D\circ\sigma^{-1}\) satisfies them too, and (13) reduces to
+
+\[z(\vartheta+2h)-z(\vartheta)=\varepsilon^2x_\vartheta\,\partial_t\mathcal K[D\circ\sigma^{-1}],\qquad5h\le\vartheta\leq7h .\]
+
+The right side is bounded by \(C\varepsilon^2\sup|D|\), and \(\sup|D|\le4h\sup|z|\) because \(D(6h)=0\). The suprema are over \([5h,9h]\). For \(\vartheta\in[5h,7h]\), \(\mathcal Z=0\) says \(\chi_1(\vartheta)z(\vartheta)+\chi_1(\vartheta+2h)z(\vartheta+2h)=0\), with \(\chi_1(\vartheta)+\chi_1(\vartheta+2h)=1\). So
+
+\[|z(\vartheta)|=\chi_1(\vartheta+2h)\,|z(\vartheta+2h)-z(\vartheta)|\le C'\varepsilon^2\sup|z| ,\]
+
+and the same bound holds for \(z(\vartheta+2h)\) with another constant. So \(\sup|z|\leq C''\varepsilon^2\sup|z|\), and \(z=0\) for small \(\varepsilon\). Hence \(D=0\) on \([5h,9h]\).
+
+So \(G_-=G_++\varepsilon E\) is a static function on \([\sigma(5h),\sigma(9h)]\). By the domain of dependence, \(v_-\) is static in the part of the fluid above the seabed points with labels in \([5h,7h]\). This part contains a neighbourhood of a vertical line \(x=x(\vartheta_1)\) with \(5h<\vartheta_1<7h\). The formula (12) defines \(P_-\) up to this line. Near the line \(P_-=c_1^-r+c_2^-/r\). For larger \(x\) we define \(P_-\) by this expression. It solves (4) over the flat seabed. In the same way \(P_+=c_1^+r+c_2^+/r\) beyond the line. Over the flat top, \(P_\pm=r\) for all smaller \(r\), down to the centre. So \(P_\pm\) are solutions of (4) for all \(r\), and they are independent of \(t\) beyond the flank.
+
+\textbf{6.7 End of the proof.} The tide outside has the amplitude \(c_1^s=\frac12(P_s/r+\partial_rP_s)\), evaluated on the flat outer seabed. When \(\varepsilon\to0\), at bounded \(x\), \(P_s/r\to1\) and \(\partial_rP_s\to1+(1-sF)\,2\,\mathrm{St}'=1-(1-sF)(1-\lambda_0)\) with \(\lambda_0=h/H\). So
+
+\[c_1^s\to1-\tfrac12(1-sF)\left(1-\tfrac hH\right)>0 ,\]
+
+because \(1-sF<2\). So we can divide by \(c_1^s\). For a tide \(a\cdot x=\alpha_+re^{i\theta}+\alpha_-re^{-i\theta}\) the function
+
+\[p=\frac{\alpha_+}{c_1^+}P_+e^{i\theta}+\frac{\alpha_-}{c_1^-}P_-e^{-i\theta}\]
+
+solves (1). Outside, \(p-a\cdot x\) is a multiple of \(e^{\pm i\theta}/r\), which decays and does not depend on \(t\). So the seamount is silent for every tide \(a\).
+
+The functions \(\sigma\) and \(G_\pm\) are of class \(C^{k,1}\). The function \(x(\vartheta)\) is of class \(C^{k,1}\) and \(x_\vartheta\ge c>0\), so its inverse is of class \(C^{k,1}\) too. So \(\tau\) is a \(C^{k,1}\) function of \(r\), and \(P_\pm\) is of class \(C^{k,1}\). For \(\vartheta\le-2h\), that is \(x\le-h\), the seabed is the flat top at the depth \(h\). The flank ends at the label \(5h\), so its width is bounded for \(\varepsilon\to0\). The seabed tends in \(C^{k,1}\), as a curve with the parameter \(\vartheta\), to the curve (6) with \(\sigma=\vartheta+2\kappa_0\zeta\), and \(\zeta\) is as close to \(Z(\cdot-a)\) in \(C^1\) as desired. This is (3). The radius \(R_0=1/\varepsilon_1\) depends on \(F,h,H,k\) and \(\zeta\). \(\square\)
+
+\subsection{Remarks}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Why rotation is the difficulty.} For \(F=0\) the two equations (11) are the same and \(e=0\). For large \(R\) every silent straight ridge can then be bent to a silent ring, after a change of its profile of the order \(1/R\), for one circular tide and hence for all. For \(F\ne0\) the first difference between the two circular tides is \(2FW[\rho]\). So the seabed must satisfy \(W=\text{const}\) in the limit. A silent straight ridge with a different \(\rho\) gives a round seamount whose internal tide, measured in the same way as in remark 4, is at most of the order \(F/R\), and in general it is of this order.
+\item
+  \textbf{Topography on the flat top.} A second topography on the flat top does not disturb the silence if its own silent pressure, for the depth \(h\), is exactly \(a\cdot x\) outside a disc on the top. The topographies of Theorem 2 have this property for their tides, so they can be put there. The seamounts of Theorem 3 do not have it. Outside such a seamount the pressure contains a term \(c_2e^{is\theta}/r\). It does not depend on depth, but the outer flank is not made for it. So one seamount of Theorem 3 on the top of another one is not silent in general. For \(F\ne0\) a topography of Theorem 2 is silent for one circular tide only, so the combined seamount is silent for this circular tide only.
+\item
+  \textbf{One frequency.} The scaled depth depends on \(\omega\). A seamount of Theorem 3 is silent for all tides of one frequency, for example M\(_2\). Theorem 8 in Appendix B gives seamounts that are silent for two frequencies.
+\item
+  \textbf{Other rotation rates.} Take a seamount of Theorem 3 for the value \(F_0\) and use it, with the same scaled depth, for another \(F\). In (14) the numbers \(s\) and \(F\) occur only in the product \(\phi=sF\). By (15) the part of the outer field that depends on \(t\) is \(\varepsilon(N_0+\phi N_1)+O(\varepsilon^2)\), where \(N_0,N_1\) do not depend on \(\phi\). It vanishes for \(\phi=\pm F_0\). So \(N_0\) and \(N_1\) are of the order \(\varepsilon\), and for each other \(F\) the part that depends on \(t\) is of the order \(R^{-2}\), measured at the flank and relative to the tidal current. This field can contain incoming waves. Let \(q\) be its difference (after division by \(c_1\)) from the solution with outgoing waves only, if that solution exists. By the flux identity in the proof of Lemma 1 the outgoing and the incoming energy of \(q\) are equal. The incoming part of \(q\) is of the order \(R^{-2}\). So the outgoing part is too, and the internal tide for each other \(F\) is of the order \(R^{-2}\) only.
+\item
+  \textbf{Outside this appendix.} Steeper (supercritical) seabeds, stratification that changes with depth, friction and two frequencies are in Appendix B. Nonlinear effects are in Appendix D. Explicit values for the radius in Theorem 3 are in Appendix C.
+\end{enumerate}
+
+\section{Proofs of Theorems 4 to 9}\label{B}
+This appendix continues Appendix A. That appendix treats one tidal frequency, a constant buoyancy frequency \(N\), seabeds that are less steep than the wave rays, and no friction. Here these four restrictions are removed one by one. The numbering of the theorems continues. The equations (1) to (22) are in Appendix A.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+answer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+where
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Does the size limit hold when \(N\) changes with depth, and for steep seabeds? & Yes. For steep seabeds: if the seabed has bounded curvature, the solution is \(C^1\) up to the seabed, and the tidal current does not go to and fro on one line & Theorem 4 \\
+Are there silent seabeds that are steeper than the wave rays? & Yes, without rotation, or for one circular tide & Theorem 5 \\
+Can a silent seabed be a hill without a moat? & Yes, in the same two cases, for constant \(N\) & Theorem 5 \\
+Does exact silence survive friction? & No, never. The power that the seabed takes is at most proportional to the friction & Theorem 6 \\
+Are there silent seamounts for all tides when \(N\) changes with depth? & Yes. Each wide smooth seamount becomes silent after a very small correction of the seabed around it & Theorem 7 \\
+Can one seamount be silent for two tidal frequencies? & Yes, with rotation and constant \(N\), for all tidal ellipses of both. The seabed has any finite number of continuous derivatives & Theorem 8 \\
+Is the size limit of Theorem 1 sharp for all tides together when the Earth rotates? & Not for families of round seamounts that depend analytically on a parameter, together with their solutions, and that start from the flat sea floor: these need twice the radius & Theorem 9 \\
+\end{longtable}
+}
+
+\subsection{The model with a stratification that changes with depth}
+
+The notation is the one of Appendix A. The buoyancy frequency \(N(z)\) is a positive function of depth with \(|f|<\omega<\min N\). It is defined down to the deepest point of the seabed. Put
+
+\[c(z)=\sqrt{\frac{N(z)^2-\omega^2}{\omega^2-f^2}},\qquad t=\int_0^zc\,dz',\qquad \beta=\frac1c .\]
+
+The slope of the wave rays is \(1/c\). So \(|t|\) is the horizontal distance that a ray travels between the surface and the depth \(z\). The seabed is \(z=-d(x)\), or \(t=\tau(x)\). \(D\) is the depth of the flat sea floor, and \(H=\int_{-D}^0c\,dz\) is its value of \(|t|\). The momentum equations, the buoyancy equation and the continuity equation of Appendix A, section 1, give
+
+\[\partial_t(\beta p_t)=\beta\,\Delta p\ \ (\tau<t<0),\qquad p_t=0\ \ (t=0),\qquad p_t+(\nabla p-iF\hat z\times\nabla p)\cdot\nabla\tau=0\ \ (t=\tau). \tag{23}\]
+
+(The vertical part of continuity is \(\partial_z(c^{-2}p_z)=\Delta p\), and \(\partial_z=c\,\partial_t\).) The weak form is the one of Appendix A with the weight \(\beta(t)\,dx\,dt=dx\,dz\). For constant \(N\), (23) is (1).
+
+The function \(a\cdot x\) solves the first two equations in (23) for each \(N(z)\). The vertical modes \(\varphi_n(z)\), \(n\geq0\), of the flat sea floor solve \((c^{-2}\varphi')'=-k_n^2\varphi\) with \(\varphi'=0\) at \(z=0\) and at \(z=-D\). They are orthogonal in \(L^2(dz)\), \(\varphi_0=1\), \(k_0=0\), and \(0<k_1<k_2<\dots\) The definition of a silent topography, Lemma 1 and its proof do not change. Lemma 1 does not need a subcritical seabed.
+
+For an axisymmetric seabed and \(p=P(r,\cdot)e^{is\theta}\), \(s=\pm1\), \(\sigma=sF\), the equations are
+
+\[\partial_z(c^{-2}P_z)=P_{rr}+\frac{P_r}r-\frac P{r^2},\qquad P_z=0\ (z=0),\qquad c^{-2}P_z=d'(r)\Big(P_r-\sigma\frac Pr\Big)\ (z=-d(r)). \tag{24}\]
+
+\textbf{Two solutions with the same \(\sigma\).} Let \(P\) and \(Q\) solve (24). Then
+
+\[\mathcal W(P,Q)=r\int_{-d}^0(P_rQ-PQ_r)\,dz\quad\text{does not depend on }r. \tag{25}\]
+
+\emph{Proof.} \(\frac{d}{dr}\mathcal W\) is the sum of \(\int\left[(rP_r)_rQ-(rQ_r)_rP\right]dz=r[c^{-2}(P_zQ-PQ_z)]_{-d}^0\) and of \(rd'(P_rQ-PQ_r)\) at the seabed. By the seabed condition the first term is \(-rd'[(P_r-\sigma P/r)Q-(Q_r-\sigma Q/r)P]\). The sum is zero. \(\square\)
+
+\subsection{The size limit}
+
+\textbf{Theorem 4.} Let \(N\in C^1\), and let an isolated topography be silent for the tide \(a\neq0\). Let it be not flat. Let \(K\) be the support of \(d-D\) together with the bounded holes of this set. Then \(K\) contains a disc of radius \(H\) in each of these cases:
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \tightlist
+  \item
+    \(\tau\) has a Lipschitz constant smaller than 1 (subcritical seabed);
+  \end{enumerate}
+\item
+  (ii) \(\tau\in C^{1,1}\) with any steepness, the silent solution is \(C^1\) up to the seabed, and the vector \(b=a-iF\hat z\times a\) is not a complex multiple of a real vector.
+\end{itemize}
+
+\emph{Remark on (ii).} The current \(\mathbf u_h\) of the tide is proportional to \(b\). So (ii) excludes only tides whose current goes to and fro on one line. It covers each topography that is silent for all tides, because then \(a\) can be a circular tide.
+
+The proof uses one lemma. It replaces the theorem of Holmgren and John, which needs analytic coefficients.
+
+\textbf{Lemma 5.} Let \(\gamma>0\) be a Lipschitz function on \([-H,H]\), \(\varsigma\ge1\) and \(x_0\in\mathbb R^2\). Let \(v\in L^2_{loc}\) be a weak solution of \(\partial_t(\gamma v_t)=\gamma\Delta v\) in the double cone \(C_\varsigma=\{|t|<H-\varsigma|x-x_0|\}\), and let \(v=0\) near the axis \(x=x_0\). Then \(v=0\) in \(C_\varsigma\).
+
+\emph{Proof.} The coefficient does not depend on \(x\). So we can smooth \(v\) in \(x\) by a convolution, and it is sufficient to treat functions that are smooth in \(x\) and, by the equation, twice differentiable in \(t\) in a slightly smaller cone. Let \(v_m(\varrho,t)\) be the coefficients of the Fourier series of \(v\) in the angle around \(x_0\), with \(\varrho=|x-x_0|\). Then
+
+\[\partial_\varrho^2v_m+\frac{\partial_\varrho v_m}\varrho-\frac{m^2v_m}{\varrho^2}=\partial_t^2v_m+\frac{\gamma'}\gamma\,\partial_tv_m .\]
+
+We use \(\varrho\) as the time. Let \(\varrho\geq\varrho_0>0\) and \(E(\varrho)=\frac12\int_{|t|<H-\varsigma\varrho}(|\partial_\varrho v_m|^2+|\partial_tv_m|^2+|v_m|^2)\,dt\). The interval shrinks with the speed \(\varsigma\ge1\), so the end points give a contribution that is not positive. Hence \(E'\le C(\varrho_0,m)E\). For small \(\varrho\) we have \(E=0\). So \(v_m=0\) for all \(m\). \(\square\)
+
+\textbf{Proof of Theorem 4 (i).} Let \(K\) contain no disc of radius \(H\). The five steps in Appendix A, section 3, apply with these changes. In step 1 the modes are \(\varphi_n\). In steps 1 and 2 put \(u=\beta p_t\). By (23), \(\partial_t(\beta^{-1}u_t)=\beta^{-1}\Delta u\). Continue \(p\) and \(\beta\) as even functions and \(u\) as an odd function of \(t\). Use Lemma 5 with \(\gamma=\beta^{-1}\), \(\varsigma=1\) in place of the theorem of Holmgren and John. Step 4 is the energy inequality for (23) in a backward cone. \(\square\)
+
+\textbf{Proof of Theorem 4 (ii).} Let \(U\) be the unbounded component of the complement of the support of \(d-D\), \(K=\mathbb R^2\setminus U\).
+
+\emph{Step 1: cones with a contact point.} For \(x_0\in U\) let
+
+\[\varsigma(x_0)=\max\Big(1,\ \sup_{x\ne x_0}\frac{\tau(x)+H}{|x-x_0|}\Big).\]
+
+This is finite, because \(\tau=-H\) near \(x_0\). The double cone \(C_{\varsigma(x_0)}\) around \(x_0\) has no point of the seabed, because \(\tau(x)\le-H+\varsigma|x-x_0|\). As before, \(u=\beta p_t\) vanishes near its axis. By Lemma 5, \(p\) does not depend on \(t\) in this cone. The set \(\Omega=\bigcup_{x_0\in U}\{|x-x_0|<H/\varsigma(x_0)\}\) is open and connected, and it contains \(U\). For \(x\in\Omega\) put \(p_b(x)=p(x,0)\). Then \(p_b\) is harmonic in \(\Omega\), \(p=p_b\) in all these cones, and \(p_b-a\cdot x\to0\) at infinity. Let \(B=\nabla p_b-iF\hat z\times\nabla p_b\). This is a real analytic complex vector field in \(\Omega\), and \(B\to b\) at infinity.
+
+\emph{Step 2: there is no contact.} Suppose that the open set \(O=\{x_0\in U:\varsigma(x_0)>1\}\) is not empty. For \(x_0\in O\) the supremum is attained at a point \(x_1\in K\). Then \(\tau(x)-\varsigma|x-x_0|\) has a maximum at \(x_1\), so \(\nabla\tau(x_1)=\varsigma e\) with \(e=(x_1-x_0)/|x_1-x_0|\). The seabed point over \(x_1\) is on the boundary of the cone, and \(x_1\in\Omega\) because \(\tau(x_1)<0\). The solution is \(C^1\) up to the seabed, so at this point \(p_t=0\) and \(\nabla p=\nabla p_b(x_1)\). The seabed condition in (23) gives
+
+\[B(x_1)\cdot\nabla\tau(x_1)=0,\qquad\nabla\tau(x_1)\ne0. \tag{26}\]
+
+So the real vectors \(\mathrm{Re}\,B(x_1)\) and \(\mathrm{Im}\,B(x_1)\) are parallel: \(J(x_1)=0\) with \(J=\mathrm{Im}(B_1\bar B_2)\). Let \(W\) be the set of all contact points \(x_1\) that belong to points \(x_0\in O\). The equality \(x_0=x_1-(\tau(x_1)+H)\nabla\tau(x_1)/|\nabla\tau(x_1)|^2\) shows that \(O\) is the image of \(W\) under a map that is locally Lipschitz, because \(\tau\in C^{1,1}\) and \(|\nabla\tau|>1\) on \(W\). \(O\) is open and not empty, so \(W\) is not a null set. The function \(J\) is real analytic in the connected set \(\Omega\) and vanishes on \(W\), so \(J=0\) in \(\Omega\). At infinity this gives \(\mathrm{Im}(b_1\bar b_2)=0\). Then \(b\) is a complex multiple of a real vector, and this case is excluded. So \(O\) is empty, and \(\varsigma=1\) on \(U\).
+
+\emph{Step 3: near the surface.} Suppose that \(K\) contains no disc of radius \(H\). As in Appendix A, there is \(\delta>0\) with \(\mathrm{dist}(x,U)\leq H-\delta\) for all \(x\). The cones with \(\varsigma=1\) cover all points with \(|t|<\delta\). So \(p=p_b\) is harmonic in the whole plane there, and \(p=a\cdot x\) for \(|t|<\delta\).
+
+\emph{Step 4: from the surface to the seabed.} Let \(T\le-\delta\) be the infimum of all levels \(T'<0\) for which \(p=a\cdot x\) in all fluid points with \(t>T'\). Consider the open set \(G=\{x:\tau(x)>T\}\). Over \(G\) the solution is \(a\cdot x\) near the seabed, so \(b\cdot\nabla\tau=0\) in \(G\). The real part or the imaginary part of \(b\) is a nonzero real vector \(b'\), and \(\tau\) is constant on the segments of \(G\) that are parallel to \(b'\). Let \(G\) be not empty. If a segment of \(G\) in this direction has an end point, then \(\tau=T\) at the end point, and this contradicts \(\tau>T\) on the segment. So all these segments are full lines, and \(\tau=-H\) far away on them. Hence \(\tau=-H>T\) on \(G\). At a boundary point of \(G\) we would have \(\tau=T\neq-H\), and this contradicts the continuity. So \(G\) is the whole plane, and the seabed is flat.
+
+It remains to exclude that \(G\) is empty and the seabed is not flat. In this case \(\max\tau\leq T\). If \(\max\tau<T\), the energy inequality in backward cones extends \(p=a\cdot x\) from \(t>T\) to \(t>\max\tau\). This contradicts the choice of \(T\). So \(\max\tau=T\). At the points with \(\tau=T\) we have \(\nabla\tau=0\). So there is \(\epsilon>0\) with \(|\nabla\tau|\le\frac12\) at all points with \(\tau>T-2\epsilon\). Let \((x,t)\) be a fluid point with \(T-\epsilon<t\le T\). We claim that the cone \(\{|y-x|\leq t'-t,\ t'\le T+\epsilon\}\) is in the fluid. If not, there is a segment in it from \((x,t)\) to a first seabed point \((y,t')\). There \(\tau\geq t>T-\epsilon\), so \(|\nabla\tau|\le\frac12\), but the segment goes up at a slope of at least 1 and meets the graph of \(\tau\) from above, which needs \(|\nabla\tau|\geq1\). This is a contradiction. The energy inequality in this cone gives \(p=a\cdot x\) at \((x,t)\). So \(T\) is not the infimum. \(\square\)
+
+\subsection{Hills without a moat, and steep seabeds}
+
+\textbf{Theorem 5.} Let \(s=\pm1\) and \(\sigma=sF\). ``Silent'' means here: silent for the circular tide \(re^{is\theta}\), and for \(F=0\) silent for every tide. Let \(N\) be given to a depth a little below \(D\), because some of these seabeds have a shallow moat.
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \tightlist
+  \item
+    Let \(N\in C^\infty\). For each radius \(\varrho>0\) there is a family of smooth axisymmetric silent topographies that are not flat and that are flat for \(r\geq\varrho+H\).
+  \end{enumerate}
+\item
+  (b) Let \(N\) be constant. In (a) the topography can be a hill without a moat: \(\tau>-H\) for \(r<\varrho+H\) and \(\tau=-H\) for \(r\ge\varrho+H\).
+\item
+  (c) Let \(N\in C^\infty\). For each \(S>0\) and each \(\epsilon>0\) there is a smooth axisymmetric silent topography with \(|\tau+H|<\epsilon\) and \(\max|\tau'|>S\). So silent seabeds can be steeper than the wave rays by any factor.
+\end{itemize}
+
+\emph{Proof of (a).} The proof of Theorem 2 applies: let \(q\,e^{i\theta}\) solve \(\partial_t(\beta q_t)=\beta\Delta q\) for \(t\leq0\) with the same data at \(t=0\). The speed is 1, and \(q\) is smooth. For the last step: if \(\tau\equiv-H\) then \(q_t(\cdot,-H)=0\), so for each \(k\) the Hankel transform of \(q(\cdot,0)\) times \(\psi_k'(-H)\) is zero, where \((\beta\psi_k')'=-k^2\beta\psi_k\), \(\psi_k(0)=1\), \(\psi_k'(0)=0\). \(\psi_k'(-H)\) is an entire function of \(k\) and not zero, so the data are zero. \(\square\)
+
+\emph{Proof of (b).} Let \(\psi\in C_c^\infty(\mathbb R^2)\) be radial, positive for \(|x|<\varrho\), zero for \(|x|\geq\varrho\), and with a negative radial derivative for \(0<|x|<\varrho\). Let \(g=\frac1{2\pi}\log|x|*\psi\), so \(\Delta g=\psi\), and let \(G\) solve \(G_{tt}=\Delta G\) with \(G=g\), \(G_t=0\) at \(t=0\). Put \(q=\partial_rG\). Then \(q\,e^{is\theta}\) solves the wave equation, it is smooth, and by Newton's theorem \(q=c_0/r\) for \(r>\varrho+|t|\) with a constant \(c_0\). Such a term is permitted in the definition of a silent topography. So \(P=r+\eta q\) and the equation (5) of Appendix A give a smooth silent topography for small \(\eta>0\), with \(\tau=-H\) for \(r\geq\varrho+H\). We show \(\tau>-H\) for \(r<\varrho+H\). With \(T=|t|\) we have
+
+\[G_T(x,T)=\frac1{2\pi}\int_{|x-y|<T}\frac{\psi(y)\,dy}{\sqrt{T^2-|x-y|^2}},\qquad \tau'=\frac{\eta\,\partial_rG_T(r,|\tau|)}{1-\sigma+\eta(q_r-\sigma q/r)} .\]
+
+\emph{Near the edge.} Let \(T\) be in a small interval around \(H\) and \(x=(r,0)\) with \(\varrho+T-\epsilon<r<\varrho+T\). The integral for \(\partial_rG_T\) contains \(\partial_1\psi(y)\) in place of \(\psi(y)\). The points \(y\) with \(|y|<\varrho\) and \(|x-y|<T\) have \(y_1>0\) when \(\epsilon<\varrho\), so \(\partial_1\psi(y)<0\). Hence \(\partial_rG_T<0\) there. \emph{Away from the edge.} For \(r\le\varrho+T-\epsilon/2\) the function \(G_T\) has a positive lower bound, because \(\psi>0\) on a part of the domain of integration. By (5), \(\tau+H=\eta\,G_T(r,H)/(1-\sigma)+O(\eta^2)\) uniformly. So for small \(\eta\) it is positive for \(r\leq\varrho+H-\frac34\epsilon\). For larger \(r\) we follow the solution of (5) from \(r=\varrho+H\) inwards. As long as \(r<\varrho+|\tau|\), we have \(\tau'<0\), so \(\tau\) increases inwards. At \(r=\varrho+H\), \(\tau=-H\). If \(\tau=-H\) for some \(r<\varrho+H\) close to the edge, then \(r<\varrho+|\tau|\) and \(\tau'(r)<0\). So \(\tau+H\) can only change from positive to negative values when \(r\) increases, and if \(\tau(r_*)\leq-H\) for an \(r_*<\varrho+H\) near the edge then \(\tau'<0\) from \(r_*\) on and \(\tau<-H\) at \(r=\varrho+H\), a contradiction. \(\square\)
+
+\emph{Proof of (c).} Let \(\varrho>H+2\), \(\phi\in C_c^\infty(-1,1)\) and \(0<\delta<1\). Take the data \(q(r,0)=\delta\,\phi((r-\varrho)/\delta)\), \(q_t(r,0)=0\) and \(P=r+q\). Put \(q=(\beta(0)/\beta(t))^{1/2}r^{-1/2}u\). Then \(u_{tt}=u_{rr}-Vu\) with a function \(V\) that is bounded for \(r\geq1\), \(|t|\leq H+\ell\), where \(\ell>0\) is a small fixed number and \(\delta+\ell\leq1\). By the finite speed of propagation \(u=0\) for \(r<\varrho-\delta-|t|\), and this number is larger than 1. So \(Vu\) is not zero only where \(r\ge1\). At \(t=0\), \(u_t=\frac{\beta'(0)}{2\beta(0)}u_0\), because \(q_t=0\). Now d'Alembert's formula and Gronwall's lemma give, with \(T=|t|\),
+
+\[u=\tfrac12\left[u_0(r-T)+u_0(r+T)\right]+w,\qquad|w|+|w_r|+|w_t|\le C\delta,\qquad u_0(r)=r^{1/2}\delta\,\phi((r-\varrho)/\delta).\]
+
+(The data \(u_t=O(\delta)\) have a support of length \(O(\delta)\). So they add \(O(\delta^2)\) to \(u\) and \(O(\delta)\) to its derivatives. The integral of \(Vu\) over the backward triangle is \(O(\delta^2)\), and the integral along one ray is \(O(\delta)\), because \(|u|=O(\delta)\).) For \(T\) near \(H\) there are two separate rings, near \(r=\varrho+T\) and near \(r=\varrho-T>1\). In them \(q_r=\frac12\kappa_\pm\phi'(\xi)+O(\delta)\) with \(\xi=(r\mp T-\varrho)/\delta\) and positive numbers \(\kappa_\pm\), and \(q_t=\pm q_r+O(\delta)\). The other values of \(q_r\) and \(q_t\) are \(O(\delta)\). Equation (5) becomes
+
+\[\tau'=\mp\frac{q_r}{1-\sigma+q_r}+O(\delta)\ \text{ in the two rings},\qquad\tau'=O(\delta)\text{ elsewhere}.\]
+
+Choose \(\phi\) with \(\min\frac12\kappa_-\phi'=-(1-\sigma)\lambda\), \(\lambda<1\). Because \(\kappa_+<\kappa_-\), the denominators are larger than a positive number, and the solution of (5) exists. In a ring \(\delta\,d\xi/dr=1\pm\tau'=(1-\sigma)/(1-\sigma+q_r)+O(\delta)>0\). So the seabed crosses each ring completely, on a length \(O(\delta)\), and there \(|\tau'|\) takes the value \(\lambda/(1-\lambda)+O(\delta)\). This is larger than \(S\) for \(\lambda\) near 1 and small \(\delta\). The change of \(\tau\) is \(O(\delta)\). For \(r<\varrho-|t|-\delta\) we have \(q=0\), so the seabed is flat inside the inner ring. \(\square\)
+
+The steep seabeds in (c) have one solution without waves. By Lemma 1 every other solution of finite energy with outgoing waves has no internal tide either.
+
+\subsection{Friction}
+
+\textbf{Theorem 6.} Let the seabed be a Lipschitz graph, isolated and not flat.
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \tightlist
+  \item
+    \emph{Linear friction.} Let the momentum equations contain \(-r_u\mathbf u\) and the buoyancy equation \(-r_bb\), with \(r_u,r_b\ge0\), not both zero. Let \(N\) be real analytic. Then no tide \(a\ne0\) has a solution that does not depend on depth outside a disc.
+  \end{enumerate}
+\item
+  (b) \emph{Viscosity.} Let the equations contain \(\nu\nabla^2\mathbf u\), with \(\nu>0\), and \(\kappa\nabla^2b\), with \(\kappa\geq0\), and let the velocity be zero on the seabed. Let \(N\) be real analytic. Then no tide \(a\neq0\) has a solution that is, outside a disc, a barotropic tide with its Ekman layers: \(w=b=0\), \(p=p_b(x)\) and \(\mathbf u_h=\mathcal U(z)\nabla p_b\). Here the matrix \(\mathcal U(z)\) is the solution of the Ekman equations over the flat sea floor, with \(\mathcal U(-D)=0\) and with the condition at the surface (no stress, or no velocity).
+\item
+  (c) \emph{Weak friction.} Let \(r_u=r_b=\rho\,\omega\), and let the seabed be silent for the tide \(a\) without friction. Then there is a constant \(C\) such that, for \(0<\rho\leq\rho_0\), the total power that the waves take from the tide (radiation and friction in the waves together) is at most \(C\rho\).
+\end{itemize}
+
+\emph{Proof of (a).} Put \(\omega_u=\omega+ir_u\) and \(\omega_b=\omega+ir_b\). The equations of Appendix A become
+
+\[\partial_z\Big(\frac{p_z}{N^2-\omega_u\omega_b}\Big)=\frac{\omega_u}{\omega_b(\omega_u^2-f^2)}\Delta p,\qquad\mathbf u_h=-\frac{i\omega_u}{\omega_u^2-f^2}\Big(\nabla p-\frac{if}{\omega_u}\hat z\times\nabla p\Big).\]
+
+The factor between \(p_{zz}\) and \(\Delta p\) is the product of
+
+\[\frac{\omega_u}{\omega_u^2-f^2}=\frac12\Big(\frac1{\omega_u-f}+\frac1{\omega_u+f}\Big)\quad\text{and}\quad\frac{N^2-\omega_u\omega_b}{\omega_b}=\frac{N^2}{\omega_b}-\omega_u .\]
+
+The imaginary part of the first factor is negative if \(r_u>0\); if \(r_u=0\) the factor is positive. The imaginary part of the second factor is negative. So the argument of the product is in \((-2\pi,0)\), and the product is not a number in \([0,\infty)\). Hence the equation is elliptic, and \(p\) is real analytic inside the fluid. If \(p_z=0\) outside a disc, then \(p_z=0\) in the whole fluid. So \(p=p(x)\), \(\Delta p=0\) in \(\mathbb R^2\), and \(p-a\cdot x\to0\) gives \(p=a\cdot x\). Then \(w=0\) and the seabed condition is \((a-i\frac f{\omega_u}\hat z\times a)\cdot\nabla d=0\). The vector is not zero because \(1\pm f/\omega_u\neq0\). As in step 5 of the proof of Theorem 1, \(d\) is constant. \(\square\)
+
+\emph{Proof of (b).} The linear equations with \(\nu>0\) are an elliptic system (for \(\kappa=0\), \(b\) is a multiple of \(w\)) with coefficients that are analytic in \(z\). So all fields are real analytic inside the fluid. Outside the disc \(\nabla\cdot\mathbf u=0\) shows that \(p_b\) is harmonic. (The part of \(\mathcal U\) that is a multiple of the unit matrix is not identically zero. If it were, the equations would give a constant \(\mathcal U\), and this contradicts \(\mathcal U(-D)=0\).) The equations for \(\mathcal U\) have constant coefficients, so \(\mathcal U(z)\) is also defined for \(z<-D\). By analyticity \(w=0\), \(p_z=0\) and \(\Delta p=0\) in the whole fluid. So \(p=a\cdot x\) everywhere, and \(\mathbf u_h=\mathcal U(z)a\) outside the disc and hence in the whole fluid. The vector function \(\mathcal U(z)a\) is analytic and not identically zero, because \(a\ne0\) is its forcing. So its zeros in a bounded interval are isolated. On the seabed \(\mathcal U(-d(x))a=0\) for all \(x\). The function \(d\) is continuous, so it is constant. \(\square\)
+
+\emph{Proof of (c).} With friction, the weak form is \(\mathcal A_\rho(p,\varphi)=\int[A\,p_z\varphi_z-(B\nabla p-iC\hat z\times\nabla p)\cdot\nabla\varphi]=0\), where \(A,B,C\) come from the frictionless coefficients by \(\omega\mapsto\omega(1+i\rho)\). The numbers \(\mathrm{Im}A\) and \(-\mathrm{Im}(B\pm C)\) are positive and at least \(c_0\rho\) (see the proof of (a)). Let \(P\) be the silent solution, and write the solution with friction as \(P+q\). Then \(\mathcal A_\rho(q,\varphi)=-\mathcal A_\rho(P,\varphi)=(\mathcal A_0-\mathcal A_\rho)(P,\varphi)\). Outside the disc, \(P\) does not depend on \(z\) and is harmonic, so there the right-hand side is only a boundary term on the cylinder \(|x|=r_1\), with zero mean. It follows that the right-hand side is at most \(C_1\rho\,\|\nabla_3\varphi\|_{L^2(|x|<r_1+1)}\). By the lemma of Lax and Milgram there is one solution \(q\) with finite \(\|\nabla_3q\|\). The choice \(\varphi=\bar q\) and the imaginary part give \(c_0\rho\|\nabla_3q\|^2\leq C_1\rho\|\nabla_3q\|\). So \(\|\nabla_3q\|\le C_1/c_0\), and the power that the forcing gives to \(q\) is at most \(C\rho\). This power is the sum of the dissipation in \(q\) in each disc and of the flux out of this disc. \(\square\)
+
+\emph{Remark.} Over an ordinary subcritical seabed one expects that the same power tends to the positive power of the internal tide when \(\rho\to0\). We did not prove this. The computed examples agree with it. The bound in (c) is not sharp in the computed examples: there the wave amplitude is proportional to \(\rho\) and the radiated power to \(\rho^2\) (\texttt{check\_friction.py}). For \(\rho=10^{-3}\) the amplitude is \(1\cdot10^{-3}\) to \(3\cdot10^{-3}\) of the amplitude of the ordinary flank.
+
+\subsection{Tools for wide seamounts}
+
+In sections 5 to 7, \(N\in C^\infty\). The seamounts are
+
+\[d_L(r)=\bar D(r/L),\qquad\bar D\in C^\infty,\quad\bar D'\geq0,\quad\bar D=D_0\ (\rho\le\rho_0),\quad\bar D=D\ (\rho\geq1),\quad0<D_0<D. \tag{27}\]
+
+So \(L\) is the radius of the foot, \(D_0\) is the depth of the flat top, and the slope is \(O(1/L)\). For a seabed \(d=d_L+\gamma\) let \(P^\sigma\) be the solution of (24) with \(P^\sigma=r\) over the flat top (near \(r=\frac12\rho_0L\)). We solve (24) in the direction of increasing \(r\): it is a hyperbolic equation with the time \(r\) on the interval \(-d(r)<z<0\), and the end point moves slower than the waves. Over a flat ring, \(P^\sigma=\alpha r+\alpha'/r+w\), where \(w=\sum_{n\ge1}w_n(r)\varphi_n\) is the wave part. Its state is \((w,w_r)\), with the norms
+
+\[\|(w,w_r)\|_m^2=\sum_{n\ge1}k_n^{2m}\left(k_n^2|w_n|^2+|w_n'|^2\right),\qquad X^m=\{\|\cdot\|_m<\infty\}.\]
+
+The state of a smooth solution over a flat ring is in all \(X^m\): \(\partial_z(c^{-2}\partial_z)\) of the solution is \((\partial_r^2+r^{-1}\partial_r-r^{-2})\) of it, so it satisfies the same conditions at \(z=0,-D\) again. \emph{The seabed is silent for all tides if the wave part is zero beyond all topography and \(\alpha\neq0\), for \(\sigma=F\) and for \(\sigma=-F\).}
+
+Over a slope the harmonic part and the wave part are coupled. So we use the full solution there. Let \(Z=\partial_r+(t\tau'/\tau)\partial_t\). This field is tangent to the surface and to the seabed. Let \([P]_m(r)\) be the norm in \(L^2(\tau(r),0)\) of \(P_r\), \(P_t\), \(P/r\) and of their derivatives up to the order \(m\) with respect to \(Z\) and \(\partial_t\). Over a flat ring \([P]_m\) is equivalent to \(\|(w,w_r)\|_m+|\alpha|+|\alpha'|/r^2\), uniformly in \(L\).
+
+\textbf{Lemma 6 (energy).} (a) For the seabeds \(d_L\), \(L\geq L_0\), let \(P\) solve (24) with a source \(S\) in the equation and a source \(S_b\) in the seabed condition. For \(r_a,r_b\in[\frac14\rho_0L,4L]\), \emph{in both directions} (\(r_b>r_a\) or \(r_b<r_a\)), \[[P]_m(r_b)\leq C_m\Big([P]_m(r_a)+\Big|\int_{r_a}^{r_b}\|S\|_m\,dr\Big|+L^{1/2}\|S_b\|_{H^m(dr)}\Big),\] where \(C_m\) does not depend on \(L\), \(r_a\), \(r_b\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(\gamma\in C_c^\infty\) have its support in rings of a fixed total width, and let \(\|\gamma\|_{C^\mu}\) be small, with a fixed number \(\mu\ge2\). Then the solution is a smooth function of \(\gamma\), and the \(m\)-norms of the solution and of its derivatives with respect to \(\gamma\) satisfy tame estimates with constants that do not depend on \(L\).
+\end{enumerate}
+
+\emph{Proof.} (a) Use the coordinate \(t\). Let \(E=\frac12\int_\tau^0\beta(P_r^2+P_t^2)dt\) and \(M=\int_\tau^0\beta\,t\,P_rP_t\,dt\). For the equation without the terms with \(1/r\), integration by parts gives
+
+\[E'=\tfrac12\beta\tau'(P_r^2-P_t^2)|_\tau,\qquad M'=\tfrac12\beta|\tau|(P_r^2+P_t^2)|_\tau+O(E)+O(|\tau'|)(P_r^2+P_t^2)|_\tau .\]
+
+With \(|\tau'|\leq C_0/L\) and \(E^*=E-(C_1/L)M\), \(C_1\) large, the traces at the seabed have a good sign, and \(E^{*\prime}\le(C/L)E^*\). For the direction of decreasing \(r\) use \(E+(C_1/L)M\). Add \(\int\beta(P/r)^2dt\) to \(E\). Then all terms with \(1/r=O(1/L)\) give at most \((C/L)E^*\). So \(E\) grows by a constant factor over a length \(O(L)\). For the higher norms differentiate along the vector field \(Z\). Its commutators with the equation and with the seabed condition have coefficients \(O(1/L)\), so the same argument applies to all derivatives. The derivatives with respect to \(t\) follow from the equation. (b) is the standard theory of linear hyperbolic equations in one space dimension with smooth coefficients, on an interval of \(r\) of fixed length, with the interpolation inequalities for products. \(\square\)
+
+\textbf{Lemma 7 (wide seamounts are almost silent).} For the seabed \(d_L\), all \(m\) and \(r\geq L\), the wave part of \(P^\sigma\) has \(\|w\|_m\leq C_mL^{-m}\).
+
+\emph{Proof.} Let \(\rho=r/L\) and \(\varepsilon=1/L\). We look for a formal solution \(P=L\sum_l\varepsilon^{2l}p_l(\rho,z)\). With \(\Delta_1=\partial_\rho^2+\rho^{-1}\partial_\rho-\rho^{-2}\), (24) becomes
+
+\[\partial_z(c^{-2}\partial_zp_l)=\Delta_1p_{l-1},\quad\partial_zp_l=0\ (z=0),\quad c^{-2}\partial_zp_l=\bar D'(\partial_\rho p_{l-1}-\sigma p_{l-1}/\rho)\ (z=-\bar D),\quad p_{-1}=0 .\]
+
+So \(p_0=A_0(\rho)\). The equation for \(p_{l+1}\) has a solution if and only if the integral of the first equation over \(z\) agrees with the seabed condition. For \(p_l=A_l(\rho)+\hat p_l\) with \(\hat p_l(\rho,0)=0\) this is
+
+\[\frac1\rho(\rho\bar DA_l')'-\frac{\bar DA_l}{\rho^2}-\sigma\frac{\bar D'A_l}\rho=\text{a function of }\hat p_l . \tag{28}\]
+
+This is an ordinary differential equation. For \(l=0\) the right-hand side is zero, and (28) is the equation of the barotropic tide. Take \(A_0=\rho\) and \(A_l=0\) (\(l\ge1\)) for \(\rho\le\rho_0\). By induction, \(\hat p_l=0\) for \(\rho\leq\rho_0\) and for \(\rho\ge1\), and there the \(p_l\) are harmonic and do not depend on \(z\). The sum up to \(l=k\) satisfies (24) up to errors \(O(L^{-2k-1})\) with a smooth profile and a support in \(\rho_0\leq\rho\le1\). By Lemma 6 (a) the difference from \(P^\sigma\) is \(O(L^{-2k+1})\) in each norm. Here \(k\) is arbitrary. \(\square\)
+
+\textbf{The effect of a small change of the seabed.} Let \(h\in C_c^\infty\) and change \(d\) to \(d+\epsilon h\). Let \(\dot P\) be the derivative of \(P=P^\sigma\) at \(\epsilon=0\). It solves the first two equations in (24), and differentiation of the third gives
+
+\[c^{-2}\dot P_z-d'\Big(\dot P_r-\sigma\frac{\dot P}r\Big)=\partial_r(hG)+he,\qquad G=\Big(P_r-\sigma\frac Pr\Big)\Big|_{z=-d},\quad e=\frac{1+\sigma}r\Big(P_r-\frac Pr\Big)\Big|_{z=-d}. \tag{29}\]
+
+(Use \(\partial_z(c^{-2}P_z)=P_{rr}+P_r/r-P/r^2\) and \(\partial_r[G]=P_{rr}-\sigma(P/r)_r-d'(P_{rz}-\sigma P_z/r)\).) For a solution \(Q\) of (24), the proof of (25) gives
+
+\[\mathcal W(\dot P,Q)\big|_{r\text{ large}}=-\int r\left[\partial_r(hG)+he\right]Q|_{z=-d}\,dr=\int h\left[G\,\partial_r(rQ|_{z=-d})-re\,Q|_{z=-d}\right]dr. \tag{30}\]
+
+For a harmonic tide \(P=\alpha r+\alpha'/r\) the right-hand side of (29) is \(h'A\), with
+
+\[A(r)=P_r-\sigma\frac Pr=(1-\sigma)\alpha-(1+\sigma)\frac{\alpha'}{r^2}. \tag{31}\]
+
+\(A\) is the amplitude of the radial current of the tide. So a small ripple on a flat ring makes waves in proportion to the radial current. This is the reason why two rings can do what one ring cannot: \emph{the ratio of the radial currents of the two circular tides is not the same at different radii.}
+
+\textbf{Lemma 8 (condition (N1)).} Let \(F\neq0\), let \(\bar D\) be as in (27) and let \(A_\pm(\rho)\) be the function (31) for the solution \(A_0\) of (28) with \(\sigma=\pm F\), \(\rho\geq1\). Then \(A_+(\rho_1)A_-(\rho_2)\neq A_+(\rho_2)A_-(\rho_1)\) for \(1\leq\rho_1<\rho_2\).
+
+\emph{Proof.} For \(\rho\ge1\), \(A_0=\alpha_\sigma\rho+\alpha_\sigma'/\rho\). Let \(g_\sigma=\frac{1+\sigma}{1-\sigma}\,\frac{\alpha'_\sigma}{\alpha_\sigma}\). Then \(A_\sigma=(1-\sigma)\alpha_\sigma(1-g_\sigma\rho^{-2})\), and the statement is \(g_F\neq g_{-F}\). Extend the definition to all \(\rho\) by the decomposition of \((A_0,A_0')\) into \(\alpha\rho+\alpha'/\rho\), with \(g=\frac{1+\sigma}{1-\sigma}\frac{\alpha'}{\alpha\rho^2}\). With \(x=\log\rho\) and \(\delta=\bar D_x/\bar D\geq0\), (28) gives
+
+\[\frac{dg}{dx}=-2g+\frac\delta2(1-g)\left[1+g+\sigma(1-g)\right],\qquad g=0\ \text{on the flat top}.\]
+
+So \(0\leq g<1\), and the right-hand side increases with \(\sigma\), strictly where \(\delta>0\). The comparison of the solutions for \(\sigma=|F|\) and \(\sigma=-|F|\) gives \(g_{|F|}>g_{-|F|}\). Also \(\alpha_x=-\frac\delta2(1-\sigma)(1-g)\alpha\), so \(\alpha_\sigma>0\). \(\square\)
+
+\textbf{The Nash--Moser theorem.} Let \(\Phi(\gamma)\) be a smooth tame map from a neighbourhood of 0 in \(C_c^\infty(\mathcal K)\), \(\mathcal K\) compact, to \(X^\infty=\bigcap X^m\). We use two forms.
+
+\begin{itemize}
+\tightlist
+\item
+  (NM1) For each \(\gamma\) in one neighbourhood \(\|\gamma\|_{C^\mu}\le\delta\), let \(\Phi'(\gamma)\) have a right inverse that satisfies tame estimates in \emph{all} norms. Then \(\Phi(\gamma)=0\) has a solution \(\gamma\in C_c^\infty\) if \(\|\Phi(0)\|_{\mu'}\leq\epsilon_0\), and \(\|\gamma\|_{C^k}\le C_k\|\Phi(0)\|_{k+\mu'}\) (Hamilton 1982, part III).
+\item
+  (NM2) Let the losses of derivatives in all estimates be at most \(\mu\), with a number \(\mu\) that does not depend on \(M\) below. For each \(k\) there is a number \(M=M(k,\mu)\) with this property. Let \(\Phi'(\gamma)\) have, for all \(\gamma\) in a neighbourhood \(\|\gamma\|_{C^\mu}\le\delta_1\), a right inverse that satisfies tame estimates for the norms with \(m\le M\). Here \(\delta_1\) and the constants can depend on \(M\). Then there is \(\epsilon_0>0\), which depends only on \(k\), \(\mu\), \(\delta_1\) and these constants, such that \(\Phi(\gamma)=0\) has a solution \(\gamma\in C_c^k\) if \(\|\Phi(0)\|_{M}\leq\epsilon_0\), and \(\|\gamma\|_{C^k}\leq C_k\|\Phi(0)\|_M\). (Zehnder 1975, for maps of finite order, applied to \(\Phi(\gamma)-\Phi(0)+\varphi\) with the data \(\varphi\); see also Ekeland and Séré 2021.)
+\end{itemize}
+
+Both forms need smoothing operators. For \(X^m\) take the first modes. For \(\gamma\) write \(\gamma=\tilde\chi g\), where \(g\) is in a Sobolev space of periodic functions and \(\tilde\chi\in C_c^\infty\) is 1 on the supports of all corrections that the right inverse makes, and truncate the Fourier series of \(g\).
+
+The numbers \(\mu'\), \(\epsilon_0\), \(C_k\) depend only on the constants in the tame estimates. This quantitative form is not in the statement of Hamilton's theorem, but one can read it from the proof. So estimates that are uniform in \(L\) give numbers that do not depend on \(L\).
+
+\subsection{All tides of one frequency}
+
+\textbf{Theorem 7.} Let \(N\in C^\infty\), \(0\le|f|<\omega<\min N\), and let \(\bar D\) be as in (27). There is \(L_0\) such that for each \(L\geq L_0\) there is a function \(\gamma_L\in C_c^\infty\) with these properties:
+
+\begin{itemize}
+\tightlist
+\item
+  the seabed \(d_L+\gamma_L\) is silent for every tidal ellipse of the frequency \(\omega\);
+\item
+  \(\gamma_L\) is zero outside two rings on the flat sea floor around the seamount. The width of each ring is \(2H+4\ell\) with any fixed length \(\ell>0\) (below we write \(\ell=1\)), and the rings are at \(r\approx\frac54L\) and \(r\approx2L\);
+\item
+  for all \(k\) and \(m\), \(\|\gamma_L\|_{C^k}\le C_{k,m}L^{-m}\).
+\end{itemize}
+
+So each smooth wide seamount with a flat top is made exactly silent by a correction of the sea floor around it that is smaller than any power of the slope.
+
+\textbf{Proof.} Let \(F\neq0\); for \(F=0\) the two values of \(\sigma\) are the same and one ring is sufficient. Let \(\omega_1,\omega_2\) be the two rings with the left ends \(r_i=\rho_iL\), \(\rho_1=\frac54\), \(\rho_2=2\). Let \(\Phi(\gamma)=(w^{F},w^{-F})\) be the states of the wave parts behind the second ring, for the seabed \(d_L+\gamma\). By Lemma 6, \(\Phi\) is smooth and tame with constants that do not depend on \(L\), and by Lemma 7, \(\|\Phi(0)\|_m\le C_mL^{-m}\) for all \(m\). It remains to construct the right inverse.
+
+\emph{Step 1: one ring, one \(\sigma\).} Consider in the ring \(\omega_i\) the straight problem: (24) without the terms with \(1/r\) and \(1/r^2\), for the seabed \(D+\gamma\). Let \(x\) be a wave state behind the ring. \emph{There is a function \(h_i\) with a compact support in the ring such that the force \(h_i'\) in the seabed condition, \(c^{-2}w_z-d'w_r=h_i'\), makes the state \(x\) from the state 0.} To show this, let \(\tilde x(r,z)\) be the solution of the straight problem without force that has the state \(x\) behind the ring. Let \(\chi(r)\) be a smooth function that is 0 for \(r<r_i+H+1\) and 1 for \(r>r_i+H+3\). Let \(w\) solve the wave equation in the direction of \(z\), from the surface down, with \(w=\chi\tilde x\) and \(w_z=0\) at \(z=0\). In the coordinate \(t\) the speed is 1. So \(w=0\) for \(r<r_i+H+1-|t|\) and \(w=\tilde x\) for \(r>r_i+H+3+|t|\). The function \(h_i'=c^{-2}w_z-d'w_r\) on the seabed has a support in the ring. Its integral is minus the difference of \(\int w_r\,dz\) at the two ends of the ring, because \(\frac d{dr}\int_{-d}^0w_r\,dz\) is equal to minus this force. At the left end it is zero. At the right end it is zero, because \(x\) has no part in the mode \(n=0\). So \(h_i\) has a compact support. Write \(h_i=K_i(\gamma)x\). This map satisfies tame estimates and loses no derivative: \(\|h_i\|_{H^{m+1}}\leq C\|x\|_m\) for \(\gamma=0\).
+
+\emph{Step 2: two rings.} Let \(\mathcal M\) be the map from the state behind the first ring to the state behind the second ring, for the flat floor between the rings and the straight problem in the second ring. On the flat floor \(\sigma\) does not occur. So \(\mathcal M\) is the same for \(\sigma=\pm F\). It is bounded, with a bounded inverse, uniformly in \(L\), because \(k_nr\) is large and the Bessel functions have their asymptotic form. Let \(A^i_\pm\) be the values of \(A_\pm\) in Lemma 8 at \(\rho_i\). For \(y=(y^+,y^-)\in X^m\times X^m\) let \((x_1,x_2)\) be the solution of
+
+\[A_\pm^1x_1+A_\pm^2x_2=y^\pm,\qquad\text{and}\quad h_1=K_1\mathcal M^{-1}x_1,\quad h_2=K_2x_2,\quad V_0y=h_1+h_2 .\]
+
+By Lemma 8 this is possible, and \(V_0\) satisfies tame estimates.
+
+\emph{Step 3: the error.} \(\Phi'(\gamma)V_0(\gamma)y-y\) comes from the following differences between the exact linearised problem (29) and the straight one. (1) The function \(G\) in (29) is \(A_\pm^i\) plus a small function: the change of \(A_\pm\) in the ring is \(O(1/L)\), and the wave part of \(P\) in the rings is small together with \(\gamma\) and \(L^{-1}\), in every norm. (2) \(e\) is small for the same reason. (3) The terms with \(1/r\), \(1/r^2\) and \(\sigma\) in the rings are of lower order, and they are \(O(1/L)\). So
+
+\[\|\Phi'V_0y-y\|_m\le\theta\|y\|_m+C_m(1+\|\gamma\|_{C^{m+\mu}})\|y\|_0,\qquad\theta=C\left(L^{-1}+\|\gamma\|_{C^\mu}\right),\]
+
+and the same estimate with \(C_m\theta\) in the place of \(C_m\) holds for \(m=0\). For large \(L\) and small \(\|\gamma\|_{C^\mu}\) the Neumann series converges in each \(X^m\). The number \(\theta\) does not depend on \(m\). This is important, because we need one neighbourhood for all \(m\). The reason is this. \(V_0(\gamma)\) uses the straight problem over the \emph{true} seabed \(D+\gamma\). So the exact problem and the straight problem have the same rays and the same bounce points on the seabed, for both signs of \(\sigma\). Hence the part of highest order of \(\Phi'V_0-1\) is a multiplication by a small matrix function on one bounce interval, and the commutator of a multiplication with \(m\) derivatives has a lower order. The terms of lower order are absorbed by interpolation. So \(V=V_0(\Phi'V_0)^{-1}\) is a right inverse of \(\Phi'(\gamma)\) with tame estimates, uniformly in \(L\geq L_1\).
+
+\emph{Step 4.} Because \(\|\Phi(0)\|_{\mu'}=O(L^{-m})\) for all \(m\), the theorem (NM1) gives \(\gamma_L\) for \(L\ge L_0\), with the stated estimates. The number \(\alpha\) is near \(\alpha_\sigma\neq0\). \(\square\)
+
+\subsection{Two frequencies at once}
+
+\textbf{Theorem 8.} Let \(N\) be constant, \(0<|f|<\omega_1<\omega_2<N\) and \(0<D_0<D\). There is a profile \(\bar D\) as in (27) with this property: for each \(k\geq2\) there is \(L_0(k)\) such that for each \(L\ge L_0(k)\) there is a function \(\gamma_L\in C_c^k\) with
+
+\begin{itemize}
+\tightlist
+\item
+  the seabed \(d_L+\gamma_L\) is silent for every tidal ellipse of the frequency \(\omega_1\) and for every tidal ellipse of the frequency \(\omega_2\);
+\item
+  \(\gamma_L\) is zero outside a finite number of rings, with a number and a width that do not depend on \(L\);
+\item
+  \(\|\gamma_L\|_{C^k}\leq C_{k,m}L^{-m}\) for all \(m\).
+\end{itemize}
+
+The profile has a flat top and two flat terraces between the top and the sea floor.
+
+\emph{Why the proof needs a new idea.} The construction in section 6 gives for each frequency its own correction. The same correction acts on both frequencies. If a wavenumber \(k_n\) of the first frequency is equal or close to a wavenumber \(k_{n'}\) of the second one, a ripple cannot make one wave without the other. Such pairs exist for arbitrarily large \(n\). The way out is the current. The two frequencies have different values \(F_j=f/\omega_j\), so the radial currents of the four circular tides change in four different ways from terrace to terrace.
+
+\textbf{Notation.} The index \(j=1,2\) is the frequency, \(s=\pm1\) the circular tide, \(\sigma=sF_j\). \(A_{js}(\rho)\) is the function (31) for the barotropic tide \(A_0\) of (28) over \(\bar D\), on the flat parts of \(\bar D\). \(H_j(\rho)=c_j\bar D(\rho)\).
+
+\textbf{Lemma 9 (condition (N2)).} There is a profile \(\bar D\) with a flat top, two terraces and the sea floor, and there are positions \(\rho_1,\dots,\rho_I\) on these four flat parts, such that the only real symmetric \(2\times2\) matrices \(S_1,S_2\) with
+
+\[\sum_{s,s'}S_1^{ss'}A_{1s}(\rho_i)A_{1s'}(\rho_i)=\sum_{s,s'}S_2^{ss'}A_{2s}(\rho_i)A_{2s'}(\rho_i),\qquad i=1,\dots,I, \tag{32}\]
+
+are \(S_1=S_2=0\).
+
+\emph{Proof.} We show this for sharp steps at the radii \(R_1<R_2<R_3\). The solution of (28) with narrow smooth steps tends to the one with sharp steps (\(A_0\) and \(\bar D\,(A_0'-\sigma A_0/\rho)\) are continuous in the limit), and (32) is stable against small changes, so this is sufficient. Let \(a=A_{js}/(1-\sigma)\) and \(\epsilon=A_0/\rho-a\). On the flat top \(a=1\), \(\epsilon=0\). On a flat part, starting from a radius \(R\),
+
+\[a(\rho)=a_R+\tfrac12(1+\sigma)\epsilon_Rv,\quad\epsilon(\rho)=\epsilon_R(1-v),\quad v=1-R^2/\rho^2\in[0,1).\]
+
+At a step with the ratio of depths \(q<1\), \(a\mapsto qa\) and \(\epsilon\mapsto\epsilon+(1-q)a\). So \(a\) is a polynomial in \(\sigma\), and all its coefficients are nonnegative. Write \(a=E_j\pm F_jO_j\) for \(\sigma=\pm F_j\), with \(E_j,O_j\) even in \(F_j\). Then (32) takes the form \(\Psi_1=\Psi_2\), \(\Psi_j=a_jE_j^2+2b_jE_jO_j+c_jO_j^2\), where \((a_j,b_j,c_j)\) is an invertible linear function of \(S_j\) (here \(F_j\neq0\)). Suppose that \(\Psi_1=\Psi_2\) on the four flat parts.
+
+\emph{Top:} \(E_j=1\), \(O_j=0\), so \(a_1=a_2=:\mathsf a\).
+
+\emph{First terrace:} with \(e_1=(1-q_1)/2\) we have \(E_j=q_1+e_1v\), \(O_j=e_1v\) for both \(j\). So \(2(b_1-b_2)(q_1+e_1v)+(c_1-c_2)e_1v=0\) for all \(v\). Hence \(b_1=b_2=:\mathsf b\) and \(c_1=c_2=:\mathsf c\).
+
+\emph{Second terrace:} let \(v_2=1-R_1^2/R_2^2\), \(h=e_1v_2\), \(g=q_1+h\), \(\mu=e_1(1-v_2)\), \(e_2=(1-q_2)/2\). The rules give \(E_j=q_2g+(\mu+e_2g)v+F_j^2e_2hv\) and \(O_j=O=q_2h+(\mu+e_2g+e_2h)v\). So \(\Psi_1-\Psi_2=(E_1-E_2)[\mathsf a(E_1+E_2)+2\mathsf bO]\), and \(E_1-E_2=(F_1^2-F_2^2)e_2hv\ne0\). The bracket is zero for all \(v\). The constant term gives \(\mathsf b=-\mathsf ag/h\). The coefficient of \(v\) then is
+
+\[\mathsf a\left[2\mu\Big(1-\frac gh\Big)+e_2\Big((F_1^2+F_2^2)h-\frac{2g^2}h\Big)\right].\]
+
+Because \(g>h\) and \(F_1^2+F_2^2<2\), the bracket is negative. So \(\mathsf a=\mathsf b=0\).
+
+\emph{Sea floor:} now \(\mathsf c(O_1^2-O_2^2)=0\). Here \(O_1-O_2=(F_1^2-F_2^2)a_3\), where \(a_3\) is the coefficient of \(\sigma^3\) in \(a\). It is \((1-q_3)/2\) times the positive coefficient of \(\sigma^2\) at the end of the second terrace times \(v\). So it is positive. Also \(O_1+O_2>0\). Hence \(\mathsf c=0\).
+
+So the six products are linearly independent functions on the union of the four flat parts, and there are six positions with (32) \(\Rightarrow S_1=S_2=0\). \(\square\)
+
+(One terrace is not sufficient: then the matrices with \(E\)-part zero remain. \texttt{check\_control.py\ tides} finds the ranks 6 and 5 in exact arithmetic.)
+
+\textbf{Proof of Theorem 8.} Let \(\bar D\) and \(\rho_i\) be as in Lemma 9. Let \(\omega_i\) be the ring \(\rho_iL<r<\rho_iL+W\), with a large fixed \(W\), and let \(\chi_i(r)=\chi((r-\rho_iL)/W)\) with a cutoff function \(\chi\in C_c^\infty(0,1)\). The ring on the flat top is at \(r>\frac12\rho_0L\). Let \(\Phi(\gamma)\) be the wave states \((w^{js})\) of the four solutions behind all topography, for \(\gamma\) with a support in the rings. As in section 6, \(\Phi\) is smooth and tame, uniformly in \(L\) (the parts between the rings do not depend on \(\gamma\); use Lemma 6 (a)), and \(\Phi(0)=O(L^{-m})\). We need a right inverse of \(\mathcal T=\Phi'(\gamma)\).
+
+\emph{Step 1: the adjoint.} For final wave states \(a=(a^{js})\in(X^0)^4\) let \(Q^{js}\) be the solution of (24) for \(c=c_j\), \(\sigma=sF_j\) with this state behind all topography. By (30), the adjoint of \(\mathcal T\) with respect to the pairing \(\mathcal W\) is
+
+\[\mathcal T^*a=\sum_{j,s}\left[G^{js}\,\partial_r(rQ^{js}|_{z=-d})-re^{js}Q^{js}|_{z=-d}\right]\quad\text{in the rings}.\]
+
+We show that there are \(c_0>0\), \(W\), \(\delta_0\) and \(L_1\) such that for \(L\geq L_1\) and \(\|\gamma\|_{C^\mu}\leq\delta_0\)
+
+\[\sum_i\int\chi_i^2\,|\mathcal T^*a|^2dr\ \geq\ c_0\,L^2\,\|a\|_{0}^2 . \tag{33}\]
+
+\emph{Step 2: bounces.} Let \(Y\) solve the straight problem for the frequency \(j\) (without \(1/r\), \(1/r^2\), \(\sigma\)) with the real seabed \(d_L+\gamma\). Then \(Y=\phi(r+t)+\phi(r-t)\), and with \(\tau=-c_jd\) the seabed condition is \(\phi'(r+\tau)(1+\tau')=\phi'(r-\tau)(1-\tau')\). Let \(y(r)=\frac d{dr}Y(r,\tau(r))\) be the derivative along the seabed. Let \(\mathsf T\) be the bounce map: the ray that leaves the seabed at \(r\) goes up, is reflected at the surface and meets the seabed at \(\mathsf T(r)\). So \(\mathsf T(r)+\tau(\mathsf T(r))=r-\tau(r)\). Then \(y=2(1+\tau')\phi'(r+\tau)=2(1-\tau')\phi'(r-\tau)\), and hence
+
+\[y(\mathsf T(r))\,\mathsf T'(r)=y(r). \tag{34}\]
+
+The map \(\mathsf T\) depends on \(j\) but not on \(s\) and not on the solution.
+
+\emph{Step 3: mean squares.} Let \(y,\hat y\) belong to two solutions for the same \(j\). For a flat part with the depth \(d_i\) let \(\langle y\bar{\hat y}\rangle_i\) be the mean value over one bounce interval \([r,\mathsf T(r))\), of the length \(2c_jd_i\). In a ring, \(\mathsf T'=1+O(\|\gamma\|_{C^1})\), and the ring contains \(W/(2c_jd_i)\) bounce intervals. With (34),
+
+\[\int\chi_i^2\,y\bar{\hat y}\,dr=\Big(\int\chi_i^2dr\Big)\langle y\bar{\hat y}\rangle_i+O\big(W^{-1}+W\|\gamma\|_{C^1}\big)\,W\left(\langle|y|^2\rangle_i+\langle|\hat y|^2\rangle_i\right).\]
+
+Between two flat parts we follow the bounces over the slope. There \(\tau'=O(1/L)\) and \(\tau''=O(1/L^2)\). So \(\mathsf T'(r)=(1-\tau'(r))/(1+\tau'(\mathsf T(r)))=1+2c_jd'(r)+O(L^{-2})=d(\mathsf T(r))/d(r)+O(L^{-2})\). There are \(O(L)\) bounces, so the product of these factors from the part \(i\) to the part \(i'\) is \((d_{i'}/d_i)(1+O(1/L))\). With (34) and the lengths of the bounce intervals,
+
+\[d_{i'}^2\,\langle y\bar{\hat y}\rangle_{i'}=d_i^2\,\langle y\bar{\hat y}\rangle_i+O(1/L)\,d_i^2\left(\langle|y|^2\rangle_i+\langle|\hat y|^2\rangle_i\right). \tag{35}\]
+
+So the matrix \(M_j=(d_i^2\langle y^{js}\bar y^{js'}\rangle_i)_{s,s'}\) does not depend on the flat part \(i\), up to \(O(1/L)+O(W\|\gamma\|_{C^1})\). It is Hermitian and nonnegative. On the last flat part the mean of \(|y|^2\) is a positive multiple of the energy of the solution.
+
+\emph{Step 4: back to the ring geometry.} Write \(Q^{js}=r^{-1/2}\tilde Q\). Then \(\tilde Q\) solves the straight problem up to a term \(\frac34r^{-2}\tilde Q\) in the equation and a term \(d'(\frac12+\sigma)r^{-1}\tilde Q\) in the seabed condition. They are \(O(L^{-2})\) and act on a length \(O(L)\). Let \(Y^{js}\) be the solution of the straight problem with the same final state as \(\tilde Q\). This state is \(r^{1/2}a^{js}\) plus \(O(L^{-1/2})\|a\|_0\). So its size is \(L^{1/2}\|a\|_0\), and \(\mathrm{tr}M_1+\mathrm{tr}M_2\geq cL\|a\|_0^2\) for the functions \(y^{js}\) that belong to \(Y^{js}\). By Lemma 6, \(\tilde Q-Y^{js}\) is \(O(L^{-1})L^{1/2}\|a\|_0\) in the energy norm, and the same holds in \(L^2\) for the derivatives along the seabed in the rings. (The mean value of \(\tilde Q\) over the depth stays bounded by \(L^{1/2}\|a\|_0\), because \(\frac{d}{dr}\int Y\,dz=d'\,Y|_{z=-d}\) for a straight solution without a mean gradient.) Also \(G^{js}=A_{js}(\rho_i)+O(L^{-1}+\|\gamma\|_{C^\mu})\) in the ring \(i\), with the normalisation of \(A_0\). So
+
+\[\mathcal T^*a=r^{1/2}(f_1+f_2)+O(\vartheta)L\|a\|_0\ \text{ in }L^2,\qquad f_j=\sum_sA_{js}(\rho_i)\,y^{js}\ \text{ in the ring }i,\]
+
+with \(\vartheta=L^{-1}+\|\gamma\|_{C^\mu}\) for fixed \(W\).
+
+\emph{Step 5: the inequality.} Let \(\eta^2L\|a\|^2_0\) be the sum over \(i\) of \(\int\chi_i^2|f_1+f_2|^2dr\). By the triangle inequality \(\big|\,\|\chi_if_1\|-\|\chi_if_2\|\,\big|\leq\eta L^{1/2}\|a\|_0\) for each ring. So
+
+\[\Big|\int\chi_i^2|f_1|^2dr-\int\chi_i^2|f_2|^2dr\Big|\le C_W\,\eta\,L\,\|a\|_0^2 .\]
+
+By step 3 the left-hand side is \(d_i^{-2}(\int\chi_i^2dr)\,\big|\sum_{ss'}(S_1^{ss'}A_{1s}A_{1s'}-S_2^{ss'}A_{2s}A_{2s'})(\rho_i)\big|\) with \(S_j=\mathrm{Re}M_j\), up to an error \(\left[O(W^{-1})+C_W\vartheta\right]WL\|a\|_0^2\). The matrices \(S_j\) are real and symmetric, and \(\mathrm{tr}S_j=\mathrm{tr}M_j\). By Lemma 9 the maximum over \(i\) of the last modulus is at least \(c(|S_1|+|S_2|)\ge c'L\|a\|_0^2\). Choose first \(W\) large and then \(\vartheta\) small. Then \(\eta\geq c''>0\), and (33) follows. \emph{This argument uses only the moduli of \(f_1\) and \(f_2\) and not their phases. So it holds for pairs of equal or almost equal wavenumbers too.}
+
+\emph{Step 6: the right inverse.} Let \(\chi^2=\sum\chi_i^2\) and \(\mathcal H=L^{-1}\mathcal T\chi^2\mathcal T^*\). The pairing \(\mathcal W\) is \(r\) times a pairing of \(X^{-1}\) and \(X^0\), and \(r\) has the size \(L\) behind all topography. So by (33), \(\mathcal H:(X^0)^4\to(X^{-1})^4\) is invertible with a uniform bound. We need this in higher norms. For a state \(x=(w,w_r)\) over the flat sea floor let \(\mathcal D x=(w_r,\partial_z(c_j^{-2}\partial_zw))\). This is the derivative along \(r\) in the straight problem, and \(\|\mathcal Dx\|_m\) is equivalent to \(\|x\|_{m+1}\). Consider the vector field
+
+\[\mathcal Y=d(r)\,\partial_r+z\,d'(r)\,\partial_z .\]
+
+It is tangent to the surface and to the seabed, and it does not depend on \(j\). On the sea floor it is \(D\partial_r\). For constant \(c_j\)
+
+\[[\partial_r^2-c_j^{-2}\partial_z^2,\,\mathcal Y]=2d'\,(\partial_r^2-c_j^{-2}\partial_z^2)+2z\,d''\,\partial_r\partial_z+d''\,\partial_r+z\,d'''\,\partial_z .\]
+
+Outside the rings \(d''=O(L^{-2})\), and the length is \(O(L)\). In the rings \(\gamma\) is small. For the seabed condition put \(\mathcal B=c_j^{-2}\partial_z-d'\partial_r\). On the seabed \([\mathcal B,\mathcal Y]=d'\mathcal B+d\,d''\,\partial_r-z\,d'd''\,\partial_z\), and the last two terms have the same size \(O(L^{-2})\). So the commutators with \(\mathcal Y\) are small, and with Lemma 6
+
+\[\mathcal T^*(D\mathcal Da)=d\,\partial_r(\mathcal T^*a)+R_1a,\qquad\mathcal T(d\,\partial_rh)=D\mathcal D\,\mathcal Th+R_2h, \tag{33a}\]
+
+where \(R_1,R_2\) are of the same order as \(\mathcal T^*\mathcal D\) and \(\mathcal T\partial_r\) but with a coefficient \(O(\vartheta)\), plus terms of one order less. (The factor \(d\) is necessary: on a terrace with the depth \(d_i\) the wavenumbers are larger than on the sea floor by the factor \(D/d_i\).) Use (33) for \(D\mathcal Da\), and use (33a) to move the derivative:
+
+\[c_0\|a\|_1^2\le C\left(\|\mathcal Ha\|_0+\vartheta\|a\|_1+\|a\|_0\right)\|a\|_1 .\]
+
+So \(\|a\|_1\leq C(\|\mathcal Ha\|_0+\|a\|_0)\) for small \(\vartheta\). (Use difference quotients to justify this for \(a\in X^0\).) With \(m\) derivatives the same calculation gives
+
+\[c_0\|a\|_{m}\le C\|\mathcal Ha\|_{m-1}+C\,m\,\vartheta\,\|a\|_m+C_m\left(1+\|\gamma\|_{C^{m+\mu}}\right)\|a\|_{0}.\]
+
+The middle term has the same order as the left-hand side. The reason is that \(\mathcal H\) connects the two frequencies. This part of \(\mathcal H\) contains the bounce map of the first frequency together with the inverse of the bounce map of the second one, and the derivative of this composition is \(1+O(\vartheta)\) and not 1. So the estimate is useful only for \(C\,m\,\vartheta<\frac12c_0\). For each number \(M\) it holds for all \(m\le M\) if \(L\geq L_1(M)\) and \(\|\gamma\|_{C^\mu}\le\delta_1(M)\). Then \(V=L^{-1}\chi^2\mathcal T^*\mathcal H^{-1}\) is a right inverse of \(\Phi'(\gamma)\) with tame estimates for all norms with \(m\leq M\), uniformly in \(L\), and \(Vy\) has its support in the rings.
+
+\emph{Step 7.} The loss \(\mu\) in the estimates of step 6 does not depend on \(M\). For given \(k\) take first \(M=M(k,\mu)\) in (NM2), then \(\delta_1(M)\) and \(L_1(M)\) from step 6. By Lemma 7, \(\|\Phi(0)\|_M=O(L^{-m})\) for all \(m\). So (NM2) gives \(\gamma_L\) for \(L\geq L_0(k)\). The coefficients \(\alpha\) of the four solutions are near the numbers \(\alpha_\sigma\ne0\) of Lemma 8. \(\square\)
+
+\textbf{Remark (size and smoothness).} (a) The proof gives no useful size. The condition (32) is satisfied with a very small margin when \(F_1\) and \(F_2\) are close, as for M\(_2\) and S\(_2\): in a search over 300 random profiles (\texttt{check\_control.py\ tides}) the smallest singular value of the matrix of the six products in (32) was at most \(7\cdot10^{-7}\), where \(A=1-\sigma\) on the flat top. The width \(W\) of the rings must be larger than the inverse of this margin. The computed seamounts in section 10 are not of this size. They show what is possible when a finite number of modes is cancelled. (b) The number \(L_0(k)\) can grow with \(k\). We do not know whether \(\gamma_L\in C^\infty\) is possible for a fixed \(L\). In Theorem 7 this question does not occur, because there is only one bounce map.
+
+\textbf{Remark (more frequencies, and no rotation).} Step 5 compares two moduli. It does not apply to three frequencies or more, and for \(f=0\) the condition (32) fails. For these cases we have only a weaker result.
+
+\textbf{Proposition 1.} Let \(N\in C^\infty\), let \(\omega_1,\dots,\omega_J\in(|f|,\min N)\), and let \(\bar D\) be as in (27). Let \(n_*\) be a number such that the wavenumbers \(k_n^{j}\), \(n\leq n_*\), \(j\le J\), of the flat sea floor are all different. Then for large \(L\) there is a correction \(\gamma_L\) of the sea floor around the seamount as in Theorem 7 such that, for all tidal ellipses of all \(J\) frequencies, the modes \(1,\dots,n_*\) are exactly zero. The power in all other modes is \(O(L^{-m})\) for all \(m\).
+
+\emph{Proof.} This is a finite number of real equations \(\Phi_{n_*}(\gamma)=0\). By (30) and (31) the derivative at \(\gamma=0\) is, up to small terms, \(h\mapsto\int h\,r^{1/2}A_{js}(r)k_n^je^{\pm ik_n^jr}dr\). In the limit \(L\to\infty\) and on two rings as in section 6, the functions \(A^i_{js}e^{\pm ik_n^jr}\) are linearly independent: for different pairs \((j,n)\) and signs the exponentials are different, and for the same \((j,n)\) and \(s=\pm1\) use Lemma 8 (if \(f=0\) the two conditions are the same). So the derivative is surjective with a uniform right inverse on a finite-dimensional space of smooth functions, and the implicit function theorem applies. The second part follows from Lemmas 6 and 7. \(\square\)
+
+\subsection{Small seamounts on a rotating Earth}
+
+Theorem 1 says that a silent topography must contain a disc of radius \(H\). Without rotation, and for one circular tide, there are silent topographies with each radius larger than \(H\) (Theorems 2 and 5). The next theorem shows that with rotation and for all tides this is not possible for smooth families of round seamounts that start from the flat sea floor.
+
+\textbf{Theorem 9.} Let \(N\) be constant and \(0<|F|<1\). Let \(\tau_\eta(r)\), \(0\leq\eta<\eta_0\), be a family of axisymmetric seabeds that is a smooth function of \((r,\eta)\), with \(\tau_0=-H\) and \(\tau_\eta=-H\) for \(r\geq r_1\). Let \(\tau_\eta\) be silent for every tide, and let the silent solutions \(P_\pm^\eta\) (with the coefficient 1 of \(r\) at infinity) be smooth functions of \(\eta\) too, as functions on a fixed neighbourhood of \(-H\le t\le0\). If \(r_1<2H\), then all derivatives of \(\tau_\eta\) with respect to \(\eta\) are zero at \(\eta=0\). So a family that is analytic in \(\eta\) is flat.
+
+\textbf{Proof.} Suppose that this is not true. Let \(k\ge1\) be the first order with \(\tau_\eta=-H+\eta^k\tau_1+\dots\), \(\tau_1\neq0\).
+
+\emph{Step 1: orders below \(2k\).} Write \(P_\pm=r+\sum_l\eta^lq_\pm^{(l)}\). For \(l<k\) we have \(\tau^{(l)}=0\), and by induction on \(l\) the order \(\eta^l\) of the seabed condition is \(\partial_tq_\pm^{(l)}=0\) at \(t=-H\). So \(q_\pm^{(l)}\) has zero normal derivatives at \(t=0\) and \(t=-H\), it is regular at \(r=0\), it does not depend on \(t\) for \(r>r_1\), and it decays. So its modes are zero, and \(q_\pm^{(l)}=0\). Hence products of two small terms start at the order \(\eta^{2k}\). For \(k\leq l<2k\) the order \(\eta^l\) of the seabed condition is \(\partial_tq_\pm^{(l)}+(1\mp F)\tau^{(l)\prime}=0\) at \(t=-H\). So \(q_+^{(l)}/(1-F)\) and \(q_-^{(l)}/(1+F)\) solve the same linear problem. Their difference is zero for the same reason. Hence \(q_\pm^{(l)}=(1\mp F)q^{(l)}\). Put \(q=q^{(k)}\); then \(q_t=-\tau_1'\) at \(t=-H\).
+
+\emph{Step 2: order \(2k\).} The products come only from \(k+k\). With \(v_\pm=q_\pm^{(2k)}/(1\mp F)\),
+
+\[\partial_tv_\pm+q_{tt}\tau_1+\Big(q_r\mp F\frac qr\Big)\tau_1'+\tau^{(2k)\prime}=0\quad(t=-H).\]
+
+So \(V=v_+-v_-\) solves the wave equation in (4) with \(V_t=0\) at \(t=0\), \(V=c'/r\) for \(r>r_1\), and
+
+\[V_t=2F\,\frac qr\,\tau_1'=-\frac{2F}r\,q\,q_t\qquad(t=-H). \tag{36}\]
+
+\emph{Step 3: formulas.} Let \(a=r_1-H\). By unique continuation (step 2 of the proof of Theorem 1), \(q=c/r\) for \(r>a+|t|\), and \(V=c'/r\) there. If \(a\leq0\) then \(q=c/r\) up to \(r=0\) at \(t=0\), so \(q=0\) there and everywhere, and \(\tau_1'=0\). So let \(0<a<H\). The function \(g=q(r,0)e^{i\theta}\) has \(\Delta g=\psi\) with a function \(\psi=\psi_0(r)e^{i\theta}\) with a support in \(|x|\leq a\), and \(g=\frac1{2\pi}\log|x|*\psi\). The solution of the wave equation with the data \(\frac1{2\pi}\log|x|\) and 0 at \(T=0\) is \(\frac1{2\pi}\log(T+\sqrt{T^2-|x|^2})\) for \(|x|<T\) and \(\frac1{2\pi}\log|x|\) for \(|x|>T\). So for \(r<H-a\), \(x=(r,0)\), and at \(T=|t|=H\)
+
+\[q=\frac1{2\pi}\int\psi(y)\log\left(H+\sqrt{H^2-|x-y|^2}\right)dy,\qquad q_T=\frac1{2\pi}\int\frac{\psi(y)\,dy}{\sqrt{H^2-|x-y|^2}} . \tag{37}\]
+
+\emph{Step 4: analytic continuation in \(r\).} In (37) replace \(|x-y|^2\) by \(\xi^2=(r-y_1)^2+y_2^2\) with a complex number \(r\). For \(|y|\le a\) the number \(H^2-\xi^2\) is in \((-\infty,0]\) only if \(r\) is real with \(H-a\leq|r|\). (For \(r=y_1+i\lambda\) with real \(\lambda\), \(\xi^2=y_2^2-\lambda^2<H^2\). For all other non-real \(r\), \(\xi^2\) is not real.) So (37) with the principal root defines functions that are analytic in the upper and in the lower half-plane and on the interval \((-(H-a),H-a)\). The real part of the root is positive, so the logarithm is analytic. Now let \(r\) tend to a real point \(r>H+a\). From the upper half-plane, \(H^2-\xi^2\) tends to a negative number from below, so the root tends to \(-i\sqrt{\xi^2-H^2}\). From the lower half-plane it tends to \(+i\sqrt{\xi^2-H^2}\). Because \(H\mp i\sqrt{\xi^2-H^2}=\xi e^{\mp i\arccos(H/\xi)}\), the limits are
+
+\[q\to\frac cr\mp i\,\Theta(r),\quad q_T\to\pm i\,m(r),\qquad\Theta=\frac1{2\pi}\int\psi\arccos\frac H{|x-y|}dy,\quad m=\frac1{2\pi}\int\frac{\psi\,dy}{\sqrt{|x-y|^2-H^2}},\]
+
+with the upper sign for the upper half-plane. In the same way \(V_T\to\pm i\,m_V(r)\).
+
+\emph{Step 5: contradiction.} Equation (36) is \(rV_T=-2Fq\,q_T\) on the interval \(0<r<H-a\). Both sides are analytic, so the equation holds for both continuations. For \(r>H+a\) this gives
+
+\[r\,m_V=-2F\Big(\frac cr-i\Theta\Big)m\quad\text{and}\quad r\,m_V=-2F\Big(\frac cr+i\Theta\Big)m .\]
+
+So \(\Theta\,m=0\) for \(r>H+a\). Both functions are real analytic in \(r\) there. So one of them is zero for all \(r>H+a\). We expand them for large \(r\). For a radial function \(\kappa(|x|)\) and \(|x|>a\), Taylor's formula gives \((\kappa*\psi)(x)=\sum_{l\ge0}c_l\mu_l\,\partial_r\Delta^l\kappa\;e^{i\theta}\) with numbers \(c_l\neq0\) of the same sign for all \(l\) and the moments \(\mu_l=\int_0^a\psi_0(\varrho)\varrho^{2l+2}d\varrho\). The function \(\kappa=(r^2-H^2)^{-1/2}\) is a sum of powers \(r^{-1-2l}\), and \(\Delta r^{-p}=p^2r^{-p-2}\). The coefficient of \(r^{-2}\) in \(\kappa*\psi\) is a nonzero multiple of \(\mu_0\). So \(\mu_0=0\). If \(\mu_0=\dots=\mu_{l-1}=0\), the coefficient of \(r^{-2l-2}\) is a nonzero multiple of \(\mu_l\). So all \(\mu_l\) are zero, and \(\psi_0=0\) by the theorem of Weierstrass. For \(\Theta\) use \(\kappa=\arccos(H/r)=\frac\pi2-Hr^{-1}-\frac{H^3}6r^{-3}-\dots\); the constant has no contribution, and the same argument applies. Hence \(\psi=0\), \(q=0\) and \(\tau_1'=0\). This contradicts \(\tau_1\ne0\). \(\square\)
+
+\emph{What this says and what it does not say.} For \(a\geq H\) the interval \(0<r<H-a\) is empty and the argument stops. So \(2H\) is the natural limit of this method. The theorem is about axisymmetric families that start from the flat seabed. It gives no lower bound for the height of a silent seamount with a radius between \(H\) and \(2H\). It does not exclude a single high seamount with a radius between \(H\) and \(2H\) that is silent for all tides. We do not know such an example.
+
+\subsection{What is still open}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A seabed in \(C^\infty\) in Theorem 8. The theorem gives \(C^k\) for each \(k\), for \(L\geq L_0(k)\).
+\item
+  Three or more frequencies together, or two without rotation, with \emph{all} modes exactly zero. Proposition 1 gives a finite number of modes, if the wavenumbers of these modes are different.
+\item
+  Two frequencies together when \(N\) changes with depth, with all modes exactly zero. The computed example has 8 modes at zero (section 10).
+\item
+  Steep seabeds that are silent for all tides with rotation. Theorem 5 (c) covers one circular tide.
+\item
+  The best possible radius for all tides with rotation. It is at least \(H\) (Theorem 4), and at least \(2H\) for axisymmetric families as in Theorem 9, which start from the flat sea floor.
+\item
+  In Theorem 4 (ii), tides with a current on one line over steep seabeds.
+\end{enumerate}
+
+\subsection{Numerical checks}
+
+The examples below use a tide model on a computer. They are not a part of the proofs. All programs print PASS or FAIL. \texttt{sh\ verify\_general.sh\ python3} runs all of them.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+program
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+what it tests
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{check\_control.py\ response} & formula (30), (31) for the waves of a small ripple, for constant \(N\) and for \(N=3\cdot10^{-3}e^{z/2\,\mathrm{km}}\,\mathrm s^{-1}\): relative error below \(10^{-5}\) \\
+\texttt{check\_control.py\ gentle} & Lemma 7: the waves of a wide smooth seamount fall faster and faster with \(L\) \\
+\texttt{check\_control.py\ tides} & Lemmas 8 and 9 \\
+\texttt{check\_shapes.py\ steep} & Theorem 5 (c): seabeds with a steepness of 1.4 and 2.6 times the slope of the rays \\
+\texttt{check\_shapes.py\ hill} & Theorem 5 (b): hills with a radius of \(1.5H\) and a height of 0.2 to 0.3 of the depth \\
+\texttt{check\_shapes.py\ small} & the continuation formulas in the proof of Theorem 9 \\
+\texttt{check\_friction.py} & Theorem 6 (c) \\
+\texttt{check\_two\_tides.py}, \texttt{check\_two\_tides\_galerkin.py} & one seabed for M\(_2\) and S\(_2\) and all tidal ellipses, two solvers \\
+\end{longtable}
+}
+
+\textbf{One seabed for M\(_2\) and S\(_2\).} Common data: \(f=7.03\cdot10^{-5}\,\mathrm s^{-1}\) (latitude 29°), depth of the sea floor 4.5 km, depth of the flat top 1.5 km, radius of the flat top 20 km. Newton's method makes the first 8 modes zero for both frequencies and for both circular tides at the same time. These are 64 real equations. The ordinary flank for the comparison is a smooth step with the same height and width. ``Power'' is the sum over the modes 1 to 20.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(N(z)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+radius of the foot
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+largest slope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+power silent / ordinary, M\(_2\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+power silent / ordinary, S\(_2\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+c & \(10^{-3}\,\mathrm s^{-1}\) & 310 km & 1.3° & \(1.5\cdot10^{-6}\) and \(1.7\cdot10^{-6}\) & \(8.0\cdot10^{-7}\) and \(8.4\cdot10^{-7}\) \\
+e & \(3\cdot10^{-3}e^{z/2\,\mathrm{km}}\,\mathrm s^{-1}\) & 340 km & 1.2° & \(7.9\cdot10^{-7}\) and \(9.8\cdot10^{-7}\) & \(7.1\cdot10^{-7}\) and \(6.6\cdot10^{-7}\) \\
+\end{longtable}
+}
+
+The two numbers in each cell are for \(s=+1\) and \(s=-1\). In the 8 cancelled modes the ratio is below \(10^{-12}\). The second solver (\texttt{galerkin.py}) gives \(2\cdot10^{-6}\) to \(5\cdot10^{-6}\) for case c, with all its modes. The tables are \texttt{seabed\_M2\_S2\_c.csv} and \texttt{seabed\_M2\_S2\_e.csv}. These seamounts are not wide enough for the proofs above, and only a finite number of modes was cancelled. They show that the effect does not need extremely wide seamounts.
+
+\section{Proof of Theorems A and B: an explicit radius}\label{C}
+The proof is computer-assisted. Section 6 says exactly what the computer proves. The symbols of Appendix A are used where it is possible.
+
+\subsection{Results}
+
+\(H\) is the depth of the ocean floor, \(h\) is the depth of the flat top, both in the scaled coordinate. \(F=f/\omega\). The \emph{foot radius} \(R_f\) is the radius at which the flank meets the flat ocean floor.
+
+\textbf{Theorem A.} Let \(|F|<1\) and \(1<H/h\le10\). For every \(R_f\ge 11H\) there is an axisymmetric seabed of class \(C^{1,1}\) with these properties:
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  it is the flat ocean floor \(\tau=-H\) for \(r\ge R_f\), and it is a flat top \(\tau=-h\) for \(r\le R_f-w\), with a flank width \(2.3H\le w\le4.1H\);
+\item
+  it is subcritical: \(|\tau'|\le0.97\);
+\item
+  it is silent for every tide \(a\in\mathbb C^2\) at once.
+\end{enumerate}
+
+\textbf{Theorem B.} Let \(|F|=\frac12\) and \(H/h=3\). Then such a seabed exists for every \(R_f\ge7H=21h\). For \(7H\le R_f\le11H\) it has \(2.73H\le w\le2.77H\) and \(|\tau'|\le0.53\).
+
+So in Theorem B the flat top has a radius of \(4.2H=12.7h\) or more. The radius \(R\) of Appendix A, Theorem 3, is \(R_f-w+h\).
+
+\textbf{Difference from Theorem 3 of Appendix A.} The seabed is \(C^{1,1}\), not \(C^k\). When \(R_f\to\infty\) it tends to the explicit flank (2), (3) of Appendix A, not to a smoothed one (section 5, last paragraph). All other claims of Theorem 3 stay. The number does not depend on \(F\) and it is uniform for \(H/h\le10\).
+
+\textbf{Not proved.} Nothing is proved for smaller radii. The programs in the parent folder find seabeds that are silent to rounding accuracy at much smaller radii, for example with a top of radius \(R=1.2h\), \(H=3h\). There is no indication that \(7H\) or \(11H\) is a real limit. They are the limits of this method.
+
+\subsection{Equations}
+
+\textbf{Units and parameters.} The unit of length is \(H\), so \(H=1\) and \(h=\lambda<1\). Put \[R=R_f-1,\qquad \varepsilon=1/R,\qquad r=R+x,\qquad \varpi=(1+\varepsilon x)^{1/2},\qquad m=\tfrac12(1-\lambda).\] So \(H/h\le10\) is \(0<m\le0.45\), and \(H/h=3\) is \(m=\frac13\).
+
+\textbf{Two fields without \(F\) in the sign.} As in Appendix A 6.1, \(P_s=r+(1-sF)\varpi^{-1}v_s\) for \(s=\pm1\), and \(v_s\) solves (10) and (11). Write \[v_s=-m\,\alpha-s\,\varepsilon F m^2\,\gamma .\] Then \(\alpha\) and \(\gamma\) are even in \(t\) and solve (10): \(v_{tt}=v_{xx}-cv\), \(c=\frac34\varepsilon^2\varpi^{-4}\). The half sum and the half difference of (11) for \(s=1\) and \(s=-1\) are, at \(t=\tau\), \[-m(\alpha_t+\tau'\alpha_x)+E\,\tau'=0,\qquad E=\varpi+\varepsilon m\varpi^{-2}\left(\tfrac12\alpha+\varepsilon F^2m\,\gamma\right), \tag{a}\] \[-m(\gamma_t+\tau'\gamma_x)+n\,\tau'=0,\qquad n=\varpi^{-2}\left(\alpha+\tfrac12\varepsilon m\,\gamma\right). \tag{b}\] (For \(F\ne0\) the half difference is divided by \(\varepsilon Fm\). For \(F=0\) equation (b) is not necessary, and it does no harm.) Only \(F^2\) occurs. This is the reason why the number is uniform in \(F\).
+
+\textbf{Characteristic form.} Put \(p=x+t\), \(q=x-t\). A solution of (10) that is even in \(t\), with the value \(2G(x)\) at \(t=0\), is \[v=G(p)+G(q)+w,\qquad w_p=\tfrac14\int_p^q(cv)(p,q')\,dq',\qquad w_q=-\tfrac14\int_p^q(cv)(p',q)\,dp',\qquad w=0\text{ at }p=q. \tag{c}\] Let a part of the seabed be given by \(p(y),q(y)\), so \(x=\frac12(p+q)\), \(\tau=\frac12(p-q)\). Multiply by \(x'(y)\). With \(\kappa=p'w_p-q'w_q\) and \(\psi=n/E\), (a) and (b) become \[\tau'E=m\left[(\alpha(p)-\alpha(q))'+\kappa^\alpha\right],\qquad (\gamma(p)-\gamma(q))'+\kappa^\gamma=\psi\left[(\alpha(p)-\alpha(q))'+\kappa^\alpha\right]. \tag{1}\] Here \(\alpha(\cdot),\gamma(\cdot)\) are the functions \(G\) of the two fields, and \(\tau',x'\) are derivatives in \(y\).
+
+\textbf{Static fields.} The solutions of (10) that do not depend on \(t\) are \(v=2G(x)\) with \(G\) in the span of \(\varpi^3,\varpi^{-1}\). Let \(A,B\) be the ones with \(A(0)=0,A'(0)=1\) and \(B(0)=1,B'(0)=0\). So \(A=(\varpi^3-\varpi^{-1})/(2\varepsilon)\) and \(B=(\varpi^3+3\varpi^{-1})/4\).
+
+\subsection{The flank as a problem on one interval}
+
+The flank has two parts. Both have the parameter \(y\in[0,2]\). There are two unknown functions \(\sigma_-,\sigma_0\) on \([0,2]\), and \[\text{part }-:\ (p,q)=(\sigma_-(y),\sigma_0(y)),\qquad\text{part }0:\ (p,q)=(\sigma_0(y),y).\] The field data are \(G=0\) for arguments below \(\sigma_0(0)\), \(G_\alpha(\sigma_0(y))=\alpha_0(y)\) and \(G_\gamma(\sigma_0(y))=\gamma_0(y)\), and static for arguments \(y\ge0\): \[\alpha_1(y)=P_0B+P_1A,\qquad\gamma_1(y)=Q_0B+Q_1A,\qquad Q_1=P_0P_1+\mathsf q .\] The boundary conditions are \[\begin{aligned}&\alpha_0(0)=\gamma_0(0)=0,\quad\alpha_0(2)=P_0,\quad\gamma_0(2)=Q_0,\quad\sigma_0(2)=0,\quad\sigma_-(2)=\sigma_0(0),\\&\sigma_0(0)-\sigma_-(0)=2\lambda,\quad\alpha_0'(0)=0.\end{aligned} \tag{2}\]
+
+The index of \(E,\psi,\kappa\) is the part of the flank. Put \(r_-=\psi_--\alpha_0\), \(r_0=\psi_0-\alpha_0-\alpha_1\), \(D=\psi_0-\psi_-=\alpha_1+r_0-r_-\) and \(\Sigma=\psi_-\kappa_-^\alpha+\psi_0\kappa_0^\alpha-\kappa_-^\gamma-\kappa_0^\gamma\). The sum of the second equation (1) for the two parts eliminates \(\gamma_0\). So (1) for both parts is equivalent to \[\begin{aligned}&\alpha_0'=\frac{\psi_0\alpha_1'-\gamma_1'-\Sigma}{D},\quad \sigma_0'=1+\frac{2m}{E_0}(\alpha_0'-\alpha_1'+\kappa_0^\alpha),\\&\sigma_-'=\sigma_0'+\frac{2m}{E_-}(\kappa_-^\alpha-\alpha_0'),\quad\gamma_0'=\gamma_1'+\psi_0(\alpha_0'-\alpha_1'+\kappa_0^\alpha)-\kappa_0^\gamma.\end{aligned} \tag{3}\] The terms \(\kappa\) contain \(\sigma_0',\sigma_-'\) linearly, with factors \(O(\varepsilon^2)\).
+
+\textbf{The case \(\varepsilon=0\).} Then \(E=1\), \(\psi=\alpha\), \(\kappa=0\). With \(s_1=2/(\mathrm e-1)\) the solution is \(P_0=s_1\), \(P_1=1\), \(\mathsf q=0\), \(\alpha_0=(y+s_1)\ln(1+y/s_1)-y\), \(\sigma_-'=\lambda\), \(\sigma_0'=\lambda+2m\ln(1+y/s_1)\). This is the flank (2), (3) of Appendix A.
+
+\textbf{Rates and state.} The unknown is a vector \(\mathbf r\) of five bounded functions on \([0,2]\) and one number: \[\mathbf r=(\mathsf s,\ \mathsf d,\ \mathsf e,\ \mathsf g,\ \mathsf f;\ \mathsf q),\qquad \mathsf d=\sigma_0',\quad\mathsf e=\sigma_0'+\sigma_-',\quad\mathsf g=\gamma_0' .\] The \emph{state} that belongs to \(\mathbf r\) is defined by integrals. With \(I(y)=\int_0^y\mathsf s\), \(\hat B=B-1\): \[V=\frac{A(2)}{\mathrm e^{1+I(2)}-1-\hat B(2)},\quad P_1=\frac{2-\int_0^2\mathsf f}{A(2)+\hat B(2)V},\quad P_0=P_1V,\quad \alpha_0=\alpha_1\left[\ln\frac{\alpha_1}{P_0}-1+\frac{P_0}{\alpha_1}-I\right],\] \[\sigma_0=-\int_y^2\mathsf d,\qquad\sigma_-=-\int_0^y\mathsf d-\int_y^2\mathsf e,\qquad\gamma_0=\int_0^y\mathsf g,\qquad Q_0=\int_0^2\mathsf g .\] The map \(\mathcal F\) gives new rates. Compute \(\psi,E,\kappa\) and \(D\) from the state and from \(\mathsf d,\mathsf e\). Then compute the right sides of (3) and \[\mathsf s^{new}=\frac{\alpha_1'\left[r_0(\alpha_0-P_0)-r_-(\alpha_0+\alpha_1-P_0)\right]+\alpha_1(\gamma_1'-P_0\alpha_1'+\Sigma)}{\alpha_1^2D},\] \[\mathsf f^{new}=\alpha_0'\left(\tfrac1{E_-}-1\right)+(\alpha_1'-\alpha_0')\left(\tfrac1{E_0}-1\right)-\frac{\kappa_0^\alpha}{E_0}-\frac{\kappa_-^\alpha}{E_-},\qquad \mathsf q^{new}=\left[r_0P_1-\psi_0\kappa_0^\alpha+\kappa_0^\gamma\right]_{y=0}.\] In \(\mathsf q^{new}\) the number \(\sigma_0'(0)\) is the solution of the second equation (3) at \(y=0\) with \(\alpha_0'=0\).
+
+\textbf{Lemma 1.} Let \(\mathbf r=\mathcal F(\mathbf r)\) almost everywhere. Let \(1+\varepsilon x>0\), \(D>0\), \(E_-,E_0>0\), \(P_0,P_1>0\), \(\sigma_0'>0\), \(\sigma_-'>0\). Let the matrix \(N(y)\) of the linear dependence of \((\mathsf d,\mathsf e)^{new}\) on \((\mathsf d,\mathsf e)\) have a row-sum norm smaller than 1. Then (2) and (3) hold, and the seabed is \(C^{1,1}\), subcritical and flat outside the flank. If also \[c_1^s=1-(1-sF)\,m\left[P_1+\tfrac12\varepsilon P_0+sF\varepsilon m\left(Q_1+\tfrac12\varepsilon Q_0\right)\right]\ne0\quad(s=\pm1), \tag{4}\] then the seabed is silent for every tide.
+
+\emph{Proof.} \emph{Boundary conditions.} \(\alpha_1(0)=P_0\) gives \(\alpha_0(0)=0\). By the definition of \(V\), \(\alpha_1(2)/P_0=1+\hat B(2)+A(2)/V=\mathrm e^{1+I(2)}\). Insert this in \(\alpha_0(2)\): the result is \(P_0\). The conditions for \(\gamma_0,\sigma_0,\sigma_-(2)\) are clear.
+
+\emph{Derivative of \(\alpha_0\).} From the definition, \((\alpha_0/\alpha_1)'=\alpha_1'/\alpha_1-P_0\alpha_1'/\alpha_1^2-\mathsf s\). With \(\mathsf s=\mathsf s^{new}\) this is an algebraic identity with the first equation (3). So (3) holds.
+
+\emph{Depth of the top.} By (3), \(\sigma_-'=1-2m(\alpha_1'+\mathsf f)\). By the definition of \(P_1\), \(\int_0^2\alpha_1'=P_0\hat B(2)+P_1A(2)=2-\int_0^2\mathsf f\). So \(\sigma_-(2)-\sigma_-(0)=2-4m=2\lambda\), and \(\sigma_-(2)=\sigma_0(0)\).
+
+\emph{Regularity in \(y\).} \((\mathsf d,\mathsf e)=N(\mathsf d,\mathsf e)+b\), where \(N\) and \(b\) are Lipschitz functions of \(y\). The reason is that they contain only the state, the static functions, and integrals over \([p(y),q(y)]\) of functions that are bounded. Because \(\|N\|<1\), \(\mathsf d\) and \(\mathsf e\) are Lipschitz. Then all rates are Lipschitz, and \(\alpha_0,\gamma_0,\sigma_0,\sigma_-\) are \(C^{1,1}\) on \([0,2]\).
+
+\emph{The start \(y=0\).} On the part \(-\) at \(y=0\) the interval \([p,q]\) is outside the support of \(G\). So \(\alpha=\gamma=0\), \(r_-=0\) and \(\kappa_-=0\) there. The numerator of \(\alpha_0'(0)\) is \(r_0P_1-\mathsf q-\psi_0\kappa_0^\alpha+\kappa_0^\gamma\), because \(\alpha_1'(0)=P_1\) and \(\gamma_1'(0)=Q_1\). The equation for \(\mathsf q\) says that \(\alpha_0'=0\) is consistent, and the solution of (3) at \(y=0\) is unique. So \(\alpha_0'(0)=0\). Then \(\sigma_-'(0)=\sigma_0'(0)\), so the slope of the seabed is zero, and \(\gamma_0'(0)=0\) by (1) for the part \(-\).
+
+\emph{The other joints.} At \(y=2\) the vector \((\alpha_0',\gamma_0',\sigma_0',\sigma_-')\) is the unique solution of (1) for both parts. The vector \((P_1,\ Q_1,\ 1,\ \sigma_0'(0))\) is a solution too, for these reasons. For the part 0 it describes a flat seabed below the static field, and (1) holds there. For the part \(-\) the point \((p,q)=(\sigma_0(0),0)\) is the start of the part 0. The equations (1) for the part 0 at \(y=0\) contain exactly the derivatives \(\sigma_0'(0)\), \(1\), \(\alpha_0'(0)=0\), \(P_1\), \(\gamma_0'(0)=0\), \(Q_1\). So the two vectors are equal. Hence \(G_\alpha'\) and \(G_\gamma'\) are continuous at \(\sigma_0(0)\) and at \(0\), the slope of the seabed is continuous where the two parts meet, and it is zero at the foot. So \(G_\alpha,G_\gamma\) and the seabed are \(C^{1,1}\). The slope of the seabed is \((p'-q')/(p'+q')\), and \(p',q'>0\). So the seabed is a subcritical graph.
+
+\emph{Flat parts.} The first point has \(\tau=\frac12(\sigma_--\sigma_0)(0)=-\lambda\), and the last point is \(p=0\), \(q=2\), so \(x=1\), \(\tau=-1\), \(r=R+1=R_f\). To the left \(G=0\) on \([p,q]\), so \(v_s=0\) and \(P_s=r\), also at \(r\to0\). For \(x\ge1\) and \(\tau=-1\) we have \(p\ge0\), where \(G\) is static. So \(v_s\) does not depend on \(t\) there, and the flat seabed satisfies (a) and (b).
+
+\emph{Silence.} \(\varpi^{-1}A\) and \(\varpi^{-1}B\) are combinations of \(r\) and \(1/r\) with the factors \(\frac1{2}\) and \(\frac{\varepsilon}4\) of \(r\), because \(\varpi^2=\varepsilon r\). So for \(r\ge R_f\), \(P_s=c_1^sr+c_2^s/r\) with (4). As in Appendix A 6.7 the function \(\alpha_+P_+e^{i\theta}/c_1^++\alpha_-P_-e^{-i\theta}/c_1^-\) is a silent solution for the tide \(\alpha_+re^{i\theta}+\alpha_-re^{-i\theta}\). \(\square\)
+
+\subsection{The kernel terms}
+
+Put \(\kappa_0=\frac3{16}\varepsilon^2\), \(l=q-p\), \(o_p=1+\varepsilon p\), \(o_x=1+\varepsilon\frac{p+q}2\), \(o_q=1+\varepsilon q\), all positive. Let \(I=\int_p^qG\), \(M=\int_p^q(t-x)G(t)\,dt\) with \(x=\frac12(p+q)\), and \(u=(\varepsilon l/2o_x)^2\). Let \(J\ge\int_p^q|G|\), let \(\omega\) be the oscillation of \(G\) on \([p,q]\), \(c_m=\kappa_0/o_p^2\) and \(a=\frac12c_ml^2<\frac12\).
+
+\textbf{Lemma 2.} \[w_p=\frac{\kappa_0}{o_po_x}\left[lG(p)+I-\frac\varepsilon2\left(\frac1{o_p}+\frac1{o_x}\right)M\right]+e_p,\qquad |e_p|\le\frac{\kappa_0^2l^3\omega}{4\,o_p^4}+\frac{c_m^2Jl^2}{2(1-a)},\] \[-w_q=\frac{\kappa_0}{o_qo_x}\left[lG(q)+I-\frac\varepsilon2\left(\frac1{o_q}+\frac1{o_x}\right)M\right]+e_q,\qquad |e_q|\le\frac{\kappa_0^2l^3\omega}{4\,o_x^4}+\frac{c_m^2Jl^2}{2(1-a)},\] \[w=-\kappa_0l\left[\frac{1+u/2}{o_x^2}I-\frac{\varepsilon}{o_po_xo_q}M\right]+e_w,\qquad |e_w|\le\kappa_0l\left[\frac{\theta|I|}{o_x^2}+\frac{\kappa_0l^3\omega}{4\,o_p^3o_x}\right]+\frac{c_m^2Jl^3}{6(1-a)},\] \emph{with \(\theta=\frac16\left[\frac{1+u}{(1-u)^2}-1-3u\right]\).}
+
+\emph{Proof.} Let \(T\) be the triangle \(p\le p'\le q'\le q\), and \(\mathcal Av=\int_T\frac c4v\). Then \(w=-\mathcal Av\) by (c), and the same holds for each smaller triangle. Put \(v_0=G(p)+G(q)\). \(\int_T(|G(p')|+|G(q')|)=l\int|G|\). So \(\mathcal A|v_0|\le c_mlJ\). If \(f(p',q')\) does not decrease when the interval grows, \(\mathcal Af\le af\). So the series for \(v\) gives \(|w(p',q')|\le c_m(q'-p')J/(1-a)\). This gives the terms with \(J\): replace \(v\) by \(v_0\) in \(w_p\) and \(w_q\), with the error \(c_m\int|w|\le c_m^2Jl^2/(2(1-a))\), and in \(w\), with the error \(c_m\int_T|w|\) and \(\int_T(q'-p')=l^3/6\).
+
+In \(w_p\) the weight of \(G(t)\) is \(\kappa_0\varphi(t)\) with \(\varphi=(1+\frac\varepsilon2(p+t))^{-2}\). Its mean is \(1/(o_po_x)\). The chord of \(\varphi\) has the slope \(-\frac\varepsilon2(o_p+o_x)/(o_p^2o_x^2)\). \(\varphi\) is convex with \(\varphi''\le\frac32\varepsilon^2o_p^{-4}\). So \(\varphi\) is its mean, plus the slope times \(t-x\), plus a remainder with mean zero and an oscillation of at most \(\frac{l^2}8\cdot\frac32\varepsilon^2o_p^{-4}=\kappa_0l^2o_p^{-4}\). Grüss' inequality bounds the integral of the remainder times \(G\) by \(\frac l4\) times the two oscillations. The case \(w_q\) is the same with \(o_x\) in the place of \(o_p\) in the bound.
+
+For \(w\), \(\int_T(G(p')+G(q'))\frac c4\) is one integral over the square \([p,q]^2\). So it is \(\kappa_0l\int_p^qk(t)G(t)dt\) with \(k=[(1+\frac\varepsilon2(t+p))(1+\frac\varepsilon2(t+q))]^{-1}\). The slope of the chord is \(-\varepsilon/(o_po_xo_q)\), and \(0\le k''\le\frac32\varepsilon^2o_p^{-3}o_x^{-1}\). The mean of \(k\) is \(o_x^{-2}\,\mathbb E(1+\xi)^{-2}\), where \(\xi\) has the symmetric triangular distribution on \([-\sqrt u,\sqrt u]\). \(\mathbb E(1+\xi)^{-2}=\sum(2j+1)\mathbb E\xi^{2j}\) and \(\mathbb E\xi^{2j}=u^j/((j+1)(2j+1))\). So the mean is between \(1+u/2\) and \(1+u/2+\theta\) (times \(o_x^{-2}\)). \(\square\)
+
+The main parts contain only the state and the integrals \(\int_0^y\alpha_0\,d\sigma_0\), \(\int_0^y\alpha_0\sigma_0\,d\sigma_0\) and the same for \(\gamma_0\). The integrals of \(A,B,yA,yB\) are explicit. The twelve remainders \(e\) (three terms, two parts, two fields) are treated as additional variables with the bounds of Lemma 2.
+
+\subsection{The self-map}
+
+\textbf{Tiles.} The parameter set is cut into boxes \(\{|\varepsilon-\varepsilon_c|\le\varepsilon_r,\ |m-m_c|\le m_r,\ |F^2-F_c|\le F_r\}\). For each box there are \(n\) cells (\(n=64,128,256\)) of the width \(\Delta=2/n\), with the midpoints \(y_i\). The program gives floating-point numbers \(c_i,c_i'\), \(\partial_\varepsilon c_i,\partial_mc_i,\partial_{F^2}c_i\), positive radii \(\varrho_i\) for each of the five rates, the same for \(\mathsf q\) (without \(c'\)), and a square matrix \(\Gamma\) of the size \(5n+1\). Their origin has no importance for the proof.
+
+For fixed parameters \((\varepsilon,m,F^2)\) in the box the \emph{center} is \[\bar{\mathbf r}(y)=c_i+c_i'(y-y_i)+\partial_\varepsilon c_i(\varepsilon-\varepsilon_c)+\partial_mc_i(m-m_c)+\partial_{F^2}c_i(F^2-F_c)\quad\text{in cell }i,\] and \(\mathcal B\) is the set of all \(\delta\in L^\infty([0,2];\mathbb R^5)\times\mathbb R\) with \(|\delta|\le\varrho_i\) in cell \(i\). Put \(F(\delta)=\mathcal F(\bar{\mathbf r}+\delta)-\bar{\mathbf r}\). Let \(\mathcal P\) be the mean value over each cell, and \[S(\delta)=F(\delta)+\Gamma\,\mathcal P\,(F(\delta)-\delta).\]
+
+\textbf{Lemma 3 (bound).} \emph{There are a matrix \(M\) and computable numbers \(\beta_i>0\) such that for all \(\delta\in\mathcal B\) and all parameters in the box} \[F(\delta)=M\mathcal P\delta+g,\qquad|g|\le\beta_i\text{ in cell }i .\]
+
+\emph{Proof and formula.} The rates at \(y\) are one explicit function \(\Phi\) of the finite vector \(u(y)\): the state at \(y\), the integrals of section 4, the constants \(P_0,P_1,Q_0,\mathsf q\), the parameters, \(y\), and the 12 remainders. Let \(u_c\) be the vector for the center rates at \(y=y_i\), with the parameters \(\varepsilon_c,m_c,F_c\) and zero remainders. The program encloses the set of all possible \(u(y)\) in a box \(X_i\), which contains \(u_c\). By the mean value theorem \(\Phi(u)-\Phi(u_c)=\tilde G\,(u-u_c)\), where \(\tilde G\) is in the interval gradient of \(\Phi\) over \(X_i\). The difference \(u-u_c\) has four parts.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  From \(y_i\) to \(y\): the derivatives of the state in \(y\) are explicit, for example \(\alpha_0'=\alpha_1'(\ln(\alpha_1/P_0)-I)-\alpha_1\mathsf s\) (for arbitrary rates).
+\item
+  From the center parameters to the actual ones. The change of the center rates is included.
+\item
+  From \(\delta\). The state is a function of the integrals of the rates. Its derivative is again enclosed over the box. For example \[\delta\alpha_0(y_i)=a_f\!\int_0^2\!\delta\mathsf f+(a_s-\alpha_1)\!\int_0^{y_i}\!\delta\mathsf s+a_s\!\int_{y_i}^2\!\delta\mathsf s .\] So the contribution of \(\delta\) to rate \(j\) is \(\sum_k\left(K^<_{jk}\int_0^{y_i}\delta_k+K^>_{jk}\int_{y_i}^2\delta_k\right)\) plus small local terms. The products \(\tilde G\cdot(\text{derivative of the state})\) are added before absolute values are taken.
+\item
+  The remainders and the errors of the integrals of section 4.
+\end{enumerate}
+
+\(M\) contains the midpoints of \(K^<,K^>\) times \(\Delta\) (in the diagonal cell the mean of the two). \(\beta\) is the sum of: \(|\Phi(u_c)-c_i|\); \(\frac\Delta2|\text{part 1}-c_i'|\); \(\varepsilon_r|\text{part 2 for }\varepsilon-\partial_\varepsilon c_i|\) and the same for \(m\) and \(F^2\); the radii of \(K^<,K^>\) times the integrals of \(\varrho\); \(\frac\Delta2|K^<-K^>|\varrho_i\); the local terms times \(\varrho\); part 4. The row for \(\mathsf q\) is the same at \(y=0\). \(\square\)
+
+\textbf{Lemma 4 (fixed point).} \emph{Let \(\beta>0\) and} \[\beta+|\Gamma|\beta+|M+\Gamma M-\Gamma|\,\varrho\le\varrho \tag{5}\] \emph{for each component, where \(|\cdot|\) of a matrix is taken entry by entry. Let \(1+\varepsilon x>0\), \(\sigma_0'>0\), \(\sigma_-'>0\), \(D>0\), \(E>0\), \(P_0,P_1,\alpha_1>0\) in the box. Then \(\mathcal F\) has a fixed point in \(\bar{\mathbf r}+\mathcal B\) for each parameter in the box.}
+
+\emph{Proof.} \(S(\delta)=g+\Gamma\mathcal Pg+(M+\Gamma M-\Gamma)\mathcal P\delta\). So (5) says \(S(\mathcal B)\subset\mathcal B\). \(\mathcal B\) is convex and compact in the weak-\(*\) topology. This topology is metrizable on \(\mathcal B\), because \(L^1\) is separable. So sequences are sufficient. \(S\) is continuous on \(\mathcal B\) in this topology: if \(\delta_\nu\to\delta\) weakly-\(*\), the integrals of the rates converge uniformly in \(y\), so the state, the functions \(G\) (because \(\sigma_0'\) is bounded from below) and the terms \(w,w_p,w_q\) converge uniformly. The products such as \(\alpha_0\,d\sigma_0\) have one factor that converges uniformly and one that converges weakly-\(*\). \(\mathcal F\) contains the rates \(\mathsf d,\mathsf e\) directly only as an affine function with factors that converge uniformly, and \(\mathsf q^{new}\) does not contain them. By the theorem of Schauder and Tychonoff \(S\) has a fixed point \(\delta\). So \((1+\Gamma\mathcal P)(F(\delta)-\delta)=0\). Let \(x+\Gamma\mathcal Px=0\). Then \(x\) is constant on each cell and \((1+\Gamma)x=0\). Because \(\beta>0\), (5) gives \(|Z|\varrho<\varrho\) for \(Z=M+\Gamma M-\Gamma\), so \(1-Z\) is invertible. \((1+\Gamma)(1-M)=1-Z\), so \(1+\Gamma\) is invertible and \(x=0\). Hence \(F(\delta)=\delta\). \(\square\)
+
+No contraction is necessary: only sup bounds are used. The matrix \(\Gamma\) (approximately \((1-M)^{-1}-1\)) removes the linear part. What limits the radius is the quadratic part.
+
+\textbf{Proof of Theorems A and B.} The program \texttt{check\_radius.py} proves for each tile, with outward rounding: (5), \(\beta>0\), \(1+\varepsilon x>0\), \(D,E_\pm,P_0,P_1>0\), \(\sigma_0',\sigma_-'>0\), \(\|N\|<1\), and (4) in the form \[2m\left(P_1+\tfrac12\varepsilon P_0\right)<1,\qquad m\left(P_1+\tfrac12\varepsilon P_0\right)+\tfrac14\varepsilon m^2\left(Q_1+\tfrac12\varepsilon Q_0\right)<1,\qquad Q_1+\tfrac12\varepsilon Q_0>0 .\] (This is sufficient for \(\phi=sF\in[-1,1]\): for \(\phi\le0\) use the first inequality, and for \(\phi\ge0\) use \(\phi(1-\phi)\le\frac14\).) The tiles cover \[0\le\varepsilon\le\tfrac1{10},\ 0\le m\le0.45,\ 0\le F^2\le1\qquad\text{and}\qquad\tfrac1{10}\le\varepsilon\le\tfrac16,\ m=\tfrac13,\ F^2=\tfrac14 .\] Lemmas 4 and 1 give the seabed for each \(\varepsilon>0\) and \(m>0\) in these sets. \(\varepsilon\le\frac1{10}\) is \(R_f\ge11H\) and \(\varepsilon\le\frac16\) is \(R_f\ge7H\). The bounds of \(w\) and of the slope are in the table. \(\square\)
+
+\textbf{The limit \(\varepsilon\to0\).} Fix \(F\) and \(m\). For \(\varepsilon=0\) the fixed point is unique: \(E=1\), \(\psi=\alpha\) and \(\kappa=0\) give \(r_\pm=0\), \(\Sigma=0\), \(\mathsf f=0\) and \(\mathsf q=0\). Then \(Q_1=P_0P_1\), so \(\gamma_1'=P_0\alpha_1'\) and \(\mathsf s=0\). This gives \(V=2/(\mathrm e-1)\), \(P_1=1\) and the explicit rates of section 2. Now let \(\varepsilon_\nu\to0\) and take fixed points \(\mathbf r_\nu\) in the box. The box is compact in the weak-\(*\) topology, and \(\mathcal F\) is continuous in \((\varepsilon,\mathbf r)\). So each limit of a subsequence is a fixed point for \(\varepsilon=0\), and the whole sequence converges to the explicit solution. The integrals converge uniformly. So the state converges uniformly. The rates are functions of the state plus terms \(\kappa=O(\varepsilon^2)\), so they converge uniformly too. Hence the flank converges to the explicit one in \(C^1\).
+
+\subsection{Constants, and how each one was obtained}
+
+``I'' is an enclosure with outward rounding over all tiles. ``H'' is a proof by hand in this appendix. The columns are the worst values over the tiles, rounded outward.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Theorem A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Theorem B, \(\frac1{10}\le\varepsilon\le\frac16\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+largest \(\varepsilon=H/R\) & \(1/10\) & \(1/6\) & choice \\
+number of tiles & 271 & 22 & I \\
+\(P_0\) (at \(\varepsilon=0\): \(2/(\mathrm e-1)=1.164\)) & 1.020 to 1.182 & 1.023 to 1.090 & I \\
+\(P_1\) (at \(\varepsilon=0\): 1) & 0.945 to 1.004 & 0.978 to 0.988 & I \\
+\(Q_0\) & 0.471 to 0.883 & 0.643 to 0.716 & I \\
+\(\mathsf q\) (at \(\varepsilon=0\): 0) & \(-0.004\) to 0.164 & 0.106 to 0.178 & I \\
+\(D\) (divisor in (3)) & \(\ge1.116\) & \(\ge1.178\) & I \\
+\(E_-,E_0\) (at \(\varepsilon=0\): 1) & 0.835 to 1.144 & 0.840 to 1.181 & I \\
+kernel remainders \(e\) & \(\le6.1\cdot10^{-5}\) & \(\le4.4\cdot10^{-4}\) & H (Lemma 2), values I \\
+row-sum norm of \(\Gamma\) & \(\le7.95\) & \(\le8.36\) & floating point; only its use in (5) is I \\
+norm of \(N\) (Lemma 1) & \(\le0.016\) & \(\le0.028\) & I \\
+largest radius \(\varrho\) for \(\mathsf s,\ \mathsf d,\ \mathsf e\) & 0.020, 0.047, 0.060 & 0.0033, 0.0067, 0.0079 & I, by (5) \\
+largest radius \(\varrho\) for \(\mathsf g,\ \mathsf f,\ \mathsf q\) & 0.261, 0.007, 0.008 & 0.054, 0.0037, 0.0031 & I, by (5) \\
+smallest of \(\sigma_0',\sigma_-'\) & \(\ge0.035\) & \(\ge0.318\) & I \\
+largest slope \(\lvert\tau'\rvert\) & \(\le0.961\) & \(\le0.525\) & I \\
+flank width \(w/H\) & 2.301 to 4.015 & 2.734 to 2.766 & I \\
+smallest \(c_1^s\) & \(\ge0.047\) & \(\ge0.286\) & I \\
+weights, chords, Grüss bound, means & -- & -- & H (Lemma 2) \\
+remainder of the series for \(\ln\), \(\exp\) & \(2\cdot10^{-18}\), \(10^{-22}\) & same & H \\
+\end{longtable}
+}
+
+\textbf{Rounding.} Each interval operation rounds the IEEE result to the next number outward. Only \(+,-,\times,/,\sqrt{\ }\) of double precision are used in the enclosures. \(\ln\) and \(\exp\) are computed with these. Sums have an additional bound \(8nu\sum|x|\), with \(u=2^{-53}\). In (5) the matrix products are ordinary floating-point products. Their error is bounded by \(4(n'+8)u\) times the products of the absolute values, with \(n'=5n+1\). This bound holds for every order of the summation in a conventional matrix product.
+
+\textbf{What the proof depends on.} The correctness of IEEE arithmetic, of the numerical library for elementary array operations and conventional matrix products, and of the program. The proof was not checked with a proof assistant.
+
+\textbf{What is not a proof.} The lines ``TEST'' of the program. They are floating-point or symbolic tests:
+
+\begin{itemize}
+\tightlist
+\item
+  the interval operations against 40-digit arithmetic;
+\item
+  the identities (10), (11) → (a), (b), the identity for \(\alpha_0'\), and the static fields (symbolic);
+\item
+  Lemma 2 against a direct solution of (c) on a grid: the largest quotient of the error and the bound is 0.44;
+\item
+  the bound \(M\mathcal P\varrho+\beta\) against values of \(F(\delta)\) at random points of the box: the largest quotient is 0.82. This test sees mainly the linear part \(M\);
+\item
+  the parts of the bound one by one (\texttt{check\_parts.py}). A second implementation of the map \(\mathcal F\) (\texttt{second\_map.py}) was written separately, from the formulas in this appendix. The errors in the cells, the kernel remainders and the parameters are tested alone, each entry of the derivative matrices is tested, and the last step (5) is assembled again;
+\item
+  the refined solution, with the kernel terms solved on a grid, is in the box, at 0.10 of the radius;
+\item
+  the seabed in the independent wave solver \texttt{march.py} of the parent folder. At \(R=6H\), \(H/h=3\), \(F=\frac12\) the largest wave amplitude is \(1.2\cdot10^{-7}\). A smooth flank of the same height gives \(4.8\cdot10^{-2}\).
+\end{itemize}
+
+Changes on purpose were made to find out if the tests can fail (a separate trial, not a part of the program). Eighteen single errors were put into the proof program: wrong coefficients, wrong signs, and missing terms in the map and in the bounds. \texttt{check\_parts.py} found 17 of them, and the symbolic test found the last one. The wave test alone is not sufficient: it is almost blind to small errors in the coefficient \(\frac12\alpha\) of \(E\). With halved radii, or with a moved center, (5) failed. At \(\varepsilon=0.2\) the search found no box.
+
+\subsection{Limits and next steps}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The method stops near \(\varepsilon=0.17\), because \(|\Gamma|\) is approximately 8 and the quadratic part of \(\mathcal F\) is bounded with absolute values. It is not known if a solution branch ends there. The numerical solutions continue to much smaller radii.
+\item
+  Smaller tiles, more cells, and a second-order expansion of \(\mathcal F\) would probably decrease the number.
+\item
+  The theorem gives a seabed for each foot radius. It does not say that the seabed is unique or that it depends continuously on \(R_f\). So the radius of the flat top is known only between \(R_f-4.1H\) and \(R_f-2.3H\).
+\item
+  Theorem A stops at \(H/h=10\). For \(H/h\to\infty\) the divisor \(c_1^s\) and the derivative \(\sigma_-'\approx h/H\) go to zero. Absolute error bounds are then not sufficient.
+\item
+  Higher regularity with an explicit radius is not proved. The solution above has in general a jump of the second derivative at the joints.
+\end{enumerate}
+
+\subsection{The two radii}
+
+The radius \(R\) in Theorem 3 of Appendix A is measured to the point \(x=0\), which is \(h\) outside the edge of the flat top. Here the foot radius \(R_f\) is used, because \(R_f-H\) is the parameter \(1/\varepsilon\) of the equations. The kernel formula (12) of Appendix A was compared with a direct solution of (10) there: the relative difference is \(10^{-5}\) on a grid (floating point).
+
+\subsection{Replay}
+
+\texttt{python\ check\_radius.py} (numpy, scipy, sympy, mpmath; 3 processes; about 70 seconds). The last line must be \texttt{ALL\ PASS}. A tile that fails is cut in two automatically, at most four times. \texttt{python\ check\_parts.py} (3 seconds) must print three lines with PASS.
+
+\section{Nonlinear effects: results N1 to N7}\label{D}
+The results of this appendix have the numbers N1, N2 and so on. Theorems without the letter N are in Appendix A.
+
+Sections 2 to 7 are proofs for the formal expansion in the tidal amplitude. Section 8 is numerical.
+
+\subsection{Results in short}
+
+A seabed is \emph{silent} if it makes no internal tide in the linear model of Appendix A. Let \(\varepsilon=U/(\omega L)\) be the tidal excursion divided by a length \(L\) of the seabed.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At a silent seabed the waves start at the order \(\varepsilon^2\). They have the frequency \(2\omega\). Their power starts at the order \(\varepsilon^4\). At an ordinary seabed the waves start at the order \(\varepsilon\) and the power at \(\varepsilon^2\). If \(2\omega>N\), there are no waves at the order \(\varepsilon^2\) either. For \(2\omega<N\) the solution at the order \(\varepsilon^2\) exists under a condition (E), which was checked with the computer for the computed seamounts (Theorem N3).
+\item
+  The waves of the order \(\varepsilon^2\) are not zero in general. This is proved for a family of low seabeds that are exactly silent for one circular tide (Theorem N6). It is numerical for the computed seamounts 0, 1, 2 and 4. There the \(2\omega\) power is \emph{larger} than at the ordinary seamount of the same size.
+\item
+  The total is still small. Example: case 4, M\(_2\), \(N=10^{-3}\,\mathrm{s^{-1}}\), depth 4.5 km, a straight tidal current of 5 cm/s. The ordinary seamount radiates 4.7 MW at \(\omega\). The silent one radiates 3.2 kW at \(2\omega\). The ratio is \(6.9\cdot10^{-4}\) and it grows as \(U^2\).
+\item
+  For low seabeds the \(2\omega\) part, and all higher harmonics, can be cancelled by design, to the first order in the height (Theorem N7).
+\end{enumerate}
+
+\subsection{The expansion}
+
+The full equations are the inviscid Boussinesq equations with constant \(N\) and \(f\), a rigid lid at \(z=0\) and a fixed seabed \(z=-d(x)\). Here \(\mathbf u=(\mathbf u_h,w)\), \(b\) is the buoyancy without the background, and \(p\) is the pressure divided by the density:
+
+\[D_T\mathbf u+f\hat z\times\mathbf u+\nabla p=b\hat z,\qquad D_Tb+N^2w=0,\qquad \nabla\cdot\mathbf u=0,\qquad D_T=\partial_T+\mathbf u\cdot\nabla, \tag{1}\]
+
+with \(\mathbf u\cdot\mathbf n=0\) on the lid and on the seabed. Assume \(|f|<\omega<N\) and \(2\omega\ne N\). Put \(\mathbf u=\varepsilon\mathbf u_1+\varepsilon^2\mathbf u_2+\dots\), and the same for \(b\) and \(p\). The boundary does not move. So the boundary condition is \(\mathbf u_k\cdot\mathbf n=0\) on the same surface at each order. The tide at infinity is of the order \(\varepsilon\) only.
+
+The first order is the linear problem. Write \(\mathbf u_1=\mathrm{Re}(\hat{\mathbf u}_1e^{-i\omega T})\). At a silent seabed, \(\hat p_1\) is the silent solution.
+
+\textbf{Proposition N1 (order \(\varepsilon^2\)).} The sources contain only the frequencies \(2\omega\) and \(0\). Let \(\sigma=2\omega\), \(F_2=f/\sigma\) and
+
+\[\mathbf M=\tfrac12(\hat{\mathbf u}_1\cdot\nabla)\hat{\mathbf u}_1,\qquad B=\tfrac12\hat{\mathbf u}_1\cdot\nabla\hat b_1,\qquad \mathbf G=\nabla_hp_2+\mathbf M_h,\qquad S=M_z+\frac{iB}{\sigma},\qquad \mu_2^2=\frac{\sigma^2-f^2}{N^2-\sigma^2}.\]
+
+The amplitudes at \(2\omega\) satisfy
+
+\[\mathbf u_{2h}=-\frac{i\sigma}{\sigma^2-f^2}\left(\mathbf G-iF_2\hat z\times\mathbf G\right),\qquad w_2=\frac{i\sigma}{N^2-\sigma^2}\left(\partial_zp_2+S\right), \tag{2}\]
+
+\[\Delta p_2-\mu_2^2\,\partial_z^2p_2=-\nabla_h\cdot\mathbf M_h-iF_2\,\hat z\cdot\nabla\times\mathbf M_h+\mu_2^2\,\partial_zS, \tag{3}\]
+
+\[\partial_zp_2=0\ \ (z=0),\qquad \mu_2^2(\partial_zp_2+S)=(\mathbf G-iF_2\hat z\times\mathbf G)\cdot\nabla d\ \ (z=-d). \tag{4}\]
+
+The steady part has the sources \(\mathbf M^0=\frac12\mathrm{Re}(\hat{\mathbf u}_1^*\cdot\nabla)\hat{\mathbf u}_1\) and \(B^0=\frac12\mathrm{Re}(\hat{\mathbf u}_1^*\cdot\nabla\hat b_1)\) and satisfies
+
+\[f\hat z\times\bar{\mathbf u}_{2h}+\nabla_h\bar p_2=-\mathbf M_h^0,\qquad \partial_z\bar p_2-\bar b_2=-M_z^0,\qquad N^2\bar w_2=-B^0,\qquad\nabla\cdot\bar{\mathbf u}_2=0. \tag{5}\]
+
+For an axisymmetric seabed and the tide \(\alpha_+re^{i\theta}+\alpha_-re^{-i\theta}\) the \(2\omega\) part contains \(e^{im\theta}\) with \(m=2,0,-2\). The factors are \(\alpha_+^2\), \(\alpha_+\alpha_-\) and \(\alpha_-^2\). The steady part contains \(m=0\) with the factors \(|\alpha_+|^2,|\alpha_-|^2\), and \(m=\pm2\) with \(\alpha_+\bar\alpha_-\) and its conjugate. A circular tide gives only \(m=2s\) at \(2\omega\) and \(m=0\) in the steady part.
+
+\emph{Proof.} The product of \(\mathrm{Re}(ae^{-i\omega T})\) and \(\mathrm{Re}(be^{-i\omega T})\) is \(\frac12\mathrm{Re}(ab\,e^{-2i\omega T})+\frac12\mathrm{Re}(a^*b)\). This gives the frequencies and the sources. At \(2\omega\) the equations are \(-i\sigma\mathbf u_{2h}+f\hat z\times\mathbf u_{2h}=-\mathbf G\), \(-i\sigma w_2+\partial_zp_2-b_2=-M_z\) and \(-i\sigma b_2+N^2w_2=-B\). Solve the first one for \(\mathbf u_{2h}\). Eliminate \(b_2\) from the other two. This is (2). Put (2) in \(\nabla\cdot\mathbf u_2=0\) and use \(\nabla\cdot(\hat z\times\mathbf M_h)=-\hat z\cdot\nabla\times\mathbf M_h\). This is (3). On \(z=0\) one has \(\hat w_1=\hat b_1=0\) for all \(x\), so \(M_z=B=0\) and \(S=0\). So (4) is \(w_2=0\) on \(z=0\) and \(w_2+\mathbf u_{2h}\cdot\nabla d=0\) on \(z=-d\). The first-order field is a sum of the parts with \(e^{i\theta}\) and \(e^{-i\theta}\), and the operators have coefficients that do not depend on \(\theta\). This gives the numbers \(m\). \(\square\)
+
+\textbf{Bernoulli form.} Let \(\boldsymbol\zeta=\nabla\times\hat{\mathbf u}_1\). Then \(\mathbf M=\nabla(\frac14\hat{\mathbf u}_1\cdot\hat{\mathbf u}_1)+\frac12\boldsymbol\zeta\times\hat{\mathbf u}_1\). So (2)--(4) also hold for \(\Pi=p_2+\frac14\hat{\mathbf u}_1\cdot\hat{\mathbf u}_1\) in place of \(p_2\) and \(\frac12\boldsymbol\zeta\times\hat{\mathbf u}_1\) in place of \(\mathbf M\). The fields \(\mathbf u_2\) and \(b_2\) do not change.
+
+\subsection{Outside the seamount the sources make no waves}
+
+\textbf{Proposition N2.} Let the seabed be silent and flat outside a disc, with the depth \(D\). Outside the disc \(B=0\) and \(\boldsymbol\zeta=0\). There \(\Pi\) satisfies the linear equations at \(2\omega\) without sources. So \(\Pi\) is a sum of free modes \(\cos(n\pi z/D)\). The parts of \(p_2\) and \(\Pi\) in the modes \(n\ge1\) are equal.
+
+\emph{Proof.} Outside the disc \(\hat p_1\) does not depend on \(z\) and \(\Delta\hat p_1=0\). So \(\hat w_1=\hat b_1=0\) and \(\hat{\mathbf u}_{1h}\propto\nabla\hat p_1-iF\hat z\times\nabla\hat p_1\) does not depend on \(z\). Its horizontal divergence and its curl are multiples of \(\Delta\hat p_1=0\). So \(\boldsymbol\zeta=0\), \(B=0\), and the sources of \(\Pi\) vanish. The difference \(\Pi-p_2=\frac14\hat{\mathbf u}_1\cdot\hat{\mathbf u}_1\) does not depend on \(z\), so it is in mode 0. \(\square\)
+
+\textbf{Radiation condition.} The modes \(n\ge1\) of \(\Pi\) are outgoing waves if \(2\omega<N\), with \(K_n=n\pi\mu_2/D\). They decay if \(2\omega>N\). Mode 0 of \(\Pi\) is harmonic in \(x\) and its gradient tends to zero.
+
+\emph{Ordinary seabeds.} There the first-order waves reach infinity, and the tide moves them to and fro. The sources do not vanish outside. The field \(-\frac12\hat{\mathbf X}\cdot\nabla\)(first-order field without the uniform tide), with \(\hat{\mathbf X}=i\hat{\mathbf U}/\omega\), solves the equations with the sources that contain the uniform tide \(\hat{\mathbf U}\). It is the first-order field seen from a frame that moves with the tide. The remaining sources decay as \(1/r\). ``Power at \(2\omega\)'' of an ordinary seabed means here the power of the free outgoing modes at \(2\omega\) in the moving frame.
+
+\subsection{\texorpdfstring{The problem at \(2\omega\) has a solution}{The problem at 2\textbackslash omega has a solution}}
+
+\textbf{Theorem N3.} Let the first-order field be of class \(C^3\) up to the boundary, and let the seabed be silent.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If \(2\omega>N\), the problem at \(2\omega\) has a solution with finite energy for every bounded Lipschitz seabed that is flat outside a disc. It is unique up to a constant pressure. It has no waves.
+\item
+  Let \(2\omega<N\). Let the seabed be axisymmetric, of class \(C^{1,1}\), subcritical for \(\omega\), and flat for \(r\le r_0\) and for \(r\ge r_1\). For \(m=0\) the problem has exactly one radiating solution, up to a constant pressure. For \(m=\pm2\) it has exactly one, if the following condition holds (solutions with states in the space \(Y\) of step 3 below):
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\Alph{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  the problem without sources has no solution that is equal to a non-zero multiple of \(r^{-|m|}e^{im\theta}\) for \(r\geq r_1\).
+\end{enumerate}
+
+The outgoing amplitudes \(a_n\) satisfy \(\sum_n|a_n|^2<\infty\).
+
+The seamounts of Theorem 3 in Appendix A with \(k\ge3\) satisfy the assumptions on the smoothness and the shape. For the computed seamounts, (E) was checked only numerically (section 8).
+
+\emph{Proof of (a).} Use \(\Pi\). The sources have bounded support. The weak form contains \(\int[(\nabla\Pi-iF_2\hat z\times\nabla\Pi)\cdot\nabla\bar\varphi+|\mu_2^2|\,\Pi_z\bar\varphi_z]\). For \(\varphi=\Pi\) its real part is at least \((1-|F_2|)\|\nabla_h\Pi\|^2+|\mu_2^2|\|\Pi_z\|^2\), because \(-i(\hat z\times v)\cdot\bar v\) is real and its absolute value is at most \(|v|^2\). The sources give a bounded functional of \(\nabla\varphi\). The theorem of Lax and Milgram applies in the space of functions with square integrable gradient, modulo constants. Outside, each mode \(n\ge1\) decays exponentially.
+
+\emph{Proof of (b).} Step 1, \emph{setting.} The number \((\sigma^2-f^2)/(N^2-\sigma^2)\) increases with \(\sigma\). So a seabed that is subcritical for \(\omega\) is subcritical for \(2\omega\). Use \(t=z/\mu_2\), let the seabed be \(t=\tau(r)\) with \(|\tau'|\le\kappa<1\), and write \(\Pi=P(r,t)e^{im\theta}\). Let \(\mathbf M\) be the source in the Bernoulli form, \(\mathcal N=M_r+iF_2M_\theta\) and \(a=P_r-mF_2P/r+\mathcal N\). By (2), \(a\) is the radial velocity without a constant factor. Then
+
+\[P_r=a+\frac{mF_2P}r-\mathcal N,\qquad a_r=-\frac{(1+mF_2)a}r+\frac{m^2(1-F_2^2)P}{r^2}-\frac{im(1-F_2^2)M_\theta}r+\partial_t(P_t+\mu_2S), \tag{6}\]
+
+with \(P_t=0\) at \(t=0\) and \(P_t+\mu_2S=-a\tau'\) at \(t=\tau\). The radius \(r\) has the role of time.
+
+Step 2, \emph{evolution in \(r\).} Without sources let \(\beta=\tau'(r)\,t/\tau(r)\) and
+
+\[E=\int_\tau^0\left[\tfrac12|a|^2+\tfrac12|P_t|^2+\beta\,\mathrm{Re}(\bar aP_t)+\tfrac12|P|^2\right]dt .\]
+
+Because \(|\beta|\le\kappa<1\), \(E\) is equivalent to the squared norm of \((P,a)\) in \(H^1\times L^2\). In \(E'\) the terms with second derivatives are a \(t\)-derivative. At \(t=0\) their boundary value is zero. At \(t=\tau\), with \(P_t=-a\tau'\), the boundary terms are \(\tau'|a|^2-\tau'(1+\tau'^2)|a|^2+\tau'^3|a|^2=0\). So \(|E'|\le CE\). Hence the evolution from \(r_0\) to \(r_1\) is a bounded map with a bounded inverse in \(H^1\times L^2\). Sources: put \(P=\tilde P+Q\) with \(Q=\int_t^0\mu_2S\,dt'\). Then \(\tilde P\) satisfies the boundary conditions without \(S\), and the remaining sources are bounded in \(H^1\times L^2\), because \(\mathbf M,S\in C^1\). So (6) has a solution for each value at \(r_0\). Over the flat top the vertical modes separate, and variation of constants gives a solution that is regular at \(r=0\). So there is one solution with sources that is regular at the axis.
+
+Step 3, \emph{flux form.} For solutions without sources the form \([1,2]=\int_\tau^0r(\bar P_1a_2-\bar a_1P_2)\,dt\) does not depend on \(r\): the terms with \(F_2\) cancel, and the boundary terms cancel because of \(P_t=-a\tau'\). By duality the evolution is bounded and invertible in \(L^2\times(H^1)^*\) too. By interpolation it is so in \(Y=H^{1/2}\times(H^{1/2})^*\). On \(Y\) the Hermitian form \(-i[\cdot,\cdot]\) is bounded and not degenerate, so \(Y\) is a Krein space, and the evolution preserves the form.
+
+Step 4, \emph{regular solutions.} At \(r_0\) each vertical mode has a plane of states. The regular solution (\(J_m(k_nr)\), or \(r^{|m|}\) for \(n=0\)) is a neutral line in this plane. In the normalised coordinates \((n^{1/2}P_n,n^{-1/2}ra_n)\) the forms are the same for all \(n\). So the closed span \(\mathcal L(r_0)\) of these lines is equal to its own orthogonal complement in the form. The same holds for its image \(\mathcal L\) at \(r_1\).
+
+Step 5, \emph{matching.} At \(r_1\) the outgoing states (\(H^{(1)}_m(K_nr)\), \(n\ge1\)) span a subspace \(Y_+\) on which the form is positive. The incoming states span \(Y_-\), where it is negative. After the normalisation of step 4 both are bounded away from zero for all \(n\). Let \(m=0\). Then \(\int ra\,dt\) is constant in \(r\) (mass) and zero at the axis, with sources too. Remove this component and the constants. What remains is \(Y_+\oplus Y_-\). A subspace that is equal to its own complement is the graph of a unitary map \(V:Y_-\to Y_+\). Let \(y=y_++y_-\) be the state of the solution with sources. The states \(l\in\mathcal L\) for which \(y+l\) is outgoing are exactly \(l=-(y_-+Vy_-)\). This is existence and uniqueness. Let \(m=\pm2\). Mode 0 adds the plane of \(u=r^{-|m|}\) and \(v=r^{|m|}\), where \(u\) is neutral. The condition is \(y+l\in Y_{\rm out}=Y_+\oplus\mathrm{span}(u)\). An element \(h+\gamma u\) of \(\mathcal L\cap Y_{\rm out}\) has the form value of \(h\), which must be zero, so \(h=0\). Then (E) gives \(\gamma=0\). So the map \(\mathcal L\to Y/Y_{\rm out}\) is injective. It differs by an operator of finite rank from the isomorphism of \(\mathcal L\) to a maximal negative subspace, so its index is zero. Hence it is bijective. This is existence and uniqueness. The form of the outgoing part is a constant times \(\sum|a_n|^2\), so the sum is finite. \(\square\)
+
+If (E) fails, a solution exists only if the sources satisfy one linear condition. In that case the expansion can fail. No example is known.
+
+\subsection{Order of the radiated power}
+
+\emph{Radiated power} means the mean energy flux of the modes \(n\ge1\) through a large vertical cylinder. The part of \(p_2\) at \(2\omega\) is \(\sum a^{(m)}_nH^{(1)}_m(K_nr)\cos(n\pi z/D)e^{im\theta}\) there, plus mode 0.
+
+\textbf{Theorem N4.} Let the seabed be silent, and let the problem at \(2\omega\) have a radiating solution (Theorem N3). In the formal expansion:
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  The waves of the order \(\varepsilon\) are zero. The waves of the order \(\varepsilon^2\) have the frequency \(2\omega\). The radiated power is
+\end{enumerate}
+
+\[\mathcal P=\varepsilon^4\,\rho D\,\frac{2\omega}{4\omega^2-f^2}\sum_{m,\,n\ge1}|a_n^{(m)}|^2+O(\varepsilon^6).\]
+
+The remainder \(O(\varepsilon^6)\) needs that the expansion exists up to the order \(\varepsilon^4\). Theorem N3 gives this only for the order \(\varepsilon^2\). Without this assumption the formula gives the leading term.
+
+For \(2\omega>N\) the term with \(\varepsilon^4\) is zero.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\item
+  For an axisymmetric seabed \(\sum_n|a^{(m)}_n|^2\) is \(|\alpha_+|^4A_2\), \(|\alpha_+\alpha_-|^2A_0\) and \(|\alpha_-|^4A_{-2}\) for \(m=2,0,-2\). The numbers \(A_m\) do not depend on the tide.
+\item
+  Let a seabed be not silent for the tide, and let the linear problem have a radiating solution. Then the waves are of the order \(\varepsilon\) and the power is \(\varepsilon^2\rho D\frac{\omega}{\omega^2-f^2}\sum|a_n|^2>0\) to leading order.
+\end{enumerate}
+
+\emph{Proof.} Over the flat floor the first-order field of a silent seabed has no modes \(n\ge1\). So the part with \(n\ge1\) starts at \(\varepsilon^2\). Proposition N2 and the radiation condition give the form of \(p_2\). The steady part carries no waves (section 6). The flux of the modes \(n\ge1\) is quadratic in them, so it starts at \(\varepsilon^4\). For \(p=aH^{(1)}_m(Kr)\cos(n\pi z/D)e^{im\theta}\) the flux is \(\frac12\int\mathrm{Re}(\bar p\,u_r)\,r\,d\theta\,dz\), with \(\mathrm{Im}(\bar H^{(1)}_mH^{(1)\prime}_m)(Kr)=2/(\pi Kr)\). The term with \(F_2\) has no real part. This gives \(\sigma D|a|^2/(\sigma^2-f^2)\) for each pair \((m,n)\). Different pairs are orthogonal. The fields of the order \(\varepsilon^k\) contain only the frequencies \(j\omega\) with \(j\equiv k\) mod 2. So terms of the order \(\varepsilon^5\) have the mean zero. The advective flux \(\mathbf u|\mathbf u|^2/2\) is included in this count: its terms that are linear in the modes \(n\ge1\) vanish after the integration in \(z\), because \(\mathbf u_1\) does not depend on \(z\). (b) follows from Proposition N1. (c) The sum is not zero, because a solution with all \(a_n=0\) is a silent solution. \(\square\)
+
+\subsection{The steady part}
+
+The problem (5) is degenerate. It has solutions, but the periodic expansion does not select one.
+
+\textbf{Proposition N5.} Let \(\boldsymbol\xi_1\) be the periodic particle displacement, \(\partial_T\boldsymbol\xi_1=\mathbf u_1\), with mean zero. Let \(\mathbf u_S=\overline{(\boldsymbol\xi_1\cdot\nabla)\mathbf u_1}\) be the Stokes drift. This holds for each seabed and each periodic first-order field that is smooth.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\bar{\mathbf u}_2=-\mathbf u_S\), with a suitable \(\bar p_2\) and \(\bar b_2\), solves (5) and the boundary conditions. Then the mean drift of the particles is zero at the order \(\varepsilon^2\).
+\item
+  If \(f\ne0\), all solutions are \(-\mathbf u_S+\mathbf u_g\) with \(f\hat z\times\mathbf u_g=-\nabla_hp_g\) and \(\mathbf u_g\cdot\nabla d=0\) on the seabed. This is any steady geostrophic flow along the depth contours at the seabed. If \(f=0\), \(\mathbf u_g\) is any steady horizontal flow with \(\nabla_h\cdot\mathbf u_g=0\) and \(\mathbf u_g\cdot\nabla d=0\) on the seabed.
+\item
+  The steady part contains no internal waves. At a silent seabed, if \(f\neq0\), it gives no net energy flux through a vertical cylinder outside the seamount.
+\end{enumerate}
+
+\emph{Proof.} Linear theory gives \(b_1=-N^2\xi_{1z}\). So \(\overline{\mathbf u_1\cdot\nabla b_1}=-N^2\overline{\mathbf u_1\cdot\nabla\xi_{1z}}=N^2u_{Sz}\), because the mean of \(\partial_T(\boldsymbol\xi_1\cdot\nabla\xi_{1z})\) is zero. So \(\bar w_2=-u_{Sz}\) solves the third equation in (5). The matrix \(\overline{\xi_ju_i}\) is antisymmetric, so \(\mathbf u_S\) is the curl of a multiple of \(\overline{\mathbf u_1\times\boldsymbol\xi_1}\). Its divergence is zero. On the lid and on the seabed \(\mathbf u_1\) and \(\boldsymbol\xi_1\) are tangential. So \(\mathbf u_1\times\boldsymbol\xi_1\) is normal there, and the normal component of its curl is zero. So \(\mathbf u_S\cdot\mathbf n=0\).
+
+It remains to show that \(\mathbf M_h^0-f\hat z\times\mathbf u_S\) is a horizontal gradient at each level \(z\). The slice of the fluid at this level can have a hole. So it is necessary to show that the integral over each closed horizontal curve \(C\) in the closed fluid is zero. Let \(\varphi_T\) be the flow map of \(\varepsilon\mathbf u_1\). It keeps the boundary. For each velocity field \(\mathbf u\) the circulation \(\Gamma=\oint_{\varphi_T(C)}(\mathbf u+\frac12f\hat z\times\mathbf x)\cdot dl\) has the derivative \(\oint(D_T\mathbf u+f\hat z\times\mathbf u)\cdot dl\). For \(\mathbf u=\varepsilon\mathbf u_1\) this is \(\oint[\varepsilon b_1\hat z+\varepsilon^2(\mathbf u_1\cdot\nabla)\mathbf u_1]\cdot dl\). Take the mean over one period at the order \(\varepsilon^2\). The first term gives the mean of \(\oint_Cb_1\,d(\xi_{1z}-\xi_{1z}|_{T=0})\), because \(dz=0\) on \(C\). It is zero, because \(b_1=-N^2\xi_{1z}\) and the mean of \(b_1\) is zero. The second term gives \(\oint_C\mathbf M^0\cdot dl\). On the left side, after one period each particle is displaced by \(\varepsilon^2\mathbf u_S\) times the period, and \(\mathbf u_1\) has its first value again. So the left side is \(\oint_Cf\hat z\times\mathbf u_S\cdot dl\). This proves the claim. The second equation in (5) defines \(\bar b_2\). This is (a). The difference of two solutions satisfies (5) without sources. This is (b). For (c), a steady flow has no part at a wave frequency. Outside a silent seabed \(B^0=0\) and \(\mathbf M^0\) is a gradient. So \(\bar{\mathbf u}_2\) is geostrophic for the pressure \(\bar\Pi=\bar p_2+\frac14|\hat{\mathbf u}_1|^2\), and \(\oint\bar\Pi\,\bar u_{2r}r\,d\theta=-\frac1f\oint\bar\Pi\,\partial_\theta\bar\Pi\,d\theta=0\). \(\square\)
+
+\emph{What cannot be said.} The flow \(\mathbf u_g\) depends on how the tide started, on friction and on higher orders. An inviscid periodic theory does not give it. It has no influence on the waves at the orders \(\varepsilon\) and \(\varepsilon^2\). It changes the field at the frequency \(\omega\) at the order \(\varepsilon^3\).
+
+\subsection{Low seabeds}
+
+Let the depth be \(D-\eta h(x)\) with a small number \(\eta\), and let \(h\) be smooth with bounded support. To the first order in \(\eta\) the problem can be solved for all orders in \(\varepsilon\). This is the idea of Bell (1975) for an ocean of infinite depth and of Khatiwala (2003) for a finite depth. Let \(\mathbf X(T)\) be the displacement of the water in the uniform tide. In the frame \(x=x'+\mathbf X(T)\) the tide disappears from (1), and the linear seabed condition is \(w=\eta\,\partial_T[h(x'+\mathbf X(T))]\) at \(z=-D\).
+
+For the harmonic \(j\omega\) let \(H_j=D\sqrt{(N^2-j^2\omega^2)/(j^2\omega^2-f^2)}\). The horizontal wavenumbers of its modes are \(n\pi/H_j\). Let \(\hat h(k)=\int h\,e^{-ik\cdot x}dx\). The Fourier coefficient of \(e^{ik\cdot\mathbf X(T)}\) at \(e^{-ij\omega T}\) has the absolute value \(|J_j(\Lambda)|\), where \(\Lambda\) is the amplitude of \(k\cdot\mathbf X\). So the harmonic \(j\) radiates in the mode \(n\) if and only if \(\hat h(k)J_j(\Lambda)\) does not vanish identically on the circle \(|k|=n\pi/H_j\).
+
+\emph{Closed form at \(2\omega\).} Let \(h\) be radial and \(h_0(K)=\int_0^\infty hJ_0(Kr)r\,dr\). Use the units \(\omega=1\) and the scaled vertical coordinate for \(\omega\) (also for the height \(\eta h\)), \(H=H_1\), \(c=H_1/H_2\), \(K=n\pi c/H\). For the tides \(re^{\pm i\theta}\) of unit amplitude
+
+\[a_n^{(m)}=\eta\,\frac{\pi(4-F^2)(-1)^n}{iH}K^2h_0(K)\,q_m+O(\eta^2),\qquad q_{\pm2}=\frac1{4(1\pm F)^2},\quad q_0=-\frac1{2(1-F^2)} . \tag{7}\]
+
+\emph{Proof of (7), first order in \(\eta\).} The part of \(h(x'+\mathbf X)\) of second order in \(\mathbf X\) at \(2\omega\) is \(\frac14(\hat{\mathbf X}\cdot\nabla)^2h\). For the circular tide \(s\), \(\hat{\mathbf X}\) has the components \((1,is)/(1+sF)\) times \(e^{is\theta}\). So \((\hat{\mathbf X}\cdot\nabla)^2h\) is \((h''-h'/r)e^{2is\theta}/(1+sF)^2\), and the mixed term is \(2(h''+h'/r)/(1-F^2)\). Their Hankel transforms of the orders 2 and 0 are \(K^2h_0\) and \(-K^2h_0\) with these factors. The projection of (3) on \(\cos(n\pi z/D)\) is a Helmholtz equation, and its outgoing solution gives (7). The fields in the two frames differ by terms with \(\hat{\mathbf X}\cdot\nabla\) of the first-order field. These are not free waves at \(2\omega\). \(\square\)
+
+\textbf{Theorem N6 (silence at \(\omega\) does not give silence at \(2\omega\)).} Let \(2\omega<N\) and \(s=\pm1\). Let \(g\) be a radial function as in Theorem 2 of Appendix A, with support in a ring \(\varrho_1\le r\le\varrho_2\), \(\varrho_1>H\). Suppose that for some \(n\) the number \(cn\) is not an integer and that \(g_0(n\pi c/H)\neq0\). Then for all small \(\eta\ne0\) the seabed of that theorem is exactly silent for the circular tide \(s\) in the linear model, and for this tide its waves of the order \(\varepsilon^2\) at \(2\omega\) are not zero.
+
+\emph{Proof.} The silent field is \(P=r+\eta q\) with \(q=\partial_rG\), where \(G\) solves the wave equation with the data \(G=g\), \(G_t=0\). By equation (5) of Appendix A the scaled depth is \(H-\eta h+O(\eta^2)\) with \(h=-G_t(r,-H)/(1-sF)\). So \(h_0(k)=-k\sin(kH)g_0(k)/(1-sF)\). This is zero for \(k=n\pi/H\), and it is not zero for \(k=n\pi c/H\). So (7) is not zero at the first order in \(\eta\). The finite speed of propagation gives \(q(r,t)=0\) for \(r<\varrho_1-|t|\). Because \(\varrho_1>H\), the seabed is flat near the axis for small \(\eta\), and Theorem N3 applies.
+
+It remains to control the error. All data are smooth. Let \(p^{(1)}\) be the solution at the first order in \(\eta\) over the flat floor. Put \(\eta p^{(1)}\), continued smoothly across the floor, in the exact problem for \(\Pi\). The remaining sources and boundary values are smooth and \(O(\eta^2)\). The solution operator of Theorem N3 is bounded uniformly for small \(\eta\): the constants in step 2 are uniform, \(V\) is unitary, and only the coefficient of \(v=r^2\) must be controlled. Take the regular solution that starts as \(r^2\). Let \(y_-\) be its incoming part at \(r_1\). For \(\eta\to0\) this solution tends to \(r^2\) over the flat floor, so \(y_-\to0\) in the norm. Subtract the regular solution without a part in \(v\) whose incoming part is \(y_-\). By step 3 it is \(y_-+V y_-\) with a unitary \(V\), so it tends to zero too. The result \(w_\eta\) is regular, it has no incoming part, and it tends to \(r^2\). So its coefficient of \(v\) tends to 1. Each solution with sources is corrected in the same way: first the incoming part, and then the coefficient of \(v\) with a multiple of \(w_\eta\). So (E) holds for small \(\eta\), with uniform bounds. (Norm convergence of the evolution for \(\eta\to0\) is not necessary.) The amplitudes are \(\eta a^{(1)}_n+O(\eta^2)\). \(\square\)
+
+A function \(g\ge0\) with a suitable narrow support satisfies the condition on \(g_0\).
+
+\textbf{Theorem N7 (cancellation of all harmonics for low seabeds).} Let \(j\omega\ne N\) for all integers \(j\), and let \(J\) be the largest integer with \(J\omega<N\). Let \(g\in C_c^\infty(\mathbb R^2)\) be real and radial with support in the disc of radius \(\varrho\), and let \(h\) be given by
+
+\[\hat h(k)=\hat g(k)\prod_{j=1}^J\frac{\sin(H_j|k|)}{|k|} .\]
+
+Then \(h\) is real, smooth and radial, with support in the disc of radius \(\varrho+H_1+\dots+H_J\). To the first order in the height \(\eta\), the seabed \(D-\eta h\) makes no internal waves at any harmonic, at all orders in \(\varepsilon\) and for all tidal ellipses.
+
+\emph{Proof.} The function \(\sin(H|k|)/|k|\) is the Fourier transform of a distribution with support in the disc of radius \(H\): it is the solution operator of the wave equation at the time \(H\). Supports add under convolution. For each \(j\le J\) and \(n\ge1\), \(\hat h=0\) for \(|k|=n\pi/H_j\). In the moving frame, mode \(n\) of the harmonic \(j\) solves \((\Delta+k^2)p=q\) with a smooth source \(q\) of bounded support and \(\hat q=0\) on \(|k|=n\pi/H_j\). So \(p\) has bounded support (theorem of Paley and Wiener). The harmonics \(j>J\) decay exponentially. The harmonic \(j=0\) is zero, because the seabed condition contains \(\partial_T\). \(\square\)
+
+For the M\(_2\) example (\(N/\omega=7.12\)) \(J=7\) and \(H_1+\dots+H_7=77\) km. With the factors \(j=1,2\) only, the seabed is silent at \(\omega\) and \(2\omega\).
+
+\emph{Remark.} For \(f=0\) and \(N/\omega\to\infty\) one has \(H_j\to H_1/j\). In this limit a low seabed that is silent at \(\omega\) is silent at all harmonics to the first order in \(\eta\). So at this order the waves of Theorem N6 come from rotation and from the finite value of \(N/\omega\).
+
+\subsection{Numbers (numerical, not a proof)}
+
+\textbf{Solvers.} Solver A (\texttt{harmonic.py}) marches the first-order and the second-order fields together in \(r\). It uses Chebyshev points in the vertical and characteristics at the walls. Solver B (\texttt{weakform.py}) uses the weak form with spectral elements on the disc \(r<r_1\). It computes the first-order field again. Both use the same function for the sources and the same integrals for the region outside an ordinary seabed. These parts are tested separately.
+
+\textbf{Tests} (\texttt{check\_nonlinear.py}, 19 lines, all pass, about one minute):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+relative error
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+elimination (2), (3); tide with a plane wave as an exact nonlinear solution (sympy) & \(10^{-16}\) \\
+sources against finite differences of the real Cartesian fields & \(3\cdot10^{-7}\) \\
+exact nonlinear flow \((\alpha r,\Omega r,-2\alpha z)\) over the sloping seabed \(d\propto r^{-2}\) & \(5\cdot10^{-7}\) \\
+closed form (7), three modes, \(m=2,0,-2\), with the phase & \(5\cdot10^{-4}\) \\
+energy: flux at \(r_1\) against the work of the sources, silent case 4 & \(4\cdot10^{-4}\) \\
+other grid and other form of the source, silent case 4 & \(4\cdot10^{-4}\) \\
+solver A against solver B, \(2\omega\), case 4: silent / ordinary & \(9\cdot10^{-4}\) / \(7\cdot10^{-5}\) \\
+ordinary case 4 with a larger matching radius & \(5\cdot10^{-5}\) \\
+low seabed designed for \(\omega\) and \(2\omega\): amplitude divided by height goes to zero with the height & yes \\
+\end{longtable}
+}
+
+For the silent cases 0, 1 and 2 the two solvers agree within 0.6 \%. For the ordinary cases 0 and 1 they agree within 0.2 \%, and for case 2 within 0.5 \%. The check program tests case 4 only. The numbers below are from solver A. The error is about 0.3 \% for case 4 and below 1 \% for the other cases. The smallest singular value of the matching matrix with normalised columns is larger than 0.69 in all cases. So there is no sign that (E) fails.
+
+\textbf{Results.} \(N/\omega=7.1165\). The sums are over the modes 1 to 10. \(A_m\) is defined in Theorem N4, in the units of the seabed tables with \(\omega=1\). \(C\) is defined by
+
+\[\frac{\text{power at }2\omega}{\text{linear power of the ordinary seamount}}=C\,u^2,\qquad u=\frac U{\omega L},\]
+
+where \(U\) is the largest speed of the tidal current far away and \(L\) is the unit of length of the table (top depth 1 in scaled units). \(s=1\) is the counterclockwise circular tide for \(f>0\). ``Straight'' is a tidal current along a line.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+seabed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(A_2\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(A_0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(A_{-2}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(C\), \(s=1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(C\), \(s=-1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(C\), straight
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & silent & 0.00673 & 0.4855 & 2.642 & 0.557 & 1.96 & 0.811 \\
+4 & ordinary & 0.001395 & 0.05478 & 0.3020 & 0.116 & 0.223 & 0.0974 \\
+0 & silent & 0.01415 & 0.986 & 4.63 & 6.84 & 19.7 & 9.09 \\
+0 & ordinary & 0.001738 & 0.02554 & 0.6440 & 0.840 & 2.74 & 0.630 \\
+1 & silent & 0.000382 & 0.01736 & 0.0447 & 0.215 & 0.260 & 0.183 \\
+1 & ordinary & 0.0000136 & 0.000277 & 0.00256 & 0.0077 & 0.0149 & 0.0049 \\
+2 & silent & 0.0000153 & 0.0537 & 12.34 & 0.094 & 0.370 & 0.154 \\
+2 & ordinary & \(2.2\cdot10^{-8}\) & \(4.7\cdot10^{-5}\) & 0.00626 & 0.00013 & 0.00019 & 0.00012 \\
+\end{longtable}
+}
+
+Case 3 was not computed. The tables of the silent seabeds are approximations. Their linear power in the modes 1 to 10 is below \(10^{-7}\) of the ordinary one here.
+
+\textbf{Physical example.} Case 4, M\(_2\), \(f=7.0263\cdot10^{-5}\,\mathrm{s^{-1}}\), \(N=10^{-3}\,\mathrm{s^{-1}}\), depth 4.5 km, density 1025 kg/m³. Then \(L=12.2\) km and \(\omega L=1.715\) m/s. The top is 1.5 km below the surface.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+tide
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(U\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ordinary, linear, \(\omega\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+silent, \(2\omega\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ordinary, \(2\omega\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+silent \(2\omega\) / ordinary \(\omega\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+straight & 2 cm/s & 0.750 MW & 0.083 kW & 0.010 kW & \(1.1\cdot10^{-4}\) \\
+straight & 5 cm/s & 4.69 MW & 3.23 kW & 0.39 kW & \(6.9\cdot10^{-4}\) \\
+straight & 10 cm/s & 18.7 MW & 51.7 kW & 6.2 kW & \(2.8\cdot10^{-3}\) \\
+\(s=1\) & 5 cm/s & 7.87 MW & 3.72 kW & 0.77 kW & \(4.7\cdot10^{-4}\) \\
+\(s=-1\) & 5 cm/s & 10.9 MW & 18.1 kW & 2.07 kW & \(1.7\cdot10^{-3}\) \\
+\end{longtable}
+}
+
+So at 5 cm/s the silent seamount reduces the radiated power by a factor of about 600 to 2100, not to zero.
+
+\textbf{Range of the expansion.} For silent case 4 the largest first-order horizontal current is \(1.8\,U\) (\(s=1\)) and \(3.2\,U\) (\(s=-1\)). The largest horizontal current at \(2\omega\) is \(1.6\,uU\) and \(3.7\,uU\). So at 10 cm/s (\(u=0.058\)) it is below 7 \% of the first-order one. The largest \(|\partial_zb_1|/N^2\) is about \(4u\), which is 0.23 at 10 cm/s. This number is known only within 30 \%, because it depends on the high modes. It is a check of size, not an error bound.
+
+\subsection{Not settled}
+
+\begin{itemize}
+\tightlist
+\item
+  Convergence of the expansion. All statements are about its coefficients.
+\item
+  Condition (E) for a given seamount, without numerics.
+\item
+  It is not known if a seabed of finite height exists that is exactly silent at \(\omega\) and \(2\omega\), or in the full nonlinear equations.
+\item
+  The steady flow \(\mathbf u_g\).
+\item
+  Friction, wave breaking, and a stratification that changes with depth.
+\end{itemize}
+
+\end{document}

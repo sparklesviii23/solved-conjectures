@@ -99,6 +99,7 @@ To keep repository clones lightweight while preserving complete auditability, do
 ## 6. Physics & Inverse-Problem Identifiability Packages
 
 - [`beamforming-potdc-convexity`](beamforming-potdc-convexity/README.md) — Convexity conjecture for the POTDC beamforming algorithm: exact counterexamples, unbounded loss from the usual start, and a safe rank-one case.
+- [`silent-seamounts`](silent-seamounts/README.md) — Internal tides: proof that a round seamount on a rotating Earth can make exactly no internal tide for all tidal ellipses, a size limit, an explicit radius, and extensions to other models.
 - [`invisible-sea-structures`](invisible-sea-structures/README.md) — Water-wave cloaks: proof that an uneven seabed can be exactly invisible from one direction and can hide a thin post, and that no structure with an ordinary outer edge is invisible from all directions.
 - [`elastic-transformation-cloaking`](elastic-transformation-cloaking/README.md) — Exact transformation cloaking of elastic waves: proof that no cavity shape can be cloaked in generalized Cosserat solids and in non-centrosymmetric gradient solids, and what is possible with supports, at selected frequencies and in a band.
 - [`cable-capacity-concavity`](cable-capacity-concavity/README.md) — Concavity of submarine cable capacity in launch power: false peaks for uneven gain, including load-dependent gain, and an explicit condition for exactly one peak.
