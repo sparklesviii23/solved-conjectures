@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,calc,graphicx}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\emergencystretch=4em
+\title{Can an iceberg float in only one way?}
+\author{Vlad-Andrei Pomirleanu}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A solid body of uniform density floats in still water. In some orientations it is in equilibrium. Each convex body has at least two such orientations. Beig and Schmidt (2021) asked if a body can have exactly two. This paper gives the answer for convex bodies in three dimensions. For each relative density except $1/2$ there is a convex body with exactly two equilibrium orientations, one stable and one unstable. For the relative density $1/2$ there is none. The bodies in the general proof are near to a ball. For the density of ice in sea water, an explicit convex polyhedron with 4586 vertices is also given, and a computer-assisted proof with interval arithmetic shows that it has the property. The effect is very small: for an iceberg with a radius of 50 m the largest righting arm is 2.5 cm. For long logs (two dimensions) the question for convex sections stays open. Two exact integral laws for the righting moment are proved. They give at least four equilibria for each section near a circle, at each density.
+\end{abstract}
+
+\section{The question}
+Push a floating object and let it go. It turns until it is in a stable position. A wooden cube or an iceberg can have many stable positions. Is there a solid, uniform, convex shape that always comes back to the same one?
+
+On a table the answer is known. A convex body of uniform density with one stable and one unstable position exists in three dimensions; it is called the G\"omb\"oc (V\'arkonyi and Domokos, 2006). In two dimensions there is no such body (Domokos, Papadopulos and Ruina, 1994). In water the problem is different, because the water supports the body by its displaced volume and not at one point. The density now has an effect.
+
+Beig and Schmidt (2021) proved that a floating convex body has at least two equilibria and asked: ``is there a body floating just in 2 configurations?'' V\'arkonyi (2009) examined long logs that float with a horizontal axis. He proved in special cases that there are at least four equilibria and wrote that the general question remains open.
+
+\section{The model}
+The body $K$ is convex, with volume $V$ and centroid $G$. Its density divided by the density of water is $\rho$, with $0<\rho<1$. The water is still and its surface is flat. Surface tension is neglected. The unit vector $v$ points from the body to the upward vertical or to the downward vertical; the two choices exchange $\rho$ and $1-\rho$. Here $v$ is such that the part of $K$ on the side of $v$ (the \emph{cap}) has the volume $\rho V$. For $v$ pointing down this is the part under water.
+
+Let $B(v)$ be the centroid of the cap. The potential energy of the body and the water is proportional to
+\[U_\rho(v)=(B(v)-G)\cdot v .\]
+The equilibria are the critical points of this function on the sphere of directions, and the stable equilibria are its minima. The gradient of $U_\rho$ is the horizontal part of $B-G$. This is the \emph{righting arm}: weight acts at $G$, buoyancy acts at $B$, and their horizontal distance gives the moment that turns the body.
+
+So the question is: is there a convex $K$ for which $U_\rho$ has only one minimum, one maximum, and no other critical point?
+
+\section{The answer}
+\textbf{Density one half: no.} The parts above and below the water have the same volume. From this, $U_{1/2}(v)=U_{1/2}(-v)$. If one orientation is stable, then the upside-down orientation is stable also (Theorem 1).
+
+\textbf{All other densities: yes.} For each $\rho\neq1/2$ there are convex bodies, as near to a ball as one likes, with exactly two equilibria (Theorem 2). The property stays when the shape, the density and the centroid change by a sufficiently small amount (Theorem 3).
+
+\textbf{Explicit shapes.} Three convex polyhedra are given as lists of integers. Interval arithmetic proves that they have exactly two equilibria (Theorem 4). One of them is for ice in sea water. Its distance from the centre changes between 0.965 and 1.042 of the mean radius $R$.
+
+\begin{figure}[ht]\centering\includegraphics[width=0.78\textwidth]{fig_body.png}
+\caption{The body for ice in sea water ($\rho=0.8946$). Left: stable position. Right: unstable position. Top and bottom: two directions of view.}\end{figure}
+
+\section{How the proof works}
+\textbf{Step 1. Start from a ball.} A ball floats in every orientation, so $U_\rho$ is constant. Change the radius to $1+\varepsilon g(\omega)$, where $g$ is a smooth function on the sphere. To first order in $\varepsilon$ the energy changes by a linear function of $g$. If $g$ is a spherical harmonic of degree $n$, the change is the same harmonic multiplied by
+\[\lambda_n(t)=\frac{2\pi(1-t^2)^2P_n''(t)}{(n-1)n(n+1)(n+2)},\qquad (1-t)^2(2+t)=4\rho,\]
+where $P_n$ is the Legendre polynomial and $t$ is the distance of the water plane from the centre.
+
+\textbf{Step 2. Choose the energy, then find the shape.} If all the factors $\lambda_n$ are different from zero, one can choose a target function $f$ with exactly two critical points and divide each harmonic of $f$ by its factor. This gives the shape $g$.
+
+\textbf{Step 3. Blind densities.} At some densities a factor is zero, and the harmonic of this degree has no first-order effect. The table gives the blind densities below $1/2$ for the low degrees. The densities $1-\rho$ are blind also.
+\begin{center}\begin{tabular}{ll}\toprule degree $n$ & blind densities below $1/2$\\\midrule 4 & 0.23003\\ 5 & 0.11510\\ 6 & 0.06277, 0.31601\\ 7 & 0.03680, 0.20296\\\bottomrule\end{tabular}\end{center}
+Degree 3 is blind at $\rho=1/2$ only. An exact computation shows that no two degrees up to 17 are blind at the same density, except at $1/2$. So five target functions are sufficient for all densities: a general one, and one without the degree 4, 5, 6 or 7.
+
+\textbf{Step 4. Two critical points only.} It is not easy to find a function with only two critical points that uses few harmonics and has no part of degree 1. (A part of degree 1 is a translation of the body and has no effect.) The five functions are polynomials with rational coefficients. A computer program with exact integer arithmetic proves that their gradients are zero at the poles only.
+
+\section{Explicit shapes}
+A numerical optimisation gives larger shapes. The number $m$ in the table is the smallest value of the righting arm divided by $R\sin\theta$, where $\theta$ is the angle from the stable axis. It must be positive.
+\begin{center}\begin{tabular}{lllll}\toprule density & upside down & radius$/R$ & $m$ & largest arm\\\midrule 0.1054 & 0.8946 (ice) & 0.965 to 1.042 & $1.3\cdot10^{-4}$ & $4.3\cdot10^{-3}R$\\ 0.2 & 0.8 & 0.966 to 1.024 & $1.5\cdot10^{-4}$ & $4.2\cdot10^{-3}R$\\ 0.3 & 0.7 & 0.973 to 1.029 & $8.9\cdot10^{-5}$ & $3.5\cdot10^{-3}R$\\\bottomrule\end{tabular}\end{center}
+The last two columns are for the density in the first column. For the same body upside down they are smaller by the factor $\rho/(1-\rho)$. For ice this factor is 0.118. The largest arm is then $5.1\cdot10^{-4}R$, which is 2.5 cm for $R=50$ m.
+
+\begin{figure}[ht]\centering\includegraphics[width=0.78\textwidth]{fig_energy.png}
+\caption{The energy $U_\rho$ of this body for all orientations (equal-area map, dark means low). The minimum is at the centre. The rim is a single orientation, and it is the maximum. There is no other critical point.}\end{figure}
+
+\textbf{The proof for the polyhedra.} For a polyhedron the cap volume, the centroids and the second moments are finite sums. A program encloses them in intervals with outward rounding. Appendix A gives an explicit bound $L$ for the rate of change of the second derivative of $U_\rho$. If the righting arm at one orientation is larger than a number that contains $L$ and the size $\delta$ of a patch, then it is not zero in the full patch. About 77\,000 patches cover the sphere. Near the two poles the second derivative has one sign, so there is no other critical point there. The computation takes some seconds for one density. It was repeated for all densities in the interval $0.8936\le\rho\le0.8957$.
+
+\section{Two dimensions: long logs}
+For a log the orientation is an angle $\theta$, and $U_\rho$ is a function on a circle.
+
+\textbf{Without convexity two equilibria are possible.} A round log with a round hole beside the centre has exactly two equilibria if the water line does not touch the hole (Proposition 1).
+
+\textbf{For convex sections the question is open.} The following results are proved here.
+
+\emph{Two exact laws (Theorem 5).} Let $\mathcal V=\rho|K|U_\rho$. For each angle, let $l$ be half the length of the water line, $m$ its midpoint, $v$ the unit normal, $w=v'$, and $m'=\mu w$. The origin is the centroid of the section. Then, for each convex section with a $C^2$ boundary and each density,
+\[\oint\mathcal V'\mu\,d\theta=0,\qquad\oint\mathcal V'\Bigl[\mu\,m+\bigl(l^2+(l^2)''\bigr)v+\tfrac32(l^2)'w\Bigr]d\theta=0 .\]
+$\mathcal V'$ is the righting moment. So the righting moment is in balance with respect to certain weights that are given by the water line only.
+
+\emph{At least four equilibria near the circle, at each density (Theorem 6).} If the vector in the brackets describes a strictly convex curve, a moment with only two changes of sign is not possible. This is so for all sections that are sufficiently near to a circle. The result includes the densities where the first-order theory gives no information. It is known that there are noncircular sections which float in every orientation; they are an exception, because their moment is zero.
+
+\emph{Very low and very high density (Proposition 2).} A convex section with a smooth boundary of positive curvature that is not a circle has at least four equilibria if the density is sufficiently near to 0 or 1.
+
+\emph{Search.} A computer search with 274 runs at nine densities did not find a convex section with fewer than four equilibria. This is not a proof.
+
+\section{Limits}
+\begin{itemize}\tightlist
+\item The effect is very small, and the density must be correct to about 0.1\,\%. A real iceberg is not uniform and melts. It will not show this effect.
+\item Theorem 4 uses a computer. The program is short and is included, and all numbers are rounded outward. Theorems 1, 3, 5 and 6 do not use a computer. Theorem 2 uses exact integer arithmetic for the five functions.
+\item The model neglects surface tension, waves and currents.
+\item For convex logs that are not near a circle, at a density not near 0 or 1, it is not known here if at least four equilibria are necessary.
+\item V\'arkonyi (2009) includes remarks on three dimensions. Only the abstract was available for this work. Searches of the literature, of Zenodo and of GitHub did not find an earlier answer to the three-dimensional question. No priority is claimed. This paper is not peer reviewed.
+\end{itemize}
+
+\section{How to check the result}
+All files are in the folder of this paper in the repository \url{https://github.com/sparklesviii23/solved-conjectures}, under \texttt{results/engineering/iceberg-one-way}. The command \texttt{bash verify.sh} repeats all checks in about one minute. It needs Python 3 with numpy and scipy, and a C++ compiler. \texttt{certify.py} is the exact computation for Theorem 2 and needs Python only. \texttt{certify\_shape.cpp} is the interval computation for Theorem 4. \texttt{test\_bodies.py}, \texttt{test\_shape.py} and \texttt{test\_logs.py} test the formulas with separate numerical methods. They include negative controls, which must fail.
+
+\section*{References}
+\begin{itemize}\tightlist
+\item R. Beig, B. G. Schmidt, Mechanics of floating bodies, \emph{Proc. R. Soc. A} 477 (2255), 20210595 (2021). \href{https://doi.org/10.1098/rspa.2021.0595}{doi:10.1098/rspa.2021.0595}, \href{https://arxiv.org/abs/2107.14332}{arXiv:2107.14332}.
+\item P. L. V\'arkonyi, Floating body problems in two dimensions, \emph{Stud. Appl. Math.} 122 (2), 195--218 (2009). \href{https://doi.org/10.1111/j.1467-9590.2008.00429.x}{doi:10.1111/j.1467-9590.2008.00429.x}.
+\item P. L. V\'arkonyi, G. Domokos, Mono-monostatic bodies, \emph{Math. Intelligencer} 28 (4), 34--38 (2006). \href{https://doi.org/10.1007/bf02984701}{doi:10.1007/bf02984701}.
+\item P. L. V\'arkonyi, G. Domokos, Static equilibria of rigid bodies: dice, pebbles, and the Poincar\'e--Hopf theorem, \emph{J. Nonlinear Sci.} 16 (3), 255--281 (2006). \href{https://doi.org/10.1007/s00332-005-0691-8}{doi:10.1007/s00332-005-0691-8}.
+\item G. Domokos, J. Papadopulos, A. Ruina, Static equilibria of planar, rigid bodies: is there anything new?, \emph{J. Elasticity} 36 (1), 59--66 (1994). \href{https://doi.org/10.1007/bf00042491}{doi:10.1007/bf00042491}.
+\end{itemize}
+
+\appendix
+\section{Statements and proofs}
+\input{appA}
+\end{document}
