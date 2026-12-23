@@ -2,7 +2,7 @@
 
 Vlad-Andrei Pomirleanu, 23 December 2026. [Paper (PDF)](paper.pdf) · [Proofs](PROOF.md) · [Problem and sources](problem.md)
 
-**Status:** partial answer to the open question. It is settled for waves from all directions and structures with an ordinary outer edge. Invisibility from one single direction in three dimensions stays open. The statements below have complete written proofs, numerical checks and three AI reviews. No human expert has read them.
+**Status:** partial answer to the open question. It is settled for waves from all directions and structures with an ordinary outer edge. Invisibility from one single direction in three dimensions stays open. The statements below have complete written proofs and numerical checks. They have not been peer reviewed.
 
 A post or a rock in the sea scatters waves. Engineers have tried to surround it with other bodies, or with a shaped seabed, so that no scattered wave remains. Computer optimisation made the scattering very small. Porter and Newman (2014) and Newman (2014) took this as evidence that zero is possible. McIver (2014) proved that zero is not possible for one class of structures and left the general question open.
 

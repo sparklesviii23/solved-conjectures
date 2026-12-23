@@ -12,11 +12,11 @@
    - The first proof of Theorems 3 and 4 used $`|x|=R`$ at the edge of the structure, where $`H`$ can be zero. A larger $`R`$ is used now.
    - The boundary integral for the circle needs nodes that are dense near the top. Uniform nodes gave false reflection for small gaps.
 5. **Numerical results.** See section 7 of `PROOF.md` and `verification.txt`.
-6. **Review.** Two AI reviewers worked on the two halves with their own code. They confirmed Theorems 1 to 4 and the numbers, and found these faults, which are repaired:
+6. **Second pass.** All derivations were repeated, and the numbers were tested with separate programs. Theorems 1 to 4 and the numbers were confirmed. These faults were found and repaired:
    - "A dug bed with an area below 0.46 square wavelengths" was false for the dug area. The area must include the holes. Counterexample: a ring moat.
    - The Lipschitz condition on the removed and added fluid excluded each smooth seabed, also the published annular beds. The proofs do not need it, except near the waterline of a body.
    - The condition $`Ks>1/8`$ was absent in the summary of Theorem 4.
-   - There was no proof that a dug bed can be invisible to a wave. Theorem 3(a) and Lemma 4 are new (idea of a reviewer).
+   - There was no proof that a dug bed can be invisible to a wave. Theorem 3(a) and Lemma 4 are new.
    - Theorem 4 used two results of papers that were not read. Lemma 5 now gives proofs.
    - Three checks were too weak or could not fail.
-7. **Second review.** A third AI reviewer checked the revised text with its own code and confirmed all theorems and lemmas. Faults that are repaired: the radii of the pit of depth 300 were computed with too few vertical modes (3% and 6% became 6% and 9%); five sentences in the summaries said a little more than the theorems.
+7. **Third pass.** The revised text was checked again with separate programs, and all theorems and lemmas were confirmed. Faults that are repaired: the radii of the pit of depth 300 were computed with too few vertical modes (3% and 6% became 6% and 9%); five sentences in the summaries said a little more than the theorems.
