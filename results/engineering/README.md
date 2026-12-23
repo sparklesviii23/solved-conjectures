@@ -99,6 +99,7 @@ To keep repository clones lightweight while preserving complete auditability, do
 ## 6. Physics & Inverse-Problem Identifiability Packages
 
 - [`beamforming-potdc-convexity`](beamforming-potdc-convexity/README.md) — Convexity conjecture for the POTDC beamforming algorithm: exact counterexamples, unbounded loss from the usual start, and a safe rank-one case.
+- [`invisible-sea-structures`](invisible-sea-structures/README.md) — Water-wave cloaks: proof that no structure with an ordinary outer edge is invisible from all directions, with exact invisibility in special cases.
 - [`elastic-transformation-cloaking`](elastic-transformation-cloaking/README.md) — Exact transformation cloaking of elastic waves: proof that no cavity shape can be cloaked in generalized Cosserat solids and in non-centrosymmetric gradient solids, and what is possible with supports, at selected frequencies and in a band.
 - [`cable-capacity-concavity`](cable-capacity-concavity/README.md) — Concavity of submarine cable capacity in launch power: false peaks for uneven gain, including load-dependent gain, and an explicit condition for exactly one peak.
 - [`dark-row-frog`](dark-row-frog/README.md) — Minimal fixed scalar intensity measurements and zero-delay omission analysis for noiseless aperiodic SHG FROG pulse recovery.
