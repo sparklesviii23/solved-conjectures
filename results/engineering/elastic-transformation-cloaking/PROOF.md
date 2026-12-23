@@ -11,7 +11,7 @@ Sources: A. Yavari and A. Golgoon, arXiv:1807.10403 (called YG), and F. Sozio, A
 **Balance of angular momentum.** Put $`M_0=M`$ and $`M_i=K_iM`$ for $`i\ge1`$. Contract (YG 5.100) with a skew matrix $`\Omega`$ and remove the invertible factor $`F^{-1}`$ on the index $`\tilde B`$. The equations become
 
 ```math
-\tilde{\mathbb D}\,(\Omega M_0,\Omega M_1,\dots,\Omega M_m)=0\qquad\text{for every skew }\Omega. \tag{1}
+\tilde{\mathbb D}\,(\Omega M_0,\Omega M_1,\dots,\Omega M_m)=0\qquad\text{for every skew }\Omega.\qquad\mathrm{(1)}
 ```
 
 For $`n=m=3`$ these are the 108 equations of the source. They have a direct meaning. In a rigid rotation of the physical body, $`U=\Omega X`$ and $`\mathfrak U_i=\Omega D_i`$. The image of this motion in the virtual body has the gradients in (1). Thus (1) says that a rigid rotation of the physical body causes no stress and no hyperstress. (For anisotropic constants, (1) follows from YG 5.81 and 5.85. In YG 5.84 and 5.100 one term has the two index pairs of $`\mathbb B`$ interchanged. This has no effect for the isotropic constants YG 5.105.)
@@ -19,7 +19,7 @@ For $`n=m=3`$ these are the 108 equations of the source. They have a direct mean
 **Positive energy.** The energy cannot be positive for every $`Z\ne0`$, because a rigid rotation $`Z=(\Omega,0,\dots,0)`$ of the virtual body has zero energy by (YG 5.99). "Positive-definite" therefore means that the energy is positive for every other $`Z`$:
 
 ```math
-Z\cdot\tilde{\mathbb D}Z\ge0,\quad\text{with equality only for }Z=(\Omega,0,\dots,0),\ \Omega\text{ skew}. \tag{2}
+Z\cdot\tilde{\mathbb D}Z\ge0,\quad\text{with equality only for }Z=(\Omega,0,\dots,0),\ \Omega\text{ skew}.\qquad\mathrm{(2)}
 ```
 
 For $`Z=(Z_0,0,\dots,0)`$ this gives the conditions $`\mu>0`$, $`3\lambda+2\mu>0`$ of the source.
@@ -75,7 +75,7 @@ Here $`b_1,b_2`$ are rows with $`m`$ entries and $`c_1,c_2,c_3`$ are $`m\times m
 3. If such a $`v`$ exists, then each cloaking map with symmetric $`F`$, that is, locally $`\Xi=\nabla\varphi`$, satisfies (1) with the directors
 
 ```math
-D_i(X)=\tilde D_i+v_i\,(X-\Xi(X)),\qquad i=1,\dots,m. \tag{3}
+D_i(X)=\tilde D_i+v_i\,(X-\Xi(X)),\qquad i=1,\dots,m.\qquad\mathrm{(3)}
 ```
 
 4. If also $`Tv=0`$, then each cloaking map satisfies (1) with the directors (3). If no such $`v`$ has $`Tv=0`$, then (1) forces $`F`$ to be symmetric.
@@ -126,13 +126,13 @@ An isotropic solid is non-centrosymmetric exactly if $`\tilde b_0\neq0`$. So par
 *Proof of part 1.* **Step 1: twenty-seven equations.** By (SGY 4.12), $`\mathbb A^{aAbB}=\mathbb B^{bBaAM}{}_{|M}+\mathsf A^{aAbB}`$. By (SGY 4.8) and the major symmetry (SGY 3.10) of $`\mathbb A`$, both $`\mathbb A^{aAbB}`$ and $`\mathbb B^{bBaAM}`$ have no part that is skew in $`(b,B)`$. Therefore
 
 ```math
-\mathsf A^{aA[bB]}=0. \tag{4}
+\mathsf A^{aA[bB]}=0.\qquad\mathrm{(4)}
 ```
 
 The meaning is again that a rigid rotation of the physical body causes no stress. Insert (SGY 4.15) in (4), contract with a skew $`\Omega`$, and remove the invertible factor $`J F^{-1}`$. The result is that the virtual stress of the displacement $`\Omega Y`$ is zero. Write $`\Omega Y=\omega\times Y=:U_\omega`$. The symmetric part of this stress gives
 
 ```math
-\lambda\,(\mathrm{div}\,U_\omega)\,I+2\,\mathrm{sym}\nabla\left(\mu U_\omega-\beta\,\mathrm{curl}\,U_\omega\right)=0\qquad\text{for every }\omega\in\mathbb R^3. \tag{5}
+\lambda\,(\mathrm{div}\,U_\omega)\,I+2\,\mathrm{sym}\nabla\left(\mu U_\omega-\beta\,\mathrm{curl}\,U_\omega\right)=0\qquad\text{for every }\omega\in\mathbb R^3.\qquad\mathrm{(5)}
 ```
 
 **Step 2: $`M`$ is symmetric.** The trace of (5) is $`(3\lambda+2\mu)\,\mathrm{div}\,U_\omega=0`$. But $`\mathrm{div}(\omega\times Y)=-\omega\cdot\mathrm{curl}\,Y`$. So $`\mathrm{curl}\,Y=0`$, and $`M=\nabla Y`$ is symmetric.
@@ -153,13 +153,13 @@ The bracket with $`\beta`$ is symmetric in $`(\omega,\omega')`$, because $`M`$ i
 \begin{aligned}
 P_{ij}={}&\lambda d\,\delta_{ij}+\mu(U_{i,j}+U_{j,i})-\tilde b_0\,(8c_{i,j}+2c_{j,i}+4\varepsilon_{ijk}d_{,k})\\
 &-c_1\delta_{ij}\Delta d-c_2d_{,ij}-c_3\Delta U_{i,j}-c_4\Delta U_{j,i},
-\end{aligned} \tag{6}
+\end{aligned}\qquad\mathrm{(6)}
 ```
 
 with $`c_1=\tfrac12a_1+a_2`$, $`c_2=a_1+a_2+a_5`$, $`c_3=2(a_3+a_4)`$ and $`c_4=\tfrac12a_1+a_5`$. (These four numbers are not the director constants in Theorem 2.) The equations are linear with constant coefficients, so all derivatives below can be taken in the sense of distributions. Put $`r=\mathrm{curl}\,Y`$, $`s=\mathrm{div}\,Y`$ and $`k=c_3-c_4`$. Take the axial vector $`\varepsilon_{ipq}P_{pq}`$ of (6) for $`\omega=e_j`$. It is zero for each $`i,j`$:
 
 ```math
-6\tilde b_0(\varepsilon_{ilj}s_{,l}-r_{i,j})+8\tilde b_0\,r_{j,i}+k(\delta_{ij}\Delta s-\Delta Y_{i,j})=0. \tag{7}
+6\tilde b_0(\varepsilon_{ilj}s_{,l}-r_{i,j})+8\tilde b_0\,r_{j,i}+k(\delta_{ij}\Delta s-\Delta Y_{i,j})=0.\qquad\mathrm{(7)}
 ```
 
 *Step A.* The trace of (7) is $`2k\Delta s=0`$. The curl of (7) in the index $`i`$, followed by the trace, is $`-12\tilde b_0\Delta s=0`$. Since $`\tilde b_0`$ and $`k`$ are not both zero, $`\Delta s=0`$.
@@ -212,7 +212,7 @@ Theorem 4 gives no conclusion if one of its assumptions is false. This section f
 **The ideal cloak.** Let $`M=(\nabla\Xi)^{-1}`$ and $`J=\det\nabla\Xi>0`$. Write $`\nabla U=e+[\varphi]`$. Here $`e`$ is the strain, $`\varphi`$ is the rotation vector, and $`[\varphi]v=\varphi\times v`$. Define the energy and the density
 
 ```math
-Q(e,\varphi)=J\,\tilde W\big(\mathrm{sym}\,((e+[\varphi])M)\big),\qquad \rho=J\tilde\rho. \tag{8}
+Q(e,\varphi)=J\,\tilde W\big(\mathrm{sym}\,((e+[\varphi])M)\big),\qquad \rho=J\tilde\rho.\qquad\mathrm{(8)}
 ```
 
 A change of variables shows that $`U=\tilde U\circ\Xi`$ solves the equations with (8) if and only if $`\tilde U`$ solves the equations of the virtual body at the same frequency. This is true for each frequency, also for zero, and it is known (Brun, Guenneau and Movchan 2009; Norris and Shuvalov 2011). This material needs the external torque $`-\partial Q/\partial\varphi`$ per unit volume. Let $`K`$ be the matrix in $`Q(0,\varphi)=\tfrac12\varphi\cdot K\varphi`$, and let $`k`$ be its largest eigenvalue. Both depend on the point.
@@ -240,7 +240,7 @@ Parnell (2012) and Norris and Parnell (2012) make cloak materials with initial s
 3. Let $`\tilde W`$ be isotropic with shear modulus $`\mu>0`$ and $`3\lambda+2\mu>0`$. Let three concentric balls have the radii $`h<a<R`$. The virtual hole is inside the first ball, the cavity contains the second ball, and the cloak is inside the third ball, which is inside the outer surface of the body. Hold the body in a rigid rotation by a unit small angle, around each of three perpendicular axes in turn. In a free solid this needs no energy. Here, the sum of the three stored energies, which external loads must supply, is at least
 
 ```math
-\frac{5\pi}{6}\,\mu\,\frac{(a-h)^3(a+3h)}{R}. \tag{9}
+\frac{5\pi}{6}\,\mu\,\frac{(a-h)^3(a+3h)}{R}.\qquad\mathrm{(9)}
 ```
 
 *Proof.* Part 1 is the property of (8). Part 2 is Lemma 5. For part 3, let $`Y=\Xi^{-1}`$, $`M=\nabla Y=pI+N`$ and $`N=H+W`$ as in Proposition 1. Let $`\nu`$ be a unit vector, and let $`L`$ be a line in the direction $`\nu`$ at the distance $`r`$ from the centre, $`h<r<a`$. The part of $`L`$ in the ball of radius $`R`$ does not meet the virtual hole, and $`Y`$ is the identity at its two ends. So its image is a curve in the physical body, and this curve crosses the plane through the centre normal to $`\nu`$. The crossing point is not in the cavity, so its distance from the centre is at least $`a`$. The projection of the curve on this plane starts at distance $`r`$, reaches a distance of at least $`a`$, and returns. Its length is at least $`2(a-r)`$. The derivative of the projected curve is $`(I-\nu\nu^{\mathsf T})M\nu=(I-\nu\nu^{\mathsf T})N\nu`$. The part of $`L`$ has a length of at most $`2R`$, so the Cauchy–Schwarz inequality gives
@@ -270,7 +270,7 @@ Q_s(y)=\underset{z}{\mathrm{stat}}\,\big[a(y,z)-\tfrac12 s\,m(z)\big].
 **Lemma 6 (compound resonator).** Let $`0<s_1<\dots<s_N`$ and $`x\neq0`$. There are positive numbers $`m_1,\dots,m_N`$ and $`q_1,\dots,q_N`$ such that no $`q_j`$ is equal to an $`s_i`$ and
 
 ```math
-\chi(s)=\sum_{j=1}^N\frac{s\,m_jq_j}{q_j-s}\quad\text{has the value }x\text{ at each }s_i. \tag{10}
+\chi(s)=\sum_{j=1}^N\frac{s\,m_jq_j}{q_j-s}\quad\text{has the value }x\text{ at each }s_i.\qquad\mathrm{(10)}
 ```
 
 *Proof.* Select $`q_j`$ that alternate with the $`s_i`$: $`s_1<q_1<s_2<\dots<s_N<q_N`$ if $`x>0`$, and $`0<q_1<s_1<q_2<\dots<q_N<s_N`$ if $`x<0`$. Put $`f(s)=\prod_i(1-s/s_i)\big/\prod_j(1-s/q_j)`$ and $`\chi=x(1-f)`$. Then $`\chi(s_i)=x`$ and $`\chi(0)=0`$. The poles of $`f`$ are simple, and $`f`$ is bounded for $`s\to\infty`$. Immediately to the left of $`q_j`$, the number of negative factors in $`f`$ is $`j+(j-1)`$ if $`x>0`$ and $`2(j-1)`$ if $`x<0`$. So $`-xf`$ goes to $`+\infty`$ there in both cases. The partial fractions with $`\chi(0)=0`$ are therefore $`\chi(s)=\sum_j\gamma_j\big(\tfrac1{q_j-s}-\tfrac1{q_j}\big)`$ with $`\gamma_j>0`$. Put $`m_j=\gamma_j/q_j^2`$. ∎
@@ -304,7 +304,7 @@ so $`Q_{s_i}=Q`$ and $`Q_0=W_0`$. The internal parts can follow each rotation wi
 **Lemma 7 (energy at an exact frequency).** If the cloak is exact at $`s`$, then $`\rho=J\tilde\rho`$, and for each displacement field $`U`$ in $`H^1(B)`$
 
 ```math
-\int_B Q_s(U)\,dX=\int_B Q(U)\,dX. \tag{11}
+\int_B Q_s(U)\,dX=\int_B Q(U)\,dX.\qquad\mathrm{(11)}
 ```
 
 Here $`Q`$ is the energy (8) of the ideal cloak in the cloak, and the energy of the virtual body outside the cloak. The field $`U`$ does not have to be a solution. The two energies can be different at a point, but their totals are equal.
@@ -334,7 +334,7 @@ Because $`D_{ijkl}=D_{klij}`$, also $`D_{ijkl}=-D_{kjil}`$. So $`(\partial_jc)(\
 The right side does not depend on $`s`$. The solid is free, so as in the proof of part 3, at each point
 
 ```math
-Q_s(0,\omega)=-\sum_i\frac{s\,b_i\beta_i^2}{a_i(a_i-sb_i)},\qquad a_i>0,\ b_i\ge0. \tag{12}
+Q_s(0,\omega)=-\sum_i\frac{s\,b_i\beta_i^2}{a_i(a_i-sb_i)},\qquad a_i>0,\ b_i\ge0.\qquad\mathrm{(12)}
 ```
 
 Here $`a_i`$ and $`b_i`$ are the diagonal values of $`A`$ and $`B`$, and $`2\beta_iz_i`$ are the terms of $`a((0,\omega),z)`$ that are linear in $`z`$. For $`a_i=0`$ this coupling is zero, and there is no term in the sum. The function (12) is zero at $`s=0`$, and it decreases between two poles. It decreases strictly unless it is zero for all $`s`$.
@@ -372,7 +372,7 @@ A band is not possible exactly, but it is possible approximately. The cost is ro
 1. *Sufficient.* If at each point
 
 ```math
-j\ \ge\ \frac{k\,(1-\varepsilon^2)}{2\varepsilon}\Big(\frac1{s_1}-\frac1{s_2}\Big), \tag{13}
+j\ \ge\ \frac{k\,(1-\varepsilon^2)}{2\varepsilon}\Big(\frac1{s_1}-\frac1{s_2}\Big),\qquad\mathrm{(13)}
 ```
 
 there is a free solid with rotors with $`(1-\varepsilon)Q\le Q_s\le(1+\varepsilon)Q`$ for each $`s`$ in $`[s_1,s_2]`$.
@@ -433,7 +433,7 @@ Theorem 7, part 4, is for internal motions that are connected to the strain and 
 **Solids with internal masses.** At each point there are finitely many internal motions $`z`$. Put $`w=(U,\nabla U,z)`$. The stored energy per unit volume is $`\tfrac12w\cdot\mathsf Kw`$, and the kinetic energy is $`\tfrac12\dot w\cdot\mathsf M\dot w`$. The damping forces are $`\mathsf C\dot w`$, and the gyroscopic forces are $`\mathsf G\dot w`$. The matrices are real. $`\mathsf K,\mathsf M,\mathsf C`$ are symmetric and not negative, and $`\mathsf G`$ is antisymmetric. They are measurable in $`X`$, and $`\mathsf K+\mathsf M+\mathsf C`$ is positive for the vectors $`w=(0,0,z)`$ with $`z\neq0`$. For example, a mass on a spring that is attached to the displacement has the stored energy $`\tfrac12\kappa|z-U|^2`$. The mass of the displacement $`U`$ is part of $`\mathsf M`$. The solid is *free* if for each rigid field $`U=t+v\times X`$ there is a $`z`$ with $`\mathsf Kw=0`$ at each point. For motions with the factor $`e^{-i\omega t}`$ the forces are $`\mathsf D(\omega)w`$ with
 
 ```math
-\mathsf D(\omega)=\mathsf K-\omega^2\mathsf M-i\omega(\mathsf C+\mathsf G). \tag{14}
+\mathsf D(\omega)=\mathsf K-\omega^2\mathsf M-i\omega(\mathsf C+\mathsf G).\qquad\mathrm{(14)}
 ```
 
 The elimination of $`z`$ gives a matrix $`\mathsf R_\omega`$ for $`(U,\nabla U)`$, and $`R_\omega(U,\nabla U)=\tfrac12(U,\nabla U)^*\mathsf R_\omega(U,\nabla U)`$. For $`\omega=i\tau`$ with $`\tau>0`$, the block of $`\mathsf D`$ for $`z`$ has a positive real part. So the block is invertible for all but finitely many $`\omega`$, and $`\mathsf R_\omega`$ is a rational function of $`\omega`$. This effective solid has a density matrix that depends on the frequency, and a coupling between $`U`$ and $`\nabla U`$ (Milton and Willis 2007). A *resonance* at a point is a pole of $`R_\omega(0,\cdot)`$. The setting is that of Lemma 7 with $`\mathsf R_\omega`$ in place of $`Q_s`$ and $`\rho`$. Thus, at each exact $`\omega`$, $`\mathsf R_\omega`$ is bounded in the body. The block of $`\mathsf D`$ for $`z`$ can still be singular at such an $`\omega`$. Let $`x\neq0`$ be in its null space. Then $`\mathsf Cx=0`$, and the derivative $`x^*\mathsf D'x=-(x^*\mathsf Kx+\omega^2x^*\mathsf Mx)/\omega`$ is negative. So the pole is simple, and the terms of its residue cannot cancel. Because $`\mathsf R_\omega`$ is bounded, the forces on $`z`$ from $`U`$ and $`\nabla U`$ have no product with $`x`$. So a state $`w`$ exists for each $`U`$ and $`\nabla U`$ at almost every point.
@@ -480,7 +480,7 @@ So each row of $`N`$ satisfies the static equations of the virtual body, and it 
 **Remarks on Theorem 10.** *One frequency.* With internal masses, a resonance below the first exact frequency is not always necessary. The reason is that parts that are attached to the displacement can decrease the moment of inertia in a slow rotation. Let $`\mathsf C=\mathsf G=0`$, let the cloak be exact at $`\omega_1`$, and let almost no point have a pole of $`\mathsf R_\omega`$ in $`0<\omega<\omega_1`$. Then, for each rotation vector $`v`$,
 
 ```math
-I_0(v)\ \le\ I_c(v)-\frac{2}{\omega_1^2}\int_CQ(0,v)\,dX . \tag{15}
+I_0(v)\ \le\ I_c(v)-\frac{2}{\omega_1^2}\int_CQ(0,v)\,dX .\qquad\mathrm{(15)}
 ```
 
 Here $`I_c(v)=\int_C\rho_c|v\times X|^2dX`$, and $`I_0(v)=\int_Cg'(0)\,dX`$ is the moment of inertia of the physical cloak in a slow rotation, with $`g(s)=-2R_\omega(v\times X,[v])`$. *Proof.* By step 2, the effective operator is the operator of the ideal cloak. So step C of Lemma 7 is valid for the difference of the two complete forms, and
@@ -532,7 +532,7 @@ Solid 2 is an exact solution of the model, but it is not a usable design. The ma
 1. If the cloak is exact at $`\omega>0`$, then for each image field $`U`$
 
 ```math
-\int_C(\rho U+q)\,dX=\int_C\rho_cU\,dX,\qquad \int_C\big(X\times(\rho U+q)+S\big)dX=\int_C\Xi(X)\times\rho_cU\,dX. \tag{16}
+\int_C(\rho U+q)\,dX=\int_C\rho_cU\,dX,\qquad \int_C\big(X\times(\rho U+q)+S\big)dX=\int_C\Xi(X)\times\rho_cU\,dX.\qquad\mathrm{(16)}
 ```
 
 2. Let $`q=0`$ and $`S=0`$, with a bounded density $`\rho(X)`$, a number or a matrix, that does not depend on $`\omega`$. If the cloak is exact at infinitely many frequencies of a bounded interval, then $`\rho=\rho_cI`$ and $`\Xi`$ is the identity.
@@ -560,7 +560,7 @@ where $`T_n`$ is the traction of $`e_n`$ on $`\Gamma`$. By the Parseval equation
 *Local form for the solids of Theorem 10.* Here a statement is possible for each $`q`$. At each exact $`\omega`$ and almost every point, consider the state with $`U=0`$ and $`\nabla U=\mathrm{sym}(a\otimes b)`$. Its internal angular momentum $`S`$ does not depend on the choice of the state, because the forces $`\mathsf Dw`$ on $`z`$ are zero, and it obeys
 
 ```math
-\omega^2\,\mathrm{Re}\,S\cdot(a\times b)=Q(a\otimes b)-Q(b\otimes a). \tag{17}
+\omega^2\,\mathrm{Re}\,S\cdot(a\times b)=Q(a\otimes b)-Q(b\otimes a).\qquad\mathrm{(17)}
 ```
 
 *Proof.* Let $`w`$ be this state. By step 1 of Theorem 10, $`\mathsf Cw=0`$. Let $`w_v=(0,[v],z_v)`$ be the state of a rigid rotation around the point $`X`$, with $`\mathsf Kw_v=0`$. The product of $`w_v`$ with the forces $`\mathsf Dw`$ is $`v\cdot\partial R_\omega/\partial\varphi=-\omega^2S\cdot v`$, with $`S\cdot v=w_v\cdot(\mathsf M+\tfrac i\omega\mathsf G)w`$. This is the balance of the angular momentum around $`X`$. The skew part of $`a\otimes b`$ is $`[v]`$ with $`v=-\tfrac12a\times b`$. For a Hermitian form, the difference $`R_\omega(0,a\otimes b)-R_\omega(0,b\otimes a)`$ is two times the real part of $`v\cdot\partial R_\omega/\partial\varphi`$, which is $`\omega^2\,\mathrm{Re}\,S\cdot(a\times b)`$. Part 1 of Theorem 10 then gives (17). ∎ The right side of (17) does not depend on the microstructure. Under the conditions of part 3 of Theorem 10 on $`\Xi`$ and on the outer boundary of the cloak, it is not zero for some $`a,b`$ in an open part of the cloak. If the parts have no initial spin ($`\mathsf G=0`$) and the centre of mass of each cell is at $`X`$, then $`|S|\le r\,p`$. So $`p\ge|Q(a\otimes b)-Q(b\otimes a)|/(\omega^2r|a\times b|)`$ in this state: for $`r\to0`$ and a fixed strain, the internal motions increase without limit. With spinning wheels, $`|S|`$ is of the order $`\rho_c(r\Omega)(r\gamma)/\omega`$ for the gimbal angle $`\gamma`$. Then small cells are possible with a fixed rim speed and moderate displacements $`r\gamma`$, but the angle $`\gamma`$ increases as $`1/r`$. For materials with gradients or long-range forces and $`q\neq0`$, this is not shown.
