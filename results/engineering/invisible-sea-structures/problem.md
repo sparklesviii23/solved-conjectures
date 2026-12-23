@@ -8,4 +8,6 @@
 
 **Assumptions.** Linear, inviscid, one frequency, rigid fixed structures with volume, bounded horizontal extent, flat bed outside, fluid region with a Lipschitz boundary. Units: lengths in units of the water depth (rings) or of the depth of the centre (circle); $`K=\omega^2/g`$ in 1/length.
 
+**Two cases.** Invisible to waves from all directions (perfect cloak), and invisible to a wave from one direction. Both are treated.
+
 **Checks.** Two independent simulators for each geometry, energy identity, count of negative directions, published phases of Linton (2011), random structures. `./verify.sh`.

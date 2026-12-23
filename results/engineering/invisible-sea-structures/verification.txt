@@ -76,4 +76,32 @@ PASS the number of negative directions grows without limit only for K s > 1/8
   4 rings, outer radius 3.0: E = 1.63e-03, depths [4.    2.524 0.724 1.21 ] largest |sin(phase)| for all n: 7.2e-03 numerical error 1e-04
   6 rings, outer radius 4.0: E = 4.97e-04, depths [4.    3.605 0.728 1.25  1.002 0.98 ] largest |sin(phase)| for all n: 6.8e-03 numerical error 2e-04
 PASS optimised ring cloaks: small scattering, more than 10 times the numerical error
-VERIFY OK: 23 PASS, 0 FAIL
+== check_onedir.py 1
+PASS (10): (Lap^2 + 4k^2 d1^2) D_V0 phi = 0
+PASS determinant in Lemma 6 is k^3/8
+PASS Lemma 6: both relations for the third derivatives
+PASS (4b): the right side of (4) can be zero for all incident waves
+PASS (4b) has solutions with a body above a trench: thickness up to 0.120, trench up to 0.209
+== check_onedir.py 2
+PASS identity (7), post radius 0: largest difference 9.2e-11
+PASS second solver: energy balance and reciprocity: 1.3e-09, 4.7e-09, amplitude 0.66
+PASS two solvers agree: difference 6.2e-09 of 0.66
+PASS identity (7), post radius 0.3: largest difference 9.2e-11
+PASS second solver: energy balance and reciprocity: 1.2e-10, 6.7e-09, amplitude 0.98
+== check_onedir.py 3
+PASS beds (10) do not scatter at first order: 2.8e-09
+PASS formula (16) for Q: -4.01115 and -4.01115
+PASS 90 degree wave = eps^2 Q(eta_0), and Q has both signs: field 0.116 -0.668, formula 0.115 -0.668
+  t 0.50000000  side -1.698e-05
+  t 0.52000000  side 2.368e-05  others 1.9e-05
+  t 0.50835192  side -2.726e-07  others 2.1e-07
+  t 0.50848449  side -4.277e-09  others 3.3e-09
+  t 0.50848660  side 7.967e-13  others 6.2e-13
+  t 0.50848660  side 4.530e-16  others 6.0e-15
+PASS iteration of Theorem 5 converges to an invisible bed: far field 6.0e-15, height -0.032 to 0.029
+== check_onedir.py 4
+PASS the same bed with all heights times 1.01 is not invisible: amplitude 3.9e-05
+PASS uneven bed, wave from 0 and 180 degrees: amplitude 2.1e-09 and 2.1e-09; other directions 0.058 (45), 0.145 (90)
+== check_onedir.py 5
+PASS post and bed, wave from 0 and 180 degrees: amplitude 5.5e-07 and 5.6e-07; other directions 0.371 (45), 1.054 (90); post alone 0.094
+VERIFY OK: 40 PASS, 0 FAIL

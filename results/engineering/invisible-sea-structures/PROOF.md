@@ -6,7 +6,8 @@ Statements, proofs and limits. `README.md` has the short version, and `paper.pdf
 
 A fixed body in the sea scatters surface waves. A *perfect cloak* is a structure around the body, made of other fixed bodies or of a changed seabed, such that no scattered wave goes to infinity. Porter and Newman (2014) and Newman (2014) found designs by optimisation that scatter only a very small part of the energy, down to about $`10^{-9}`$ to $`10^{-10}`$ in their units. The first paper says that this is strong evidence that perfect cloaks exist. The second speaks of tentative evidence and names a proof for or against as a goal. McIver (2014) proved that a perfect cloak is not possible for structures with the John condition, and states that the general question remains open. This text gives the following answer.
 
-- No structure with an ordinary outer edge is invisible from all directions (Theorem 2). This includes the cloaks made of an annular seabed and of rings of cylinders. The published numbers agree with this, because they are small and not zero. The conclusion that they show perfect cloaks for all directions does not. For an axisymmetric design, one direction is the same as all directions. For a ring of separate cylinders, one single direction stays open.
+- *One direction: yes.* In water of finite depth there is an uneven seabed that is exactly invisible to a wave from one direction (and from the opposite one). Such a bed can also hide a thin post or another thin body completely from this wave (Theorem 5).
+- *All directions: no.* No structure with an ordinary outer edge is invisible from all directions (Theorem 2). This includes the cloaks made of an annular seabed and of rings of cylinders. The published numbers agree with this, because they are small and not zero. The conclusion that they show perfect cloaks for all directions does not. For an axisymmetric design, one direction is the same as all directions. So exact invisibility from one direction needs a design that is not axisymmetric.
 - A structure that only removes fluid, or only adds fluid, is invisible to at most a finite number of independent waves (Theorem 1). For a dug bed the bound is explicit: if the outline of the dug part encloses an area (holes included) below 0.46 square wavelengths, the bed is not invisible to any wave.
 - Exact invisibility to the cylindrical waves of one angular mode ($`e^{in\theta}`$ and $`e^{-in\theta}`$) exists for circular pits (Theorem 3).
 - In two dimensions there are only two incident waves, and exact invisibility is possible. A submerged circular cylinder in deep water has it, at each frequency with $`\omega^2s/g>1/8`$ ($`s`$ is the depth of the centre), for an infinite sequence of radii (Theorem 4).
@@ -89,16 +90,16 @@ Let $`\hat P=\mathbb R^d\setminus E`$ be the footprint of the structure with its
 \dim\mathcal T\le N(K)+N_b,\qquad\mathrm{(5)}
 ```
 
-where $`N_b< \infty`$ is the largest dimension of a space of incident waves on which $`b\le0`$. If no body touches the surface, $`N_b=0`$. In particular, a fully submerged structure is invisible from at most $`N(K)`$ directions.
+where $`N_b< \infty`$ is the largest dimension of a space of incident waves on which $`b\le0`$. If no body touches the surface, $`N_b=0`$. In particular, a fully submerged structure that only removes fluid is invisible from at most $`N(K)`$ directions.
 
 (b) Let the structure be fully submerged, only remove fluid, and be below the level $`z=-t`$, $`0< t\le h`$. Then $`\dim\mathcal T`$ is at most the number of Neumann eigenvalues of $`-\Delta`$ in $`\hat P`$ below $`k_t^2`$, where $`k_t\tanh k_tt=K`$ (for $`\hat P`$ with a Lipschitz boundary).
 
 (c) Let the structure only add fluid ($`D_+=\emptyset`$, dug bed). Then $`\dim\mathcal T`$ is at most the number of Dirichlet eigenvalues of $`-\Delta`$ in $`\hat P`$ below $`k_0^2`$ (on the functions in $`H^1(\mathbb R^d)`$ that are zero in $`E`$). In particular, for $`d=2`$ a dug bed with the area $`|\hat P|\le\pi j_{0,1}^2/k_0^2=0.460\,\lambda^2`$ ($`\lambda=2\pi/k_0`$ is the wavelength), and for $`d=1`$ a dug bed with the full width $`\le\lambda/2`$ from the first to the last dug point, is not transparent to any wave. The depth has no influence on this.
 
-*Proof of (a).* Choose $`w`$ as a linear function of $`U\in\mathcal T`$. Let $`\mathcal T_1`$ be a subspace of $`\mathcal T`$ of finite dimension $`m`$. The form $`b`$ on $`\mathcal T_1`$ is positive definite on a subspace of dimension at least $`m-N_b`$. There $`a(w)=-b(U)<0`$ for $`U\ne0`$. So $`U\mapsto w`$ is injective on this subspace, $`a`$ is negative definite on the image, and $`m-N_b\le N(K)`$. If $`F_b=\emptyset`$, then $`b(U)=\int_{D_+}|\nabla U|^2>0`$ for $`U\neq0`$, since $`U`$ is analytic and not constant. In general, let $`\mathcal N`$ be the neighbourhood of $`\overline{F_b}`$ in which $`D_+`$ is a Lipschitz set. The trace inequality $`K\int_{F_b}|U|^2\le\frac12\int_{D_+\cap\mathcal N}|\nabla U|^2+C\int_{D_+\cap\mathcal N}|U|^2`$ and the compact embedding of $`H^1(D_+\cap\mathcal N)`$ in $`L^2`$ give
+*Proof of (a).* Choose $`w`$ as a linear function of $`U\in\mathcal T`$. Let $`\mathcal T_1`$ be a subspace of $`\mathcal T`$ of finite dimension $`m`$. The form $`b`$ on $`\mathcal T_1`$ is positive definite on a subspace of dimension at least $`m-N_b`$. There $`a(w)=-b(U)<0`$ for $`U\ne0`$. So $`U\mapsto w`$ is injective on this subspace, $`a`$ is negative definite on the image, and $`m-N_b\le N(K)`$. If $`F_b=\emptyset`$, then $`b(U)=\int_{D_+}|\nabla U|^2>0`$ for $`U\neq0`$, since $`U`$ is analytic and not constant. In general, let $`\mathcal N`$ be a neighbourhood of $`\overline{F_b}`$ such that $`D_+\cap\mathcal N`$ is a Lipschitz set (section 2). Let $`\delta'>0`$. The trace inequality $`K\int_{F_b}|U|^2\le\frac{\delta'}2\int_{D_+\cap\mathcal N}|\nabla U|^2+C\int_{D_+\cap\mathcal N}|U|^2`$ and the compact embedding of $`H^1(D_+\cap\mathcal N)`$ in $`L^2`$ give
 
 ```math
-b(U)\ge\tfrac14\int_{D_+}|\nabla U|^2\quad\text{if }U\text{ satisfies a finite number of linear conditions.}\qquad\mathrm{(4a)}
+b(U)\ge(1-\delta')\int_{D_+}|\nabla U|^2\quad\text{if }U\text{ satisfies a finite number of linear conditions.}\qquad\mathrm{(4a)}
 ```
 
 So $`N_b< \infty`$. Plane waves from different directions are linearly independent.
@@ -113,37 +114,37 @@ a_S(w)=-\int_{D_-}|\nabla u|^2 .
 
 The right side is negative for $`U\ne0`$. If it is zero, $`u`$ is constant in $`D_-`$ and by unique continuation in $`\Omega`$. Then $`\partial_zu=Ku`$ gives $`u=0`$ and $`w=-U`$, but $`w_0=0`$ in $`E`$, so $`U=0`$. So $`U\mapsto w|_S`$ is injective on $`\mathcal T`$ and $`a_S`$ is negative definite on the image. Expand $`w`$ in the vertical eigenfunctions of $`S`$: $`a_S(w)`$ is a positive multiple of $`\int|\nabla w_0|^2-k_0^2|w_0|^2dx`$ plus a part that is not negative. $`w_0`$ is zero in $`E`$. So the dimension is at most the number of Dirichlet eigenvalues of $`\hat P`$ below $`k_0^2`$. The Faber-Krahn inequality gives the last statement. $`\blacksquare`$
 
-*Remarks.* The area in (c) is $`|\hat P|`$ and not the dug area. A narrow and deep ring moat can have a small dug area and be transparent to the waves of one angular mode (section 7). (0) The number $`N_b`$ is necessary. A vertical circular cylinder of radius $`a_0`$ from the surface to the bed is transparent to $`H=J_n(k_0r)e^{in\theta}`$ if $`J_n'(k_0a_0)=0`$, with $`w=0`$. For one plane wave and structures with the John condition, McIver's result (no transparency) is stronger than (5). (i) If $`u`$ belongs to the direction $`\theta`$, then $`\bar u`$ belongs to the opposite direction. So the invisible directions come in opposite pairs. (ii) A structure with $`m`$-fold rotational symmetry that is invisible from one direction is invisible from $`m`$ directions. So for a structure that only removes fluid, $`N(K)+N_b\ge m`$ is necessary. (iii) The bound (c) is not far from the truth: in the numerical examples a very deep circular pit in shallow water is transparent to the modes $`n=1,2`$ for $`k_0R`$ only 6% to 9% above the zero $`j_{n,1}`$ of $`J_n`$ (section 7).
+*Remarks.* The area in (c) is $`|\hat P|`$ and not the dug area. A narrow and deep ring moat can have a small dug area and be transparent to the waves of one angular mode (section 8). (0) The number $`N_b`$ is necessary. A vertical circular cylinder of radius $`a_0`$ from the surface to the bed is transparent to $`H=J_n(k_0r)e^{in\theta}`$ if $`J_n'(k_0a_0)=0`$, with $`w=0`$. For one plane wave and structures with the John condition, McIver's result (no transparency) is stronger than (5). (i) If $`u`$ belongs to the direction $`\theta`$, then $`\bar u`$ belongs to the opposite direction. So the invisible directions come in opposite pairs. (ii) A structure with $`m`$-fold rotational symmetry that is invisible from one direction is invisible from $`m`$ directions. So for a structure that only removes fluid, $`N(K)+N_b\ge m`$ is necessary. (iii) The bound (c) is not far from the truth: in the numerical examples a very deep circular pit in shallow water is transparent to the modes $`n=1,2`$ for $`k_0R`$ only 6% to 9% above the zero $`j_{n,1}`$ of $`J_n`$ (section 8).
 
 ## 5. No perfect cloak
 
 An *opening* is an open set $`M\subset\mathbb R^2`$ such that $`M\times(-h-\eta,-h+\eta)\subset\Omega`$ for an $`\eta>0`$. A point $`x_0`$ of the outer edge $`\partial E`$ is *one-signed* if there is a ball $`B=B_\rho(x_0)`$ with one of these properties:
 
-1. $`D_-`$ has no part over $`B`$, and $`D_+`$ has (*only removed fluid*).
+1. $`D_+`$ has a part over $`B`$, and it dominates $`D_-`$ there: for a number $`\delta\in(0,1]`$, for $`f=Z^2`$ and $`f=Z'^2`$ and for almost all $`x\in B`$, the integral of $`f`$ over the points of $`D_-`$ above or below $`x`$ is at most $`(1-\delta)`$ times the same integral for $`D_+`$ (*removed fluid dominates*). This includes the case that $`D_-`$ has no part over $`B`$ (*only removed fluid*).
 2. $`D_+`$ has no part over $`B`$, and $`B`$ contains an opening (*only added fluid*).
 
 "Over $`B`$" means in $`B\times\mathbb R`$.
 
 **Theorem 2.** Let $`d=2`$ and let the outer edge have a one-signed point. Then the structure is not transparent to all plane waves. It is transparent to plane waves from at most a finite number of directions.
 
-So a perfect cloak would have to add and remove fluid at *each* point of its outer edge, at each scale (or have an outer edge that is only a tunnel below an intact bed). Each structure for which the outer edge has an ordinary part (a raised bed, a dug bed, a body over a flat bed) is excluded, for all shapes and combinations inside. The bed can be smooth at the edge.
+So a perfect cloak would have to add and remove fluid at *each* point of its outer edge, at each scale (or have an outer edge that is only a tunnel below an intact bed). Each structure for which the outer edge has an ordinary part (a raised bed, a dug bed, a body over a flat bed) is excluded, for all shapes and combinations inside. The bed can be smooth at the edge. Property 1 also covers a body above a trench, if at each $`x\in B`$ the depth of the trench is at most $`1-\delta`$ times the thickness of the body at the same $`x`$ (its total length in the vertical direction): $`Z^2`$ and $`Z'^2`$ increase with the distance from the level $`z=-h`$, so the integral over the trench is at most $`1-\delta`$ times the integral over the body.
 
-**Corollary.** (a) An axisymmetric structure with a one-signed outer edge is not transparent to any plane wave. (b) Take a family of structures with parameters in a compact set (for example seabeds with a fixed finite number of bounded shape parameters). Let near members be related by bi-Lipschitz maps that act in a bounded region and tend to the identity, and let each member have a one-signed point. If no member supports trapped waves, the scattering cross-section, averaged over the directions, has a positive minimum on the family.
+**Corollary.** (a) An axisymmetric structure with a one-signed outer edge is not transparent to any plane wave. (b) Take a family of structures with parameters in a compact set (for example seabeds with a fixed finite number of bounded shape parameters). Let near members be related by bi-Lipschitz maps that act in a bounded region, map the free surface to the free surface, and tend to the identity together with their first derivatives (in $`W^{1,\infty}`$), and let each member have a one-signed point. If no member supports trapped waves, the scattering cross-section, averaged over the directions, has a positive minimum on the family.
 
 *Proof of Theorem 2.* Assume first that $`\mathcal T`$ contains all plane waves, so it contains all finite sums of them.
 
-*Test waves.* Let $`Q_2`$ be the union of $`P\setminus B`$ and of the bounded components of $`\mathbb R^2\setminus(P\setminus B)`$. $`B\cup E`$ is connected and does not meet $`P\setminus B`$, so $`B\cap Q_2=\emptyset`$. Let $`Q_1\subset B`$ be a small closed disc with centre $`x_1`$ that is contained in an opening (case 2), or such that $`D_+`$ has a part over it (case 1). Then $`\mathbb R^2\setminus(Q_1\cup Q_2)`$ is connected. Let $`\mathcal G`$ be the space of functions that are $`\sum_{m< M}c_mJ_m(k_0|x-x_1|)e^{im\theta}`$ near $`Q_1`$ and 0 near $`Q_2`$. Its dimension is $`M`$. By Runge's theorem for the Helmholtz equation, for each $`\varepsilon>0`$ there is a linear map $`G\mapsto H`$ from $`\mathcal G`$ to the finite sums of plane waves with $`\|H-G\|_{C^1(Q_1\cup Q_2)}\le\varepsilon\|G\|`$. Let $`U=HZ`$ and let $`w`$ depend linearly on $`U`$. In the following $`c`$, $`C`$ do not depend on $`\varepsilon`$; $`c`$ can depend on $`M`$.
+*Test waves.* Let $`Q_2`$ be the union of $`P\setminus B`$ and of the bounded components of $`\mathbb R^2\setminus(P\setminus B)`$. $`B\cup E`$ is connected and does not meet $`P\setminus B`$, so $`B\cap Q_2=\emptyset`$. Let $`Q_1\subset B`$ be a small closed disc with centre $`x_1`$ that is contained in an opening (case 2), or such that $`D_+`$ has a part over it (case 1). Then $`\mathbb R^2\setminus(Q_1\cup Q_2)`$ is connected. Let $`\mathcal G`$ be the space of functions that are $`\sum_{m< M}c_mJ_m(k_0|x-x_1|)e^{im\theta}`$ near $`Q_1`$ and 0 near $`Q_2`$. Its dimension is $`M`$. By Runge's theorem for the Helmholtz equation, for each $`\varepsilon>0`$ there is a linear map $`G\mapsto H`$ from $`\mathcal G`$ to the finite sums of plane waves with $`\|H-G\|_{C^1(Q_1\cup Q_2)}\le\varepsilon\|G\|`$. Let $`U=HZ`$ and let $`w`$ depend linearly on $`U`$. In the following $`c`$, $`C`$ do not depend on $`\varepsilon`$; they can depend on $`M`$.
 
-*Case 1: over $`B`$ the structure only removes fluid.* Then $`D_-`$ is over $`Q_2`$, and (4) gives
+*Case 1: over $`B`$ the removed fluid dominates.* The part of $`D_-`$ that is not over $`B`$ is over $`Q_2`$. We have $`|\nabla U|^2=|\nabla H|^2Z^2+|H|^2Z'^2`$, so property 1 gives $`\int_{D_-\cap(B\times\mathbb R)}|\nabla U|^2\le(1-\delta)\int_{D_+\cap(B\times\mathbb R)}|\nabla U|^2`$. Then (4) gives
 
 ```math
-a(w)\le-b(U)+C\varepsilon^2\|G\|^2 .
+a(w)\le-b(U)+(1-\delta)\int_{D_+\cap(B\times\mathbb R)}|\nabla U|^2+C\varepsilon^2\|G\|^2 .
 ```
 
-By (4a) there is a finite number $`N_1`$, independent of $`M`$ and $`\varepsilon`$, such that $`b(U)\ge\frac14\int_{D_+}|\nabla U|^2`$ if $`U`$ satisfies $`N_1`$ linear conditions. By Lemma 3, $`a(w)\ge0`$ if $`w`$ satisfies a finite number $`N'`$ of linear conditions. Let $`M>N_1+N'`$. Then there is a $`G\ne0`$ for which all conditions are satisfied. The gradient of $`GZ`$ is not zero on an open set, so
+By (4a) with $`\delta'=\delta/2`$ there is a finite number $`N_1`$, independent of $`M`$ and $`\varepsilon`$, such that $`b(U)\ge(1-\frac\delta2)\int_{D_+}|\nabla U|^2`$ if $`U`$ satisfies $`N_1`$ linear conditions. By Lemma 3, $`a(w)\ge0`$ if $`w`$ satisfies a finite number $`N'`$ of linear conditions. Let $`M>N_1+N'`$. Then there is a $`G\ne0`$ for which all conditions are satisfied. The gradient of $`GZ`$ is not zero on an open set, so
 
 ```math
-0\le a(w)\le-\tfrac14\int_{D_+\cap(Q_1\times\mathbb R)}|\nabla U|^2+C\varepsilon^2\|G\|^2\le-(c-C\varepsilon)\|G\|^2
+0\le a(w)\le-\tfrac\delta2\int_{D_+\cap(Q_1\times\mathbb R)}|\nabla U|^2+C\varepsilon^2\|G\|^2\le-(c-C\varepsilon)\|G\|^2
 ```
 
 with $`c>0`$ that depends on $`M`$ but not on $`\varepsilon`$. For small $`\varepsilon`$ this is a contradiction.
@@ -165,6 +166,14 @@ Over $`Q_2`$, $`|U|+|\nabla U|\le C\varepsilon\|G\|`$. The part of $`\Gamma`$ ab
 *Finite number of directions.* The far field for a plane wave is a real-analytic function of its direction. (If there are trapped waves at this frequency, a solution still exists, because an incident wave is orthogonal to them, and trapped waves have no far field.) If it is zero for infinitely many directions, it is zero for all, and this was excluded. $`\blacksquare`$
 
 *Proof of the corollary.* (a) By symmetry, one direction gives all. (b) Without trapped waves the scattering problem has a unique solution, and the averaged cross-section is a continuous function of the parameters: the maps carry the forms to one fixed domain, where the coefficients depend continuously on the parameters. By Theorem 2 it is not zero. $`\blacksquare`$
+
+*Why the edge needs a condition.* Let $`T_1(x)`$ be the integral of $`Z^2`$ over the points of $`D_+`$ above or below $`x`$ minus the same integral for $`D_-`$, and let $`T_2(x)`$ be the same with $`Z'^2`$. If no body touches the surface, the right side of (4) is $`-\int(T_1|\nabla H|^2+T_2|H|^2)dx`$. Since $`|\nabla H|^2=(\frac12\Delta+k_0^2)|H|^2`$, this is zero for *all* incident waves if
+
+```math
+T_2=-(\tfrac12\Delta+k_0^2)\,T_1 .\qquad\mathrm{(4b)}
+```
+
+A body above a trench has three free functions: the thickness of the body, its height, and the depth of the trench. Structures with (4b) exist. In a computed example ($`h=k_0=1`$, radius 6), the lower side of the body is flat at the height 0.5 above the bed, the trench is up to 0.21 deep, the body is up to 0.12 thick, and both become zero at the edge. For such a structure (4) says only that $`a(w)=0`$, and the method of this section gives no contradiction. Its edge adds and removes fluid at each point, and the removed fluid does not dominate.
 
 ## 6. Structures that are exactly invisible to some waves
 
@@ -234,11 +243,269 @@ At infinity $`\varphi=O(1/r)`$, and there is no contribution. So $`0\le\int\nabl
 
 with the path below the pole. They satisfy the surface condition. The second part also contains only powers of $`q`$. On the circle, $`1/\bar q^{\,m}=q^m/a^{2m}`$. So the condition $`\partial_n(U+\sum\alpha_m\varphi_m)=0`$ is a linear system $`\alpha_m-\sum_jM_{mj}\alpha_j=\beta_m`$, one equation for each power of $`q`$. In suitable weights $`M`$ is compact because $`a< s`$. For $`x<0`$ the path can be moved to the lower half-plane, away from the pole. So all $`\varphi_m`$ radiate only to $`x\to+\infty`$. A solution of the homogeneous system has no wave at $`-\infty`$, by energy conservation none at $`+\infty`$, and is zero because there are no trapped waves. So the system has a solution, it is the scattering solution, and it has no wave at $`-\infty`$. $`\blacksquare`$
 
-*Remarks.* (i) In the shoal case the trapped waves are a possibility that the proof does not exclude. In the numerical examples (section 7) they do not occur: the phase shift passes the value $`\pi`$ with a non-zero and finite rate. For $`Ks\le1/8`$ nothing is claimed; in the numerical examples the phase of the circle then stays small. (ii) Theorem 4 does not contradict Theorem 2. In two dimensions $`\mathcal T`$ has at most two dimensions. (iii) By Theorem 1, an invisible circle must have $`N(K)\ge2`$.
+*Remarks.* (i) In the shoal case the trapped waves are a possibility that the proof does not exclude. In the numerical examples (section 8) they do not occur: the phase shift passes the value $`\pi`$ with a non-zero and finite rate. For $`Ks\le1/8`$ nothing is claimed; in the numerical examples the phase of the circle then stays small. (ii) Theorem 4 does not contradict Theorem 2. In two dimensions $`\mathcal T`$ has at most two dimensions. (iii) By Theorem 1, an invisible circle must have $`N(K)\ge2`$.
 
-## 7. Numerical examples
+## 7. Invisible from one direction
 
-The scripts use two independent methods for rings (mode matching; finite elements) and two for the circle (Ursell's multipoles; a boundary integral equation). The numbers are examples. The proofs do not use them. Full output: `verification.txt`.
+This section answers the question for one plane wave in three dimensions. The answer is yes. The structure is an uneven seabed, and a thin body can stand in the middle of it. Let $`d=2`$, $`0< h< \infty`$ and $`x=(x_1,x_2)`$.
+
+**Theorem 5.** Let $`K>0`$, let $`n\ge5`$ be an integer and let $`\eta_{max}>0`$.
+
+(a) There is a bed $`z=-h+\eta(x)`$ with $`\eta\in C^n(\mathbb R^2)`$, $`|\eta|\le\eta_{max}`$, $`\eta\ne0`$ and $`\eta=0`$ for large $`|x|`$, that is transparent to the plane wave $`e^{ik_0x_1}Z(z)`$.
+
+(b) Let $`r_1>0`$ and $`0< t< h`$. There is an $`a_0>0`$, which depends on $`K,h,n,\eta_{max},r_1,t`$, with the following property. Let $`B`$ be a body in $`|x|\le a_0`$ that is symmetric with respect to the planes $`x_1=0`$ and $`x_2=0`$. $`B`$ is a vertical circular post from the bed to the surface, or $`B`$ is below the level $`z=-t`$ and $`S\setminus B`$ is connected with a Lipschitz boundary. Then there is a bed as in (a), flat for $`|x|< r_1`$, such that the body and the bed together are transparent to $`e^{ik_0x_1}Z(z)`$.
+
+In both cases $`\eta`$ is even in $`x_1`$ and in $`x_2`$, and the structure is also transparent to the opposite wave $`e^{-ik_0x_1}Z(z)`$. It is transparent to plane waves from at most a finite number of directions.
+
+*Idea.* A low bed scatters in proportion to its height. For one incident wave there are many bed shapes for which this first-order scattering is zero in all directions. The rest is of second order, and a small correction of the bed must remove it. This is possible for all outgoing directions together, with one exception: a correction has no first-order influence on the wave that leaves at 90° to the incident wave. This one number is made zero in a different way. It is positive for one bed shape and negative for another one, so it is zero for a shape between them. A thin body is one more small disturbance, and the same argument removes its waves.
+
+### 7.1 An exact identity
+
+Let $`u`$ satisfy (1) over the bed $`z=-h+\eta(x)`$. Let $`v(x)=u(x,-h+\eta(x))`$ be the value on the bed, and
+
+```math
+m=\frac{\sinh k_0\eta}{k_0},\qquad p(x)=\int_{-h+\eta}^0u\,Z\,dz+m\,v .
+```
+
+Then
+
+```math
+\Delta p+k_0^2p=\nabla\cdot(m\nabla v).\qquad\mathrm{(7)}
+```
+
+*Proof.* Let $`q=\int_{-h+\eta}^0uZ\,dz`$. Differentiate two times, use $`\Delta_xu=-\partial_z^2u`$ and integrate by parts in $`z`$. The terms at $`z=0`$ cancel because $`Z'(0)=KZ(0)`$. The terms with the flux on the bed cancel because $`\partial_zu=\nabla\eta\cdot\nabla_xu`$ there. The rest is $`\Delta q+k_0^2q=-Z'v-\nabla\cdot(Zv\nabla\eta)`$ with $`Z`$, $`Z'`$ at $`z=-h+\eta`$. There $`Z\nabla\eta=\cosh(k_0\eta)\nabla\eta=\nabla m`$ and $`Z'=k_0\sinh k_0\eta=k_0^2m`$. So $`\Delta q+k_0^2q=-k_0^2mv-\nabla\cdot(v\nabla m)`$. Add $`(\Delta+k_0^2)(mv)`$. $`\blacksquare`$
+
+Where the bed is flat, $`p=\int_{-h}^0uZ\,dz`$. We use $`m`$ in place of $`\eta`$ to describe the bed.
+
+Let $`\mathcal A=\{r_1< |x|< R\}`$, let $`m=0`$ outside $`\mathcal A`$, and let the body (if there is one) be in $`|x|< r_1`$. In case (a) there is no body, and $`r_1>0`$ is arbitrary. Let $`H`$ be the incident wave and $`P=p-H\int Z^2dz`$. An *entire solution* is a solution of $`\Delta\varphi+k_0^2\varphi=0`$ in $`\mathbb R^2`$. Green's formula in $`r_1< |x|< r`$ and (7) give, for each entire solution $`\varphi`$ and each $`r>R`$,
+
+```math
+\int_{|x|=r}(P\,\partial_r\varphi-\varphi\,\partial_rP)\,ds=\int m\nabla v\cdot\nabla\varphi\,dx+e(\varphi),\qquad e(\varphi)=\int_{|x|=r_1}(p\,\partial_r\varphi-\varphi\,\partial_rp)\,ds .\qquad\mathrm{(8)}
+```
+
+If there is no body, $`p`$ solves the Helmholtz equation in $`|x|< r_1`$ and $`e(\varphi)=0`$.
+
+### 7.2 Real fields
+
+The body and the bed are even in $`x_1`$ and $`x_2`$. Use the two real waves $`H_1=\cos k_0x_1`$ and $`H_2=\sin k_0x_1`$. The *standing field* $`u_j=H_jZ+w_j`$ is the solution of (1) for which the propagating part of $`w_j`$ in $`|x|>R`$ is a sum of the terms $`Y_l(k_0r)\cos l\theta`$ and $`Y_l(k_0r)\sin l\theta`$, $`l=0,1,\dots`$, without $`J_l`$. The rest of $`w_j`$ is a sum of local modes. Lemma 8 gives existence and uniqueness. So $`u_1,u_2`$ are real, $`u_1`$ is even in $`x_1`$ and $`x_2`$, and $`u_2`$ is odd in $`x_1`$ and even in $`x_2`$. Let $`V=(v_1,v_2)`$ be their values on the bed and $`V_0=(H_1,H_2)`$.
+
+Let $`\Phi`$ be the space of pairs $`\varphi=(\varphi_1,\varphi_2)`$ of real entire solutions with the same symmetries as $`(u_1,u_2)`$. Let
+
+```math
+D_V\varphi=\nabla v_1\cdot\nabla\varphi_1+\nabla v_2\cdot\nabla\varphi_2,\qquad e(\varphi)=e_1(\varphi_1)+e_2(\varphi_2),
+```
+
+where $`e_j`$ is $`e`$ from (8) for the field $`u_j`$.
+
+*Condition.* The structure is transparent to $`e^{\pm ik_0x_1}Z`$ if
+
+```math
+\int m\,D_V\varphi\,dx+e(\varphi)=0\quad\text{for all }\varphi\in\Phi .\qquad\mathrm{(9)}
+```
+
+*Proof.* The right side of (8) is zero for $`u_1`$ and $`u_2`$ and for all entire $`\varphi`$ (parts of $`\varphi`$ with another symmetry give zero). Take $`\varphi=J_l(k_0r)\cos l\theta`$ and $`J_l(k_0r)\sin l\theta`$. The Wronskian of $`J_l`$ and $`Y_l`$ is not zero, so all coefficients of $`Y_l`$ in $`P_1`$ and $`P_2`$ are zero. So $`u_1\pm iu_2`$ solves the scattering problem for $`e^{\pm ik_0x_1}Z`$, and its scattered wave has no propagating part for $`|x|>R`$. $`\blacksquare`$
+
+### 7.3 First order
+
+Let $`\mathcal L=\Delta^2+4k_0^2\partial_1^2`$.
+
+*Beds without first-order scattering.* For each $`\varphi\in\Phi`$, $`\mathcal L(D_{V_0}\varphi)=0`$. So for each $`\Theta\in C_c^\infty(\mathcal A)`$
+
+```math
+\int m\,D_{V_0}\varphi\,dx=0\quad\text{for all }\varphi\in\Phi,\qquad\text{if }m=\mathcal L\Theta .\qquad\mathrm{(10)}
+```
+
+*Proof.* $`D_{V_0}\varphi=k_0(-\sin k_0x_1\,\partial_1\varphi_1+\cos k_0x_1\,\partial_1\varphi_2)`$. This is a sum of terms $`e^{\pm ik_0x_1}f`$ with $`\Delta f+k_0^2f=0`$. Such a term satisfies $`(\Delta\mp2ik_0\partial_1)(e^{\pm ik_0x_1}f)=0`$, and $`\mathcal L=(\Delta-2ik_0\partial_1)(\Delta+2ik_0\partial_1)`$. $`\blacksquare`$
+
+*The exception.* Let $`\varphi_1,\varphi_2`$ be real solutions of the Helmholtz equation in $`\mathcal A`$ with the symmetries of $`\Phi`$. If $`D_{V_0}\varphi=0`$ in $`\mathcal A`$, then
+
+```math
+\varphi=(C\cos k_0x_2,\;0)\quad\text{with a constant }C .\qquad\mathrm{(11)}
+```
+
+*Proof.* Let $`G+i\gamma=e^{-ik_0x_1}(\partial_1\varphi_1+i\,\partial_1\varphi_2)`$ with $`G,\gamma`$ real. Then $`k_0\gamma=D_{V_0}\varphi=0`$. From $`\Delta(G+i\gamma)+2ik_0\partial_1(G+i\gamma)=0`$ it follows that $`\Delta G=0`$ and $`\partial_1G=0`$. $`\mathcal A`$ is connected and $`G`$ is analytic, so $`G=A+A'x_2`$ in $`\mathcal A`$. By the symmetries $`G`$ is odd in $`x_1`$. So $`G=0`$, and $`\varphi_1`$, $`\varphi_2`$ depend only on $`x_2`$. The symmetries give (11). $`\blacksquare`$
+
+In words: all outgoing directions can be corrected at first order, except the direction at 90° to the incident wave. Let $`c=(\cos k_0x_2,0)\in\Phi`$. Note that $`\nabla H_1\cdot\nabla\cos k_0x_2=0`$.
+
+### 7.4 The main estimate
+
+Let $`\rho(x)`$ be the distance of $`x\in\mathcal A`$ to $`\partial\mathcal A`$. Let $`Y`$ be the space of functions $`\kappa`$ that are even in $`x_1`$ and $`x_2`$, zero outside $`\mathcal A`$, and have a finite norm
+
+```math
+\|\kappa\|_Y=\max_{|\gamma|\le n+1}\ \sup_{\mathcal A}\ \rho^{|\gamma|-n-2}\,|\partial^\gamma\kappa| .
+```
+
+The unit ball of $`Y`$ is bounded in $`C^{n+1}(\mathbb R^2)`$. Let $`\mathcal K`$ be its closure in $`C^n`$. $`\mathcal K`$ is convex, symmetric and compact in $`C^n`$. For a function $`g`$ let $`\|g\|_*=\sup_{\kappa\in\mathcal K}\int\kappa g\,dx`$. For $`\varphi\in\Phi`$ let
+
+```math
+N(\varphi)=\sup_{\mathcal A}\rho^{M}\sum_{j=1,2}\big(|\varphi_j|+|\nabla\varphi_j|+|\nabla^2\varphi_j|\big),\qquad M=n+8 .
+```
+
+An entire solution is determined by its values in $`\mathcal A`$, with a bound:
+
+```math
+\|\varphi_j\|_{C^1(|x|\le r_1)}\le C\,N(\varphi).\qquad\mathrm{(12)}
+```
+
+(Expand $`\varphi_j`$ in the functions $`J_l(k_0r)e^{il\theta}`$. In a ring inside $`\mathcal A`$ the mean square of $`J_l(k_0r)`$ is not zero, and for large $`l`$ the maxima of $`J_l`$ and $`J_l'`$ in $`r\le r_1`$ are smaller than it by a factor that decreases exponentially with $`l`$.) Fix $`0< \sigma< 1`$ and a point $`x_*\in\mathcal A`$ with $`\cos k_0x_{*2}\ne0`$, and let $`e_*(\varphi)=\varphi_1(x_*)`$.
+
+**Lemma 6.** There are $`\delta_0>0`$ and $`C_3`$ such that, for all $`V`$ with the symmetries of $`V_0`$ and $`\|V-V_0\|_{C^{4,\sigma}(\overline{\mathcal A})}\le\delta_0`$ and all $`\varphi\in\Phi`$,
+
+```math
+N(\varphi)\le C_3\big(\|D_V\varphi\|_*+|e_*(\varphi)|\big).
+```
+
+*Proof.* Let $`g=D_V\varphi`$. *Step 1, a differential inequality.* Let $`\partial=\frac12(\partial_1-i\partial_2)`$. Let $`b_j=\bar\partial v_j`$ and $`F_j=\partial\varphi_j`$. Then $`g=4\,\mathrm{Re}\sum b_jF_j`$ and $`\bar\partial F_j=-\frac14k_0^2\varphi_j`$. Let $`J=(\varphi_j,F_j,\partial F_j)_{j=1,2}`$. Differentiate $`g`$. All terms are bounded by $`C|J|`$ except those with $`\partial^2F_j`$:
+
+```math
+\sum_jb_j\,\partial^2F_j=\tfrac12\partial^2g+O(|J|),\qquad\sum_j\bar\partial b_j\,\partial^2F_j=\tfrac18\partial\Delta g+O(|J|).
+```
+
+For $`V=V_0`$ the determinant $`b_1\bar\partial b_2-b_2\bar\partial b_1`$ is $`k_0^3/8`$ at all points. So for small $`\delta_0`$ the system can be solved for $`\partial^2F_j`$. The other first derivatives of $`J`$ are components of $`J`$ times constants. So
+
+```math
+|\nabla J|\le C\Big(|J|+\sum_{|\alpha|\le3}|\partial^\alpha g|\Big)\quad\text{in }\mathcal A .\qquad\mathrm{(13)}
+```
+
+*Step 2, derivatives of $`g`$ from averages.* Let $`x_0\in\mathcal A`$, $`r=\tau\rho(x_0)`$ with $`0< \tau\le\frac12`$, and let $`\hat v_j`$ be the Taylor polynomial of $`v_j`$ of degree 4 at $`x_0`$. Let $`\hat g=\sum\nabla\hat v_j\cdot\nabla\varphi_j`$. Then $`\partial^\alpha\hat g(x_0)=\partial^\alpha g(x_0)`$ for $`|\alpha|\le3`$, and $`|g-\hat g|\le Cr^{3+\sigma}|J|`$ in the disc $`B_r(x_0)`$. The components of $`\nabla\hat v_j`$ are polynomials of degree 3, so $`(\Delta+k_0^2)^4\hat g=0`$. Let $`E_4`$ be a fundamental solution of $`(\Delta+k_0^2)^4`$, which behaves as $`|x|^6\log|x|`$, and let $`\zeta_r`$ be a cut-off function that is 1 near 0 and has its support in $`B_r(0)`$. Then $`\beta_r=\delta-(\Delta+k_0^2)^4(\zeta_rE_4)`$ is in $`C_c^\infty(B_r(0))`$, $`|\partial^\gamma\beta_r|\le Cr^{-2-|\gamma|}(1+|\log r|)`$, and
+
+```math
+\partial^\alpha g(x_0)=\int\kappa\,\hat g\,dx,\qquad\kappa(x)=(-\partial)^\alpha\beta_r(x-x_0).
+```
+
+$`g`$ is even in $`x_1`$ and $`x_2`$, so in $`\int\kappa g\,dx`$ we can replace $`\kappa`$ by its even part. Its norm in $`Y`$ is at most $`C_\tau\rho(x_0)^{-n-7}(1+|\log\rho(x_0)|)\le C_\tau\rho(x_0)^{-M}`$ for $`|\alpha|\le3`$. The error from $`g-\hat g`$ is at most $`Cr^{\sigma}(1+|\log r|)\sup_{B_r(x_0)}|J|`$. So
+
+```math
+|\partial^\alpha g(x_0)|\le\rho(x_0)^{-M}\big(C_\tau\|g\|_*+C\tau^{\sigma/2}N(\varphi)\big),\qquad|\alpha|\le3,\qquad\mathrm{(14)}
+```
+
+where $`C`$ does not depend on $`\tau`$.
+
+*Step 3, integration.* Fix a point $`y_0`$ on the middle circle of $`\mathcal A`$. Connect $`x\in\mathcal A`$ with $`y_0`$ by a radial line to the middle circle and an arc of this circle. On this path $`\rho\ge\rho(x)`$ and $`\int\rho^{-M}ds\le C\rho(x)^{1-M}`$. Gronwall's inequality for (13) with (14) gives $`N(\varphi)\le C|J(y_0)|+C_\tau\|g\|_*+C\tau^{\sigma/2}N(\varphi)`$. Take $`\tau`$ small. Then
+
+```math
+N(\varphi)\le C\big(|J(y_0)|+\|D_V\varphi\|_*\big).\qquad\mathrm{(15)}
+```
+
+*Step 4, compactness.* If the lemma is false, there are $`V_i\to V_0`$ in $`C^{4,\sigma}`$ and $`\varphi_i\in\Phi`$ with $`N(\varphi_i)=1`$, $`\|D_{V_i}\varphi_i\|_*\to0`$ and $`e_*(\varphi_i)\to0`$. The $`\varphi_i`$ are bounded on compact subsets of $`\mathcal A`$, so a subsequence converges there with all derivatives to a pair $`\varphi`$ of solutions in $`\mathcal A`$. $`\int\kappa D_{V_0}\varphi=0`$ for each even $`\kappa\in C_c^\infty(\mathcal A)`$, so $`D_{V_0}\varphi=0`$. By (11), $`\varphi=(C\cos k_0x_2,0)`$, and $`e_*(\varphi)=0`$ gives $`\varphi=0`$. So $`J_i(y_0)\to0`$, and (15) gives $`N(\varphi_i)\to0`$. This is a contradiction. $`\blacksquare`$
+
+**Lemma 7.** Let $`V`$ be as in Lemma 6. Let $`\ell`$ be a linear functional on $`\Phi`$ with $`|\ell(\varphi)|\le\Lambda N(\varphi)`$. Then there are $`\kappa\in C_3\Lambda\mathcal K`$ and a number $`|\lambda|\le C_3\Lambda`$ with
+
+```math
+\int\kappa\,D_V\varphi\,dx+\lambda\,e_*(\varphi)=\ell(\varphi)\quad\text{for all }\varphi\in\Phi .
+```
+
+*Proof.* The left sides, for all permitted $`(\kappa,\lambda)`$, form a set $`\mathcal S`$ of linear functionals on $`\Phi`$. $`\mathcal S`$ is convex, and it is compact in the topology of pointwise convergence on $`\Phi`$, since it is a continuous image of a compact set. If $`\ell`$ is not in $`\mathcal S`$, the Hahn-Banach theorem gives a $`\varphi\in\Phi`$ with $`\ell(\varphi)>\sup_{s\in\mathcal S}s(\varphi)=C_3\Lambda(\|D_V\varphi\|_*+|e_*(\varphi)|)\ge\Lambda N(\varphi)`$. This is a contradiction. $`\blacksquare`$
+
+### 7.5 The standing fields
+
+**Lemma 8.** There is a $`\delta>0`$ such that the following is true for all $`m`$ that are even in $`x_1`$ and $`x_2`$, zero outside $`\mathcal A`$, and have $`\|m\|_{C^n}\le\delta`$.
+
+(i) Without a body the standing fields exist and are unique. $`V`$ depends continuously on $`m\in C^n`$, and $`\|V-V_0\|_{C^{4,\sigma}(\overline{\mathcal A})}\le C\|m\|_{C^n}`$. Let $`w`$ be the standing field in the undisturbed water with $`\partial_zw=Kw`$ on $`z=0`$ and $`\partial_zw=\nabla\cdot(m\nabla H_1)`$ on $`z=-h`$, and let $`\omega[m]=w|_{z=-h}`$. Then $`\|v_1-H_1-\omega[m]\|_{C^1(\overline{\mathcal A})}\le C\|m\|_{C^n}^2`$.
+
+(ii) Let $`\mathcal M`$ be a compact set of such $`m`$ in $`C^n`$. Let $`B`$ be a body as in Theorem 5(b), contained in $`|x|\le a`$. If $`a`$ is small, the standing fields exist, are unique and depend continuously on $`m\in\mathcal M`$. For $`a\to0`$, the difference between $`V`$ and its value without the body tends to zero in $`C^{4,\sigma}(\overline{\mathcal A})`$, and $`\sup\{|e(\varphi)|:N(\varphi)\le1\}\to0`$, uniformly for $`m\in\mathcal M`$ and for all such $`B`$.
+
+*Proof.* Choose $`R'>R`$ with $`Y_l(k_0R')\ne0`$ for all $`l`$. In $`|x|>R'`$ expand $`w`$ in the vertical eigenfunctions, with $`Y_l(k_0r)`$ for the propagating mode and the decaying functions $`K_l`$ for the local modes. This gives a real and symmetric operator $`\mathcal D`$ that maps the values of $`w`$ on $`|x|=R'`$ to $`\partial_rw`$. The logarithmic derivatives of $`K_l`$ are negative, and those of $`Y_l`$ at $`k_0R'`$ tend to $`-\infty`$ for $`l\to\infty`$. So $`\langle\mathcal Dw,w\rangle\le C\int_{|x|=R'}|w|^2`$. The standing problem is the problem with the form
+
+```math
+A(w,\psi)=\int_{\Omega,\,|x|< R'}\nabla w\cdot\nabla\psi-K\int_{F,\,|x|< R'}w\,\psi-\langle\mathcal Dw,\psi\rangle .
+```
+
+It is a positive form plus a compact form, so a solution exists if the homogeneous problem has only the solution zero. For the undisturbed water this is true: the propagating part is a sum of $`J_l`$ terms for $`|x|< R'`$ and of $`Y_l`$ terms for $`|x|>R'`$, with equal values and derivatives, and by the Wronskian it is zero. The local modes have a positive form.
+
+(i) The map $`(x,z)\mapsto(x,z-\eta z/h)`$ takes the undisturbed water to the water over the bed. The coefficients of the transformed problem depend analytically on $`m\in C^n`$ with values in $`C^{n-1}`$. So the transformed fields depend analytically on $`m`$ near $`m=0`$, first in $`H^1`$ and by the Schauder estimates up to the bed in $`C^{4,\sigma}`$ for $`|x|\le R`$, since $`n\ge5`$. On the bed, $`U_1=H_1\cosh k_0\eta`$ has no term of first order. The bed condition for $`w=u_1-U_1`$ is, at first order, $`\partial_zw=\nabla\eta\cdot\nabla H_1-k_0^2\eta H_1=\nabla\cdot(\eta\nabla H_1)`$ on $`z=-h`$, and $`\eta=m+O(m^3)`$.
+
+(ii) Use the norm $`\|w\|^2=\int|\nabla w|^2+K\int_F|w|^2`$ over the water in $`|x|< R'`$. *Compactness of the values at the surface:* if $`B`$ is below $`z=-t`$, the water contains the layer $`-t< z< 0`$. If $`B`$ is a post, a function in the water can be continued from $`a< |x|< 2a`$ to $`|x|\le a`$, and the bound for this does not depend on $`a`$. So a sequence that is bounded in this norm, with $`a\to0`$, has a subsequence whose values on $`F`$ and on $`|x|=R'`$ converge in $`L^2`$.
+
+*Uniform inverse.* Assume that there are $`a_i\to0`$, $`m_i\to m`$ and $`w_i`$ with $`\|w_i\|=1`$ and $`A_i(w_i,\cdot)\to0`$ in the dual norm. A subsequence converges weakly away from the axis to a function $`w`$ with a finite norm. A line has capacity zero in three dimensions. So $`w`$ is in $`H^1`$, functions that are zero near the axis are dense, and $`w`$ is a solution of the homogeneous problem without the body. By (i), $`w=0`$. So the values of $`w_i`$ on $`F`$ and $`|x|=R'`$ tend to zero in $`L^2`$, and $`A_i(w_i,w_i)\to0`$ gives $`\int|\nabla w_i|^2\to0`$, a contradiction. So for small $`a`$ the solution exists, is unique, and has a bound that does not depend on $`a`$, $`B`$ and $`m`$.
+
+*Convergence.* Let $`u^0`$ be a standing field for the same bed without the body and $`w=u-u^0`$. For each $`\psi`$, $`A(w,\psi)=-\int_{\partial B}\psi\,\partial_nu^0`$. Let $`\zeta`$ be a function of $`|x|`$ that is 1 for $`|x|\le2a`$, 0 for $`|x|\ge\sqrt a`$, and logarithmic between, so $`\int|\nabla\zeta|^2dx\to0`$. $`\psi(1-\zeta)`$ is zero near $`B`$, so
+
+```math
+|A(w,\psi)|=\Big|\int\nabla u^0\cdot\nabla(\zeta\psi)-K\int_Fu^0\zeta\psi\Big|\le C\big(\|\zeta\|_{L^2}+\|\nabla\zeta\|_{L^2}\big)\|\psi\| .
+```
+
+(Where $`\nabla\zeta\ne0`$ the water has its full depth, and $`\|\psi\|`$ controls the mean square of $`\psi`$ there.) So $`\|w\|\to0`$ uniformly. The Schauder estimates in $`|x|\ge r_1/2`$ give the statement for $`V`$. The function $`p`$ for $`u^0`$ gives $`e=0`$, so $`e(\varphi)`$ contains only $`w`$, and (12) gives the statement for $`e`$. Continuity in $`m`$ follows from the uniform bound in the same way. $`\blacksquare`$
+
+### 7.6 The wave at 90 degrees
+
+For $`m=\mathcal L\Theta`$ let $`Q(m)=\int m\,\nabla\omega[m]\cdot\nabla\cos k_0x_2\,dx`$. This is the second-order amplitude of the wave at 90°.
+
+**Lemma 9.** Let $`r_1>0`$. If $`R`$ is large enough, there are even functions $`\Theta_0,\Theta_1\in C_c^\infty(\mathcal A)`$ with $`Q(\mathcal L\Theta_0)< 0< Q(\mathcal L\Theta_1)`$.
+
+*Proof.* Let $`\hat f(\xi)=\int f e^{-i\xi\cdot x}dx`$, $`M_0(\xi)=|\xi|^4-4k_0^2\xi_1^2`$, so that $`\hat m=M_0\hat\Theta`$, and
+
+```math
+D(s)=\frac{s-K\tanh sh}{s\,(K-s\tanh sh)} .
+```
+
+In undisturbed water, a flux $`\partial_zw=f`$ on $`z=-h`$ gives $`\hat w=D(|\xi|)\hat f`$ on $`z=-h`$. $`D`$ has a pole only at $`|\xi|=k_0`$. For $`f=\nabla\cdot(m\nabla H_1)`$ the pole disappears, because $`\hat f(\xi)`$ is a sum of multiples of $`\hat m(\xi\mp k_0e_1)`$ and $`M_0(\xi\mp k_0e_1)=(|\xi|^2-k_0^2)(|\xi|^2\mp4k_0\xi_1+3k_0^2)`$. So $`\hat\omega=D\hat f`$ is smooth. $`\hat m`$ is real and even in $`\xi_1`$ and $`\xi_2`$. With Parseval's formula and these symmetries,
+
+```math
+Q(m)=-\frac{k_0^2}{4\pi^2}\int W(\xi)\,\hat\Theta(\xi)\,\hat\Theta(\xi+d)\,d\xi,\qquad W(\xi)=D(|\xi+k_0e_1|)\,(\xi_1+k_0)\,\xi_2\,M_0(\xi)\,M_0(\xi+d),\qquad\mathrm{(16)}
+```
+
+with $`d=k_0(e_1-e_2)`$. $`W`$ is continuous and has at most polynomial growth.
+
+Let $`\chi\ne0`$ be a smooth radial function with support in $`\frac12< |x|< 1`$. Take $`q=(q_1,q_2)`$ with $`q_1>k_0`$, $`q_2>2k_0`$, and $`q'=q+d`$, and let
+
+```math
+\Theta_\pm(x)=\chi(x/R)\,\big(\cos q_1x_1\cos q_2x_2\pm\cos q_1'x_1\cos q_2'x_2\big).
+```
+
+For $`R>2r_1`$ the support is in $`\mathcal A`$. $`\hat\Theta_\pm`$ is concentrated near the eight points $`(\pm q_1,\pm q_2)`$, $`(\pm q_1',\pm q_2')`$ in discs with a radius of order $`1/R`$. Two of these points $`a,b`$ have the difference $`b-a=d`$ only for $`(a,b)=(q,q')`$ and $`(a,b)=(-q',-q)`$. All other products in (16) tend to zero faster than each power of $`1/R`$. So for $`R\to\infty`$
+
+```math
+\frac{Q(\mathcal L\Theta_\pm)}{R^2}\to\mp\frac{k_0^2}{64\pi^2}\int\hat\chi^2d\xi\;\,M_0(q)M_0(q')\Big[D(|q+k_0e_1|)(q_1+k_0)q_2+D(|q-k_0e_2|)\,q_1(q_2-k_0)\Big].
+```
+
+For $`s>k_0`$, $`D(s)< 0`$, because $`K< k_0`$ and $`s\tanh sh>K`$. So the bracket is negative. For almost all $`q`$, $`M_0(q)M_0(q')\ne0`$. So $`Q(\mathcal L\Theta_+)`$ and $`Q(\mathcal L\Theta_-)`$ have opposite signs for large $`R`$. $`\blacksquare`$
+
+### 7.7 End of the proof of Theorem 5
+
+Take $`R`$, $`\Theta_0`$, $`\Theta_1`$ from Lemma 9. Let $`m_t=(1-t)\mathcal L\Theta_0+t\mathcal L\Theta_1`$ for $`0\le t\le1`$. $`Q(\mathcal L\Theta_0)`$ and $`Q(\mathcal L\Theta_1)`$ have opposite signs, so the two functions are linearly independent and $`m_t\ne0`$. Let $`\varepsilon>0`$ be small, and
+
+```math
+X=C_2\varepsilon^2\mathcal K\times[0,1],\qquad m=\varepsilon m_t+\kappa\quad\text{for }(\kappa,t)\in X .
+```
+
+$`X`$ is convex and compact in $`C^n\times\mathbb R`$. The constant $`C_2`$ is chosen below. After $`\varepsilon`$, choose $`a_0`$ so small that $`|e(\varphi)|\le\varepsilon^3N(\varphi)`$ and that the influence of the body on $`V`$ is at most $`\varepsilon^3`$, for all these $`m`$ (Lemma 8(ii)). The proof of Lemma 8 does not use the symmetry of the waves, and (12) is valid for each entire solution. So we can choose $`a_0`$ such that the same bounds are valid for the incident plane waves from all directions. So $`\|V-V_0\|_{C^{4,\sigma}}\le C\varepsilon`$, where $`C`$ does not depend on $`C_2`$ if $`C_2\varepsilon\le1`$.
+
+*Correction of all directions except one.* For $`(\kappa,t)\in X`$ let
+
+```math
+\ell(\varphi)=-\varepsilon\int m_t\,D_V\varphi\,dx-e(\varphi)=-\varepsilon\int m_t\,(D_V-D_{V_0})\varphi\,dx-e(\varphi).
+```
+
+The two forms are equal by (10). The support of $`m_t`$ is in a fixed compact subset of $`\mathcal A`$. So $`|\ell(\varphi)|\le C_1\varepsilon^2N(\varphi)`$, and $`C_1`$ does not depend on $`C_2`$. Let $`C_2=C_3C_1`$. By Lemma 7 there are $`\kappa'\in C_2\varepsilon^2\mathcal K`$ and $`|\lambda|\le C_2\varepsilon^2`$ with
+
+```math
+\int\kappa'\,D_V\varphi\,dx+\lambda\,e_*(\varphi)=\ell(\varphi)\quad\text{for all }\varphi\in\Phi .\qquad\mathrm{(17)}
+```
+
+*Correction of the last direction.* Let $`\Pi(\kappa,t)=\int m\,D_Vc\,dx+e(c)`$ with $`c=(\cos k_0x_2,0)`$. Since $`\nabla H_1\cdot\nabla\cos k_0x_2=0`$ and $`v_1=H_1+\varepsilon\,\omega[m_t]+O(\varepsilon^2)`$ in $`C^1`$,
+
+```math
+\Pi(\kappa,t)=\varepsilon^2\big(Q(m_t)+O(\varepsilon)\big)
+```
+
+uniformly in $`X`$. For small $`\varepsilon`$, $`\Pi< 0`$ for $`t=0`$ and $`\Pi>0`$ for $`t=1`$. Let $`t'=\min(1,\max(0,\,t-\Pi(\kappa,t)))`$.
+
+*Fixed point.* Let $`\Psi(\kappa,t)`$ be the set of all $`(\kappa',t')`$ for which (17) is true with a number $`|\lambda|\le C_2\varepsilon^2`$. This set is convex and not empty. $`V`$, $`e`$ and $`\Pi`$ are continuous in $`(\kappa,t)`$, so the graph of $`\Psi`$ is closed. By the fixed-point theorem of Kakutani, Fan and Glicksberg there is a point with $`(\kappa,t)\in\Psi(\kappa,t)`$. For it, (17) with $`\kappa'=\kappa`$ is
+
+```math
+\int m\,D_V\varphi\,dx+e(\varphi)=-\lambda\,e_*(\varphi)\quad\text{for all }\varphi\in\Phi .\qquad\mathrm{(18)}
+```
+
+If $`t=0`$, then $`\Pi< 0`$ and $`t'>0`$, which is not possible for a fixed point. If $`t=1`$, then $`\Pi>0`$ and $`t'< 1`$, which is also not possible. So $`0< t< 1`$ and $`t=t-\Pi`$. This gives $`\Pi=0`$. With $`\varphi=c`$ in (18), $`0=\Pi=-\lambda\cos k_0x_{*2}`$, so $`\lambda=0`$. Now (18) is the condition (9), and the structure is transparent to $`e^{\pm ik_0x_1}Z`$. Since $`m=\varepsilon m_t+O(\varepsilon^2)`$ and $`m_t\ne0`$, the bed is not flat. Its height is $`O(\varepsilon)`$.
+
+*Finite number of directions.* Let $`\alpha`$, $`\alpha'`$ be unit vectors. If the structure is transparent to $`e^{ik_0\alpha\cdot x}Z`$, then the scattered field has no propagating part outside, so it is also the standing field. Then (8) with $`\varphi=e^{-ik_0\alpha'\cdot x}`$ and Lemma 8 (which is valid for each incident plane wave) give $`\varepsilon\,(\alpha\cdot\alpha')\,\hat m_t(k_0(\alpha'-\alpha))=O(\varepsilon^2)`$, uniformly in $`\alpha,\alpha'`$, where $`\hat m_t`$ is the Fourier transform. $`\hat m_t`$ is analytic and not zero, and the vectors $`k_0(\alpha'-\alpha)`$ fill a disc. So for small $`\varepsilon`$ (uniformly in $`t`$, since $`[0,1]`$ is compact; $`\varepsilon`$ is chosen before $`a_0`$) this is not true for all $`\alpha`$. As in the proof of Theorem 2, the structure is transparent to at most a finite number of directions. $`\blacksquare`$
+
+*Remarks.* (i) The proof is not constructive in the last step, but the iteration in section 8 finds such beds. (ii) Theorem 5 does not contradict Theorem 1. The integral of $`m_t=\mathcal L((1-t)\Theta_0+t\Theta_1)`$ is zero. So the bed is raised at some places and dug at others, and Theorem 1 has no bound for such structures. (iii) The body in (b) is thin. The theorem does not say that a given large body can be hidden.
+
+## 8. Numerical examples
+
+The scripts use two independent methods for rings (mode matching; finite elements), two for the circle (Ursell's multipoles; a boundary integral equation) and two for beds without symmetry. The numbers are examples. The proofs do not use them. Full output: `verification.txt`.
 
 - *Shoal*, $`h=1`$, $`R=1`$, $`K=2`$: transparent to the modes $`n=0,1,2`$ at the depths $`t=0.08726,\ 0.06717,\ 0.06520`$. Both sides of (4) agree to about $`10^{-5}`$, and each case has one negative direction.
 - *Raised disc and dug ring*: transparent to the mode $`n=1`$ with no negative direction. So the bound (5) is not valid if fluid is added and removed, and Theorem 2 is necessary for this class.
@@ -248,16 +515,27 @@ The scripts use two independent methods for rings (mode matching; finite element
 - *Ring structures*, 150 random examples: from some mode on, the phase has the sign of the outer edge and is not zero.
 - *Optimised ring cloaks* of a vertical cylinder: 1, 2, 4, 6 rings scatter 0.40, 0.23, 0.0016, 0.0005 of the scattering of the cylinder.
 
-## 8. What is not proved
+*Invisible from one direction* (Theorem 5), $`h=1`$, $`k_0=1`$. The beds are stored in `beds.npz` as values on a grid, and the bed is the trigonometric interpolation of these values. The first solver expands the field over the uneven bed from the level of the flat bed and uses standing waves. The iteration of section 7 (solve (17) with the last field, repeat, and choose $`t`$ such that $`\Pi=0`$) reduces the scattered wave to about $`10^{-14}`$. A second solver treats the water as a volume on a mapped domain and uses outgoing complex waves. It gives the amplitudes (largest value over all outgoing directions):
 
-- It stays open if a three-dimensional structure can be exactly invisible to *one single plane wave*. The opposite direction is then invisible too. So Theorem 1 gives necessary conditions: $`N(K)+N_b\ge2`$ for a structure that only removes fluid, and two Dirichlet eigenvalues of $`\hat P`$ below $`k_0^2`$ for a dug bed. For mixed structures there is no such condition here.
-- Outer edges that add and remove fluid at each point are not excluded (for example a body exactly over a trench along the whole edge, or an infinite number of changes of sign). Also not excluded is an outer edge that is only a tunnel below an intact bed.
+| Structure | Bed height | From 0° and 180° | From 45° | From 90° |
+|---|---|---|---|---|
+| Bed only, radius 6 | $`-0.033`$ to $`0.030`$ | $`2\cdot10^{-9}`$ | 0.058 | 0.145 |
+| Post of radius 0.1 and bed, radius 10 | $`-0.112`$ to $`0.110`$ | $`6\cdot10^{-7}`$ | 0.37 | 1.05 |
+
+The post alone gives 0.094. The small values that remain decrease when the grid is refined (for the post $`1.5\cdot10^{-5}`$, $`3.6\cdot10^{-6}`$, $`4\cdot10^{-7}`$ for wave 0° with 160, 208 and 288 points in each direction), so they are errors of the grid. If all heights of the first bed are multiplied by 1.01, the value for 0° increases to $`4\cdot10^{-5}`$. So the zero is a property of this special shape and not of low beds in general. Two more programs, which were written separately and are not included here, gave the same values for 45° and 90°, and less than $`10^{-11}`$ for 0° and 180° for the first bed on their finest grids. From other directions the bed increases the scattering of the post.
+
+## 9. What is not proved
+
+- Theorem 5 is for water of finite depth, because it uses the seabed. For infinitely deep water, invisibility of a three-dimensional structure to one plane wave stays open.
+- Theorem 5(b) hides a thin body. The proof gives no number for its largest size. It stays open if each given large body can be hidden from one direction. In the numerical examples, a post with a radius of 0.15 water depths is hidden with bed heights up to 0.17 water depths.
+- Theorem 5 gives invisibility at one frequency. The bed is of class $`C^n`$ for any chosen $`n`$. It is not proved that the bed can be analytic or $`C^\infty`$.
+- Theorem 2 does not exclude outer edges that add and remove fluid at each point if the removed fluid does not dominate. Examples are a body above a trench that is deeper than the body is thick, along the whole edge, and an infinite number of changes of sign. Condition (4b) shows that the energy identity alone cannot decide this case. Also not excluded is an outer edge that is only a tunnel below an intact bed. It is not known if a perfect cloak with such an edge exists.
 - Theorem 4 is for deep water and one frequency at a time. In water of finite depth, $`\mathcal R=0`$ at all frequencies is not valid for the circle (Davis and Hood 1976; only the abstract was read).
 - The theorems do not say how small the scattering can become. Very small values are possible, and the optimised designs in the literature do not contradict the theorems.
 - The structures are rigid and fixed and have volume. Floating bodies that move, flexible or porous bodies, and devices with power are not in the model. Thin plates are not in the model either: a vertical plate in the plane $`y=0`$ is transparent to all waves that are even in $`y`$, so Theorem 1 is false for plates.
 - The theory is linear, without viscosity and current. For the circle the invisible cases have a very small gap to the surface, where linear theory is a poor model of real water.
 
-## 9. References
+## 10. References
 
 - M. McIver, Q. J. Mech. Appl. Math. 67, 631 (2014), doi:10.1093/qjmam/hbu021.
 - R. Porter, J. N. Newman, J. Fluid Mech. 750, 124 (2014), doi:10.1017/jfm.2014.254.
@@ -269,5 +547,8 @@ The scripts use two independent methods for rings (mode matching; finite element
 - Source of the method of sections 4 and 5 (finite number of negative directions, localized waves): B. Harrach, V. Pohjola, M. Salo (2019), arXiv:1901.08495; R. Griesmaier, B. Harrach (2018), arXiv:1802.06264; T. Arens, R. Griesmaier, R. Zhang, Inverse Problems (2023), doi:10.1088/1361-6420/acd4e0. These papers identify acoustic objects from measured data. They do not treat water waves or cloaks.
 - C. M. Linton, J. Fluid Mech. 670, 504 (2011), doi:10.1017/S0022112010005471: phase of a submerged circle, used as a check.
 - E. Mehlum, Appl. Ocean Res. 2, 171 (1980), doi:10.1016/0141-1187(80)90015-2: a submerged circle only shifts the phase; use in wave lenses. S. Murashige, T. Kinoshita, J. Soc. Naval Arch. Japan 168, 183 (1990): design of wave lenses with a phase shift of 360° or more. The full text of Mehlum's paper was not available. An earlier statement of $`T=1`$ for a circle was not found, but cannot be excluded.
+- Exact invisibility to one incident wave for other wave equations: B. Vial, Y. Liu, S. A. R. Horsley, T. G. Philbin, Y. Hao, Phys. Rev. B 94, 245119 (2016), doi:10.1103/PhysRevB.94.245119 (media with a variable permittivity and permeability in two dimensions); E. Hurwitz, G. Gbur, Phys. Rev. A 93, 041803 (2016), doi:10.1103/PhysRevA.93.041803 (localized media with gain and loss). There the material can be chosen at each point from the desired field. A seabed has only one free function of $`x`$.
+- A.-S. Bonnet-Ben Dhia, L. Chesnel, S. A. Nazarov, Inverse Problems 31, 045006 (2015), doi:10.1088/0266-5611/31/4/045006: acoustic media that are invisible for a finite set of incident and outgoing directions, with a fixed-point method. Theorem 5 is for all outgoing directions.
+- I. L. Glicksberg, Proc. Amer. Math. Soc. 3, 170 (1952), doi:10.1090/S0002-9939-1952-0046638-5: the fixed-point theorem of section 7.
 - N. Kuznetsov, V. Maz'ya, B. Vainberg, *Linear Water Waves*, Cambridge University Press (2002): the method of vector fields for uniqueness.
 - W. R. Dean, Proc. Camb. Phil. Soc. 44, 483 (1948), doi:10.1017/S0305004100024506. F. Ursell, Proc. Camb. Phil. Soc. 46, 141 and 153 (1950), doi:10.1017/S0305004100025561 and doi:10.1017/S0305004100025573.
