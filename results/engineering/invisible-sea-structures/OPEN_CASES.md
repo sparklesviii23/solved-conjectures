@@ -36,10 +36,9 @@ x-plane are an infinite set (the part over a finite set has measure zero). By
 Runge's theorem (with the x_i taken as projections of points where n exists) the values of (H, grad H) at any finite number of different
 points x_i can be prescribed. So the rank is infinite. Contradiction.
 
-**Consequence.** PROOF.md says after (4b) that "the method of this section gives
-no contradiction", and section 9 repeats that the energy identity cannot decide
-this case. This is wrong for structures with (4b): a(w) = 0 together with Lemma 3
-is already a contradiction. The computed (4b) example is not a perfect cloak.
+**Consequence.** The computed (4b) example in PROOF.md is not a perfect cloak. (An
+earlier version of PROOF.md said that the energy method gives no contradiction for
+(4b). This was wrong and is corrected there.)
 
 **Not covered.** Structures for which R(U) > 0 for some U on every subspace of
 finite codimension, for example a trench that dominates the body at the edge.
