@@ -52,3 +52,15 @@ Files: PROOF-GENERAL.md (Theorems 4 to 9, Proposition 1), nonlinear/NONLINEAR.md
 - All modes exactly zero for three or more frequencies, for two frequencies with f = 0, and for two frequencies with N(z). A seabed in C^infinity for two frequencies.
 - Steep seabeds that are silent for all tides with rotation. The smallest radius for all tides with rotation.
 - Nonlinear: convergence of the expansion; condition (E) of Theorem N3 without a computer; a seabed of finite height that is silent at omega and at 2 omega.
+
+## Third round (2026-12-23): the list of limits
+
+**Question.** Remove the limits that the published entry lists.
+
+**What worked.** (1) Several frequencies: one terrace per frequency. The quotients H_j(d)/H_k(d) change with the depth when N does, so in a norm with many derivatives the unwanted waves are small after the way to the sea floor. This removes the comparison of moduli in Theorem 8, which cannot work for three frequencies. (2) Steep seabeds with rotation: the condition W = const is a condition on a curve and does not depend on its parameter, so the label of the points can go back for a short time. (3) Condition (E): the bilinear flux form of the regular solution and of a decaying solution gives alpha * gamma = 0.
+
+**What did not work.** Constant N with three frequencies: all wavenumbers depend on the depth in the same way, and phases of three waves can cancel in every ring. One small-divisor idea (ripples (1 - shift) for each frequency, Diophantine quotients) fails because the bounce maps of two frequencies do not commute over a perturbed seabed. Smaller radius: only sketches, nothing proved. Convergence of the nonlinear expansion: not attempted.
+
+**Numbers.** Three-tide designs with foot radius 500 km and 5 or 9 modes failed: 2 % to 140 % of the ordinary power stays in the other modes. 600 km with 9 modes passes (check_three_tides.py). No second method for N(z).
+
+**Correction.** The first argument for the uniformity in m and L in Theorem 10 (a conjugation lemma for all m) was wrong: for N that changes with depth the terms of lower order add up over a length L. The same gap was in the first published version of Theorem 7. Both theorems now claim C^k with L_0(k), which needs only a finite number of norms. Theorem 7 keeps C^infinity for constant N. Not peer reviewed.

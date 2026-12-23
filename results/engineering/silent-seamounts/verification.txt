@@ -101,7 +101,7 @@ M2, N = 1e-3/s, depth 4.5 km: length unit 12.20 km, w L = 1.7149 m/s; largest ho
 U =  2 cm/s (ordinary w; silent 2w; ordinary 2w; silent 2w / ordinary w): s=+1: 1.26 MW, 0.0953 kW, 0.0198 kW, 7.57e-05 | s=-1: 1.74 MW, 0.462 kW, 0.0529 kW, 2.66e-04 | straight: 0.75 MW, 0.0826 kW, 0.00993 kW, 1.10e-04
 U =  5 cm/s (ordinary w; silent 2w; ordinary 2w; silent 2w / ordinary w): s=+1: 7.87 MW, 3.72 kW, 0.772 kW, 4.73e-04 | s=-1: 10.9 MW, 18.1 kW, 2.07 kW, 1.66e-03 | straight: 4.69 MW, 3.23 kW, 0.388 kW, 6.89e-04
 U = 10 cm/s (ordinary w; silent 2w; ordinary 2w; silent 2w / ordinary w): s=+1: 31.5 MW, 59.6 kW, 12.4 kW, 1.89e-03 | s=-1: 43.5 MW, 289 kW, 33 kW, 6.64e-03 | straight: 18.7 MW, 51.7 kW, 6.21 kW, 2.76e-03
-ALL PASS, 51 s
+ALL PASS, 69 s
 PASS interval arithmetic: TEST against 40-digit arithmetic
 PASS identities: equations (4) to (B), state map, static fields: TEST, symbolic
 PASS kernel terms: TEST, largest (error)/(bound) 0.44
@@ -113,18 +113,37 @@ PASS wave field R=6 H/h=3 F=0.5, kernel remainders set to zero: TEST, largest wa
 PASS wave field R=12 H/h=3 F=0.5, kernel solved on a grid: TEST, largest wave amplitude/H 5.6e-08; same seabed with F=0.6 2.5e-06; smooth flank 4.2e-02
 PASS wave field R=10 H/h=10 F=0.5, kernel solved on a grid: TEST, largest wave amplitude/H 3.1e-06; same seabed with F=0.6 9.0e-06; smooth flank 3.1e-02
 PASS wave field R=10 H/h=1.25 F=0.9, kernel solved on a grid: TEST, largest wave amplitude/H 2.3e-08; same seabed with F=0.5 4.2e-07; smooth flank 4.6e-02
-PASS Theorem A, eps in [0,1/10], 1 <= H/h <= 10, |F| <= 1: PROOF, 271 tiles (258 planned), 55 s
+PASS Theorem A, eps in [0,1/10], 1 <= H/h <= 10, |F| <= 1: PROOF, 271 tiles (258 planned), 75 s
      smallest derivative of sigma 0.036, largest slope 0.961, flank width 2.301..4.015 H, smallest exterior tide factor 0.047,
      smallest flank depth 0.059 H, pointwise system 0.016, P0 1.020..1.181, P1 0.945..1.003, Q0 0.471..0.883, q -0.0031..0.1637,
      D >= 1.116, E 0.836..1.144, norm of Gamma 7.95, kernel remainders <= 6.1e-05,
      radii s 0.0192, sigma_0' 0.0466, sigma_0'+sigma_-' 0.0600, gamma_0' 0.2601, f 0.0070, q 0.0075
-PASS Theorem B, eps in [1/10,1/6], H/h = 3, |F| = 1/2: PROOF, 22 tiles (20 planned), 13 s
+PASS Theorem B, eps in [1/10,1/6], H/h = 3, |F| = 1/2: PROOF, 22 tiles (20 planned), 18 s
      smallest derivative of sigma 0.319, largest slope 0.525, flank width 2.734..2.766 H, smallest exterior tide factor 0.286,
      smallest flank depth 0.321 H, pointwise system 0.028, P0 1.023..1.090, P1 0.979..0.987, Q0 0.643..0.715, q 0.1062..0.1773,
      D >= 1.178, E 0.841..1.181, norm of Gamma 8.36, kernel remainders <= 4.3e-04,
      radii s 0.0032, sigma_0' 0.0066, sigma_0'+sigma_-' 0.0078, gamma_0' 0.0538, f 0.0037, q 0.0031
-ALL PASS (87 s)
+ALL PASS (115 s)
 PASS parts of the bound, tile eps 0.0970..0.1000, m 0.445..0.450: TEST, largest (value)/(bound): cells 0.13, kernel remainders 0.978, single parameters 0.18; 78840 entries of the matrices, 0 outside; last step assembled again: quotient 1.000000000..1.000000000; kernel remainders (used)/(Lemma 2) at least 1.074
 PASS parts of the bound, tile eps 0.0450..0.0515, m 0.043..0.107: TEST, largest (value)/(bound): cells 0.12, kernel remainders 0.896, single parameters 0.24; 39480 entries of the matrices, 0 outside; last step assembled again: quotient 1.000000000..1.000000000; kernel remainders (used)/(Lemma 2) at least 1.351
 PASS parts of the bound, tile eps 0.1654..0.1667, m 0.333..0.333: TEST, largest (value)/(bound): cells 0.08, kernel remainders 0.999, single parameters 0.03; 157560 entries of the matrices, 0 outside; last step assembled again: quotient 1.000000000..1.000000000; kernel remainders (used)/(Lemma 2) at least 1.044
-VERIFY OK: 100 PASS, 0 FAIL
+== verify_third.sh
+PASS Lam(A,C)=Lam(C,B)=Lam(C,v)=0 exactly
+PASS Lemma 10: H_j/H_k increases with depth, K1 N2 M2 S2
+PASS Lemma 10: (38) with four tides, 1-q = 3.4e-05
+PASS Lemma 11: first-order change of the wavenumbers, modes 1-3, relative error 5.4e-03
+PASS Lemma 13, S=3: graph (min x_u 0.333), surface points in order (min 0.086), slope -1.60 to 4.00, height 0.120 H
+PASS profile with W=0: wave of the other circular tide is O(R^-2): 7.7e-06 2.1e-06 5.7e-07
+PASS control, W not 0: only O(R^-1): 5.2e-05 2.7e-05 1.4e-05
+PASS Lemma 13, S=8: graph (min x_u 0.125), surface points in order (min 0.086), slope -1.80 to 8.99, height 0.120 H
+PASS profile with W=0: wave of the other circular tide is O(R^-2): 7.2e-06 2.0e-06 5.3e-07
+PASS control, W not 0: only O(R^-1): 4.6e-05 2.4e-05 1.3e-05
+PASS Theorem 12: -2 < g <= 2 in 200 random profiles, smallest g+2 = 0.44
+ALL PASS
+PASS K1 s=+1 n=44: power silent/plain, modes 1-20: 2.6e-07, cancelled modes 1-9: 2.0e-12, power plain 2.7e-01 silent 7.2e-08
+PASS K1 s=-1 n=44: power silent/plain, modes 1-20: 2.5e-07, cancelled modes 1-9: 2.7e-12, power plain 1.1e+01 silent 2.8e-06
+PASS M2 s=+1 n=44: power silent/plain, modes 1-20: 7.4e-07, cancelled modes 1-9: 2.6e-13, power plain 2.6e-04 silent 1.9e-10
+PASS M2 s=-1 n=44: power silent/plain, modes 1-20: 6.9e-07, cancelled modes 1-9: 2.9e-13, power plain 1.4e-03 silent 9.6e-10
+PASS S2 s=+1 n=44: power silent/plain, modes 1-20: 2.3e-04, cancelled modes 1-9: 5.3e-11, power plain 6.0e-07 silent 1.4e-10
+PASS S2 s=-1 n=44: power silent/plain, modes 1-20: 5.4e-04, cancelled modes 1-9: 1.2e-10, power plain 1.2e-06 silent 6.7e-10
+VERIFY OK: 117 PASS, 0 FAIL

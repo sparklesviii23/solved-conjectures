@@ -79,7 +79,7 @@ For an axisymmetric seabed and the tide $`\alpha_+re^{i\theta}+\alpha_-re^{-i\th
 
 The outgoing amplitudes $`a_n`$ satisfy $`\sum_n|a_n|^2< \infty`$.
 
-The seamounts of Theorem 3 in PROOF.md with $`k\ge3`$ satisfy the assumptions on the smoothness and the shape. For the computed seamounts, (E) was checked only numerically (section 8).
+The seamounts of Theorem 3 in PROOF.md with $`k\ge3`$ satisfy the assumptions on the smoothness and the shape. For all sufficiently wide seamounts of Theorems 3 and 7, (E) is proved (Theorem 12 in `../PROOF-THIRD.md`). For the computed seamounts it was checked only numerically (section 8).
 
 *Proof of (a).* Use $`\Pi`$. The sources have bounded support. The weak form contains $`\int[(\nabla\Pi-iF_2\hat z\times\nabla\Pi)\cdot\nabla\bar\varphi+|\mu_2^2|\,\Pi_z\bar\varphi_z]`$. For $`\varphi=\Pi`$ its real part is at least $`(1-|F_2|)\|\nabla_h\Pi\|^2+|\mu_2^2|\|\Pi_z\|^2`$, because $`-i(\hat z\times v)\cdot\bar v`$ is real and its absolute value is at most $`|v|^2`$. The sources give a bounded functional of $`\nabla\varphi`$. The theorem of Lax and Milgram applies in the space of functions with square integrable gradient, modulo constants. Outside, each mode $`n\ge1`$ decays exponentially.
 
@@ -241,7 +241,7 @@ So at 5 cm/s the silent seamount reduces the radiated power by a factor of about
 ## 9. Not settled
 
 - Convergence of the expansion. All statements are about its coefficients.
-- Condition (E) for a given seamount, without numerics.
+- Condition (E) for a given seamount that is not wide, without numerics.
 - It is not known if a seabed of finite height exists that is exactly silent at $`\omega`$ and $`2\omega`$, or in the full nonlinear equations.
 - The steady flow $`\mathbf u_g`$.
 - Friction, wave breaking, and a stratification that changes with depth.

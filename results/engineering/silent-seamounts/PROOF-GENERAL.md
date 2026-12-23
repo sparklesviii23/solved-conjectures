@@ -247,11 +247,11 @@ The numbers $`\mu'`$, $`\epsilon_0`$, $`C_k`$ depend only on the constants in th
 
 ## 6. All tides of one frequency
 
-**Theorem 7.** Let $`N\in C^\infty`$, $`0\le|f|< \omega< \min N`$, and let $`\bar D`$ be as in (27). There is $`L_0`$ such that for each $`L\geq L_0`$ there is a function $`\gamma_L\in C_c^\infty`$ with these properties:
+**Theorem 7.** Let $`N\in C^\infty`$, $`0\le|f|< \omega< \min N`$, and let $`\bar D`$ be as in (27). For each $`k\ge2`$ there is $`L_0(k)`$ such that for each $`L\geq L_0(k)`$ there is a function $`\gamma_L\in C_c^k`$ with these properties. For constant $`N`$, $`L_0`$ does not depend on $`k`$ and $`\gamma_L\in C_c^\infty`$.
 
 * the seabed $`d_L+\gamma_L`$ is silent for every tidal ellipse of the frequency $`\omega`$;
 * $`\gamma_L`$ is zero outside two rings on the flat sea floor around the seamount. The width of each ring is $`2H+4\ell`$ with any fixed length $`\ell>0`$ (below we write $`\ell=1`$), and the rings are at $`r\approx\frac54L`$ and $`r\approx2L`$;
-* for all $`k`$ and $`m`$, $`\|\gamma_L\|_{C^k}\le C_{k,m}L^{-m}`$.
+* $`\|\gamma_L\|_{C^k}\le C_{k,m}L^{-m}`$ for all $`m`$.
 
 So each smooth wide seamount with a flat top is made exactly silent by a correction of the sea floor around it that is smaller than any power of the slope.
 
@@ -273,9 +273,11 @@ By Lemma 8 this is possible, and $`V_0`$ satisfies tame estimates.
 \|\Phi'V_0y-y\|_m\le\theta\|y\|_m+C_m(1+\|\gamma\|_{C^{m+\mu}})\|y\|_0,\qquad\theta=C\left(L^{-1}+\|\gamma\|_{C^\mu}\right),
 ```
 
-and the same estimate with $`C_m\theta`$ in the place of $`C_m`$ holds for $`m=0`$. For large $`L`$ and small $`\|\gamma\|_{C^\mu}`$ the Neumann series converges in each $`X^m`$. The number $`\theta`$ does not depend on $`m`$. This is important, because we need one neighbourhood for all $`m`$. The reason is this. $`V_0(\gamma)`$ uses the straight problem over the *true* seabed $`D+\gamma`$. So the exact problem and the straight problem have the same rays and the same bounce points on the seabed, for both signs of $`\sigma`$. Hence the part of highest order of $`\Phi'V_0-1`$ is a multiplication by a small matrix function on one bounce interval, and the commutator of a multiplication with $`m`$ derivatives has a lower order. The terms of lower order are absorbed by interpolation. So $`V=V_0(\Phi'V_0)^{-1}`$ is a right inverse of $`\Phi'(\gamma)`$ with tame estimates, uniformly in $`L\geq L_1`$.
+and the same estimate with $`C_m\theta`$ in the place of $`C_m`$ holds for $`m=0`$. For large $`L`$ and small $`\|\gamma\|_{C^\mu}`$ the Neumann series converges in each $`X^m`$. *Constant $`N`$.* The number $`\theta`$ does not depend on $`m`$. So there is one neighbourhood for all $`m`$. The reason is this. On the flat floor between the rings the straight problem moves each wave along the rays without a change of its form, because $`\kappa_n=n\pi/H`$ exactly. The curvature terms add only a phase $`O(1/(nL))`$. So the argument is uniform in $`L`$. $`V_0(\gamma)`$ uses the straight problem over the *true* seabed $`D+\gamma`$. So the exact problem and the straight problem have the same rays and the same bounce points on the seabed, for both signs of $`\sigma`$. Hence the part of highest order of $`\Phi'V_0-1`$ is a multiplication by a small matrix function on one bounce interval, and the commutator of a multiplication with $`m`$ derivatives has a lower order. The terms of lower order are absorbed by interpolation. So $`V=V_0(\Phi'V_0)^{-1}`$ is a right inverse of $`\Phi'(\gamma)`$ with tame estimates, uniformly in $`L\geq L_1`$.
 
-*Step 4.* Because $`\|\Phi(0)\|_{\mu'}=O(L^{-m})`$ for all $`m`$, the theorem (NM1) gives $`\gamma_L`$ for $`L\ge L_0`$, with the stated estimates. The number $`\alpha`$ is near $`\alpha_\sigma\neq0`$. $`\square`$
+*$`N`$ that changes with depth.* The way between the two rings has a length of the order $`L`$. There the wavenumbers are $`\kappa_n=n\pi/H+O(1/n)`$, and the terms $`O(1/n)`$ add up to phases $`O(L/n)`$. So the argument above for the part of highest order is not uniform in $`L`$ for all $`m`$ at once. For a fixed number $`M`$ and all $`m\le M`$ it is not necessary: on the flat floor $`\mathcal M^{\pm1}`$ is bounded by a constant that does not depend on $`m`$ and $`L`$, and in the rings the part of highest order changes by at most a factor $`(1+C\|\gamma\|_{C^\mu})^{M+1}\le2`$ if $`\|\gamma\|_{C^\mu}\le\delta_1(M)`$. So the estimate holds with $`\theta=C_M(L^{-1}+\|\gamma\|_{C^\mu})`$ for $`m\leq M`$, and $`V`$ is a right inverse with tame estimates in these norms.
+
+*Step 4.* Because $`\|\Phi(0)\|_{\mu'}=O(L^{-m})`$ for all $`m`$, the theorem (NM1) gives $`\gamma_L`$ for constant $`N`$, and (NM2) gives $`\gamma_L\in C_c^k`$ for $`L\ge L_0(k)`$ for the other $`N`$, with the stated estimates. The number $`\alpha`$ is near $`\alpha_\sigma\neq0`$. $`\square`$
 
 ## 7. Two frequencies at once
 
@@ -411,7 +413,7 @@ The middle term has the same order as the left-hand side. The reason is that $`\
 
 *Step 7.* The loss $`\mu`$ in the estimates of step 6 does not depend on $`M`$. For given $`k`$ take first $`M=M(k,\mu)`$ in (NM2), then $`\delta_1(M)`$ and $`L_1(M)`$ from step 6. By Lemma 7, $`\|\Phi(0)\|_M=O(L^{-m})`$ for all $`m`$. So (NM2) gives $`\gamma_L`$ for $`L\geq L_0(k)`$. The coefficients $`\alpha`$ of the four solutions are near the numbers $`\alpha_\sigma\ne0`$ of Lemma 8. $`\square`$
 
-**Remark (size and smoothness).** (a) The proof gives no useful size. The condition (32) is satisfied with a very small margin when $`F_1`$ and $`F_2`$ are close, as for M$`_2`$ and S$`_2`$: in a search over 300 random profiles (`check_control.py tides`) the smallest singular value of the matrix of the six products in (32) was at most $`7\cdot10^{-7}`$, where $`A=1-\sigma`$ on the flat top. The width $`W`$ of the rings must be larger than the inverse of this margin. The computed seamounts in section 10 are not of this size. They show what is possible when a finite number of modes is cancelled. (b) The number $`L_0(k)`$ can grow with $`k`$. We do not know whether $`\gamma_L\in C^\infty`$ is possible for a fixed $`L`$. In Theorem 7 this question does not occur, because there is only one bounce map.
+**Remark (size and smoothness).** (a) The proof gives no useful size. The condition (32) is satisfied with a very small margin when $`F_1`$ and $`F_2`$ are close, as for M$`_2`$ and S$`_2`$: in a search over 300 random profiles (`check_control.py tides`) the smallest singular value of the matrix of the six products in (32) was at most $`7\cdot10^{-7}`$, where $`A=1-\sigma`$ on the flat top. The width $`W`$ of the rings must be larger than the inverse of this margin. The computed seamounts in section 10 are not of this size. They show what is possible when a finite number of modes is cancelled. (b) The number $`L_0(k)`$ can grow with $`k`$. We do not know whether $`\gamma_L\in C^\infty`$ is possible for a fixed $`L`$. In Theorem 7 for constant $`N`$ this question does not occur, because there is only one bounce map.
 
 **Remark (more frequencies, and no rotation).** Step 5 compares two moduli. It does not apply to three frequencies or more, and for $`f=0`$ the condition (32) fails. For these cases we have only a weaker result.
 
@@ -467,10 +469,10 @@ So $`\Theta\,m=0`$ for $`r>H+a`$. Both functions are real analytic in $`r`$ ther
 
 ## 9. What is still open
 
-1. A seabed in $`C^\infty`$ in Theorem 8. The theorem gives $`C^k`$ for each $`k`$, for $`L\geq L_0(k)`$.
-2. Three or more frequencies together, or two without rotation, with *all* modes exactly zero. Proposition 1 gives a finite number of modes, if the wavenumbers of these modes are different.
-3. Two frequencies together when $`N`$ changes with depth, with all modes exactly zero. The computed example has 8 modes at zero (section 10).
-4. Steep seabeds that are silent for all tides with rotation. Theorem 5 (c) covers one circular tide.
+1. A seabed in $`C^\infty`$ in Theorem 8, and in Theorem 7 when $`N`$ changes with depth. The theorem gives $`C^k`$ for each $`k`$, for $`L\geq L_0(k)`$.
+2. For constant $`N`$: three or more frequencies together, or two without rotation, with *all* modes exactly zero. (When $`N`$ is analytic and increases towards the surface, this is solved by Theorem 10 in `PROOF-THIRD.md`.) Proposition 1 gives a finite number of modes, if the wavenumbers of these modes are different.
+3. Two frequencies together when $`N`$ changes with depth but does not increase towards the surface or is not analytic. (For the other $`N`$ see Theorem 10 in `PROOF-THIRD.md`.) The computed example has 8 modes at zero (section 10).
+4. Steep seabeds that are silent for all tides with rotation when $`N`$ changes with depth. (For constant $`N`$ see Theorem 11 in `PROOF-THIRD.md`.) Theorem 5 (c) covers one circular tide.
 5. The best possible radius for all tides with rotation. It is at least $`H`$ (Theorem 4), and at least $`2H`$ for axisymmetric families as in Theorem 9, which start from the flat sea floor.
 6. In Theorem 4 (ii), tides with a current on one line over steep seabeds.
 

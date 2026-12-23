@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds the single-file paper.tex and paper.pdf from paper_main.tex and the four proof files. Needs pandoc and tectonic.
+# Builds the single-file paper.tex and paper.pdf from paper_main.tex and the five proof files. Needs pandoc and tectonic.
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 - <<'P'
 import re,subprocess
 main=open('paper_main.tex').read()
-names=[(r'`?(?:\.\./)?PROOF-GENERAL\.md`?','Appendix B'),(r'`?(?:\.\./)?PROOF\.md`?','Appendix A'),(r'`?(?:\.\./)?radius/RADIUS\.md`?','Appendix C'),(r'`?(?:\.\./)?nonlinear/NONLINEAR\.md`?','Appendix D')]
-for k,f in (('A','PROOF.md'),('B','PROOF-GENERAL.md'),('C','radius/RADIUS.md'),('D','nonlinear/NONLINEAR.md')):
+names=[(r'`?(?:\.\./)?PROOF-THIRD\.md`?','Appendix E'),(r'`?(?:\.\./)?PROOF-GENERAL\.md`?','Appendix B'),(r'`?(?:\.\./)?PROOF\.md`?','Appendix A'),(r'`?(?:\.\./)?radius/RADIUS\.md`?','Appendix C'),(r'`?(?:\.\./)?nonlinear/NONLINEAR\.md`?','Appendix D')]
+for k,f in (('A','PROOF.md'),('B','PROOF-GENERAL.md'),('C','radius/RADIUS.md'),('D','nonlinear/NONLINEAR.md'),('E','PROOF-THIRD.md')):
     s=open(f).read(); s=re.sub(r'(?s)```math\n(.*?)\n```',lambda m:'$$'+re.sub(r'\\qquad\\mathrm\{\((\w+)\)\}',r' \\tag{\1}',m.group(1))+'$$',s).replace('$`','$').replace('`$','$')      # GitHub form of the formulas
     s=re.sub(r'\[([^\]]*)\]\((?!http)[^)]*\)',r'\1',s)
     s=re.sub(r'\A# .*\n','',s); s=re.sub(r'(?ms)^## (?:\d+\. )?References\n.*?(?=^## |\Z)','',s); s=re.sub(r'(?m)^Status: not peer reviewed\. ?','',s)
