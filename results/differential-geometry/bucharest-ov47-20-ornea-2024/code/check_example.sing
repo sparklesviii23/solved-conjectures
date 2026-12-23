@@ -1,0 +1,15 @@
+// Example Z_ex for Question 47.20(3): W = V(xy - z^2) in C^4, A = lambda*Id.
+LIB "normal.lib";
+ring r = 0,(x,y,z,w),dp;
+ideal I = x*y - z^2;
+// singular locus of W
+ideal S = slocus(I);
+print("radical of singular locus ideal:");
+print(radical(S));
+// normality test: isNormal returns 1 iff the ring r/I is normal
+print("isNormal(W):");
+print(isNormal(I));
+// dimension of W and of its singular locus
+print("dim W:"); print(dim(std(I)));
+print("dim Sing W:"); print(dim(std(S)));
+quit;
