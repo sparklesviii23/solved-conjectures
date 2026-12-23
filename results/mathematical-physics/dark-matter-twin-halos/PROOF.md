@@ -27,7 +27,7 @@ Units: the largest radius that a star reaches is $`1`$. The circular frequency o
 For equation (1), use $`\tilde x=\sqrt c\,x`$ and $`\tilde v=\sqrt c\,v`$. Let $`\ell=\tilde x\times\tilde v`$ (a vector), $`A=1+\tilde x\tilde x^T+\tilde v\tilde v^T`$ and $`D=\det A=1+|\tilde x|^2+|\tilde v|^2+|\ell|^2`$. For $`D< C`$,
 
 ```math
-f_1=\frac1{\pi^2}\frac{\partial}{\partial C}\int_{n^TAn< C-D}\mathrm{Re}\sqrt{1-|\ell|^2+|n|^2-2i\,n\cdot\ell}\;\frac{d^3n}{\sqrt{C-D-n^TAn}},\tag{1}
+f_1=\frac1{\pi^2}\frac{\partial}{\partial C}\int_{n^TAn< C-D}\mathrm{Re}\sqrt{1-|\ell|^2+|n|^2-2i\,n\cdot\ell}\;\frac{d^3n}{\sqrt{C-D-n^TAn}},\qquad\mathrm{(1)}
 ```
 
 and $`f_1=0`$ for $`D\ge C`$. In the first units, $`D< C`$ is the condition $`2E+cL^2<1`$ with $`E=\tfrac12(r^2+|v|^2)`$.
@@ -78,7 +78,7 @@ p_2^C=\pi^2\int_{X^2}^{C/(1+V^2)-1}\Big(\frac C{1+\rho}-1-V^2\Big)d\rho=\pi^2\bi
 and $`p_2^C=0`$ for $`Q\ge C`$. This formula has a sense for all $`C>1`$, and
 
 ```math
-\int_1^\infty C^{-s-2}\,p_2^C\,dC=\frac{\pi^2}{s^2(s+1)}\,Q^{-s}\qquad(s>0).\tag{2}
+\int_1^\infty C^{-s-2}\,p_2^C\,dC=\frac{\pi^2}{s^2(s+1)}\,Q^{-s}\qquad(s>0).\qquad\mathrm{(2)}
 ```
 
 **Step 1. A family with $`p=Q^{-s}`$.** For $`s>\tfrac32`$ let
@@ -130,13 +130,13 @@ Let $`L<1`$. Replace $`n`$ by $`n-i\lambda\ell`$ and let $`\lambda`$ go from $`0
 **Step 3. Mellin transform of $`f_1`$.** Let $`L<1`$ and use (1) for all $`C>D`$. The integral in (1) is $`O(C-D)`$ at $`C=D`$ and $`O(C^{3/2})`$ for large $`C`$, so integration by parts in $`C`$ has no boundary terms. All integrals converge absolutely. Then use $`\int_N^\infty C^{-s-3}(C-N)^{-1/2}dC=\sqrt\pi\,\frac{\Gamma(s+5/2)}{\Gamma(s+3)}N^{-s-5/2}`$ with $`N=D+n^TAn`$. The imaginary part of the square root is odd in $`n`$ and gives zero. The result is
 
 ```math
-\int_D^\infty C^{-s-2}f_1^C\,dC=\frac{\Gamma(s+\frac52)}{\pi^{3/2}\,\Gamma(s+2)}\cdot\frac{\Psi_s}{k_s}=\frac{\pi^2}{s^2(s+1)}\Psi_s\qquad(L<1).\tag{3}
+\int_D^\infty C^{-s-2}f_1^C\,dC=\frac{\Gamma(s+\frac52)}{\pi^{3/2}\,\Gamma(s+2)}\cdot\frac{\Psi_s}{k_s}=\frac{\pi^2}{s^2(s+1)}\Psi_s\qquad(L<1).\qquad\mathrm{(3)}
 ```
 
 **Step 4. Proof of (b).** Let $`T=C-D`$ and $`n=\sqrt T\,A^{-1/2}\mu`$. Then (1) becomes $`\pi^{-2}D^{-1/2}\,\partial_T\big[T\int_{|\mu|<1}\mathrm{Re}\sqrt Z\,(1-|\mu|^2)^{-1/2}d^3\mu\big]`$ with $`Z=1-L^2+|n|^2-2i\,n\cdot\ell`$. Thus
 
 ```math
-f_1=\frac1{\pi^2\sqrt D}\int_{|\mu|<1}\mathrm{Re}\left[\frac{2(1-L^2)+3|n|^2-5i\,n\cdot\ell}{2\sqrt Z}\right]\frac{d^3\mu}{\sqrt{1-|\mu|^2}}.\tag{4}
+f_1=\frac1{\pi^2\sqrt D}\int_{|\mu|<1}\mathrm{Re}\left[\frac{2(1-L^2)+3|n|^2-5i\,n\cdot\ell}{2\sqrt Z}\right]\frac{d^3\mu}{\sqrt{1-|\mu|^2}}.\qquad\mathrm{(4)}
 ```
 
 Write $`\sqrt Z=\alpha-i\beta`$ with $`\alpha>0`$. Then $`\alpha\beta=n\cdot\ell`$, so $`\beta`$ and $`n\cdot\ell`$ have the same sign. The real part in (4) is $`\{[2(1-L^2)+3|n|^2]\alpha+5(n\cdot\ell)\beta\}/2|Z|>0`$. So $`f_1>0`$ if $`L<1`$.
@@ -180,19 +180,19 @@ The right side is at most $`M(\exp(e^{-nt})-1)`$ in absolute value, which goes t
 **Lemma.** In a regular-edge model let $`s(L)=e'(L)`$. For $`R\neq R_c`$ and $`L=RW(R)`$, as $`u\downarrow0`$,
 
 ```math
-P(R,W-u)\sim\frac{(2\pi)^{3/2}\Gamma(k+1)}{\Gamma(k+\frac52)}\;a(L)\,(W-sR)^{k+1/2}\,L^{1/2}\,(s-W')^{-1/2}\,u^{k+3/2}.\tag{5}
+P(R,W-u)\sim\frac{(2\pi)^{3/2}\Gamma(k+1)}{\Gamma(k+\frac52)}\;a(L)\,(W-sR)^{k+1/2}\,L^{1/2}\,(s-W')^{-1/2}\,u^{k+3/2}.\qquad\mathrm{(5)}
 ```
 
 *Proof.* Let $`x=(R,0,z)`$, and let the velocity be $`(v_x,v_y,v)`$ with the line of sight along the third axis. Let $`g=e(L)-E`$. By (H3), $`g=0`$ at $`z=v_x=v_y=0`$, $`v=W`$, so
 
 ```math
-\tfrac12W^2+\Phi(R)=e(RW).\tag{6}
+\tfrac12W^2+\Phi(R)=e(RW).\qquad\mathrm{(6)}
 ```
 
 With $`v=W-u`$ and $`z,v_x,v_y`$ of order $`\sqrt u`$, $`L=Rv-zv_x+Rv_y^2/2W+o(u)`$. Then $`g=(W-sR)u-\tfrac12q+o(u)`$ with $`q=\Omega^2z^2+2s\,zv_x+v_x^2+(1-sR/W)v_y^2`$ and $`\Omega^2=\Phi'(R)/R`$. The matrix $`H`$ of $`q`$ has the determinant $`(\Omega^2-s^2)(1-sR/W)`$. The derivative of (6) gives
 
 ```math
-\Omega^2-s^2=\Big(\frac WR-s\Big)(s-W').\tag{7}
+\Omega^2-s^2=\Big(\frac WR-s\Big)(s-W').\qquad\mathrm{(7)}
 ```
 
 (H3) says that the other points of the slice do not contribute as $`u\to0`$. The integral of $`a\,(g_0-\frac12q)_+^k`$ over $`\mathbb R^3`$ is $`(2\pi)^{3/2}\frac{\Gamma(k+1)}{\Gamma(k+5/2)}a\,g_0^{k+3/2}(\det H)^{-1/2}`$. With $`g_0=(W-sR)u`$ and (7) this is (5). $`\blacksquare`$
@@ -202,7 +202,7 @@ Positive definite $`H`$ means $`W-sR>0`$ and $`\Omega^2>s^2`$, so also $`s-W'>0`
 **Comparison of two models with the same $`P`$.** They have the same $`W`$ and, by (5), the same $`k`$. Let $`0< L< L_m`$. The equation $`RW(R)=L`$ has two solutions $`R_1< R_c< R_2`$: the same orbit is seen at its pericentre and at its apocentre. Write $`v_i=W(R_i)/R_i`$ and $`m_i=-W'(R_i)`$. Then $`v_1>v_2>0`$, and $`m_1\le v_1`$, $`m_2\ge v_2`$, since $`(RW)'=R(v_i-m_i)`$. Divide (5) at $`R_1`$ by (5) at $`R_2`$. The factor $`a(L)`$ cancels. For the two slopes $`s`$ and $`\bar s`$ of the two models,
 
 ```math
-\Theta(s)=\Theta(\bar s),\qquad\Theta(s)=\ln\frac{s+m_1}{s+m_2}-(2k+1)\ln\frac{v_1-s}{v_2-s}.\tag{8}
+\Theta(s)=\Theta(\bar s),\qquad\Theta(s)=\ln\frac{s+m_1}{s+m_2}-(2k+1)\ln\frac{v_1-s}{v_2-s}.\qquad\mathrm{(8)}
 ```
 
 If $`s=\bar s`$ for all $`L`$, then the two functions $`e`$ differ by a constant, and by (6) the two potentials differ by a constant.
@@ -228,13 +228,13 @@ This is a polynomial equation of degree at most $`2`$ in $`s`$. It is not an ide
 Let the first model have $`\bar s=0`$ and the frequency $`\Omega`$. (H1) for $`W`$: the derivative of $`R^2W^2`$ is $`2R(W^2-R\Phi')`$, and $`W^2-R\Phi'`$ decreases since the density is positive ($`(r^2\Phi')'>0`$ gives $`(R\Phi')'>-\Phi'`$). By (7), $`\Omega^2(R_i)=v_im_i`$. The mean interior density is $`3\Omega^2/4\pi`$, so
 
 ```math
-v_1m_1\ge v_2m_2.\tag{9}
+v_1m_1\ge v_2m_2.\qquad\mathrm{(9)}
 ```
 
 Consider $`\Theta(s)-\Theta(0)`$ on the interval $`\max(-m_1,-m_2)< s< v_2`$. Its derivative is
 
 ```math
-\Theta'(s)=\frac{m_2-m_1}{(s+m_1)(s+m_2)}-(2k+1)\frac{v_1-v_2}{(v_1-s)(v_2-s)}.\tag{10}
+\Theta'(s)=\frac{m_2-m_1}{(s+m_1)(s+m_2)}-(2k+1)\frac{v_1-v_2}{(v_1-s)(v_2-s)}.\qquad\mathrm{(10)}
 ```
 
 **(i) $`s=0`$ is a simple root for all $`L`$.** Since $`W^2=2(e-\Phi)`$, $`W(R_1)^2-W(R_2)^2=\int_{R_1^2}^{R_2^2}\Omega^2d(r^2)\le\Omega^2(R_1)(R_2^2-R_1^2)`$. With $`\Omega_i=\Omega(R_i)`$ and $`W_i=W(R_i)`$,
@@ -250,7 +250,7 @@ Since $`\frac1{m_i}=\frac{v_i}{\Omega_i^2}=\frac{W_i^2}{L\,\Omega_i^2}`$ and $`\
 **(iii) $`s=0`$ for $`L`$ near $`L_m`$, first statement.** Assume that $`s=s(L)\neq0`$ for a sequence $`L\to L_m`$. Then $`R_1,R_2\to R_c`$ and $`m_1,m_2,v_1,v_2\to c_0=W(R_c)/R_c`$, since $`(RW)'=0`$ at $`R_c`$. Write $`y=\ln\frac{s+m_2}{s+m_1}`$, $`y_0=\ln\frac{m_2}{m_1}`$, $`q=\ln\frac{v_1-s}{v_2-s}>0`$, $`q_0=\ln\frac{v_1}{v_2}>0`$. Equation (8) is
 
 ```math
-y-y_0=(2k+1)(q_0-q).\tag{11}
+y-y_0=(2k+1)(q_0-q).\qquad\mathrm{(11)}
 ```
 
 By (ii) we can assume $`m_2>m_1`$, so $`y,y_0>0`$. Then $`y\le y_0+(2k+1)q_0\to0`$ and $`q\le q_0+y_0/(2k+1)\to0`$.
