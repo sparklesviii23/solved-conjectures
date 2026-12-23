@@ -8,7 +8,7 @@ Vlad-Andrei Pomirleanu, 23 December 2026. [Paper (PDF)](paper.pdf) · [Proofs, f
 
 **Answer.** Yes, in the standard linear model. For each rotation rate and each ratio of the two depths there are round seamounts with a flat top that make exactly no internal tide, for every direction and every ellipse of the tidal current. They must be wide. A silent topography of any shape contains a disc with a diameter of one wavelength of the longest internal tide.
 
-**Status:** the question has the answer yes in the linear model, with a complete written proof. The radius with a number has a computer-assisted proof. Several extensions are open (see Limits), so the entry has the mark *Partial*. Not peer reviewed. A search of the literature, Zenodo and GitHub did not find an earlier solution; no priority is claimed.
+**Status:** the question has the answer yes in the linear model, with a complete written proof. The radius with a number has a computer-assisted proof. The entry has the mark *Solved* for the question in [problem.md](problem.md). Several extensions of the question are open (see Limits). Not peer reviewed. A search of the literature, Zenodo and GitHub did not find an earlier solution; no priority is claimed.
 
 ## Background
 
