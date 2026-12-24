@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,calc,graphicx,textcomp,tikz}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\emergencystretch=4em
+\definecolor{bb}{HTML}{2A78D6}\definecolor{bl}{HTML}{DCE9FA}\definecolor{ink}{HTML}{404040}\definecolor{gd}{HTML}{D5D8DD}\definecolor{or}{HTML}{D9622B}
+\newcommand{\q}[2]{\paragraph{#1. #2}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{What a warp drive can and cannot do:\\ twenty open questions}
+\author{Vlad-Andrei Pomirleanu}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A warp drive is a bubble of moving space. Nothing in the geometry stops it at the speed of light, and that is why physicists still study it. Papers on the subject end with questions. This paper collects twenty of them and answers each one with a proof. Most of the answers are limits. Every localized drive of the standard class breaks the null energy condition at every instant. A drive that starts and stops in a flat universe cannot avoid this by a different shape, a different clock rate, curved space inside, or $f(R)$ gravity with $f'>0$. But some fears are also not justified. A faster-than-light bubble does not destroy predictability at any finite time. In steady flight starlight in the cabin gains at most the factor $1+v$, also when $v>1$. The exponential blow-up at the front wall can be slowed to a power law, but not removed. The negative energy of a curl-free drive can be made as small as desired, but only if the bubble becomes enormous. Some answers were already known in part, and the text says where. No answer gives a drive that can be built.
+\end{abstract}
+
+\section{A ship that does not move through space}
+Put a ship in a small region of flat space. Now let space itself carry this region along: it contracts in front and expands behind, or it flows around the cabin like water around a stone. The crew floats. No force acts on them. Seen from far away, the ship can overtake a beam of light that goes past the bubble, although no light beam inside the bubble is ever overtaken.
+
+This is the idea of Alcubierre (1994). It is an exact statement in general relativity. The difficulty is the price. The Einstein equations tell us which matter must fill the bubble wall, and the answer is matter with negative energy density. No such matter is known in the necessary amount.
+
+Thirty years of work have made the picture sharper, and have also produced a long list of loose ends. Is the negative energy a defect of one design, or of all designs? Does the crew survive the starlight? What is left if the bubble breaks? Twenty such questions, each taken from a statement in a published paper or preprint, are answered here. The exact sources and complete proofs are in the appendix. The numbers of the results there are the numbers of the questions here.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small]
+\fill[bl] (0,0) circle (1.9); \fill[white] (0,0) circle (1.15); \draw[ink] (0,0) circle (1.9) (0,0) circle (1.15);
+\node[align=center] at (0,0) {cabin\\ flat, calm}; \draw[->,bb,very thick] (2.1,1.55)--(3.4,1.55) node[right,ink]{speed $v$};
+\draw[ink,thin] (1.55,0)--(4.0,0) node[right,align=left]{front wall: for $v>1$ light collects here,\\ and its energy grows without limit (12)};
+\draw[ink,thin] (0.75,-0.7)--(4.0,-1.3) node[right,align=left]{cabin: energy of starlight at most $\times(1+v)$ (15)};
+\draw[ink,thin] (-1.1,1.1)--(-1.9,1.9) node[above,align=center]{wall: shear is unavoidable (19),\\ exotic matter is unavoidable (1)};
+\end{tikzpicture}
+\caption{A warp bubble and four of the results. The numbers in parentheses are the numbers of the questions.}\label{fb}
+\end{figure}
+
+\section{The rules of the game}
+The units are $G=c=1$, so speed 1 is the speed of light. Two families of drives occur.
+
+\textbf{Class N} is the standard family of Alcubierre and Nat\'ario. All clocks of the observers who float with space run at the same rate, space is flat at each instant, and one vector field $\beta(t,x)$, the \emph{shift}, says how fast space flows at each point:
+\[ds^2=-dt^2+|dx-\beta\,dt|^2 .\]
+\emph{Localized} means that the shift goes to zero sufficiently fast far away.
+
+\textbf{Class F} permits nearly everything inside: any clock rate, curved space, any shape and any speed. It asks only for a predictable (globally hyperbolic) space-time that is exactly flat outside a tube of finite radius.
+
+The \emph{null energy condition} (NEC) says that no light ray meets negative energy: $T_{ab}k^ak^b\ge0$ for each null vector $k$. It is the weakest of the usual energy conditions. Matter that breaks it is called \emph{exotic}. The \emph{dominant energy condition} (DEC) says in addition that energy does not flow faster than light.
+
+\section{Is there a way around negative energy?}
+\q{1}{Can any drive of the standard class obey the energy conditions?}
+No. This is true for each localized drive, at each separate instant, at each speed. The reason fits in one line. With the vorticity $\omega=\nabla\times\beta$, the total energy density and pressure satisfy
+\[\int\rho\,d^3x=-\frac1{32\pi}\int|\omega|^2d^3x,\qquad\int(\rho+\bar p)\,d^3x=-\frac1{16\pi}\int|\omega|^2d^3x .\]
+A flow that swirls pays with negative energy. A flow that does not swirl has the total zero, so it must have negative regions to balance the positive ones. The first formula was known (Santiago, Schuster, Visser; Barzegar, Buchert, Vigneron). The second gives the violation at each instant without a condition on the past or future.
+
+\q{2}{Does an expanding or closed universe open a loophole?}
+Dark energy alone does not help. A bubble in de Sitter space can look positive only because it borrows from the dark energy that was already there. A universe filled with matter does help in principle, if the bubble is sufficiently slow. In the universe of today ``slow'' means that the rotational part of a 100 m bubble moves at about $10^{-16}$ m/s. The loophole is real, and it is very narrow.
+
+\q{3}{Do other designs help: a different clock rate, curved space, any shape?}
+No, if the drive makes its trip in a bounded region and leaves exactly flat space outside. A space-time of class F that obeys the NEC is empty Minkowski space. This is mostly a theorem of Chru\'sciel (2004). The literature on drives that was examined does not use it. New is only the removal of one technical condition, with a different proof: send a flat sheet of light through the drive and follow its area. The NEC permits the sheet to shrink but not to grow. The outside demands that nothing is missing far away. Both can be true only if nothing happened.
+
+\q{4}{Does each trip ahead of light need negative energy?}
+Yes, in class F. Olum (1998) proved a theorem of this type with an additional ``generic'' condition, which fails for a wide class of drives. The condition is not necessary.
+
+\q{5}{Can modified gravity do the work of the exotic matter?}
+Not in $f(R)$ gravity with $f'>0$, and not in scalar--tensor gravity with $\omega>-\frac32$, for drives of class F. A change of variables turns the additional gravity terms into a square, and a square has the wrong sign to help. At the exact limit $\omega=-\frac32$ the theorem is false, but the exception gives no gain in travel time.
+
+\q{6}{Does a complete light ray see negative energy on average?}
+Yes, for a drive of class F that lets a signal arrive early: the fastest ray does. There is one special case in which the average is exactly zero.
+
+\q{7}{Can a faster-than-light drive have a well-defined future?}
+Yes. Two published statements contradict each other here. The proof is short: in class N the time $t$ increases along each possible path of a signal, and with a bounded shift no signal can escape to infinity in a finite time. So the present fixes the future at each finite time, at each speed. Theorem~IV.7 of Barzegar et al., which states the opposite, does not hold with the usual definition of global hyperbolicity. The horizons of a fast bubble are real, but they are not a breakdown of prediction.
+
+\q{8}{Can an isolated drive made of ordinary matter cruise faster than light?}
+No, if ``ordinary'' means the DEC and ``cruise'' means steady motion. The speed of such a drive is its total momentum divided by its total energy, and that is always below one. This is a corollary of the positive mass theorem and a theorem of Beig and Chru\'sciel.
+
+\section{What does a slower, positive-energy shell cost?}
+\q{9}{How much mass does speed cost?}
+For constant speed: nothing. A calm cabin in a shell of ordinary matter can move with each speed below light for each mass, however small, because a body that coasts does not know that it moves. The hard part is not the cruise but the change of speed.
+
+\q{10}{Can the test signal of a warp shell be had for much less mass?}
+Fuchs et al.\ designed a shell of 2.4 Jupiter masses. Light that crosses it in the two directions differs by 7.6 ns. For a spherical shell of the same size (10 to 20 m) the same signal needs at least about $4.5\times10^{26}$ kg. So the saving is at most about a factor of ten, not several orders of magnitude. This is a leading-order result, and it does not include shells that are not spherical.
+
+\section{Does the bubble hold together?}
+\q{11}{Is a warp field stable without support?}
+No. If its elements move freely, a bubble of radius $R$ destroys itself before the time $2R/V_{\max}$, which is about the time that it needs to cross its own size. No clever initial shape prevents this. The appendix gives the exact support that a lasting bubble needs.
+
+\q{12}{Can a better wall stop the blow-up at the front?}
+A faster-than-light bubble has a horizon at its front wall. Light collects there, and its energy grows as $e^{\kappa t}$. For a wall of 1 m the time $1/\kappa$ is about 3 ns. A better wall cannot stop the growth: it is always faster than linear. But the wall can slow it down. If the flow is flat to third order at the horizon, $e^{\kappa t}$ becomes $t^{3/2}$ (Figure~\ref{fg}, left). This is a statement on classical light. The complete quantum calculation for such walls is still open.
+
+\q{13}{What remains after a drive collapses?}
+Simulations show that a collapsing bubble sends out gravitational waves. The waves carry positive energy, and the bubble started with total mass zero. Somebody must pay the bill. Either what remains has negative mass, or the matter that flies out carries negative energy. If only flat space remains, the outgoing matter carries exactly minus the energy of the waves. That is a clean test for the next simulation.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small]
+% left panel: x = kappa t /10 *5 ; y = log10(E/E0)*0.9 (0..4.4)
+\begin{scope}
+\foreach \y/\l in {0/1,1/10,2/10^2,3/10^3,4/10^4} {\draw[gd] (0,.85*\y)--(5,.85*\y); \node[left] at (0,.85*\y) {$\l$};}
+\foreach \x/\l in {0/0,2/2,4/4,6/6,8/8,10/10} \node[below] at (.5*\x,0) {$\l$};
+\draw[or,line width=1.2pt] (0,0)--(4.6,{.85*9.2*.4342945});
+\draw[bb,line width=1.2pt] plot[domain=0:10,samples=80] ({.5*\x},{.85*1.5*ln(1+2*\x)/ln(10)});
+\node[ink,left] at (3.75,3.0) {usual wall}; \node[ink] at (3.75,1.12) {flat wall};
+\node at (2.5,-.85) {time $\kappa t$}; \node[align=center] at (2.5,4.25) {energy of light at the front wall\\ (start $=1$)};
+\end{scope}
+% right panel: x = log10(R1/R) 0..16 -> 0..5 ; y = value 0..2.5 -> 0..3.4
+\begin{scope}[xshift=7.6cm]
+\foreach \y/\l in {0/0,.5/0.5,1/1.0,1.5/1.5,2/2.0,2.5/2.5} {\draw[gd] (0,1.36*\y)--(5.2,1.36*\y); \node[left] at (0,1.36*\y) {$\l$};}
+\foreach \x/\l in {2/10^2,4/10^4,8/10^8,16/10^{16}} \node[below] at (.3125*\x,0) {$\l$};
+\draw[bb,line width=1.2pt] (.625,1.36*2.35)--(1.25,1.36*1.16)--(2.5,1.36*.58)--(5,1.36*.29);
+\foreach \x/\y/\l in {2/2.35/2.35,4/1.16/1.16,8/.58/0.58,16/.29/0.29} {\fill[white] (.3125*\x,1.36*\y) circle (3.2pt); \fill[bb] (.3125*\x,1.36*\y) circle (2.4pt); \node[ink,above right] at (.3125*\x,1.36*\y) {$\l$};}
+\node at (2.6,-.85) {outer radius / cabin radius}; \node[align=center] at (2.6,4.25) {negative energy of a curl-free drive\\ (unit $v^2R\,c^2/G$, one family)};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: growth of the energy of a light packet at the front wall for a usual wall, $e^{\kappa t}$, and for a wall that is flat to third order, $(1+2\kappa t)^{3/2}$. Both packets start with the same speed relative to the horizon. The flat wall wins only after about $\kappa t=3$ (Question 12). Right: the negative energy of a curl-free drive decreases only as the logarithm of its size (Question 20).}\label{fg}
+\end{figure}
+
+\section{What happens to light, gas, and crew?}
+\q{14}{Does a drive glow when it flies through thin gas?}
+In exactly cold and thin gas it is dark. Each atom is carried along and is put down again at rest. No two atoms collide. Real gas is a little warm, and the drive amplifies the small thermal motion: hydrogen at 100 K gets up to about 3 keV in the cabin at $v\approx c$. In dense air the atoms collide, and the bright glow that Fell and Loeb calculate is a different regime.
+
+\q{15}{Does a drive burn its crew and its destination?}
+The crew: not by starlight in steady flight. Light that enters the cabin has at most $1+v$ times its original energy, at each speed and from each direction. At twice the speed of light this is a factor of 3. A rocket passenger at $0.9c$ has it worse (4.4) than the passenger of a drive at the same speed (1.9). The danger is outside. Light that leaves the bubble has gained at most $(1+v)/(1-v)$ for $v<1$, and there is no limit for $v>1$. The braking phase is not steady and is not covered.
+
+\q{16}{What is the energy of a drive, and can it move without exhaust?}
+The total (ADM) energy of a class N drive is zero, as was known. Motion without exhaust has a strict condition. To bring a passenger of mass $m$ to the speed $v$, the drive must take up the backward momentum $\gamma mv$ and at the same time \emph{lose} the energy $m(\gamma-1)$. Ordinary matter can do this only if there is enough of it to act as a normal recoil body.
+
+\section{What are the design limits?}
+\q{17}{Is there a quick test for exotic matter?}
+Yes. The number
+\[C=-\frac1{12\pi}\Big[(\partial_t+\beta\cdot\nabla)\theta+\tfrac32\sigma^2\Big]\]
+uses only the expansion $\theta$ and the shear $\sigma$ of the flow. Where $C<0$, the matter is exotic. No search over observers is necessary. The test does not find all exotic points. For the drive of Alcubierre it is silent in about half of the region with negative energy density.
+
+\q{18}{What is the cheapest bubble without expansion?}
+Fluid dynamics gives the answer. The cheapest flow that carries a cabin without expansion is the slow flow of honey around a solid body, and the price is half of the drag power, divided by $16\pi$. For a ball the negative energy is at least
+\[\frac3{16}\,v^2R\,\frac{c^2}G .\]
+For a cabin of radius 100 m at the speed of light this is about 13 Jupiter masses, negative. The value for the ball is the limit of a formula of Bol\'ivar, Vasilev and Abell\'an. New are fields that extend to infinity and cabins of other shapes.
+
+\q{19}{If expansion is not necessary, what is?}
+Nat\'ario showed that a drive does not need expansion. So what drives the bubble? The answer is shear. Expansion can be zero, and vorticity can be zero, but
+\[\int\sigma^2d^3x\ge\frac{24}{11}\,\pi v^2R ,\]
+and no smaller constant is correct. The proof uses an elastic solid with Poisson ratio $-1$, a material that becomes thicker when it is pulled.
+
+\q{20}{Can the negative energy of a curl-free drive be made as small as desired?}
+Surprisingly, yes. But the only price that goes down is energy, and the price that goes up is size. In the family constructed here the negative energy decreases as $1/\ln(R_1/R)$, with the outer radius $R_1$. To make it eight times smaller, the bubble must grow from $10^2$ to $10^{16}$ cabin radii (Figure~\ref{fg}, right). For a fixed size there is a floor, $v^2R^2/\big(8(R+R_1)\big)$.
+
+\section{What to take away}
+Three messages come out of the list.
+
+\emph{The null energy condition is the wall, not the geometry.} Shape, clock rate, curved space inside and the usual modified gravity do not go around it (1, 3, 4, 5). What remains is outside these theorems: drives that are not exactly flat outside and do not move steadily, other theories of gravity, and quantum effects.
+
+\emph{Some problems are smaller than they looked.} Prediction does not fail (7). The crew is not burned by starlight in steady flight (15). The front instability can be made much slower (12).
+
+\emph{Several bills can now be calculated.} Shear, negative energy, support and recoil each have an exact formula or a lower limit (11, 16, 18, 19, 20).
+
+\section{Limits of this work}
+The results are mathematical statements about models. They do not show that a warp drive can exist.
+\begin{itemize}\tightlist
+\item Results 3, 8, 16(a) and the value for the ball in Result 18 are known completely or mostly. Result 15 extends a known factor for motion along the axis.
+\item The theorems for class F need an exactly flat outside. A drive with mass has a gravitational field outside, and is covered only by Result 8.
+\item Result 10 is a leading-order result for spherical shells. Result 12 is classical.
+\item Results 8 and 13 and part (b) of Result 16 have no numerical test. The tests of the other results support the formulas and do not replace the proofs.
+\item The proofs use published theorems that are not proved again here. The search for earlier answers was not exhaustive.
+\item This paper is not peer reviewed.
+\end{itemize}
+The proofs, the test programs and their output are in the folder \texttt{warp-twenty} of the repository \url{https://github.com/sparklesviii23/solved-conjectures}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{} M. Alcubierre, The warp drive: hyper-fast travel within general relativity (1994), \ax{gr-qc/0009013}.
+\bibitem{} H. Barzegar, T. Buchert, Q. Vigneron, General formalism, classification, and demystification of the current warp-drive spacetimes (2026), \ax{2602.16495}.
+\bibitem{} R. Beig, P. T. Chru\'sciel, Killing vectors in asymptotically flat space-times: I (1995), \ax{gr-qc/9510015}.
+\bibitem{} A. Bobrick, G. Martire, Introducing physical warp drives (2021), \ax{2102.06824}.
+\bibitem{} N. Bol\'ivar, I. Vasilev, G. Abell\'an, Zero expansion is not free: the sharp minimum of Eulerian negative energy in Nat\'ario warp drives (2026), \ax{2609.36211}.
+\bibitem{} K. A. Bronnikov, A. A. Starobinsky, No realistic wormholes from ghost-free scalar-tensor phantom dark energy (2006), \ax{gr-qc/0612032}.
+\bibitem{} T. Buchert, A. Frackowiak, Novel realizations of warp drive spacetimes as solutions of general relativity (2026), \ax{2605.03653}.
+\bibitem{} B. Celmaster, S. Rubin, Violations of the weak energy condition for Lentz warp drives (2025), \ax{2511.18251}.
+\bibitem{} P. T. Chru\'sciel, A poor man's positive energy theorem: II. Null geodesics (2004), \ax{gr-qc/0406077}.
+\bibitem{} K. Clough, T. Dietrich, S. Khan, What no one has seen before: gravitational waveforms from warp drive collapse (2024), \ax{2406.02466}.
+\bibitem{} S. D. B. Fell, A. Loeb, Radiative signatures from warp drives traveling through the Earth's atmosphere (2026), \ax{2608.10800}.
+\bibitem{} S. Finazzi, S. Liberati, C. Barcel\'o, Semiclassical instability of dynamical warp drives (2009), \ax{0904.0141}.
+\bibitem{} J. Fuchs et al., Constant velocity physical warp drive solution (2024), \ax{2405.02709}.
+\bibitem{} S. Gao, R. M. Wald, Theorems on gravitational time delay and related issues (2000), \ax{gr-qc/0007021}.
+\bibitem{} R. Garattini, K. Zatrimaylov, Warp drive in a de Sitter universe (2025), \ax{2502.13153}.
+\bibitem{} G. Huey, Membrane models as a means of propulsion in general relativity (2023), \ax{2311.07193}.
+\bibitem{} A. T. Le, Observer-robust energy condition verification for warp drive spacetimes (2026), \ax{2602.18023}.
+\bibitem{} A. T. Le, Radiative steering of warp shells (2026), \ax{2606.22531}.
+\bibitem{} E. W. Lentz, Breaking the warp barrier: hyper-fast solitons in Einstein--Maxwell--plasma theory (2020), \ax{2006.07125}.
+\bibitem{} B. V. S. Manish, M. Umar, V. K. Sharma, New perspective on warp drive spacetimes: energy redistribution in $f(R)$ gravity (2026), \ax{2612.23057}.
+\bibitem{} B. McMonigal, G. F. Lewis, P. O'Byrne, The Alcubierre warp drive: on the matter of matter (2012), \ax{1202.5708}.
+\bibitem{} J. Nat\'ario, Warp drive with zero expansion (2001), \ax{gr-qc/0110086}.
+\bibitem{} K. D. Olum, Superluminal travel requires negative energies (1998), \ax{gr-qc/9805003}.
+\bibitem{} G. Paternain, E. Woolgar, Conformal boundary rigidity from null geodesic travel times (2026), \ax{2606.28689}.
+\bibitem{} M. J. Pfenning, L. H. Ford, The unphysical nature of ``warp drive'' (1997), \ax{gr-qc/9702026}.
+\bibitem{} J. Rodal, A warp drive with predominantly positive invariant energy density and global Hawking--Ellis type I (2025), \ax{2512.18008}.
+\bibitem{} J. Santiago, S. Schuster, M. Visser, Generic warp drives violate the null energy condition (2021), \ax{2105.03079}.
+\bibitem{} S. Schuster, J. Santiago, M. Visser, ADM mass in warp drive spacetimes (2022), \ax{2205.15950}.
+\end{thebibliography}
+
+\appendix
+\section*{Appendix: exact statements and proofs}
+This appendix is the file \texttt{PROOF.md} of the repository.
+
+\input{appA}
+\end{document}

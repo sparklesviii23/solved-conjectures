@@ -1,0 +1,69 @@
+=== test_a_identity.py
+8 pi rho = (theta^2-K^2)/2 : error 0 | 12 pi (rho+p) = -dtheta/dtau-(3/2) shear^2 : error 0
+H=0.0: int rho = -0.007905, -(1/32pi) int curl^2 = -0.007905 | int(rho+p) = -0.015811, -(1/16pi) int curl^2 = -0.015811 | min(rho+p) = -0.033
+H=0.0: int rho = -0.027599, -(1/32pi) int curl^2 = -0.027599 | int(rho+p) = -0.055198, -(1/16pi) int curl^2 = -0.055198 | min(rho+p) = -0.099
+H=0.7: int rho = -0.010023, -(1/32pi) int curl^2 = -0.010023 | int(rho+p) = -0.020047, -(1/16pi) int curl^2 = -0.020047 | min(rho+p) = -0.153
+H=0.7: int rho = -0.011187, -(1/32pi) int curl^2 = -0.011187 | int(rho+p) = -0.022375, -(1/16pi) int curl^2 = -0.022375 | min(rho+p) = -0.092
+dust through the bubble: int 12pi(rho+p) = [-4.7342 -4.209  -0.7121]  -(3/2) int shear^2 = [-4.7342 -4.209  -0.7121] passed: [ True  True  True]
+share of the volume with rho<0 where C >= 0 (steady Alcubierre bubble): 0.58
+a: PASS
+exit 0
+=== test_b_gravity.py
+R~_kk - [R_kk - (DDF)_kk/F + (3/2)(k.dlnF)^2] = 2.6e-141
+cavity with constant lapse and shift: Christoffel symbols all zero: True
+new time and length coordinates remove the shift: errors (0, 0, 0)
+b: PASS
+exit 0
+=== test_c_floors.py
+zero expansion, outer radius    1.1: min int K^2 = 4872.26844 pi, Stokes formula 4872.26844 pi; energy floor 304.5168 v^2 R
+zero expansion, outer radius    2.0: min int K^2 = 21.88235 pi, Stokes formula 21.88235 pi; energy floor 1.3676 v^2 R
+zero expansion, outer radius    5.0: min int K^2 = 5.26754 pi, Stokes formula 5.26754 pi; energy floor 0.3292 v^2 R
+zero expansion, outer radius 1000.0: min int K^2 = 3.00677 pi, Stokes formula 3.00677 pi; energy floor 0.1879 v^2 R
+any shift: min int shear^2 = 2.2274 pi, 2.1875 pi for outer radius 50, 400; limit 24/11 pi = 2.1818 pi
+curl-free bubble, R1=1.2 R: E- = 19.9584 v^2 R, E+ = 19.9584; floor 0.0568
+curl-free bubble, R1=2.0 R: E- = 2.3372 v^2 R, E+ = 2.3372; floor 0.0417
+curl-free bubble, R1=4.0 R: E- = 1.4914 v^2 R, E+ = 1.4914; floor 0.0250
+curl-free bubble, R1=8.0 R: E- = 1.8598 v^2 R, E+ = 1.8598; floor 0.0139
+radial phi=1-r^0.5: int sigma2+ = 1.0000 pi (floor 1 pi)
+radial phi=1-r^0.7: int sigma2+ = 1.9600 pi (floor 1 pi)
+radial phi=1-r^1.0: int sigma2+ = 4.0000 pi (floor 1 pi)
+radial phi=1-r^2.0: int sigma2+ = 16.0000 pi (floor 1 pi)
+curl-free, long shape, outer radius 1e+01 R: E- = 5.2960 v^2 R, E+ = 5.2922, E- * ln = 12.195
+curl-free, long shape, outer radius 1e+02 R: E- = 2.3451 v^2 R, E+ = 2.3432, E- * ln = 10.800
+curl-free, long shape, outer radius 1e+04 R: E- = 1.1618 v^2 R, E+ = 1.1608, E- * ln = 10.701
+curl-free, long shape, outer radius 1e+08 R: E- = 0.5808 v^2 R, E+ = 0.5803, E- * ln = 10.699
+curl-free, long shape, outer radius 1e+16 R: E- = 0.2904 v^2 R, E+ = 0.2902, E- * ln = 10.699
+Stokes field: ADM momentum at r=10 R is 0.25000 v R (limit 1/4)
+Stokes field: ADM momentum at r=1000 R is 0.25000 v R (limit 1/4)
+c: PASS
+exit 0
+=== test_d_rays.py
+test of the curvature code on a vacuum metric: largest Ricci value 2.7e-08
+Alcubierre     v=0.1: light on the axis gains 0.184 R; int R_kk along the full ray = -0.48057; smallest R_kk = -0.343
+Alcubierre     v=0.6: light on the axis gains 1.243 R; int R_kk along the full ray = -2.50454; smallest R_kk = -2.059
+curl-free      v=0.1: light on the axis gains -0.024 R; int R_kk along the full ray = 0.11629; smallest R_kk = 0.000
+zero expansion v=0.1: light on the axis gains 0.184 R; int R_kk along the full ray = -0.97208; smallest R_kk = -0.956
+zero expansion v=0.6: light on the axis gains 1.243 R; int R_kk along the full ray = -5.38136; smallest R_kk = -6.210
+12 random space-times that are flat outside: smallest R_kk is negative in each; largest of the 12 minima = -0.712
+drive at 3 c: 400 random causal curves all reach t=6, largest coordinate speed 4.00 <= 4
+d: PASS
+exit 0
+=== test_e_dynamics.py
+thin shell: |dt| <= 4.1860 G M/c^3
+uniform shell 10-20 m: |dt| <= 5.055 G M/c^3, so 7.6 ns needs M >= 0.451 m = 6.07e+26 kg (paper: 4.49e27 kg, ratio 7.4)
+any spherical density between 10 and 20 m: |dt| <= 6.882 G M/c^3, so M >= 0.331 m = 4.46e+26 kg, ratio 10.1
+solenoidal current in a shell: total current 8.3e-10, light-time difference from the field 10.05280, from the formula 16|int j ln s| 10.05278
+40 random free warp fields: caustic time / (2R/max v) is at most 0.402
+front normal         : energy factor 2.203e+04 at t=1e+01, 4.852e+08 at t=2e+01, mean power 14.427
+front order 3        : energy factor 3.537e+05 at t=1e+04, 3.536e+08 at t=1e+06, mean power 1.500 (law 1.500)
+front order 5        : energy factor 1.769e+04 at t=1e+04, 5.590e+06 at t=1e+06, mean power 1.250 (law 1.250)
+front infinitely flat: energy factor 2.367e+05 at t=1e+04, 4.663e+07 at t=1e+06, mean power 1.147
+bubble v=0.5: 3000 of 3000 light rays out; energy factor 0.696 to 1.435, limit 3.000; error of the conserved quantity 1.3e-10
+bubble v=0.9: 3000 of 3000 light rays out; energy factor 0.331 to 6.118, limit 19.000; error of the conserved quantity 7.8e-10
+cabin, v=0.9, light: 1894 particles enter; largest cabin energy factor = 1.8999, limit 1.9000
+cabin, v=2.0, light: 1857 particles enter; largest cabin energy factor = 2.9998, limit 3.0000
+cabin, v=3.0, light: 1886 particles enter; largest cabin energy factor = 3.9938, limit 4.0000
+cabin, v=0.9, gas with momentum 0.003 m: 2013 particles enter; largest cabin kinetic energy / initial momentum = 0.9015, limit 0.9015
+e: PASS
+exit 0
+programs with problems: 0
