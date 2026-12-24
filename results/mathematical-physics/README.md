@@ -20,5 +20,6 @@ The first column is the repository evidence-ledger number. The second preserves 
 | 26 | #13 | [Two-detector bosonic nonclassicality](physics-13-two-detector-nonclassicality/README.md) | Proved in the stated detector model |
 | 27 | Axion queue #2 follow-up | [Optimal fixed-window axion profile calibration](axion-fixed-window-calibration/README.md) | Proved in the calibrated ideal model |
 | 471 | Direct question | [Two dark matter halos with the same complete line-of-sight data](dark-matter-twin-halos/README.md) | Disproved in general by an explicit pair; unique under stated edge conditions |
+| 495 | Direct question | [What nobody can find out about the whole universe](hidden-universe/README.md) | Proved for classical general relativity with dust and a cosmological constant |
 
 [Combined #1 and #5 technical archive](physics-01-and-05-research-archive.zip) · [Research log](physics-01-and-05-research-log.md) · [Replay guide](physics-01-and-05-replay.md)
