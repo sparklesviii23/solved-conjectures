@@ -1,0 +1,9 @@
+# OV47-63: Question 47.63
+
+Source: Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188). Field: Complex & Differential Geometry.
+
+Bucharest open-problem index entry `OV47-63` (open problems from papers by authors at Bucharest institutions).
+
+Text as it appears in the source (copied from the PDF text layer; formulas can be imperfect):
+
+> Let (M, ω, θ) be a Vaisman manifold with trivial canonical bun- dle. From Theorem 32.2 it follows that any volume form on M can be realized as the volume form of a Vaisman metric with (M, ω ′ , θ′ ) with the Lee class [θ′ ] proportional to [θ]. The volume form on a complex manifold determines its Ricci curvature (Definition 41.10). Then Theorem 32.2 implies that a Vaisman manifold with trivial canonical bundle admits a unique Vaisman metric with a given Lee class and Ricci curvature equal to any given exact (1, 1)-form. The Kähler ana- logue of this statement is the Calabi–Yau theorem for c1 (M ) = 0. What about c1 (M ) negative? Let L be the weight bundle of a Vaisman manifold, and suppose KM = L⊗α , where α ∈ R<0 . 1. Let ω0 = dc θ be the standard transversally Kähler form Will M admit a Vaisman metric ω such that the Ricci curvature of ω is −αω0 ? We expect that the answer is affirmative: the same as for Kähler–Einstein manifolds with anti-ample canonical bundle, there exists a unique Vaisman metric ω on M that satisfies Ricω = −αω0 . It should follow from a transversal version of the Aubin–Calabi–Yau theorem ([El]) and the same argument as used to prove Theorem 32.2. 2. Would a similar result hold for other LCK manifolds? Suppose (M, ω, θ) is an LCK manifold with potential that satisfies Ricω = αdc θ, α ∈ R<0 . Is it Vaisman? 3. Let (M, ω, θ) be an LCK manifold, and L its weight bundle. Suppose that L−α = KM , when α ∈ R>0 . Will it imply that M is LCK with potential? 4.

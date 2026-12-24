@@ -1,0 +1,9 @@
+qs:=[7,8,11,13,16,17,19,23,25,27,29,31,32];;
+GRPS:=Concatenation([AlternatingGroup(5),AlternatingGroup(6),AlternatingGroup(7),AlternatingGroup(8),
+  SymmetricGroup(5),SymmetricGroup(6),SymmetricGroup(7),SymmetricGroup(8)],
+  List(qs,q->Image(IsomorphismPermGroup(PSL(2,q)))),
+  [Image(IsomorphismPermGroup(SL(2,5))),Image(IsomorphismPermGroup(SL(2,7))),Image(IsomorphismPermGroup(GL(2,3))),
+   Image(IsomorphismPermGroup(PGL(2,7))),Image(IsomorphismPermGroup(PGL(2,9))),Image(IsomorphismPermGroup(PSL(3,3))),
+   MathieuGroup(11), Image(IsomorphismPermGroup(PSU(3,3)))]);;
+NAMES:=Concatenation(["A5 -","A6 -","A7 -","A8 -","S5 -","S6 -","S7 -","S8 -"],List(qs,q->Concatenation("PSL(2,",String(q),") -")),
+  ["SL(2,5) -","SL(2,7) -","GL(2,3) -","PGL(2,7) -","PGL(2,9) -","PSL(3,3) -","M11 -","PSU(3,3) -"]);;

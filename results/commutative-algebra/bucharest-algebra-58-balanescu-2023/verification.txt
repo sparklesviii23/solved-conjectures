@@ -1,0 +1,244 @@
+verify.py  seed=20261223 ntrials=6000 singular=Singular python=3.15.2
+
+=== Part 1: Step 1, LP feasibility vs Bellman-Ford integer feasibility ===
+trials=6000 integer-feasible=3799 infeasible=2201
+by kind [feasible, infeasible]: ceil=[901, 0], ceil-2e=[659, 198], ceil-e=[864, 0], floor=[0, 828], floor+rand=[327, 544], uniform=[225, 631], vertex=[823, 0]
+LP/BF mismatches=0  invalid BF certificates=0  brute-force checked=2026  brute/BF mismatches=0
+[PASS] P1 LP == Bellman-Ford (6000 trials)
+[PASS] P1 BF certificates valid 
+[PASS] P1 BF == brute force (n<=9,t<=4) (2026 cases)
+[PASS] P1 exhaustive v in {0..t}^n, n<=6, t<=3: LP == BF == brute (24258 vectors)
+[PASS] P1 negative control (2 triangles, t=3, v=1): LP feasible, integer infeasible (LP=True, integer=False)
+
+=== Part 2: Step 4, rank of circulant = n - d + 1 ===
+1711 pairs, 4.1s, failures: []
+[PASS] P2 rank_Q(circulant) == n-d+1 (Bareiss; and mod-p rank + d-1 null vectors), 3<=n<=60 (1711 pairs)
+
+=== Part 3: normality, n <= 7, t <= 3 ===
+  Singular normalI n=3 m=2: closure(J^t)==J^t for t=1..3: [True, True, True] (0.1s)
+  Singular normalI n=4 m=2: closure(J^t)==J^t for t=1..3: [True, True, True] (0.0s)
+  Singular normalI n=4 m=3: closure(J^t)==J^t for t=1..3: [True, True, True] (0.1s)
+  Singular normalI n=5 m=2: closure(J^t)==J^t for t=1..3: [True, True, True] (0.1s)
+  Singular normalI n=5 m=3: closure(J^t)==J^t for t=1..3: [True, True, True] (0.1s)
+  Singular normalI n=5 m=4: closure(J^t)==J^t for t=1..3: [True, True, True] (0.5s)
+  Singular normalI n=6 m=2: closure(J^t)==J^t for t=1..3: [True, True, True] (5.0s)
+  Singular normalI n=6 m=3: closure(J^t)==J^t for t=1..3: [True, True, True] (0.5s)
+  Singular normalI n=6 m=4: closure(J^t)==J^t for t=1..3: [True, True, True] (0.6s)
+  Singular normalI n=6 m=5: closure(J^t)==J^t for t=1..3: [True, True, True] (4.2s)
+  Singular normalI n=7 m=2: TIMEOUT (150.0s)
+  Singular normalI n=7 m=3: closure(J^t)==J^t for t=1..3: [True, True, True] (3.9s)
+  Singular normalI n=7 m=4: TIMEOUT (150.0s)
+  Singular normalI n=7 m=5: closure(J^t)==J^t for t=1..3: [True, True, True] (4.0s)
+  Singular normalI n=7 m=6: closure(J^t)==J^t for t=1..3: [True, True, True] (77.7s)
+[PASS] P3a Singular normalI: closure(J^t)==J^t (39 (n,m,t) checked, 2 (n,m) skipped: [(7, 2, 'timeout', 150.0), (7, 4, 'timeout', 150.0)])
+[PASS] P3a negative controls detected as non-normal ((x1^2,x2^2); two triangles t=3) (CTRL1=['1'], CTRL2=['1'], 49.8s)
+  convex-hull test: 45 (n,m,t), 1345 maximal non-members LP-tested, witnesses: []
+[PASS] P3b Newton-polyhedron test: closure(J^t)==J^t, n<=7, t<=3 (45 cases)
+[PASS] P3b negative control: two triangles t=3 has closure witnesses (1 maximal witnesses, e.g. [(1, 1, 1, 1, 1, 1)])
+
+=== Part 4: depth(S/J^t) >= d-1 in Singular ===
+[PASS] P4 depth routine sanity (S/(x1)=4, S/(x1x2,x1x3)=3, S/m=0) (['4', '3', '0'])
+n m d t depth bound status   (char 0)
+3 2 1 1 1 0 OK
+3 2 1 2 0 0 OK (=d-1)
+3 2 1 3 0 0 OK (=d-1)
+3 2 1 4 0 0 OK (=d-1)
+4 2 2 1 1 1 OK (=d-1)
+4 2 2 2 1 1 OK (=d-1)
+4 2 2 3 1 1 OK (=d-1)
+4 2 2 4 1 1 OK (=d-1)
+4 3 1 1 2 0 OK
+4 3 1 2 1 0 OK
+4 3 1 3 0 0 OK (=d-1)
+4 3 1 4 0 0 OK (=d-1)
+5 2 1 1 2 0 OK
+5 2 1 2 2 0 OK
+5 2 1 3 0 0 OK (=d-1)
+5 2 1 4 0 0 OK (=d-1)
+5 3 1 1 2 0 OK
+5 3 1 2 0 0 OK (=d-1)
+5 3 1 3 0 0 OK (=d-1)
+5 3 1 4 0 0 OK (=d-1)
+5 4 1 1 3 0 OK
+5 4 1 2 2 0 OK
+5 4 1 3 1 0 OK
+5 4 1 4 0 0 OK (=d-1)
+6 2 2 1 2 1 OK
+6 2 2 2 2 1 OK
+6 2 2 3 2 1 OK
+6 2 2 4 1 1 OK (=d-1)
+6 3 3 1 3 2 OK
+6 3 3 2 3 2 OK
+6 3 3 3 2 2 OK (=d-1)
+6 3 3 4 2 2 OK (=d-1)
+6 4 2 1 3 1 OK
+6 4 2 2 1 1 OK (=d-1)
+6 4 2 3 1 1 OK (=d-1)
+6 4 2 4 1 1 OK (=d-1)
+6 5 1 1 4 0 OK
+6 5 1 2 3 0 OK
+6 5 1 3 2 0 OK
+6 5 1 4 1 0 OK
+7 2 1 1 2 0 OK
+7 2 1 2 2 0 OK
+7 2 1 3 2 0 OK
+7 2 1 4 0 0 OK (=d-1)
+7 3 1 1 4 0 OK
+7 3 1 2 4 0 OK
+7 3 1 3 2 0 OK
+7 3 1 4 2 0 OK
+7 4 1 1 4 0 OK
+7 4 1 2 0 0 OK (=d-1)
+7 4 1 3 0 0 OK (=d-1)
+7 4 1 4 0 0 OK (=d-1)
+7 5 1 1 4 0 OK
+7 5 1 2 2 0 OK
+7 5 1 3 0 0 OK (=d-1)
+7 5 1 4 0 0 OK (=d-1)
+7 6 1 1 5 0 OK
+7 6 1 2 4 0 OK
+7 6 1 3 3 0 OK
+7 6 1 4 2 0 OK
+8 2 2 1 3 1 OK
+8 2 2 2 3 1 OK
+8 2 2 3 2 1 OK
+8 2 2 4 2 1 OK
+8 3 1 1 4 0 OK
+8 3 1 2 4 0 OK
+8 3 1 3 0 0 OK (=d-1)
+8 3 1 4 0 0 OK (=d-1)
+8 4 4 1 5 3 OK
+8 4 4 2 5 3 OK
+8 4 4 3 3 3 OK (=d-1)
+8 4 4 4 3 3 OK (=d-1)
+8 5 1 1 5 0 OK
+8 5 1 2 2 0 OK
+8 5 1 3 2 0 OK
+8 5 1 4 2 0 OK
+8 6 2 1 5 1 OK
+8 6 2 2 3 1 OK
+8 6 2 3 1 1 OK (=d-1)
+8 6 2 4 1 1 OK (=d-1)
+8 7 1 1 6 0 OK
+8 7 1 2 5 0 OK
+8 7 1 3 4 0 OK
+8 7 1 4 3 0 OK
+9 2 1 1 3 0 OK
+9 2 1 2 3 0 OK
+9 2 1 3 3 0 OK
+9 2 1 4 2 0 OK
+9 3 3 1 4 2 OK
+9 3 3 2 4 2 OK
+9 3 3 3 4 2 OK
+9 3 3 4 2 2 OK (=d-1)
+9 4 1 1 6 0 OK
+9 4 1 2 6 0 OK
+9 4 1 3 4 0 OK
+9 4 1 4 4 0 OK
+9 5 1 1 6 0 OK
+9 5 1 2 0 0 OK (=d-1)
+9 5 1 3 0 0 OK (=d-1)
+9 5 1 4 0 0 OK (=d-1)
+9 6 3 1 6 2 OK
+9 6 3 2 4 2 OK
+9 6 3 3 4 2 OK
+9 6 3 4 3 2 OK
+9 7 1 1 6 0 OK
+9 7 1 2 4 0 OK
+9 7 1 3 2 0 OK
+9 7 1 4 0 0 OK (=d-1)
+9 8 1 1 7 0 OK
+9 8 1 2 6 0 OK
+9 8 1 3 5 0 OK
+9 8 1 4 4 0 OK
+10 2 2 1 3 1 OK
+10 2 2 2 3 1 OK
+10 2 2 3 3 1 OK
+10 2 2 4 3 1 OK
+10 3 1 1 5 0 OK
+10 3 1 2 5 0 OK
+10 3 1 3 4 0 OK
+10 3 1 4 2 0 OK
+10 4 2 1 6 1 OK
+10 4 2 2 6 1 OK
+10 4 2 3 2 1 OK
+10 4 2 4 2 1 OK
+10 5 5 1 7 4 OK
+10 5 5 2 7 4 OK
+10 5 5 3 5 4 OK
+10 5 5 4 5 4 OK
+10 6 2 1 7 1 OK
+10 6 2 2 3 1 OK
+10 6 2 3 3 1 OK
+10 6 2 4 2 1 OK
+10 7 1 1 7 0 OK
+10 7 1 2 5 0 OK
+10 7 1 3 0 0 OK (=d-1)
+10 7 1 4 0 0 OK (=d-1)
+10 8 2 1 7 1 OK
+10 8 2 2 5 1 OK
+10 8 2 3 3 1 OK
+10 8 2 4 1 1 OK (=d-1)
+10 9 1 1 8 0 OK
+10 9 1 2 7 0 OK
+10 9 1 3 6 0 OK
+10 9 1 4 5 0 OK
+[PASS] P4 depth >= d-1, 3<=n<=10, t<=4 (char 0) (144 cases, 0 skipped: [])
+[PASS] P4 cross-check homolog.lib depth == n - pd (n<=7) ([])
+[PASS] P4 char 2 depth == char 0 depth (n<=8, t<=3) ([])
+larger cases with d >= 3 (char 0, t increasing until timeout):
+12 3 3 1 6 2 OK 0.0s
+12 3 3 2 6 2 OK 0.0s
+12 3 3 3 6 2 OK 0.4s
+12 3 3 4 5 2 OK 6.7s
+12 4 4 1 7 3 OK 0.0s
+12 4 4 2 7 3 OK 0.0s
+12 4 4 3 6 3 OK 0.1s
+12 4 4 4 5 3 OK 1.5s
+12 6 6 1 9 5 OK 0.0s
+12 6 6 2 9 5 OK 0.0s
+12 6 6 3 7 5 OK 0.0s
+12 6 6 4 7 5 OK 0.5s
+12 9 3 1 9 2 OK 0.0s
+12 9 3 2 7 2 OK 0.0s
+12 9 3 3 4 2 OK 0.1s
+12 9 3 4 4 2 OK 1.6s
+14 7 7 1 11 6 OK 0.0s
+14 7 7 2 11 6 OK 0.0s
+14 7 7 3 9 6 OK 0.1s
+14 7 7 4 9 6 OK 2.3s
+15 5 5 1 10 4 OK 0.0s
+15 5 5 2 10 4 OK 0.0s
+15 5 5 3 9 4 OK 0.4s
+15 5 5 4 7 4 OK 14.5s
+15 3 3 1 8 2 OK 0.0s
+15 3 3 2 8 2 OK 0.4s
+15 3 3 3 7 2 OK 18.5s
+15 3 3 4 TIMEOUT (240s), larger t skipped
+16 4 4 1 9 3 OK 0.0s
+16 4 4 2 9 3 OK 0.2s
+16 4 4 3 9 3 OK 7.0s
+16 4 4 4 9 3 OK 232.4s
+18 6 6 1 13 5 OK 0.0s
+18 6 6 2 13 5 OK 0.0s
+18 6 6 3 12 5 OK 1.9s
+18 6 6 4 9 5 OK 123.0s
+[PASS] P4 depth >= d-1, larger n with d >= 3 (35 cases; skipped from: [(15, 3, 4)])
+
+=== SUMMARY ===
+PASS  P1 LP == Bellman-Ford  (6000 trials)
+PASS  P1 BF certificates valid  
+PASS  P1 BF == brute force (n<=9,t<=4)  (2026 cases)
+PASS  P1 exhaustive v in {0..t}^n, n<=6, t<=3: LP == BF == brute  (24258 vectors)
+PASS  P1 negative control (2 triangles, t=3, v=1): LP feasible, integer infeasible  (LP=True, integer=False)
+PASS  P2 rank_Q(circulant) == n-d+1 (Bareiss; and mod-p rank + d-1 null vectors), 3<=n<=60  (1711 pairs)
+PASS  P3a Singular normalI: closure(J^t)==J^t  (39 (n,m,t) checked, 2 (n,m) skipped: [(7, 2, 'timeout', 150.0), (7, 4, 'timeout', 150.0)])
+PASS  P3a negative controls detected as non-normal ((x1^2,x2^2); two triangles t=3)  (CTRL1=['1'], CTRL2=['1'], 49.8s)
+PASS  P3b Newton-polyhedron test: closure(J^t)==J^t, n<=7, t<=3  (45 cases)
+PASS  P3b negative control: two triangles t=3 has closure witnesses  (1 maximal witnesses, e.g. [(1, 1, 1, 1, 1, 1)])
+PASS  P4 depth routine sanity (S/(x1)=4, S/(x1x2,x1x3)=3, S/m=0)  (['4', '3', '0'])
+PASS  P4 depth >= d-1, 3<=n<=10, t<=4 (char 0)  (144 cases, 0 skipped: [])
+PASS  P4 cross-check homolog.lib depth == n - pd (n<=7)  ([])
+PASS  P4 char 2 depth == char 0 depth (n<=8, t<=3)  ([])
+PASS  P4 depth >= d-1, larger n with d >= 3  (35 cases; skipped from: [(15, 3, 4)])
+total time 1187s; overall PASS

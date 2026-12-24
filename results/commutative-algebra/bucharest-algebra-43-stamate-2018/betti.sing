@@ -1,0 +1,12 @@
+LIB "toric.lib";
+intmat A[1][6] = 469,497,671,699,777,979;
+ring r0 = 0, (x(1..6)), dp;
+ideal I0 = toric_ideal(A, "hs");
+ring r = 0, (x(1..6)), wp(469,497,671,699,777,979);
+ideal I = fetch(r0, I0);
+I = minbase(I);
+print(size(I));
+print(I);
+resolution re = mres(I, 0);
+print(betti(re), "betti");
+quit;

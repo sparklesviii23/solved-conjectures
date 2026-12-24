@@ -1,0 +1,48 @@
+int t;int dd;
+ring r4_2=0,(x(1..4)),dp;
+ideal P;ideal J=x(1)*x(2),x(2)*x(3),x(3)*x(4),x(4)*x(1);
+P=1;
+for(t=1;t<=5;t++){P=P*J;P=std(P);P=minbase(P);dd=4-(ncols(betti(mres(P,0)))-1);print("n=4 m=2 d=2 t="+string(t)+" depth="+string(dd));if(dd<1){print("VIOLATION");}}
+kill r4_2;
+ring r6_2=0,(x(1..6)),dp;
+ideal P;ideal J=x(1)*x(2),x(2)*x(3),x(3)*x(4),x(4)*x(5),x(5)*x(6),x(6)*x(1);
+P=1;
+for(t=1;t<=5;t++){P=P*J;P=std(P);P=minbase(P);dd=6-(ncols(betti(mres(P,0)))-1);print("n=6 m=2 d=2 t="+string(t)+" depth="+string(dd));if(dd<1){print("VIOLATION");}}
+kill r6_2;
+ring r6_3=0,(x(1..6)),dp;
+ideal P;ideal J=x(1)*x(2)*x(3),x(2)*x(3)*x(4),x(3)*x(4)*x(5),x(4)*x(5)*x(6),x(5)*x(6)*x(1),x(6)*x(1)*x(2);
+P=1;
+for(t=1;t<=5;t++){P=P*J;P=std(P);P=minbase(P);dd=6-(ncols(betti(mres(P,0)))-1);print("n=6 m=3 d=3 t="+string(t)+" depth="+string(dd));if(dd<2){print("VIOLATION");}}
+kill r6_3;
+ring r6_4=0,(x(1..6)),dp;
+ideal P;ideal J=x(1)*x(2)*x(3)*x(4),x(2)*x(3)*x(4)*x(5),x(3)*x(4)*x(5)*x(6),x(4)*x(5)*x(6)*x(1),x(5)*x(6)*x(1)*x(2),x(6)*x(1)*x(2)*x(3);
+P=1;
+for(t=1;t<=5;t++){P=P*J;P=std(P);P=minbase(P);dd=6-(ncols(betti(mres(P,0)))-1);print("n=6 m=4 d=2 t="+string(t)+" depth="+string(dd));if(dd<1){print("VIOLATION");}}
+kill r6_4;
+ring r8_2=0,(x(1..8)),dp;
+ideal P;ideal J=x(1)*x(2),x(2)*x(3),x(3)*x(4),x(4)*x(5),x(5)*x(6),x(6)*x(7),x(7)*x(8),x(8)*x(1);
+P=1;
+for(t=1;t<=4;t++){P=P*J;P=std(P);P=minbase(P);dd=8-(ncols(betti(mres(P,0)))-1);print("n=8 m=2 d=2 t="+string(t)+" depth="+string(dd));if(dd<1){print("VIOLATION");}}
+kill r8_2;
+ring r8_4=0,(x(1..8)),dp;
+ideal P;ideal J=x(1)*x(2)*x(3)*x(4),x(2)*x(3)*x(4)*x(5),x(3)*x(4)*x(5)*x(6),x(4)*x(5)*x(6)*x(7),x(5)*x(6)*x(7)*x(8),x(6)*x(7)*x(8)*x(1),x(7)*x(8)*x(1)*x(2),x(8)*x(1)*x(2)*x(3);
+P=1;
+for(t=1;t<=4;t++){P=P*J;P=std(P);P=minbase(P);dd=8-(ncols(betti(mres(P,0)))-1);print("n=8 m=4 d=4 t="+string(t)+" depth="+string(dd));if(dd<3){print("VIOLATION");}}
+kill r8_4;
+ring r8_6=0,(x(1..8)),dp;
+ideal P;ideal J=x(1)*x(2)*x(3)*x(4)*x(5)*x(6),x(2)*x(3)*x(4)*x(5)*x(6)*x(7),x(3)*x(4)*x(5)*x(6)*x(7)*x(8),x(4)*x(5)*x(6)*x(7)*x(8)*x(1),x(5)*x(6)*x(7)*x(8)*x(1)*x(2),x(6)*x(7)*x(8)*x(1)*x(2)*x(3),x(7)*x(8)*x(1)*x(2)*x(3)*x(4),x(8)*x(1)*x(2)*x(3)*x(4)*x(5);
+P=1;
+for(t=1;t<=4;t++){P=P*J;P=std(P);P=minbase(P);dd=8-(ncols(betti(mres(P,0)))-1);print("n=8 m=6 d=2 t="+string(t)+" depth="+string(dd));if(dd<1){print("VIOLATION");}}
+kill r8_6;
+ring r9_3=0,(x(1..9)),dp;
+ideal P;ideal J=x(1)*x(2)*x(3),x(2)*x(3)*x(4),x(3)*x(4)*x(5),x(4)*x(5)*x(6),x(5)*x(6)*x(7),x(6)*x(7)*x(8),x(7)*x(8)*x(9),x(8)*x(9)*x(1),x(9)*x(1)*x(2);
+P=1;
+for(t=1;t<=3;t++){P=P*J;P=std(P);P=minbase(P);dd=9-(ncols(betti(mres(P,0)))-1);print("n=9 m=3 d=3 t="+string(t)+" depth="+string(dd));if(dd<2){print("VIOLATION");}}
+kill r9_3;
+ring r9_6=0,(x(1..9)),dp;
+ideal P;ideal J=x(1)*x(2)*x(3)*x(4)*x(5)*x(6),x(2)*x(3)*x(4)*x(5)*x(6)*x(7),x(3)*x(4)*x(5)*x(6)*x(7)*x(8),x(4)*x(5)*x(6)*x(7)*x(8)*x(9),x(5)*x(6)*x(7)*x(8)*x(9)*x(1),x(6)*x(7)*x(8)*x(9)*x(1)*x(2),x(7)*x(8)*x(9)*x(1)*x(2)*x(3),x(8)*x(9)*x(1)*x(2)*x(3)*x(4),x(9)*x(1)*x(2)*x(3)*x(4)*x(5);
+P=1;
+for(t=1;t<=3;t++){P=P*J;P=std(P);P=minbase(P);dd=9-(ncols(betti(mres(P,0)))-1);print("n=9 m=6 d=3 t="+string(t)+" depth="+string(dd));if(dd<2){print("VIOLATION");}}
+kill r9_6;
+quit;
+

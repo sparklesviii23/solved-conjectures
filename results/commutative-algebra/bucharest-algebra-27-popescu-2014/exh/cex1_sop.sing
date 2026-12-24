@@ -1,0 +1,13 @@
+// regular-sequence certificate: for a linear system of parameters th1..th4 of M = I/J,
+// dim_K M/(th)M = 12 = e(M) shows th is M-regular, so depth M = 4 = dim M.
+ring r=0,(x(1..8)),dp;
+ideal I=x(1)*x(2),x(2)*x(3),x(1)*x(4),x(3)*x(4),x(1)*x(5),x(2)*x(5),x(4)*x(5),x(1)*x(6),x(2)*x(6),x(3)*x(6),x(2)*x(7),x(1)*x(8);
+ideal J=x(1)*x(3)*x(5),x(2)*x(4)*x(6),x(3)*x(5)*x(6),x(4)*x(5)*x(6),x(1)*x(4)*x(7),x(2)*x(4)*x(7),x(3)*x(4)*x(7),x(1)*x(5)*x(7),x(4)*x(5)*x(7),x(1)*x(6)*x(7),x(3)*x(6)*x(7),x(1)*x(3)*x(8),x(2)*x(3)*x(8),x(3)*x(4)*x(8),x(2)*x(5)*x(8),x(4)*x(5)*x(8),x(2)*x(6)*x(8),x(3)*x(6)*x(8),x(1)*x(7)*x(8),x(2)*x(7)*x(8);
+module M=modulo(I,J);
+print("Hilbert series numerator of I/J (first Hilbert series):"); 
+intvec hs = hilb(std(M),1); print(hs);
+ideal th = x(1)+x(3)+x(7), x(2)+x(4)+x(8), x(5)+x(3)+x(8), x(6)+x(4)+x(7);
+module N = M + th*freemodule(nrows(M));
+module Ns = std(N);
+print("dim_K M/(th)M = "+string(vdim(Ns)));
+quit;

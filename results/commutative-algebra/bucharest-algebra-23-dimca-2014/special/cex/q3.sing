@@ -1,0 +1,16 @@
+LIB "../ana.lib"; LIB "sing.lib"; LIB "primdec.lib";
+ring r = 0,(x,y,z,w),dp;
+poly f4 = y^2*z^2+y^3*w+x*z^2*w+x*y*w^2; ana(f4,3,4,"four_monomial");
+poly f5 = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z; ana(f5,3,4,"five_monomial");
+// singular points: radical of the saturated Jacobian ideal
+list P4 = minAssGTZ(sat(jacob(f4),maxideal(1))); print("four_monomial singular points:"); P4;
+list P5 = minAssGTZ(sat(jacob(f5),maxideal(1))); print("five_monomial singular points:"); P5;
+ring rl = 0,(a,b,c),ds;
+map mx = r, 1,a,b,c;  map my = r, a,1,b,c; map mz = r, a,b,1,c; map mw = r, a,b,c,1;
+poly g; 
+g = mx(f4); print("f4 at e_x: mu="+string(milnor(g))+" tau="+string(tjurina(g)));
+g = mz(f4); print("f4 at e_z: mu="+string(milnor(g))+" tau="+string(tjurina(g)));
+g = mw(f4); print("f4 at e_w: mu="+string(milnor(g))+" tau="+string(tjurina(g)));
+g = mz(f5); print("f5 at e_z: mu="+string(milnor(g))+" tau="+string(tjurina(g)));
+g = mw(f5); print("f5 at e_w: mu="+string(milnor(g))+" tau="+string(tjurina(g)));
+quit;

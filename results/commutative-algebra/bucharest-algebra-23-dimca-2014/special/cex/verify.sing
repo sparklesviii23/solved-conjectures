@@ -1,0 +1,37 @@
+// Exact verification (char 0) of the counterexample f = x^3 z + y^3 w + x^2 y^2 + z^2 w^2 in P^3.
+LIB "../ana.lib"; LIB "sing.lib"; LIB "primdec.lib";
+ring r = 0,(x,y,z,w),dp;
+poly f = x^3*z+y^3*w+x^2*y^2+z^2*w^2;
+ideal J = jacob(f); ideal G = std(J);
+print("Krull dim S/J = " + string(dim(G)));
+print("Hilbert series numerator (second form) of S/J:"); print(hilb(G,2));
+print("radical of sat(J): singular points"); print(minAssGTZ(sat(J,maxideal(1))));
+// linear syzygy from the torus weights (-1,1,3,-3)
+print("weight syzygy -x f_x + y f_y + 3 z f_z - 3 w f_w = " + string(-x*diff(f,x)+y*diff(f,y)+3*z*diff(f,z)-3*w*diff(f,w)));
+ana(f,3,4,"main_P3_Q");
+// independent HF of S/I: evaluation of degree-k forms at the two local Tjurina algebras
+ring rz = 0,(a,b,c),ds;   // chart z=1: (x,y,w) = (a,b,c)
+poly gz = a^3+b^3*c+a^2*b^2+c^2;
+ideal Tz = std(gz + jacob(gz)); print("local tau at e_z = " + string(vdim(Tz)) + ", mu = " + string(milnor(gz)));
+ring rw = 0,(a,b,c),ds;   // chart w=1: (x,y,z) = (a,b,c)
+poly gw = a^3*c+b^3+a^2*b^2+c^2;
+ideal Tw = std(gw + jacob(gw)); print("local tau at e_w = " + string(vdim(Tw)) + ", mu = " + string(milnor(gw)));
+proc evalrank(int k)
+{
+  // rank of S_k -> O_{Y,e_z} + O_{Y,e_w}
+  setring r; ideal mk = maxideal(k); int N = size(mk); int i;
+  setring rz; map phz = r, a,b,1,c; ideal mz = phz(mk); ideal bz = kbase(Tz);
+  matrix Az = coeffs(reduce(mz,Tz), bz);    // rows: basis monomials, cols: degree-k monomials (after reduce)
+  setring rw; map phw = r, a,b,c,1; ideal mw = phw(mk); ideal bw = kbase(Tw);
+  matrix Aw = coeffs(reduce(mw,Tw), bw);
+  setring r; matrix A1 = imap(rz,Az); matrix A2 = imap(rw,Aw);
+  matrix A[nrows(A1)+nrows(A2)][N];
+  int j;
+  for (i=1;i<=nrows(A1);i++){ for(j=1;j<=N;j++){ A[i,j]=A1[i,j]; } }
+  for (i=1;i<=nrows(A2);i++){ for(j=1;j<=N;j++){ A[nrows(A1)+i,j]=A2[i,j]; } }
+  return(rank(A));
+}
+int k; string s = "HF of S/I by local evaluation:";
+for (k=0;k<=7;k++) { s = s + " " + string(evalrank(k)); }
+print(s);
+quit;

@@ -1,0 +1,14 @@
+LIB "homolog.lib";
+ring r=0,(x(1..8)),dp;
+ideal I=x(1)*x(2),x(2)*x(3),x(1)*x(4),x(3)*x(4),x(1)*x(5),x(2)*x(5),x(4)*x(5),x(1)*x(6),x(2)*x(6),x(3)*x(6),x(2)*x(7),x(1)*x(8);
+ideal J=x(1)*x(3)*x(5),x(2)*x(4)*x(6),x(3)*x(5)*x(6),x(4)*x(5)*x(6),x(1)*x(4)*x(7),x(2)*x(4)*x(7),x(3)*x(4)*x(7),x(1)*x(5)*x(7),x(4)*x(5)*x(7),x(1)*x(6)*x(7),x(3)*x(6)*x(7),x(1)*x(3)*x(8),x(2)*x(3)*x(8),x(3)*x(4)*x(8),x(2)*x(5)*x(8),x(4)*x(5)*x(8),x(2)*x(6)*x(8),x(3)*x(6)*x(8),x(1)*x(7)*x(8),x(2)*x(7)*x(8);
+print("J in I: "+string(size(reduce(J,std(I)))==0));
+module M=modulo(I,J);
+print("depth I/J = "+string(depth(M)));
+print("Krull dim I/J = "+string(dim(std(M))));
+resolution L=mres(M,0);
+print("Betti table of I/J (shifted by the presentation):");
+print(betti(L),"betti");
+print("pd = "+string(size(L)-1));
+print("depth S/I = "+string(depth(std(I)))+", depth S/J = "+string(depth(std(J))));
+quit;

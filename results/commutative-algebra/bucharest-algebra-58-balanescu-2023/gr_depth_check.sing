@@ -1,0 +1,25 @@
+// depth of S/J^t and of J^t/J^{t+1} for J = m-path ideal of n-cycle
+LIB "homolog.lib";
+proc pathideal(int n, int m)
+{
+  ideal J; int i,j; poly u;
+  for (i=1;i<=n;i++){ u=1; for(j=0;j<m;j++){ u=u*var(((i+j-1) mod n)+1);} J[i]=u; }
+  return(J);
+}
+proc runcase(int n, int m, int T)
+{
+  ring R=0,(x(1..n)),dp;
+  ideal J=pathideal(n,m);
+  int d=gcd(n,m); int t; ideal Jt=1; ideal Jt1;
+  for (t=1;t<=T;t++){
+    Jt1=std(Jt*J);
+    module Q=modulo(Jt,Jt1);           // coker = J^{t-1}/J^t
+    int dq=depth(Q);
+    int ds=depth(module(Jt1));          // depth S/J^t
+    printf("n=%s m=%s d=%s t=%s  depth S/J^t=%s  depth J^(t-1)/J^t=%s  ok=%s",n,m,d,t,ds,dq,(ds>=d-1) && (dq>=d-1));
+    kill Q,dq,ds;
+    Jt=Jt1;
+  }
+}
+runcase(6,4,4); runcase(6,3,4); runcase(8,4,3); runcase(9,6,2); runcase(6,2,4); runcase(8,6,3);
+quit;

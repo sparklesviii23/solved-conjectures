@@ -1,0 +1,28 @@
+// ALGEBRA-23 special hypersurfaces: Hilbert functions of M(f)=S/J_f and S/I, I = sat(J_f, m).
+// Output one line per case: name n d | SD | HF_M ... | HF_SI ...
+// SD = Krull dim of S/J_f (1 = isolated singularities, 0 = smooth).
+LIB "elim.lib";
+proc hfvec(ideal G, int K)
+{
+  // G a standard basis; returns dims of degree-k parts of S/G for k=0..K
+  intvec v; int k;
+  for (k=0; k<=K; k++) { v[k+1] = size(kbase(G,k)); if (v[k+1]==1 && G[1]==1) {v[k+1]=0;} }
+  return(v);
+}
+proc ana(poly f, int n, int d, string name)
+{
+  int T = (n+1)*(d-2);
+  int K = T+3;
+  if (homog(f) == 0) { print(name + " " + string(n) + " " + string(d) + " | SD -1 | skip (not homogeneous)"); return(); }
+  ideal J = jacob(f);
+  ideal G = std(J);
+  int sd = dim(G);
+  string out = name + " " + string(n) + " " + string(d) + " | SD " + string(sd);
+  if (sd != 1) { print(out + " | skip"); return(); }
+  intvec hm = hfvec(G, K);
+  def s = sat(J, maxideal(1)); ideal I;
+  if (typeof(s) == "list") { I = s[1]; } else { I = s; }
+  ideal GI = std(I);
+  intvec hi = hfvec(GI, K);
+  print(out + " | HFM " + string(hm) + " | HFI " + string(hi));
+}

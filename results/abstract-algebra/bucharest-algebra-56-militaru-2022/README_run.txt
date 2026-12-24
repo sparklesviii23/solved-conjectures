@@ -1,0 +1,14 @@
+alg 1 nonzero products 0 |BO| 236 |Aut| 11232 classes 4
+alg 2 nonzero products 1 |BO| 36 |Aut| 108 classes 4
+alg 3 nonzero products 1 |BO| 18 |Aut| 12 classes 3
+alg 4 nonzero products 2 |BO| 9 |Aut| 6 classes 1
+alg 5 nonzero products 1 |BO| 36 |Aut| 72 classes 4
+alg 6 nonzero products 2 |BO| 9 |Aut| 18 classes 1
+alg 7 nonzero products 2 |BO| 9 |Aut| 8 classes 1
+alg 8 nonzero products 2 |BO| 9 |Aut| 8 classes 1
+alg 9 nonzero products 2 |BO| 9 |Aut| 16 classes 1
+alg 10 nonzero products 2 |BO| 9 |Aut| 6 classes 1
+alg 11 nonzero products 2 |BO| 9 |Aut| 48 classes 1
+alg 12 nonzero products 2 |BO| 9 |Aut| 6 classes 1
+alg 13 nonzero products 2 |BO| 18 |Aut| 144 classes 2
+q 3 n 3 iso classes of 4-algebras 13 violations []

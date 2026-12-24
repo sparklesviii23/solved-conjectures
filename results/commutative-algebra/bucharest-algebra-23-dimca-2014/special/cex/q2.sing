@@ -1,0 +1,11 @@
+LIB "../ana.lib";
+ring r = 0,(x,y,z,w,u),dp;
+poly f = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z+u^4; ana(f,4,4,"g+u4");
+f = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z+u^3*x; ana(f,4,4,"g+u3x");
+f = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z+u^2*x*y; ana(f,4,4,"g+u2xy");
+f = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z+u^2*z*w + u^4; ana(f,4,4,"g+u2zw+u4");
+kill r;
+ring r = 0,(x,y,z,w,u,v),dp;
+poly f = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z+u^4+v^4; ana(f,5,4,"g+u4+v4");
+f = z^2*w^2+x*y*z*w+y^3*w+x^2*y^2+x^3*z+u^2*v^2+u^4+v^4; ana(f,5,4,"g+quartic(u,v)");
+quit;
