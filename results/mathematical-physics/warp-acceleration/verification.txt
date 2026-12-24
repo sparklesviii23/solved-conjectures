@@ -1,0 +1,70 @@
+=== test_exterior.py
+Ricci 1 1 = 0
+Ricci 0 1 = 0
+Ricci 1 2 = 0
+Ricci 2 2 = 0
+Ricci 3 3 = 0
+Ricci 0 2 = 0
+r^2 R_uu/2 - F = 0
+PASS
+exit 0
+=== test_wall.py
+cabin radius 1 (constant), wall 1..1.5; thrust axis turns 90 degrees while the engine runs
+2m/R0=0.6 rapidity=1 tau=1e+04 focus=0.33: cavity 1e-12, exterior 7e-16, min flux*tau/m 0.0e+00, typeI True, DEC 0.833, SEC 0.752, m_f/m_i=0.0498 (dipole 0.0498, limit 0.3679) PASS
+2m/R0=0.1 rapidity=1 tau=1e+05 focus=0.33: cavity 2e-12, exterior 7e-16, min flux*tau/m -2.5e-23, typeI True, DEC 0.926, SEC 0.842, m_f/m_i=0.0498 (dipole 0.0498, limit 0.3679) PASS
+2m/R0=0.6 rapidity=3 tau=3e+06 focus=0.33: cavity 1e-12, exterior 7e-16, min flux*tau/m 0.0e+00, typeI True, DEC 0.821, SEC 0.630, m_f/m_i=0.0001 (dipole 0.0001, limit 0.0498) PASS
+2m/R0=0.6 rapidity=1 tau=1e+04 focus=0.60: cavity 2e-12, exterior 9e-16, min flux*tau/m 0.0e+00, typeI True, DEC 0.833, SEC 0.903, m_f/m_i=0.1851 (dipole 0.0498, limit 0.3679) PASS
+2m/R0=0.6 rapidity=1 tau=1e+05 focus=0.90: cavity 2e-12, exterior 8e-16, min flux*tau/m 0.0e+00, typeI True, DEC 0.833, SEC 0.999, m_f/m_i=0.3227 (dipole 0.0498, limit 0.3679) PASS
+2m/R0=0.6 rapidity=3 tau=1e+06 focus=0.90: cavity 2e-12, exterior 8e-16, min flux*tau/m 0.0e+00, typeI True, DEC 0.833, SEC 0.994, m_f/m_i=0.0350 (dipole 0.0001, limit 0.0498) PASS
+control, burn far too fast: DEC margin -786.0, violated as expected PASS
+exit 0
+=== test_fuel.py
+focus 0.33: mass left 0.0498  (rule exp(-L/c) = 0.0498, ceiling exp(-L) = 0.3679)  min flux*tau/m = 0.0e+00  momentum balance error 5.3e-14 PASS
+focus 0.60: mass left 0.1851  (rule exp(-L/c) = 0.1889, ceiling exp(-L) = 0.3679)  min flux*tau/m = 0.0e+00  momentum balance error 4.4e-05 PASS
+focus 0.80: mass left 0.2859  (rule exp(-L/c) = 0.2865, ceiling exp(-L) = 0.3679)  min flux*tau/m = 0.0e+00  momentum balance error 8.6e-06 PASS
+focus 0.90: mass left 0.3291  (rule exp(-L/c) = 0.3292, ceiling exp(-L) = 0.3679)  min flux*tau/m = 0.0e+00  momentum balance error 1.2e-06 PASS
+focus 0.95: mass left 0.3490  (rule exp(-L/c) = 0.3490, ceiling exp(-L) = 0.3679)  min flux*tau/m = 0.0e+00  momentum balance error 1.4e-07 PASS
+mass left for start - cruise - stop:
+  0.01c: ceiling 0.980, plain dipole exhaust 0.942
+  0.1c: ceiling 0.818, plain dipole exhaust 0.548
+  0.5c: ceiling 0.333, plain dipole exhaust 0.037
+PASS
+exit 0
+=== test_accel.py
+tides cancelled up to l=2: best g R^2/(G M) = 0.57733
+tides cancelled up to l=4: best g R^2/(G M) = 0.43031
+tides cancelled up to l=8: best g R^2/(G M) = 0.36784
+tides cancelled up to l=16: best g R^2/(G M) = 0.34429
+tides cancelled up to l=32: best g R^2/(G M) = 0.33649
+tides cancelled up to l=64: best g R^2/(G M) = 0.33419
+extrapolated limit 0.33322, theorem 0.33333
+identity error 5.329070518200751e-15
+1 g, cabin radius 3 m: wall mass >= 3.97e+12 kg, 3.51e+10 kg per m^2 of cabin wall, rocky body of that mass has radius 705 m
+1 g, cabin radius 10 m: wall mass >= 4.41e+13 kg, 3.51e+10 kg per m^2 of cabin wall, rocky body of that mass has radius 1574 m
+1 g, cabin radius 100 m: wall mass >= 4.41e+15 kg, 3.51e+10 kg per m^2 of cabin wall, rocky body of that mass has radius 7305 m
+PASS
+exit 0
+=== test_stress.py
+best a R0^2/m, tides removed up to l=24: {'none': 0.33481, 'sec': 0.33481, 'dec': 0.41551}
+SEC gives the same limit as no stress; DEC alone permits more: PASS
+exit 0
+=== test_sharp.py
+acceleration a = 0.2949 m/R0^2 (limit 0.3333); smallest wall density / filler density = 0.499
+m/R0=0.0001: cavity 6e-20, exterior error/m^2 2e-10, type I False, DEC margin -0.9136, SEC margin -0.3666 exact, but too heavy for this wall (theorem: m small enough)
+m/R0=1e-05: cavity 6e-21, exterior error/m^2 2e-08, type I True, DEC margin 0.8086, SEC margin 0.8634 PASS
+m/R0=1e-06: cavity 9e-22, exterior error/m^2 3e-06, type I True, DEC margin 0.9805, SEC margin 0.9861 PASS
+margins rise as m -> 0: -0.914 0.809 0.980
+PASS
+exit 0
+=== test_steer.py
+before the decision reaches the point (u<u0): largest metric difference between flights 0.00e+00 PASS
+   flight A: light cones u=const null to 9e-16, wall DEC margin 0.850 PASS
+   flight B: light cones u=const null to 9e-16, wall DEC margin 0.850 PASS
+   flight C: light cones u=const null to 9e-16, wall DEC margin 0.850 PASS
+after (u>u0): largest metric difference between flights 1.10e-01 PASS
+   flight A: light cones u=const null to 8e-16, wall DEC margin 0.966 PASS
+   flight B: light cones u=const null to 7e-16, wall DEC margin 0.966 PASS
+   flight C: light cones u=const null to 8e-16, wall DEC margin 0.959 PASS
+PASS
+exit 0
+programs with problems: 0

@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,calc,graphicx,textcomp,tikz}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\emergencystretch=4em
+\definecolor{bb}{HTML}{2A78D6}\definecolor{bl}{HTML}{DCE9FA}\definecolor{ink}{HTML}{404040}\definecolor{wl}{HTML}{B9BEC6}\definecolor{or}{HTML}{D9622B}
+\title{How a warp drive can speed up, turn and stop}
+\author{Vlad-Andrei Pomirleanu}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A warp shell is a hollow body with a flat, calm cabin inside. It is slower than light and uses only matter with positive energy. Two papers from 2026 gave the first exact solutions of the Einstein equations in which such a body accelerates by the emission of light. They left questions open. This paper gives explicit spacetimes that answer five of them. (1) The cabin does not have to shrink: one wall of constant size is sufficient for each speed below the speed of light. (2) The ship can turn while the engine runs, and the passenger stays weightless. (3) With full gravity, the least fuel is that of the ideal relativistic rocket. Exact ships come as near to this limit as desired, but do not reach it. (4) If the passenger is weightless and feels no tides, the acceleration is at most $GM/(3R^2)$, for a wall of mass $M$ and a cabin of radius $R$. This is proved in Newtonian gravity, and at leading order for light relativistic ships whose matter obeys the strong energy condition. Exact relativistic ships approach this value. (5) The geometry permits the passenger to steer in real time. The matter of the wall obeys the energy conditions, but no real material is given for it, and its stability is not proved.
+\end{abstract}
+
+\section{The question}
+In 1994 Alcubierre described a ``warp drive'': a region of flat space that moves and carries its passengers without any force on them. His solution needs negative energy. In 2021 Bobrick and Martire showed that slower-than-light warp drives can have positive energy. In 2024 Fuchs and co-authors gave an example with constant velocity. They wrote that an efficient physical method of acceleration is one of the foremost problems of the subject.
+
+A body can accelerate only if it sends momentum away. In 2026 two exact solutions did this with light. Le joined a flat cabin to the outside field of a ``photon rocket'' through a thin shell. Bolívar, Abellán and Vasilev did the same with a passenger who is in free fall. In their solution the cabin and the mass both shrink by the factor $e^{-6\Xi}$ in one trip, where $\Xi$ is the rapidity of the cruise phase. (Rapidity measures speed. The speed is $\tanh\Xi$ in units of the speed of light.)
+
+These papers leave the five questions of Table~\ref{t}.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}p{.40\linewidth}p{.55\linewidth}@{}}\toprule
+Question & Answer\\\midrule
+1. Must the cabin shrink when the ship gains speed? & No. One wall of constant size is sufficient.\\[2pt]
+2. Can the ship turn while the engine runs? & Yes, along each smooth curve, with a weightless passenger.\\[2pt]
+3. What is the least fuel with full gravity? & The limit of the ideal rocket, $e^{-L}$, where $L$ is the total change of rapidity. It is approached and not reached.\\[2pt]
+4. How strong can the acceleration be if the passenger is weightless? & At most $GM/(3R^2)$ (conditions in section~\ref{acc}).\\[2pt]
+5. Can the passenger steer in real time? & Yes, the geometry permits it.\\\bottomrule
+\end{tabular}
+\caption{The questions and the answers.}\label{t}
+\end{table}
+
+\section{The ship}
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small]
+\fill[wl] (0,0) circle (1.9); \fill[white] (0,0) circle (1.15); \draw[ink] (0,0) circle (1.9) (0,0) circle (1.15);
+\fill[bb] (0,0) circle (.07); \node[ink,below] at (0,-.08) {passenger};
+\draw[ink,<->] (0.07,.07)--(.81,.81) node[midway,above left=-3pt] {$R_0$};
+\foreach \t/\s in {150/.5,160/.8,170/1.15,180/1.35,190/1.15,200/.8,210/.5} {\draw[or,thick,->] (\t:2.05)--(\t:2.05+\s);}
+\node[or] at (-3.2,1.35) {light};
+\draw[bb,very thick,->] (2.2,0)--(3.6,0) node[right] {acceleration $a$};
+\node[ink,align=left,right] at (2.2,1.6) {wall $R_0<r<R_1$:\\ positive energy}; \draw[ink] (2.2,1.5)--(1.2,1.05);
+\node[ink,align=left,right] at (2.2,-1.6) {cabin $r<R_0$: exactly flat,\\ constant size, no weight, no tides}; \draw[ink] (2.2,-1.45)--(.6,-.65);
+\end{tikzpicture}
+\caption{The ship. The wall burns a small part of its mass into light. The light leaves mainly to the back.}
+\end{figure}
+
+The main idea is the choice of the time coordinate. Each point of the ship is labelled with the time $u$ at which the passenger sends a light signal that arrives there. In this coordinate the metric can be written explicitly:
+\begin{itemize}\tightlist
+\item in the cabin it is flat space, exactly;
+\item outside it is an exact radiating solution (Robinson--Trautman metric with pure radiation), for a free choice of the acceleration $a(u)$ and of the beam of light;
+\item in the wall a smooth step joins the two.
+\end{itemize}
+Formula (2) in the appendix gives the complete metric. The energy conditions of a static wall hold with a margin if $2GM/(R_1c^2)<4/5$. The Einstein equations then give the matter of the moving wall. If the engine runs slowly, this matter differs only a little from that of the static wall, so the energy conditions still hold (Lemma 4). The joints carry no surface layer.
+
+\section{Results}
+\textbf{Cabin size and turns (Theorem 1).} For each route in the space of velocities there is a ship that follows the route, also through its bends, while the engine runs. The radius of the cabin is constant. The passenger is in free fall for the whole trip. Before and after the trip the ship is static. The price for a constant size is time: the ship becomes lighter, so its permitted acceleration decreases.
+
+\textbf{Least fuel (Theorem 2).} The mass that is left is less than $M e^{-L}$ for each ship. This is the relativistic rocket limit; Le proved it for these spacetimes. The new part is that exact self-gravitating ships come as near to it as desired. The earlier exact ships sent the light away in a wide dipole pattern and had $e^{-3L}$. A narrow beam removes the factor 3. Table~\ref{fuel} gives examples.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Cruise speed & Mass left, best possible & Mass left, dipole pattern\\\midrule
+0.01 of the speed of light & 98\% & 94\%\\
+0.1 & 82\% & 55\%\\
+0.5 & 33\% & 3.7\%\\\bottomrule
+\end{tabular}
+\caption{Mass left after start, cruise and stop.}\label{fuel}
+\end{table}
+
+\textbf{Real-time steering (Theorem 4).} Two flights that have the same commands up to the moment $u_0$ are identical everywhere outside the future light cone of the passenger at $u_0$. So no part of the ship must act before the signal arrives. In bubbles that move faster than light, the passenger cannot do this, because the front wall is out of reach.
+
+\section{The strongest gentle acceleration}\label{acc}
+The passenger has no weight only if the gravity of the wall pulls the passenger along with the ship. For a cabin without tides this gravity must be uniform. Which arrangement of a given mass $M$ outside a ball of radius $R$ gives the strongest uniform gravity in the ball?
+
+\textbf{Theorem 3(a).} The strength is at most $GM/(3R^2)$. Only one arrangement reaches it: all mass on the sphere, with a density proportional to $1+\cos\theta$.
+
+The proof is short. Let $W$ be the gravitational potential (positive sign). For each mass outside the ball, $W+2x\cdot\nabla W\ge0$ on the surface of the ball. For a uniform field $W=W_0+gz$. At the point $z=-R$ this gives $3gR\le W_0$, and $W_0\le GM/R$.
+
+In general relativity, part (b) gives exact ships that come as near to the value $1/3$ as desired when the ship is light. Part (c) shows that light ships cannot exceed it at leading order, if the matter obeys the strong energy condition. This condition is necessary: large stresses also attract, and a first-order calculation with the dominant energy condition only gives about $0.415\,GM/R^2$.
+
+The limit has a simple form in units of daily life. A cabin with an acceleration of 1\,g needs at least $3.5\times10^{10}$\,kg of wall for each square metre of the cabin wall. For a cabin with a radius of 10\,m this is $4.4\times10^{13}$\,kg, the mass of a rocky body with a radius of 1.6\,km.
+
+\section{What was known}
+The upper limit for the remaining mass, the exact shells with a photon-rocket outside, and the ideal limit without gravity are results of Le (2026). The first ship with a freely falling passenger is from Bolívar, Abellán and Vasilev (2026). The Robinson--Trautman form of photon rockets is known; see Dain, Moreschi and Gleiser (2002). For engines that use only gravitational waves, Fell (2026) found the best efficiency; this paper does not add to it. That a density $1+\cos\theta$ gives a uniform field is textbook knowledge; the new part is that it is the best arrangement.
+
+\section{Limits}
+\begin{itemize}\tightlist
+\item The wall is described by its energy, momentum and stress. These obey the energy conditions. No known material is shown to have them.
+\item The stability of the wall is not proved.
+\item All ships are slower than light. Nothing here makes travel faster than light possible.
+\item The proofs use slow maneuvers. The passenger is a test particle.
+\item No sharp limit of the acceleration is proved for heavy, compact ships.
+\item The paper is not peer reviewed.
+\end{itemize}
+
+\section{How to check the result}
+Appendix~\ref{A} has the complete statements and proofs. The program \texttt{drive.py} contains the metric, and \texttt{jets.py} calculates the Einstein tensor with exact differentiation. The command \texttt{./verify.sh} runs seven test programs in about 25 seconds. They check the outside solution by computer algebra. They check the energy conditions in the wall for six flights, and for one flight that is far too fast, which must fail. They also check the fuel limit, the limit of the acceleration by linear programming, and the light cones.
+
+\section*{References}
+\begin{itemize}\tightlist
+\item M. Alcubierre, \emph{The warp drive: hyper-fast travel within general relativity}, Class. Quantum Grav. 11, L73 (1994).
+\item A. Bobrick, G. Martire, \emph{Introducing physical warp drives}, arXiv:2102.06824 (2021).
+\item N. Bolívar, G. Abellán, I. Vasilev, \emph{Accelerating thin shells with geodesic passengers}, arXiv:2612.29547 (2026).
+\item S. Dain, O. M. Moreschi, R. J. Gleiser, \emph{Photon rockets and the Robinson--Trautman geometries}, arXiv:gr-qc/0203064 (2002).
+\item A. E. Everett, T. A. Roman, Phys. Rev. D 56, 2100 (1997).
+\item S. D. B. Fell, \emph{The gravitational engine}, arXiv:2612.13617 (2026).
+\item J. Fuchs et al., \emph{Constant velocity physical warp drive solution}, arXiv:2405.02709 (2024).
+\item W. Kinnersley, \emph{Field of an arbitrarily accelerating point mass}, Phys. Rev. 186, 1335 (1969).
+\item S. V. Krasnikov, Phys. Rev. D 57, 4760 (1998).
+\item A. T. Le, \emph{Radiative steering of warp shells}, arXiv:2606.22531v4 (2026).
+\item H. Stephani et al., \emph{Exact Solutions of Einstein's Field Equations}, 2nd ed., Cambridge (2003).
+\end{itemize}
+
+\appendix
+\section{Statements and proofs}\label{A}
+\input{appA}
+\end{document}
