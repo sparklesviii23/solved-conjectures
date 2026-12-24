@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,calc,graphicx,textcomp}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\emergencystretch=4em
+\definecolor{ba}{HTML}{6DA7EC}\definecolor{bb}{HTML}{2A78D6}\definecolor{bc}{HTML}{104281}\definecolor{ink}{HTML}{404040}
+\newcommand{\co}{CO$_2$}
+\title{Do ocean carbon removal credits add up?}
+\author{Vlad-Andrei Pomirleanu}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Some projects change the chemistry of seawater so that the ocean takes up more \co{} from the air. The uptake cannot be measured directly. It is calculated with two model runs, one with the project and one without it. Each project is calculated separately, and the results are added. This paper examines the error of this sum. For projects that remove dissolved inorganic carbon from the water, the sum is never smaller than the real uptake of all projects together. This is proved for each linear ocean transport, each weather and each given \co{} content of the air. The reason is that the \co{} pressure of seawater is a convex function of its dissolved carbon. For projects that add alkalinity, the same is proved under a condition that can be tested with the existing runs. Linear methods have an error that is at least as large. The paper also gives upper bounds for the error, exact rules to share the credit, and examples that show the limits of the result. In a simple global model the error is about 0.3\,\% for a removal of 1\,Gt \co{} per year and 4\,\% for 10\,Gt per year.
+\end{abstract}
+
+\section{The question}
+The ocean takes up \co{} from the air where the \co{} pressure of the surface water is lower than that of the air. Two methods lower this pressure:
+\begin{itemize}\tightlist
+\item \emph{Ocean alkalinity enhancement.} A project adds a base to the water, for example a dissolved mineral. The base changes dissolved \co{} into bicarbonate and carbonate ions.
+\item \emph{Direct ocean removal.} A project takes dissolved inorganic carbon (DIC) out of the water.
+\end{itemize}
+After that, the water takes up \co{} from the air for months or years, while currents carry it over a large area. The change at one place is too small to measure. So the uptake is calculated: one model run with the project, one run without it. The difference is the credit of the project.
+
+If there are many projects, each one has its own pair of runs, and the credits are added. This is correct only if the effects of the projects do not interact. Yankovsky et al.\ (2025) state this assumption and test it for pulses of one project in a global model. Zhou et al.\ (2026) also use it. They explain why it is not exact: alkalinity addition and DIC removal both make the return of the water to equilibrium slower.
+
+The questions of this paper are: \textbf{Is the sum of the separate results too large or too small? By how much? How can the credit be shared correctly?}
+
+\section{The reason in one picture}
+Figure 1 shows the \co{} pressure of a sample of seawater when alkalinity is added. The first 100\,\textmu mol/kg lower the pressure by 137\,\textmu atm. The next 100\,\textmu mol/kg lower it by 80\,\textmu atm only. The curve becomes flatter.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=11.5cm,height=6.2cm,xmin=0,xmax=270,ymin=150,ymax=450,axis lines=left,xlabel={added alkalinity (\textmu mol/kg)},ylabel={CO$_2$ pressure (\textmu atm)},ymajorgrids,grid style={gray!18},tick style={gray!60},label style={ink,font=\small},tick label style={ink,font=\small},xtick={0,50,100,150,200}]
+\addplot[bb,very thick,smooth] coordinates {(0,420.0) (10,402.2) (20,385.5) (30,369.9) (40,355.2) (50,341.4) (60,328.4) (70,316.2) (80,304.6) (90,293.6) (100,283.2) (110,273.3) (120,264.0) (130,255.1) (140,246.6) (150,238.6) (160,230.9) (170,223.5) (180,216.5) (190,209.8) (200,203.4)};
+\addplot[only marks,mark=*,mark size=2.4pt,bb] coordinates {(0,420) (100,283.2) (200,203.4)};
+\draw[gray,dashed] (axis cs:0,420)--(axis cs:100,420); \draw[gray,dashed] (axis cs:100,283.2)--(axis cs:200,283.2);
+\draw[->,ink,thick] (axis cs:100,420)--(axis cs:100,290) node[midway,right,font=\small]{project 1: $-137$};
+\draw[->,ink,thick] (axis cs:200,283.2)--(axis cs:200,210) node[midway,right,font=\small]{project 2: $-80$};
+\end{axis}
+\end{tikzpicture}
+\caption{\co{} pressure of seawater (20\,\textdegree C, salinity 35, start at 420\,\textmu atm and an alkalinity of 2300\,\textmu mol/kg) when alkalinity is added and DIC is constant.}
+\end{figure}
+
+Two projects add the same quantity to the same water. In a separate run, each project finds water at 420\,\textmu atm and gets the large effect. In reality the second project finds water that the first one has already changed. So the two separate runs together show a larger pressure difference than the real one, and thus too much uptake.
+
+The proof has two parts. The first part shows that the \co{} pressure has the necessary curvature for real seawater, with borate and water included. The second part shows that currents, mixing, wind and time cannot change the sign of the error.
+
+\section{The model}
+The ocean is divided into cells. Let $C$ be the DIC and $A$ the alkalinity of each cell. Then
+\[\dot A=-LA+b+\sum_ia_i,\qquad \dot C=-LC+\beta+\sum_ic_i+\kappa\,\bigl(P-p(C,A)\bigr).\]
+$L$ is the transport by currents and mixing. $b$ and $\beta$ are natural sources. Project $i$ adds the alkalinity $a_i\ge0$ and removes the DIC $-c_i\ge0$. The last term is the gas exchange at the surface. $P$ is the \co{} pressure of the air, and $p(C,A)$ is that of the water. $L$, $\kappa$, $P$, the temperature and the salinity can change with time in any way. The pressure $P$ is given, as is usual for credits. Section A.7 treats an atmosphere that responds.
+
+$(C_0,A_0)$ is the run without projects, and $(C_0+C_i,A_0+A_i)$ is the run with project $i$ only. $U_i$ is the additional uptake of project $i$ in its separate run. $U_{\rm com}$ is the additional uptake of all projects together. The \emph{over-count} is $\sum_iU_i-U_{\rm com}$.
+
+\section{Results}
+\textbf{Seawater chemistry (Theorem 1).} At constant alkalinity, $p$ is a strictly convex function of DIC in every state. For changes of DIC and alkalinity together, the curvature has a simple form if one uses two other quantities: the change of dissolved \co{} and the decrease of the hydrogen ion concentration. If two changes both lower the dissolved \co{} and raise the pH, the curvature is not negative, provided that the concentration of carbonate ions is above an explicit value $c^*$. This is true for all surface states that were examined, from 50 to 2000\,\textmu atm. The constants for the calculations are from Weiss (1974), Dickson (1990), Lueker et al.\ (2000), Millero (1995) and Uppstr\"om (1974). Egleston et al.\ (2010) give the related buffer factors.
+
+\textbf{Separate runs over-count (Theorem 2).} At each surface point, calculate from the separate runs
+\[\Theta=\Delta p\ \text{of the added changes}\;-\;\text{sum of the separate}\ \Delta p .\]
+If $\Theta\ge0$ at the surface up to a time $t$, then $\sum_iC_i\ge C_{\rm com}$ in each cell of the ocean, and
+\[0\ \le\ \sum_iU_i-U_{\rm com}\ \le\ \int_0^t\sum_{\rm surface}V\kappa\,\Theta\,dt'.\]
+$V$ is the mass of a cell. For projects that only remove DIC, $\Theta\ge0$ always. For alkalinity projects, $\Theta\ge0$ if the water with a project does not contain too much additional DIC. No new model run is necessary to calculate $\Theta$.
+
+\textbf{Linear methods (Theorems 3 and 4).} The response to a very small pulse can be multiplied by the size of the project. The result is at least as large as that of the separate run, if $\Theta\ge0$ along the separate run (the exact condition is in Appendix A). There is also an explicit bound for alkalinity projects: the over-count is not larger than $\frac12\mu\bar A$ times the added alkalinity. $\bar A$ is the largest change of the surface alkalinity, and $\mu$ is a number from the chemistry.
+
+\textbf{Emission path (Theorem 6).} A project takes up more \co{} if the air contains more \co{}. For DIC removal this has no condition. For alkalinity there is a condition of the same type as above. Schwinger et al.\ (2024) found this effect in an Earth system model. A credit is thus too large if it is calculated with emissions that are too high.
+
+\textbf{Limits of the rule (Proposition 7, Theorem 8).} The condition for alkalinity projects cannot be removed. If a little cold water, in which project 1 is already in equilibrium, flows into a warm region with weak gas exchange, the over-count can be negative. In the example its size is about $10^{-4}$ of the effect of project 1. If the \co{} of the air responds to the projects, the sign is proved for one water column. With two surface regions it can change after some years.
+
+\section{How to share the credit}
+Let $U({\rm all})$ be the uptake of the combined run. Three rules give credits with exactly this sum:
+\begin{enumerate}\tightlist
+\item \emph{One factor.} Multiply each separate result by $U({\rm all})/\sum_iU_i$. This needs one additional run for all projects together.
+\item \emph{Order of the start.} Each project gets the increase that it causes when it is added to the older projects.
+\item \emph{Shapley value.} Each project gets the mean of its increases over all possible orders.
+\end{enumerate}
+A fourth value is the increase of a project if it is added last. The sum of these values is not larger than $U({\rm all})$, under the conditions of Theorem 5. It is thus a careful choice.
+
+\section{The size of the error}
+The theorems give the sign, not the size. A simple global ocean model gives an estimate. It has cells of 10\textdegree{} by 5\textdegree{}, 12 levels, gyres, two overturning cells, and the complete chemistry. There are 24 projects at the coasts, and they operate for 50 years. Figure 2 shows the over-count for alkalinity addition.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[name=l,width=7.6cm,height=6.2cm,xmin=0,xmax=54,ymin=0,ymax=17,axis lines=left,title={separate runs},title style={font=\small,ink},xlabel={year},ylabel={over-count (\%)},ymajorgrids,grid style={gray!18},label style={ink,font=\small},tick label style={ink,font=\small},xtick={0,10,20,30,40,50},ytick={0,4,8,12,16},mark size=1.8pt,clip=false,legend style={draw=none,font=\small,at={(0.98,0.98)},anchor=north east,text=ink},legend cell align=left]
+\addplot[bc,very thick,mark=*,mark options={solid}] coordinates {(5,3.655)(10,3.724)(20,2.960)(30,2.450)(50,1.870)};
+\addplot[bb,very thick,mark=*,mark options={solid}] coordinates {(5,1.752)(10,1.717)(20,1.347)(30,1.117)(50,0.859)};
+\addplot[ba,very thick,mark=*,mark options={solid}] coordinates {(5,0.331)(10,0.315)(20,0.246)(30,0.205)(50,0.159)};
+\legend{10 Gt per year,5 Gt per year,1 Gt per year}
+\end{axis}
+\begin{axis}[at={(l.outer east)},anchor=outer west,xshift=2mm,width=7.6cm,height=6.2cm,xmin=0,xmax=54,ymin=0,ymax=17,axis lines=left,title={linear method},title style={font=\small,ink},xlabel={year},ymajorgrids,grid style={gray!18},label style={ink,font=\small},tick label style={ink,font=\small},xtick={0,10,20,30,40,50},ytick={0,4,8,12,16},mark size=1.8pt,clip=false]
+\addplot[ba,very thick,mark=*,mark options={solid}] coordinates {(5,1.436)(10,1.033)(20,0.674)(30,0.516)(50,0.364)};
+\addplot[bb,very thick,mark=*,mark options={solid}] coordinates {(5,7.512)(10,5.480)(20,3.579)(30,2.739)(50,1.928)};
+\addplot[bc,very thick,mark=*,mark options={solid}] coordinates {(5,15.628)(10,11.591)(20,7.605)(30,5.817)(50,4.088)};
+\end{axis}
+\end{tikzpicture}
+\caption{Over-count in the global model, in percent of the combined uptake up to that year. The legend gives the planned removal of \co{} and is for both parts. The values are in section A.8.}
+\end{figure}
+
+The error is about proportional to the total removal. It becomes smaller with time, because most of the water has time to come to equilibrium with the air. In all runs $\Theta\ge0$ at each surface cell and at each step, up to rounding.
+
+For the small projects of today the error is negligible, and separate runs are a good approximation. At a scale that is important for the climate, the error is some percent. If $\Theta\ge0$, it has one direction, so it does not cancel when more projects are added.
+
+\section{Limits}
+\begin{itemize}\tightlist
+\item For alkalinity projects the condition $\Theta\ge0$ was true in the global model of this paper. It is not proved for the real ocean.
+\item The global model is coarse. Its percentages are estimates. High concentrations near an outfall are not resolved.
+\item The projects do not change currents, temperature or biology in this model. Precipitation of minerals is not included. Bach (2024) describes a different interaction: added alkalinity can reduce the natural release of alkalinity.
+\item Many ocean models use advection schemes that are not exactly linear or can make new extreme values. For these models the rule is true only up to their numerical error.
+\item The \co{} of the air is given in the main results. If it responds, the sign of the error can change after some years.
+\item A search of the literature, of Zenodo and of GitHub did not find an earlier proof. No priority is claimed. This paper is not peer reviewed.
+\end{itemize}
+
+\section{How to check the result}
+All files are in the repository \url{https://github.com/sparklesviii23/solved-conjectures}, under \texttt{results/engineering/ocean-credits}. The command \texttt{bash verify.sh} repeats the tests in about one minute. It needs Python 3 with numpy, scipy and mpmath. \texttt{test\_theory.py} tests the chemistry on 400\,000 states and the sharing rules. \texttt{test\_bounds.py} tests the bounds. \texttt{test\_random.py} compares separate and combined runs in 3000 random oceans. \texttt{counter.py} and \texttt{atmosphere.py} contain the examples for the limits. \texttt{bash verify.sh ocean} also repeats the global model runs. These tests support the proofs. They do not replace them.
+
+\section*{References}
+\begin{itemize}\tightlist
+\item L. T. Bach, The additionality problem of ocean alkalinity enhancement, \emph{Biogeosciences} 21 (1), 261--277 (2024). \href{https://doi.org/10.5194/bg-21-261-2024}{doi:10.5194/bg-21-261-2024}.
+\item A. G. Dickson, Thermodynamics of the dissociation of boric acid in synthetic seawater from 273.15 to 318.15 K, \emph{Deep-Sea Res. A} 37 (5), 755--766 (1990). \href{https://doi.org/10.1016/0198-0149(90)90004-F}{doi:10.1016/0198-0149(90)90004-F}.
+\item E. S. Egleston, C. L. Sabine, F. M. M. Morel, Revelle revisited: Buffer factors that quantify the response of ocean chemistry to changes in DIC and alkalinity, \emph{Global Biogeochem. Cycles} 24 (1), GB1002 (2010). \href{https://doi.org/10.1029/2008GB003407}{doi:10.1029/2008GB003407}.
+\item T. J. Lueker, A. G. Dickson, C. D. Keeling, Ocean $p$CO$_2$ calculated from dissolved inorganic carbon, alkalinity, and equations for $K_1$ and $K_2$, \emph{Mar. Chem.} 70 (1--3), 105--119 (2000). \href{https://doi.org/10.1016/S0304-4203(00)00022-0}{doi:10.1016/S0304-4203(00)00022-0}.
+\item F. J. Millero, Thermodynamics of the carbon dioxide system in the oceans, \emph{Geochim. Cosmochim. Acta} 59 (4), 661--677 (1995). \href{https://doi.org/10.1016/0016-7037(94)00354-O}{doi:10.1016/0016-7037(94)00354-O}.
+\item J. Schwinger, T. Bourgeois, W. Rickels, On the emission-path dependency of the efficiency of ocean alkalinity enhancement, \emph{Environ. Res. Lett.} 19, 074067 (2024). \href{https://doi.org/10.1088/1748-9326/ad5a27}{doi:10.1088/1748-9326/ad5a27}.
+\item L. R. Uppstr\"om, The boron/chlorinity ratio of deep-sea water from the Pacific Ocean, \emph{Deep-Sea Res.} 21 (2), 161--162 (1974). \href{https://doi.org/10.1016/0011-7471(74)90074-6}{doi:10.1016/0011-7471(74)90074-6}.
+\item R. F. Weiss, Carbon dioxide in water and seawater: the solubility of a non-ideal gas, \emph{Mar. Chem.} 2 (3), 203--215 (1974). \href{https://doi.org/10.1016/0304-4203(74)90015-2}{doi:10.1016/0304-4203(74)90015-2}.
+\item E. Yankovsky, M. Zhou, M. D. Tyka, S. Bachman, D. T. Ho, A. R. Karspeck, M. C. Long, Impulse response functions as a framework for quantifying ocean-based carbon dioxide removal, \emph{Biogeosciences} 22, 5723--5739 (2025). \href{https://doi.org/10.5194/bg-22-5723-2025}{doi:10.5194/bg-22-5723-2025}.
+\item M. Zhou, M.-L. Timmermans, E. Yankovsky, M. D. Tyka, M. C. Long, Global intercomparison of ocean-based geochemical carbon dioxide removal efficiencies, \emph{Nat. Commun.} 17, 11411 (2026). \href{https://doi.org/10.1038/s41467-026-78856-4}{doi:10.1038/s41467-026-78856-4}.
+\end{itemize}
+
+\appendix
+\section{Statements and proofs}
+\input{appA}
+\end{document}

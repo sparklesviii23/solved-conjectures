@@ -1,0 +1,139 @@
+PASS Theorem 1(a): p is convex in DIC at fixed alkalinity, all states: 400000 states
+PASS Theorem 1(b): curvature at constant pCO2 is positive exactly when [CO3] > c*: both signs present: True
+     surface states: 27655, [CO3]/c* >= 1.7, largest c* 309 umol/kg, m_minus - eta >= 0.0276, |m_minus - C/A| <= 0.035
+PASS surface states (pCO2 50 to 2000 uatm, S 25 to 42, alkalinity 1600 to 2800): [CO3] > c* and m_minus > eta
+PASS Theorem 1(c): curvature form >= 0 for all pairs in the cone C <= m_minus A
+PASS Theorem 6: cross curvature with extra CO2 is <= 0 in the cone
+PASS carbonate alkalinity only: flat direction is C/A: 1.6e-15
+PASS Theorem 5 (OAE): second differences >= 0 (submodular): 96 pairs, smallest 4.2e-07
+PASS Theorem 5 (OAE): last-in <= Shapley <= first-in
+PASS Theorem 6 (OAE): more uptake with higher atmospheric CO2: smallest gain 9.8e-06
+PASS Theorem 5 (DOR): second differences >= 0 (submodular): 96 pairs, smallest 1.2e-07
+PASS Theorem 5 (DOR): last-in <= Shapley <= first-in
+PASS Theorem 6 (DOR): more uptake with higher atmospheric CO2: smallest gain 5.9e-06
+PASS Theorem 5 (mix): second differences >= 0 (submodular): 96 pairs, smallest 2.0e-07
+PASS Theorem 5 (mix): last-in <= Shapley <= first-in
+PASS Theorem 6 (mix): more uptake with higher atmospheric CO2: smallest gain 7.5e-06
+test_theory: ALL PASS
+PASS Theorem 2(a): identity for the error: largest residual 4.9e-12
+PASS Theorem 2(c,d): Theta >= 0: smallest 3.4e-12
+PASS Theorem 2(b): 0 <= over-count <= integral of kappa Theta: over-count is 15 to 99 % of the bound
+PASS Theorem 3: linear response >= separate run in each cell: smallest -3.7e-13
+PASS Theorem 4: explicit bound: over-count is at most 7 % of the bound
+test_bounds: ALL PASS
+cold water: C/A 0.9532, project ratio C1/A1 0.9122; warm water: C/A 0.8640
+gas exchange .02: sum of separate - combined = -7.6536e-11 mol/kg  (relative to project 1 effect -3.8e-05)
+gas exchange .1: sum of separate - combined = -2.4737e-10 mol/kg  (relative to project 1 effect -1.2e-04)
+gas exchange .5: sum of separate - combined = 2.1118e-10 mol/kg  (relative to project 1 effect 1.1e-04)
+gas exchange 2: sum of separate - combined = 2.0781e-9 mol/kg  (relative to project 1 effect 1.0e-03)
+PASS counterexample: the sum of the separate runs is smaller than the combined run, smallest value -2.4737e-10 mol/kg
+  (a) one column
+    year  removed from air (combined)  over-count
+     0.5           2.6891e-05          2.819e-06
+     1.0           4.3884e-05          3.154e-06
+     2.0           6.0097e-05          2.104e-06
+     5.0           6.6868e-05          7.784e-07
+    10.0           6.5193e-05          6.806e-07
+    20.0           6.1702e-05          6.550e-07
+    40.0           5.5976e-05          6.165e-07
+PASS (a) one column: the over-count of the removal from the air stays positive
+  (b) two surface regions
+    year  removed from air (combined)  over-count
+     0.5           2.6137e-05          2.753e-06
+     1.0           4.1541e-05          2.961e-06
+     2.0           5.3559e-05          1.620e-06
+     5.0           4.6982e-05         -8.080e-08
+    10.0           3.0705e-05         -1.665e-07
+    20.0           1.6765e-05         -5.354e-08
+    40.0           1.1474e-05          3.141e-08
+PASS (b) two surface regions: the over-count changes sign at year 4.5; smallest value -1.8e-07 of the largest 3.0e-06
+DOR  very different waters  cases 150 | condition holds in 150 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 4.09e-04 max 8.69e-02 min 1.2e-14
+OAE  similar surface waters cases 150 | condition holds in 148 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 8.14e-04 max 1.10e-01 min -1.3e-14
+mix  similar surface waters cases 150 | condition holds in 147 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 5.07e-04 max 6.25e-02 min -1.8e-14
+OAE  very different waters  cases 150 | condition holds in 137 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 8.78e-04 max 5.09e-02 min -1.3e-15
+mix  very different waters  cases 150 | condition holds in 141 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 6.60e-04 max 1.02e-01 min 0.0e+00
+test_random: ALL PASS
+DOR  very different waters  cases 150 | condition holds in 150 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 4.98e-04 max 1.20e-01 min -3.4e-14
+OAE  similar surface waters cases 150 | condition holds in 148 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 5.47e-04 max 3.77e-02 min -1.4e-13
+mix  similar surface waters cases 150 | condition holds in 149 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 7.24e-04 max 1.79e-01 min -4.2e-14
+OAE  very different waters  cases 150 | condition holds in 135 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 6.08e-04 max 1.13e-01 min -1.3e-14
+mix  very different waters  cases 150 | condition holds in 140 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 6.30e-04 max 5.22e-02 min -3.1e-13
+test_random: ALL PASS
+DOR  very different waters  cases 150 | condition holds in 150 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 5.45e-04 max 2.11e-01 min -1.5e-14
+OAE  similar surface waters cases 150 | condition holds in 147 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 1.12e-03 max 7.93e-02 min -1.1e-14
+mix  similar surface waters cases 150 | condition holds in 147 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 5.66e-04 max 2.15e-02 min -1.4e-14
+OAE  very different waters  cases 150 | condition holds in 134 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 8.47e-04 max 1.19e-01 min 0.0e+00
+mix  very different waters  cases 150 | condition holds in 140 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 6.69e-04 max 1.20e-01 min -1.9e-13
+test_random: ALL PASS
+DOR  very different waters  cases 150 | condition holds in 150 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 5.84e-04 max 5.17e-02 min -6.4e-14
+OAE  similar surface waters cases 150 | condition holds in 148 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 8.39e-04 max 1.11e-01 min -9.5e-14
+mix  similar surface waters cases 150 | condition holds in 148 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 7.86e-04 max 9.16e-02 min -2.3e-14
+OAE  very different waters  cases 150 | condition holds in 129 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 8.62e-04 max 9.49e-02 min -8.4e-14
+mix  very different waters  cases 150 | condition holds in 143 | negative there: 0 | negative elsewhere: 0 | over-count per unit added: median 5.87e-04 max 6.86e-02 min -4.0e-14
+test_random: ALL PASS
+verify: 29 PASS lines, 0 problems
+
+Output of the global runs (verify.sh ocean):
+OAE 1.0 Gt/yr, 24 sites, pCO2 at end 550; water balance 3e-14 Sv
+  year  uptake Gt  efficiency  over-count % (separate runs)  over-count % (linear)  max dA  mean dA umol/kg
+     5      2.89     0.486            0.331                  1.436           61.2     1.69
+    10      7.26     0.609            0.315                  1.033           86.3     2.97
+    20     16.81     0.706            0.246                  0.674          111.9     4.96
+    30     26.74     0.749            0.205                  0.516          124.6     6.50
+    50     47.15     0.792            0.159                  0.364          137.2     8.98
+  largest C_i/A_i - m, m at the combined state (cells above 0 of 1080): year 5: -0.094 (0), year 20: -0.033 (0), year 30: -0.032 (0), year 50: -0.034 (0)
+  PASS smallest Theta at any surface cell and step -2.4e-10 uatm; smallest over-count in any cell -6.4e-17 mol/kg
+OAE 5.0 Gt/yr, 24 sites, pCO2 at end 550; water balance 3e-14 Sv
+  year  uptake Gt  efficiency  over-count % (separate runs)  over-count % (linear)  max dA  mean dA umol/kg
+     5     13.65     0.459            1.752                  7.512          305.9     8.46
+    10     34.75     0.584            1.717                  5.480          431.3    14.83
+    20     81.69     0.686            1.347                  3.579          559.7    24.79
+    30    130.81     0.733            1.117                  2.739          623.2    32.50
+    50    232.13     0.780            0.859                  1.928          685.8    44.92
+  largest C_i/A_i - m, m at the combined state (cells above 0 of 1080): year 5: -0.069 (0), year 20: -0.011 (0), year 30: +0.005 (2), year 50: -0.003 (0)
+  PASS smallest Theta at any surface cell and step -2.4e-10 uatm; smallest over-count in any cell -5.5e-17 mol/kg
+OAE 10.0 Gt/yr, 24 sites, pCO2 at end 550; water balance 3e-14 Sv
+  year  uptake Gt  efficiency  over-count % (separate runs)  over-count % (linear)  max dA  mean dA umol/kg
+     5     25.39     0.426            3.655                 15.628          611.8    16.92
+    10     65.69     0.552            3.724                 11.591          862.5    29.66
+    20    157.27     0.661            2.960                  7.605         1119.5    49.58
+    30    254.01     0.711            2.450                  5.817         1246.4    65.01
+    50    454.63     0.764            1.870                  4.088         1371.6    89.83
+  largest C_i/A_i - m, m at the combined state (cells above 0 of 1080): year 5: -0.025 (0), year 20: +0.058 (12), year 30: +0.054 (19), year 50: +0.044 (20)
+  PASS smallest Theta at any surface cell and step -2.4e-10 uatm; smallest over-count in any cell -6.4e-17 mol/kg
+DOR 5.0 Gt/yr, 24 sites, pCO2 at end 550; water balance 3e-14 Sv
+  year  uptake Gt  efficiency  over-count % (separate runs)  over-count % (linear)  max dA  mean dA umol/kg
+     5     16.36     0.550            1.455                  6.602            0.0     0.00
+    10     41.53     0.698            1.195                  4.354            0.0     0.00
+    20     96.90     0.814            0.737                  2.496            0.0     0.00
+    30    154.15     0.863            0.516                  1.746            0.0     0.00
+    50    270.51     0.909            0.309                  1.078            0.0     0.00
+  PASS smallest Theta at any surface cell and step -1.2e-10 uatm; smallest over-count in any cell -5.8e-17 mol/kg
+DOR 10.0 Gt/yr, 24 sites, pCO2 at end 550; water balance 3e-14 Sv
+  year  uptake Gt  efficiency  over-count % (separate runs)  over-count % (linear)  max dA  mean dA umol/kg
+     5     30.51     0.512            3.292                 14.359            0.0     0.00
+    10     78.91     0.663            2.951                  9.831            0.0     0.00
+    20    187.82     0.789            1.934                  5.761            0.0     0.00
+    30    301.45     0.844            1.386                  4.060            0.0     0.00
+    50    533.40     0.896            0.845                  2.522            0.0     0.00
+  PASS smallest Theta at any surface cell and step -1.3e-10 uatm; smallest over-count in any cell -6.3e-17 mol/kg
+OAE 5.0 Gt/yr, 24 sites, pCO2 at end 380; water balance 3e-14 Sv
+  year  uptake Gt  efficiency  over-count % (separate runs)  over-count % (linear)  max dA  mean dA umol/kg
+     5     13.49     0.453            1.772                  7.598          305.9     8.46
+    10     34.00     0.571            1.791                  5.699          431.3    14.83
+    20     78.86     0.662            1.511                  3.967          559.7    24.79
+    30    124.97     0.700            1.342                  3.233          623.2    32.50
+    50    218.01     0.733            1.170                  2.563          685.8    44.92
+  largest C_i/A_i - m, m at the combined state (cells above 0 of 1080): year 5: -0.071 (0), year 20: -0.009 (0), year 30: +0.015 (3), year 50: +0.011 (6)
+  PASS smallest Theta at any surface cell and step -2.3e-10 uatm; smallest over-count in any cell -7.3e-17 mol/kg
+  year  5: sum of last-in 24.4574 <= all 25.3860 <= sum of separate 26.3139 Gt; last-in <= separate for each project: True
+  year 10: sum of last-in 63.2005 <= all 65.6856 <= sum of separate 68.1315 Gt; last-in <= separate for each project: True
+  year 15: sum of last-in 106.7069 <= all 110.4706 <= sum of separate 114.1399 Gt; last-in <= separate for each project: True
+  year 20: sum of last-in 152.4744 <= all 157.2736 <= sum of separate 161.9283 Gt; last-in <= separate for each project: True
+  year 25: sum of last-in 199.5587 <= all 205.2364 <= sum of separate 210.7271 Gt; last-in <= separate for each project: True
+  year 30: sum of last-in 247.5638 <= all 254.0112 <= sum of separate 260.2356 Gt; last-in <= separate for each project: True
+  year 35: sum of last-in 296.2922 <= all 303.4254 <= sum of separate 310.3056 Gt; last-in <= separate for each project: True
+  year 40: sum of last-in 345.6263 <= all 353.3767 <= sum of separate 360.8487 Gt; last-in <= separate for each project: True
+  year 45: sum of last-in 395.4864 <= all 403.7957 <= sum of separate 411.8053 Gt; last-in <= separate for each project: True
+  year 50: sum of last-in 445.8128 <= all 454.6311 <= sum of separate 463.1319 Gt; last-in <= separate for each project: True
+  PASS smallest Theta -2.4e-10 uatm
