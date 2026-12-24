@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A solid body of uniform density floats in still water. In some orientations it is in equilibrium. Each convex body has at least two such orientations. Beig and Schmidt (2021) asked if a body can have exactly two. This paper gives the answer for convex bodies in three dimensions. For each relative density except $1/2$ there is a convex body with exactly two equilibrium orientations, one stable and one unstable. For the relative density $1/2$ there is none. The bodies in the general proof are near to a ball. For the density of ice in sea water, an explicit convex polyhedron with 4586 vertices is also given, and a computer-assisted proof with interval arithmetic shows that it has the property. The effect is very small: for an iceberg with a radius of 50 m the largest righting arm is 2.5 cm. For long logs (two dimensions) the question for convex sections stays open. Two exact integral laws for the righting moment are proved. They give at least four equilibria for each section near a circle, at each density.
+A solid body of uniform density floats in still water. In some orientations it is in equilibrium. Each convex body has at least two such orientations. Beig and Schmidt (2021) asked if a body can have exactly two. This paper gives the answer for convex bodies in three dimensions. For each relative density except $1/2$ there is a convex body with exactly two equilibrium orientations, one stable and one unstable. For the relative density $1/2$ there is none. The bodies in the general proof are near to a ball. For the density of ice in sea water, an explicit convex polyhedron with 4586 vertices is also given, and a computer-assisted proof with interval arithmetic shows that it has the property. The effect is very small: for an iceberg with a radius of 50 m the largest righting arm is 2.5 cm. For long logs (two dimensions) the question for convex sections stays open. Two exact integral laws for the righting moment are proved. They give at least four equilibria for each section near a circle, at each density. The same number is proved for symmetric sections at each density and for densities near 1/2, and numerical evidence is given for the general case.
 \end{abstract}
 
 \section{The question}
@@ -77,19 +77,25 @@ $\mathcal V'$ is the righting moment. So the righting moment is in balance with 
 
 \emph{Very low and very high density (Proposition 2).} A convex section with a smooth boundary of positive curvature that is not a circle has at least four equilibria if the density is sufficiently near to 0 or 1.
 
-\emph{Search.} A computer search with 274 runs at nine densities did not find a convex section with fewer than four equilibria. This is not a proof.
+\emph{Symmetric sections, at each density (Proposition 3).} A section that is unchanged by a rotation of $360^\circ/k$, $k\ge2$, has at least $2k$ equilibria or floats in every orientation. This includes rectangles, ellipses and all other centrally symmetric sections, also when they are far from a circle.
+
+\emph{Densities near one half (Proposition 4).} A convex section that does not float in every orientation at the density 1/2 has at least four equilibria in an interval of densities about 1/2. The size of the interval is given by a formula.
+
+\emph{The size of the gap (numerical).} The energy has a first harmonic, and only this part can cause a section with two equilibria. Multiply this part by a factor and find the smallest factor that gives two equilibria. A factor of 1 or less would be a counterexample. A minimisation over convex polygons gives these smallest factors:
+\begin{center}\begin{tabular}{llllllllll}\toprule density & 0.05 & 0.1 & 0.15 & 0.2 & 0.25 & 0.3 & 0.35 & 0.4 & 0.45\\\midrule factor & 3.70 & 4.48 & 5.42 & 6.39 & 7.73 & 9.75 & 13.2 & 20.1 & 41.1\\\bottomrule\end{tabular}\end{center}
+At very low density the smallest value found is 2.9. A different search with 274 runs at nine densities also found no convex section with fewer than four equilibria. This is evidence that four equilibria are always necessary. It is not a proof. Appendix A gives two more exact facts (Lemma 7) and says which step of a general proof is missing.
 
 \section{Limits}
 \begin{itemize}\tightlist
 \item The effect is very small, and the density must be correct to about 0.1\,\%. A real iceberg is not uniform and melts. It will not show this effect.
-\item Theorem 4 uses a computer. The program is short and is included, and all numbers are rounded outward. Theorems 1, 3, 5 and 6 do not use a computer. Theorem 2 uses exact integer arithmetic for the five functions.
+\item Theorem 4 uses a computer. The program is short and is included, and all numbers are rounded outward. Theorems 1, 3, 5 and 6 and Propositions 1 to 4 do not use a computer. Theorem 2 uses exact integer arithmetic for the five functions.
 \item The model neglects surface tension, waves and currents.
-\item For convex logs that are not near a circle, at a density not near 0 or 1, it is not known here if at least four equilibria are necessary.
+\item For convex logs without rotational symmetry that are not near a circle, at a density not near 0, 1/2 or 1, there is no proof here that at least four equilibria are necessary. There is numerical evidence only.
 \item V\'arkonyi (2009) includes remarks on three dimensions. Only the abstract was available for this work. Searches of the literature, of Zenodo and of GitHub did not find an earlier answer to the three-dimensional question. No priority is claimed. This paper is not peer reviewed.
 \end{itemize}
 
 \section{How to check the result}
-All files are in the folder of this paper in the repository \url{https://github.com/sparklesviii23/solved-conjectures}, under \texttt{results/engineering/iceberg-one-way}. The command \texttt{bash verify.sh} repeats all checks in about one minute. It needs Python 3 with numpy and scipy, and a C++ compiler. \texttt{certify.py} is the exact computation for Theorem 2 and needs Python only. \texttt{certify\_shape.cpp} is the interval computation for Theorem 4. \texttt{test\_bodies.py}, \texttt{test\_shape.py} and \texttt{test\_logs.py} test the formulas with separate numerical methods. They include negative controls, which must fail.
+All files are in the folder of this paper in the repository \url{https://github.com/sparklesviii23/solved-conjectures}, under \texttt{results/engineering/iceberg-one-way}. The command \texttt{bash verify.sh} repeats all checks in about one minute. It needs Python 3 with numpy and scipy, and a C++ compiler. \texttt{certify.py} is the exact computation for Theorem 2 and needs Python only. \texttt{certify\_shape.cpp} is the interval computation for Theorem 4. \texttt{test\_bodies.py}, \texttt{test\_shape.py}, \texttt{test\_logs.py} and \texttt{test\_logs2.py} test the formulas with separate numerical methods. They include negative controls, which must fail.
 
 \section*{References}
 \begin{itemize}\tightlist

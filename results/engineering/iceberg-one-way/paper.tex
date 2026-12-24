@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A solid body of uniform density floats in still water. In some orientations it is in equilibrium. Each convex body has at least two such orientations. Beig and Schmidt (2021) asked if a body can have exactly two. This paper gives the answer for convex bodies in three dimensions. For each relative density except $1/2$ there is a convex body with exactly two equilibrium orientations, one stable and one unstable. For the relative density $1/2$ there is none. The bodies in the general proof are near to a ball. For the density of ice in sea water, an explicit convex polyhedron with 4586 vertices is also given, and a computer-assisted proof with interval arithmetic shows that it has the property. The effect is very small: for an iceberg with a radius of 50 m the largest righting arm is 2.5 cm. For long logs (two dimensions) the question for convex sections stays open. Two exact integral laws for the righting moment are proved. They give at least four equilibria for each section near a circle, at each density.
+A solid body of uniform density floats in still water. In some orientations it is in equilibrium. Each convex body has at least two such orientations. Beig and Schmidt (2021) asked if a body can have exactly two. This paper gives the answer for convex bodies in three dimensions. For each relative density except $1/2$ there is a convex body with exactly two equilibrium orientations, one stable and one unstable. For the relative density $1/2$ there is none. The bodies in the general proof are near to a ball. For the density of ice in sea water, an explicit convex polyhedron with 4586 vertices is also given, and a computer-assisted proof with interval arithmetic shows that it has the property. The effect is very small: for an iceberg with a radius of 50 m the largest righting arm is 2.5 cm. For long logs (two dimensions) the question for convex sections stays open. Two exact integral laws for the righting moment are proved. They give at least four equilibria for each section near a circle, at each density. The same number is proved for symmetric sections at each density and for densities near 1/2, and numerical evidence is given for the general case.
 \end{abstract}
 
 \section{The question}
@@ -77,19 +77,25 @@ $\mathcal V'$ is the righting moment. So the righting moment is in balance with 
 
 \emph{Very low and very high density (Proposition 2).} A convex section with a smooth boundary of positive curvature that is not a circle has at least four equilibria if the density is sufficiently near to 0 or 1.
 
-\emph{Search.} A computer search with 274 runs at nine densities did not find a convex section with fewer than four equilibria. This is not a proof.
+\emph{Symmetric sections, at each density (Proposition 3).} A section that is unchanged by a rotation of $360^\circ/k$, $k\ge2$, has at least $2k$ equilibria or floats in every orientation. This includes rectangles, ellipses and all other centrally symmetric sections, also when they are far from a circle.
+
+\emph{Densities near one half (Proposition 4).} A convex section that does not float in every orientation at the density 1/2 has at least four equilibria in an interval of densities about 1/2. The size of the interval is given by a formula.
+
+\emph{The size of the gap (numerical).} The energy has a first harmonic, and only this part can cause a section with two equilibria. Multiply this part by a factor and find the smallest factor that gives two equilibria. A factor of 1 or less would be a counterexample. A minimisation over convex polygons gives these smallest factors:
+\begin{center}\begin{tabular}{llllllllll}\toprule density & 0.05 & 0.1 & 0.15 & 0.2 & 0.25 & 0.3 & 0.35 & 0.4 & 0.45\\\midrule factor & 3.70 & 4.48 & 5.42 & 6.39 & 7.73 & 9.75 & 13.2 & 20.1 & 41.1\\\bottomrule\end{tabular}\end{center}
+At very low density the smallest value found is 2.9. A different search with 274 runs at nine densities also found no convex section with fewer than four equilibria. This is evidence that four equilibria are always necessary. It is not a proof. Appendix A gives two more exact facts (Lemma 7) and says which step of a general proof is missing.
 
 \section{Limits}
 \begin{itemize}\tightlist
 \item The effect is very small, and the density must be correct to about 0.1\,\%. A real iceberg is not uniform and melts. It will not show this effect.
-\item Theorem 4 uses a computer. The program is short and is included, and all numbers are rounded outward. Theorems 1, 3, 5 and 6 do not use a computer. Theorem 2 uses exact integer arithmetic for the five functions.
+\item Theorem 4 uses a computer. The program is short and is included, and all numbers are rounded outward. Theorems 1, 3, 5 and 6 and Propositions 1 to 4 do not use a computer. Theorem 2 uses exact integer arithmetic for the five functions.
 \item The model neglects surface tension, waves and currents.
-\item For convex logs that are not near a circle, at a density not near 0 or 1, it is not known here if at least four equilibria are necessary.
+\item For convex logs without rotational symmetry that are not near a circle, at a density not near 0, 1/2 or 1, there is no proof here that at least four equilibria are necessary. There is numerical evidence only.
 \item V\'arkonyi (2009) includes remarks on three dimensions. Only the abstract was available for this work. Searches of the literature, of Zenodo and of GitHub did not find an earlier answer to the three-dimensional question. No priority is claimed. This paper is not peer reviewed.
 \end{itemize}
 
 \section{How to check the result}
-All files are in the folder of this paper in the repository \url{https://github.com/sparklesviii23/solved-conjectures}, under \texttt{results/engineering/iceberg-one-way}. The command \texttt{bash verify.sh} repeats all checks in about one minute. It needs Python 3 with numpy and scipy, and a C++ compiler. \texttt{certify.py} is the exact computation for Theorem 2 and needs Python only. \texttt{certify\_shape.cpp} is the interval computation for Theorem 4. \texttt{test\_bodies.py}, \texttt{test\_shape.py} and \texttt{test\_logs.py} test the formulas with separate numerical methods. They include negative controls, which must fail.
+All files are in the folder of this paper in the repository \url{https://github.com/sparklesviii23/solved-conjectures}, under \texttt{results/engineering/iceberg-one-way}. The command \texttt{bash verify.sh} repeats all checks in about one minute. It needs Python 3 with numpy and scipy, and a C++ compiler. \texttt{certify.py} is the exact computation for Theorem 2 and needs Python only. \texttt{certify\_shape.cpp} is the interval computation for Theorem 4. \texttt{test\_bodies.py}, \texttt{test\_shape.py}, \texttt{test\_logs.py} and \texttt{test\_logs2.py} test the formulas with separate numerical methods. They include negative controls, which must fail.
 
 \section*{References}
 \begin{itemize}\tightlist
@@ -108,7 +114,7 @@ A body \(K\subset\mathbb R^3\) is a compact convex set with interior points. It 
 
 An orientation is given by the unit vector \(v\in S^2\) that points down, written in the frame of the body. Rotation about the vertical and horizontal translation do not change the energy, so they are not counted. For each \(v\) there is one number \(t(v)\) such that the cap \(\{x\in K: x\cdot v\ge t(v)\}\) has the volume \(\rho V\) (Archimedes). \(B(v)\) is the centroid of this cap (the centre of buoyancy). Define
 
-\[U_\rho(v)=(B(v)-G)\cdot v . \tag{1}\]
+\[U_\rho(v)=(B(v)-G)\cdot v .\tag{1}\]
 
 The orientation \(v\) is an \emph{equilibrium} if \(B(v)-G\) is parallel to \(v\). An equilibrium is \emph{stable} if \(v\) is a strict local minimum of \(U_\rho\).
 
@@ -127,7 +133,7 @@ The orientation \(v\) is an \emph{equilibrium} if \(B(v)-G\) is parallel to \(v\
 
 \textbf{Corollary.} A convex homogeneous body that floats in exactly two configurations exists if and only if \(\rho\neq1/2\). This answers the question of Beig and Schmidt (Proc. R. Soc. A 477 (2021), after their Theorem 3).
 
-\textbf{Theorem 3 (small errors are permitted).} Let \(K\) be a body from Theorem 2 for the density \(\rho\), with the radial function \(r\). There is \(\eta>0\) with this property. Take an object with the radial function \(r'\) (from the same interior point), the mean relative density \(\rho'\) and the centre of mass \(G'\). It need not be convex or homogeneous. If \(|\rho'-\rho|< \eta\), \(\|r'-r\|_{C^1}< \eta\) and \(|G'-G|< \eta\), then it has exactly two equilibria, one stable and one unstable.
+\textbf{Theorem 3 (small errors are permitted).} Let \(K\) be a body from Theorem 2 for the density \(\rho\), with the radial function \(r\). There is \(\eta>0\) with this property. Take an object with the radial function \(r'\) (from the same interior point), the mean relative density \(\rho'\) and the centre of mass \(G'\). It need not be convex or homogeneous. If \(|\rho'-\rho|<\eta\), \(\|r'-r\|_{C^1}<\eta\) and \(|G'-G|<\eta\), then it has exactly two equilibria, one stable and one unstable.
 
 Theorem 2 is an existence result near the ball. Section A.7 gives larger shapes found by computation, and a proof for explicit polyhedra (Theorem 4). Section A.8 treats two dimensions, where the convex case stays open.
 
@@ -135,25 +141,25 @@ Theorem 2 is an existence result near the ball. Section A.7 gives larger shapes 
 
 Put \(s_+=\max(s,0)\) and
 
-\[F(v,t)=\int_K (x\cdot v-t)_+\,dx . \tag{2}\]
+\[F(v,t)=\int_K (x\cdot v-t)_+\,dx .\tag{2}\]
 
 Place the body with the direction \(v\) down and with the point \(x\) at the depth \(x\cdot v-t\). The potential energy of the body and the liquid is, up to a constant,
 
-\[E(v,t)=\rho_w g\,\bigl[F(v,t)+\rho V t-\rho V\,G\cdot v\bigr]. \tag{3}\]
+\[E(v,t)=\rho_w g\,\bigl[F(v,t)+\rho V t-\rho V\,G\cdot v\bigr].\tag{3}\]
 
 The first term is the work to lift the displaced liquid to the surface. The other two terms are the energy of the body, which has the mass \(\rho\rho_wV\). We have \(-\partial_tF=\mathrm{vol}\{x\in K:x\cdot v>t\}\), and \(\partial_t^2F\) is the area of the waterplane section, which is positive while the plane meets the interior of \(K\). Thus \(E\) is convex in \(t\), with one minimum at \(t=t(v)\), and
 
-\[\min_tE(v,t)=\rho_wg\,\rho V\,U_\rho(v). \tag{4}\]
+\[\min_tE(v,t)=\rho_wg\,\rho V\,U_\rho(v).\tag{4}\]
 
 For \(w\perp v\) the envelope rule gives
 
-\[dU_\rho(v)[w]=\frac1{\rho V}\int_{\rm cap}x\cdot w\,dx-G\cdot w=(B(v)-G)\cdot w . \tag{5}\]
+\[dU_\rho(v)[w]=\frac1{\rho V}\int_{\rm cap}x\cdot w\,dx-G\cdot w=(B(v)-G)\cdot w .\tag{5}\]
 
 So the critical points of \(U_\rho\) are exactly the equilibria. A strict local minimum of \(U_\rho\) is a strict local minimum of \(E\) in \((v,t)\), thus it is stable. At a nondegenerate maximum the energy decreases in each direction of tilt, thus the equilibrium is unstable.
 
 \textbf{Second derivative.} Extend \(\Phi(y)=\min_t\,[F(y,t)+\rho Vt]-\rho V\,G\cdot y\) to \(y\in\mathbb R^3\setminus\{0\}\). It is homogeneous of degree one and equals \(\rho V U_\rho\) on \(S^2\). For \(|y|=1\) the Hessian of \(F\) in \((y,t)\) is \(\int_{\Sigma}(x,-1)\otimes(x,-1)\,dS\), where \(\Sigma\) is the waterplane section. Elimination of \(t\) gives \(D^2\Phi=\int_\Sigma(x-x_\Sigma)\otimes(x-x_\Sigma)\,dS\), where \(x_\Sigma\) is the centroid of \(\Sigma\). On the sphere, for a unit vector \(w\perp v\),
 
-\[\mathrm{Hess}\,U_\rho(v)[w,w]=\frac{1}{\rho V}\int_\Sigma\bigl((x-x_\Sigma)\cdot w\bigr)^2dS-U_\rho(v). \tag{6}\]
+\[\mathrm{Hess}\,U_\rho(v)[w,w]=\frac{1}{\rho V}\int_\Sigma\bigl((x-x_\Sigma)\cdot w\bigr)^2dS-U_\rho(v).\tag{6}\]
 
 This is the classical metacentre formula.
 
@@ -161,7 +167,7 @@ This is the classical metacentre formula.
 
 The part of \(K\) above the water has the volume \((1-\rho)V\) and a centroid \(B'\) with \(\rho(B-G)+(1-\rho)(B'-G)=0\). It is the cap of \(K\) for the direction \(-v\) and the density \(1-\rho\). Thus
 
-\[\rho\,U_\rho(v)=(1-\rho)\,U_{1-\rho}(-v). \tag{7}\]
+\[\rho\,U_\rho(v)=(1-\rho)\,U_{1-\rho}(-v).\tag{7}\]
 
 (This is Lemma 2 of Beig and Schmidt.) With \(\rho=1/2\) we get \(U_{1/2}(v)=U_{1/2}(-v)\). If \(v\) is a (strict local) minimum, \(-v\) is one too, and \(-v\ne v\). This proves Theorem 1. \(\square\)
 
@@ -175,13 +181,13 @@ Equation (7) also shows that a body is good for \(\rho\) if and only if it is go
 
 Let \(g\) be a finite sum of spherical harmonics of degrees \(\ge2\), and let
 
-\[K_\varepsilon=\{r\omega:\ \omega\in S^2,\ 0\le r\le 1+\varepsilon g(\omega)\}. \tag{8}\]
+\[K_\varepsilon=\{r\omega:\ \omega\in S^2,\ 0\le r\le 1+\varepsilon g(\omega)\}.\tag{8}\]
 
 For small \(|\varepsilon|\) the boundary is real-analytic and near the sphere in each \(C^k\), so its curvature is positive and \(K_\varepsilon\) is convex. Let \(t_0=t_0(\rho)\) be the value of \(t\) for the unit ball. The cap of the ball has the volume \(\frac\pi3(1-t)^2(2+t)\), so
 
-\[(1-t_0)^2(2+t_0)=4\rho . \tag{9}\]
+\[(1-t_0)^2(2+t_0)=4\rho .\tag{9}\]
 
-The left side decreases strictly from 4 to 0 for \(-1< t_0<1\). So \(t_0\) is unique, and \(t_0=0\) only for \(\rho=1/2\).
+The left side decreases strictly from 4 to 0 for \(-1<t_0<1\). So \(t_0\) is unique, and \(t_0=0\) only for \(\rho=1/2\).
 
 \textbf{Lemma 1 (smooth dependence).} Let \(M\) be a closed manifold with a smooth measure \(\mu\), let \(Q\) be a manifold of parameters, and let \(f,h\in C^\infty(M\times Q)\). If 0 is a regular value of \(f(\cdot,q)\) for each \(q\), then \(q\mapsto\int_M h\,f_+\,d\mu\) is \(C^\infty\).
 
@@ -189,13 +195,13 @@ The left side decreases strictly from 4 to 0 for \(-1< t_0<1\). So \(t_0\) is un
 
 \textbf{Lemma 2.} There is \(\varepsilon_0>0\) such that \((\varepsilon,v)\mapsto U_{\rho,K_\varepsilon}(v)\) is \(C^\infty\) on \((-\varepsilon_0,\varepsilon_0)\times S^2\). At \(\varepsilon=0\) it is constant, and with \(V_0=4\pi/3\)
 
-\[\partial_\varepsilon U_{\rho,K_\varepsilon}(v)\big|_{\varepsilon=0}=\frac1{\rho V_0}\int_{S^2}(\omega\cdot v-t_0)_+\,g(\omega)\,d\omega . \tag{10}\]
+\[\partial_\varepsilon U_{\rho,K_\varepsilon}(v)\big|_{\varepsilon=0}=\frac1{\rho V_0}\int_{S^2}(\omega\cdot v-t_0)_+\,g(\omega)\,d\omega .\tag{10}\]
 
 \emph{Proof.} Write \(F(\varepsilon,v,t)\) for (2) with \(K=K_\varepsilon\). In polar coordinates \(F=\int_{S^2}\int_0^{1+\varepsilon g}(r\,\omega\cdot v-t)_+r^2\,dr\,d\omega\), so
 
-\[\partial_\varepsilon F=\int_{S^2}g\,(1+\varepsilon g)^2\bigl((1+\varepsilon g)\,\omega\cdot v-t\bigr)_+\,d\omega . \tag{11}\]
+\[\partial_\varepsilon F=\int_{S^2}g\,(1+\varepsilon g)^2\bigl((1+\varepsilon g)\,\omega\cdot v-t\bigr)_+\,d\omega .\tag{11}\]
 
-At \(\varepsilon=0\) the function \(\omega\mapsto\omega\cdot v-t\) has only the critical points \(\pm v\), with the values \(\pm1-t\). These are not zero if \(|t|<1\). Fix \(\delta'>0\) with \(|t_0|<1-\delta'\). By compactness there is \(\varepsilon_0>0\) such that 0 is a regular value for all \(v\in S^2\), \(|t|\le1-\delta'\) and \(|\varepsilon|< \varepsilon_0\). By Lemma 1, \(\partial_\varepsilon F\) is smooth there. \(F(0,v,t)=\pi\int_t^1(1-s^2)(s-t)\,ds\) is a polynomial in \(t\). Thus \(F\) is smooth.
+At \(\varepsilon=0\) the function \(\omega\mapsto\omega\cdot v-t\) has only the critical points \(\pm v\), with the values \(\pm1-t\). These are not zero if \(|t|<1\). Fix \(\delta'>0\) with \(|t_0|<1-\delta'\). By compactness there is \(\varepsilon_0>0\) such that 0 is a regular value for all \(v\in S^2\), \(|t|\le1-\delta'\) and \(|\varepsilon|<\varepsilon_0\). By Lemma 1, \(\partial_\varepsilon F\) is smooth there. \(F(0,v,t)=\pi\int_t^1(1-s^2)(s-t)\,ds\) is a polynomial in \(t\). Thus \(F\) is smooth.
 
 \(V(\varepsilon)\) and \(V(\varepsilon)G(\varepsilon)\) are polynomials in \(\varepsilon\). The equation \(-\partial_tF(\varepsilon,v,t)=\rho V(\varepsilon)\) has the solution \(t_0\) at \(\varepsilon=0\), and \(\partial_t^2F(0,v,t_0)=\pi(1-t_0^2)>0\). The implicit function theorem and the compactness of \(S^2\) give a smooth solution \(t(\varepsilon,v)\) with \(|t|<1-\delta'\), if \(\varepsilon_0\) is made smaller. Then
 
@@ -205,7 +211,7 @@ is smooth. At \(\varepsilon=0\) the body is a ball, so \(U\) does not depend on 
 
 \textbf{Lemma 3 (multipliers).} If \(g=\sum_n g_n\) with \(g_n\) a harmonic of degree \(n\ge2\), then the integral in (10) is \(\sum_n\lambda_n(t_0)g_n(v)\) with
 
-\[\lambda_n(t)=\frac{2\pi\,(1-t^2)^2\,P_n''(t)}{(n-1)\,n\,(n+1)\,(n+2)} . \tag{12}\]
+\[\lambda_n(t)=\frac{2\pi\,(1-t^2)^2\,P_n''(t)}{(n-1)\,n\,(n+1)\,(n+2)} .\tag{12}\]
 
 \emph{Proof.} The Funk--Hecke formula gives \(\lambda_n(t)=2\pi\int_t^1(s-t)P_n(s)\,ds\). The Legendre equation, used two times, gives \(\frac{d^2}{ds^2}\bigl[(1-s^2)^2P_n''(s)\bigr]=(n-1)n(n+1)(n+2)P_n(s)\). The bracket and its first derivative are zero at \(s=1\). Two integrations by parts give (12). \(\square\)
 
@@ -219,7 +225,7 @@ The function of \(v\) in (10) can be prescribed, but only among functions that h
 
 \textbf{Lemma 5 (exact computation, part B).} The file \texttt{coefs.json} gives five functions of the form
 
-\[f=\sum_{n,m}c_{nm}\,s^m\,\frac{d^mP_n}{dz^m}(z)\cos m\phi,\qquad m\ \text{even},\quad n+\tfrac m2\ \text{odd}, \tag{13}\]
+\[f=\sum_{n,m}c_{nm}\,s^m\,\frac{d^mP_n}{dz^m}(z)\cos m\phi,\qquad m\ \text{even},\quad n+\tfrac m2\ \text{odd},\tag{13}\]
 
 with decimal coefficients. They are finite sums of harmonics of these degrees:
 
@@ -243,7 +249,7 @@ Each of them has exactly two critical points on \(S^2\), the poles \(z=\pm1\). O
 
 \emph{Proof.} Put \(c=\cos2\phi\). With \(\cos m\phi=T_{m/2}(c)\) and \(\sin m\phi=\sin2\phi\,\mathcal U_{m/2-1}(c)\) (Chebyshev polynomials) the gradient is
 
-\[\frac{\partial f}{\partial\theta}=s\,A(z,c),\qquad \frac1s\frac{\partial f}{\partial\phi}=s\,\sin2\phi\,D(z,c),\qquad |\nabla f|^2=s^2\bigl(A^2+(1-c^2)D^2\bigr), \tag{14}\]
+\[\frac{\partial f}{\partial\theta}=s\,A(z,c),\qquad \frac1s\frac{\partial f}{\partial\phi}=s\,\sin2\phi\,D(z,c),\qquad |\nabla f|^2=s^2\bigl(A^2+(1-c^2)D^2\bigr),\tag{14}\]
 
 where \(A\) and \(D\) are polynomials in \(z\) and \(c\) with rational coefficients. The program \texttt{certify.py} proves that \(A^2+(1-c^2)D^2>0\) on the closed rectangle \(0\le z\le1\), \(-1\le c\le1\). It divides the rectangle into boxes. On each box, either all Bernstein coefficients of \(A\) have the same strict sign, or all those of \(D\) have the same strict sign and the box does not touch \(c=\pm1\). All numbers are integers or fractions. The condition in (13) gives \(f(-z,\phi+\pi/2)=-f(z,\phi)\), which maps \((z,c)\) to \((-z,-c)\), so the inequality holds for \(-1\le z\le1\) also.
 
@@ -255,11 +261,11 @@ Thus there is no critical point with \(s\neq0\). The poles are critical because 
 
 Choose \(f\) as follows. If \(P_n''(t_0)\ne0\) for \(n=4,5,6,7\), take \(f\) = \texttt{general}. If \(P_{n_0}''(t_0)=0\) for one \(n_0\in\{4,5,6,7\}\), take the function `no\(n_0\). In both cases \(\lambda_n(t_0)\neq0\) for each degree \(n\) that occurs in \(f=\sum f_n\). Put
 
-\[g=\sum_n\frac{f_n}{\lambda_n(t_0)} . \tag{15}\]
+\[g=\sum_n\frac{f_n}{\lambda_n(t_0)} .\tag{15}\]
 
 By Lemmas 2 and 3, and Taylor's formula in \(\varepsilon\) with a remainder that is smooth in \(v\),
 
-\[U_{\rho,K_\varepsilon}(v)=U_{\rho,K_0}+\frac{\varepsilon}{\rho V_0}\,f(v)+\varepsilon^2R(\varepsilon,v),\qquad R\in C^\infty . \tag{16}\]
+\[U_{\rho,K_\varepsilon}(v)=U_{\rho,K_0}+\frac{\varepsilon}{\rho V_0}\,f(v)+\varepsilon^2R(\varepsilon,v),\qquad R\in C^\infty .\tag{16}\]
 
 So \(\frac{\rho V_0}{\varepsilon}(U_{\rho,K_\varepsilon}-U_{\rho,K_0})\to f\) in \(C^2(S^2)\) when \(\varepsilon\downarrow0\). The function \(f\) has two critical points and both are nondegenerate. Near each of them the Hessian stays definite, so there is exactly one critical point there for small \(\varepsilon\). Outside these neighbourhoods \(|\nabla f|\) has a positive lower bound, so there is no critical point for small \(\varepsilon\). Thus \(U_{\rho,K_\varepsilon}\) has exactly two critical points, a nondegenerate minimum and a nondegenerate maximum. For small \(\varepsilon\) the body is convex and as near to the ball as required. \(\square\)
 
@@ -269,7 +275,7 @@ So \(\frac{\rho V_0}{\varepsilon}(U_{\rho,K_\varepsilon}-U_{\rho,K_0})\to f\) in
 
 The bodies in section A.6 are extremely near to a ball. The program \texttt{shape\_opt.py} looks for larger ones. A body is given by its gauge function \(u\) on the sphere (\(r=1/u\)). It is convex if and only if \(\mathrm{Hess}\,u+u\ge0\), which is a linear condition. The program maximises \(m\) in the condition
 
-\[|(B-G)_\perp|\ \ge\ m\,R\,\sin\theta\qquad\text{for all orientations}, \tag{17}\]
+\[|(B-G)_\perp|\ \ge\ m\,R\,\sin\theta\qquad\text{for all orientations},\tag{17}\]
 
 where \((B-G)_\perp\) is the horizontal distance between the centre of buoyancy and the centroid (the righting arm), \(\theta\) is the angle from the stable axis, and \(R\) is the radius of the ball with the same volume. The condition \(m>0\) means that there are only two equilibria.
 
@@ -321,19 +327,19 @@ Put the origin \(O\) in \(P\), on the axis of symmetry. By (7) it is sufficient 
 
 \emph{Step 1 (the shape).} Integer arithmetic proves that \(O\) is strictly on the inner side of each triangle in the list, and that for each triangle all other vertices are strictly on the inner side of its plane. So each triangle is a facet of the convex hull \(P\) of the vertices. It also proves that each edge of a triangle in the list belongs to exactly one other triangle in the list. The facets of a convex polyhedron are connected through their edges, so the list contains all facets of \(P\). The vertex set is symmetric in \(x\) and in \(y\). Thus \(G\) is on the \(z\) axis, \(D=0\) at the two poles \(v=\pm e_z\) for each \(\rho\), and it is sufficient to examine the azimuths \(0\le\phi\le\pi/2\).
 
-\emph{Step 2 (constants).} Let \(P\) contain the ball of radius \(R_0\) and be contained in the ball of radius \(R_1\), both with the centre \(O\). Let \(\gamma\) be the largest angle between the normal of a facet and the position vector of a point of this facet. A cap of the ball of radius \(R_0\) or \(R_1\) gives bounds \(0< \tau_0\le t(v)\le\tau_1< R_0\) for the distance of the waterplane from \(O\). Then \(\Sigma\) is in a disc of radius \(s_1=(R_1^2-\tau_0^2)^{1/2}\) and contains the concentric disc of radius \(s_0=(R_0^2-\tau_1^2)^{1/2}\). Therefore
+\emph{Step 2 (constants).} Let \(P\) contain the ball of radius \(R_0\) and be contained in the ball of radius \(R_1\), both with the centre \(O\). Let \(\gamma\) be the largest angle between the normal of a facet and the position vector of a point of this facet. A cap of the ball of radius \(R_0\) or \(R_1\) gives bounds \(0<\tau_0\le t(v)\le\tau_1<R_0\) for the distance of the waterplane from \(O\). Then \(\Sigma\) is in a disc of radius \(s_1=(R_1^2-\tau_0^2)^{1/2}\) and contains the concentric disc of radius \(s_0=(R_0^2-\tau_1^2)^{1/2}\). Therefore
 
-\[|y-x_\Sigma|\le d:=s_1+\frac{2(s_1^3-s_0^3)}{3\pi s_0^2}\quad(y\in\Sigma),\qquad |\partial\Sigma|\le2\pi s_1,\qquad A\ge\pi s_0^2 . \tag{18}\]
+\[|y-x_\Sigma|\le d:=s_1+\frac{2(s_1^3-s_0^3)}{3\pi s_0^2}\quad(y\in\Sigma),\qquad |\partial\Sigma|\le2\pi s_1,\qquad A\ge\pi s_0^2 .\tag{18}\]
 
 The angle between \(v\) and the normal of a facet that is cut by the waterplane is at least \(\beta=\arccos(\tau_1/R_0)-\gamma\), and at most \(\pi-\beta\).
 
 \emph{Step 3 (Lipschitz bound).} Turn the waterplane by a small angle \(d\alpha\) in the direction of the unit vector \(a\perp v\), with constant \(W\). It turns about a line through \(x_\Sigma\), and a boundary point \(y\) of \(\Sigma\) moves in the plane by \(((y-x_\Sigma)\cdot a)\cot\beta_y\,d\alpha\) along the normal of \(\partial\Sigma\), up to sign, where \(\beta_y\) is the angle in step 2. The change of \(x_\Sigma\) has no first-order effect on \(I_\Sigma\). So, for a unit vector \(e\), \(|dI_\Sigma[e,e]|\le\cot\beta\int_{\partial\Sigma}|(y-x_\Sigma)\cdot e|^2|(y-x_\Sigma)\cdot a|\,ds\,d\alpha\). Also \(|dU_\rho|\le|D|\,d\alpha\le2R_1d\alpha\). Hence \(\mathrm{Hess}\,U_\rho\) has the Lipschitz constant
 
-\[L=\frac{2\pi s_1d^3\cot\beta}{W}+2R_1 . \tag{19}\]
+\[L=\frac{2\pi s_1d^3\cot\beta}{W}+2R_1 .\tag{19}\]
 
 In the same way, with \(dt=-dW/A\), one gets bounds for a change of \(W\):
 
-\[\begin{aligned}|\partial_WD|&\le\frac{|(x_\Sigma-B)_\perp|}{W},\qquad |\partial_W(x_\Sigma-B)_\perp|\le K_D:=\frac{2\pi s_1d\cot\beta}{A_{\min}^2}+\frac{2R_1}W,\\ \|\partial_W\mathrm{Hess}\,U_\rho\|&\le K_H:=\frac{2\pi s_1d^2\cot\beta}{A_{\min}W}+\frac{\pi s_1^4}{4W^2}+\frac{2R_1}W,\end{aligned} \tag{20}\]
+\[\begin{aligned}|\partial_WD|&\le\frac{|(x_\Sigma-B)_\perp|}{W},\qquad |\partial_W(x_\Sigma-B)_\perp|\le K_D:=\frac{2\pi s_1d\cot\beta}{A_{\min}^2}+\frac{2R_1}W,\\ \|\partial_W\mathrm{Hess}\,U_\rho\|&\le K_H:=\frac{2\pi s_1d^2\cot\beta}{A_{\min}W}+\frac{\pi s_1^4}{4W^2}+\frac{2R_1}W,\end{aligned}\tag{20}\]
 
 where \(A_{\min}=\pi s_0^2\). For \texttt{body\_ice.json} and \(\rho=0.1054\) the program finds \(R_0>0.965\), \(R_1<1.043\), \(\gamma<12.7^\circ\), \(L<21.3\) and \(K_H<19\).
 
@@ -341,7 +347,7 @@ where \(A_{\min}=\pi s_0^2\). For \texttt{body\_ice.json} and \(\rho=0.1054\) th
 
 \emph{Step 5 (the rest of the sphere).} The remaining part is divided into boxes in \((\theta,\phi)\). Let \(v_0\) be the centre of a box and \(\delta\) a bound for the distance of its points from \(v_0\). If
 
-\[|D(v_0)|>\delta\Bigl(\|\mathrm{Hess}\,U_\rho(v_0)\|+\tfrac12L\delta\Bigr), \tag{21}\]
+\[|D(v_0)|>\delta\Bigl(\|\mathrm{Hess}\,U_\rho(v_0)\|+\tfrac12L\delta\Bigr),\tag{21}\]
 
 then \(D\neq0\) in the box. A box that does not pass is divided. The program ends when all boxes pass. For ice this takes about 77 000 orientations for one density. An interval of densities is divided into short intervals. For each of them (20) gives the error of \(D\) and of the Hessian. Near a pole, at the distance \(\theta'\), the error of \(D\) is also at most \(\theta'K_H|\Delta W|\), because \(D\) is zero at the pole for each \(\rho\).
 
@@ -353,55 +359,55 @@ As a control, the program does not accept \texttt{body\_ice.json} at the density
 
 A long log of constant cross-section that floats with its axis horizontal is a two-dimensional body. Várkonyi (Stud. Appl. Math. 122 (2009) 195--218) asked for the smallest number of equilibria of a homogeneous planar floating body. He proved that there are at least four in special cases, which include infinitesimal changes of a circle. He wrote that ``the general question remains open''. The definitions of section A.1 are used with areas in place of volumes. \(U(\theta)\) is a function on the circle.
 
-\textbf{Proposition 1 (without convexity, two is possible).} Let \(\rho<1/2\). Let \(K\) be the unit disc without a disc of radius \(\eta\) with its centre at the distance \(a>0\) from the centre. If \(a+\eta< t\), where \(t\) is the distance of the water line from the centre of the unit disc, then \(K\) has exactly two equilibria. The same is true for a ball with a ball-shaped hole.
+\textbf{Proposition 1 (without convexity, two is possible).} Let \(\rho<1/2\). Let \(K\) be the unit disc without a disc of radius \(\eta\) with its centre at the distance \(a>0\) from the centre. If \(a+\eta<t\), where \(t\) is the distance of the water line from the centre of the unit disc, then \(K\) has exactly two equilibria. The same is true for a ball with a ball-shaped hole.
 
 \emph{Proof.} The condition says that the water line does not touch the hole in any orientation, so the cap is always a cap of the full disc. Thus \(B(v)=b\,v\) with a constant \(b\), measured from the centre of the disc. Let \(x_0\) be the centre of the hole and \(\mu=\eta^2\) its share of the area (\(\mu=\eta^3\) for a ball). Then \(G=-\frac{\mu}{1-\mu}x_0\) and \(U(v)=b+\frac{\mu}{1-\mu}\,x_0\cdot v\). This function has one maximum and one minimum, both nondegenerate. \(\square\)
 
 So in two dimensions the question is of interest only for convex bodies. By (7) the same body is good for \(1-\rho\) if water can fill the hole.
 
-\textbf{Proposition 2 (small density).} Let \(K\) be a convex planar body with a \(C^2\) boundary of positive curvature, not a disc. There is \(\rho_0(K)>0\) such that \(K\) has at least four equilibria, two of them minima of \(U_\rho\), for each \(\rho< \rho_0(K)\) and for each \(\rho>1-\rho_0(K)\).
+\textbf{Proposition 2 (small density).} Let \(K\) be a convex planar body with a \(C^2\) boundary of positive curvature, not a disc. There is \(\rho_0(K)>0\) such that \(K\) has at least four equilibria, two of them minima of \(U_\rho\), for each \(\rho<\rho_0(K)\) and for each \(\rho>1-\rho_0(K)\).
 
-\emph{Proof.} Put \(G=0\), let \(h\) be the support function and \(r\) the distance from \(G\) to the boundary. At the boundary point \(p(\theta)\) with the normal \(v(\theta)\) we have \(r^2=h^2+h'^2\) and \((r^2)'=2h'(h+h'')\) with \(h+h''>0\). So \(h\) and \(r\) increase on the same arcs. Suppose that the set \(\{h>s\}\) is an arc for each \(s\). Then \(\{r>s\}\) is an arc of polar angles for each \(s\), and \(\{r\ge s\}\) also. There is a level \(r_1\) for which \(\{r>r_1\}\) has a length of at most \(\pi\) and \(\{r\ge r_1\}\) has a length of at least \(\pi\). So there is a half circle \(H\) with \(\{r>r_1\}\subset H\subset\{r\ge r_1\}\). The line through \(G\) at the ends of \(H\) has \(r\ge r_1\) on one side and \(r\le r_1\) on the other side. The centroid of \(K\) is on this line, so \(r=r_1\) everywhere and \(K\) is a disc, a contradiction (this is the argument of Domokos, Papadopulos and Ruina, 1994). Thus some set \(\{h>s\}\) is not an arc, and there are four directions \(\theta_1< \theta_2< \theta_3< \theta_4\) with \(h(\theta_1),h(\theta_3)< h(\theta_2),h(\theta_4)\). When \(\rho\to0\), \(U_\rho(\theta)=B\cdot v\to h(\theta)\) uniformly. So the same inequalities hold for \(U_\rho\) if \(\rho\) is small, and \(U_\rho\) has at least two minima and two maxima. The case \(\rho\to1\) follows from (7). \(\square\)
+\emph{Proof.} Put \(G=0\), let \(h\) be the support function and \(r\) the distance from \(G\) to the boundary. At the boundary point \(p(\theta)\) with the normal \(v(\theta)\) we have \(r^2=h^2+h'^2\) and \((r^2)'=2h'(h+h'')\) with \(h+h''>0\). So \(h\) and \(r\) increase on the same arcs. Suppose that the set \(\{h>s\}\) is an arc for each \(s\). Then \(\{r>s\}\) is an arc of polar angles for each \(s\), and \(\{r\ge s\}\) also. There is a level \(r_1\) for which \(\{r>r_1\}\) has a length of at most \(\pi\) and \(\{r\ge r_1\}\) has a length of at least \(\pi\). So there is a half circle \(H\) with \(\{r>r_1\}\subset H\subset\{r\ge r_1\}\). The line through \(G\) at the ends of \(H\) has \(r\ge r_1\) on one side and \(r\le r_1\) on the other side. The centroid of \(K\) is on this line, so \(r=r_1\) everywhere and \(K\) is a disc, a contradiction (this is the argument of Domokos, Papadopulos and Ruina, 1994). Thus some set \(\{h>s\}\) is not an arc, and there are four directions \(\theta_1<\theta_2<\theta_3<\theta_4\) with \(h(\theta_1),h(\theta_3)<h(\theta_2),h(\theta_4)\). When \(\rho\to0\), \(U_\rho(\theta)=B\cdot v\to h(\theta)\) uniformly. So the same inequalities hold for \(U_\rho\) if \(\rho\) is small, and \(U_\rho\) has at least two minima and two maxima. The case \(\rho\to1\) follows from (7). \(\square\)
 
 \subsubsection*{Two exact laws}
 
 The next result holds for every density. Let \(K\) be a convex planar body with a \(C^2\) boundary curve. Each waterline goes through interior points, so it cuts the boundary transversally in exactly two points. (The proof uses convexity only for this and for the statement after (25).) Put \(G=0\) and \(a=\rho|K|\). Let \(v=(\cos\theta,\sin\theta)\) and \(w=v'=(-\sin\theta,\cos\theta)\), so \(w'=-v\). The prime is \(d/d\theta\), and \(\oint\) is the integral over \(0\le\theta\le2\pi\). The waterline has the end points \(p\) and \(q\), the midpoint \(m\) and the half length \(l\):
 
-\[p=m-l\,w,\qquad q=m+l\,w . \tag{22}\]
+\[p=m-l\,w,\qquad q=m+l\,w .\tag{22}\]
 
 Let \(M(\theta)\) be the first moment of the cap (its area times its centroid), and let \(\mathcal V=M\cdot v=\rho|K|\,U_\rho\). The equilibria are the zeros of \(\mathcal V'\). Write \(m=s\,v+\tau\,w\). For planar vectors let \(x\times y=x_1y_2-x_2y_1\), and let \(\mathrm iy\) be \(y\) turned by \(+90^\circ\), so \(\mathrm iv=w\) and \(\mathrm iw=-v\).
 
 \textbf{Lemma 6.} There is a function \(\mu(\theta)\) with
 
-\[m'=\mu w,\quad s'=\tau,\quad \mu=s+s'',\quad M'=\tfrac23l^3w,\quad \mathcal V'=M\cdot w,\quad \mathcal V+\mathcal V''=\tfrac23l^3 . \tag{23}\]
+\[m'=\mu w,\quad s'=\tau,\quad \mu=s+s'',\quad M'=\tfrac23l^3w,\quad \mathcal V'=M\cdot w,\quad \mathcal V+\mathcal V''=\tfrac23l^3 .\tag{23}\]
 
 \emph{Proof.} A point \(m+\sigma w\) of the waterline (\(|\sigma|\le l\)), kept fixed while \(\theta\) grows, enters the cap with the speed \(\sigma-m'\cdot v\). The area of the cap is constant, so \(\int_{-l}^l(\sigma-m'\cdot v)\,d\sigma=0\) and \(m'\cdot v=0\). Then \(s'=m'\cdot v+m\cdot w=\tau\) and \(\mu=m'\cdot w=s+\tau'\). The moment changes by \(M'=\int_{-l}^l(m+\sigma w)\sigma\,d\sigma=\frac23l^3w\). The other formulas follow. \(\square\)
 
 \textbf{Theorem 5 (exact laws).} Let \(Q=\mu\,m+\bigl(l^2+(l^2)''\bigr)v+\tfrac32(l^2)'\,w\). Then
 
-\[\oint\mathcal V'\,d\theta=0,\qquad \oint\mathcal V'\,\mu\,d\theta=0,\qquad \oint\mathcal V'\,Q\,d\theta=0 . \tag{24}\]
+\[\oint\mathcal V'\,d\theta=0,\qquad \oint\mathcal V'\,\mu\,d\theta=0,\qquad \oint\mathcal V'\,Q\,d\theta=0 .\tag{24}\]
 
 \emph{Proof.} From (22) and (23),
 
-\[\begin{aligned}p'&=(\mu-l')w+l\,v,& p\times p'+q\times q'&=2(s\mu+l^2),\\ q'&=(\mu+l')w-l\,v,& q\times q'-p\times p'&=2(ls)' .\end{aligned} \tag{25}\]
+\[\begin{aligned}p'&=(\mu-l')w+l\,v,& p\times p'+q\times q'&=2(s\mu+l^2),\\ q'&=(\mu+l')w-l\,v,& q\times q'-p\times p'&=2(ls)' .\end{aligned}\tag{25}\]
 
 Each of the curves \(p\) and \(q\) runs one time along \(\partial K\), in the positive direction. (Turn a line about a fixed boundary point \(x\). The area of the cap grows strictly from 0 to \(|K|\) while the line turns from one side of the tangent to the other. So \(x=p(\theta)\) for exactly one \(\theta\), and the same is true for \(q\). The direction is positive: let \(n\) be the outward normal and \(T=\mathrm in\) the positive tangent. Then \(T\cdot v=-n\cdot w\) is positive at \(p\) and negative at \(q\), and by (25) \(p'\cdot v=l>0\) and \(q'\cdot v=-l<0\).) So for each continuous function \(\varphi\) on \(\partial K\), with values in \(\mathbb R\) or \(\mathbb R^2\), \(\oint\varphi(p)\,p\times p'\,d\theta=\oint\varphi(q)\,q\times q'\,d\theta\). With (25) this is
 
-\[\oint\bigl[\varphi(q)-\varphi(p)\bigr](s\mu+l^2)+\bigl[\varphi(q)+\varphi(p)\bigr](ls)'\,d\theta=0 . \tag{26}\]
+\[\oint\bigl[\varphi(q)-\varphi(p)\bigr](s\mu+l^2)+\bigl[\varphi(q)+\varphi(p)\bigr](ls)'\,d\theta=0 .\tag{26}\]
 
 \emph{First law.} Take \(\varphi(x)=|x|^2\) in (26). Here \(|q|^2-|p|^2=4l\tau\) and \(|q|^2+|p|^2=2(|m|^2+l^2)\). Integrate the second term by parts, with \((|m|^2)'=2\mu\tau\). The terms with \(\mu\) cancel, and \(\oint4l^3\tau-4l^2l's\,d\theta=0\) is left. Because \(\oint l^2l's\,d\theta=-\frac13\oint l^3\tau\,d\theta\), we get
 
-\[\oint l^3\tau\,d\theta=0 . \tag{27}\]
+\[\oint l^3\tau\,d\theta=0 .\tag{27}\]
 
 Then \(\oint\mathcal V'\mu=\oint\mathcal V'(s+s'')=\oint s(\mathcal V'+\mathcal V''')=\oint s\,(\tfrac23l^3)'=-\tfrac23\oint l^3\tau=0\).
 
 \emph{A cubic identity.} Take \(\varphi(x)=|x|^2x\) in (26) and put \(N=|m|^2+l^2\). Then \(\varphi(q)-\varphi(p)=4l\tau m+2lNw\) and \(\varphi(q)+\varphi(p)=2Nm+4l^2\tau w\). Integrate by parts to remove \((ls)'\), and then use \(l^2l'=(l^3)'/3\) to remove \(l'\). The terms with \(\mu\) cancel, and the result is
 
-\[\oint l^3\bigl(15\tau^2w+10s\tau v+5s^2w\bigr)+3l^5w\ d\theta=0 . \tag{28}\]
+\[\oint l^3\bigl(15\tau^2w+10s\tau v+5s^2w\bigr)+3l^5w\ d\theta=0 .\tag{28}\]
 
 \emph{The integral of \(M\).} Let \(\hat A\) and \(\hat m\) be the area and the first moment of the sector from a fixed boundary point to a variable boundary point, with the apex at \(G=0\). Along the boundary \(d\hat A=\frac12x\times dx\) and \(d\hat m=\frac13x\,(x\times dx)\). The function \(\hat m\) is single-valued on \(\partial K\), because the first moment of \(K\) about \(G\) is zero. The cap is the sector from \(p\) to \(q\) without the triangle \(0pq\), which has the area \(\frac12p\times q=ls\) and the centroid \(\frac23m\). So
 
-\[M=\hat m(q)-\hat m(p)-\tfrac23ls\,m,\qquad \hat A(q)'-\hat A(p)'=(ls)',\qquad \hat A(q)'+\hat A(p)'=s\mu+l^2 . \tag{29}\]
+\[M=\hat m(q)-\hat m(p)-\tfrac23ls\,m,\qquad \hat A(q)'-\hat A(p)'=(ls)',\qquad \hat A(q)'+\hat A(p)'=s\mu+l^2 .\tag{29}\]
 
 Now \(\oint\hat m(q)\hat A(q)'=\oint\hat m(p)\hat A(p)'\). Therefore
 
@@ -409,7 +415,7 @@ Now \(\oint\hat m(q)\hat A(q)'=\oint\hat m(p)\hat A(p)'\). Therefore
 
 and with (29)
 
-\[\oint M\,(s\mu+l^2)\,d\theta=\tfrac23\oint l^2s\,(ls)'\,w\,d\theta . \tag{30}\]
+\[\oint M\,(s\mu+l^2)\,d\theta=\tfrac23\oint l^2s\,(ls)'\,w\,d\theta .\tag{30}\]
 
 \emph{Second law.} For planar vectors \((c\cdot b)a-(c\cdot a)b=-(a\times b)\,\mathrm ic\). With \(a=m\), \(b=m'=\mu w\), \(c=M\) and \(m\times m'=s\mu\) this gives \((M\cdot m')m-(M\cdot m)m'=-s\mu\,\mathrm iM\). The integral of \(\bigl((M\cdot m)m\bigr)'\) is zero, so
 
@@ -417,7 +423,7 @@ and with (29)
 
 Here \(M'\cdot m=\frac23l^3\tau\). Use (30) for the last term, with \(\mathrm iw=-v\) and \(\mathrm iM=\mathcal Vw-\mathcal V'v\):
 
-\[\oint\mathcal V'\mu\,m=-\tfrac13\oint l^3\tau\,m+\tfrac13\oint l^2s(ls)'v+\tfrac12\oint l^2(\mathcal Vw-\mathcal V'v) . \tag{31}\]
+\[\oint\mathcal V'\mu\,m=-\tfrac13\oint l^3\tau\,m+\tfrac13\oint l^2s(ls)'v+\tfrac12\oint l^2(\mathcal Vw-\mathcal V'v) .\tag{31}\]
 
 Put \(e=l^2\) and \(\kappa=\mathcal V+\mathcal V''=\frac23l^3\). Use \((\mathcal Vv)'=\mathcal V'v+\mathcal Vw\), \(M=\mathcal Vv+\mathcal V'w\) and \(M'=\kappa w\). Then
 
@@ -438,7 +444,7 @@ which is \(-\frac1{45}\) times the left side of (28). So it is zero. \(\square\)
 \setcounter{enumi}{1}
 \tightlist
 \item
-  For each \(\rho\in(0,1)\) there is \(\delta>0\) such that this holds for each body with the boundary \(r=1+h(\phi)\), \(\|h\|_{C^4}< \delta\).
+  For each \(\rho\in(0,1)\) there is \(\delta>0\) such that this holds for each body with the boundary \(r=1+h(\phi)\), \(\|h\|_{C^4}<\delta\).
 \end{enumerate}
 
 \emph{Proof.} (a) By (24), \(\oint\mathcal V'(\alpha+\beta\mu)\,(c+u\cdot\gamma)\,d\theta=0\) for each constant \(c\) and each vector \(u\). Let \(\mathcal V'\) be not identically zero. Its integral is zero, so it changes sign, and the number of changes is even. Suppose that it is two. Then there are \(\theta_1\ne\theta_2\) such that \(\mathcal V'\ge0\) on one of the arcs between them and \(\mathcal V'\le0\) on the other. Choose \(c+u\cdot x\) to be zero on the line through \(\gamma(\theta_1)\) and \(\gamma(\theta_2)\). By strict convexity it is positive on one open arc of \(\gamma\) and negative on the other. So the integrand has one sign and is not identically zero, a contradiction.
@@ -453,7 +459,115 @@ which is \(-\frac1{45}\) times the left side of (28). So it is zero. \(\square\)
 
 Part (b) needs no condition on the density. This is of interest at the densities where a first-order change of the disc has no effect on \(\mathcal V\), for example for \(h=\cos n\phi\) and \(\tan n\alpha=n\tan\alpha\) (\(2\alpha\) is the angle of the waterline seen from the centre). There the first-order theory gives no information. In the limit \(\rho\to0\) we have \(l\to0\), \(m\to p\) and \(\mu\to\) the radius of curvature, and the laws (24) become the laws for a body on a horizontal plane.
 
-\textbf{What stays open.} For a convex planar body that is not near a disc, at a density that is not near 0 or 1, no proof and no counterexample are given here. The reach of the criterion is small: for \(r=1+\varepsilon\cos n\phi\) it holds up to about 1 \% to 26 \% of the largest \(\varepsilon\) that keeps the body convex (\texttt{test\_logs.py}). One simple way to a proof is closed: at the density 0.247 the known convex section with fourfold symmetry that floats in every orientation can be changed such that \(U>d\) on one half circle of orientations and \(U< d\) on the other half (a linear program at first order). So a proof must use more than a comparison of opposite orientations. For eight sections of this type with 4 to 12-fold symmetry, a linear program finds that the first-order form of (24) excludes every sign pattern with two changes, also when they are not convex. Numerical evidence is available for the answer ``at least four''. The program \texttt{search2d.py} looks for a convex polygon (36 or 40 sides with given directions) for which \(U'\) changes sign only two times. It maximises \(\min_\theta U'(\theta)/q(\theta)\), where \(q\) changes sign at two free angles, by linear programs. A positive value would be a candidate for a counterexample. It was used at nine densities from 0.05 to 0.45. All 274 runs ended with a negative value. The values nearest to zero belong to shapes near a disc, or near the known bodies that float in every orientation. This is evidence from a search, not a proof.
+\subsubsection*{Symmetric sections, and densities near one half}
+
+\textbf{Proposition 3.} Let \(K\) be a planar body that is invariant under a rotation about its centroid by \(2\pi/k\), with an integer \(k\ge2\). At each density, \(K\) has at least \(2k\ge4\) equilibria or floats in every orientation. This includes each centrally symmetric section, for example a rectangle, an ellipse or a regular polygon.
+
+\emph{Proof.} The rotation carries the cap for \(\theta\) to the cap for \(\theta+2\pi/k\). So \(\mathcal V\) has the period \(2\pi/k\). If it is not constant, it has a maximum and a minimum in each period. \(\square\)
+
+\textbf{Proposition 4.} Let \(K\) be a convex planar body and let \(R\) be the largest distance of a point of \(K\) from the centroid. Let \(\mathcal V_\rho\) be the function \(\mathcal V\) for the density \(\rho\), and \(\Omega=\max\mathcal V_{1/2}-\min\mathcal V_{1/2}\). If
+
+\[\bigl|\rho-\tfrac12\bigr|<\frac{\Omega}{2|K|R},\tag{32}\]
+
+then \(K\) has at least four equilibria at the density \(\rho\). So each convex section that does not float in every orientation at the density 1/2 has at least four equilibria in an open interval of densities about 1/2.
+
+\emph{Proof.} For a fixed \(\theta\) the derivative of \(\mathcal V\) with respect to the area \(\rho|K|\) of the cap is \(s\), and \(|s|\le R\). Therefore \(|\mathcal V_\rho-\mathcal V_{1/2}|\le\varepsilon:=|K|R\,|\rho-\frac12|<\Omega/2\). By (7), \(\mathcal V_{1/2}\) has the period \(\pi\). Let \(\theta_a\) be a maximum and \(\theta_b\) a minimum of \(\mathcal V_{1/2}\), with \(\theta_a<\theta_b<\theta_a+\pi\). Then \(\mathcal V_\rho\ge\max\mathcal V_{1/2}-\varepsilon\) at \(\theta_a\) and \(\theta_a+\pi\), and \(\mathcal V_\rho\le\min\mathcal V_{1/2}+\varepsilon\), which is less, at \(\theta_b\) and \(\theta_b+\pi\). These four angles alternate on the circle. So \(\mathcal V_\rho\) has at least two maxima and two minima. \(\square\)
+
+\subsubsection*{Two facts for a general proof}
+
+The following two facts are true for all convex sections. They do not give the general answer, but they show what is missing.
+
+\textbf{Lemma 7.} Let \(K\) be strictly convex with a \(C^2\) boundary. Let \(L(x)=\beta+c\cdot x\) be an affine function whose zero line meets the interior of \(K\). Then the function
+
+\[F_L=\beta\mu+c\cdot\bigl(\mu m-ll'w+l^2v\bigr)\tag{33}\]
+
+has exactly two zeros on the circle of orientations, and it changes sign at each of them. Also
+
+\[\oint\mathcal V'F_L\,d\theta=\tfrac25\oint l^5\,c\cdot w\,d\theta .\tag{34}\]
+
+If \(\mu\ne0\), then \(F_L=\mu L(T)\), where \(T\) is the point in which the tangents at \(p\) and \(q\) meet.
+
+\emph{Proof.} Equation (34) follows from (24). \(Q\) minus the vector in (33) is \((l^2)''v+2(l^2)'w\). With \(\mathcal V+\mathcal V''=\frac23l^3\) one finds that \(\mathcal V'\bigl[(l^2)''v+2(l^2)'w\bigr]+\frac25l^5w\) is the derivative of \(\mathcal V'(l^2)'v+l^2\mathcal V'w+l^2\mathcal Vv-\frac4{15}l^5v\), so its integral is zero.
+
+For the zeros, let \(N_p(y)=(y-p)\times p'\) and \(N_q(y)=(y-q)\times q'\). These affine functions are zero on the tangents at \(p\) and \(q\). An affine function is given by its values at \(p\) and \(q\) and its derivative in the direction \(v\). With (25), the determinant of \(L,N_p,N_q\) in these coordinates is
+
+\[\begin{vmatrix}L(p)&L(q)&c\cdot v\\0&-2l^2&\mu-l'\\-2l^2&0&\mu+l'\end{vmatrix}=-4l^2F_L .\tag{35}\]
+
+So \(F_L=0\) if and only if the line \(L=0\) and the two tangents meet in one point (possibly at infinity).
+
+Let the line \(L=0\) meet \(\partial K\) in \(A\) and \(B\). For \(x\in\partial K\) let \(N_x\) be an affine function that is zero on the tangent at \(x\) and positive in the interior of \(K\). Then \(N_x(A)\ge0\) and \(N_x(B)\ge0\), and they are not both zero. Put
+
+\[\xi(x)=\frac{N_x(A)}{N_x(A)+N_x(B)}\in[0,1].\]
+
+This number does not depend on the choice of \(N_x\). It gives the point \(X(x)\) in which the tangent at \(x\) meets the line \(L=0\) (possibly at infinity), and \(\xi=0\) only at \(x=A\), \(\xi=1\) only at \(x=B\). A point of the line outside \(K\), or its point at infinity, is on exactly two tangents of \(K\), and their contact points are on different sides of the line. So \(\xi\) is continuous and injective on each of the two arcs. It increases strictly from 0 to 1 on the arc from \(A\) to \(B\), and decreases strictly from 1 to 0 on the arc from \(B\) to \(A\) (counterclockwise).
+
+\(N_p\) and \(N_q\) above have the same constant sign in \(K\), because \(N_p(q)=N_q(p)=-2l^2\). Use the values at \(A\), at \(B\) and at a fixed point off the line as coordinates of an affine function. The change from the coordinates in (35) has the determinant \(-2l\) times a constant that is not zero. So (35) is \(N_p(A)N_q(B)-N_p(B)N_q(A)\) times a factor that is never zero and has a constant sign. This difference is a positive factor times \(\xi(p)-\xi(q)\). So \(F_L\) and \(h(\theta)=\xi(q)-\xi(p)\) have the same zeros, and they change sign at the same angles.
+
+If \(p\) and \(q\) are on the same closed arc, then \(h\ne0\). By (25), \(p'\cdot v=l>0\) and \(q'\cdot v=-l<0\), so \(p\) and \(q\) both move counterclockwise. Let \(p\) be on the arc from \(A\) to \(B\) for \(\theta\in[a_p,b_p]\). Let \(a_q\) and \(b_q\) be the last angles before \(a_p\) and \(b_p\) at which \(q\) is at \(A\) and at \(B\). Because \(q\) is ahead of \(p\) by less than one turn, \(a_q<a_p<a_q+2\pi\) and \(b_q<b_p<b_q+2\pi\). So \(p\) is on the open arc from \(A\) to \(B\) and \(q\) is on the open arc from \(B\) to \(A\) exactly for
+
+\[\max(a_p,b_q)<\theta<\min(b_p,a_q+2\pi).\]
+
+This is one interval, and it is not empty. In it, \(\xi(p)\) increases and \(\xi(q)\) decreases, so \(h\) decreases strictly. At its start \(p=A\) or \(q=B\), and \(h>0\). At its end \(p=B\) or \(q=A\), and \(h<0\). So \(h\) has exactly one zero there, with a change of sign. With the arcs exchanged, the same argument gives exactly one more zero, with the opposite change of sign. \(\square\)
+
+\textbf{A second form of the moment.} For each convex \(K\), with the origin at the centroid,
+
+\[\mathcal V'(\theta)=\int_{\text{arc from }p\text{ to }q}(x\cdot v-s)\,d\bigl(\tfrac12|x|^2\bigr).\tag{36}\]
+
+\emph{Proof.} Let \(h=x\cdot v-s\) and \(y=x\cdot w\). Then \(\mathcal V'=\int_{\rm cap}y\,dA=\oint hy\,dy\) by the theorem of Green, and \(h=0\) on the chord. On the arc \(y\,dy=d(\frac12|x|^2)-(h+s)\,dh\), and the integral of \(h(h+s)\,dh\) is zero because \(h=0\) at both ends. \(\square\)
+
+The weight in (36) is not negative. For a very low density the moment has the sign of the slope of \(|x|^2\), and the known result for a table follows.
+
+\textbf{What is missing.} Assume that \(\mathcal V'\) has only two changes of sign, and take the line through the two points \(T\) that belong to these angles. If this line meets the interior of \(K\), Lemma 7 gives \(\oint\mathcal V'F_L\ne0\) with a known sign. The right side of (34) must then have the same sign. A proof that it cannot is missing. For sections near a circle the right side is of a smaller order, and this is the reason for Theorem 6. In the general case its size is not controlled here.
+
+\subsubsection*{The size of the gap}
+
+This part is numerical. Write \(\mathcal V=\mathcal V_0+\mathcal V_1\), where \(\mathcal V_1\) is the first harmonic of \(\mathcal V\). The function \(\mathcal V_0\) always has at least four critical points, because it has no first harmonic. Let \(\lambda(K,\rho)\) be the smallest factor \(\lambda>0\) for which \(\mathcal V_0+\lambda\mathcal V_1\) has only two critical points. The general statement ``at least four equilibria'' follows if \(\lambda(K,\rho)>1\) always. The program \texttt{search/gap.cpp} minimises \(\lambda\) over convex polygons. The smallest values that it found are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+density
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.05
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.15
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.25
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.35
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.45
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+smallest factor & 3.70 & 4.48 & 5.42 & 6.39 & 7.73 & 9.75 & 13.2 & 20.1 & 41.1 \\
+\end{longtable}
+}
+
+The values for \(1-\rho\) are the same. At very low density the smallest value found is 2.9. At most densities many independent runs from different starts ended at the same value, and the best shapes there have few vertices. So the smallest factor grows with the density up to 1/2, and no section came near to 1. This is evidence that the general statement is true, with a margin. It is not a proof.
+
+\textbf{What stays open.} For a convex planar body without rotational symmetry that is not near a disc, at a density that is not near 0, 1/2 or 1, no proof and no counterexample are given here. The reach of the criterion is small: for \(r=1+\varepsilon\cos n\phi\) it holds up to about 1 \% to 26 \% of the largest \(\varepsilon\) that keeps the body convex (\texttt{test\_logs.py}). One simple way to a proof is closed: at the density 0.247 the known convex section with fourfold symmetry that floats in every orientation can be changed such that \(U>d\) on one half circle of orientations and \(U<d\) on the other half (a linear program at first order). So a proof must use more than a comparison of opposite orientations. For eight sections of this type with 4 to 12-fold symmetry, a linear program finds that the first-order form of (24) excludes every sign pattern with two changes, also when they are not convex. Numerical evidence is available for the answer ``at least four''. The program \texttt{search2d.py} looks for a convex polygon (36 or 40 sides with given directions) for which \(U'\) changes sign only two times. It maximises \(\min_\theta U'(\theta)/q(\theta)\), where \(q\) changes sign at two free angles, by linear programs. A positive value would be a candidate for a counterexample. It was used at nine densities from 0.05 to 0.45. All 274 runs ended with a negative value. The values nearest to zero belong to shapes near a disc, or near the known bodies that float in every orientation. This is evidence from a search, not a proof.
 
 \subsection*{A.9\quad Limits}
 

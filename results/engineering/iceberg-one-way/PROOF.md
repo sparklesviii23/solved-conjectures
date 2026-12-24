@@ -371,7 +371,91 @@ which is $`-\frac1{45}`$ times the left side of (28). So it is zero. $`\square`$
 
 Part (b) needs no condition on the density. This is of interest at the densities where a first-order change of the disc has no effect on $`\mathcal V`$, for example for $`h=\cos n\phi`$ and $`\tan n\alpha=n\tan\alpha`$ ($`2\alpha`$ is the angle of the waterline seen from the centre). There the first-order theory gives no information. In the limit $`\rho\to0`$ we have $`l\to0`$, $`m\to p`$ and $`\mu\to`$ the radius of curvature, and the laws (24) become the laws for a body on a horizontal plane.
 
-**What stays open.** For a convex planar body that is not near a disc, at a density that is not near 0 or 1, no proof and no counterexample are given here. The reach of the criterion is small: for $`r=1+\varepsilon\cos n\phi`$ it holds up to about 1 % to 26 % of the largest $`\varepsilon`$ that keeps the body convex (`test_logs.py`). One simple way to a proof is closed: at the density 0.247 the known convex section with fourfold symmetry that floats in every orientation can be changed such that $`U>d`$ on one half circle of orientations and $`U< d`$ on the other half (a linear program at first order). So a proof must use more than a comparison of opposite orientations. For eight sections of this type with 4 to 12-fold symmetry, a linear program finds that the first-order form of (24) excludes every sign pattern with two changes, also when they are not convex. Numerical evidence is available for the answer "at least four". The program `search2d.py` looks for a convex polygon (36 or 40 sides with given directions) for which $`U'`$ changes sign only two times. It maximises $`\min_\theta U'(\theta)/q(\theta)`$, where $`q`$ changes sign at two free angles, by linear programs. A positive value would be a candidate for a counterexample. It was used at nine densities from 0.05 to 0.45. All 274 runs ended with a negative value. The values nearest to zero belong to shapes near a disc, or near the known bodies that float in every orientation. This is evidence from a search, not a proof.
+### Symmetric sections, and densities near one half
+
+**Proposition 3.** Let $`K`$ be a planar body that is invariant under a rotation about its centroid by $`2\pi/k`$, with an integer $`k\ge2`$. At each density, $`K`$ has at least $`2k\ge4`$ equilibria or floats in every orientation. This includes each centrally symmetric section, for example a rectangle, an ellipse or a regular polygon.
+
+*Proof.* The rotation carries the cap for $`\theta`$ to the cap for $`\theta+2\pi/k`$. So $`\mathcal V`$ has the period $`2\pi/k`$. If it is not constant, it has a maximum and a minimum in each period. $`\square`$
+
+**Proposition 4.** Let $`K`$ be a convex planar body and let $`R`$ be the largest distance of a point of $`K`$ from the centroid. Let $`\mathcal V_\rho`$ be the function $`\mathcal V`$ for the density $`\rho`$, and $`\Omega=\max\mathcal V_{1/2}-\min\mathcal V_{1/2}`$. If
+
+```math
+\bigl|\rho-\tfrac12\bigr|< \frac{\Omega}{2|K|R},\qquad\mathrm{(32)}
+```
+
+then $`K`$ has at least four equilibria at the density $`\rho`$. So each convex section that does not float in every orientation at the density 1/2 has at least four equilibria in an open interval of densities about 1/2.
+
+*Proof.* For a fixed $`\theta`$ the derivative of $`\mathcal V`$ with respect to the area $`\rho|K|`$ of the cap is $`s`$, and $`|s|\le R`$. Therefore $`|\mathcal V_\rho-\mathcal V_{1/2}|\le\varepsilon:=|K|R\,|\rho-\frac12|< \Omega/2`$. By (7), $`\mathcal V_{1/2}`$ has the period $`\pi`$. Let $`\theta_a`$ be a maximum and $`\theta_b`$ a minimum of $`\mathcal V_{1/2}`$, with $`\theta_a< \theta_b< \theta_a+\pi`$. Then $`\mathcal V_\rho\ge\max\mathcal V_{1/2}-\varepsilon`$ at $`\theta_a`$ and $`\theta_a+\pi`$, and $`\mathcal V_\rho\le\min\mathcal V_{1/2}+\varepsilon`$, which is less, at $`\theta_b`$ and $`\theta_b+\pi`$. These four angles alternate on the circle. So $`\mathcal V_\rho`$ has at least two maxima and two minima. $`\square`$
+
+### Two facts for a general proof
+
+The following two facts are true for all convex sections. They do not give the general answer, but they show what is missing.
+
+**Lemma 7.** Let $`K`$ be strictly convex with a $`C^2`$ boundary. Let $`L(x)=\beta+c\cdot x`$ be an affine function whose zero line meets the interior of $`K`$. Then the function
+
+```math
+F_L=\beta\mu+c\cdot\bigl(\mu m-ll'w+l^2v\bigr)\qquad\mathrm{(33)}
+```
+
+has exactly two zeros on the circle of orientations, and it changes sign at each of them. Also
+
+```math
+\oint\mathcal V'F_L\,d\theta=\tfrac25\oint l^5\,c\cdot w\,d\theta .\qquad\mathrm{(34)}
+```
+
+If $`\mu\ne0`$, then $`F_L=\mu L(T)`$, where $`T`$ is the point in which the tangents at $`p`$ and $`q`$ meet.
+
+*Proof.* Equation (34) follows from (24). $`Q`$ minus the vector in (33) is $`(l^2)''v+2(l^2)'w`$. With $`\mathcal V+\mathcal V''=\frac23l^3`$ one finds that $`\mathcal V'\bigl[(l^2)''v+2(l^2)'w\bigr]+\frac25l^5w`$ is the derivative of $`\mathcal V'(l^2)'v+l^2\mathcal V'w+l^2\mathcal Vv-\frac4{15}l^5v`$, so its integral is zero.
+
+For the zeros, let $`N_p(y)=(y-p)\times p'`$ and $`N_q(y)=(y-q)\times q'`$. These affine functions are zero on the tangents at $`p`$ and $`q`$. An affine function is given by its values at $`p`$ and $`q`$ and its derivative in the direction $`v`$. With (25), the determinant of $`L,N_p,N_q`$ in these coordinates is
+
+```math
+\begin{vmatrix}L(p)&L(q)&c\cdot v\\0&-2l^2&\mu-l'\\-2l^2&0&\mu+l'\end{vmatrix}=-4l^2F_L .\qquad\mathrm{(35)}
+```
+
+So $`F_L=0`$ if and only if the line $`L=0`$ and the two tangents meet in one point (possibly at infinity).
+
+Let the line $`L=0`$ meet $`\partial K`$ in $`A`$ and $`B`$. For $`x\in\partial K`$ let $`N_x`$ be an affine function that is zero on the tangent at $`x`$ and positive in the interior of $`K`$. Then $`N_x(A)\ge0`$ and $`N_x(B)\ge0`$, and they are not both zero. Put
+
+```math
+\xi(x)=\frac{N_x(A)}{N_x(A)+N_x(B)}\in[0,1].
+```
+
+This number does not depend on the choice of $`N_x`$. It gives the point $`X(x)`$ in which the tangent at $`x`$ meets the line $`L=0`$ (possibly at infinity), and $`\xi=0`$ only at $`x=A`$, $`\xi=1`$ only at $`x=B`$. A point of the line outside $`K`$, or its point at infinity, is on exactly two tangents of $`K`$, and their contact points are on different sides of the line. So $`\xi`$ is continuous and injective on each of the two arcs. It increases strictly from 0 to 1 on the arc from $`A`$ to $`B`$, and decreases strictly from 1 to 0 on the arc from $`B`$ to $`A`$ (counterclockwise).
+
+$`N_p`$ and $`N_q`$ above have the same constant sign in $`K`$, because $`N_p(q)=N_q(p)=-2l^2`$. Use the values at $`A`$, at $`B`$ and at a fixed point off the line as coordinates of an affine function. The change from the coordinates in (35) has the determinant $`-2l`$ times a constant that is not zero. So (35) is $`N_p(A)N_q(B)-N_p(B)N_q(A)`$ times a factor that is never zero and has a constant sign. This difference is a positive factor times $`\xi(p)-\xi(q)`$. So $`F_L`$ and $`h(\theta)=\xi(q)-\xi(p)`$ have the same zeros, and they change sign at the same angles.
+
+If $`p`$ and $`q`$ are on the same closed arc, then $`h\ne0`$. By (25), $`p'\cdot v=l>0`$ and $`q'\cdot v=-l<0`$, so $`p`$ and $`q`$ both move counterclockwise. Let $`p`$ be on the arc from $`A`$ to $`B`$ for $`\theta\in[a_p,b_p]`$. Let $`a_q`$ and $`b_q`$ be the last angles before $`a_p`$ and $`b_p`$ at which $`q`$ is at $`A`$ and at $`B`$. Because $`q`$ is ahead of $`p`$ by less than one turn, $`a_q< a_p< a_q+2\pi`$ and $`b_q< b_p< b_q+2\pi`$. So $`p`$ is on the open arc from $`A`$ to $`B`$ and $`q`$ is on the open arc from $`B`$ to $`A`$ exactly for
+
+```math
+\max(a_p,b_q)< \theta< \min(b_p,a_q+2\pi).
+```
+
+This is one interval, and it is not empty. In it, $`\xi(p)`$ increases and $`\xi(q)`$ decreases, so $`h`$ decreases strictly. At its start $`p=A`$ or $`q=B`$, and $`h>0`$. At its end $`p=B`$ or $`q=A`$, and $`h<0`$. So $`h`$ has exactly one zero there, with a change of sign. With the arcs exchanged, the same argument gives exactly one more zero, with the opposite change of sign. $`\square`$
+
+**A second form of the moment.** For each convex $`K`$, with the origin at the centroid,
+
+```math
+\mathcal V'(\theta)=\int_{\text{arc from }p\text{ to }q}(x\cdot v-s)\,d\bigl(\tfrac12|x|^2\bigr).\qquad\mathrm{(36)}
+```
+
+*Proof.* Let $`h=x\cdot v-s`$ and $`y=x\cdot w`$. Then $`\mathcal V'=\int_{\rm cap}y\,dA=\oint hy\,dy`$ by the theorem of Green, and $`h=0`$ on the chord. On the arc $`y\,dy=d(\frac12|x|^2)-(h+s)\,dh`$, and the integral of $`h(h+s)\,dh`$ is zero because $`h=0`$ at both ends. $`\square`$
+
+The weight in (36) is not negative. For a very low density the moment has the sign of the slope of $`|x|^2`$, and the known result for a table follows.
+
+**What is missing.** Assume that $`\mathcal V'`$ has only two changes of sign, and take the line through the two points $`T`$ that belong to these angles. If this line meets the interior of $`K`$, Lemma 7 gives $`\oint\mathcal V'F_L\ne0`$ with a known sign. The right side of (34) must then have the same sign. A proof that it cannot is missing. For sections near a circle the right side is of a smaller order, and this is the reason for Theorem 6. In the general case its size is not controlled here.
+
+### The size of the gap
+
+This part is numerical. Write $`\mathcal V=\mathcal V_0+\mathcal V_1`$, where $`\mathcal V_1`$ is the first harmonic of $`\mathcal V`$. The function $`\mathcal V_0`$ always has at least four critical points, because it has no first harmonic. Let $`\lambda(K,\rho)`$ be the smallest factor $`\lambda>0`$ for which $`\mathcal V_0+\lambda\mathcal V_1`$ has only two critical points. The general statement "at least four equilibria" follows if $`\lambda(K,\rho)>1`$ always. The program `search/gap.cpp` minimises $`\lambda`$ over convex polygons. The smallest values that it found are:
+
+| density | 0.05 | 0.1 | 0.15 | 0.2 | 0.25 | 0.3 | 0.35 | 0.4 | 0.45 |
+|---|---|---|---|---|---|---|---|---|---|
+| smallest factor | 3.70 | 4.48 | 5.42 | 6.39 | 7.73 | 9.75 | 13.2 | 20.1 | 41.1 |
+
+The values for $`1-\rho`$ are the same. At very low density the smallest value found is 2.9. At most densities many independent runs from different starts ended at the same value, and the best shapes there have few vertices. So the smallest factor grows with the density up to 1/2, and no section came near to 1. This is evidence that the general statement is true, with a margin. It is not a proof.
+
+**What stays open.** For a convex planar body without rotational symmetry that is not near a disc, at a density that is not near 0, 1/2 or 1, no proof and no counterexample are given here. The reach of the criterion is small: for $`r=1+\varepsilon\cos n\phi`$ it holds up to about 1 % to 26 % of the largest $`\varepsilon`$ that keeps the body convex (`test_logs.py`). One simple way to a proof is closed: at the density 0.247 the known convex section with fourfold symmetry that floats in every orientation can be changed such that $`U>d`$ on one half circle of orientations and $`U< d`$ on the other half (a linear program at first order). So a proof must use more than a comparison of opposite orientations. For eight sections of this type with 4 to 12-fold symmetry, a linear program finds that the first-order form of (24) excludes every sign pattern with two changes, also when they are not convex. Numerical evidence is available for the answer "at least four". The program `search2d.py` looks for a convex polygon (36 or 40 sides with given directions) for which $`U'`$ changes sign only two times. It maximises $`\min_\theta U'(\theta)/q(\theta)`$, where $`q`$ changes sign at two free angles, by linear programs. A positive value would be a candidate for a counterexample. It was used at nine densities from 0.05 to 0.45. All 274 runs ended with a negative value. The values nearest to zero belong to shapes near a disc, or near the known bodies that float in every orientation. This is evidence from a search, not a proof.
 
 ## 9. Limits
 

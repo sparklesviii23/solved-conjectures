@@ -54,6 +54,8 @@ A long log is a two-dimensional problem: the orientation is one angle $`\theta`$
 
 - **Near a circle.** At each density, a section that is sufficiently near to a circle has at least four equilibria, or it floats in every position.
 - **Very low and very high density.** A section with a smooth boundary of positive curvature that is not a circle has at least four equilibria if the density is sufficiently near to 0 or 1.
+- **Symmetric sections.** A section that is unchanged by a rotation of 360°/k (k ≥ 2) has at least 2k equilibria at each density, or it floats in every position. This includes rectangles, ellipses and all other centrally symmetric sections.
+- **Densities near one half.** A convex section that does not float in every position at the density 1/2 has at least four equilibria in an interval of densities about 1/2, with an explicit size.
 - **Without convexity** two equilibria are possible: a round log with a round hole beside the centre.
 
 ## Size of the effect
@@ -62,7 +64,7 @@ The computed ice body differs from a ball by about 4 %. Its largest righting arm
 
 ## Limits
 
-- Long logs with a convex section that is not near a circle, at a density not near 0 or 1: it is not known here if four equilibria are always necessary. A numerical search (274 runs at nine densities) found no exception. This is not a proof.
+- Long logs with a convex section that has no rotational symmetry and is not near a circle, at a density not near 0, 1/2 or 1: there is no proof here that four equilibria are always necessary. The numerical evidence is strong. The part of the energy that could cause a section with two equilibria is always too small, by a factor of about 2.9 at very low density, 6.4 at the density 0.2 and 20 at 0.4 (smallest values found over convex polygons, `search/gap.cpp`). This is not a proof. [PROOF.md](PROOF.md), section 8, says which step is missing.
 - The proof for the three polyhedra uses a computer (C++ program with outward rounding). The general proof uses exact integer arithmetic for five functions.
 - The model has still water, a flat surface and a uniform body. Surface tension, waves and melting are neglected.
 - The 2009 paper has remarks on three dimensions that could not be read for this work.
@@ -76,12 +78,12 @@ The computed ice body differs from a ball by about 4 %. Its largest righting arm
 | `body_ice.json`, `body_020.json`, `body_030.json`, `mesh.py`, `certify_shape.cpp`, `control_star.txt` | the three polyhedra, the interval proof for them, and a negative control |
 | `test_bodies.py` | floats the bodies of the proof numerically, with negative controls |
 | `shape_ice.json`, `shape_020.json`, `shape_030.json`, `test_shape.py`, `make_poly.py` | the smooth shapes behind the polyhedra, their tests, and the step from the shape to the polyhedron |
-| `logs.py`, `test_logs.py` | tests of the exact laws for logs |
+| `logs.py`, `test_logs.py`, `test_logs2.py` | tests of the exact laws for logs |
 | `paper.pdf`, `paper.tex`, `paper_main.tex`, `build_paper.sh` | the paper |
 | `notes/research-record.md` | steps, failed attempts and controls |
 | `shape_ice.stl` | mesh of the ice body, unit = mean radius |
 | `shape_opt.py`, `body.py`, `search/` | programs that found the functions and the bodies |
-| `search2d.py`, `planar.py`, `search/indifferent/` | two-dimensional searches |
+| `search2d.py`, `planar.py`, `search/gap.cpp`, `search/indifferent/` | two-dimensional searches |
 | `verify.sh`, `verification.txt` | repeats all checks (about one minute), and its output |
 
 Run the checks:

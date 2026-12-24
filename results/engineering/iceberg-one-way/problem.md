@@ -10,6 +10,6 @@
 
 **Quantifiers.** For all $`\rho\in(0,1)\setminus\{1/2\}`$ there is $`K`$ (Theorem 2). For $`\rho=1/2`$ and for all $`K`$ it is impossible (Theorem 1). For three explicit polyhedra the property is proved with a computer (Theorem 4).
 
-**Related question, still open.** Does each convex planar section (a long log), other than those that float in every orientation, have at least four equilibria? (Source 2.) Theorems 5 and 6 and Proposition 2 give partial results.
+**Related question, still open.** Does each convex planar section (a long log), other than those that float in every orientation, have at least four equilibria? (Source 2.) Theorems 5 and 6, Propositions 2 to 4 and Lemma 7 give partial results.
 
 **Earlier answers.** Searches on the web, arXiv, GitHub and Zenodo, and the list of papers that cite the two sources, gave none (2026-12-23). The full text of source 2 was not available.
