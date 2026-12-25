@@ -1,0 +1,40 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The exact value after each power of two},pdfsubject={Bucharest research questions, report 415}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 415}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 415\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright The exact value after each power of two\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Proposed proof}\par
+\vspace{3pt}
+\textbf{Abstract.} At a power-of-two step in the Z-game, almost all starting entries cancel in pairs when the exponents are read modulo two. The edge value can therefore be obtained directly from the step number plus one by dividing out its largest square factor.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+\href{https://arxiv.org/abs/1511.04315}{Cobeli, Prunescu and Zaharescu, Conjecture 3} holds for every integer \(g\ge0\). In fact if \(D\) is the largest square dividing \(m=2^g+1\), then \(W(m)=m/D\). Thus the operation keeps precisely the primes of \emph{odd} exponent.
+
+For each prime \(p\), pass to \(A_t(k)=v_p(Z_{t+1,k})\), where \(Z_{1,k}=k\). Absolute difference is addition modulo two. Hence the row at time \(t\), reduced modulo two, is the image of the initial exponent row by \((1+E)^t\), where \(E\) shifts forward one position. At \(t=2^g\) this polynomial reduces to \(1+E^{2^g}\). Consequently \[\fitmath{v_p(W(m))\equiv v_p(1)+v_p(m)=v_p(m)\pmod 2.}\] By the \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/paper.md}{uniform estimate and western-edge proof in 414}, the left side belongs to \(\{0,1\}\) without a size restriction. This proves the claimed identity, including \(g=0\).
+
+More generally, on \textbf{every} row, \(W(m)\) is the squarefree kernel obtained by removing the largest square dividing \[\fitmath{\prod_{d\in S(m-1)}(d+1),}\] where \(S(t)\) contains all sums of subsets of the distinct binary powers in \(t\). This follows by the same calculation with the full binary expansion. It also indicates why an analysis restricted to \(2^g+1\) does not by itself answer all of Sloane\textquotesingle s completeness question.
+
+Parity alone would leave arbitrary extra square factors. The extra estimate in 414 is essential. Run \texttt{python3\ -B\ ../414/check.py} from this directory and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{the exact checks}. These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/1511.04315}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/paper.pdf}{Earlier material}
+
+\end{document}

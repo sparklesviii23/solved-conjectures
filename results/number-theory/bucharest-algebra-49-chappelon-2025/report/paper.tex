@@ -1,0 +1,38 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Leaf density in the numerical semigroup tree},pdfsubject={Bucharest research questions, report 400}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 400}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 400\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Leaf density in the numerical semigroup tree\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Result from the literature}\par
+\vspace{3pt}
+\textbf{Abstract.} Each branch of the numerical semigroup tree records a permissible deletion. A leaf is a semigroup from which no such deletion is possible. Applying O’Dorney’s counting theorem shows that the fraction of leaves approaches about 38.2 percent as the number of gaps grows.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+Both parts of Problem 4.6 have affirmative answers. In \href{https://arxiv.org/pdf/2403.13120\#page=2}{Evan O\textquotesingle Dorney, \emph{Degree asymptotics of the numerical semigroup tree}, Theorems 1--2, pp. 1--2}, \(N(g)\) is the number of numerical semigroups of genus \(g\), and \(t(g,h)\) counts those with \(h\) children under removal of elements exceeding the Frobenius number. Such a removal preserves closure exactly for minimal generators. Thus the leaf numerator is precisely \(t(g,0)\) and the denominator is \(N(g)\), with no restriction on multiplicity or Frobenius number.
+
+Theorem 2 gives \(t(g,0)=S\varphi^{g-2}+o(\varphi^g)\) by taking the \(h=0\) summand of its absolute-error estimate. Theorem 1 gives \(N(g)=S\varphi^g+o(\varphi^g)\) with \(S>0\), so \[\fitmath{\lim_{g\to\infty}\ell(g)/n(g)=\varphi^{-2}=(3-\sqrt5)/2<1/2.}\] The archived values through genus 47 do not by themselves imply convergence. The theorem supplies that step. This is a literature resolution, not a new asymptotic theorem.
+
+Source: \href{https://arxiv.org/abs/2507.15006}{ALGEBRA-49}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/2507.15006}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/paper.pdf}{Earlier material}
+
+\end{document}

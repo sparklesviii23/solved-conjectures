@@ -1,0 +1,45 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Comparison of tangent-cone equations with the interval completion},pdfsubject={Bucharest research questions, report 398}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 398}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 398\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Comparison of tangent-cone equations with the interval completion\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Result from the literature}\par
+\vspace{3pt}
+\textbf{Abstract.} Filling every gap between the smallest and largest generators changes the curve attached to a numerical semigroup. A comparison theorem shows that the completed interval needs at least as many defining equations for its tangent cone. The report explains how the theorem applies even when the generators share a common divisor.
+
+\section*{1\quad Statement}\label{statement}
+
+For \textbf{every} additive submonoid \(H\subseteq\mathbb N\) with minimal positive generators \(m=n_0<\cdots<n_{e-1}=m+w\) and \textbf{every} field \(K\), let \(\widetilde H=\langle m,m+1,\ldots,m+w\rangle\). In the respective minimal polynomial presentations of the tangent cones, \[\fitmath{\mu(I_H^*)\le\mu(I_{\widetilde H}^*).}\] This is \href{https://arxiv.org/pdf/1308.4644}{Herzog--Stamate, Conjecture 2.4, p. 7}. The source also allows common divisors. A single generator gives zero equations on both sides.
+
+\section*{2\quad Proof by a recent theorem}\label{proof-by-a-recent-theorem}
+
+\href{https://mathdb.com/abs/2612.00004}{Keisuke Sato, \emph{Betti numbers of numerical semigroup tangent cones and interval completion}, R02, 14 December 2026}, \href{https://mathdb.com/pdf/2612.00004v1\#page=2}{Theorem 1.1, p. 2}, proves for every \textbf{cofinite} numerical semigroup \(S\), over every field, the comparison of the total Betti numbers in all homological degrees of the associated graded rings of the completed semigroup rings with those of the interval completion. It explicitly uses each ring\textquotesingle s own minimal presentation. Its \(i=1\) comparison applies here. Indeed, completing the local semigroup ring leaves each quotient \(\mathfrak m^d/\mathfrak m^{d+1}\) unchanged. This follows directly by using as basis the exponents with maximum factorization length exactly \(d\). Such exponents are at most \(d(m+w)\), so infinite series contribute no new classes. The exact sequence from the ideal to its polynomial ring and quotient identifies \(\operatorname{Tor}_1\) of the quotient with the ideal modulo the homogeneous maximal ideal times the ideal, hence gives the minimal number of equations.
+
+Here are the additional steps for noncofinite \(H\). Let \(c=\gcd(n_0,\ldots,n_{e-1})\). Replacing \(H\) by \(S=H/c\) preserves every factorization and induces a graded isomorphism of the two tangent cones respecting the variables. The new semigroup is cofinite because its generators generate every residue modulo \(m/c\) by nonnegative sums, and one can add arbitrary multiples of \(m/c\). For \(e\ge2\) the intrinsic width of the completion of \(S\) is \(v=\min(w/c,m/c-1)\), by the elementary interval description in \href{https://arxiv.org/pdf/1308.4644\#page=7}{Herzog--Stamate, Lemma 2.2}. For a full interval starting at \(b\) with minimal width \(1\le u<b\), the count is \[\fitmath{F(b,u)=\binom u2+u\lceil b/u\rceil-b+1,
+ \qquad \binom u2+1\le F(b,u)\le\binom{u+1}2.}\] The end of \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/paper.md}{the independent proof for 396} gives a derivation by counting degree-two offsets and the first vanishing degree. Sato therefore gives \(\mu(I_H^*)\le F(m/c,v)\). If \(c=1\) this is the desired bound. If \(c>1\) and \(w<m\), then \(v\le w-1\), giving \(\mu(I_H^*)\le\binom w2<F(m,w)\). If \(w\ge m\), then \(\mu(I_H^*)\le\binom{m/c}2\le\binom m2=F(m,m-1)\). This completes all cases.
+
+\section*{3\quad Evidence and limits}\label{evidence-and-limits}
+
+The previous \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-40-herzog-2013/report/background-398-research.md}{interior-gap argument} depended on quadratic connectivity. The separate \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/paper.md}{396 proof} now proves the comparison directly for all \(m>w\) by the endpoint construction. For \(m\le w\) this write-up invokes Sato\textquotesingle s primary theorem. The preprint reports a Lean verification. No independent replay of its Lean project is asserted here. To audit the imported result, focus on its multiplicity bound in Section 3 and the \href{https://doi.org/10.5281/zenodo.24280890}{formalization deposited by the author}. The finite checks for 396 can be replayed with \texttt{python3\ check.py}, and are independent of this literature deduction.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/1308.4644}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-40-herzog-2013/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-40-herzog-2013/paper.pdf}{Earlier material}
+
+\end{document}

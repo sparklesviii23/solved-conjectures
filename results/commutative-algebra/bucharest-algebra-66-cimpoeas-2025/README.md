@@ -1,6 +1,16 @@
 # ALGEBRA-66: Remark 3.12 (conjecture)
 
-**Status: PARTIAL**
+## Exact Stanley length for arbitrary monomial ideals on three generators
+
+**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+
+Three monomials can have the same degrees as another triple while sharing their variables differently. That overlap affects the shortest Stanley decomposition. Sorting the three exponents of each variable gives a formula that accounts for overlap and recovers the proposed degree formula in the complete intersection case.
+
+[Paper (PDF)](report/paper.pdf) · [Read online](report/paper.md) · [LaTeX source](report/paper.tex) · [Report files](report/)
+
+[Original question](https://arxiv.org/abs/2507.17935) · [Bucharest reports](../../../research/bucharest-reports/README.md)
+
+---
 
 Source: Mircea Cimpoeaş, *On the Stanley length of monomial ideals* (2025), [arXiv:2507.17935](https://arxiv.org/abs/2507.17935). Field: Commutative Algebra.
 
@@ -10,18 +20,18 @@ Text as it appears in the source (copied from the PDF text layer; formulas can b
 
 > Let d_i = deg(u_i), 1 ≤ i ≤ 3, and assume that d_1 ≤ d_2 ≤ d_3. According to Theorem 2.21 and Proposition 2.22, it follows that slength(I) ≤ min{d_1 + d_1 d_2, d_1 + d_2 + d_3} + 1. We can conjecture that slength(I) = min{d_1 + d_1 d_2, d_1 + d_2 + d_3} + 1. [I ⊂ S monomial ideal with G(I) = {u_1, u_2, u_3}]
 
-## Result
+## Earlier result
 
 Proved for all degrees d1 ≤ d2 ≤ d3 ≤ 5. The lower bound is a linear-programming dual certificate (rational weights on squarefree monomials of the polarized ideal, at most 1 on every interval, total equal to min{d1+d1d2, d1+d2+d3}+1), verified in exact arithmetic for each case; the upper bound is the source's. Open for d3 ≥ 6.
 
-## Files
+## Earlier files
 
 * [`paper.pdf`](paper.pdf): the note with the full argument.
 * [`paper.md`](paper.md): the same note in Markdown.
 * [`paper.tex`](paper.tex): LaTeX source.
 * [`code/`](code/): scripts for the computations.
 
-## Replay
+## Earlier verification
 
 Run from this folder:
 

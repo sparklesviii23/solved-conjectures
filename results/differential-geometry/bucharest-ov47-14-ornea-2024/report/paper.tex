@@ -1,0 +1,40 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Finite free quotients and invariant Lee classes},pdfsubject={Bucharest research questions, report 485}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 485}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 485\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Finite free quotients and invariant Lee classes\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Partial result}\par
+\vspace{3pt}
+\textbf{Abstract.} A finite group action on a locally conformally Kähler manifold need not visibly preserve a chosen metric. Preserving its Lee cohomology class suffices for the descent argument. The case of first Betti number one is settled by a sign argument. The unresolved step is whether a suitable invariant class must always exist.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+\textbf{Target.} \href{https://arxiv.org/abs/2208.07188}{Question 47.14}: does \(M/G\) admit LCK for every free finite holomorphic action on a compact LCK manifold? The archived proof reduced this to the existence of an invariant Lee class and gave an extra Gauduchon hypothesis in the case \(b_1=1\) in higher dimension. This hypothesis can now be dropped.
+
+\textbf{Proof for \(b_1=1\), and a general restriction.} Fix any Gauduchon metric \(\eta\) on \(M\). The functional \[\fitmath{\ell([\alpha])=\int_M d^c\alpha\wedge\eta^{n-1}}\] is well-defined on real de Rham degree one by integration by parts. By \href{https://arxiv.org/abs/2612.03955}{Gentili--Otiman, Theorem 1.1} it is strictly positive on \emph{every} strict Lee class. Thus the orbit of such a class has convex hull avoiding zero. Its average is a nonzero invariant vector, so \(b_1(M/G)\ge1\) by transfer. If \(b_1(M)=1\) every group element must act by \(+1\): the finite scalar alternatives are \(\pm1\) and the negative choice contradicts strict positivity. This also applies whenever the orbit spans a line. If an LCK metric is globally conformal to Kähler, average the Kähler representative directly.
+
+Given an invariant Lee class, average its closed representative over the group, obtaining \(\theta'=\theta+df\). Then \(e^f\omega\) has Lee form \(\theta'\) and all its translates have the \emph{same form}. Average these positive forms and descend to obtain LCK. This identifies the exact point where invariance is required.
+
+\textbf{Remaining gap.} For higher-dimensional Lee orbits the nonzero invariant average of cohomology classes need not be known to be a Lee class. Positivity on Gauduchon metrics is necessary, and no sufficiency argument has been established here. The known surface and potential cases are unaffected.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-14-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-14-ornea-2024/proof.md}{Earlier material}
+
+\end{document}

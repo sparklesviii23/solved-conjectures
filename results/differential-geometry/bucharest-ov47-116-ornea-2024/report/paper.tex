@@ -1,0 +1,40 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Filtrability of torsion-free sheaves},pdfsubject={Bucharest research questions, report 432}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 432}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 432\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Filtrability of torsion-free sheaves\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Proposed proof}\par
+\vspace{3pt}
+\textbf{Abstract.} A torsion-free sheaf may fail to be a vector bundle along a singular set. Passing to its reflexive hull makes a filtration available. Intersecting each stage with the original sheaf brings the filtration back while preserving the required ranks.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+\textbf{Goal.} Both classes in \href{https://arxiv.org/abs/2208.07188}{Question 47.116}, non-diagonal Hopf manifolds and compact LCK manifolds with potential of complex dimension at least three. Definition 27.48 requires a finite coherent filtration with successive quotients of generic rank at most one.
+
+\textbf{Proof using the cited preprint.} \href{https://arxiv.org/abs/2606.06072}{Ornea--Verbitsky, Theorem 1.8 and Corollary 11.30} give such a filtration for reflexive sheaves on a cone quotient of dimension at least three. The dimension hypothesis permits the Hopf embedding theorem for LCK manifolds with potential (book Theorem 13.21, also discussed in §1.1 of the preprint). Smooth submanifolds are normal and are cone quotients as in the preprint\textquotesingle s §5. A Hopf manifold is itself in this class. Pulling a reflexive sheaf to the open cone preserves reflexivity since the covering is locally biholomorphic, and equivariant filtrations descend.
+
+Let \(F\) now be an arbitrary torsion-free coherent sheaf. It injects into the reflexive hull \(G=F^{**}\) on the smooth manifold. Given \(0=G_0\subset\cdots\subset G_r=G\), put \(F_i=\ker(F\to G/G_i)\). These are coherent, \(F_0=0,F_r=F\), and \(F_i/F_{i-1}\hookrightarrow G_i/G_{i-1}\), so have rank at most one. This closes the torsion-free gap in the previous record without any extension theorem for the original sheaf. One may saturate the filtration in \(F\) and discard repetitions if torsion-free rank-one factors are desired.
+
+\textbf{Dependency.} This is a deduction from the stated reflexive theorem of the June 2026 preprint, whose full proof is not independently checked here.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-116-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-116-ornea-2024/README.md}{Earlier material}
+
+\end{document}

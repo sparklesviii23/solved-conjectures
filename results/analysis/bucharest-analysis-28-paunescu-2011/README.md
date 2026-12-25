@@ -1,6 +1,16 @@
 # ANALYSIS-28: Question 2.11
 
-**Status: PARTIAL**
+## Extremality does not imply ergodicity on the full Loeb space
+
+**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+
+An extreme representation cannot be decomposed as a nontrivial convex mixture. This rigidity might appear to rule out invariant measurable subsets of intermediate size. An example of Arzhantseva and Păunescu shows why the implication fails on the full Loeb space.
+
+[Paper (PDF)](report/paper.pdf) · [Read online](report/paper.md) · [LaTeX source](report/paper.tex) · [Report files](report/)
+
+[Original question](https://arxiv.org/abs/1112.2195) · [Bucharest reports](../../../research/bucharest-reports/README.md)
+
+---
 
 Source: Liviu Păunescu, *A convex structure on sofic embeddings* (2011), [arXiv:1112.2195](https://arxiv.org/abs/1112.2195). Field: Analysis / PDE / Operator Algebras.
 
@@ -10,11 +20,11 @@ Text as it appears in the source (copied from the PDF text layer; formulas can b
 
 > Question 2.11. Is a converse of Theorem 2.10 also true?
 
-## Result
+## Earlier result
 
 Answered in modified form in the literature by the same author; the literal converse is not decided. Question 2.11 asks for the converse of Theorem 2.10 (ergodicity of the action alpha(Theta) on the Loeb space implies that [Theta] is an extreme point of Sof(G, P^omega)). L. Paunescu, 'Convex structures revisited', arXiv:1402.5688 (ETDS 2016), Theorem 4.8: [Theta] is an extreme point of Sof(G, E^omega) (isomorphic convex-like structure, Observation 4.9) if and only if the action gamma(Theta) obtained by restricting to the commutant Theta' is ergodic. The author notes that the literal 'if and only if' with alpha(Theta) would need a converse to his Proposition 2.8 and calls such questions hard; whether every extreme point has alpha(Theta) ergodic stays open. No new result here.
 
-## Replay
+## Earlier verification
 
 Run from this folder:
 

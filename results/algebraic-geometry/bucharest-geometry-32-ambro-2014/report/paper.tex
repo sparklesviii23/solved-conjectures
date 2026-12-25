@@ -1,0 +1,40 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Positivity of the global alpha invariant},pdfsubject={Bucharest research questions, report 421}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 421}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 421\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Positivity of the global alpha invariant\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Proposed proof}\par
+\vspace{3pt}
+\textbf{Abstract.} The alpha invariant measures how singular divisors in a fixed class can become before a threshold fails. Passing to a projective resolution makes it possible to control their degrees. This gives a positive lower bound for each fixed pair.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+\textbf{Goal.} In \href{https://arxiv.org/abs/1411.2770}{Ambro, Question 2.11}, pp. 8--9, \(X\) is proper over an algebraically closed field of characteristic zero, \((X,B)\) a log variety with positive minimal log discrepancy, \(L\) a fixed \(\mathbb Q\)-Cartier divisor with some nonempty multiple. Prove a positive lower bound for all \(\operatorname{lct}(X,B;D_n/n)\), \(D_n\in |nL|\). The earlier ledger concerned the anticanonical nef and big case.
+
+\textbf{Proof.} By Chow\textquotesingle s lemma followed by projective resolution and principalization take a smooth projective birational model \(f:Y\to X\) on which \(K_Y+B_Y=f^*(K_X+B)\) and \(\operatorname{Supp}B_Y\) has simple normal crossings. One may first resolve a projective variety dominating \(X\), then resolve the support of the resulting crepant boundary. All coefficients are strictly below one. Set \(S=\operatorname{Supp} B_Y\) reduced, and choose \(0<\delta\le1\) with \(B_Y\le(1-\delta)S\). Negative coefficients cause no difficulty.
+
+Choose \(H\) very ample on \(Y\), \(d=\dim X\ge1\), and \(b=(f^*L\cdot H^{d-1})\). For every \(D_n\) the effective divisor \(T=f^*D_n/n\) has \(H\)-degree \(b\). If \(b=0\), all such divisors are zero and the thresholds are infinite. For \(b>0\), \((Y,T/b)\) is log canonical by the smooth-case degree bound immediately after Question 2.11 in Ambro. Indeed, the multiplicity at any closed point is at most \(b\) by intersecting with \(d-1\) general hyperplanes through it. The usual smooth multiplicity bound for lct follows also by restricting through the point to a general smooth curve and applying inversion of adjunction successively. Hence both \((Y,S)\) and \((Y,T/b)\) are log canonical, and convexity of the discrepancy inequalities gives \[\fitmath{B_Y+\delta T/b \ \le\ (1-\delta)S+\delta T/b.}\] The left boundary is sub-log-canonical, so by crepant pullback \((X,B+\delta D_n/(nb))\) is log canonical. Taking both infima proves \(\gamma\ge\delta/b>0\). Dimension zero is immediate.
+
+\textbf{Check.} The bound uses the degree of the \emph{total} pullback including exceptional divisors. No generation, nefness or projectivity of \(X\) was used. This is a fixed-pair bound with no claim of uniform dependence on dimension and mld alone.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/1411.2770}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-geometry-32-ambro-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-geometry-32-ambro-2014/README.md}{Earlier material}
+
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Log-concavity of the unnormalized partition sums},pdfsubject={Bucharest research questions, report 430}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 430}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 430\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Log-concavity of the unnormalized partition sums\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Proposed proof}\par
+\vspace{3pt}
+\textbf{Abstract.} For each partition of an integer, products of a fixed number of parts contribute to a total. The question compares three consecutive totals. A bound for the corresponding averages, combined with a bound for the number of partitions, gives the required inequality in the large range. Direct computation covers the remaining cases.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+Let \(E(n,j)=\sum_{\lambda\vdash n} e_j(\lambda)\), and let \(p(n)\) count partitions. \href{https://arxiv.org/abs/2408.13346}{Ballantine, Beck and Merca, Conjecture 4} asks for \[\fitmath{E(n,j)^2\ \ge\ E(n-1,j)E(n+1,j)}\] for integers \(j=1,n\ge24\), \(j=2,n\ge18\), and \(j\ge3,n\ge1\).
+
+For \(j\ge n\) the left neighbor is zero. For \(1\le j<n,\ n\ge26\), \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-41-ballantine-2024/report/paper.md}{the proof of Conjecture 5(ii)} gives \[\fitmath{\frac{E(n-1,j)E(n+1,j)}{E(n,j)^2}
+ \le \frac{n^2-1}{n^2}\frac{p(n-1)p(n+1)}{p(n)^2}<1}\] using \href{https://arxiv.org/abs/1310.7982}{DeSalvo and Pak, Log-Concavity of the Partition Function}. For the remaining \(n<26,\ j<n\), the elementary generating function recurrence given there suffices. The small exact run below also checks that the two stated exceptional-column thresholds cannot be lowered by one.
+
+Run \texttt{python3\ -I\ short.py} and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-40-ballantine-2024/report/short.log}{short.log}. The full computational dependency for \(n\ge26\) is listed in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-41-ballantine-2024/report/paper.md}{535}, including the proof of the infinite ranges. The finite run alone would leave the unbounded middle range untreated.
+
+\section*{Sources and evidence}\label{sources-and-evidence}
+
+\href{https://arxiv.org/abs/2408.13346}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-40-ballantine-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-40-ballantine-2024/paper.pdf}{Earlier material}
+
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-40-ballantine-2024/report/short.log}{short.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-40-ballantine-2024/report/short.py}{short.py}
+
+\end{document}

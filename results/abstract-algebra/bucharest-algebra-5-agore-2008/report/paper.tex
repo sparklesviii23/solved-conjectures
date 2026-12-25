@@ -1,0 +1,40 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={An all-characteristic criterion for equivalence of representation categories},pdfsubject={Bucharest research questions, report 401}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 401}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.8pt}\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} BUCHAREST\quad REPORT 401\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright An all-characteristic criterion for equivalence of representation categories\par}
+{\large Pomirleanu Vlad-Andrei}\par
+{\small\sffamily\color{ink} Criterion and reduction}\par
+\vspace{3pt}
+\textbf{Abstract.} Two groups can have equivalent representation categories even when their multiplication tables look different. The proposed test asks whether a suitable part of a matrix algebra recovers the second group algebra. It works in arbitrary characteristic and specifies which structure the equivalence preserves.
+
+\section*{1\quad Question and argument}\label{question-and-argument}
+
+The source\textquotesingle s Problem 3 compares \(E=H\#_\alpha^f G\) with \(D=H^G=\{h:\alpha_x(h)=h\ \forall x\in G\}\). This follows from the preceding definition and the superscript on p. 9. Corollary 2.8 uses all left modules over the group algebra of a fixed field \(k\). The argument uses ordinary \(k\)-linear equivalence in that sense. The same test applies to the index\textquotesingle s variant by replacing \(D\) throughout with \(H\times G\).
+
+Here is a necessary and sufficient condition, including infinite groups and arbitrary characteristic. Form \(A=k[D]\) and \(B=k[H\times G]\) as a vector space, with the multiplication in \(B\) given by \[\fitmath{[h,x][h',y]=[h\alpha_x(h')f(x,y),xy].}\] There must exist a positive integer \(s\), an idempotent \(e\in M_s(A)\) and matrices \(P_i,Q_i\) (finitely many) satisfying \(\sum P_i e Q_i=I_s\), together with a \(k\)-basis \((T_{h,x})\) of \(eM_s(A)e\) satisfying exactly the displayed multiplication rule and \(T_{1,1}=e\). This uses only the input tables and linear algebra. For finite groups one may restrict \(s\le |E|\) by the argument below.
+
+Indeed \(P=A^{1\times s}e\) is a finitely generated projective left \(A\)-module with \(\operatorname{End}_A(P)^{op}=eM_s(A)e\). Fullness of \(e\) is equivalent to the free row module being a direct summand of a finite sum of copies of \(P\), by factoring its identity through projections to \(P\). Thus \(P\) is a generator. The basis gives a ring isomorphism \(B\simeq\operatorname{End}_A(P)^{op}\), giving the equivalence by the progenerator form of Morita\textquotesingle s theorem. Conversely an equivalence sends the regular left \(B\)-module to a compact projective generator \(P\), hence to a summand of a finite rank free module (split a free cover and use compactness). Recover the idempotent and bases by the same identifications. For a plain category equivalence additivity is automatic by biproducts, so require instead a unital ring isomorphism \(B\cong eM_s(A)e\) without \(k\)-linearity.
+
+When \(A,B\) are finite dimensional, write \(P\) as a sum of indecomposable projectives. Each is a summand of \(A\) by Krull--Schmidt. The summand projections in \(\operatorname{End}_A(P)\) are linearly independent so there are at most \(\dim_k B\) summands. This proves the claimed finite bound. Over a finite field the resulting procedure terminates by enumeration. The test extends the archived semisimple criterion to modular characteristic. It does not assert a tensor equivalence or provide a finite search for arbitrary infinite groups.
+
+Source: \href{https://arxiv.org/abs/0805.4077}{ALGEBRA-5}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+
+\par\smallskip{\small\textbf{Sources and evidence.}}\enspace \href{https://arxiv.org/abs/0805.4077}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/README.md}{Earlier material}
+
+\end{document}

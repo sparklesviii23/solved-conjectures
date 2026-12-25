@@ -1,6 +1,16 @@
 # B-MOT-4: Conjecture 4
 
-**Status: PARTIAL**
+## Overshoot above the proposed stable value
+
+**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+
+The proposed stable index is the last one accounted for by the power of one. Just below the predicted transition, powers of two can still produce much later indices. A lower bound on this excess explains why stabilization cannot begin too early.
+
+[Paper (PDF)](report/paper.pdf) · [Read online](report/paper.md) · [LaTeX source](report/paper.tex) · [Report files](report/)
+
+[Original question](https://arxiv.org/abs/2501.03754) · [Bucharest reports](../../../research/bucharest-reports/README.md)
+
+---
 
 Source: Mircea Merca, Ken Ono, Wei-Lun Tsai, *Do perfect powers repel partition numbers?* (2025), [arXiv:2501.03754](https://arxiv.org/abs/2501.03754). Field: Number Theory & Combinatorics.
 
@@ -10,11 +20,11 @@ Text as it appears in the source (copied from the PDF text layer; formulas can b
 
 > For each non-negative integer d, there is a positive integer N_d such that for k ≥ N_d we have M_k(d) = L(d).
 
-## Result
+## Earlier result
 
 Definitions as in the source: Delta_k(n) = min over integers m of |p(n) - m^k|; M_k(d) = the largest n with Delta_k(n) <= d; L(d) = the largest n with p(n) - 1 <= d. Statements 3 and 4 are proved equivalent to each other and to the finiteness of K(d) = {k : some p(n) > d+1 lies within d of some m^k, m >= 2}; any eventual value must be L(d), and the least admissible N_d is 1 + max K(d); unconditionally N_d >= floor(log2(d+1)) + 2, and N_d = O(log d) under an explicit uniform hypothesis. Restricted to n <= 10^5, the least N_d is computed exactly for all d < 10^60 (matching the source's Table 4). Open: finiteness of K(d) for any d, even d = 0.
 
-## Replay
+## Earlier verification
 
 Run from this folder:
 
