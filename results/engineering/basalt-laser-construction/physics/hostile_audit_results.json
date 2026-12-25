@@ -1,0 +1,56 @@
+{
+  "attack1": {
+    "attack": "Dust thermal runaway on 100 kW protective window",
+    "window_irradiance_kW_cm2": 5.092958178940651,
+    "speck_10um_burn_time_ms": 0.7502862455043859,
+    "verdict": "PARTIAL_KILL_MITIGATED",
+    "mitigation": "Mandatory positive-pressure N2 cross-jet air curtain + quick-swap sacrificial quartz cassette (included in CAD) + recessed optics."
+  },
+  "attack2": {
+    "naive_3mm_1m_kerf_Dmax_m": 0.2745080959447392,
+    "naive_3mm_full_kerf_status": "KILLED at M^2=25 (clips at 0.275 m << 1.0 m)",
+    "hybrid_12cm_starter_kerf_status": "SURVIVES (5 mm kerf D_max=0.763 m >> 0.12 m)",
+    "spallation_dwell_ms": 13.533333333333333,
+    "I_spall_optimal_kW_cm2": 0.7506863368541009,
+    "I_melt_glaze_kW_cm2": 2.2145246937195973,
+    "spallation_warning": "Focused stationary 20 kW on 5 mm spot gives 102 kW/cm^2 >> 2.2 kW/cm^2 melt onset -> MUST fast-scan/wobble at ~1-2 m/s or defocus to stay in clean spallation regime!",
+    "overburden_clamping": {
+      "H=5m": {
+        "sigma_v_MPa": 0.142245,
+        "sigma_h_MPa": 0.047415000000000006,
+        "extra_wedge_force_kN": 47.415000000000006
+      },
+      "H=20m": {
+        "sigma_v_MPa": 0.56898,
+        "sigma_h_MPa": 0.18966000000000002,
+        "extra_wedge_force_kN": 189.66000000000003
+      },
+      "H=100m": {
+        "sigma_v_MPa": 2.8449,
+        "sigma_h_MPa": 0.9483,
+        "extra_wedge_force_kN": 948.3000000000001
+      }
+    },
+    "overburden_verdict": "Open-top Kailasa trench / shallow cliff (H <= 20 m): clamping <= 0.19 MPa (<=190 kN, manageable). Deep tunnel (H >= 100 m): clamping ~1 MPa (~1000 kN) + roof-fall hazard -> requires deep mining bolting!"
+  },
+  "attack3": {
+    "max_safe_final_cooldown_rate_K_hr": 3.7533038112522683,
+    "final_cooldown_time_from_680C_hr": 175.84507761437908,
+    "vesiculation_hazard": "Above 1350 C basalt Fe2O3 reduces to Fe3O4 + O2 bubbles + adsorbed H2O boils -> MUST pre-dry crushed basalt powder at 300 C and cap melt pool <= 1300 C.",
+    "seismic_0p4g_net_tensile_MPa": 1.1436498,
+    "seismic_verdict": "Monolithic basalt survives static compression (200+ MPa) and modest 0.4g bending (~1.1 MPa < 14 MPa intact), BUT any single brittle microcrack has zero ductility -> MUST use compression arches/domes OR lay continuous basalt-fiber rebar between printed courses!"
+  },
+  "attack4": {
+    "kirchhoff_rough_300um_at_1p27THz": 1.4523575798025992e-56,
+    "kirchhoff_smooth_30um_at_0p50THz": 0.8193152545471398,
+    "killed_claim": "BNA 1.27 THz scanning of rough spalled quarry cuts (sigma_h >= 0.3 mm) is KILLED (attenuation ~ 1e-55!).",
+    "killed_claim_2": "BNA THz scanning directly inside an 800-1200 C melt pool is KILLED (hot-rock horizon < 2 mm).",
+    "killed_claim_3": "BNA THz cannot map 1-meter deep cliff faults (max horizon = 10-14 mm at 0.3-0.5 THz in dry smooth basalt).",
+    "surviving_role": "SURVIVES & EXCELS as a smooth-layer NDT scanner (sigma_h <= 40 um, T <= 300 C) behind the annealing hood for 3D-printed petrurgic basalt (detecting 50 um delamination cracks at 3-14 mm depth with SNR ~ 170, plus crystal-vs-glass phase verification). Pair with 1-3 GHz GPR for meter-deep mountain faults!"
+  },
+  "attack5": {
+    "attack": "520 kN (53 ton) hydraulic wedge force vs industrial robot wrist limit (~15 kN)",
+    "naive_push_wedge_status": "KILLED if the robot arm tries to push the wedge against the rock!",
+    "mandatory_cad_fix": "Use an OPPOSED TWIN-FEATHER INTERNAL HYDRAULIC SPLITTER (standard Darda quarry splitter principle): cylinder pulls central wedge BETWEEN two opposed feathers seated inside the 5 mm x 120 mm kerf. 100% of the 520 kN splitting force reacts internally between the two slot walls -> net reaction force on the robot wrist = ~0 kN (only holds 30-50 kg cylinder weight)!"
+  }
+}

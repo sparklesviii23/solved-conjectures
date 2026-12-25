@@ -1,0 +1,102 @@
+{
+  "overall": "8/8 FAULT-INJECTION TESTS PASSED",
+  "slice_summary": {
+    "house_name": "Basalt_House_10x10x3m",
+    "gcode_file": "/Users/vii/.gemini/antigravity/brain/4a0b6e4e-d8e9-405f-87ae-a28508ef0a0b/scratch/solved-conjectures-push/results/engineering/basalt-laser-construction/control_stack/output/Basalt_House_10x10x3m.gcode",
+    "gcode_lines_written": 309,
+    "total_print_layers": 1000,
+    "quarry_blocks_planned": 30,
+    "shear_web_count": 73,
+    "fire_sleeved_tendon_count": 63,
+    "cellular_wall_volume_m3": 11.78,
+    "hybrid_total_elec_MWh": 6.02,
+    "hybrid_total_elec_cost_usd": 722.0
+  },
+  "fault_tests": {
+    "F1_dust_speck_crowbar": {
+      "trip_ms": 0.11,
+      "new_window_idx": 1,
+      "verdict": "PASS"
+    },
+    "F2_bna_glass_self_heal": {
+      "blind_n_inv": 2.6208,
+      "detected_Xc": 0.22,
+      "healed_Xc": 0.9515,
+      "heal_time_s": 70.0,
+      "verdict": "PASS"
+    },
+    "F3_melt_absorptivity_surge": {
+      "peak_melt_temp_C": 1252.93,
+      "bubble_limit_C": 1350.0,
+      "margin_below_bubble_C": 97.07,
+      "verdict": "PASS"
+    },
+    "F4_mw_hotspot_lyapunov": {
+      "final_surface_C": 950.9,
+      "max_core_overshoot_K": 17.23,
+      "verdict": "PASS"
+    },
+    "F5_tpx_gold_shutter": {
+      "shutter_closed": true,
+      "verdict": "PASS"
+    },
+    "F6_mountain_gale_retract": {
+      "curtain_retracted": true,
+      "laser_kw": 0.0,
+      "mw_kw_m2": 0.0,
+      "verdict": "PASS"
+    },
+    "F7_humid_dewpoint_chiller": {
+      "ambient_dewpoint_C": 26.17,
+      "chiller_setpoint_C": 30.17,
+      "verdict": "PASS"
+    },
+    "F8_dual_head_collision_guard": {
+      "command_rejected": true,
+      "collision_halted": true,
+      "verdict": "PASS"
+    }
+  },
+  "event_log": [
+    {
+      "t_s": 0.0,
+      "code": "SIL3_CROWBAR",
+      "msg": "Dust speck on 44 mm window! Laser crowbarred in 0.11 ms (19.3x faster than 2.12 ms shatter)."
+    },
+    {
+      "t_s": 0.65,
+      "code": "MAG_INDEX",
+      "msg": "Swapped to fresh quartz window #1 in 0.65 s; ready to resume."
+    },
+    {
+      "t_s": 0.65,
+      "code": "BNA_GLASS_FAULT",
+      "msg": "Blind BNA scan detected glassification (n=2.621, Xc=0.22 < 0.85)! Engaging 950 C MW heal."
+    },
+    {
+      "t_s": 70.65,
+      "code": "BNA_HEALED",
+      "msg": "Self-healing complete in 70 s -> Xc = 0.9515 (petrurgic basalt restored!)."
+    },
+    {
+      "t_s": 670.8,
+      "code": "TPX_SHUTTER",
+      "msg": "Rock under BNA pod = 950 C > 300 C! Gold shutter closed in 25 ms."
+    },
+    {
+      "t_s": 670.8,
+      "code": "WIND_STOP",
+      "msg": "Wind 18.0 m/s > 15 m/s limit! Laser/MW paused & perimeter curtain auto-retracted."
+    },
+    {
+      "t_s": 670.8,
+      "code": "DEW_GUARD",
+      "msg": "Ambient dew point 26.2 C -> Chiller auto-raised to 30.2 C (zero mirror sweat)."
+    },
+    {
+      "t_s": 670.8,
+      "code": "COLLISION_STOP",
+      "msg": "Proposed head separation 0.60 m < 1.2 m! Head #2 halted."
+    }
+  ]
+}

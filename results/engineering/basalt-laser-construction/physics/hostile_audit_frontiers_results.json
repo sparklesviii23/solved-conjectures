@@ -1,0 +1,56 @@
+{
+  "H1_frontier1_inverted_mw_core": {
+    "claim": "2-color surface pyrometer + Lyapunov gain K_p prevents 2.45 GHz microwave runaway globally",
+    "verdict": "PARTIAL KILL at high MW ramp (>80 kW/m^2)! Surface pyrometer is BLIND to subsurface core melt!",
+    "core_overshoot_at_400kWm2_K": 523.3,
+    "core_overshoot_at_80kWm2_K": 104.7,
+    "max_safe_mw_flux_for_dT_under_50K_kW_m2": 38.2,
+    "mandatory_fix": "Cap 2.45 GHz microwave flux <= 38 kW/m^2 (keeps core-to-surface overshoot <= 50 K) OR pair surface pyrometer with microwave radiometry / BNA THz permittivity core-temp readout!"
+  },
+  "H2_frontier2_thin_bead_glass": {
+    "claim": "Universal Phase Diagram shows 50.2% Golden Window with zero glassification up to h = 60 W/m^2K",
+    "verdict": "PARTIAL KILL (Valid for 35 mm bulk slab, FALSE for exposed 3 mm single bead!)",
+    "radiative_h_at_1050C_W_m2K": 446.6,
+    "exposed_3mm_bead_cryst_window_time_s": 9.0,
+    "required_avrami_time_s": 118.6,
+    "reality": "An exposed 3 mm bead radiates at 446 W/m^2K and quenches through 1150->750 C in 9.0 s -> 100% brittle glass unless immediately reheated/blanketed (which is why our BNA self-healing + ceramic blankets are non-optional!)."
+  },
+  "H3_frontier3_natural_joints": {
+    "claim": "Negative T-stress (T < 0) guarantees straight vertical rock splits",
+    "verdict": "LIMIT FOUND (Holds in intact basalt; DEFEATED by weak pre-existing joints with G_joint/G_intact < 0.25!)",
+    "G_intact_J_m2": 76.8,
+    "G_weathered_joint_J_m2": 10.0,
+    "he_hutchinson_ratio": 0.13,
+    "he_hutchinson_deflection_threshold": 0.25,
+    "reality": "T < 0 stops spontaneous curving in solid rock, NOT deflection into a pre-existing crack. That's why our 2.5 GHz GPR must map natural joints FIRST so the robot aligns its kerfs WITH the mountain's natural joint grid!"
+  },
+  "H4_frontier4_index_uncertainty": {
+    "claim": "BNA inverse scattering achieves 8-13 um crack depth accuracy (0.062 um CRLB)",
+    "verdict": "PARTIAL KILL if n is assumed fixed (error jumps 30x to 240 um if rock is glassy!); FIXED by self-calibrating n from surface Fresnel amplitude!",
+    "depth_error_if_n_wrong_by_8pct_um": 239.6,
+    "mandatory_fix": "Always invert surface refractive index n_surf from the FIRST Fresnel surface echo BEFORE converting round-trip time-of-flight to depth, and use iterative Schur layer-peeling to remove Fabry-Perot ghost echoes."
+  },
+  "H5_frontier5_shallow_lip_crushing": {
+    "claim": "Tier 5 (25 mm shallow entry lip + thermal pre-score) cuts carving energy to 0.85 MWh ($102)",
+    "verdict": "KILLED at 1,000 kN (363.6 MPa crushes the 220 MPa basalt lip, FoS = 0.61!)",
+    "lip_bearing_stress_25mm_MPa": 363.6,
+    "basalt_UCS_MPa": 220.0,
+    "lip_crushing_FoS": 0.6,
+    "true_minimum_kerf_depth_for_1000kN_FoS2_mm": 82.6,
+    "reality": "Tier 5 only works for light splitting (<= 300 kN on soft/pre-cracked stone). For full 1,000 kN mountain quarrying, an 85-120 mm starter kerf (Tier 4, $350-$468) is the TRUE mechanical floor!"
+  },
+  "H6_frontier6_lunar_foaming_and_neutral_dust": {
+    "claim": "Lunar vacuum microwave+laser sintering + EDRS dust shield yields 220 MPa domes with zero air",
+    "verdict": "MAJOR CONSTRAINTS FOUND (Vacuum outgassing foams lunar basalt to 35-60 MPa; neutral dust ignores EDRS!)",
+    "expected_vacuum_sintered_porosity_pct": [
+      30,
+      50
+    ],
+    "degraded_compressive_strength_MPa": [
+      35,
+      60
+    ],
+    "neutral_dust_coulomb_force_N": 0.0,
+    "mandatory_fix": "(1) Pre-bake lunar regolith at 600-800 C in vacuum BEFORE melting to gently outgas implanted solar-wind H2/He (cuts foaming >80%!); (2) Pair EDRS with a sacrificial mechanical/optical roller-film strip (like camera film!) to catch uncharged neutral dust."
+  }
+}

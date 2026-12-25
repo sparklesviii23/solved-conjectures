@@ -98,6 +98,7 @@ To keep repository clones lightweight while preserving complete auditability, do
 
 ## 6. Physics & Inverse-Problem Identifiability Packages
 
+- [`basalt-laser-construction`](basalt-laser-construction/README.md) — Hybrid laser–microwave–terahertz monolithic volcanic-basalt excavation and 3D printing (`RockHead-4B`, `RockPlatform-16`, `RockSky-40` Rev 2): plain-English & full technical monograph (`paper.pdf`), 5-round hostile physics audits, 480 V circuits & SIL-3 interlocks, 1,000-layer house slicer + 8/8 fault-injection stack, 67 machine-checked Lean 4 theorems, and 0-collision 1:1 OpenCASCADE STEP CAD.
 - [`beamforming-potdc-convexity`](beamforming-potdc-convexity/README.md) — Convexity conjecture for the POTDC beamforming algorithm: exact counterexamples, unbounded loss from the usual start, and a safe rank-one case.
 - [`silent-seamounts`](silent-seamounts/README.md) — Internal tides: proof that a round seamount on a rotating Earth can make exactly no internal tide for all tidal ellipses, a size limit, an explicit radius, and extensions to other models.
 - [`iceberg-one-way`](iceberg-one-way/README.md) — Floating bodies: proof that a uniform convex body with one stable and one unstable floating position exists for each relative density except 1/2, an explicit polyhedron for ice in sea water, and partial results for floating logs (the general question about convex logs stays open).
