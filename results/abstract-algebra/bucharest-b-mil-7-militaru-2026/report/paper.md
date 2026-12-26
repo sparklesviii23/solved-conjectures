@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 419 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/report) · Proposed proof
 
-**Abstract.** A group can be encoded as the full symmetry group of a solution of the Yang–Baxter equation. Within the family constructed here, the least size for a finite group depends on its order and how many generators it needs. For an infinite group, its own cardinality suffices.
+## Abstract
+
+A family of set-theoretic Yang–Baxter solutions realizes every group as a full automorphism group. For a finite group $G$ with minimum generator number $d$, the proposed minimum within the family is $1+|G|(6+d)+(d+1)(d+8)/2$. For infinite $G$ the minimum is $|G|$. The lower bound allows nonregular transitive presentations. The unrestricted minimization over all finite solutions is a different question.
+
+## Introduction
+
+### The problem
+
+A group can be encoded as the full symmetry group of a solution of the Yang–Baxter equation. Within the family constructed here, the least size for a finite group depends on its order and how many generators it needs. For an infinite group, its own cardinality suffices.
+
+### Method
+
+A generating tuple labels the data needed to recover the group action. The minimization requires a lower bound for all presentations in the family, including transitive actions with stabilizers.
 
 ## Problem and result
 
-[Militaru, *Every group is the automorphism group of a set-theoretic solution of the Yang–Baxter equation*, Section 3](https://arxiv.org/pdf/2610.39228) asks for other universal and finitely universal families, and how to find a smallest solution in such a family realizing a given group. No invertibility condition is imposed. The report gives one family and prove its exact minimum **including nonregular transitive presentations**.
+[Militaru, *Every group is the automorphism group of a set-theoretic solution of the Yang–Baxter equation*, Section 3](https://arxiv.org/pdf/2610.39228) asks for other universal and finitely universal families, and how to find a smallest solution in such a family realizing a given group. No invertibility condition is imposed. This paper gives one family and prove its exact minimum **including nonregular transitive presentations**.
 
 Let $d(G)$ be the minimum number of group generators, zero for the trivial group. The family below has minimum size
 \[
@@ -67,10 +79,12 @@ If $k=1$ the result follows from $d\ge D$. If $k\ge2$ then
 \]
 On the other hand $m\ge2^D$ by a minimal generating tuple, since each step at least doubles the order of the generated subgroup. For every $D\ge0$, $h(D)\le7\cdot2^D$. Check $D=0,1$ directly and use $h(D+1)\le2h(D)$ for $D\ge1$. Consequently the extra point cost dominates even the entire cost $h(D)$ of the colors in the regular presentation. This proves the claimed minimum, achieved by the right translations of a smallest generating set. The one-element set $U$ with just the identity color handles $G=1$.
 
-## Checks and boundaries
+## Verification and scope
 
-The earlier [meet construction](background-419-research.md) used a separate long chain for every labeled edge, then enumerated all orders up to the resulting size. Here labels are shared. A potential failure of the minimality argument was that a larger $U$ could allow a shorter list. Inequality (1) controls exactly that tradeoff. To check a claimed minimum for a concrete group one can list a generating tuple, enumerate all shorter tuples and compute closures by repeated table products, then substitute $D$ in the formula. For $G=C_2\times C_2$ no singleton generates, two distinct nonidentity elements do, and the formula gives $1+4(8)+15=48$. The formula concerns this specified family only. Optimizing over all meet-semilattices, without the indicated presentation, is a different next test.
+The earlier [meet construction](background-419-research.md) used a separate long chain for every labeled edge, then enumerated all orders up to the resulting size. Here labels are shared. A potential failure of the minimality argument was that a larger $U$ could allow a shorter list. Inequality (1) controls exactly that tradeoff. To check a claimed minimum for a concrete group one can list a generating tuple, enumerate all shorter tuples and compute closures by repeated table products, then substitute $D$ in the formula. For $G=C_2\times C_2$ no singleton generates, two distinct nonidentity elements do, and the formula gives $1+4(8)+15=48$. The formula concerns this specified family only. Optimizing over all meet-semilattices, without the indicated presentation, is a separate problem.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2610.39228) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Gigel Militaru, *Every group is the automorphism group of a set-theoretic solution of the Yang-Baxter equation* (2026), [arXiv:2610.39228](https://arxiv.org/abs/2610.39228).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

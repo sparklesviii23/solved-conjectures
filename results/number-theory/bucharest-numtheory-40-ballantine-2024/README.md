@@ -2,7 +2,7 @@
 
 ## Log-concavity of the unnormalized partition sums
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 For each partition of an integer, products of a fixed number of parts contribute to a total. The question compares three consecutive totals. A bound for the corresponding averages, combined with a bound for the number of partitions, gives the required inequality in the large range. Direct computation covers the remaining cases.
 

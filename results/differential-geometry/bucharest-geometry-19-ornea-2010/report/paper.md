@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 530 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-19-ornea-2010/report) · Partial result
 
-**Abstract.** The proposed classification of compact locally conformally Kähler nilmanifolds must allow metrics that are not invariant under translations. A restriction on the Lee direction survives without invariance. The argument does not yet force the proposed Heisenberg covering in every case.
+## Abstract
 
-## Question and argument
+Let $V$ be the real span of the real parts of closed holomorphic one-forms on a compact strict locally conformally Kähler manifold $M$. The action of a finite group of biholomorphisms on $H^1(M,\mathbb R)/V$ has a nonzero fixed vector. In particular twice the complex dimension of the space of closed holomorphic one-forms is at most $b_1(M)-1$. This restriction applies without translation invariance and leaves the proposed covering classification open.
+
+## Introduction
+
+### The problem
+
+The proposed classification of compact locally conformally Kähler nilmanifolds must allow metrics that are not invariant under translations. A restriction on the Lee direction survives without invariance. The argument does not yet force the proposed Heisenberg covering in every case.
+
+### Method
+
+An invariant metric is unavailable in the general question. Passing to cohomology permits averaging under a finite group. The point that requires proof is that the averaged Lee class remains nonzero after quotienting by the real parts of holomorphic forms.
+
+## The fixed subspace
 
 **Scope.** In [Ornea–Verbitsky, Conjecture 2](https://arxiv.org/abs/1002.3473), Remark 1.2 explicitly excludes globally conformally Kähler examples. The intended smooth conclusion is a finite cover by a compact Heisenberg nilmanifold times a circle. The earlier GEOMETRY-19 notes prove it for invariant complex structures, surfaces, structures with potential and certain circle actions. They also explain why the smooth and holomorphic product statements differ.
 
@@ -20,6 +32,8 @@ On $\Gamma\backslash G$ this is an explicit test on the real abelianization of t
 
 **Gap.** Vanishing of twisted de Rham cohomology only yields a twisted primitive, not a twisted $dd^c$ potential. The positivity obstruction does not yield a Lee-period circle or the Heisenberg bracket for arbitrary non-invariant complex structures in higher dimensions.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1002.3473) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Liviu Ornea, Misha Verbitsky, *A report on locally conformally Kähler manifolds* (2010), [arXiv:1002.3473](https://arxiv.org/abs/1002.3473).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

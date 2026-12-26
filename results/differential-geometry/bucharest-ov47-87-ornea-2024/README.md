@@ -2,7 +2,7 @@
 
 ## A complete hyperbolic strict LCK quotient and the compact surface obstruction
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result under specified hypotheses**
+**Pomirleanu Vlad-Andrei** · **Partial result under specified hypotheses**
 
 A complete hyperbolic quotient gives a strictly locally conformally Kähler metric with negative sectional curvature in every complex dimension from two onward. These examples are noncompact. The compact surface case has a separate obstruction, and the higher-dimensional compact question remains open.
 

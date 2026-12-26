@@ -2,7 +2,7 @@
 
 ## Every regular holomorphic line foliation has a compact leaf
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A holomorphic line foliation decomposes a manifold into complex curves. A tangency condition singles out an invariant set where a fixed-point argument can be applied. This produces a compact leaf for the regular foliations considered here.
 

@@ -2,7 +2,7 @@
 
 ## The maximal Lorentz sequence norm constant by a scalar root with certified relative error
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Averaging the first few entries of a sequence changes its weighted size. The question asks for the largest possible amplification. In one range the answer is the usual conjugate exponent. In the remaining range a scalar equation gives the constant with a controlled relative error.
 

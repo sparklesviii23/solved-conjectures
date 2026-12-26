@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 476 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/report) · Proposed proof
 
-**Abstract.** Kodaira dimension measures the growth of spaces of canonical forms. The proposed argument shows why it stays constant in a smooth real family of compact Vaisman manifolds even when the metrics are chosen separately. It makes explicit where a recent theorem on logarithmic plurigenera is needed.
+## Abstract
 
-## Question and argument
+Let $M_t$ be a smooth family of compact Vaisman manifolds with real parameter $t$. The proposed proof of constancy of the Kodaira dimension uses a common differentiable description and a finite-dimensional perturbation argument. The reduction to logarithmic plurigenera invokes the cited theorem of Hu and Liu. No continuous family of Vaisman metrics is assumed.
+
+## Introduction
+
+### The problem
+
+Kodaira dimension measures the growth of spaces of canonical forms. The proposed argument shows why it stays constant in a smooth real family of compact Vaisman manifolds even when the metrics are chosen separately. It makes explicit where a recent theorem on logarithmic plurigenera is needed.
+
+### Method
+
+The family is smooth over a real parameter, while the invariance theorem used in the proof is formulated over a complex base. A local deformation argument connects these settings. Constancy along the full real parameter then follows from local constancy.
+
+## Statement of the problem
 
 [Ornea–Verbitsky, Conjecture 6.4](https://arxiv.org/pdf/2301.01077) concerns a smooth family of compact Vaisman complex manifolds parametrized by $\mathbb R$. The argument shows that $\kappa$ is constant. **No continuous choice of Vaisman metrics is assumed.** The argument uses as an external theorem [Z. Hu and K. Liu, Theorem 1.1, p. 1](https://arxiv.org/pdf/2611.34933), a recent preprint asserting invariance of log plurigenera over a connected complex base for a proper holomorphic submersion with connected compact Kähler fibers and relative SNC boundary with coefficients in $[0,1]$. The proof below depends on that result, whose proof is not certified here. The other major geometric input is algebraicity of the central rank-one Vaisman cone.
 
@@ -91,8 +103,10 @@ by separating positive and negative discrepancies, with $B,F\ge0$ disjoint in co
 
 For surfaces use [Iitaka, *Deformations of compact complex surfaces II*, p. 247](https://doi.org/10.2969/jmsj/02220247), passing from nearby complex structures to the reduced Kuranishi germ and then to holomorphic discs as above. Curves have constant genus. If zero Lee forms are admitted in the definition, Kähler fibers form a separate case by the odd first Betti number of compact strict Vaisman manifolds and the even one of compact Kähler manifolds. Then use Kähler stability in the Kuranishi family and Hu–Liu with empty boundary. Local constancy proves constancy on $\mathbb R$.
 
-**Replay and boundary of the proof.** Check the determinant count in §2 by mapping each nilpotent tower to its principal part and by the contour lower bound. Check the transfer on a disconnected cyclic closure using the power $d$ in §4. Simply applying a complex deformation theorem to the given smooth real path, or assuming that the Zariski closure is fixed, would leave a gap. The next independent check is the cited preprint's log-plurigenus theorem in the projective SNC setting. This argument claims constancy of $\kappa$, not of every $P_k(M_t)$.
+**Scope of the proof.** Check the determinant count in §2 by mapping each nilpotent tower to its principal part and by the contour lower bound. Check the transfer on a disconnected cyclic closure using the power $d$ in §4. Simply applying a complex deformation theorem to the given smooth real path, or assuming that the Zariski closure is fixed, would leave a gap. The next independent check is the cited preprint's log-plurigenus theorem in the projective SNC setting. This argument claims constancy of $\kappa$, not of every $P_k(M_t)$.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2301.01077) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Holomorphic tensors on Vaisman manifolds* (2023), [arXiv:2301.01077](https://arxiv.org/abs/2301.01077).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Oleinik bounds for the Ignat–Ignat nonlocal convection model},pdfsubject={Bucharest research questions, report 481}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 481}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Oleinik bounds for the Ignat–Ignat nonlocal convection model},pdfsubject={Bucharest problem 481}}
+\title{Oleinik bounds for the Ignat–Ignat nonlocal convection model}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-4-ignat-2016/report}{Bucharest problem 481, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 481\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Oleinik bounds for the Ignat–Ignat nonlocal convection model\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A nonlocal flow can retain jumps, so a pointwise upper bound on the derivative may fail. A bound on differences between nearby values survives. It separates a term proportional to the distance between the points from an exponentially decaying error.
+\maketitle
+\begin{abstract}
+For the nonlocal convection equation of Ignat and Ignat, jumps in the solution rule out a general pointwise upper bound on the spatial derivative. Under the stated kernel and data bounds the proposed replacement controls a spatial increment of length \(h\) by \(C|h|/(1+t)+C\exp(-ct)\). The estimate separates the contribution of the large-scale profile from the part that retains the initial discontinuity.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Quantifiers and result}\label{quantifiers-and-result}
+\section{Introduction}
+\subsection{The problem}
+A nonlocal flow can retain jumps, so a pointwise upper bound on the derivative may fail. A bound on differences between nearby values survives. It separates a term proportional to the distance between the points from an exponentially decaying error.
+
+\subsection{Method}
+A bound proportional to the spatial increment alone would imply continuity at each positive time. The linear part of the evolution retains a decaying copy of the initial data. This accounts for a term independent of the increment.
+
+\section{Quantifiers and result}\label{quantifiers-and-result}
 
 The \href{https://arxiv.org/pdf/1609.03800}{question on p. 3 of Ignat and Ignat} asks for analogues, local or nonlocal, of the Burgers upper derivative bound. Take equation (1.3) on \(\mathbb R\), \[\fitmath{u_t=K*u-u+N(u),\qquad
  N(u)=G*u^2/4+u(G*u)/2,\qquad u(0)=\phi.}\] Throughout \(K\in L^1\) is even, nonnegative, of mass one, \(G\) is odd with \(|G|\le C_G K\), and \(\phi\in L^1\cap L^\infty\) with \(m=\|\phi\|_\infty,\ C_Gm<1\). Signs of both the data and the restriction of \(G\) to the positive half-line are arbitrary. No moment or regularity hypotheses are needed for the following answer.
@@ -41,11 +58,11 @@ The \href{https://arxiv.org/pdf/1609.03800}{question on p. 3 of Ignat and Ignat}
 
 The argument proves a little more about the coefficient in (2). All constants below may change from line to line. Write \(\Delta_z u(x)=u(x+z)-u(x)\).
 
-\section*{2\quad Jumps}\label{jumps}
+\section{Jumps}\label{jumps}
 
 Use the global existence and norm bounds of \href{https://arxiv.org/pdf/1609.03800}{Theorem 1.1}. The equation is an ODE in \(L^1\cap L^\infty\) with a locally Lipschitz polynomial right hand side. In \[\fitmath{u_t=f-au,\qquad f=K*u+G*u^2/4,\quad a=1-G*u/2,}\] both \(f,a\) are continuous in space by continuity of kernel translations in \(L^1\). The variation of constants formula shows that any initial one-sided jump persists with its initial size times \(\exp(-\int_0^t a(s,x)\,ds)\). For instance take a positive multiple of \(1_{[0,1]}\). The upward jump has size at least \(m e^{-(1+C_Gm/2)t}\). This rules out a distributional upper derivative bound and any increment estimate with right side continuous at \(h=0\) and vanishing there. The phenomenon also rules out a bound uniform over smooth approximations with the same norm bounds, by continuous dependence in \(L^1\) on bounded time intervals. Thus an error independent of \(h\) in (1) is necessary.
 
-\section*{3\quad Basic estimates and a frequency split}\label{basic-estimates-and-a-frequency-split}
+\section{Basic estimates and a frequency split}\label{basic-estimates-and-a-frequency-split}
 
 Put \(D^2=I-K*\) with nonnegative square root \(D\) on \(L^2\), and set \(E_j=\|D^j u\|_2^2,\ U=\|u\|_\infty\). Let \(d(\xi)=1-\widehat K(\xi)\), with Fourier phase \(e^{-ix\xi}\). It is bounded below by \(c\min(\xi^2,1)\). Near zero use the second moment on any bounded interval where it is positive and \(1-\cos s\ge c s^2\) for \(|s|\le1\); away from zero use strict positivity for a probability density and the Riemann--Lebesgue lemma.
 
@@ -59,7 +76,7 @@ Fix a smooth real even frequency cutoff equal to one near zero and supported in 
 By the one-dimensional Sobolev inequality, \[\fitmath{\|Pu\|_\infty^2\le C\|u\|_2\|Du\|_2.}\] Consequently \(\int_R^{2R}\|Pu\|_\infty^2\le C\) for \(R\ge1\) by (3) and Cauchy--Schwarz. On the same interval Duhamel and (4) give \[\fitmath{\|Qu(t)\|_\infty\le C e^{-\nu(t-R)}m+
         C\int_R^t e^{-\nu(t-s)}U(s)^2\,ds .}\] Take \(L^2\) in time and use Young\textquotesingle s inequality. Since \(\sup_{s\ge R}U(s)\to0\), the term involving \(U^2\) is absorbed into the left of the estimate for \(\|U\|_{L^2(R,2R)}\) once \(R\) is large. Thus \[\fitmath{\int_R^{2R} U^2\le C\qquad(R\ge1).            }\tag{5}\]
 
-\section*{4\quad Two levels of spatial energy}\label{two-levels-of-spatial-energy}
+\section{Two levels of spatial energy}\label{two-levels-of-spatial-energy}
 
 Use the notation \[\fitmath{\Gamma(x)=\int K(z)|\Delta_z u(x)|^2\,dz.}\] Then \(\|\Gamma\|_1=2 E_1\) and \[\fitmath{\iint K(z)K(w)\|\Delta_z\Delta_w u\|_2^2\,dz\,dw=4 E_2}\] by Plancherel. A useful interpolation estimate is \[\fitmath{\|\Gamma\|_2\le C U\|D^2u\|_2.              }\tag{6}\] For its proof write \(\int\Gamma^2=\iint K(z)\Gamma(x)(\Delta_z u(x))^2\,dx\,dz\) and transfer one difference by translation. This gives \[\fitmath{2\int u\Gamma D^2u+
   \iint K(z)u(x)[\Gamma(x-z)-\Gamma(x)]\Delta_z u(x-z)\,dx\,dz .}\] In the second integral expand the bracket as \[\fitmath{\int K(w)\,[\Delta_wu(x-z)+\Delta_wu(x)]\,
@@ -72,13 +89,13 @@ Taking scalar products with \(D^2u,D^4u\), respectively, and using (7) gives \[\
                                       \qquad j=0,1,2.                }\tag{9}\] In particular \[\fitmath{\|Pu\|_\infty\le C(1+t)^{-1/2},\qquad
        \|\partial_x Pu\|_\infty\le C(1+t)^{-1}                      }\tag{10}\] by the low-frequency multiplier bounds and the same Sobolev inequality.
 
-\section*{5\quad Recovering increments of the original solution}\label{recovering-increments-of-the-original-solution}
+\section{Recovering increments of the original solution}\label{recovering-increments-of-the-original-solution}
 
 For \(F(t)=\|Qu(t)\|_\infty\) on \(t\ge T_0\) the bound (4) gives \[\fitmath{F(t)\le C m e^{-\nu(t-T_0)}
        +C\int_{T_0}^t e^{-\nu(t-s)}
                      [(1+s)^{-1}+F(s)^2]\,ds.}\] Since \(F\to0\), take \(T_0\) so large that the last square times its coefficient is at most \(\nu F/2\). By the scalar convolution Gronwall inequality (multiply by \(e^{\nu t}\) and iterate), the resulting bound has kernel \(e^{-\nu(t-s)/2}\) against \((1+s)^{-1}\). Thus \[\fitmath{\|Qu\|_\infty\le C(1+t)^{-1},\qquad U\le C(1+t)^{-1/2}.}\] For \(F_h(t)=\|\Delta_h Qu(t)\|_\infty\) use \(\|\Delta_h N(u)\|_\infty\le C U\|\Delta_h u\|_\infty\), by translation invariance and the quadratic formula. Repeat the argument with \(T_0\) enlarged so that \(C U\le\nu/2\). Now the forcing from \(\Delta_h Pu\) is at most \(C|h|(1+t)^{-3/2}\), and the starting norm is bounded independently of \(h\). This proves \[\fitmath{F_h(t)\le Ce^{-ct}+C|h|(1+t)^{-3/2}.                    }\tag{11}\] Extending the constants across the initial bounded time interval gives (1) by (10).
 
-\section*{6\quad The Burgers coefficient}\label{the-burgers-coefficient}
+\section{The Burgers coefficient}\label{the-burgers-coefficient}
 
 If \(K\) has infinite second moment then \(d(\xi)/\xi^2\to\infty\) at zero by truncating the second moment. In this case \(\|\partial_x Pu\|_2=o(t^{-3/4})\). Indeed on a sufficiently small neighborhood of zero this norm is bounded by an arbitrarily small multiple of \(\|Du\|_2\), and on the rest of the cutoff support by a fixed multiple of \(\|D^2u\|_2\). The Sobolev estimate therefore gives \(\|\partial_x Pu\|_\infty=o(t^{-1})\), sufficient for (2) by (11).
 
@@ -103,12 +120,15 @@ Finally, differentiating the heat convolution of the positive step gives \[\fitm
                   =\frac1t-\frac{{\rm Var}_{t,x}(y)}{2At^2}
                   <\frac1t.}\] Here the probability law is proportional to the initial step times \(e^{-(x-y)^2/(4At)}\,dy\), so its variance is strictly positive. Continuity and decay at infinity show \(\sup_x B V_x(1,x)<1\). The uniform convergence just proved says \(t B\,\partial_xPu(t,\sqrt t\,x)\to B V_x(1,x)\) uniformly. There is therefore a fixed positive margin below one at all sufficiently late times. For \(B>0\) integrate the bound on \(\partial_x Pu\) on an interval of length \(h\) and absorb the \(O(h t^{-3/2})\) part of (11) in the margin. This proves (2). For \(B<0\) reverse the sign. For a fixed smooth nonnegative compactly supported unit-mass mollifier \(\rho\), the derivative of \(\rho*Qu\) is \(O(t^{-3/2})+O(e^{-ct})\) by integrating (11) against \(|\rho'|\) and using \(\int\rho'=0\). The same margin absorbs it, proving the claimed nonlocal derivative estimate.
 
-\section*{7\quad Verification and limits}\label{verification-and-limits}
+\section{Verification and limits}\label{verification-and-limits}
 
 A direct replay is to expand the cubic in the first energy, check the change of variables in (6), and then use (7) twice in (8). No division by a kernel, derivative of a kernel, or lower bound for \(K\) on a neighborhood occurs. The two checks most sensitive to rough kernels are the \(L^1\)-approximation in (4) and the high-frequency difference estimate (11), which retains the initial high-frequency term. Dropping that term would contradict the interval-data example. A further test is to take \(G=0\) and a probability kernel supported away from zero. The same proof gives (1) with zero nonlinear forcing. The result concerns the open Oleinik remark, separate from the paper\textquotesingle s questions about blow-up outside the comparison regime and extensions to other fluxes.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu I. Ignat, Tatiana I. Ignat, \emph{Long-time behavior for a nonlocal convection diffusion equation} (2016), \href{https://arxiv.org/abs/1609.03800}{arXiv:1609.03800}.
 
-\href{https://arxiv.org/abs/1609.03800}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-4-ignat-2016/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-4-ignat-2016/proof.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-4-ignat-2016/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-4-ignat-2016/proof.md}{Earlier material}
+\end{samepage}
 \end{document}

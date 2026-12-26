@@ -2,7 +2,7 @@
 
 ## Stanley depth of squarefree Veronese ideals
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Squarefree monomials correspond to subsets of variables. Grouping these subsets into disjoint intervals gives a way to calculate Stanley depth. A cyclic construction supplies the lower bound for every degree, and counting the next layer of subsets gives the matching upper bound.
 

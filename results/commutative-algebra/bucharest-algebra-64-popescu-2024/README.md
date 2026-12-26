@@ -2,7 +2,7 @@
 
 ## Complete-intersection subalgebras of a valuation ring in positive characteristic
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A valuation ring can be too large to describe by finitely many equations. The question is whether each finite collection of its elements lies inside a simpler algebra whose defining equations form a regular sequence. The argument treats positive characteristic and explains how to retain the chosen ground field.
 

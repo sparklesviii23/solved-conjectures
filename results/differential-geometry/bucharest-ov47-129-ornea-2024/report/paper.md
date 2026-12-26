@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 436 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-129-ornea-2024/report) · Proposed counterexample
 
-**Abstract.** A logarithmic foliation on a Hopf surface provides a concrete test for two proposed geometric properties. Its behavior around the quotient obstructs both a transverse Kähler structure and tautness under the stated assumptions.
+## Abstract
 
-## Question and argument
+On a classical Hopf surface a logarithm of the contraction defines a holomorphic foliation distinct from the canonical Vaisman foliation. The example fails both transverse Kählerness and tautness. The two obstructions are checked on the same rank-one manifold. Thus neither property follows merely from the logarithmic origin of the foliation.
 
-**Goal.** [Question 47.129](https://arxiv.org/abs/2208.07188) asks whether a logarithmic foliation distinct from the canonical one on a rank-one Vaisman manifold must be transversally Kähler or taut. Both assertions fail on the same classical Hopf surface.
+## Introduction
+
+### The problem
+
+A logarithmic foliation on a Hopf surface provides a concrete test for two proposed geometric properties. Its behavior around the quotient obstructs both a transverse Kähler structure and tautness under the stated assumptions.
+
+### Method
+
+A logarithm of the deck transformation determines a flow before passage to the quotient. Different logarithms can give different tangent directions. The transverse geometry must be tested for the chosen flow itself.
+
+## Two obstructions on the Hopf surface
+
+**Problem.** [Question 47.129](https://arxiv.org/abs/2208.07188) asks whether a logarithmic foliation distinct from the canonical one on a rank-one Vaisman manifold must be transversally Kähler or taut. Both assertions fail on the same classical Hopf surface.
 
 Let $M=(\mathbb C^2\setminus0)/\langle e^{-1}\operatorname{Id}\rangle$, with its standard Vaisman metric $|z|^{-2}g_{\rm Eucl}$ and logarithm $\operatorname{diag}(-1,-1+2\pi i)$. Write $R$ for the real-time flow generator and $Y=IR$ for imaginary time. The torus of simultaneous dilations modulo $e^\mathbb Z$ and separate rotations preserves both. Its open principal part has invariant coordinates $\rho=\log|z|\bmod1,\ \phi_j=\arg z_j$ and orbit parameter $x=|z_2|^2/|z|^2\in(0,1)$. Here $R=-\partial_\rho+2\pi\partial_{\phi_2}$ and $Yx=-4\pi x(1-x)$, so the foliation differs from the canonical one, which preserves $x$.
 
@@ -16,6 +28,8 @@ Let $M=(\mathbb C^2\setminus0)/\langle e^{-1}\operatorname{Id}\rangle$, with its
 
 **Transverse obstruction.** At the $z_1$-axis imaginary time $2\pi$ fixes each point and multiplies the complex transverse coordinate by $e^{-4\pi^2}$. Its linear holonomy cannot preserve a positive transverse metric. This also supplies a shorter check of the negative first part from the prior ledger. The tautness argument does not assume the foliation Riemannian.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

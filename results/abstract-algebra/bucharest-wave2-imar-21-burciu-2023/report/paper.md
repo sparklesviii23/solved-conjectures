@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 544 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-wave2-imar-21-burciu-2023/report) · Partial result
 
-**Abstract.** The dual of a fusion ring comes with multiplication coefficients whose signs are difficult to predict. A symmetry condition on the noninvertible objects reduces the sign question to an explicit test. The result covers the specified orbits and leaves general nonnegativity open.
+## Abstract
 
-## Question and argument
+Let the invertible basis group $G$ of a commutative fusion ring act transitively on its noninvertible basis elements. For a representative $X$ with stabilizer $H$, the proposed test proves real nonnegativity of the normalized dual when $|G/H|\leq2$ or when the noninvertible coefficients of $X^2$ are equal. The calculation uses the character table of the ring. It leaves the general categorical question open.
+
+## Introduction
+
+### The problem
+
+The dual of a fusion ring comes with multiplication coefficients whose signs are difficult to predict. A symmetry condition on the noninvertible objects reduces the sign question to an explicit test. The result covers the specified orbits and leaves general nonnegativity open.
+
+### Method
+
+A character restricts to a group character on the invertible basis elements. Transitivity then determines its values on the remaining orbit from one additional value. The equation for the square of a representative restricts this value.
+
+## The character calculation
 
 Question 12.2 asks whether the dual of the commutative Grothendieck ring of a complex fusion category is real non-negative (RN), normalized by FP dimension. The prior results concern modularity, braiding and unitarity. Here is a purely ring-theoretic positive case requiring none of those structures.
 
@@ -35,8 +47,10 @@ Finally for uniform $c_g$, every nontrivial quotient character has zero linear c
 
 With multiple noninvertible orbits the two-root description fails. Even in the transitive case with nonuniform coefficients and more than two noninvertibles, the general segment test requires further inequalities. This does not resolve Question 12.2 in full.
 
-Source: [WAVE2_IMAR-21](https://arxiv.org/abs/2302.07604). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-21-burciu-2023/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [WAVE2_IMAR-21](https://arxiv.org/abs/2302.07604). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-21-burciu-2023/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2302.07604) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Sebastian Burciu, Sebastien Palcoux, *Burnside type results for fusion categories* (2023), [arXiv:2302.07604](https://arxiv.org/abs/2302.07604).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

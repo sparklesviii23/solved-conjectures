@@ -2,7 +2,7 @@
 
 ## Increasing Stein unions for flat tube bundles
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 An increasing union of Stein domains need not come with a single defining function that works on every stage. For flat tube bundles over open Riemann surfaces, the bundle structure gives enough control to prove the union is Stein. The general question for singular ambient spaces remains open.
 

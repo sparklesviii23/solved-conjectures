@@ -2,7 +2,7 @@
 
 ## The Futaki invariant on toric Kato manifolds
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A toric blowup changes the balance of a geometric obstruction measured by the Futaki character. Computing the change at a fixed point produces a toric Kato example where the character is nonzero.
 

@@ -2,7 +2,7 @@
 
 ## A normal-subgroup projection test for free monomial-character monoids
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 Unique factorization of monomial characters imposes restrictions on how representations behave on normal subgroups. A projection test transfers those restrictions to smaller pieces of the group. Some possible configurations remain, so the implication for all finite groups is still open.
 

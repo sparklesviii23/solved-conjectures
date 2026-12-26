@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Finite, separated Z-game solitons for every prime},pdfsubject={Bucharest research questions, report 490}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 490}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Finite, separated Z-game solitons for every prime},pdfsubject={Bucharest problem 490}}
+\title{Finite, separated Z-game solitons for every prime}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/report}{Bucharest problem 490, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 490\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Finite, separated Z-game solitons for every prime\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Mark each cell of the Z-game triangle where the square of a chosen prime divides the entry. The marked regions are finite and each contains exactly one starting cell. The proof controls their lifetime and separation even when diagonally adjacent cells count as neighbors.
+\maketitle
+\begin{abstract}
+Fix a prime \(p\) and mark entries of the Z-game whose \(p\)-adic valuation is at least two. Each connected component of the marked set is finite and meets the initial row at exactly one point. The proposed proof traces large valuations to their parents and compares the time to extinction with the spacing of possible roots. The separation estimate allows all eight neighbors of a cell in the unshifted array.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+Mark each cell of the Z-game triangle where the square of a chosen prime divides the entry. The marked regions are finite and each contains exactly one starting cell. The proof controls their lifetime and separation even when diagonally adjacent cells count as neighbors.
+
+\subsection{Method}
+The influence of an initial cell spreads by at most one column per step. A component can meet one from another root only if both survive until their regions of influence touch. The valuation bound rules out this timing.
+
+\section{Lifetime and separation}\label{lifetime-and-separation}
 
 For \href{https://arxiv.org/abs/1511.04315}{Cobeli, Prunescu and Zaharescu, Conjecture 1}, fix any prime \(p\). In the \(p\)-tomography, every connected component of the cells with exponent at least two contains exactly one initial cell, and is finite. This includes all the solitons \(S(p,g)\), \(g\ge2\), rooted at the distinct pure powers \(p^g\). The conclusion holds even if adjacency allows the eight neighbors in the unshifted array, hence also for the source\textquotesingle s brick layout. The same separation holds for higher exponent thresholds.
 
@@ -33,10 +50,13 @@ If two cells assigned to different roots \(m<n\) are equal or adjacent, write th
 
 Thus different assigned sets cannot overlap or touch. Each is connected by its parent paths to its sole root, and the time and column bounds make it finite. The same argument applies to exponent at least \(b\) for any \(b\ge2\), using paths of exponent at least \(b\). This also covers a strict reading of ``larger than two'' as referring to the exponent, with roots of exponent at least three. As in the source\textquotesingle s contrast with the surrounding texture, exponent-one cells are excluded from the soliton.
 
-The argument does not assume that cones of different roots remain disjoint at arbitrary times. The upper time bound is used before the first possible contact. For an independent check of the force of that bound run \texttt{python3\ -B\ ../414/check.py} from this directory and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{the exact checks}. These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
+The argument does not assume that cones of different roots remain disjoint at arbitrary times. The upper time bound is used before the first possible contact. For an independent check of the force of that bound run \texttt{python3\ -B\ check.py} from the source directory of paper 414 and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{the exact checks}. These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Cristian Cobeli, Mihai Prunescu, Alexandru Zaharescu, \emph{A growth model based on the arithmetic Z-game} (2015), \href{https://arxiv.org/abs/1511.04315}{arXiv:1511.04315}.
 
-\href{https://arxiv.org/abs/1511.04315}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/proof.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/proof.md}{Earlier material}
+\end{samepage}
 \end{document}

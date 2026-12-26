@@ -2,7 +2,7 @@
 
 ## Polynomial-time reachability and recurrence for the binary annihilating walk
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A move flips every bit on a chosen hyperedge, but it is legal only when at least one of those bits is already on. The proposed algorithm decides whether one configuration can reach another and which configurations can recur. It accounts for the legal-move condition as well as linear parity constraints.
 

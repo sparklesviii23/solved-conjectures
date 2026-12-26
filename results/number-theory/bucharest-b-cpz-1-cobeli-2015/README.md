@@ -2,7 +2,7 @@
 
 ## Finite, separated Z-game solitons for every prime
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Mark each cell of the Z-game triangle where the square of a chosen prime divides the entry. The marked regions are finite and each contains exactly one starting cell. The proof controls their lifetime and separation even when diagonally adjacent cells count as neighbors.
 

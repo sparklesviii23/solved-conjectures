@@ -2,7 +2,7 @@
 
 ## Comparison of tangent-cone equations with the interval completion
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+**Pomirleanu Vlad-Andrei** · **Result from the literature**
 
 Filling every gap between the smallest and largest generators changes the curve attached to a numerical semigroup. A comparison theorem shows that the completed interval needs at least as many defining equations for its tangent cone. The report explains how the theorem applies even when the generators share a common divisor.
 

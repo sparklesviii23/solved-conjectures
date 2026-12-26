@@ -1,31 +1,48 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A logarithmic foliation which is not taut},pdfsubject={Bucharest research questions, report 436}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 436}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A logarithmic foliation which is not taut},pdfsubject={Bucharest problem 436}}
+\title{A logarithmic foliation which is not taut}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-129-ornea-2024/report}{Bucharest problem 436, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 436\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A logarithmic foliation which is not taut\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} A logarithmic foliation on a Hopf surface provides a concrete test for two proposed geometric properties. Its behavior around the quotient obstructs both a transverse Kähler structure and tautness under the stated assumptions.
+\maketitle
+\begin{abstract}
+On a classical Hopf surface a logarithm of the contraction defines a holomorphic foliation distinct from the canonical Vaisman foliation. The example fails both transverse Kählerness and tautness. The two obstructions are checked on the same rank-one manifold. Thus neither property follows merely from the logarithmic origin of the foliation.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A logarithmic foliation on a Hopf surface provides a concrete test for two proposed geometric properties. Its behavior around the quotient obstructs both a transverse Kähler structure and tautness under the stated assumptions.
 
-\textbf{Goal.} \href{https://arxiv.org/abs/2208.07188}{Question 47.129} asks whether a logarithmic foliation distinct from the canonical one on a rank-one Vaisman manifold must be transversally Kähler or taut. Both assertions fail on the same classical Hopf surface.
+\subsection{Method}
+A logarithm of the deck transformation determines a flow before passage to the quotient. Different logarithms can give different tangent directions. The transverse geometry must be tested for the chosen flow itself.
+
+\section{Two obstructions on the Hopf surface}\label{two-obstructions-on-the-hopf-surface}
+
+\textbf{Problem.} \href{https://arxiv.org/abs/2208.07188}{Question 47.129} asks whether a logarithmic foliation distinct from the canonical one on a rank-one Vaisman manifold must be transversally Kähler or taut. Both assertions fail on the same classical Hopf surface.
 
 Let \(M=(\mathbb C^2\setminus0)/\langle e^{-1}\operatorname{Id}\rangle\), with its standard Vaisman metric \(|z|^{-2}g_{\rm Eucl}\) and logarithm \(\operatorname{diag}(-1,-1+2\pi i)\). Write \(R\) for the real-time flow generator and \(Y=IR\) for imaginary time. The torus of simultaneous dilations modulo \(e^\mathbb Z\) and separate rotations preserves both. Its open principal part has invariant coordinates \(\rho=\log|z|\bmod1,\ \phi_j=\arg z_j\) and orbit parameter \(x=|z_2|^2/|z|^2\in(0,1)\). Here \(R=-\partial_\rho+2\pi\partial_{\phi_2}\) and \(Yx=-4\pi x(1-x)\), so the foliation differs from the canonical one, which preserves \(x\).
 
@@ -33,8 +50,11 @@ Let \(M=(\mathbb C^2\setminus0)/\langle e^{-1}\operatorname{Id}\rangle\), with i
 
 \textbf{Transverse obstruction.} At the \(z_1\)-axis imaginary time \(2\pi\) fixes each point and multiplies the complex transverse coordinate by \(e^{-4\pi^2}\). Its linear holonomy cannot preserve a positive transverse metric. This also supplies a shorter check of the negative first part from the prior ledger. The tautness argument does not assume the foliation Riemannian.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Ornea, Misha Verbitsky, \emph{Principles of Locally Conformally Kähler Geometry (v6), Chapter 47} (2024), \href{https://arxiv.org/abs/2208.07188}{arXiv:2208.07188}.
 
-\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-129-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-129-ornea-2024/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-129-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-129-ornea-2024/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

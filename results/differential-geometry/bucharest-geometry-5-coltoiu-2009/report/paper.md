@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 422 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-5-coltoiu-2009/report) · Proposed counterexample
 
-**Abstract.** A complex space can have Stein neighborhoods above every point of a smooth Stein curve and still fail to be Stein globally. A construction using a cusp separates the local condition from the global conclusion and specifies the notion of local Steinness involved.
+## Abstract
 
-## Question and argument
+The local Stein condition for the projection of an open set $W\subset M\times Y$ need not imply that $W$ is Stein. The construction takes $Y=\mathbb C^*$ and a smooth projective threefold $M$. A suspension over the punctured curve gives the local models. An embedding into the product retains the global obstruction to Steinness and gives a surjective projection.
 
-**Goal.** [Colţoiu, Question B](https://arxiv.org/abs/0905.2343) asks whether $W\subset M\times Y$ open is Stein if $M$ is smooth projective, $Y$ Stein, and every $y$ has a neighborhood with Stein inverse image. Here $Y=\mathbb C^*$, $M$ is a smooth projective threefold and the map is surjective. The earlier product argument used a singular fourfold as base.
+## Introduction
+
+### The problem
+
+A complex space can have Stein neighborhoods above every point of a smooth Stein curve and still fail to be Stein globally. A construction using a cusp separates the local condition from the global conclusion and specifies the notion of local Steinness involved.
+
+### Method
+
+The local models are glued by monodromy around the puncture. Small simply connected pieces of the base do not detect this gluing. The global holomorphic functions retain the restriction imposed by the monodromy.
+
+## Statement of the problem
+
+**Problem.** [Colţoiu, Question B](https://arxiv.org/abs/0905.2343) asks whether $W\subset M\times Y$ open is Stein if $M$ is smooth projective, $Y$ Stein, and every $y$ has a neighborhood with Stein inverse image. Here $Y=\mathbb C^*$, $M$ is a smooth projective threefold and the map is surjective. The earlier product argument used a singular fourfold as base.
 
 ## 1. A punctured cusp and a suspension
 
@@ -65,6 +77,8 @@ It is injective and locally biholomorphic. Its image $W$ contains a closed copy 
 
 **Audit trail.** The extra steps beyond the local example in the ledger are the integral lift across the exceptional curve, globalization after twisting, and the height check on the disks. Merely embedding the suspension as a closed submanifold of some ambient space would not suffice. The example uses fiber ambient dimension three and says nothing about dimension two.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0905.2343) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Mihnea Colţoiu, *The Levi problem on Stein spaces with singularities. A survey* (2009), [arXiv:0905.2343](https://arxiv.org/abs/0905.2343).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

@@ -2,7 +2,7 @@
 
 ## Positivity of the global alpha invariant
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 The alpha invariant measures how singular divisors in a fixed class can become before a threshold fails. Passing to a projective resolution makes it possible to control their degrees. This gives a positive lower bound for each fixed pair.
 

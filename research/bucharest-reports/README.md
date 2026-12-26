@@ -1,8 +1,8 @@
 # Bucharest research reports
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026
+**Pomirleanu Vlad-Andrei**
 
-Each report opens with a plain-English abstract, followed by the mathematical argument, its assumptions and the available checks. The numbers match the [main research ledger](../../README.md).
+Each paper opens with a technical abstract and a table of contents. The introduction explains the problem and the method in plain English. The sections that follow give the argument, its assumptions and the available checks. The numbers match the [main research ledger](../../README.md).
 
 The collection contains 51 proposed proofs, 17 proposed counterexamples and 6 reports on results in the literature. The remaining 28 reports give partial results, criteria or answers under additional hypotheses. A proposed result awaits independent review. An example checked over a finite range establishes only the range stated in its report.
 

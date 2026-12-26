@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 542 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/report) · Partial result
 
-**Abstract.** A hypothetical small perfect modular fusion category must obey stringent arithmetic restrictions on the dimensions of its simple objects. A character argument rules out four candidate lists of total dimension 57,600. Other possibilities remain in the low-rank problem.
+## Abstract
 
-## Question and argument
+Four candidate lists of simple dimensions for a perfect integral modular fusion category of total dimension $57\,600$ are excluded. The obstruction uses the orthogonality relations for characters of formal codegree four. It applies to the complete lists under consideration without a numerical approximation to the modular data. Other lists and the full question about rank below twenty-two remain open.
 
-Question 11.8 asks whether a nontrivial perfect integral modular fusion category can have rank below 22 or Frobenius–Perron dimension below 3600. The archive reports exclusion below dimension 3600 and a separate search for small rank. Here is a hand obstruction eliminating **all four types** left by its interrupted dimension-57600 calculation in [round 2, §6](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/answer_r2.md). This does not exhaust the dimension or larger ranks of that search.
+## Introduction
+
+### The problem
+
+A hypothetical small perfect modular fusion category must obey stringent arithmetic restrictions on the dimensions of its simple objects. A character argument rules out four candidate lists of total dimension 57,600. Other possibilities remain in the low-rank problem.
+
+### Method
+
+A list of dimensions must be compatible with a single character table. Three characters of formal codegree four have small squared norms. The limited possible contributions to these norms can be compared with the requirement of pairwise orthogonality.
+
+## Orthogonality of characters
+
+Question 11.8 asks whether a nontrivial perfect integral modular fusion category can have rank below 22 or Frobenius–Perron dimension below 3600. Earlier work gives exclusion below dimension 3600 and a separate search for small rank. Here is a hand obstruction eliminating **all four types** left by its interrupted dimension-57600 calculation in [round 2, §6](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/answer_r2.md). This does not exhaust the dimension or larger ranks of that search.
 
 Each type has exactly one unit, three simple objects of dimension 120, no other invertibles, and its remaining dimensions lie in
 \[
@@ -37,8 +49,10 @@ Two rows using the same triple cannot be orthogonal: the unit contributes one an
 
 This obstruction uses neither simplicity nor a subgroup classification. It does not exclude other dimension types at $57600$ or treat all larger dimensions with rank below 22.
 
-Source: [WAVE2_IMAR-19](https://arxiv.org/abs/2302.07604). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [WAVE2_IMAR-19](https://arxiv.org/abs/2302.07604). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2302.07604) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Sebastian Burciu, Sebastien Palcoux, *Burnside type results for fusion categories* (2023), [arXiv:2302.07604](https://arxiv.org/abs/2302.07604).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

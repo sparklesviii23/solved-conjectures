@@ -2,7 +2,7 @@
 
 ## Smaller arithmetic terms for primes, including full substitution
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Formulas for the nth prime and for counting primes can reuse a large intermediate calculation many times. Sharing these calculations reduces the two programs to 127 and 104 operations respectively. A separate count measures the cost when every repeated expression must be written out in full.
 

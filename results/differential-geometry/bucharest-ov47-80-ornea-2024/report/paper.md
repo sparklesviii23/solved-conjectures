@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 443 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-80-ornea-2024/report) · Proposed counterexample
 
-**Abstract.** Positive curvature across the canonical foliation does not force a Hopf manifold to be primary. A finite quotient preserves the relevant curvature but changes the fundamental group. The report distinguishes curvature measured on one complex line from curvature measured on a pair of lines.
+## Abstract
 
-## Question and argument
+A finite free quotient of a scalar Hopf surface has positive horizontal curvature and fundamental group $\mathbb Z\oplus\mathbb Z/2$. This group excludes a presentation by a single contraction. The example disproves the proposed primary Hopf conclusion. The converse depends on whether the curvature tensor is evaluated on two complex lines or on a single line. Both conventions are treated explicitly.
 
-[Ornea–Verbitsky, Question 47.80, pp. 692–693](https://arxiv.org/pdf/2208.07188v6) has two different conventions in play. The chapter explicitly chooses the Riemann tensor $R\in\mathrm{Sym}^2\Lambda^2$, yet its opening line calls the diagonal expression $R(X,JX,X,JX)$ bisectional. The report gives both the ordinary two-line Riemannian bisectional answer and the diagonal one. Use signs in which a unit sphere has sectional curvature $+1$. The source defines a Hopf manifold by **one** contraction (Exercise 7.6, Remark 17.5), and distinguishes finite quotients in Question 47.81.
+## Introduction
+
+### The problem
+
+Positive curvature across the canonical foliation does not force a Hopf manifold to be primary. A finite quotient preserves the relevant curvature but changes the fundamental group. This paper distinguishes curvature measured on one complex line from curvature measured on a pair of lines.
+
+### Method
+
+Positive transverse curvature is preserved by a finite group of isometries acting freely. The fundamental group can nevertheless acquire torsion. This provides a direct test of the proposed conclusion about the deck group.
+
+## Statement of the problem
+
+[Ornea–Verbitsky, Question 47.80, pp. 692–693](https://arxiv.org/pdf/2208.07188v6) has two different conventions in play. The chapter explicitly chooses the Riemann tensor $R\in\mathrm{Sym}^2\Lambda^2$, yet its opening line calls the diagonal expression $R(X,JX,X,JX)$ bisectional. This paper gives both the ordinary two-line Riemannian bisectional answer and the diagonal one. Use signs in which a unit sphere has sectional curvature $+1$. The source defines a Hopf manifold by **one** contraction (Exercise 7.6, Remark 17.5), and distinguishes finite quotients in Question 47.81.
 
 ## First direction
 
@@ -38,6 +50,8 @@ Thus the printed diagonal expression is nonnegative globally and strictly positi
 
 **Checks and scope.** The finite quotient cannot be discarded in the first assertion. In the converse, a transverse rescaling cannot repair the negative $-t^2$ term. Replaying the bivector expansion distinguishes the two conventions without relying on polarization, which would require Kähler curvature symmetries. The natural further classification up to finite covers is a different question.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 478 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/report) · Partial result
 
-**Abstract.** An increasing union of Stein open sets is difficult to control near a singular point. In a model with a simple elliptic singularity, bounding the radius in the fiber direction provides a way to test the union. The argument isolates a special case and leaves the general surface problem open.
+## Abstract
 
-## Question and argument
+In a punctured neighborhood of a simple elliptic singularity, lift an increasing union of Stein open sets to a domain in the Siegel upper half-space. A uniform bound on the radii of vertical disks in the lift implies Steinness of the union under the stated embedding hypotheses. The proof constructs a metric from directional radii. The bound is an additional geometric condition, and the general union problem for Stein surfaces remains open.
+
+## Introduction
+
+### The problem
+
+An increasing union of Stein open sets is difficult to control near a singular point. In a model with a simple elliptic singularity, bounding the radius in the fiber direction provides a way to test the union. The argument isolates a special case and leaves the general surface problem open.
+
+### Method
+
+The vertical radius is the largest radius of a disk through the point in the distinguished fiber direction. A uniform upper bound on this radius prevents a loss of control in the metric constructed from directional disks. Bounds in the remaining directions follow from the local model.
+
+## Statement of the problem
 
 **Question.** [Colţoiu, Conjecture 2](https://arxiv.org/abs/0905.2343) asks if every increasing union of Stein open subsets of a Stein complex surface is Stein. The prior sufficient covering test can fail when a component has finite-index image in the link group. The result below has no hypothesis on that image. It uses a specific local geometry, so it leaves the general question open.
 
@@ -155,12 +167,14 @@ For clarity, this hull bound suffices even without Runge inclusions of the origi
 
 A bound on radial distance in the ordinary fiber coordinate of a negative line bundle is automatic near its zero section. Condition (1) is stronger, since it is in the additive logarithmic coordinate $w$. It excludes arbitrarily broad complete annuli, while allowing complicated domains with vertical gaps and without any symmetry. The previous finite-orbit covering proof has no such radius test. Neither result treats arbitrary two-sided accumulation at a general negative exceptional configuration.
 
-The failed direct estimate is to use just $-\log$ of the vertical radius. It may stay bounded as $t\to\infty$ and offers no horizontal Levi lower bound. The shear term in §4 addresses this for bounded radii. Without (1) the quantity $a_*$ may tend to zero, invalidating the uniform constants in that estimate. The next test is to control the components of the full-circle locus separately by a plurisubharmonic function on the Riemann surface of their interval components, with quantitative bounds on the gluing collars.
+The failed direct estimate is to use just $-\log$ of the vertical radius. It may stay bounded as $t\to\infty$ and offers no horizontal Levi lower bound. The shear term in §4 addresses this for bounded radii. Without (1) the quantity $a_*$ may tend to zero, invalidating the uniform constants in that estimate. A remaining problem is to control the components of the full-circle locus separately by a plurisubharmonic function on the Riemann surface of their interval components, with quantitative bounds on the gluing collars.
 
 The proof is analytic. Replay the independent matrix calculation in §4 with `python3 -I check.py`. The earlier resolution reduction is in [the earlier note](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/problem_S.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0905.2343) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Mihnea Colţoiu, *The Levi problem on Stein spaces with singularities. A survey* (2009), [arXiv:0905.2343](https://arxiv.org/abs/0905.2343).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)
 
 [check.log](check.log) · [check.py](check.py)

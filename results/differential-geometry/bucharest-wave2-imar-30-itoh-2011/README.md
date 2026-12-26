@@ -2,7 +2,7 @@
 
 ## An orientable cut-locus strip on which no edge can be switched
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 On a flat square torus, the cut locus of a point consists of two loops meeting at one vertex. Both loops have untwisted neighborhoods. Changing the local orientation at the vertex affects both ends of each loop together, so the example has no longitudinal edge.
 

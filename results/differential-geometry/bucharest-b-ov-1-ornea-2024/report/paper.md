@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 420 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-b-ov-1-ornea-2024/report) · Proposed counterexample
 
-**Abstract.** Three conditions on Hermitian metrics impose different restrictions on a complex manifold. The report examines which conditions can hold on the same manifold, even for different metrics. Complex surfaces give an exception that changes the answer when no dimension restriction is imposed.
+## Abstract
 
-## Question and argument
+Consider the existence of balanced, locally conformally Kähler and strong Kähler with torsion metrics on a compact complex manifold. The metrics in a pair may differ. In complex dimension two a Hopf surface contradicts the unrestricted implication from two of the three conditions to Kählerness. For dimension at least three, the cited results give the implication for each pair. The surface exception occurs for the pair that omits the balanced condition.
+
+## Introduction
+
+### The problem
+
+Three conditions on Hermitian metrics impose different restrictions on a complex manifold. This paper examines which conditions can hold on the same manifold, even for different metrics. Complex surfaces give an exception that changes the answer when no dimension restriction is imposed.
+
+### Method
+
+In dimension two the balanced equation is the Kähler equation itself. This settles two pairs of conditions at once. The pair involving torsion and local conformal geometry requires a separate example.
+
+## Statement of the problem
 
 [Ornea–Verbitsky, Conjecture 1.9, p. 4](https://arxiv.org/pdf/2407.04623) asks whether any two of balanced, LCK and SKT on the **same compact complex manifold** imply the existence of a Kähler metric. The metrics may differ. The paper starts with complex dimension $n\ge 2$ and includes surfaces explicitly in Remark 1.4. The conjecture as printed is false. The restriction to $n\ge3$ is true for all three pairs, on the basis of the December 2026 results below.
 
@@ -31,8 +43,10 @@ The last wedge is proportional to the Euclidean Laplacian of $r^{-2}$ times the 
 
 All applications can be made componentwise. The positive assertions use preprints as theorem inputs. The disproof of the printed statement is elementary and unconditional.
 
-**Check and failed extension.** Replay by computing $\Delta_{\mathbb R^{2n}}r^{-2}=(8-4n)r^{-4}$ and checking the stated hypotheses and page numbers. The Hopf calculation stops working for $n>2$. A next independent test of the literature dependency would be to audit the passage from an Aeppli maximizing sequence to a Kähler current in the balanced–SKT proof.
+**Scope of the argument.** Replay by computing $\Delta_{\mathbb R^{2n}}r^{-2}=(8-4n)r^{-4}$ and checking the stated hypotheses and page numbers. The Hopf calculation stops working for $n>2$. A next independent test of the literature dependency would be to audit the passage from an Aeppli maximizing sequence to a Kähler current in the balanced–SKT proof.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2407.04623) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Balanced metrics and Gauduchon cone of locally conformally Kähler manifolds* (2024), [arXiv:2407.04623](https://arxiv.org/abs/2407.04623).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

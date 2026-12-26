@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 411 · 25 December 2026 · Result from the literature
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-29-paunescu-2014/report) · Result from the literature
 
-**Abstract.** A convex set of embeddings can contain points while having no extreme point at all. The report traces a counterexample to the question about Brown’s embedding space and checks that the construction meets the separability and ultrafilter requirements.
+## Abstract
+
+For a free ultrafilter $\omega$, Brown’s space consists of embeddings of a separable factor into $R^\omega$ modulo unitary conjugacy. The cited construction gives a factor for which this space is nonempty and has no extreme points. The key step is to obtain a central projection of trace $1/2$ in the relative commutant for every embedding. Brown’s criterion then rules out extremality. A nonscalar element alone would give a weaker conclusion.
+
+## Introduction
+
+### The problem
+
+A convex set of embeddings can contain points while having no extreme point at all. This paper traces a counterexample to the question about Brown’s embedding space and checks that the construction meets the separability and ultrafilter requirements.
+
+### Method
+
+Factoriality of the relative commutant is a property of its center. The finite matrix comparisons must control commutation with every element of the relative commutant. The trace then excludes both scalar projections.
 
 ## Quantifiers and answer
 
@@ -76,6 +88,8 @@ For a sequence representing a contraction commuting with \(P\), first take the u
 
 Consult the cited source and compare Sun's Thm. 1.1, Sections 2–5 and Cor. 6.3 with the cited Theorem B. Merely producing nonscalar commutants would fail because a factor can have many nonscalar elements. The projection above is central. No further test is required for the existential counterexample. An independent extension would examine extreme points in Păunescu's *sofic* space, which is a different question.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1402.5688) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Păunescu, *Convex structures revisited* (2014), [arXiv:1402.5688](https://arxiv.org/abs/1402.5688).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

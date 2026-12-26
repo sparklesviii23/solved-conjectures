@@ -2,7 +2,7 @@
 
 ## Compact Hopf leaves and the two possible spaces of closure
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A smooth holomorphic line foliation on a Hopf manifold has a compact leaf. Singularities introduce a separate question, since removing singular points can destroy compactness of a leaf closure. An example shows exactly why the space in which the closure is taken matters.
 

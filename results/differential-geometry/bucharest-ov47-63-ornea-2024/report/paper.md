@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 537 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-63-ornea-2024/report) · Partial result
 
-**Abstract.** The canonical bundle records how complex volume forms change between coordinate charts. Its behavior constrains which locally conformally Kähler geometries can occur. The argument treats the case where algebraic dimension is one below complex dimension and separates the remaining higher-dimensional question.
+## Abstract
 
-## Question and argument
+On a compact strict locally conformally Kähler manifold of complex dimension $n$ and algebraic dimension $n-1$, the argument treats the third canonical-weight question under flatness of the canonical bundle. It also covers exact locally conformally Kähler forms in algebraic codimension one. The proof tracks the signs of the Lee periods and the ramification divisors in an elliptic alteration. The unrestricted higher-dimensional implication remains open.
+
+## Introduction
+
+### The problem
+
+The canonical bundle records how complex volume forms change between coordinate charts. Its behavior constrains which locally conformally Kähler geometries can occur. The argument treats the case where algebraic dimension is one below complex dimension and separates the remaining higher-dimensional question.
+
+### Method
+
+A change of sign in the Lee convention reverses the weight assigned to the canonical bundle. Fixing the convention first makes it possible to compare the pullback with the two ramification divisors. Their orders along the branch locus determine whether a pole remains.
+
+## Statement of the problem
 
 **Question.** [Ornea–Verbitsky, Question 47.63](https://arxiv.org/abs/2208.07188), source text lines 34309–34334. The four parts have different signs. The argument considers compact connected strict LCK manifolds of complex dimension $n\ge2$ in the book's setting. The new result here is affirmative for part 3 in *every dimension with algebraic dimension $n-1$*. In fact flatness of the canonical bundle suffices there. The argument also covers exact LCK forms in algebraic codimension one without a canonical-bundle hypothesis. The unrestricted higher-dimensional part 3 remains unresolved.
 
@@ -25,7 +37,7 @@ This uses $\operatorname{Ric}=-i\partial\bar\partial\log\det g$. In particular $
 3. For $K_M=L^{-\alpha}$ with $\alpha>0$, the surface case follows by classification. Real $c_1(K_M)=0$ excludes exceptional curves and class VII surfaces of positive $b_2$. Negative Gauduchon degree of $K_M$ excludes torsion and nonzero pluricanonical sections, and also Inoue surfaces, whose canonical line has positive degree by the semipositive curvature model on the half-plane cover. The remaining Hopf surfaces admit potential. The higher-dimensional case treated below uses a different argument.
 4. The answer is negative even as a question about existence of **any** Vaisman metric on the complex manifold. Take $A=\lambda(I+N)$ with $0<\lambda<1$ real and $N$ nonzero nilpotent. The linear Hopf quotient has potential and is not Vaisman by the linear Hopf criterion in the book. Its holomorphic volume scales by $\lambda^n$. If $q\in(0,1)$ is its potential character at the contracting generator, the required equality holds with $\alpha=n\log\lambda/\log q>0$, without an additional unitary character.
 
-## 2. A new elliptic descent argument for part 3
+## 2. Elliptic descent for part 3
 
 **Proposition.** Let $M$ be compact strict LCK with algebraic dimension $n-1$. Suppose either that $K_M$ is holomorphically flat or that $M$ contains no rational curves. Then $M$ admits a Vaisman metric and a positive automorphic potential in the original Lee class.
 
@@ -66,10 +78,12 @@ For exact LCK in the sense $\omega=(d-\theta\wedge)\eta$, every map from $\mathb
 
 ## 3. Remaining gap and verification
 
-For part 3 the flat canonical condition alone need not put a manifold in algebraic codimension one. In particular the alteration and its elliptic generator have no established analogue here in algebraic dimension at most $n-2$. The numerical sign obstruction persists. By [Gentili–Otiman, Theorem 1.1](https://arxiv.org/abs/2612.03955), $d^c\theta$ pairs positively with every Gauduchon metric to power $n-1$, so for $a=-\alpha<0$ the displayed Ricci formula excludes pseudoeffectivity of $K_M$. That pairing does not furnish a strictly plurisubharmonic potential. A next test is whether the canonical-character condition forces a nontrivial holomorphic flow with nonzero Lee period when there is no elliptic reduction.
+For part 3 the flat canonical condition alone need not put a manifold in algebraic codimension one. In particular the alteration and its elliptic generator have no established analogue here in algebraic dimension at most $n-2$. The numerical sign obstruction persists. By [Gentili–Otiman, Theorem 1.1](https://arxiv.org/abs/2612.03955), $d^c\theta$ pairs positively with every Gauduchon metric to power $n-1$, so for $a=-\alpha<0$ the displayed Ricci formula excludes pseudoeffectivity of $K_M$. That pairing does not furnish a strictly plurisubharmonic potential. A further problem is whether the canonical-character condition forces a nontrivial holomorphic flow with nonzero Lee period when there is no elliptic reduction.
 
 The cited source specifies the signs in the four questions. The principal-bundle alteration is the Main Theorem on page 4 of the linked paper. The new pole calculation is local. In coordinates at the generic point of a branch divisor the order comparison is precisely $e>e-1$, with $R_f-R_p$ effective by the Hartogs argument.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)

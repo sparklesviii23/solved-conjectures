@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 546 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/algebraic-geometry/bucharest-wave2-imar-3-negut-2017/report) · Partial result
 
-**Abstract.** The construction of operators on moduli spaces of sheaves requires compatible choices of auxiliary bundles. A common twist works across any fixed finite collection of components. Establishing all the required algebra relations on arbitrary smooth projective surfaces remains a separate problem.
+## Abstract
 
-## Question and argument
+On a smooth projective rational complex surface satisfying the stated polarization and canonical-degree conditions, a single twist gives local freeness and generation for any prescribed finite collection of second Chern classes. The construction adapts a basis to those components of the stable-sheaf moduli space. It verifies the indicated tautological hypothesis. The full double shuffle correspondence relations on arbitrary surfaces remain open.
 
-Neguț's Conjecture 1.1 asks for the prescribed correspondence action of the double shuffle algebra on the Grothendieck groups of stable-sheaf moduli on smooth projective surfaces, with the identities of Definition 5.2. The archive identifies local freeness and generation in Assumption B as obstacles even for rational surfaces. Here is a way to obtain both simultaneously on **any finite collection of second Chern classes**. It applies to every smooth projective rational complex surface under Assumption A and the negative-canonical branch $K_S\cdot H<0$ of Assumption S. The argument works in algebraic $K_0$.
+## Introduction
+
+### The problem
+
+The construction of operators on moduli spaces of sheaves requires compatible choices of auxiliary bundles. A common twist works across any fixed finite collection of components. Establishing all the required algebra relations on arbitrary smooth projective surfaces remains a separate problem.
+
+### Method
+
+The cohomology bound needed for a twist depends on the component of the moduli space. For finitely many components the maximum of the individual bounds supplies a common choice. A uniform choice across infinitely many components would require a further estimate.
+
+## Statement of the problem
+
+Neguț's Conjecture 1.1 asks for the prescribed correspondence action of the double shuffle algebra on the Grothendieck groups of stable-sheaf moduli on smooth projective surfaces, with the identities of Definition 5.2. Earlier work identifies local freeness and generation in Assumption B as obstacles even for rational surfaces. Here is a way to obtain both simultaneously on **any finite collection of second Chern classes**. It applies to every smooth projective rational complex surface under Assumption A and the negative-canonical branch $K_S\cdot H<0$ of Assumption S. The argument works in algebraic $K_0$.
 
 ## A basis adapted to finitely many components
 
@@ -41,8 +53,10 @@ For each fixed generator relation (5.26) and each input $c_2$, only finitely man
 
 This argument does not address the general conjecture. In particular it uses both a split diagonal on $S$ and vanishing of the relative $\operatorname{Ext}^2$. The [later survey's Theorem 4.11](https://arxiv.org/pdf/2407.00522#page=22) gives specific relations on general surfaces. Those relations alone are not invoked here as a presentation of the full integral double shuffle algebra.
 
-Source: [WAVE2_IMAR-3](https://arxiv.org/abs/1710.03217). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-imar-3-negut-2017/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [WAVE2_IMAR-3](https://arxiv.org/abs/1710.03217). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-imar-3-negut-2017/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1710.03217) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Andrei Neguţ, *W-algebras associated to surfaces* (2017), [arXiv:1710.03217](https://arxiv.org/abs/1710.03217).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

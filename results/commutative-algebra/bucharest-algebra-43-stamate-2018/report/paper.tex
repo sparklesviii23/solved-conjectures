@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Unbounded type and simultaneous Betti growth with eight generators},pdfsubject={Bucharest research questions, report 508}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 508}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Unbounded type and simultaneous Betti growth with eight generators},pdfsubject={Bucharest problem 508}}
+\title{Unbounded type and simultaneous Betti growth with eight generators}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report}{Bucharest problem 508, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 508\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Unbounded type and simultaneous Betti growth with eight generators\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} Fixing the number of generators of a numerical semigroup ring might appear to bound the complexity of its relations. A family with eight generators makes the type and all positive Betti numbers grow together. The same examples apply to both classes in the question.
+\maketitle
+\begin{abstract}
+A family of numerical semigroup rings of embedding dimension eight has unbounded type and simultaneously unbounded positive Betti numbers in the resolution over its polynomial ring. The construction deletes selected elements from a symmetric semigroup. Homology of the resulting degree complexes gives lower bounds independent of the field. The examples lie in the almost Gorenstein class and hence also in the nearly Gorenstein class.
+\end{abstract}
+\tableofcontents
 
-\section{Question and answer}\label{question-and-answer}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Fixing the number of generators of a numerical semigroup ring might appear to bound the complexity of its relations. A family with eight generators makes the type and all positive Betti numbers grow together. The same examples apply to both classes in the question.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+Each selected deletion creates a potential contribution to type. For the higher Betti numbers the same deletions have to leave detectable cycles in several dimensions. The degree complexes separate these contributions so that they can be counted over every field.
+
+\subsection*{Problem and results}\label{problem-and-results}
 
 \href{https://arxiv.org/abs/1801.00153}{Stamate, Question 3.7} asks whether the type and the remaining Betti numbers of an almost or nearly Gorenstein numerical semigroup ring admit bounds in terms of the embedding dimension. Both classes have a \textbf{negative} answer. The almost Gorenstein class is contained in the nearly Gorenstein class. Even excluding the symmetric examples from the former, all positive Betti numbers can diverge together over every field.
 
@@ -31,7 +48,7 @@ Take any even integer \(h\ge4\), and set \[\fitmath{m=h+1,\quad n=h-1,\quad L=h-
 
 The argument will prove that \(H\) is almost symmetric and has \[\fitmath{F(H)=(3h+1)A+f,\qquad t(H)=2h+1 .}\] Further, for \(h\ge18\), the total Betti numbers over the polynomial ring in the eight generators satisfy \[\fitmath{\beta_i(K[H])\ge h-15 \qquad(1\le i\le7).}\] Here \(\beta_0=1\) as usual. The proof uses two elementary decompositions of sums, then a direct computation in the Koszul complex.
 
-\section{1\quad One missing split}\label{one-missing-split}
+\section{One missing split}\label{one-missing-split}
 
 A numerical semigroup \(S\) is symmetric if exactly one of \(x,F(S)-x\) belongs to \(S\) for each integer \(x\). Let \(C=\langle m,n\rangle\). It is symmetric with Frobenius number \[\fitmath{F_0=mn-m-n=h^2-2h-1.}\] In fact write any integer uniquely as \(am+dn\) with \(0\le d<m\). Membership is equivalent to \(a\ge0\), and the complement in \(F_0=-m+(m-1)n\) has first coefficient \(-1-a\).
 
@@ -39,7 +56,7 @@ Write \(T=m+n=2h\). For any integer \(k\ge0\) the set \[\fitmath{\{x\in C:kT-x\i
 
 Indeed the factorization of \(kT\) obtained by adding factorizations of the two parts has counts \((k+rn,k-rm)\) for some integer \(r\). For \(r=0\) both counts in the first part already fit. For \(r>0\), \(k\ge m\). If its first count exceeds \(k\), replace \(n\) copies of \(m\) by \(m\) copies of \(n\), repeating at most \(r\) times. There are enough copies for every replacement, and the second count stays at most \(k\). The case \(r<0\) works in the other direction whenever \(k\ge m-1\). If \(k<m-1\), a negative \(r\) requires \(k\ge n=m-2\), hence \(k=L=n\) and \(r=-1\). The total counts then equal \((0,2h)\). Among counts \(d=0,\ldots,2h\) of \(n\), those at most \(L\) fit, and those at least \(m\) fit after a single replacement. The remaining \(d=h\) has no alternative representation and gives \(x_*\). Both parts are then equal to \(x_*\).
 
-\section{\texorpdfstring{2. Exactly \(h\) missing atoms}{2. Exactly h missing atoms}}\label{exactly-h-missing-atoms}
+\section{\texorpdfstring{Exactly \(h\) missing atoms}{Exactly h missing atoms}}\label{exactly-h-missing-atoms}
 
 Put \(B=hC+\mathbb N_0 p\). Since \(p>F_0\), one has \(p\in C\). Write an integer uniquely as \(u=h x+z p\), where \(0\le z<h\). Then \(u\in B\) exactly when \(x\in C\). This follows by reducing the coefficient of \(p\) modulo \(h\) and absorbing carries into \(C\). In particular \(B\) is symmetric with Frobenius number \(f=hF_0+(h-1)p\), by complementing \(x\) in \(F_0\) and \(z\) in \(h-1\).
 
@@ -48,7 +65,7 @@ Let \(W=\{ihm+jhn+cp:i,j,c\in\{0,1\}\}\) be the offset set, with \(\max W=b=hT+p
 
 For \(k\ge h\), choose the largest \(j\le q\), \(j\ge0\), with \(x-jp\in C\). If \(j=q\) one has \(kT-(x-jp)\in C\). Otherwise \(x-(j+1)p\notin C\), so symmetry gives \(F_0-(x-(j+1)p)\in C\). Add \((k-L)T\) to obtain the same assertion \(kT-(x-jp)\in C\). Therefore \(x-jp\in G_k\), and the argument uses the offset representation with \(z+jh\le k\) in place of \(z\). This proves (1).
 
-\section{3\quad Lifting the split sets to numerical semigroups}\label{lifting-the-split-sets-to-numerical-semigroups}
+\section{Lifting the split sets to numerical semigroups}\label{lifting-the-split-sets-to-numerical-semigroups}
 
 Define \(H'=\{kA+u:k\ge0,\ u\in D_k\}\). It is closed under addition, contains \(H\), and hence is numerical. By (1), \[\fitmath{H'\setminus H=U,\qquad
  U=\{u_z=LA+h x_*+z p:0\le z<h\}.                         }\tag{2}\] To see that no listed difference disappears on projection, all elements of length \(k\) lie in \([kA,k(A+b)]\). The length-\(L\) interval meets no other such interval since \(L b<A\). Also every \(u_z\) is an atom of \(H'\). Otherwise its positive summands would have lengths adding to \(L\), each smaller than \(L\), and (1) would put both summands in \(H\).
@@ -59,7 +76,7 @@ It follows that \(A\in B\) and \(u-A\notin B\). By symmetry of \(B\), \(u'=f+A-u
 
 The set \(U\) lies strictly below \(F/2\), using \(Lb<A\). Thus \(F\) is also the Frobenius number of \(H\). The only gaps of \(H\) whose complements are gaps are precisely \(U\cup(F-U)\). Each element of \(U\) is a pseudo-Frobenius number of \(H\), since adding a positive element of \(H\) gives a decomposable element of \(H'\), hence one in \(H\). For \(u\in U\) and \(s\in H\setminus\{0\}\), \(u-s\notin H'\) by atomicity and \(u\notin H\). Consequently \(F-u+s\in H'\), and this element exceeds \(F/2\), so belongs to \(H\). The gaps in \(F-U\) are therefore pseudo-Frobenius as well. A gap other than \(F\) with nongap complement cannot be pseudo-Frobenius, since adding the complement gives \(F\).
 
-This proves almost symmetry and gives the exact pseudo-Frobenius set \[\fitmath{\{F\}\ \sqcup\ U\ \sqcup\ (F-U).}\] Its cardinality \(2h+1\) is the Cohen--Macaulay type. The equivalence of almost symmetry and almost Gorensteinness is the numerical criterion used in \href{https://arxiv.org/abs/1801.00153}{Stamate, §3}. For the nearly Gorenstein criterion, the same \(F\) works for every generator \(g\), since \(g+F-w\in H\) for each pseudo-Frobenius number \(w\). See \href{https://arxiv.org/abs/2501.08260}{Moscariello--Strazzanti, Proposition 1.1}. \#\# 4. Simultaneous growth of all positive Betti numbers
+This proves almost symmetry and gives the exact pseudo-Frobenius set \[\fitmath{\{F\}\ \sqcup\ U\ \sqcup\ (F-U).}\] Its cardinality \(2h+1\) is the Cohen--Macaulay type. The equivalence of almost symmetry and almost Gorensteinness is the numerical criterion used in \href{https://arxiv.org/abs/1801.00153}{Stamate, §3}. For the nearly Gorenstein criterion, the same \(F\) works for every generator \(g\), since \(g+F-w\in H\) for each pseudo-Frobenius number \(w\). See \href{https://arxiv.org/abs/2501.08260}{Moscariello--Strazzanti, Proposition 1.1}. \#\# Simultaneous growth of all positive Betti numbers
 
 Fix \(h\ge18\). For any integer \(y\) take the simplicial complex on the eight generator labels with faces \[\fitmath{\Delta_y=\{S:y-\textstyle\sum_{g\in S} g\in H\}.}\] It records the subsets of generators that can be used, each at least once, in some factorization of \(y\). Over any field \(K\), the degree-\(y\) part of the Koszul complex of the polynomial variables with coefficients in \(K[H]\) is the augmented simplicial chain complex of \(\Delta_y\), shifted by one. Indeed each allowed label set has one coefficient monomial of the requisite degree, and multiplication by the omitted generator gives the coefficient monomial for the smaller set. It follows that \(\beta_{i,y}=\dim_K\widetilde H_{i-1}(\Delta_y;K)\).
 
@@ -81,10 +98,13 @@ Run \texttt{python3\ -I\ check.py} here. The \href{https://github.com/sparklesvi
 
 The \href{https://hexagonmath.org/pdf/2611.01354v1}{recent negative answer to Bresinsky\textquotesingle s problem, Theorems 1.1--1.2} uses a related Boolean cube for simultaneous growth of the interior Betti numbers in the \textbf{symmetric} class. Its type is one. The present construction uses the cube idea with different steps and a different proof to produce unbounded type too. No verification of that preprint is needed for the argument above. This resolves the requested uniform boundedness question. Neither a claim of optimal embedding dimension nor a claim about the separate subclass of nearly Gorenstein rings that fail almost Gorensteinness is needed. A further test is to lower the embedding dimension by reconsidering the simultaneous independent count conditions in Section 4. An additional independent test is \texttt{python3\ -I\ complexes.py}. For \(h=18\) it takes all 225 permitted choices of \(J\) and each of the three allowed \(z\). In each case it computes the faces directly from the Apéry set, compares them with the cone model and checks the homology dimension by binary matrix rank. All 675 cases passed. See \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report/complexes.py}{complexes.py} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report/complexes.log}{complexes.log}.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Dumitru I. Stamate, \emph{Betti numbers for numerical semigroup rings} (2018), \href{https://arxiv.org/abs/1801.00153}{arXiv:1801.00153}.
 
-\href{https://arxiv.org/abs/1801.00153}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/answer.md}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/answer.md}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report/check.py}{check.py} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report/complexes.log}{complexes.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report/complexes.py}{complexes.py}
-
+\end{samepage}
 \end{document}

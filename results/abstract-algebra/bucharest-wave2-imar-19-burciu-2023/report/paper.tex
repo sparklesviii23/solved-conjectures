@@ -1,31 +1,48 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Excluding four surviving modular dimension types of size 57600},pdfsubject={Bucharest research questions, report 542}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 542}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Excluding four surviving modular dimension types of size 57600},pdfsubject={Bucharest problem 542}}
+\title{Excluding four surviving modular dimension types of size 57600}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/report}{Bucharest problem 542, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 542\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Excluding four surviving modular dimension types of size 57600\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} A hypothetical small perfect modular fusion category must obey stringent arithmetic restrictions on the dimensions of its simple objects. A character argument rules out four candidate lists of total dimension 57,600. Other possibilities remain in the low-rank problem.
+\maketitle
+\begin{abstract}
+Four candidate lists of simple dimensions for a perfect integral modular fusion category of total dimension \(57\,600\) are excluded. The obstruction uses the orthogonality relations for characters of formal codegree four. It applies to the complete lists under consideration without a numerical approximation to the modular data. Other lists and the full question about rank below twenty-two remain open.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A hypothetical small perfect modular fusion category must obey stringent arithmetic restrictions on the dimensions of its simple objects. A character argument rules out four candidate lists of total dimension 57,600. Other possibilities remain in the low-rank problem.
 
-Question 11.8 asks whether a nontrivial perfect integral modular fusion category can have rank below 22 or Frobenius--Perron dimension below 3600. The archive reports exclusion below dimension 3600 and a separate search for small rank. Here is a hand obstruction eliminating \textbf{all four types} left by its interrupted dimension-57600 calculation in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/answer_r2.md}{round 2, §6}. This does not exhaust the dimension or larger ranks of that search.
+\subsection{Method}
+A list of dimensions must be compatible with a single character table. Three characters of formal codegree four have small squared norms. The limited possible contributions to these norms can be compared with the requirement of pairwise orthogonality.
+
+\section{Orthogonality of characters}\label{orthogonality-of-characters}
+
+Question 11.8 asks whether a nontrivial perfect integral modular fusion category can have rank below 22 or Frobenius--Perron dimension below 3600. Earlier work gives exclusion below dimension 3600 and a separate search for small rank. Here is a hand obstruction eliminating \textbf{all four types} left by its interrupted dimension-57600 calculation in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/answer_r2.md}{round 2, §6}. This does not exhaust the dimension or larger ranks of that search.
 
 Each type has exactly one unit, three simple objects of dimension 120, no other invertibles, and its remaining dimensions lie in \[\fitmath{\{6,10,12,15,20,24,30,60\}.}\] In fact no integral modular category can have these properties and global dimension \(57600\).
 
@@ -38,10 +55,13 @@ Checking the six choices for \((a,b)\) in \(1+au+bv+15z=0\) gives precisely the 
 
 This obstruction uses neither simplicity nor a subgroup classification. It does not exclude other dimension types at \(57600\) or treat all larger dimensions with rank below 22.
 
-Source: \href{https://arxiv.org/abs/2302.07604}{WAVE2\_IMAR-19}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+The original question appears in \href{https://arxiv.org/abs/2302.07604}{WAVE2\_IMAR-19}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Sebastian Burciu, Sebastien Palcoux, \emph{Burnside type results for fusion categories} (2023), \href{https://arxiv.org/abs/2302.07604}{arXiv:2302.07604}.
 
-\href{https://arxiv.org/abs/2302.07604}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/answer.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-19-burciu-2023/answer.md}{Earlier material}
+\end{samepage}
 \end{document}

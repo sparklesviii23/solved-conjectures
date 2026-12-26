@@ -2,7 +2,7 @@
 
 ## A rational quadratic counterexample with five triangular auxiliary coordinates
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A polynomial map may pass a restricted Jacobian test yet fail the proposed inverse condition. Starting from a three-variable example, five auxiliary coordinates reduce the equations to degree two. Exact identities check the resulting eight-variable example and identify the failed implication.
 

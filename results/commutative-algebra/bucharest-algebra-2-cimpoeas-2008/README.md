@@ -2,7 +2,7 @@
 
 ## Stanley depth of every power of the homogeneous maximal ideal
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 The Stanley depth of a monomial ideal measures how many variables can remain free in each piece of a decomposition. A circular marking rule partitions the monomials in every power of the homogeneous maximal ideal. The proposed formula is the number of variables divided by one more than the power, rounded up.
 

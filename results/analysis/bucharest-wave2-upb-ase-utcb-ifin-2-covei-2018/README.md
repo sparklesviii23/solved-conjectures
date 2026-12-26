@@ -2,7 +2,7 @@
 
 ## A finite-limit theorem for continuous nonlinearities and the constrained control problem
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A radial construction gives conditions under which a positive solution on all of space approaches a finite value at infinity. The report tracks how the sign of the nonlinear term affects the argument and which additional constraints are needed for the production-planning application.
 

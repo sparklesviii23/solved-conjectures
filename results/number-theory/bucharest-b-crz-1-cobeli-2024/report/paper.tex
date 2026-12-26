@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Diameter of the parabolic-taxicab sphere},pdfsubject={Bucharest research questions, report 416}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 416}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Diameter of the parabolic-taxicab sphere},pdfsubject={Bucharest problem 416}}
+\title{Diameter of the parabolic-taxicab sphere}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/report}{Bucharest problem 416, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 416\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Diameter of the parabolic-taxicab sphere\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} The diameter of a sphere depends on how distance is measured. In the parabolic taxicab metric, the answer can be read from the first triangular number to cross an explicit threshold. The odd-radius case requires a strict comparison that can change the answer by an entire step.
+\maketitle
+\begin{abstract}
+Write \(T_j=j(j+1)/2\), \(\epsilon=r\bmod 2\) and \(m=(r+\epsilon)/2\). The diameter of the parabolic taxicab sphere of integer radius \(r\geq1\) is twice the least nonnegative integer \(k\) satisfying \(T_{k+\epsilon}\geq2T_m+\epsilon\). The necessary inequality comes from a pair of boundary points. A covering argument for the possible coordinates supplies the reverse bound and accounts for the change at odd radii.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+The diameter of a sphere depends on how distance is measured. In the parabolic taxicab metric, the answer can be read from the first triangular number to cross an explicit threshold. The odd-radius case requires a strict comparison that can change the answer by an entire step.
+
+\subsection{Method}
+A pair of boundary points gives the lower bound. For the upper bound every admissible pair must be covered within the proposed distance. An interval test reduces the remaining small radii to a finite verification.
+
+\section{Statement of the problem}\label{statement-of-the-problem}
 
 \href{https://arxiv.org/abs/2408.01864}{Cobeli et al., Problem 2.1(i)}. Put \(T_j=j(j+1)/2\), \(\epsilon=r\bmod 2\), and \(m=(r+\epsilon)/2\). For every integer \(r\ge1\) the diameter is \[\fitmath{\boxed{\,2\min\{k\in\mathbb Z_{\ge0}:T_{k+\epsilon}\ge 2T_m+\epsilon\}\,}.}\] Equivalently it is \(2(\lceil(\sqrt{1+8(2T_m+\epsilon)}-1)/2\rceil-\epsilon)\). Below, \(k\) denotes this minimum. The strict improvement by one in the odd triangular-number comparison matters at \(r=3,27\).
 
-\section*{2\quad Coordinates and a lower bound}\label{coordinates-and-a-lower-bound}
+\section{Coordinates and a lower bound}\label{coordinates-and-a-lower-bound}
 
 Use the height \(h=|x-y|\), the integer \(z=(x+y-h^2)/2\), and, for \(h>0\), the sign of \(x-y\). These determine the point. In addition to the four unit translations the graph has the two involutions replacing \(x\) by \(2y+1-x\) or \(y\) by \(2x+1-y\). Every edge changes height by one. On crossing from height \(i\) to \(i+1\) an involution changes \(z\) by zero and reverses the sign, while a translation preserves the sign and changes \(z\) by \(-i\) or \(-i-1\). Downward moves are the reverses. At height zero there is no sign restriction and either outgoing sign is possible with either type of step. These rules follow by substitution.
 
@@ -37,11 +54,11 @@ Every point on the sphere has \(h\le r\), \(h\equiv r\bmod 2\) and \[\fitmath{-T
 
 Take both extrema at height \(\epsilon\). Every chord has even length, and a chord of length \(2j\) connecting these extrema needs \(T_{j+\epsilon}\ge2T_m\). If \(\epsilon=1\) and equality holds, all its heights are positive and equality forces the sign relation between the endpoints (one reversal per ascent). The endpoints can instead be chosen with the other sign relation. This proves the claimed lower bound, including the strict odd case.
 
-\section*{3\quad A sufficient interval test}\label{a-sufficient-interval-test}
+\section{A sufficient interval test}\label{a-sufficient-interval-test}
 
 For an ordered pair of sphere points at heights \(h,l\) choose the order so the desired increase in \(z\) is nonnegative. It is at most \[\fitmath{M=T_{(r+h)/2}+T_{(r+l)/2}-T_l.}\] Consider only paths ascending to \(H=k+(h+l)/2\) then descending. Set \(a=H-h\), \(b=H-l\). Take exactly \(u\) translations among the \(a\) up steps and \(d\) among the \(b\) down steps. The sums of \(d\) distinct integers from \(l,\ldots,H-1\) fill the integer interval between their extreme sums (increment a movable entry one at a time). The independent extra choices of \(0\) or \(1\) add every integer from 0 to \(d\). Subtracting the analogous ascent losses gives the entire integer interval \[\fitmath{I_{d,u}=[dl+T_{d-1}-uH+T_{u-1},\ dH-T_{d-1}-uh-T_{u-1}],}\] where \(T_{-1}=0\). The sign relation is determined by \(d+u\) modulo 2 since \(2k\) is even. When either endpoint has height zero the parity constraint disappears. It suffices to cover \([0,M]\) in each required parity.
 
-\section*{4\quad \texorpdfstring{Uniform coverage for \(r\ge400\)}{Uniform coverage for r\textbackslash ge400}}\label{uniform-coverage-for-rge400}
+\section{\texorpdfstring{Uniform coverage for \(r\ge400\)}{Uniform coverage for r\textbackslash ge400}}\label{uniform-coverage-for-rge400}
 
 Here \(k\ge 7r/10\) by the defining triangular inequality (substituting \(7r/10+\epsilon\) gives less than \(2T_m\)). Thus \(a,b\ge r/5\) and \(H=b+l\le b+r\).
 
@@ -61,7 +78,7 @@ Write \(S=T_H-T_{(r+h)/2}-T_{(r+l)/2}\). At \(h=l=\epsilon\) it is at least \(\e
 
 In both cases the argument reaches \(M\). This gives the upper bound.
 
-\section*{5\quad Finite certificate}\label{finite-certificate}
+\section{Finite certificate}\label{finite-certificate}
 
 For \(9\le r<400\), \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/report/verify.cpp}{verify.cpp} checks the integer interval test for every ordered height pair and sign parity. It tries a subfamily first and expands to all \(0\le u\le a\), \(0\le d\le b\) if needed. The test only asks that the sorted intervals extend uninterrupted from zero. For \(r\le8\) the sufficient interval test can fail, so the certificate uses exact graph search from the origin to radius \(r\) and from each sphere point to radius \(2r\). The path via the origin guarantees completeness without a coordinate cutoff. See \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/report/verify.log}{verify.log}. Replay in this directory with
 
@@ -71,10 +88,13 @@ c++ -O3 -std=c++17 verify.cpp -o /tmp/bucharest416 && /tmp/bucharest416
 
 The initial height bound alone missed the odd equality case. A useful further check would be a proof of the interval test down to radius 9 without enumeration.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Cristian Cobeli, Aaditya Raghavan, Alexandru Zaharescu, \emph{On the central ball in a translation invariant involutive field} (2024), \href{https://arxiv.org/abs/2408.01864}{arXiv:2408.01864}.
 
-\href{https://arxiv.org/abs/2408.01864}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/report/verify.cpp}{verify.cpp} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/report/verify.log}{verify.log}
-
+\end{samepage}
 \end{document}

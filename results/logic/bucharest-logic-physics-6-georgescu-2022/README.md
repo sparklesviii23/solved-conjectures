@@ -2,7 +2,7 @@
 
 ## Lifting through the radical, abstract isomorphism and strictness
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Passing to a quotient can create new ways to split an algebra into independent pieces. A lifting test detects which Boolean elements come from the original algebra. A finite ring example also separates the question about the natural map from the question about abstract isomorphism.
 

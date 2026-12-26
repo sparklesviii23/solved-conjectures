@@ -2,7 +2,7 @@
 
 ## Simple factors with a nonsplit tensor square over an involutory Hopf algebra
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A representation may split into simple pieces while its tensor square contains a piece that cannot be separated from the rest. An explicit Hopf algebra exhibits this failure even when applying the antipode twice gives the identity. The construction also treats the corresponding question for comodules.
 

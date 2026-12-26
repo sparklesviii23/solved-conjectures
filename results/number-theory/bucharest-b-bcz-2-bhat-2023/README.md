@@ -2,7 +2,7 @@
 
 ## Exact preperiods and periods of finite helicoids
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Repeated differences in a finite row eventually settle into a cycle. The construction doubles a cycle as many times as desired and allows any prescribed delay before repetition begins. Together with the restriction on periods, this gives exactly the powers of two as possible cycle lengths.
 

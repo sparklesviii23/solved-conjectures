@@ -1,35 +1,52 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Kodaira dimension in a smooth real family of compact Vaisman manifolds},pdfsubject={Bucharest research questions, report 476}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 476}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Kodaira dimension in a smooth real family of compact Vaisman manifolds},pdfsubject={Bucharest problem 476}}
+\title{Kodaira dimension in a smooth real family of compact Vaisman manifolds}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/report}{Bucharest problem 476, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 476\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Kodaira dimension in a smooth real family of compact Vaisman manifolds\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Kodaira dimension measures the growth of spaces of canonical forms. The proposed argument shows why it stays constant in a smooth real family of compact Vaisman manifolds even when the metrics are chosen separately. It makes explicit where a recent theorem on logarithmic plurigenera is needed.
+\maketitle
+\begin{abstract}
+Let \(M_t\) be a smooth family of compact Vaisman manifolds with real parameter \(t\). The proposed proof of constancy of the Kodaira dimension uses a common differentiable description and a finite-dimensional perturbation argument. The reduction to logarithmic plurigenera invokes the cited theorem of Hu and Liu. No continuous family of Vaisman metrics is assumed.
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Kodaira dimension measures the growth of spaces of canonical forms. The proposed argument shows why it stays constant in a smooth real family of compact Vaisman manifolds even when the metrics are chosen separately. It makes explicit where a recent theorem on logarithmic plurigenera is needed.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+The family is smooth over a real parameter, while the invariance theorem used in the proof is formulated over a complex base. A local deformation argument connects these settings. Constancy along the full real parameter then follows from local constancy.
+
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
 
 \href{https://arxiv.org/pdf/2301.01077}{Ornea--Verbitsky, Conjecture 6.4} concerns a smooth family of compact Vaisman complex manifolds parametrized by \(\mathbb R\). The argument shows that \(\kappa\) is constant. \textbf{No continuous choice of Vaisman metrics is assumed.} The argument uses as an external theorem \href{https://arxiv.org/pdf/2611.34933}{Z. Hu and K. Liu, Theorem 1.1, p. 1}, a recent preprint asserting invariance of log plurigenera over a connected complex base for a proper holomorphic submersion with connected compact Kähler fibers and relative SNC boundary with coefficients in \([0,1]\). The proof below depends on that result, whose proof is not certified here. The other major geometric input is algebraicity of the central rank-one Vaisman cone.
 
 This proof develops \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/closing_gaps.md}{the archived reduction} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/proof_attempt.md}{the transfer argument}. In particular the argument uses generalized spectral subspaces throughout the perturbation, so only the \textbf{central} deck map needs to be semisimple. This avoids inferring semisimplicity of a fixed cover from the existence of some other Vaisman cover.
 
-\section{1\quad Central geometry}\label{central-geometry}
+\section{Central geometry}\label{central-geometry}
 
 Work near \(t=0\) after translation, identify the compact differentiable manifolds smoothly there and write \(I_t\) for the complex structures. First assume complex dimension \(n\ge3\) and strict Vaisman type. Use \href{https://arxiv.org/pdf/2208.07188v6}{the book, Theorems 8.7, 12.50, 16.14} and \href{https://arxiv.org/pdf/2208.05833}{Ornea--Verbitsky, Theorem 6.3 and §7} at zero. Choose a rank-one Vaisman metric. Its connected cyclic Kähler cover \(U\), with contracting deck generator \(\gamma\), completes to a normal affine Stein cone \(C=U\cup\{o\}\). The coordinate algebra \(R\) consists of \(\gamma^*\)-finite holomorphic functions. The action there is semisimple, its nonconstant eigenvalues have modulus below 1 and eigenspaces are finite dimensional. One way to see the last two facts from diagonal coordinates is to use finite eigenfunction generators vanishing at \(o\) and to observe that only finitely many monomials can have eigenvalue of modulus above any fixed positive threshold. Normality gives holomorphic extension across the point. In particular every generalized eigenfunction on \(U\) is covered by this description. The argument keeps the same differentiable cover for all \(I_t\).
 
@@ -39,7 +56,7 @@ Let \(F_\nu\) denote the flat holomorphic line whose sections are functions sati
 
 Only finitely many \(j\) have \(H^1(X,L^j)\ne0\), by Serre vanishing and Serre duality using \(n-2>0\). For orbifolds one may use a common power of \(L\) descending to an ample line on the coarse space, with finitely many residue classes of exponents and exact finite-group invariants. Choose \(r\) below the moduli of all eigenvalues on this finite list. On \(H^0(X,L^j)\) kernel and cokernel dimensions agree, proving (1).
 
-\section{2\quad A finite-dimensional perturbation calculation}\label{a-finite-dimensional-perturbation-calculation}
+\section{A finite-dimensional perturbation calculation}\label{a-finite-dimensional-perturbation-calculation}
 
 Choose a real smooth function \(\tau\) on \(U\) with \(\gamma^*\tau=\tau+1\), writing \(d\tau=\pi^*\beta\) for the corresponding closed one-form on the compact quotient. Locally in \(\nu\ne0\) multiply lifted sections by \(e^{\tau\log\nu}\). In this gauge the Dolbeault differential on functions is \(D(t,\nu)=\bar\partial_t+(\log\nu)\beta_t^{0,1}\), with the analogous next differential \(D_1\) and \(D_1D=0\). Identify nearby bundles smoothly.
 
@@ -56,7 +73,7 @@ For the matching lower bound integrate the operator \[\fitmath{\frac1{2\pi i}\in
  e^{\tau\log\nu} B(t,\nu)\Phi(t,\nu)^{-1}\,d\nu
  \quad\text{on }H^1.}\] The output is holomorphic on \(U\) since its \(\bar\partial_t\) integrand is \(e^{\tau\log\nu}(1+N\Phi^{-1})\). Residues are generalized eigenfunctions by \(\nu\)-equivariance. At zero this operator is injective by invertibility of \(\partial_\nu\Phi\), hence stays injective by continuity on a fixed compact fundamental band. This proves the claim. If \(m=0\) one uses the invertible projection on the complement directly.
 
-\section{3\quad A common grading for embedded punctured cones}\label{a-common-grading-for-embedded-punctured-cones}
+\section{A common grading for embedded punctured cones}\label{a-common-grading-for-embedded-punctured-cones}
 
 Let \(I\) be the sum of central eigenspaces of modulus less than \(r\) and \(S=\mathbb C+I\). The ideal \(I\) in \(R\) is primary to the vertex ideal because sufficiently high monomials in the nonconstant generators belong to it. Then \(R/I\) is finite dimensional, so \(R\) is finite over \(S\) and \(S\) is finitely generated by Artin--Tate. For \(g\in I\), \(R_g=S_g\). Thus the map of cones given by \(S\) embeds the punctured cone and is an isomorphism there to its image. Take entire finitely many eigenblocks \(R[c_i]\) generating \(S\), \(0<|c_i|<r\).
 
@@ -66,7 +83,7 @@ Grade the polynomial ring in the coordinates by the group generated by the \text
 
 The common zero set of these finitely many moving kernels is \(w\)-homogeneous and contains \(Y_t\). Its dimension at the origin is at most \(n\) by upper semicontinuity of local fiber dimension on the incidence variety over the product of Grassmannians, since at zero the equations generate the whole ideal. Every component passes through the origin by positive weights and connected scaling. Thus \(Y_t\) is a component, and is algebraic and invariant under the fixed weighted scaling \(\rho\). For this conclusion the analytic and algebraic components agree, since an irreducible complex algebraic variety has connected smooth locus. Block diagonality gives \(A_t\rho=\rho A_t\). No Zariski closure of the deck maps has been assumed constant.
 
-\section{4\quad Transfer of Kodaira dimension}\label{transfer-of-kodaira-dimension}
+\section{Transfer of Kodaira dimension}\label{transfer-of-kodaira-dimension}
 
 Choose \(0<q_0<1\). The quotients \(Z_t=(Y_t\setminus0)/\langle\rho(q_0)\rangle\) are compact smooth submanifolds of one weighted Hopf manifold \(H\). The elliptic group \(E=\mathbb C^*/q_0^{\mathbb Z}\) acts with finite stabilizers, giving a projective orbifold \(X_t=Z_t/E\) in weighted projective space. The vertical canonical bundle is trivialized by the infinitesimal action.
 
@@ -74,7 +91,7 @@ A connected complex Lie group on a compact complex manifold acts trivially on ev
 
 Some power \(A_t^d\) acts trivially on the latter ring: the Zariski closure of its powers in the block linear group preserves the algebraic cone, acts on \(Z_t\), and has finitely many components. Its identity component acts trivially by the preceding argument. Thus \[\fitmath{P_k(M_t)\le P_k(Z_t)\le d\,P_{dk}(M_t).}\] For the second inequality take a largest eigenspace and multiply it by the \((d-1)\)st power of a nonzero member, giving an injection into invariant sections. The all-zero case is immediate. Therefore \(\kappa(M_t)=\kappa^{\rm orb}(X_t)\).
 
-\section{5\quad From a real path to holomorphic log-smooth families}\label{from-a-real-path-to-holomorphic-log-smooth-families}
+\section{From a real path to holomorphic log-smooth families}\label{from-a-real-path-to-holomorphic-log-smooth-families}
 
 The embedded \(Z_t\) are \(C^1\)-small graphs over \(Z_0\) in \(H\). This follows from the embedding convergence on compact sets: the inverse images of a fixed compact \(\rho(q_0)\)-fundamental annulus lie in finitely many original deck bands uniformly by the two bounds in §3. Hence they determine nearby points in the Douady space of \(H\), by its local description by holomorphic graphs. They belong to the analytic fixed locus of \(E\). Use a small reduced representative there with smooth fibers of the universal family. Each nearby point is joined to the central point by a chain of holomorphic discs in this representative. Indeed take local finite projections of the irreducible germs to balls with the central point the full central fiber. Lift a line disc through the two projected points and normalize its curve components. The component containing the chosen point maps finitely onto the disc and meets the central fiber. Coordinate discs on its normalization give the chain.
 
@@ -84,10 +101,13 @@ Apply functorial projective log resolution to the pair over a smaller disc. Comp
 
 For surfaces use \href{https://doi.org/10.2969/jmsj/02220247}{Iitaka, \emph{Deformations of compact complex surfaces II}, p. 247}, passing from nearby complex structures to the reduced Kuranishi germ and then to holomorphic discs as above. Curves have constant genus. If zero Lee forms are admitted in the definition, Kähler fibers form a separate case by the odd first Betti number of compact strict Vaisman manifolds and the even one of compact Kähler manifolds. Then use Kähler stability in the Kuranishi family and Hu--Liu with empty boundary. Local constancy proves constancy on \(\mathbb R\).
 
-\textbf{Replay and boundary of the proof.} Check the determinant count in §2 by mapping each nilpotent tower to its principal part and by the contour lower bound. Check the transfer on a disconnected cyclic closure using the power \(d\) in §4. Simply applying a complex deformation theorem to the given smooth real path, or assuming that the Zariski closure is fixed, would leave a gap. The next independent check is the cited preprint\textquotesingle s log-plurigenus theorem in the projective SNC setting. This argument claims constancy of \(\kappa\), not of every \(P_k(M_t)\).
+\textbf{Scope of the proof.} Check the determinant count in §2 by mapping each nilpotent tower to its principal part and by the contour lower bound. Check the transfer on a disconnected cyclic closure using the power \(d\) in §4. Simply applying a complex deformation theorem to the given smooth real path, or assuming that the Zariski closure is fixed, would leave a gap. The next independent check is the cited preprint\textquotesingle s log-plurigenus theorem in the projective SNC setting. This argument claims constancy of \(\kappa\), not of every \(P_k(M_t)\).
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Ornea, Misha Verbitsky, \emph{Holomorphic tensors on Vaisman manifolds} (2023), \href{https://arxiv.org/abs/2301.01077}{arXiv:2301.01077}.
 
-\href{https://arxiv.org/abs/2301.01077}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-20-ornea-2023/README.md}{Earlier material}
+\end{samepage}
 \end{document}

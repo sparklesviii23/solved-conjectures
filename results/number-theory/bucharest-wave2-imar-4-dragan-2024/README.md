@@ -2,7 +2,7 @@
 
 ## A quantitative bow-to-hyperbolicity bound for graphs
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 The bow condition limits the detour made by joining overlapping shortest paths. The proposed proof converts that local restriction into an explicit bound on four-point hyperbolicity. The bound depends only on the two bow parameters and is independent of the size of the graph.
 

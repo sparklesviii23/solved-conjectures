@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Stanley depth of every power of the homogeneous maximal ideal},pdfsubject={Bucharest research questions, report 500}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 500}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Stanley depth of every power of the homogeneous maximal ideal},pdfsubject={Bucharest problem 500}}
+\title{Stanley depth of every power of the homogeneous maximal ideal}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/report}{Bucharest problem 500, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 500\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Stanley depth of every power of the homogeneous maximal ideal\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} The Stanley depth of a monomial ideal measures how many variables can remain free in each piece of a decomposition. A circular marking rule partitions the monomials in every power of the homogeneous maximal ideal. The proposed formula is the number of variables divided by one more than the power, rounded up.
+\maketitle
+\begin{abstract}
+Let \(\mathfrak m\) be the homogeneous maximal ideal in a polynomial ring in \(n\) variables. For \(k\geq1\) the proposed formula is \(\operatorname{sdepth}(\mathfrak m^k)=\lceil n/(k+1)\rceil\). A circular marking rule partitions a family of hitting sets. The corresponding Stanley spaces give the required lower bound. Counting monomials in consecutive degrees gives the opposite inequality.
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+The Stanley depth of a monomial ideal measures how many variables can remain free in each piece of a decomposition. A circular marking rule partitions the monomials in every power of the homogeneous maximal ideal. The proposed formula is the number of variables divided by one more than the power, rounded up.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+A Stanley space permits arbitrary multiplication by the variables in a designated subset. To attain the depth bound, these subsets must be large throughout a disjoint decomposition. The cyclic marking rule supplies a unique assignment of monomials to the spaces.
+
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
 
 For every field \(K\) and \(n,k\ge1\), with \(\mathfrak m=(x_1,\ldots,x_n)\), \[\fitmath{\operatorname{sdepth}(\mathfrak m^k)=\lceil n/(k+1)\rceil .}\] The archive reduced the question to cyclic hitting sets, with a gap starting at depth ten. The new interval construction below handles every parameter. For completeness the reduction in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/result.md}{the earlier proof, Sections 2--5} is included in full mathematical outline.
 
-\section{1\quad Cyclic hitting sets}\label{cyclic-hitting-sets}
+\section{Cyclic hitting sets}\label{cyclic-hitting-sets}
 
 Let \(w\ge1,\ m\ge2,\ r=mw+1\). Consider the subsets of \(\mathbb Z/r\) meeting every window of \(w\) consecutive points. They have a disjoint partition into Boolean intervals with top sizes at least \(w+1\).
 
@@ -37,7 +54,7 @@ In any nonempty selected set mark the vertices whose preceding cyclic gap is \te
 
 Iterate to leave exactly the mark set \(T\). Conversely all sets with these marks form a single interval \([T,U]\). In each gap of length \(g\) between consecutive marks one may independently insert any points at strictly intermediate forward distances divisible by \(m\) from the left mark. The last gap before each mark remains nondivisible. Thus \[\fitmath{|U|=\sum_{g}\lceil g/m\rceil\ \ge\ \lceil r/m\rceil=w+1.}\] Keep the intervals whose mark set has positive outdegree everywhere and undo the permutation. This proves the claimed partition and, with \(m=j+1,\ w=d-1\), every outstanding statement \(\mathrm{HS}(d,j)\).
 
-\section{2\quad Reduction to tight monomial parameters}\label{reduction-to-tight-monomial-parameters}
+\section{Reduction to tight monomial parameters}\label{reduction-to-tight-monomial-parameters}
 
 The upper bound follows by counting monomials of degrees \(k,k+1\). Each degree-\(k\) monomial must start its own Stanley space of dimension at least the proposed depth \(d\). It contributes at least \(d\) distinct monomials of degree \(k+1\), disjoint across spaces. Thus \(d\le\lfloor(n+k)/(k+1)\rfloor=\lceil n/(k+1)\rceil\).
 
@@ -49,7 +66,7 @@ For a vector \(u\) with negative total, there is a unique cut \(G(u)\) with arc 
 
 A valid cut of \(a\) is uniquely expressible as \[\fitmath{a=u+\beta,\qquad P=G(u),\qquad \operatorname{supp}\beta\subseteq P .}\] In fact set \(\beta_p=(T_p+1)/w\) at each start. On a singleton arc this equals \(a_p\), and on longer arcs the first step exceeds \(T_p\) so \(a_p>\beta_p\). Subtraction gives exactly the record arcs. Conversely adding any such \(\beta\) preserves validity by raising the first step of each arc.
 
-\section{3\quad Minimal cuts and the decomposition}\label{minimal-cuts-and-the-decomposition}
+\section{Minimal cuts and the decomposition}\label{minimal-cuts-and-the-decomposition}
 
 Valid cuts are closed under intersection, which is always nonempty. To see the key nesting property, let \((x,x')\) be the interior between consecutive points of a valid cut \(P\) in the periodic lift, and \(W\) the walk of \(a\). Then \(W(t)>W(x')\ge W(x)-1\) there. If a valid cut \(Q\) has points inside, the first must have predecessor \(x\). A predecessor before \(x\) would force \(W(x)\) strictly above the first interior value, impossible by integrality. The last interior point must have successor \(x'\), since a later successor would force \(W(x')\) strictly above a value at least the last interior value minus one. Thus both endpoints are common. Between consecutive common points the cuts cannot both have interior points, since the first interior point of one cut lies inside an arc of the other, whose endpoints would have to be common. Each common arc is therefore already an arc of one cut. This proves the intersection assertion.
 
@@ -61,16 +78,20 @@ For \(|a|\ge k\), if there is a valid \(d\)-cut the monomial lies in exactly one
 
 Otherwise take the intersection of all valid cuts. Its size is \(1\bmod w\) and neither one nor \(d\), so it is \(r=(j+1)w+1\) for some \(1\le j\le k\). Its vector \(u\) has degree \(k-j\), hence \(\beta\) is nonzero. The coarsening test says its support hits every \(w\)-window in the cyclically ordered \(G(u)\). Conversely any such \(\beta\) and \(u\) give exactly this minimal cut, by the intersection and coarsening facts. They give degree at least \(k\) since a hitting set has size at least \(\lceil r/w\rceil=j+2\). Thus these pieces are disjoint from one another and the first spaces.
 
+\clearpage
 For each \(u\) apply §1 on \(G(u)\). Each interval \([T,U]\) yields the Stanley space \(x^u(\prod_{i\in T}x_i)K[x_i:i\in U]\), exactly the required support range. Its dimension is at least \(d\). Only finitely many \(u\) occur. This finishes the lower bound.
 
-Source: \href{https://arxiv.org/abs/0808.2657}{ALGEBRA-2}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+The original question appears in \href{https://arxiv.org/abs/0808.2657}{ALGEBRA-2}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
 
 \textbf{Finite check.} Run \texttt{python3\ -I\ check.py} here for \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/report/check.log}{the auxiliary check} of all 891,126 nonempty subsets in the 34 parameter pairs with cycle size at most 17. This tests the interval construction. The proof above handles unrestricted sizes.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mircea Cimpoeaş, \emph{Some remarks on the Stanley depth for multigraded modules} (2008), \href{https://arxiv.org/abs/0808.2657}{arXiv:0808.2657}.
 
-\href{https://arxiv.org/abs/0808.2657}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/result.md}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/result.md}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/report/check.py}{check.py}
-
+\end{samepage}
 \end{document}

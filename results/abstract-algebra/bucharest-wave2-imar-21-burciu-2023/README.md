@@ -2,7 +2,7 @@
 
 ## A positivity test for transitive noninvertible objects
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The dual of a fusion ring comes with multiplication coefficients whose signs are difficult to predict. A symmetry condition on the noninvertible objects reduces the sign question to an explicit test. The result covers the specified orbits and leaves general nonnegativity open.
 

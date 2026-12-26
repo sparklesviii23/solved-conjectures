@@ -1,38 +1,59 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Leaf density in the numerical semigroup tree},pdfsubject={Bucharest research questions, report 400}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 400}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Leaf density in the numerical semigroup tree},pdfsubject={Bucharest problem 400}}
+\title{Leaf density in the numerical semigroup tree}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-algebra-49-chappelon-2025/report}{Bucharest problem 400, source files and supporting material}. Result from the literature.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 400\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Leaf density in the numerical semigroup tree\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Result from the literature}\par
-\vspace{3pt}
-\textbf{Abstract.} Each branch of the numerical semigroup tree records a permissible deletion. A leaf is a semigroup from which no such deletion is possible. Applying O’Dorney’s counting theorem shows that the fraction of leaves approaches about 38.2 percent as the number of gaps grows.
+\maketitle
+\begin{abstract}
+The children of a numerical semigroup are obtained by deleting minimal generators above its Frobenius number. Let \(t(g,0)\) count the vertices of genus \(g\) with no children and let \(N(g)\) count all vertices at this level. Two asymptotic formulas of O'Dorney give \(t(g,0)/N(g)\to(3-\sqrt5)/2\). The cancellation of their common leading constant also gives the strict comparison of the limit with \(1/2\).
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+Each branch of the numerical semigroup tree records a permissible deletion. A leaf is a semigroup from which no such deletion is possible. Applying O'Dorney's counting theorem shows that the fraction of leaves approaches about 38.2 percent as the number of gaps grows.
+
+\subsection{Method}
+The estimates for the total population and for leaves have the same leading constant. Their exponents differ by two. Taking the quotient eliminates the unknown constant.
+
+\clearpage
+\section{The degree distribution}\label{the-degree-distribution}
 
 Both parts of Problem 4.6 have affirmative answers. In \href{https://arxiv.org/pdf/2403.13120\#page=2}{Evan O\textquotesingle Dorney, \emph{Degree asymptotics of the numerical semigroup tree}, Theorems 1--2, pp. 1--2}, \(N(g)\) is the number of numerical semigroups of genus \(g\), and \(t(g,h)\) counts those with \(h\) children under removal of elements exceeding the Frobenius number. Such a removal preserves closure exactly for minimal generators. Thus the leaf numerator is precisely \(t(g,0)\) and the denominator is \(N(g)\), with no restriction on multiplicity or Frobenius number.
 
 Theorem 2 gives \(t(g,0)=S\varphi^{g-2}+o(\varphi^g)\) by taking the \(h=0\) summand of its absolute-error estimate. Theorem 1 gives \(N(g)=S\varphi^g+o(\varphi^g)\) with \(S>0\), so \[\fitmath{\lim_{g\to\infty}\ell(g)/n(g)=\varphi^{-2}=(3-\sqrt5)/2<1/2.}\] The archived values through genus 47 do not by themselves imply convergence. The theorem supplies that step. This is a literature resolution, not a new asymptotic theorem.
 
-Source: \href{https://arxiv.org/abs/2507.15006}{ALGEBRA-49}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+The original question appears in \href{https://arxiv.org/abs/2507.15006}{ALGEBRA-49}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Jonathan Chappelon, Jorge L. Ramírez Alfonsín, Dumitru I. Stamate, \emph{Numerical semigroup tree: type-representation} (2025), \href{https://arxiv.org/abs/2507.15006}{arXiv:2507.15006}.
 
-\href{https://arxiv.org/abs/2507.15006}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-49-chappelon-2025/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

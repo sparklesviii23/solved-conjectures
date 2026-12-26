@@ -2,7 +2,7 @@
 
 ## The first omission in Sloane's list is 41
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 A finite list of values from the left edge of the Z-game triangle first misses a value at 41. The value 4 is impossible because every edge entry is squarefree. Adding 41 and 57 makes the list complete through 72. The argument isolates three unresolved candidates through 105 and explains why simply extending the row search cannot establish completeness.
 

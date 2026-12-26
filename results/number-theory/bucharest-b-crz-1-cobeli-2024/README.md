@@ -2,7 +2,7 @@
 
 ## Diameter of the parabolic-taxicab sphere
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 The diameter of a sphere depends on how distance is measured. In the parabolic taxicab metric, the answer can be read from the first triangular number to cross an explicit threshold. The odd-radius case requires a strict comparison that can change the answer by an entire step.
 

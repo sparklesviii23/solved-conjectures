@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 397 · 25 December 2026 · Criterion and reduction
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/report) · Criterion and reduction
 
-**Abstract.** Combining three groups in two stages raises a question about the order of the construction. A test on the three original groups detects when the parentheses can be moved. When the test succeeds, the same maps recover the multiplication rules for the new grouping.
+## Abstract
 
-## Question and argument
+Let $E=(H\mathbin{\#}G)\mathbin{\#}K$ be an iterated crossed product with both systems fixed. The question concerns the existence of an isomorphism to a crossed product with the other bracketing. A homomorphism on $H$ and two pointed maps determine a candidate projection onto $K$. Conditions on its kernel test whether the inner crossed product exists. Sections of the two projections determine the required actions and cocycles.
 
-Problem 2 asks exactly when the two specified systems on $H,G,K$ admit *some* rebracketing isomorphism. The archive gives a normal-subgroup criterion. The following test uses only maps on the incoming factors, multiplication tables and kernels, and also recovers the new cocycles. Use normalized sections, changing the incoming sections first if needed.
+## Introduction
+
+### The problem
+
+Combining three groups in two stages raises a question about the order of the construction. A test on the three original groups detects when the parentheses can be moved. When the test succeeds, the same maps recover the multiplication rules for the new grouping.
+
+### Method
+
+A new bracketing requires a projection onto the outer group. Its values on the original factors determine it on the whole group. Its kernel must in turn admit the desired inner crossed product.
+
+## Projections and factor maps
+
+Problem 2 asks exactly when the two specified systems on $H,G,K$ admit *some* rebracketing isomorphism. An earlier argument gives a normal-subgroup criterion. The following test uses only maps on the incoming factors, multiplication tables and kernels, and also recovers the new cocycles. Use normalized sections, changing the incoming sections first if needed.
 
 Write $B=H\#_\alpha^f G$, $E=B\#_\beta^g K$. Search for a homomorphism $u:H\to K$ and pointed set maps $v:G\to K,\ t:K\to K$ satisfying, for all arguments,
 \[
@@ -31,8 +43,10 @@ The first equations exactly say $(b,z)\mapsto U(b)t(z)$ is a surjection $E\to K$
 
 Universal existence fails. Take $H=G=C_2$ with trivial first system, $K=C_3$ cyclically permuting the three nonidentity elements of $B=C_2^2$, and trivial outer cocycle. Every subgroup of order two lies in $B$ by projection to $K$ and none is normal. So no rebracketing exists.
 
-Source: [ALGEBRA-4](https://arxiv.org/abs/0805.4077). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [ALGEBRA-4](https://arxiv.org/abs/0805.4077). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0805.4077) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+A. L. Agore, G. Militaru, *Crossed product of groups. Applications* (2008), [arXiv:0805.4077](https://arxiv.org/abs/0805.4077).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

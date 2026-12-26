@@ -2,7 +2,7 @@
 
 ## The wrapping property for all equal finite defect indices
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+**Pomirleanu Vlad-Andrei** · **Result from the literature**
 
 A contraction can be studied by placing it inside a larger unitary operator. The wrapping question asks how closely the numerical ranges of these larger operators surround the original range. A theorem of Bercovici and Timotin gives the answer when the two defect spaces have the same finite dimension.
 

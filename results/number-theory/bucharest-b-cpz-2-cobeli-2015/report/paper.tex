@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A uniform drop in the Z-game exponent triangle},pdfsubject={Bucharest research questions, report 414}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 414}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A uniform drop in the Z-game exponent triangle},pdfsubject={Bucharest problem 414}}
+\title{A uniform drop in the Z-game exponent triangle}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report}{Bucharest problem 414, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 414\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A uniform drop in the Z-game exponent triangle\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} In the Z-game, two neighboring numbers are combined by cancelling their shared prime factors. Tracking one prime at a time turns the rule into absolute differences of exponents. A uniform bound on how quickly large exponents disappear explains why no square of a prime survives at the left edge.
+\maketitle
+\begin{abstract}
+In the triangle generated from the positive integers by \(Z(a,b)=ab/\gcd(a,b)^2\), each prime exponent evolves by absolute differences. A uniform estimate controls the greatest surviving exponent in a triangular region in terms of the initial valuations. For each prime \(p\) the relevant drop occurs before the next possible multiple of the corresponding power of \(p\) reaches the edge. The proposed induction gives squarefreeness of every western entry.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+In the Z-game, two neighboring numbers are combined by cancelling their shared prime factors. Tracking one prime at a time turns the rule into absolute differences of exponents. A uniform bound on how quickly large exponents disappear explains why no square of a prime survives at the left edge.
+
+\subsection{Method}
+The backward cone records every initial entry that can influence a cell. An exponent equal to the maximum of the cone restricts all intermediate rows. A lower valuation inside the cone then forces a drop before another large multiple can interfere.
+
+\section{Statement of the problem}\label{statement-of-the-problem}
 
 This proves the squarefree-edge assertion for \textbf{every} row in \href{https://arxiv.org/abs/1511.04315}{Cobeli, Prunescu and Zaharescu, Conjecture 2}. The same estimate proves their Conjectures 1 and 3, with the separate deductions in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/report/paper.md}{490} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/report/paper.md}{415}.
 
@@ -31,7 +48,7 @@ Use time zero for the row of positive integers. Since \(Z(a,b)=ab/\gcd(a,b)^2\),
 
 \textbf{Uniform estimate.} For every prime \(p\) and every \(j\ge2\) there is an integer \(T_j=T_j(p)\le p^j-2\) such that, for all \(k\ge1\), \[\fitmath{A_{T_j}(k)\ \le\ \max\{1,M_{T_j}(k)-j+1\}.            }\tag{1}\] The important point is that this lowers \emph{all} higher maxima as well as ruling out exponents at least two when the initial maximum is at most \(j\).
 
-\section*{2\quad Two elementary facts}\label{two-elementary-facts}
+\section{Two elementary facts}\label{two-elementary-facts}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -42,7 +59,7 @@ Use time zero for the row of positive integers. Since \(Z(a,b)=ab/\gcd(a,b)^2\),
   Modulo two the update is addition. If \(S(t)\) is the set of binary submasks of \(t\), that is, all sums of subsets of its distinct binary powers, then \[\fitmath{A_t(k)\equiv\sum_{d\in S(t)}v_p(k+d)\pmod 2 .}\] This follows by expanding \((1+X)^t\) over \(\mathbb F_2\). For a power of two only the two endpoints occur. Reversing any input interval preserves its apex.
 \end{enumerate}
 
-\section*{3\quad Odd primes --- the induction step}\label{odd-primes-the-induction-step}
+\section{Odd primes --- the induction step}\label{odd-primes-the-induction-step}
 
 The base \(j=2\) holds for every \(T_2\ge2p-1\). Any \(2p\) consecutive integers contain two consecutive multiples of \(p\), at least one of which has valuation exactly one. Apply fact 1 with \(B=M_{T_2}(k)\) when \(B\ge2\), and use nonincrease otherwise.
 
@@ -63,7 +80,7 @@ It remains to supply the times and the odd apices. Because \(t+h<p^{j+1}\), for 
 
 This proves (1) for every odd prime.
 
-\section*{4\quad The dyadic case}\label{the-dyadic-case}
+\section{The dyadic case}\label{the-dyadic-case}
 
 For \(p=2\) use \(T_j=2^{j-1}\). Here is a direct version of the dyadic slice calculation in the source. For every power of two \(t\), including 1, \[\fitmath{A_t(k)=
  \begin{cases}
@@ -71,18 +88,21 @@ For \(p=2\) use \(T_j=2^{j-1}\). Here is a direct version of the dyadic slice ca
  |v_2(q)-v_2(q+1)|,&k=tq.
  \end{cases}                                                       }\tag{5}\] The base is the one-step rule. Starting with (5), take another \(t\) steps. In a length \(t+1\) window starting off the grid there is only one possible nonzero pulse, strictly interior. A single pulse of height \(a\) evolves as \(a\) times Pascal\textquotesingle s triangle modulo two, so the apex is zero. On the grid only the endpoints can contribute, and the apex is their absolute difference, since they first meet in the last step. At \(k=tq\) the two endpoint heights coincide for \(q\) odd. For \(q=2r\) they are \(1+v_2(r),1+v_2(r+1)\), giving (5) at \(2t\). This proves the formula. Its nonzero case is \(\max(v_2(k),v_2(k+t))-(j-1)\) for \(t=T_j\), proving (1).
 
-\section*{5\quad The western edge}\label{the-western-edge}
+\section{The western edge}\label{the-western-edge}
 
 A cell of exponent at least two has a parent of at least its value. Following such parents from a hypothetical \(A_{m-1}(1)\ge2\) reaches an initial integer \(s\le m\) of valuation \(g\ge2\). The path lasts \(m-1\ge s-1\ge p^g-1\) steps. At time \(T_g\) its dependence window contains \(s\), and has length \(T_g+1<p^g\). No other multiple of \(p^g\) is in that window. Its initial maximum is therefore \(g\), so (1) bounds that path cell by 1, a contradiction. This proves squarefreeness for every positive integer \(m\).
 
-\section*{6\quad Checks}\label{checks}
+\section{Checks}\label{checks}
 
 The earlier two-pulse calculation handled valuation two but became complicated for three and higher. Estimate (1) bypasses any assumption of superposition at unequal heights. A central check is the factor of two in (2), which guarantees an entire exterior interval on at least one side even when the high root is central. Run \texttt{python3\ -B\ check.py} from this directory and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{the exact checks}. These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Cristian Cobeli, Mihai Prunescu, Alexandru Zaharescu, \emph{A growth model based on the arithmetic Z-game} (2015), \href{https://arxiv.org/abs/1511.04315}{arXiv:1511.04315}.
 
-\href{https://arxiv.org/abs/1511.04315}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.py}{check.py}
-
+\end{samepage}
 \end{document}

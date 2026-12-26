@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A bounded vertical-radius criterion at a simple elliptic point},pdfsubject={Bucharest research questions, report 478}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 478}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A bounded vertical-radius criterion at a simple elliptic point},pdfsubject={Bucharest problem 478}}
+\title{A bounded vertical-radius criterion at a simple elliptic point}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/report}{Bucharest problem 478, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 478\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A bounded vertical-radius criterion at a simple elliptic point\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} An increasing union of Stein open sets is difficult to control near a singular point. In a model with a simple elliptic singularity, bounding the radius in the fiber direction provides a way to test the union. The argument isolates a special case and leaves the general surface problem open.
+\maketitle
+\begin{abstract}
+In a punctured neighborhood of a simple elliptic singularity, lift an increasing union of Stein open sets to a domain in the Siegel upper half-space. A uniform bound on the radii of vertical disks in the lift implies Steinness of the union under the stated embedding hypotheses. The proof constructs a metric from directional radii. The bound is an additional geometric condition, and the general union problem for Stein surfaces remains open.
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+An increasing union of Stein open sets is difficult to control near a singular point. In a model with a simple elliptic singularity, bounding the radius in the fiber direction provides a way to test the union. The argument isolates a special case and leaves the general surface problem open.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+The vertical radius is the largest radius of a disk through the point in the distinguished fiber direction. A uniform upper bound on this radius prevents a loss of control in the metric constructed from directional disks. Bounds in the remaining directions follow from the local model.
+
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
 
 \textbf{Question.} \href{https://arxiv.org/abs/0905.2343}{Colţoiu, Conjecture 2} asks if every increasing union of Stein open subsets of a Stein complex surface is Stein. The prior sufficient covering test can fail when a component has finite-index image in the link group. The result below has no hypothesis on that image. It uses a specific local geometry, so it leaves the general question open.
 
-\section{1\quad Statement}\label{statement}
+\section{Statement}\label{statement}
 
 Consider the punctured neighborhood modeled by \[\fitmath{P=\{(z,w)\in\mathbf C^2:t=\operatorname{Im}w-|z|^2>0\},
  \qquad U^*=P/\Gamma .}\] Here \(\Gamma\) consists of affine Heisenberg translations \[\fitmath{(z,w)\longmapsto(z+b,\ w+2i\bar b z+c+i|b|^2),}\] with a lattice of \(b\)\textquotesingle s and a nonzero central real period. This is the punctured negative disk-bundle model over an elliptic curve. Assume that it sits as a punctured neighborhood of the contracted point in a Stein surface with a bounded holomorphic embedding of the neighborhood into a Euclidean space, as in a small cone neighborhood. In particular there is a bounded holomorphic immersion \(\iota\) of \(U^*\) into a Euclidean space.
@@ -37,7 +54,7 @@ Let \(D\subset U^*\) be an increasing union of Stein open sets. Pull it back to 
 
 In the local application \(D\) can be the intersection of the union with this neighborhood, provided the contracted point is on the boundary. The intersections of the original Stein stages with the Stein neighborhood are Stein by the closed-diagonal argument. The usual isolated-singularity Levi theorem of Andreotti--Narasimhan then reduces the corresponding global case to this local assertion at each singular boundary point.
 
-\section{2\quad A metric from affine directional radii}\label{a-metric-from-affine-directional-radii}
+\section{A metric from affine directional radii}\label{a-metric-from-affine-directional-radii}
 
 Write \(D\) as the increasing union of smoothly bounded strictly pseudoconvex Stein domains \(D_j\Subset D\). Disconnected stages cause no change. To arrange this take successively regular strongly plurisubharmonic sublevels inside the original Stein stages containing the previous closure and an increasing compact exhaustion. Lift to \(P\). The lifts are Stein, being unramified covers of Stein manifolds. On the lift of \(D_j\) set \[\fitmath{A(p,v)=\left(\sup\{r:p+\zeta v\text{ lies in the lift for }|\zeta|<r\}\right)^{-1}.}\] It is positive off zero, since \(P\) contains no affine complex line, continuous and absolutely homogeneous in \(v\). Continuity follows from compact containment of smaller disks and from existence of points strictly outside the closure arbitrarily close to first contact along the line. For the latter use a strictly plurisubharmonic local defining function restricted to the line, which cannot have a local maximum at contact. It transforms equivariantly under the affine deck actions.
 
@@ -48,7 +65,7 @@ In the affine direction chart \((1,q)\) put \[\fitmath{V(p,q)=\sup_{|\xi|\le1}\l
 On dual tangent vectors \(\ell\) take the Hermitian norm \[\fitmath{\|\ell\|_*^2=\int_{\mathbf C}|\ell(1,q)|^2
                          e^{-6V'(p,q)}\,d\operatorname{area}(q). }\tag{2}\] Deck changes translate \(q\) by \(2i\bar b\) and have determinant one. This is the fiber \(L^2\) metric on sections of \(K_{\mathbf P^1}\otimes\mathcal O(3)\) with the positive metric of weight \(6V'\) on the latter line. By \href{https://arxiv.org/abs/math/0511225}{Berndtsson\textquotesingle s direct image curvature theorem}, applied locally over each base chart, the dual metric \(h\) on the tangent bundle is Griffiths seminegative. The determinant-one frames ensure the identifications agree. Write \[\fitmath{h=a|dw-\sigma dz|^2+b_0|dz|^2,\qquad d=a b_0 .}\] Thus \(a,b_0,d\) and \(\tau=\sigma-2i\bar z\) are invariant under the deck group.
 
-\section{3\quad Uniform control of the vertical direction}\label{uniform-control-of-the-vertical-direction}
+\section{Uniform control of the vertical direction}\label{uniform-control-of-the-vertical-direction}
 
 The following estimate is needed because an arbitrary homogeneous plurisubharmonic radius need not be a norm. The argument shows \[\fitmath{a\ \ge\ c\, a_0^6 }\tag{3}\] with an absolute constant up to the fixed smoothing error.
 
@@ -61,7 +78,7 @@ Let \(q_*\) minimize \(V(p,q)-\log a_0\), with minimum \(m\ge0\). By the triangl
 
 On every fixed compact subset of \(D\) the quantities \(a,d,|\tau|\) are bounded above independently of all sufficiently large \(j\). Indeed \(A\) is uniformly bounded above on unit directions in finitely many local charts by compact containment, and bounded below there by the directional radius of \(P\). Formula (2) then compares the metric on both sides with fixed Euclidean norms.
 
-\section{4\quad A horizontal Levi estimate}\label{a-horizontal-levi-estimate}
+\section{A horizontal Levi estimate}\label{a-horizontal-levi-estimate}
 
 Let a subscript \(s\) denote differentiation along any holomorphic disk with local parameter \(s\), and put \(L f=f_{s\bar s}\). The sign of the curvature says that the matrix \[\fitmath{P=h_{s\bar s}-h_{\bar s}h^{-1}h_s}\] is positive semidefinite, using column vectors and norms \(v^*h v\). Compute at a point in a constant shear frame making \(\sigma=0\) there. Direct differentiation gives \[\fitmath{\operatorname{tr}(h^{-1}P)=L\log d,\qquad
  P_{22}/a=L\log a-(a/b_0)|\sigma_{\bar s}|^2,}\] \[\fitmath{P_{21}/a=-L\sigma-(\log(a/b_0))_s\sigma_{\bar s}.}\] It follows from positivity and the trace bound on the off-diagonal entry that, writing \(A_1=\log a\), \(D_1=\log d\), \[\fitmath{|\sigma_{\bar s}|^2\le (d/a^2)L A_1,\qquad
@@ -71,7 +88,7 @@ Let a subscript \(s\) denote differentiation along any holomorphic disk with loc
 Now put \(J=(1+|\tau|^2)^{1/2}\). The real Hessian of \(\sqrt{1+|u|^2}\) has minimum eigenvalue \((1+|u|^2)^{-3/2}\) and gradient of length at most one. Therefore \[\fitmath{LJ\ge (|\tau_s|^2+|\tau_{\bar s}|^2)/(2J^3)-|L\sigma|
        \ \ge\ |z_s|^2/J^3-C' LP_0 ,}\] using \(\tau_{\bar s}=\sigma_{\bar s}-2i\overline{z_s}\). For a fixed sufficiently large \(C'\) the invariant function \[\fitmath{\Phi_j=t-\log t+C''\exp(J+C'P_0)}\] is plurisubharmonic. Indeed \(Lt=-|z_s|^2\), \(-\log t\) is plurisubharmonic, and \(e^J/J^3\) is bounded below by a positive constant on \([1,\infty)\). Both constants can be chosen independently of \(j\).
 
-\section{5\quad Compactness of all the hulls and passage to the union}\label{compactness-of-all-the-hulls-and-passage-to-the-union}
+\section{Compactness of all the hulls and passage to the union}\label{compactness-of-all-the-hulls-and-passage-to-the-union}
 
 For a compact \(K\subset D\) put \(H_j=\widehat K_{\mathcal O(D_j)}\) for stages containing \(K\). The maximum principle for plurisubharmonic functions on Stein hulls bounds \(\Phi_j\) uniformly on \(H_j\) by §3. Hence \(t\) stays in a compact subinterval of \((0,\infty)\) and \(a,d,|\tau|\) are bounded above there. The quotient of such a height strip is compact, by reducing \(z\) modulo the lattice and the real part of \(w\) modulo the central period. The argument checks that the hulls stay uniformly away from the boundary of \(D\) within it.
 
@@ -81,18 +98,21 @@ Use finitely many local lift charts in this strip. There \(h\) is bounded above 
 
 For clarity, this hull bound suffices even without Runge inclusions of the original stages. Given any compact \(K_1\) choose a compact exhaustion \(K_\nu\) of \(D\) with \(\bigcup_j\widehat {K_\nu}_{D_j}\subset\operatorname{int}K_{\nu+1}\), considering only sufficiently large stages for each compact. For \(x\notin K_2\) start with \(L_1=K_1\cup\{x\}\) and choose \(L_2\) containing all its stage hulls in its interior, then continue with such an exhaustion \(L_\nu\). In a stage containing \(L_2\), choose a holomorphic separator for \(x\) from \(K_1\), possible since the stage hull of \(K_1\) misses \(x\). To approximate on \(L_1\) choose a later stage containing \(L_3\). The hull of \(L_1\) in this later stage lies in \(L_2\), on a neighborhood of which the initial function is defined. Oka--Weil therefore gives the approximation. Continue on \(L_2,L_3,\ldots\) with summably small errors preserving the separation. This gives a global separator for every \(x\) outside the original \(K_2\). Thus the union is holomorphically convex, and the ambient Stein functions already separate points and give local coordinates. This proves Steinness.
 
-\section{6\quad Scope and unresolved step}\label{scope-and-unresolved-step}
+\section{Scope and unresolved step}\label{scope-and-unresolved-step}
 
 A bound on radial distance in the ordinary fiber coordinate of a negative line bundle is automatic near its zero section. Condition (1) is stronger, since it is in the additive logarithmic coordinate \(w\). It excludes arbitrarily broad complete annuli, while allowing complicated domains with vertical gaps and without any symmetry. The previous finite-orbit covering proof has no such radius test. Neither result treats arbitrary two-sided accumulation at a general negative exceptional configuration.
 
-The failed direct estimate is to use just \(-\log\) of the vertical radius. It may stay bounded as \(t\to\infty\) and offers no horizontal Levi lower bound. The shear term in §4 addresses this for bounded radii. Without (1) the quantity \(a_*\) may tend to zero, invalidating the uniform constants in that estimate. The next test is to control the components of the full-circle locus separately by a plurisubharmonic function on the Riemann surface of their interval components, with quantitative bounds on the gluing collars.
+The failed direct estimate is to use just \(-\log\) of the vertical radius. It may stay bounded as \(t\to\infty\) and offers no horizontal Levi lower bound. The shear term in §4 addresses this for bounded radii. Without (1) the quantity \(a_*\) may tend to zero, invalidating the uniform constants in that estimate. A remaining problem is to control the components of the full-circle locus separately by a plurisubharmonic function on the Riemann surface of their interval components, with quantitative bounds on the gluing collars.
 
 The proof is analytic. Replay the independent matrix calculation in §4 with \texttt{python3\ -I\ check.py}. The earlier resolution reduction is in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/problem_S.md}{the earlier note}.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mihnea Colţoiu, \emph{The Levi problem on Stein spaces with singularities. A survey} (2009), \href{https://arxiv.org/abs/0905.2343}{arXiv:0905.2343}.
 
-\href{https://arxiv.org/abs/0905.2343}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/README.md}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/README.md}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-7-coltoiu-2009/report/check.py}{check.py}
-
+\end{samepage}
 \end{document}

@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A nonempty Brown embedding space with no extreme points},pdfsubject={Bucharest research questions, report 411}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 411}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A nonempty Brown embedding space with no extreme points},pdfsubject={Bucharest problem 411}}
+\title{A nonempty Brown embedding space with no extreme points}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-29-paunescu-2014/report}{Bucharest problem 411, source files and supporting material}. Result from the literature.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 411\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A nonempty Brown embedding space with no extreme points\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Result from the literature}\par
-\vspace{3pt}
-\textbf{Abstract.} A convex set of embeddings can contain points while having no extreme point at all. The report traces a counterexample to the question about Brown’s embedding space and checks that the construction meets the separability and ultrafilter requirements.
+\maketitle
+\begin{abstract}
+For a free ultrafilter \(\omega\), Brown's space consists of embeddings of a separable factor into \(R^\omega\) modulo unitary conjugacy. The cited construction gives a factor for which this space is nonempty and has no extreme points. The key step is to obtain a central projection of trace \(1/2\) in the relative commutant for every embedding. Brown's criterion then rules out extremality. A nonscalar element alone would give a weaker conclusion.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Quantifiers and answer}\label{quantifiers-and-answer}
+\section{Introduction}
+\subsection{The problem}
+A convex set of embeddings can contain points while having no extreme point at all. This paper traces a counterexample to the question about Brown's embedding space and checks that the construction meets the separability and ultrafilter requirements.
+
+\subsection{Method}
+Factoriality of the relative commutant is a property of its center. The finite matrix comparisons must control commutation with every element of the relative commutant. The trace then excludes both scalar projections.
+
+\section{Quantifiers and answer}\label{quantifiers-and-answer}
 
 For any free ultrafilter \(\omega\) on \(\mathbb N\), does \textbf{every} separable \(\mathrm{II}_1\) factor \(N\) admitting a unital normal trace-preserving embedding into the ultrapower of the hyperfinite factor \(R\) have an extreme point in Brown\textquotesingle s space \({\rm Hom}(N,R^\omega)\) modulo unitary conjugacy? \textbf{No.}
 
@@ -31,7 +48,7 @@ For any free ultrafilter \(\omega\) on \(\mathbb N\), does \textbf{every} separa
 
 Here is a derivation specialized to a projection of trace \(1/2\), with simplified estimates. It follows Jeong\textquotesingle s group construction and Sun\textquotesingle s block comparison and variation of scale. The main external input besides Brown\textquotesingle s criterion and Kazhdan\textquotesingle s theorem is \href{https://arxiv.org/pdf/2609.37761\#page=2}{Alekseev--Liu--Thom, Theorem B, p. 2}.
 
-\section*{2\quad The example and embeddability}\label{the-example-and-embeddability}
+\section{The example and embeddability}\label{the-example-and-embeddability}
 
 Let \(H=\mathbb Z^3\rtimes {\rm SL}_3(\mathbb Z)\), \(L=\mathbb Z[1/2]^3\rtimes {\rm SL}_3(\mathbb Z)\), \(K=L\rtimes\langle t\rangle\) with \(t(w,B)t^{-1}=(2w,B)\). Put \(F=\mathbb F(K/H)\), the free group on these left cosets, and \(G=F\rtimes K\) for the action permuting the basis by left translation. Let \(c\) denote the basis element at \(H\), \(h=(e_1,I)\in H\). Then \(G=\langle H,t,c\rangle\), \(tHt^{-1}\subset H\), \(c\) centralizes \(H\), but \(h\) moves \(tH\) since \(t^{-1}ht\notin H\). In particular \([tct^{-1},h]\ne0\) in the group algebra, with brackets now denoting the additive commutator.
 
@@ -41,7 +58,7 @@ For \(j\ge0\), \(H_j=2^{-j}\mathbb Z^3\rtimes {\rm SL}_3(\mathbb Z)\) has finite
 
 Write \(G=(F\rtimes L)\rtimes\langle t\rangle\), with automorphism \(\theta={\rm Ad}(t)\). For finitely many elements \(g t^a\), their products and large \(J\), the finitely many base elements required in the next formulas all lie in a common \(F\rtimes H_j\). Pick a finite quotient \(\rho\) there detecting each nonidentity base element on this list, including its translates \(\theta^{-i}\) for \(0\le i<J\). Using the finite left regular representation \(\lambda\), put \(D(g)_{ii}=\lambda\rho(\theta^{-i}g)\), \(0\le i<J\), and take \(U(g t^a)=D(g)V^a\) with \(V\) the cyclic forward block shift. For \(J>|a|\), \(V^aD(f)V^{-a}\) agrees with \(D(\theta^a f)\) except on at most \(|a|\) blocks. The latter translates can be included in the finite list from the start. The normalized 2-norm multiplicative error is at most \(2\sqrt{|a|/J}\), and every listed nonidentity element has trace zero either by the shift or by the quotient. Exhaust the countable group by finite sets and take \(J\) sufficiently large at each step. This gives a unitary representation with regular trace in a matrix ultraproduct, so the tracial GNS construction gives a normal embedding of \(N\), hence also one into \(R^\omega\).
 
-\section*{3\quad A weighted comparison of matrix subalgebras}\label{a-weighted-comparison-of-matrix-subalgebras}
+\section{A weighted comparison of matrix subalgebras}\label{a-weighted-comparison-of-matrix-subalgebras}
 
 Use normalized trace \(\tau\) on \(M_d\) and its 2-norm. Suppose \(A=\bigoplus_i M_{r_i}\otimes1_{s_i}\) with block projections \(e_i\), and \(B=u^*Au\), \(f_i=u^*e_i u\). Write \(a_i=r_i/s_i\). For any \(m>0\), let \(x=\sum x_i e_i\), \(x_i=a_i/(a_i+m)\), \(z=x(1-x)\). Write \(\delta\) for the Haar mean of \(\operatorname{dist}_2(b,A)^2\) over \(b\in\mathcal U(B)\). Then \[\fitmath{\|u^*xu-x\|_2^2\le2\delta,\qquad
  \sup_{v\in\mathcal U(A)}\operatorname{dist}_2(zv,B)^2\le 2\delta .}\]
@@ -52,7 +69,7 @@ Indeed put \(w_{ij}=\tau(f_i e_j)\), \(h_{ij}=d^{-1}{\rm Tr}(Q_iP_j)\), where \(
  = (h_{ij}/a_i)(x_j-x_i)(1-x_j)/(1-x_i)
  \le w_{ij}(x_j-x_i),}\] and otherwise the left side is nonpositive. Thus \(\sum z_j G_{ij}\le 2\delta\). For fixed \(v\in\mathcal U(A)\) factor \(zv=(\sqrt z\,w)(\sqrt z\,w^*v)\) with \(w\) Haar in \(A\). Both factors have operator norm at most \(1/2\). Replace each by its conditional expectation onto \(B\), bounding the product error in 2-norm by half the sum of the two errors. Square and integrate to finish.
 
-\section*{4\quad From the matrix calculation to every embedding}\label{from-the-matrix-calculation-to-every-embedding}
+\section{From the matrix calculation to every embedding}\label{from-the-matrix-calculation-to-every-embedding}
 
 Fix an arbitrary embedding of \(N\) into \(R^\omega\), identifying its image with \(N\). By separability and hyperfiniteness it lies in \(Q=\prod_\omega M_{d_n}\) for some matrix tensor factors \(R=M_{d_n}\bar\otimes R_n\) at each coordinate. Indeed approximate the first \(n\) lifted generators to \(1/n\) in 2-norm using a sufficiently long initial tensor product in the usual model of \(R\). Set \(P=L(H)\), \(A=P'\cap Q\). By \href{https://metaphor.ethz.ch/x/2017/hs/401-3370-67L/sc/Bekka.pdf\#page=74}{Bekka--de la Harpe--Valette, Example 1.7.4(i), p. 68}, \(H\) has property (T). In the conjugation representation on \(L^2(Q)\) the invariant subspace is \(L^2(A)\) by truncating invariant vectors. A finite generating Kazhdan tuple \(s_i\) therefore satisfies \(\kappa\|b-E_A b\|_2\le\max_i\|[s_i,b]\|_2\). Theorem B of Alekseev--Liu--Thom gives \(A=[A_n]_\omega\) for unital matrix subalgebras \(A_n\). The theorem only requires this gap \textbf{in the ultraproduct}.
 
@@ -62,12 +79,15 @@ Finally \(x\) also centralizes \(P'\cap R^\omega\). Here is a direct check of th
  \mathbb E e_n(b)^2=e_n(Y)^2,\quad
  \mathbb E\tau_n|b|^4\le2.}\] The last bound follows by pairing equal indices in the phase expansion, using \(\sum a_j^*a_j,\sum a_j a_j^*\le1\) from the partial trace of \(Y^*Y,YY^*\). Project \(b\) in 2-norm onto the closed operator norm ball of radius \(T\). The projection is nonexpansive and equivariant under unitary conjugation, so it decreases \(e_n\). Its mean squared error is \(\le2/T^2\) by singular-value truncation. Applying the displayed inequality to this projection and using the triangle inequality in mean square bounds \(\|[x_n\otimes1,Y]\|_2\) by \[\fitmath{C e_n(Y)+\epsilon T+2\sqrt2/T .}\] For a sequence representing a contraction commuting with \(P\), first take the ultralimit, then let \(\epsilon\downarrow0\) and \(T\uparrow\infty\). This proves the assertion. Thus \(x\in Z(N'\cap R^\omega)\) has trace \(1/2\), ruling out factoriality for every embedding. Brown\textquotesingle s criterion finishes the proof.
 
-\section*{5\quad Verification and scope}\label{verification-and-scope}
+\section{Verification and scope}\label{verification-and-scope}
 
 Consult the cited source and compare Sun\textquotesingle s Thm. 1.1, Sections 2--5 and Cor. 6.3 with the cited Theorem B. Merely producing nonscalar commutants would fail because a factor can have many nonscalar elements. The projection above is central. No further test is required for the existential counterexample. An independent extension would examine extreme points in Păunescu\textquotesingle s \emph{sofic} space, which is a different question.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Păunescu, \emph{Convex structures revisited} (2014), \href{https://arxiv.org/abs/1402.5688}{arXiv:1402.5688}.
 
-\href{https://arxiv.org/abs/1402.5688}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-29-paunescu-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-29-paunescu-2014/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-29-paunescu-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-29-paunescu-2014/README.md}{Earlier material}
+\end{samepage}
 \end{document}

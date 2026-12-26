@@ -2,7 +2,7 @@
 
 ## A 2-Leray counterexample for ideals and a counterexample to the depth comparison
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 Two measures of the complexity of a monomial ideal need not occur in the predicted order. A squarefree construction has projective dimension two and Stanley projective dimension three. A separate example addresses the proposed comparison of depths, with finite checks for the combinatorial data.
 

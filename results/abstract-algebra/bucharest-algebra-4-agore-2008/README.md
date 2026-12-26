@@ -2,7 +2,7 @@
 
 ## A factor-map test for rebracketing crossed products
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Criterion and reduction**
+**Pomirleanu Vlad-Andrei** · **Criterion and reduction**
 
 Combining three groups in two stages raises a question about the order of the construction. A test on the three original groups detects when the parentheses can be moved. When the test succeeds, the same maps recover the multiplication rules for the new grouping.
 

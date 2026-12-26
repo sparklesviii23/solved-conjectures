@@ -2,7 +2,7 @@
 
 ## Coherence of opposite intervals in the αᵢ hyperbolicity problem
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 A local constraint on shortest paths is conjectured to control how far the whole graph is from a tree in the four-point sense. The proposed bound holds in a stronger form for bipartite graphs. Any counterexample in the general case must satisfy a specific pattern on all four sides.
 

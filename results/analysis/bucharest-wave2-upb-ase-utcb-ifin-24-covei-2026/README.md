@@ -2,7 +2,7 @@
 
 ## Complete first-order classification at a limiting double root
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 When two limiting equilibrium roots coincide, a first derivative alone may give little information about convergence. The argument follows the distance from a moving barrier and identifies the leading behavior under the stated assumptions on the coefficients.
 

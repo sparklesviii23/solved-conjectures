@@ -2,7 +2,7 @@
 
 ## Log-concavity after normalization
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 For each partition, multiply the parts in every possible selection of a fixed size and add the products. The report studies how the resulting averages change between neighboring integers. Analytic estimates handle large indices, and interval arithmetic checks the remaining finite ranges.
 

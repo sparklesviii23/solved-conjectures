@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Polynomial-time reachability and recurrence for the binary annihilating walk},pdfsubject={Bucharest research questions, report 459}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 459}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Polynomial-time reachability and recurrence for the binary annihilating walk},pdfsubject={Bucharest problem 459}}
+\title{Polynomial-time reachability and recurrence for the binary annihilating walk}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-3-istrate-2026/report}{Bucharest problem 459, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 459\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Polynomial-time reachability and recurrence for the binary annihilating walk\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A move flips every bit on a chosen hyperedge, but it is legal only when at least one of those bits is already on. The proposed algorithm decides whether one configuration can reach another and which configurations can recur. It accounts for the legal-move condition as well as linear parity constraints.
+\maketitle
+\begin{abstract}
+A legal move on a binary hypergraph configuration flips all bits on an edge containing a one. The proposed algorithm decides reachability and recurrence in polynomial time on finite connected hypergraphs. It first separates vertices with equal incidence rows. The remaining cases combine linear conditions over the field of two elements with a test for legal activation. The decision bound does not estimate the expected hitting time of the random walk.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Decision theorem}\label{decision-theorem}
+\section{Introduction}
+\subsection{The problem}
+A move flips every bit on a chosen hyperedge, but it is legal only when at least one of those bits is already on. The proposed algorithm decides whether one configuration can reach another and which configurations can recur. It accounts for the legal-move condition as well as linear parity constraints.
+
+\subsection{Method}
+Adding the edge vectors modulo two records the net change of a sequence of moves. It loses the order in which the moves can be made. The activation argument recovers the missing legality conditions after separating vertices that always flip together.
+
+\section{Decision theorem}\label{decision-theorem}
 
 \href{https://arxiv.org/pdf/1909.12353}{Istrate et al., arXiv:1909.12353, Definition 18, Lemma 6, Open problem 1 and Theorem 15} consider a finite connected hypergraph and configurations of zeros and ones. A move flips every bit on one nonempty edge provided at least one of its bits is one. Treat duplicate edges as one and discard empty edges. Use reflexive reachability, with the positive-length variant specified below.
 
@@ -41,7 +58,7 @@ Write \(x,y\) for the given start and target, \(d_e\) for an edge indicator, and
 
 In particular the decision problem belongs to \textbf{P}. No group calculations are needed to run the test. For a dense \(n\)-by-\(m\) incidence array one can compare the rows directly and do Gaussian elimination in \(O((n+m)^3)\) bit operations. Recurrence also belongs to P.
 
-\section*{2\quad Preparations}\label{preparations}
+\section{Preparations}\label{preparations}
 
 All sums in the proof are binary. Every move changes the state by \(d_e\), proving the necessary linear test. A flip is reversible by the same edge if that edge is mixed. The complement reverses every legal transition, since \(x\to x+d_e\) iff \(\mathbf1+x+d_e\to\mathbf1+x\). Zero has no outgoing move and \(\mathbf1\) no incoming move.
 
@@ -49,13 +66,13 @@ A mixed twin class stays mixed after any moves. Thus all edges through it are fr
 
 If all edges have size one or two, two-edges form a connected graph for more than one vertex. Swaps on a spanning tree permit every permutation, since a swap of unequal bits is a legal reversible move and equal bits need no action. Two lives can be brought onto an edge and deleted. If a singleton is present any individual live bit can be deleted after rearrangement. In its absence the linear test implies equal parity, exactly the remaining condition. This proves the second case, including a one-vertex system by direct inspection. The source\textquotesingle s three-edge example in Theorem 15(a) collapses to a star, where the proposed increase in live-class count is impossible.
 
-\section*{3\quad Separating the edge families}\label{separating-the-edge-families}
+\section{Separating the edge families}\label{separating-the-edge-families}
 
 Consider the activation digraph on edges, with \(e\to f\) when the indicator \(d_e\) is nonconstant on \(f\), i.e. \(f\) meets \(e\) and also leaves it. The inclusion-maximal edges are connected by intersections, and intersecting distinct maximal edges have arrows in both directions. Every nonmaximal edge has an arrow to a containing maximal edge. Let \(\mathcal E_0\) be the strongly connected component containing the maximal edges, equivalently all edges reachable from them. Write \[\fitmath{W_0=\operatorname{span}\{d_e:e\in\mathcal E_0\}.}\] It covers all vertices in the sense that the edges in this family do. Partition vertices into blocks by their incidence restricted to \(\mathcal E_0\). No edge outside \(\mathcal E_0\) can be hit by an arrow out of this family. Thus \textbf{each outside edge is entirely within one block}.
 
 If any block contains more than one vertex, twin-freeness of the entire system forces some outside edge \(f\) strictly contained in a block \(C\), with \(\varnothing\ne f\subsetneq C\). This case is treated first. Otherwise the outside edges are singletons and the principal family itself is twin-free. That case is treated by a linear argument below.
 
-\section*{4\quad Case A. A proper nonempty edge inside a block}\label{case-a.-a-proper-nonempty-edge-inside-a-block}
+\section{Case A. A proper nonempty edge inside a block}\label{case-a.-a-proper-nonempty-edge-inside-a-block}
 
 Call a state pure if it is constant on each block and mixed otherwise. Every coset of \(W_0\) consists entirely of pure states or entirely of mixed states. In a mixed coset all members communicate by \(\mathcal E_0\) alone, using the mixed-class argument on this family, whose edges form a connected hypergraph.
 
@@ -79,7 +96,7 @@ Every coset has an interior state. The graph of cosets under adding all outside 
 
 \textbf{When \(\dim W_0=1\)} the sole principal edge is the whole vertex set. The only pure states are zero and all ones, the coset \(W_0\). All others are mixed. In the quotient vector space modulo \(W_0\), paths within any coset of \(W/W_0\) can connect all its nonzero points without visiting zero. Indeed choose a basis from the projected edge vectors, obtaining a spanning hypercube in each such coset. Deleting at most one vertex leaves the others connected, by permuting coordinates and routing nonzero bit vectors through the all-one vector after translating the deleted point to zero. Step 1 above lifts these moves. If starting at \(\mathbf1\), one may enter a mixed state with \(f\), reach any required mixed state in \(W\), or go directly to zero by the whole edge. Complement reversal handles a zero target. This completes Case A.
 
-\section*{5\quad Case B. A twin-free strongly connected family with a large edge}\label{case-b.-a-twin-free-strongly-connected-family-with-a-large-edge}
+\section{Case B. A twin-free strongly connected family with a large edge}\label{case-b.-a-twin-free-strongly-connected-family-with-a-large-edge}
 
 All blocks now are singletons. Since the third decision case applies, some edge of \(\mathcal E_0\) has at least three vertices. Write \(V_2=\mathbb F_2^V\). For \(e\in\mathcal E_0\) and vertices \(i,j\in e\), the involution \[\fitmath{X\longmapsto X+(X_i+X_j)d_e}\] is an identity or a legal reversible move on each input. Let \(\Gamma\) be the group generated by these involutions. The following argument extends the transvection approach of the earlier local release. For each principal edge let \[\fitmath{\Phi_e=\{a\in V_2^*: X\mapsto X+a(X)d_e\ \text{belongs to }\Gamma\}.}\] Each functional here annihilates both \(d_e\) (by invertibility) and \(\mathbf1\) (fixed by the group). Composition thus adds such functionals, making \(\Phi_e\) a subspace. The sum of the \(\Phi_e\)\textquotesingle s is \(\mathbf1^\perp\), since all vertex differences on principal edges occur and these edges connect the vertices.
 
@@ -98,7 +115,7 @@ Fix an edge \(e\). Suppose neighbors \(f,g\) have different nonzero evaluations 
 
 The only outside edges here are singletons. A singleton \(i\) joins interior states between \(X\) and \(X+d_i\) in both directions, possibly using different representatives. In each coset there are at least four choices with bit \(i\) equal to one, since a principal edge toggles that bit. Avoid the states \(\mathbf1,d_i\) so both ends are interior. This proves the desired communication across cosets and completes the reachability proof.
 
-\section*{6\quad Recurrence and conventions}\label{recurrence-and-conventions}
+\section{Recurrence and conventions}\label{recurrence-and-conventions}
 
 For recurrence from \(x\), i.e. reachability from every descendant of \(x\), the recurrent states are precisely the following unique closed communicating class accessible from \(x\).
 
@@ -114,21 +131,24 @@ For recurrence from \(x\), i.e. reachability from every descendant of \(x\), the
 
 These statements follow immediately from the decision rules and also give the finite Markov-chain interpretation when every legal move has positive probability and terminal states are held fixed. For mutual accessibility test the two directions separately. If reachability of a state from itself requires a positive-length path of actual flips, test whether at least one legal first neighbor can reach it by the reflexive rule. This still costs polynomial time.
 
-\section*{7\quad Evidence, failed route and replay}\label{evidence-failed-route-and-replay}
+\section{Verification and limitations}\label{verification-and-limitations}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/report/verify.py}{verify.py} compares the formula with search using the original guards. It checks every connected simple hypergraph on up to four labeled vertices, including singleton edges, and deterministic samples through nine vertices. Reverse search identifies strongly connected states so repeated searches can be skipped.
 
 \begin{Verbatim}[fontsize=\footnotesize]
-# In the report directory
+# In the directory containing the source files
 python3 -I verify.py
 \end{Verbatim}
 
 The log is \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/report/check.log}{check.log}. The previous linear-system converse alone fails on arbitrary hypergraphs because identical incidence rows may hide a count obstruction. Treating those rows first, and using the block argument when the activation graph is reducible, resolves it. The result is a decision theorem. It does not bound the expected random hitting time or the length of a shortest witness. A natural further test is a constructive polynomial bound on path length.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Gabriel Istrate, Cosmin Bonchiş, Mircea Marin, \emph{Interactive Particle Systems on Hypergraphs, Drift Analysis and the WalkSAT Algorithm} (2026), \href{https://arxiv.org/abs/1909.12353}{arXiv:1909.12353}.
 
-\href{https://arxiv.org/abs/1909.12353}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-3-istrate-2026/report/verify.py}{verify.py}
-
+\end{samepage}
 \end{document}

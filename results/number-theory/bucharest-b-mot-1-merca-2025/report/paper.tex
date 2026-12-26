@@ -1,29 +1,47 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Partition numbers separated from all powers at once},pdfsubject={Bucharest research questions, report 524}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 524}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Partition numbers separated from all powers at once},pdfsubject={Bucharest problem 524}}
+\title{Partition numbers separated from all powers at once}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-mot-1-merca-2025/report}{Bucharest problem 524, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 524\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Partition numbers separated from all powers at once\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} The partition number counts ways to write an integer as a sum without regard to order. For any fixed distance, many partition numbers stay farther than that distance from every perfect power at once. This leaves open whether close encounters with a fixed power occur only finitely often.
+\maketitle
+\begin{abstract}
+Let \(p(n)\) be the partition function. For fixed \(d\geq0\), at least a constant multiple of \(\sqrt X/\log X\) integers \(n\leq X\) satisfy \(|p(n)-m^k|>d\) simultaneously for every integer \(m\) and every \(k\geq2\). The deduction uses Choi's result for composite moduli coprime to six. It gives a lower bound for the complementary set without proving finiteness of the close encounters for any fixed exponent.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+The partition number counts ways to write an integer as a sum without regard to order. For any fixed distance, many partition numbers stay farther than that distance from every perfect power at once. This leaves open whether close encounters with a fixed power occur only finitely often.
+
+\subsection{Method}
+For each allowed displacement, impose a congruence that forces a prime to occur to exponent one in the shifted partition number. Distinct primes make these conditions simultaneous. A single valuation equal to one excludes every exponent greater than one.
+
+\clearpage
+\section{Simultaneous avoidance by congruences}\label{simultaneous-avoidance-by-congruences}
 
 \href{https://arxiv.org/abs/2501.03754}{Merca, Ono and Tsai, Conjecture 1} asks whether, for each fixed \(k>1\) and \(d\ge0\), only finitely many \(n\) have \(\Delta_k(n)=\min_{m\in\mathbb Z}|p(n)-m^k|\le d\).
 
@@ -31,10 +49,13 @@ A simultaneous lower bound on the complementary set follows from \href{https://a
 
 For each integer \(s\) with \(|s|\le d\), choose a different prime \(\ell_s\ge5\). Use the Chinese remainder theorem with \(M=\prod_s\ell_s^2\) and \(a\equiv s+\ell_s\bmod\ell_s^2\). By the cited theorem the displayed lower bound applies to \(p(n)\equiv a\bmod M\). Each \(p(n)-s\) has \(\ell_s\)-adic valuation exactly one and cannot be any integer power of exponent at least two. This includes negative bases, and the congruence excludes zero. For nonintegral \(d\) take its floor.
 
-The failure of this approach to give finiteness is precise. A prescribed residue class gives no upper bound for the count of other classes, and the constant is modulus-dependent. The next test is a uniform estimate for the exceptional classes in a growing sieve. For a hand check at \(d=1\), impose residues \(4,7,12\) modulo \(25,49,121\) for shifts \(-1,0,1\) respectively.
+The failure of this approach to give finiteness is precise. A prescribed residue class gives no upper bound for the count of other classes, and the constant is modulus-dependent. A remaining problem is a uniform estimate for the exceptional classes in a growing sieve. For a hand check at \(d=1\), impose residues \(4,7,12\) modulo \(25,49,121\) for shifts \(-1,0,1\) respectively.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mircea Merca, Ken Ono, Wei-Lun Tsai, \emph{Do perfect powers repel partition numbers?} (2025), \href{https://arxiv.org/abs/2501.03754}{arXiv:2501.03754}.
 
-\href{https://arxiv.org/abs/2501.03754}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-1-merca-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-1-merca-2025/answer.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-1-merca-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-1-merca-2025/answer.md}{Earlier material}
+\end{samepage}
 \end{document}

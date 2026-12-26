@@ -1,31 +1,48 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A higher barrier can slow convergence},pdfsubject={Bucharest research questions, report 453}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 453}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A higher barrier can slow convergence},pdfsubject={Bucharest problem 453}}
+\title{A higher barrier can slow convergence}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-23-covei-2026/report}{Bucharest problem 453, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 453\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A higher barrier can slow convergence\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} A higher barrier can raise the limiting level of a solution while slowing its approach to that level. An explicit example separates the size of the limit from the rate of convergence and disproves the proposed joint monotonicity.
+\maketitle
+\begin{abstract}
+The comparison principle for a Riccati equation orders solutions when the barrier increases. It gives no corresponding order for the errors measured from their respective limiting levels. Explicit barriers produce strictly ordered limits and a slower rate of convergence to the higher one. The example separates the two assertions of the proposed comparative statics.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A higher barrier can raise the limiting level of a solution while slowing its approach to that level. An explicit example separates the size of the limit from the rate of convergence and disproves the proposed joint monotonicity.
 
-Conjecture 9.5 asserts that raising the barrier increases the plateau and accelerates convergence. The previous note proved order comparison and refuted strict plateau growth for an interior perturbation. Here even a \textbf{strictly higher plateau} can come with strictly slower convergence in both absolute and relative error.
+\subsection{Method}
+The difference of the two solutions and the difference of their errors from equilibrium obey distinct comparisons. Explicit asymptotics of the errors decide the rate question even when the solution order is strict.
+
+\section{Comparison of the errors}\label{comparison-of-the-errors}
+
+Conjecture 9.5 asserts that raising the barrier increases the plateau and accelerates convergence. The earlier argument proved order comparison and refuted strict plateau growth for an interior perturbation. Here even a \textbf{strictly higher plateau} can come with strictly slower convergence in both absolute and relative error.
 
 Keep \(N\ge1,\sigma>0\) fixed. For \(r\ge0\) use \[\fitmath{g_1=1-(1+r)^{-1},\qquad
  g_2=g_1+1-(1+r)^{-1/2},\qquad
@@ -33,12 +50,15 @@ Keep \(N\ge1,\sigma>0\) fixed. For \(r\ge0\) use \[\fitmath{g_1=1-(1+r)^{-1},\qq
 
 It follows that \(1-\varphi_1\sim r^{-1}\) whereas \(2-\varphi_2\sim r^{-1/2}\). The second error divided by the first diverges, also after normalizing by the plateau heights. Equivalently the radii needed for small absolute tolerance \(\epsilon\) grow as \(\epsilon^{-1}\) and \(\epsilon^{-2}\) respectively. This contradicts the acceleration claim under either usual error convention, independently of any interpretation of financial leverage.
 
-\section*{2\quad Source comparison}\label{source-comparison}
+\section{Relation to earlier work}\label{relation-to-earlier-work}
 
 See \href{https://arxiv.org/abs/2603.27772}{the source}, \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-23-covei-2026}{the prior entry} and ledger row 453. Review the derivation against the indicated source statements. See \href{https://arxiv.org/pdf/2603.27772}{the source text}.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Dragos-Patru Covei, \emph{The Triality of Radial Nonlinear Dynamics: Analysis of Riccati, Schrödinger, and Hamilton--Jacobi--Bellman Equations} (2026), \href{https://arxiv.org/abs/2603.27772}{arXiv:2603.27772}.
 
-\href{https://arxiv.org/abs/2603.27772}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-23-covei-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-23-covei-2026/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-23-covei-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-23-covei-2026/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

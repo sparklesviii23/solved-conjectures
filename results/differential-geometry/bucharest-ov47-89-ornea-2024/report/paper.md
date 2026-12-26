@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 448 · 25 December 2026 · Result from the literature
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-89-ornea-2024/report) · Result from the literature
 
-**Abstract.** A compact complex manifold of dimension greater than two that is locally conformally Kähler but admits no Kähler metric faces restrictions on its other metrics. The cited results exclude balanced metrics and a range of differential conditions on powers of a Hermitian form. The last power has different behavior.
+## Abstract
 
-## Question and argument
+Let $M$ be a compact non-Kähler manifold of dimension $n>2$ admitting a locally conformally Kähler metric. The cited rigidity results and the differential-form argument exclude a balanced metric and a Hermitian form $\eta$ satisfying $\partial\bar\partial(\eta^p)=0$ for any $1\leq p\leq n-2$. The two metrics may be chosen independently. The power $p=n-1$ lies outside the obstruction.
+
+## Introduction
+
+### The problem
+
+A compact complex manifold of dimension greater than two that is locally conformally Kähler but admits no Kähler metric faces restrictions on its other metrics. The cited results exclude balanced metrics and a range of differential conditions on powers of a Hermitian form. The last power has different behavior.
+
+### Method
+
+The differential equation for a power of a Hermitian form can be integrated against a test form of complementary degree. The scalar flow constructs test forms with controlled dissipation. The sign of the resulting integral is decisive.
+
+## Statement of the problem
 
 [Ornea–Verbitsky, Question 47.89, v6 pp. 695–696](https://arxiv.org/pdf/2208.07188v6) fixes a compact non-Kähler complex manifold of dimension $n>2$. Neither an SKT metric nor a balanced metric can coexist with an LCK metric. For **each** $1\le p\le n-2$, even a Hermitian metric $\eta$ with $\partial\bar\partial(\eta^p)=0$ is impossible on it if it admits LCK. The Gauduchon power $p=n-1$ is different and always available. As usual the question concerns positive powers below top degree. For $p\ge n$ the differential vanishes by degree.
 
@@ -98,6 +110,8 @@ For completeness, near a putative finite endpoint the linearization is now unifo
 
 **Checks and scope.** With $p=1$ the regularization vanishes and $E=\sum |a_i|^2x_i^2/n$. With $p=n-1$ closedness of the balanced power is used precisely at exponent zero. Dropping that step for a Gauduchon power would give a false conclusion, as the Hopf surface in [420](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-b-ov-1-ornea-2024/report/paper.md) shows. The earlier potential-only argument did not treat arbitrary strict LCK. A further test outside this question is whether weaker degeneracy assumptions on $\eta$ suffice, for which the determinant bound above may fail.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

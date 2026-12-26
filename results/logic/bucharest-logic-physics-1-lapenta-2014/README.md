@@ -2,7 +2,7 @@
 
 ## A local obstruction on the unit cube in dimension 30
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A piecewise polynomial function on a cube need not admit the proposed description by formulas of many-valued logic. A local obstruction involving two symmetric matrices produces an example in dimension thirty. The obstruction persists when extra coordinates are added.
 

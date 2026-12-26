@@ -2,7 +2,7 @@
 
 ## A higher barrier can slow convergence
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A higher barrier can raise the limiting level of a solution while slowing its approach to that level. An explicit example separates the size of the limit from the rate of convergence and disproves the proposed joint monotonicity.
 

@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 423 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-17-istrate-2022/report) · Proposed proof
 
-**Abstract.** A uniformly recurrent word repeats each finite pattern with bounded gaps. Can a grammar describe exactly the patterns in such a word? Decision procedures cover several standard grammar classes, while unrestricted programs for choosing contexts can make the same question undecidable.
+## Abstract
+
+The factor language of a uniformly recurrent one-sided word contains every allowed block with bounded gaps. The decision problem is treated for finite-index matrix grammars, simple matrix grammars and internal contextual grammars. For the first class the proposed procedure uses Petri-net reachability without requiring an index bound as input. For contextual grammars the representation of the selectors matters. Finite, regular and context-free selectors admit a decision procedure. Arbitrary total program selectors can give undecidability.
+
+## Introduction
+
+### The problem
+
+A uniformly recurrent word repeats each finite pattern with bounded gaps. Can a grammar describe exactly the patterns in such a word? Decision procedures cover several standard grammar classes, while unrestricted programs for choosing contexts can make the same question undecidable.
+
+### Method
+
+For each allowed block, uniform recurrence bounds the lengths of blocks that avoid it. The grammar determines which avoidance and emptiness questions can be decided. The representation of a selector is consequently part of the mathematical input.
 
 ## Answer and precise inputs
 
@@ -68,8 +80,10 @@ For unrestricted programs take \(w=a\), and let \(S\) consist of \(a^n\) for whi
 
 ## Verification and scope
 
-Consult the cited source and check the three input conventions against the cited grammar definitions. The earlier finite-list proof by itself does not recover an unknown index, and restricting the selector arguments to language classes with effectively periodic length sets is unnecessary. The tests here give decidability, with no practical complexity guarantee. A possible next test is a complexity bound for the finite-choice algorithm when \(w\) and the contexts are given uncompressed.
+Consult the cited source and check the three input conventions against the cited grammar definitions. The earlier finite-list proof by itself does not recover an unknown index, and restricting the selector arguments to language classes with effectively periodic length sets is unnecessary. The tests here give decidability, with no practical complexity guarantee. A further question is a complexity bound for the finite-choice algorithm when \(w\) and the contexts are given uncompressed.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2211.14613) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Gabriel Istrate, *Some Remarks on Almost Periodic Sequences and Languages* (2022), [arXiv:2211.14613](https://arxiv.org/abs/2211.14613).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

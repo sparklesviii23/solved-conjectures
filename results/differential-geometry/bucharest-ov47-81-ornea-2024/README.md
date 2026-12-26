@@ -2,7 +2,7 @@
 
 ## From the uniformizing cone to the actual suspension
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A description on a covering cone need not automatically hold on the quotient. Following the deck transformation through the projection shows how the construction descends to the specified suspension.
 

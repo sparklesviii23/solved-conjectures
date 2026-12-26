@@ -2,7 +2,7 @@
 
 ## Odd and distinct triple products
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Requiring three factors to be distinct prevents the usual trick of multiplying by two copies of one. The argument counts products lost through collisions and checks the small cases separately. This gives the proposed comparison for every integer from 21 onward.
 

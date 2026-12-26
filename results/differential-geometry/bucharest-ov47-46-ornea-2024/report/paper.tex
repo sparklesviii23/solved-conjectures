@@ -1,37 +1,54 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Independence of the effective action of the deck closure},pdfsubject={Bucharest research questions, report 489}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 489}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Independence of the effective action of the deck closure},pdfsubject={Bucharest problem 489}}
+\title{Independence of the effective action of the deck closure}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/report}{Bucharest problem 489, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 489\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Independence of the effective action of the deck closure\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Different coverings can give different abstract groups of transformations. After passing to the action visible on the original manifold and removing transformations that act trivially, the proposed proof recovers the same effective action. The distinction explains the apparent dependence on the cover.
+\maketitle
+\begin{abstract}
+A rank-one Vaisman metric gives a cyclic Kähler cover and an algebraic closure of its deck action. The proposed invariance statement concerns the image of this closure in the automorphism group of the underlying compact manifold. Identification of an intrinsic direction and descent from the cone give the same effective image for different choices. Retaining the ineffective kernel can change the acting group.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+Different coverings can give different abstract groups of transformations. After passing to the action visible on the original manifold and removing transformations that act trivially, the proposed proof recovers the same effective action. The distinction explains the apparent dependence on the cover.
+
+\subsection{Method}
+The action seen on the quotient depends only on the image of the transformation group. The kernel consists of transformations already identified by the cover. Computing the image before comparing the kernels explains the two different answers.
+
+\section{Statement of the problem}\label{statement-of-the-problem}
 
 \href{https://arxiv.org/pdf/2208.07188v6}{Question 47.46, Ornea--Verbitsky v6} fixes a compact complex manifold admitting rank-one Vaisman metrics with potentially different cyclic Kähler covers. The \textbf{effective image} of the deck Zariski closure in \(\operatorname{Aut}(M)\) is independent of the metric and cover. If the acting algebraic group and its ineffective kernel are retained, the answer is \textbf{no}. The argument below applies also to surfaces without their classification.
 
-\section*{2\quad The intrinsic line}\label{the-intrinsic-line}
+\section{The intrinsic line}\label{the-intrinsic-line}
 
 Let \(T\) be the unit Lee vector and \(\xi=JT\) on the normalized product cover. The transverse Vaisman form is an exact semipositive real \((1,1)\) form of rank \(n-1\), with kernel the plane spanned by \(T,\xi\). It descends to \(M\): up to a nonzero constant and choice of sign it is \(d(J\theta)\), as seen from the contact form of the Sasaki link. For two metrics and the corresponding forms \(\alpha,\beta\), Stokes gives \(\int_M\alpha\beta^{n-1}=0\). The integrand is nonnegative and measures the \(\alpha\) norm in \(\ker\beta\), so the kernels agree. The nowhere vanishing holomorphic fields \(T-iJT\) then differ by a global holomorphic scalar function, necessarily constant. In particular the real two-parameter flow subgroup and its compact closure \(\mathcal T\subset\operatorname{Aut}(M)\) are intrinsic.
 
-\section*{3\quad The torus on the cone}\label{the-torus-on-the-cone}
+\section{The torus on the cone}\label{the-torus-on-the-cone}
 
 A rank-one Vaisman Kähler cover is the cone \(C(S)=\mathbb R\times S\) with compact Sasaki link \(S\) in logarithmic radius and deck generator \[\fitmath{A=(t,p)\longmapsto (t+a,\phi p),\qquad a<0}\] for a Sasaki automorphism \(\phi\). Compactness follows also because the level of \(t\) is a fiber of the submersion \(M\to\mathbb R/a\mathbb Z\). Let \(K\) be the compact abelian Lie group obtained by closing the subgroup of the Sasaki isometry group generated by \(\phi\) and the Reeb flow. It need not be connected.
 
@@ -43,11 +60,12 @@ Every homogeneous space is a finite-dimensional \(K\) representation. Choose hom
 
 For an integral monomial character \(\chi\) of the ambient diagonal group, write \(d\chi(\xi)=i\lambda\) on the Reeb direction. The real radial field equals \(-J\xi\), so \[\fitmath{\chi(A)=e^{a\lambda}\chi(\phi).}\] Since \(\chi(\phi)\) has unit modulus, \(\chi(A)=1\) holds exactly when \(\lambda=0\) and \(\chi(\phi)=1\), in other words exactly when \(\chi\) is trivial on \(K\). A diagonal algebraic subgroup is defined by the characters trivial on it, including relations with nonprimitive exponents for disconnected subgroups. Hence \[\fitmath{G=\overline{\langle A\rangle}^{\,\mathrm{Zar}}=\overline K^{\,\mathrm{Zar}} .}\] It acts on the cone since preservation of the homogeneous relation ideal is Zariski closed. Its Lie algebra is the complexification of \(\operatorname{Lie}K\), and the components of \(G\) are represented by powers of \(\phi\).
 
-\section*{4\quad Descent}\label{descent}
+\section{Descent}\label{descent}
 
 On \(M\) the image of \(\phi\) is translation by \(-a\). The image of \(\mathbb R\times K\) is compact because the deck generator belongs to that product and reduces the real coordinate to a compact interval. It is exactly \(\mathcal T\): it contains the real flow pair, and every element is a limit of products of those flows since \(\phi\) itself descends to a translation. The real radial flow belongs to \(G^0\) as the complex multiple of the Reeb infinitesimal action. Consequently all components of \(G\) descend inside the image of \(G^0\). The effective image is precisely the subgroup generated by the holomorphic complex flows of the infinitesimal fields of \(\mathcal T\). One inclusion uses \(\operatorname{Lie}G=(\operatorname{Lie}K)_{\mathbb C}\) and connected generation by exponentials. The other follows since the infinitesimal fields of \(\mathcal T\) lift to the real radial field and \(\operatorname{Lie}K\), whose complex multiples lie in \(\operatorname{Lie}G\). This description depends only on the intrinsic plane field, as claimed.
 
-\section*{5\quad Different ineffective groups}\label{different-ineffective-groups}
+\clearpage
+\section{Different ineffective groups}\label{different-ineffective-groups}
 
 For an explicit distinction take the primary Kodaira example of \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/proof.md}{the archived proof, §6}. Over \(E=\mathbb C/(\mathbb Z+\tau\mathbb Z)\) choose a negative holomorphic line bundle \(N\) and \(0<\lambda<1\). Let \(M=N^\times/\langle\lambda\rangle\), where \(\times\) removes the zero section. The ordinary cover has closure \(\mathbb C^*\) of fiber scalings. Pull \(N^\times\) to \(\mathbb C/\tau\mathbb Z\) and write \(T\) for the deck transformation lifting translation by \(1\) and \(\Lambda\) for scalar multiplication by \(\lambda\). For \(m\ge2\) divide the pullback by \(\langle\Lambda T^{-m}\rangle\). This is a punctured negative line bundle over \(\mathbb C/(m\mathbb Z+\tau\mathbb Z)\), differing from the usual pullback by a flat twist. It covers \(M\) with cyclic generator \(B\) induced by \(T\), and \(B^m=\lambda\).
 
@@ -55,8 +73,11 @@ Both presentations come from rank-one Vaisman metrics. In the second, start with
 
 \textbf{Checks and scope.} Replacing the cyclic generator by its inverse preserves the character equations. Identifying the acting algebraic groups before passing to the effective quotient fails the component-count test above. A further question outside the stated one is to classify possible ineffective extension groups over a fixed effective action.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Ornea, Misha Verbitsky, \emph{Principles of Locally Conformally Kähler Geometry (v6), Chapter 47} (2024), \href{https://arxiv.org/abs/2208.07188}{arXiv:2208.07188}.
 
-\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/proof.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/proof.md}{Earlier material}
+\end{samepage}
 \end{document}

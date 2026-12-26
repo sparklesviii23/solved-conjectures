@@ -2,7 +2,7 @@
 
 ## A finite category of generators and the necessity of infinite carriers
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A small collection of building blocks can generate a large class of solutions of the Yang–Baxter equation. The proposed construction uses just two objects and six arrows. The distinction between a finite diagram of operations and the sizes of the underlying sets explains why infinite carriers still enter.
 

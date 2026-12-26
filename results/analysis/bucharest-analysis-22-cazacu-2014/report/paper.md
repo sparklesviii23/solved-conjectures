@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 483 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-22-cazacu-2014/report) · Proposed proof
 
-**Abstract.** Several singularities in a domain change the best constant in Hardy’s inequality. An absolutely convergent series expresses the gap using information about the domain and the positions of the singularities. The truncation estimate specifies how much error remains after finitely many terms.
+## Abstract
+
+Let $\Omega$ be a bounded open subset of $\mathbb R^N$, $N\geq3$, with at least three distinct interior poles. The proposed expression for the multipolar Hardy gap is an absolutely convergent series with an explicit truncation error. It determines the optimal quotient without specifying an extremal function or deciding in advance whether an endpoint is attained. The proof gives the finite approximations required at each precision.
+
+## Introduction
+
+### The problem
+
+Several singularities in a domain change the best constant in Hardy’s inequality. An absolutely convergent series expresses the gap using information about the domain and the positions of the singularities. The truncation estimate specifies how much error remains after finitely many terms.
+
+### Method
+
+The singularities of the weight prevent a uniform approximation by bounded functions at every point. The proof estimates the contribution near each pole separately. On the remaining region ordinary moment calculations control the error.
 
 ## The question and the formula
 
@@ -73,7 +85,7 @@ Indeed \(\langle h,A^{2m} h\rangle_{\mathcal H}=\int A^{2m}h\), with \(h=(-\Delt
 \(\|(A-A_L)u\|^2\le P\int(V-\min(V,L))u^2\to0\).
 Their fixed powers therefore converge strongly. Monotone convergence on the nonnegative products gives (1) and finiteness. Alternatively (4) with the matrix implementation below defines the moments without potential theory on irregular domains.
 
-The issue in using one vector \(h\) is to ensure uniform overlap with near maximizers, even when the norm is very close to the essential threshold. The report gives the quantitative argument.
+The issue in using one vector \(h\) is to ensure uniform overlap with near maximizers, even when the norm is very close to the essential threshold. This paper gives the quantitative argument.
 
 For \(\rho_i=|x-a_i|\le r\), all the terms involving \(i\) sum to at most
 \[
@@ -138,6 +150,8 @@ For clarity, arbitrarily small right sides in (8) exist and can be found by enum
 
 A direct replay for any desired precision is to set \(\delta\) first, use (9) until the interval for \(U\) has width at most \(\delta\), and substitute the upper and lower endpoints respectively into the lower and upper sides of (2). The total gap interval then has width at most \(2\delta/e^2\). The delicate cases are the endpoint and a value just below it. The split at \(M=e+\delta\) in (5)–(6) explicitly handles both. Uncertified monotone trial quotients alone would not give this stopping rule. The method is intended as a general determination of the gap, without claiming an efficient finite-element implementation or a finite symbolic test of equality to the endpoint. For arbitrary open sets with no computable boundary description, (3) and (7) remain analytic identities; the finite numerical protocol uses the stated access to smooth geometry. The case \(n=2\) has zero gap by Theorem 1.1. The other bullets on boundary poles and other potentials ask different questions.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1402.5933) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Cristian Cazacu, *New estimates for the Hardy constants of multipolar Schrödinger operators* (2014), [arXiv:1402.5933](https://arxiv.org/abs/1402.5933).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)

@@ -2,7 +2,7 @@
 
 ## Finite free quotients and invariant Lee classes
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 A finite group action on a locally conformally Kähler manifold need not visibly preserve a chosen metric. Preserving its Lee cohomology class suffices for the descent argument. The case of first Betti number one is settled by a sign argument. The unresolved step is whether a suitable invariant class must always exist.
 

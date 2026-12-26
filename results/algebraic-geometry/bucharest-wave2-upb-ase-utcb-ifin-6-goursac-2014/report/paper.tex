@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A rational quadratic counterexample with five triangular auxiliary coordinates},pdfsubject={Bucharest research questions, report 455}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 455}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A rational quadratic counterexample with five triangular auxiliary coordinates},pdfsubject={Bucharest problem 455}}
+\title{A rational quadratic counterexample with five triangular auxiliary coordinates}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/report}{Bucharest problem 455, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 455\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A rational quadratic counterexample with five triangular auxiliary coordinates\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} A polynomial map may pass a restricted Jacobian test yet fail the proposed inverse condition. Starting from a three-variable example, five auxiliary coordinates reduce the equations to degree two. Exact identities check the resulting eight-variable example and identify the failed implication.
+\maketitle
+\begin{abstract}
+The proposed equality of the restricted Jacobian classes fails for \((n,d;n')=(8,2;3)\). A three-variable polynomial map attributed to Alpöge in Gao's account has three rational points with the same image. Five triangular auxiliary coordinates give a quadratic lift. Exact expansion checks the determinant on the required slice and the substitution back into the original map. The three inverse images persist under the lift.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Claim and sources}\label{claim-and-sources}
+\section{Introduction}
+\subsection{The problem}
+A polynomial map may pass a restricted Jacobian test yet fail the proposed inverse condition. Starting from a three-variable example, five auxiliary coordinates reduce the equations to degree two. Exact identities check the resulting eight-variable example and identify the failed implication.
+
+\subsection{Method}
+The auxiliary equations determine the five added coordinates successively. On their zero section, substitution recovers the three original output coordinates. The determinant test must be evaluated on this section with the auxiliary equations imposed.
+
+\section{Statement and prior construction}\label{statement-and-prior-construction}
 
 \href{https://arxiv.org/pdf/1411.6558\#page=3}{De Goursac et al., arXiv:1411.6558, Definition 1.5 and Conjecture 1.7, pp. 3--4} ask whether \(J^{\rm lin}_{n,d;n'}=J_{n,d;n'}\) for \textbf{all} \(n\ge n'\ge0,\ d\ge1\). The answer is \textbf{no}, even at \((n,d;n')=(8,2;3)\). The construction starts with Alpöge\textquotesingle s three-variable map as given in \href{https://arxiv.org/pdf/2608.00222\#page=8}{Gao, arXiv:2608.00222, §3.4, Theorem 3.3, pp. 8--9}. Below the calculation verifies all needed identities directly before applying a small quadratic lift. No appeal to a general solution of another conjecture is necessary.
 
-\section*{2\quad Three-variable witness}\label{three-variable-witness}
+\section{Three-variable witness}\label{three-variable-witness}
 
 Put \[\fitmath{u=1+xy,\quad B=uz+3y^2,\quad A=uB+y^2,\quad D=xz,\quad
  g=5-3u-xD,\qquad
@@ -37,7 +54,7 @@ For an exact determinant calculation put \(w=gu,\ C=xg\), \[\fitmath{P=-3w^2+4w+
        \longmapsto(C,P,Q)\longmapsto(C,P/C,Q/C^2)
        \longmapsto f .}\] Their respective Jacobian determinants are \(x^3,\ g^2,\ 2g,\ C^{-3},\ -1\). In the third step \(2(-3w^2+2w+g)-w(-6w+4)=2g\). Hence \(\det Jf=-2\) there and identically by polynomiality. Already \((3,7;3)\) refutes the universal assertion.
 
-\section*{3\quad A proper slice in degree two}\label{a-proper-slice-in-degree-two}
+\section{A proper slice in degree two}\label{a-proper-slice-in-degree-two}
 
 Use independent variables \((x,y,z,U,V,W,D,G)\). The first block and the remaining five coordinates are \[\fitmath{\begin{aligned}
  F_1&=(UW,\ y+3xW,\ xG),\\
@@ -46,21 +63,24 @@ Use independent variables \((x,y,z,U,V,W,D,G)\). The first block and the remaini
 
 Lift each of the three colliding points by its unique zero of \(F_2\). They now have the same image \((-1/4,0,\ldots,0)\) on the required target slice. Thus there is no unique inverse there. Even a polynomially selected right inverse would project to a polynomial right inverse \(s\) of \(f\). Then \(Js\) is invertible by the chain rule, so the image of \(s\) contains a Euclidean open set on which \(s\circ f\) is the identity. Polynomiality gives \(s\circ f={\rm id}\) everywhere, contradicting the collisions. This rules out even that weaker reading of \(J_{8,2;3}\).
 
-\section*{4\quad Verification and scope}\label{verification-and-scope}
+\section{Verification and scope}\label{verification-and-scope}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/report/verify.py}{verify.py} uses sparse integer polynomial dictionaries and rational point evaluation in the standard Python library. It independently expands the determinants of both full Jacobian matrices, substitutes the zero section in the second determinant, and checks all three images.
 
 \begin{Verbatim}[fontsize=\footnotesize]
-# In the report directory
+# In the directory containing the source files
 python3 -I verify.py
 \end{Verbatim}
 
 The result is in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/report/check.log}{check.log}. The midpoint proof for ordinary quadratic Keller maps cannot be applied to this lift, since the determinant is only required constant on a nonlinear slice. The single quadratic witness settles Conjecture 1.7. Questions about the smaller free dimension two are separate and do not enter the disproof.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent A. de Goursac, A. Sportiello, A. Tanasa, \emph{The Jacobian Conjecture, a Reduction of the Degree to the Quadratic Case} (2014), \href{https://arxiv.org/abs/1411.6558}{arXiv:1411.6558}.
 
-\href{https://arxiv.org/abs/1411.6558}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/report/verify.py}{verify.py}
-
+\end{samepage}
 \end{document}

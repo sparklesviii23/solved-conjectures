@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 489 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-46-ornea-2024/report) · Proposed proof
 
-**Abstract.** Different coverings can give different abstract groups of transformations. After passing to the action visible on the original manifold and removing transformations that act trivially, the proposed proof recovers the same effective action. The distinction explains the apparent dependence on the cover.
+## Abstract
 
-## Question and argument
+A rank-one Vaisman metric gives a cyclic Kähler cover and an algebraic closure of its deck action. The proposed invariance statement concerns the image of this closure in the automorphism group of the underlying compact manifold. Identification of an intrinsic direction and descent from the cone give the same effective image for different choices. Retaining the ineffective kernel can change the acting group.
+
+## Introduction
+
+### The problem
+
+Different coverings can give different abstract groups of transformations. After passing to the action visible on the original manifold and removing transformations that act trivially, the proposed proof recovers the same effective action. The distinction explains the apparent dependence on the cover.
+
+### Method
+
+The action seen on the quotient depends only on the image of the transformation group. The kernel consists of transformations already identified by the cover. Computing the image before comparing the kernels explains the two different answers.
+
+## Statement of the problem
 
 [Question 47.46, Ornea–Verbitsky v6](https://arxiv.org/pdf/2208.07188v6) fixes a compact complex manifold admitting rank-one Vaisman metrics with potentially different cyclic Kähler covers. The **effective image** of the deck Zariski closure in $\operatorname{Aut}(M)$ is independent of the metric and cover. If the acting algebraic group and its ineffective kernel are retained, the answer is **no**. The argument below applies also to surfaces without their classification.
 
@@ -50,6 +62,8 @@ Both presentations come from rank-one Vaisman metrics. In the second, start with
 
 **Checks and scope.** Replacing the cyclic generator by its inverse preserves the character equations. Identifying the acting algebraic groups before passing to the effective quotient fails the component-count test above. A further question outside the stated one is to classify possible ineffective extension groups over a fixed effective action.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)

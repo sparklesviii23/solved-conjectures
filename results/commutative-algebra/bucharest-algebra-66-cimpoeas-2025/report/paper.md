@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 403 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report) · Proposed proof
 
-**Abstract.** Three monomials can have the same degrees as another triple while sharing their variables differently. That overlap affects the shortest Stanley decomposition. Sorting the three exponents of each variable gives a formula that accounts for overlap and recovers the proposed degree formula in the complete intersection case.
+## Abstract
 
-## Scope and answer
+Let $I$ be a monomial ideal with three minimal generators in a polynomial ring over a field. In each variable the three exponents determine two successive differences. Summing these differences according to the positions of the extreme exponents gives six integers. A partition into boxes expresses the Stanley length of $I$ in terms of these integers. The formula specializes to the degree formula for complete intersections and explains why degrees alone do not suffice in general.
+
+## Introduction
+
+### The problem
+
+Three monomials can have the same degrees as another triple while sharing their variables differently. That overlap affects the shortest Stanley decomposition. Sorting the three exponents of each variable gives a formula that accounts for overlap and recovers the proposed degree formula in the complete intersection case.
+
+### Method
+
+A common monomial factor translates all exponent vectors. After translation, the two gaps between consecutive exponents in each variable play different roles in the lower bound and in the matching construction.
+
+## Problem and results
 
 [Cimpoeaş, Remark 3.12, pp. 17–18](https://arxiv.org/pdf/2507.17935#page=17) first asks for a formula on all triples, then proposes a degree formula with a reduction to disjoint supports. The latter reduction assumes a monomial complete intersection. The argument settles both readings. The conjectured formula holds for all complete intersections. For arbitrary triples it is false as a degree-only formula, and the following formula replaces it.
 
@@ -64,14 +76,16 @@ Suppose some unabsorbed level from a class $S_i$, $i\ne k$, is marked by a gener
 
 In the only remaining case all unabsorbed singles outside $S_k$ are marked $k$. Each level in $S_k$ costs its own box and can have its mark cover the pairs to just one other single class. All pairs to the other class must be charged, since their unique surviving generator differs from $k$ and the partner cannot have that mark. This costs at least $\min_{i\ne k}a_i$ per level of $S_k$. Including $B-h\ge B-b_k$ double-axis charges gives at least $1+B-b_k+a_k(1+\min_{i\ne k}a_i)$. This proves (1).
 
-## Checks and limitations of the previous route
+## Limitations of the earlier argument
 
 A polarization-only lower bound would not by itself give a matching construction upstairs for overlaps. The direct grid proof keeps different levels of the same coordinate mutually exclusive. That distinction is important in the double-axis argument. The earlier [disjoint-block calculation](background-403-research.md) is recovered when every $b_i=0$.
 
-Run `python3 check.py` from the report directory. The [log](check.log) records independent exact-cover minimization for all 514 minimal triples in the indicated small grids, including generators with overlapping supports and powers. No finite search is needed for the proof. A useful next test is to extend the marking argument to four generators, where two singles need not leave a unique survivor.
+Run `python3 check.py` from the directory containing the source files. The [log](check.log) records independent exact-cover minimization for all 514 minimal triples in the indicated small grids, including generators with overlapping supports and powers. No finite search is needed for the proof. A further problem is to extend the marking argument to four generators, where two singles need not leave a unique survivor.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2507.17935) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Mircea Cimpoeaş, *On the Stanley length of monomial ideals* (2025), [arXiv:2507.17935](https://arxiv.org/abs/2507.17935).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py)

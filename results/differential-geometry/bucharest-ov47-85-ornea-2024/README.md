@@ -2,7 +2,7 @@
 
 ## Positive holomorphic sectional curvature in an LCK conformal class with potential
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Changing a metric by a positive scale factor can alter its curvature without changing its conformal class. A construction on scalar Hopf manifolds gives strictly positive curvature on every complex line. The calculation uses the Riemannian convention specified in the question.
 

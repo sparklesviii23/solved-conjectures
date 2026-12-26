@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 437 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-130-ornea-2024/report) · Proposed proof
 
-**Abstract.** A holomorphic line foliation decomposes a manifold into complex curves. A tangency condition singles out an invariant set where a fixed-point argument can be applied. This produces a compact leaf for the regular foliations considered here.
+## Abstract
 
-## Question and argument
+The compact-leaf problem for nonsingular holomorphic line foliations is treated in the three geometric classes specified by Ornea and Verbitsky. In higher dimension the cone description gives an invariant tangency locus over a projective orbifold. A fixed point produces a compact leaf. The surface argument is separate. This reduction permits projective orbifold bases beyond weighted projective spaces.
 
-**Goal and answer.** No examples in any of the three classes of [Question 47.130](https://arxiv.org/abs/2208.07188). Here smooth means nonsingular holomorphic, and compact leaves have complex dimension one. The earlier OV47-124 argument handles Hopf manifolds by a tangency calculation on a weighted projective space. The replacement below works on arbitrary projective orbifold bases.
+## Introduction
+
+### The problem
+
+A holomorphic line foliation decomposes a manifold into complex curves. A tangency condition singles out an invariant set where a fixed-point argument can be applied. This produces a compact leaf for the regular foliations considered here.
+
+### Method
+
+A tangency condition singles out a locus preserved by the induced action. A fixed point on the base constrains the corresponding orbit on the cone. The quotient of that orbit is the candidate compact curve.
+
+## Statement of the problem
+
+ No examples in any of the three classes of [Question 47.130](https://arxiv.org/abs/2208.07188). Here smooth means nonsingular holomorphic, and compact leaves have complex dimension one. The earlier OV47-124 argument handles Hopf manifolds by a tangency calculation on a weighted projective space. The replacement below works on arbitrary projective orbifold bases.
 
 ## Dimension at least three
 
@@ -28,6 +40,8 @@ The remaining minimal non-Kähler cases are elliptic, principal in orbifold char
 
 Compact Vaisman manifolds are included among manifolds admitting LCK with potential. The argument does not concern higher-rank foliations.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

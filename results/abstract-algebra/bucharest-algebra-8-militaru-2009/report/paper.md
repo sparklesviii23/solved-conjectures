@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 406 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-algebra-8-militaru-2009/report) · Proposed counterexample
 
-**Abstract.** A representation may split into simple pieces while its tensor square contains a piece that cannot be separated from the rest. An explicit Hopf algebra exhibits this failure even when applying the antipode twice gives the identity. The construction also treats the corresponding question for comodules.
+## Abstract
 
-## Question and answer
+In characteristic zero, the equation $S^2=1$ for the antipode of a Hopf algebra does not by itself imply semisimplicity of tensor products of simple modules. The proposed example uses a nonprimitive generator whose coproduct has a mixed term. On a tensor square this term prevents an invariant subspace from having an invariant complement. The finite-dimensional coefficient construction gives the corresponding obstruction for comodules.
+
+## Introduction
+
+### The problem
+
+A representation may split into simple pieces while its tensor square contains a piece that cannot be separated from the rest. An explicit Hopf algebra exhibits this failure even when applying the antipode twice gives the identity. The construction also treats the corresponding question for comodules.
+
+### Method
+
+Each factor separately misses the mixed term in the coproduct. On the tensor product the term acts between subspaces preserved by the primitive generators. A complement invariant under the entire algebra must respect both actions.
+
+## Problem and results
 
 [Militaru, *Serre theorem for involutory Hopf algebras*, question after Theorem 1.5, p. 7](https://arxiv.org/pdf/0906.2479#page=7) asks whether the tensor product of finite-dimensional semisimple modules, or of cosemisimple comodules, over an involutory Hopf algebra in characteristic zero must again be semisimple or cosemisimple respectively. **Both answers are negative.** The following example works over every field $k$ of characteristic zero. The factors can be identical and simple of dimension three.
 
@@ -47,14 +59,16 @@ Use the finite dual $H^\circ$, the span of matrix coefficients of finite-dimensi
 
 The original $V$ is a right $H^\circ$-comodule via $e_j\mapsto\sum_i e_i\otimes f_{ij}$. A subspace is a subcomodule exactly when it is stable under every evaluation at $h\in H$: after projecting to the vector-space quotient, a coefficient vanishing on all $h$ is the zero functional. The same holds for the tensor product, where evaluation is precisely the module tensor action above. Thus $V$ is simple and the same subcomodule $U$ has no complement. This resolves the comodule half. If a single algebra for both examples is preferred, use $H\otimes H^\circ$, inflating the module along $\operatorname{id}\otimes\epsilon$ and embedding the comodule along $f\mapsto1\otimes f$. The same subspaces and obstructions remain.
 
-## Checks and boundaries
+## Verification and scope
 
 The previous [dimension obstruction](background-406-research.md) made small summands split. Here the symmetric subspace has dimension six and the quotient dimension three. The example exploits a noncocommutative coproduct on an element acting by zero on $V$. Treating every generator as primitive would preserve the alternating complement too.
 
 Run `python3 check.py` to check the tensor operators by integer matrices and compare [check.log](check.log). The proof of nonsplitting above excludes *all* complementary subspaces. A further test is whether examples exist with two-dimensional simple factors. No finite-dimensional Hopf algebra counterexample is claimed.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0906.2479) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+G. Militaru, *Serre theorem for involutory Hopf algebras* (2009), [arXiv:0906.2479](https://arxiv.org/abs/0906.2479).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)
 
 [check.log](check.log) · [check.py](check.py)

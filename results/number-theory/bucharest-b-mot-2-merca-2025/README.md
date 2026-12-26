@@ -2,7 +2,7 @@
 
 ## Exact powers and growth of the last exceptional index
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 Can a partition number beyond the initial cases be an exact perfect power? Any fixed collection of congruence tests with moduli coprime to six leaves infinitely many apparent candidates. The report explains the limitation of that method and the separate question about growth of the last close encounter.
 

@@ -1,31 +1,48 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A universal family with exact minimum for every group},pdfsubject={Bucharest research questions, report 419}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 419}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A universal family with exact minimum for every group},pdfsubject={Bucharest problem 419}}
+\title{A universal family with exact minimum for every group}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/report}{Bucharest problem 419, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 419\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A universal family with exact minimum for every group\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A group can be encoded as the full symmetry group of a solution of the Yang–Baxter equation. Within the family constructed here, the least size for a finite group depends on its order and how many generators it needs. For an infinite group, its own cardinality suffices.
+\maketitle
+\begin{abstract}
+A family of set-theoretic Yang--Baxter solutions realizes every group as a full automorphism group. For a finite group \(G\) with minimum generator number \(d\), the proposed minimum within the family is \(1+|G|(6+d)+(d+1)(d+8)/2\). For infinite \(G\) the minimum is \(|G|\). The lower bound allows nonregular transitive presentations. The unrestricted minimization over all finite solutions is a different question.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Problem and result}\label{problem-and-result}
+\section{Introduction}
+\subsection{The problem}
+A group can be encoded as the full symmetry group of a solution of the Yang--Baxter equation. Within the family constructed here, the least size for a finite group depends on its order and how many generators it needs. For an infinite group, its own cardinality suffices.
 
-\href{https://arxiv.org/pdf/2610.39228}{Militaru, \emph{Every group is the automorphism group of a set-theoretic solution of the Yang--Baxter equation}, Section 3} asks for other universal and finitely universal families, and how to find a smallest solution in such a family realizing a given group. No invertibility condition is imposed. The report gives one family and prove its exact minimum \textbf{including nonregular transitive presentations}.
+\subsection{Method}
+A generating tuple labels the data needed to recover the group action. The minimization requires a lower bound for all presentations in the family, including transitive actions with stabilizers.
+
+\section{Problem and result}\label{problem-and-result}
+
+\href{https://arxiv.org/pdf/2610.39228}{Militaru, \emph{Every group is the automorphism group of a set-theoretic solution of the Yang--Baxter equation}, Section 3} asks for other universal and finitely universal families, and how to find a smallest solution in such a family realizing a given group. No invertibility condition is imposed. This paper gives one family and prove its exact minimum \textbf{including nonregular transitive presentations}.
 
 Let \(d(G)\) be the minimum number of group generators, zero for the trivial group. The family below has minimum size \[\fitmath{\boxed{
  \begin{cases}
@@ -33,7 +50,7 @@ Let \(d(G)\) be the minimum number of group generators, zero for the trivial gro
   |G|,&G\text{ infinite}.
  \end{cases}}}\] The finite expression is computable from a multiplication table by testing generating tuples in increasing length. A minimum presentation is obtained immediately from a generating tuple. The unrestricted finite minimum for all solutions is a separate problem, treated in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-75-militaru-2026/report/paper.md}{405}.
 
-\section*{2\quad Family}\label{family}
+\section{Family}\label{family}
 
 Take any nonempty set \(U\) and a well-ordered list of permutations \(\pi_i\) of \(U\), starting at \(\pi_0=1\), satisfying two conditions.
 
@@ -51,13 +68,13 @@ This is a meet-semilattice. Two distinct three-atom supports have at most one co
 
 Use the diagonal solution \(R(x,y)=(x\wedge y,x\wedge y)\) on the resulting poset. Both sides of the quantum Yang--Baxter equation send a triple to three copies of \(x\wedge y\wedge z\), as do both braid words. The solution is symmetric and idempotent. Its automorphisms are exactly the order automorphisms, since \(x\le y\) iff \(x\wedge y=x\). Take all solutions isomorphic to ones constructed in this way as the family.
 
-\section*{3\quad Computing the group}\label{computing-the-group}
+\section{Computing the group}\label{computing-the-group}
 
 Atoms and the number of atoms below each element are intrinsic. Private chains distinguish the two sides and each individual color by order type, and have no nonidentity order automorphisms. A poset automorphism therefore induces permutations \(l,r\) of \(U\) satisfying \[\fitmath{r\pi_i=\pi_i l}\] for every \(i\). The color zero gives \(r=l\), and conversely every permutation commuting with the list has a unique extension to the poset. The full automorphism group is exactly the centralizer \(G'\) of the list in \(\operatorname{Sym}(U)\).
 
 This group acts freely: an element fixing \(x\) fixes its entire orbit under the group generated by the list, hence all of \(U\). Conversely to realize any group \(G\) use \(U=G\) and take right multiplications by the identity and by a generating set omitting the identity. Their centralizer consists precisely of the left translations. This proves universality. With \(G\) infinite, use every right multiplication in a well-order of initial cardinality \(|G|\) starting with the identity. The total size, including all chain elements and all pairs, is \(|G|\). Freeness forces \(|U|\ge |G|\) for every realization, proving optimality at infinite cardinalities.
 
-\section*{4\quad Finite lower bound}\label{finite-lower-bound}
+\section{Finite lower bound}\label{finite-lower-bound}
 
 Let \(m=|G'|<\infty\) and consider any finite member of the family with this group. If there are \(d\) colors after the identity, the total size by construction is \[\fitmath{1+|U|(6+d)+h(d),\qquad h(d)=(d+1)(d+8)/2 .}\] Indeed each point contributes two atoms, three private-chain elements and \(d+1\) three-atom elements. The colors contribute \(d+1\) atoms and chains of lengths \(3,\ldots,d+3\).
 
@@ -65,12 +82,15 @@ Write \(|U|=km\) by freeness. Let \(D=d(G')\). The claim is \[\fitmath{D\le kd-k
 
 If \(k=1\) the result follows from \(d\ge D\). If \(k\ge2\) then \[\fitmath{km(6+d)-m(6+D)\ge7m(k-1).}\] On the other hand \(m\ge2^D\) by a minimal generating tuple, since each step at least doubles the order of the generated subgroup. For every \(D\ge0\), \(h(D)\le7\cdot2^D\). Check \(D=0,1\) directly and use \(h(D+1)\le2h(D)\) for \(D\ge1\). Consequently the extra point cost dominates even the entire cost \(h(D)\) of the colors in the regular presentation. This proves the claimed minimum, achieved by the right translations of a smallest generating set. The one-element set \(U\) with just the identity color handles \(G=1\).
 
-\section*{5\quad Checks and boundaries}\label{checks-and-boundaries}
+\section{Verification and scope}\label{verification-and-scope}
 
-The earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/report/background-419-research.md}{meet construction} used a separate long chain for every labeled edge, then enumerated all orders up to the resulting size. Here labels are shared. A potential failure of the minimality argument was that a larger \(U\) could allow a shorter list. Inequality (1) controls exactly that tradeoff. To check a claimed minimum for a concrete group one can list a generating tuple, enumerate all shorter tuples and compute closures by repeated table products, then substitute \(D\) in the formula. For \(G=C_2\times C_2\) no singleton generates, two distinct nonidentity elements do, and the formula gives \(1+4(8)+15=48\). The formula concerns this specified family only. Optimizing over all meet-semilattices, without the indicated presentation, is a different next test.
+The earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/report/background-419-research.md}{meet construction} used a separate long chain for every labeled edge, then enumerated all orders up to the resulting size. Here labels are shared. A potential failure of the minimality argument was that a larger \(U\) could allow a shorter list. Inequality (1) controls exactly that tradeoff. To check a claimed minimum for a concrete group one can list a generating tuple, enumerate all shorter tuples and compute closures by repeated table products, then substitute \(D\) in the formula. For \(G=C_2\times C_2\) no singleton generates, two distinct nonidentity elements do, and the formula gives \(1+4(8)+15=48\). The formula concerns this specified family only. Optimizing over all meet-semilattices, without the indicated presentation, is a separate problem.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Gigel Militaru, \emph{Every group is the automorphism group of a set-theoretic solution of the Yang-Baxter equation} (2026), \href{https://arxiv.org/abs/2610.39228}{arXiv:2610.39228}.
 
-\href{https://arxiv.org/abs/2610.39228}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-7-militaru-2026/README.md}{Earlier material}
+\end{samepage}
 \end{document}

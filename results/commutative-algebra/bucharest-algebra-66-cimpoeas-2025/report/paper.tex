@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Exact Stanley length for arbitrary monomial ideals on three generators},pdfsubject={Bucharest research questions, report 403}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 403}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Exact Stanley length for arbitrary monomial ideals on three generators},pdfsubject={Bucharest problem 403}}
+\title{Exact Stanley length for arbitrary monomial ideals on three generators}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report}{Bucharest problem 403, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 403\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Exact Stanley length for arbitrary monomial ideals on three generators\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Three monomials can have the same degrees as another triple while sharing their variables differently. That overlap affects the shortest Stanley decomposition. Sorting the three exponents of each variable gives a formula that accounts for overlap and recovers the proposed degree formula in the complete intersection case.
+\maketitle
+\begin{abstract}
+Let \(I\) be a monomial ideal with three minimal generators in a polynomial ring over a field. In each variable the three exponents determine two successive differences. Summing these differences according to the positions of the extreme exponents gives six integers. A partition into boxes expresses the Stanley length of \(I\) in terms of these integers. The formula specializes to the degree formula for complete intersections and explains why degrees alone do not suffice in general.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Scope and answer}\label{scope-and-answer}
+\section{Introduction}
+\subsection{The problem}
+Three monomials can have the same degrees as another triple while sharing their variables differently. That overlap affects the shortest Stanley decomposition. Sorting the three exponents of each variable gives a formula that accounts for overlap and recovers the proposed degree formula in the complete intersection case.
+
+\subsection{Method}
+A common monomial factor translates all exponent vectors. After translation, the two gaps between consecutive exponents in each variable play different roles in the lower bound and in the matching construction.
+
+\section{Problem and results}\label{problem-and-results}
 
 \href{https://arxiv.org/pdf/2507.17935\#page=17}{Cimpoeaş, Remark 3.12, pp. 17--18} first asks for a formula on all triples, then proposes a degree formula with a reduction to disjoint supports. The latter reduction assumes a monomial complete intersection. The argument settles both readings. The conjectured formula holds for all complete intersections. For arbitrary triples it is false as a degree-only formula, and the following formula replaces it.
 
@@ -33,7 +50,7 @@ Over any field \(K\) take \(I=(u_1,u_2,u_3)\subset K[x_1,\ldots,x_n]\) with thes
        \min_{k=1,2,3}\Big[a_k\big(1+\min_{i\ne k}a_i\big)-b_k\Big]\right).}
                                                                     }\tag{1}\] In a complete intersection the supports are disjoint, \(b_i=0\) and \(a_i=\deg(u_i)\). Sorting degrees \(d_1\le d_2\le d_3\) gives exactly \(1+\min(d_1+d_1d_2,d_1+d_2+d_3)\). For \((xy,xz,yz)\) instead all \(a_i=0\), all \(b_i=1\), and the answer is three rather than seven.
 
-\section*{2\quad Reduction to boxes, including powers}\label{reduction-to-boxes-including-powers}
+\section{Reduction to boxes, including powers}\label{reduction-to-boxes-including-powers}
 
 Write \(g\) for the exponent vector of \(\operatorname{lcm}(u_1,u_2,u_3)\). In the grid \(0\le y\le g\) use the reversed coordinates \(y=g-v\) of a monomial \(x^v\) with \(v\le g\). Say generator \(i\) is \textbf{excluded} at a coordinate level \(y_j\) if \(g_j-y_j<\deg_{x_j}(u_i)\). At zero nothing is excluded. The admissible points, corresponding to \(x^v\in I\), are exactly those with some index not excluded by any coordinate.
 
@@ -41,7 +58,7 @@ A Stanley space \(x^c K[x_j:j\in Z]\) intersects the grid either in the empty se
 
 Call a positive coordinate level a single of class \(S_i\) if it excludes exactly \(i\), and a double of class \(D_k\) if it excludes the two indices other than \(k\). A level excluding all three is never admissible. Every positive level excludes at least one, since \(g_j\) is a maximum. Counters \(a_i,b_k\) count the levels in \(S_i,D_k\) respectively, with different coordinates or heights counted separately. In one coordinate the levels, in increasing order, consist of zero, possibly one class of singles, possibly one class of doubles, and finally any inadmissible levels. Excluded sets increase by inclusion. In particular two distinct single classes always use different coordinates.
 
-\section*{3\quad Constructing the upper bounds}\label{constructing-the-upper-bounds}
+\section{Constructing the upper bounds}\label{constructing-the-upper-bounds}
 
 The following operations give actual boxes. To select a first occurrence of a class, order the variables once and specify both the first coordinate in that class and its positive level. Require earlier coordinates to avoid the class while respecting all other constraints. The argument spells out why the remaining ranges start at zero.
 
@@ -56,7 +73,7 @@ All points involving a double \(D_k\) must allow generator \(k\). Thus they have
 
 Taking the better choice gives the right side of (1).
 
-\section*{4\quad Lower bound from points of support at most two}\label{lower-bound-from-points-of-support-at-most-two}
+\section{Lower bound from points of support at most two}\label{lower-bound-from-points-of-support-at-most-two}
 
 In an arbitrary box partition call an axis point (one positive coordinate) absorbed if it belongs to the box containing zero. Charge one box for zero. Every unabsorbed axis point forces its own box: the positive coordinate must be fixed there, since otherwise the box contains zero. Two unabsorbed axis points cannot share a box. Charge one per such point. Mark it by any generator surviving at the top corner of its box. This generator survives everywhere in the box. In particular a double of class \(D_k\) must be marked \(k\) if unabsorbed.
 
@@ -72,16 +89,19 @@ Suppose some unabsorbed level from a class \(S_i\), \(i\ne k\), is marked by a g
 
 In the only remaining case all unabsorbed singles outside \(S_k\) are marked \(k\). Each level in \(S_k\) costs its own box and can have its mark cover the pairs to just one other single class. All pairs to the other class must be charged, since their unique surviving generator differs from \(k\) and the partner cannot have that mark. This costs at least \(\min_{i\ne k}a_i\) per level of \(S_k\). Including \(B-h\ge B-b_k\) double-axis charges gives at least \(1+B-b_k+a_k(1+\min_{i\ne k}a_i)\). This proves (1).
 
-\section*{5\quad Checks and limitations of the previous route}\label{checks-and-limitations-of-the-previous-route}
+\section{Limitations of the earlier argument}\label{limitations-of-the-earlier-argument}
 
 A polarization-only lower bound would not by itself give a matching construction upstairs for overlaps. The direct grid proof keeps different levels of the same coordinate mutually exclusive. That distinction is important in the double-axis argument. The earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report/background-403-research.md}{disjoint-block calculation} is recovered when every \(b_i=0\).
 
-Run \texttt{python3\ check.py} from the report directory. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report/check.log}{log} records independent exact-cover minimization for all 514 minimal triples in the indicated small grids, including generators with overlapping supports and powers. No finite search is needed for the proof. A useful next test is to extend the marking argument to four generators, where two singles need not leave a unique survivor.
+Run \texttt{python3\ check.py} from the directory containing the source files. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report/check.log}{log} records independent exact-cover minimization for all 514 minimal triples in the indicated small grids, including generators with overlapping supports and powers. No finite search is needed for the proof. A further problem is to extend the marking argument to four generators, where two singles need not leave a unique survivor.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mircea Cimpoeaş, \emph{On the Stanley length of monomial ideals} (2025), \href{https://arxiv.org/abs/2507.17935}{arXiv:2507.17935}.
 
-\href{https://arxiv.org/abs/2507.17935}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-66-cimpoeas-2025/report/check.py}{check.py}
-
+\end{samepage}
 \end{document}

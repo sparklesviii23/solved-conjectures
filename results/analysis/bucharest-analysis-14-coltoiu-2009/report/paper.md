@@ -2,15 +2,27 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 515 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-14-coltoiu-2009/report) · Partial result
 
-**Abstract.** An increasing union of Stein domains need not come with a single defining function that works on every stage. For flat tube bundles over open Riemann surfaces, the bundle structure gives enough control to prove the union is Stein. The general question for singular ambient spaces remains open.
+## Abstract
 
-## Question and argument
+Consider flat tube bundles over an open Riemann surface and the associated graph neighborhoods. In the family specified below, a harmonic criterion characterizes the relevant Stein condition and is preserved under increasing unions of Stein open sets. The proof uses torus sublevels and positive supporting functionals. The criterion requires the bundle structure and leaves the general union problem for singular Stein spaces open.
+
+## Introduction
+
+### The problem
+
+An increasing union of Stein domains need not come with a single defining function that works on every stage. For flat tube bundles over open Riemann surfaces, the bundle structure gives enough control to prove the union is Stein. The general question for singular ambient spaces remains open.
+
+### Method
+
+Compact real tori in the fibers reduce the analytic conditions to inequalities for functions on the base. Passing from positive superharmonic functions to harmonic functions gives a criterion that can be compared along an increasing sequence.
+
+## Statement of the problem
 
 **Question.** [Colţoiu, Question 2](https://arxiv.org/abs/0905.2343) asks whether every increasing union of Stein open subsets of a fixed Stein space is Stein. The general ambient space may be singular, with no bound on dimension.
 
-**New result.** The implication holds for all the flat bundles below over **any open Riemann surface**. It therefore also holds for their graph neighborhoods of the kind used to produce local Steinness counterexamples. The proof gives a necessary and sufficient harmonic criterion in this family. It does not settle arbitrary open subsets of singular Stein spaces.
+**Result.** The implication holds for all the flat bundles below over **any open Riemann surface**. It therefore also holds for their graph neighborhoods of the kind used to produce local Steinness counterexamples. The proof gives a necessary and sufficient harmonic criterion in this family. It does not settle arbitrary open subsets of singular Stein spaces.
 
 ## 1. Statement
 
@@ -86,12 +98,14 @@ For $m=2$, monodromy through an integral hyperbolic matrix with positive eigenva
 
 As a sign and endpoint check let the universal base be $|\operatorname{Im}s|<b$, with $s\mapsto s+1$ and $\mu=\log\lambda>0$. Positive harmonic functions $e^{\pm\mu\operatorname{Re}s}\cos(\mu\operatorname{Im}s)$ work for $2b\mu\le\pi$, including equality. Conversely a positive harmonic function of weight $\lambda$ averaged after multiplication by $e^{-\mu\operatorname{Re}s}$ over a real period gives a positive solution of $v''+\mu^2v=0$, requiring the same bound. This recovers the critical modulus in [Zaffran](https://arxiv.org/abs/0810.1817). For the entire logarithmic plane no positive harmonic function can have that nontrivial weight. The failure of the original Cœuré–Loeb example to be an increasing Stein union follows again.
 
-**Proof gap for the unrestricted question.** A compact family of full torus orbits over a base neighborhood is the input giving the chosen convex component and its positive supports. A general open set can cut each such orbit and need not be a flat bundle. A local Steinness counterexample alone does not overcome that issue. The next test is a tube domain with nonconstant convex fibers, for which the finite upper supports may fail to supply the two-sided vertical exhaustion constructed here.
+**Proof gap for the unrestricted question.** A compact family of full torus orbits over a base neighborhood is the input giving the chosen convex component and its positive supports. A general open set can cut each such orbit and need not be a flat bundle. A local Steinness counterexample alone does not overcome that issue. A remaining problem is a tube domain with nonconstant convex fibers, for which the finite upper supports may fail to supply the two-sided vertical exhaustion constructed here.
 
 The proof above is analytic. Replay the independent scalar and Levi-form arithmetic checks with `python3 -I check.py`. The archived compact-obstruction argument in [the earlier note](background-515-research.md) gives a separate check in the original example.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0905.2343) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Mihnea Colţoiu, *The Levi problem on Stein spaces with singularities. A survey* (2009), [arXiv:0905.2343](https://arxiv.org/abs/0905.2343).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)
 
 [check.log](check.log) · [check.py](check.py)

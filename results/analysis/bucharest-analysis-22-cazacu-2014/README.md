@@ -2,7 +2,7 @@
 
 ## An explicit series and error bound for the interior multipolar Hardy gap
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Several singularities in a domain change the best constant in Hardy’s inequality. An absolutely convergent series expresses the gap using information about the domain and the positions of the singularities. The truncation estimate specifies how much error remains after finitely many terms.
 

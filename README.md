@@ -8,7 +8,7 @@ Each result links to its written proof, manuscript, or counterexample. Code, dat
 
 [Browse the problem folders and research threads](research/ISSUE-INDEX.md) · [Six-target harness shortlist](research/harness-shortlist-1-6.md).
 
-[Bucharest research reports](research/bucharest-reports/README.md) · 102 papers by Pomirleanu Vlad-Andrei, with plain-English summaries, editable sources and supporting calculations.
+[Bucharest research reports](research/bucharest-reports/README.md) · 102 papers by Pomirleanu Vlad-Andrei, with technical abstracts, plain-English introductions, editable sources and supporting calculations.
 
 Entries state the exact scope and evidence for each result. The newer written proofs and counterexamples have not been externally refereed; no priority is claimed.
 

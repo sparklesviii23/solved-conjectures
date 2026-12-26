@@ -2,7 +2,7 @@
 
 ## Independence of the effective action of the deck closure
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Different coverings can give different abstract groups of transformations. After passing to the action visible on the original manifold and removing transformations that act trivially, the proposed proof recovers the same effective action. The distinction explains the apparent dependence on the cover.
 

@@ -2,7 +2,7 @@
 
 ## A universal family with exact minimum for every group
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A group can be encoded as the full symmetry group of a solution of the Yang–Baxter equation. Within the family constructed here, the least size for a finite group depends on its order and how many generators it needs. For an infinite group, its own cardinality suffices.
 

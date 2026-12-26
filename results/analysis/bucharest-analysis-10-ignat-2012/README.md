@@ -2,7 +2,7 @@
 
 ## Sharp distinction between the diffusion decay estimates and their corrected version
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A nonlocal diffusion process moves mass between separated regions. The printed decay estimates can fail even when a spectral gap is present. A nonlinear change of coordinates exposes the failure, and the corrected estimates identify which rates the energy argument supports.
 

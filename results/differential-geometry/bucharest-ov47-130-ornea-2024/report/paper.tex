@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Every regular holomorphic line foliation has a compact leaf},pdfsubject={Bucharest research questions, report 437}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 437}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Every regular holomorphic line foliation has a compact leaf},pdfsubject={Bucharest problem 437}}
+\title{Every regular holomorphic line foliation has a compact leaf}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-130-ornea-2024/report}{Bucharest problem 437, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 437\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Every regular holomorphic line foliation has a compact leaf\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A holomorphic line foliation decomposes a manifold into complex curves. A tangency condition singles out an invariant set where a fixed-point argument can be applied. This produces a compact leaf for the regular foliations considered here.
+\maketitle
+\begin{abstract}
+The compact-leaf problem for nonsingular holomorphic line foliations is treated in the three geometric classes specified by Ornea and Verbitsky. In higher dimension the cone description gives an invariant tangency locus over a projective orbifold. A fixed point produces a compact leaf. The surface argument is separate. This reduction permits projective orbifold bases beyond weighted projective spaces.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A holomorphic line foliation decomposes a manifold into complex curves. A tangency condition singles out an invariant set where a fixed-point argument can be applied. This produces a compact leaf for the regular foliations considered here.
 
-\textbf{Goal and answer.} No examples in any of the three classes of \href{https://arxiv.org/abs/2208.07188}{Question 47.130}. Here smooth means nonsingular holomorphic, and compact leaves have complex dimension one. The earlier OV47-124 argument handles Hopf manifolds by a tangency calculation on a weighted projective space. The replacement below works on arbitrary projective orbifold bases.
+\subsection{Method}
+A tangency condition singles out a locus preserved by the induced action. A fixed point on the base constrains the corresponding orbit on the cone. The quotient of that orbit is the candidate compact curve.
 
-\section*{2\quad Dimension at least three}\label{dimension-at-least-three}
+\section{Statement of the problem}\label{statement-of-the-problem}
+
+No examples in any of the three classes of \href{https://arxiv.org/abs/2208.07188}{Question 47.130}. Here smooth means nonsingular holomorphic, and compact leaves have complex dimension one. The earlier OV47-124 argument handles Hopf manifolds by a tangency calculation on a weighted projective space. The replacement below works on arbitrary projective orbifold bases.
+
+\section{Dimension at least three}\label{dimension-at-least-three}
 
 Use the embedding and cone theorems (book Theorem 13.21, \href{https://arxiv.org/abs/2606.06072}{Ornea--Verbitsky, Sections 5--7, Theorem 10.34, Corollary 11.5}). A compact LCK manifold with potential has a presentation \(M=X^\circ/\langle A\rangle\) by a punctured affine cone. One can choose a potential of rank one. Normalize the cone at its vertex \(o\) if necessary, which leaves the smooth \(X^\circ\) unchanged. The algebraic closure \(G\) of the cyclic deck group contains a grading subgroup \(P\simeq\mathbb C^*\) with positive weights. Indeed in a finite-dimensional contracting linear realization, the vector of minus log-moduli satisfies all integral character relations for the torus of the semisimple part. Approximate within this rational subspace by a positive rational vector and clear denominators. The quotient \(Z=[X^\circ/P]\) is a compact smooth projective orbifold, of dimension \(d=\dim M-1\). The associated line bundle \(L\) (or its dual) is ample. Equivalently a suitable power descends to an ample bundle on the coarse Proj.
 
@@ -37,7 +54,7 @@ Use the embedding and cone theorems (book Theorem 13.21, \href{https://arxiv.org
 
 \textbf{Compact leaf.} The tangency set descends to a closed analytic subset of the coarse projective base, hence is algebraic by Chow. It is \(G\)-stable since \(G\) is commutative. The action downstairs is algebraic, induced from the graded coordinate ring. The connected solvable group \(G^0\) fixes a point there by Borel\textquotesingle s fixed point theorem. Some positive power \(A^k\) belongs to \(G^0\), hence preserves the corresponding vertical orbit \(O\simeq\mathbb C^*/\mu_r\). This entire orbit is tangent to \(F\) by \(P\)-invariance. On it \(A^k\) acts by multiplication of modulus different from one by contraction. Thus \(O/\langle A^k\rangle\) is elliptic and maps onto a compact leaf in \(M\).
 
-\section*{3\quad Surfaces}\label{surfaces}
+\section{Surfaces}\label{surfaces}
 
 There is no rational curve, since its parametrization would lift to a Kähler cover with strictly plurisubharmonic potential. The surface is minimal and non-Kähler. In class VII, write \(N=TM/F\). The Bott partial connection on \(N\) in the leaf direction is \(s\mapsto [v,\tilde s]\bmod F\) for \(v\in F\). The preceding cup-wedge argument gives \(c_1(N)^2=0\). The negative definite real intersection form then gives \(c_1(N)=0\) in real cohomology. Thus \(c_2(M)=c_1(F)c_1(N)=0\) and \(b_2=0\). By the classification this is Hopf or Inoue. Inoue is excluded by the potential hypothesis (book §39.2). The Hopf case follows from Mall as in the previous note, passing to a primary cover when needed.
 
@@ -45,8 +62,11 @@ The remaining minimal non-Kähler cases are elliptic, principal in orbifold char
 
 Compact Vaisman manifolds are included among manifolds admitting LCK with potential. The argument does not concern higher-rank foliations.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Ornea, Misha Verbitsky, \emph{Principles of Locally Conformally Kähler Geometry (v6), Chapter 47} (2024), \href{https://arxiv.org/abs/2208.07188}{arXiv:2208.07188}.
 
-\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-130-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-130-ornea-2024/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-130-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-130-ornea-2024/README.md}{Earlier material}
+\end{samepage}
 \end{document}

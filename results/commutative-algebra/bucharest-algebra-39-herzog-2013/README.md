@@ -2,7 +2,7 @@
 
 ## Equations of a numerical semigroup tangent cone
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A numerical semigroup is built by adding together numbers from a short list. How many equations describe the geometry of the resulting curve near its singular point? The proposed bound depends only on the distance between the smallest and largest generators. The argument also identifies exactly when equality occurs. A recent preprint by Sato also treats the bound.
 

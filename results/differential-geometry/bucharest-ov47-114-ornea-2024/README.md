@@ -2,7 +2,7 @@
 
 ## No pluriclosed positive powers on Hopf manifolds
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A Hermitian metric gives a sequence of differential forms by taking powers of its fundamental form. On Hopf manifolds, integration against a positive cycle obstructs the required differential equation. The same obstruction applies throughout the specified range of powers.
 

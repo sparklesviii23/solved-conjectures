@@ -2,7 +2,7 @@
 
 ## Real-analytic cut loci with prescribed intrinsic edge lengths
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A cut locus records where shortest paths from a point cease to minimize distance. A construction realizes a finite connected graph as such a locus on a closed real-analytic surface while preserving each prescribed edge length. The distinction between length along an edge and distance through the surface is essential.
 

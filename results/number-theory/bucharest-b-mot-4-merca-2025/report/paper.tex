@@ -1,39 +1,60 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Overshoot above the proposed stable value},pdfsubject={Bucharest research questions, report 527}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 527}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Overshoot above the proposed stable value},pdfsubject={Bucharest problem 527}}
+\title{Overshoot above the proposed stable value}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-mot-4-merca-2025/report}{Bucharest problem 527, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 527\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Overshoot above the proposed stable value\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} The proposed stable index is the last one accounted for by the power of one. Just below the predicted transition, powers of two can still produce much later indices. A lower bound on this excess explains why stabilization cannot begin too early.
+\maketitle
+\begin{abstract}
+Let \(c=\pi\sqrt{2/3}\), \(0<A<4/c^2\) and \(k_d=\lfloor\log_2(A d\log d)\rfloor\). For the partition index \(M_{k_d}(d)\) and the predicted stable value \(L(d)\), the lower limit of \((M_{k_d}(d)-L(d))/(\log d\log\log d)\) is at least \(2/c^2\). The witness comes from the power \(2^{k_d}\). The bound permits an infinite supremum.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+The proposed stable index is the last one accounted for by the power of one. Just below the predicted transition, powers of two can still produce much later indices. A lower bound on this excess explains why stabilization cannot begin too early.
+
+\subsection{Method}
+The power \(2^{k_d}\) has size comparable to \(d\log d\). Inverting the leading growth of the partition function at this height and at height \(d\) produces two indices. Their difference contains a term of order \(\log d\log\log d\).
+
+\clearpage
+\section{The deviation from the stable index}\label{the-deviation-from-the-stable-index}
 
 \href{https://arxiv.org/abs/2501.03754}{Merca, Ono and Tsai, Conjecture 4}. Let \(c=\pi\sqrt{2/3}\) and fix \(0<A<4/c^2\). With \(k_d=\lfloor\log_2(A d\log d)\rfloor\), one has unconditionally \[\fitmath{\liminf_{d\to\infty}
 \frac{M_{k_d}(d)-L(d)}{\log d\log\log d}\ge \frac2{c^2}.}\] This gives the size of a guaranteed deviation just below the lower bound on the stabilization exponent. An infinite supremum is allowed.
 
 Indeed, the \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-3-merca-2025/report/paper.md}{spacing proof} supplies a witness \(p(n)\) within \(d\) of \(2^{k_d}\), so \(\log p(n)=\log d+\log\log d+O(1)\). Also \(\log p(L(d))=\log d+o(1)\) by the ratio of successive partition numbers. By Hardy--Ramanujan both indices are asymptotic to \((\log d/c)^2\). Subtract their log-asymptotic formulas to get \[\fitmath{c(\sqrt n-\sqrt{L(d)})=\log\log d+O(1)+\log(n/L(d)).}\] Multiply by \((\sqrt n+\sqrt{L(d)})/c\) to obtain the assertion.
 
-For fixed \(d\), \(M_k(d)\ge L(d)\) and any fixed \(n>L(d)\) eventually drops out, since \(m=0,\pm1\) cannot witness it and other powers have absolute value at least \(2^k\). This identifies the only possible finite stable value. It does not exclude witnesses \(n=n(k)\) escaping to infinity, the remaining gap. The next test is to control such moving indices even with base fixed at two.
+For fixed \(d\), \(M_k(d)\ge L(d)\) and any fixed \(n>L(d)\) eventually drops out, since \(m=0,\pm1\) cannot witness it and other powers have absolute value at least \(2^k\). This identifies the only possible finite stable value. It does not exclude witnesses \(n=n(k)\) escaping to infinity, the remaining gap. A remaining problem is to control such moving indices even with base fixed at two.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mircea Merca, Ken Ono, Wei-Lun Tsai, \emph{Do perfect powers repel partition numbers?} (2025), \href{https://arxiv.org/abs/2501.03754}{arXiv:2501.03754}.
 
-\href{https://arxiv.org/abs/2501.03754}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-4-merca-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-4-merca-2025/answer.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-4-merca-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-4-merca-2025/answer.md}{Earlier material}
+\end{samepage}
 \end{document}

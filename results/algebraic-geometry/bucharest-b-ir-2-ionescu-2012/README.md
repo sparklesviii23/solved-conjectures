@@ -2,7 +2,7 @@
 
 ## Dual defective manifolds, the coindex-four case and a new secant obstruction
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The question asks whether two general points of a projective variety lie on a large enough quadric inside it. The proposed proof covers the range where the dimension exceeds the dual defect by at most eight. A further restriction narrows the possible cases beyond that range.
 

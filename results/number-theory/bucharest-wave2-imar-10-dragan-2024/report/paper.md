@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 539 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/report) · Partial result
 
-**Abstract.** A local constraint on shortest paths is conjectured to control how far the whole graph is from a tree in the four-point sense. The proposed bound holds in a stronger form for bipartite graphs. Any counterexample in the general case must satisfy a specific pattern on all four sides.
+## Abstract
+
+A connected $\alpha_i$-metric graph is conjectured to satisfy the four-point bound $\delta\leq(i+1)/2$. For bipartite graphs the argument gives $2\delta\leq2\lfloor i/2\rfloor$. In the general case every violating quadrilateral must have a flat edge on each side. The compatibility of opposite intervals reduces the remaining question to a balanced configuration.
+
+## Introduction
+
+### The problem
+
+A local constraint on shortest paths is conjectured to control how far the whole graph is from a tree in the four-point sense. The proposed bound holds in a stronger form for bipartite graphs. Any counterexample in the general case must satisfy a specific pattern on all four sides.
+
+### Method
+
+An extremal quadrilateral tests the four-point inequality using only its corners. The interval argument adds information from vertices on the sides. In the bipartite case adjacent vertices cannot be equally distant from a fixed corner, which removes the flat-edge configuration.
 
 ## Scope and progress
 
@@ -59,12 +71,14 @@ Choose, in addition, a minimum of \(ab+cb\) with the role of \(b\) fixed among t
 
 ## Remaining obstruction and verification
 
-A step of type 2 along one of the sides replaces the two matched sums by \(K-1,K\) and the larger diagonal sum by \(D-1\). The excess is exactly \(i+1\), so minimality of a counterexample with excess at least \(i+2\) no longer applies. This is the precise point at which the two-step motion argument fails. A next test is to rule out unbalanced configurations of excess \(i+1\) and matching-sum difference one. The bipartite result already rules these out. The earlier attempts at one-sided slices do not handle all such configurations.
+A step of type 2 along one of the sides replaces the two matched sums by \(K-1,K\) and the larger diagonal sum by \(D-1\). The excess is exactly \(i+1\), so minimality of a counterexample with excess at least \(i+2\) no longer applies. This is the precise point at which the two-step motion argument fails. A further problem is to rule out unbalanced configurations of excess \(i+1\) and matching-sum difference one. The bipartite result already rules these out. The earlier attempts at one-sided slices do not handle all such configurations.
 
 A diagnostic finite computation is available in profiles.py. Run "python3 -B profiles.py" in this directory. It enforces necessary terminal distances and first steps toward each terminal only, discarding impossible profiles in a finite search box. Surviving profiles are not graphs. For example the four equal sides 4 and diagonals 6,6 with \(i=2\) survive this local relaxation, illustrating why tests with only the four terminals are insufficient. No computational assumption enters the proof. The proposed sharpness examples are the triangular grids in the source, Fig. 1. This note does not prove the conjecture for all graphs.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2404.14792) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Feodor F. Dragan, Guillaume Ducoffe, *alpha_i-Metric Graphs: Hyperbolicity* (2024), [arXiv:2404.14792](https://arxiv.org/abs/2404.14792).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)
 
 [profiles.py](profiles.py)

@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 435 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-127-ornea-2024/report) · Proposed proof
 
-**Abstract.** A transverse Kähler form would supply positive geometry in the directions across the foliation. Restricting such a form to a carefully chosen Hopf surface gives an obstruction. The argument explains how this detects failure of Vaisman type.
+## Abstract
 
-## Question and argument
+A transverse Kähler metric for a holomorphic line foliation determines a closed semipositive form with prescribed kernel. In the compact non-Vaisman setting of the question, restriction to the normalization of a non-diagonal Hopf surface gives an obstruction to such a form. The argument uses the rank of the restricted form and does not require the foliation to arise from a logarithm.
+
+## Introduction
+
+### The problem
+
+A transverse Kähler form would supply positive geometry in the directions across the foliation. Restricting such a form to a carefully chosen Hopf surface gives an obstruction. The argument explains how this detects failure of Vaisman type.
+
+### Method
+
+The kernel of the semipositive form is the tangent line to the foliation. A complex surface cannot have its two-dimensional tangent space inside this kernel. Positivity on the surface is therefore forced by a dimension count.
+
+## Restriction to a Hopf surface
 
 **Answer.** No, for compact manifolds of non-Vaisman type as in [Question 47.127](https://arxiv.org/abs/2208.07188). In fact the logarithmic origin of the one-dimensional holomorphic foliation is unnecessary.
 
@@ -16,6 +28,8 @@ For dimension at least three, apply Theorem 39.18 of the book to a non-Vaisman c
 
 **Scope and dependency.** This uses the normalized surface theorem as stated in the book and the surface classification, and extends the prior calculation for an individual Jordan Hopf surface. It does not claim that a particular metric already chosen on a manifold of Vaisman type must be Vaisman. A change of conformal gauge on a Vaisman manifold generally destroys parallelness of its Lee form while leaving the underlying manifold and logarithmic foliation unchanged.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

@@ -2,7 +2,7 @@
 
 ## Poisson tensors on quasi-regular Vaisman manifolds
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Criterion and reduction**
+**Pomirleanu Vlad-Andrei** · **Criterion and reduction**
 
 A holomorphic Poisson tensor on a quasi-regular Vaisman manifold must satisfy compatibility conditions to descend to the base. Local equations give a test for descent. A separate example shows why the proposed weak Fano conclusion needs additional hypotheses.
 

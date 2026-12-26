@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 451 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-wave2-imar-30-itoh-2011/report) · Proposed counterexample
 
-**Abstract.** On a flat square torus, the cut locus of a point consists of two loops meeting at one vertex. Both loops have untwisted neighborhoods. Changing the local orientation at the vertex affects both ends of each loop together, so the example has no longitudinal edge.
+## Abstract
+
+The cut locus of the origin on the flat square torus consists of two loops meeting at one vertex. A regular neighborhood is orientable and has one boundary component. Each band is two-sided, and a reversal of the vertex orientation affects its two attachments together. Thus the number of longitudinal edges is zero under every choice of local disk orientation. This disproves the proposed positive lower bound.
+
+## Introduction
+
+### The problem
+
+On a flat square torus, the cut locus of a point consists of two loops meeting at one vertex. Both loops have untwisted neighborhoods. Changing the local orientation at the vertex affects both ends of each loop together, so the example has no longitudinal edge.
+
+### Method
+
+A loop band has both of its attachments on the same vertex disk. Reversing the orientation of that disk reverses both attachments. This makes the sign of a loop independent of the local choice of orientation.
 
 ## Question and decisive example
 
@@ -42,6 +54,8 @@ The failed inference was to use the planar Euler count for all drawing conventio
 
 Multiply the two permutations above from right to left. The question is settled negatively under its stated scope. A separate extension would optimize the count subject to a specified fixed rotation at each vertex.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1103.1764) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Jin-ichi Itoh, Costin Vîlcu, *On the number of cut locus structures on graphs* (2011), [arXiv:1103.1764](https://arxiv.org/abs/1103.1764).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

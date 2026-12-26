@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 416 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-crz-1-cobeli-2024/report) · Proposed proof
 
-**Abstract.** The diameter of a sphere depends on how distance is measured. In the parabolic taxicab metric, the answer can be read from the first triangular number to cross an explicit threshold. The odd-radius case requires a strict comparison that can change the answer by an entire step.
+## Abstract
 
-## Question and argument
+Write $T_j=j(j+1)/2$, $\epsilon=r\bmod 2$ and $m=(r+\epsilon)/2$. The diameter of the parabolic taxicab sphere of integer radius $r\geq1$ is twice the least nonnegative integer $k$ satisfying $T_{k+\epsilon}\geq2T_m+\epsilon$. The necessary inequality comes from a pair of boundary points. A covering argument for the possible coordinates supplies the reverse bound and accounts for the change at odd radii.
+
+## Introduction
+
+### The problem
+
+The diameter of a sphere depends on how distance is measured. In the parabolic taxicab metric, the answer can be read from the first triangular number to cross an explicit threshold. The odd-radius case requires a strict comparison that can change the answer by an entire step.
+
+### Method
+
+A pair of boundary points gives the lower bound. For the upper bound every admissible pair must be covered within the proposed distance. An interval test reduces the remaining small radii to a finite verification.
+
+## Statement of the problem
 
 [Cobeli et al., Problem 2.1(i)](https://arxiv.org/abs/2408.01864). Put $T_j=j(j+1)/2$, $\epsilon=r\bmod 2$, and $m=(r+\epsilon)/2$. For every integer $r\ge1$ the diameter is
 $$\boxed{\,2\min\{k\in\mathbb Z_{\ge0}:T_{k+\epsilon}\ge 2T_m+\epsilon\}\,}.$$
@@ -59,8 +71,10 @@ c++ -O3 -std=c++17 verify.cpp -o /tmp/bucharest416 && /tmp/bucharest416
 
 The initial height bound alone missed the odd equality case. A useful further check would be a proof of the interval test down to radius 9 without enumeration.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2408.01864) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Cristian Cobeli, Aaditya Raghavan, Alexandru Zaharescu, *On the central ball in a translation invariant involutive field* (2024), [arXiv:2408.01864](https://arxiv.org/abs/2408.01864).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [verify.cpp](verify.cpp) · [verify.log](verify.log)

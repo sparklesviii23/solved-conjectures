@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Poisson tensors on quasi-regular Vaisman manifolds},pdfsubject={Bucharest research questions, report 442}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 442}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Poisson tensors on quasi-regular Vaisman manifolds},pdfsubject={Bucharest problem 442}}
+\title{Poisson tensors on quasi-regular Vaisman manifolds}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-77-ornea-2024/report}{Bucharest problem 442, source files and supporting material}. Criterion and reduction.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 442\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Poisson tensors on quasi-regular Vaisman manifolds\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Criterion and reduction}\par
-\vspace{3pt}
-\textbf{Abstract.} A holomorphic Poisson tensor on a quasi-regular Vaisman manifold must satisfy compatibility conditions to descend to the base. Local equations give a test for descent. A separate example shows why the proposed weak Fano conclusion needs additional hypotheses.
+\maketitle
+\begin{abstract}
+Holomorphic Poisson tensors on a quasi-regular Vaisman manifold can be described by local data on the orbifold base. The transition equations determine whether the tensor descends, and the Schouten bracket gives the compatibility equations on each chart. The paper also treats the linear Hopf construction associated with a symplectic homothety and examines the proposed implication for weak Fano geometry.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A holomorphic Poisson tensor on a quasi-regular Vaisman manifold must satisfy compatibility conditions to descend to the base. Local equations give a test for descent. A separate example shows why the proposed weak Fano conclusion needs additional hypotheses.
+
+\subsection{Method}
+A tensor may be invariant along the fibers and still have a vertical component. The horizontal and mixed terms transform differently on chart overlaps. Their transformation rules separate descent from the Poisson equation.
+
+\section{The descent equations}\label{the-descent-equations}
 
 \textbf{Scope.} \href{https://arxiv.org/abs/2208.07188}{Question 47.77} asks for existence on linear Hopf manifolds for a symplectic homothety, and for descent, classification and a weak Fano implication in the quasi-regular case. The first is affirmative by the prior OV47-77 construction. In Jordan blocks take the direct sum of the polynomial algebras of the individual blocks. It commutes with the deck map, has dimension equal to the ambient dimension, and simultaneous cyclic vectors form a dense open set. Pairing successive linear vector fields from a basis gives a sum of wedges of commuting fields, hence a maximal generic rank invariant Poisson tensor.
 
@@ -33,8 +50,11 @@
 
 \textbf{Weak Fano is false.} Take \(X=\mathbb F_3\times\mathbb P^1\), a smooth projective toric threefold. On the negative dual \(L^{-1}\) of a torus-linearized ample bundle remove the zero section and divide by a scalar contraction. This is a regular Vaisman fourfold by the standard circle bundle construction (a positive metric on \(L\) yields the Kähler cone on its dual). Three lifted torus generators and the vertical Euler generator commute, descend, and frame the dense four-torus upstairs before the cyclic quotient. Pair them to get a holomorphic Poisson tensor of generic rank four. Yet \(-K_X\) has degree \(2-3=-1\) on the negative section of \(\mathbb F_3\) times a point by adjunction. The base is not weak Fano. The criterion requires the bundle as well as the orbifold, and does not settle a separate general classification of nonlinear Hopf manifolds.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Ornea, Misha Verbitsky, \emph{Principles of Locally Conformally Kähler Geometry (v6), Chapter 47} (2024), \href{https://arxiv.org/abs/2208.07188}{arXiv:2208.07188}.
 
-\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-77-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-77-ornea-2024/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-77-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-77-ornea-2024/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

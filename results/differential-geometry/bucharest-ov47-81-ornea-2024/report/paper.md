@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 444 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-81-ornea-2024/report) · Proposed proof
 
-**Abstract.** A description on a covering cone need not automatically hold on the quotient. Following the deck transformation through the projection shows how the construction descends to the specified suspension.
+## Abstract
 
-## Question and argument
+Under the cited nonnegative Chern bisectional curvature theorem, the geometric description on a uniformizing cone descends to the suspension in the question. The proof tracks the projected deck generator so that the resulting action is defined on the required quotient. The alternative hypothesis of nonnegative Levi-Civita bisectional curvature on every pair of complex lines is obstructed by mixed directions.
+
+## Introduction
+
+### The problem
+
+A description on a covering cone need not automatically hold on the quotient. Following the deck transformation through the projection shows how the construction descends to the specified suspension.
+
+### Method
+
+The uniformizing cover determines local geometric data, whereas a suspension also specifies a return map. Projecting the chosen deck transformation identifies this map and fixes the quotient appearing in the conclusion.
+
+## Descent of the deck action
 
 **Claim.** [Question 47.81](https://arxiv.org/abs/2208.07188) has an affirmative answer for nonnegative Chern bisectional curvature, assuming [Li's results](https://arxiv.org/abs/2609.25880). The all-pairs Levi-Civita version has no examples, by the mixed directions in row 443.
 
@@ -16,6 +28,8 @@ Every deck transformation preserves the lifted parallel Lee form, its dual, and 
 
 Thus $S$ is quasi-regular. The finite normal kernel acts freely on it. The quotient $S/K$ is Sasakian, remains quasi-regular since closed Reeb orbits project to closed orbits, and has the same local transverse curvature. A lift of $a_0$ induces a Sasakian automorphism of $S/K$, and the original $M$ is its suspension of period $a_0$. This last quotient and descent step is needed because a statement only about the biholomorphism type of the universal cover would not identify the suspension downstairs.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

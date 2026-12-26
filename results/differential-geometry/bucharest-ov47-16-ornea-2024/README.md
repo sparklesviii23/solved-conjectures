@@ -2,7 +2,7 @@
 
 ## A strict LCK example with a nonzero first differential
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result under specified hypotheses**
+**Pomirleanu Vlad-Andrei** · **Partial result under specified hypotheses**
 
 Two ways of computing cohomology on a complex manifold can disagree at the first stage of the Frölicher spectral sequence. A noncompact example with a strict locally conformally Kähler metric exhibits the discrepancy. The construction leaves the compact version open.
 

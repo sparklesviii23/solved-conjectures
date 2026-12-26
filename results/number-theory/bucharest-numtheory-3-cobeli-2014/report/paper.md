@@ -2,15 +2,27 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 428 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report) · Partial result
 
-**Abstract.** A finite list of values from the left edge of the Z-game triangle first misses a value at 41. The value 4 is impossible because every edge entry is squarefree. Adding 41 and 57 makes the list complete through 72. The argument isolates three unresolved candidates through 105 and explains why simply extending the row search cannot establish completeness.
+## Abstract
 
-## Question and argument
+For the western edge of the Z-game, the list obtained from the first 500 rows is complete through 40. Its first missing entry is 41. Squarefreeness excludes 4, and the addition of 41 and 57 gives completeness through 72. Restrictions on the binary digits of the row index and congruence tests leave precisely 73, 89 and 97 undecided through 105. The completeness assertion through 72 ranges over the entire infinite triangle.
+
+## Introduction
+
+### The problem
+
+A finite list of values from the left edge of the Z-game triangle first misses a value at 41. The value 4 is impossible because every edge entry is squarefree. Adding 41 and 57 makes the list complete through 72. The argument isolates three unresolved candidates through 105 and explains why simply extending the row search cannot establish completeness.
+
+### Method
+
+An example in one row proves membership. Exclusion requires a restriction valid for every row index. The binary expansion of the index supplies such a restriction and reduces the remaining cases to arithmetic tests.
+
+## Statement of the problem
 
 For [Cobeli and Zaharescu, Question 3](https://arxiv.org/abs/1411.1334), the **exact completeness cutoff** of the displayed list from 500 rows is 40. The first seven entries \(1,2,3,5,6,15,17\) and the eighth entry \(33\) are correct, and the next entry must be \(41\), absent from the list. Four is impossible. The list corrected by adding 41 and 57 is complete through 72, for the entire infinite triangle. Of all integers through 105, the only membership questions still unresolved in this note are **73, 89 and 97**.
 
-Thus the question of how far the printed list is correct is answered. The report retains a partial label for the stronger request to give the entire list through 105.
+Thus the question of how far the printed list is correct is answered. Completeness through 105 remains open.
 
 ## Global restriction
 
@@ -70,8 +82,10 @@ c++ -O3 -std=c++17 residues.cpp -o /tmp/bc428r2
 
 Compare [prefix.log](prefix.log), [bits3.log](bits3.log) and [bits4.log](bits4.log). The global restriction and the first-omission result only require the first, short computation.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1411.1334) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Cristian Cobeli, Alexandru Zaharescu, *A game with divisors and absolute differences of exponents* (2014), [arXiv:1411.1334](https://arxiv.org/abs/1411.1334).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [bits3.log](bits3.log) · [bits4.log](bits4.log) · [prefix.log](prefix.log) · [prefix.py](prefix.py) · [residues.cpp](residues.cpp)

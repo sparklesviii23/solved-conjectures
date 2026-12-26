@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The exact value after each power of two},pdfsubject={Bucharest research questions, report 415}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 415}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The exact value after each power of two},pdfsubject={Bucharest problem 415}}
+\title{The exact value after each power of two}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/report}{Bucharest problem 415, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 415\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright The exact value after each power of two\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} At a power-of-two step in the Z-game, almost all starting entries cancel in pairs when the exponents are read modulo two. The edge value can therefore be obtained directly from the step number plus one by dividing out its largest square factor.
+\maketitle
+\begin{abstract}
+Let \(W(m)\) be the western entry of the Z-game in row \(m\), with the initial row numbered one. For \(m=2^g+1\), \(g\geq0\), the formula is \(W(m)=m/D\), where \(D\) is the greatest square divisor of \(m\). Modulo two the difference operator at time \(2^g\) has only its two endpoint terms. The squarefree-edge estimate then determines the exact valuation at each prime.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+At a power-of-two step in the Z-game, almost all starting entries cancel in pairs when the exponents are read modulo two. The edge value can therefore be obtained directly from the step number plus one by dividing out its largest square factor.
+
+\subsection{Method}
+At time \(2^g\) the intermediate binomial coefficients vanish modulo two. Hence the ends of the initial interval determine the parity of the answer. Squarefreeness changes this parity calculation into an exact formula.
+
+\section{Parity and the edge estimate}\label{parity-and-the-edge-estimate}
 
 \href{https://arxiv.org/abs/1511.04315}{Cobeli, Prunescu and Zaharescu, Conjecture 3} holds for every integer \(g\ge0\). In fact if \(D\) is the largest square dividing \(m=2^g+1\), then \(W(m)=m/D\). Thus the operation keeps precisely the primes of \emph{odd} exponent.
 
@@ -31,10 +48,13 @@ For each prime \(p\), pass to \(A_t(k)=v_p(Z_{t+1,k})\), where \(Z_{1,k}=k\). Ab
 
 More generally, on \textbf{every} row, \(W(m)\) is the squarefree kernel obtained by removing the largest square dividing \[\fitmath{\prod_{d\in S(m-1)}(d+1),}\] where \(S(t)\) contains all sums of subsets of the distinct binary powers in \(t\). This follows by the same calculation with the full binary expansion. It also indicates why an analysis restricted to \(2^g+1\) does not by itself answer all of Sloane\textquotesingle s completeness question.
 
-Parity alone would leave arbitrary extra square factors. The extra estimate in 414 is essential. Run \texttt{python3\ -B\ ../414/check.py} from this directory and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{the exact checks}. These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
+Parity alone would leave arbitrary extra square factors. The extra estimate in 414 is essential. Run \texttt{python3\ -B\ check.py} from the source directory of paper 414 and compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log}{the exact checks}. These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Cristian Cobeli, Mihai Prunescu, Alexandru Zaharescu, \emph{A growth model based on the arithmetic Z-game} (2015), \href{https://arxiv.org/abs/1511.04315}{arXiv:1511.04315}.
 
-\href{https://arxiv.org/abs/1511.04315}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

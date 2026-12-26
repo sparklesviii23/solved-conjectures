@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 446 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/report) · Proposed proof
 
-**Abstract.** Changing a metric by a positive scale factor can alter its curvature without changing its conformal class. A construction on scalar Hopf manifolds gives strictly positive curvature on every complex line. The calculation uses the Riemannian convention specified in the question.
+## Abstract
 
-## Question and argument
+On a scalar Hopf manifold of complex dimension at least two, a conformal deformation of the standard metric gives strictly positive Riemannian sectional curvature on complex lines. The principal estimate treats the complex planes near the radial plane, where the undeformed curvature degenerates. Compactness gives a uniform estimate on the complementary set of planes. This proves an existence statement within the class of locally conformally Kähler metrics with potential.
+
+## Introduction
+
+### The problem
+
+Changing a metric by a positive scale factor can alter its curvature without changing its conformal class. A construction on scalar Hopf manifolds gives strictly positive curvature on every complex line. The calculation uses the Riemannian convention specified in the question.
+
+### Method
+
+A small perturbation preserves a strictly positive lower bound away from the zero-curvature planes. Near such a plane the first nonzero change in the curvature and the change in the plane must be estimated together. This gives a uniform choice of conformal factor.
+
+## Statement of the problem
 
 [Question 47.85, Ornea–Verbitsky v6, pp. 692–694](https://arxiv.org/pdf/2208.07188v6) asks whether one can get a strict sign everywhere by some choice of conformal gauge on a compact LCK manifold with potential. The existence question has answer **yes for the positive sign**, using the Riemannian sectional curvature of $J$-planes as specified by the chapter. The construction below works on scalar Hopf manifolds in every complex dimension $n\ge2$. The conformal class differs from that of the standard Vaisman metric. This does not claim that every LCK conformal class with potential permits such a gauge. The negative sign and the author's further expectation for the Gauduchon representative are separate issues.
 
@@ -91,7 +103,7 @@ The following substitution table gives the coefficient of $\epsilon^2$ in $R_{PQ
 \]
 For clarity, the substitution can be verified without differentiating any non-polynomials. Truncate $\sqrt{1+\rho^2}$ at $1+\rho^2/2-\rho^4/8$, and the exponentials through degree four. Invert $G=2I+\epsilon G_1+\epsilon^2G_2$ at the origin with inverse $I/2-\epsilon G_1/4+\epsilon^2(G_1^2/8-G_2/4)$. Test $(\mathrm{Re}\,a_0,\mathrm{Im}\,a_0,\mathrm{Re}\,B,\mathrm{Im}\,B)$ at $0,\pm e_i,e_i+e_j$ for $i<j$. These 15 values determine any quadratic polynomial in four variables by extracting its constant, linear, square and mixed coefficients successively. The six column tests likewise determine a quadratic polynomial in two variables. Taking $Z=\epsilon(X+iY)$ recovers every quadratic coefficient in (1). The degree bounds follow since each occurrence of a potential perturbation or a plane perturbation carries one factor of $\epsilon$.
 
-**Replay.** From the report directory
+**Verification.** From the directory containing the source files
 
 ~~~sh
 python3 verify.py
@@ -101,8 +113,10 @@ python3 verify.py
 
 **Limitations.** In a Vaisman conformal class one cannot obtain either sign: at a minimum and a maximum of a conformal exponent the flat totally geodesic radial plane has opposite weak signs by the conformal change formula. A single fixed angular perturbation also leaves the positive quadratic coefficient zero on an axis. The slow rotation and the conformal correction remove that defect. The proof does not identify this gauge as Gauduchon or prove a negative-sign example. A further test is the conformal scalar equation for the Gauduchon representative of these metrics.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [verify.log](verify.log) · [verify.py](verify.py)

@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Subcritical nonlocal convection need not admit any fixed asymptotic profile},pdfsubject={Bucharest research questions, report 412}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 412}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Subcritical nonlocal convection need not admit any fixed asymptotic profile},pdfsubject={Bucharest problem 412}}
+\title{Subcritical nonlocal convection need not admit any fixed asymptotic profile}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-6-ignat-2013/report}{Bucharest problem 412, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 412\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Subcritical nonlocal convection need not admit any fixed asymptotic profile\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} A spreading solution can look different at different observation scales. The proposed example produces incompatible limiting shapes along two sequences of scales. This rules out a single fixed asymptotic profile under the general subcritical assumptions.
+\maketitle
+\begin{abstract}
+Fix \(d\geq1\) and \(1<q<1+1/d\). For the equation \(u_t=J*u-u+G*u^q-u^q\), the construction uses Gaussian diffusion and initial data, and a smooth symmetric probability density \(G\) with finite first moment. Two sequences of scales yield incompatible asymptotic behavior. No single integrable profile approximates the solution in \(L^1\) under arbitrary time-dependent invertible affine changes of variables.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and answer}\label{question-and-answer}
+\section{Introduction}
+\subsection{The problem}
+A spreading solution can look different at different observation scales. The proposed example produces incompatible limiting shapes along two sequences of scales. This rules out a single fixed asymptotic profile under the general subcritical assumptions.
+
+\subsection{Method}
+An affine change of variables can alter the spread of a density while preserving its mass. The construction compares subsequences after allowing this freedom. The obstruction comes from the resulting shapes of the distributions.
+
+\section{Problem and results}\label{problem-and-results}
 
 \href{https://arxiv.org/pdf/1301.6019}{Ignat, Ignat and Stancu-Dumitru, arXiv:1301.6019v3}, pp. 1, 3--5, (1.1), (H0)--(H3), (1.5)--(1.6), ask about first-term asymptotics below the critical exponent. In the sense of a fixed profile as in (1.6), \textbf{no general result of this kind holds}, even allowing anisotropy and changes of frame. In fact for \emph{each} \(d\ge1,\ 1<q<1+1/d\), there exist smooth symmetric probability densities \(J,G,\phi\), with \(J\) and \(\phi\) standard Gaussian and \(\int |z|G(z)\,dz<\infty\), such that for \[\fitmath{u_t=J*u-u+G*u^q-u^q,\qquad u(0)=\phi ,}\] there are \textbf{no} \(f\in L^1\), invertible real matrices \(A_t\) and vectors \(b_t\) with \[\fitmath{\left\|u(t)-|\det A_t|^{-1}f\big(A_t^{-1}(\cdot-b_t)\big)\right\|_1\longrightarrow0 .}\] This covers any putative mass-preserving self-similar first term, even if its shape is allowed to depend on the entire kernel. It also explains why the local-convection theorem for a derivative of \(u^q\) does not suffice.
 
-\section*{2\quad Scaling and estimates}\label{scaling-and-estimates}
+\section{Scaling and estimates}\label{scaling-and-estimates}
 
 Write \(\beta=2-d(q-1)\in(1,2)\), \(a=1-\beta/2\in(0,1/2)\). Throughout the proof take positive unit mass, so the solution is nonnegative with mass 1 by the source\textquotesingle s well-posedness result (or comparison in the integral equation and integration). Let \(v_\lambda(s,x)=\lambda^d u(\lambda^2 s,\lambda x)\). The heat bound gives \[\fitmath{\|v_\lambda(s)\|_2^2\le C s^{-d/2},\qquad
  \|v_\lambda(s)^q\|_1\le C s^{-a}.}\] For completeness, \(Y=\|u\|_2^2\) has derivative at most \(-2(2\pi)^{-d}\int(1-\widehat J)|\widehat u|^2\) by Hölder and Young on the nonlinear term. Here the transform uses \(e^{-ix\cdot\xi}\). The symbol \(1-\widehat J\) dominates \(c\min(1,|\xi|^2)\), by the Gaussian formula, or for general (H0)--(H3) by the positive definite covariance, strict inequality off zero and the Riemann--Lebesgue lemma. As \(|\widehat u|\le1\), choose the ball of Fourier volume \((2\pi)^d Y/2\) and use the symbol bound outside it. Thus \(Y'\le-cY^{1+2/d}\), with \(c\) depending also on the initial norm. Scaling and interpolation prove the bounds.
@@ -37,7 +54,7 @@ Put \[\fitmath{D_\lambda(\xi)=\lambda^2(1-\widehat J(\xi/\lambda)),\quad
  -L_\lambda(\xi)\int_0^s e^{-(s-r)D_\lambda(\xi)}
                \widehat{v_\lambda(r)^q}(\xi)\,dr. }\tag{1}\] The integral is absolutely bounded by \(C s^{1-a}\).
 
-\section*{3\quad Alternating scales}\label{alternating-scales}
+\section{Alternating scales}\label{alternating-scales}
 
 Let \(J=\phi\) be the standard Gaussian density, \(e=e_1\), \(R_j=2^{2^j}\), \(w_j=R_j^{-\beta}\) for \(j\ge1\). Take \[\fitmath{G=(1-\sum_j w_j)J+\tfrac12\sum_j w_j
        \big(J(\cdot-R_j e)+J(\cdot+R_j e)\big).}\] The weights sum to less than 1, and \(\sum w_jR_j<\infty\). Thus (H0)--(H3) all hold and \(G\) has zero drift. It follows that \[\fitmath{L_\lambda(\xi)=\lambda^\beta(1-e^{-|\xi|^2/(2\lambda^2)})
@@ -51,11 +68,11 @@ To show the other subsequence cannot have a Gaussian limit, denote the integral 
 
 Take any weakly convergent subsequence at \(\lambda=R_n\). Its characteristic function agrees with \(e^{-|\xi|^2/2}\) whenever \(\xi_1\in2\pi\mathbb Z\), but has strictly smaller real part for \(0<|\xi_1|\le|\xi|<\min(\epsilon,2\pi)\), by (1). The limit is symmetric about zero by symmetry and uniqueness of the solution. A centered Gaussian with this agreement must have covariance \(I\). Indeed the plane \(\xi_1=0\) determines the transverse block, and \(\xi_1=2\pi\) determines the first variance and all cross terms. In dimension one the latter point alone determines the variance. The strict inequality excludes that Gaussian.
 
-\section*{4\quad Why no change of scale works}\label{why-no-change-of-scale-works}
+\section{Why no change of scale works}\label{why-no-change-of-scale-works}
 
 If the asserted \(L^1\) approximation held, \(f\) would be a probability density by positivity and mass. In the two subsequences just exhibited the limiting laws of \(v_\lambda(1)\) would be weak limits of affine images of the same law \(f\,dx\) under \(x\mapsto A_{\lambda^2}x/\lambda+b_{\lambda^2}/\lambda\). Each such full-dimensional limit is an invertible affine image of \(f\,dx\). To see this, if the matrices were unbounded in norm, project the tight image measures onto corresponding top left singular vectors. With probability at least \(1/2\) their preimages would lie in slabs with widths tending to zero. This is impossible for a density, uniformly in direction and center, by discarding a small tail outside a ball and using absolute continuity of the integral inside the ball. Bounded matrices and tightness force bounded translations. Extract a convergent subsequence of both. The limiting matrix is invertible since the limiting law has a density. The Gaussian limit therefore forces \(f\) Gaussian, contradicting the non-Gaussian limit. This proves the negative result.
 
-\section*{5\quad Exact criterion for the heat term}\label{exact-criterion-for-the-heat-term}
+\section{Exact criterion for the heat term}\label{exact-criterion-for-the-heat-term}
 
 There is also a sharp positive statement. For general (H0)--(H3), nonnegative bounded integrable data of mass 1 and the same subcritical range, let \(H_t\) have Gaussian covariance \(t\int zz^\top J(z)\,dz\). Then \[\fitmath{\|u(t)-H_t\|_1\to0
  \quad\Longleftrightarrow\quad
@@ -69,12 +86,15 @@ Put \(R=\sqrt t\). Taylor\textquotesingle s formula and the zero mean bound the 
  =o(R^{-\beta})}\] by integrating the tail in (2), since \(1<\beta<2\). The exponential remainder is negligible. Duhamel now gives \[\fitmath{\|u(t)-S_t*\phi\|_1\le
  \int_0^t\|S_{t-s}*(G-\delta_0)\|_{\rm TV}\,\|u(s)^q\|_1\,ds=o(1)}\] by \(s=t\sigma\), with integrable majorant \(C(1-\sigma)^{-\beta/2}\sigma^{-a}\) because \(\beta/2+a=1\). Finally the linearly rescaled \(S_t\) converges weakly to \(H_1\) by its characteristic function. The rescaled densities of \(P_t\) are tight with bounded \(W^{1,1}\) norm, hence precompact in \(L^1\) by translation compactness. This upgrades the convergence to total variation. Convolving with the rescaled initial density preserves convergence by translation continuity of \(H_1\). This proves (2). The corresponding normalized \(L^p\) convergences for finite \(p\) follow by interpolation with (1.5) at any larger finite exponent.
 
-\section*{6\quad Verification and limitations}\label{verification-and-limitations}
+\section{Verification and limitations}\label{verification-and-limitations}
 
-A finite first moment alone does not control the amplified centered term \(\lambda^\beta(1-\widehat G(\xi/\lambda))\). The earlier finite-\(\beta\)-moment argument only supplied sufficiency. The counterexample disproves a fixed-profile answer under the stated hypotheses. It does not classify time-dependent expansions without a single profile, or separately settle the subclass with nonzero drift. A next test for that subclass is an anisotropic limit with finite second moments in directions transverse to the drift. For a direct check, substitute the displayed Gaussian mixture in (1). No numerical limiting extrapolation is used.
+A finite first moment alone does not control the amplified centered term \(\lambda^\beta(1-\widehat G(\xi/\lambda))\). The earlier finite-\(\beta\)-moment argument only supplied sufficiency. The counterexample disproves a fixed-profile answer under the stated hypotheses. It does not classify time-dependent expansions without a single profile, or separately settle the subclass with nonzero drift. A further problem for that subclass is an anisotropic limit with finite second moments in directions transverse to the drift. For a direct check, substitute the displayed Gaussian mixture in (1). No numerical limiting extrapolation is used.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu I. Ignat, Tatiana I. Ignat, Denisa Stancu-Dumitru, \emph{A compactness tool for the analysis of nonlocal evolution equations} (2013), \href{https://arxiv.org/abs/1301.6019}{arXiv:1301.6019}.
 
-\href{https://arxiv.org/abs/1301.6019}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-6-ignat-2013/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-6-ignat-2013/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-6-ignat-2013/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-6-ignat-2013/README.md}{Earlier material}
+\end{samepage}
 \end{document}

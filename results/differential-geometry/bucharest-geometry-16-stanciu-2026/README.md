@@ -2,7 +2,7 @@
 
 ## Products of positive-dimensional compact complex spaces
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 The product of two connected compact complex spaces of positive dimension cannot carry a strict locally conformally Kähler structure under the stated definition. The proposed obstruction uses positive currents on the factors and allows singularities without assuming local irreducibility.
 

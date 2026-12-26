@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 412 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-6-ignat-2013/report) · Proposed counterexample
 
-**Abstract.** A spreading solution can look different at different observation scales. The proposed example produces incompatible limiting shapes along two sequences of scales. This rules out a single fixed asymptotic profile under the general subcritical assumptions.
+## Abstract
 
-## Question and answer
+Fix $d\geq1$ and $1<q<1+1/d$. For the equation $u_t=J*u-u+G*u^q-u^q$, the construction uses Gaussian diffusion and initial data, and a smooth symmetric probability density $G$ with finite first moment. Two sequences of scales yield incompatible asymptotic behavior. No single integrable profile approximates the solution in $L^1$ under arbitrary time-dependent invertible affine changes of variables.
+
+## Introduction
+
+### The problem
+
+A spreading solution can look different at different observation scales. The proposed example produces incompatible limiting shapes along two sequences of scales. This rules out a single fixed asymptotic profile under the general subcritical assumptions.
+
+### Method
+
+An affine change of variables can alter the spread of a density while preserving its mass. The construction compares subsequences after allowing this freedom. The obstruction comes from the resulting shapes of the distributions.
+
+## Problem and results
 
 [Ignat, Ignat and Stancu-Dumitru, arXiv:1301.6019v3](https://arxiv.org/pdf/1301.6019), pp. 1, 3–5, (1.1), (H0)–(H3), (1.5)–(1.6), ask about first-term asymptotics below the critical exponent. In the sense of a fixed profile as in (1.6), **no general result of this kind holds**, even allowing anisotropy and changes of frame. In fact for *each* \(d\ge1,\ 1<q<1+1/d\), there exist smooth symmetric probability densities \(J,G,\phi\), with \(J\) and \(\phi\) standard Gaussian and \(\int |z|G(z)\,dz<\infty\), such that for
 \[
@@ -102,8 +114,10 @@ by \(s=t\sigma\), with integrable majorant \(C(1-\sigma)^{-\beta/2}\sigma^{-a}\)
 
 ## Verification and limitations
 
-A finite first moment alone does not control the amplified centered term \(\lambda^\beta(1-\widehat G(\xi/\lambda))\). The earlier finite-\(\beta\)-moment argument only supplied sufficiency. The counterexample disproves a fixed-profile answer under the stated hypotheses. It does not classify time-dependent expansions without a single profile, or separately settle the subclass with nonzero drift. A next test for that subclass is an anisotropic limit with finite second moments in directions transverse to the drift. For a direct check, substitute the displayed Gaussian mixture in (1). No numerical limiting extrapolation is used.
+A finite first moment alone does not control the amplified centered term \(\lambda^\beta(1-\widehat G(\xi/\lambda))\). The earlier finite-\(\beta\)-moment argument only supplied sufficiency. The counterexample disproves a fixed-profile answer under the stated hypotheses. It does not classify time-dependent expansions without a single profile, or separately settle the subclass with nonzero drift. A further problem for that subclass is an anisotropic limit with finite second moments in directions transverse to the drift. For a direct check, substitute the displayed Gaussian mixture in (1). No numerical limiting extrapolation is used.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1301.6019) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu I. Ignat, Tatiana I. Ignat, Denisa Stancu-Dumitru, *A compactness tool for the analysis of nonlocal evolution equations* (2013), [arXiv:1301.6019](https://arxiv.org/abs/1301.6019).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

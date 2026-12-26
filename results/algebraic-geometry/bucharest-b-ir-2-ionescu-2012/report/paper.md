@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 523 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/algebraic-geometry/bucharest-b-ir-2-ionescu-2012/report) · Partial result
 
-**Abstract.** The question asks whether two general points of a projective variety lie on a large enough quadric inside it. The proposed proof covers the range where the dimension exceeds the dual defect by at most eight. A further restriction narrows the possible cases beyond that range.
+## Abstract
 
-## Question and argument
+Let $X$ be a smooth nondegenerate complex projective variety of dimension $n$, cyclic Picard group and positive dual defect $k$. The proposed argument gives a quadric of the required dimension through two general points for $n-k\leq8$. The borderline case uses the geometry of ordered secants and a divisibility constraint on a family of quadratic forms. The proof leaves higher coindex unresolved.
+
+## Introduction
+
+### The problem
+
+The question asks whether two general points of a projective variety lie on a large enough quadric inside it. The proposed proof covers the range where the dimension exceeds the dual defect by at most eight. A further restriction narrows the possible cases beyond that range.
+
+### Method
+
+The defect controls the dimension of a general contact locus. The desired conclusion also prescribes the dimension of the quadric through two points. Ordered secants retain information about this dimension that is lost by testing conic connectedness alone.
+
+## Statement of the problem
 
 **Problem.** [Ionescu–Russo, Conjecture 4.6](https://arxiv.org/abs/1209.2049), source §4. Let $X^n\subsetneq\mathbf P^N$ be smooth, irreducible, nondegenerate, over $\mathbf C$, with cyclic Picard group. Suppose its dual variety has codimension $k+1$, $k>0$. Put $\delta=2n+1-\dim\operatorname{Sec} X$. Must a quadric of dimension $\delta>0$ on $X$ pass through two general points of $X$?
 
@@ -162,14 +174,16 @@ A general conormal pair of $X$ has Hessian of rank eight with kernel the tangent
 
 The mixed block of its Hessian on $T_yY\times(T_yX/T_yY)$ is exactly $(u,b)\mapsto\lambda\Phi(u)b$, using $T_yX/T_yY\simeq D_y$ in affine tangent coordinates. This follows by differentiating a tangent vector field of $X$ along $Y$ and projecting modulo $W$ and $D_y$. The block on $T_yY\times T_yY$ is zero. It suffices to proved that the mixed block has left kernel dimension at least two. This contradicts Hessian corank one and finishes the exclusion.
 
-## 5. Scope, replay and next test
+## 5. Scope of the reduction
 
 The three exclusions in Sections 2–4 give $\delta=3$ for $(9,1)$, hence the desired result for $a=4$ by §1. The proof uses the actual secant fibers and their involution. Conic-connectedness alone, the earlier proposed tangent test, would not have excluded $\delta=4,5$.
 
-For arbitrary $a\ge5$ the full conjecture is unresolved here. The remaining search can be made at $k=1$ by the section argument, with $\delta=0,4,5,6$. In the $\delta=4$ branch (2) requires $a$ even. The step using an eight-dimensional Clifford representation in §4e does not work for several summands, since a generic functional on a sum need not have a large common annihilator. The next test is to examine that mixed Hessian for multiple summands, and separately to classify the possible smooth line-direction varieties with deficient secants when $\delta=0$.
+For arbitrary $a\ge5$ the full conjecture is unresolved here. The remaining search can be made at $k=1$ by the section argument, with $\delta=0,4,5,6$. In the $\delta=4$ branch (2) requires $a$ even. The step using an eight-dimensional Clifford representation in §4e does not work for several summands, since a generic functional on a sum need not have a large common annihilator. A remaining problem is to examine that mixed Hessian for multiple summands, and separately to classify the possible smooth line-direction varieties with deficient secants when $\delta=0$.
 
 The argument uses the cited classification results and the displayed calculations. See Conjecture 4.6 in the original article and the low-index reductions in the earlier edition. The crucial rank and divisibility claims use only the displayed matrix identities. In particular the singular-member argument uses both factors of the characteristic map. Counting just the order of its determinant at a singular point would give an insufficient estimate.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1209.2049) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Paltin Ionescu, Francesco Russo, *On dual defective manifolds* (2012), [arXiv:1209.2049](https://arxiv.org/abs/1209.2049).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

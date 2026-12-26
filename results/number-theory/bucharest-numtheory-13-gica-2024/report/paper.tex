@@ -1,37 +1,54 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Gica's strong additive conjecture},pdfsubject={Bucharest research questions, report 425}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 425}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Gica's strong additive conjecture},pdfsubject={Bucharest problem 425}}
+\title{Gica's strong additive conjecture}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-13-gica-2024/report}{Bucharest problem 425, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 425\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Gica's strong additive conjecture\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Every integer above 163 can be split into two positive summands whose product has an even number of prime factors counted with multiplicity, all smaller than one quarter of the original integer. The argument combines a finite check with a reduction to small fractions and the class-number-one theorem.
+\maketitle
+\begin{abstract}
+For every integer \(n>163\) the proposed decomposition \(n=a+b\) has \(a,b>0\), an even number of prime factors of \(ab\) counted with multiplicity, and no prime divisor of \(ab\) as large as \(n/4\). The proof separates a finite initial range from the argument for large integers. Short representatives of residue classes and the class-number-one theorem control the latter range. The finite calculation also checks the endpoint \(163\).
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Every integer above 163 can be split into two positive summands whose product has an even number of prime factors counted with multiplicity, all smaller than one quarter of the original integer. The argument combines a finite check with a reduction to small fractions and the class-number-one theorem.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+Replacing the number of prime factors by its parity sign gives a multiplicative function. The absence of a suitable split imposes relations on these signs. The size restriction on prime factors limits the representatives that may be used.
+
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
 
 For every integer \(n>163\) there exist \(a,b>0\) with \(a+b=n\), \(\Omega(ab)\) even, and every prime divisor of \(ab\) strictly less than \(n/4\). Here \(\Omega\) counts prime factors with multiplicity. The argument uses the \href{https://arxiv.org/abs/2401.10930}{source\textquotesingle s Theorem 1.2} for composite reduction, and the classical imaginary quadratic class-number-one theorem for the last step. This argument therefore cannot serve as an independent proof of the latter theorem.
 
-\section{1\quad Reduction}\label{reduction}
+\section{Reduction}\label{reduction}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/report/check.py}{check.py} verifies the assertion for \(164\le n\le12288\) and failure at 163. Suppose \(n>12288\) is composite and write \(n=uv\) with \(u\le v\) and \(u\) prime. If \(u\ge5\), use the weak theorem to write \(v=x+y\) with \(\Omega(xy)\) even. Then \(ux,uy\) work, since \(x,y<v\le n/5\) and \(u\le\sqrt n\). If \(u=2,3\) and \(v\) is composite, write \(v=st\) with \(2\le s\le t\). It follows that \(us\ge4\), \(us\le\sqrt{3n}<n/4\) and \(t\ge\sqrt{n/3}>3\). Apply the weak theorem to \(t\) and scale by \(us\). If \(v\) is prime, scale the desired prime result for \(v>4096\) by \(u\). It remains to handle primes \(p>4096\).
 
-\section{2\quad A function on residues from short fractions}\label{a-function-on-residues-from-short-fractions}
+\section{A function on residues from short fractions}\label{a-function-on-residues-from-short-fractions}
 
 Assume a prime \(p>4096\) fails. Write \(\lambda(n)=(-1)^{\Omega(n)}\). Say that a positive integer is small-factor if all its prime factors are \(<p/4\). Whenever \(U+V=p\) with both integers satisfying this bound, one has \(\lambda(U)=-\lambda(V)\).
 
@@ -43,17 +60,17 @@ For \(t\in\mathbb F_p^\times\), consider representations \[\fitmath{t=\sigma a/b
 
 Let \(F\) be the resulting function. It is odd, \(F(n)=\lambda(n)\) on \(1\le n<p/4\), and \(F(2t)=-F(t)\) by doubling the numerator of the diamond representation. Indeed \(2ab<p\) since \(p\) is odd.
 
-\section{3\quad Exactness at three}\label{exactness-at-three}
+\section{Exactness at three}\label{exactness-at-three}
 
 It suffices for each \(t\) to find a representation of \(s=\pm2^j t\) for some integer \(j\) with \(ab<p/3\) and \(3a<p/4\). Tripling its numerator then proves \(F(3s)=-F(s)\), and the laws at \(-1,2\) give the same conclusion for \(t\).
 
 Start with the diamond representation. If \(ab<p/3\) the result follows. If either coordinate is even, halve it, using \(ab\le p/2\). In the remaining case \(a,b\) are odd and \(ab>p/3\). Consequently \(b>\sqrt p/(3\sqrt2)>4\). Choose \(c,d\) as in the descent. It follows that \(c<p/b<3\sqrt{2p}\) and \(d<b\le\sqrt{2p}\), so even \(3c<p/4\) since \(p>4096\). One of \(c,d\) is even since \(ad+bc=p\) with \(a,b,p\) odd. Writing \(y=d/b\in(0,1)\) gives \[\fitmath{\frac{cd}{p}=y\left(1-\frac{ab}{p}y\right)<y(1-y/3)<2/3.}\] Halve the even coordinate of \(-\sigma c/d\). This gives the required representation.
 
-\section{4\quad A half-interval law}\label{a-half-interval-law}
+\section{A half-interval law}\label{a-half-interval-law}
 
 The claim is \(F(x)=\lambda(x)\) whenever \(x<p/2\) is small-factor. For \(p/4<x<p/3\), use \(3x+(p-3x)=p\). The second summand is below \(p/4\), and exactness at three proves the claim. For \(p/3<x<p/2\), an even \(x\) or a multiple of three is immediate by division. Otherwise \(x\) is odd and \(3\nmid x\). At least one of \(p-x,p-2x\) is divisible by three. Call it \(p-jx=3v\) with \(j=1\) or \(2\). Then \(0<v<p/4\), so \(\lambda(jx)=-\lambda(3v)\), and the same relation holds for \(F\) by oddness. The laws at two and three prove the claim.
 
-\section{5\quad From local to global}\label{from-local-to-global}
+\section{From local to global}\label{from-local-to-global}
 
 The argument adapts the subgroup argument of \href{https://ggeta.com/papers/liouville-goldbach-gpt6-astra.pdf\#page=5}{A Goldbach theorem for the Liouville function, Lemma 4.1 and Proposition 4.2}. Include the details since the half-interval law here has a factor restriction.
 
@@ -63,7 +80,8 @@ Each coset of \(H\) has a least positive representative \(n<p/2\), necessarily o
 
 Thus \(qn<p/2\) and both \(q,n\) are below \(p/4\). The half-interval law gives \(F(qn)=F(q)F(n)\). This identity propagates throughout \(nH\) by exactness of \(H\), so \(q\in H\), a contradiction.
 
-\section{6\quad Contradiction}\label{contradiction}
+\clearpage
+\section{Contradiction}\label{contradiction}
 
 The odd multiplicative function \(F\) on the cyclic group \(\mathbb F_p^\times\) must be the quadratic character. Hence \(p\equiv3\bmod4\), and \((\ell/p)=-1\) for every prime \(\ell<p/4\). In particular \(p\equiv3\bmod8\). For \(K=\mathbb Q(\sqrt{-p})\) the discriminant is \(-p\). All these primes are inert by quadratic reciprocity and the splitting rule at two. By Minkowski\textquotesingle s ideal-class bound every class has an integral ideal of norm at most \((2/\pi)\sqrt p<p/4\). Each prime ideal dividing it is therefore the principal ideal of an inert rational prime. All classes are trivial. The \href{https://math.mit.edu/~hao_peng/skyscraper.pdf\#page=1666}{Baker--Heegner--Stark theorem} excludes this for \(p>163\). This proves the assertion.
 
@@ -71,10 +89,13 @@ The odd multiplicative function \(F\) on the cyclic group \(\mathbb F_p^\times\)
 
 Run \texttt{python3\ -I\ check.py} here. \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/report/check.log}{check.log} also records checks of the neighboring-fraction inequalities. Earlier diagonal form coverings leave a residual set of primes. Here the bounded fractions allow the missing character law at three to be obtained without such a covering. A next audit should independently check that every use of a complementary pair respects the strict factor cutoff.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Alexandru Gica, \emph{Class numbers, Ono invariants and some interesting primes} (2024), \href{https://arxiv.org/abs/2401.10930}{arXiv:2401.10930}.
 
-\href{https://arxiv.org/abs/2401.10930}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-13-gica-2024/report/check.py}{check.py}
-
+\end{samepage}
 \end{document}

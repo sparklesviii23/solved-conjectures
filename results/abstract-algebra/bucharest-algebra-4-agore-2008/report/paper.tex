@@ -1,31 +1,48 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A factor-map test for rebracketing crossed products},pdfsubject={Bucharest research questions, report 397}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 397}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A factor-map test for rebracketing crossed products},pdfsubject={Bucharest problem 397}}
+\title{A factor-map test for rebracketing crossed products}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/report}{Bucharest problem 397, source files and supporting material}. Criterion and reduction.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 397\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A factor-map test for rebracketing crossed products\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Criterion and reduction}\par
-\vspace{3pt}
-\textbf{Abstract.} Combining three groups in two stages raises a question about the order of the construction. A test on the three original groups detects when the parentheses can be moved. When the test succeeds, the same maps recover the multiplication rules for the new grouping.
+\maketitle
+\begin{abstract}
+Let \(E=(H\mathbin{\#}G)\mathbin{\#}K\) be an iterated crossed product with both systems fixed. The question concerns the existence of an isomorphism to a crossed product with the other bracketing. A homomorphism on \(H\) and two pointed maps determine a candidate projection onto \(K\). Conditions on its kernel test whether the inner crossed product exists. Sections of the two projections determine the required actions and cocycles.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+Combining three groups in two stages raises a question about the order of the construction. A test on the three original groups detects when the parentheses can be moved. When the test succeeds, the same maps recover the multiplication rules for the new grouping.
 
-Problem 2 asks exactly when the two specified systems on \(H,G,K\) admit \emph{some} rebracketing isomorphism. The archive gives a normal-subgroup criterion. The following test uses only maps on the incoming factors, multiplication tables and kernels, and also recovers the new cocycles. Use normalized sections, changing the incoming sections first if needed.
+\subsection{Method}
+A new bracketing requires a projection onto the outer group. Its values on the original factors determine it on the whole group. Its kernel must in turn admit the desired inner crossed product.
+
+\section{Projections and factor maps}\label{projections-and-factor-maps}
+
+Problem 2 asks exactly when the two specified systems on \(H,G,K\) admit \emph{some} rebracketing isomorphism. An earlier argument gives a normal-subgroup criterion. The following test uses only maps on the incoming factors, multiplication tables and kernels, and also recovers the new cocycles. Use normalized sections, changing the incoming sections first if needed.
 
 Write \(B=H\#_\alpha^f G\), \(E=B\#_\beta^g K\). Search for a homomorphism \(u:H\to K\) and pointed set maps \(v:G\to K,\ t:K\to K\) satisfying, for all arguments, \[\fitmath{v(x)u(h)v(x)^{-1}=u(\alpha_x(h)),\qquad
 v(x)v(y)=u(f(x,y))v(xy),}\] \[\fitmath{t(z)U(b)t(z)^{-1}=U(\beta_z(b)),\qquad
@@ -37,10 +54,13 @@ The first equations exactly say \((b,z)\mapsto U(b)t(z)\) is a surjection \(E\to
 
 Universal existence fails. Take \(H=G=C_2\) with trivial first system, \(K=C_3\) cyclically permuting the three nonidentity elements of \(B=C_2^2\), and trivial outer cocycle. Every subgroup of order two lies in \(B\) by projection to \(K\) and none is normal. So no rebracketing exists.
 
-Source: \href{https://arxiv.org/abs/0805.4077}{ALGEBRA-4}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+The original question appears in \href{https://arxiv.org/abs/0805.4077}{ALGEBRA-4}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent A. L. Agore, G. Militaru, \emph{Crossed product of groups. Applications} (2008), \href{https://arxiv.org/abs/0805.4077}{arXiv:0805.4077}.
 
-\href{https://arxiv.org/abs/0805.4077}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-4-agore-2008/README.md}{Earlier material}
+\end{samepage}
 \end{document}

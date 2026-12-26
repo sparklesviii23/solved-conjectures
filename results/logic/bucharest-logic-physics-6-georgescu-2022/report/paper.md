@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 424 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-6-georgescu-2022/report) · Proposed proof
 
-**Abstract.** Passing to a quotient can create new ways to split an algebra into independent pieces. A lifting test detects which Boolean elements come from the original algebra. A finite ring example also separates the question about the natural map from the question about abstract isomorphism.
+## Abstract
+
+Let $A$ belong to a semidegenerate congruence-modular variety and let $L(A)$ be its reticulation. A lifting test through the radical characterizes when the canonical map from the Boolean center of the congruence lattice to that of $L(A)$ is an isomorphism. The existence of an abstract isomorphism is considered separately. Finite ring examples distinguish the possible failures and clarify the role of the canonical map.
+
+## Introduction
+
+### The problem
+
+Passing to a quotient can create new ways to split an algebra into independent pieces. A lifting test detects which Boolean elements come from the original algebra. A finite ring example also separates the question about the natural map from the question about abstract isomorphism.
+
+### Method
+
+Reduction modulo the radical gives a Boolean map with a specified image. An abstract isomorphism can send elements outside that image. Tracking complementary pairs distinguishes these two tests.
 
 ## Two meanings of the question
 
@@ -93,6 +105,8 @@ But $A$ is nonsemiprime. This proves the exact variety-level strictness assertio
 
 The earlier [radical criterion](background-424-research.md) left open the difference between canonical and abstract isomorphism. The construction realizing arbitrary Boolean embeddings gives a direct check on that distinction. On a finite input the lifting test can be replayed by listing the complemented pairs of the whole congruence lattice and of its radical interval and checking refinement. It then suffices for both interpretations since (1) is injective between finite centers. An additional question is to characterize varieties in which every member satisfies the canonical property.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2207.06962) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+George Georgescu, *Reticulation of Quasi-commutative Algebras* (2022), [arXiv:2207.06962](https://arxiv.org/abs/2207.06962).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

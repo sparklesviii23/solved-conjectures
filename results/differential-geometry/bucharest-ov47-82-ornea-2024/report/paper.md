@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 445 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-82-ornea-2024/report) · Proposed proof
 
-**Abstract.** Under the stated curvature condition, a compact Vaisman manifold can be deformed into a family of elliptic curves over a projective base. General points of the base can be joined by rational curves. The argument also covers smooth resolutions of the base and specifies how the orbifold structure enters.
+## Abstract
 
-## Question and argument
+Let $M$ be a compact Vaisman manifold with nonzero Lee direction and nonnegative Riemannian holomorphic sectional curvature. A deformation to a quasi-regular structure gives an elliptic fibration over a projective orbifold. The proposed argument establishes rational connectedness of every resolution of the coarse base. It separates the assertion on the underlying projective variety from stronger conditions on the orbifold.
+
+## Introduction
+
+### The problem
+
+Under the stated curvature condition, a compact Vaisman manifold can be deformed into a family of elliptic curves over a projective base. General points of the base can be joined by rational curves. The argument also covers smooth resolutions of the base and specifies how the orbifold structure enters.
+
+### Method
+
+The deformation supplies a projective coarse space on which rational curves can be studied. The proof must also account for the divisors where the orbifold multiplicity changes. Resolving the base separates these two issues.
+
+## Statement of the problem
 
 [Question 47.82, p. 693 and the preface on p. 671](https://arxiv.org/pdf/2208.07188v6) concerns a compact Vaisman manifold with nonnegative Riemannian holomorphic sectional curvature. The book assumes a nonzero Lee direction. Such a manifold is a deformation of an orbifold elliptic fibration whose projective coarse base is rationally connected. In fact **every resolution of that base is rationally connected**, and a smooth model with the divisorial orbifold multiplicities is slope-rationally connected in Campana's sense. The hypothesis on truly flat directions is unnecessary. The ordinary rational curves in the book's formulation are distinguished here from the stronger demand for connecting curves satisfying specified ramification inequalities.
 
@@ -41,8 +53,10 @@ where the brackets denote integral orbifold tensors as in [Campana, §2.7](https
 
 By [Campana, Theorem 1.1, condition 3 and Definition 1.2, pp. 3–4](https://arxiv.org/pdf/1607.07829) this proves slope-rational connectedness. The same vanishing holds for $\Delta=0$, since ordinary tensors have no poles. It follows that $X$ is rationally connected. Equivalently a positive-dimensional maximal rationally connected quotient would have non-uniruled smooth projective base by Graber–Harris–Starr, hence pseudoeffective canonical class by BDPP. Adding its effective orbifold boundary preserves pseudoeffectivity, contradicting condition 1 of the same theorem. This property is birationally invariant for smooth projective varieties. Rational curves through general pairs on $X$ descend to $Y$ and the usual compactification by stable rational curves gives connected rational chains for every pair.
 
-**Scope and next test.** Taking a nearby quasi-regular structure without controlling curvature would leave a gap. Strict transverse positivity supplies the needed openness. Ordinary rational connectedness here is on the coarse base and even on a resolution, as in the projective definition preceding the question. Slope-rational connectedness accounts for branch information but a general equivalence with connecting families of Campana curves is not used or claimed. Proving the latter under this curvature hypothesis is a separate test.
+**Scope of the conclusion.** Taking a nearby quasi-regular structure without controlling curvature would leave a gap. Strict transverse positivity supplies the needed openness. Ordinary rational connectedness here is on the coarse base and even on a resolution, as in the projective definition preceding the question. Slope-rational connectedness accounts for branch information but a general equivalence with connecting families of Campana curves is not used or claimed. Proving the latter under this curvature hypothesis is a separate test.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

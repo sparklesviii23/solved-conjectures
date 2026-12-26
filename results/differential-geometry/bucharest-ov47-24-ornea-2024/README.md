@@ -2,7 +2,7 @@
 
 ## Algebraic dimension of a cone quotient
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Meromorphic functions on a cone quotient lift to functions that are unchanged by the contraction. Extending them and examining the algebraic closure of the action turns the original dimension question into a count of independent rational invariants.
 

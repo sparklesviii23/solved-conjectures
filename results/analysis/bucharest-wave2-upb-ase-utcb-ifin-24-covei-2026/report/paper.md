@@ -2,15 +2,27 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 454 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-24-covei-2026/report) · Proposed proof
 
-**Abstract.** When two limiting equilibrium roots coincide, a first derivative alone may give little information about convergence. The argument follows the distance from a moving barrier and identifies the leading behavior under the stated assumptions on the coefficients.
+## Abstract
+
+Consider a polynomial Abel equation whose first moving barrier approaches a double root of the limiting polynomial. Under the stated sign and monotonicity hypotheses, a change of time and an equation for the gap give an integral test for the leading asymptotic regime. The calculation determines the amplitude from the coefficients and gives further terms in the cubic case. A stretched exponential example excludes a universal algebraic rate.
+
+## Introduction
+
+### The problem
+
+When two limiting equilibrium roots coincide, a first derivative alone may give little information about convergence. The argument follows the distance from a moving barrier and identifies the leading behavior under the stated assumptions on the coefficients.
+
+### Method
+
+At a double root the linear term in the limiting polynomial vanishes. The accumulated effect of the moving linear coefficient can still dominate the quadratic term. The integral test measures that accumulation together with motion of the barrier.
 
 ## Problem and hypotheses
 
 [Covei, arXiv:2605.02831, (2.1), (A1)–(A5), (B1), §7.4 and concluding direction 4](https://arxiv.org/abs/2605.02831) asks about higher-degree Abel equations with a double limiting equilibrium. The argument uses the paper's moving first barrier \(E\), \(E'\ge0,\ F(x,E)=0,\ E\to L>0\), \(F(x,y)>0\) on \(0\le y<E\) uniformly away from \(E\) on each tail, \(a_n\ge m>0\), continuous coefficients and initial value zero. Allow \(F_y(x,E)\le0\), including the pointwise strict (A4), but drop uniform (B2), which would contradict a limiting double root. Take any finite degree \(n\ge2\) and assume the normalized polynomial \(F(x,\cdot)\) has a limiting polynomial \(P\) (coefficientwise) with \(L\) of multiplicity exactly two. This is the sense of “asymptotic equilibrium” in §7.4. No weighted integrability (B3) or rate of coefficient convergence is required.
 
-The report gives an asymptotic equivalent for every such equation, an explicit integral test for which case holds, a coefficient-only prescription with error control for the amplitude, and a full expansion for the original cubic mentioned in the question. Universal algebraic convergence is false, even at any fixed degree.
+This paper gives an asymptotic equivalent for every such equation, an explicit integral test for which case holds, a coefficient-only prescription with error control for the amplitude, and a full expansion for the original cubic mentioned in the question. Universal algebraic convergence is false, even at any fixed degree.
 
 ## Classification
 
@@ -123,6 +135,8 @@ The coefficient multiplying \(c_m\) is \(4c_1\), so this is unambiguous. The res
 
 Consult the cited source and substitute \(v'/bv\) and the cubic polynomial truncations in (2) and the residual respectively. Uniform-damping comparison cannot handle a double root, and the stretched exponential example precludes universal algebraic behavior. No extension to absent limiting polynomials, higher multiplicities or trajectories outside the source's restoring branch is asserted. Higher multiplicity is a separate next direction.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2605.02831) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Dragos-Patru Covei, *Asymptotic Plateaus for Generalized Abel Equations with Financial Applications* (2026), [arXiv:2605.02831](https://arxiv.org/abs/2605.02831).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

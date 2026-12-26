@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 402 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-64-popescu-2024/report) · Proposed proof
 
-**Abstract.** A valuation ring can be too large to describe by finitely many equations. The question is whether each finite collection of its elements lies inside a simpler algebra whose defining equations form a regular sequence. The argument treats positive characteristic and explains how to retain the chosen ground field.
+## Abstract
 
-## Claim and imported result
+Let $V$ be a valuation ring of positive characteristic containing a field $K$. The proposed argument places each finite subset of $V$ in a complete-intersection $K$-subalgebra. It descends a finite generating set of the relation ideal before applying resolution over the prime field. This order of operations controls the kernel after extension of coefficients. The conclusion depends on the specified resolution theorem over perfect fields.
+
+## Introduction
+
+### The problem
+
+A valuation ring can be too large to describe by finitely many equations. The question is whether each finite collection of its elements lies inside a simpler algebra whose defining equations form a regular sequence. The argument treats positive characteristic and explains how to retain the chosen ground field.
+
+### Method
+
+A finite list of generators over a smaller field can acquire extra relations upon enlarging the field. Descending generators of the entire relation ideal controls this change. Working inside the fraction field gives an actual inclusion.
+
+## Statement and resolution hypothesis
 
 [Dorin Popescu, *Filtered colimits of complete intersection algebras*, introduction, p. 1](https://arxiv.org/pdf/2412.16237) asks whether **every** valuation ring $V$ containing a field $K$ of characteristic $p>0$ is a filtered union of its complete-intersection $K$-subalgebras essentially of finite type. The answer is yes by descent from resolution over the prime field. No rank, residue-field section, value-group freeness or perfection of $K$ is needed.
 
@@ -59,6 +71,8 @@ lake env lean Verification/FormalConjecturesResolution.lean
 
  If the announced resolution theorem is withheld, Steps 1–4 are a reduction to resolution over $\mathbb F_p$, with no alternative proof of that input claimed.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2412.16237) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Dorin Popescu, *Filtered colimits of complete intersection algebras* (2024), [arXiv:2412.16237](https://arxiv.org/abs/2412.16237).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

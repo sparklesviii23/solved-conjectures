@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The slope-zero character for arbitrary quivers},pdfsubject={Bucharest research questions, report 538}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 538}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The slope-zero character for arbitrary quivers},pdfsubject={Bucharest problem 538}}
+\title{The slope-zero character for arbitrary quivers}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-wave2-imar-1-negut-2021/report}{Bucharest problem 538, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 538\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright The slope-zero character for arbitrary quivers\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A quiver is a directed graph, and its Kac polynomials count certain indecomposable representations. The proposed proof connects those counts with the dimensions of the slope-zero part of a shuffle algebra. A comparison of two ways to compute the same ranks gives the predicted character formula.
+\maketitle
+\begin{abstract}
+Let \(Q\) be a finite quiver with loops and parallel arrows allowed. For independent shuffle parameters, the proposed character of the slope-zero subalgebra is the plethystic exponential of the Kac series evaluated at one. The proof compares equivariant algebraic ranks in a slope window with topological dimensions of quasi-BPS categories. A change of grading, localization on nilpotent strata and a parity argument supply the comparison.
+\end{abstract}
+\tableofcontents
 
-\section{Claim}\label{claim}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+A quiver is a directed graph, and its Kac polynomials count certain indecomposable representations. The proposed proof connects those counts with the dimensions of the slope-zero part of a shuffle algebra. A comparison of two ways to compute the same ranks gives the predicted character formula.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+The shuffle calculation is equivariant, whereas the dimension formula on the categorical side is topological. Comparing them requires control of the parameter forgotten at each step. The vanishing of the odd groups is used when the last circle is removed.
+
+\subsection*{Statement}\label{statement}
 
 Let \(Q=(I,E)\) be any finite quiver, including loops and parallel arrows. Use the independent parameters \(q,(t_e)_{e\in E}\) and the symmetric Laurent shuffle algebra with the wheel conditions of \href{https://arxiv.org/abs/2109.14517}{Neguţ, (2.4)}. For \(v\in\mathbb N^I\), let \(B_{0,v}\) be the subspace homogeneous of total Laurent degree zero such that scaling the first \(k_i\) variables in each color by \(s\) gives growth at infinity at most \[\fitmath{s^{\sum_{e:i\to j} k_i(v_j-k_j)}
                  \qquad(0\le k\le v).}\] Write \(A_{Q,v}(t)\) for the Kac polynomial counting absolutely indecomposable representations of dimension \(v\). The argument gives \href{https://arxiv.org/pdf/2109.14517}{Conjecture 4.5} in the form \[\fitmath{\boxed{\quad
@@ -33,7 +50,7 @@ Let \(Q=(I,E)\) be any finite quiver, including loops and parallel arrows. Use t
 
 The crucial point is to pass from the \textbf{generic equivariant algebraic} K-group of a window to its \textbf{nonequivariant topological} K-group. Specializing the wheel equations at \(q=1\) need not preserve the kernel dimension. Instead the proof compares equivariant groups on a different cut, removes the arrow torus, and uses an odd-group vanishing argument to remove the last circle. All K-groups below are rationalized. Only the coefficient torus is forgotten. Gauge equivariance is retained throughout.
 
-\section{1\quad Inputs and notation}\label{inputs-and-notation}
+\section{Inputs and notation}\label{inputs-and-notation}
 
 Work over \(\mathbb C\). Write \(G=\prod_i\mathrm{GL}_{v_i}\), and \(T=\mathbb C_q^\times\times\prod_e\mathbb C_{t_e}^\times\). For any coordinate subtorus \(D\) of \(T\), let \(R_D\) be its representation ring tensored with \(\mathbb Q\). Use \(F=\operatorname{Frac} R_T\). Denote by \(Y\) the derived zero fiber of the moment map of the doubled representation space modulo \(G\). For a subgroup \(D\), write \[\fitmath{\mathcal D_D=D^b\mathrm{Coh}_D(Y),\qquad
   M_i(D)=K_i^{\rm top}(\mathcal D_D)_{\mathbb Q}
@@ -54,7 +71,7 @@ The argument uses the following results.
 
 Hereafter assume \(v\ne0\). The empty dimension contributes 1 on each side.
 
-\section{2\quad Two consequences of the window decomposition}\label{two-consequences-of-the-window-decomposition}
+\section{Two consequences of the window decomposition}\label{two-consequences-of-the-window-decomposition}
 
 Use the straight line \(\mu(t)=t\mathbf 1\) in ZZ, Theorem 4.12. This gives \[\fitmath{M_i(D)=W_i(D)\oplus M'_i(D).                }\tag{3}\] Indeed the labels are sequences of nonzero dimension blocks \(v_l\) with strictly increasing \(t_l\), and energy \(\frac12\sum_l |v_l|t_l^2\). The only possible zero-energy component is the one-block window at zero. Finite energy sublevels are finite semiorthogonal decompositions exhausting the category. Additivity followed by the filtered colimit proves (3), just as for algebraic \(K_0\) in ZZ, Lemma 4.13. In particular (3) is a direct \textbf{sum}, and the same assertions hold for the natural algebraic-to-topological map.
 
@@ -68,7 +85,7 @@ Two features will be important.
   \(M_1(1)=0\) for the \textbf{whole} preprojective stack. In fact each summand in the nonequivariant decomposition is the external window with centers \(t_l\mathbf 1+\delta(v_l)\). It is one quasi-BPS category on the disjoint union of the copies of \(Q\), with the corresponding weight on each copy. The gauge polytope is a product and the potential is the sum with one common grading. Equivalently this is the external-window construction preceding ZZ, Lemma 4.13. Apply PT, Corollary 10.3 separately to each such category and use additivity. This avoids inferring odd-group vanishing from an uncompleted Chern character for an arbitrary stack.
 \end{enumerate}
 
-\section{\texorpdfstring{3. Comparing the two K-theories with the \(q\)-circle retained}{3. Comparing the two K-theories with the q-circle retained}}\label{comparing-the-two-k-theories-with-the-q-circle-retained}
+\section{\texorpdfstring{Comparing the two K-theories with the \(q\)-circle retained}{Comparing the two K-theories with the q-circle retained}}\label{comparing-the-two-k-theories-with-the-q-circle-retained}
 
 Suppose \(D\) contains \(\mathbb C_q^\times\). Put \[\fitmath{P=\prod_{j=1}^{|v|}(1-q^j).}\] The argument proves the following properties: \[\fitmath{\begin{aligned}
  G_0^D(Y)[1/P]&\xrightarrow{\ \sim\ }M_0(D)[1/P],\\
@@ -85,7 +102,7 @@ Filter by the finitely many Jordan strata in closure order. Localization now giv
 
 \textbf{Complement.} The coefficients of the characteristic polynomial of the direct sum of all \(\omega_i\), other than the leading 1, have weights \(q^j,\ 1\le j\le|v|\), up to simultaneous character inversion. On \(Z\setminus Z_0\) they give a nowhere-zero equivariant section of the sum of those character lines. Its Koszul class is zero there, so \(P\) acts by zero on the algebraic and topological groups of the complement. This uses just the Euler class of the sum, with inverse characters changing it by a unit. Thus after inverting \(P\) both groups are those of \(Z_0\). Before localization, in the topological sequence the boundary map from the odd group of the complement to the free even group of \(Z_0\) vanishes by this annihilator. The even group of \(Z_0\) embeds as the stated \(N\), with quotient killed by \(P\). The total odd group embeds into the odd group of the complement. This proves (4) and the extra assertion.
 
-\section{4\quad Forgetting the coefficient parameters}\label{forgetting-the-coefficient-parameters}
+\section{Forgetting the coefficient parameters}\label{forgetting-the-coefficient-parameters}
 
 For one coordinate character \(x\) of \(D\), put \(D'=\ker x\). On the \textbf{ambient} groups the exact sequence is \[\fitmath{\cdots\longrightarrow M_i(D)\xrightarrow{1-x^{-1}} M_i(D)
              \xrightarrow{\rm forget} M_i(D')
@@ -101,7 +118,7 @@ Forget the arrow characters one at a time, retaining \(q\). In (5) after inverti
 
 The module on the right before taking the quotient is finite free over \(\mathcal O\). Indeed multiplication by \(P\) embeds it into the free \(N_{\mathcal O}\) of §3, by the injectivity just proved. Its finite generic rank (6) makes it finitely generated by the coordinate projection argument. It is torsion-free over a discrete valuation ring, so it is free. Consequently (6)--(7) give the desired comparison \[\fitmath{\dim_F B_{0,v}=\dim_{\mathbb Q} W_0(1).            }\tag{8}\] The bounded annihilator and this finiteness check are both important. A torsion-free module of finite generic rank over a local ring can lose rank at the closed point if finiteness is absent.
 
-\section{5\quad Evaluating the canonical weight}\label{evaluating-the-canonical-weight}
+\section{Evaluating the canonical weight}\label{evaluating-the-canonical-weight}
 
 The argument finishs by identifying the summands in PT\textquotesingle s nonequivariant formula. For a cocharacter \(\lambda=(\lambda_{ia})\) the extra loops of the tripled quiver cancel the Lie algebra contribution in the window width (ZZ, Proposition 4.3), giving \[\fitmath{n_\lambda=\sum_{e:i\to j}\sum_{a=1}^{v_i}\sum_{b=1}^{v_j}
                   |\lambda_{ia}-\lambda_{jb}|,\qquad
@@ -112,14 +129,17 @@ The argument finishs by identifying the summands in PT\textquotesingle s nonequi
 By \href{https://arxiv.org/pdf/2309.08432\#page=67}{PT, (8.6), (10.2), Corollary 10.9}, for a partition having \(m_e\) copies of the vector \(e\), its contribution to \(\dim W_0(1)\) is \[\fitmath{\dim\bigotimes_e\operatorname{Sym}^{m_e}
                             H^*(P(e),\mathrm{BPS}^p_e).}\] Here \(P(e)\) is the good moduli space of preprojective representations. Indeed the sheaf for the partition is formed by external products, symmetric-group invariants and finite direct-sum pushforwards. Hypercohomology gives the displayed expression by Künneth and exactness of finite-group invariants over \(\mathbb Q\). The individual cohomologies are even and have total dimensions \(A_{Q,e}(1)\) by \href{https://arxiv.org/pdf/2007.03289\#page=21}{Davison, equations (44)--(46)}, so the powers are ordinary symmetric powers. Summing over the multiplicities with \(\sum m_e e=v\) gives exactly the coefficient of the product in (1). Equation (8) proves the claim.
 
-\section{Scope, replay and checks}\label{scope-replay-and-checks}
+\section{Verification and scope}\label{verification-and-scope}
 
 This proof uses the stated published and preprint results, in particular the window identifications and decomposition of \href{https://arxiv.org/abs/2612.13185}{Zhou--Zhu} and the topological calculation of \href{https://arxiv.org/abs/2309.08432}{Pădurariu--Toda}. It is a proposed proof of the dimension identity. It makes no claim that algebra multiplication deforms a prescribed enveloping-algebra multiplication.
 
-For a replay, check in order the regrading of the two cuts, the exact sequences of the nilpotent strata, the Euler class on the complementary incidence locus, and both uses of (5). Check the window shift in ZZ (26) against PT (8.1). For a single vertex without arrows the sole Kac contribution is 1 in degree one, giving one dimension at each nonnegative degree, as the subset inequalities force every exponent to vanish. For a single arrow in dimension \((1,1)\) the shift is \((1/2,-1/2)\). The width term for the two singleton blocks cancels this half-integrality, giving the two partitions and the same two dimensions as the allowed Laurent monomials. The earlier pendant-vertex computation gave a wider consistency check but could not handle repeated neighbors. An independent review should focus on the compatibility with the enhanced categories and the passage through the last circle, since equality of the generic shuffle description and nonequivariant topological calculation alone would not prove (8).
+To verify the argument, check in order the regrading of the two cuts, the exact sequences of the nilpotent strata, the Euler class on the complementary incidence locus, and both uses of (5). Check the window shift in ZZ (26) against PT (8.1). For a single vertex without arrows the sole Kac contribution is 1 in degree one, giving one dimension at each nonnegative degree, as the subset inequalities force every exponent to vanish. For a single arrow in dimension \((1,1)\) the shift is \((1/2,-1/2)\). The width term for the two singleton blocks cancels this half-integrality, giving the two partitions and the same two dimensions as the allowed Laurent monomials. The earlier pendant-vertex computation gave a wider consistency check but could not handle repeated neighbors. An independent review should focus on the compatibility with the enhanced categories and the passage through the last circle, since equality of the generic shuffle description and nonequivariant topological calculation alone would not prove (8).
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Andrei Neguţ, \emph{Shuffle algebras for quivers and R-matrices} (2021), \href{https://arxiv.org/abs/2109.14517}{arXiv:2109.14517}.
 
-\href{https://arxiv.org/abs/2109.14517}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-1-negut-2021/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-1-negut-2021/answer.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-1-negut-2021/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-wave2-imar-1-negut-2021/answer.md}{Earlier material}
+\end{samepage}
 \end{document}

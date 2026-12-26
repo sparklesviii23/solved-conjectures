@@ -2,7 +2,7 @@
 
 ## A non-Stein domain with Stein hypersurface sections in every dimension at least four
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A domain can fail to be Stein even though every cut by a closed analytic hypersurface is Stein. The construction works in each dimension from four onward. The proof explains why the obstruction in the full domain disappears on all proper closed analytic sections.
 

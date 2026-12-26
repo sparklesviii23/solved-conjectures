@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 509 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report) · Proposed proof
 
-**Abstract.** Four generators give a compact description of a numerical semigroup, but the relations between them can vary widely. Integer parameters describe which choices are nearly Gorenstein. The construction then gives the matrices in a minimal free resolution and explains how redundant terms are removed.
+## Abstract
+
+Four-generated nearly Gorenstein numerical semigroups are described by a finite collection of integer templates. The proposed parametrization bounds the number of parameters independently of the multiplicity. On each branch integer equalities, inequalities and greatest common divisors test admissibility. A construction of graded differentials followed by explicit cancellation gives the minimal free resolution.
+
+## Introduction
+
+### The problem
+
+Four generators give a compact description of a numerical semigroup, but the relations between them can vary widely. Integer parameters describe which choices are nearly Gorenstein. The construction then gives the matrices in a minimal free resolution and explains how redundant terms are removed.
+
+### Method
+
+A bound on the number of generators alone does not give a list of the possible relations. Rectangular sets of divisors provide coordinates for the parameter tests. The cancellation step removes unit entries from the graded differential matrices.
 
 ## Scope and main result
 
@@ -167,8 +179,10 @@ Run `python3 -I check.py`, followed by `python3 -I resolution.py` in this direct
 
 A multiplicity-indexed list of Kunz inequalities alone would have required growing numbers of variables. The bounded carry calculation is what removes that dependence. The construction permits repeated parametrizations and uses finite polynomial tests on integer parameters. No claim is made that the five previously listed patterns alone suffice. As a further test, one may extract sharper branch-specific bounds for the number of corners than the uniform value 33.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1801.00153) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Dumitru I. Stamate, *Betti numbers for numerical semigroup rings* (2018), [arXiv:1801.00153](https://arxiv.org/abs/1801.00153).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)
 
 [check.log](check.log) · [check.py](check.py) · [resolution.log](resolution.log) · [resolution.py](resolution.py)

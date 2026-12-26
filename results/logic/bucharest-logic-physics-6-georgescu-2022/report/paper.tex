@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Lifting through the radical, abstract isomorphism and strictness},pdfsubject={Bucharest research questions, report 424}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 424}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Lifting through the radical, abstract isomorphism and strictness},pdfsubject={Bucharest problem 424}}
+\title{Lifting through the radical, abstract isomorphism and strictness}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-6-georgescu-2022/report}{Bucharest problem 424, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 424\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Lifting through the radical, abstract isomorphism and strictness\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Passing to a quotient can create new ways to split an algebra into independent pieces. A lifting test detects which Boolean elements come from the original algebra. A finite ring example also separates the question about the natural map from the question about abstract isomorphism.
+\maketitle
+\begin{abstract}
+Let \(A\) belong to a semidegenerate congruence-modular variety and let \(L(A)\) be its reticulation. A lifting test through the radical characterizes when the canonical map from the Boolean center of the congruence lattice to that of \(L(A)\) is an isomorphism. The existence of an abstract isomorphism is considered separately. Finite ring examples distinguish the possible failures and clarify the role of the canonical map.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Two meanings of the question}\label{two-meanings-of-the-question}
+\section{Introduction}
+\subsection{The problem}
+Passing to a quotient can create new ways to split an algebra into independent pieces. A lifting test detects which Boolean elements come from the original algebra. A finite ring example also separates the question about the natural map from the question about abstract isomorphism.
+
+\subsection{Method}
+Reduction modulo the radical gives a Boolean map with a specified image. An abstract isomorphism can send elements outside that image. Tracking complementary pairs distinguishes these two tests.
+
+\section{Two meanings of the question}\label{two-meanings-of-the-question}
 
 In any semidegenerate congruence-modular variety \(\mathcal V\) write \(r=\rho_A(0)\) for the intersection of prime congruences, \(1\) for the universal congruence and \(B\) for the Boolean center. \href{https://arxiv.org/pdf/2207.06962}{Georgescu, Proposition 4.4 and Problem (3), pp. 17, 21--22} concerns the \textbf{canonical} map \(\lambda_A:B(\operatorname{Con} A)\to B(L(A))\). The open-problem text also asks about abstract Boolean isomorphism. The two conditions differ for infinite algebras.
 
@@ -39,7 +56,7 @@ Here are tests using congruences alone, without constructing the reticulation.
   Canonical strict enlargement beyond the semiprime algebras occurs, but it can fail even in a variety having nonsemiprime members. For the abstract class there is always strict enlargement in every such variety. The argument proves both assertions and realize arbitrary Boolean embeddings by the canonical map in the variety of unital associative rings, even among its quasi-commutative members.
 \end{itemize}
 
-\section*{2\quad Reduction and criteria}\label{reduction-and-criteria}
+\section{Reduction and criteria}\label{reduction-and-criteria}
 
 For \(q(\theta)=(\theta\vee r)/r\) the quotient commutator formula and distributivity of the commutator over joins give \[\fitmath{[q(\theta),q(\eta)]=q([\theta,\eta]).}\] Terms involving \(r\) are below \(r\). Consequently the prime congruences of \(A/r\) correspond to all prime congruences of \(A\), which already contain \(r\), and \(A/r\) is semiprime. Compact congruences are generated by finitely many pairs, so \(q\) maps them onto the compact congruences of \(A/r\). It therefore also maps the finite-join and commutator closure \(C(A)\) onto \(C(A/r)\). By \href{https://arxiv.org/pdf/2207.06962}{Lemma 3.2 of the source}, equality after reticulation is equality of prime-containment tests. It follows that \[\fitmath{L(A)\simeq L(A/r),\qquad \lambda_A(\theta)\longmapsto
                        \lambda_{A/r}(q(\theta)).}\] Joins and commutators represent the lattice operations, so this is a lattice isomorphism.
@@ -52,7 +69,7 @@ For \(s=0,r\) form a space \(X_s\) as follows. Identify two maximal proper congr
 
 Thus \(X_s\) is the Stone space of \(B([s,1])\). Explicitly the signatures form a closed subset of a product of discrete two-point spaces, as Boolean homomorphism laws are closed conditions. The basic clopens separate signatures and every clopen is a finite union of them by compactness. This proves the abstract homeomorphism criterion, since a Boolean isomorphism carries signatures contravariantly to signatures, and a homeomorphism carries clopens to clopens. In the trivial case both spaces are empty. The natural map \(X_r\to X_0\) is continuous and onto, given by the same maximal congruence. Its pullback on clopens is (1). It is a homeomorphism exactly when injective by compactness and Hausdorffness, proving the separation version of the canonical criterion.
 
-\section*{3\quad Arbitrary Boolean embeddings occur}\label{arbitrary-boolean-embeddings-occur}
+\section{Arbitrary Boolean embeddings occur}\label{arbitrary-boolean-embeddings-occur}
 
 Work in unital associative rings. Congruences correspond to two-sided ideals, and their commutator is \(IJ+JI\). For this formula, centralization modulo an ideal forces both mixed products to vanish there by testing multiplication with arguments in the two ideals. Conversely expanding ring terms into sums of words, all terms using a change from each ideal vanish modulo \(IJ+JI\), which proves the term-condition centralization. The Boolean center of ideals is the Boolean algebra of central idempotents. Indeed complementary ideals have zero cross products and decomposing \(1=e+f\) accordingly gives central orthogonal idempotents. The converse uses the two ideals generated by \(e,1-e\).
 
@@ -64,7 +81,7 @@ This ring is quasi-commutative in \href{https://arxiv.org/pdf/2207.06962\#page=1
 
 Taking \(D\) to be the Boolean algebra of clopens of \(\{0,1\}^{\mathbb N}\) and \(B_0\) the clopens independent of the first coordinate gives an abstract isomorphism with a proper canonical image. This shows why surjectivity of (1) cannot be asserted from abstract isomorphism alone. For a finite failure of even abstract isomorphism, take \(A=UT_2(\mathbb F_2)\). Its strictly upper triangular ideal is square-zero with Boolean quotient \(\mathbb F_2^2\), hence is the radical. Commutation with the diagonal matrix units and the upper off-diagonal matrix unit forces a central element to be scalar, so the two Boolean centers have cardinalities two and four. This finite ring belongs also to the quasi-commutative class.
 
-\section*{4\quad When is the inclusion strict?}\label{when-is-the-inclusion-strict}
+\section{When is the inclusion strict?}\label{when-is-the-inclusion-strict}
 
 For the canonical map, \(\mathbb Z/4\) in the variety of unital associative rings has nonzero radical and both centers of order two. Thus the class can strictly contain the semiprime algebras. There is also a variety with nonsemiprime members in which it does not. Expand unital rings by a constant \(e\), put \(f=1-e\), and impose the identities \[\fitmath{e^2=e,\qquad fxe=0,\qquad (exe)^2=exe,\qquad(fxf)^2=fxf .}\] This is a semidegenerate congruence-permutable variety. The diagonal corners are Boolean rings, and \(N=eAf\) is square-zero with quotient \(eAe\times fAf\), so \(N=r\). If \(N\ne0\), the central idempotent \(e+N\) of the quotient has no central lift. A lift \(e+u\) with \(u\in N\) commutes with \(e\) only if \(u=0\), but \(e\) itself does not commute with a nonzero member of \(N\). Thus the canonical conclusion is equivalent to semiprimeness in this variety, which contains \(UT_2(\mathbb F_2)\) with \(e=e_{11}\).
 
@@ -76,12 +93,15 @@ Since \(P\simeq S\times P\simeq D\times P\) by reindexing, \[\fitmath{B(\operato
     \simeq B(\operatorname{Con}P)
     \simeq B(\operatorname{Con}(D\times P))\simeq B(L(A)).}\] But \(A\) is nonsemiprime. This proves the exact variety-level strictness assertion for abstract isomorphism.
 
-\section*{5\quad Verification and further test}\label{verification-and-further-test}
+\section{Verification and further test}\label{verification-and-further-test}
 
 The earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-6-georgescu-2022/report/background-424-research.md}{radical criterion} left open the difference between canonical and abstract isomorphism. The construction realizing arbitrary Boolean embeddings gives a direct check on that distinction. On a finite input the lifting test can be replayed by listing the complemented pairs of the whole congruence lattice and of its radical interval and checking refinement. It then suffices for both interpretations since (1) is injective between finite centers. An additional question is to characterize varieties in which every member satisfies the canonical property.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent George Georgescu, \emph{Reticulation of Quasi-commutative Algebras} (2022), \href{https://arxiv.org/abs/2207.06962}{arXiv:2207.06962}.
 
-\href{https://arxiv.org/abs/2207.06962}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-6-georgescu-2022/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-6-georgescu-2022/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-6-georgescu-2022/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/logic/bucharest-logic-physics-6-georgescu-2022/README.md}{Earlier material}
+\end{samepage}
 \end{document}

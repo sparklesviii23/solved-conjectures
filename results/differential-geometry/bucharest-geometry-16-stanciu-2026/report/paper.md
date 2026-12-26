@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 491 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-16-stanciu-2026/report) · Proposed proof
 
-**Abstract.** The product of two connected compact complex spaces of positive dimension cannot carry a strict locally conformally Kähler structure under the stated definition. The proposed obstruction uses positive currents on the factors and allows singularities without assuming local irreducibility.
+## Abstract
 
-## Question and argument
+Let $X,Y$ be connected compact complex spaces of positive dimension. Under the local-potential definition of a locally conformally Kähler metric, the proposed proof excludes a strict structure on $X\times Y$. Normalized positive trace functionals on the factors control the mixed terms. The argument allows reducible local germs. It also applies componentwise when every component of each factor has positive dimension.
+
+## Introduction
+
+### The problem
+
+The product of two connected compact complex spaces of positive dimension cannot carry a strict locally conformally Kähler structure under the stated definition. The proposed obstruction uses positive currents on the factors and allows singularities without assuming local irreducibility.
+
+### Method
+
+Restriction to one factor controls the Lee class in that direction. Pairing the mixed equation with positive closed functionals on both factors then links the two restrictions. This formulation avoids a smoothness assumption on the whole product.
+
+## Statement of the problem
 
 [Stanciu's final question, p. 7](https://arxiv.org/pdf/2609.05964) asks whether $X\times Y$ can carry a strict LCK structure for positive-dimensional compact complex spaces $X,Y$. For **connected** factors the answer is no, without local irreducibility. The same holds if every connected component of each factor has positive dimension. The argument uses [Preda–Stanciu, §2.1, pp. 4–5](https://arxiv.org/pdf/2109.01000), which takes connected spaces and smooth strictly plurisubharmonic local Kähler potentials. At the end the argument gives the exception if one instead accepts disconnected factors with zero-dimensional components. Strict means that the Lee class is nonexact. Weak structures allowed to degenerate on analytic sets are outside the claim.
 
@@ -91,6 +103,8 @@ Take $X$ to be $\mathbb P^2$ with two points identified to a node, as in the glu
 
 **Checks and scope.** The normalization (1) is essential: a single unweighted trace leaves a variable factor in front of $R$ and no cancellation. The Schur inequality is used on the singular spaces with their ambient metric bounds, before pulling back to a resolution. A further question is whether any version persists for weak LCK where this uniform estimate can fail.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2609.05964) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Miron Stanciu, *On products of locally conformally Kähler manifolds* (2026), [arXiv:2609.05964](https://arxiv.org/abs/2609.05964).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)

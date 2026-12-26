@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={An orientable cut-locus strip on which no edge can be switched},pdfsubject={Bucharest research questions, report 451}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 451}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{3.8pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={An orientable cut-locus strip on which no edge can be switched},pdfsubject={Bucharest problem 451}}
+\title{An orientable cut-locus strip on which no edge can be switched}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-wave2-imar-30-itoh-2011/report}{Bucharest problem 451, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 451\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright An orientable cut-locus strip on which no edge can be switched\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} On a flat square torus, the cut locus of a point consists of two loops meeting at one vertex. Both loops have untwisted neighborhoods. Changing the local orientation at the vertex affects both ends of each loop together, so the example has no longitudinal edge.
+\maketitle
+\begin{abstract}
+The cut locus of the origin on the flat square torus consists of two loops meeting at one vertex. A regular neighborhood is orientable and has one boundary component. Each band is two-sided, and a reversal of the vertex orientation affects its two attachments together. Thus the number of longitudinal edges is zero under every choice of local disk orientation. This disproves the proposed positive lower bound.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and decisive example}\label{question-and-decisive-example}
+\section{Introduction}
+\subsection{The problem}
+On a flat square torus, the cut locus of a point consists of two loops meeting at one vertex. Both loops have untwisted neighborhoods. Changing the local orientation at the vertex affects both ends of each loop together, so the example has no longitudinal edge.
+
+\subsection{Method}
+A loop band has both of its attachments on the same vertex disk. Reversing the orientation of that disk reverses both attachments. This makes the sign of a loop independent of the local choice of orientation.
+
+\section{Question and decisive example}\label{question-and-decisive-example}
 
 \href{https://arxiv.org/pdf/1103.1764}{Itoh--Vîlcu, arXiv:1103.1764, pp. 1, 5--7 and 9, Definition 5.2 and Question 5.3} explicitly allow loops, multiple edges and vertices of degree greater than three. Their planar representation allows overlaps. A longitudinal edge is required first to be switched, and then to give a strip upon removing its switch. Count on the cyclic part, omitting bridges as in §3.
 
@@ -31,7 +48,7 @@
 
 Both loops are two-sided. A switched loop band together with an arc inside its vertex disk joining its attachments would instead have a one-sided core, impossible in an orientable surface. Reversing the local disk frame reverses the two attachments together, leaving both loop signs unchanged. Thus the strip has \textbf{zero longitudinal edges}. Combinatorially, attach two untwisted bands at the four intervals in alternating order \(a,b,a',b'\). The face permutation \((a\,b\,a'\,b')(a\,a')(b\,b')\) is a single four-cycle. This confirms the claim without any dependence on a drawing of the torus. An extra requirement that the all-untwisted reference patch be planar would forbid this example and is absent from the source.
 
-\section*{2\quad Exact count and sharp bounds}\label{exact-count-and-sharp-bounds}
+\section{Exact count and sharp bounds}\label{exact-count-and-sharp-bounds}
 
 Every switched band of an orientable one-boundary strip is longitudinal. Orient the boundary. Its two passages along the band are oppositely directed because they are sides of the same oriented rectangle. Removing the two passages leaves a path joining the two corners at one end and a path joining the two corners at the other. Either of the two matchings across the band produces one circle. In particular removing a switch gives a strip.
 
@@ -43,7 +60,7 @@ Here is an explicit family for the upper bound. Let \(d=q-1\) be odd. Use the cy
 
 Thicken that tree to an oriented disk and restore the removed \(q\) edges in consecutive pairs. The first band of a pair is attached orientably so that it splits the boundary into two. At its endpoint shared with the second edge, the disk now has available boundary arcs on both components. Choose the attachment of the second edge there on the component opposite its other attachment, so an orientable band merges them. This also handles two parallel edges for \(d=1\). Induction gives an orientable one-boundary strip. Reverse the recorded frames on one bipartition class. Every one of its \(3d\) edges is now switched and longitudinal. These bounds concern the full source class and allow the reference rotations to vary.
 
-\section*{3\quad Why a planar test can give a different answer}\label{why-a-planar-test-can-give-a-different-answer}
+\section{Why a planar test can give a different answer}\label{why-a-planar-test-can-give-a-different-answer}
 
 More generally, hold the recorded vertex rotations fixed and let the all-untwisted reference patch have \(f>1\) boundary components. Form the graph on these components with one dual edge across each switched band, connecting its two originally incident components. The dual graph must be connected, since a changed pairing can only connect arcs belonging to components it joins. Each original boundary has surviving corner arcs. Moreover each vertex has even degree, since every closed boundary walk crosses the cut \(\delta(U)\) an even number of times. Bridge switches contribute only dual loops, whose deletion preserves both properties. Thus \(\ell\ge f\). For a planar reference, \(f=q+1\). This conditional bound is sharp there. Use two disks joined by \(q+1\) parallel bands in planar order and switch all the bands. Reversing one disk gives an untwisted presentation with the same cyclic order at both ends. Two steps of the face permutation advance by two positions modulo the odd number \(q+1\), giving one boundary.
 
@@ -51,6 +68,11 @@ The failed inference was to use the planar Euler count for all drawing conventio
 
 Multiply the two permutations above from right to left. The question is settled negatively under its stated scope. A separate extension would optimize the count subject to a specified fixed rotation at each vertex.
 
-\par\smallskip{\small\textbf{Sources and evidence.}}\enspace \href{https://arxiv.org/abs/1103.1764}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-wave2-imar-30-itoh-2011/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-wave2-imar-30-itoh-2011/paper.pdf}{Earlier material}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Jin-ichi Itoh, Costin Vîlcu, \emph{On the number of cut locus structures on graphs} (2011), \href{https://arxiv.org/abs/1103.1764}{arXiv:1103.1764}.
 
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-wave2-imar-30-itoh-2011/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-wave2-imar-30-itoh-2011/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

@@ -2,7 +2,7 @@
 
 ## A logarithmic foliation which is not taut
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A logarithmic foliation on a Hopf surface provides a concrete test for two proposed geometric properties. Its behavior around the quotient obstructs both a transverse Kähler structure and tautness under the stated assumptions.
 

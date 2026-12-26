@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 538 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-wave2-imar-1-negut-2021/report) · Proposed proof
 
-**Abstract.** A quiver is a directed graph, and its Kac polynomials count certain indecomposable representations. The proposed proof connects those counts with the dimensions of the slope-zero part of a shuffle algebra. A comparison of two ways to compute the same ranks gives the predicted character formula.
+## Abstract
 
-## Claim
+Let $Q$ be a finite quiver with loops and parallel arrows allowed. For independent shuffle parameters, the proposed character of the slope-zero subalgebra is the plethystic exponential of the Kac series evaluated at one. The proof compares equivariant algebraic ranks in a slope window with topological dimensions of quasi-BPS categories. A change of grading, localization on nilpotent strata and a parity argument supply the comparison.
+
+## Introduction
+
+### The problem
+
+A quiver is a directed graph, and its Kac polynomials count certain indecomposable representations. The proposed proof connects those counts with the dimensions of the slope-zero part of a shuffle algebra. A comparison of two ways to compute the same ranks gives the predicted character formula.
+
+### Method
+
+The shuffle calculation is equivariant, whereas the dimension formula on the categorical side is topological. Comparing them requires control of the parameter forgotten at each step. The vanishing of the odd groups is used when the last circle is removed.
+
+## Statement
 
 Let \(Q=(I,E)\) be any finite quiver, including loops and parallel arrows. Use the independent parameters \(q,(t_e)_{e\in E}\) and the symmetric Laurent shuffle algebra with the wheel conditions of [Neguţ, (2.4)](https://arxiv.org/abs/2109.14517). For \(v\in\mathbb N^I\), let \(B_{0,v}\) be the subspace homogeneous of total Laurent degree zero such that scaling the first \(k_i\) variables in each color by \(s\) gives growth at infinity at most
 \[
@@ -153,12 +165,14 @@ By [PT, (8.6), (10.2), Corollary 10.9](https://arxiv.org/pdf/2309.08432#page=67)
 \]
 Here \(P(e)\) is the good moduli space of preprojective representations. Indeed the sheaf for the partition is formed by external products, symmetric-group invariants and finite direct-sum pushforwards. Hypercohomology gives the displayed expression by Künneth and exactness of finite-group invariants over \(\mathbb Q\). The individual cohomologies are even and have total dimensions \(A_{Q,e}(1)\) by [Davison, equations (44)–(46)](https://arxiv.org/pdf/2007.03289#page=21), so the powers are ordinary symmetric powers. Summing over the multiplicities with \(\sum m_e e=v\) gives exactly the coefficient of the product in (1). Equation (8) proves the claim.
 
-## Scope, replay and checks
+## Verification and scope
 
 This proof uses the stated published and preprint results, in particular the window identifications and decomposition of [Zhou–Zhu](https://arxiv.org/abs/2612.13185) and the topological calculation of [Pădurariu–Toda](https://arxiv.org/abs/2309.08432). It is a proposed proof of the dimension identity. It makes no claim that algebra multiplication deforms a prescribed enveloping-algebra multiplication.
 
-For a replay, check in order the regrading of the two cuts, the exact sequences of the nilpotent strata, the Euler class on the complementary incidence locus, and both uses of (5). Check the window shift in ZZ (26) against PT (8.1). For a single vertex without arrows the sole Kac contribution is 1 in degree one, giving one dimension at each nonnegative degree, as the subset inequalities force every exponent to vanish. For a single arrow in dimension \((1,1)\) the shift is \((1/2,-1/2)\). The width term for the two singleton blocks cancels this half-integrality, giving the two partitions and the same two dimensions as the allowed Laurent monomials. The earlier pendant-vertex computation gave a wider consistency check but could not handle repeated neighbors. An independent review should focus on the compatibility with the enhanced categories and the passage through the last circle, since equality of the generic shuffle description and nonequivariant topological calculation alone would not prove (8).
+To verify the argument, check in order the regrading of the two cuts, the exact sequences of the nilpotent strata, the Euler class on the complementary incidence locus, and both uses of (5). Check the window shift in ZZ (26) against PT (8.1). For a single vertex without arrows the sole Kac contribution is 1 in degree one, giving one dimension at each nonnegative degree, as the subset inequalities force every exponent to vanish. For a single arrow in dimension \((1,1)\) the shift is \((1/2,-1/2)\). The width term for the two singleton blocks cancels this half-integrality, giving the two partitions and the same two dimensions as the allowed Laurent monomials. The earlier pendant-vertex computation gave a wider consistency check but could not handle repeated neighbors. An independent review should focus on the compatibility with the enhanced categories and the passage through the last circle, since equality of the generic shuffle description and nonequivariant topological calculation alone would not prove (8).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2109.14517) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Andrei Neguţ, *Shuffle algebras for quivers and R-matrices* (2021), [arXiv:2109.14517](https://arxiv.org/abs/2109.14517).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

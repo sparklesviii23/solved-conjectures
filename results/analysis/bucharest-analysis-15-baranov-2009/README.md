@@ -2,7 +2,7 @@
 
 ## A negative answer to the modified reproducing kernel thesis
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 Testing an operator on a distinguished family of reproducing kernels can miss the behavior of combinations of those kernels. A weighted construction passes the proposed tests while failing the required global bound. This gives a counterexample to the modified reproducing kernel thesis.
 

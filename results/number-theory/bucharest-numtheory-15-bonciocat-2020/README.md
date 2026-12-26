@@ -2,7 +2,7 @@
 
 ## Regular extensions cannot solve any of the eight exceptional cases
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 In a Diophantine quadruple, multiplying any two entries and adding a fixed number must give a square. An identity rules out the usual regular fourth entries for every nonsquare parameter. A separate exact search treats other extensions of bounded triples without putting a size limit on the fourth entry. The general conjecture remains open.
 

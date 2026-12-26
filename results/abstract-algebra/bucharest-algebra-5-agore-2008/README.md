@@ -2,7 +2,7 @@
 
 ## An all-characteristic criterion for equivalence of representation categories
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Criterion and reduction**
+**Pomirleanu Vlad-Andrei** · **Criterion and reduction**
 
 Two groups can have equivalent representation categories even when their multiplication tables look different. The proposed test asks whether a suitable part of a matrix algebra recovers the second group algebra. It works in arbitrary characteristic and specifies which structure the equivalence preserves.
 

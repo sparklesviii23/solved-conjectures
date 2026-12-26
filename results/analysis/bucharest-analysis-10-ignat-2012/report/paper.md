@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 407 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-10-ignat-2012/report) · Proposed counterexample
 
-**Abstract.** A nonlocal diffusion process moves mass between separated regions. The printed decay estimates can fail even when a spectral gap is present. A nonlinear change of coordinates exposes the failure, and the corrected estimates identify which rates the energy argument supports.
+## Abstract
+
+Consider a symmetric nonlocal diffusion kernel constructed from a compactly supported weight and a diffeomorphism of Euclidean space. A nonlinear example with a positive spectral gap contradicts the decay exponents in the printed estimates. The analysis separates positivity of the gap from the time exponent furnished by the energy inequality. It gives tests for the gap and derives corrected bounds under the stated assumptions on the initial data.
+
+## Introduction
+
+### The problem
+
+A nonlocal diffusion process moves mass between separated regions. The printed decay estimates can fail even when a spectral gap is present. A nonlinear change of coordinates exposes the failure, and the corrected estimates identify which rates the energy argument supports.
+
+### Method
+
+The spectral gap bounds the energy from below. The time exponent also depends on the power of the norm in the resulting differential inequality. Keeping these steps separate permits a direct check of the printed decay rate.
 
 ## Question and conventions
 
@@ -16,7 +28,7 @@ Bucharest report 407 · 25 December 2026 · Proposed counterexample
 \]
 Write \(L_p v(x)=\int K(x,y)j_p(\Delta v)dy\) with \(j_p(s)=|s|^{p-2}s\) and \(j_p(0)=0\), \(p>1\). The evolution is \(u_t=-L_pu\), \(u_0\in L^1\cap L^\infty\). The answer to extending Theorem 1.2 as printed is **no**, even for positive \(\lambda_p\). The following arguments also give the general corrected positive-gap result without a bounded-Jacobian assumption, a necessity result, and an exact dual characterization of the first eigenvalue. The zero-kernel degeneracy yields a stationary evolution and zero eigenvalue.
 
-## Decisive example
+## A counterexample with a positive gap
 
 Take \(d=1\), \(a(x)=2x+\tfrac14\sin x\), \(\psi=1_{[-1,1]}\), \(u_0=1_{[0,1]}\). Then \(a'\ge7/4\), \(D=\sup_x\int K(x,y)dy\le2(1+4/7)\). For fixed \(z\) the \(L^p\) norm of \(v(a(\cdot)+z)\) is at most \((4/7)^{1/p}\|v\|_p\). Subtract \(v\), use the reverse triangle inequality and integrate with \(2\psi(z)dz\). Thus \(\lambda_p\ge4(1-(4/7)^{1/p})^p>0\) for every finite \(p\ge1\).
 
@@ -95,12 +107,14 @@ The positive-gap hypothesis is necessary for the family above. In fact fix any \
 \]
 Take \(t=T V^{p-2}\) with \(T\to\infty\) and \(T\eta\to0\). Then \(\int_E u_g(t)\ge1-o(1)\). Add a disjoint nonnegative spike to \(g\) of mass 1 and height \(2/v_*\) so both initial norms are fixed. The resulting solution dominates \(u_g\), by testing their difference with its positive part as above. Hölder gives its \(L^r\) norm at least \((1-o(1))V^{-(r-1)/r}\), contradicting the extra factor \(CT^{-(r-1)/(r(p-2))}\) from the asserted bound. Thus the cut condition characterizes applicability of the corrected family even when the Jacobian crosses one.
 
-## Scope, replay and next test
+## Scope of the reduction
 
-The earlier reverse triangle bound alone cannot decide the sign when Jacobians cross one. The dual formula is an exact characterization, not a closed determinant expression. No classification of all slower rates at zero gap is required by the literal question. A separate next test would compare zero-gap rates using the profile of cuts of volume at most \(V\).
+The earlier reverse triangle bound alone cannot decide the sign when Jacobians cross one. The dual formula is an exact characterization, not a closed determinant expression. No classification of all slower rates at zero gap is required by the literal question. A further question concerns zero-gap rates using the profile of cuts of volume at most \(V\).
 
 Compare the second line of the norm estimate on p. 22 with the preceding power. The explicit witness and the mass and scalar inequalities above suffice for the negative verdict independently of the corrected theorem.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1207.2565) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu I. Ignat, Damián Pinasco, Julio D. Rossi, Angel San Antolin, *Decay estimates for nonlinear nonlocal diffusion problems in the whole space* (2012), [arXiv:1207.2565](https://arxiv.org/abs/1207.2565).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

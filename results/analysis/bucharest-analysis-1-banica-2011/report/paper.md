@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 480 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-1-banica-2011/report) · Proposed proof
 
-**Abstract.** Waves can disperse along a network even when its finite core contains cycles. The analysis separates waves trapped in the core from those that escape along the leads. A condition on the vertex couplings and edge phases gives a proposed test for decay.
+## Abstract
 
-## Scope and answer
+Consider the Schrödinger evolution on a finite metric graph with half-lines and self-adjoint local vertex conditions. The proposed test for dispersion on the absolutely continuous subspace is the absence of zeros of a reduced high-energy determinant on the edge-phase torus. The full evolution requires the unreduced condition and absence of eigenvalues. The necessity argument uses short times. Examples with mixing vertex conditions show that cycles do not preclude dispersion.
 
-The explicit alternative in [Banica and Ignat, §5, pp. 14–15](https://arxiv.org/pdf/1103.0429) has answer **cycles are possible**, even with fully mixing conditions. Below the report also proposes a characterization for both the full evolution and its absolutely continuous part. This addresses the stronger questions raised in the earlier solution file, including the unresolved Kirchhoff rings with arbitrarily many lead points. The converse argument uses short times. No assertion about a positive lower bound on individual resonance widths is needed.
+## Introduction
+
+### The problem
+
+Waves can disperse along a network even when its finite core contains cycles. The analysis separates waves trapped in the core from those that escape along the leads. A condition on the vertex couplings and edge phases gives a proposed test for decay.
+
+### Method
+
+The travel times along the finite edges determine a torus of phases. A zero of the limiting determinant can occur at a phase approached by physical frequencies without being attained. The necessity proof must therefore test the entire torus.
+
+## Problem and results
+
+The explicit alternative in [Banica and Ignat, §5, pp. 14–15](https://arxiv.org/pdf/1103.0429) has answer **cycles are possible**, even with fully mixing conditions. Below a second result gives a characterization for both the full evolution and its absolutely continuous part. This addresses the stronger questions raised in the earlier analysis, including the unresolved Kirchhoff rings with arbitrarily many lead points. The converse argument uses short times. No assertion about a positive lower bound on individual resonance widths is needed.
 
 Let the graph have finitely many compact edges of arbitrary lengths \(\ell_e>0\) and finitely many half-lines. Loops and multiple edges are allowed. Use arclength measure and
 \(H=-\Delta(A,B)\) with exactly the real local conditions (15) of the source, maximal joint rank and \(AB^T=BA^T\) at each vertex. Write \(D_{\rm all}\) for
@@ -56,7 +68,7 @@ For a Kirchhoff cycle with one or more leads at each of \(m\) marked vertices, c
 
 ## Spectral preliminaries
 
-For clarity the report gives the ingredients behind the formulas used below. The setting is the standard finite-graph scattering problem of [Kostrykin and Schrader](https://arxiv.org/abs/math-ph/9806013). Compare also their [metric-graph resolvent treatment](https://arxiv.org/abs/math-ph/0601041) and the [walk formulas of Kostrykin, Potthoff and Schrader](https://arxiv.org/abs/math-ph/0701009). The algebraic cancellation, sparse-mode estimate and short-time necessity argument below are supplied here.
+The formulas below use the following facts. The setting is the standard finite-graph scattering problem of [Kostrykin and Schrader](https://arxiv.org/abs/math-ph/9806013). Compare also their [metric-graph resolvent treatment](https://arxiv.org/abs/math-ph/0601041) and the [walk formulas of Kostrykin, Potthoff and Schrader](https://arxiv.org/abs/math-ph/0701009). The algebraic cancellation, sparse-mode estimate and short-time necessity argument below are supplied here.
 
 The vertex data form a real Lagrangian subspace for the boundary Green form by the given rank and symmetry. If its projection onto the values is \(E\), the data with value zero have derivatives precisely in \(E^\perp\), by orthogonality and dimension. On \(E\) the projected derivative equals \(\Lambda\) times the value for a real symmetric \(\Lambda\), by the same form. Thus \(S_v\) is \(-1\) on \(E^\perp\) and has entries
 \[
@@ -255,13 +267,15 @@ Convolve (6) in \(u\) with the Poisson kernel of width \(\eta>0\). Let \(\delta\
 \]
 Density of \(u\omega\) on the torus and continuity at height \(\eta>0\) give the same bound on replacing \(P_\infty(z)\) by \(P_0(e^{i\theta+iz\omega})\) and evaluating at \(z=i\eta\), for every \(\theta\). If \(P_0(e^{i\theta})=0\), this last one-variable exponential polynomial has some finite zero order \(m>0\) at zero, since it tends to one up the imaginary axis. Its logarithmic derivative times \(i\) at \(i\eta\) is \(m/\eta+O(1)\). This contradicts the uniform bound. Necessity follows in both versions.
 
-## Checks and boundaries of the result
+## Verification and scope of the result
 
 * The scalar trace factors can be tested on a single isolated Dirichlet interval of length \(\ell\). Then \(D=B=1-e^{2ik\ell}\), \(L_B=2\ell,\ L'=0,\ C=1\). The compact ac trace vanishes, and the full criterion detects the eigenvalues. On a completely transmitting finite segment between two leads the determinant is one and (2) gives the free trace. These two limits check the sign and factor of two in subtracting the systematic modes.
 * In the triangle example the internal matrix has eigenvalues \(1/2,0\); the square root has eigenvalues \(\sqrt3/2,1\), so its off-diagonal entries are nonzero. The vertex rank, energy and contraction checks apply independently of edge lengths.
 * For a further audit, replay the finite formulas in the order (2), the \(b'/b\) contour identity, (3), (4), (5), (6). In particular (3) is a mean estimate and is only used against fixed trigonometric polynomials. Damping \(\delta\) is held fixed until (6). For the source's full estimate the argument is independent of Laurent gcds, Weierstrass preparation and the sparse correction. A direct next independent test for the stronger ac classification is a network containing both a commensurable isolated cycle and an incommensurable coupled cycle, checking the displacement trace by the two direct summands.
 * The scope is finite graphs with the constant real self-adjoint local matrices of the question. The result gives no characterization for energy-dependent boundary conditions, potentials on the edges, or an infinite graph. The original paper's §5 discussion of control applications is separate from the stated dispersion alternative. The high-frequency sufficiency direction in the absence of dark phases also appears in the preceding job's ANALYSIS-1 proof, §5. The converse and the general ac cancellation test require the additional argument above.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1103.0429) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Valeria Banica, Liviu I. Ignat, *Dispersion for the Schrödinger equation on networks* (2011), [arXiv:1103.0429](https://arxiv.org/abs/1103.0429).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)

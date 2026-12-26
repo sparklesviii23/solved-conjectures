@@ -2,7 +2,7 @@
 
 ## The exact value after each power of two
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 At a power-of-two step in the Z-game, almost all starting entries cancel in pairs when the exponents are read modulo two. The edge value can therefore be obtained directly from the step number plus one by dividing out its largest square factor.
 

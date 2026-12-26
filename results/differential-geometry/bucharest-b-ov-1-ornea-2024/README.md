@@ -2,7 +2,7 @@
 
 ## The three Hermitian classes, including the surface exception
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 Three conditions on Hermitian metrics impose different restrictions on a complex manifold. The report examines which conditions can hold on the same manifold, even for different metrics. Complex surfaces give an exception that changes the answer when no dimension restriction is imposed.
 

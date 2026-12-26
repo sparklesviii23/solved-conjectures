@@ -2,7 +2,7 @@
 
 ## Partition numbers separated from all powers at once
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The partition number counts ways to write an integer as a sum without regard to order. For any fixed distance, many partition numbers stay farther than that distance from every perfect power at once. This leaves open whether close encounters with a fixed power occur only finitely often.
 

@@ -2,7 +2,7 @@
 
 ## Leaf density in the numerical semigroup tree
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+**Pomirleanu Vlad-Andrei** · **Result from the literature**
 
 Each branch of the numerical semigroup tree records a permissible deletion. A leaf is a semigroup from which no such deletion is possible. Applying O’Dorney’s counting theorem shows that the fraction of leaves approaches about 38.2 percent as the number of gaps grows.
 

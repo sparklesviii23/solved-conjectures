@@ -2,18 +2,30 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 540 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report) · Proposed counterexample
 
-**Abstract.** Two measures of the complexity of a monomial ideal need not occur in the predicted order. A squarefree construction has projective dimension two and Stanley projective dimension three. A separate example addresses the proposed comparison of depths, with finite checks for the combinatorial data.
+## Abstract
 
-## Claim
+A squarefree ideal in seventy variables has projective dimension two and Stanley projective dimension three in the proposed construction. Its associated complex is $2$-Leray. Face counts, boundary ranks and links give finite checks on the construction. A second example addresses the comparison of depths. Together the examples contradict parts (1) and (3) of the stated lattice conjecture.
+
+## Introduction
+
+### The problem
+
+Two measures of the complexity of a monomial ideal need not occur in the predicted order. A squarefree construction has projective dimension two and Stanley projective dimension three. A separate example addresses the proposed comparison of depths, with finite checks for the combinatorial data.
+
+### Method
+
+A bound on projective dimension can be checked by homology of induced subcomplexes. Stanley projective dimension is constrained by disjoint interval partitions. The construction makes the homology bound hold while obstructing the required partitions.
+
+## Statement
 
 [Ichim, Katthän and Moyano-Fernández, Conjecture 6.2](https://arxiv.org/pdf/1405.3602#page=22) asks for three inequalities for every finite atomistic lattice, using projective and Stanley projective dimensions of the ideal and quotient. The two requested parts, (1) and (3), are both false. For (1) the new construction below gives a squarefree ideal with
 \[
            \operatorname{pdim} I=2,\qquad
            \operatorname{spdim} I=3
 \]
-over **every** field. Equivalently, its depth is 68 and its Stanley depth is 67 in 70 variables. For (3) The report gives an independent verification of the ten-variable example from the [prior investigation](background-540-research.md). Part (2) was disproved by [Duval, Goeckner, Klivans and Martin](https://arxiv.org/abs/1504.04279). Their Remark 3.6 inspired the six-color complex here.
+over **every** field. Equivalently, its depth is 68 and its Stanley depth is 67 in 70 variables. For (3) this paper gives an independent verification of the ten-variable example from the [prior investigation](background-540-research.md). Part (2) was disproved by [Duval, Goeckner, Klivans and Martin](https://arxiv.org/abs/1504.04279). Their Remark 3.6 inspired the six-color complex here.
 
 The counterexample to (1) uses a family of copies with different sets of shared vertices. This is important because the relative example in that remark does not have the induced subcomplex needed for ordinary gluing. A direct intersection calculation keeps all induced homology in degrees below two, while the number of copies exceeds the supply of shared faces required by an interval partition.
 
@@ -112,8 +124,10 @@ Run `python3 -I check.py` in this directory. The [script](check.py) verifies the
 
 The naive gluing of the relative complex along all of its excluded faces has no induced-subcomplex justification. The three independently varying labels avoid that obstacle by ensuring that every actual intersection is a union of the specified simplices. The new example requires no SAT result or conjecture about relative complexes. A natural further test is to lower the vertex count by optimizing the overlap pattern.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1405.3602) · [Problem statement](../problem.md) · [Earlier material](../result.md)
+Bogdan Ichim, Lukas Katthän, Julio José Moyano-Fernández, *Stanley depth and the lcm-lattice* (2014), [arXiv:1405.3602](https://arxiv.org/abs/1405.3602).
+
+[Problem statement](../problem.md) · [Earlier material](../result.md)
 
 [check.log](check.log) · [check.py](check.py) · [j334_Q7.txt](j334_Q7.txt)

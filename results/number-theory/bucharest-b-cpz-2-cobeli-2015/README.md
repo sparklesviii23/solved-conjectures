@@ -2,7 +2,7 @@
 
 ## A uniform drop in the Z-game exponent triangle
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 In the Z-game, two neighboring numbers are combined by cancelling their shared prime factors. Tracking one prime at a time turns the rule into absolute differences of exponents. A uniform bound on how quickly large exponents disappear explains why no square of a prime survives at the left edge.
 

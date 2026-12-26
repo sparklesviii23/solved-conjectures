@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 500 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/report) · Proposed proof
 
-**Abstract.** The Stanley depth of a monomial ideal measures how many variables can remain free in each piece of a decomposition. A circular marking rule partitions the monomials in every power of the homogeneous maximal ideal. The proposed formula is the number of variables divided by one more than the power, rounded up.
+## Abstract
 
-## Question and argument
+Let $\mathfrak m$ be the homogeneous maximal ideal in a polynomial ring in $n$ variables. For $k\geq1$ the proposed formula is $\operatorname{sdepth}(\mathfrak m^k)=\lceil n/(k+1)\rceil$. A circular marking rule partitions a family of hitting sets. The corresponding Stanley spaces give the required lower bound. Counting monomials in consecutive degrees gives the opposite inequality.
+
+## Introduction
+
+### The problem
+
+The Stanley depth of a monomial ideal measures how many variables can remain free in each piece of a decomposition. A circular marking rule partitions the monomials in every power of the homogeneous maximal ideal. The proposed formula is the number of variables divided by one more than the power, rounded up.
+
+### Method
+
+A Stanley space permits arbitrary multiplication by the variables in a designated subset. To attain the depth bound, these subsets must be large throughout a disjoint decomposition. The cyclic marking rule supplies a unique assignment of monomials to the spaces.
+
+## Statement of the problem
 
 For every field $K$ and $n,k\ge1$, with $\mathfrak m=(x_1,\ldots,x_n)$,
 \[
@@ -58,12 +70,14 @@ Otherwise take the intersection of all valid cuts. Its size is $1\bmod w$ and ne
 
 For each $u$ apply §1 on $G(u)$. Each interval $[T,U]$ yields the Stanley space $x^u(\prod_{i\in T}x_i)K[x_i:i\in U]$, exactly the required support range. Its dimension is at least $d$. Only finitely many $u$ occur. This finishes the lower bound.
 
-Source: [ALGEBRA-2](https://arxiv.org/abs/0808.2657). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [ALGEBRA-2](https://arxiv.org/abs/0808.2657). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-2-cimpoeas-2008/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
 **Finite check.** Run `python3 -I check.py` here for [the auxiliary check](check.log) of all 891,126 nonempty subsets in the 34 parameter pairs with cycle size at most 17. This tests the interval construction. The proof above handles unrestricted sizes.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0808.2657) · [Problem statement](../problem.md) · [Earlier material](../result.md)
+Mircea Cimpoeaş, *Some remarks on the Stanley depth for multigraded modules* (2008), [arXiv:0808.2657](https://arxiv.org/abs/0808.2657).
+
+[Problem statement](../problem.md) · [Earlier material](../result.md)
 
 [check.log](check.log) · [check.py](check.py)

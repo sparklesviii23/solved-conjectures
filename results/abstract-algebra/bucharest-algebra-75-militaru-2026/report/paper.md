@@ -2,15 +2,27 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 405 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-algebra-75-militaru-2026/report) · Proposed proof
 
-**Abstract.** How few points can carry a braid equation whose symmetries form a prescribed finite group? An explicit construction bounds the search, and a finite test finds a smallest example. For the alternating group on five letters the proposed minimum is twelve points.
+## Abstract
+
+For a finite group $G$, let $\nu(G)$ be the least cardinality of a nonempty set admitting a solution of the braid equation with full automorphism group $G$. No bijectivity condition is imposed. A uniform construction makes the minimization finite. Subgroup and partition data give a test at each size and recover a realizing map. The calculation for the alternating group of degree five gives $\nu(A_5)=12$.
+
+## Introduction
+
+### The problem
+
+How few points can carry a braid equation whose symmetries form a prescribed finite group? An explicit construction bounds the search, and a finite test finds a smallest example. For the alternating group on five letters the proposed minimum is twelve points.
+
+### Method
+
+Invariance under the prescribed group still allows extra symmetries. The test for each candidate table must exclude every proper enlargement of the group action.
 
 ## Scope
 
 [Militaru, Remark 3.4, p. 9](https://arxiv.org/pdf/2611.03380#page=9) asks how to find, for a given finite group $G$, the smallest set carrying a solution of $R_{12}R_{23}R_{12}=R_{23}R_{12}R_{23}$ whose full automorphism group is isomorphic to $G$. No bijectivity, rack or nondegeneracy condition is imposed. Write $\nu(G)$ for the minimum nonempty size. Below is a finite formula from the group table, a general algorithm returning a witness, and the calculation $\nu(A_5)=12$. The formula is exact but potentially expensive. It does not assert that a short expression in familiar group invariants or a polynomial-time algorithm exists.
 
-## A small universal cutoff
+## A uniform upper bound
 
 Let $m=|G|>1$ and choose distinct nonidentity generators $s_1,\ldots,s_d$. Put
 \[
@@ -72,8 +84,10 @@ For the first four lists, with every allowable number of singleton orbits, the c
 
 Run `python3 a5.py` and compare [a5.log](a5.log). The check is finite and uses only permutation tables. The failure of the faithful-degree guess is particularly visible here, with $\mu(A_5)=5$. Further work could reduce the subgroup-lattice count to tractable structural expressions on larger simple families. The general formula above resolves the finite construction problem without claiming such a simplification.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2611.03380) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+G. Militaru, *Centralizers of maps as automorphism groups of Yang–Baxter solutions* (2026), [arXiv:2611.03380](https://arxiv.org/abs/2611.03380).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [a5.log](a5.log) · [a5.py](a5.py) · [minimum.log](minimum.log) · [minimum.py](minimum.py)

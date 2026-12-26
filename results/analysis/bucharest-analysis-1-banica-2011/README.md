@@ -2,7 +2,7 @@
 
 ## Dispersion on finite metric graphs with general local couplings
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Waves can disperse along a network even when its finite core contains cycles. The analysis separates waves trapped in the core from those that escape along the leads. A condition on the vertex couplings and edge phases gives a proposed test for decay.
 

@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={An all-characteristic criterion for equivalence of representation categories},pdfsubject={Bucharest research questions, report 401}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 401}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{3.8pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={An all-characteristic criterion for equivalence of representation categories},pdfsubject={Bucharest problem 401}}
+\title{An all-characteristic criterion for equivalence of representation categories}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/report}{Bucharest problem 401, source files and supporting material}. Criterion and reduction.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 401\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright An all-characteristic criterion for equivalence of representation categories\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Criterion and reduction}\par
-\vspace{3pt}
-\textbf{Abstract.} Two groups can have equivalent representation categories even when their multiplication tables look different. The proposed test asks whether a suitable part of a matrix algebra recovers the second group algebra. It works in arbitrary characteristic and specifies which structure the equivalence preserves.
+\maketitle
+\begin{abstract}
+Let \(E\) be a crossed product and let \(D\) denote the comparison group in the representation problem. A full idempotent in a matrix algebra over \(k[E]\) gives a necessary and sufficient test for \(k\)-linear equivalence of the two categories of left modules. The test allows infinite groups and arbitrary characteristic. The paper distinguishes the fixed subgroup in the source from a direct product and specifies the effect of this choice on the test.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+Two groups can have equivalent representation categories even when their multiplication tables look different. The proposed test asks whether a suitable part of a matrix algebra recovers the second group algebra. It works in arbitrary characteristic and specifies which structure the equivalence preserves.
+
+\subsection{Method}
+An equivalence transports a compact projective generator to another such generator. Writing it as a summand of a finite free module gives an idempotent. Fullness tests generation and the corner records the endomorphisms.
+
+\section{The full-corner criterion}\label{the-full-corner-criterion}
 
 The source\textquotesingle s Problem 3 compares \(E=H\#_\alpha^f G\) with \(D=H^G=\{h:\alpha_x(h)=h\ \forall x\in G\}\). This follows from the preceding definition and the superscript on p. 9. Corollary 2.8 uses all left modules over the group algebra of a fixed field \(k\). The argument uses ordinary \(k\)-linear equivalence in that sense. The same test applies to the index\textquotesingle s variant by replacing \(D\) throughout with \(H\times G\).
 
@@ -33,8 +50,13 @@ Indeed \(P=A^{1\times s}e\) is a finitely generated projective left \(A\)-module
 
 When \(A,B\) are finite dimensional, write \(P\) as a sum of indecomposable projectives. Each is a summand of \(A\) by Krull--Schmidt. The summand projections in \(\operatorname{End}_A(P)\) are linearly independent so there are at most \(\dim_k B\) summands. This proves the claimed finite bound. Over a finite field the resulting procedure terminates by enumeration. The test extends the archived semisimple criterion to modular characteristic. It does not assert a tensor equivalence or provide a finite search for arbitrary infinite groups.
 
-Source: \href{https://arxiv.org/abs/0805.4077}{ALGEBRA-5}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
+The original question appears in \href{https://arxiv.org/abs/0805.4077}{ALGEBRA-5}. The prior comparison uses \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/README.md}{the archived write-up} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md}{the ledger}.
 
-\par\smallskip{\small\textbf{Sources and evidence.}}\enspace \href{https://arxiv.org/abs/0805.4077}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/README.md}{Earlier material}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent A. L. Agore, G. Militaru, \emph{Crossed product of groups. Applications} (2008), \href{https://arxiv.org/abs/0805.4077}{arXiv:0805.4077}.
 
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-5-agore-2008/README.md}{Earlier material}
+\end{samepage}
 \end{document}

@@ -2,7 +2,7 @@
 
 ## Filtrability of torsion-free sheaves
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A torsion-free sheaf may fail to be a vector bundle along a singular set. Passing to its reflexive hull makes a filtration available. Intersecting each stage with the original sheaf brings the filtration back while preserving the required ranks.
 

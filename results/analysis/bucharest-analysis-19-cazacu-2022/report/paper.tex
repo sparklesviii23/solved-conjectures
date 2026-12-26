@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Sharp remainder in the magnetic Hardy inequality},pdfsubject={Bucharest research questions, report 409}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 409}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Sharp remainder in the magnetic Hardy inequality},pdfsubject={Bucharest problem 409}}
+\title{Sharp remainder in the magnetic Hardy inequality}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-19-cazacu-2022/report}{Bucharest problem 409, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 409\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Sharp remainder in the magnetic Hardy inequality\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Magnetic Hardy inequalities compare the energy of a function with its concentration near a singularity. The best possible remainder changes at exponent two. It vanishes below two, equals one at two and reduces to a minimization in one real variable above two.
+\maketitle
+\begin{abstract}
+Let \(A\) be a smooth magnetic potential on \(\mathbb R^d\), with \(1<p<d\). The optimal coefficient in the magnetic Hardy remainder is zero for \(p<2\) and one for \(p=2\). For \(p>2\) the proposed expression is the minimum of \(((\rho-1)^p-1+p\rho)/\rho^p\) over \(\rho\geq2\). The proof separates a pointwise convexity estimate from the construction of functions approaching its optimal value.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Answer to Remark 1.1}\label{answer-to-remark-1.1}
+\section{Introduction}
+\subsection{The problem}
+Magnetic Hardy inequalities compare the energy of a function with its concentration near a singularity. The best possible remainder changes at exponent two. It vanishes below two, equals one at two and reduces to a minimization in one real variable above two.
+
+\subsection{Method}
+A pointwise vector inequality gives an admissible coefficient. Sharpness requires a family of functions whose energy quotient approaches that coefficient. This explains why the same scalar optimization works for different fields.
+
+\section{Answer to Remark 1.1}\label{answer-to-remark-1.1}
 
 For every \(d\ge2\), \(1<p<d\) and smooth magnetic potential \(A\) on \(\mathbb R^d\), the optimal coefficient on the right of (1.11) is \[\fitmath{c_*=\begin{cases}
  0&1<p<2,\\
@@ -31,7 +48,7 @@ For every \(d\ge2\), \(1<p<d\) and smooth magnetic potential \(A\) on \(\mathbb 
  \displaystyle\min_{\rho\ge2}\frac{(\rho-1)^p-1+p\rho}{\rho^p}&2<p<d .
  \end{cases}}\] In particular (1.12) is already sharp for every field in Theorem 1.2. No support or flux restriction is needed in the negative result below two. This extends the earlier release, which addressed only a restricted class of fields below two.
 
-\section*{2\quad Proof}\label{proof}
+\section{Proof}\label{proof}
 
 Write \(\gamma=(d-p)/p>0\). Denote by \(Q_A(u)\) the quotient of the left side of (1.11) by the integral multiplying \(c(p)\) on its right. The arguments only need upper test functions in \(C_c^\infty(\mathbb R^d\setminus\{0\})\) because the lower bounds are supplied by Theorem 1.2 and, below two, the diamagnetic and ordinary Hardy inequalities.
 
@@ -44,12 +61,15 @@ Write \(\gamma=(d-p)/p>0\). Denote by \(Q_A(u)\) the quotient of the left side o
 
 \textbf{Matching (1.12).} For \(p>2\) fix \(\rho=(s^2+t^2)^{1/2}>0\). Minimize \((1+\rho^2+2s)^{p/2}-1-ps\) over \(|s|\le \rho\). The derivative is \(p[(1+\rho^2+2s)^{(p-2)/2}-1]\), so the minimum lies at \(s=-\rho^2/2\) for \(\rho\le2\), and at \(s=-\rho\) for \(\rho\ge2\). After division by \(\rho^p\) the first branch is \((p/2)\rho^{2-p}\), minimized at two with value \(f_p(2)\). The second is \(f_p(\rho)\). Its minimum is attained since \(f_p'(2)<0\) and \(f_p(\rho)\to1\) (equivalently the derivative has sign \((\rho-1)^{p-1}+1-(p-1)\rho\), strictly increasing above two and negative at two). The lower bound from (1.12) therefore agrees with the upper tests. For example \(p=4\) gives \(\rho=3\) and \(c_*=1/3\).
 
-\section*{3\quad Source comparison}\label{source-comparison}
+\section{Relation to earlier work}\label{relation-to-earlier-work}
 
 See \href{https://arxiv.org/abs/2201.02482}{the source}, \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-19-cazacu-2022}{the prior entry} and ledger row 409. Review the derivation against the indicated source statements. See \href{https://arxiv.org/pdf/2201.02482}{the source text}.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Cristian Cazacu, David Krejčiřík, Nguyen Lam, Ari Laptev, \emph{Hardy inequalities for magnetic p-Laplacians} (2022), \href{https://arxiv.org/abs/2201.02482}{arXiv:2201.02482}.
 
-\href{https://arxiv.org/abs/2201.02482}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-19-cazacu-2022/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-19-cazacu-2022/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-19-cazacu-2022/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-19-cazacu-2022/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

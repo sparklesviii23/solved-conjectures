@@ -2,7 +2,7 @@
 
 ## Oleinik bounds for the Ignat–Ignat nonlocal convection model
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A nonlocal flow can retain jumps, so a pointwise upper bound on the derivative may fail. A bound on differences between nearby values survives. It separates a term proportional to the distance between the points from an exponentially decaying error.
 

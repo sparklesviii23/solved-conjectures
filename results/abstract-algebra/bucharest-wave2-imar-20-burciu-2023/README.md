@@ -2,7 +2,7 @@
 
 ## Transfer of the formal-codegree-four obstruction to Hopf algebras
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 Conditions on a factorizable Hopf algebra transfer to its category of representations. An obstruction involving formal codegrees therefore excludes four proposed lists of irreducible dimensions. The argument leaves other possibilities for an algebra with few irreducible representations.
 

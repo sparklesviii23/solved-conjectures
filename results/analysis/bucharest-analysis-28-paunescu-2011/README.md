@@ -2,7 +2,7 @@
 
 ## Extremality does not imply ergodicity on the full Loeb space
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+**Pomirleanu Vlad-Andrei** · **Result from the literature**
 
 An extreme representation cannot be decomposed as a nontrivial convex mixture. This rigidity might appear to rule out invariant measurable subsets of intermediate size. An example of Arzhantseva and Păunescu shows why the implication fails on the full Loeb space.
 

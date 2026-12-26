@@ -1,37 +1,58 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A refined lower envelope for the last index},pdfsubject={Bucharest research questions, report 528}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 528}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A refined lower envelope for the last index},pdfsubject={Bucharest problem 528}}
+\title{A refined lower envelope for the last index}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-mot-5-merca-2025/report}{Bucharest problem 528, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 528\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A refined lower envelope for the last index\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} As the allowed distance from a perfect power grows, the last possible nearby partition number should move outward. Inverting the growth estimate for partitions gives a lower bound with a second logarithmic term. A matching upper bound is still missing.
+\maketitle
+\begin{abstract}
+For fixed \(k\geq2\), put \(\alpha=1-1/k\) and \(c=\pi\sqrt{2/3}\). The spacing of successive powers suggests \(M_k(d)\sim(\log d)^2/(\alpha c)^2\) for the last partition index within distance \(d\) of a \(k\)th power. An unconditional estimate gives \(\alpha c\sqrt{M_k(d)}\geq\log d+2\alpha\log\log d-O_k(1)\). The explicit constant in the lower limit is obtained by inversion. The matching upper estimate is conjectural.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+As the allowed distance from a perfect power grows, the last possible nearby partition number should move outward. Inverting the growth estimate for partitions gives a lower bound with a second logarithmic term. A matching upper bound is still missing.
+
+\subsection{Method}
+Below the height where adjacent powers are more than \(2d\) apart, their closed neighborhoods of radius \(d\) cover the entire interval. This gives a deterministic lower bound. Above that height the locations of individual partition numbers inside the gaps become relevant.
+
+\clearpage
+\section{Inversion of the partition estimate}\label{inversion-of-the-partition-estimate}
 
 \href{https://arxiv.org/abs/2501.03754}{Merca, Ono and Tsai, §3} request a conjectural asymptotic for each fixed \(k\ge2\). Retain the archive\textquotesingle s prediction \(M_k(d)\sim(\log d)^2/(\alpha c)^2\), where \(\alpha=1-1/k\), \(c=\pi\sqrt{2/3}\). Its motivation is that at height \(x\) adjacent \(k\)th powers have gap asymptotic to \(kx^\alpha\). Here is a stronger \textbf{unconditional lower estimate}, resolving a logarithmic correction on the lower side: \[\fitmath{\liminf_{d\to\infty}\{\alpha c\sqrt{M_k(d)}-\log d-2\alpha\log\log d\}
 \ge \log(2/k)+\alpha\log(4\sqrt3)-2\alpha\log(\alpha c).}\]
 
-Take \(Y=((2d/k)^{1/(k-1)}-1)^k\) for large \(d\). Every integer between 1 and \(Y\) is within \(d\) of a \(k\)th power, since the containing interval between consecutive powers has length at most \(k(Y^{1/k}+1)^{k-1}=2d\). If \(N\) is the last index with \(p(N)\le Y\), then \(M_k(d)\ge N\) and \(\log p(N)=\log Y+o(1)\) since \(p(N+1)/p(N)\to1\). It follows that \(\alpha\log Y=\log d+\log(2/k)+o(1)\). The Hardy--Ramanujan formula gives \(\log N=2\log\log d-2\log(\alpha c)+o(1)\) and \[\fitmath{\alpha c\sqrt N=\alpha\log p(N)+\alpha\log(4\sqrt3)+\alpha\log N+o(1).}\] Substitution proves the bound. The prediction still lacks an upper estimate. Typical spacings alone do not control rare near coincidences. A next test is whether \(\log\Delta_k(n)\ge(\alpha-o(1))\log p(n)\) holds even for \(k=2\).
+Take \(Y=((2d/k)^{1/(k-1)}-1)^k\) for large \(d\). Every integer between 1 and \(Y\) is within \(d\) of a \(k\)th power, since the containing interval between consecutive powers has length at most \(k(Y^{1/k}+1)^{k-1}=2d\). If \(N\) is the last index with \(p(N)\le Y\), then \(M_k(d)\ge N\) and \(\log p(N)=\log Y+o(1)\) since \(p(N+1)/p(N)\to1\). It follows that \(\alpha\log Y=\log d+\log(2/k)+o(1)\). The Hardy--Ramanujan formula gives \(\log N=2\log\log d-2\log(\alpha c)+o(1)\) and \[\fitmath{\alpha c\sqrt N=\alpha\log p(N)+\alpha\log(4\sqrt3)+\alpha\log N+o(1).}\] Substitution proves the bound. The prediction still lacks an upper estimate. Typical spacings alone do not control rare near coincidences. A further problem is whether \(\log\Delta_k(n)\ge(\alpha-o(1))\log p(n)\) holds even for \(k=2\).
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mircea Merca, Ken Ono, Wei-Lun Tsai, \emph{Do perfect powers repel partition numbers?} (2025), \href{https://arxiv.org/abs/2501.03754}{arXiv:2501.03754}.
 
-\href{https://arxiv.org/abs/2501.03754}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-5-merca-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-5-merca-2025/answer.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-5-merca-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-mot-5-merca-2025/answer.md}{Earlier material}
+\end{samepage}
 \end{document}

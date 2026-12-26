@@ -2,7 +2,7 @@
 
 ## A non-Stein open subset over a smooth Stein curve
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A complex space can have Stein neighborhoods above every point of a smooth Stein curve and still fail to be Stein globally. A construction using a cusp separates the local condition from the global conclusion and specifies the notion of local Steinness involved.
 

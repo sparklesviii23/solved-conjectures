@@ -2,7 +2,7 @@
 
 ## Complex parallelizable manifolds and strict LCK
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A global holomorphic frame gives a compact complex manifold a balanced metric. A result on the incompatibility of balanced and strictly locally conformally Kähler metrics then rules out the proposed geometry. The report states the dimension and strictness assumptions explicitly.
 

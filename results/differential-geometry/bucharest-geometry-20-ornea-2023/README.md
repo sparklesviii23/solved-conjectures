@@ -2,7 +2,7 @@
 
 ## Kodaira dimension in a smooth real family of compact Vaisman manifolds
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Kodaira dimension measures the growth of spaces of canonical forms. The proposed argument shows why it stays constant in a smooth real family of compact Vaisman manifolds even when the metrics are chosen separately. It makes explicit where a recent theorem on logarithmic plurigenera is needed.
 

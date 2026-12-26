@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 534 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-15-bonciocat-2020/report) · Partial result
 
-**Abstract.** In a Diophantine quadruple, multiplying any two entries and adding a fixed number must give a square. An identity rules out the usual regular fourth entries for every nonsquare parameter. A separate exact search treats other extensions of bounded triples without putting a size limit on the fourth entry. The general conjecture remains open.
+## Abstract
 
-## Question and argument
+A $D(n)$-set consists of distinct positive integers for which each pair product plus $n$ is a square. An identity excludes the two regular fourth entries for every nonsquare integer $n$. For $n\in\{-3,3,5,8,20\}$ a separate calculation excludes unrestricted fourth entries for 2,711 admissible non-Euler triples with largest member at most $10^9$. The proof combines descent, continued fractions, a logarithmic bound and a sieve on Pell indices. The unrestricted quadruple problem remains open.
 
-[Bonciocat, Cipu and Mignotte, introduction](https://arxiv.org/abs/2010.09200). A $D(n)$ set has distinct positive integer elements with every pairwise product plus $n$ a square. The source settles $-1,-4$. The archive reduces 12 to 3. The unrestricted cases $-3,3,5,8,20$ remain.
+## Introduction
+
+### The problem
+
+In a Diophantine quadruple, multiplying any two entries and adding a fixed number must give a square. An identity rules out the usual regular fourth entries for every nonsquare parameter. A separate exact search treats other extensions of bounded triples without putting a size limit on the fourth entry. The general conjecture remains open.
+
+### Method
+
+A bound on the largest member of the initial triple gives a finite list of Pell equations. It does not bound the fourth member. A logarithmic estimate bounds the index in each orbit, and modular tests discard entire residue classes of indices.
+
+## Statement of the problem
+
+[Bonciocat, Cipu and Mignotte, introduction](https://arxiv.org/abs/2010.09200). A $D(n)$ set has distinct positive integer elements with every pairwise product plus $n$ a square. The source settles $-1,-4$. The earlier reduction takes 12 to 3. The unrestricted cases $-3,3,5,8,20$ remain.
 
 The archived computational search tested regular extensions up to a size cutoff. In fact **no triple of any size admits either regular extension** when $n$ is any of $-4,-3,-1,3,5,8,12,20$. More generally this holds for every nonzero integer $n$ that is not a square.
 
@@ -97,7 +109,7 @@ The sieve starts with every orbit modulo one. On increasing the index modulus fr
 \]
 is a nonsquare modulo $p$. This expression equals $cd+n$. The last modulus exceeds the index bound. Any remaining residue below the bound is the only possible index in its class. The program tests indices up to 100 directly, and reports any larger one below the bound as inconclusive. The [completed log](nonregular.log) has no inconclusive cases.
 
-Run the following commands in the report directory with a C++17 compiler supporting 128-bit integers and Python 3 with assertions enabled.
+Run the following commands in the directory containing the source files with a C++17 compiler supporting 128-bit integers and Python 3 with assertions enabled.
 
 ~~~sh
 c++ -O3 -std=c++17 generate.cpp -o generate
@@ -110,9 +122,10 @@ python3 -B verify.py T
 
 Only triples marked T enter this certificate. Keeping additional Euler triples in the generated files does not change the calculation. The outstanding problem is to rule out unrestricted triples that escape these bounds.
 
+## References and supporting material
 
-## Sources and evidence
+Nicolae Ciprian Bonciocat, Mihai Cipu, Maurice Mignotte, *There is no Diophantine $D(-1)$--quadruple* (2020), [arXiv:2010.09200](https://arxiv.org/abs/2010.09200).
 
-[Original question](https://arxiv.org/abs/2010.09200) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+[Problem statement](../problem.md) · [Earlier material](../answer.md)
 
 [generate.cpp](generate.cpp) · [nonregular.log](nonregular.log) · [pell.py](pell.py) · [sieve.py](sieve.py) · [verify.py](verify.py)

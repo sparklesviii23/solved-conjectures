@@ -2,7 +2,7 @@
 
 ## Lower bound on the stabilization exponent
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 As the exponent grows, the last partition number near a power is predicted to stabilize. The spacing of consecutive partition numbers forces any stabilization threshold to exceed a basic logarithmic estimate by a further logarithmic correction. Existence of the threshold remains open.
 

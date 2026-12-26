@@ -1,40 +1,57 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A non-Stein open subset over a smooth Stein curve},pdfsubject={Bucharest research questions, report 422}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 422}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A non-Stein open subset over a smooth Stein curve},pdfsubject={Bucharest problem 422}}
+\title{A non-Stein open subset over a smooth Stein curve}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-5-coltoiu-2009/report}{Bucharest problem 422, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 422\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A non-Stein open subset over a smooth Stein curve\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} A complex space can have Stein neighborhoods above every point of a smooth Stein curve and still fail to be Stein globally. A construction using a cusp separates the local condition from the global conclusion and specifies the notion of local Steinness involved.
+\maketitle
+\begin{abstract}
+The local Stein condition for the projection of an open set \(W\subset M\times Y\) need not imply that \(W\) is Stein. The construction takes \(Y=\mathbb C^*\) and a smooth projective threefold \(M\). A suspension over the punctured curve gives the local models. An embedding into the product retains the global obstruction to Steinness and gives a surjective projection.
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+A complex space can have Stein neighborhoods above every point of a smooth Stein curve and still fail to be Stein globally. A construction using a cusp separates the local condition from the global conclusion and specifies the notion of local Steinness involved.
 
-\textbf{Goal.} \href{https://arxiv.org/abs/0905.2343}{Colţoiu, Question B} asks whether \(W\subset M\times Y\) open is Stein if \(M\) is smooth projective, \(Y\) Stein, and every \(y\) has a neighborhood with Stein inverse image. Here \(Y=\mathbb C^*\), \(M\) is a smooth projective threefold and the map is surjective. The earlier product argument used a singular fourfold as base.
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+The local models are glued by monodromy around the puncture. Small simply connected pieces of the base do not detect this gluing. The global holomorphic functions retain the restriction imposed by the monodromy.
 
-\section{1\quad A punctured cusp and a suspension}\label{a-punctured-cusp-and-a-suspension}
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
+
+\textbf{Problem.} \href{https://arxiv.org/abs/0905.2343}{Colţoiu, Question B} asks whether \(W\subset M\times Y\) open is Stein if \(M\) is smooth projective, \(Y\) Stein, and every \(y\) has a neighborhood with Stein inverse image. Here \(Y=\mathbb C^*\), \(M\) is a smooth projective threefold and the map is surjective. The earlier product argument used a singular fourfold as base.
+
+\section{A punctured cusp and a suspension}\label{a-punctured-cusp-and-a-suspension}
 
 Take the Hilbert modular surface for \(\mathrm{PSL}_2(\mathcal O_K)\) with \(K=\mathbb Q(\sqrt 2)\) and its normal projective Baily--Borel compactification \(X\). Write \(\Lambda\subset\mathbb R^2\) for the image of \(\mathcal O_K\) under both embeddings and \(A=\operatorname{diag}(\lambda,\lambda^{-1})\), \(\lambda=(1+\sqrt2)^2\). At the infinity cusp \(p\) a basis of punctured neighborhoods is \[\fitmath{V_c^*=T_c/(\Lambda\rtimes\langle A\rangle),\qquad
  T_c=\{u\in\mathbb H^2:y_1y_2>c,\ y_j=\Im u_j\},\quad c\gg1.}\] Here \(\Lambda\) acts by real translations and \(A\) preserves it. This is the standard cusp description \href{https://hirzebruch.mpim-bonn.mpg.de/id/eprint/103/1/48_Hilbert\%20modular\%20group.pdf}{Hirzebruch, §1, especially (4)}. Indeed the upper triangular stabilizer acts by translations and squares of units. A matrix with nonzero lower left entry \(a\) sends height \(h=y_1y_2\) to at most \(1/(|N(a)|^2h)\), so there are no other identifications at height \(>1\). The cusp topology is given by height tending to infinity. The stabilizer acts freely on \(T_c\).
 
 Set \(F_c=T_c/\Lambda\). This is Stein. A real linear change sending \(\Lambda\) to \(\mathbb Z^2\) followed by componentwise exponentiation \(e^{2\pi i u_j}\) identifies it with a logarithmically convex Reinhardt domain in \((\mathbb C^*)^2\), since \(y_2>c/y_1\), \(y_1>0\), is convex. Define \[\fitmath{E_c=(\mathbb C\times F_c)/((s,u)\sim(s+1,Au)),\qquad q([s,u])=e^{2\pi i s}.}\] It is a holomorphic bundle over \(\mathbb C^*\) with Stein fiber \(F_c\). Over \(V_c^*\) it is instead an additive torsor defined by an integral translation cocycle, namely the exponent of \(A\) on the cyclic covering \(F_c\to V_c^*\).
 
-\section{2\quad Open embedding of the suspension in a smooth projective variety}\label{open-embedding-of-the-suspension-in-a-smooth-projective-variety}
+\section{Open embedding of the suspension in a smooth projective variety}\label{open-embedding-of-the-suspension-in-a-smooth-projective-variety}
 
 Let \(f:S\to X\) be a projective resolution that is an isomorphism over the smooth locus with reduced exceptional curve \(C=f^{-1}(p)_{\rm red}\) having simple normal crossings. Choose a small Stein neighborhood \(V\) of \(p\) contained in the original cusp chart with no other singularities. Write \(U=f^{-1}V\). First extend the integer translation class over \(U\). In \[\fitmath{H^1(U,\mathbb Z)\to H^1(U\setminus C,\mathbb Z)
  \to H^2_C(U,\mathbb Z)\to H^2(U,\mathbb Z)}\] the last arrow is injective. Indeed duality with supports identifies its domain with \(H_2(C,\mathbb Z)\), free on the irreducible components. Pairing their images with those same curves gives the negative definite exceptional intersection matrix (Mumford\textquotesingle s negativity theorem for resolutions of normal surfaces). Thus the restricted class lifts. Map it by \(\mathbb Z\hookrightarrow\mathcal O_U\) to a class \(\xi\in H^1(U,\mathcal O_U)\). Restriction to \(U\setminus C\) recovers precisely the additive torsor, choosing the sign of the class to agree with the displayed action.
@@ -43,19 +60,22 @@ For a very ample line bundle \(H\) on \(X\) trivialized on \(V\) after shrinking
 
 Lift \(\xi\) to a global extension \(0\to L\to B\to\mathcal O_S\to0\). The inverse image of the section \(1\) in \(B\) is a torsor open in \(M=\mathbb P_{\rm lines}(B)\), the complement of \(\mathbb P_{\rm lines}(L)\), with the prescribed translation class. This \(M\) is smooth projective by GAGA. Increase \(c\) so \(V_c^*\subset V\setminus\{p\}\). Restricting the torsor proves \(E_c\hookrightarrow M\) as an \textbf{open} subset.
 
-\section{3\quad Non-Steinness survives restriction to high cusp height}\label{non-steinness-survives-restriction-to-high-cusp-height}
+\section{Non-Steinness survives restriction to high cusp height}\label{non-steinness-survives-restriction-to-high-cusp-height}
 
 Adapt the disks of \href{https://arxiv.org/abs/2611.10807}{Kusakabe--Ohsawa, Proposition 6.4} (local text pp. 21--22). Put \(\mu=\log\lambda\), choose \(b>\sqrt c\), and for \(1<R\le2\) set \[\fitmath{s_R(\zeta)=\mu^{-1}\log\frac{R+\zeta}{R-\zeta}.}\] Choose holomorphic \(u_{1,R},u_{2,R}\) on the disk, continuous up to its boundary, with imaginary boundary data \(b e^{\pm\mu\Re s_R}\) respectively, and real parts zero at the center. These exist by harmonic extension and harmonic conjugation for smooth data. By Cauchy--Schwarz for every interior harmonic measure the product of their imaginary parts is at least \(b^2\), so the disks lie in \(E_c\). All boundaries lie in a fixed compact subset. In fact reduce \(\Re s\) to \([0,1]\) by the deck action, preserving \(y_j=b e^{\pm\mu\Re s}\). The imaginary part of \(s\) is bounded by \(\pi/(2\mu)\) and real parts of \(u\) reduce to a compact lattice parallelogram. At the centers both imaginary parts are \[\fitmath{\frac b{2\pi}\int_0^{2\pi}\left|\frac{R+e^{it}}{R-e^{it}}\right|\,dt\to\infty}\] by symmetry under \(t\mapsto t+\pi\) and Fatou\textquotesingle s lemma at \(t=0\). Thus the continuous invariant \(y_1y_2\) tends to infinity at the centers. They escape every compact subset while lying in the holomorphic hull of the fixed compact set by the maximum principle. Hence \(E_c\) is not Stein.
 
-\section{4\quad The open subset in the product}\label{the-open-subset-in-the-product}
+\section{The open subset in the product}\label{the-open-subset-in-the-product}
 
 For \(\Delta=\{|v|<1/4\}\) use the open embedding \[\fitmath{E_c\times\Delta\longrightarrow M\times\mathbb C^*,\qquad
  (e,v)\mapsto(e,q(e)e^{2\pi i v}).}\] It is injective and locally biholomorphic. Its image \(W\) contains a closed copy of \(E_c\) at \(v=0\), so is not Stein. Over a simply connected small disk \(D\subset\mathbb C^*\) write \(t=e^{2\pi i\ell(t)}\). Every point above \(t\) has a unique representative with \(s=\ell(t)-v\). This identifies the inverse image with \(D\times\Delta\times F_c\), Stein. All hypotheses hold, including a smooth base of dimension one.
 
 \textbf{Audit trail.} The extra steps beyond the local example in the ledger are the integral lift across the exceptional curve, globalization after twisting, and the height check on the disks. Merely embedding the suspension as a closed submanifold of some ambient space would not suffice. The example uses fiber ambient dimension three and says nothing about dimension two.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Mihnea Colţoiu, \emph{The Levi problem on Stein spaces with singularities. A survey} (2009), \href{https://arxiv.org/abs/0905.2343}{arXiv:0905.2343}.
 
-\href{https://arxiv.org/abs/0905.2343}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-5-coltoiu-2009/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-5-coltoiu-2009/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-5-coltoiu-2009/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-geometry-5-coltoiu-2009/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

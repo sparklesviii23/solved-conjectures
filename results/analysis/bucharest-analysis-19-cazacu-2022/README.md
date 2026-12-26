@@ -2,7 +2,7 @@
 
 ## Sharp remainder in the magnetic Hardy inequality
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Magnetic Hardy inequalities compare the energy of a function with its concentration near a singularity. The best possible remainder changes at exponent two. It vanishes below two, equals one at two and reduces to a minimization in one real variable above two.
 

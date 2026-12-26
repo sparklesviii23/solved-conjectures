@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 425 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-13-gica-2024/report) · Proposed proof
 
-**Abstract.** Every integer above 163 can be split into two positive summands whose product has an even number of prime factors counted with multiplicity, all smaller than one quarter of the original integer. The argument combines a finite check with a reduction to small fractions and the class-number-one theorem.
+## Abstract
 
-## Question and argument
+For every integer $n>163$ the proposed decomposition $n=a+b$ has $a,b>0$, an even number of prime factors of $ab$ counted with multiplicity, and no prime divisor of $ab$ as large as $n/4$. The proof separates a finite initial range from the argument for large integers. Short representatives of residue classes and the class-number-one theorem control the latter range. The finite calculation also checks the endpoint $163$.
+
+## Introduction
+
+### The problem
+
+Every integer above 163 can be split into two positive summands whose product has an even number of prime factors counted with multiplicity, all smaller than one quarter of the original integer. The argument combines a finite check with a reduction to small fractions and the class-number-one theorem.
+
+### Method
+
+Replacing the number of prime factors by its parity sign gives a multiplicative function. The absence of a suitable split imposes relations on these signs. The size restriction on prime factors limits the representatives that may be used.
+
+## Statement of the problem
 
 For every integer $n>163$ there exist $a,b>0$ with $a+b=n$, $\Omega(ab)$ even, and every prime divisor of $ab$ strictly less than $n/4$. Here $\Omega$ counts prime factors with multiplicity. The argument uses the [source's Theorem 1.2](https://arxiv.org/abs/2401.10930) for composite reduction, and the classical imaginary quadratic class-number-one theorem for the last step. This argument therefore cannot serve as an independent proof of the latter theorem.
 
@@ -58,8 +70,10 @@ The odd multiplicative function $F$ on the cyclic group $\mathbb F_p^\times$ mus
 
 Run `python3 -I check.py` here. [check.log](check.log) also records checks of the neighboring-fraction inequalities. Earlier diagonal form coverings leave a residual set of primes. Here the bounded fractions allow the missing character law at three to be obtained without such a covering. A next audit should independently check that every use of a complementary pair respects the strict factor cutoff.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2401.10930) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Alexandru Gica, *Class numbers, Ono invariants and some interesting primes* (2024), [arXiv:2401.10930](https://arxiv.org/abs/2401.10930).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py)

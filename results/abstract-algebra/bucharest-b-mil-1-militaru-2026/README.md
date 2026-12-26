@@ -2,7 +2,7 @@
 
 ## Natural extensions on a disjoint union of Yang–Baxter solutions
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Two separate solutions of the Yang–Baxter equation specify what happens when both inputs come from the same set. A rule for mixed pairs extends the solutions to the union. Checking the possible locations of three inputs verifies compatibility with the quantum form of the equation.
 

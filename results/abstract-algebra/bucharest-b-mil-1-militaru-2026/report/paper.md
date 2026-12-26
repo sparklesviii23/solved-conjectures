@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 417 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-b-mil-1-militaru-2026/report) · Proposed proof
 
-**Abstract.** Two separate solutions of the Yang–Baxter equation specify what happens when both inputs come from the same set. A rule for mixed pairs extends the solutions to the union. Checking the possible locations of three inputs verifies compatibility with the quantum form of the equation.
+## Abstract
 
-## Question and argument
+Suppose that each set in a disjoint family carries a solution of the quantum Yang–Baxter equation. On a pair from one component the extension uses the given map. On a pair from different components it acts as the identity. The equation reduces to the original component equation or to a single nontrivial operation according to the component labels of the three inputs. The choice of mixed operation depends on the convention for the equation.
 
-Problem 1 uses the quantum equation $R_{12}R_{13}R_{23}=R_{23}R_{13}R_{12}$, equation (0.1) in the source. It asks for a natural extension of arbitrary prescribed $R_i$ on $X_i^2$ to the disjoint union. The archive described a braid flip. In the source convention the mixed-block default is the **identity**.
+## Introduction
+
+### The problem
+
+Two separate solutions of the Yang–Baxter equation specify what happens when both inputs come from the same set. A rule for mixed pairs extends the solutions to the union. Checking the possible locations of three inputs verifies compatibility with the quantum form of the equation.
+
+### Method
+
+With three different labels every pair operation is mixed. With two labels there is a single same-component pair. Only three identical labels require the original Yang–Baxter equation on a component.
+
+## Extension on mixed pairs
+
+Problem 1 uses the quantum equation $R_{12}R_{13}R_{23}=R_{23}R_{13}R_{12}$, equation (0.1) in the source. It asks for a natural extension of arbitrary prescribed $R_i$ on $X_i^2$ to the disjoint union. The earlier construction used a braid flip. In the source convention the mixed-block default is the **identity**.
 
 Here is a family containing that canonical choice. For every $i\ne j$ choose endomorphisms $a_{ij}$ of $(X_i,R_i)$ and $b_{ij}$ of $(X_j,R_j)$. Require all chosen maps acting on any one block to commute, and require
 \[
@@ -20,8 +32,10 @@ On three distinct blocks the three pair operations commute coordinatewise. On on
 
 The canonical choice is functorial under blockwise morphisms with an injective map of block indices and remains bijective if every $R_i$ is bijective. A map that merges two blocks need not preserve a mixed identity. Bi-connectedness is impossible for any extension of a nontrivial partition since by definition the prescribed blocks themselves are closed on their squares.
 
-Source: [B-MIL-1](https://arxiv.org/abs/2610.30845). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-1-militaru-2026/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [B-MIL-1](https://arxiv.org/abs/2610.30845). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-1-militaru-2026/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2610.30845) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Gigel Militaru, *Bipartite solutions of the set-theoretic Yang--Baxer equation* (2026), [arXiv:2610.30845](https://arxiv.org/abs/2610.30845).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 415 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/report) · Proposed proof
 
-**Abstract.** At a power-of-two step in the Z-game, almost all starting entries cancel in pairs when the exponents are read modulo two. The edge value can therefore be obtained directly from the step number plus one by dividing out its largest square factor.
+## Abstract
 
-## Question and argument
+Let $W(m)$ be the western entry of the Z-game in row $m$, with the initial row numbered one. For $m=2^g+1$, $g\geq0$, the formula is $W(m)=m/D$, where $D$ is the greatest square divisor of $m$. Modulo two the difference operator at time $2^g$ has only its two endpoint terms. The squarefree-edge estimate then determines the exact valuation at each prime.
+
+## Introduction
+
+### The problem
+
+At a power-of-two step in the Z-game, almost all starting entries cancel in pairs when the exponents are read modulo two. The edge value can therefore be obtained directly from the step number plus one by dividing out its largest square factor.
+
+### Method
+
+At time $2^g$ the intermediate binomial coefficients vanish modulo two. Hence the ends of the initial interval determine the parity of the answer. Squarefreeness changes this parity calculation into an exact formula.
+
+## Parity and the edge estimate
 
 [Cobeli, Prunescu and Zaharescu, Conjecture 3](https://arxiv.org/abs/1511.04315) holds for every integer \(g\ge0\). In fact if \(D\) is the largest square dividing \(m=2^g+1\), then \(W(m)=m/D\). Thus the operation keeps precisely the primes of *odd* exponent.
 
@@ -22,8 +34,10 @@ More generally, on **every** row, \(W(m)\) is the squarefree kernel obtained by 
 \]
 where \(S(t)\) contains all sums of subsets of the distinct binary powers in \(t\). This follows by the same calculation with the full binary expansion. It also indicates why an analysis restricted to \(2^g+1\) does not by itself answer all of Sloane's completeness question.
 
-Parity alone would leave arbitrary extra square factors. The extra estimate in 414 is essential. Run `python3 -B ../414/check.py` from this directory and compare [the exact checks](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log). These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
+Parity alone would leave arbitrary extra square factors. The extra estimate in 414 is essential. Run `python3 -B check.py` from the source directory of paper 414 and compare [the exact checks](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/check.log). These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1511.04315) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Cristian Cobeli, Mihai Prunescu, Alexandru Zaharescu, *A growth model based on the arithmetic Z-game* (2015), [arXiv:1511.04315](https://arxiv.org/abs/1511.04315).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

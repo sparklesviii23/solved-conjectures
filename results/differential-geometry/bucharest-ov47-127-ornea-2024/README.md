@@ -2,7 +2,7 @@
 
 ## Transverse Kähler forms obstruct non-Vaisman type
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A transverse Kähler form would supply positive geometry in the directions across the foliation. Restricting such a form to a carefully chosen Hopf surface gives an obstruction. The argument explains how this detects failure of Vaisman type.
 

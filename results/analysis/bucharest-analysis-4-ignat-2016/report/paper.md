@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 481 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-4-ignat-2016/report) · Proposed proof
 
-**Abstract.** A nonlocal flow can retain jumps, so a pointwise upper bound on the derivative may fail. A bound on differences between nearby values survives. It separates a term proportional to the distance between the points from an exponentially decaying error.
+## Abstract
+
+For the nonlocal convection equation of Ignat and Ignat, jumps in the solution rule out a general pointwise upper bound on the spatial derivative. Under the stated kernel and data bounds the proposed replacement controls a spatial increment of length $h$ by $C|h|/(1+t)+C\exp(-ct)$. The estimate separates the contribution of the large-scale profile from the part that retains the initial discontinuity.
+
+## Introduction
+
+### The problem
+
+A nonlocal flow can retain jumps, so a pointwise upper bound on the derivative may fail. A bound on differences between nearby values survives. It separates a term proportional to the distance between the points from an exponentially decaying error.
+
+### Method
+
+A bound proportional to the spatial increment alone would imply continuity at each positive time. The linear part of the evolution retains a decaying copy of the initial data. This accounts for a term independent of the increment.
 
 ## Quantifiers and result
 
@@ -219,6 +231,8 @@ Here the probability law is proportional to the initial step times
 
 A direct replay is to expand the cubic in the first energy, check the change of variables in (6), and then use (7) twice in (8). No division by a kernel, derivative of a kernel, or lower bound for \(K\) on a neighborhood occurs. The two checks most sensitive to rough kernels are the \(L^1\)-approximation in (4) and the high-frequency difference estimate (11), which retains the initial high-frequency term. Dropping that term would contradict the interval-data example. A further test is to take \(G=0\) and a probability kernel supported away from zero. The same proof gives (1) with zero nonlinear forcing. The result concerns the open Oleinik remark, separate from the paper's questions about blow-up outside the comparison regime and extensions to other fluxes.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1609.03800) · [Problem statement](../problem.md) · [Earlier material](../proof.md)
+Liviu I. Ignat, Tatiana I. Ignat, *Long-time behavior for a nonlocal convection diffusion equation* (2016), [arXiv:1609.03800](https://arxiv.org/abs/1609.03800).
+
+[Problem statement](../problem.md) · [Earlier material](../proof.md)

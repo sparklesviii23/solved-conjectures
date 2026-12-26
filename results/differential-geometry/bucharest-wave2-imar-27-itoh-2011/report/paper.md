@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 450 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-wave2-imar-27-itoh-2011/report) · Proposed proof
 
-**Abstract.** A cut locus records where shortest paths from a point cease to minimize distance. A construction realizes a finite connected graph as such a locus on a closed real-analytic surface while preserving each prescribed edge length. The distinction between length along an edge and distance through the surface is essential.
+## Abstract
+
+A finite connected graph with positive edge lengths is considered as a candidate cut locus of a point on a closed real-analytic Riemannian surface. The construction gives the prescribed lengths as arc lengths on the locus. It permits loops, multiple edges and terminal vertices. The proof first builds a smooth neighborhood, then controls the equalities between competing minimizing branches during analytic approximation. Independent changes along the edges correct the lengths.
+
+## Introduction
+
+### The problem
+
+A cut locus records where shortest paths from a point cease to minimize distance. A construction realizes a finite connected graph as such a locus on a closed real-analytic surface while preserving each prescribed edge length. The distinction between length along an edge and distance through the surface is essential.
+
+### Method
+
+At a vertex of the cut locus, several paths have exactly the same minimizing length. An arbitrary approximation can separate these lengths and change the graph. The construction imposes the equalities during approximation and treats the length of each edge as a separate constraint.
 
 ## Exact answers
 
@@ -14,7 +26,7 @@ Bucharest report 450 · 25 December 2026 · Proposed proof
 2. **No** for an unrestricted extension to infinite graphs.
 3. **No** for the literal extension requiring the cut locus itself to be the given graph in closed manifolds of any fixed dimension \(n\ge3\), even if lengths are forgotten.
 
-The report gives details of the analytic construction. The delicate points are stability at a terminal conjugate point, exact ties of all distance branches at vertices of high order, and preservation of the specified lengths. Density of analytic metrics by itself would not suffice.
+This paper gives details of the analytic construction. The delicate points are stability at a terminal conjugate point, exact ties of all distance branches at vertices of high order, and preservation of the specified lengths. Density of analytic metrics by itself would not suffice.
 
 ## 1. A smooth model in a neighborhood of the graph
 
@@ -142,12 +154,14 @@ For (ii), the cut locus of a point in a closed Riemannian manifold is compact, f
 
 For (iii), \(M^n\setminus\{o\}\) deformation retracts onto the cut locus by moving out along minimizing rays to their cut times, fixing the locus. Continuity at the cut follows by compactness of the direction sphere and continuity of cut time. With \(\mathbb F_2\) coefficients the puncture preserves homology below degree \(n\), by excision and the fundamental class mapping isomorphically to the local group in degree \(n\). If a graph were the cut locus and \(n\ge3\), this gives \(H_{n-1}(M)=0\). Poincaré duality forces \(H_1(M)=0\), ruling out even a circle. If the proposed generalization uses arbitrary \((n-1)\)-complexes instead, \(S^{n-1}\) already has the opposite mismatch, first Betti number zero and \((n-1)\)-st Betti number one. Neither negative assertion purports to classify all realizable infinite sets or higher-dimensional spines.
 
-## Replay, failed shortcut and further check
+## Verification of the construction
 
 
 
 The inference from smooth to analytic realization by unconstrained approximation would fail at high valencies. Equations (5) keep every involved branch tied and the edge rectangles separately adjust all lengths. For an independent check of the only singular endpoint, insert (4) at \(r=H-\delta\) in (6) to recover the displayed square, the quartic coefficient \(\eta/4\) and the two independent first mixed derivatives. No genericity assumption on an unspecified smooth strip, or on its conjugate points, enters the proof.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1103.1759) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Jin-ichi Itoh, Costin Vîlcu, *Every graph is a cut locus* (2011), [arXiv:1103.1759](https://arxiv.org/abs/1103.1759).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

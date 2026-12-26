@@ -2,7 +2,7 @@
 
 ## A closed arithmetic formula for the Farey-chain constant
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A lattice count associated with neighboring Farey fractions eventually becomes constant. The proposed formula computes that constant using a fixed number of arithmetic operations, including powers and floors. The price is that the intermediate integers can be very large.
 

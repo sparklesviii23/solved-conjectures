@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The wrapping property for all equal finite defect indices},pdfsubject={Bucharest research questions, report 408}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 408}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{3.8pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The wrapping property for all equal finite defect indices},pdfsubject={Bucharest problem 408}}
+\title{The wrapping property for all equal finite defect indices}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-18-benhida-2010/report}{Bucharest problem 408, source files and supporting material}. Result from the literature.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 408\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright The wrapping property for all equal finite defect indices\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Result from the literature}\par
-\vspace{3pt}
-\textbf{Abstract.} A contraction can be studied by placing it inside a larger unitary operator. The wrapping question asks how closely the numerical ranges of these larger operators surround the original range. A theorem of Bercovici and Timotin gives the answer when the two defect spaces have the same finite dimension.
+\maketitle
+\begin{abstract}
+Let \(T\) be a contraction whose two defect indices are equal and finite. The numerical ranges of its unitary dilations on the prescribed enlarged space form a compact family after closure. The wrapping theorem of Bercovici and Timotin permits separation by supporting half-planes. Compression gives the reverse inclusion. Together these steps identify the intersection with the closed numerical range of \(T\).
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A contraction can be studied by placing it inside a larger unitary operator. The wrapping question asks how closely the numerical ranges of these larger operators surround the original range. A theorem of Bercovici and Timotin gives the answer when the two defect spaces have the same finite dimension.
+
+\subsection{Method}
+Compression places the numerical range inside every larger range. For the reverse inclusion it suffices to exclude one exterior point at a time. A separating line specifies the dilation needed for that point.
+
+\section{Statement of the problem}\label{statement-of-the-problem}
 
 Benhida--Gorkin--Timotin Conjecture 6.1 asks whether for each open half-plane containing \(C=\overline{W(T)}\) there is a unitary \(N\)-dilation with its whole closed numerical range in that half-plane, where both defect dimensions are \(N<\infty\). \href{https://arxiv.org/pdf/1205.2025\#page=4}{Bercovici--Timotin, Theorem 2.4(1)} is the supporting-line result, stronger than the intersection equality in (2) that the earlier ledger cited. The argument below verifies the half-plane orientation directly, including degenerate numerical ranges.
 
-\section*{2\quad Direct proof}\label{direct-proof}
+\section{Direct proof}\label{direct-proof}
 
 Rotate so the half-plane is \(\Re z<b\) and set \(s=\max_{z\in C}\Re z\). If \(s=1\) any unitary dilation suffices. Otherwise choose \(s<c<\min(1,b)\) and \(\lambda\) on the unit circle with \(\Re\lambda=c\). Let \(J:H\to K=H\oplus\mathcal D_T\) be inclusion and \(Vx=(Tx,D_Tx)\), where \(D_T=(I-T^*T)^{1/2}\) and \(\mathcal D_T=\overline{\mathrm{ran}\,D_T}\). This \(V\) is isometric. The operator \(\lambda I-T\) is invertible since it and its adjoint are bounded below by \(c-s\) using their real parts. Thus \(\mathrm{ran}(V-\lambda J)\) is the graph of a bounded map from \(H\) to \(\mathcal D_T\). Its orthogonal complement \(M\) has dimension \(N\) and the projection \(M\to\mathcal D_T\) is bijective (the complement of the graph of \(B\) consists of \((-B^*y,y)\)).
 
@@ -35,10 +52,15 @@ Define \(U(Jx+m)=Vx+\lambda m\) for \(m\in M\). The domain sum is direct and all
 
 The unitary dilations form a compact family since the off-diagonal column and row factor through the fixed finite defect spaces by the unitary identities, and the remaining corner acts on \(\mathbb C^N\). This is a closed bounded subset of a finite-dimensional affine space. The closed numerical range varies continuously in Hausdorff distance by the norm bound. Compression and separation now give the stated intersection equality.
 
-\section*{3\quad Source comparison}\label{source-comparison}
+\section{Relation to earlier work}\label{relation-to-earlier-work}
 
 See \href{https://arxiv.org/abs/1009.2249}{the source}, \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-18-benhida-2010}{the prior entry} and ledger row 408. Review the derivation against the indicated source statements. See \href{https://arxiv.org/pdf/1009.2249}{the source text}.
 
-\par\smallskip{\small\textbf{Sources and evidence.}}\enspace \href{https://arxiv.org/abs/1009.2249}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-18-benhida-2010/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-18-benhida-2010/README.md}{Earlier material}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Chafiq Benhida, Pamela Gorkin, Dan Timotin, \emph{Numerical ranges of C0(N) contractions} (2010), \href{https://arxiv.org/abs/1009.2249}{arXiv:1009.2249}.
 
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-18-benhida-2010/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-18-benhida-2010/README.md}{Earlier material}
+\end{samepage}
 \end{document}

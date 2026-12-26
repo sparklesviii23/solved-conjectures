@@ -2,7 +2,7 @@
 
 ## Canonical weight, signs and descent from an elliptic alteration
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The canonical bundle records how complex volume forms change between coordinate charts. Its behavior constrains which locally conformally Kähler geometries can occur. The argument treats the case where algebraic dimension is one below complex dimension and separates the remaining higher-dimensional question.
 

@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 418 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/report) · Proposed proof
 
-**Abstract.** A small collection of building blocks can generate a large class of solutions of the Yang–Baxter equation. The proposed construction uses just two objects and six arrows. The distinction between a finite diagram of operations and the sizes of the underlying sets explains why infinite carriers still enter.
+## Abstract
 
-## Exact question and answer
+For the quantum Yang–Baxter equation on arbitrary sets, a subcategory with two objects and six arrows suffices to present all solutions by diagrams. The construction encodes the generators and the relations of a solution in the maps of the diagram. The number of objects and arrows gives no bound on the sizes of their underlying sets. A separate obstruction explains why the generating objects cannot all have finite carriers.
+
+## Introduction
+
+### The problem
+
+A small collection of building blocks can generate a large class of solutions of the Yang–Baxter equation. The proposed construction uses just two objects and six arrows. The distinction between a finite diagram of operations and the sizes of the underlying sets explains why infinite carriers still enter.
+
+### Method
+
+A finite category specifies a finite collection of available maps. Its diagrams can still have arbitrarily many copies of its objects. The construction uses this freedom to encode relations.
+
+## Problem and results
 
 [Militaru, Problem 3, p. 25](https://arxiv.org/pdf/2610.30845#page=25) asks whether a proper tractable subcategory of YB suffices to obtain **all** set-theoretic Yang–Baxter solutions as limits or colimits of its diagrams. Equation (0.1) is the quantum equation $R_{12}R_{13}R_{23}=R_{23}R_{13}R_{12}$ for arbitrary maps, without a bijectivity requirement.
 
@@ -44,6 +56,8 @@ For each binary sequence $(\epsilon_j)_{j\ge0}$ take the integers $s_N=\sum_{j=0
 
 The earlier [finite-category proof](background-418-research.md) supplied the generating diagram. The obstruction above resolves the alternative reading in terms of finite underlying solutions as well. Diagram evaluation can be replayed by forming its four arrows at each input pair and applying the cocone identities. A distinct problem for future work is the word problem for all terms of the free objects, which the finite category and its diagrams never need to test.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2610.30845) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Gigel Militaru, *Bipartite solutions of the set-theoretic Yang--Baxer equation* (2026), [arXiv:2610.30845](https://arxiv.org/abs/2610.30845).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

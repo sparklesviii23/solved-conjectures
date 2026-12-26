@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Localizing the peak and counting stable types},pdfsubject={Bucharest research questions, report 399}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 399}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Localizing the peak and counting stable types},pdfsubject={Bucharest problem 399}}
+\title{Localizing the peak and counting stable types}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report}{Bucharest problem 399, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 399\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Localizing the peak and counting stable types\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} Numerical semigroups with the same number of missing integers can be grouped by the kinds of gaps they have. Do the group sizes rise to a single peak and then fall? An asymptotic estimate establishes the direction of change along part of each sufficiently large row and narrows the possible location of the peak. The full single-peak assertion remains open.
+\maketitle
+\begin{abstract}
+Write \(n(g,t)\) for the number of numerical semigroups of genus \(g\) and type \(t\). Put \(d=g-t\). A binary encoding and estimates for missing differences give \(n(g,g-d)=C2^d+O(\beta^d)\) in the stable range \(g\geq3d-1\), with \(C>0\) and \(\beta<2\). The leading term implies eventual strict growth in \(d\). A separate estimate bounds the location of the maximum. Unimodality of every full row remains open.
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Numerical semigroups with the same number of missing integers can be grouped by the kinds of gaps they have. Do the group sizes rise to a single peak and then fall? An asymptotic estimate establishes the direction of change along part of each sufficiently large row and narrows the possible location of the peak. The full single-peak assertion remains open.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+Increasing the type by one decreases the defect by one. The stable asymptotic therefore describes the right end of the row in reverse order. A uniform error estimate permits comparison of neighboring entries.
+
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
 
 \href{https://arxiv.org/pdf/2507.15006}{Chappelon et al., Conjecture 4.2} asks for unimodality of the number \(n(g,t)\) of cofinite additive submonoids \(H\subseteq\mathbb N\) with genus \(g\) and type \(t\), over \textbf{all} \(1\le t\le g\) for every \(g\ge1\). Here type is the number of gaps \(x\) for which \(x+(H\setminus\{0\})\subset H\).
 
@@ -40,7 +57,7 @@ The argument gives the following asymptotic results. Write \(d=g-t\) and \(\phi=
 
 Neither the inequalities between neighboring lower types nor all bounded cases follow. In particular these results do not prove the conjecture. The argument below uses one external growth estimate and elementary counting.
 
-\section{1\quad Binary word description}\label{binary-word-description}
+\section{Binary word description}\label{binary-word-description}
 
 Let \(m\) be the multiplicity and write \(H=\{0\}\cup(m+T)\), where \(T\) contains zero and is cofinite. If \(T=\mathbb N\), the semigroup is ordinary of type \(g\). Otherwise put \(F=\max(\mathbb N\setminus T)\) and use the indicator word \(w_0,\ldots,w_F\) of the gaps of \(T\), so \(w_0=0,w_F=1\). Write \(s\) for the number of ones at internal positions. Then \(g=m+s\).
 
@@ -49,13 +66,13 @@ A positive integer \(k\) is a gap which is not pseudo-Frobenius precisely if \(k
 
 The argument will use \href{https://arxiv.org/pdf/2202.05755\#page=2}{Zhu, \emph{Sub-Fibonacci behavior in numerical semigroup enumeration}, Theorem 1.5, p. 2}: the number of genus-\(g\) semigroups of depth at least four is \(O(1.56^g)\), by the stated limsup bound \(<1.55\). The arguments only need this estimate away from the stable range.
 
-\section{2\quad Two estimates on independent random bits}\label{two-estimates-on-independent-random-bits}
+\section{Two estimates on independent random bits}\label{two-estimates-on-independent-random-bits}
 
 Give the internal bits independently probability \(p\) of one, \(q=1-p\) of zero. All bounds below are uniform for \(7/20\le p\le1/2\). Natural exponentials \(e^{-c n}\) allow changing positive constants \(c\).
 
 \textbf{A graph observation.} For graphs on \(O(n)\) vertices of maximum degree at most \(L=\lfloor\sqrt n\rfloor\), all independent sets are covered by \(\exp(o(n))\) vertex sets each spanning \(o(nL)\) edges. Use a fixed tie-breaking order, repeatedly taking a maximum-degree vertex while that degree is at least \(\sqrt L\). If it is outside the independent set, discard it. If inside, record it and discard it and all its neighbors. The recorded list as an unordered set determines the procedure. Its size is \(O(n/\sqrt L)\), hence there are \(\exp(o(n))\) choices. The remaining vertices together with the recorded ones give the desired cover, since the latter have no neighbors left.
 
-\paragraph{Missing distances}\label{missing-distances}
+\subsection{Missing distances}\label{missing-distances}
 
 Let \(R=\max\{F-k:k\text{ is missing}\}\), zero if none. Then \[\fitmath{\mathbb E_p[2.01^Z\,\mathbf1_{R\ge b}]=O(e^{-c b})\quad(b\ge1).
                                                                     }\tag{2}\] Fix a positive value \(R=n\), so the least missing distance is \(m'=F-n\). Only internal bit positions in \([1,n]\cup[F-n,F-1]\) matter. There are at most \(2n\). At distance \(m'\) the \(n-1\) internal edges are a union of paths, hence include a matching of at least \((n-1)/2\) edges. Thus the event has probability at most \((1-pq)^{(n-1)/2}\).
@@ -64,7 +81,7 @@ If there are fewer than \(L=\lfloor\sqrt n\rfloor\) missing distances or the \(L
 
 For the other possible missing distances, bound the weight \(2.01^Z\) by charging the chosen ones \(2.01^L\) and allowing all further candidates \(j>k\) meeting the necessary test \(w_j=0,w_{F-j}=1\). Group positions into reflected pairs. The central singleton cannot pass the test. For a pair with \(u\in\{0,1,2\}\) candidate orientations and \(f\in\{0,1,2\}\) fixed bits, its total probability mass times this upper weight is at most \[\fitmath{2^{0.34u-0.4f}.}\] Indeed for \(f=0\) the mass is \(1+1.01u\,pq\). With one bit fixed it is at most \(q\) when \(u=0\) and at most \(q+1.01pq\) otherwise, as the two opposite orientations cannot both occur. With two fixed it is at most \(q^2\) when \(u=0\) and at most \(\max(q^2,2.01pq)\) otherwise. These estimates give the displayed inequality throughout the indicated range. A fixed central singleton also satisfies the bound. The sum of the \(u\) is at most \(F-k\), while the sum of the \(f\) is at least \(F-k-o(n)\). This gives a factor \(2^{-0.06(F-k)+o(n)}\), exponentially small because \(F-k\ge n/100\). Summation over \(n\ge b\) proves (2).
 
-\paragraph{Closure at depth three}\label{closure-at-depth-three}
+\subsection{Closure at depth three}\label{closure-at-depth-three}
 
 For \(0\le 2a<F\) let \(E_a\) be the event (1). It follows that \[\fitmath{\mathbb P_p(E_a)\le e^{o(a)}M^{a/2},           }\tag{3}\] with \[\fitmath{M=\begin{cases}
        0.286& .35\le p\le .36,\\
@@ -78,7 +95,7 @@ For each reflected pair \(\{i,a-i\}\) in this interval keep the constraints that
  p^2&p^2q&p^2q^2\\
  p^2+pq^2&pq&pq^2\\
  p^2+2pq^2&p^2q+pq^2(1+q)&pq^2(2-p)
- \end{pmatrix}.}\] These entries follow by allowing either no \(A\) member or exactly one and summing. The argument ignores any required memberships in \(B\). Each entry is \(\le M(3/2)^{u-v/2-1}\). The rational interval check in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/check.py}{check.py} verifies this by splitting \([.35,.5]\) into subintervals of width \(10^{-4}\) and squaring to avoid radicals. In total \(\sum u\le(a+l)/2+o(a)\), \(\sum v\ge l-o(a)\). The number of pairs is \(a/2+O(1)\) and the possible unpaired central index costs only a bounded factor. Multiplication proves (3). \#\# 3. Weighted truncation
+ \end{pmatrix}.}\] These entries follow by allowing either no \(A\) member or exactly one and summing. The argument ignores any required memberships in \(B\). Each entry is \(\le M(3/2)^{u-v/2-1}\). The rational interval check in \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/check.py}{check.py} verifies this by splitting \([.35,.5]\) into subintervals of width \(10^{-4}\) and squaring to avoid radicals. In total \(\sum u\le(a+l)/2+o(a)\), \(\sum v\ge l-o(a)\). The number of pairs is \(a/2+O(1)\) and the possible unpaired central index costs only a bounded factor. Multiplication proves (3). \#\# Weighted truncation
 
 For \(p\in[.35,.5]\) set \[\fitmath{\lambda=q/p,\qquad \kappa=p/q^2,\qquad B_p=q^{-d}\lambda^t,\qquad
  p_*=(3-\sqrt5)/2.}\] If \(F=d+z\) and \(a=s+z-t\), the reciprocal of the probability of a word is exactly \[\fitmath{q B_p\,\lambda^a\kappa^z .                     }\tag{4}\] The following bound holds for every fixed \(a\ge0\) with \(2a<F\), every \(0\le z\le Z\) (including a word-dependent \(z\)) and \(b\ge0\): \[\fitmath{\mathbb E_p[\lambda^a\kappa^z\,\mathbf1_{E_a}\mathbf1_{R\ge b}]
@@ -88,11 +105,11 @@ For \(1\ll b<d/3\) fix both internal fringes of length \(b\) and let \(z=Z_b\) c
  \sum_{\text{fringes}}\ \sum_{\substack{a\le b\\ a<0\text{ or (1) holds}}}
              \binom{d+z-1-2b}{t+a-z-u}.                             }\tag{6}\] As usual the binomial coefficient is zero outside its natural range. This counts arbitrary fillings of the middle of the word. In this formula \(a=F-m\), and when \(a\le b\) the multiplicity is automatically positive. True words of depth at most three and truncated words coincide whenever \(R\le b\) and \(a\le b\). All discrepancies lie among words with \(a>b\) satisfying (1) at depth three or with \(R>b\) on one of the two sides. Formula (4) applies on both sides, since the truncated count is always \(\le Z\). Summing (5) over \(d\le F\le2d-1\) and the \(O(d)\) possible nontrivial values of \(a\) per \(F\) gives \[\fitmath{|n(g,t)-M_b(g,t)|\le O(d^2 B_p e^{-c b})+O(1.56^g).             }\tag{7}\] The last summand can be omitted whenever \(t\ge2d-1\). The number of possible negative \(a\) for a fixed \(F\) is still \(O(d)\) even when \(t\gg d\), since \(s\) ranges from 0 to \(F-1\). If \(p\le .49\), (7) holds also for the version \(M_b^\circ\) of (6) restricted to \(-b\le a\le b\), since \(\lambda>1\) uniformly there.
 
-\paragraph{Stable count}\label{stable-count}
+\subsection{Stable count}\label{stable-count}
 
 For \(t\ge2d-1\) take \(p=.5\) and \(b=\lfloor d/5\rfloor\). Every filling in (6) has \(a<0\) since \(s\le F-1\) and \(z\le b\). Summing the binomials gives \[\fitmath{M_b(g,t)=2^{d-1}\mathbb E_{1/2}2^{Z_b}.}\] In the expectation take \(A,B\) to be independent random subsets of the positive integers with inclusion probability \(1/2\), and include zero in both. Put \(Z_\infty=\#\{j>0:j\notin A+B\}\). This agrees with the fringe law on every finite interval. By (2), for \(b'>b\) the difference of the expectations through \(b'\) and \(b\) is \(O(e^{-c b})\), by using any word of length \(F+1>2b'+1\) and observing that a change requires \(R>b\). Monotone convergence and (7) prove assertion 1, with \[\fitmath{C=\tfrac12\mathbb E\,2^{Z_\infty}.}\]
 
-\section{4\quad Shape of the row}\label{shape-of-the-row}
+\section{Shape of the row}\label{shape-of-the-row}
 
 Uniformity is important here since a limiting bell curve alone would leave the adjacent-count question undecided.
 
@@ -109,16 +126,19 @@ A second estimate is \(M_b(g,t)\gg B_p/\sqrt d\), and the same for \(M_b^\circ\)
 
 \textbf{Excluded lower types.} For \(t/d<.35\) evaluate the upper bound directly at \(p=.35\). Summing (4) with (5) and the negative-\(a\) bound gives \(O(d^2 B_{.35}+1.56^g)\). At fixed \(g\), \[\fitmath{B_{.35}=q^{-g}(q^2/p)^t}\] is increasing in \(t\), and at \(t/d=.35\) has rate \(\exp(h(.35)/1.35)<\phi\) by the strict maximum at \(p_*\). At the central index nearest \(p_*g/(1+p_*)\) the earlier lower bound gives \(\gg\phi^g/\sqrt g\). Thus no lower type can be a global mode for large \(g\). Fixed bounded \(d\) are eventually constant by the word description, so cannot be modes either. This proves assertion 2.
 
-\section{Evidence and open questions}\label{evidence-and-open-questions}
+\section{Verification and open questions}\label{verification-and-open-questions}
 
-Run \texttt{python3\ check.py} from the report directory. \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/check.log}{The log} records the rational probability bounds and a separate word-to-semigroup check through genus ten. Earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/README.md}{finite enumeration} covered the row conjecture through genus 47. The previous \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/background-399-research.md}{exponential lower bound} counted only words with every distance attained. Here the missing distances are retained, and the proof explains their contribution to the leading constant.
+Run \texttt{python3\ check.py} from the directory containing the source files. \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/check.log}{The log} records the rational probability bounds and a separate word-to-semigroup check through genus ten. Earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/README.md}{finite enumeration} covered the row conjecture through genus 47. The previous \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/background-399-research.md}{exponential lower bound} counted only words with every distance attained. Here the missing distances are retained, and the proof explains their contribution to the leading constant.
 
-The tilted count fails to compare low types because the factor \(\lambda^a\) can overwhelm the bound on depth-three closures, and Zhu\textquotesingle s bound eventually exceeds the binomial contribution. Also the unspecified threshold \(d_0\) is too large to close by the existing finite check. A next test is to prove a monotonicity injection on the words satisfying (1) for \(t/d<.35\), and separately on the stable word counts in \(d\). These are explicit proof gaps.
+The tilted count fails to compare low types because the factor \(\lambda^a\) can overwhelm the bound on depth-three closures, and Zhu\textquotesingle s bound eventually exceeds the binomial contribution. Also the unspecified threshold \(d_0\) is too large to close by the existing finite check. A further problem is to prove a monotonicity injection on the words satisfying (1) for \(t/d<.35\), and separately on the stable word counts in \(d\). These are explicit proof gaps.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Jonathan Chappelon, Jorge L. Ramírez Alfonsín, Dumitru I. Stamate, \emph{Numerical semigroup tree: type-representation} (2025), \href{https://arxiv.org/abs/2507.15006}{arXiv:2507.15006}.
 
-\href{https://arxiv.org/abs/2507.15006}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report/check.py}{check.py}
-
+\end{samepage}
 \end{document}

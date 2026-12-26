@@ -1,35 +1,52 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Dual defective manifolds, the coindex-four case and a new secant obstruction},pdfsubject={Bucharest research questions, report 523}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 523}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Dual defective manifolds, the coindex-four case and a new secant obstruction},pdfsubject={Bucharest problem 523}}
+\title{Dual defective manifolds, the coindex-four case and a new secant obstruction}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/algebraic-geometry/bucharest-b-ir-2-ionescu-2012/report}{Bucharest problem 523, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 523\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Dual defective manifolds, the coindex-four case and a new secant obstruction\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} The question asks whether two general points of a projective variety lie on a large enough quadric inside it. The proposed proof covers the range where the dimension exceeds the dual defect by at most eight. A further restriction narrows the possible cases beyond that range.
+\maketitle
+\begin{abstract}
+Let \(X\) be a smooth nondegenerate complex projective variety of dimension \(n\), cyclic Picard group and positive dual defect \(k\). The proposed argument gives a quadric of the required dimension through two general points for \(n-k\leq8\). The borderline case uses the geometry of ordered secants and a divisibility constraint on a family of quadratic forms. The proof leaves higher coindex unresolved.
+\end{abstract}
+\tableofcontents
 
-\section{Question and argument}\label{question-and-argument}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+The question asks whether two general points of a projective variety lie on a large enough quadric inside it. The proposed proof covers the range where the dimension exceeds the dual defect by at most eight. A further restriction narrows the possible cases beyond that range.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+The defect controls the dimension of a general contact locus. The desired conclusion also prescribes the dimension of the quadric through two points. Ordered secants retain information about this dimension that is lost by testing conic connectedness alone.
+
+\subsection*{Statement of the problem}\label{statement-of-the-problem}
 
 \textbf{Problem.} \href{https://arxiv.org/abs/1209.2049}{Ionescu--Russo, Conjecture 4.6}, source §4. Let \(X^n\subsetneq\mathbf P^N\) be smooth, irreducible, nondegenerate, over \(\mathbf C\), with cyclic Picard group. Suppose its dual variety has codimension \(k+1\), \(k>0\). Put \(\delta=2n+1-\dim\operatorname{Sec} X\). Must a quadric of dimension \(\delta>0\) on \(X\) pass through two general points of \(X\)?
 
 \textbf{Result proposed here.} Yes for \(n-k\le 8\), including the previously residual case \((9,1)\), and yes for \(k\ge4\). For larger coindex there is also a divisibility obstruction if \(\delta=k+3\). The answer in general remains open in this note. The longer geometric argument below, especially the passage from secant fibers to a family of complete intersections, merits independent review.
 
-\section{1\quad Reductions and external inputs}\label{reductions-and-external-inputs}
+\section{Reductions and external inputs}\label{reductions-and-external-inputs}
 
 Write \(a=(n-k)/2\). The usual contact-line argument gives the Fano index \(i=a+k+1\) with \(H=\mathcal O_X(1)\) primitive (there are lines), hence coindex \(a\). The dual defective results the argument uses are as follows.
 
@@ -47,13 +64,13 @@ Write \(a=(n-k)/2\). The usual contact-line argument gives the Fano index \(i=a+
 
 For \((9,1)\), \(\delta=6\) would project to \(N=13\) with \(n>2(N-n)\), impossible. The argument excludes \(\delta=0,5,4\) in that order.
 
-\section{\texorpdfstring{2. The case \((9,1,0)\)}{2. The case (9,1,0)}}\label{the-case-910}
+\section{\texorpdfstring{The case \((9,1,0)\)}{The case (9,1,0)}}\label{the-case-910}
 
 The variety \(M\) of lines through a general point, embedded by tangent directions, is a smooth nondegenerate irreducible fourfold in \(\mathbf P^8\). Its secants do not fill \(\mathbf P^8\) by \href{https://arxiv.org/pdf/2611.34498v4}{Fedorov, Lemma 4.2}, which uses the tangent cone to the locus of endpoints of two-line chains. Hence \(M\) is a Severi variety and by \href{https://arxiv.org/abs/math/0102042}{Zak\textquotesingle s classification} is the Segre \(\mathbf P^2\times\mathbf P^2\).
 
 Every form of the second fundamental system of \(X\) vanishes on \(M\). Quadrics on the space of \(3\) by \(3\) matrices vanishing on rank one are the span of the cofactors, as is also seen by restriction to the Segre and counting dimensions. A coefficient matrix of rank \(1,2,3\) reduces by row and column changes to a diagonal one with the corresponding number of ones. The resulting quadratic form has rank \(4,6,9\), respectively. For rank two there is one pairing of a diagonal variable with a sum of two others, and two off-diagonal pairings. For rank three the diagonal block has rank three and the other three pairings are independent. None has rank \(8\), contradicting the Hessian at a general conormal pair, whose kernel is the tangent line to the contact locus.
 
-\section{\texorpdfstring{3. Ordered secants and the case \((9,1,5)\)}{3. Ordered secants and the case (9,1,5)}}\label{ordered-secants-and-the-case-915}
+\section{\texorpdfstring{Ordered secants and the case \((9,1,5)\)}{Ordered secants and the case (9,1,5)}}\label{ordered-secants-and-the-case-915}
 
 Here and below take \(N=2n+1-\delta\) and \(\delta>0\). On \(P=\operatorname{Bl}_{\Delta}(X\times X)\) use the universal rank-two subbundle \(S\) of the ambient vector space spanned by the length-two subscheme. On the exceptional divisor this means the limiting tangent line. Let \(J=\mathbf P_{\rm lines}(S)\) with evaluation to \(\mathbf P^N\). Let \(T\) be a connected component of its fiber at a general point \(z\). This is smooth of dimension \(\delta\) by generic smoothness. Use \(p_1,p_2\) for the endpoints. Write \(L\) for the pullback of \(\mathcal O(1)\) from the space of directions at \(z\). It is ample since each line through \(z\notin X\) has only finitely many ordered length-two subschemes in \(X\). On \(T\) both \(p_i^*H\) and \(\det S^*\) equal \(L\), by quotienting out the constant vector line of \(z\). The exceptional divisor cuts \(T\) in a smooth divisor \(F\) of class \(L\). Indeed the wedge of the two endpoint vectors vanishes simply along the exceptional divisor on \(P\), so the class is \(p_1^*H+p_2^*H-\det S^*\). Generic smoothness applied also to the exceptional family gives transversality. As \(F\) is nonempty, interchange \(\sigma\) preserves each component.
 
@@ -68,11 +85,11 @@ Here \(N=14\) and \href{https://arxiv.org/pdf/2611.34498v4}{Fedorov, Lemma 1.6} 
 For degrees three and four the double cover is a complete intersection of multidegree \((3,2)\) in \(\mathbf P^7\) or \((2,2,2)\) in \(\mathbf P^8\), respectively. The branch section lifts from the ambient space by projective normality. Thus the coefficients of \(\operatorname{ch}_2(TT),\operatorname{ch}_3(TT)\) are \((-5/2,-27/6)\) or \((-3/2,-15/6)\). Equating coefficients in (1) gives \[\fitmath{2b_2-b_1+n/2=[\operatorname{ch}_2(TT)]-1,\qquad
  2b_3-b_2+b_1/2-n/6=[\operatorname{ch}_3(TT)] .}\] For degree four \(b_2=-1/2\) contradicts integrality of \(c_2(TX)=(18-b_2)H^2\). For degree three \(b_2=-1\) and \(b_3=-7/2\). Subtract the virtual bundle \(6(\mathcal O(H)-\mathcal O)-4(\mathcal O(H)+\mathcal O(-H)-2\mathcal O)\) and the rank from \(TX\). The remaining character vanishes up to degree two, and its coefficient in degree three is \(-7/2-1=-9/2\). Both contradictions use \href{https://arxiv.org/pdf/2611.34498v4}{Fedorov, Lemma 2.4}, which gives an integral three-cycle of degree one for \(k=1,n\ge5\). Intersect it with \(H\) in the first case. In the second apply Riemann--Roch on resolutions of the integral components of this cycle, with their signed integer multiplicities. All lower terms vanish, so the resulting Euler characteristic would be \(-9/2\).
 
-\section{\texorpdfstring{4. A geometric obstruction when \(\delta=k+3\)}{4. A geometric obstruction when \textbackslash delta=k+3}}\label{a-geometric-obstruction-when-deltak3}
+\section{\texorpdfstring{A geometric obstruction when \(\delta=k+3\)}{A geometric obstruction when \textbackslash delta=k+3}}\label{a-geometric-obstruction-when-deltak3}
 
 Assume \(a\ge4\) and \(\delta=k+3\). Put \(d=\delta\), \(r=n-d-1=2a-4\), so \(N=d+3+2r\). The argument shows that \[\fitmath{2^{\lfloor(d+2)/2\rfloor}\mid 2r }\tag{2}\] and, separately, that the case \((d,r)=(4,4)\) is impossible.
 
-\paragraph{4a. A family of quadrics in linear spaces}\label{a.-a-family-of-quadrics-in-linear-spaces}
+\subsection{4a. A family of quadrics in linear spaces}\label{a.-a-family-of-quadrics-in-linear-spaces}
 
 In §3 the quotient \(B\) has index \(d\), so it is the smooth quadric \(Q^d\) with \(h\) the hyperplane class by Kobayashi--Ochiai. The direction coordinates give its complete embedding. A proper subsystem without base points would project to \(\mathbf P^d\) with degree two or have smaller image, contradicting generic injectivity. The double cover is therefore the intersection of two quadrics in \(\mathbf P^{d+2}\). The first-endpoint map to \(X\) is this embedding followed by a linear inclusion. Indeed projecting the endpoint from \(z\) gives the complete system on \(B\), and at least one endpoint coordinate must distinguish the two sheets. They together span \(H^0(T,L)=H^0(B,h)\oplus\mathbf C\).
 
@@ -84,7 +101,7 @@ Symmetry in (3) is exactly the vanishing of the Frobenius bracket modulo the dis
 
 A leaf thus lies locally in a fixed \(W=\mathbf P^{d+3}\). For clarity, lift a local parametrization to a vector \(f\) and write \(f_{ij}\equiv b_{ij}e\bmod \langle f,f_i\rangle\), with \(b\) nondegenerate by (3). Differentiating and commuting derivatives modulo \(\langle f,f_i,e\rangle\) gives \(b_{ij}e_k=b_{ik}e_j\) there. Since the rank exceeds one, all \(e_k\) are zero in that quotient, which says that the osculating space is fixed along the leaf. Further, for a general null direction of \(B_0\) the line through \(z\) is an actual secant of \(T_z\) and remains tangent to the distribution at all nearby points on it, using that very pair. Hence it lies on the leaf. The classical \href{https://arxiv.org/pdf/math/0509227}{Fubini theorem, stated as Theorem 1.1 here} makes the leaf open in a smooth quadric \(Q\subset W\), with \(\Pi_z\) its tangent hyperplane in \(W\). Nondegeneracy of the second form ensures smoothness of the ambient quadric. The null cones and their closures also show \(T_z\subset Q\).
 
-\paragraph{\texorpdfstring{4b. Recovering a complete intersection in \(W\)}{4b. Recovering a complete intersection in W}}\label{b.-recovering-a-complete-intersection-in-w}
+\subsection{\texorpdfstring{4b. Recovering a complete intersection in \(W\)}{4b. Recovering a complete intersection in W}}\label{b.-recovering-a-complete-intersection-in-w}
 
 As \(z\) varies locally on this leaf the union of the \(T_z\) is dense in an irreducible divisor \(Y\) on \(Q\) contained in \(X\). Indeed its closure is irreducible by the local smooth family with connected fibers. Its dimension exceeds \(d\) since the spans vary, and it is smaller than \(d+2\) since \(z\notin X\). The claim is that \(Y\cap\Pi_z\) is exactly \(T_z\) for general \(z\) on the leaf.
 
@@ -94,7 +111,7 @@ The Picard group of \(Q\) is generated by the hyperplane, and \(\deg T_z=4\), so
 
 For nearby general \(w\in W\) the unique pencil member vanishing at \(w\) has polar hyperplane there cutting \(Y\) in a smooth intersection of dimension \(d\). At the original \(z\) this is the construction with \(Q\) and \(\Pi_z\). All the pairs on that nearby section give a full component of the secant fiber of \(X\), by the same polar construction, equality of dimensions and continuity. Thus the same \(W\) is recovered near \(z\) throughout \(W\), because the local leaf quadrics are the nearby pencil members. The spaces \(W\) form an algebraic family of dimension \(2r\). Indeed \(W\) was obtained algebraically from the distribution and its first derivative on the finite cover, and the general fibers of this map have dimension precisely \(d+3\) by the preceding local constancy and the condition \(w\in W\). The \(Y\) form a family after passage to an open set and, if necessary, a finite cover, since they are components of \(X\cap W\). In this last assertion a larger component containing \(Y\) would give fibers of ordered secants of dimension at least \(2(d+2)+1-(d+3)=d+2\) at \(z\) by the same fiber dimension inequality. The universal pairs of points in these \(Y\) dominate \(X^2\), because they include the original general pairs giving ordered secants. This also follows from the irreducibility of \(J\) and the construction over the open locus indexing its fiber components.
 
-\paragraph{\texorpdfstring{4c. A determinant rules out singularities of \(Y\)}{4c. A determinant rules out singularities of Y}}\label{c.-a-determinant-rules-out-singularities-of-y}
+\subsection{\texorpdfstring{4c. A determinant rules out singularities of \(Y\)}{4c. A determinant rules out singularities of Y}}\label{c.-a-determinant-rules-out-singularities-of-y}
 
 Set \(C=\mathbf C^{N+1}/\widehat W\), of dimension \(2r\). Let \(B_0'\) be the tangent space to the parameter space of \(W\) at a general member, also of dimension \(2r\). Its characteristic map is evaluation of the Grassmannian differential \[\fitmath{A(w):B_0'\longrightarrow C,\quad w\in \widehat W.}\] It is a square matrix of linear forms. Its determinant is not zero, since the total family of the \(W\) is generically finite over the ambient projective space and the arguments are in characteristic zero. At a smooth point \(y\) of \(Y\), moving the point with \(Y\) shows that the image of \(A(y)\) is contained in the projection of \(T_yX\) modulo \(W\), of dimension at most \(r\). The same rank bound holds throughout \(Y\).
 
@@ -112,7 +129,7 @@ Trivialize near \(p\) and write \(A(y)=D(y)E(y)\) with intermediate dimension \(
 
 At every \(y\in Y\) the order of \(\det A\) is now exactly \(r\) since the two quadrics have independent differentials. Hence \(A(y)\) has rank exactly \(r\), and its image \(D_y\) is the projection of \(T_yX\) modulo \(W\). In particular \(T_yX\cap W=T_yY\) and the family of \(Y\) evaluates submersively to \(X\) at a general member, with parameter tangent space \(\ker A(y)\) for members through \(y\).
 
-\paragraph{4d. Clifford divisibility}\label{d.-clifford-divisibility}
+\subsection{4d. Clifford divisibility}\label{d.-clifford-divisibility}
 
 Choose a general \(z\in W\) with \(A(z)\) invertible and identify source and target by this matrix. Write \(q_0\) for the pencil member through \(z\), with \(q_1(z)\ne0\). Let \(E\) be the common polar space of \(z\) for the pencil, of vector dimension \(d+2\). If \(u\in E\) satisfies \(q_0(u)=0\) and \(q_1(u)=-q_1(z)\) then \(z\pm u\) lie over \(Y\). Thus \(I\pm A(u)\) both have rank \(r\) and sum to \(2I\). It follows that \(A(u)^2=I\). Homogenizing and using the irreducible nondegenerate quadric \(q_0|_E\) gives a constant matrix \(R\) with \[\fitmath{A(u)^2=-q_1(u)I/q_1(z)+q_0(u)R,\qquad u\in E.}\] It commutes with every \(A(u)\) there, first where \(q_0(u)\ne0\) and then everywhere.
 
@@ -120,7 +137,7 @@ For every eigenvalue \(\lambda\) of \(R\), the quadratic form \(-q_1/q_1(z)+\lam
 
 Filter the \(2r\)-dimensional representation by generalized eigenspaces and the kernels of powers of \(R-\lambda I\). On each successive quotient \(A(u)^2\) is the corresponding nondegenerate scalar quadratic form. Each quotient therefore has dimension divisible by \(2^{\lfloor(d+2)/2\rfloor}\). Explicitly choose orthogonal unit generators in pairs with matrices \(e_j\) squaring to the identity and anticommuting. The commuting involutions \(\sqrt{-1}e_{2j-1}e_{2j}\) split the space into simultaneous eigenspaces and \(e_{2j-1}\) flips exactly the \(j\)-th sign. This proves (2). In particular \(a\) odd is impossible for \(d\ge4\) in this case, and \(d=6\) requires \(a\equiv2\bmod4\).
 
-\paragraph{\texorpdfstring{4e. Excluding \(d=r=4\)}{4e. Excluding d=r=4}}\label{e.-excluding-dr4}
+\subsection{\texorpdfstring{4e. Excluding \(d=r=4\)}{4e. Excluding d=r=4}}\label{e.-excluding-dr4}
 
 Now \(W=\mathbf P^7\). With \(2r=8\), there is only one nonzero quotient in the filtration above. Thus \(R\) is scalar, \(f\) is a fourth power up to scale, and for a fixed pencil factor \(q\) one has \(\det A=\mathrm{const}\,q^4\). On the polar hyperplane \(\langle z,E\rangle\) the normalized matrices satisfy \[\fitmath{A(u)^2=-q(u)I/q(z)\quad(u\in E).}\] Consequently \(A\) has rank four at a general point of \(q=0\) on this hyperplane. Indeed write the point as \(z+u\) with \(A(u)^2=I\), and use an anticommuting invertible generator to exchange its two eigenspaces. Varying \(z\) gives infinitely many distinct hyperplanes (the hyperplane contains \(z\)), whose irreducible sections of \(q=0\) are dense in it. The adjugate of \(A\) is therefore divisible by \(q^3\), by the rank bound on that hypersurface or elementary divisors at its generic point. It follows that a linear matrix factorization \[\fitmath{A(w)B(w)=B(w)A(w)=q(w)I}\] on all of \(\widehat W\), undoing the normalization if needed.
 
@@ -134,16 +151,19 @@ A general conormal pair of \(X\) has Hessian of rank eight with kernel the tange
 
 The mixed block of its Hessian on \(T_yY\times(T_yX/T_yY)\) is exactly \((u,b)\mapsto\lambda\Phi(u)b\), using \(T_yX/T_yY\simeq D_y\) in affine tangent coordinates. This follows by differentiating a tangent vector field of \(X\) along \(Y\) and projecting modulo \(W\) and \(D_y\). The block on \(T_yY\times T_yY\) is zero. It suffices to proved that the mixed block has left kernel dimension at least two. This contradicts Hessian corank one and finishes the exclusion.
 
-\section{5\quad Scope, replay and next test}\label{scope-replay-and-next-test}
+\section{Scope of the reduction}\label{scope-of-the-reduction}
 
 The three exclusions in Sections 2--4 give \(\delta=3\) for \((9,1)\), hence the desired result for \(a=4\) by §1. The proof uses the actual secant fibers and their involution. Conic-connectedness alone, the earlier proposed tangent test, would not have excluded \(\delta=4,5\).
 
-For arbitrary \(a\ge5\) the full conjecture is unresolved here. The remaining search can be made at \(k=1\) by the section argument, with \(\delta=0,4,5,6\). In the \(\delta=4\) branch (2) requires \(a\) even. The step using an eight-dimensional Clifford representation in §4e does not work for several summands, since a generic functional on a sum need not have a large common annihilator. The next test is to examine that mixed Hessian for multiple summands, and separately to classify the possible smooth line-direction varieties with deficient secants when \(\delta=0\).
+For arbitrary \(a\ge5\) the full conjecture is unresolved here. The remaining search can be made at \(k=1\) by the section argument, with \(\delta=0,4,5,6\). In the \(\delta=4\) branch (2) requires \(a\) even. The step using an eight-dimensional Clifford representation in §4e does not work for several summands, since a generic functional on a sum need not have a large common annihilator. A remaining problem is to examine that mixed Hessian for multiple summands, and separately to classify the possible smooth line-direction varieties with deficient secants when \(\delta=0\).
 
 The argument uses the cited classification results and the displayed calculations. See Conjecture 4.6 in the original article and the low-index reductions in the earlier edition. The crucial rank and divisibility claims use only the displayed matrix identities. In particular the singular-member argument uses both factors of the characteristic map. Counting just the order of its determinant at a singular point would give an insufficient estimate.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Paltin Ionescu, Francesco Russo, \emph{On dual defective manifolds} (2012), \href{https://arxiv.org/abs/1209.2049}{arXiv:1209.2049}.
 
-\href{https://arxiv.org/abs/1209.2049}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-b-ir-2-ionescu-2012/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-b-ir-2-ionescu-2012/answer.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-b-ir-2-ionescu-2012/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/algebraic-geometry/bucharest-b-ir-2-ionescu-2012/answer.md}{Earlier material}
+\end{samepage}
 \end{document}

@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 449 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-wave2-imar-23-dragan-2023/report) · Partial result
 
-**Abstract.** A central vertex minimizes the greatest distance to any other vertex. The proposed search uses the way shortest paths cross successive distance layers to narrow the candidates. The local search takes linear time, but a linear running time for the whole graph class remains open.
+## Abstract
+
+In a connected $\alpha_1$-metric graph with $n$ vertices and $m$ edges, a central vertex minimizes eccentricity. Projection onto a clique and the structure of distance layers give a linear-time procedure for local improvement. The resulting global bound is $O((n+m)\sqrt{1+m})$. Additional conditions on interval slices give linear time in special cases. A uniform linear bound remains open.
+
+## Introduction
+
+### The problem
+
+A central vertex minimizes the greatest distance to any other vertex. The proposed search uses the way shortest paths cross successive distance layers to narrow the candidates. The local search takes linear time, but a linear running time for the whole graph class remains open.
+
+### Method
+
+Eccentricity is determined by the farthest vertices. A move toward one of them can increase the distance to another. Clique projections restrict the candidates that must be checked before accepting a move.
 
 ## Question
 
@@ -57,12 +69,14 @@ Any member of the smallest \(U_b\) is universal in \(S_j\). If \(A=S_j\), any me
 
 If adjacent vertices \(u,v\) of eccentricity \(E=e(x)\) have incomparable farthest sets, take \(s\in F(u)\setminus F(v)\), \(t\in F(v)\setminus F(u)\). Then \(d(s,t)\ge2E-2\) by \(\alpha_1\). If strict, \(x\) is central. Otherwise all possible centers of eccentricity \(E-1\) lie in \(S_{E-1}(s,t)\), and a single linear local search at its universal vertex suffices. So this part of Theorem 9 now works without the triangle condition.
 
-The missing step is forcing such a pair, or finding a better vertex, in a constant number of linear searches. The source's Lemma 36 uses a shared neighbor of adjacent local minima \(u,v\) toward a center \(z\) at distance two from both. The new slice result applies when those endpoints are on shortest paths between common poles, and does not imply the triangle condition for arbitrary \(u,v,z\). An induced five-cycle already invalidates that unconditional implication. A next test is to analyze local minima with strictly nested farthest sets along several successive edges.
+The missing step is forcing such a pair, or finding a better vertex, in a constant number of linear searches. The source's Lemma 36 uses a shared neighbor of adjacent local minima \(u,v\) toward a center \(z\) at distance two from both. The new slice result applies when those endpoints are on shortest paths between common poles, and does not imply the triangle condition for arbitrary \(u,v,z\). An induced five-cycle already invalidates that unconditional implication. A further problem is to analyze local minima with strictly nested farthest sets along several successive edges.
 
 The accompanying small graph checker is for testing proposed additional hypotheses only. It is not needed for the proofs.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2305.02545) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Feodor F. Dragan, Guillaume Ducoffe, *alpha_i-Metric Graphs: Radius, Diameter and all Eccentricities* (2023), [arXiv:2305.02545](https://arxiv.org/abs/2305.02545).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)
 
 [slice_graph.py](slice_graph.py)

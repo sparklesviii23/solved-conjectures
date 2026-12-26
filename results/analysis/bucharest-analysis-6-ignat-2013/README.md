@@ -2,7 +2,7 @@
 
 ## Subcritical nonlocal convection need not admit any fixed asymptotic profile
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A spreading solution can look different at different observation scales. The proposed example produces incompatible limiting shapes along two sequences of scales. This rules out a single fixed asymptotic profile under the general subcritical assumptions.
 

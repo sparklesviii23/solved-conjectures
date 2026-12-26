@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 426 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-16-prunescu-2024/report) · Proposed proof
 
-**Abstract.** Formulas for the nth prime and for counting primes can reuse a large intermediate calculation many times. Sharing these calculations reduces the two programs to 127 and 104 operations respectively. A separate count measures the cost when every repeated expression must be written out in full.
+## Abstract
 
-## Question and argument
+Arithmetic terms for the $n$th prime and the prime-counting function can be measured by the number of instructions or by the size of the fully expanded expression. A common binary mask yields programs with 127 and 104 instructions in the six-operation model. Substitution gives separate counts for the original five operations. The comparisons concern the specified earlier formulas and leave optimal term size and bit complexity open.
 
-For [Prunescu and Shunia, §1.5, Questions 3–4](https://arxiv.org/abs/2412.14594), both existential questions have affirmative answers. The count measures the size of an arithmetic term by the number of binary operations after fully substituting definitions, counting every repeated occurrence. The report also gives the separate number of instructions if intermediate values are reused. The comparison for Question 3 is with the paper's displayed hypercube construction using its §2.1 Hamming weight formulas. Optimality and feasible bit complexity are separate questions.
+## Introduction
+
+### The problem
+
+Formulas for the nth prime and for counting primes can reuse a large intermediate calculation many times. Sharing these calculations reduces the two programs to 127 and 104 operations respectively. A separate count measures the cost when every repeated expression must be written out in full.
+
+### Method
+
+The mask is computed once in a program with shared intermediate values. In an expression tree each occurrence requires its own copy. The two counts must therefore be performed before and after substitution.
+
+## Statement of the problem
+
+For [Prunescu and Shunia, §1.5, Questions 3–4](https://arxiv.org/abs/2412.14594), both existential questions have affirmative answers. The count measures the size of an arithmetic term by the number of binary operations after fully substituting definitions, counting every repeated occurrence. This paper also gives the separate number of instructions if intermediate values are reused. The comparison for Question 3 is with the paper's displayed hypercube construction using its §2.1 Hamming weight formulas. Optimality and feasible bit complexity are separate questions.
 
 The new counts for all integers \(n\ge1\) are
 
@@ -83,8 +95,10 @@ For the original five-operation language use equations (4), (6), (7) and the sho
 Run
 `python3 -B count.py` and `python3 -B check.py`, comparing [count.log](count.log) and [check.log](check.log). The latter uses exact masks for small word widths, then native masking and the proved reciprocal identity for small sieve examples. Evaluating the fully expanded program on large integers is impractical. Shared lengths alone did not establish the tree comparison, which required the separate argument above. A further optimization target would be reducing the maximum integer size.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2412.14594) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Mihai Prunescu, Joseph M. Shunia, *On arithmetic terms expressing the prime-counting function and the n-th prime* (2024), [arXiv:2412.14594](https://arxiv.org/abs/2412.14594).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)
 
 [check.log](check.log) · [check.py](check.py) · [count.log](count.log) · [count.py](count.py)

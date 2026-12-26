@@ -2,7 +2,7 @@
 
 ## Transverse curvature, the primary Hopf condition and the converse
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 Positive curvature across the canonical foliation does not force a Hopf manifold to be primary. A finite quotient preserves the relevant curvature but changes the fundamental group. The report distinguishes curvature measured on one complex line from curvature measured on a pair of lines.
 

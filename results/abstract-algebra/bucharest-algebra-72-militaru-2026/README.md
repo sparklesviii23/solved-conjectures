@@ -2,7 +2,7 @@
 
 ## A one-point extension from racks to quandles
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 Racks and quandles are algebraic structures with related symmetry rules. Adding one point can turn a rack construction into a quandle construction while preserving certain symmetry groups. Extra symmetries can appear, so the argument leaves the general separation question open.
 

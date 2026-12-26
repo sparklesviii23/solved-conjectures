@@ -1,35 +1,52 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Coherence of opposite intervals in the $\alpha\_i$ hyperbolicity problem},pdfsubject={Bucharest research questions, report 539}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 539}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Coherence of opposite intervals in the $\alpha\_i$ hyperbolicity problem},pdfsubject={Bucharest problem 539}}
+\title{Coherence of opposite intervals in the $\alpha\_i$ hyperbolicity problem}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/report}{Bucharest problem 539, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 539\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Coherence of opposite intervals in the $\alpha\_i$ hyperbolicity problem\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} A local constraint on shortest paths is conjectured to control how far the whole graph is from a tree in the four-point sense. The proposed bound holds in a stronger form for bipartite graphs. Any counterexample in the general case must satisfy a specific pattern on all four sides.
+\maketitle
+\begin{abstract}
+A connected \(\alpha_i\)-metric graph is conjectured to satisfy the four-point bound \(\delta\leq(i+1)/2\). For bipartite graphs the argument gives \(2\delta\leq2\lfloor i/2\rfloor\). In the general case every violating quadrilateral must have a flat edge on each side. The compatibility of opposite intervals reduces the remaining question to a balanced configuration.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Scope and progress}\label{scope-and-progress}
+\section{Introduction}
+\subsection{The problem}
+A local constraint on shortest paths is conjectured to control how far the whole graph is from a tree in the four-point sense. The proposed bound holds in a stronger form for bipartite graphs. Any counterexample in the general case must satisfy a specific pattern on all four sides.
+
+\subsection{Method}
+An extremal quadrilateral tests the four-point inequality using only its corners. The interval argument adds information from vertices on the sides. In the bipartite case adjacent vertices cannot be equally distant from a fixed corner, which removes the flat-edge configuration.
+
+\section{Scope and progress}\label{scope-and-progress}
 
 \href{https://arxiv.org/pdf/2404.14792}{Dragan and Ducoffe, introduction, p. 3} conjecture that every connected unweighted \(\alpha_i\)-metric graph has four-point hyperbolicity \(\delta\le(i+1)/2\). Write \(ab=d(a,b)\) and \(I(a,b)=\{x:ax+xb=ab\}\). The hypothesis says that for adjacent \(v,w\), if \(uv+1=uw\) and \(xw+1=xv\), then \(uv+1+wx-ux\le i\). The hyperbolicity convention is that \(2\delta\) is the maximum of the largest minus second-largest of the three matching sums.
 
 The result below proves the conjecture with the stronger bound \(2\delta\le 2\lfloor i/2\rfloor\) on all bipartite graphs. It gives a necessary flat-edge condition on every side of any violating quadrilateral, valid for arbitrary graphs, and reduces the general problem to a specific balanced configuration. It does not yet exclude that configuration.
 
-\section*{2\quad Opposite intervals}\label{opposite-intervals}
+\section{Opposite intervals}\label{opposite-intervals}
 
 Write \[\fitmath{D=ac+bd,\quad P=ab+cd,\quad Q=ad+bc,\qquad
                    E=D-\max(P,Q).}\] Suppose \(E>i\). For any \(x\in I(a,b)\), \(y,y'\in I(c,d)\) one has \[\fitmath{xy+xy'-yy'\ge D-P                       }\tag{1a}\] provided \(y,y'\) occur in this order on one geodesic from \(c\) to \(d\). Indeed \(xy\ge ac-ax-cy,\ xy'\ge bd-bx-dy'\), and \(cy+yy'+y'd=cd\). Thus along any fixed \(c,d\) geodesic the profile of distances from two adjacent vertices of \(I(a,b)\) changes everywhere with one weak sign. Otherwise the two vertices \(y,y'\) with changes of opposite signs would give an \(\alpha_i\) violation, since the overlapping-edge defect equals the sum in (1a). The order along the geodesic is immaterial by symmetry. In particular for the pair \(c,d\), along any geodesic \(a=x_0,\dots,x_s=b\) the function \[\fitmath{x_j c-x_j d}\] changes by at most one per step. A nonzero change requires \textbf{exactly one} of the two distances to remain constant. Its net decrease over the path is \(D-Q\). Consequently every such path has at least \(D-Q\) distinct edges flat with respect to one of \(c,d\). In fact this conclusion only needed \(D-P>i\) for the sign condition. The corresponding statements for the other three sides follow by symmetry.
@@ -38,7 +55,7 @@ A useful quantitative test follows. For an ordered side \(ab\) and opposing pair
 
 The restriction to one common opposite geodesic in (1a) is important. Its proof does not order two vertices lying on unrelated branches of an interval.
 
-\section*{3\quad Minimal counterexamples}\label{minimal-counterexamples}
+\section{Minimal counterexamples}\label{minimal-counterexamples}
 
 Assume a quadruple with \(E\ge i+2\) exists and minimize \(D\) among such quadruples. Write \(K=D-i-2\). The argument proves that \(P=Q=K\). The argument also describes the allowable first steps in every side geodesic.
 
@@ -54,16 +71,19 @@ For \(P=Q=K\) every first step \(a\to a'\) toward \(b\) has exactly one of two t
 
 Choose, in addition, a minimum of \(ab+cb\) with the role of \(b\) fixed among the minimal-\(D\) configurations. Then at least one of the two incoming sides \(a\to b\) or \(c\to b\) has \textbf{only} steps of type 2 at its first end. Suppose both admit type 1, with choices \(a',c'\). At \((a',b,c,d)\) the excess is \(i+1\), so the same overlapping-edge observation still applies. If \(cc'\) were now a diagonal step toward \(a'\), the distance to \(d\) could not increase, contrary to its prescribed type 1. Nor can it increase the distance to \(a'\), being a step toward \(b\). Thus \(a'c'=ac\). Replacing both ends now gives \(P''=Q''=K\), \(D''=D\), but \(a'b+c'b=ab+cb-2\), a contradiction.
 
-\section*{4\quad Remaining obstruction and verification}\label{remaining-obstruction-and-verification}
+\section{Remaining obstruction and verification}\label{remaining-obstruction-and-verification}
 
-A step of type 2 along one of the sides replaces the two matched sums by \(K-1,K\) and the larger diagonal sum by \(D-1\). The excess is exactly \(i+1\), so minimality of a counterexample with excess at least \(i+2\) no longer applies. This is the precise point at which the two-step motion argument fails. A next test is to rule out unbalanced configurations of excess \(i+1\) and matching-sum difference one. The bipartite result already rules these out. The earlier attempts at one-sided slices do not handle all such configurations.
+A step of type 2 along one of the sides replaces the two matched sums by \(K-1,K\) and the larger diagonal sum by \(D-1\). The excess is exactly \(i+1\), so minimality of a counterexample with excess at least \(i+2\) no longer applies. This is the precise point at which the two-step motion argument fails. A further problem is to rule out unbalanced configurations of excess \(i+1\) and matching-sum difference one. The bipartite result already rules these out. The earlier attempts at one-sided slices do not handle all such configurations.
 
 A diagnostic finite computation is available in profiles.py. Run "python3 -B profiles.py" in this directory. It enforces necessary terminal distances and first steps toward each terminal only, discarding impossible profiles in a finite search box. Surviving profiles are not graphs. For example the four equal sides 4 and diagonals 6,6 with \(i=2\) survive this local relaxation, illustrating why tests with only the four terminals are insufficient. No computational assumption enters the proof. The proposed sharpness examples are the triangular grids in the source, Fig. 1. This note does not prove the conjecture for all graphs.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Feodor F. Dragan, Guillaume Ducoffe, \emph{alpha\_i-Metric Graphs: Hyperbolicity} (2024), \href{https://arxiv.org/abs/2404.14792}{arXiv:2404.14792}.
 
-\href{https://arxiv.org/abs/2404.14792}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/proof.md}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/proof.md}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-wave2-imar-10-dragan-2024/report/profiles.py}{profiles.py}
-
+\end{samepage}
 \end{document}

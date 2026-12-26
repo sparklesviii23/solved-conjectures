@@ -2,7 +2,7 @@
 
 ## An explicit cofree Hopf algebra by iterating the antipode
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A cofree Hopf algebra must accept a unique compatible map whenever the underlying algebra map is specified. The construction records successive applications of the antipode in a sequence. Shifting that sequence supplies the operation needed to prove the universal property.
 

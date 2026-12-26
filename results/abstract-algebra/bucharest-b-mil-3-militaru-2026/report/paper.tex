@@ -1,35 +1,52 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A finite category of generators and the necessity of infinite carriers},pdfsubject={Bucharest research questions, report 418}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 418}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A finite category of generators and the necessity of infinite carriers},pdfsubject={Bucharest problem 418}}
+\title{A finite category of generators and the necessity of infinite carriers}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/report}{Bucharest problem 418, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 418\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A finite category of generators and the necessity of infinite carriers\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A small collection of building blocks can generate a large class of solutions of the Yang–Baxter equation. The proposed construction uses just two objects and six arrows. The distinction between a finite diagram of operations and the sizes of the underlying sets explains why infinite carriers still enter.
+\maketitle
+\begin{abstract}
+For the quantum Yang--Baxter equation on arbitrary sets, a subcategory with two objects and six arrows suffices to present all solutions by diagrams. The construction encodes the generators and the relations of a solution in the maps of the diagram. The number of objects and arrows gives no bound on the sizes of their underlying sets. A separate obstruction explains why the generating objects cannot all have finite carriers.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Exact question and answer}\label{exact-question-and-answer}
+\section{Introduction}
+\subsection{The problem}
+A small collection of building blocks can generate a large class of solutions of the Yang--Baxter equation. The proposed construction uses just two objects and six arrows. The distinction between a finite diagram of operations and the sizes of the underlying sets explains why infinite carriers still enter.
+
+\subsection{Method}
+A finite category specifies a finite collection of available maps. Its diagrams can still have arbitrarily many copies of its objects. The construction uses this freedom to encode relations.
+
+\section{Problem and results}\label{problem-and-results}
 
 \href{https://arxiv.org/pdf/2610.30845\#page=25}{Militaru, Problem 3, p. 25} asks whether a proper tractable subcategory of YB suffices to obtain \textbf{all} set-theoretic Yang--Baxter solutions as limits or colimits of its diagrams. Equation (0.1) is the quantum equation \(R_{12}R_{13}R_{23}=R_{23}R_{13}R_{12}\) for arbitrary maps, without a bijectivity requirement.
 
 Yes. There is a category with two objects and six arrows, a finite composition table and a direct diagram procedure using four arrows per input pair. Its two underlying sets are countably infinite. The following arguments also prove that \textbf{no} subcategory consisting of finite underlying sets can satisfy the question, even allowing the choice between a limit and a colimit separately for each target.
 
-\section*{2\quad The finite diagram construction}\label{the-finite-diagram-construction}
+\section{The finite diagram construction}\label{the-finite-diagram-construction}
 
 Write \(R(x,y)=(f(x,y),g(x,y))\). The equation is exactly three ordinary term identities, obtained by composing on a triple and equating coordinates. For \(r=1,2\) let \(F_r\) consist of finite terms on \(r\) generators in \(f,g\), modulo the congruence generated by all instances of these three identities. The operations descend, satisfy the equation, and evaluation at any ordered \(r\)-tuple in a solution \(X\) induces a unique map \(F_r\to X\) of solutions. Thus no decision procedure for the whole equational theory is required.
 
@@ -37,7 +54,7 @@ Take the identities and just four maps \(F_1\to F_2\), given by the respective i
 
 Given \(X\), use one vertex labeled \(F_1\) per \(a\in X\) and one labeled \(F_2\) per ordered pair \((a,b)\). At the pair vertex take as incoming arrows the four displayed maps, in order, from the singleton vertices corresponding to \(a,b,f_X(a,b),g_X(a,b)\). Retain parallel arrows. A cocone to \(Y\) assigns an element \(h(a)\in Y\) to each singleton vertex. The first two arrows force the pair map, and the last two impose exactly \[\fitmath{h f_X=f_Y(h,h),\qquad h g_X=g_Y(h,h).}\] Thus cocones to \(Y\) correspond naturally to solution maps \(X\to Y\). This proves the claimed colimit in YB. For finite \(X\) of size \(n\) only \(n+n^2\) vertices and \(4n^2\) nonidentity arrows are used, with linear work in the input table size. If empty solutions are allowed, use the empty diagram for the empty solution.
 
-\section*{3\quad Why the carriers cannot all be finite}\label{why-the-carriers-cannot-all-be-finite}
+\section{Why the carriers cannot all be finite}\label{why-the-carriers-cannot-all-be-finite}
 
 Consider \(X=\mathbb Z\) with \(R(a,b)=(a+1,b)\), another commuting-translation solution. Write \(T(x)=f(x,x)\), which every homomorphism preserves. On \(X\) it is the bilateral shift \(x\mapsto x+1\).
 
@@ -49,12 +66,15 @@ Enumerate the distinct period values in increasing order; they form an infinite 
 
 For each binary sequence \((\epsilon_j)_{j\ge0}\) take the integers \(s_N=\sum_{j=0}^N\epsilon_j M_j\). Each \(p_i(s_N)\) stabilizes, since its period eventually divides every added summand. The coordinatewise eventual values form a compatible tuple: each structural map sees the stabilized values at its two ends. Two binary sequences differing first at \(j\) give different residues modulo \(M_{j+1}\), since subsequent summands are divisible by it but \(M_j\) is not. Hence some period in the finite list defining \(M_{j+1}\) distinguishes their tuples. This embeds the uncountable set of binary sequences into the limit, contradicting countability of \(\mathbb Z\). The argument uses no topology or metrizability assumption.
 
-\section*{4\quad Scope check}\label{scope-check}
+\section{Scope check}\label{scope-check}
 
 The earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/report/background-418-research.md}{finite-category proof} supplied the generating diagram. The obstruction above resolves the alternative reading in terms of finite underlying solutions as well. Diagram evaluation can be replayed by forming its four arrows at each input pair and applying the cocone identities. A distinct problem for future work is the word problem for all terms of the free objects, which the finite category and its diagrams never need to test.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Gigel Militaru, \emph{Bipartite solutions of the set-theoretic Yang-\/-Baxer equation} (2026), \href{https://arxiv.org/abs/2610.30845}{arXiv:2610.30845}.
 
-\href{https://arxiv.org/abs/2610.30845}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/README.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-b-mil-3-militaru-2026/README.md}{Earlier material}
+\end{samepage}
 \end{document}

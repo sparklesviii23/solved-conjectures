@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 414 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report) · Proposed proof
 
-**Abstract.** In the Z-game, two neighboring numbers are combined by cancelling their shared prime factors. Tracking one prime at a time turns the rule into absolute differences of exponents. A uniform bound on how quickly large exponents disappear explains why no square of a prime survives at the left edge.
+## Abstract
 
-## Question and argument
+In the triangle generated from the positive integers by $Z(a,b)=ab/\gcd(a,b)^2$, each prime exponent evolves by absolute differences. A uniform estimate controls the greatest surviving exponent in a triangular region in terms of the initial valuations. For each prime $p$ the relevant drop occurs before the next possible multiple of the corresponding power of $p$ reaches the edge. The proposed induction gives squarefreeness of every western entry.
+
+## Introduction
+
+### The problem
+
+In the Z-game, two neighboring numbers are combined by cancelling their shared prime factors. Tracking one prime at a time turns the rule into absolute differences of exponents. A uniform bound on how quickly large exponents disappear explains why no square of a prime survives at the left edge.
+
+### Method
+
+The backward cone records every initial entry that can influence a cell. An exponent equal to the maximum of the cone restricts all intermediate rows. A lower valuation inside the cone then forces a drop before another large multiple can interfere.
+
+## Statement of the problem
 
 This proves the squarefree-edge assertion for **every** row in [Cobeli, Prunescu and Zaharescu, Conjecture 2](https://arxiv.org/abs/1511.04315). The same estimate proves their Conjectures 1 and 3, with the separate deductions in [490](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-1-cobeli-2015/report/paper.md) and [415](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/report/paper.md).
 
@@ -83,8 +95,10 @@ A cell of exponent at least two has a parent of at least its value. Following su
 
 The earlier two-pulse calculation handled valuation two but became complicated for three and higher. Estimate (1) bypasses any assumption of superposition at unequal heights. A central check is the factor of two in (2), which guarantees an entire exterior interval on at least one side even when the high root is central. Run `python3 -B check.py` from this directory and compare [the exact checks](check.log). These finite checks are supplementary to the proof. A further test is to sharpen the uniform times to the exact extinction depths.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1511.04315) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Cristian Cobeli, Mihai Prunescu, Alexandru Zaharescu, *A growth model based on the arithmetic Z-game* (2015), [arXiv:1511.04315](https://arxiv.org/abs/1511.04315).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py)

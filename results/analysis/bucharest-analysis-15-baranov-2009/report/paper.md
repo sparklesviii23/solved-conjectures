@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 516 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-15-baranov-2009/report) · Proposed counterexample
 
-**Abstract.** Testing an operator on a distinguished family of reproducing kernels can miss the behavior of combinations of those kernels. A weighted construction passes the proposed tests while failing the required global bound. This gives a counterexample to the modified reproducing kernel thesis.
+## Abstract
+
+Let $K_\Theta=H^2\ominus\Theta H^2$ be a model space. The construction gives an inner function $\Theta$ and a symbol $\varphi\in L^2$ for which the two normalized kernel tests hold but the truncated Toeplitz operator is unbounded. Atomic coordinates convert the tests into estimates on a weighted tree. A sequence of finite subtrees gives vectors on which the operator norm grows without bound.
+
+## Introduction
+
+### The problem
+
+Testing an operator on a distinguished family of reproducing kernels can miss the behavior of combinations of those kernels. A weighted construction passes the proposed tests while failing the required global bound. This gives a counterexample to the modified reproducing kernel thesis.
+
+### Method
+
+Each normalized kernel probes a particular distribution of mass on the atoms of a Clark measure. A combination of vectors from several levels of the tree can have a much larger image. The estimates compare these two tests using the same weights.
 
 ## Statement
 
@@ -186,6 +198,8 @@ Finally each finite linear combination of coordinate vectors pulls back to a bou
 
 Three points matter in replaying the construction. First, the column sizes in (5) are independent of the weight bias, whereas (1) retains that bias. Testing only at the atoms would miss the need for the all-\(\lambda\) estimate in §3. Second, the factor \(t\) in (2) ensures the correct shift identity. The quotient without it need not have that identity. Third, replacing the global matrix by a direct sum without its off-block entries would not guarantee a truncated Toeplitz symbol. Here those entries are retained and controlled in Hilbert–Schmidt norm. All estimates are analytic and require no limiting finite-dimensional numerical conjecture. The result is a counterexample to the universal thesis and does not decide the optimal class of inner functions with a positive thesis. In particular it is distinct from the bounded-symbol characterization of [Baranov et al.'s other conjecture](https://arxiv.org/abs/2610.26232).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0909.0131) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Anton Baranov, Isabelle Chalendar, Emmanuel Fricain, Javad Mashreghi, Dan Timotin, *Bounded symbols and reproducing kernel thesis for truncated Toeplitz operators* (2009), [arXiv:0909.0131](https://arxiv.org/abs/0909.0131).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

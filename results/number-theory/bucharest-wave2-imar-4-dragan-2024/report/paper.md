@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 548 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-wave2-imar-4-dragan-2024/report) · Proposed proof
 
-**Abstract.** The bow condition limits the detour made by joining overlapping shortest paths. The proposed proof converts that local restriction into an explicit bound on four-point hyperbolicity. The bound depends only on the two bow parameters and is independent of the size of the graph.
+## Abstract
 
-## Theorem
+Let $m=\lfloor\lambda\rfloor+1/2$. For a finite connected unweighted graph satisfying the $(\lambda,\mu)$-bow property, the proposed argument gives $\delta<4096m(m\mu+1)+1/2$ for the four-point hyperbolicity constant. The proof propagates approximate membership in a geodesic along short segments. The resulting estimate depends only on the two bow parameters.
+
+## Introduction
+
+### The problem
+
+The bow condition limits the detour made by joining overlapping shortest paths. The proposed proof converts that local restriction into an explicit bound on four-point hyperbolicity. The bound depends only on the two bow parameters and is independent of the size of the graph.
+
+### Method
+
+The bow hypothesis bounds the loss incurred when two shortest paths overlap. Applying it over a long path in one step would lose control of the constants. The argument works on short segments and propagates the estimate before comparing the four distances.
+
+## Statement of the bound
 
 The conjecture in [Dragan et al., pp. 2 and 17–18](https://arxiv.org/pdf/2411.16548) holds. Use the paper's §2 hypotheses of a finite connected simple undirected unweighted graph, and its vertex metric. For any \(\lambda,\mu\ge0\), put \(m=\lfloor\lambda\rfloor+1\). If the graph satisfies the \((\lambda,\mu)\)-bow property, then its four-point hyperbolicity satisfies
 \[
@@ -90,6 +102,8 @@ since the products are half-integers. Expanding this inequality is precisely the
 
 The proof can be replayed by checking the two telescoping counts in (1), the three applications of the definition of \(L\) in the two walk cases, and the hop count. The slack in (1) is additive, not a factor multiplying the preceding slack. Requiring simultaneous progress along an entire long segment would fail; the run of \(m\) good edges is sufficient. The proof gives a function of the two parameters, which is the main conjecture. It does not assert an optimal dependence on \(\lambda\). The source's finite-graph assumption is used to choose a maximum \(L\). The same proof applies to a possibly infinite graph when this supremum is finite, but no such assumption is needed for the graphs of the question.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2411.16548) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Feodor F. Dragan, Guillaume Ducoffe, Michel Habib, Laurent Viennot, *Bow Metrics and Hyperbolicity* (2024), [arXiv:2411.16548](https://arxiv.org/abs/2411.16548).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

@@ -2,7 +2,7 @@
 
 ## Two solvmanifold counterexamples
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 A manifold can acquire extra geometric structure after passing to a finite cover. Examples built from an Inoue surface and a rotating Heisenberg group show which proposed implications fail and why the distinction between the manifold and its cover matters.
 

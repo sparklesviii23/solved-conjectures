@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 508 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-43-stamate-2018/report) · Proposed counterexample
 
-**Abstract.** Fixing the number of generators of a numerical semigroup ring might appear to bound the complexity of its relations. A family with eight generators makes the type and all positive Betti numbers grow together. The same examples apply to both classes in the question.
+## Abstract
 
-## Question and answer
+A family of numerical semigroup rings of embedding dimension eight has unbounded type and simultaneously unbounded positive Betti numbers in the resolution over its polynomial ring. The construction deletes selected elements from a symmetric semigroup. Homology of the resulting degree complexes gives lower bounds independent of the field. The examples lie in the almost Gorenstein class and hence also in the nearly Gorenstein class.
+
+## Introduction
+
+### The problem
+
+Fixing the number of generators of a numerical semigroup ring might appear to bound the complexity of its relations. A family with eight generators makes the type and all positive Betti numbers grow together. The same examples apply to both classes in the question.
+
+### Method
+
+Each selected deletion creates a potential contribution to type. For the higher Betti numbers the same deletions have to leave detectable cycles in several dimensions. The degree complexes separate these contributions so that they can be counted over every field.
+
+## Problem and results
 
 [Stamate, Question 3.7](https://arxiv.org/abs/1801.00153) asks whether the type and the remaining Betti numbers of an almost or nearly Gorenstein numerical semigroup ring admit bounds in terms of the embedding dimension. Both classes have a **negative** answer. The almost Gorenstein class is contained in the nearly Gorenstein class. Even excluding the symmetric examples from the former, all positive Betti numbers can diverge together over every field.
 
@@ -153,8 +165,10 @@ Run `python3 -I check.py` here. The [check](check.py) computes the Apéry set in
 The [recent negative answer to Bresinsky's problem, Theorems 1.1–1.2](https://hexagonmath.org/pdf/2611.01354v1) uses a related Boolean cube for simultaneous growth of the interior Betti numbers in the **symmetric** class. Its type is one. The present construction uses the cube idea with different steps and a different proof to produce unbounded type too. No verification of that preprint is needed for the argument above. This resolves the requested uniform boundedness question. Neither a claim of optimal embedding dimension nor a claim about the separate subclass of nearly Gorenstein rings that fail almost Gorensteinness is needed. A further test is to lower the embedding dimension by reconsidering the simultaneous independent count conditions in Section 4.
 An additional independent test is `python3 -I complexes.py`. For $h=18$ it takes all 225 permitted choices of $J$ and each of the three allowed $z$. In each case it computes the faces directly from the Apéry set, compares them with the cone model and checks the homology dimension by binary matrix rank. All 675 cases passed. See [complexes.py](complexes.py) and [complexes.log](complexes.log).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1801.00153) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Dumitru I. Stamate, *Betti numbers for numerical semigroup rings* (2018), [arXiv:1801.00153](https://arxiv.org/abs/1801.00153).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)
 
 [check.log](check.log) · [check.py](check.py) · [complexes.log](complexes.log) · [complexes.py](complexes.py)

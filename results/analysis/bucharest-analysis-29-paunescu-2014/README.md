@@ -2,7 +2,7 @@
 
 ## A nonempty Brown embedding space with no extreme points
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+**Pomirleanu Vlad-Andrei** · **Result from the literature**
 
 A convex set of embeddings can contain points while having no extreme point at all. The report traces a counterexample to the question about Brown’s embedding space and checks that the construction meets the separability and ultrafilter requirements.
 

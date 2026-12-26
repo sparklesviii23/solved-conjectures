@@ -2,7 +2,7 @@
 
 ## Excluding four surviving modular dimension types of size 57600
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 A hypothetical small perfect modular fusion category must obey stringent arithmetic restrictions on the dimensions of its simple objects. A character argument rules out four candidate lists of total dimension 57,600. Other possibilities remain in the low-rank problem.
 

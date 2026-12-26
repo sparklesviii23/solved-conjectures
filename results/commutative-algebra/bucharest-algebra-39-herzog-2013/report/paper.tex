@@ -1,35 +1,52 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Equations of a numerical semigroup tangent cone},pdfsubject={Bucharest research questions, report 396}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 396}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Equations of a numerical semigroup tangent cone},pdfsubject={Bucharest problem 396}}
+\title{Equations of a numerical semigroup tangent cone}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report}{Bucharest problem 396, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 396\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Equations of a numerical semigroup tangent cone\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} A numerical semigroup is built by adding together numbers from a short list. How many equations describe the geometry of the resulting curve near its singular point? The proposed bound depends only on the distance between the smallest and largest generators. The argument also identifies exactly when equality occurs. A recent preprint by Sato also treats the bound.
+\maketitle
+\begin{abstract}
+Let \(H\) be an additive submonoid of the nonnegative integers. Write \(w\) for the difference between its extreme minimal generators. The proposed proof bounds the number of minimal equations of the tangent cone of \(K[H]\) by \(\binom{w+1}{2}\) over every field \(K\). It counts minimal monomials in residue classes and compares their degrees with those for an interval of generators. The equality analysis singles out the full intervals beginning at \(kw+1\) when there is more than one generator.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Statement and source}\label{statement-and-source}
+\section{Introduction}
+\subsection{The problem}
+A numerical semigroup is built by adding together numbers from a short list. How many equations describe the geometry of the resulting curve near its singular point? The proposed bound depends only on the distance between the smallest and largest generators. The argument also identifies exactly when equality occurs. A recent preprint by Sato also treats the bound.
+
+\subsection{Method}
+The two endpoint generators determine residue classes. Within each class only the corners of a set of exponent pairs can contribute new minimal monomials. The equality case requires tracking when the resulting count is strict.
+
+\section{Statement and source}\label{statement-and-source}
 
 For any field \(K\) and additive submonoid \(H\subseteq\mathbb N\) with minimal positive generators \(m=n_0<\cdots<n_{e-1}=m+w\), write \(\mathfrak m=(t^{n_i})\subset K[H]\). Let \(I_H^*\) be the kernel of the map from the standard graded polynomial ring on the generators to \(\operatorname{gr}_{\mathfrak m}K[H]\). Then \[\fitmath{\mu(I_H^*)\le {w+1\choose2}.}\] For \(e\ge2\) equality holds precisely when the generators are all the integers from \(kw+1\) to \((k+1)w+1\) for some integer \(k\ge1\). This is \href{https://arxiv.org/pdf/1308.4644}{Herzog--Stamate, arXiv:1308.4644v3, Conjecture 2.1, p. 6}. The paper permits a common divisor. When \(e\le1\) there are no equations, with width taken to be zero.
 
 For \(m>w\) the arguments also prove the sharper comparison with the interval completion in Conjecture 2.4. The proof uses integer arithmetic in a small set of bounded cases, with code \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/check.py}{check.py} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/check.log}{output}.
 
-\section*{2\quad The two endpoint variables}\label{the-two-endpoint-variables}
+\section{The two endpoint variables}\label{the-two-endpoint-variables}
 
 Assume \(e\ge2\). Put \(g=\gcd(n_i-m:i>0)\), \(W=w/g\), \(A=\{(n_i-m)/g\}\). Thus \(0,W\in A\) and \(\gcd(A)=1\). Set \[\fitmath{E=e-2,\qquad r=W-1-E.}\] There are \(E\) interior indices and \(r\) missing indices in the normalized interval. Use a variable \(x_i\) for \(i\in A\). First impose the projective curve equations \(P\), identifying monomials of equal degree \(d\) and equal sum \(s\) of indices. The ring \(B=K[x_i]/P\) has basis the pairs \[\fitmath{(s,dW-s),\qquad s\in dA,\qquad d\ge0}\] with multiplication by addition. Denote \(R=K[x_W,x_0]\).
 
@@ -37,7 +54,7 @@ Write \(i=s\bmod W\), \(0\le i<W\), and \(\epsilon_i=[i>0]\). The pair has coord
 
 Put \(L_0=0\) and \(L_i=\min_{C_i}(p+q)\) for \(i>0\). Write \[\fitmath{D=\sum_i L_i,\qquad \Delta=\sum_i(\#\text{corners of } C_i-1).}\] Then \(\Delta\le D\). Exactly the \(r\) missing indices have \(L_i>0\). All corners have degree at most \(r+1\). In fact, apart from the constant, a corner is a sum of interior generators. Every partial sum is a corner as well, since removing an endpoint from a partial sum would remove it from the whole sum. The successive positive partial sums have distinct residues, none zero, since a block summing to a multiple of \(W\) can be replaced by endpoints. From length two on the partial sums must occupy missing indices because each present index has the corner \((0,0)\) in its column.
 
-\section*{3\quad Counting the projective equations}\label{counting-the-projective-equations}
+\section{Counting the projective equations}\label{counting-the-projective-equations}
 
 For each corner choose its lexicographically least monomial representative in the interior variables. These monomials form a set \(T\) closed under division. Let \(b_d\) count them in degree \(d\), so \(b_0=1\), \(b_1=E\) and \(\sum_{d\ge2}b_d=r+\Delta\). Let \(c_{d+1}\) count degree \(d+1\) monomials in the interior variables whose immediate divisors all belong to \(T\). Then \[\fitmath{\mu(P)\le {E+1\choose2}+X+\Delta,\qquad
  X=\sum_{d\ge2}(c_{d+1}-b_d).                                      }\tag{1}\] Indeed, for each minimal nonmember of \(T\) impose a relation reducing it to a corner representative times an endpoint monomial. It either reduces the number of interior factors or decreases lexicographic order. The count of these relations is \(\sum_{d\ge1}(c_{d+1}-b_{d+1})=\binom{E+1}2+X\). Every monomial now reduces to an \(R\)-multiple of a corner. Within a column with corners \((p_j,q_j)\) listed by increasing \(p_j\), equate the two representatives of the pair \((p_{j+1},q_j)\) coming from adjacent corners. This costs \(\Delta\) further relations. At any pair the corners below it form a consecutive interval, so these adjacent relations suffice. This proves (1).
@@ -45,19 +62,19 @@ For each corner choose its lexicographically least monomial representative in th
 Two useful upper estimates are \[\fitmath{c_{d+1}-b_d\le\frac{E-1}{d+1}b_d,\qquad
  c_{d+1}-b_d\le b_d^{\langle d\rangle}-b_d.                         }\tag{2}\] For the first, count a possible extension \(u x_i\) of a degree \(d\) member \(u\) with weight \(1+\deg_{x_i}u\). The total is \((E+d)b_d\) and every counted child contributes \(d+1\). The second is Macaulay\textquotesingle s Hilbert function theorem applied to the monomial ideal generated by all degree \(d\) nonmembers. In the greedy expansion \(b=\sum_{j\le d}\binom{n_j}j\) in decreasing indices the excess is \(\sum_j\binom{n_j}{j+1}\). See the \href{https://publications.mfo.de/bitstream/handle/mfo/3185/OWR_2010_27.pdf?isAllowed=y&sequence=1\#page=36}{Macaulay expansion and theorem, Oberwolfach Report 27/2010, p. 36}.
 
-\section*{4\quad Counting the equations that vanish on the tangent cone}\label{counting-the-equations-that-vanish-on-the-tangent-cone}
+\section{Counting the equations that vanish on the tangent cone}\label{counting-the-equations-that-vanish-on-the-tangent-cone}
 
 The degree \(d\) class of the pair with offset \(s\) vanishes precisely when \(dm+gs\) is expressible with \(d+c\) generators for some \(c>0\). Distinct surviving offsets are independent by the monomial basis of \(K[H]\). Set \[\fitmath{h=g/\gcd(g,m),\qquad a=m/\gcd(g,m).}\] The condition is that \(s-ta\in(d+th)A\) for some integer \(t\ge1\). In column \(i\), let \(j_t=(i-ta)\bmod W\), \(u_t=(ta+j_t-i)/W\), \(v_t=u_t+th+\epsilon_i-\epsilon_{j_t}\). The vanishing pairs in that column are exactly \[\fitmath{C_i\cap U_i,\qquad
  U_i=\left(\bigcup_{t\ge1} \big(C_{j_t}+(u_t,-v_t)\big)\right)\cap\mathbb N^2.}\] This follows by subtracting \(ta\) in the first ambient coordinate and adding \(ta+thW\) in the second. In particular \(u_t=\lceil(ta-i)/W\rceil\ge0\) is nondecreasing and \(v_t\ge1\). For the last assertion only \(i=0\) needs care, and then \(u_t\ge1\).
 
 Write \(N\) for the sum of the numbers of corners of \(C_i\cap U_i\). These give \(R\)-generators of the vanishing ideal of \(B\), hence \(\mu(I_H^*)\le\mu(P)+N\). The number of corners of an intersection of two nonempty upward closed planar sets is at most the sum of their counts minus one. Their lower boundaries, viewed as functions of the first coordinate, are nonincreasing step functions. The intersection uses the larger value, with no new jump positions. For \(U_i\), any pair \((p,q)\) of \(C_{j_1}\) gives the point \((u_1+p,\max(0,q-v_1))\). All corners of \(U_i\) have first coordinate at least \(u_1\). Thus there are at most \(L_{j_1}\) corners beyond the first. Since \(i\mapsto j_1\) is a permutation, \[\fitmath{N\le W+\Delta+D.                                                  }\tag{3}\] If \(a\ge W\) then \(u_t\ge u_1+t-1\), \(u_1\ge1\) and \(v_1\ge2\) (when \(i=0\) use \(j_1=0\) or \(u_1\ge2\)). One may then replace \(D\) in (3) by \(\sum_j T_j\), where, writing \((p_0,q_0)\) for the corner in column \(j\) of smallest first coordinate, \[\fitmath{T_j=\min\left((p_0-1)_++(q_0-2)_+,\ \min_{(p,q)\in C_j}\{p+(q-2)_+\}\right).       }\tag{4}\] Here \(x_+=\max(x,0)\). For the first entry, all first coordinates of \(U_i\) are at least \(u_1+\min(p_0,1)\), by treating \(t=1\) and \(t\ge2\) separately.
 
-\section*{5\quad Estimating the sum of distances}\label{estimating-the-sum-of-distances}
+\section{Estimating the sum of distances}\label{estimating-the-sum-of-distances}
 
 Use \(\bar A=A\bmod W\), a generating set of size \(E+1\) containing zero. For \(i>0\) the least length of a sum with residue \(i\) is \(1+L_i\). Consequently \[\fitmath{D=\sum_{d\ge1}(W-|d\bar A|)\le S_k(r):=\sum_{j\ge0}(r-jk)_+,\qquad
  k=\lceil(E+1)/2\rceil.                                           }\tag{5}\] Indeed, while \((d+1)\bar A\) is proper, with stabilizer \(F\), \href{https://arxiv.org/abs/1303.3539}{Kneser\textquotesingle s addition theorem} gives growth by at least \(|\bar A+F|-|F|\). The set \(\bar A\) meets at least two cosets, so this is at least half of \(|\bar A+F|\). If \(E=3\) one may take \(k=3\) unless \(\bar A\) consists of two cosets of the subgroup of order two. This follows because growth at most two requires \(|F|=2\) and \(|\bar A+F|=4\).
 
-\section*{6\quad Main range}\label{main-range}
+\section{Main range}\label{main-range}
 
 The target in this part is \(\mu(I_H^*)\le\binom W2+1\). The available increment from \(\binom{E+1}2\) to \(\binom W2\) is \[\fitmath{G=rE+r(r+1)/2.}\] By (1) and (3), it suffices to have \[\fitmath{2\Delta+D+X+E+r\le G.                                           }\tag{6}\] Suppose first \(E\ge6,\ r\ge4\) or \(3\le E\le5,\ r\ge5\), excluding for the moment the two-coset case at \(E=3\). Take \(k\) from (5), using \(3\) for \(E=3\). The first inequality in (2) gives \(X\le\beta(D+r)+\gamma r\) with \(\beta=(E-1)/3,\ \gamma=0\), except that for \(E=5\) use \(\beta=1,\ \gamma=2/3\). In this exception only degree two needs the extra term. There are at most \(2r\) corners of degree two, since each missing index has at most two pairs of that degree.
 
@@ -65,7 +82,7 @@ For clarity, let \[\fitmath{F(r)=G-(2+\beta)S_k(r)-(\beta+\gamma)r-E-r .}\] Then
 
 In the two-coset case write \(W=2n\), \(A=\{0,z,n,n+z,2n\}\), \(0<z<n\), \(\gcd(z,n)=1\). In the range under consideration \(n\ge4\). Each degree-two product of \(x_n\) with an interior variable reduces using an endpoint. The remaining corner representatives in degrees \(d\ge2\) are exactly the \(d+1\) products of the variables \(x_z,x_{n+z}\) for \(2\le d<n\). Indeed the number of such factors is fixed modulo \(n\) by the offset. At degree \(d<n\) no shorter product works, and \(n\) factors have offset divisible by \(n\) and can be replaced using endpoints. Thus \(\Delta=(n-1)(n-2)/2\) and \(D=2\Delta\), as each length \(2,\ldots,n-1\) reaches two new residues. There are \(3+(n+1)\) minimal nonmembers of \(T\), so (1) in its counting form and (3) give \[\fitmath{\mu(I_H^*)\le n+4+\Delta+2n+\Delta+D=2n^2-3n+8\le\binom{2n}2+1.}\]
 
-\section*{7\quad Two interior variables}\label{two-interior-variables}
+\section{Two interior variables}\label{two-interior-variables}
 
 Here \(E=2\), \(A=\{0,b,c,W\}\) with \(0<b<c<W\). First, \(\mu(P)\le W+2\). A direct proof follows. In each pair of degree and offset, join monomial representatives sharing a factor. Each connected component is already identified by equations of smaller degree, by cancellation and induction. Only links between components have to be added.
 
@@ -80,12 +97,12 @@ It follows that the sharpened estimate \[\fitmath{N\le W+2D-r+1.                
 
 For \(r\ge11\), (5) gives \(D\le(r+1)^2/4\) at \(k=2\). Hence \[\fitmath{\mu(I_H^*)\le 2W+3+(r+1)^2/2-r\le \binom W2+1,\qquad W=r+3 .}\]
 
-\section*{8\quad Remaining ranges and verification}\label{remaining-ranges-and-verification}
+\section{Remaining ranges and verification}\label{remaining-ranges-and-verification}
 
 For \(E=1\) the interior index is a unit modulo \(W\), and the constant and the interior powers of degrees \(1,\ldots,W-1\) give exactly the corners. Thus \(\Delta=0\), \(D=r(r+1)/2\), and \(\mu(P)=1\). For \(a\ge W\), (4) saves at least one per missing column, giving \(1+W+D-r\le\binom W2+1\) for \(r\ge1\). For arbitrary \(a\), (3) gives \(1+W+D<\binom{W+1}2\) for \(r\ge1\).
 
 For \(E=2,\ 3\le r\le10\) and \(E=3,4,5,\ 3\le r\le4\), the finite certificate \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/check.py}{check.py} verifies both \[\fitmath{{E+1\choose2}+2\Delta+X+W+D<\binom{W+1}2,\qquad
- {E+1\choose2}+2\Delta+X+W+\sum_j T_j\le\binom W2+1 .}\] It uses the second upper bound in (2). It enumerates each subset of interior indices with \(\gcd(A)=1\) in the indicated ranges. The corners in degree \(d\) are exactly \(dA\) minus \((d-1)A\) and \(W+(d-1)A\). The bound \(d\le r+1\) proved above ensures termination with all corners. This check is independent of the multiplicity, the field and the common divisor. Replay from the report directory with
+ {E+1\choose2}+2\Delta+X+W+\sum_j T_j\le\binom W2+1 .}\] It uses the second upper bound in (2). It enumerates each subset of interior indices with \(\gcd(A)=1\) in the indicated ranges. The corners in degree \(d\) are exactly \(dA\) minus \((d-1)A\) and \(W+(d-1)A\). The bound \(d\le r+1\) proved above ensures termination with all corners. This check is independent of the multiplicity, the field and the common divisor. Replay from the directory containing the source files with
 
 \begin{Verbatim}[fontsize=\footnotesize]
 python3 check.py
@@ -101,16 +118,19 @@ If \(r=0\) (including \(E=0\)), \(D=\Delta=0\), so (1) and (3) give \(\mu(I_H^*)
 
 All cases proved \(\mu(I_H^*)\le\binom{W+1}2\), strictly below \(\binom{w+1}2\) for \(g>1\). For \(g=1\) and \(r>0\) the only ranges above where the stated comparison alone might reach \(\binom{W+1}2\) are the small \(r\) cases. At \(r=2\) strictness was already proved. At \(r=1\), the bound \(\binom{E+1}2+1+W\) for \(m>W\) is strict for \(E\ge2\) and \(E=1\) was handled separately. This proves the claimed equality characterization. Moreover, if \(m>w\) and \(g>1\), then \(W<w\) gives \(\binom{W+1}2\le\binom w2\), so the interval comparison holds regardless of \(g\).
 
-\section*{9\quad Checks and limitations}\label{checks-and-limitations}
+\section{Checks and limitations}\label{checks-and-limitations}
 
 A tempting shortcut subtracts one from \(L_j\) in (3) for every nonzero \(L_j\) when \(a\ge W\). This does not follow from the first-coordinate shift alone. A shortest corner can have \(q=0\) while an earlier corner survives translation. Formula (4) retains the earliest corner separately. This is why the sparse-column arguments and the explicit finite checks are included.
 
 The earlier \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/background-396-research.md}{interior-gap proof} required a full two-fold sumset. Here no density assumption is made. A parallel result appears in \href{https://mathdb.com/pdf/2612.00004v1\#page=2}{Sato, Theorem 1.1, p. 2}, a December 2026 preprint that gives the interval comparison for all Betti numbers of cofinite semigroups and therefore also the width inequality. See \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-40-herzog-2013/report/paper.md}{398} for its application including the common-divisor case. The argument here is independent and includes the required characterization of equality. A useful independent test is to recompute the finite inequalities using a separate implementation of the planar boundaries and to check the record argument against minimal generators of projective monomial curves.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Jürgen Herzog, Dumitru I. Stamate, \emph{On the defining equations of the tangent cone of a numerical semigroup ring} (2013), \href{https://arxiv.org/abs/1308.4644}{arXiv:1308.4644}.
 
-\href{https://arxiv.org/abs/1308.4644}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/check.py}{check.py} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report/column.py}{column.py}
-
+\end{samepage}
 \end{document}

@@ -1,35 +1,52 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The first omission in Sloane's list is 41},pdfsubject={Bucharest research questions, report 428}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 428}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The first omission in Sloane's list is 41},pdfsubject={Bucharest problem 428}}
+\title{The first omission in Sloane's list is 41}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report}{Bucharest problem 428, source files and supporting material}. Partial result.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 428\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright The first omission in Sloane's list is 41\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Partial result}\par
-\vspace{3pt}
-\textbf{Abstract.} A finite list of values from the left edge of the Z-game triangle first misses a value at 41. The value 4 is impossible because every edge entry is squarefree. Adding 41 and 57 makes the list complete through 72. The argument isolates three unresolved candidates through 105 and explains why simply extending the row search cannot establish completeness.
+\maketitle
+\begin{abstract}
+For the western edge of the Z-game, the list obtained from the first 500 rows is complete through 40. Its first missing entry is 41. Squarefreeness excludes 4, and the addition of 41 and 57 gives completeness through 72. Restrictions on the binary digits of the row index and congruence tests leave precisely 73, 89 and 97 undecided through 105. The completeness assertion through 72 ranges over the entire infinite triangle.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+A finite list of values from the left edge of the Z-game triangle first misses a value at 41. The value 4 is impossible because every edge entry is squarefree. Adding 41 and 57 makes the list complete through 72. The argument isolates three unresolved candidates through 105 and explains why simply extending the row search cannot establish completeness.
+
+\subsection{Method}
+An example in one row proves membership. Exclusion requires a restriction valid for every row index. The binary expansion of the index supplies such a restriction and reduces the remaining cases to arithmetic tests.
+
+\section{Statement of the problem}\label{statement-of-the-problem}
 
 For \href{https://arxiv.org/abs/1411.1334}{Cobeli and Zaharescu, Question 3}, the \textbf{exact completeness cutoff} of the displayed list from 500 rows is 40. The first seven entries \(1,2,3,5,6,15,17\) and the eighth entry \(33\) are correct, and the next entry must be \(41\), absent from the list. Four is impossible. The list corrected by adding 41 and 57 is complete through 72, for the entire infinite triangle. Of all integers through 105, the only membership questions still unresolved in this note are \textbf{73, 89 and 97}.
 
-Thus the question of how far the printed list is correct is answered. The report retains a partial label for the stronger request to give the entire list through 105.
+Thus the question of how far the printed list is correct is answered. Completeness through 105 remains open.
 
-\section*{2\quad Global restriction}\label{global-restriction}
+\section{Global restriction}\label{global-restriction}
 
 Write \(n=m-1\), let \(S(n)\) be its binary submasks and put \[\fitmath{R(n)=\prod_{s\in S(n)}(1+s).}\] By \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-2-cobeli-2015/report/paper.md}{414} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-b-cpz-3-cobeli-2015/report/paper.md}{415}, \(W(m)\) is squarefree and \(R(n)/W(m)\) is an integer square. This excludes 4. The argument requires a restriction valid without a row bound.
 
@@ -39,7 +56,7 @@ If \(a\ge b-2\), the submasks include every integer from \(2^b\) through \(2^b+2
 
 The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/prefix.py}{direct triangle check} gives precisely \[\fitmath{1,2,3,5,6,15,17,33,55,65,70,105}\] through row 128 when restricted to outputs at most 105. Rows 513 and 1025 contribute 57 and 41 as observed in the \href{https://arxiv.org/abs/1511.04315}{later paper, §6.2}. The squarefree integers at most 105 congruent to 1 modulo 8 outside this combined list are exactly 73, 89 and 97. This proves the claimed infinite completeness cutoff.
 
-\section*{3\quad No residual candidate on a one-bit or two-bit row}\label{no-residual-candidate-on-a-one-bit-or-two-bit-row}
+\section{No residual candidate on a one-bit or two-bit row}\label{no-residual-candidate-on-a-one-bit-or-two-bit-row}
 
 Here bits refer to \(n=m-1\). Set \(F_i=1+2^i\) for \(i\ge1\). Neither 73 nor 89 divides any \(F_i\), since the orders of 2 divide 9 and 11 respectively. If \(97\mid F_i\), then \(8\mid i\) since \(2^{24}\equiv-1\pmod{97}\) forces the order to have 2-adic valuation 4. In that case \(F_i=97z^2\) is impossible modulo 3. This settles one bit.
 
@@ -54,7 +71,7 @@ Divide both \(F_i,F_j\) by \(F_d\), making them coprime. The larger quotient can
 
 For bits \(i>j\ge1\) the remaining factor \(1+2^i+2^j\) in \(R(n)\) is coprime to \(F_iF_j\), giving the exclusion. If the second bit is zero, \(R(n)=4F_iF_{i-1}\) for \(i>1\), with the smaller case covered directly.
 
-\section*{4\quad Additional modular certificates and the outstanding gap}\label{additional-modular-certificates-and-the-outstanding-gap}
+\section{Additional modular certificates and the outstanding gap}\label{additional-modular-certificates-and-the-outstanding-gap}
 
 For three or four bits, \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/residues.cpp}{residues.cpp} also rules out 89 and 97 for arbitrary bit positions. If the output is \(d\), the product \(R(n)\) must be \(d\) times a square modulo every odd prime power. At each period \(M\), the script uses odd primes \(p\le2,000,000\) with \(2^M\equiv1\bmod p\), including powers \(q=p^e\le5,000,000\) when the same congruence holds. The multiset of bit positions modulo \(M\) then determines \(R(n)\bmod q\). Keeping equal residues permits every possible configuration. A product vanishing modulo \(q\) is retained. Otherwise its valuation below \(e\) must have the parity of \(v_p(d)\), and its unit part must have the quadratic character of the unit part of \(d\). The code forms the product by accumulating valuations and characters of individual factors. It lifts every surviving multiset to the next period, sorting lifts within equal residue classes to remove permutations.
 
@@ -71,10 +88,13 @@ c++ -O3 -std=c++17 residues.cpp -o /tmp/bc428r2
 
 Compare \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/prefix.log}{prefix.log}, \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/bits3.log}{bits3.log} and \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/bits4.log}{bits4.log}. The global restriction and the first-omission result only require the first, short computation.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Cristian Cobeli, Alexandru Zaharescu, \emph{A game with divisors and absolute differences of exponents} (2014), \href{https://arxiv.org/abs/1411.1334}{arXiv:1411.1334}.
 
-\href{https://arxiv.org/abs/1411.1334}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/bits3.log}{bits3.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/bits4.log}{bits4.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/prefix.log}{prefix.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/prefix.py}{prefix.py} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-numtheory-3-cobeli-2014/report/residues.cpp}{residues.cpp}
-
+\end{samepage}
 \end{document}

@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 440 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-41-ornea-2024/report) · Proposed counterexample
 
-**Abstract.** A manifold can acquire extra geometric structure after passing to a finite cover. Examples built from an Inoue surface and a rotating Heisenberg group show which proposed implications fail and why the distinction between the manifold and its cover matters.
+## Abstract
 
-## Question and argument
+Two solvmanifolds distinguish local invariance of a locally conformally Kähler structure, the Vaisman condition and the existence of a nilmanifold presentation. An Inoue example answers the first implication negatively. A rotating Heisenberg construction gives a Vaisman example for the second question. The latter shows why the finite quotient in the classification cannot in general be omitted.
+
+## Introduction
+
+### The problem
+
+A manifold can acquire extra geometric structure after passing to a finite cover. Examples built from an Inoue surface and a rotating Heisenberg group show which proposed implications fail and why the distinction between the manifold and its cover matters.
+
+### Method
+
+Local invariance is tested on the covering Lie group. A nilmanifold presentation also constrains the discrete group defining the quotient. The two examples use these different levels of information.
+
+## Two solvmanifolds
 
 **Questions.** Are locally invariant LCK structures on compact solvmanifolds always Vaisman, and are the Vaisman examples necessarily Heisenberg-type nilmanifolds? Both answers to [Question 47.41](https://arxiv.org/abs/2208.07188) are negative. The finite-quotient qualification in the previously cited classification is essential.
 
@@ -18,6 +30,8 @@ Dividing its fundamental form by $y$ gives a closed form, so $\theta=d\log y$ is
 
 **Second example.** Let $H$ be the real Heisenberg group with multiplication $(x,y,z)(x',y',z')=(x+x',y+y',z+z'+xy'-yx')$. Rotation of the first two coordinates by $\pi t$ fixes $z$ and acts by automorphisms. Take $G=\mathbb R\ltimes H$ and lattice $\Gamma=\mathbb Z\ltimes H(\mathbb Z)$. As a manifold $G=\mathbb R\times H$. The coframe $dt,dx,dy,\eta=dz-x\,dy+y\,dx$ defines the product metric making these orthonormal, and $(1,0)$-forms $dt+i\eta,dx+i\,dy$. They define an integrable structure since $d\eta=-2dx\wedge dy$ has type $(1,1)$. Rotations preserve the metric and complex structure, so both are left invariant for $G$. The fundamental form is $dt\wedge\eta+dx\wedge dy$, with parallel Lee form $2dt$. Thus $\Gamma\backslash G$ is compact Vaisman. But $\Gamma$ surjects onto $\mathbb Z\ltimes_{-I}\mathbb Z^2$, whose iterated commutators with the generator give all $2^j\mathbb Z^2$, never zero. Its fundamental group is not nilpotent, excluding any diffeomorphism to a nilmanifold. Doubling the period gives exactly the Heisenberg product cover.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

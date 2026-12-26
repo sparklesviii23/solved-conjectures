@@ -1,36 +1,53 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A 2-Leray counterexample for ideals and a counterexample to the depth comparison},pdfsubject={Bucharest research questions, report 540}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 540}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A 2-Leray counterexample for ideals and a counterexample to the depth comparison},pdfsubject={Bucharest problem 540}}
+\title{A 2-Leray counterexample for ideals and a counterexample to the depth comparison}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report}{Bucharest problem 540, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 540\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright A 2-Leray counterexample for ideals and a counterexample to the depth comparison\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} Two measures of the complexity of a monomial ideal need not occur in the predicted order. A squarefree construction has projective dimension two and Stanley projective dimension three. A separate example addresses the proposed comparison of depths, with finite checks for the combinatorial data.
+\maketitle
+\begin{abstract}
+A squarefree ideal in seventy variables has projective dimension two and Stanley projective dimension three in the proposed construction. Its associated complex is \(2\)-Leray. Face counts, boundary ranks and links give finite checks on the construction. A second example addresses the comparison of depths. Together the examples contradict parts (1) and (3) of the stated lattice conjecture.
+\end{abstract}
+\tableofcontents
 
-\section{Claim}\label{claim}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Two measures of the complexity of a monomial ideal need not occur in the predicted order. A squarefree construction has projective dimension two and Stanley projective dimension three. A separate example addresses the proposed comparison of depths, with finite checks for the combinatorial data.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+A bound on projective dimension can be checked by homology of induced subcomplexes. Stanley projective dimension is constrained by disjoint interval partitions. The construction makes the homology bound hold while obstructing the required partitions.
+
+\subsection*{Statement}\label{statement}
 
 \href{https://arxiv.org/pdf/1405.3602\#page=22}{Ichim, Katthän and Moyano-Fernández, Conjecture 6.2} asks for three inequalities for every finite atomistic lattice, using projective and Stanley projective dimensions of the ideal and quotient. The two requested parts, (1) and (3), are both false. For (1) the new construction below gives a squarefree ideal with \[\fitmath{\operatorname{pdim} I=2,\qquad
-           \operatorname{spdim} I=3}\] over \textbf{every} field. Equivalently, its depth is 68 and its Stanley depth is 67 in 70 variables. For (3) The report gives an independent verification of the ten-variable example from the \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/background-540-research.md}{prior investigation}. Part (2) was disproved by \href{https://arxiv.org/abs/1504.04279}{Duval, Goeckner, Klivans and Martin}. Their Remark 3.6 inspired the six-color complex here.
+           \operatorname{spdim} I=3}\] over \textbf{every} field. Equivalently, its depth is 68 and its Stanley depth is 67 in 70 variables. For (3) this paper gives an independent verification of the ten-variable example from the \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/background-540-research.md}{prior investigation}. Part (2) was disproved by \href{https://arxiv.org/abs/1504.04279}{Duval, Goeckner, Klivans and Martin}. Their Remark 3.6 inspired the six-color complex here.
 
 The counterexample to (1) uses a family of copies with different sets of shared vertices. This is important because the relative example in that remark does not have the induced subcomplex needed for ordinary gluing. A direct intersection calculation keeps all induced homology in degrees below two, while the number of copies exceeds the supply of shared faces required by an interval partition.
 
-\section{1\quad The ideal attached to a complex}\label{the-ideal-attached-to-a-complex}
+\section{The ideal attached to a complex}\label{the-ideal-attached-to-a-complex}
 
 For a complex \(\mathcal K\) on a vertex set \(V\) of size \(N\), let \(S=K[x_v:v\in V]\), and use \[\fitmath{I(\mathcal K)=(x^{V\setminus F}: F\text{ a facet of }\mathcal K),
  \qquad x^U=\prod_{v\in U}x_v.}\] The argument uses the following elementary dictionary.
@@ -45,7 +62,7 @@ For a complex \(\mathcal K\) on a vertex set \(V\) of size \(N\), let \(S=K[x_v:
 
 This proof of the dictionary works over any field.
 
-\section{2\quad The six colors}\label{the-six-colors}
+\section{The six colors}\label{the-six-colors}
 
 A string of digits denotes the corresponding set. Let \(\Delta\) have colors \(1,4,5,7,8,9\) and the following six facets: \[\fitmath{5789,\quad4579,\quad4578,\quad1789,\quad1589,\quad1458.}\] Put \(T=1458,\ U=459,\ W=178\), and let \(\Gamma\subseteq\Delta\) be the union of the three simplices on \(T,U,W\). These complexes are the duals of the smaller and larger complexes, respectively, in the relative example of \href{https://arxiv.org/pdf/1504.04279\#page=9}{Duval et al., Remark 3.6}, after taking complements on the six colors. The following verifications are direct.
 
@@ -62,7 +79,7 @@ Assume that all five faces in (1) are avoided. In \(4579\) the bottom must conta
 
 In \(1789\) and \(1589\) the bottoms must contain \(9\) to avoid \(178\) and \(158\), respectively. The edge \(79\) is taken, so the former bottom is \(19\) or \(89\). Both of these choices cover \(189\), forcing bottom \(59\) in \(1589\). The interval ending at \(5789\) can no longer use \(59,79,78\). Its remaining possible edges are \(57,58,89\). The first would cover \(579\), already used in \(4579\), and each of the other two covers \(589\), already used in \(1589\). This proves (1).
 
-\section{3\quad The 70-vertex complex}\label{the-70-vertex-complex}
+\section{The 70-vertex complex}\label{the-70-vertex-complex}
 
 Use 120 copies of \(\Delta\), indexed by \((a,b,c)\in[5]\times[4]\times[6]\), where \([r]=\{1,\ldots,r\}\). In this copy rename the vertices by \[\fitmath{\begin{array}{c|cccccc}
     \text{color}&1&8&4&5&7&9\\ \hline
@@ -80,23 +97,26 @@ Consequently \(I=I(\mathcal K)\), explicitly specified by the complements of tho
 
 \textbf{Exact values.} The columns of the three-dimensional simplicial boundary map are independent since \(\widetilde H_3(\mathcal K;K)=0\) and there are no higher faces. A nonsingular square minor therefore matches all tetrahedra to distinct incident triangles. Use the resulting two-element intervals and leave all smaller unused faces as singletons. This proves \(\operatorname{spdim} I=3\). For the ordinary dimension take the link of the edge \(\{(1,b),(8,b)\}\) for a fixed \(b\). In this link the private tetrahedra \(1789,1589\) supply paths \[\fitmath{(7,a,b)\;-\;(9,a,c)\;-\;(5,c)}\] for all \(a,c\). The four paths using \(a,c\in\{1,2\}\) form a subdivided four-cycle. The link is a graph, so this gives nonzero first homology over every field. The Koszul argument in Section 1 implies \(\operatorname{pdim} I=2\). The lcm-lattice \(L_I\) is finite atomistic, with the displayed minimal generators as atoms, and violates part (1).
 
-\section{4\quad Part (3)}\label{part-3}
+\section{Part (3)}\label{part-3}
 
 For clarity the ten-variable example from the previous work can be verified independently by the same support dictionary. Let \(J\) be the product of the squarefree Veronese ideals of degrees \(2,2,3\) on pairwise disjoint blocks of sizes \(3,3,4\). The squarefree support family of \(J\) has minimum size seven. Its alternating count is \[\fitmath{\sum_{U\text{ in }J}(-1)^{|U|}
                        =(3-1)^2(-4+1)=-12 .}\] An interval of positive length contributes zero. If all tops had size at least eight, the only possible negative contributions would come from singletons of size nine, of which there are just ten. Thus \(\operatorname{sdepth}J=7\), with the lower bound given by singletons.
 
 For the quotient the allowed squarefree supports are those failing at least one of the block thresholds. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/j334_Q7.txt}{96-interval certificate}, copied from the prior job, partitions them with tops of size at least seven. The same support-space argument applies to the quotient. The alternating count is \(12\), and the maximum support size is eight. There are exactly twelve supports of size eight, since both missing variables would have to belong to one block, in \(3+3+6\) ways. Achieving all tops of size eight would require twelve singleton intervals of that size. No such top would remain to cover the empty set. Therefore \(\operatorname{sdepth} S/J=7\). The lattice of \(J\) satisfies \(\operatorname{spdim}_I L_J=\operatorname{spdim}_Q L_J=3\), violating part (3).
 
-\section{5\quad Checks and scope}\label{checks-and-scope}
+\section{Checks and scope}\label{checks-and-scope}
 
 Run \texttt{python3\ -I\ check.py} in this directory. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/check.py}{script} verifies the ten free-edge deletions, all 810 disjoint edge-bottom choices at the five private facets, every lexicographic intersection of copies as an equality of face sets, the vertex and facet counts, and all 944 quotient supports in part (3). See \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/check.log}{check.log}. With \texttt{-\/-generators} it also prints the 624 squarefree generators in lexicographic order of vertex labels.
 
 The naive gluing of the relative complex along all of its excluded faces has no induced-subcomplex justification. The three independently varying labels avoid that obstacle by ensuring that every actual intersection is a union of the specified simplices. The new example requires no SAT result or conjecture about relative complexes. A natural further test is to lower the vertex count by optimizing the overlap pattern.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Bogdan Ichim, Lukas Katthän, Julio José Moyano-Fernández, \emph{Stanley depth and the lcm-lattice} (2014), \href{https://arxiv.org/abs/1405.3602}{arXiv:1405.3602}.
 
-\href{https://arxiv.org/abs/1405.3602}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/result.md}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/result.md}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/check.py}{check.py} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-wave2-imar-14-ichim-2014/report/j334_Q7.txt}{j334\_Q7.txt}
-
+\end{samepage}
 \end{document}

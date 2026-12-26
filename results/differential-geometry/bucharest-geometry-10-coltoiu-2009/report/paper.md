@@ -2,13 +2,25 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 529 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-geometry-10-coltoiu-2009/report) · Proposed counterexample
 
-**Abstract.** A domain can fail to be Stein even though every cut by a closed analytic hypersurface is Stein. The construction works in each dimension from four onward. The proof explains why the obstruction in the full domain disappears on all proper closed analytic sections.
+## Abstract
 
-## Question and argument
+For each $d\geq4$ the construction gives a normal affine cone of dimension $d$ and a relatively compact open subset that fails to be Stein. Its intersection with every proper closed analytic subset of the cone is Stein. The proof first identifies the obstruction on the full domain. Restriction to proper analytic sections removes this obstruction and gives the asserted hypersurface property.
 
-[Colţoiu, §5, pp. 6–7](https://arxiv.org/pdf/0905.2343) asks for a Stein space $X$ of dimension at least four and a non-Stein open $D\subset X$ such that $D\cap H$ is Stein for **every** closed analytic hypersurface $H\subset X$. The report gives such a domain in each dimension $d\ge4$. The domain can be relatively compact in a normal affine cone, and the proof works for every proper closed analytic subset of the cone. The basic strategy of passing from a weakly pseudoconvex open set in a projective variety to its cone is suggested at the end of §5 of the source. The proof covers general analytic sections of the cone.
+## Introduction
+
+### The problem
+
+A domain can fail to be Stein even though every cut by a closed analytic hypersurface is Stein. The construction works in each dimension from four onward. The proof explains why the obstruction in the full domain disappears on all proper closed analytic sections.
+
+### Method
+
+The domain is constructed on a cone so that the obstruction is visible along the base. Proper analytic sections admit an additional function with positive horizontal Levi form. Combining the horizontal and fiber directions gives the needed exhaustion on the section.
+
+## Statement of the problem
+
+[Colţoiu, §5, pp. 6–7](https://arxiv.org/pdf/0905.2343) asks for a Stein space $X$ of dimension at least four and a non-Stein open $D\subset X$ such that $D\cap H$ is Stein for **every** closed analytic hypersurface $H\subset X$. This paper gives such a domain in each dimension $d\ge4$. The domain can be relatively compact in a normal affine cone, and the proof works for every proper closed analytic subset of the cone. The basic strategy of passing from a weakly pseudoconvex open set in a projective variety to its cone is suggested at the end of §5 of the source. The proof covers general analytic sections of the cone.
 
 ## 1. Base and open set
 
@@ -86,8 +98,10 @@ On the rest of $H\cap D$ with $j\le\varphi\le j+1$ there is a lower bound $R\ge 
 
 The exhaustion is proper on $H\cap D$: all terms in $\Psi$ are nonnegative, the two log terms keep $R$ in a compact subinterval of $(0,1)$, and $B\ge\varphi$ keeps the projective direction in a compact subset of $U$. The set $H$ is closed in $X$. Thus the section is Stein by the strictly plurisubharmonic exhaustion theorem for complex spaces. If nonreduced analytic sections are allowed, Steinness is equivalent to Steinness of the reduction. This completes the construction for arbitrary analytic hypersurfaces, including those singular at the vertex and those with nonhomogeneous equations.
 
-**Checks and failed route.** The previous use of a thickened Cœuré–Loeb graph only controlled product sections. Here the leading-term test (1) is the only use of an equation for $H$ and does not assume a global equation. To replay, check the sign in the Green formula on $f(\zeta)=|\zeta|^2$, which gives $2\pi$ on both sides, then check (2) on compact shells. The special case $k=1$ also gives dimension three. A further independent test is to apply the proof to a cone section with leading term vanishing to arbitrarily high order. The circle average remains strictly positive at a zero without a transversality assumption.
+**Verification and limitations.** The previous use of a thickened Cœuré–Loeb graph only controlled product sections. Here the leading-term test (1) is the only use of an equation for $H$ and does not assume a global equation. To replay, check the sign in the Green formula on $f(\zeta)=|\zeta|^2$, which gives $2\pi$ on both sides, then check (2) on compact shells. The special case $k=1$ also gives dimension three. A further independent test is to apply the proof to a cone section with leading term vanishing to arbitrarily high order. The circle average remains strictly positive at a zero without a transversality assumption.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0905.2343) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Mihnea Colţoiu, *The Levi problem on Stein spaces with singularities. A survey* (2009), [arXiv:0905.2343](https://arxiv.org/abs/0905.2343).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

@@ -2,7 +2,7 @@
 
 ## Linear-time local center search and universal vertices in all interval slices
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 A central vertex minimizes the greatest distance to any other vertex. The proposed search uses the way shortest paths cross successive distance layers to narrow the candidates. The local search takes linear time, but a linear running time for the whole graph class remains open.
 

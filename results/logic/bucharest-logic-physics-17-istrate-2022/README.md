@@ -2,7 +2,7 @@
 
 ## Deciding almost-periodic factor languages from grammars
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A uniformly recurrent word repeats each finite pattern with bounded gaps. Can a grammar describe exactly the patterns in such a word? Decision procedures cover several standard grammar classes, while unrestricted programs for choosing contexts can make the same question undecidable.
 

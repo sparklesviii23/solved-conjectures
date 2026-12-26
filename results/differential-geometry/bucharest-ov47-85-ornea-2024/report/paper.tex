@@ -1,33 +1,50 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Positive holomorphic sectional curvature in an LCK conformal class with potential},pdfsubject={Bucharest research questions, report 446}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 446}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Positive holomorphic sectional curvature in an LCK conformal class with potential},pdfsubject={Bucharest problem 446}}
+\title{Positive holomorphic sectional curvature in an LCK conformal class with potential}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/report}{Bucharest problem 446, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 446\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Positive holomorphic sectional curvature in an LCK conformal class with potential\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Changing a metric by a positive scale factor can alter its curvature without changing its conformal class. A construction on scalar Hopf manifolds gives strictly positive curvature on every complex line. The calculation uses the Riemannian convention specified in the question.
+\maketitle
+\begin{abstract}
+On a scalar Hopf manifold of complex dimension at least two, a conformal deformation of the standard metric gives strictly positive Riemannian sectional curvature on complex lines. The principal estimate treats the complex planes near the radial plane, where the undeformed curvature degenerates. Compactness gives a uniform estimate on the complementary set of planes. This proves an existence statement within the class of locally conformally Kähler metrics with potential.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and argument}\label{question-and-argument}
+\section{Introduction}
+\subsection{The problem}
+Changing a metric by a positive scale factor can alter its curvature without changing its conformal class. A construction on scalar Hopf manifolds gives strictly positive curvature on every complex line. The calculation uses the Riemannian convention specified in the question.
+
+\subsection{Method}
+A small perturbation preserves a strictly positive lower bound away from the zero-curvature planes. Near such a plane the first nonzero change in the curvature and the change in the plane must be estimated together. This gives a uniform choice of conformal factor.
+
+\section{Statement of the problem}\label{statement-of-the-problem}
 
 \href{https://arxiv.org/pdf/2208.07188v6}{Question 47.85, Ornea--Verbitsky v6, pp. 692--694} asks whether one can get a strict sign everywhere by some choice of conformal gauge on a compact LCK manifold with potential. The existence question has answer \textbf{yes for the positive sign}, using the Riemannian sectional curvature of \(J\)-planes as specified by the chapter. The construction below works on scalar Hopf manifolds in every complex dimension \(n\ge2\). The conformal class differs from that of the standard Vaisman metric. This does not claim that every LCK conformal class with potential permits such a gauge. The negative sign and the author\textquotesingle s further expectation for the Gauduchon representative are separate issues.
 
-\section*{2\quad The metric}\label{the-metric}
+\section{The metric}\label{the-metric}
 
 On \(\mathbb C^n\setminus0\) put \(r=|z|\), \(s=\log r\), \(y=z/r\). Fix a small \(\delta>0\) and use the linear functional \[\fitmath{a(s)z=\cos(\delta s)z_1+\sin(\delta s)z_2.}\] Let \[\fitmath{\Phi_\epsilon=r^2\big(1+2\epsilon\,\mathrm{Re}(a(s)y)\big),
  \qquad h_\epsilon=2\,\mathrm{Re}\sum \Phi_{\epsilon,i\bar j}\,dz_i\otimes d\bar z_j .}\] Let \(V=\sum z_j\partial_{z_j}\), \(F_\epsilon=(\partial\bar\partial\Phi_\epsilon)(V,\bar V)\), where the parenthesis denotes evaluation of the Hermitian complex Hessian. Set \[\fitmath{b=1-|a(s)y|^2,\qquad
@@ -38,7 +55,7 @@ On \(\mathbb C^n\setminus0\) put \(r=|z|\), \(s=\log r\), \(y=z/r\). Fix a small
 
 Take the cyclic quotient by \(z\mapsto e^{-2\pi/\delta}z\). The potential and the metric \(h_\epsilon\) scale by \(e^{-4\pi/\delta}\) under pullback, as does \(F_\epsilon\). Thus \(g_\epsilon\) descends. For fixed \(\delta\) positivity of the potential and its complex Hessian follows from openness on a compact fundamental annulus at \(\epsilon=0\). The potential is proper as a map to \((0,\infty)\) by comparison with \(r^2\). The Kähler metric upstairs is a positive multiple of the complex Hessian in the usual normalization, with this positive automorphic potential. The descended Lee form is \(-d\log F_\epsilon+\epsilon^2 d\psi\), of nonzero period \(4\pi/\delta\) on the contraction loop. These give a strict LCK conformal class with proper potential on a compact manifold.
 
-\section*{3\quad Uniform estimate near the radial plane}\label{uniform-estimate-near-the-radial-plane}
+\section{Uniform estimate near the radial plane}\label{uniform-estimate-near-the-radial-plane}
 
 Write \(g^*_\epsilon=h_\epsilon/F_\epsilon\). A radial complex line minus zero has the flat induced metric \(2|dw|^2\) in \(z=e^w z_0\). For \(\epsilon=0\) these lines are totally geodesic in the cylinder \(2(ds^2+g_{S^{2n-1}})\). By the Gauss equation, for the radial plane the ambient holomorphic sectional curvature of \(g^*_\epsilon\) is \(O(\epsilon^2)\) with \textbf{zero linear term}, regardless of derivatives of \(a(s)\). Indeed both second fundamental form terms in that equation are quadratic.
 
@@ -52,7 +69,7 @@ The conformal correction contributes at total degree two only the change in radi
  \tfrac12|Z|^2+\frac{\epsilon^2}{64}
  - C\delta(\epsilon^2+|Z|^2)-C_\delta(|\epsilon|+|Z|)^3,                 }\tag{2}\] as \(b_0\ge1/2\). Fix \(\delta\) with \(C\delta<1/128\). Then shrink the radius of the \(Z\) chart and the allowed \(|\epsilon|\) until the cubic error is smaller than the remaining quadratic margin. This proves strict positivity near every radial plane. On the compact complement of that neighborhood the background has strict positivity. In fact for the product cylinder its sectional curvature on a complex plane is one half the squared horizontal fraction of a unit vector in the plane. By continuity positivity persists there for sufficiently small \(|\epsilon|\). This proves the claimed existence.
 
-\section*{4\quad Derivation of (1)}\label{derivation-of-1}
+\section{Derivation of (1)}\label{derivation-of-1}
 
 Here are real-coordinate details, with an independent finite arithmetic replay. By unitary symmetry it suffices to do the two-dimensional case with arbitrary complex \(a_0,B,Z\). Indeed the pure \(\epsilon^2\) coefficient is obtained by rotating \(B\) to a single coordinate. This two-dimensional slice is totally geodesic as the fixed set of the remaining unitary rotations. The mixed term is a real linear functional of \(Z\) invariant under the stabilizer of \(B\) and therefore supported in the same coordinate, or zero when \(B=0\). The pure \(Z\) term comes from the cylinder.
 
@@ -64,7 +81,7 @@ Use \(w=\sigma+i\tau\), \(u=x+iy'\) and \(\rho^2=x^2+(y')^2\). In the frozen cal
  \text{coefficient} & |B|^2/32 & |B|^2/32+1/2 & |B|^2/32+1
 \end{array}}\] For clarity, the substitution can be verified without differentiating any non-polynomials. Truncate \(\sqrt{1+\rho^2}\) at \(1+\rho^2/2-\rho^4/8\), and the exponentials through degree four. Invert \(G=2I+\epsilon G_1+\epsilon^2G_2\) at the origin with inverse \(I/2-\epsilon G_1/4+\epsilon^2(G_1^2/8-G_2/4)\). Test \((\mathrm{Re}\,a_0,\mathrm{Im}\,a_0,\mathrm{Re}\,B,\mathrm{Im}\,B)\) at \(0,\pm e_i,e_i+e_j\) for \(i<j\). These 15 values determine any quadratic polynomial in four variables by extracting its constant, linear, square and mixed coefficients successively. The six column tests likewise determine a quadratic polynomial in two variables. Taking \(Z=\epsilon(X+iY)\) recovers every quadratic coefficient in (1). The degree bounds follow since each occurrence of a potential perturbation or a plane perturbation carries one factor of \(\epsilon\).
 
-\textbf{Replay.} From the report directory
+\textbf{Verification.} From the directory containing the source files
 
 \begin{Verbatim}[fontsize=\footnotesize]
 python3 verify.py
@@ -74,10 +91,13 @@ python3 verify.py
 
 \textbf{Limitations.} In a Vaisman conformal class one cannot obtain either sign: at a minimum and a maximum of a conformal exponent the flat totally geodesic radial plane has opposite weak signs by the conformal change formula. A single fixed angular perturbation also leaves the positive quadratic coefficient zero on an axis. The slow rotation and the conformal correction remove that defect. The proof does not identify this gauge as Gauduchon or prove a negative-sign example. A further test is the conformal scalar equation for the Gauduchon representative of these metrics.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu Ornea, Misha Verbitsky, \emph{Principles of Locally Conformally Kähler Geometry (v6), Chapter 47} (2024), \href{https://arxiv.org/abs/2208.07188}{arXiv:2208.07188}.
 
-\href{https://arxiv.org/abs/2208.07188}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/paper.pdf}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/paper.pdf}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/report/verify.log}{verify.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/differential-geometry/bucharest-ov47-85-ornea-2024/report/verify.py}{verify.py}
-
+\end{samepage}
 \end{document}

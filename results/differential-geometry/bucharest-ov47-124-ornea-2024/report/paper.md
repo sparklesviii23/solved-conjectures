@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 434 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-124-ornea-2024/report) · Proposed proof
 
-**Abstract.** A smooth holomorphic line foliation on a Hopf manifold has a compact leaf. Singularities introduce a separate question, since removing singular points can destroy compactness of a leaf closure. An example shows exactly why the space in which the closure is taken matters.
+## Abstract
 
-## Question and argument
+Every nonsingular holomorphic line foliation on a Hopf manifold has a compact leaf under the proposed argument. The proof includes nonlinear contractions and surfaces. For singular foliations two notions of closure enter. Closure in the compact ambient manifold is always compact. An explicit vector field shows that closure inside the regular locus can fail to be compact even on a classical Hopf manifold.
+
+## Introduction
+
+### The problem
+
+A smooth holomorphic line foliation on a Hopf manifold has a compact leaf. Singularities introduce a separate question, since removing singular points can destroy compactness of a leaf closure. An example shows exactly why the space in which the closure is taken matters.
+
+### Method
+
+Removing the singular set changes the space in which a convergent sequence must have its limit. A leaf approaching that set can have compact ambient closure and noncompact closure in the regular locus.
+
+## Statement of the problem
 
 [Question 47.124, Chapter 47 of Ornea–Verbitsky v6](https://arxiv.org/pdf/2208.07188v6) has two different assertions. For every smooth holomorphic line foliation on every Hopf manifold the answer is **yes**, including nonlinear contractions and surfaces. For singular foliations the topological closure in the ambient Hopf manifold is compact for every leaf. If closure is taken in the regular locus the answer is **no**, even on a classical Hopf threefold. Requiring the ambient closure to be an analytic curve also gives **no**. The example below concerns ordinary one-dimensional leaves, so it avoids any convention of counting singular points as zero-dimensional leaves.
 
@@ -55,6 +67,8 @@ For the analytic interpretation, every compact analytic curve on this scalar Hop
 
 **Checks and scope.** The nontrivial singular variants diverge from the literal ambient assertion. The ambiguity cannot be resolved by assuming all compact topological closures are analytic. Replay the formula for $V$ by differentiating the parametrizations and the smooth argument by the displayed top Chern class. A further question outside this statement is whether one can guarantee regular relatively compact leaves under extra conditions on the singular set.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

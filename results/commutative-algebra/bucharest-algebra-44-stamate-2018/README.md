@@ -2,7 +2,7 @@
 
 ## Uniform integer parameters and the minimal resolution for four generators
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Four generators give a compact description of a numerical semigroup, but the relations between them can vary widely. Integer parameters describe which choices are nearly Gorenstein. The construction then gives the matrices in a minimal free resolution and explains how redundant terms are removed.
 

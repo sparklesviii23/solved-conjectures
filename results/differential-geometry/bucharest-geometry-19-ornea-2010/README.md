@@ -2,7 +2,7 @@
 
 ## Strict LCK nilmanifolds and the Lee direction
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The proposed classification of compact locally conformally Kähler nilmanifolds must allow metrics that are not invariant under translations. A restriction on the Lee direction survives without invariance. The argument does not yet force the proposed Heisenberg covering in every case.
 

@@ -2,7 +2,7 @@
 
 ## LCK forbids all the intermediate pluriclosed powers and balanced metrics
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Result from the literature**
+**Pomirleanu Vlad-Andrei** · **Result from the literature**
 
 A compact complex manifold of dimension greater than two that is locally conformally Kähler but admits no Kähler metric faces restrictions on its other metrics. The cited results exclude balanced metrics and a range of differential conditions on powers of a Hermitian form. The last power has different behavior.
 

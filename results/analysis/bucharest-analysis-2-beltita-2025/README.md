@@ -2,7 +2,7 @@
 
 ## Homeomorphic nilpotent duals with non-Morita-equivalent group algebras
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Two ten-dimensional nilpotent Lie groups have spaces of irreducible representations with the same topology. Their operator algebras still differ in how the pieces fit together at the characters. An invariant of this attachment distinguishes the algebras even up to strong Morita equivalence.
 

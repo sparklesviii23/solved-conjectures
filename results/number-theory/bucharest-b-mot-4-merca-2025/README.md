@@ -2,7 +2,7 @@
 
 ## Overshoot above the proposed stable value
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The proposed stable index is the last one accounted for by the power of one. Just below the predicted transition, powers of two can still produce much later indices. A lower bound on this excess explains why stabilization cannot begin too early.
 

@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 456 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-9-barza-2026/report) · Proposed proof
 
-**Abstract.** Averaging the first few entries of a sequence changes its weighted size. The question asks for the largest possible amplification. In one range the answer is the usual conjugate exponent. In the remaining range a scalar equation gives the constant with a controlled relative error.
+## Abstract
+
+For $1<p,s<\infty$ let $A_{p,s}$ be the optimal constant in the stated maximal Lorentz sequence inequality. The proposed characterization gives a threshold $1<s_c(p)<p$ such that $A_{p,s}=p/(p-1)$ exactly for $s\geq s_c(p)$. Below the threshold a scalar recursion and a root test determine the norm to prescribed relative error. The proof accounts for the decreasing rearrangement constraint.
+
+## Introduction
+
+### The problem
+
+Averaging the first few entries of a sequence changes its weighted size. The question asks for the largest possible amplification. In one range the answer is the usual conjugate exponent. In the remaining range a scalar equation gives the constant with a controlled relative error.
+
+### Method
+
+A finite truncation reduces the extremal problem to a scalar boundary condition. The tail has to be controlled uniformly over the decreasing sequences in the original inequality. This gives an error bound for the norm itself.
 
 ## Answer
 
@@ -134,13 +146,15 @@ by \(1-(1-z)^{s-1}\ge c_p z\) on \(0\le z\le a\). Meanwhile the excess of the ol
 
 ## Verification and scope
 
-    # In the report directory
+    # In the directory containing the source files
     python3 -I verify.py
 
 [verify.py](verify.py) uses integers and rational arithmetic for \(p=4,s=2,N=100000\). It brackets \(\gamma_N\) between \(601073/10^6\) and \(601075/10^6\) by one-sided rounding in (1). Here \(w_j=j^{-1/2}\), \(v_j=w_j/j^2\), and the update is \(t_jw_{j+1}/(t_j+w_{j+1})\), increasing in both arguments. The exact sign checks and final interval are in [check.log](check.log). The midpoint argument without the subtractive correction fails for \(\alpha<1\) because the last comparison reverses. Formula (2) determines every remaining constant by finite scalar tests with a prescribed error. A closed form for the transition point as a function of \(p\) would be a separate refinement.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2603.25856) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Sorina Barza, Anca-Nicoleta Marcoci, Liviu-Gabriel Marcoci, *Discrete reversed Hardy inequalities and Hölder estimates in Lorentz sequence spaces* (2026), [arXiv:2603.25856](https://arxiv.org/abs/2603.25856).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [verify.py](verify.py)

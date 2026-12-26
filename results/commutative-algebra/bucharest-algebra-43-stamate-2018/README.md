@@ -2,7 +2,7 @@
 
 ## Unbounded type and simultaneous Betti growth with eight generators
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed counterexample**
+**Pomirleanu Vlad-Andrei** · **Proposed counterexample**
 
 Fixing the number of generators of a numerical semigroup ring might appear to bound the complexity of its relations. A family with eight generators makes the type and all positive Betti numbers grow together. The same examples apply to both classes in the question.
 

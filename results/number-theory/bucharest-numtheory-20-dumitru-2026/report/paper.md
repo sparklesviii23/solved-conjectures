@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 427 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-20-dumitru-2026/report) · Proposed proof
 
-**Abstract.** Delannoy numbers count paths that can move horizontally, vertically or diagonally. The report counts which entries remain nonzero after division by a prime power. The eventual counting factor has degree one less than the exponent for odd primes and is constant for powers of two.
+## Abstract
 
-## Question and argument
+Let $N_{p^e}(r)$ count the Delannoy entries nonzero modulo $p^e$ in the square of side $p^r$. For odd $p$ the proposed eventual formula is $c^rP_{p,e}(r)$, where $c$ counts nonzero entries in the first square modulo $p$. The polynomial has rational coefficients and degree exactly $e-1$. A decomposition into digit intervals gives the upper bound on the degree. Separated contributions give the matching lower bound. The prime two has constant multiplier.
+
+## Introduction
+
+### The problem
+
+Delannoy numbers count paths that can move horizontally, vertically or diagonally. This paper counts which entries remain nonzero after division by a prime power. The eventual counting factor has degree one less than the exponent for odd primes and is constant for powers of two.
+
+### Method
+
+Only a bounded number of contributions divisible by $p$ is compatible with a nonzero product modulo $p^e$. The number of positions available for separated digit blocks determines the polynomial degree.
+
+## Statement of the problem
 
 [Dumitru and Prunescu, §13, p. 46](https://arxiv.org/abs/2611.17358), reporting Laurberg's Eq. (10.49). For every odd prime $p$ and integer $e\ge1$ there is a rational polynomial $P_{p,e}$ of **exact degree $e-1$** such that, for all sufficiently large $r$,
 $$N_{p^e}(r)=c^r P_{p,e}(r),\qquad
@@ -20,7 +32,7 @@ $$ F(w)=\operatorname{CT}\prod_{i=0}^{|w|-1} L_i(x)^{p^i},
 \qquad L_i(x)=(1+x)^{a_i}(1+2/x)^{b_i}.$$
 Indeed this gives $\sum_k2^k\binom mk\binom nk$, whose bivariate generating series is $1/(1-X-Y-XY)$.
 
-The report gives the digit-dependent version of the ghost term argument of [Mellit and Vlasenko](https://arxiv.org/abs/1306.5811). There are integers $C(v)$ for nonempty words such that
+This paper gives the digit-dependent version of the ghost term argument of [Mellit and Vlasenko](https://arxiv.org/abs/1306.5811). There are integers $C(v)$ for nonempty words such that
 $$F(w)=\sum_{w=v_1\cdots v_k}\prod_j C(v_j),
 \qquad p^{|v|-1}\mid C(v),\qquad C(d)=F(d)\ \text{for a digit }d.$$
 The sum is over ordered cuts into nonempty intervals. To see this, put $R_0(L)=L$ and
@@ -54,12 +66,14 @@ $$D_{p+1,pt}-D_{p,pt}=\sum_{k\ge1}2^k\binom p{k-1}\binom{pt}k
  \equiv 2pt+2pt+4pt(t-1)=4pt^2\equiv p\pmod{p^2}.$$
 Indeed only $k=1,p,p+1$ can contribute. Use $\binom{pt}p\equiv t\bmod p$ and $\binom{pt}{p+1}=\binom{pt}p\,p(t-1)/(p+1)$. Choose the digit giving valuation one. Adding zero digits on the high side changes nothing. Adding good digits on the low side preserves valuation one by the separation identity at precision $p^2$ with overlap $a$. Thus a singleton bad group with both margins of length $h$ can have valuation exactly one. Use $h$ such groups with disjoint margins. Their sum is $h<e$, and the pattern has $h+1$ free runs, so contributes a positive leading coefficient in degree $h$. Other patterns of that degree have positive leading coefficients as well. This proves equality of degrees. For $e=1$ the multiplier is 1.
 
-## Replay and limits
+## Verification and limitations
 
-[check.py](check.py) independently evaluates the recurrence for small squares, verifies the overlap identity on short words, and checks the valuation-one argument for small primes. Run `python3 -I check.py` here and compare [check.log](check.log). The proof carries the unbounded quantifiers. Counting just bad digits would miss cancellations and adjacent pairs that cost only one. A next test is to optimize the sufficient onset and compute the leading coefficient directly from single-group patterns.
+[check.py](check.py) independently evaluates the recurrence for small squares, verifies the overlap identity on short words, and checks the valuation-one argument for small primes. Run `python3 -I check.py` here and compare [check.log](check.log). The proof carries the unbounded quantifiers. Counting just bad digits would miss cancellations and adjacent pairs that cost only one. A further problem is to optimize the sufficient onset and compute the leading coefficient directly from single-group patterns.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2611.17358) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Bogdan Dumitru, Mihai Prunescu, *Automatic $n$-dimensional recurrences over finite $p$-groups with negative predecessor coordinates* (2026), [arXiv:2611.17358](https://arxiv.org/abs/2611.17358).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py)

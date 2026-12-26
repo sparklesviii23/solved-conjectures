@@ -2,14 +2,26 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 429 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-numtheory-39-ballantine-2024/report) · Proposed proof
 
-**Abstract.** Requiring three factors to be distinct prevents the usual trick of multiplying by two copies of one. The argument counts products lost through collisions and checks the small cases separately. This gives the proposed comparison for every integer from 21 onward.
+## Abstract
 
-## Question and argument
+Form the image of a partition by taking products of triples of distinct part positions. Write $o_3(n)$ and $d_3(n)$ for the numbers of images from odd and distinct partitions of $n$, respectively. The proposed inequality is $o_3(n)\geq d_3(n)$ for $n\geq21$. Two unit parts permit recovery of the original odd partition. Counting the excluded cases and controlling collisions give the comparison outside a finite initial range.
+
+## Introduction
+
+### The problem
+
+Requiring three factors to be distinct prevents the usual trick of multiplying by two copies of one. The argument counts products lost through collisions and checks the small cases separately. This gives the proposed comparison for every integer from 21 onward.
+
+### Method
+
+Counting the inputs alone would overlook collisions between their images. The recovery step proves injectivity on a useful subfamily. The remaining estimates compare its size with the number of possible distinct-part images.
+
+## Statement of the problem
 
 [Ballantine, Beck and Merca, §4, Conjecture 1(ii)](https://arxiv.org/abs/2408.13346).
-For every integer $n\ge21$, $o_3(n)\ge d_3(n)$. This completes the part left over after the repository's proof for pairs. The argument counts nonempty image partitions throughout. Including the empty image on both sides changes neither inequality.
+For every integer $n\ge21$, $o_3(n)\ge d_3(n)$. This completes the part left over after the earlier proof for pairs. The argument counts nonempty image partitions throughout. Including the empty image on both sides changes neither inequality.
 
 ## Two ones
 
@@ -34,14 +46,16 @@ $$\frac{q(n-2)+b(n)}{q(n)}
 \ge R^{-2}+\frac{1756}{4096}R^{-78}>1.$$
 The last comparison uses integer arithmetic.
 
-## Verification in the short range
+## Verification in the finite range
 
 For $21\le n\le74$ the certificate counts length-three outputs as a set, then upper-bounds all longer distinct images by enumerating the distinct inputs with no repeated triple product. When $q(n-2)$ is insufficient it directly counts odd images, stored as multiplicity tables. Tables of different lengths cannot coincide since $\binom\ell3$ strictly increases for $\ell\ge3$. At $n=22$ the upper and lower bounds are 81 and 83. See [check.py](check.py) and [check.log](check.log). Run `python3 -I check.py` here.
 
 The failed approach was to assume injectivity on arbitrary triples. [Hadelyn et al.](https://arxiv.org/abs/2606.00420) give length-six collisions. An independent next check is to enumerate both image sets through 45, replacing the upper bound by an exact count.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2408.13346) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Cristina Ballantine, George Beck, Mircea Merca, *Partitions and elementary symmetric polynomials -- an experimental approach* (2024), [arXiv:2408.13346](https://arxiv.org/abs/2408.13346).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py)

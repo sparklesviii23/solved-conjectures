@@ -2,7 +2,7 @@
 
 ## Localizing the peak and counting stable types
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 Numerical semigroups with the same number of missing integers can be grouped by the kinds of gaps they have. Do the group sizes rise to a single peak and then fall? An asymptotic estimate establishes the direction of change along part of each sufficiently large row and narrows the possible location of the peak. The full single-peak assertion remains open.
 

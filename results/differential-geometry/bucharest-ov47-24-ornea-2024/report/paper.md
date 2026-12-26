@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 439 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-24-ornea-2024/report) · Proposed proof
 
-**Abstract.** Meromorphic functions on a cone quotient lift to functions that are unchanged by the contraction. Extending them and examining the algebraic closure of the action turns the original dimension question into a count of independent rational invariants.
+## Abstract
 
-## Question and argument
+Let $X$ be an algebraic cone of dimension $n\geq2$, and let $A$ be the contraction defining the quotient of its punctured cone. If $d$ is the dimension of a general orbit of the Zariski closure of $\langle A\rangle$, the proposed formula for the algebraic dimension of the quotient is $n-d$. The proof identifies the meromorphic function field on the quotient with the field of rational invariants on the cone.
+
+## Introduction
+
+### The problem
+
+Meromorphic functions on a cone quotient lift to functions that are unchanged by the contraction. Extending them and examining the algebraic closure of the action turns the original dimension question into a count of independent rational invariants.
+
+### Method
+
+Invariance under one contraction is initially a discrete condition. For rational functions the stabilizer is algebraic, so its closure imposes the same invariance. The rational quotient then gives the transcendence degree.
+
+## The invariant function field
 
 **Claim.** For the open algebraic cone presentation $M=X^\circ/\langle A\rangle$ in [Question 47.24](https://arxiv.org/abs/2208.07188), with $X^\circ=X\setminus\{o\}$ and $\dim X=n\ge2$, one has $a(M)=n-d$ where $d$ is the dimension of a general $G=\overline{\langle A\rangle}^{\,\mathrm{Zar}}$ orbit on $X^\circ$. This includes the non-diagonal case. The argument uses the contracting algebraic structure of the question (see also [Ornea–Verbitsky, Theorems 6.16 and 7.10](https://arxiv.org/abs/2606.06072)). Normalize at the vertex if necessary. Normalization is equivariant, leaves the smooth punctured cone unchanged, and the attractive vertex is unique in this connected cone presentation.
 
@@ -20,6 +32,8 @@ Choose a positive grading subgroup $\mathbb C^*\subset G$. In a linear contracti
 
 **Dimension.** Conversely every invariant rational function descends meromorphically by local sections of the covering. Hence $\mathcal M(M)=\mathbb C(X)^G$. Rosenlicht's rational quotient theorem in characteristic zero identifies its transcendence degree with $n-d$ by the general fiber dimension formula. Finite components of $G$ cannot change it. If one allows dimension one outside the book's LCK convention, a punctured line quotient is elliptic and the formula fails there, exactly where the graph-extension dimension inequality fails.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

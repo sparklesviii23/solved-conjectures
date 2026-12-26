@@ -1,29 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Uniform integer parameters and the minimal resolution for four generators},pdfsubject={Bucharest research questions, report 509}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 509}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Uniform integer parameters and the minimal resolution for four generators},pdfsubject={Bucharest problem 509}}
+\title{Uniform integer parameters and the minimal resolution for four generators}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report}{Bucharest problem 509, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 509\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Uniform integer parameters and the minimal resolution for four generators\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Four generators give a compact description of a numerical semigroup, but the relations between them can vary widely. Integer parameters describe which choices are nearly Gorenstein. The construction then gives the matrices in a minimal free resolution and explains how redundant terms are removed.
+\maketitle
+\begin{abstract}
+Four-generated nearly Gorenstein numerical semigroups are described by a finite collection of integer templates. The proposed parametrization bounds the number of parameters independently of the multiplicity. On each branch integer equalities, inequalities and greatest common divisors test admissibility. A construction of graded differentials followed by explicit cancellation gives the minimal free resolution.
+\end{abstract}
+\tableofcontents
 
-\section{Scope and main result}\label{scope-and-main-result}
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Four generators give a compact description of a numerical semigroup, but the relations between them can vary widely. Integer parameters describe which choices are nearly Gorenstein. The construction then gives the matrices in a minimal free resolution and explains how redundant terms are removed.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+A bound on the number of generators alone does not give a list of the possible relations. Rectangular sets of divisors provide coordinates for the parameter tests. The cancellation step removes unit entries from the graded differential matrices.
+
+\subsection*{Scope and main result}\label{scope-and-main-result}
 
 \href{https://arxiv.org/abs/1801.00153}{Stamate, Problem 9.8} asks for a parametrization of the four-generated nearly Gorenstein numerical semigroups and a description of their minimal resolutions. The following gives a finite collection of integer templates with a \textbf{uniform bound on the number of parameters}, independent of multiplicity. On each branch the generator formulas and parameter tests use integer arithmetic, gcd, equalities and inequalities. One can expand all branches by sorting endpoints and selecting witnesses in the bounded lists. The construction also gives every graded differential over any field by a uniform formula.
 
@@ -31,7 +48,7 @@ The main feature is that, after a suitable permutation of three generators, the 
 
 The argument uses \href{https://arxiv.org/pdf/2003.05391}{Moscariello--Strazzanti, Proposition 1.1 and Theorem 2.4}: every four-generated nearly Gorenstein numerical semigroup has type \(t\le3\), and the numerical criterion is that for each generator \(g\) there is a pseudo-Frobenius number \(f_g\) with \(g+f_g-f\in H\) for every pseudo-Frobenius number \(f\). The box construction itself works for any four-generated monoid of bounded type.
 
-\section{1\quad Three-generator coordinates}\label{three-generator-coordinates}
+\section{Three-generator coordinates}\label{three-generator-coordinates}
 
 Choose integers \[\fitmath{a,d\ge2,\quad 0\le c\le a/2,\quad 0\le b<d,\quad r,s\ge0,\quad
  r+b,\ s+c,\ r+s\ge2 .}\] Put \[\fitmath{x=ad-bc,\qquad y=dr+bs,\qquad z=cr+as.}\] Require \(\gcd(x,y,z)=1\) and \(x,y,z>0\). Define the set of pairs \[\fitmath{R=\{(i,j):0\le i<a,\ 0\le j<d,\ i<a-c\ \text{or}\ j<d-b\}}\] and the matrix \[\fitmath{D=\begin{pmatrix}a&-c\\-b&d\end{pmatrix}.}\] All coordinates hereafter are integers. The weight of a canonical triple \(v=(e,i,j)\), \(e\ge0,\ (i,j)\in R\), is \(B(v)=ex+iy+jz\).
@@ -40,7 +57,7 @@ Every element of \(B=\langle x,y,z\rangle\) has exactly one canonical triple. In
  Z^d\longrightarrow X^s Y^c,\qquad
  Y^{a-c}Z^{d-b}\longrightarrow X^{r+s}                     }\tag{1}\] preserve weight. They decrease in a monomial order comparing weight first, then preferring smaller \(X\)-exponent as the larger monomial, then larger \(Y\)-exponent if \(r=0\), larger \(Z\)-exponent if \(s=0\), with either choice otherwise. The positive weights make this a well order. Terminal monomials are exactly the canonical ones. All \(x\) residues are represented by \(iy+jz\) for nonnegative \(i,j\), since the residues generate the finite cyclic group. After the substitutions every residue occurs in \(R\), and \(|R|=x\), proving uniqueness. Each substitution has both sides of ordinary degree at least two. Thus the three distinct generators are minimal.
 
-\paragraph{Every minimal triple occurs up to a permutation}\label{every-minimal-triple-occurs-up-to-a-permutation}
+\subsection{Every minimal triple occurs up to a permutation}\label{every-minimal-triple-occurs-up-to-a-permutation}
 
 Suppose \(x,y,z\) are the three minimal generators of a numerical semigroup, provisionally unordered. For each generator \(u\) take the least positive multiple \(\alpha_u u\) expressible using the other two. If one such critical relation is pure on both sides, call it \(\alpha_y y=Kx\). Write \(x=gx_0,\ y=gy_0\) with coprime \(x_0,y_0\), so \(\alpha_y=x_0,\ K=y_0\). Write \(z=s x_0+c y_0\) with \(0\le c<x_0\). If \(s<0\), then \(0<c<x_0\) and \(cy=gz+(-s)x\), impossible by minimality of \(\alpha_y\). Thus \(s\ge0\), and \(g\ge2\) by minimality of \(z\). Take \(a=x_0,d=g,r=y_0,b=0\); these give the formulas above, except possibly \(c\le a/2\). In this case first interchange \(y,z\) if necessary, transposing the roles of the axes. More precisely replace \((a,d,b,c,r,s)\) by \((d,a,c,b,s,r)\), so the new \(c\) is zero.
 
@@ -48,7 +65,7 @@ In the remaining case write \[\fitmath{\alpha_u u=b_{uv}v+b_{uw}w}\] with positi
  \quad r=b_{yx},\quad s=b_{zx}.}\] The three substitutions (1) hold with these weights and \(r+s=\alpha_x\). The following calculation verifies \(|R|=x\) without presuming the formulas. Surjectivity onto the residue classes holds by reduction. Two incomparable points of \(R\) cannot represent one residue, for then \(iy-jz\) would be a multiple of \(x\) with \(0<i<a,\ 0<j<d\), contradicting one of the critical exponents. For two distinct comparable points take their nonnegative difference \((i,j)\in R\). Then \(iy+jz=kx,\ k\ge r+s\). The relations \[\fitmath{(b+j)z=(a-i)y+(k-r)x,\qquad
  (c+i)y=(d-j)z+(k-s)x}\] force \(j\ge d-b,\ i\ge a-c\), a contradiction. Thus \(x=ad-bc\), and the expressions for \(y,z\) follow by solving the two relations. The degree inequalities on (1) follow from minimality. This proves the claimed coverage.
 
-\section{2\quad Rectangular divisor sets}\label{rectangular-divisor-sets}
+\section{Rectangular divisor sets}\label{rectangular-divisor-sets}
 
 Given a canonical triple \(w=(E,I,J)\), let \(\mathcal E_w\) consist of all canonical triples \(v\) with \(B(w)-B(v)\in B\). The following construction uses only fixed-size lists.
 
@@ -60,7 +77,7 @@ To bound the totals let \(\mu=b/d,\ \nu=c/a\). For any \((i,j)\in R\), \[\fitmat
  \mu\frac{i}{a}+\frac{j}{d}<1+\mu-\mu\nu .}\] These follow by using the two rectangles separately. Apply \(D^{-1}\) to the sum of the two pairs minus \((I,J)\). Its entries are nonnegative, giving \[\fitmath{k<2+\frac{2\nu}{1-\mu\nu}\le4,\qquad
   l<2+\frac{2\mu}{1-\mu\nu}\le6.}\] This proves the finite ranges.
 
-In fact there are at most \textbf{eleven} maximal triples in \(\mathcal E_w\). For any such triple \(v\), the canonical complementary triple must have first coordinate zero since otherwise \(v\) can be increased in that coordinate. If the remaining pair of the complement is zero, \(v=w\). If both entries are positive, the pair of \(v\) must be a maximal corner of \(R\), since either available unit increase could be subtracted from the complement. This gives at most two choices, as only the highest first coordinate can be maximal at a fixed pair. For a complement with positive \(Y\)-coordinate alone, \(v\) is at the right edge of its row and its row index is \(J-bk+dl\in[0,d)\). For each \(k\) this determines \(l\) uniquely, and \(k=0\) forces \(l=0\), giving a divisor strictly below \(w\). There are at most three choices. For positive \(Z\)-coordinate alone the corresponding argument uses \(I+ak-cl\in[0,a)\) and gives at most five choices. The bound is \(1+2+3+5=11\). \#\# 3. Integer templates
+In fact there are at most \textbf{eleven} maximal triples in \(\mathcal E_w\). For any such triple \(v\), the canonical complementary triple must have first coordinate zero since otherwise \(v\) can be increased in that coordinate. If the remaining pair of the complement is zero, \(v=w\). If both entries are positive, the pair of \(v\) must be a maximal corner of \(R\), since either available unit increase could be subtracted from the complement. This gives at most two choices, as only the highest first coordinate can be maximal at a fixed pair. For a complement with positive \(Y\)-coordinate alone, \(v\) is at the right edge of its row and its row index is \(J-bk+dl\in[0,d)\). For each \(k\) this determines \(l\) uniquely, and \(k=0\) forces \(l=0\), giving a divisor strictly below \(w\). There are at most three choices. For positive \(Z\)-coordinate alone the corresponding argument uses \(I+ak-cl\in[0,a)\) and gives at most five choices. The bound is \(1+2+3+5=11\). \#\# Integer templates
 
 In addition to the six parameters of Section 1 take an integer \(\delta\ge1\), \(t\in\{1,2,3\}\), and \(t\) canonical triples \(w_1,\dots,w_t\). Require \(w_i\notin\mathcal E_{w_j}\) for \(i\ne j\). Compute \[\fitmath{\mathcal E=\bigcup_{j=1}^t\mathcal E_{w_j},\qquad m=|\mathcal E|,
   \qquad G=(m,\delta x,\delta y,\delta z).}\] There are at most \(11t\le33\) boxes. Cardinality is a piecewise cubic expression in box endpoints, obtained for example by sorting the upper endpoints plus one on each axis, inserting zero, then summing products of consecutive interval lengths for the covered cells.
@@ -82,7 +99,7 @@ The output is \(\langle G\rangle\). All tests above are finite integer formulas 
 
 There are at most \(1+2N\) minimal excluded triples for a union of \(N\) origin boxes. To see the sharper bound, sweep the first coordinate downward from above all boxes. Its two-dimensional section starts empty, with the single minimal excluded pair \((0,0)\), and gains one origin rectangle at a time, breaking ties arbitrarily. Adding a rectangle \([0,U]\times[0,V]\) creates at most two new minimal excluded pairs. Such a pair has a predecessor in the new rectangle and is therefore on the line of first coordinate \(U+1\) or second coordinate \(V+1\). On each line an antichain contains at most one pair. A minimal excluded triple at layer \(e\) uses a minimal excluded pair of that layer which becomes covered in layer \(e-1\), or survives at layer zero if \(e=0\). Thus every triple is charged to a different created pair, including the initial pair. In particular \(|L|\le67\).
 
-\paragraph{Sufficiency}\label{sufficiency}
+\subsection{Sufficiency}\label{sufficiency}
 
 Use variables \(Q,X,Y,Z\) with weights \(G\). For a triple \(v=(e,i,j)\) write \(M_v=X^eY^i Z^j\). Add to the reductions (1) the rules \[\fitmath{M_v\longrightarrow Q^{q_v}M_{v'}\quad(v\in L). }\tag{5}\] They decrease under the order comparing weight first, then preferring smaller \(Q\)-exponent as larger, then as in (1). The terminal monomials are exactly \(Q^j M_v\), \(v\in\mathcal E\): (1) forces canonicity, and a canonical triple outside \(\mathcal E\) contains a minimal excluded triple which must also be canonical.
 
@@ -90,11 +107,11 @@ All \(m\) residues are attained since the four weights have gcd one. Reducing th
 
 A difference between two of the Apéry entries that belongs to \(H\) cannot use the generator \(m\), since that would contradict minimality of the larger entry in its residue class. Thus the semigroup order there is precisely divisibility inside \(B\). The maximal entries are exactly \(\delta B(w_j)\) by the construction and the incomparability test. Subtracting \(m\) gives the full pseudo-Frobenius set. Indeed a gap that becomes a member on adding any generator must go under addition of \(m\) to a maximal Apéry entry, and the same argument reverses. Test (4) is therefore the nearly Gorenstein criterion, with all membership witnesses explicitly parametrized.
 
-\paragraph{Necessity}\label{necessity}
+\subsection{Necessity}\label{necessity}
 
 Start from an arbitrary four-generated nearly Gorenstein semigroup of multiplicity \(m\). Take the gcd \(\delta\) of its remaining three generators and divide them by \(\delta\). They are a minimal triple. Section 1 supplies the parameters in some order. Every Apéry entry uses only these three original generators, and hence is \(\delta B(v)\) for a unique canonical triple. The entry set is downward closed in the semigroup order. By the type bound choose its at most three maximal entries as the \(\delta B(w_j)\). Their divisor sets in the three-generator semigroup give exactly \(\mathcal E\), so the cardinality formula recovers \(m\) and the first test holds. Any excluded triple has a strictly smaller Apéry representative in its residue, giving the parameters in (3). The nearly Gorenstein criterion supplies (4) after reducing its witnesses to Apéry representatives plus nonnegative multiples of \(m\). This proves exhaustion.
 
-\section{4\quad Minimal resolution, including graded matrices}\label{minimal-resolution-including-graded-matrices}
+\section{Minimal resolution, including graded matrices}\label{minimal-resolution-including-graded-matrices}
 
 The following recurrence specifies the maps from the parameters, with no search for an ideal or a syzygy generating set. Let \(P=K[Q,X,Y,Z]\) with weights \(G\). Use one degree-zero label in \(F_0=P\), augmented by the semigroup homomorphism. The columns \(G_1\) of \(d_1:F_1\to F_0\) are the at most 70 binomials in (1), (5), in that order and lexicographically within \(L\). Give every source label the weight of its column, including the degree of the target basis label.
 
@@ -109,14 +126,18 @@ Discard \(F_4\) after cancellation. To justify this even though the lists were s
 
 The final ranks are \(1,\rho,\rho+t-1,t\) with \(\rho\) the surviving number of columns of \(d_1\). For the last rank one can also reduce the Koszul complex first by the regular element \(Q\), after which its top homology is exactly the socle of the Artinian reduction, with the \(t\) indicated maximal Apéry entries as basis. The middle rank follows by taking ranks over the fraction field of \(P\). \#\# Checks and limitations
 
+\clearpage
 Run \texttt{python3\ -I\ check.py}, followed by \texttt{python3\ -I\ resolution.py} in this directory. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/check.py}{first check} compares the boxes and boundary arithmetic with independently computed shortest-path Apéry sets on every minimally four-generated example of type at most three with largest generator at most 31. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/check.log}{result} comprises 6,747 triples of parameter weights with the multiplicity appended, including 1,696 nearly Gorenstein cases. The \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/resolution.py}{second check} implements the differential formulas over the rationals. It checks all composites, shifts, cancellations and the full Hilbert numerator against the Apéry set on seven examples, including representatives from the earlier families and a complete intersection. See \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/resolution.log}{resolution.log}. Add \texttt{-\/-maps} to print all entries.
 
 A multiplicity-indexed list of Kunz inequalities alone would have required growing numbers of variables. The bounded carry calculation is what removes that dependence. The construction permits repeated parametrizations and uses finite polynomial tests on integer parameters. No claim is made that the five previously listed patterns alone suffice. As a further test, one may extract sharper branch-specific bounds for the number of corners than the uniform value 33.
 
-\section{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Dumitru I. Stamate, \emph{Betti numbers for numerical semigroup rings} (2018), \href{https://arxiv.org/abs/1801.00153}{arXiv:1801.00153}.
 
-\href{https://arxiv.org/abs/1801.00153}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/answer.md}{Earlier material}
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/answer.md}{Earlier material}
 
 \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/check.log}{check.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/check.py}{check.py} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/resolution.log}{resolution.log} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-44-stamate-2018/report/resolution.py}{resolution.py}
-
+\end{samepage}
 \end{document}

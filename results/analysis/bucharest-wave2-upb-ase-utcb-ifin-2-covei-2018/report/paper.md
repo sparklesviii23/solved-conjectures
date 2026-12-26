@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 452 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-wave2-upb-ase-utcb-ifin-2-covei-2018/report) · Proposed proof
 
-**Abstract.** A radial construction gives conditions under which a positive solution on all of space approaches a finite value at infinity. The report tracks how the sign of the nonlinear term affects the argument and which additional constraints are needed for the production-planning application.
+## Abstract
 
-## Scope and answer
+For $N\geq3$, consider positive entire solutions of $\Delta u=a h(u)+b g(u)$ with a prescribed finite limit at infinity. Suitable radial coefficient classes permit an existence and uniqueness argument with continuous nonlinearities. A translation in the radial variable gives the comparison needed when the negative slope of $g$ is uncontrolled. The application to the constrained control problem is treated separately from the boundary value problem.
+
+## Introduction
+
+### The problem
+
+A radial construction gives conditions under which a positive solution on all of space approaches a finite value at infinity. This paper tracks how the sign of the nonlinear term affects the argument and which additional constraints are needed for the production-planning application.
+
+### Method
+
+The coefficients can be supported in separate radial regions. The solution entering the outer annulus already carries the flux created in the inner region. Translating one radial solution gives a comparison that avoids a derivative of the nonlinearity.
+
+## Problem and results
 
 [Covei, arXiv:1801.02425, pp. 1, 6–9, open problem at the end of §3](https://arxiv.org/pdf/1801.02425) asks for *suitable conditions* on the coefficients, not for all nonnegative coefficients. For every \(N\ge3\), take the stated hypotheses h1), g1). Thus \(h\) is continuous and nondecreasing, vanishes at zero and is positive above zero. The continuous \(g\) vanishes at \(s_0>0\), is negative below and positive and nondecreasing above, and \(g(0+)=0\). No slope bound is imposed on \(g\).
 
@@ -130,6 +142,8 @@ In fact the projected Gaussian candidate generally differs from the optimum. For
 
 Check the annular residual by differentiating \(U(t-\tau\varphi(t))\) twice. A direct difference maximum principle fails when \(g\) has arbitrarily steep negative slopes. The horizontal shift avoids differentiating \(g\). The result gives explicit sufficient classes as requested, not uniqueness for arbitrary overlapping coefficients. A next extension would allow overlap of the two supports under a controlled flux condition.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1801.02425) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+Dragos-Patru Covei, *Symmetric solutions for a partial differential elliptic equation that arises in stochastic production planning with production constraints* (2018), [arXiv:1801.02425](https://arxiv.org/abs/1801.02425).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

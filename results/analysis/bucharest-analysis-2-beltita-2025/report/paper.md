@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 517 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-2-beltita-2025/report) · Proposed proof
 
-**Abstract.** Two ten-dimensional nilpotent Lie groups have spaces of irreducible representations with the same topology. Their operator algebras still differ in how the pieces fit together at the characters. An invariant of this attachment distinguishes the algebras even up to strong Morita equivalence.
+## Abstract
+
+Two connected simply connected two-step nilpotent Lie groups of dimension ten have homeomorphic unitary duals and full group $C^*$-algebras that fail to be strongly Morita equivalent. The proposed examples have matching topological strata. Boundary maps for the extensions along the singular axes distinguish their stable operator algebras. The obstruction also rules out an isomorphism of the full group algebras.
+
+## Introduction
+
+### The problem
+
+Two ten-dimensional nilpotent Lie groups have spaces of irreducible representations with the same topology. Their operator algebras still differ in how the pieces fit together at the characters. An invariant of this attachment distinguishes the algebras even up to strong Morita equivalence.
+
+### Method
+
+Homeomorphism of the duals identifies the topology of the strata. A stable equivalence of the algebras would also have to intertwine the boundary maps of their extensions. The signs along the different rays impose incompatible requirements.
 
 ## Answer and construction
 
@@ -98,10 +110,12 @@ Naturality of (1) now forces the two sign functions to agree up to the single si
 \]
 The first sign is positive in all four quadrants, while the second has two positive and two negative quadrants. No permutation and global sign reconcile them. This is the contradiction.
 
-## Checks and boundaries of the argument
+## Verification and scope of the argument
 
 For direct replay take the four rays through \((1,1),(1,-1),(-1,1),(-1,-1)\). Formula (2), after removing the common \(\varepsilon\), gives respectively \((+,+,+,+)\) and \((+,-,-,+)\). At either punctured axis each singular block has rank one less than its size, even for the block of size one. This checks that the dual argument did not distinguish the groups by fiber dimensions. The obstruction uses the relative boundary maps of several quotients sharing the same character fiber. The K-groups of the two entire algebras alone agree, as in the previous analysis, and trivializing the punctured ideal alone would overlook the sign at its attachment. This proof does not classify the earlier nonsingular-pencil examples or require such a classification.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2508.08904) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Ingrid Beltiţă, Daniel Beltiţă, *Strong C*-rigidity of the Heisenberg groups* (2025), [arXiv:2508.08904](https://arxiv.org/abs/2508.08904).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

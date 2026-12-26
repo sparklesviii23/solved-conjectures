@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 404 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/abstract-algebra/bucharest-algebra-7-agore-2009/report) · Proposed proof
 
-**Abstract.** A cofree Hopf algebra must accept a unique compatible map whenever the underlying algebra map is specified. The construction records successive applications of the antipode in a sequence. Shifting that sequence supplies the operation needed to prove the universal property.
+## Abstract
 
-## Question and argument
+The cofree Hopf algebra problem asks for a universal lift of algebra maps from Hopf algebras. A sequence of coordinates records alternating multiplication conventions under successive applications of the antipode. The coalgebra construction imposes the two antipode identities and realizes the antipode by a shift. Projection onto the first coordinate recovers the original map. Compatibility with the shift determines every other coordinate and gives uniqueness.
+
+## Introduction
+
+### The problem
+
+A cofree Hopf algebra must accept a unique compatible map whenever the underlying algebra map is specified. The construction records successive applications of the antipode in a sequence. Shifting that sequence supplies the operation needed to prove the universal property.
+
+### Method
+
+The antipode reverses products. Successive coordinates must therefore alternate between an algebra and its opposite. The two antipode identities constrain the sequence before the shift can serve as an antipode.
+
+## The universal construction
 
 Agore's final problem asks for an explicit right adjoint on arbitrary bialgebras and on arbitrary unital associative algebras over a field. Here is a construction using tensor sequences, subcoalgebras and linear equations. It is not intended as a finite algorithm. It does not assert that the answer embeds into the input bialgebra. The archive had recorded explicit descriptions in special cases. No priority claim is intended.
 
@@ -40,8 +52,10 @@ The right equation follows by grouping $y_1S(y_2)$ instead. The extra coalgebra 
 
 **Universality.** Given a Hopf algebra $D$ with antipode $T$ and an algebra map $f:D\to A$ (bialgebra map in that case), lift $d\mapsto(fT^i(d))_{i\ge0}$ to a coalgebra map $F:D\to C$. Each component is multiplicative into the indicated $A_i$. Uniqueness of coalgebra lifts applied to multiplication and unit gives a bialgebra map. The two maps $SF,FT:D^{cop}\to C$ agree after $p$, hence agree. Thus every iterate of $S$ takes $F(D)$ into $F(D)$, where the antipode equations follow from those on $D$ and the optional equations follow from $p_0F=f$. The image is a subcoalgebra in $W$, so $F$ lands in $H$. Conversely any Hopf lift commutes with antipodes and therefore has $p_i F=fT^i$ for all $i$, forcing uniqueness by the first construction. This proves both adjunctions, with no finite dimensionality, perfection, or bijectivity of the antipode required.
 
-Source: [ALGEBRA-7](https://arxiv.org/abs/0905.2613). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-7-agore-2009/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
+The original question appears in [ALGEBRA-7](https://arxiv.org/abs/0905.2613). The prior comparison uses [the archived write-up](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/abstract-algebra/bucharest-algebra-7-agore-2009/README.md) and [the ledger](https://github.com/sparklesviii23/solved-conjectures/blob/main/README.md).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/0905.2613) · [Problem statement](../problem.md) · [Earlier material](../README.md)
+A. L. Agore, *Categorical constructions for Hopf algebras* (2009), [arXiv:0905.2613](https://arxiv.org/abs/0905.2613).
+
+[Problem statement](../problem.md) · [Earlier material](../README.md)

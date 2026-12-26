@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 396 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/commutative-algebra/bucharest-algebra-39-herzog-2013/report) · Proposed proof
 
-**Abstract.** A numerical semigroup is built by adding together numbers from a short list. How many equations describe the geometry of the resulting curve near its singular point? The proposed bound depends only on the distance between the smallest and largest generators. The argument also identifies exactly when equality occurs. A recent preprint by Sato also treats the bound.
+## Abstract
+
+Let $H$ be an additive submonoid of the nonnegative integers. Write $w$ for the difference between its extreme minimal generators. The proposed proof bounds the number of minimal equations of the tangent cone of $K[H]$ by $\binom{w+1}{2}$ over every field $K$. It counts minimal monomials in residue classes and compares their degrees with those for an interval of generators. The equality analysis singles out the full intervals beginning at $kw+1$ when there is more than one generator.
+
+## Introduction
+
+### The problem
+
+A numerical semigroup is built by adding together numbers from a short list. How many equations describe the geometry of the resulting curve near its singular point? The proposed bound depends only on the distance between the smallest and largest generators. The argument also identifies exactly when equality occurs. A recent preprint by Sato also treats the bound.
+
+### Method
+
+The two endpoint generators determine residue classes. Within each class only the corners of a set of exponent pairs can contribute new minimal monomials. The equality case requires tracking when the resulting count is strict.
 
 ## Statement and source
 
@@ -150,7 +162,7 @@ For $E=2,\ 3\le r\le10$ and $E=3,4,5,\ 3\le r\le4$, the finite certificate [chec
  {E+1\choose2}+2\Delta+X+W+D<\binom{W+1}2,\qquad
  {E+1\choose2}+2\Delta+X+W+\sum_j T_j\le\binom W2+1 .
 \]
-It uses the second upper bound in (2). It enumerates each subset of interior indices with $\gcd(A)=1$ in the indicated ranges. The corners in degree $d$ are exactly $dA$ minus $(d-1)A$ and $W+(d-1)A$. The bound $d\le r+1$ proved above ensures termination with all corners. This check is independent of the multiplicity, the field and the common divisor. Replay from the report directory with
+It uses the second upper bound in (2). It enumerates each subset of interior indices with $\gcd(A)=1$ in the indicated ranges. The corners in degree $d$ are exactly $dA$ minus $(d-1)A$ and $W+(d-1)A$. The bound $d\le r+1$ proved above ensures termination with all corners. This check is independent of the multiplicity, the field and the common divisor. Replay from the directory containing the source files with
 
 ~~~sh
 python3 check.py
@@ -177,8 +189,10 @@ A tempting shortcut subtracts one from $L_j$ in (3) for every nonzero $L_j$ when
 
 The earlier [interior-gap proof](background-396-research.md) required a full two-fold sumset. Here no density assumption is made. A parallel result appears in [Sato, Theorem 1.1, p. 2](https://mathdb.com/pdf/2612.00004v1#page=2), a December 2026 preprint that gives the interval comparison for all Betti numbers of cofinite semigroups and therefore also the width inequality. See [398](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/commutative-algebra/bucharest-algebra-40-herzog-2013/report/paper.md) for its application including the common-divisor case. The argument here is independent and includes the required characterization of equality. A useful independent test is to recompute the finite inequalities using a separate implementation of the planar boundaries and to check the record argument against minimal generators of projective monomial curves.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1308.4644) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Jürgen Herzog, Dumitru I. Stamate, *On the defining equations of the tangent cone of a numerical semigroup ring* (2013), [arXiv:1308.4644](https://arxiv.org/abs/1308.4644).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py) · [column.py](column.py)

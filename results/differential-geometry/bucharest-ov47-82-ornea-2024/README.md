@@ -2,7 +2,7 @@
 
 ## A quasi-regular Vaisman deformation with rationally connected base
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Under the stated curvature condition, a compact Vaisman manifold can be deformed into a family of elliptic curves over a projective base. General points of the base can be joined by rational curves. The argument also covers smooth resolutions of the base and specifies how the orbifold structure enters.
 

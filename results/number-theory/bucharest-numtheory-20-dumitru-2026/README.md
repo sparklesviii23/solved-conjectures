@@ -2,7 +2,7 @@
 
 ## Counting nonzero Delannoy residues at every prime power
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Delannoy numbers count paths that can move horizontally, vertically or diagonally. The report counts which entries remain nonzero after division by a prime power. The eventual counting factor has degree one less than the exponent for odd primes and is constant for powers of two.
 

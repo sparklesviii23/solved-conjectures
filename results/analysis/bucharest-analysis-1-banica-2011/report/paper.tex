@@ -1,31 +1,48 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Dispersion on finite metric graphs with general local couplings},pdfsubject={Bucharest research questions, report 480}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 480}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Dispersion on finite metric graphs with general local couplings},pdfsubject={Bucharest problem 480}}
+\title{Dispersion on finite metric graphs with general local couplings}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-1-banica-2011/report}{Bucharest problem 480, source files and supporting material}. Proposed proof.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 480\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Dispersion on finite metric graphs with general local couplings\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed proof}\par
-\vspace{3pt}
-\textbf{Abstract.} Waves can disperse along a network even when its finite core contains cycles. The analysis separates waves trapped in the core from those that escape along the leads. A condition on the vertex couplings and edge phases gives a proposed test for decay.
+\maketitle
+\begin{abstract}
+Consider the Schrödinger evolution on a finite metric graph with half-lines and self-adjoint local vertex conditions. The proposed test for dispersion on the absolutely continuous subspace is the absence of zeros of a reduced high-energy determinant on the edge-phase torus. The full evolution requires the unreduced condition and absence of eigenvalues. The necessity argument uses short times. Examples with mixing vertex conditions show that cycles do not preclude dispersion.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Scope and answer}\label{scope-and-answer}
+\section{Introduction}
+\subsection{The problem}
+Waves can disperse along a network even when its finite core contains cycles. The analysis separates waves trapped in the core from those that escape along the leads. A condition on the vertex couplings and edge phases gives a proposed test for decay.
 
-The explicit alternative in \href{https://arxiv.org/pdf/1103.0429}{Banica and Ignat, §5, pp. 14--15} has answer \textbf{cycles are possible}, even with fully mixing conditions. Below the report also proposes a characterization for both the full evolution and its absolutely continuous part. This addresses the stronger questions raised in the earlier solution file, including the unresolved Kirchhoff rings with arbitrarily many lead points. The converse argument uses short times. No assertion about a positive lower bound on individual resonance widths is needed.
+\subsection{Method}
+The travel times along the finite edges determine a torus of phases. A zero of the limiting determinant can occur at a phase approached by physical frequencies without being attained. The necessity proof must therefore test the entire torus.
+
+\section{Problem and results}\label{problem-and-results}
+
+The explicit alternative in \href{https://arxiv.org/pdf/1103.0429}{Banica and Ignat, §5, pp. 14--15} has answer \textbf{cycles are possible}, even with fully mixing conditions. Below a second result gives a characterization for both the full evolution and its absolutely continuous part. This addresses the stronger questions raised in the earlier analysis, including the unresolved Kirchhoff rings with arbitrarily many lead points. The converse argument uses short times. No assertion about a positive lower bound on individual resonance widths is needed.
 
 Let the graph have finitely many compact edges of arbitrary lengths \(\ell_e>0\) and finitely many half-lines. Loops and multiple edges are allowed. Use arclength measure and \(H=-\Delta(A,B)\) with exactly the real local conditions (15) of the source, maximal joint rank and \(AB^T=BA^T\) at each vertex. Write \(D_{\rm all}\) for \[\fitmath{\|e^{-itH} f\|_\infty\le C|t|^{-1/2}\|f\|_1,\qquad
   f\in L^1\cap L^2,\quad t\in\mathbb R\setminus\{0\},}\] and \(D_{\rm ac}\) for the same statement with the absolutely continuous projection inserted. Constants may depend on the fixed graph and couplings.
@@ -54,16 +71,16 @@ Here is the test. An empty internal matrix has determinant one.
 
 For the full estimate the gcd calculation can be skipped entirely. The full necessity proof below is obtained by keeping the whole compact trace and omitting the subtraction of point modes. For the absolutely continuous estimate the order of the operations matters. Cancel the gcd \textbf{before} passing to \(p=0\).
 
-\section*{2\quad Examples}\label{examples}
+\section{Examples}\label{examples}
 
 Take any triangle with two leads at each vertex. In the ordering of two internal and two external ends let \(U\) be the two by two matrix all of whose entries are \(1/4\). Use \[\fitmath{S=\begin{pmatrix}U&(I-U^2)^{1/2}\\(I-U^2)^{1/2}&-U\end{pmatrix},
  \qquad A_v=(I-S)/2,\quad B_v=(I+S)/2 .}\] This symmetric involution has every entry nonzero, including off-diagonal entries of the square root. The complementary projectors give the prescribed ranks and symmetry, and the scattering matrix equals \(S\) at all frequencies. The internal norm is \(1/2\), so \(D_0\) is nonzero for every phase and there are no positive eigenvalues. Integration by parts gives the nonnegative energy \(\int |f'|^2\), with zero eigenfunctions constant on each compact edge and zero on the leads. Their endpoint vectors would obey \(S f=f\) and would vanish by internal strict contraction. This proves full dispersion with no lead or internal channel separated by the conditions. The same choice \(U_{ij}=1/(2d)\) works with \(d\) internal ends and \(d\) leads per vertex for every finite core.
 
 For a Kirchhoff cycle with one or more leads at each of \(m\) marked vertices, count the lengths between successive marked vertices. At the all-ones phase there is a dark traveling-wave combination, with opposite amplitudes circulating in the two directions. It has zero sum at every vertex, so the Kirchhoff scattering rule (twice the average minus the input) propagates it and gives zero lead outputs. Thus \(D_0(1)=0\), and \textbf{full dispersion always fails}. A positive eigenfunction would vanish on all leads and hence at all marked vertices. On the cycle it is a single sinusoid, since the two cycle derivatives sum to zero at each marked vertex. Thus every length must be an integer multiple of \(\pi/k\). Conversely, commensurable lengths allow a common wavenumber with all \(k\ell_e\) multiples of \(2\pi\). There are no negative or zero eigenvalues. In the incommensurable case there is therefore no point spectrum and the ac estimate fails. In the commensurable case \(r=1\), the couplings are independent of \(p\), and every unit-circle root of \(D\) is a common root of \(D^*\) with the same multiplicity. Therefore \textbf{ac dispersion holds exactly for commensurable lengths}, for every \(m\). In particular the almost-everywhere positive prediction for \(m\ge4\) in the earlier conjecture A fails.
 
-\section*{3\quad Spectral preliminaries}\label{spectral-preliminaries}
+\section{Spectral preliminaries}\label{spectral-preliminaries}
 
-For clarity the report gives the ingredients behind the formulas used below. The setting is the standard finite-graph scattering problem of \href{https://arxiv.org/abs/math-ph/9806013}{Kostrykin and Schrader}. Compare also their \href{https://arxiv.org/abs/math-ph/0601041}{metric-graph resolvent treatment} and the \href{https://arxiv.org/abs/math-ph/0701009}{walk formulas of Kostrykin, Potthoff and Schrader}. The algebraic cancellation, sparse-mode estimate and short-time necessity argument below are supplied here.
+The formulas below use the following facts. The setting is the standard finite-graph scattering problem of \href{https://arxiv.org/abs/math-ph/9806013}{Kostrykin and Schrader}. Compare also their \href{https://arxiv.org/abs/math-ph/0601041}{metric-graph resolvent treatment} and the \href{https://arxiv.org/abs/math-ph/0701009}{walk formulas of Kostrykin, Potthoff and Schrader}. The algebraic cancellation, sparse-mode estimate and short-time necessity argument below are supplied here.
 
 The vertex data form a real Lagrangian subspace for the boundary Green form by the given rank and symmetry. If its projection onto the values is \(E\), the data with value zero have derivatives precisely in \(E^\perp\), by orthogonality and dimension. On \(E\) the projected derivative equals \(\Lambda\) times the value for a real symmetric \(\Lambda\), by the same form. Thus \(S_v\) is \(-1\) on \(E^\perp\) and has entries \[\fitmath{\frac{k-i\mu}{k+i\mu}}\] in an orthonormal eigenbasis of \(\Lambda\) on \(E\). In particular it is symmetric, unitary for real \(k\), regular in \(p\) near zero and \(S_v(-p)=\overline{S_v(p)}\) for real \(p\). These conditions give a self-adjoint operator by Green\textquotesingle s formula (one may prescribe arbitrary endpoint traces on each edge). The form is \(\int |f'|^2+\sum\langle \Lambda f(v),f(v)\rangle\) with values in \(E\). The one-dimensional trace inequality makes it lower bounded, and its restriction to zero values is nonnegative of finite codimension. Hence there are only finitely many negative eigenvalues.
 
@@ -77,7 +94,7 @@ Here and below the outgoing resolvent is \(R(z)=(H-z^2)^{-1}\), initially at lar
 
 The waves themselves on a fixed compact edge are regular through every real pole, including \(k=0\). They are meromorphic there. If a leading pole coefficient were nonzero it would be supported on the compact edges, since the lead scattering coefficients are bounded on the punctured real interval. It would solve the eigenfunction equation and the same vertex conditions at the limiting frequency. Green\textquotesingle s formula against that compact eigenfunction makes the scattering wave orthogonal to it at all neighboring real frequencies with different square. Multiplying by the alleged pole power and taking a limit contradicts the squared norm. This argument concerns the wave itself, allowing cancellations between its two exponentials at zero. Analyticity and boundedness of its \(k\)-derivatives are uniform in \(x\) on a closed compact edge on each bounded frequency interval, by the finite formulas. On leads apply this observation just to the scattering coefficients.
 
-\section*{4\quad Algebra and sufficiency}\label{algebra-and-sufficiency}
+\section{Algebra and sufficiency}\label{algebra-and-sufficiency}
 
 Normalize all irreducible factors as above. Coefficients of each are regular at \(p=0\). Indeed the lowest valuation at \(p=0\) among coefficients is additive under multiplication (reduce the scaled factors modulo \(p\) in a domain), and each minimum is at most zero because of the constant coefficient. The product has minimum zero. The normalization is multiplicative by independence of the \(\omega_j\).
 
@@ -96,7 +113,7 @@ If \(C_0\) has no torus zero, the high-frequency amplitudes are smooth functions
 
 Products with conjugates preserve that property. Every truncated scalar integral \(\int_0^R e^{-itk^2+iuk}\,dk\) is \(O(|t|^{-1/2})\) uniformly in \(R,u\), by completing the square and integrating by parts on the Fresnel tails. The ac spectral formula gives the required bound first with truncation, then by \(L^2\) convergence and duality. This proves sufficiency in both statements, using absence of singular continuous spectrum and, for the full result, absence of eigenvalues. Any eigenfunction is in \(L^1\cap L^\infty\) by its compact support or exponential tails, so full dispersion itself excludes eigenvalues.
 
-\section*{5\quad Which point modes must be subtracted?}\label{which-point-modes-must-be-subtracted}
+\section{Which point modes must be subtracted?}\label{which-point-modes-must-be-subtracted}
 
 This section and the point-mode subtraction below are only needed for \(D_{\rm ac}\). Write \[\fitmath{b(z)=B(1/z,e^{iz\omega}),\quad c(z)=C(1/z,e^{iz\omega}),
  \qquad d(z)=b(z)c(z).}\] Use these functions only outside a sufficiently large disk. For large \(|\Re z|\) and \(0<\Im z\le A\), for each fixed \(A\), the norm of the vertex matrix is at most \(1+O_A(\Im z/|\Re z|^2)\), by the explicit fractions. Propagation contracts by \(e^{-\ell_{\min}\Im z}\), so there are no upper zeros there. The reflection identity for \(B\) shows that its physical zeros in this strip and its reflection are all real. They occur in opposite pairs by the coefficient symmetry. For \(d\) at a large real \(k\), the kernel compression of the derivative of \(I-M\) now equals \(-iP\mathcal L P+O(k^{-2})\). It is invertible, so the zero order equals the eigenspace dimension by the same block elimination as before. Thus, counting with multiplicity, the high positive point wavenumbers are the union of the positive real zeros of \(b\) and those of \(c\), including both multiplicities if they coincide.
@@ -110,7 +127,7 @@ Indeed a real zero in \([t,t+1]\) requires a simultaneous zero for some \(s\in[0
 
 Divide \(R\) by its largest common power of \(v\) in its convergent series, obtaining a function whose restriction at \(v=0\) is not identically zero in the angle variables. Limit points of the real simultaneous zeros with \(v>0\) project locally into its real zero set, which has Haar measure zero. A finite cover of the compact common zero set at \(v=0\) suffices. Thus the closed set of limiting angles is null. The linear flow \(t\omega\) is equidistributed on the torus, by integrating its nonconstant characters. Cover the closed null set by neighborhoods of arbitrarily small measure with null boundary. Eventually every interval \([t,t+1]\) containing a real zero has initial angle in that neighborhood. Such \(t\) have asymptotic density zero. Integrating the unit-interval count, uniformly bounded as just proved, gives the claim.
 
-\section*{6\quad Short-time compact trace}\label{short-time-compact-trace}
+\section{Short-time compact trace}\label{short-time-compact-trace}
 
 This gives the converse. If there are no compact edges the converse is vacuous. Assume the asserted estimate holds, on the full space or on the ac subspace as appropriate. Denote the relevant projection by \(Q\). On that subspace \(H\ge0\). Fix \(\delta>0\), \(u\in\mathbb R\), and put \[\fitmath{a=a(h)=\frac{\delta}{h^2}+\frac{i}{4h},\qquad w=\frac{u}{2h},\qquad h\to+\infty .}\] By the Poisson formula \(e^{-\epsilon|\lambda|}=\int_{\mathbb R} \epsilon e^{-is\lambda}\,ds/[\pi(s^2+\epsilon^2)]\), the complex-time kernel of \(e^{-aH}Q\) is \(O(\sqrt h)\) in supremum norm, with a bound independent of \(\delta\) once \(h\) is sufficiently large depending on \(\delta\). Indeed convolution of \(|t|^{-1/2}\) with a Poisson kernel of width at most \(t>0\) is at most a constant times \(t^{-1/2}\), by splitting at distance \(t/2\) from its singularity. One may first apply this to bilinear forms on \(L^1\cap L^2\). The kernels below are continuous on edge interiors, so the bound is pointwise there.
 
@@ -118,7 +135,7 @@ For a kernel \(K\) form the symmetric displaced trace \[\fitmath{\mathcal T_w K=
  \frac{K_e(x+w/2,x-w/2)+K_e(x-w/2,x+w/2)}2\,dx}\] where \(K_e\) is the same-edge restriction, summing only over compact edges. With \(L=\sum_e\ell_e\), the estimate gives \[\fitmath{\limsup_{h\to\infty}
      |\sqrt{4\pi a}\,\mathcal T_w(e^{-aH}Q)| \le K_*                 }\tag{1}\] for a constant independent of \(u,\delta\).
 
-\paragraph{The full trace at complex time}\label{the-full-trace-at-complex-time}
+\subsection{The full trace at complex time}\label{the-full-trace-at-complex-time}
 
 Choose \(A>0\) so large that \(-A^2<\inf\sigma(H)\), all vertex poles lie below the line \(\Im z=A\), and the internal propagation times scattering is a strict contraction there uniformly. Use the exact formula \[\fitmath{e^{-aH}=\frac1{\pi i}\int_{\mathbb R+iA} z e^{-az^2} R(z)\,dz .}\] For a scalar spectral value this follows by closing against \(\mathbb R-iA\), using oddness and the residues at the two square roots, with the same identity at zero. The spectral theorem gives the operator formula. Gaussian decay makes the integral absolutely convergent at each fixed \(h\), including for the continuous compact-edge kernels. On the contour \[\fitmath{|e^{-az^2}|\le C_{\delta,A} e^{-\delta(\Re z)^2/(2h^2)}}\] for \(h\ge1\). In the resolvent expression, replacing all vertex matrices by their \(p=0\) values changes the kernel of \(2zR(z)/i\) on compact edges by \(O((1+|\Re z|)^{-1})\) uniformly, by the resolvent matrix identity and the contraction bound. The resulting unnormalized integral error is \(O_{\delta,A}(\log(2+h))\).
 
@@ -128,7 +145,7 @@ Write \(D_\infty(z)=D_0(e^{iz\omega})\), \(M_\infty=M(0,e^{iz\omega})\) and \(R_
        \left[L+iD_\infty'(z)/D_\infty(z)\right]\,dz
              +O_{\delta,u,A}(\log(2+h)).                           }\tag{2}\] For the full estimate set \(P_\infty=D_\infty\), \(L'=L\), and skip the next two subsections, with sparse term zero. For the ac estimate the argument will get the same expression with \(P_\infty(z)=C_0(e^{iz\omega})\), \(L'=L-L_B/2\), and a sparse correction.
 
-\paragraph{Systematic point spectrum}\label{systematic-point-spectrum}
+\subsection{Systematic point spectrum}\label{systematic-point-spectrum}
 
 For a compact normalized eigenfunction of wavenumber \(k\) large, the displaced trace of its rank-one projection is \[\fitmath{\cos(kw)+O(|w|+1/k)}\] uniformly. Indeed the squared plane-wave coefficients summed with edge lengths are \(1+O(1/k)\), by integration of the cross terms at frequency \(2k\) and absorption using \(\ell_{\min}>0\). The same cross terms in the displaced integral are \(O(1/k)\), and shortening the intervals costs \(O(|w|)\). This also gives uniform compact-edge bounds on those eigenfunctions. The bounded unit-interval counts and Gaussian damping justify continuous summation for each \(h\), with total error \(O_{\delta,u}(\log(2+h))\). Low point modes including negative ones contribute \(O(1)\).
 
@@ -138,13 +155,13 @@ By the two symmetries of \(B\), \[\fitmath{b(-z)=q(1/z)e^{-i L_B z}b(z).}\] Cons
  =\frac1{2\pi}\int_{\mathbb R+iA} f(z)
          [L_B/2+i b'(z)/b(z)]\,dz+O_{\delta,u,A}(1).}\] The integrand\textquotesingle s log derivative may be replaced by \(B_\infty'/B_\infty\), where \(B_\infty(z)=B_0(e^{iz\omega})\), at cost \(O_{\delta,u,A}(\log(2+h))\) by regularity at \(p=0\) and uniform nonvanishing on the damped torus. Thus subtracting these point modes effects precisely the replacements \(D_\infty\to P_\infty=C_\infty\), \(L\to L'\) in (2), up to that error.
 
-\paragraph{The sparse correction has zero trigonometric means}\label{the-sparse-correction-has-zero-trigonometric-means}
+\subsection{The sparse correction has zero trigonometric means}\label{the-sparse-correction-has-zero-trigonometric-means}
 
 Let \(\mathcal S\) be the remaining multiset of high positive point wavenumbers from \(c\). Its counting function is \(o(K)\). The remaining term to subtract after normalization is \[\fitmath{Z(h)=\sqrt{4\pi a(h)}
                  \sum_{k\in\mathcal S} e^{-a(h)k^2}\cos(ku/(2h)).}\] For every fixed real \(\xi\), \[\fitmath{\lim_{H_1\to\infty}\frac1{H_1}
             \int_{H_1}^{2H_1} e^{i\xi h}Z(h)\,dh=0.                }\tag{3}\] Here is the estimate. Write \(h=Rs,\ R=H_1,\ 1\le s\le2\). For each \(k\) the phase is \(\xi Rs-k^2/(4Rs)\). The amplitude and its first \(s\)-derivative are bounded by \(O_{\delta,u}(R^{-1/2} e^{-c_\delta(k/R)^2})\), absorbing polynomial factors by decreasing \(c_\delta>0\). At \(\xi=0\) the first derivative estimate gives \(O_{\delta,u}(R^{-1/2}\min(1,R/k^2))\). Summing up to \(\sqrt R\) is \(o(1)\); on successive dyadic shells above \(\sqrt R\) the counts are \(o(2^j\sqrt R)\) uniformly relative to the shell endpoint and the weights decrease as \(2^{-2j}\). If \(\xi\ne0\), for \(k<c_\xi R\) with \(c_\xi\) sufficiently small the phase derivative is monotone and has modulus at least \(|\xi|R/2\), giving \(O(R^{-3/2})\) per term. For \(k\ge c_\xi R\) the second derivative has modulus at least a constant times \(R\). The second derivative estimate gives \(O_{\xi,\delta,u}(R^{-1}e^{-c_\delta(k/R)^2})\). Summing in intervals of length comparable to \(R\), or dyadically, gives \(o(1)\) again. This proves (3). Mere density zero, without this averaging step, would not justify dropping the sparse modes pointwise.
 
-\section*{7\quad Recovering the torus bound from (1)}\label{recovering-the-torus-bound-from-1}
+\section{Recovering the torus bound from (1)}\label{recovering-the-torus-bound-from-1}
 
 Use \(P_0=D_0\) for the full estimate and \(P_0=C_0\) for the ac estimate, with \(P_\infty(z)=P_0(e^{iz\omega})\). For every \(\eta>0\), \(P_0\) is nonzero at all \(e^{i\theta-\eta\omega}\), since \(D_0\) there is the determinant of identity minus a strict contraction in the end coordinates. Individual basis angles may correspond to negative \(\omega_j\), which causes no problem because the edge monomials have lengths \(\ell_e>0\). There is an expansion \[\fitmath{i P_\infty'(z)/P_\infty(z)
                    = \sum_{\lambda>0} r_\lambda e^{i\lambda z},
@@ -162,7 +179,7 @@ Equations (1) and (3) force \(|Y(0)|\le K_*\). For the details, multiply (5) by 
 Convolve (6) in \(u\) with the Poisson kernel of width \(\eta>0\). Let \(\delta\downarrow0\), using (4). It follows that \[\fitmath{\left|L'+\Re\frac{i P_\infty'(u+i\eta)}
                                  {P_\infty(u+i\eta)}\right|\le K_*.}\] Density of \(u\omega\) on the torus and continuity at height \(\eta>0\) give the same bound on replacing \(P_\infty(z)\) by \(P_0(e^{i\theta+iz\omega})\) and evaluating at \(z=i\eta\), for every \(\theta\). If \(P_0(e^{i\theta})=0\), this last one-variable exponential polynomial has some finite zero order \(m>0\) at zero, since it tends to one up the imaginary axis. Its logarithmic derivative times \(i\) at \(i\eta\) is \(m/\eta+O(1)\). This contradicts the uniform bound. Necessity follows in both versions.
 
-\section*{8\quad Checks and boundaries of the result}\label{checks-and-boundaries-of-the-result}
+\section{Verification and scope of the result}\label{verification-and-scope-of-the-result}
 
 \begin{itemize}
 \tightlist
@@ -176,8 +193,11 @@ Convolve (6) in \(u\) with the Poisson kernel of width \(\eta>0\). Let \(\delta\
   The scope is finite graphs with the constant real self-adjoint local matrices of the question. The result gives no characterization for energy-dependent boundary conditions, potentials on the edges, or an infinite graph. The original paper\textquotesingle s §5 discussion of control applications is separate from the stated dispersion alternative. The high-frequency sufficiency direction in the absence of dark phases also appears in the preceding job\textquotesingle s ANALYSIS-1 proof, §5. The converse and the general ac cancellation test require the additional argument above.
 \end{itemize}
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Valeria Banica, Liviu I. Ignat, \emph{Dispersion for the Schrödinger equation on networks} (2011), \href{https://arxiv.org/abs/1103.0429}{arXiv:1103.0429}.
 
-\href{https://arxiv.org/abs/1103.0429}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-1-banica-2011/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-1-banica-2011/proof.md}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-1-banica-2011/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-1-banica-2011/proof.md}{Earlier material}
+\end{samepage}
 \end{document}

@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 442 · 25 December 2026 · Criterion and reduction
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-77-ornea-2024/report) · Criterion and reduction
 
-**Abstract.** A holomorphic Poisson tensor on a quasi-regular Vaisman manifold must satisfy compatibility conditions to descend to the base. Local equations give a test for descent. A separate example shows why the proposed weak Fano conclusion needs additional hypotheses.
+## Abstract
 
-## Question and argument
+Holomorphic Poisson tensors on a quasi-regular Vaisman manifold can be described by local data on the orbifold base. The transition equations determine whether the tensor descends, and the Schouten bracket gives the compatibility equations on each chart. The paper also treats the linear Hopf construction associated with a symplectic homothety and examines the proposed implication for weak Fano geometry.
+
+## Introduction
+
+### The problem
+
+A holomorphic Poisson tensor on a quasi-regular Vaisman manifold must satisfy compatibility conditions to descend to the base. Local equations give a test for descent. A separate example shows why the proposed weak Fano conclusion needs additional hypotheses.
+
+### Method
+
+A tensor may be invariant along the fibers and still have a vertical component. The horizontal and mixed terms transform differently on chart overlaps. Their transformation rules separate descent from the Poisson equation.
+
+## The descent equations
 
 **Scope.** [Question 47.77](https://arxiv.org/abs/2208.07188) asks for existence on linear Hopf manifolds for a symplectic homothety, and for descent, classification and a weak Fano implication in the quasi-regular case. The first is affirmative by the prior OV47-77 construction. In Jordan blocks take the direct sum of the polynomial algebras of the individual blocks. It commutes with the deck map, has dimension equal to the ambient dimension, and simultaneous cyclic vectors form a dense open set. Pairing successive linear vector fields from a basis gives a sum of wedges of commuting fields, hence a maximal generic rank invariant Poisson tensor.
 
@@ -24,6 +36,8 @@ Indeed each local coordinate vector in chart $i$ becomes its chart-$j$ counterpa
 
 **Weak Fano is false.** Take $X=\mathbb F_3\times\mathbb P^1$, a smooth projective toric threefold. On the negative dual $L^{-1}$ of a torus-linearized ample bundle remove the zero section and divide by a scalar contraction. This is a regular Vaisman fourfold by the standard circle bundle construction (a positive metric on $L$ yields the Kähler cone on its dual). Three lifted torus generators and the vertical Euler generator commute, descend, and frame the dense four-torus upstairs before the cyclic quotient. Pair them to get a holomorphic Poisson tensor of generic rank four. Yet $-K_X$ has degree $2-3=-1$ on the negative section of $\mathbb F_3$ times a point by adjunction. The base is not weak Fano. The criterion requires the bundle as well as the orbifold, and does not settle a separate general classification of nonlinear Hopf manifolds.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

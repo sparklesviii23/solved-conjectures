@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 532 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-1-lapenta-2014/report) · Proposed counterexample
 
-**Abstract.** A piecewise polynomial function on a cube need not admit the proposed description by formulas of many-valued logic. A local obstruction involving two symmetric matrices produces an example in dimension thirty. The obstruction persists when extra coordinates are added.
+## Abstract
 
-## Question and argument
+A local obstruction for a polynomial in the entries of two symmetric matrices gives a piecewise polynomial function on $[0,1]^{30}$ outside the proposed formula class. The argument transports the obstruction to an interior point of the cube. Restriction to a coordinate slice preserves it in every dimension at least thirty. This refutes the proposed equality of the three classes for all dimensions at least three.
+
+## Introduction
+
+### The problem
+
+A piecewise polynomial function on a cube need not admit the proposed description by formulas of many-valued logic. A local obstruction involving two symmetric matrices produces an example in dimension thirty. The obstruction persists when extra coordinates are added.
+
+### Method
+
+The obstruction is local. A formula valid on the cube would give a representation near each interior point. Transporting the polynomial example to such a point makes it possible to test the proposed equality with a single germ.
+
+## Statement of the problem
 
 Conjecture 5.1 asserts equality of three classes for **every** $n\ge3$. The [Lai–Lim–Ren counterexample, Lemma 5 and Proposition 6](https://arxiv.org/pdf/2609.10420) yields a negative answer for each $n\ge30$. The key transfer is local. Merely knowing a failure of a global lattice representation would not suffice. The following self-contained variant gives the transfer explicitly.
 
@@ -42,10 +54,12 @@ Suppose a finite lattice expression in real polynomials represented $F$ on the c
 
 Hence $F\in PWP(30)_u\setminus ISD(30)_u$. Ignoring the remaining coordinates gives the same contradiction in all higher dimensions, by restricting any proposed expression to a fixed slice. This refutes the universal claim independently of the earlier release's argument about the intermediate algebra. The construction alone says nothing about dimensions 3 through 29.
 
-## Source comparison
+## Relation to earlier work
 
 See [the source](https://arxiv.org/abs/1410.5593), [the prior entry](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-1-lapenta-2014) and ledger row 532. Review the derivation against the indicated source statements. See [the source text](https://arxiv.org/pdf/1410.5593).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1410.5593) · [Problem statement](../problem.md) · [Earlier material](../answer.md)
+Serafina Lapenta, Ioana Leuştean, *Towards understanding the Pierce-Birkhoff conjecture via MV-algebras* (2014), [arXiv:1410.5593](https://arxiv.org/abs/1410.5593).
+
+[Problem statement](../problem.md) · [Earlier material](../answer.md)

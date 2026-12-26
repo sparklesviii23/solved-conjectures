@@ -1,41 +1,58 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr,graphicx,longtable,array,calc}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{fontspec}
-\usepackage{fancyvrb}
-\definecolor{ink}{HTML}{153D50}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Sharp distinction between the diffusion decay estimates and their corrected version},pdfsubject={Bucharest research questions, report 407}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Bucharest\quad Report 407}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
-\setlength{\emergencystretch}{3em}
-\setcounter{secnumdepth}{0}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\passthrough}[1]{#1}
 \newcommand{\pandocbounded}[1]{#1}
 \newsavebox{\displaybox}
 \newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
 \widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Sharp distinction between the diffusion decay estimates and their corrected version},pdfsubject={Bucharest problem 407}}
+\title{Sharp distinction between the diffusion decay estimates and their corrected version}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-10-ignat-2012/report}{Bucharest problem 407, source files and supporting material}. Proposed counterexample.}}
+\date{}
 \begin{document}
-{\small\sffamily\color{ink} BUCHAREST\quad REPORT 407\hfill 25 December 2026}\par
-{\LARGE\bfseries\raggedright Sharp distinction between the diffusion decay estimates and their corrected version\par}
-{\large Pomirleanu Vlad-Andrei}\par
-{\small\sffamily\color{ink} Proposed counterexample}\par
-\vspace{3pt}
-\textbf{Abstract.} A nonlocal diffusion process moves mass between separated regions. The printed decay estimates can fail even when a spectral gap is present. A nonlinear change of coordinates exposes the failure, and the corrected estimates identify which rates the energy argument supports.
+\maketitle
+\begin{abstract}
+Consider a symmetric nonlocal diffusion kernel constructed from a compactly supported weight and a diffeomorphism of Euclidean space. A nonlinear example with a positive spectral gap contradicts the decay exponents in the printed estimates. The analysis separates positivity of the gap from the time exponent furnished by the energy inequality. It gives tests for the gap and derives corrected bounds under the stated assumptions on the initial data.
+\end{abstract}
+\tableofcontents
 
-\section*{1\quad Question and conventions}\label{question-and-conventions}
+\section{Introduction}
+\subsection{The problem}
+A nonlocal diffusion process moves mass between separated regions. The printed decay estimates can fail even when a spectral gap is present. A nonlinear change of coordinates exposes the failure, and the corrected estimates identify which rates the energy argument supports.
+
+\subsection{Method}
+The spectral gap bounds the energy from below. The time exponent also depends on the power of the norm in the resulting differential inequality. Keeping these steps separate permits a direct check of the printed decay rate.
+
+\section{Question and conventions}\label{question-and-conventions}
 
 \href{https://arxiv.org/abs/1207.2565}{Ignat, Pinasco, Rossi and San Antolín, arXiv:1207.2565}, pp. 2--3, (1.2)--(1.3) and Theorems 1.1--1.2, ask for extension to general diffeomorphisms. Let \(a\) be \emph{any} \(C^1\) diffeomorphism of \(\mathbb R^d\), \(0\le\psi\in L^\infty\) supported in the unit ball with \(m=\int\psi>0\). Set \[\fitmath{K(x,y)=\psi(y-a(x))+\psi(x-a(y)),\quad
  F_p(v)=\iint K|\Delta v|^p,\quad \Delta v=v(x)-v(y),
  \quad\lambda_p=\inf_{0\ne v\in L^p}F_p(v)/\|v\|_p^p.}\] Write \(L_p v(x)=\int K(x,y)j_p(\Delta v)dy\) with \(j_p(s)=|s|^{p-2}s\) and \(j_p(0)=0\), \(p>1\). The evolution is \(u_t=-L_pu\), \(u_0\in L^1\cap L^\infty\). The answer to extending Theorem 1.2 as printed is \textbf{no}, even for positive \(\lambda_p\). The following arguments also give the general corrected positive-gap result without a bounded-Jacobian assumption, a necessity result, and an exact dual characterization of the first eigenvalue. The zero-kernel degeneracy yields a stationary evolution and zero eigenvalue.
 
-\section*{2\quad Decisive example}\label{decisive-example}
+\section{A counterexample with a positive gap}\label{a-counterexample-with-a-positive-gap}
 
 Take \(d=1\), \(a(x)=2x+\tfrac14\sin x\), \(\psi=1_{[-1,1]}\), \(u_0=1_{[0,1]}\). Then \(a'\ge7/4\), \(D=\sup_x\int K(x,y)dy\le2(1+4/7)\). For fixed \(z\) the \(L^p\) norm of \(v(a(\cdot)+z)\) is at most \((4/7)^{1/p}\|v\|_p\). Subtract \(v\), use the reverse triangle inequality and integrate with \(2\psi(z)dz\). Thus \(\lambda_p\ge4(1-(4/7)^{1/p})^p>0\) for every finite \(p\ge1\).
 
 For \(p\ge2\) bounded degree gives a locally Lipschitz vector field in \(L^1\cap L^\infty\) by symmetry and the scalar Lipschitz bound on bounded intervals. Comparison in \(L^\infty\) follows since adding \(cI\) to \(-L_p\) makes it order preserving on each bounded ball for sufficiently large \(c\) (use the corresponding integral equation with factor \(e^{-ct}\)). Constants 0 and 1 therefore bound the solution. Absolute integrability by bounded degree, and antisymmetry, give \(\int u(t)=1\) throughout its existence, hence global continuation. This contradicts the asserted exponential decay at \(p=2,r=1\). Also \(u_t\ge-Du^{p-1}\), hence on \([0,1]\) for \(p>2\) \[\fitmath{\|u(t)\|_r\ge[1+D(p-2)t]^{-1/(p-2)}.}\] Every \(r>2\) contradicts the printed \(Ct^{-(r-1)/(p-2)}\). These obstructions occur even for \(a(x)=2x\). The discrepancy is on pp. 21--22 where a power of the norm becomes the norm with no change in exponent.
 
-\section*{3\quad Exact gap tests for all diffeomorphisms}\label{exact-gap-tests-for-all-diffeomorphisms}
+\section{Exact gap tests for all diffeomorphisms}\label{exact-gap-tests-for-all-diffeomorphisms}
 
 The degree is locally bounded, and points of a compact set interact only with a bounded set by properness of \(a\) and \(a^{-1}\). Put \(d\nu=\psi(y-a(x))dxdy\), so \(F_p=2\int|\Delta v|^p d\nu\). For any finite-energy \(L^p\) function, \[\fitmath{\int |v(y)|^p d\nu \le 2^{p-1}\big(m\|v\|_p^p+F_p(v)/2\big).}\] In particular bounded compactly supported truncations approximate it in the norm \(\|v\|_p+F_p(v)^{1/p}\) by dominated convergence. Let \[\fitmath{h=\inf_{0<|E|<\infty}F_1(1_E)/|E|.}\] Layer cake on \(|v|\) and testing indicators show \(\lambda_1=h\). For \(1<p<\infty\), \(\lambda_p\le h\), and \(\lambda_p>0\) iff \(h>0\). Indeed, when \(\|v\|_p=1,F_p(v)\le1\), the mean value theorem and Hölder give \[\fitmath{h\le F_1(|v|^p)\le 2p(F_p(v)/2)^{1/p}
  \big[m+2^{p-1}(m+1/2)\big]^{1-1/p}.}\]
@@ -45,7 +62,7 @@ A complementary exact formula, in terms of \textbf{lower} certificates rather th
 
 For the converse, a constant \(\phi\) suffices if \(\lambda_p=0\). Otherwise fix \(0<c<\lambda_p/2\), \(f>0\) in \(L^{p'}\), and start \(v_0=0\). Define \(v_{k+1}\) as the minimizer on \(L^p\) of \[\fitmath{F_p(v)/(2p)-\int (c\, j_p(v_k)+f)v .}\] Coercivity follows from the gap. Convexity and Fatou give weak lower semicontinuity by strong lower semicontinuity, hence existence by reflexivity. Strict convexity on finite-energy functions follows from strict convexity in differences and the gap. Its Euler equation \(L_p v_{k+1}=c\,j_p(v_k)+f\) holds weakly against every finite-energy \(L^p\) function by Hölder, and a.e. by compactly supported tests. This inverse preserves order. For ordered right sides, testing the difference with the positive part of the difference of the corresponding solutions gives a nonnegative integrand with nonpositive integral. Strict increase of \(j_p\) forces the positive part to have zero energy, hence to vanish. Consequently \(0\le v_k\le v_{k+1}\). Testing by \(v_{k+1}\) gives \[\fitmath{(\lambda_p/2-c)\|v_{k+1}\|_p^{p-1}\le\|f\|_{p'}.}\] The monotone limit \(\phi\in L^p\) satisfies \(L_p\phi=c\phi^{p-1}+f\) a.e. by local dominated convergence, and is positive since \(L_p\phi\le0\) wherever \(\phi=0\). Send \(c\uparrow\lambda_p/2\).
 
-\section*{4\quad Corrected extension}\label{corrected-extension}
+\section{Corrected extension}\label{corrected-extension}
 
 For any such \(a\) with \(h>0\), the unique \(L^2\) gradient-flow solution satisfies, for \(1<r<\infty\), \[\fitmath{\|u(t)\|_r\le
  \begin{cases}
@@ -61,14 +78,17 @@ For \(p>2,\ r\ge2\), test by \(j_r(u)\) (extend Lipschitzly off the bounded rang
 
 The positive-gap hypothesis is necessary for the family above. In fact fix any \(p>2,r>1\) and suppose the corrected bound holds uniformly at fixed initial norms. If \(h=0\), choose bounded sets \(E\) of volumes \(V\) with \(\eta=F_1(1_E)/V\to0\) by truncation. It follows that \(V\ge v_*>0\) eventually since the outgoing contribution alone gives \(\eta\ge 2(m-\|\psi\|_\infty V)\). For \(g=1_E/V\), the gradient-flow variational inequality against \(g\) implies \[\fitmath{\|u_g(t)-g\|_2^2\le t F_p(g)/p=t\eta V^{1-p}/p .}\] Take \(t=T V^{p-2}\) with \(T\to\infty\) and \(T\eta\to0\). Then \(\int_E u_g(t)\ge1-o(1)\). Add a disjoint nonnegative spike to \(g\) of mass 1 and height \(2/v_*\) so both initial norms are fixed. The resulting solution dominates \(u_g\), by testing their difference with its positive part as above. Hölder gives its \(L^r\) norm at least \((1-o(1))V^{-(r-1)/r}\), contradicting the extra factor \(CT^{-(r-1)/(r(p-2))}\) from the asserted bound. Thus the cut condition characterizes applicability of the corrected family even when the Jacobian crosses one.
 
-\section*{5\quad Scope, replay and next test}\label{scope-replay-and-next-test}
+\section{Scope of the reduction}\label{scope-of-the-reduction}
 
-The earlier reverse triangle bound alone cannot decide the sign when Jacobians cross one. The dual formula is an exact characterization, not a closed determinant expression. No classification of all slower rates at zero gap is required by the literal question. A separate next test would compare zero-gap rates using the profile of cuts of volume at most \(V\).
+The earlier reverse triangle bound alone cannot decide the sign when Jacobians cross one. The dual formula is an exact characterization, not a closed determinant expression. No classification of all slower rates at zero gap is required by the literal question. A further question concerns zero-gap rates using the profile of cuts of volume at most \(V\).
 
 Compare the second line of the norm estimate on p. 22 with the preceding power. The explicit witness and the mass and scalar inequalities above suffice for the negative verdict independently of the corrected theorem.
 
-\section*{Sources and evidence}\label{sources-and-evidence}
+\par\medskip\begin{samepage}
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Liviu I. Ignat, Damián Pinasco, Julio D. Rossi, Angel San Antolin, \emph{Decay estimates for nonlinear nonlocal diffusion problems in the whole space} (2012), \href{https://arxiv.org/abs/1207.2565}{arXiv:1207.2565}.
 
-\href{https://arxiv.org/abs/1207.2565}{Original question} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-10-ignat-2012/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-10-ignat-2012/paper.pdf}{Earlier material}
-
+\noindent \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-10-ignat-2012/problem.md}{Problem statement} · \href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/analysis/bucharest-analysis-10-ignat-2012/paper.pdf}{Earlier material}
+\end{samepage}
 \end{document}

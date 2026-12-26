@@ -2,7 +2,7 @@
 
 ## A bounded vertical-radius criterion at a simple elliptic point
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 An increasing union of Stein open sets is difficult to control near a singular point. In a model with a simple elliptic singularity, bounding the radius in the fiber direction provides a way to test the union. The argument isolates a special case and leaves the general surface problem open.
 

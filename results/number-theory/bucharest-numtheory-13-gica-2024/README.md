@@ -2,7 +2,7 @@
 
 ## Gica's strong additive conjecture
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 Every integer above 163 can be split into two positive summands whose product has an even number of prime factors counted with multiplicity, all smaller than one quarter of the original integer. The argument combines a finite check with a reduction to small fractions and the class-number-one theorem.
 

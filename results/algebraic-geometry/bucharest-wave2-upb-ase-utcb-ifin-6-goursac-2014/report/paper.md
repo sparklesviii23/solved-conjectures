@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 455 · 25 December 2026 · Proposed counterexample
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/algebraic-geometry/bucharest-wave2-upb-ase-utcb-ifin-6-goursac-2014/report) · Proposed counterexample
 
-**Abstract.** A polynomial map may pass a restricted Jacobian test yet fail the proposed inverse condition. Starting from a three-variable example, five auxiliary coordinates reduce the equations to degree two. Exact identities check the resulting eight-variable example and identify the failed implication.
+## Abstract
 
-## Claim and sources
+The proposed equality of the restricted Jacobian classes fails for $(n,d;n')=(8,2;3)$. A three-variable polynomial map attributed to Alpöge in Gao’s account has three rational points with the same image. Five triangular auxiliary coordinates give a quadratic lift. Exact expansion checks the determinant on the required slice and the substitution back into the original map. The three inverse images persist under the lift.
+
+## Introduction
+
+### The problem
+
+A polynomial map may pass a restricted Jacobian test yet fail the proposed inverse condition. Starting from a three-variable example, five auxiliary coordinates reduce the equations to degree two. Exact identities check the resulting eight-variable example and identify the failed implication.
+
+### Method
+
+The auxiliary equations determine the five added coordinates successively. On their zero section, substitution recovers the three original output coordinates. The determinant test must be evaluated on this section with the auxiliary equations imposed.
+
+## Statement and prior construction
 
 [De Goursac et al., arXiv:1411.6558, Definition 1.5 and Conjecture 1.7, pp. 3–4](https://arxiv.org/pdf/1411.6558#page=3) ask whether \(J^{\rm lin}_{n,d;n'}=J_{n,d;n'}\) for **all** \(n\ge n'\ge0,\ d\ge1\). The answer is **no**, even at \((n,d;n')=(8,2;3)\). The construction starts with Alpöge's three-variable map as given in [Gao, arXiv:2608.00222, §3.4, Theorem 3.3, pp. 8–9](https://arxiv.org/pdf/2608.00222#page=8). Below the calculation verifies all needed identities directly before applying a small quadratic lift. No appeal to a general solution of another conjecture is necessary.
 
@@ -53,13 +65,15 @@ Lift each of the three colliding points by its unique zero of \(F_2\). They now 
 
 [verify.py](verify.py) uses sparse integer polynomial dictionaries and rational point evaluation in the standard Python library. It independently expands the determinants of both full Jacobian matrices, substitutes the zero section in the second determinant, and checks all three images.
 
-    # In the report directory
+    # In the directory containing the source files
     python3 -I verify.py
 
 The result is in [check.log](check.log). The midpoint proof for ordinary quadratic Keller maps cannot be applied to this lift, since the determinant is only required constant on a nonlinear slice. The single quadratic witness settles Conjecture 1.7. Questions about the smaller free dimension two are separate and do not enter the disproof.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1411.6558) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+A. de Goursac, A. Sportiello, A. Tanasa, *The Jacobian Conjecture, a Reduction of the Degree to the Quadratic Case* (2014), [arXiv:1411.6558](https://arxiv.org/abs/1411.6558).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [verify.py](verify.py)

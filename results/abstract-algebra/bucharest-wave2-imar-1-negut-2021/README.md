@@ -2,7 +2,7 @@
 
 ## The slope-zero character for arbitrary quivers
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 A quiver is a directed graph, and its Kac polynomials count certain indecomposable representations. The proposed proof connects those counts with the dimensions of the slope-zero part of a shuffle algebra. A comparison of two ways to compute the same ranks gives the predicted character formula.
 

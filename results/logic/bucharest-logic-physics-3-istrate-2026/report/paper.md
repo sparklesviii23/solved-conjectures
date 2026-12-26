@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 459 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/logic/bucharest-logic-physics-3-istrate-2026/report) · Proposed proof
 
-**Abstract.** A move flips every bit on a chosen hyperedge, but it is legal only when at least one of those bits is already on. The proposed algorithm decides whether one configuration can reach another and which configurations can recur. It accounts for the legal-move condition as well as linear parity constraints.
+## Abstract
+
+A legal move on a binary hypergraph configuration flips all bits on an edge containing a one. The proposed algorithm decides reachability and recurrence in polynomial time on finite connected hypergraphs. It first separates vertices with equal incidence rows. The remaining cases combine linear conditions over the field of two elements with a test for legal activation. The decision bound does not estimate the expected hitting time of the random walk.
+
+## Introduction
+
+### The problem
+
+A move flips every bit on a chosen hyperedge, but it is legal only when at least one of those bits is already on. The proposed algorithm decides whether one configuration can reach another and which configurations can recur. It accounts for the legal-move condition as well as linear parity constraints.
+
+### Method
+
+Adding the edge vectors modulo two records the net change of a sequence of moves. It loses the order in which the moves can be made. The activation argument recovers the missing legality conditions after separating vertices that always flip together.
 
 ## Decision theorem
 
@@ -105,17 +117,19 @@ For recurrence from \(x\), i.e. reachability from every descendant of \(x\), the
 
 These statements follow immediately from the decision rules and also give the finite Markov-chain interpretation when every legal move has positive probability and terminal states are held fixed. For mutual accessibility test the two directions separately. If reachability of a state from itself requires a positive-length path of actual flips, test whether at least one legal first neighbor can reach it by the reflexive rule. This still costs polynomial time.
 
-## Evidence, failed route and replay
+## Verification and limitations
 
 [verify.py](verify.py) compares the formula with search using the original guards. It checks every connected simple hypergraph on up to four labeled vertices, including singleton edges, and deterministic samples through nine vertices. Reverse search identifies strongly connected states so repeated searches can be skipped.
 
-    # In the report directory
+    # In the directory containing the source files
     python3 -I verify.py
 
 The log is [check.log](check.log). The previous linear-system converse alone fails on arbitrary hypergraphs because identical incidence rows may hide a count obstruction. Treating those rows first, and using the block argument when the activation graph is reducible, resolves it. The result is a decision theorem. It does not bound the expected random hitting time or the length of a shortest witness. A natural further test is a constructive polynomial bound on path length.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/1909.12353) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Gabriel Istrate, Cosmin Bonchiş, Mircea Marin, *Interactive Particle Systems on Hypergraphs, Drift Analysis and the WalkSAT Algorithm* (2026), [arXiv:1909.12353](https://arxiv.org/abs/1909.12353).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [verify.py](verify.py)

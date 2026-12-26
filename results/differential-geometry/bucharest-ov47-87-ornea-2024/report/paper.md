@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 447 · 25 December 2026 · Partial result under specified hypotheses
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/differential-geometry/bucharest-ov47-87-ornea-2024/report) · Partial result under specified hypotheses
 
-**Abstract.** A complete hyperbolic quotient gives a strictly locally conformally Kähler metric with negative sectional curvature in every complex dimension from two onward. These examples are noncompact. The compact surface case has a separate obstruction, and the higher-dimensional compact question remains open.
+## Abstract
 
-## Question and argument
+A quotient of hyperbolic space admits a complete metric that is both strictly locally conformally Kähler and negatively curved in every real two-plane. The construction works in each complex dimension $n\geq2$ and gives a noncompact manifold. A separate argument excludes the compact surface case. The question for compact manifolds of higher dimension remains open.
+
+## Introduction
+
+### The problem
+
+A complete hyperbolic quotient gives a strictly locally conformally Kähler metric with negative sectional curvature in every complex dimension from two onward. These examples are noncompact. The compact surface case has a separate obstruction, and the higher-dimensional compact question remains open.
+
+### Method
+
+The quotient metric must be complete, and the Lee form must have a nonzero period. The first property follows from the covering geometry. The second can be checked on the loop induced by a generator of the deck group.
+
+## Statement of the problem
 
 [Question 47.87, Ornea–Verbitsky v6, p. 695](https://arxiv.org/pdf/2208.07188v6) asks for a manifold carrying a strict LCK structure and a metric of negative sectional curvature. Without a compactness condition the answer is **yes**, with the **same complete metric** in every complex dimension $n\ge2$. The surrounding discussion uses compactness implicitly in its group-theoretic obstructions. For compact complex surfaces the answer is **no**, using the 2026 class VII result below. The unrestricted compact higher-dimensional case remains a gap.
 
@@ -24,8 +36,10 @@ Cartan–Hadamard forces asphericity. In fact no rational curve can occur in an 
 
 Thus a compact example would be minimal. It is non-Kähler by the compact strict LCK obstruction. In the Enriques–Kodaira classification, minimal non-Kähler elliptic and Kodaira surfaces have Euler characteristic zero, as do class VII surfaces with $b_2=0$. All are excluded because a closed strictly negatively curved real four-manifold has positive Euler characteristic by the four-dimensional Gauss–Bonnet sign theorem. For the remaining minimal class VII surfaces with $b_2>0$, [X. Li, Theorem 1.2, p. 3](https://arxiv.org/pdf/2612.13323) gives a global spherical shell, following the [2026 GSS preprint](https://github.com/openai/math/tree/main/preprints/Global-Spherical-Shells-on-Minimal-Surfaces-of-Class-VII-September-24-2026). The central embedded $S^3$ of such a shell is nonseparating, so it pairs nontrivially with a closed transverse loop. This is impossible in an aspherical manifold. The preprint is used here as a theorem input.
 
-**Failed extension and next test.** The hyperbolic construction does not compactify by adding translations in the horospheres: conjugating any nontrivial translation by successive inverse dilations produces elements tending to the identity, destroying discreteness. For closed manifolds in higher dimensions all classes with rational curves are excluded by the lifting argument. The known mapping torus cases of compact Vaisman type and their deformations are excluded by finite product covers, which either fail asphericity or contain $\mathbb Z^2$ in the fundamental group, contrary to Preissmann. The unresolved compact test is a strict LCK manifold outside those classes with contractible universal cover and no $\mathbb Z^2$ in its group.
+**The compact case.** The hyperbolic construction does not compactify by adding translations in the horospheres: conjugating any nontrivial translation by successive inverse dilations produces elements tending to the identity, destroying discreteness. For closed manifolds in higher dimensions all classes with rational curves are excluded by the lifting argument. The known mapping torus cases of compact Vaisman type and their deformations are excluded by finite product covers, which either fail asphericity or contain $\mathbb Z^2$ in the fundamental group, contrary to Preissmann. The unresolved compact test is a strict LCK manifold outside those classes with contractible universal cover and no $\mathbb Z^2$ in its group.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2208.07188) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Liviu Ornea, Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry (v6), Chapter 47* (2024), [arXiv:2208.07188](https://arxiv.org/abs/2208.07188).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

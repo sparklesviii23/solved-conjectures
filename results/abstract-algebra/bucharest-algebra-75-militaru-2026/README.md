@@ -2,7 +2,7 @@
 
 ## The minimum braid-solution degree as a finite formula, and the exact value for the alternating group of degree five
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Proposed proof**
+**Pomirleanu Vlad-Andrei** · **Proposed proof**
 
 How few points can carry a braid equation whose symmetries form a prescribed finite group? An explicit construction bounds the search, and a finite test finds a smallest example. For the alternating group on five letters the proposed minimum is twelve points.
 

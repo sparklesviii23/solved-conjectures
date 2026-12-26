@@ -2,7 +2,7 @@
 
 ## A refined lower envelope for the last index
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 As the allowed distance from a perfect power grows, the last possible nearby partition number should move outward. Inverting the growth estimate for partitions gives a lower bound with a second logarithmic term. A matching upper bound is still missing.
 

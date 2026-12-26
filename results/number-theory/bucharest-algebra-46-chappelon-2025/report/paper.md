@@ -2,11 +2,23 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 399 · 25 December 2026 · Partial result
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/bucharest-algebra-46-chappelon-2025/report) · Partial result
 
-**Abstract.** Numerical semigroups with the same number of missing integers can be grouped by the kinds of gaps they have. Do the group sizes rise to a single peak and then fall? An asymptotic estimate establishes the direction of change along part of each sufficiently large row and narrows the possible location of the peak. The full single-peak assertion remains open.
+## Abstract
 
-## Question and argument
+Write $n(g,t)$ for the number of numerical semigroups of genus $g$ and type $t$. Put $d=g-t$. A binary encoding and estimates for missing differences give $n(g,g-d)=C2^d+O(\beta^d)$ in the stable range $g\geq3d-1$, with $C>0$ and $\beta<2$. The leading term implies eventual strict growth in $d$. A separate estimate bounds the location of the maximum. Unimodality of every full row remains open.
+
+## Introduction
+
+### The problem
+
+Numerical semigroups with the same number of missing integers can be grouped by the kinds of gaps they have. Do the group sizes rise to a single peak and then fall? An asymptotic estimate establishes the direction of change along part of each sufficiently large row and narrows the possible location of the peak. The full single-peak assertion remains open.
+
+### Method
+
+Increasing the type by one decreases the defect by one. The stable asymptotic therefore describes the right end of the row in reverse order. A uniform error estimate permits comparison of neighboring entries.
+
+## Statement of the problem
 
 [Chappelon et al., Conjecture 4.2](https://arxiv.org/pdf/2507.15006) asks for unimodality of the number $n(g,t)$ of cofinite additive submonoids $H\subseteq\mathbb N$ with genus $g$ and type $t$, over **all** $1\le t\le g$ for every $g\ge1$. Here type is the number of gaps $x$ for which $x+(H\setminus\{0\})\subset H$.
 
@@ -178,14 +190,16 @@ There are only polynomially many fringe assignments and at most $O(d)$ nonzero t
 \]
 is increasing in $t$, and at $t/d=.35$ has rate $\exp(h(.35)/1.35)<\phi$ by the strict maximum at $p_*$. At the central index nearest $p_*g/(1+p_*)$ the earlier lower bound gives $\gg\phi^g/\sqrt g$. Thus no lower type can be a global mode for large $g$. Fixed bounded $d$ are eventually constant by the word description, so cannot be modes either. This proves assertion 2.
 
-## Evidence and open questions
+## Verification and open questions
 
-Run `python3 check.py` from the report directory. [The log](check.log) records the rational probability bounds and a separate word-to-semigroup check through genus ten. Earlier [finite enumeration](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/README.md) covered the row conjecture through genus 47. The previous [exponential lower bound](background-399-research.md) counted only words with every distance attained. Here the missing distances are retained, and the proof explains their contribution to the leading constant.
+Run `python3 check.py` from the directory containing the source files. [The log](check.log) records the rational probability bounds and a separate word-to-semigroup check through genus ten. Earlier [finite enumeration](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/bucharest-algebra-46-chappelon-2025/README.md) covered the row conjecture through genus 47. The previous [exponential lower bound](background-399-research.md) counted only words with every distance attained. Here the missing distances are retained, and the proof explains their contribution to the leading constant.
 
-The tilted count fails to compare low types because the factor $\lambda^a$ can overwhelm the bound on depth-three closures, and Zhu's bound eventually exceeds the binomial contribution. Also the unspecified threshold $d_0$ is too large to close by the existing finite check. A next test is to prove a monotonicity injection on the words satisfying (1) for $t/d<.35$, and separately on the stable word counts in $d$. These are explicit proof gaps.
+The tilted count fails to compare low types because the factor $\lambda^a$ can overwhelm the bound on depth-three closures, and Zhu's bound eventually exceeds the binomial contribution. Also the unspecified threshold $d_0$ is too large to close by the existing finite check. A further problem is to prove a monotonicity injection on the words satisfying (1) for $t/d<.35$, and separately on the stable word counts in $d$. These are explicit proof gaps.
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2507.15006) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Jonathan Chappelon, Jorge L. Ramírez Alfonsín, Dumitru I. Stamate, *Numerical semigroup tree: type-representation* (2025), [arXiv:2507.15006](https://arxiv.org/abs/2507.15006).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)
 
 [check.log](check.log) · [check.py](check.py)

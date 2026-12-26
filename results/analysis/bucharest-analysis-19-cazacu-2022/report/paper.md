@@ -2,9 +2,21 @@
 
 **Pomirleanu Vlad-Andrei**
 
-Bucharest report 409 · 25 December 2026 · Proposed proof
+[Research files](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-19-cazacu-2022/report) · Proposed proof
 
-**Abstract.** Magnetic Hardy inequalities compare the energy of a function with its concentration near a singularity. The best possible remainder changes at exponent two. It vanishes below two, equals one at two and reduces to a minimization in one real variable above two.
+## Abstract
+
+Let $A$ be a smooth magnetic potential on $\mathbb R^d$, with $1<p<d$. The optimal coefficient in the magnetic Hardy remainder is zero for $p<2$ and one for $p=2$. For $p>2$ the proposed expression is the minimum of $((\rho-1)^p-1+p\rho)/\rho^p$ over $\rho\geq2$. The proof separates a pointwise convexity estimate from the construction of functions approaching its optimal value.
+
+## Introduction
+
+### The problem
+
+Magnetic Hardy inequalities compare the energy of a function with its concentration near a singularity. The best possible remainder changes at exponent two. It vanishes below two, equals one at two and reduces to a minimization in one real variable above two.
+
+### Method
+
+A pointwise vector inequality gives an admissible coefficient. Sharpness requires a family of functions whose energy quotient approaches that coefficient. This explains why the same scalar optimization works for different fields.
 
 ## Answer to Remark 1.1
 
@@ -43,10 +55,12 @@ The order of limits is important. For fixed slopes choose a compact smooth appro
 
 **Matching (1.12).** For $p>2$ fix $\rho=(s^2+t^2)^{1/2}>0$. Minimize $(1+\rho^2+2s)^{p/2}-1-ps$ over $|s|\le \rho$. The derivative is $p[(1+\rho^2+2s)^{(p-2)/2}-1]$, so the minimum lies at $s=-\rho^2/2$ for $\rho\le2$, and at $s=-\rho$ for $\rho\ge2$. After division by $\rho^p$ the first branch is $(p/2)\rho^{2-p}$, minimized at two with value $f_p(2)$. The second is $f_p(\rho)$. Its minimum is attained since $f_p'(2)<0$ and $f_p(\rho)\to1$ (equivalently the derivative has sign $(\rho-1)^{p-1}+1-(p-1)\rho$, strictly increasing above two and negative at two). The lower bound from (1.12) therefore agrees with the upper tests. For example $p=4$ gives $\rho=3$ and $c_*=1/3$.
 
-## Source comparison
+## Relation to earlier work
 
 See [the source](https://arxiv.org/abs/2201.02482), [the prior entry](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/analysis/bucharest-analysis-19-cazacu-2022) and ledger row 409. Review the derivation against the indicated source statements. See [the source text](https://arxiv.org/pdf/2201.02482).
 
-## Sources and evidence
+## References and supporting material
 
-[Original question](https://arxiv.org/abs/2201.02482) · [Problem statement](../problem.md) · [Earlier material](../paper.pdf)
+Cristian Cazacu, David Krejčiřík, Nguyen Lam, Ari Laptev, *Hardy inequalities for magnetic p-Laplacians* (2022), [arXiv:2201.02482](https://arxiv.org/abs/2201.02482).
+
+[Problem statement](../problem.md) · [Earlier material](../paper.pdf)

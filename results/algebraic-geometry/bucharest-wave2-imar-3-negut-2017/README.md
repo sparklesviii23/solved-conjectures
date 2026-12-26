@@ -2,7 +2,7 @@
 
 ## A finite-component verification of the tautological hypothesis
 
-**Pomirleanu Vlad-Andrei** · 25 December 2026 · **Partial result**
+**Pomirleanu Vlad-Andrei** · **Partial result**
 
 The construction of operators on moduli spaces of sheaves requires compatible choices of auxiliary bundles. A common twist works across any fixed finite collection of components. Establishing all the required algebra relations on arbitrary smooth projective surfaces remains a separate problem.
 
