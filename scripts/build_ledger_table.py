@@ -52,6 +52,14 @@ def short(text, limit):
     return text[:cut[-1]].rstrip(" ,;:-–") + " …" if cut else text
 
 
+def soft(text):
+    """Let long formulas in plain text break after a comma, bracket or sign, so that narrow windows show the whole table."""
+    def split(m):
+        return re.sub(r"(?<=[,)}⟩=+])(?=[^\s,.;:)}<])", "<wbr>", m[0])
+    parts = re.split(r"(\$[^$]*\$|`[^`]*`|<[^>]+>|\]\([^)]*\))", text)
+    return "".join(x if i % 2 else re.sub(r"\S{15,}", split, x) for i, x in enumerate(parts))
+
+
 def answer(row):
     if row[0] == "⬜":
         return "partial"
@@ -70,7 +78,7 @@ def answer(row):
 def entry(row):
     links = re.findall(LINK, row[2])
     title, url = links[0] if links else (row[2], "")
-    title = re.sub(r"^Bucharest [A-Z0-9_]+(?:-[0-9]+[a-z]*)+: ", "", title)
+    title = re.sub(r"^Bucharest [\w-]+: ", "", title)
     asked = ""
     if " - " in title:
         asked, title = title.split(" - ", 1)
@@ -83,9 +91,10 @@ def entry(row):
     while LEAD.match(said) and len(LEAD.sub("", said, count=1)) > 3:
         said = LEAD.sub("", said, count=1)
     said = re.sub(r"^\W*Result from the literature\W*\s", "Known result. ", said)
+    said = re.sub(r" \((?:[A-Z0-9]+_)*[A-Z0-9]{4,}-\d+\w*\)", "", said)  # internal file codes
     said = said[:1].upper() + said[1:]
-    problem = f"[{short(title[:1].upper() + title[1:], 120)}]({url})" + (f"<br><sub>{short(asked, 90)}</sub>" if asked else "")
-    return mark, f'| {row[1]} | <img src="assets/pixel/{mark}.png" width="18" alt="{MARK[mark]}"> | {problem} | {AREA.get(field, field.replace("-", " ").capitalize())} | {short(said, 190)} |'
+    problem = f"[{soft(short(title[:1].upper() + title[1:], 120))}]({url})" + (f"<br><sub>{short(asked, 90)}</sub>" if asked else "")
+    return mark, f'| {row[1]} | <img src="assets/pixel/{mark}.png" width="18" alt="{MARK[mark]}"> | {problem} | {AREA.get(field, field.replace("-", " ").capitalize())} | {soft(short(said, 190))} |'
 
 
 def table():
