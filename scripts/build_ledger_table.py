@@ -53,9 +53,11 @@ def short(text, limit):
 
 
 def soft(text):
-    """Let long formulas in plain text break after a comma, bracket or sign, so that narrow windows show the whole table."""
+    """Open up long formulas in plain text with spaces, so that narrow windows show the whole table."""
     def split(m):
-        return re.sub(r"(?<=[,)}⟩=+])(?=[^\s,.;:)}<])", "<wbr>", m[0])
+        s = re.sub(r"(\d\.\d{8})\d+(?:\.\.\.|…)?", r"\1…", m[0])
+        s = re.sub(r"(?<=[)}])([=+])(?=\S)", r" \1 ", s)
+        return re.sub(r",(?=[^\s,.;:)}])", ", ", s)
     parts = re.split(r"(\$[^$]*\$|`[^`]*`|<[^>]+>|\]\([^)]*\))", text)
     return "".join(x if i % 2 else re.sub(r"\S{15,}", split, x) for i, x in enumerate(parts))
 
