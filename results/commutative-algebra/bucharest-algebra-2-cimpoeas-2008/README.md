@@ -31,14 +31,3 @@ Run from this folder:
 ```bash
 read result.md and result_r2.md; bash cyc/replay.sh && bash r2/replay.sh && bash r3/replay.sh
 ```
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

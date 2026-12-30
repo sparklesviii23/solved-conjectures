@@ -49,14 +49,3 @@ Run bash verify.sh (Python 3 and g++). The small-order check can take a minute. 
 
 - 2026-12-09: Reduced the problem to 2-connected cores and combined an analytic large-order argument with exact finite checks.
 - 2026-12-10: Reran the integer verifier for orders 3 through 80; the proof covers all orders.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

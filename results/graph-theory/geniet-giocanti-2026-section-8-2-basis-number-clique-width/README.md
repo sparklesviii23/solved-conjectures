@@ -11,14 +11,3 @@ See the [problem statement](problem.md) and the [proof source](paper.tex).
 ## Checks
 
 Run `sh verify.sh` here with Python 3.10 or later and shasum. The check compares the generated space with the binary cycle space in 47,449 graph and tree combinations. It includes all labelled graphs through six vertices. It tests all ordered tree shapes through five vertices for the fixed leaf order, and one shape on six vertices.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

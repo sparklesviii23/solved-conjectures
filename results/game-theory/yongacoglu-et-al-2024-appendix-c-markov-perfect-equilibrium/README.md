@@ -11,14 +11,3 @@ Along a line of policies, a one-step advantage is a rational function. A suitabl
 The proof concerns exact best responses. The positive-tolerance question in Section 4 has a different hypothesis.
 
 Run **sh verify.sh** with Python 3 to check the Bellman equations and all changes in a three-player example. External review is pending.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

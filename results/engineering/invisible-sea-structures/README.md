@@ -69,14 +69,3 @@ Two more results: the beds constructed in the proof that hide a thin post of rad
 | `OPEN_CASES.md` | later results A to H with proofs, and what is still open |
 | `check_trench.py`, `check_steep.py`, `check_wedge.py` | tests for the later results (about 15 s, 3 s and 20 s; not part of `verify.sh`) |
 | `notes/research-record.md` | record of the work |
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

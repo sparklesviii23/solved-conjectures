@@ -13,14 +13,3 @@ This is the elliptic question in Section 4.4.3 of Ferlinc and Wen. The result co
 - [Finite check](verify.py) and [record of the check](verification.txt)
 
 Run `sh verify.sh` here. The check compares coefficients through $T^4$ and $p^4$ for $1\le r\le 5$ and cores of size at most seven. It uses two finite fields. It tests the sum directly and does not verify the geometric argument.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

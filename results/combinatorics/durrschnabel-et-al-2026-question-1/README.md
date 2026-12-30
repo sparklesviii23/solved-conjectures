@@ -15,14 +15,3 @@ The bound below 4 in Theorem 1 of *Relative Dimension of Posets* still applies t
 - [Finite checks](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3. The test verifies the counting inequality for every subfamily and every permitted set of marks through height three.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

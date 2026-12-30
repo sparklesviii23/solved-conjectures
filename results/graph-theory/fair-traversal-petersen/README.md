@@ -23,14 +23,3 @@ lean Proof.lean
 ```
 
 The Lean file uses only the pinned Lean toolchain's standard library. The finite certificate is tied to the two paths and nine permutations in the paper. The universal lower bound includes the double-counting argument for an arbitrary nonempty fair list, not only the arithmetic inequality on the displayed example.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

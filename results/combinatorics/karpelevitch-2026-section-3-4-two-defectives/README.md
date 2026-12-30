@@ -24,14 +24,3 @@ The argument uses Theorems 3.1 and 3.2 and Table C.1 of [Fedor Karpelevitch, Cer
 Run `sh replay.sh` here for the full upper bound. This takes several minutes and needs a C++17 compiler. The checker uses the small-budget results from the paper as inputs.
 
 Run `sh verify.sh` for a short check. It checks the input format, rebuilds costs through four tests and prints the file checksums. It does not repeat the large search.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

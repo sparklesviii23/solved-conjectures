@@ -13,14 +13,3 @@ The argument uses the geometric constructions of García, Montealegre, Ríos-Wil
 - [Example checks](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3. The tests check six finite examples across the three types. They also check the linear equations for the wheel and prism. The general result relies on the cited geometric lemmas.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

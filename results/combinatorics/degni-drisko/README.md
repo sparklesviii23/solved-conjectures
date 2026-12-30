@@ -30,14 +30,3 @@ The pinned companion project is separate. Its patch modifies the previous public
 ## Latest written audit
 
 PASS08-INDEPENDENT-ASSEMBLY.md independently checks the assembled all-length argument. The revised PDF includes the exact unsigned-period and dummy-containment justification. Archived Lean outputs check supporting parts, not the complete written argument; no new Lean kernel run was performed for this revision. No priority is claimed.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

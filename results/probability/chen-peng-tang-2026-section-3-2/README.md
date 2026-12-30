@@ -11,14 +11,3 @@ The value exceeds 0.02337880453867. This number is a lower bound from two specif
 - [Rational examples](verify.py) and [recorded output](verification.txt)
 
 Run **sh verify.sh** to check the lower bound and a small instance of the recurrence. The example uses a coarse grid to test the arithmetic.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

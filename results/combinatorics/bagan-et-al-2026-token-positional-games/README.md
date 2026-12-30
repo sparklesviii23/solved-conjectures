@@ -11,14 +11,3 @@ The test uses $O(n^4)$ possible labels on an $n$-vertex board. It also gives a b
 Run `sh verify.sh` here to compare the rule with direct play on small boards. The check includes linear 3-uniform cycles of lengths four, five and six.
 
 [Question and source](problem.md) · [LaTeX](paper.tex) · [Check](verify.py) · [Output](verification.txt)
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

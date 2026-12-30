@@ -17,14 +17,3 @@ The source is Paweł Pękała and Jakub Przybyło, [On Strong Majority Edge Colo
 - [Finite checks](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3.10 or later. The program checks all 1,048,576 placements of one colour on $K_{4,5}$. It also checks the degree calculations for $2\le k\le500$ and the final recolouring on six graphs with adjacent destinations. The proof for all $k$ is independent of these tests.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -13,14 +13,3 @@ The first useful query budget has a simple test. If no sequence of queries can s
 For Borda voting with four candidates and five pair queries, the best probability is $2/3$. If the algorithm must fix all five queries in advance, the best probability is $7/12$.
 
 Run **sh verify.sh** with Python 3 to check the comparison bound through ten candidates and selected small query trees. The checks are separate from the proof. External review is pending.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

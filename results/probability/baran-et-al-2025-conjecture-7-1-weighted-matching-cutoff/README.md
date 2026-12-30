@@ -29,14 +29,3 @@ The proof uses Theorem 5(a) and the absolute relaxation time estimate in Lemma 4
 - Zsuzsanna Baran, Jonathan Hermon, Anđela Šarković and Perla Sousi, [Phase transition for random walks on graphs with added weighted random matching](https://doi.org/10.1007/s00440-024-01342-9), Section 7.1
 
 Run `sh verify.sh` here with Python 3.10 or later. The program checks the transition and duration equations, changes of matching partners, the initial exploration and finite tree bounds. The limit statements depend on the written proof. Independent review is welcome.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

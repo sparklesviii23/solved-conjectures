@@ -11,14 +11,3 @@ For clarity, Proposition 10.3 of the source already gives the enumeration and re
 The computation is a reproducibility check, not the all-orders argument. No Lean formalization, external peer review, or priority claim is asserted.
 
 [Research Issue #47](https://github.com/sparklesviii23/solved-conjectures/issues/47)
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -15,14 +15,3 @@ The limit from the recurrence and the series starts with $0.04062582064001969$ i
 - [Checks](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3. The program checks the game for lengths 3 through 9 and the functional equations through degree 2,048. It bounds the tail of the series to certify 1,024 binary digits. It also checks rational approximations at 37 orders. These checks do not prove normality.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

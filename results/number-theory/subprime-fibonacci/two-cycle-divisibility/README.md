@@ -19,14 +19,3 @@ The proof above is analytic. The independent integer replay checked 4,892,160 bo
 [Fermat-prime characterization, arbitrarily negative coefficients and counting](follow-up.md) · [exact replay](verify-follow-up.js).
 
 A second source correction: after Proposition 9 the printed cycle (2,4) at (2,1) is invalid because the return is 5, not 2. At those coefficients (5,10) is an exact two-cycle. See the [signed-cycle note](../signed-periods/README.md).
-
-## Credit and reuse
-
-If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../../README.md#ledger)

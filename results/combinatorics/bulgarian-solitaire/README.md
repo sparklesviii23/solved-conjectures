@@ -32,14 +32,3 @@ Fix C>0 and take p=C/n, q=1 for all sufficiently large n. The same Poissonized f
 At scale a_n=n, the limiting profile in L1 is a staircase. Put D_{n,r}=# age bins with at least r cards. For fixed integer r≥1,
 D_{n,r}/n → b_r=(1/C)∫_0^∞ P(Poisson(Ce^(−t))≥r) dt in probability.
 Proof: each marginal count is Bin(n,(C/n)(1−C/n)^j). On t=Cj/n in a bounded interval, the mean converges uniformly to Ce^(−t) and the Poisson approximation for binomial tails is uniform. The sum of expectations divided by n is then a Riemann sum. The tail beyond j≥nT/C is bounded after division by n by (1−C/n)^ceil(nT/C), from P(count≥r)≤E[count]; let T→∞. Changing one age changes D_{n,r} by at most two, so bounded differences imply concentration on scale n. The profile equals the sum over r≥1 of indicators [0,D_{n,r}/n); the limiting staircase is the sum of indicators [0,b_r). Since ∑_r b_r=(1/C)∫ Ce^(−t)dt=1 and ∑_r D_{n,r}/n=1 exactly, the L1 difference is at most 2∑_{r≤R}|D_{n,r}/n−b_r|+2∑_{r>R}b_r. Send n→∞ then R→∞. Since b_r>0 for every r, the limit grows without bound near zero despite having unit area.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

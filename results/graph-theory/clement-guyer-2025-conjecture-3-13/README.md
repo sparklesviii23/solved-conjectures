@@ -11,14 +11,3 @@ The proof tracks the sum and maximum of path counts on the edges that cross a cu
 - [Exhaustive check](verify.py) and [output](verification.txt)
 
 Run `sh verify.sh` here. The check covers all eligible topologically ordered graphs through ten vertices and 100 examples that attain equality.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -17,14 +17,3 @@ There is no graph model in this file. It does **not** verify that graph gadgets 
 ## Graph statements (no graph proof)
 
 `GraphStatements.lean` elaborates statement definitions for both graph results without asserting them. It defines finite simple labelled graphs, cubicity, vertex deletion and 3-connectivity, edge expansion, dyadic cycles, and polylogarithmic avoidance. Fixed rational expansion thresholds and polynomial powers of \(1+\log_2 n\) give cofinal threshold/budget formulations of the paper's asymptotic targets. Re-running `./check.sh` checks both source files.
-
-## Credit and reuse
-
-If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../../README.md#ledger)

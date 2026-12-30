@@ -8,14 +8,3 @@ Take the path `3–0–1–5–2–4–9–8` and attach leaf 6 to vertex 1 and 
 For an unbounded gap, join k copies in a chain, adding an edge from vertex 2 of each copy to vertex 5 of the next. The degree bound is preserved because these distinct ports originally have degree two. Each join is a bridge, so the resulting graph is still a tree. The original perfect matchings and total dominating sets combine, and the same leaves still force every selected vertex. The exact gap is k.
 
 Replay: `python3 checks/replay.py`; finite Lean certificates: `lean Proof.lean` (Lean 4.19.0, Std). The text proves the graph-theoretic disproof including the family; Lean checks the finite witness facts, not the general family. The title is descriptive. No publication-priority claim.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

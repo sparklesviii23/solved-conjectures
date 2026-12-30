@@ -13,14 +13,3 @@ The proof also gives a criterion for Cayley graphs with a finite vertex cut that
 - [Finite checks](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3 to check the free product normal forms in a finite ball and the grid obstruction for $1\le D\le64$.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

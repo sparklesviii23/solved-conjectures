@@ -13,14 +13,3 @@ The lower notch is not protection from seasonally varying daily drift. If the lo
 The analytical variance check is sqrt(2) sigma / ||q||, where q is the fractional-mass regressor after projection off all nuisance columns. With the lower notch this schedule leaves 0.695 mHz RMS mass scale; a 1% random error goal would require about 0.093 mHz independent Gaussian centre noise per site even in the absence of further differential drift.
 
 Earth motion: McCabe (2014), https://arxiv.org/abs/1312.1355. Cold-stream forward physics: Ling, Sikivie and Wick (2004), https://arxiv.org/abs/astro-ph/0405231.
-
-## Credit and reuse
-
-If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

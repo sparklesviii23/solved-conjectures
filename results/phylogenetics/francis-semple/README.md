@@ -13,14 +13,3 @@
 **Dependencies.** PASS03-INTERNAL-ATTACHMENT.md provides the structural detector classification. PASS04-OBSERVABLE-SELECTION.md §3 provides the compression, with exact admissibility checked in PASS06-INDEPENDENT-CHECK.md. PASS07-INDEPENDENT-PATH-AUDIT.md independently checks the switching choices, quartet argument, visibility and false-record classification, and the final two-branch elimination. Earlier provisional filters inside the historical notes are not substitutes for the corrected PASS05 implication.
 
 **Verification level.** Structural written proof with independent in-project review, not an external referee report or full Lean formalization. Finite enumeration is diagnostic only and not a premise. No priority claim.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

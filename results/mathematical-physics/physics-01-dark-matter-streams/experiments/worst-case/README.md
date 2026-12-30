@@ -22,14 +22,3 @@ With no additional drift and independent 1 mHz Gaussian line-centre noise at eac
 The representative full-year randomized-time schedule keeps a 0.104 mHz RMS footprint for the hardest rival found when the solar-day component is protected by calibration rather than fitted away. The balanced four-phase schedule gives 0.108 mHz for the corresponding hardest numerical witness, effectively similar at this resolution. With independent 1 mHz site errors, those pairs alone have around 24% equal-prior classification error even before any unmodeled drift. A worst-aligned drift budget of about 0.052 mHz per hypothesis produces exact overlap for the randomized schedule's witness.
 
 Once both solar-day quadratures are free, the same full-year randomized-time design has a near-polar rival on the opposite side of the orbital plane whose RMS footprint is about 0.000069 mHz (0.069 microhertz). This does not contradict noiseless identifiability for continuous observations: the footprint is nonzero, but it is too small to resolve at the simulated noise scale. Avoid interpreting the finite search's witness as a universal guarantee on every direction. For an observer with an external mass estimate, prefer the differential signal as a consistency test; if the goal is percent-level differential mass discrimination over the sampled domain, independent calibration of the daily response is better supported by these tests than fitting it away.
-
-## Credit and reuse
-
-If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

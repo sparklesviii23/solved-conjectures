@@ -19,14 +19,3 @@ Requires Python, NumPy and SciPy. The revealed seed is archived; full ADC stream
     OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python gain_cal.py
 
 Check results.csv and the commitment/calibration/digest JSONs. ADC hashes refer to this software stack and can differ on another platform. The real next step is to inject through two physical receiver chains with an independent, out-of-loop frequency reference and repeat both the gain-training injections and the held-back science-only perturbations. Nothing here shows that a real pilot can observe every disturbance that matters.
-
-## Credit and reuse
-
-If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

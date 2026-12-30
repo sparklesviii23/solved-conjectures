@@ -28,14 +28,3 @@ python3 kimpark42_bridge.py
 ```
 
 For Lean, run `lake update`, `lake exe cache get`, then `lake env lean SignedBridge.lean` and `lake env lean ColoredBridge.lean`. The finite bridges use `native_decide`. Lean does not check the analytic tails or the combinatorial interpretation of the recurrences. No priority claim is made.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -11,14 +11,3 @@
 - [Lean 4 source](lean/ThermalTree.lean) · [Lean scope and setup](lean/README.md)
 
 Lean covers rational response algebra and the exact alias, not the generic recovery proof or sample-count argument. The source was **not kernel-checked** here. No claims are made about experimental noise, external heat losses, or publication priority.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

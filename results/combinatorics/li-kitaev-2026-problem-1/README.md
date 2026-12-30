@@ -13,14 +13,3 @@ $$[x^n]\frac{A(x)}{1+x^2 A(x)}.$$
 The count for 123 is the same. The first step contracts runs of consecutive increasing values. The second step splits a permutation at its first pair of consecutive decreasing values.
 
 Run **sh verify.sh** in this folder with Python 3.9 or later. The program checks the published terms through length 10 and counts permutations directly through length 11. The proof uses no computed values. External review is pending. No claim of priority is made.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -33,14 +33,3 @@ For odd n≥3 let a=(0,n−2), b=(1,n−1) and c=(0,n−1). In A, start with S e
 ## Replay and scope
 
 Run `python3 verify.py` and `lean Proof.lean` (Lean 4.19.0, Std only). Python rebuilds the rays, checks both small examples and checks the family at odd sizes 3, 5, 7, 9 and 21. Lean checks the four-edge witness's involution, edge preservation, roots, solvability and degree data. The all-size construction, move invariant and symmetry classification are mathematical arguments, not end-to-end Lean formalizations. No priority claim is made.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -25,14 +25,3 @@ The first column is the repository evidence-ledger number. The second preserves 
 | 497 | Direct question | [What a warp drive can and cannot do: twenty open questions](warp-twenty/README.md) | Proofs for models in general relativity; some answers are corollaries of known theorems; one leading-order and one classical result |
 
 [Combined #1 and #5 technical archive](physics-01-and-05-research-archive.zip) · [Research log](physics-01-and-05-research-log.md) · [Replay guide](physics-01-and-05-replay.md)
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../README.md#ledger)

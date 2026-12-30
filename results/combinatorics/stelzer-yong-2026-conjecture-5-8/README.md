@@ -11,14 +11,3 @@ The proof uses an integer calculation for one three-row family. It divides the p
 Run `sh verify.sh` here with Python 3.10 or later and a C++17 compiler. The verifier uses the standard libraries. It compiles the helper in a temporary directory.
 
 [Problem and sources](problem.md) · [LaTeX](paper.tex) · [Verification output](verification.txt)
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

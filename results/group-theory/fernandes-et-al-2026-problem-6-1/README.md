@@ -11,14 +11,3 @@ Yes. For each positive integer $m$, the proof gives a pair of groups of order $2
 The [PowerMaps project](https://github.com/yachi/lean-playground/tree/main/LeanPlayground/PowerMaps) already reports a solution of order 288. This note gives a different family. No priority is claimed. External review is pending.
 
 Run **sh verify.sh** with Python 3 to compare the counts for the first two pairs. The check uses coordinate supports. The proof covers all positive integers $m$ and uses no computed values.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

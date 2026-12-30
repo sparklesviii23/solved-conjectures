@@ -15,14 +15,3 @@ A direct argument covers trees. For $k=2$ and $k=3$, the proof uses Theorems 6.4
 Run `sh verify.sh` here with Python 3. The routine checks the resulting colors on 960 graphs for $4\le k\le9$. It also checks finite cases of the ordering and permutation arguments.
 
 The written proof covers all finite sizes. The checks are examples and finite tests. Independent review is pending.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

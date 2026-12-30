@@ -7,14 +7,3 @@
 Replay: `python3 verify.py`. The finite checks are not needed for the all-size proof. This does not classify arbitrary pairs of isomorphic boards. The title is a descriptive nickname, not the original name. No earlier resolution surfaced in our search; no priority or peer-review claim.
 
 **Separate follow-up:** [Question 16 has a negative answer](../compass-rose-sink-switch/README.md), even allowing any one-cell isomorphism-preserving change.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

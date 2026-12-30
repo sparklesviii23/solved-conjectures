@@ -11,14 +11,3 @@ For a noncentral element, reduce its image modulo the center to a multiple $d$ o
 - [Integer checks](verify.py) and [recorded output](verification.txt)
 
 Run **sh verify.sh**. It checks the divisor sum and counts the residual sign orbits for selected radii.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

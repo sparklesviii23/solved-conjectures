@@ -18,14 +18,3 @@ For a finite cover H → G of a connected loopless finite graph, with positive f
 - [Replay instructions and results](REPLAY.md). Standalone JavaScript uses Node.js; no third-party packages are necessary for the included JavaScript checks.
 
 Files were collected from the recoverable research artifacts. The archive excludes private conversation logs, supervisor state, credentials, and unrelated work. If a research note lists a check not separately included, use its stated construction for reconstruction; see REPLAY.md for the scripts actually bundled.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../README.md#ledger)

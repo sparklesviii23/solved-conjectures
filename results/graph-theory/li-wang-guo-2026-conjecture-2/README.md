@@ -11,14 +11,3 @@ The proof uses an oriented incidence matrix. The internal edge weights stay fixe
 - [Integer checks](verify.py) and [recorded output](verification.txt)
 
 Run **sh verify.sh**. The checks compare the incidence norms on all labeled graphs through five vertices for selected edge weights. The proof covers all real weights and graph sizes.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -11,14 +11,3 @@ The proof follows the vertices reached before the cost of escape to infinity. Tw
 In dimension two, all pairs have finite geodesics almost surely when $F(t)\sim ct^\beta$ at zero with $c,\beta>0$. The planar proof uses rectangles with low passage times on their sides.
 
 Run **sh verify.sh** with Python 3 to check the arithmetic and compare two distance calculations on 729 small grids. These checks do not verify the infinite probability argument. External review is pending.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

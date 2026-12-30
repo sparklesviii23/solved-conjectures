@@ -26,14 +26,3 @@ These tables answer the exact-error-function question posed in [Hochberg, §5.1]
 ## Follow-up audit of Theorem 7
 
 [The 15 × 34 exception](width-15-audit/README.md): the exact minimum is six holes, not two. A second explicit packing gives two holes at 13 × 26, agreeing with arXiv v2 and correcting the journal exception list. This does not resolve the global gap cap.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

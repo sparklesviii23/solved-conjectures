@@ -15,14 +15,3 @@ The argument applies without an upper bound on the vertex degrees.
 ## Files and checks
 
 The [problem file](problem.md) gives the source. The [LaTeX file](paper.tex) contains the proof. Run `sh verify.sh` here with Python 3.9 or later and shasum. The [check](verify.py) uses integer and rational arithmetic for the finite parts of the proof. The [record](verification.txt) gives the output and file hashes.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

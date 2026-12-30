@@ -74,14 +74,3 @@ Each ordinary player wins with probability asymptotic to 1/n. Thus the designate
 3. By [Eq. (19)](https://arxiv.org/html/2504.08822v1#S6.SS3), the win probability splits into the all-bust outcome q p^k∼1/(en) and the probability c(1−h^n)/(bn)∼1/n of winning with a positive score. All ordinary probabilities are equal and sum to 1−W_n, hence each is asymptotic to 1/n. The all-bust term accounts for the leading excess of the privileged player's probability over that of any one ordinary player.
 
 **Replay.** Run `node check_asymptotics.js`. Nested bisection and closed-form integrals illustrate the limits through n=1,000,000. The calculation is floating point; the proof above does not use it. The existing Lean file still checks only the ratio comparisons for the monotonicity result, not these asymptotic estimates.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

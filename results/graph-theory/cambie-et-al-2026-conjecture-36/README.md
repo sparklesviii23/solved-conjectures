@@ -11,14 +11,3 @@ For every $k\ge3$, a counterexample has $(k+1)^2$ vertices. Start with a clique 
 The cases $k=1$ and $k=2$ are affirmative, as explained in the source.
 
 Run `sh verify.sh` here with Python 3. It checks the decompositions, connectivity and all 62,874 independent sets in the examples for $k=3,4$. The proof covers all $k\ge3$. Independent review is pending.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

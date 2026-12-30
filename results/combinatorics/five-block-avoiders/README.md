@@ -38,14 +38,3 @@ The coefficient at n≥1 is again 1+C(n,3). Thus the length prediction is not a 
 
 - `python3 verify.py`: enumerate **all** permutations at 1≤n≤9, check both forbidden patterns and all direct-sum cuts, then compare the entire set of survivors (not just its size) with the classified words reconstructed from triples.
 - `lean Proof.lean` using [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0), standard library only: checks both inverse identities for all n and the Pascal count for lists of selections split by their greatest available element. It does **not** import or reprove TrureTuring's permutation classification; the step transferring the count to actual permutations uses the cited classification and the deduction above. Standard Lean foundational axioms may appear in the report; no custom axiom or `sorry` is used.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -23,14 +23,3 @@ Take a complete graph on five vertices and attach one private leaf to each verte
 **Restricted sharpness.** In any connected claw-free graph of triameter at most 6, an independent set of size `k ≥ 3` has every pair at distance exactly two: extend the pair to an independent triple, whose other two distances are each at least two. Every pair of the independent set therefore has an outside common neighbor. No outside vertex can be a common neighbor for two distinct pairs, since it would be adjacent to at least three mutually nonadjacent vertices and induce a claw. Thus the graph has at least `k + k(k−1)/2` vertices. The same complete-graph-plus-leaves construction attains the bound, and is Eulerian for odd `k` because its degrees are `k−1` and `2k−2`. In particular 15 is sharp for witnesses with triameter at most 6 and an independent five-set. We do **not** claim it is the smallest counterexample without those restrictions.
 
 **Replay.** Run `python3 verify_middle.py` and `lean MiddleWitness.lean` (Lean 4.19.0, Std only). Python checks all distances, all possible claws, degrees, and matching lower and upper clique-cover certificates. Graph6: `N?BDKmNXaihfKuIlbLw`. Lean checks finite graph facts and the numerical violation; the restricted order bound is the argument above.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

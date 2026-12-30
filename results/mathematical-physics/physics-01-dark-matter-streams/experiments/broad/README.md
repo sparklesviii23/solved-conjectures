@@ -16,14 +16,3 @@ Requires NumPy and SciPy. Run OPENBLAS_NUM_THREADS=1 python broad.py. This regen
 
 ## Results in brief
 With the declared common drift and response correction, both methods gave 12/1,200 false alarms on ordinary held-out nulls (1.0% each). Single-site acceptance of actual candidates was 149/1,200 (12.4%); two-site acceptance was 1,200/1,200. With no common drift both accepted 1,200/1,200 candidates at similar empirical false-alarm rates. In the exact-mimic stress case the two-site check also accepted 1,200/1,200 impostors. A perfect synthetic pass rate applies only to those specified draws, not hardware or arbitrary instrument backgrounds.
-
-## Credit and reuse
-
-If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

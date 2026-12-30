@@ -11,14 +11,3 @@ The proof uses symplectic transvections. A graph determines the inputs. A coeffi
 - [Check](verify.py) and [results](verification.txt)
 
 Run `sh verify.sh` here. The check tests the separating characters for all 11,465 multilinear bracketings on one to seven labels. It also computes 108,507 products over the field of order five for up to five labels.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

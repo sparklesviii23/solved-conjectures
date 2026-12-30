@@ -22,14 +22,3 @@ Run `bash verify.sh` here with Python 3 and Lean 4.19.0 (the pinned Elan toolcha
 ## Credit and scope
 
 Proof package by Vlad-Andrei Pomirleanu, with AI-assisted discovery and auditing. The short reduction uses [Daniel Carter, Theorem 1.1, arXiv:2611.38718v2](https://arxiv.org/abs/2611.38718v2). Carter credits GPT-6.2 Sol with his original construction and provides a [separate Lean companion](https://github.com/dcartermath/ectf) for his existence theorem. That companion is not imported by the Lean file here. No priority claim or external referee review is asserted.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

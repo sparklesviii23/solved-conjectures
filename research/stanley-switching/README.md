@@ -177,14 +177,3 @@ The [new nonrigid proof](../../results/graph-theory/stanley-two-switching-classe
 ### Update 39 · Complete the ten-plus-five branch
 
 The [new mixed-size proof](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/ten-five-closure.md) completes 10+5 in the scoped affine model. [Unequal rigid links](../../results/graph-theory/stanley-two-switching-classes/mixed-residual-actions/unequal-rigid-links.md) also exclude part of the 12+3 branch. General Stanley remains open.
-
-## Credit and reuse
-
-If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Solved Conjectures · The whole ledger](../../README.md#ledger)
