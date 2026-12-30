@@ -23,3 +23,14 @@ The proof concerns fixed edge probabilities. It gives no limiting distribution i
 - [Finite check](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3. The check compares two counts on all 65,536 pairs of labelled graphs of orders four and five. It tests the conditional moments and the constraints in the proof for three subgraph orders. The asymptotic arguments are in the written proof.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

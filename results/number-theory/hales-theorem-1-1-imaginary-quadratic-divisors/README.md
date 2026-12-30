@@ -11,3 +11,14 @@ For each size interval, a short lattice vector gives a linear combination of a d
 - [Exact implementation and tests](verify.py) and [record](verification.txt)
 
 Run `sh verify.sh` here. The code compares 112 small cases with exhaustive lists. It also checks $N=2^{90}$ and $S=2^{30}+1$ in each ring.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

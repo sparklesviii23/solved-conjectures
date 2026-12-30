@@ -41,3 +41,14 @@ The source proved that in the **all-threads-at-most-two** case, every opening wi
 Additional checks: cross_mex.cpp (independent full-mex engine by the arrow02 worker; edge-list adapter here) and crosscheck.py recompute 20 seeded fresh cases with 23+ vertices. positive.in is the source's well-known internal-three-edge counterexample and three independent non-parity/control inputs; `driver < positive.in` outputs 3, 2, 4, 0.
 
 The 14-vertex opening obstruction also has an independent, standard-library-only edge-by-edge certificate: `python3 arrow08/first_move_certificate.py`.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../../../README.md#ledger)

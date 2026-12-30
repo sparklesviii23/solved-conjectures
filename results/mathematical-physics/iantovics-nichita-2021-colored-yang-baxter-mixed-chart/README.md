@@ -76,6 +76,15 @@ The one-colour proof does not extend directly. With one colour, commutativity of
 - `symbolic_table.py`: symbolic derivation of the zero-product rules (SymPy).
 - `verification.txt`: output.
 
-## Credit
+## Credit and reuse
 
 Equations (5)–(9) are due to László Barna Iantovics and Florin Felix Nichita. The coordinate change and the single-chart results are in the companion folder `yang-baxter-2021`.
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

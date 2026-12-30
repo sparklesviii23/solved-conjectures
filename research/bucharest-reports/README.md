@@ -631,3 +631,14 @@ A local constraint on shortest paths is conjectured to control how far the whole
 The bow condition limits the detour made by joining overlapping shortest paths. The proposed proof converts that local restriction into an explicit bound on four-point hyperbolicity. The bound depends only on the two bow parameters and is independent of the size of the graph.
 
 **Proposed proof** · [Read online](../../results/number-theory/bucharest-wave2-imar-4-dragan-2024/report/paper.md) · [LaTeX](../../results/number-theory/bucharest-wave2-imar-4-dragan-2024/report/paper.tex) · [Problem and evidence](../../results/number-theory/bucharest-wave2-imar-4-dragan-2024/README.md)
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../README.md#ledger)

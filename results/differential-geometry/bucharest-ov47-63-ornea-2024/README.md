@@ -31,3 +31,14 @@ Run from this folder:
 ```bash
 read answers.md, proof.md, counter.md, part3_higher.md, part3_round2.md to part3_round4.md, part3_round5_S1.md, part3_round5_V.md and part3_round5_main.md and part3_round6.md; python counter_check.py && python check2.py && python ot_check.py && python round2_check.py 6 30 4 1 1 && python r3_check.py && python r4_check.py && python r5_S1_check.py && python r5_V_check.py && python r5_main_check.py && python r6_check.py
 ```
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

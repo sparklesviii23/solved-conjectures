@@ -15,3 +15,14 @@ The proof leaves the other nonprime finite fields open.
 - [Enumeration over the four-element field](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3 and `shasum`. The script uses exact finite-field arithmetic. It checks normalized matrices through order four and every proper labelled minor of the path example.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

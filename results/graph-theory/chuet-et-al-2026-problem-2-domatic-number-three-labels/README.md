@@ -13,3 +13,14 @@ The [four-label construction](../chuet-et-al-2026-problem-2-domatic-number-cliqu
 The [proof](paper.pdf) reads a three-label expression from the root to the leaves. It records the colors already seen by each class. A rule for choosing vertices limits the number of repeated colors around a vertex whose neighborhood lacks a color.
 
 See the [problem file](problem.md) and [proof source](paper.tex). Run `sh verify.sh` here with Python 3 and shasum. The check constructs 30 three-label expressions. It tests the coloring procedure for two through five colors on each expression.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

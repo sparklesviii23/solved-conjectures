@@ -12,3 +12,14 @@ Replay: `python3 checks/replay.py`; finite Lean certificates: `lean Proof.lean` 
 ## Follow-up
 
 [A ten-vertex counterexample and the sharp replacement bound](sharp-bound.md): for connected claw-free graphs, triameter is at most six times the domination number minus one. For each outer-connected domination number, a chordal claw-free graph attains the corresponding bound. The original thirteen-vertex Lean certificate is unchanged.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

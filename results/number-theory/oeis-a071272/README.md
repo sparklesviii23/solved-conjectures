@@ -29,3 +29,14 @@ With Lean 4 installed (the source targets v4.19.0 and uses only Std):
     lean A071272.lean
 
 With ReportLab and DejaVu Serif fonts installed, run `python3 build_pdf.py` to regenerate the PDF. The exhaustive Python checks are corroboration, not a premise of the theorem.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

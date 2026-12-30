@@ -70,3 +70,14 @@ lean +leanprover/lean4:v4.34.0-rc1 CounterexampleGraph.lean
 ```
 
 This is a computer-assisted disproof. Lean checks the graph hypotheses and conditional numerical separation. A kernel proof of `¬ Conjecture18` would still need the orientation score, the certified residual bounds and their graph-level transfer. The research input has no fixed tactics template.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

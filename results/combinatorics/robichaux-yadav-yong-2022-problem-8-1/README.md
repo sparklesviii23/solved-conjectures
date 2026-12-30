@@ -15,3 +15,14 @@ The proof uses spin coordinates and a Gröbner degeneration of an incidence sche
 Run `sh verify.sh` here with Python 3.10 or later. This checks all 584 triples through rank three against the unit, symmetry and divisor identities. Run `python3 -B rule.py` for an example product.
 
 An [optional rank-four test](rank4.py) uses Singular. Run `python3 -B rank4.py` to check the divisor identity for all 4,096 triples. The test uses commutativity and the unit to reduce the calculation to 430 systems.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

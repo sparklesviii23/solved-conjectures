@@ -83,3 +83,14 @@ There is a direct local test. For a prime \(\ell\mid D\), each factor with \(\el
 [Modular matrix exclusion of the first period windows](neutral-modular-matrix-period.md) · [exact replay](verify_neutral_modular_matrix_period.js). The stated neutral E/B/C sector without D and with height coprime to 17 requires at least 138 ordinary updates.
 
 [Denominator-prime cycle characters](neutral-denominator-prime-characters.md) · [exact replay](verify_neutral_denominator_prime_characters.js). Two modular trace rules restrict neutral E/B/C words at any period; they are necessary conditions only.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../README.md#ledger)

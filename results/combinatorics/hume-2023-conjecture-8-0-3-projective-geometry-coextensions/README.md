@@ -17,3 +17,14 @@ The [problem file](problem.md) gives the source and the normalization. The [LaTe
 ## Checks
 
 Run `sh verify.sh` here with Python 3.9 or later and shasum. The check constructs four small basis hypergraphs. It checks the conditional probabilities for all 1,664 orders of nonempty matchings on the two projective lines. These examples test the identities used in the proof. The limit requires the written argument.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

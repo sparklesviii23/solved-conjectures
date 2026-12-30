@@ -66,3 +66,14 @@ The decoder reads the schema from the container. Every frame restarts routing an
 | [output/pdf](output/pdf) | Four vector plates with 300 dpi light and dark rasters |
 
 A compact row count measures how often the trunk runs. The serialized byte count also includes the information needed to reconstruct the fine sites. Prediction loss, tape rate and geometric RMSD have different denominators and are reported separately.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -25,3 +25,14 @@ An improving transfer can also skip a cluster or use the other end of the source
 - Bodo Manthey and Jesse van Rhijn, [Worst-Case and Smoothed Analysis of the Hartigan–Wong Method for k-Means Clustering](https://doi.org/10.4230/LIPIcs.STACS.2024.52), Section 5, p. 52:14
 
 Run `sh verify.sh` here with Python 3.10 or later. The checks cover 2,416 starting interval partitions and 4,352 overlapping pairs. They use exact arithmetic. The bounds depend on the written argument. Independent review is welcome.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -1,6 +1,6 @@
 # PlanarTriMul v6 on frozen Nucleo v1.0.4
 
-© 2026 Vlad-Andrei Pomirleanu. All rights reserved where applicable.
+© 2026 Vlad-Andrei Pomirleanu.
 
 ## Decisions
 

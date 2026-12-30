@@ -24,3 +24,14 @@ The lightning construction gives the lower bound. The upper bound uses averages 
 - Jan Petr, [Colourings, dominating sets and wreaths](https://www.repository.cam.ac.uk/bitstreams/6cb328d0-6f50-4e7b-9c7e-25c7f12d4d57/download), Conjecture 1.2.7 and Section 3.2. Chapter 3 is based on joint work with Pavel Turek.
 
 Run `sh verify.sh` here. It checks small examples, spectral factors and counting identities. The general claims depend on the written argument. Independent review is welcome.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

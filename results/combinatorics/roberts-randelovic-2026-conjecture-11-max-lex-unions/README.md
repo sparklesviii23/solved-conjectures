@@ -17,3 +17,14 @@ The conjecture is due to I. T. Roberts. Žarko Ranđelović gives it as Conjectu
 - [Integer calculation and checks](verify.py) and [recorded output](verification.txt)
 
 Run `sh verify.sh` here with Python 3.8 or later. The function `check_bounds` checks the finite inequalities used in the proof. Separate tests compare the count with 3,059 initial segments and check 3,179,516 small families.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -28,3 +28,14 @@ The proof compares weighted graph counts after the addition or deletion of edges
 - Byron Chin, [Finding thresholds and structure in discrete random models](https://dspace.mit.edu/server/api/core/bitstreams/7d81108c-f89c-43b3-a8f7-075f0b6ea89e/content), MIT, 2026, Question 5.1, p. 107
 
 Run `sh verify.sh` here with Python 3.10 or later. The program checks finite counting identities for stars with two, three and four edges. The asymptotic bounds depend on the written proof. Independent review is welcome.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

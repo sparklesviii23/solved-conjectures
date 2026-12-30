@@ -17,3 +17,14 @@ Replay the exact examples with `python3 verify.py` and `python3 verify_pass74.py
 ## 2026-12-02 · Sharp finite-dose precision under equal aperture variance
 
 With independently variable profiles, equal variance and calibrated relative gain, a preset two-pressure design reaches the sharp minimax noise rates for fixed and boundary-access bands. Adaptive designs cannot improve those rates. [Proofs, scope and exact replay](equal-variance-precision/README.md).
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -84,3 +84,14 @@ The [finite replay](verify.py) checks the triple matrix classification and the m
 - [Rigid](fourteen-plus-one-rigid-closure.md) and [nonrigid](fourteen-plus-one-nonrigid-closure.md) reductions finish fourteen-plus-one under the stated assumptions. The [prime-strip filter](fifteen-point-prime-strip-filter.md) excludes additional fifteen-point partitions. Other partitions and the unrestricted conjecture remain open.
 
 - [Unequal rigid links](unequal-rigid-links.md) treat twelve-plus-three and ten-plus-five. [Paired gadgets](ten-five-pair-compression.md) and [the final two-five cases](ten-five-closure.md) complete the scoped ten-plus-five partition. Other partitions and the unrestricted conjecture remain open.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../README.md#ledger)

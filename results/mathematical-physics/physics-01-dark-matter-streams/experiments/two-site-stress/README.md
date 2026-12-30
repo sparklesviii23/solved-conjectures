@@ -14,3 +14,14 @@ A common annual variation of the stream momentum is not a calibration error. All
 
 ## Experiment
 Nominal 100 MHz, constant solar-frame stream velocity (140,-100,45) km/s; opposite longitudes at latitude 45 degrees unless otherwise noted; one pseudo-random sidereal phase per sidereal day; 360 simultaneous pairs or 1080 pairs. Inject 0.10 Hz shared sidereal and 0.15 Hz shared mixed oscillations, independent fixed site offsets and different linear slopes; add independent 1 mHz Gaussian line-centre noise at each site. Exactly 2000 replicates, seed 51462, same draws across scenario comparisons. No stream separation or reference line gap is supplied to the estimator. Fitted offsets, relative linear trends and arbitrary pure sidereal terms are allowed. Differential stress runs add a coherent term of specified projection or allow the fit to remove progressively more sidebands. Unconstrained least-squares percentages in ill-conditioned tests are diagnostic, not confidence intervals, and can exceed 100%. Code verifies a correct noiseless estimate, a fully aliased control, and the multi-site momentum-shift alias against the forward model.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

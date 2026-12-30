@@ -14,3 +14,14 @@ For irrational exponents, the argument applies to any set where the kernel is po
 **Remaining case** — The proof does not cover all rational non-even exponents above 3. It concerns real spheres.
 
 Run `sh verify.sh` here with Python 3. The finite checks cover selected orders of vanishing, signs of binomial coefficients, and the cubic tangent formula. They do not verify the analytic continuation argument. Independent review is pending.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

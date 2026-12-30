@@ -31,3 +31,14 @@ The prepare stage uses a secret random seed unless given one for replay. It writ
     cmp results.csv "$D/replica.csv"
 
 Digests reflect the exact archived Python/NumPy/BLAS numerical outputs and can differ on other platforms; compare numerical results using the fresh replica prediction digest if a replay uses a different floating-point runtime. For a new blind challenge omit --seed and retain the new fit digest before revealing. No raw RF spectra or simulated spectral arrays are in the artifact; its numerical input is synthetic tracked line centres only.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

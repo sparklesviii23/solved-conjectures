@@ -22,3 +22,14 @@ The exponent satisfies $261+2b<(4k+1)3^L$, and $35+24727L/15601<2^{27}$ with $3^
 - The table programs `orbit25w.c` and `orbaudw.c` are inside the patch. Rebuilding them needs MPFR and OpenMP; regenerating sample raw outputs matched byte for byte (see the proof, §317).
 
 Credits: Kenny Lau for the original theorem and constants, and Lech Mazur, as credited upstream; the contributors to 1337isnot1337/collatz (the Collatz dot 1 and dot 2 lanes and the B3, census and clock teams) for the machinery reused here; the b3-window lane for the windowed tables and programs.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

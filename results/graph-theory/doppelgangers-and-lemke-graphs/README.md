@@ -31,3 +31,14 @@ The Lean file checks the score bound at an empty target, the equivalent forms of
 ## Source
 
 Charles A. Cusack, Mark Powers, and Airat Bekmetjev, [Doppelgangers and Lemke graphs](https://cusack.hope.edu/Papers/DoppelgangersFinalPublishedVersion.pdf), *Discrete Mathematics* 341 (2018), 2686–2693. [DOI](https://doi.org/10.1016/j.disc.2018.06.028).
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

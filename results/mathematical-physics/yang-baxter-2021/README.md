@@ -35,3 +35,14 @@ python replay_beyond_rational.py
 The `complete` command returns a basis: every linear combination is a legal local output, including zero. Use `invertibility_factor` if the output is intended to define an invertible operator. Locally permissible choices across different factorizations of the same arrow may conflict; the global formulas in the manuscript avoid this issue.
 
 Primary references: [Iantovics–Nichita (2021), §2](https://doi.org/10.3390/axioms10030146) and [Brubaker–Bump–Friedberg](https://arxiv.org/abs/0912.0911).
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

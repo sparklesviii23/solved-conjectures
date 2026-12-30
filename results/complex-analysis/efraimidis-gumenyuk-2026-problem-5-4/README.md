@@ -13,3 +13,14 @@ Theorem 2 gives an example for **all real thresholds**. Take $\Phi(x)=\log(\cosh
 The test is a universal inequality. It can require infinitely many checks for a given function. The proof uses no numerical assumptions. External review is pending. No claim of priority is made.
 
 Run **sh verify.sh** to check rational examples of the interpolation formulas with Python 3.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

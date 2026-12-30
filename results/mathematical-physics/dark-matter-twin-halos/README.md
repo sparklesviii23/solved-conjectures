@@ -73,3 +73,14 @@ Run `PYTHON=python3 ./verify.sh`. It needs numpy, scipy, sympy and mpmath (`figu
 - H. Dejonghe, D. Merritt, ApJ 391, 531 (1992): $`f`$ is unique for a given potential; the question for the potential is open.
 - D. Merritt, P. Saha, ApJ 409, 75 (1993); O. Gerhard, MNRAS 265, 213 (1993); D. Merritt, astro-ph/9510150; E. Vasiliev, M. Valluri, ApJ 889, 39 (2020), arXiv:1912.04288.
 - D. Goel, Zenodo 10.5281/zenodo.25349084 (December 2026, not refereed): pairs that agree for finitely many velocity moments. Its Open Question 8.1 asks if pairs with the same complete distribution exist when the cut-off depends on angular momentum. Theorem 1 answers this with yes.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

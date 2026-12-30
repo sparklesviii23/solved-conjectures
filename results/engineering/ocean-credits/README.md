@@ -66,3 +66,14 @@ For the small projects of today the error is negligible, so separate runs are a 
 | `verify.sh` | runs all tests (about one minute); `verify.sh ocean` also repeats the table |
 
 Run `PY=python3 bash verify.sh`. It needs numpy, scipy and mpmath.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

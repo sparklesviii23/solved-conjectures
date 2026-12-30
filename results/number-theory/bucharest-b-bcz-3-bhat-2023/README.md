@@ -20,3 +20,14 @@ Affirmative answer. For u = (1,c), Υ(a0,a1) = (a0,|a1−a0|), so the levels are
 * [`paper.md`](paper.md): the same note in Markdown.
 * [`paper.tex`](paper.tex): LaTeX source.
 * [`code/`](code/): scripts for the computations.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -14,3 +14,14 @@ The question follows Proposition E.4 in *Expected Variational Inequalities*. It 
 These bounds hold for payoffs in the interval from zero to one. The proof gives an explicit algorithm for the value at any requested precision. The exact threshold problem belongs to the existential theory of the reals in all cases. For two and three players, the upper and lower bounds do not give a complete classification.
 
 Run **sh verify.sh** with Python 3 to check the small graph examples and polynomial identities. These checks do not certify the reductions. External review is pending.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

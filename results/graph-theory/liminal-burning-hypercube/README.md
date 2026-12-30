@@ -16,3 +16,14 @@ The \(k=1\) case is an exception: the source already proves \(b_1(Q_n)=n\) for \
 This package gives human-readable proofs and a finite integer-only replay, not a Lean formalization or a priority claim.
 
 [Research Issue #45](https://github.com/sparklesviii23/solved-conjectures/issues/45)
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

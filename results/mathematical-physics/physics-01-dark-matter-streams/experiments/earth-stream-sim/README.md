@@ -12,3 +12,14 @@ A Kepler ellipse in position has a circular velocity hodograph: in perihelion ax
 Two-site test: simultaneous readings at latitude 45 degrees, opposite longitudes. Difference the raw line centres at each epoch, after correcting the trusted gap term, to remove an arbitrary shared drift g(t) identically; allow an additional unknown constant relative offset. The nuisance regressors are formed from differences in b. We injected a 0.10 Hz daily term and a 0.15 Hz mixed-frequency term, both exactly shared; independent 1 mHz noise was added at each site. Exact cancellation does not apply to a time-varying differential drift. The analytic mass standard error agrees with Monte Carlo. Do not compare the 720-measurement network directly to the 360-measurement single site as if their budgets were matched.
 
 Earth-motion references: McCabe 2014 https://arxiv.org/abs/1312.1355 ; Ling, Sikivie and Wick 2004 https://arxiv.org/abs/astro-ph/0405231 . Their forward modulation physics precedes this inverse-design study.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../../README.md#ledger)

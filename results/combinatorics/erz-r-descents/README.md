@@ -19,3 +19,14 @@ Run `python3 verify_all.py` with Python 3. No external packages are necessary. T
 The follow-on also gives exact distributions for the singleton classes 132, 213, 231 and 312. Two further follow-ons give exact recurrences for 321 and 123, completing all six singleton classes. Other pattern sets are outside this entry, as is the separate log-concavity conjecture. No Lean formalization, external review, or priority claim is included.
 
 Repository contribution: sparklesviii.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

@@ -11,3 +11,14 @@ Two states encode each counter or instruction indicator by a scaled difference. 
 - [Example compiler](verify.py) and [recorded output](verification.txt)
 
 Run **sh verify.sh**. The checks use exact integer numerators for three programs, including a halted program, a loop and an unbounded counter.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

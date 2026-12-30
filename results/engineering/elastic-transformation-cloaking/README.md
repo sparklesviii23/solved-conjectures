@@ -60,3 +60,14 @@ The proof needs a solid that is free, passive and exact at all frequencies. The 
 ## Replay
 
 `./verify.sh` runs all checks in less than one minute. It needs Python 3 with sympy, numpy, scipy and matplotlib. The recorded output is in [verification.txt](verification.txt).
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

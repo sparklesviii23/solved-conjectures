@@ -35,3 +35,14 @@ Run python3 verify_small.py. The script uses exact lattice polygon clipping to s
 
 - 2026-12-09: Reduced the optimum to the two nearest chord lengths and verified noncongruence for the realizing cuts.
 - 2026-12-10: Replayed the exact polygon checker through side length 20. The written proof covers all side lengths, not just the replay range.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

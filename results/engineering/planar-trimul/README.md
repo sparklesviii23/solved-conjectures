@@ -1,6 +1,6 @@
 # PlanarTriMul: Sub-Cubic Planar-Graph H²-Matrix Triangle Tensor Contraction
 
-© 2026 Vlad-Andrei Pomirleanu. All rights reserved where applicable.
+© 2026 Vlad-Andrei Pomirleanu.
 
 ## Technical abstract
 
@@ -617,3 +617,14 @@ export PY=python3 PYTHONPATH=.:.. PYTHONDONTWRITEBYTECODE=1
 "$PY" -Bu cloud.py scale L4 870 results/planar-real-p3-6/out
 "$PY" -B cloud.py billing
 ```
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

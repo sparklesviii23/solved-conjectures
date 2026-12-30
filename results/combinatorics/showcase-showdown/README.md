@@ -77,3 +77,14 @@ The integrand is strictly positive in the interior, and its exponent n−3 is no
 **Replay scope.** `python3 check_all_n.py` compares the derivative with a finite difference at the rounded thresholds from Table 5 for n=3,4,10. This is illustrative, not an interval certificate or an all-n test. `lean CoalitionSlope.lean` checks the algebraic sign after indifference in an integer abstraction, not real differentiability or the game model. The all-n result is the analytic proof above.
 
 **Separate follow-up:** [Bayón et al.’s numbered Conjecture 1 is proved in its own folder](../showcase-threshold-monotonicity/README.md). Neither the three-player deviation nor its all-player-count extension was a proof of threshold monotonicity.
+
+## Credit and reuse
+
+If you build on this work, please credit Vlad-Andrei Pomirleanu and cite the result or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../README.md#ledger)

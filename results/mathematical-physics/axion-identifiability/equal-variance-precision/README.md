@@ -235,3 +235,14 @@ These are ideal receiver results, not experimental calibration or axion-mass inf
 - [Odd centered construction](pass531-odd-centered-smooth-alias.md) and [sharp fixed-source cost](pass531-odd-centered-sharp-reproduction.md) address the smooth aperture model. [Exact checks](verify_pass531_centered.py).
 - [Filtered exact reproducer](pass532-filtered-exact-reproducer.md) and [improved dense lower](pass532-near-matched-dense-lower.md) leave a one-power gap in uniform C^s aperture bandwidth. [Exact checks](verify_pass532_filter.py).
 - [Centered-source obstruction](pass533-centered-strength-obstruction.md) and [matching construction](pass533-low-odd-orders-attain.md) show that varying the strength of the stated odd-order source does not close that gap. [Exact checks](verify_pass533_scaling.py). No general dense minimax or apparatus result is claimed.
+
+## Credit and reuse
+
+If you use this material, please credit Vlad-Andrei Pomirleanu and cite the [result](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Vlad-Andrei Pomirleanu** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/solved-conjectures/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Solved Conjectures · The whole ledger](../../../../README.md#ledger)
