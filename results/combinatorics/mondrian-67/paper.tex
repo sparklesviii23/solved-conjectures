@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The minimum Mondrian defect for a square of side 67},pdfsubject={OEIS A276523, term 67}}
+\title{The minimum Mondrian defect for a square of side \(67\)}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/mondrian-67}{OEIS A276523, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/mondrian-67/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The least difference between the largest and smallest tile areas in a Mondrian dissection of a \(67\times67\) square is \(16\). Michel Gaillard reported this value in February 2026. A check of his twenty rectangles gives the upper bound. An independent exhaustive search gives the lower bound. Of \(93{,}349\) sets of shapes satisfying the area constraints at defect at most \(15\), a strip test leaves \(19{,}079\). None tiles the square.
+\end{abstract}
+\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+A Mondrian dissection divides a square into at least two axis-parallel rectangles with positive integer side lengths. Each unordered pair of sides may occur at most once. Rectangles of equal area are allowed. The defect of a dissection \(\mathcal D\) is
+\[
+  \Delta(\mathcal D)=\max_{R\in\mathcal D}|R|-\min_{R\in\mathcal D}|R|.
+\]
+\begin{result}
+For \(N=67\), the minimum of \(\Delta\) is \(16\). In particular, a dissection of defect at most \(15\) does not exist.
+\end{result}
+The problem is \href{https://oeis.org/A276523}{OEIS A276523} at index \(67\).
+Gaillard's \href{https://github.com/HoustonWeHaveABug/MondrianPuzzle/blob/212ab841114c5cf988c9c6bc05161867ffb23159/mondrian_achievements.txt\#L228-L251}{\emph{MondrianPuzzle}, version 13.2} records the optimum and the coordinates of a dissection. His \href{https://github.com/HoustonWeHaveABug/MondrianPuzzle/blob/212ab841114c5cf988c9c6bc05161867ffb23159/mondrian.c}{program} searches the two coordinates separately. The verification below chooses both coordinates at a corner of the unfilled region.
+
+An independent \href{https://www.transoperability.com/research/061/}{enumeration of area sets} gives the same initial count of \(93{,}349\). The geometric step is essential. A choice of distinct shapes of the required total area need not pack into the square.
+
+\newpage
+\section{A dissection of defect sixteen}
+The \file{witness.txt}{coordinate list} gives each tile by its lower left corner and its width and height. For each of the twenty rectangles the sides are positive and the endpoints lie in \([0,67]^2\). The unordered side pairs are distinct. The interiors are pairwise disjoint and the total area is \(4{,}489\). Thus the rectangles cover the square.
+\begin{center}
+\begin{tikzpicture}[x=1.30mm,y=1.30mm]
+\draw[fill=black!3,line width=.4pt] (0,0) rectangle (4,55);
+\node[font=\scriptsize,inner sep=0pt,rotate=90] at (2,27.5) {220};
+\draw[fill=black!3,line width=.4pt] (0,55) rectangle (45,60);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (22.5,57.5) {225};
+\draw[fill=black!3,line width=.4pt] (0,60) rectangle (32,67);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (16,63.5) {224};
+\draw[fill=black!3,line width=.4pt] (4,0) rectangle (9,44);
+\node[font=\scriptsize,inner sep=0pt,rotate=90] at (6.5,22) {220};
+\draw[fill=black!3,line width=.4pt] (4,44) rectangle (25,55);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (14.5,49.5) {231};
+\draw[fill=black!16,line width=.4pt] (9,0) rectangle (67,4);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (38,2) {232};
+\draw[fill=black!3,line width=.4pt] (9,4) rectangle (19,27);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (14,15.5) {230};
+\draw[fill=black!3,line width=.4pt] (9,27) rectangle (47,33);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (28,30) {228};
+\draw[fill=black!3,line width=.4pt] (9,33) rectangle (55,38);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (32,35.5) {230};
+\draw[fill=black!16,line width=.4pt] (9,38) rectangle (45,44);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (27,41) {216};
+\draw[fill=black!3,line width=.4pt] (19,4) rectangle (34,19);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (26.5,11.5) {225};
+\draw[fill=black!3,line width=.4pt] (19,19) rectangle (47,27);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (33,23) {224};
+\draw[fill=black!3,line width=.4pt] (25,44) rectangle (45,55);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (35,49.5) {220};
+\draw[fill=black!3,line width=.4pt] (32,60) rectangle (63,67);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (47.5,63.5) {217};
+\draw[fill=black!3,line width=.4pt] (34,4) rectangle (67,11);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (50.5,7.5) {231};
+\draw[fill=black!16,line width=.4pt] (34,11) rectangle (63,19);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (48.5,15) {232};
+\draw[fill=black!3,line width=.4pt] (45,38) rectangle (55,60);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (50,49) {220};
+\draw[fill=black!3,line width=.4pt] (47,19) rectangle (63,33);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (55,26) {224};
+\draw[fill=black!16,line width=.4pt] (55,33) rectangle (63,60);
+\node[font=\scriptsize,inner sep=0pt,rotate=0] at (59,46.5) {216};
+\draw[fill=black!3,line width=.4pt] (63,11) rectangle (67,67);
+\node[font=\scriptsize,inner sep=0pt,rotate=90] at (65,39) {224};
+\draw[line width=.85pt] (0,0) rectangle (67,67);
+\end{tikzpicture}
+
+\small Figure 1. Gaillard's dissection. Labels give areas. Shading marks the extrema.
+\end{center}
+The two areas \(216\) and \(232\) both occur, and every area belongs to that interval. Hence \(\Delta=232-216=16\).
+
+\section{Reduction to finite sets of shapes}
+A horizontal line through the interior of a tile, chosen to avoid all horizontal edges, expresses its left coordinate as a sum of integer widths. The vertical argument gives the bottom coordinate. All vertices therefore lie on the integer lattice.
+
+Suppose that \(\Delta\le15\). Write \(L\) for the least area and \(k\) for the tile count. Then
+\[
+       kL\le 4{,}489\le k(L+15),\qquad 2\le k,\qquad L\le 2{,}244.
+\]
+For each attainable \(L\), process each pair \(1\le u\le v\le67\) with \(L\le uv\le L+15\) once. A state records the area sum, the number of tiles and whether \(L\) occurs. Start with one empty subset. Copy each count to the states obtained by omitting and including the pair, discarding sums above \(4{,}489\). At equality require that \(L\) occurs. This gives \(93{,}349\) sets, with \(64\) different minima and \(4\le k\le26\).
+
+\newpage
+Let \(b\) be the shortest available side for the interval \([L,L+15]\). A side strictly between \(67-b\) and \(67\) leaves a positive total gap smaller than \(b\) on a parallel line through the tile. No other tile can fill that gap. Excluding such shapes leaves \(19{,}079\) sets in \(52\) pairs \((k,L)\). For each pair, the search retains all compatible sets together. Choosing a shape keeps only sets containing it and removes both orientations from further use. Losing both orientations of an unused shape excludes every set requiring it.
+
+\section{Exhaustion by staircase corners}
+The unfilled region is a union of rectangles reaching the northeast corner. Keep only the maximal rectangles, with southwest corners \(P_i=(67-X_i,67-Y_i)\) in the order
+\[
+   X_1>\cdots>X_m>0,\qquad 0<Y_1<\cdots<Y_m .
+\]
+Initially \(m=1\) and \(X_1=Y_1=67\). Put \(X_{m+1}=Y_0=0\) and write
+\(d_i=X_i-X_{i+1}\), \(e_i=Y_i-Y_{i-1}\).
+Each \(P_i\) must start a different tile because the cells immediately west and south of its first cell are unavailable.
+
+\begin{lemma}
+In any completion, let \(i\) be the first index at which the tile starting at \(P_i\) has width \(w\le d_i\). This index exists and its tile has height \(h\le e_i\).
+\end{lemma}
+\begin{proof}
+At the last corner \(d_m=X_m\), so the width condition holds there. For \(i=1\) the height bound follows from the north edge. Otherwise the tile at \(P_{i-1}\) extends strictly east of the column through \(P_i\). A height greater than \(e_i\) at \(P_i\) would give an interior overlap.
+\end{proof}
+Branch on \(i\) and the shape and orientation at \(P_i\). Retain \(w_j>d_j\) for each earlier corner \(j<i\) as a restriction on its eventual tile. Delete \((X_i,Y_i)\) and insert, in order,
+\[
+   (X_i,Y_i-h)\ \text{if } h<e_i,\qquad
+   (X_i-w,Y_i)\ \text{if } w<d_i .
+\]
+These are the exposed corners above and to the right of the removed tile. All other corners persist. Both inequalities in the lemma ensure that the remaining region has the same staircase form. By induction on the number of unplaced tiles, every completion follows a branch to depth \(k\).
+
+\section{Necessary conditions}
+\paragraph{Symmetry.}
+A symmetry of the square puts a longest side among the four corner tiles horizontally at the southwest corner. Write \(s\) for its length. Any remaining original corner must admit a tile with both sides at most \(s\). Ties are allowed. The northeast cell remains unfilled in every nonempty staircase.
+
+\paragraph{Free intervals.}
+Recompute \(b\) over shapes in surviving sets for \((k,L)\). If the perpendicular reach of every tile meeting a free interval of length \(D\) is at most \(t\), each contributes at least \(g(t)=\max(b,\lceil L/t\rceil)\) along it. A side on this interval must equal \(D\) or be at most \(D-g(t)\).
+
+\newpage
+\paragraph{Possible orientations.}
+Put \(B=X_1\) and \(C=Y_m\). The bottom row of any remaining tile has free length \(X_i\) for some \(i\), with at most \(Y_i\) rows available above and including that row. Its width must pass the interval test for \(D=X_i,t=C\). On its leftmost column the height passes the test for \(D=Y_j,t=B\) and the width is at most \(X_j\). The indices may differ. At a specified corner both tests use its own index. At the northeast corner the top row and rightmost column give additional tests.
+
+\paragraph{Long tiles.}
+Let \(f\) be the number of unused available shapes minus the number still needed. Suppose \(r\) shapes can only be placed with width greater than \(\max(B/2,X_{i+1})\). Their horizontal projections overlap pairwise, so their vertical projections are disjoint. They lie in the northern \(Y_i\) rows. At most \(f\) can be omitted. Since \(b\ge3\) in all surviving cases, \(3(r-f)\le Y_i\) is necessary. Interchanging axes gives the corresponding bound for height greater than \(\max(C/2,Y_{i-1})\).
+
+\paragraph{Neighboring corners.}
+For \(i>1\), consider the column through the first cell at \(P_i\) up to the level of \(P_{i-1}\). If no candidate has height \(e_i\) or at most \(e_i-g(X_i)\), some tile crosses this level. Indeed, if the first tile stops short, the next one has width at most \(X_i\) because the cells west of the step are occupied. Its height exceeds the gap. This crossing blocks the row at \(P_{i-1}\) after \(d_{i-1}\) cells. The interval test applies there with \(t=Y_{i-1}\), since cells directly below are unavailable. The test propagates from southeast to northwest.
+
+\paragraph{Deferred corners.}
+If the earlier tiles all overhang their east steps, the free column at \(P_i\) ends after exactly \(e_i\) cells. The interval test applies with \(t=X_i\), including to the remaining \(e_i-h\) cells after placement. Every new corner must admit an unused shape. For \(k<24\) the program omits some of these tests or uses weaker bounds, as detailed in the \file{README.md}{implementation notes}.
+
+\section{Computation}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Tiles & Shape sets & Recursive calls\\
+\midrule
+\(4\) through \(21\) & 15,279 & 443,472,322\\
+22 & 1,642 & 9,792,846,635\\
+23 & 61 & 3,507,970,916\\
+24 & 1,317 & 9,090,132,634\\
+26 & 780 & 43,076,924,039\\
+\midrule
+Total & 19,079 & 65,911,346,546\\
+\bottomrule
+\end{tabular}
+\end{center}
+No branch reaches depth \(k\). The \file{counts.txt}{counts} partition the \(26\)-tile case by \(s\). The command \code{bash verify.sh --full} repeats the \file{search.cpp}{search} and compares all depths. The positive control reaches the reflected dissection of Figure 1. The \file{Proof.lean}{Lean file} checks that dissection and two geometric inequalities. The lower bound follows from the enumeration. Together the bounds give \(\min\Delta=16\).
+\end{document}

@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Optimal card guessing with eleven pairs},pdfsubject={Independent verification of the optimal yes/no score}}
+\title{Optimal card guessing with eleven pairs}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/game-theory/card-guessing-eleven-pairs}{Source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/game-theory/card-guessing-eleven-pairs/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The exact expected score for eleven pairs with yes/no feedback was reported by \href{https://github.com/elder-plinius/V3R1T4S/pull/200}{\texttt{r-nikhil} in V3R1T4S pull request 200}. Two independent evaluations of Congyi Luo's recursion reproduce this value. Both use integer score totals. One counts compatible words by inclusion and exclusion, the other by lifting individual prohibitions. Direct enumeration of hidden words provides a separate check through four pairs.
+\end{abstract}
+\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+A deck contains two cards of each label \(1,\ldots,n\). After a uniform shuffle, a player guesses each successive label before the card is drawn. The player learns only whether the guess was correct. A strategy may use all previous guesses and responses. The score is the total number of correct guesses.
+
+\begin{result}
+For \(n=11\), the maximum expected score is
+\[
+ P^+_{2,11}=\frac{137912544707079557}{45735706696680000}
+ =3.015423936088\ldots .
+\]
+\end{result}
+
+The computation concerns this finite deck. The general state reduction and counting formula appear in Congyi Luo, \href{https://arxiv.org/abs/2609.25062v1}{\emph{Extremal expectations in card guessing with partial feedback}, arXiv:2609.25062v1, Appendix A}. The verification below gives the specialization to two copies, an optimality argument, and the data for reproducing the integer quotient.
+
+\newpage
+\section{Compatible words}
+\subsection{Information after a history}
+Every label word has the same number \(2^n\) of realizations by distinct cards. Fix a deterministic strategy. The histories it can produce therefore leave the compatible label words uniformly distributed. A hit fixes a label at a known position. A miss forbids the guessed label at that position, leaving the true label unknown.
+
+Let \(r_i\) be two minus the number of hits on label \(i\), and \(f_i\) the number of misses on it. Put \(R=\sum_i r_i\). Exactly \(R\) positions remain undetermined, including positions of past misses. Write \(t\) for the number of positions still to play. The distinction between \(t\) and \(R\) matters because a missed card is no longer available for a guess.
+
+An exhausted label has \(r_i=0\). Its prohibitions impose no restriction and can be dropped. Apart from such positions, the locations of misses can be permuted so as to identify any two histories having the same counts, with unplayed positions matched in order. The counts of active labels, up to renaming, and \(t\) thus suffice for all future decisions. In the first computation the state is \(t\) together with two sorted lists of miss counts, one list for each positive multiplicity.
+
+\subsection{Two counting formulas}
+Let \(C(r,f)\) be the number of compatible words. Temporarily distinguish the \(r_i\) unfixed copies. A set of \(j\) violations for label \(i\) can be selected and assigned in \(\binom{f_i}{j}(r_i)_j\) ways, where the second factor is the falling factorial. The forbidden positions of distinct labels are disjoint. Choosing \(k\) violations in total leaves \((R-k)!\) assignments. Inclusion and exclusion, with the copy permutations removed, gives Luo's equation (A.1) for pairs,
+\[
+ C(r,f)=\frac{\sum_{k=0}^R (R-k)!\,[x^k]\prod_i p_i(x)}
+                    {\prod_i r_i!},\qquad
+ p_i(x)=
+ \begin{cases}
+  1&r_i=0,\\
+  1-f_i x&r_i=1,\\
+  1-2f_i x+f_i(f_i-1)x^2&r_i=2.
+ \end{cases}
+\]
+
+Alternatively choose an active label \(i\) with \(f_i>0\). Remove one prohibition on that label. Partition the relaxed words according to whether the freed position contains \(i\). When it does, fixing the position removes one copy of \(i\). Hence for the unit vector \(\mathbf e_i\),
+\[
+ C(r,f)=C(r,f-\mathbf e_i)-C(r-\mathbf e_i,f-\mathbf e_i).
+\]
+Each term on the right has fewer prohibitions. The recursion ends at \(C(r,0)=R!/\prod_i r_i!\). These two formulas give separate implementations of the counting step.
+
+\newpage
+\section{Optimal play}
+\subsection{The Bellman step}
+For a state \(S\) let \(W(S)\) be the maximum total future score summed over its compatible words. Set \(W=0\) when \(t=0\) or \(C=0\). For a guess of an active label \(i\), write \(H_i\) for the state after a hit and \(M_i\) for the state after a miss. Both decrease \(t\) by one. A hit decreases \(r_i\) by one. A miss increases \(f_i\) by one. The underlying words partition into the two outcomes, giving \(C(S)=C(H_i)+C(M_i)\).
+
+\begin{proposition}
+At any reachable nonterminal state,
+\[
+ W(S)=\max_{i:r_i>0}\bigl(C(H_i)+W(H_i)+W(M_i)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+A guess of an exhausted label gives a certain miss. A guess of any active label can ignore the response and reproduce the same continuation, with a possible additional point. For an active guess every word in \(H_i\) contributes one immediate point. By induction on \(t\), the totals of the two continuations are bounded by \(W(H_i)\) and \(W(M_i)\), with both bounds attained. Since the outcomes are distinguishable, the two optimal continuations can be used together. A maximizing guess therefore attains the stated bound. Conditioning on any independent random seed gives a deterministic strategy, so randomization cannot increase the maximum.
+\end{proof}
+
+\subsection{Evaluation and checks}
+The programs \file{optimal.py}{\code{optimal.py}} and \file{independent.py}{\code{independent.py}} evaluate the recurrence by the two counts of Section 1. The former also permits exhausted guesses and tests the partition identity at each active guess. The latter uses a single sorted list of active labels and omits exhausted guesses. Both give
+\[
+ C_0=22!/2^{11}=548828480360160000,\qquad
+ W_0=1654950536484954684.
+\]
+Division of \(W_0\) by \(C_0\) proves the stated value. The two programs agree on the integer totals at every deck size from one through eleven pairs.
+
+The replay \file{verify.sh}{\code{bash verify.sh}} runs both computations. For up to four pairs \file{verify.py}{\code{verify.py}} represents each distinct deck by one bit and partitions the surviving words directly at each guess. This checks the state reduction on small cases. The file \file{Proof.lean}{\code{Proof.lean}} proves the one-step upper bound and attainment from optimal branch totals, and checks the reduction of the root fraction. The word counts and state traversal are evaluated in Python.
+\end{document}

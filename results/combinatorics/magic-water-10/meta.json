@@ -1,0 +1,33 @@
+{
+  "slug": "magic-water-10",
+  "field": "Combinatorics",
+  "title": "Water retention on Artmeier’s 10 × 10 magic square",
+  "short_title": "Magic Water - Artmeier’s order-ten construction",
+  "status": "Proved",
+  "result_type": "Independent verification of a lower bound",
+  "proof_mode": "Artmeier’s construction, a spill-height certificate, two exact computations and a Lean proof",
+  "source": {
+    "authors": ["Andreas Artmeier"],
+    "title": "Magic Water",
+    "venue": "Al Zimmermann’s Programming Contests",
+    "location": "Final report, post-contest improvements, order ten, 15 December 2026",
+    "url": "https://azspcs.com/Contest/MagicWater/FinalReport"
+  },
+  "summary": "Artmeier’s order-ten normal magic square retains exactly 2,272 units, exceeding 2,267 by five.",
+  "statement_markdown": "There exists a normal magic square of order ten retaining more than 2,267 units with side adjacency and boundary drainage.",
+  "secondary_results": [],
+  "proof_parts": [
+    {"part": "Artmeier’s construction", "evidence": "artmeier.txt"},
+    {"part": "Magic property, exact spill certificate and volume", "evidence": "Paper and Proof.lean"},
+    {"part": "Minimax and level-set computations", "evidence": "verify.py"}
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Concrete magic square, equivalence of level and path conditions, and exact total volume",
+  "lean_modules": ["Proof.lean"],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "verified_date": "2026-12-31",
+  "check_summary": "All 22 line sums equal 505. All 100 depths agree across both methods. The 43 wet cells retain 2,272 units.",
+  "review_status": "No external review of this verification",
+  "lean_theorems": ["MagicWater.normalMagic", "MagicWater.checked", "MagicWater.localFacts", "MagicWater.characterization", "MagicWater.retention"]
+}

@@ -4,7 +4,7 @@
 
 Open problems from mathematics, computer science, physics and engineering, each with a written proof, a counterexample or an exact computation. Some are also checked in Lean.
 
-There are **554 entries**: 431 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
+There are **557 entries**: 434 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
 
 <h3 id="math"><img src="assets/pixel/head-math.webp" width="100%" alt="Mathematics"></h3>
 
@@ -100,7 +100,7 @@ This runs every `results/*/*/verify.sh`. It does not cover the whole ledger, and
 All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources, evidence and files.
 
 <!-- LEDGER-START -->
-**554 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 308 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 123 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
+**557 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 310 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
 
 | # | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Problem | Area | Answer |
 |---:|:---:|---|---|---|
@@ -658,6 +658,9 @@ All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources,
 | 552 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [The 5 × 16 grid](results/game-theory/node-kayles-5-by-16/README.md)<br><sub>Node Kayles, Conjecture C</sub> | Game theory | The second player wins on the 5 × 16 board. The verified game value is zero. Reflections extend 24 replies to all 80 openings. The general conjecture remains open. |
 | 553 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Divisor takeaway after 125](results/game-theory/divisor-takeaway/README.md)<br><sub>OEIS A393927</sub> | Game theory | The next losing start is 130. The Grundy values at 126 through 130 are 38, 39, 2, 2 and 0, respectively. |
 | 554 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [The longest uncrossed knight path on a 15 × 15 board](results/combinatorics/uncrossed-knight-15/README.md)<br><sub>OEIS A003192</sub> | Combinatorics | The maximum is 158 moves. Two exhaustive searches exclude 159 moves, proving optimality of Merson’s 1990 path. |
+| 555 | <img src="assets/pixel/disproved.png" width="18" alt="Disproved"> | [The Mondrian square of side 67](results/combinatorics/mondrian-67/README.md)<br><sub>OEIS A276523</sub> | Combinatorics | The minimum defect is 16. An independent search confirms Gaillard’s result by excluding all dissections of defect at most 15. |
+| 556 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Eleven pairs](results/game-theory/card-guessing-eleven-pairs/README.md)<br><sub>Card guessing with yes/no feedback</sub> | Game theory | The maximum expected score is $137912544707079557/45735706696680000$. Two exact computations confirm the value reported by r-nikhil. |
+| 557 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Water retention on Artmeier’s 10 × 10 magic square](results/combinatorics/magic-water-10/README.md)<br><sub>Artmeier</sub> | Combinatorics | Artmeier’s square retains 2,272 units, exceeding 2,267 by five. Two computations agree at every cell. |
 <!-- LEDGER-END -->
 
 <h3 id="credit-and-reuse"><img src="assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>

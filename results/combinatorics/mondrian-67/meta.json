@@ -1,0 +1,33 @@
+{
+  "slug": "mondrian-67",
+  "field": "Combinatorics",
+  "title": "The minimum Mondrian defect for a square of side 67",
+  "short_title": "OEIS A276523 - The Mondrian square of side 67",
+  "status": "Disproved",
+  "result_type": "Independent verification of an exact minimum",
+  "proof_mode": "Gaillard’s dissection and exhaustive enumeration by staircase corners",
+  "source": {
+    "authors": ["Michel Gaillard"],
+    "title": "MondrianPuzzle",
+    "venue": "GitHub, version 13.2, 23 February 2026",
+    "location": "mondrian_achievements.txt, order 67",
+    "url": "https://github.com/HoustonWeHaveABug/MondrianPuzzle/blob/212ab841114c5cf988c9c6bc05161867ffb23159/mondrian_achievements.txt#L228-L251"
+  },
+  "summary": "The minimum defect is 16. An independent search verifies the optimum reported by Michel Gaillard.",
+  "statement_markdown": "There exists a dissection of a 67 × 67 square into at least two pairwise noncongruent axis-parallel integer rectangles with area difference at most 15.",
+  "secondary_results": ["The 20-rectangle dissection has areas from 216 through 232."],
+  "proof_parts": [
+    {"part": "Upper bound of 16", "evidence": "Gaillard’s witness.txt, verify.py and Proof.lean"},
+    {"part": "Enumeration of shape sets", "evidence": "verify.py and search.cpp"},
+    {"part": "No dissection of defect at most 15", "evidence": "Staircase argument in the paper, search.cpp and counts.txt"}
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Concrete dissection checks and two inequalities used for pruning",
+  "lean_modules": ["Proof.lean"],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "verified_date": "2026-12-31",
+  "check_summary": "All 4489 cells covered once. The exhaustive search reports no packing in 52 windows across 65,911,346,546 calls. The default script replays 46 windows and audits all 52. Use --full for the full rerun.",
+  "review_status": "No external review",
+  "lean_theorems": ["Mondrian.dissection", "Mondrian.lineGap", "Mondrian.stepHeight"]
+}

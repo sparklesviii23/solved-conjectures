@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Water retention on Artmeier's 10 by 10 magic square},pdfsubject={Independent verification of the Magic Water construction}}
+\title{Water retention on Artmeier's \(10\times10\) magic square}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/magic-water-10}{Magic Water, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/magic-water-10/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Andreas Artmeier's entry of 15 December 2026 in the \emph{Magic Water} final report retains \(2{,}272\) units on a normal magic square of order ten. This independent verification gives a certificate for every spill height. Two computations agree at all 100 cells. Lean verifies the magic conditions, the path criterion and the exact sum. The result gives a lower bound on the maximum.
+\end{abstract}
+\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+The question is whether a normal magic square of order ten can retain more than \(2{,}267\) units. Under the \href{https://azspcs.com/Contest/MagicWater}{contest rules}, water passes through shared sides and escapes at the boundary. The earlier threshold corresponds to James J. Youlton's 2010 entry. The construction below is due to \href{https://azspcs.com/Contest/MagicWater/FinalReport}{Andreas Artmeier, post-contest improvements, order ten}.
+
+\section{The construction}
+The entries of Artmeier's square, read by rows, are
+\[
+\begin{array}{rrrrrrrrrr}
+1 & 40 & 67 & 63 & 84 & 85 & 57 & 70 & 34 & 4 \\
+50 & 68 & 15 & 96 & 25 & 23 & 92 & 16 & 71 & 49 \\
+66 & 7 & 99 & 32 & 48 & 44 & 28 & 100 & 12 & 69 \\
+59 & 89 & 35 & 30 & 43 & 33 & 38 & 29 & 87 & 62 \\
+86 & 10 & 37 & 39 & 52 & 64 & 26 & 47 & 88 & 56 \\
+58 & 90 & 27 & 24 & 60 & 46 & 22 & 98 & 8 & 72 \\
+73 & 5 & 94 & 45 & 18 & 19 & 95 & 13 & 82 & 61 \\
+54 & 77 & 42 & 91 & 17 & 97 & 11 & 31 & 6 & 79 \\
+55 & 78 & 14 & 9 & 93 & 20 & 83 & 21 & 81 & 51 \\
+3 & 41 & 75 & 76 & 65 & 74 & 53 & 80 & 36 & 2
+\end{array}
+\]
+The 100 positions contain each integer from 1 through 100 exactly once. Their sum is 5,050, so the common line sum must be 505. Direct addition gives this sum for all ten rows, ten columns and both main diagonals.
+\newpage
+\section{A certificate for the spill heights}
+Write \(h(p)\) for the entry at cell \(p\). For all paths \(\gamma\) from \(p\) to a boundary cell by steps across shared sides, including the path of length zero at the boundary, put
+\[
+ s(p)=\min_\gamma\max_{q\in\gamma}h(q).
+\]
+The water depth at \(p\) is \(s(p)-h(p)\). A layer with integer upper face \(z\) remains exactly when \(h(p)<z\) and every path to the boundary meets a cell of height at least \(z\).
+
+\begin{lemma}
+Let \(L\ge h\) hold pointwise, with equality at the boundary. Suppose that
+\begin{enumerate}
+\item each cell with \(L(p)>h(p)\) satisfies \(L(q)\ge L(p)\) for every neighbor \(q\), and
+\item each interior cell has a neighbor \(q\) with \(L(q)\le L(p)\) and \(d(q)<d(p)\), for a nonnegative integer function \(d\).
+\end{enumerate}
+Then \(s=L\).
+\end{lemma}
+\begin{proof}
+On any path to the boundary, consider the first cell at which \(L=h\). Until then the first condition makes the levels nondecreasing. The height at that cell is at least \(L(p)\), giving \(s(p)\ge L(p)\). Conversely, repeatedly choose a neighbor as in the second condition. The strict decrease of \(d\) forces termination at the boundary. Since \(h\le L\), no height on this path exceeds \(L(p)\). Thus \(s(p)\le L(p)\).
+\end{proof}
+
+The following array gives \(L\).
+\[
+\begin{array}{rrrrrrrrrr}
+1 & 40 & 67 & 63 & 84 & 85 & 57 & 70 & 34 & 4 \\
+50 & 68 & 67 & 96 & 84 & 84 & 92 & 70 & 71 & 49 \\
+66 & 66 & 99 & 84 & 84 & 84 & 84 & 100 & 69 & 69 \\
+59 & 89 & 84 & 84 & 84 & 84 & 84 & 84 & 87 & 62 \\
+86 & 84 & 84 & 84 & 84 & 84 & 84 & 84 & 88 & 56 \\
+58 & 90 & 84 & 84 & 84 & 84 & 84 & 98 & 72 & 72 \\
+73 & 73 & 94 & 84 & 84 & 84 & 95 & 79 & 82 & 61 \\
+54 & 77 & 75 & 91 & 84 & 97 & 79 & 79 & 79 & 79 \\
+55 & 78 & 75 & 75 & 93 & 74 & 83 & 79 & 81 & 51 \\
+3 & 41 & 75 & 76 & 65 & 74 & 53 & 80 & 36 & 2
+\end{array}
+\]
+For \(d\), mark boundary cells at round zero. In each subsequent round mark every unmarked cell having a previously marked neighbor at a level at most its own. The first marking round is \(d(p)\). All cells are marked by round seven. The two conditions can therefore be checked by local comparisons. The full arrays of heights, levels and rounds are recorded in \file{Proof.lean}{\code{Proof.lean}}.
+\newpage
+\section{Volume and independent checks}
+\begin{result}
+Artmeier's square retains \(2{,}272\) units of water. In particular the order-ten maximum exceeds \(2{,}267\).
+\end{result}
+\begin{proof}
+For each level \(u\), let \(W_u\) be the set of cells where \(h(p)<L(p)=u\). By the lemma, the volume contributed by \(W_u\) is \(u|W_u|-\sum_{p\in W_u} h(p)\). Grouping the entries of the two arrays gives
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Spill height & Wet cells & Sum of heights & Volume\\
+\midrule
+66&1&7&59\\
+67&1&15&52\\
+69&1&12&57\\
+70&1&16&54\\
+72&1&8&64\\
+73&1&5&68\\
+74&1&20&54\\
+75&3&65&160\\
+79&5&82&313\\
+84&28&961&1,391\\
+\midrule
+Total &43&1,191&2,272\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining 57 cells are dry. Summing the last column gives the asserted volume.
+\end{proof}
+
+\subsection{Two computations}
+The \file{verify.py}{Python checker} starts with the boundary heights. From a cell at level \(u\), it offers every adjacent cell \(q\) the level \(\max(u,h(q))\), keeping the least offer and processing the smallest pending level first. The resulting array passes the certificate conditions.
+
+A separate calculation examines each integer \(z\) from 1 through 100. In the subgraph induced by cells with \(h<z\), mark every cell reachable from the boundary. Each unmarked cell in that subgraph contributes one unit at level \(z\). The two calculations give identical depths at every cell.
+
+\subsection{Formal verification}
+The theorem \code{MagicWater.characterization} states that a path to the boundary with every height at most \(z\) exists from cell \(p\) exactly when \(L(p)\le z\). Its proof uses induction on paths and on the marking round. Kernel reduction checks the finite comparisons, the magic conditions and the sum of depths. The \file{verify.sh}{replay} compares the data across the paper, the \file{artmeier.txt}{construction} and the Lean file. The \file{verification.txt}{log} records the checks and file hashes.
+\end{document}

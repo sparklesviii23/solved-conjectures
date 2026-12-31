@@ -1,0 +1,35 @@
+{
+  "slug": "card-guessing-eleven-pairs",
+  "field": "Game theory",
+  "title": "Optimal card guessing with eleven pairs",
+  "short_title": "Card guessing with yes/no feedback - Eleven pairs",
+  "status": "Proved",
+  "result_type": "Exact maximum expectation",
+  "proof_mode": "Independent verification by two integer dynamic programs with supporting Lean lemmas",
+  "source": {
+    "authors": ["r-nikhil"],
+    "title": "Exact optimal scores for two-copy decks, n = 11, 12, 13",
+    "venue": "GitHub, elder-plinius/V3R1T4S",
+    "location": "Pull request 200, n = 11",
+    "url": "https://github.com/elder-plinius/V3R1T4S/pull/200"
+  },
+  "summary": "Two evaluations of Congyi Luo’s recursion reproduce the eleven-pair score reported by r-nikhil.",
+  "statement_markdown": "With two cards of each of eleven labels and only yes/no feedback, the maximum expected number of correct guesses is $137912544707079557/45735706696680000$.",
+  "secondary_results": [],
+  "proof_parts": [
+    {"part": "Compatible words and optimal play", "evidence": "Paper, Sections 1 and 2"},
+    {"part": "Inclusion and exclusion", "evidence": "optimal.py"},
+    {"part": "Removal of prohibitions", "evidence": "independent.py"},
+    {"part": "Direct enumeration through four pairs", "evidence": "verify.py"},
+    {"part": "Bellman step and reduced fraction", "evidence": "Proof.lean"}
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "One-step Bellman bound and attainment given optimal branch totals, and arithmetic reduction of the root fraction",
+  "lean_modules": ["Proof.lean"],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Both solvers agree on integer totals for one through eleven pairs. Literal deck enumeration agrees through four pairs.",
+  "review_status": "No external review",
+  "lean_theorems": ["Guessing.bellman", "Guessing.reduced"]
+}
