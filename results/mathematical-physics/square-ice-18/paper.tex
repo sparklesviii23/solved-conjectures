@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Square ice on the 18 × 18 torus},pdfsubject={OEIS A054759}}
+\title{Square ice on the \(18\times18\) torus}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/mathematical-physics/square-ice-18}{OEIS A054759, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/mathematical-physics/square-ice-18/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The partition function of the square-ice model with all six weights equal to one is evaluated on the labeled \(18\times18\) torus. Two implementations of the row transfer give the same 62-digit integer. The first uses single vertices and two equal halves of the torus. The second tabulates all two-vertex transitions and divides the rows into strips of heights eight and ten. Agreement holds separately for every complementary pair of conserved weights.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+On the graph with vertex set \((\mathbb Z/18\mathbb Z)^2\), each vertex has four neighbors at displacement one along a coordinate axis. Each edge has one arrow, and precisely two arrows must enter each vertex. The six allowed local patterns have equal weight. The resulting count is the finite quantity in \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A054/A054759.seq}{Steven Finch, OEIS A054759}. The \href{https://oeis.org/A054759/b054759.txt}{table by Vladeta Jovovic} gives the values through order 17. \href{https://doi.org/10.1103/PhysRev.162.162}{Lieb's limiting entropy} concerns the asymptotic growth rate.
+\section{The labeled count}
+\begin{result}
+The number of Eulerian orientations of the labeled \(18\times18\) square torus, with two incoming and two outgoing arrows at every vertex, is
+\begin{center}\small\ttfamily
+15418601384202410131740365748140282161901199044675804122886520
+\end{center}
+\end{result}
+
+Rows, columns and individual edges are labeled. No equivalences are imposed on orientations. Symmetries are used only to accelerate summation.
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm,>=stealth]
+\begin{scope}[xshift=0.0cm]
+\draw[thick,<-] (0.0,0.22) -- (0,1);
+\draw[thick,<-] (0.22,0.0) -- (1,0);
+\draw[thick,->] (0.0,-0.22) -- (0,-1);
+\draw[thick,->] (-0.22,0.0) -- (-1,0);
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\begin{scope}[xshift=2.35cm]
+\draw[thick,<-] (0.0,0.22) -- (0,1);
+\draw[thick,->] (0.22,0.0) -- (1,0);
+\draw[thick,<-] (0.0,-0.22) -- (0,-1);
+\draw[thick,->] (-0.22,0.0) -- (-1,0);
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\begin{scope}[xshift=4.7cm]
+\draw[thick,<-] (0.0,0.22) -- (0,1);
+\draw[thick,->] (0.22,0.0) -- (1,0);
+\draw[thick,->] (0.0,-0.22) -- (0,-1);
+\draw[thick,<-] (-0.22,0.0) -- (-1,0);
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\begin{scope}[xshift=7.050000000000001cm]
+\draw[thick,->] (0.0,0.22) -- (0,1);
+\draw[thick,<-] (0.22,0.0) -- (1,0);
+\draw[thick,<-] (0.0,-0.22) -- (0,-1);
+\draw[thick,->] (-0.22,0.0) -- (-1,0);
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\begin{scope}[xshift=9.4cm]
+\draw[thick,->] (0.0,0.22) -- (0,1);
+\draw[thick,<-] (0.22,0.0) -- (1,0);
+\draw[thick,->] (0.0,-0.22) -- (0,-1);
+\draw[thick,<-] (-0.22,0.0) -- (-1,0);
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\begin{scope}[xshift=11.75cm]
+\draw[thick,->] (0.0,0.22) -- (0,1);
+\draw[thick,->] (0.22,0.0) -- (1,0);
+\draw[thick,<-] (0.0,-0.22) -- (0,-1);
+\draw[thick,<-] (-0.22,0.0) -- (-1,0);
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\end{tikzpicture}
+
+\small The six local orientations, indexed by the two incoming edges.
+\end{center}
+\newpage
+\section{The row transfer}
+\subsection{Seam closure}
+An eastward or northward arrow is encoded by one. Given the lower and upper vertical profiles \(s,t\in\{0,1\}^{18}\), let \(T_{s,t}\) count the horizontal words \(h\) satisfying
+\[
+ s_j+h_j=t_j+h_{j+1},\qquad h_{18}=h_0.
+\]
+Summation shows \(|s|=|t|\). Complementing all horizontal bits interchanges the two profiles, so \(T\) is symmetric. Closing the vertical seam gives
+\[
+ Z=\operatorname{tr}(T^{18})
+ =\sum_{s,t}((T^9)_{s,t})^2
+ =\sum_{s,t}(T^8)_{s,t}(T^{10})_{s,t}.
+\]
+For a fixed cyclic sequence of vertical profiles, the horizontal completions of different rows are independent. Their numbers multiply, which gives the trace. Cutting the product into factors of lengths \(p\) and \(18-p\), and transposing the latter by symmetry, yields the two sums at \(p=9\) and \(p=8\).
+
+Rotation and reflection of columns and reversal of every arrow preserve the sum over \(t\) for a fixed \(s\). Each of the 3,914 representative profiles contributes with its orbit size. The following table groups complementary weights by their smaller value \(k\). The middle weight occurs once.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+\(k\)& Orbits & Profiles & \(k\)& Orbits & Profiles\\
+\midrule
+0&1&2&5&252&17,136\\
+1&1&36&6&561&37,128\\
+2&9&306&7&912&63,648\\
+3&27&1,632&8&1,282&87,516\\
+4&104&6,120&9&765&48,620\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{One vertex at a time}
+For each initial horizontal direction, sweep one vertex at a time. The frontier carries the current horizontal bit and 18 vertical bits. At one vertex, \(00\) and \(11\) have unique outputs. Each of \(01,10\) permits both outputs, so both entries become their sum. Keep only the initial horizontal direction at the end and add the two passes. Induction counts every horizontal completion exactly once.
+
+With starting profile weight \(k\) and initial direction \(b\), the total number of ones on the frontier remains \(k+b\). Its vertical part therefore has weight \(k\) when the current horizontal bit is \(b\) and weight \(k+2b-1\) otherwise. This permits indexing only the relevant profiles. After nine rows the contribution of the initial profile is the squared Euclidean norm of the resulting vector.
+
+\subsection{Two vertices at a time}
+The second evaluation tests both directions of the internal edge at each pair of successive vertices. Label a triple of frontier bits by taking the two vertical bits as the low bits and the horizontal bit as the high bit. With input labels \(1,2,4\) indexing rows and output labels \(1,2,4\) indexing columns, enumeration gives
+\[
+  \begin{pmatrix}1&1&1\\0&1&1\\1&1&1\end{pmatrix}.
+\]
+Complementation gives the same table on \(6,5,3\). The all-zero and all-one triples are fixed. Nine successive applications, each on the next pair of vertices, complete a row. The second evaluation stores all 19 frontier bits in one conserved-weight index and takes the inner product of the vectors after eight and ten rows.
+\newpage
+\section{Exact arithmetic}
+For fixed vertical output \(t_j\) and horizontal bits \(h_j,h_{j+1}\), the input must be \(t_j+h_{j+1}-h_j\). Exactly one of the four horizontal transitions is impossible. The two counts of ways to end in either direction therefore change from \((a,b)\) to \((a+b,b)\) or \((a,a+b)\), starting at \((1,0)\) or \((0,1)\). After \(j\) steps their sum is at most \(F_{j+2}\) by induction, with \(F_0=0,F_1=1\). This estimate applies at every intermediate frontier because all untouched bits there are fixed.
+\[
+ (2F_{20})^9=13530^9<2^{128}.
+\]
+For the second calculation, closing the horizontal seam for each of the \(2^{18}\) possible output profiles gives maximum row sum 5,778. Thus the largest ten-row intermediate is bounded by \(6765\cdot5778^9<10^{38}<2^{128}\).
+
+The first program multiplies four base-\(2^{32}\) limbs per input. After expansion by orbit size there are at most \(2^{18}\) choices of each of \(s,t\). Each unnormalized coefficient in the total is below \(4\cdot 2^{36}\cdot 2^{64}=2^{102}\), within 128 bits. The second program uses two base-\(10^{19}\) limbs per input, normalizing each product as it is added. Four output limbs suffice since \(2^{18}\cdot5778^{18}<10^{76}\).
+\section{The ten contributions}
+The entries below count all profiles with smaller complementary weight \(k\). The sum is the value in Result 1.1.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+\(k\) & Contribution\\
+\midrule
+0 & \texttt{524288}\\
+1 & \texttt{208254700595822483065716}\\
+2 & \texttt{43426952027768855196196344511814088}\\
+3 & \texttt{6853359773830596083077332846788249760681456}\\
+4 & \texttt{10079321345490604761786207922453466765237959687656}\\
+5 & \texttt{452362371947844476155363165649986745846944060444195572}\\
+6 & \texttt{1184256131149017881305115310177887313076885426671100138368}\\
+7 & \texttt{264091534530434506165227330821838134852392968077159276118852}\\
+8 & \texttt{6264201796371400983815102823211347426751614173438686791812124}\\
+9 & \texttt{8889123344796974347835403901414418744020472960443571794848400}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Verification}
+The \file{verify.sh}{\code{bash verify.sh}} replay compares \file{ice.cpp}{the one-vertex calculation} with \file{blocks.cpp}{the two-vertex calculation} in all ten sectors. It checks orders one through three by direct edge enumeration and reproduces the 17 published terms. The \file{Proof.lean}{Lean file} proves the local conservation criterion, the reversal identity, the sums of the recorded profiles and sectors, and the capacity inequalities. The large transfers are checked by execution.
+\end{document}

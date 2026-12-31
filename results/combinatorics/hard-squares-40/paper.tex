@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Hard squares on the 40 × 40 grid},pdfsubject={OEIS A006506}}
+\title{Hard squares on the \(40\times40\) grid}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/hard-squares-40}{OEIS A006506, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/hard-squares-40/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of independent sets of the \(40\times40\) square grid is a 286-digit integer. The transfer uses the Fibonacci ordering of legal rows and stores two vectors of length \(267{,}914{,}296\). A bound from four narrower strips permits exact reconstruction from 31 prime residues. A separate addition-only calculation checks the result modulo \(2^{64}\).
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+A hard-square configuration selects a subset of cells of a fixed square board. Two cells sharing a side cannot both be selected. Diagonal contact is allowed, and the empty set is included. Boundaries are free. This is term 40 of \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A006/A006506.seq}{OEIS A006506, Sloane, Hardin and Zimmermann}. The \href{https://oeis.org/A006506/b006506.txt}{square table} reaches side 39. The \href{https://github.com/elder-plinius/V3R1T4S/pull/462}{rectangular extension} through side sum 79 includes \(39\times40\).
+\section{Number of independent sets}
+\begin{result}
+The number of subsets of a \(40\times40\) board with no two cells sharing a side is
+\begin{center}\small\ttfamily
+3266829399239105497973045961584412496703153805898024408588\\
+0737667814853345428343964498828720846048403043255809267794\\
+0952544368196294554415717810952478004088357904929248793971\\
+6703821349623638847355363826306433268940959970760948760656\\
+750577257317096255605511205158536448562517148471040922
+\end{center}
+\end{result}
+
+Read the lines of digits consecutively from top to bottom. A \file{count.txt}{one-line value} is supplied with the residue table.
+\newpage
+\section{Transfer without a dense matrix}
+\subsection{Legal rows}
+Let \(L_w\) be the strings of length \(w\) without consecutive ones. At width zero take the empty word, and at width one take \(0,1\). Every longer legal row begins with \(0\) or \(10\). Order these two parts by the order of the remaining suffix. Then \(|L_w|=F_{w+2}\), in particular \(|L_{40}|=267{,}914{,}296\).
+
+For \(x,y\in L_w\), set \(T_w(x,y)=1\) if their supports are disjoint and zero otherwise. Membership in \(L_w\) enforces horizontal constraints, and \(T_w\) imposes vertical ones. The counts by final row after \(r\) rows of width 40 are \(v_r=T_{40}^{r-1}\mathbf1\). Symmetry gives
+\[
+ \mathbf1^{\mathsf T}T_{40}^{39}\mathbf1=v_{20}^{\mathsf T}v_{21}.
+\]
+
+In particular it suffices to compute \(v_{20}\), retain a copy and perform one more transfer. The two vectors occupy \(2\cdot267{,}914{,}296\cdot4\) bytes using four bytes per entry. The final dot product is taken modulo the chosen prime.
+\subsection{Recursion by the first bit}
+For \(w\ge2\), let \(E\) embed vectors on \(L_{w-2}\) into the initial segment of \(L_{w-1}\) starting with zero, padding with zeros. Write \(P=E^{\mathsf T}\). Two rows beginning with one conflict, while in each mixed pair the row starting with one has second bit zero. Therefore
+\[
+ T_w=\begin{pmatrix}T_{w-1}&T_{w-1}E\\ PT_{w-1}&0\end{pmatrix},
+ \qquad PT_{w-1}E=T_{w-2}.
+\]
+For a split input \((a,b)\), compute \(d=T_{w-1}(a+Eb)\). The output is \((d,Pd-T_{w-2}b)\). Start with identity at width zero and \((a+b,a)\) at width one. The recursion avoids storing the full matrix.
+
+Indeed, \(Pd=PT_{w-1}a+T_{w-2}b\). Subtracting the last term cancels the contribution of the forbidden lower-right block. Thus the product in \file{hs.cpp}{\code{hs.cpp}} can overwrite its input after one addition and one subtraction of subvectors.
+\subsection{A second recursion}
+For the independent computation put \(u=T_{w-1}a\) and \(v=T_{w-2}b\) separately. For \(w\ge3\), let \(P'\) select the first \(|L_{w-3}|\) entries. Then
+\[
+ T_w(a,b)=\bigl(u+(v,P'v), Pu\bigr).
+\]
+To see this, split the suffixes in \(T_{w-1}Eb\) by their first bit. Those starting with zero give \(v\). Those starting with one force the next position to zero and give the corresponding initial part of \(v\). At \(w=2\) the concatenation is \((v,v)\). Thus the second transfer uses addition alone.
+\subsection{A bound from strips}
+Removing the three vertical seams between four strips of width 10 relaxes the constraints. Direct transfer on the 144 legal rows of a strip gives the count
+\begin{center}\footnotesize\ttfamily
+1875094376927236030219469005663921788960929224570002297220917118542198928
+\end{center}
+
+The fourth power of this count is an upper bound \(B\). Direct integer comparison gives \(B<M\), where \(M\) is the product of the 31 primes in Section 3. Both numbers have bit length 961. In particular the comparison requires more than the bit lengths alone.
+\newpage
+\section{Residues and verification}
+The following pairs give a prime \(p\) and the count modulo \(p\), read down each pair of columns. They are reproduced in \file{hs40.txt}{\code{hs40.txt}}.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+\(p\) & Residue & \(p\) & Residue & \(p\) & Residue\\
+\midrule
+2147483647 & 1739718477 & 2147483399 & 371406191 & 2147483069 & 1796521741\\
+2147483629 & 1767294037 & 2147483353 & 1689558539 & 2147483059 & 571893305\\
+2147483587 & 591030182 & 2147483323 & 340867166 & 2147483053 & 1322432867\\
+2147483579 & 797317237 & 2147483269 & 1368102395 & 2147483033 & 1976637855\\
+2147483563 & 402559084 & 2147483249 & 1617231503 & 2147483029 & 1976641238\\
+2147483549 & 1485414544 & 2147483237 & 1599885490 & 2147482951 & 1130820171\\
+2147483543 & 1435240752 & 2147483179 & 1008251662 & 2147482949 & 38601145\\
+2147483497 & 1045885411 & 2147483171 & 580659364 & 2147482943 & 776363315\\
+2147483489 & 1772512575 & 2147483137 & 1626433286 & 2147482937 & 1662008295\\
+2147483477 & 687053866 & 2147483123 & 1632683013 &  & \\
+2147483423 & 1817215759 & 2147483077 & 150296310 &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Integer reconstruction}
+Let \(r\) be the canonical residue modulo the current product \(M\), initially \(r=0\) and \(M=1\). On incorporating a pair \((p,a)\), replace
+\[
+  r\longleftarrow r+M\big((a-r)M^{-1}\bmod p\big),\qquad M\longleftarrow Mp .
+\]
+The two updates use the old value of \(M\). The new residue remains in \([0,Mp)\) for that old product, agrees with all previous residues and is congruent to \(a\) modulo \(p\). The final product exceeds the upper bound in Section 2. Thus two counts within the bound cannot have these same residues. The resulting integer is the one in Result 1.1.
+
+The \file{verify.py}{Python checker} proves primality by trial division and performs this reconstruction with unbounded integers. In the main transfer, individual residues are below \(2^{31}\). Each pairwise addition fits in 32 unsigned bits before reduction. Products of two residues fit in 64 bits, and any unreduced sum of fewer than \(2^{30}\) products fits in 128 bits.
+\subsection{Independent full sweep}
+The second program \file{hs_wrap.cpp}{\code{hs\_wrap.cpp}} performs all 39 transfers by the addition-only recurrence of Section 2. Its final row sum modulo \(2^{64}\) is \(18112655969664015258\), equal to the residue of the integer in Result 1.1. All unsigned wraparound in this check is arithmetic in \(\mathbb Z/2^{64}\mathbb Z\).
+
+The \file{verify.sh}{\code{bash verify.sh}} replay recomputes the table, the full sweep and the counts at sides 9 through 39 modulo \(2^{31}-1\). The \file{Proof.lean}{Lean file} independently verifies the decimal reconstruction and its uniqueness conditional on the computed residues and the stated bound. The transfers are checked by execution.
+\end{document}

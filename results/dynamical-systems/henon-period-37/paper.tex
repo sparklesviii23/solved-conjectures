@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Real cycles of least period 37 for the classical Hénon map},pdfsubject={Galias and Tucker}}
+\title{Real cycles of least period 37 for the classical Hénon map}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/dynamical-systems/henon-period-37}{Period 37, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/dynamical-systems/henon-period-37/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exhaustive interval calculation establishes that the real Hénon map at parameters \(7/5\) and \(3/10\) has exactly \(799{,}372\) cycles of least period 37. The proof certifies completeness of the numerical count of Galias and Tucker. It uses a cyclic polynomial system, a compact search region and a subdivision into cells with integer interval bounds. Two further searches, with different tests for the choice of a representative, give the same count.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\href{https://researchmgt.monash.edu/ws/portalfiles/portal/314454024/314452279_oa.pdf#page=2}{Galias and Tucker, NOLTA 2014, Table 1}, report \(29{,}576{,}766\) fixed points of the 37th iterate and state that their rigorous verification covers periods through 30. The \href{https://doi.org/10.5281/zenodo.25262751}{whole-plane enumerations of Graham, Appendix E}, reach period 36. A test excluding attracting orbits at higher periods can discard regions containing saddle points. A census must account for those regions as well.
+\section{The count and the search region}
+\begin{result}
+For \(H(x,y)=(1-\tfrac75 x^2+y,\tfrac3{10}x)\), the real plane contains exactly \(799{,}372\) cycles of least period \(37\). The iterate \(H^{37}\) has \(29{,}576{,}766\) real fixed points.
+\end{result}
+
+Put \(p=37\), with indices taken modulo \(p\). Define a map \(F:\mathbb R^p\to\mathbb R^p\) by
+\[
+  F_i(x)=14x_i^2+10x_{i+1}-3x_{i-1}-10.
+\]
+At a zero, \(H(x_i,3x_{i-1}/10)=(x_{i+1},3x_i/10)\). Thus a zero determines one fixed point \((x_0,3x_{36}/10)\) of the iterate and conversely. Let \(M=\max_i|x_i|\). Applying the equation at an index attaining \(M\) gives
+\[
+ 14M^2\le10+13M,\qquad (7M-10)(2M+1)\le0.
+\]
+Hence \(M\le10/7\) and every zero is interior to \([-3/2,3/2]^p\). Rotation permutes the zeros, so it suffices to retain the ones satisfying \(x_0\ge x_i\) for every \(i\). The enumeration retains all ties.
+\newpage
+\section{Isolation by interval subdivision}
+\subsection{Cells and coordinate bounds}
+Distinguish a closed subdivision cell \(C\) from a working box \(X\subseteq C\) containing every eligible zero in the cell. The two begin equal. For each index \(i\), with \(j=i-1\) and \(k=i+1\), intersect the current intervals with the bounds obtained by evaluating
+\begin{align*}
+ 10x_k&=10+3x_j-14x_i^2,\\
+ 3x_j&=10x_k-10+14x_i^2,\\
+ 14x_i^2&=10-10x_k+3x_j.
+\end{align*}
+If the sign of \(x_i\) is known, use the corresponding square root branch. Otherwise retain a symmetric interval enclosing both branches. An empty intersection excludes the cell. The box is also excluded if \(\sup X_0<\inf X_i\) for some \(i\).
+
+Sign changes and sufficiently large reductions of a width trigger further updates of dependent rows. Early termination of these updates preserves inclusion. Split first at zero in a sign-indefinite interval, otherwise at the dyadic midpoint of a widest interval. Each cut divides both \(C\) and \(X\) at the same coordinate value. The closed children cover the parent and have disjoint interiors.
+
+\subsection{The terminal test}
+For a dyadic center \(m\in X\), expand \(X\) slightly to a box \(B\). The Jacobian \(J\) has the entries \((-3,28x_i,10)\) at columns \(i-1,i,i+1\) in row \(i\). The interval solver proves regularity throughout \(B\) and encloses all solutions in the sense that
+\[
+ m-J(z)^{-1}F(m)\in Y\qquad (z\in B).
+\]
+\begin{lemma}
+Every zero in \(B\) lies in \(Y\), and at most one such zero exists. If \(Y\subseteq B\), exactly one exists.
+\end{lemma}
+\begin{proof}
+The rowwise identity \(F(s)-F(t)=J((s+t)/2)(s-t)\) is exact for quadratics. Apply it first with \(s\) a zero and \(t=m\) to prove inclusion. Apply it next with two zeros to obtain uniqueness, since their midpoint belongs to \(B\). For existence consider
+\[
+ s\longmapsto m-J((s+m)/2)^{-1}F(m).
+\]
+This is continuous on \(B\). If \(Y\subseteq B\), it maps \(B\) into itself. A fixed point exists by Brouwer's theorem, and the same identity makes that point a zero.
+\end{proof}
+An intersection \(X\cap Y\) may therefore replace \(X\). To count a zero the program requires \(Y\subseteq B\) and \(Y\subset\operatorname{int} C\). A zero on a shared face cannot be counted twice. The zero is a strict representative if \(\inf Y_0>\sup Y_i\) for every \(i>0\). A reversed strict comparison with any one index rejects it. Remaining isolated comparisons are recorded separately. An unresolved subdivision causes a failed run.
+\newpage
+\section{Exact arithmetic and execution}
+\subsection{The cyclic linear system}
+After a local rotation of the coordinates, hold the first correction variable \(y_0\) as a parameter. Scale both the correction and the negative residual \(r\) by the same power of two. Starting with \(t_1=-3\), reduce the remaining equations to the form
+\[
+ d_i y_i + t_i y_0 + 10y_{i+1} = r_i.
+\]
+For \(h=3/d_i\), elimination adds \(10h\) to the next diagonal, sets \(t_{i+1}=ht_i\), and adds \(hr_i\) to the next right side. Add 10 to the last \(t_{p-1}\) for the wrap. Back substitution gives \(y_i=u_i-v_i y_0\) for \(i>0\). The first equation becomes
+\[
+ (d_0+3v_{p-1}-10v_1)y_0=r_0+3u_{p-1}-10u_1 .
+\]
+All pivot intervals, including this final coefficient, must exclude zero. Thus every point matrix is invertible, and interval evaluation of the same operations encloses every correction. A failed pivot forces another rotation or subdivision.
+
+The integer program \file{dyadic.cpp}{\code{dyadic.cpp}} uses denominator \(Q=2^{46}\) and signed 128-bit products. It caps the absolute numerators returned by solve operations at \(2^{60}\). Products before rounding are therefore bounded by \(2^{120}\). A failed range check abandons the current solve. Coordinate contractions use inputs in \([-3/2,3/2]\). A square root estimate is adjusted by integer comparisons until \(14r^2\le v<14(r+1)^2\). All endpoints round outwards.
+
+\subsection{Representatives}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & Cells & Strict extrema & Undecided extrema\\
+\midrule
+Dyadic maximum & 15,603,595 & 799,372 & 2\\
+Krawczyk maximum & 14,643,087 & 799,372 & 2\\
+Krawczyk minimum & 12,225,021 & 799,372 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every cell was resolved. The two constant zeros satisfy \(14s^2+7s-10=0\) and exhaust the undecided extrema. Every other orbit has a unique maximum and, by primality, period \(37\). This gives \(37\cdot799{,}372+2\) fixed points.
+
+\section{Verification}
+The \file{verify.sh}{\code{bash verify.sh}} replay enumerates every prime period from 3 to 37 and repeats both Krawczyk calculations. The latter use \file{extrema.cpp}{a separate solver} adapted from Graham's Apache-licensed code. They change the order of subdivision and the extremum filter. The \file{Proof.lean}{Lean proofs} verify the integer form of the compactness inequality, the row identity over integers, the divisors of 37 and the final arithmetic. The real-variable arguments are given above. The finite searches are checked by execution.
+\end{document}

@@ -4,7 +4,7 @@
 
 Open problems from mathematics, computer science, physics and engineering, each with a written proof, a counterexample or an exact computation. Some are also checked in Lean.
 
-There are **557 entries**: 434 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
+There are **561 entries**: 438 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
 
 <h3 id="math"><img src="assets/pixel/head-math.webp" width="100%" alt="Mathematics"></h3>
 
@@ -100,7 +100,7 @@ This runs every `results/*/*/verify.sh`. It does not cover the whole ledger, and
 All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources, evidence and files.
 
 <!-- LEDGER-START -->
-**557 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 310 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
+**561 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 314 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
 
 | # | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Problem | Area | Answer |
 |---:|:---:|---|---|---|
@@ -661,6 +661,10 @@ All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources,
 | 555 | <img src="assets/pixel/disproved.png" width="18" alt="Disproved"> | [The Mondrian square of side 67](results/combinatorics/mondrian-67/README.md)<br><sub>OEIS A276523</sub> | Combinatorics | The minimum defect is 16. An independent search confirms Gaillard’s result by excluding all dissections of defect at most 15. |
 | 556 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Eleven pairs](results/game-theory/card-guessing-eleven-pairs/README.md)<br><sub>Card guessing with yes/no feedback</sub> | Game theory | The maximum expected score is $137912544707079557/45735706696680000$. Two exact computations confirm the value reported by r-nikhil. |
 | 557 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Water retention on Artmeier’s 10 × 10 magic square](results/combinatorics/magic-water-10/README.md)<br><sub>Artmeier</sub> | Combinatorics | Artmeier’s square retains 2,272 units, exceeding 2,267 by five. Two computations agree at every cell. |
+| 558 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Real cycles of least period 37 for the classical Hénon map](results/dynamical-systems/henon-period-37/README.md)<br><sub>Galias and Tucker</sub> | Dynamical systems | There are exactly 799,372 real cycles of least period 37. Exhaustive interval subdivision certifies the numerical count of Galias and Tucker over the entire plane. |
+| 559 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Square ice on the 18 × 18 torus](results/mathematical-physics/square-ice-18/README.md)<br><sub>OEIS A054759</sub> | Physics | The exact count has 62 digits. Transfers using one vertex and two vertices at a time agree in all ten weight sectors. |
+| 560 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Monomer–dimer tilings of a 29 × 29 board](results/combinatorics/monomer-dimer-29/README.md)<br><sub>OEIS A028420</sub> | Combinatorics | The exact count has 238 digits. Splitting at the diagonal reduces the count to one triangular matching calculation and a sum over subsets of the diagonal. |
+| 561 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Hard squares on the 40 × 40 grid](results/combinatorics/hard-squares-40/README.md)<br><sub>OEIS A006506</sub> | Combinatorics | The exact count has 286 digits. A recursive transfer on 267,914,296 legal rows determines it from 31 prime residues. |
 <!-- LEDGER-END -->
 
 <h3 id="credit-and-reuse"><img src="assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>

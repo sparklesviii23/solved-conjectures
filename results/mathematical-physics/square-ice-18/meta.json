@@ -1,0 +1,56 @@
+{
+  "slug": "square-ice-18",
+  "field": "Mathematical physics",
+  "title": "Square ice on the 18 × 18 torus",
+  "short_title": "OEIS A054759 - Square ice on the 18 × 18 torus",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Two exact evaluations of a transfer trace with different local updates",
+  "source": {
+    "authors": [
+      "Steven Finch"
+    ],
+    "title": "Number of Eulerian orientations of the n X n square lattice (with wrap-around), i.e., number of arrow configurations on n X n grid that satisfy the square ice rule.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A054759, term 18",
+    "url": "https://oeis.org/A054759"
+  },
+  "summary": "There are exactly 15418601384202410131740365748140282161901199044675804122886520 labeled orientations. Two transfer calculations agree in all ten weight sectors.",
+  "statement_markdown": "The number of orientations of the labeled 18 × 18 square torus with indegree and outdegree two at every vertex is 15418601384202410131740365748140282161901199044675804122886520.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Trace identity and row symmetry",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "One-vertex transfers",
+      "evidence": "ice.cpp and exact.txt"
+    },
+    {
+      "part": "Two-vertex transfers",
+      "evidence": "blocks.cpp and second.txt"
+    },
+    {
+      "part": "Local conservation and reversal, sector totals, profile coverage and arithmetic capacity",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Local conservation and reversal, sector totals, profile coverage and arithmetic capacity",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "All 262,144 starting profiles are counted. The two calculations agree by sector and the earlier 17 terms are reproduced.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Ice.vertex",
+    "Ice.reverse",
+    "Ice.coverage",
+    "Ice.total",
+    "Ice.capacity"
+  ]
+}

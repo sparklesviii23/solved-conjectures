@@ -1,0 +1,58 @@
+{
+  "slug": "monomer-dimer-29",
+  "field": "Combinatorics",
+  "title": "Monomer–dimer tilings of a 29 × 29 board",
+  "short_title": "OEIS A028420 - Monomer–dimer tilings of a 29 × 29 board",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Diagonal matching counts with Chinese remaindering and a separate row sweep modulo two primes",
+  "source": {
+    "authors": [
+      "Jennifer Henry",
+      "Shalosh B. Ekhad",
+      "Steven Finch"
+    ],
+    "title": "Number of monomer-dimer tilings of n X n chessboard.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A028420, term 29",
+    "url": "https://oeis.org/A028420"
+  },
+  "summary": "The exact count has 238 digits. Splitting at the diagonal reduces the count to one triangular matching calculation and a sum over subsets of the diagonal.",
+  "statement_markdown": "The number of coverings of the labeled 29 × 29 board by single cells and horizontal or vertical dominoes is 9317531262573264386906327675180903744254955132020287717172779927359345403014051112753639628317974316866599018495466558510230109070193360879259068337150061130251390448666666043904313136805928545871543410161508484294047601543747251870400480.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Gluing along the diagonal",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Diagonal transfer",
+      "evidence": "md.cpp and md29.txt"
+    },
+    {
+      "part": "Row scan",
+      "evidence": "rows.cpp and check29.txt"
+    },
+    {
+      "part": "Uniqueness of the 238-digit reconstruction from the bound and the 33 computed residues",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 238-digit reconstruction from the bound and the 33 computed residues",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "A second traversal gives residues 1047582141 modulo 2147483647 and 782758219 modulo 1000000007.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "SquareGrid.monomerUnique"
+  ]
+}

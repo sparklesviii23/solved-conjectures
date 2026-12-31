@@ -1,0 +1,58 @@
+{
+  "slug": "hard-squares-40",
+  "field": "Combinatorics",
+  "title": "Hard squares on the 40 × 40 grid",
+  "short_title": "OEIS A006506 - Hard squares on the 40 × 40 grid",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Implicit transfer with Chinese remaindering and an addition-only sweep modulo 2^64",
+  "source": {
+    "authors": [
+      "N. J. A. Sloane",
+      "R. H. Hardin",
+      "Paul Zimmermann"
+    ],
+    "title": "Number of n X n binary matrices with no 2 adjacent 1's, or number of configurations of non-attacking princes on an n X n board, where a \"prince\" attacks the four adjacent (non-diagonal) squares. Also number of independent vertex sets in an n X n grid.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A006506, term 40",
+    "url": "https://oeis.org/A006506"
+  },
+  "summary": "The exact count has 286 digits. A recursive transfer on 267,914,296 legal rows determines it from 31 prime residues.",
+  "statement_markdown": "The number of subsets of a 40 × 40 grid containing no two horizontally or vertically adjacent cells, including the empty set, is 3266829399239105497973045961584412496703153805898024408588073766781485334542834396449882872084604840304325580926779409525443681962945544157178109524780040883579049292487939716703821349623638847355363826306433268940959970760948760656750577257317096255605511205158536448562517148471040922.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Disjoint row transfer",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Half-length transfer and dot product",
+      "evidence": "hs.cpp and hs40.txt"
+    },
+    {
+      "part": "Addition-only transfer",
+      "evidence": "hs_wrap.cpp and check40.txt"
+    },
+    {
+      "part": "Uniqueness of the 286-digit reconstruction from the bound and the 31 computed residues",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 286-digit reconstruction from the bound and the 31 computed residues",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "A separate 39-step transfer returns 18112655969664015258 modulo 2^64.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "SquareGrid.hardUnique"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "henon-period-37",
+  "field": "Dynamical systems",
+  "title": "Real cycles of least period 37 for the classical Hénon map",
+  "short_title": "Galias and Tucker - Real cycles of least period 37 for the classical Hénon map",
+  "status": "Proved",
+  "result_type": "Computer-assisted proof of completeness",
+  "proof_mode": "Dyadic interval subdivision and two directed-rounding Krawczyk searches",
+  "source": {
+    "authors": [
+      "Zbigniew Galias",
+      "Warwick Tucker"
+    ],
+    "title": "A systematic approach to find periodic sinks of the Hénon map close to the classical case",
+    "venue": "2014 International Symposium on Nonlinear Theory and its Applications, Luzern",
+    "location": "Table 1, period 37",
+    "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/314454024/314452279_oa.pdf#page=2"
+  },
+  "summary": "There are exactly 799,372 real cycles of least period 37. Exhaustive interval subdivision certifies the numerical count of Galias and Tucker over the entire plane.",
+  "statement_markdown": "For the classical Hénon map $H(x,y)=(1-7x^2/5+y,3x/10)$ on the real plane there are exactly 799,372 orbits of least period 37 up to cyclic shift. The iterate $H^{37}$ fixes 29,576,766 real points.",
+  "secondary_results": [
+    "The number of real fixed points of the 37th iterate is 29,576,766."
+  ],
+  "proof_parts": [
+    {
+      "part": "Compact whole-plane reduction and root test",
+      "evidence": "paper.pdf and README.md"
+    },
+    {
+      "part": "Integer interval enumeration",
+      "evidence": "dyadic.cpp"
+    },
+    {
+      "part": "Independent interval enclosures",
+      "evidence": "extrema.cpp, MAXIMUM.txt and MINIMUM.txt"
+    },
+    {
+      "part": "Integer compactness inequality, midpoint identity, divisors of 37 and orbit arithmetic",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Integer compactness inequality, midpoint identity, divisors of 37 and orbit arithmetic",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "All three searches return 799,372 strict representatives. The two constant vectors exhaust the remaining extremum comparisons.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Henon.compactBound",
+    "Henon.rowDifference",
+    "Henon.periods",
+    "Henon.census"
+  ]
+}

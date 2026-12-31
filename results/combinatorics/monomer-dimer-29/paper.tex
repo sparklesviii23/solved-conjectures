@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Monomer–dimer tilings of a 29 × 29 board},pdfsubject={OEIS A028420}}
+\title{Monomer–dimer tilings of a \(29\times29\) board}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/monomer-dimer-29}{OEIS A028420, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/monomer-dimer-29/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of monomer--dimer tilings of a labeled \(29\times29\) board is a 238-digit integer. Reflection across a diagonal reduces the enumeration to matchings of a single triangle. Inclusion--exclusion combines the two halves using a signed sum of squares. An independent scan by rows checks the result modulo two primes.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+A tiling covers every cell exactly once by single cells and by horizontal or vertical dominoes. Boundaries are free and the board is labeled. This is term 29 of \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A028/A028420.seq}{OEIS A028420, Henry, Ekhad and Finch}. The \href{https://oeis.org/A028420/b028420.txt}{table of square boards} reaches side 27. The separate \href{https://github.com/elder-plinius/V3R1T4S/pull/849}{side-28 calculation} and the \href{https://github.com/elder-plinius/V3R1T4S/pull/1038}{width-29 table through height 28} supply further comparisons.
+\section{Number of tilings}
+\begin{result}
+The number of coverings of a \(29\times29\) board by single cells and horizontal or vertical dominoes is
+\begin{center}\small\ttfamily
+931753126257326438690632767518090374425495513202028771717277\\
+992735934540301405111275363962831797431686659901849546655851\\
+023010907019336087925906833715006113025139044866666604390431\\
+3136805928545871543410161508484294047601543747251870400480
+\end{center}
+\end{result}
+
+The lines of the integer are consecutive blocks of decimal digits, read from top to bottom. The \file{count.txt}{one-line decimal value} accompanies the residue table.
+\newpage
+\section{Enumeration by a diagonal}
+\subsection{Gluing two triangles}
+A tiling is a matching of the grid graph, with unmatched cells occupied by monomers. Number rows and columns from zero. The diagonal \(D=\{(i,j):i+j=28\}\) splits the grid into two congruent closed triangles. Every edge belongs to exactly one triangle, and reflection in \(D\) fixes its vertices pointwise.
+
+Let \(f(A)\) count matchings of one triangle which meet exactly the vertices \(A\subseteq D\) on the diagonal. The halves can be glued if and only if their occupied diagonal sets are disjoint. Thus the count is
+\[
+ \sum_{A\cap B=\varnothing} f(A)f(B)
+ =\sum_{S\subseteq D}(-1)^{|S|}\left(\sum_{A\supseteq S}f(A)\right)^2 .
+\]
+Indeed, the coefficient contributed by an ordered pair on the right is \(\sum_{S\subseteq A\cap B}(-1)^{|S|}\).
+
+The coefficient vanishes unless \(A\cap B\) is empty. The reflection fixes the labels on \(D\), so both factors use the same function \(f\). The two triangles are distinguished by their position on the board.
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.46cm]
+\fill[black!7] (0,0)--(6,0)--(0,6)--cycle;
+\draw[gray!60] (0,0) grid[step=0.46cm] (6,6);
+\draw[very thick] (0,6) -- (6,0);
+\foreach \x in {0,...,6}{
+ \foreach \y in {0,...,6}{\fill (\x,\y) circle (.047);}
+ \fill (\x,{6-\x}) circle (.11);
+}
+\node at (3,-1.05) {\small Diagonal \(D\)};
+\begin{scope}[xshift=5.1cm,yshift=0.8cm]
+\foreach \x in {0,...,4}{
+  \draw[gray,thick] ({2*\x},0)--({2*\x+1},2)--({2*\x+2},0);
+  \fill ({2*\x+1},2) circle (.115);
+}
+\foreach \x in {0,...,5}{\draw[fill=white] ({2*\x},0) circle (.12);}
+\draw[very thick] (4,0)--(5,2)--(6,0);
+\node at (5,2.7) {\small old vertex};
+\node at (4,-.7) {\small left};
+\node at (6,-.7) {\small right};
+\node at (5,-2.8) {\small Successive diagonals};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\subsection{Local matching update}
+Start with a single corner and counts \((1,0)\). Add one diagonal at a time. Each old vertex has two children on the new diagonal. Its right child is the left child of its successor. At the current vertex let \(a\) be the occupancy of the left child, initially zero at the beginning of each diagonal, and \(b\) that of the old vertex. The right child is free. If \(b=1\), the output is \((a,0)\). Otherwise one may leave the vertex free, match it right, or match it left if \(a=0\). In the order \(00,01,10,11\) the update is
+\[
+ (x_0,x_1,x_2,x_3)\longmapsto (x_0+x_1,\ x_0,\ x_0+x_2+x_3,\ x_2).
+\]
+Each matching takes exactly one sequence of decisions. On the final diagonal, one pass for each bit adds its one entry to the corresponding zero entry. This produces the superset sums in the formula.
+
+The first child starts free, so the extension of a vector to a new diagonal adds a zero upper half. Induction over the successive vertices and layers accounts for all edges in the triangle. The final vector has \(2^{29}\) entries. For the superset sums, after a set of bits has been processed the value at a mask includes every extension in those bits. The last pass therefore yields \(\sum_{A\supseteq S}f(A)\) at each mask \(S\).
+
+\subsection{A bound for reconstruction}
+Color the board like a chessboard. For each of the 421 vertices in the larger color class, record one of five choices, either unmatched or one of four incident directions. Every edge has exactly one endpoint of this color. The records determine the matching, giving the bound \(5^{421}\). Its bit length is 978, whereas the product of the 33 primes used by \file{md.cpp}{\code{md.cpp}} has bit length 1,023.
+\newpage
+\section{Residues and verification}
+The following pairs give a prime \(p\) and the count modulo \(p\), read down each pair of columns. They are reproduced in \file{md29.txt}{\code{md29.txt}}.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+\(p\) & Residue & \(p\) & Residue & \(p\) & Residue\\
+\midrule
+2147483647 & 1047582141 & 2147483399 & 1491494599 & 2147483069 & 1171330090\\
+2147483629 & 141373670 & 2147483353 & 1395460321 & 2147483059 & 302926379\\
+2147483587 & 867502279 & 2147483323 & 935050661 & 2147483053 & 119164284\\
+2147483579 & 1161206911 & 2147483269 & 276711471 & 2147483033 & 317330746\\
+2147483563 & 364627564 & 2147483249 & 240977776 & 2147483029 & 524907350\\
+2147483549 & 1014551387 & 2147483237 & 357760316 & 2147482951 & 1979310061\\
+2147483543 & 685899544 & 2147483179 & 423149866 & 2147482949 & 1762785664\\
+2147483497 & 406017995 & 2147483171 & 3097334 & 2147482943 & 1635010761\\
+2147483489 & 1250395213 & 2147483137 & 1626859151 & 2147482937 & 713329276\\
+2147483477 & 71387603 & 2147483123 & 1307538057 & 2147482921 & 169061606\\
+2147483423 & 1606739945 & 2147483077 & 1012572214 & 2147482877 & 1626063334\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Integer reconstruction}
+Let \(r\) be the canonical residue modulo the current product \(M\), initially \(r=0\) and \(M=1\). On incorporating a pair \((p,a)\), replace
+\[
+  r\longleftarrow r+M\big((a-r)M^{-1}\bmod p\big),\qquad M\longleftarrow Mp .
+\]
+The two updates use the old value of \(M\). The new residue remains in \([0,Mp)\) for that old product, agrees with all previous residues and is congruent to \(a\) modulo \(p\). The final product exceeds the upper bound in Section 2. Thus two counts within the bound cannot have these same residues. The resulting integer is the one in Result 1.1.
+
+The \file{verify.py}{Python checker} proves primality by trial division and performs this reconstruction with unbounded integers. In the main transfer, individual residues are below \(2^{31}\). Each pairwise addition fits in 32 unsigned bits before reduction. Products of two residues fit in 64 bits, and any unreduced sum of fewer than \(2^{30}\) products fits in 128 bits.
+\subsection{Independent row scan}
+A second program, \file{rows.cpp}{\code{rows.cpp}}, scans the board one cell at a time. An occupied cell is forced. At a free cell the choices are a monomer, a domino to the right if available, or a domino downward if available. Only the empty boundary at the end contributes. The residues are \(1{,}047{,}582{,}141\) modulo \(2^{31}-1\) and \(782{,}758{,}219\) modulo \(1{,}000{,}000{,}007\). The latter prime lies outside the table.
+
+The \file{verify.sh}{\code{bash verify.sh}} replay recomputes the table, both check residues and the counts at sides 1 through 28 modulo \(2^{31}-1\). The \file{Proof.lean}{Lean file} independently verifies the decimal reconstruction and its uniqueness conditional on the computed residues and the stated bound. The transfers are checked by execution.
+\end{document}
