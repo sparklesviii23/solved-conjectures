@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The first losing position after 125 in divisor takeaway},pdfsubject={OEIS A393927}}
+\title{The first losing position after 125 in divisor takeaway}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/game-theory/divisor-takeaway}{OEIS A393927, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/game-theory/divisor-takeaway/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\mex}{mex}
+\begin{document}
+\maketitle
+\begin{abstract}
+In divisor takeaway a move removes a present integer and all its remaining divisors from a subset of \(\{2,\ldots,n\}\). The last move wins. The least losing starting maximum greater than \(125\) is \(130\). The Sprague--Grundy values for \(126\) through \(130\) are \(38,39,2,2,0\). A reduction to the lower half of the interval and a direct indexing of its upward closed sets give all 635 opening values. A separate recursion certifies winning moves at the first four starts.
+\end{abstract}
+\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+For \(n\ge2\), let \(I_n=\{2,\ldots,n\}\). From a position \(V\subseteq I_n\), a move at \(i\in V\) leaves \(V\setminus\{d\in V:d\mid i\}\). Zhao Hui Du's sequence \href{https://oeis.org/A393927}{A393927} lists the \(n\) for which the second player wins from \(I_n\). Its first ten entries are
+\[
+ 3,\ 7,\ 28,\ 34,\ 35,\ 66,\ 74,\ 84,\ 116,\ 125.
+\]
+The problem is to determine the eleventh entry.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+A surviving integer forces all its multiples to survive. The upper half is determined up to isolated moves. A second division at \(n/4\) leaves only isolated vertices and disjoint pairs outside the part attached to the smallest integers.
+\newpage
+
+\section{Reduction to the lower half}
+Let \(g(V)\) denote the least nonnegative integer absent from the values of the options of \(V\). In particular \(g(\varnothing)=0\). Every move reduces the number of remaining integers. Induction therefore gives the usual criterion that the player to move loses precisely when \(g(V)=0\).
+
+For independent games the value of their sum is the bitwise exclusive or, denoted by \(\oplus\), of the component values. Indeed, if their exclusive or is \(z\), changing any one component to an option changes \(z\). For any \(w<z\) choose a component with value \(v\) having a one in the highest bit where \(w\) differs from \(z\). The value \(v\oplus w\oplus z\) is less than \(v\), hence occurs as an option. Induction on the total size gives a move to \(w\).
+
+\subsection{The parity of the upper numbers}
+Fix \(b=\lfloor n/2\rfloor\) and partition a reachable position into \(S\subseteq[2,b]\) and \(U\subseteq[b+1,n]\). Put
+\[
+ D_i=\{d\in[2,b]:d\mid i\},\qquad
+ B(S)=\{i\in[b+1,n]:D_i\cap S\ne\varnothing\}.
+\]
+All intervals here consist of integers. Deleting a multiple of \(d\) deletes \(d\) as well. Thus the remaining set is upward closed under divisibility, and \(B(S)\subseteq U\). Any \(u\in U\setminus B(S)\) has neither a surviving proper divisor nor a larger multiple. Each such element is an independent game of value one.
+
+For a finite set \(X\) let \(p(X)=|X|\bmod 2\). Define
+\[
+ H(S)=g(S\cup B(S))\oplus p(B(S)).
+\]
+It follows that \(g(S\cup U)=H(S)\oplus p(U)\).
+
+\begin{proposition}\label{prop:rec}
+For \(p=p(B(S))\), the recurrence is
+\[
+ H(S)=p\oplus\mex\{ H(S\setminus D_i)\oplus p\oplus [i>b]: i\in S\cup B(S)\}.
+\]
+\end{proposition}
+\begin{proof}
+Start with \(S\cup B(S)\). A move at \(i\) deletes \(D_i\cap S\) and exactly \([i>b]\) upper numbers. Apply the formula for \(g\) with the resulting upper parity, take the least omitted value and undo the shift. Every listed move deletes at least one lower number, so \(H(\varnothing)=0\) starts the recursion.
+\end{proof}
+
+\subsection{Independent components}
+Join distinct lower numbers \(x,y\) if \(\operatorname{lcm}(x,y)\le n\). Numbers in different components neither divide one another nor have a common upper multiple. The sets of attached upper numbers are disjoint. Both \(g\) and the upper parity therefore combine by exclusive or across these components, and so does \(H\).
+\newpage
+
+\section{Direct indexing of the recurrence}
+Let \(c=\lfloor n/4\rfloor\). Write \(C=S\cap[2,c]\) for the core and \(T=S\cap[c+1,b]\) for the tail.
+
+\subsection{The matching on the tail}
+\begin{lemma}\label{lem:pair}
+Two different tail vertices \(x<y\) are adjacent exactly when \(3x=2y\le n\). These edges are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+A common multiple is larger than \(y\), since \(2x>b\ge y\). It is at most \(3x\), since \(4x>n\). The only possible coefficients are three for \(x\) and two for \(y\). Conversely that equality gives an edge. A smaller endpoint is at most \(n/3\), while a larger endpoint exceeds \(3n/8\). Each endpoint determines the other.
+\end{proof}
+A lone tail vertex \(x\) has \(r=\lfloor n/x\rfloor-1\) attached upper multiples. Selecting \(x\) or an upper multiple leaves \(r\) or \(r-1\) isolated moves, respectively. Its ordinary value is two, so its contribution to \(H\) is \(2\oplus(r\bmod 2)\). An isolated pair \(x,y\) has upper numbers \(2x\) and \(3x=2y\). Taking \(x,y,2x,3x\) gives values \(3,2,2,1\), respectively. The pair contributes zero. Thus one may combine the singleton contributions and toggle the low bit once per complete pair.
+
+\subsection{Blocks and addresses}
+For a fixed core \(C\), mark all tail vertices adjacent to \(C\), including every tail multiple forced by \(C\). Close the marks along the matching of Lemma~\ref{lem:pair} to obtain \(R(C)\). This can be done in one pass from smaller to larger endpoints. Any core neighbor of \(y=3x/2\) divides \(y\) or \(2y\), hence divides \(3x\) and is adjacent to \(x\). The unmarked surviving vertices are independent of the marked part. Their contribution is given above.
+
+To enumerate the cores, first choose the surviving numbers through \(\lfloor c/2\rfloor\) in upward closed order. Include their forced multiples. The remaining unforced numbers up to \(c\) can be selected independently. This gives a consecutive block for every core. Within its block retain \(T\cap R(C)\), omitting the forced bits from the address.
+
+Tail primes with a common value \(i=\lfloor n/p\rfloor\in\{2,3\}\) can be permuted along with their upper multiples. For the five maxima under study, their only other possible lower divisors in those multiples are 2 and 3. Thus only their surviving counts \(a_2,a_3\) matter. With \(d\) ordinary optional bits, compressed to \(z\), and \(m_2\) marked primes of the first type, the offset is
+\[
+ z+2^d\bigl(a_2+(m_2+1)a_3\bigr).
+\]
+A move either lowers the core index or leaves the core unchanged and removes at least one optional tail entry. Its address is strictly earlier. The implementation checks this inequality on every lookup.
+\newpage
+
+\section{Result and verification}
+\begin{proposition}
+The eleventh term of A393927 is \(130\).
+\end{proposition}
+\begin{proof}
+The program \file{indexed.cpp}{\code{indexed.cpp}} fills the blocks of Section 2 by Proposition~\ref{prop:rec}. The last address represents the full lower interval. Restoring upper parity gives \(g(I_n)=H([2,b])\oplus((n-b)\bmod 2)\). Upper primes omitted from the representative are isolated. An opening at such a prime changes only the low bit of the initial value.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+\(n\)& Cores & Table entries & \(g(I_n)\)& All winning openings\\
+\midrule
+126 & 1,759,872 & 179,828,387 & 38 & 27, 36, 45, 95, 105\\
+127 & 1,759,872 & 179,828,387 & 39 & 66, 81, 96\\
+128 & 2,360,640 & 187,882,403 & 2 & 37, 41, 105, 112\\
+129 & 2,360,640 & 188,802,617 & 2 & 37, 41, 43, 105, 112\\
+130 & 2,360,640 & 290,584,567 & 0 & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 129 options at \(130\) have values between 1 and 41. At each of the four preceding maxima an option of value zero exists. This proves both the loss and its minimality above \(125\).
+\end{proof}
+
+\subsection{Independent opening checks}
+A separate \file{openings.cpp}{recursive computation} evaluates the positions following \(36,96,112,112\) at the four intervening maxima. It splits the lower graph into connected components at every step and stores the full masks of nonsingleton components. The four searches visit \(33\,971\), \(16\,875\), \(748\,158\) and \(884\,670\) such masks, respectively. Each returns zero. This check uses the parity reduction and requires neither the block indexing nor the prime permutations.
+
+\subsection{Reproduction}
+Run \code{bash verify.sh} with Elan, Python 3 and a C++17 compiler supporting unsigned 128-bit integers. The \file{verify.py}{Python checker} compares every opening for \(8\le n\le24\) with direct recursion on the original sets. It recomputes all 635 opening values for \(126\le n\le130\), checks the minimum excluded value at each start, and compares with the \file{values.txt}{stored table}.
+
+The Lean proofs in \file{Proof.lean}{\code{Proof.lean}} establish the common-multiple implication in Lemma~\ref{lem:pair} and the rule for testing a parity-shifted option set. The numerical result uses the C++ enumeration.
+
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent Zhao Hui Du, \href{https://oeis.org/A393927}{OEIS A393927}, March 2026. The \href{https://github.com/oeis/oeisdata/blob/49c4e1efc854328d3fa5704218cf8a50cf9d97fa/seq/A393/A393927.seq}{archived entry} records ten terms.
+
+\medskip\noindent \file{openings.md}{Opening checks} · \file{values.txt}{Option values} · \file{verify.sh}{Replay script} · \file{verification.txt}{Verification log}
+\end{document}

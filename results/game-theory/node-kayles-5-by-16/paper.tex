@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Node Kayles on the 5 by 16 grid},pdfsubject={Conjecture C, the 5 by 16 instance}}
+\title{Node Kayles on the \(5\times16\) grid}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/game-theory/node-kayles-5-by-16}{Node Kayles, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/game-theory/node-kayles-5-by-16/#1}{#2}}
+\newcommand{\source}{\href{https://github.com/yuzhouren2000/nodekayles/blob/b8e1253a32176108157d4261ca2b5983e45a80eb/RESULTS.md\#L220-L237}{Conjecture C}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\mex}{mex}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Sprague--Grundy value of the \(5\times16\) rectangular grid in normal-play Node Kayles is zero. The second player therefore has a winning strategy. A finite certificate proves the result by checking inequalities for every first move and exact values for selected replies. Reflections reduce the opening table to 24 representatives. A separate C++ program verifies the certificate. The abstract inference rules are formalized in Lean.
+\end{abstract}
+\tableofcontents
+
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Players alternate choosing a remaining vertex and deleting it together with its remaining orthogonal neighbors. The player without a move loses. Brown et al.\ prove that the second player wins on every even-by-even grid and on every grid with a side of length four. Here the side lengths have opposite parity and both exceed four.
+
+\source\ predicts a zero value whenever both dimensions are at least four and one is divisible by four. Only the \(5\times16\) instance is considered here.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+To prove a zero value it suffices to exclude zero at every option. Each exclusion requires just one legal reply of value zero. When a move disconnects the grid, exact values for all but one component transfer the remaining question to that component.
+\newpage
+
+\section{Game values and local proofs}
+Write \(B=\{1,\ldots,5\}\times\{1,\ldots,16\}\). A position is a subset \(S\subseteq B\), with two cells adjacent when their Manhattan distance is one. For \(v\in S\) let
+\[
+ S_v=\{u\in S:\|u-v\|_1>1\},\qquad
+ G(S)=\mex\{G(S_v):v\in S\}.
+\]
+Here \(\mex\) denotes the least nonnegative integer absent from a set. Every move decreases the size of the position, so this recursion defines \(G\) uniquely. In particular \(G(\varnothing)=0\), and a singleton has value one. A position has value zero precisely when every move leads to a nonzero value. Every position with positive value has a move to zero. Induction on \(|S|\) identifies zero with a loss for the player to move.
+
+\subsection{Disconnected positions}
+Let \(\oplus\) denote bitwise exclusive or.
+\begin{lemma}\label{lem:xor}
+If \(C_1,\ldots,C_k\) are the connected components of \(S\), then
+\[
+ G(S)=G(C_1)\oplus\cdots\oplus G(C_k).
+\]
+\end{lemma}
+\begin{proof}
+More generally take any partition into parts with no edges between them. Induct on the total number of vertices, with the empty sum equal to zero. Put \(g_i=G(C_i)\) and \(x=\bigoplus_i g_i\). A move changes one part to an option of different value. By the induction hypothesis the resulting total differs from \(x\).
+
+For \(y<x\), the highest bit on which \(x\) and \(y\) differ is set in \(x\). Some \(g_i\) has that bit set. The integer \(g'_i=g_i\oplus x\oplus y\) is smaller than \(g_i\), as higher bits agree and that bit becomes zero. The definition of \(\mex\) gives a move in part \(i\) to \(g'_i\). By induction the resulting total is \(y\). Thus every value below \(x\) occurs and \(x\) itself is absent.
+\end{proof}
+
+\subsection{Equality and inequality}
+Write \(E(S,t)\) for \(G(S)=t\) and \(D(S,t)\) for \(G(S)\ne t\). For a connected position the following alternatives suffice.
+\begin{align*}
+ E(S,t)&\iff
+ \bigl(\forall v\in S,\ D(S_v,t)\bigr)
+ \ \land\ \bigl(\forall j<t,\ \exists v\in S,\ E(S_v,j)\bigr),\\
+ D(S,t)&\iff
+ \bigl(\exists v\in S,\ E(S_v,t)\bigr)
+ \ \lor\ \bigl(\exists j<t,\ \forall v\in S,\ D(S_v,j)\bigr).
+\end{align*}
+The indices \(j,t\) are nonnegative integers. The first line is the definition of \(\mex\) and the second is its negation. In particular the second alternative for \(D(S,0)\) is impossible. On a connected board with at least two cells, a proof of \(D(S,0)\) must exhibit a move to zero.
+
+For a disconnected position, choose a component \(C_i\) and put \(u=\bigoplus_{j\ne i}G(C_j)\). Lemma~\ref{lem:xor} changes \(E(S,t)\) into \(E(C_i,t\oplus u)\) and \(D(S,t)\) into \(D(C_i,t\oplus u)\). Both reductions use the same cancellation identity.
+\newpage
+
+\section{The certificate}
+The root request is \(E(B,0)\). The verifier reconstructs each child position from the current board and the rule being checked. Only choices of witnesses, component indices and auxiliary values require bytes.
+
+\subsection{Order and encoding}
+Cell \((r,c)\) has identifier \(16(r-1)+c-1\), between 0 and 79. Its bit in the occupancy mask has this number, counting from the least significant bit. All quantified moves are traversed in increasing identifier order. Components are ordered by their least identifier. The following instructions are recursive, so a subproof is read immediately when requested.
+
+\begin{enumerate}
+\item On an empty or singleton position, evaluate the requested comparison directly. This uses no bytes.
+\item On \(k>1\) components, read one byte \(i\) with \(0\le i<k\), indexing from zero. For every other component in order, read a byte \(g\), check its value is \(g\) by an equality subproof, and replace \(t\) by \(t\oplus g\). Check the original comparison on component \(i\) with the resulting target.
+\item On a connected position with at least two cells, reuse the request if it has already been proved. Otherwise proceed by the type of comparison.
+\begin{itemize}
+\item For \(E(S,t)\), check \(D(S_v,t)\) at every move. Then for each \(j=0,\ldots,t-1\) read a one-byte legal move identifier \(v\) and check \(E(S_v,j)\).
+\item For \(D(S,t)\), read a byte \(b\). If \(b<80\), require it to identify a legal move \(v\) and check \(E(S_v,t)\). Otherwise set \(j=b-80\), require \(j<t\), and check \(D(S_v,j)\) at every move.
+\end{itemize}
+Record a request only after every required subproof has succeeded.
+\end{enumerate}
+
+\subsection{Symmetry and soundness}
+Each board is an 80-bit occupancy mask. In each of the four orientations obtained by independently reversing rows and columns, translate the occupied set until its minimum row and column indices both equal one. The least resulting mask represents the shape. Translation and reflection preserve adjacency, so equal shapes have isomorphic move trees and equal values. The stored key consists of the entire shape, the target and the comparison sign. Hash collisions are resolved by comparing the full keys. The verifier retains the original coordinates for all moves.
+
+\begin{proposition}\label{prop:check}
+Every accepted request states a true comparison.
+\end{proposition}
+\begin{proof}
+Induct in order of completion of requests. The base cases use the explicit values. Previously stored requests are valid by the induction hypothesis and symmetry. A split is valid by Lemma~\ref{lem:xor} and cancellation. The two remaining cases are the equivalences in Section~1.2, with each existential witness checked for legality. Every descent removes at least one cell. The verifier rejects missing bytes, illegal indices, false base cases and bytes remaining after the root completes.
+\end{proof}
+\newpage
+\section{The \texorpdfstring{\(5\times16\)}{5 by 16} result}
+\begin{proposition}
+The full \(5\times16\) grid has Sprague--Grundy value zero in normal-play Node Kayles. The second player can force a win.
+\end{proposition}
+\begin{proof}
+The verifier accepts the certificate for \(E(B,0)\) and consumes the entire stream. The search in \file{generate.cpp}{\code{generate.cpp}} visited \(155{,}160{,}870\) connected shapes and made \(2{,}772{,}002{,}544\) move probes. The separate verifier \file{check.cpp}{\code{check.cpp}} records the following counts. Only distinct stored requests for connected positions with at least two cells enter the first two columns.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Equalities & Inequalities & Certificate bytes\\
+\midrule
+2,176,681 & 23,627,947 & 481,388,011\\
+\bottomrule
+\end{tabular}
+\end{center}
+Proposition~\ref{prop:check} gives \(G(B)=0\), which is the claimed outcome.
+\end{proof}
+
+\subsection{Replies to all first moves}
+Row and column reflections reduce the 80 openings to \(3\cdot8=24\) representatives. For an opening \((r,c)\), the entry in row \(r\) and column \(c\) is a reply \((r',c')\) that leaves value zero. For any other opening, apply the same reflection to both moves.
+\begin{center}
+\begin{tabular}{@{}c*{8}{c}@{}}
+\toprule
+\(r\backslash c\) & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+1 & \((2,8)\) & \((5,7)\) & \((2,11)\) & \((3,10)\) & \((5,6)\) & \((5,5)\) & \((3,1)\) & \((2,6)\)\\
+2 & \((2,9)\) & \((3,7)\) & \((4,9)\) & \((2,10)\) & \((3,10)\) & \((1,8)\) & \((2,13)\) & \((1,1)\)\\
+3 & \((1,7)\) & \((3,8)\) & \((2,8)\) & \((3,10)\) & \((3,8)\) & \((2,11)\) & \((1,13)\) & \((1,7)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier extracts the replies after the proof completes. Each listed reply is legal, and the certified component values after the reply have bitwise sum zero under \(\oplus\). Subsequent play follows the same rule of returning to zero after each opponent move.
+
+\subsection{Reproduction and formal scope}
+Run \code{bash verify.sh} with Python~3, a C++17 compiler supporting unsigned 128-bit integers, and Elan. The command checks the recorded proof and runs Lean. The option \code{--rebuild} also regenerates the certificate and compares it with the original.
+
+In \file{Proof.lean}{\code{Proof.lean}}, \code{Kayles.cancel} proves exclusive-or cancellation and \code{Kayles.sound} proves the abstract comparison rules from the two defining properties of \(\mex\), given the component and symmetry identities. Board operations and the finite traversal are checked in C++.
+
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent S. Brown, S. Daugherty, E. Fiorini, B. Maldonado, D. Manzano-Ruiz, S. Rainville, R. Waechter and T. W. H. Wong, \href{https://cs.uwaterloo.ca/journals/JIS/VOL23/Wong/wong24.pdf\#page=13}{\emph{Nimber Sequences of Node-Kayles Games}}, Journal of Integer Sequences \textbf{23} (2020), Article 20.3.5, Theorems 5 and 6.
+
+\medskip\noindent \code{yuzhouren2000/nodekayles}, \source, \code{RESULTS.md}, N6, revision \code{b8e1253}.
+
+\medskip\noindent \file{verify.sh}{Replay script} · \file{verification.txt}{Verification log} · \file{paper.tex}{LaTeX source}
+\end{document}

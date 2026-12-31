@@ -1,0 +1,32 @@
+{
+  "slug": "divisor-takeaway",
+  "field": "Game theory",
+  "title": "The first losing position after 125 in divisor takeaway",
+  "short_title": "OEIS A393927 - Divisor takeaway after 125",
+  "status": "Proved",
+  "result_type": "Exact computation of the next term",
+  "proof_mode": "Exhaustion with separate opening checks and supporting Lean lemmas",
+  "source": {
+    "authors": ["Zhao Hui Du"],
+    "title": "P-positions for removal of a number and all its divisors",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A393927, term 11",
+    "url": "https://oeis.org/A393927"
+  },
+  "summary": "The least starting maximum above 125 at which the second player wins is 130.",
+  "statement_markdown": "With initial set $[2,n]$ and normal play, the values at 126 through 130 are 38, 39, 2, 2 and 0, respectively.",
+  "secondary_results": ["All 635 opening values at 126 through 130."],
+  "proof_parts": [
+    {"part": "Full game values", "evidence": "Direct indexing in indexed.cpp and comparison with values.txt"},
+    {"part": "Minimality", "evidence": "Four zero-valued options independently checked by openings.cpp"}
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Common multiples in the tail and parity-shifted mex",
+  "lean_modules": ["Proof.lean"],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "verified_date": "2026-12-31",
+  "check_summary": "All 129 options at 130 have positive value. Four explicit openings certify the preceding wins. Direct small-game recursion agrees for every opening at maxima 8 through 24.",
+  "review_status": "No external review",
+  "lean_theorems": ["Takeaway.tail_edge", "Takeaway.shift"]
+}

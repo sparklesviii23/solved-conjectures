@@ -1,0 +1,33 @@
+{
+  "slug": "maze-twelve-cells",
+  "field": "Cellular automata",
+  "title": "Strict still lifes with twelve cells in Maze",
+  "short_title": "OEIS A175002 - Maze still lifes with twelve cells",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Exhaustion argument and two exact enumerations with a Lean extension lemma",
+  "source": {
+    "authors": ["Christian Schroeder"],
+    "title": "Number of stable n-celled patterns in the Maze (B3/S12345) cellular automaton",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A175002, term 12",
+    "url": "https://oeis.org/A175002"
+  },
+  "summary": "There are 40,747 strict twelve-cell still lifes up to translation, rotation and reflection.",
+  "statement_markdown": "For Maze B3/S12345 on the infinite square grid, the number of strict still lifes with twelve live cells, up to translation and the eight symmetries of a square, is $40{,}747$. Strictness uses partitions of whole eight-connected islands.",
+  "secondary_results": ["There are 323,084 classes under translations alone."],
+  "proof_parts": [
+    {"part": "Extension of stable subsets", "evidence": "Paper and Lean"},
+    {"part": "Exhaustive enumeration", "evidence": "layer.cpp and maze.cpp, checked against patterns.txt"},
+    {"part": "Verification of individual entries and equality of catalogues", "evidence": "verify.py"}
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Extension lemma for a stable prefix and a symmetric neighborhood relation",
+  "lean_modules": ["Proof.lean"],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "verified_date": "2026-12-31",
+  "check_summary": "Both exhaustive searches agree through twelve live cells. The Python checker verifies each orbit representative.",
+  "review_status": "No external review",
+  "lean_theorems": ["Maze.extension"]
+}

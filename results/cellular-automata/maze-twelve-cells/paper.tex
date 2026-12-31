@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Strict still lifes with twelve cells in Maze},pdfsubject={OEIS A175002}}
+\title{Strict still lifes with twelve cells in Maze}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/cellular-automata/maze-twelve-cells}{OEIS A175002, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/cellular-automata/maze-twelve-cells/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+There are \(40\,747\) strict still lifes with twelve live cells in the Maze cellular automaton, up to translation, rotation and reflection. With only translations identified, the count is \(323\,084\). A local extension lemma reduces the enumeration to a finite search starting from one cell. Two implementations give the same catalogue. A separate check verifies stability, strictness and the symmetry class of every representative.
+\end{abstract}
+\tableofcontents
+
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Let \(N(p)=\{q\in\mathbb Z^2:\|q-p\|_\infty=1\}\) and \(d_S(p)=|N(p)\cap S|\). Under the rule \code{B3/S12345}, a finite nonempty set \(S\) of live cells is a still life precisely when
+\[
+  1\le d_S(p)\le5\quad(p\in S),\qquad d_S(p)\ne3\quad(p\notin S).
+\]
+An \emph{island} is a connected component for this eight-neighbor relation. Following the enumeration convention of Cruz Cabrera for A175002, a still life is \emph{strict} if there is no partition of its islands into two or more nonempty groups whose unions are all still lifes. Each island must stay intact. For example, a solid \(2\times2\) square counts as one strict still life even though its two rows are stable separately.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+When a strict extension adds no neighbor of a stable pattern, removing that pattern must cause a birth. The three cells responsible can be inserted together.
+\newpage
+
+\section{Exhaustion by local extensions}
+Write \(\partial S=(\bigcup_{p\in S}N(p))\setminus S\) for the exterior boundary of a finite set.
+
+\begin{lemma}\label{lem:extension}
+Suppose \(\varnothing\ne S\subsetneq A\), where \(A\) is a strict still life. If \(S\) is stable, either \(A\setminus S\) meets \(\partial S\) or some \(q\in\partial S\) has three neighbors in \(A\setminus(S\cup\partial S)\).
+\end{lemma}
+\begin{proof}
+Put \(T=A\setminus S\). If \(T\cap\partial S=\varnothing\), both \(S\) and \(T\) are unions of islands of \(A\). Since \(S\) is stable and \(A\) is strict, \(T\) is unstable. Every live cell in \(T\) has the same live neighbors in \(T\) as in \(A\). Thus some \(q\notin T\) has \(d_T(q)=3\). The separation excludes \(q\in S\). Stability of \(A\) then forces \(d_A(q)>3\), so \(q\in\partial S\).
+\end{proof}
+
+\subsection{The branching rule}
+Start with one live cell. Record a strict still life whenever one occurs. Stop each branch at population twelve. At a smaller population apply the first applicable rule.
+\begin{enumerate}
+\item If any live cell has more than five neighbors, discard the state. Further insertions cannot decrease this count.
+\item If there is a dead cell with three neighbors or an isolated live cell, choose one such site \(q\). Try each empty neighbor of \(q\) as a single addition. If \(q\) is dead, also try \(q\) itself. Without any of these additions the violation persists.
+\item Otherwise \(S\) is stable. Try each site of \(\partial S\) separately. For each \(q\in\partial S\), also try every three-element subset of \(N(q)\setminus(S\cup\partial S)\) as one addition, provided the resulting size is at most twelve.
+\end{enumerate}
+The last rule applies even when \(S\) itself has a stable partition. By Lemma~\ref{lem:extension} and the second rule, whenever a partial set lies in a strict target, at least one child still lies in that target. The population increases strictly. Induction therefore reaches every strict target of size at most twelve. Each insertion is within distance two of the old set. Consequently each side of the bounding rectangle of a state of size \(m\) is at most \(2m-1\), hence at most \(23\).
+
+\subsection{Testing strictness}
+Each island contains at least two cells because every live cell needs a neighbor. Thus there are at most six islands. For any union of whole islands, retained live cells keep their neighbor counts and discarded live cells have no retained neighbors. Only a site dead in the full pattern with at least four live neighbors can acquire exactly three upon restriction. Testing these sites in each block of every nontrivial island partition decides strictness.
+
+\paragraph{Example.}
+The following twelve cells form five islands, labeled by letters. A dot denotes an empty cell.
+\[
+ \begin{array}{ccccccccc}
+ A&A&\cdot&C&C&\cdot&B&B&\cdot\\
+ A&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&B\\
+ \cdot&\cdot&D&D&\cdot&E&E&\cdot&\cdot
+ \end{array}
+\]
+Number columns from one. In any stable block containing \(A\), the second cell of the middle row forces \(D\). The third then forces \(C\), the fifth forces \(E\), and the sixth forces \(B\). Each omission would leave exactly three neighbors. Thus a single block is forced.
+
+\newpage
+\section{Enumeration and verification}
+\subsection{Two search orders}
+The breadth-first search in \file{layer.cpp}{\code{layer.cpp}} identifies equivalent states at every population. For each signed permutation of the two axes, subtract the minimum row and column separately. The least sorted list of live coordinate pairs is the key. Hash collisions are resolved by full equality. A symmetry carrying a partial set to its key carries each completion along with it, so keeping a single representative preserves coverage. The search tests all island partitions by assigning each successive island to an existing block or to a new one.
+
+The depth-first search in \file{maze.cpp}{\code{maze.cpp}} fixes the first live cell in row-major order and forbids earlier sites. At an unstable state it chooses a violation with the fewest available repairs. At a stable state it lists adjacent additions first. For each boundary site, if \(m\ge3\) eligible exterior neighbors remain unlisted, the first \(m-2\) suffice to meet every remaining triple. Branching on the first listed site present in the target excludes preceding sites from that branch. The branches are disjoint and cover every strict completion. Here the partition test uses a recurrence on island subsets. Starting with the empty subset, adjoin any disjoint nonempty stable block smaller than the full island set. The full set is reachable exactly for a decomposable pattern.
+
+\subsection{The count}
+The first search generates \(3\,412\,383\) candidate insertions reaching population twelve. After testing stability and merging equivalent states, \(41\,547\) remain. Of these, \(800\) have a stable partition. The two searches agree on every retained orbit. The table gives the counts by number of islands.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Islands & 1 & 2 & 3 & 4 & 5 & 6 & Total\\
+\midrule
+Translations only & 135,416 & 133,992 & 47,516 & 5,960 & 200 & 0 & 323,084\\
+Translations and \(D_4\) & 17,116 & 16,836 & 6,006 & 760 & 29 & 0 & 40,747\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are \(22\), \(690\) and \(40\,035\) orbits of sizes \(2\), \(4\) and \(8\), respectively. These give
+\[
+ 22+690+40\,035=40\,747,\qquad
+ 2\cdot22+4\cdot690+8\cdot40\,035=323\,084.
+\]
+The second total also follows directly from the depth-first enumeration before symmetry reduction.
+
+\subsection{Reproduction}
+Run \code{bash verify.sh} with Elan, a C++17 compiler and Python 3. The Lean theorem \file{Proof.lean}{\code{Maze.extension}} proves Lemma~\ref{lem:extension} for a symmetric neighbor relation. The counts come from the C++ searches. Both searches recover the A175002 counts through eleven cells. The checker \file{verify.py}{\code{verify.py}} independently tests one generation, all island partitions and the eight symmetries for every catalogue entry. It also compares the two catalogues after normalization.
+
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent C. Schroeder, \href{https://oeis.org/A175002}{OEIS A175002}, Maze still lifes. The \href{https://github.com/oeis/oeisdata/blob/main/seq/A175/A175002.seq}{sequence entry} credits J. Cruz Cabrera for the counts at populations ten and eleven.
+
+\medskip\noindent J. Cruz Cabrera, \href{https://github.com/joelcanary/still-lifes-move-highlife-2x2/tree/7f22aef99c6c8716f07b2af5f8e02b9110789ee1}{\emph{Strict still lifes in Move, HighLife, 2x2 and Maze}}, in particular the \href{https://github.com/joelcanary/still-lifes-move-highlife-2x2/blob/7f22aef99c6c8716f07b2af5f8e02b9110789ee1/src/stilllife.c}{island convention}.
+
+\medskip\noindent \file{patterns.txt}{Catalogue} · \file{verify.sh}{Replay script} · \file{verification.txt}{Verification log}
+\end{document}
