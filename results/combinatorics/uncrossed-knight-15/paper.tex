@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={The longest uncrossed knight path on the 15 by 15 board},pdfsubject={OEIS A003192, term 15}}
+\title{The longest uncrossed knight path on the \(15\times15\) board}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/uncrossed-knight-15}{OEIS A003192, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/uncrossed-knight-15/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The longest simple open knight path on the \(15\times15\) board with no crossing moves has length \(158\). Robin Merson's construction gives the lower bound. For the upper bound, two perpendicular cuts divide the board into four squares of \(7\times7\) unit cells. Endpoint counts force two adjacent halves to have high scores. Cell and strip enumerations agree on all \(362{,}267\) retained quarter configurations. Five assemblies survive the local constraints and the first cycle test at length \(159\). Each has a cycle separate from the open path.
+\end{abstract}
+\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+The board is \(V=\{0,\ldots,14\}^2\). A path of length \(m\) is a sequence of \(m+1\) distinct points in \(V\) with successive absolute coordinate differences \(1,2\) in either order. Join successive points by straight segments. Nonconsecutive segments must be disjoint. The endpoints need not be a knight's move apart.
+
+\begin{result}\label{main}
+The maximum length is \(158\). In the notation of \href{https://oeis.org/A003192}{OEIS A003192}, \(a(15)=158\).
+\end{result}
+
+L. D. Yarbrough studied open and closed paths in \emph{Journal of Recreational Mathematics} 1 (3), 140--142. The \href{https://github.com/oeis/oeisdata/blob/dd7c14a1e21389ed337666e390d3288dfe58134a/seq/A003/A003192.seq}{archived sequence} records Jeff Sponaugle's optimality calculations through side \(14\), using Derek Kisman's midpoint observation. The construction for side \(15\) was known. The question here is whether a longer path exists.
+\newpage
+\section{Construction and local configurations}
+\subsection{The lower bound}
+The following path is transcribed from Robin Merson's 1990 construction, reproduced by \href{https://mayhematics.com/t/2nb.htm}{George Jelliss}. The file \file{path.txt}{\code{path.txt}} gives the points in order, measured from the upper left. Direct enumeration gives 159 distinct points and 158 legal moves. The integer determinant test confirms disjointness for all \(\binom{158}{2}-157=12{,}246\) nonconsecutive pairs. For parallel lines the test includes collinearity and interval overlap.
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=-4.8mm]
+\draw[gray!18,line width=.3pt] (0,0) grid[step=1] (14,14);
+\foreach \x in {0,...,14} \foreach \y in {0,...,14} \fill[black!28] (\x,\y) circle (.55pt);
+\draw[black,line join=round,line width=.76pt]
+(7,12)--(5,13)--(6,11)--(4,12)--(5,10)--(3,11)--(1,12)--(2,10)--
+(0,11)--(1,13)--(3,14)--(2,12)--(4,11)--(3,13)--(5,12)--(4,14)--
+(6,13)--(8,14)--(9,12)--(7,13)--(8,11)--(6,12)--(7,10)--(5,11)--
+(6,9)--(4,10)--(2,11)--(3,9)--(1,10)--(0,8)--(2,9)--(4,8)--
+(3,10)--(5,9)--(7,8)--(6,10)--(8,9)--(7,11)--(9,10)--(8,12)--
+(10,11)--(9,13)--(11,12)--(10,14)--(12,13)--(14,14)--(13,12)--(11,13)--
+(12,11)--(10,12)--(11,10)--(9,11)--(10,9)--(8,10)--(9,8)--(7,9)--
+(8,7)--(6,8)--(4,9)--(5,7)--(3,8)--(4,6)--(2,7)--(3,5)--
+(1,6)--(2,8)--(0,7)--(1,5)--(0,3)--(2,2)--(1,4)--(3,3)--
+(2,5)--(4,4)--(3,6)--(5,5)--(4,7)--(6,6)--(5,8)--(7,7)--
+(9,6)--(8,8)--(10,7)--(9,9)--(11,8)--(10,10)--(12,9)--(11,11)--
+(13,10)--(12,12)--(14,11)--(13,9)--(14,7)--(12,6)--(13,8)--(11,9)--
+(12,7)--(10,8)--(11,6)--(9,7)--(10,5)--(8,6)--(6,7)--(7,5)--
+(5,6)--(6,4)--(4,5)--(5,3)--(3,4)--(4,2)--(2,3)--(3,1)--
+(1,2)--(0,0)--(2,1)--(4,0)--(3,2)--(5,1)--(4,3)--(6,2)--
+(5,4)--(7,3)--(6,5)--(8,4)--(7,6)--(9,5)--(11,4)--(10,6)--
+(12,5)--(14,6)--(13,4)--(11,5)--(12,3)--(10,4)--(8,5)--(9,3)--
+(7,4)--(8,2)--(6,3)--(7,1)--(5,2)--(6,0)--(8,1)--(10,0)--
+(9,2)--(11,1)--(10,3)--(12,2)--(11,0)--(13,1)--(14,3)--(12,4)--
+(13,2)--(11,3)--(9,4)--(10,2)--(8,3)--(9,1)--(7,2);
+\fill (7,12) circle (2pt);
+\fill (7,2) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\subsection{A cell has seventeen possible states}
+A move splits at the midpoint of a unit grid edge. Its two halves lie in adjacent unit cells. The two halves must meet at that midpoint, and their corners must project to opposite ends of the edge. This condition makes the two halves collinear and recovers a knight move. A second move through the same midpoint would intersect the first.
+
+Name the four corners \(a,b,c,d\) in order from the lower left, starting along the bottom. Write \(L,R,T,B\) for the left, right, top and bottom edge midpoints. The eight possible half-moves in one cell, in order, are
+\[
+ aR,\quad aT,\quad bL,\quad bT,\quad cL,\quad cB,\quad dR,\quad dB.
+\]
+Two may coexist if they share a corner or have disjoint segments. Numbering the list from one, the admissible pairs are
+\[
+ (1,2),\ (1,5),\ (2,6),\ (3,4),\ (3,7),\ (4,8),\ (5,6),\ (7,8).
+\]
+This list follows by testing the 28 pairs. It has no triangle, so the empty cell, eight singletons and eight pairs exhaust the possibilities. The checker enumerates all 256 subsets independently. Distinct cells have disjoint interiors. The midpoint rule and vertex degree constraints therefore account for every possible intersection between cells.
+\newpage
+\section{Two halves with large scores}
+Cut along \(x=7\) and \(y=7\), obtaining four squares of \(7\times7\) unit cells. Each half-move belongs to a unique quarter. Call the two inner sides of a quarter its seams. Each seam includes its outermost vertex. The common center of the board is counted separately.
+
+For a quarter \(Q\), let \(w_Q\) count its half-moves and \(e_Q\) the degree-one vertices off its two seams. This includes endpoints on the exterior sides. Put
+\[
+ s_Q=w_Q-e_Q.
+\]
+Write \(p_{QR}\) for the number of degree-one vertices on the shared seam of adjacent quarters \(Q,R\), excluding the center. All degrees at a shared vertex are added before testing for degree one. The center contributes \(z\in\{0,1\}\) endpoints.
+
+\begin{lemma}\label{heavy}
+After reflections, any path of \(m\) moves has quarters arranged as
+\[
+\begin{matrix} B&C\\ A&D\end{matrix}
+\qquad\text{with}\qquad
+s_A+s_B-p_{AB}\ge m-1,\qquad
+s_A+s_D-p_{AD}\ge m-1.
+\]
+\end{lemma}
+\begin{proof}
+Exactly two endpoints give
+\[
+ \sum_Q s_Q=2m-2+p_{AB}+p_{AD}+p_{BC}+p_{DC}+z.
+\]
+Subtracting the endpoint counts along the seams inside the left and right halves gives a sum of at least \(2m-2\). One half contributes at least \(m-1\). The same holds for the top and bottom halves. Reflect so that the two selected halves meet in \(A\).
+\end{proof}
+
+\subsection{One seam at a time}
+The record of a seam contains seven vertex degrees alternating with seven midpoint flags, in order from the outer boundary to the center. A flag is zero for an unused midpoint. Otherwise it is 1 or 2 according as the originating corner projects to the outer or inner end of the edge. For a prescribed record \(u\) and budgets \(r,h\), let \(F(u,r,h)\) bound the score \(s_R-p_{QR}\) of the quarter across it. Allow \(e_R+p_{QR}\le r\) and central degree at most \(h\) in \(R\). Leave its other seam free. Cycles are allowed in this bound.
+
+Build the table from the maximum \(w_R-e_R\) at each output record, central degree and exact \(e_R\). Replace each midpoint flag by its required mate under \(0\mapsto0,\ 1\leftrightarrow2\). At each vertex the transition table is
+\[
+\begin{array}{c|c|c}
+\text{incoming degree}&\text{opposite degree, cost zero}&
+\text{opposite degree, cost one}\\ \hline
+0&0,2&1\\
+1&1&0\\
+2&0&\text{none}
+\end{array}
+\]
+A cost of one spends one endpoint and subtracts one from the score. Maximizing over the choices one digit at a time is exact by induction on the processed digits. Maximize over the permitted budgets at the end. The implementation uses zero as a lower floor for absent or negative scores, which only enlarges the bound.
+\newpage
+\section{Exhaustion at 159 moves}
+\subsection{Enumerating one quarter}
+Use local coordinates with the exterior corner at \((0,0)\), and let \(X,Y\) be the seam records on \(x=7,y=7\). Write \(c\) for the degree at \((7,7)\). The cell search in \file{search.cpp}{\code{search.cpp}} processes rows from \(y=0\) to \(6\), each from left to right. At a row boundary its state consists of eight degrees alternating with seven midpoint flags on the cut, together with the number of finished endpoints. Initially these entries are zero.
+
+Within a row the processed portion of the cut is one unit higher. Keep the extra degree contribution and midpoint flag on the intervening vertical edge. At the next cell, match the left and bottom flags and add the four degree contributions. The lower left vertex is now finished. Reject degree above two or more than two finished endpoints. Emit the right and top flags. At the row end the right side is free, so its vertex and flag data can be dropped after the degree test. They are recovered from the cells on replay.
+
+Every locally valid filling follows one such sequence of transitions. Conversely, each sequence satisfies all constraints at every finished vertex and edge. Store the maximum accumulated weight at each state and \emph{all} incoming transitions. In reverse enumeration a branch is dropped only when the accumulated suffix plus the prefix maximum cannot attain the required score.
+
+\subsection{Selecting and joining quarters}
+For \(m=159\), retain as candidates all quarters satisfying
+\[
+ s_Q+F(Y_Q,2-e_Q,2-c_Q)\ \ge\ 158.
+\]
+By Lemma~\ref{heavy}, each of \(A,B,D\) passes this test when oriented with the selected join on its \(Y\) side. In particular transpose \(D\) before placing it, and require the bound on both sides of \(A\). Reject a quarter containing a cycle or a component joining two finished endpoints. Such a component cannot attach to the rest of the path. A single quarter has at most 98 half-moves.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(e_Q\)&Maximum \(w_Q\)&Candidates&Retained\\
+\midrule
+0&86&55,298&33,835\\
+1&87&253,649&191,487\\
+2&88&175,464&136,945\\
+\midrule
+Total&&484,411&362,267\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Transposition exchanges the two selected halves. Order the two records of \(A\) by their integer encodings, keeping ties. Pair \(A\) with every compatible \(B\) and \(D\) meeting the two score inequalities. Midpoint flags must match and summed degrees must be at most two. At a seam vertex, a degree parity mismatch then costs exactly one endpoint. There are \(19{,}356{,}198\) triples within the center and endpoint budgets.
+\newpage
+\subsection{Completing the fourth quarter}
+Let \(r=2-e_A-e_B-e_D-p_{AB}-p_{AD}\), and \(h=2-c_A-c_B-c_D\). The remaining weight \(W=318-w_A-w_B-w_D\) must satisfy
+\[
+ W\le r+\min\{F(X_B,r,h),F(X_D,r,h)\}.
+\]
+Indeed, \(r=e_C+p_{BC}+p_{DC}+z\). Either bound pays for the internal endpoints of \(C\) and those on the selected seam. Adding \(r\) restores at least that cost. Of the 6,410 triples passing the bound, 3,526 are acyclic.
+
+For each such triple, enumerate the terminal frontier states of \(C\) compatible with \(D\), including every distribution of the remaining endpoints between the center, the seams and the interior. Walk the stored graph backwards at exact weight \(W\). At the right end of each row, check the edge flag against \(B\) and finish the vertex shared with the row above. After the last row, finish the outermost seam vertex. Require exactly two endpoints in the assembly.
+
+\begin{center}
+\begin{tabular}{crl}
+\toprule
+Moves&Assemblies&Numbers of moves in the components\\
+\midrule
+159&4&\(4,\ 20,\ 32,\ 103\)\\
+159&1&\(4,\ 58,\ 97\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts refer to the search records. Symmetry can leave more than one record of the same drawing. Every assembly is disconnected. Since a path longer than 159 has a prefix of exactly 159 moves, this proves the upper bound. Together with the construction it proves Result~\ref{main}.
+
+\section{Verification}
+The second search, \file{independent.cpp}{\code{independent.cpp}}, constructs strips between successive rows. At doubled horizontal coordinates a segment from a vertex has displacement \(\pm4\) to a vertex or \(\pm1\) to a midpoint. A midpoint continues in its prescribed direction. Noncrossing requires weakly increasing destinations in source order, with ties only at vertices. Conversely, linear interpolation preserves this order throughout the strip. This gives another enumeration of the quarters and a direct search of the last quarter from its prescribed boundaries. Both programs return the same sorted catalogue and the same final counts.
+
+The replay \file{verify.sh}{\code{bash verify.sh}} compares the catalogues byte by byte. The cell search also runs at length 158 with threshold 157, yielding four connected records. The \file{verify.py}{Python checker} reconstructs all five final exclusions and the four positive controls from \file{terminal.txt}{\code{terminal.txt}}. It tests geometry and connectivity by integer arithmetic. The \file{Proof.lean}{Lean file} proves the two-half selection lemma and the inequalities justifying the score filters. The finite searches are checked by execution.
+\end{document}

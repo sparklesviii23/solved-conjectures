@@ -1,0 +1,34 @@
+{
+  "slug": "uncrossed-knight-15",
+  "field": "Combinatorics",
+  "title": "The longest uncrossed knight path on the 15 × 15 board",
+  "short_title": "OEIS A003192 - Uncrossed knight paths on the 15 × 15 board",
+  "status": "Proved",
+  "result_type": "Exact maximum",
+  "proof_mode": "Construction by Robin Merson and two exhaustive upper-bound computations with supporting Lean lemmas",
+  "source": {
+    "authors": ["N. J. A. Sloane"],
+    "title": "Length of uncrossed knight's path on an n X n board",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A003192, term 15",
+    "url": "https://oeis.org/A003192"
+  },
+  "summary": "Merson’s 158-move path is optimal. Every terminal assembly at 159 moves contains a separate cycle.",
+  "statement_markdown": "The maximum number of moves in a simple open knight path on a 15 × 15 board with disjoint nonconsecutive segments is 158.",
+  "secondary_results": [],
+  "proof_parts": [
+    {"part": "Lower bound, Merson (1990)", "evidence": "path.txt and verify.py"},
+    {"part": "Two-half selection and score bounds", "evidence": "Paper and Proof.lean"},
+    {"part": "Exclusion of 159 moves", "evidence": "search.cpp and independent.cpp"},
+    {"part": "Geometry and connectivity of terminal records", "evidence": "terminal.txt and verify.py"}
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Selection of two adjacent halves and both score filters",
+  "lean_modules": ["Proof.lean"],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "verified_date": "2026-12-31",
+  "check_summary": "Cell and strip searches agree on all 362,267 retained quarter configurations. The five 159-move assemblies are disconnected.",
+  "review_status": "No external review",
+  "lean_theorems": ["Uncrossed.twoHalves", "Uncrossed.retain", "Uncrossed.lastQuarter"]
+}

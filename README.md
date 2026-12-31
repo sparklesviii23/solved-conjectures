@@ -4,7 +4,7 @@
 
 Open problems from mathematics, computer science, physics and engineering, each with a written proof, a counterexample or an exact computation. Some are also checked in Lean.
 
-There are **553 entries**: 430 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
+There are **554 entries**: 431 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
 
 <h3 id="math"><img src="assets/pixel/head-math.webp" width="100%" alt="Mathematics"></h3>
 
@@ -100,7 +100,7 @@ This runs every `results/*/*/verify.sh`. It does not cover the whole ledger, and
 All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources, evidence and files.
 
 <!-- LEDGER-START -->
-**553 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 307 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 123 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
+**554 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 308 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 123 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
 
 | # | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Problem | Area | Answer |
 |---:|:---:|---|---|---|
@@ -657,6 +657,7 @@ All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources,
 | 551 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Strict still lifes with twelve cells in Maze](results/cellular-automata/maze-twelve-cells/README.md)<br><sub>OEIS A175002</sub> | Cellular automata | There are 40,747 strict patterns up to translation, rotation and reflection, or 323,084 up to translation alone. Two searches agree on every representative. |
 | 552 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [The 5 × 16 grid](results/game-theory/node-kayles-5-by-16/README.md)<br><sub>Node Kayles, Conjecture C</sub> | Game theory | The second player wins on the 5 × 16 board. The verified game value is zero. Reflections extend 24 replies to all 80 openings. The general conjecture remains open. |
 | 553 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Divisor takeaway after 125](results/game-theory/divisor-takeaway/README.md)<br><sub>OEIS A393927</sub> | Game theory | The next losing start is 130. The Grundy values at 126 through 130 are 38, 39, 2, 2 and 0, respectively. |
+| 554 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [The longest uncrossed knight path on a 15 × 15 board](results/combinatorics/uncrossed-knight-15/README.md)<br><sub>OEIS A003192</sub> | Combinatorics | The maximum is 158 moves. Two exhaustive searches exclude 159 moves, proving optimality of Merson’s 1990 path. |
 <!-- LEDGER-END -->
 
 <h3 id="credit-and-reuse"><img src="assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>
