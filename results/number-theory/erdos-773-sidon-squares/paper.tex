@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={A power bound for Sidon subsets of the squares},pdfsubject={Erdős problem 773}}
+\title{A power bound for Sidon subsets of the squares}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/number-theory/erdos-773-sidon-squares}{Erdős problem 773, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/number-theory/erdos-773-sidon-squares/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(F(N)\) be the maximum size of a Sidon subset of the first \(N\) positive squares, with equal summands allowed. Changing the parameters in Holland's proof gives \(F(N)<N^{1-10^{-89}}\) for all sufficiently large \(N\). Holland obtained a saving of \(10^{-120}\). The argument forces a collision on four distinct roots. The power bound and the negation of the proposed growth \(N^{1-o(1)}\) are formalized in Lean. Two separate exhaustive searches give \(F(77)=35\).
+\end{abstract}
+\tableofcontents
+
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+\subsection*{The problem}\addcontentsline{toc}{subsection}{The problem}
+Write \(I_N=\{1,\ldots,N\}\). A set is Sidon if distinct unordered pairs, with repetition allowed, have distinct sums. For every fixed \(\varepsilon>0\), does \(F(N)\ge N^{1-\varepsilon}\) hold for all sufficiently large \(N\)? Holland disproved this assertion. The optimal exponent remains open.
+
+\subsection*{Method}\addcontentsline{toc}{subsection}{Method}
+Gaussian integer multiplication produces equal sums of squares. A tighter estimate for the loss in recovering a quadratic phase increases the saving in the exponent.
+\newpage
+
+\section{Counting equal sums of squares}
+\begin{proposition}\label{prop:root}
+Put \(\delta=10^{-89}\). For every sufficiently large integer \(N\), every \(A\subseteq I_N\) of size at least \(N^{1-\delta}\) contains pairwise distinct \(x,y,u,v\) with \(x^2+y^2=u^2+v^2\).
+\end{proposition}
+
+Let \(K=N^{1/1000}\). Choose uniformly a primitive integer pair \((k,j)\) of length in \([K,2K)\) and, independently, a lattice point \((h,d)\) in the closed disk of radius \(2N/K\) about the origin. Put
+\[
+  (x,y)=(kh+jd,kd-jh),\qquad (u,v)=(kh-jd,kd+jh).
+\]
+Both squared lengths are \((k^2+j^2)(h^2+d^2)\). Extend functions on \(I_N\) by zero and write
+\[
+ T(a,b)=\mathbb E\,a(x)b(y),\qquad
+ \Lambda(a,b,c,g)=\mathbb E\,a(x)b(y)c(u)g(v).
+\]
+The expectation counts parameter choices with multiplicity. For fixed \((k,j)\), each repetition among the four coordinates puts \((h,d)\) on a line. Indeed \(kj(k-j)(k+j)\ne0\) for large \(N\) by primitivity. Each such line contains \(O(N/K)\) lattice points in the disk. The probability of a repetition is therefore \(O(K/N)\).
+
+\subsection{The first moment and the projections}
+Let \(f=1_A\), \(L=N^\delta\) and \(E=L^{-12}\). Holland's first moment estimate, obtained by restricting \(k^2+j^2\) to split primes, gives absolute constants \(c,C>0\) with
+\[
+ T(f,f)\ \ge\ \frac{c}{\log N}\left(\frac{|A|}{N}\right)^2-CN^{-1/500}
+ \ \ge\ L^{-3}
+\]
+eventually. The last inequality uses \(L/\log N\to\infty\) and \(3\delta<1/500\).
+
+For \(M\ge1\) let \(\mathcal B(M)\) be the closed convex hull of zero and the functions \(M\cos(pt^2+qt+r)\) on \(I_N\), with \(p,q,r\in\mathbb R\). Let \(a,b\) be the metric projections of \(f\) onto \(\mathcal B(M_1),\mathcal B(M_2)\), respectively. Both projections and both residuals have squared Euclidean norm at most \(N\). For a projection \(g\) at scale \(M\), the variational inequality with \(M\) times a quadratic wave \(w\) gives
+\[
+ M|\langle f-g,w\rangle|\le \langle f-g,g\rangle\le N.
+\]
+Both signs of \(w\) occur, since the free phase can be shifted by \(\pi\).
+
+\subsection{Reduction to three errors}
+Section~\ref{sec:cost} gives scales for which the two replacements in \(T\) cost at most \(E\) each and the four replacements in \(\Lambda\) cost at most \(E\) each. The positive model contributes one further error \(E\). Thus
+\[
+ T(a,b)\ge L^{-3}-2E,\qquad
+ \Lambda(f,f,f,f)\ge\Lambda(a,b,a,b)-4E\ge T(a,b)^2-5E.
+\]
+For \(L\ge2\), \(L^{-3}-2E>L^{-3}/2\) and \(L^{-6}/4>6E\). Hence \(\Lambda(f,f,f,f)>E\). Since \(K/N=o(E)\), at least one choice has four distinct coordinates in \(A\).
+
+\newpage
+\section{Parameters in the inverse estimate}\label{sec:cost}
+The following changes concern the quantitative estimates in Holland's argument. The full derivation with these constants is in \file{Proof.lean}{\code{Proof.lean}}. The theorem names below refer to that file.
+
+\subsection{Coupling and recovery}
+Fix \(0<\beta\le10^{-49}\), put \(Y=N^{10^{10}\beta}\), \(t=Y^{-10}\), and take \(N\) large enough that \(Y\ge10^{100}\). In \code{Coupling.levels\_of\_eq} the largest power required for the auxiliary scale \(Q\) is bounded by
+\[
+ 6000\bigl(Y^{100000100}\bigr)^3Y^{100}
+ \le Y^{300000401}\le Q=Y^{400000000}.
+\]
+Consequently \(Q=N^v\) with \(v=4\cdot10^{18}\beta\le10^{-30}\). Two graph estimates multiply \(v\) by \(1000^2\), leaving an exponent at most \(10^{-24}\). The progression and lattice estimates take an exponent at most \(10^5\cdot 100\cdot10^{-24}=10^{-17}\), for which \(18000\cdot10^{-17}+3/4000<1/1000\). The total loss in \code{Recovery.from\_coupling} is
+\[
+ v\cdot1000^2\cdot10^5\cdot100\cdot20000\cdot10=8\cdot10^{36}\beta.
+\]
+For an input of squared norm at most \(N\) and three inputs bounded by one, absolute correlation at least \(N^{-\beta}\) in \(\Lambda\) therefore forces a quadratic wave with inner product at least \(N^{1-8\cdot10^{36}\beta}\) against the first input. The symmetries of the sample allow any of the four positions.
+
+\subsection{Replacement of the four factors}
+For a residual at scale \(M=N^\varepsilon\), the preceding correlation is impossible if \(8\cdot10^{36}\beta<\varepsilon\). Allow the opposite input to have squared norm at most \(N\), and the other two inputs to be bounded by \(N^e\). Truncation of the opposite input at \(N^{\beta/2}\) and the fiber estimate in \code{mixed\_of\_inverse} give an error at most
+\[
+ N^{2e}\left(N^{\beta/2}N^{-\beta}+N^{\beta/8}N^{-\beta/2}\right)
+ \le 2N^{2e-3\beta/8}.
+\]
+Replace the \(x,u\) factors first, then \(y,v\). Set \(M_i=N^{\varepsilon_i}\) with
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Positions & \(\varepsilon_i\) & \(\beta_i\) & \(e_i\)\\
+\midrule
+\(x,u\) & \(4\cdot10^{-51}\) & \(4\cdot10^{-88}\) & \(0\)\\
+\(y,v\) & \(4\cdot10^{-13}\) & \(4\cdot10^{-50}\) & \(4\cdot10^{-51}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows \(8\cdot10^{36}\beta_i<\varepsilon_i\), \(3\beta_i/8-2e_i>12\delta\), and \(\varepsilon_i/3>12\delta\). Thus both the mixed error and the first moment error \(N^{-\varepsilon_i/3}\) are at most \(E\) eventually. The positive model bounds \(T(a,b)^2-\Lambda(a,b,a,b)\) by \(CN^{-10^{-12}}(M_1M_2)^2\). This is at most \(E\) since \(10^{-12}-2(\varepsilon_1+\varepsilon_2)>12\delta\). These estimates complete the proof of Proposition~\ref{prop:root}.
+
+Taking the positive roots of a Sidon set gives \(F(N)<N^{1-\delta}\). The same bound holds when only sums of distinct terms are required to be unique. Choosing \(\varepsilon=\delta\) contradicts the proposed lower bound.
+
+\newpage
+\section{The first 77 squares}
+\begin{proposition}
+With diagonal sums included, \(F(77)=35\).
+\end{proposition}
+\begin{proof}
+The following 35 roots give \(\binom{36}{2}=630\) distinct sums of two squares, including the diagonal.
+\[
+\begin{gathered}
+ 2,\ 4,\ 5,\ 6,\ 8,\ 9,\ 10,\ 12,\ 15,\ 16,\ 18,\ 22,\ 31,\ 41,\ 42,\ 43,\ 45,\ 47,\\
+ 48,\ 52,\ 53,\ 55,\ 60,\ 61,\ 62,\ 65,\ 66,\ 68,\ 69,\ 70,\ 72,\ 74,\ 75,\ 76,\ 77.
+\end{gathered}
+\]
+For the upper bound, group unordered pairs by their sum of squares. Two different pairs in the same group have disjoint supports by cancellation. Their union has size three or four. Among the first 77 roots there are 25 forbidden triples and 905 forbidden quadruples.
+
+The enumeration branches on the largest remaining root. Selecting all but the two smallest members of a forbidden set makes those two incompatible. Selecting either one removes the other. The exclusion branch simply deletes the current root. This tests each possible subset at most once. A partition of the remaining vertices into \(q\) cliques of the incompatibility graph bounds the number of further selections by \(q\).
+
+Let \(O,E'\) be the odd and even parts of a root set. Write
+\[
+  D(X)=\{b^2-a^2:a,b\in X,\ a<b\}.
+\]
+Even-even, odd-even and odd-odd pairs give residues \(0,1,2\) modulo four. If each part has Sidon squares, the only possible collision comes from two mixed pairs. Rearrangement gives exactly \(D(O)\cap D(E')\ne\varnothing\).
+
+Exhaustive search within each parity gives maxima 20 and 21, respectively. For a putative set of size 36 this leaves six splits. Fix a Sidon choice on the larger side, taking the odd side in a tie. On the other side join any two vertices whose square difference occurs on the fixed side. The penultimate column counts fixed choices that permit enough vertices using these edges alone. The final column also enforces every forbidden set within the second side.
+\begin{center}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+Odd & Even & Fixed side & Choices & Cross edges only & Completions\\
+\midrule
+15 & 21 & Even & 69 & 0 & 0\\
+16 & 20 & Even & 7,660 & 11 & 0\\
+17 & 19 & Even & 300,421 & 352 & 0\\
+18 & 18 & Odd & 161,636 & 114 & 0\\
+19 & 17 & Odd & 3,104 & 0 & 0\\
+20 & 16 & Odd & 18 & 0 & 0\\
+\midrule
+\multicolumn{3}{@{}l}{Total} & 472,908 & 477 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+No split admits a completion. Every larger Sidon set would contain a 36-element Sidon subset.
+\end{proof}
+
+\newpage
+\section{Verification}
+\subsection{Independent prefix computation}
+A second enumeration works on all 77 roots together. Let \(B(n)\) be a proposed upper bound for \(F(n)\), starting at \(B(0)=0\), with successive increments zero or one. If \(B(n)=B(n-1)+1\), deletion of \(n\) proves the next bound. At a plateau any set of \(B(n)+1\) roots must contain \(n\). Fixing the membership of the next \(\min(11,n-1)\) largest roots gives disjoint cases.
+
+When the remaining candidates after removing \(q\) cliques lie in \([1,j]\), at most \(q+B(j)\) further roots can be selected. Every such \(j\) is strictly less than \(n\). Induction thus certifies all prefix bounds used in pruning. All 42 plateau tests exclude their targets, including the test at \(n=77\). The earlier \href{https://github.com/teorth/erdosproblems/issues/799}{report of \(F(77)=35\)} used \(F(76)=35\) as input. Each enumeration here establishes its own upper bounds.
+
+\subsection{Formal scope and replay}
+The maximum in the formal statement is specialized to natural numbers. The proof compares its definition with Holland's maximum, including the case of two equal summands.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration in \file{Proof.lean}{\code{Proof.lean}} & Conclusion\\
+\midrule
+\code{IndependentPowerAudit.four\_distinct\_roots} & Proposition~\ref{prop:root}\\
+\code{Erdos773.same\_maximum} & Equality of the two maxima\\
+\code{Erdos773.fixed\_saving} & Eventual strict upper bound\\
+\code{Erdos773.erdos\_773\_negative} & Negation of the conjecture\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The only axioms used are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The command \code{bash verify.sh} checks the rational inequalities, runs the finite searches, compiles the proof with Lean 4.37.0-rc1 and rechecks the exported declarations with \code{con-ron}. The finite upper bound relies on the C++ searches. The analytic proof is independent of these computations.
+
+\section*{References and supporting material}
+\addcontentsline{toc}{section}{References and supporting material}
+\noindent N. Alon and P. Erdős, \emph{An application of graph theory to additive number theory}, European Journal of Combinatorics \textbf{6} (1985), 201--203, \href{https://doi.org/10.1016/S0195-6698(85)80027-5}{p.~203}. The original convention uses distinct summands.
+
+\medskip\noindent T. Holland, \href{https://github.com/GitDrippin/Erdos773/blob/37b898e0a3dbe7a980238dcd5eaa862a5f6989eb/Manuscript.md}{\emph{A fixed power saving for Sidon subsets of the squares}} (2026), revision \code{37b898e}. The \href{https://delphi.science/r/palomar/PALOMAR-2026-12-15-000029}{Palomar entry} covers the original \(10^{-120}\) saving.
+
+\medskip\noindent F. Bosio, R. Riblet and J. Tarr, \href{https://arxiv.org/abs/2607.02728}{\emph{Large \(B_2[g]\) subsets of the first squares}} (2026), Theorem 1.1 at \(g=1\), for the lower bound \(F(N)\gg N^{2/3}\).
+
+\medskip\noindent \href{https://www.erdosproblems.com/773}{Erdős problem 773} ·
+\href{https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/773.lean}{Formal statement} ·
+\file{parameters.patch}{Parameter changes}
+
+\noindent \file{Proof.lean}{Lean proof} · \file{finite/README.md}{Finite searches} · \file{verification.txt}{Verification log}
+\end{document}

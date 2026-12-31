@@ -1,0 +1,191 @@
+--- a/Checks.lean
++++ b/Checks.lean
+@@ -0,0 +1 @@
++-- Modified from Tyler Holland, Erdos773 37b898e. Retuned constants for saving 10^(-89).
+@@ -53 +54 @@
+-def den : Nat := 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
++def den : Nat := 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+@@ -55 +56 @@
+-  have e : den = 10 ^ 120 := by decide
++  have e : den = 10 ^ 89 := by decide
+--- a/Erdos773/IndependentPowerAudit.lean
++++ b/Erdos773/IndependentPowerAudit.lean
+@@ -0,0 +1 @@
++-- Modified from Tyler Holland, Erdos773 37b898e. Retuned constants for saving 10^(-89).
+@@ -37 +38 @@
+-def δ : ℝ := 1 / 10 ^ 120
++def δ : ℝ := 1 / 10 ^ 89
+@@ -60 +61 @@
+-    (A.card:ℝ) < (N:ℝ) ^ (1 - 1/(10:ℝ)^120)
++    (A.card:ℝ) < (N:ℝ) ^ (1 - 1/(10:ℝ)^89)
+@@ -279,2 +280,2 @@
+-    0 < ((L^3)⁻¹ - 2 * (L^100)⁻¹)^2 - 6 * (L^100)⁻¹ ∧
+-    0 < (L^3)⁻¹ - 2 * (L^100)⁻¹ := by
++    0 < ((L^3)⁻¹ - 2 * (L^12)⁻¹)^2 - 6 * (L^12)⁻¹ ∧
++    0 < (L^3)⁻¹ - 2 * (L^12)⁻¹ := by
+@@ -282,2 +283,2 @@
+-  have h24 : 24 < L^94 := by
+-    have h' := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 94
++  have h24 : 24 < L^6 := by
++    have h' := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 6
+@@ -286,2 +287,2 @@
+-  have h4 : 4 < L^97 := by
+-    have h' := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 97
++  have h4 : 4 < L^9 := by
++    have h' := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 9
+@@ -290 +291 @@
+-  have hl : 1/(2*L^3) < (L^3)⁻¹ - 2 * (L^100)⁻¹ := by
++  have hl : 1/(2*L^3) < (L^3)⁻¹ - 2 * (L^12)⁻¹ := by
+@@ -293 +294 @@
+-  have hu : 6 * (L^100)⁻¹ < (1/(2*L^3))^2 := by
++  have hu : 6 * (L^12)⁻¹ < (1/(2*L^3))^2 := by
+@@ -359 +360 @@
+-private theorem positive_mass {L E t p q : ℝ} (h : 2 ≤ L) (he : E = (L^100)⁻¹)
++private theorem positive_mass {L E t p q : ℝ} (h : 2 ≤ L) (he : E = (L^12)⁻¹)
+@@ -368 +369 @@
+-    (hL : 2 ≤ L) (hM : 0 ≤ M₁) (he : E = (L^100)⁻¹)
++    (hL : 2 ≤ L) (hM : 0 ≤ M₁) (he : E = (L^12)⁻¹)
+@@ -393,2 +394,2 @@
+-def M₁ (N : ℕ) := (N : ℝ) ^ (1 / 10^66 : ℝ)
+-def M₂ (N : ℕ) := (N : ℝ) ^ (1 / 10^14 : ℝ)
++def M₁ (N : ℕ) := (N : ℝ) ^ (4 / 10^51 : ℝ)
++def M₂ (N : ℕ) := (N : ℝ) ^ (4 / 10^13 : ℝ)
+@@ -399 +400 @@
+-    Estimates S N (scale N) (M₁ N) (M₂ N) ((scale N)^100)⁻¹
++    Estimates S N (scale N) (M₁ N) (M₂ N) ((scale N)^12)⁻¹
+@@ -611,2 +612,2 @@
+-    ∀ᶠ N : ℕ in atTop, average (sample N) Label.bad ≤ ((scale N)^100)⁻¹ := by
+-  let b : ℝ := 999/1000 - δ * (100:ℕ)
++    ∀ᶠ N : ℕ in atTop, average (sample N) Label.bad ≤ ((scale N)^12)⁻¹ := by
++  let b : ℝ := 999/1000 - δ * (12:ℕ)
+@@ -620 +621 @@
+-  have hL : 0 < (scale n)^100 := by unfold scale; positivity
++  have hL : 0 < (scale n)^12 := by unfold scale; positivity
+@@ -626 +627 @@
+-    _ ≤ (n:ℝ)^b * (scale n)^100 := mul_le_mul_of_nonneg_right ht' hL.le
++    _ ≤ (n:ℝ)^b * (scale n)^12 := mul_le_mul_of_nonneg_right ht' hL.le
+@@ -639 +640 @@
+-    WeightEstimates (sample N) N (scale N) (M₁ N) (M₂ N) ((scale N)^100)⁻¹
++    WeightEstimates (sample N) N (scale N) (M₁ N) (M₂ N) ((scale N)^12)⁻¹
+@@ -773 +774 @@
+-  ∀ b : ℝ, 0 < b → b ≤ 1/10^60 → ∀ᶠ n : ℕ in atTop,
++  ∀ b : ℝ, 0 < b → b ≤ 1/10^49 → ∀ᶠ n : ℕ in atTop,
+@@ -776 +777 @@
+-    ∃ p q r : ℝ, (n:ℝ)*(n:ℝ)^(-(10^48*b)) ≤ ⟪h, wave n p q r⟫
++    ∃ p q r : ℝ, (n:ℝ)*(n:ℝ)^(-(8*10^36*b)) ≤ ⟪h, wave n p q r⟫
+@@ -781,3 +782,3 @@
+-def err (n : ℕ) := ((scale n)^100)⁻¹
+-
+-theorem err_eq (n : ℕ) : err n = (n:ℝ)^(-(δ*100)) := by
++def err (n : ℕ) := ((scale n)^12)⁻¹
++
++theorem err_eq (n : ℕ) : err n = (n:ℝ)^(-(δ*12)) := by
+@@ -787 +788 @@
+-    (Real.rpow_mul_natCast (by positivity : (0:ℝ) ≤ n) δ 100).symm
++    (Real.rpow_mul_natCast (by positivity : (0:ℝ) ≤ n) δ 12).symm
+@@ -800 +801 @@
+-    (hb' : b ≤ 1 / 10^60) (he : 10^48*b < ε) :
++    (hb' : b ≤ 1 / 10^49) (he : 8*10^36*b < ε) :
+@@ -812 +813 @@
+-    (by linarith : (0:ℝ) < ε + -(10^48*b))
++    (by linarith : (0:ℝ) < ε + -(8*10^36*b))
+@@ -831,2 +832,2 @@
+-    (hb : 0 < b) (hb' : b ≤ 1/10^60) (he : 10^48*b < ε)
+-    (hg : 2*e-3*b/8 < -(δ*100)) :
++    (hb : 0 < b) (hb' : b ≤ 1/10^49) (he : 8*10^36*b < ε)
++    (hg : 2*e-3*b/8 < -(δ*12)) :
+@@ -846 +847 @@
+-  have h₁ := mixed_of_inverse H G (b:=1/10^116) (ε:=1/10^66) (e:=0)
++  have h₁ := mixed_of_inverse H G (b:=4/10^88) (ε:=4/10^51) (e:=0)
+@@ -848 +849 @@
+-  have h₂ := mixed_of_inverse H G (b:=1/10^64) (ε:=1/10^14) (e:=1/10^66)
++  have h₂ := mixed_of_inverse H G (b:=4/10^50) (ε:=4/10^13) (e:=4/10^51)
+@@ -920 +921 @@
+-    (he : 0 < ε) (hg : -ε/3 < -(δ*100)) :
++    (he : 0 < ε) (hg : -ε/3 < -(δ*12)) :
+@@ -935 +936 @@
+-  have he : -(1/10^12:ℝ)+(1/10^66+1/10^14)*(2:ℕ) < -(δ*100) := by norm_num [δ]
++  have he : -(1/10^12:ℝ)+(4/10^51+4/10^13)*(2:ℕ) < -(δ*12) := by norm_num [δ]
+@@ -950,2 +951,2 @@
+-  have h₁ := continuity_budget C (ε:=1/10^66) (by norm_num) (by norm_num [δ])
+-  have h₂ := continuity_budget C (ε:=1/10^14) (by norm_num) (by norm_num [δ])
++  have h₁ := continuity_budget C (ε:=4/10^51) (by norm_num) (by norm_num [δ])
++  have h₂ := continuity_budget C (ε:=4/10^13) (by norm_num) (by norm_num [δ])
+@@ -2926 +2927 @@
+-  ∀ b : ℝ, 0 < b → b ≤ 1/10^60 → ∀ᶠ n : ℕ in atTop,
++  ∀ b : ℝ, 0 < b → b ≤ 1/10^49 → ∀ᶠ n : ℕ in atTop,
+@@ -2929 +2930 @@
+-    ∃ p q r : ℝ, (n:ℝ)*(n:ℝ)^(-(10^48*b)) ≤ ⟪h, wave n p q r⟫
++    ∃ p q r : ℝ, (n:ℝ)*(n:ℝ)^(-(8*10^36*b)) ≤ ⟪h, wave n p q r⟫
+@@ -5545 +5546 @@
+-  ∀ b : ℝ, 0 < b → b ≤ 1/10^60 → ∀ᶠ n : ℕ in atTop,
++  ∀ b : ℝ, 0 < b → b ≤ 1/10^49 → ∀ᶠ n : ℕ in atTop,
+@@ -5553 +5554 @@
+-  ∀ b : ℝ, 0 < b → b ≤ 1/10^60 → ∀ᶠ n : ℕ in atTop,
++  ∀ b : ℝ, 0 < b → b ≤ 1/10^49 → ∀ᶠ n : ℕ in atTop,
+@@ -5563 +5564 @@
+-      ∃ p q r : ℝ, (n:ℝ)*(n:ℝ)^(-(10^48*b)) ≤ ⟪a, wave n p q r⟫
++      ∃ p q r : ℝ, (n:ℝ)*(n:ℝ)^(-(8*10^36*b)) ≤ ⟪a, wave n p q r⟫
+--- a/Unconditional773/Coupling.lean
++++ b/Unconditional773/Coupling.lean
+@@ -0,0 +1 @@
++-- Modified from Tyler Holland, Erdos773 37b898e. Retuned constants for saving 10^(-89).
+@@ -23 +24 @@
+-def unitQ (n : ℕ) (b : ℝ) := (n:ℝ)^(10^20*b)
++def unitQ (n : ℕ) (b : ℝ) := (n:ℝ)^(4*10^18*b)
+@@ -61 +62 @@
+-  ∀ b : ℝ, 0 < b → b ≤ 1/10^60 → ∀ᶠ n : ℕ in atTop,
++  ∀ b : ℝ, 0 < b → b ≤ 1/10^49 → ∀ᶠ n : ℕ in atTop,
+@@ -1899 +1900 @@
+-    (hq : Q=Y^10000000000) : Levels n Y Q t := by
++    (hq : Q=Y^400000000) : Levels n Y Q t := by
+@@ -1904 +1905 @@
+-  have hq'' {d : ℕ} (hd : d≤10000000000) : 1 ≤ (Y^d)⁻¹*Q := by
++  have hq'' {d : ℕ} (hd : d≤400000000) : 1 ≤ (Y^d)⁻¹*Q := by
+@@ -1907 +1908 @@
+-  refine ⟨hy,hq',ht',hc,hp,?_,hq'' (by decide : 100000000≤10000000000),?_,?_⟩
++  refine ⟨hy,hq',ht',hc,hp,?_,hq'' (by decide : 100000000≤400000000),?_,?_⟩
+--- a/Unconditional773/Recovery.lean
++++ b/Unconditional773/Recovery.lean
+@@ -0,0 +1 @@
++-- Modified from Tyler Holland, Erdos773 37b898e. Retuned constants for saving 10^(-89).
+@@ -2222 +2223 @@
+-theorem bias_of_progressions {u e : ℝ} (hu : 0 < u) (hmax : u*100 ≤ 1/10^20)
++theorem bias_of_progressions {u e : ℝ} (hu : 0 < u) (hmax : u*100 ≤ 1/10^17)
+@@ -2306 +2307 @@
+-theorem rows_eventually {u : ℝ} (hu : 0 < u) (hmax : u ≤ 1/10^29) :
++theorem rows_eventually {u : ℝ} (hu : 0 < u) (hmax : u ≤ 1/10^24) :
+@@ -2335 +2336 @@
+-theorem bias_of_rows {u e : ℝ} (hu : 0 < u) (hmax : u ≤ 1/10^29)
++theorem bias_of_rows {u e : ℝ} (hu : 0 < u) (hmax : u ≤ 1/10^24)
+@@ -2395 +2396 @@
+-theorem bias_of_joined {v e : ℝ} (hv : 0 < v) (hmax : v ≤ 1/10^35)
++theorem bias_of_joined {v e : ℝ} (hv : 0 < v) (hmax : v ≤ 1/10^30)
+@@ -2457 +2458 @@
+-  let v := (10:ℝ)^20*b
++  let v := 4*(10:ℝ)^18*b
+@@ -2459,2 +2460,2 @@
+-  have hv' : v ≤ 1/10^35 := by unfold v; linarith only [hmax]
+-  have he : v*1000*1000*100000*100*20000*10 ≤ 10^48*b := by
++  have hv' : v ≤ 1/10^30 := by unfold v; linarith only [hmax]
++  have he : v*1000*1000*100000*100*20000*10 ≤ 8*10^36*b := by
+--- a/Unconditional773/Lattice.lean
++++ b/Unconditional773/Lattice.lean
+@@ -0,0 +1 @@
++-- Modified from Tyler Holland, Erdos773 37b898e. Retuned constants for saving 10^(-89).
+@@ -2034 +2035 @@
+-theorem scales_eventually {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^20) :
++theorem scales_eventually {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^17) :
+@@ -2128 +2129 @@
+-theorem recover_eventually {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^20) :
++theorem recover_eventually {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^17) :
+--- a/Unconditional773/Graph.lean
++++ b/Unconditional773/Graph.lean
+@@ -0,0 +1 @@
++-- Modified from Tyler Holland, Erdos773 37b898e. Retuned constants for saving 10^(-89).
+@@ -104 +105 @@
+-theorem regime_eventually {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^29) :
++theorem regime_eventually {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^24) :
+@@ -898 +899 @@
+-theorem graph_sum {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^29) :
++theorem graph_sum {c : ℝ} (hc : 0 < c) (hmax : c ≤ 1/10^24) :

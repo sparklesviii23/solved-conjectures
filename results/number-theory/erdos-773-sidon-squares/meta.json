@@ -1,0 +1,62 @@
+{
+  "slug": "erdos-773-sidon-squares",
+  "field": "Number theory",
+  "title": "A power bound for Sidon subsets of the squares",
+  "short_title": "Erdős Problem #773 - Sidon subsets of the squares",
+  "status": "Disproved",
+  "result_type": "Improved exponent saving in an existing disproof",
+  "proof_mode": "Written argument, complete Lean proof of the power bound and independent finite searches",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Paul Erdős"
+    ],
+    "title": "An application of graph theory to additive number theory",
+    "venue": "European Journal of Combinatorics 6 (1985), 201–203",
+    "location": "p. 203, remark on the squares",
+    "doi": "10.1016/S0195-6698(85)80027-5",
+    "arxiv": null
+  },
+  "summary": "Retuning Holland’s argument improves the exponent saving from 10⁻¹²⁰ to 10⁻⁸⁹. The optimal exponent remains open.",
+  "statement_markdown": "Let $F(N)$ be the maximum size of a Sidon subset of the first $N$ positive squares, including diagonal sums. For all sufficiently large $N$, $F(N)<N^{1-10^{-89}}$. In particular, the eventual lower bound $F(N)\\ge N^{1-\\varepsilon}$ fails at $\\varepsilon=10^{-89}$.",
+  "secondary_results": [
+    "The threshold forces four distinct roots giving equal sums of squares.",
+    "Independent confirmation of F(77) = 35."
+  ],
+  "proof_parts": [
+    {
+      "part": "Power bound and negation of the proposed growth",
+      "evidence": "Proof.lean, Checks.lean, con-ron --verified"
+    },
+    {
+      "part": "Exponent inequalities",
+      "evidence": "Exact rational arithmetic in verify.py"
+    },
+    {
+      "part": "F(77) = 35",
+      "evidence": "Witness, parity enumeration and prefix induction in finite/"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "lean_scope": "Full power bound and quantified negation. The two finite searches are separate computations.",
+  "lean_modules": [
+    "Proof.lean",
+    "Checks.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The exponent inequalities are checked with rational arithmetic. The exported Lean proof is rechecked by con-ron. The finite searches exclude all six parity splits and certify 42 plateau bounds.",
+  "review_status": "The modified proof has not been independently refereed.",
+  "lean_theorems": [
+    "IndependentPowerAudit.four_distinct_roots",
+    "Erdos773.same_maximum",
+    "Erdos773.fixed_saving",
+    "Erdos773.erdos_773_negative"
+  ],
+  "lean_signature": "theorem erdos_773_negative :\n    ¬ (∀ ε > (0 : ℝ), ∀ᶠ N : ℕ in atTop,\n      (N : ℝ) ^ (1 - ε) ≤\n        (Finset.maxSidonSubsetCard\n          (Finset.image (fun n : ℕ => n ^ 2) (Finset.Icc 1 N)) : ℝ))"
+}
