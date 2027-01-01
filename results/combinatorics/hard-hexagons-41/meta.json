@@ -1,0 +1,56 @@
+{
+  "slug": "hard-hexagons-41",
+  "field": "Combinatorics",
+  "title": "Hard hexagons on a triangle of side 41",
+  "short_title": "OEIS A027740 - Hard hexagons on a triangle of side 41",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Recursive row transfer and an independent moving-frontier sweep with Chinese remaindering",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "title": "Number of independent subsets of nodes in graph formed from n-fold subdivision of triangle.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A027740, term 41",
+    "url": "https://oeis.org/A027740"
+  },
+  "summary": "The 128-digit count is the hard-hexagon partition function at activity one with free boundaries.",
+  "statement_markdown": "The number of independent sets of the labeled triangular grid of 861 sites with row lengths 1 through 41, including the empty set, is 43788234088423320815940886401168460548860380938324018372723506751259743332525060555645232617970560367137680787554968969822797554.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Transfer identities and counting bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary modular computation",
+      "evidence": "triangle.cpp and triangle41.txt"
+    },
+    {
+      "part": "Independent calculation",
+      "evidence": "scan.cpp, second41.txt and scan41.txt"
+    },
+    {
+      "part": "Uniqueness of the 128-digit count from the last-row bound and the 15 primary residues",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 128-digit count from the last-row bound and the 15 primary residues",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "A separate sweep uses 15 fresh primes and gives 2982193933977845490 modulo 2^64.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "HardHexagons.triangleUnique"
+  ]
+}

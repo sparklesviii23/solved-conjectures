@@ -1,0 +1,60 @@
+{
+  "slug": "binary-covering-11-3",
+  "field": "Coding theory",
+  "title": "The binary covering number of length eleven and radius three",
+  "short_title": "Binary covering codes - Length eleven and radius three",
+  "status": "Proved",
+  "result_type": "Exact covering number",
+  "proof_mode": "Symmetry reduction and exhaustive extensions under mixed covering conditions",
+  "source": {
+    "authors": [
+      "G. Kéri",
+      "R. L. Graham",
+      "N. J. A. Sloane"
+    ],
+    "title": "Covering codes K₂(11,3)",
+    "venue": "Leaps in Bounds",
+    "location": "Binary length eleven, radius three",
+    "url": "https://leapsinbounds.org/constants/covering-code-2-11-3/"
+  },
+  "summary": "The minimum is 16. Exhaustive column extension excludes every set of 15 binary words, with no linearity assumption.",
+  "statement_markdown": "The least cardinality of a subset of the binary eleven-cube whose closed Hamming balls of radius three cover the entire cube is 16.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Completeness of the reductions",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Exhaustive exclusion of fifteen centres",
+      "evidence": "verify.cpp and check.txt"
+    },
+    {
+      "part": "Independent generator and shard checks",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The sixteen-word covering on all 2,048 inputs and the base-16 arithmetic of both profile extensions",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The sixteen-word covering on all 2,048 inputs and the base-16 arithmetic of both profile extensions",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "All seven groups terminate before a full code. A second calculation constructs the known covering from four generators.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "BinaryCover.codeSize",
+    "BinaryCover.upperBound",
+    "BinaryCover.packedExtensions"
+  ]
+}

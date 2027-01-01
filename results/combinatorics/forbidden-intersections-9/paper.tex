@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Two forbidden intersections on nine points},pdfsubject={OEIS A390645}}
+\title{Two forbidden intersections on nine points}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/forbidden-intersections-9}{OEIS A390645, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/forbidden-intersections-9/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T(n,r)\) be the largest size of a family of subsets of an \(n\)-set in which no two distinct members intersect in exactly \(r\) elements. Then \(T(9,2)=140\) and \(T(9,3)=130\). Both extremal families are unique. The proof uses the eigenvalues of three intersection matrices, followed by counting on the levels of the Boolean lattice.
+\end{abstract}
+
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+
+Write \(V=\{1,\ldots,9\}\) and \(\mathcal L_k=\binom Vk\). For a family \(\mathcal F\), put \(m_k=|\mathcal F\cap\mathcal L_k|\). The parameters are those of \href{https://oeis.org/A390645}{OEIS A390645} of Elijah Beregovsky, the finite table associated with \href{https://www.erdosproblems.com/703}{Erd\H os problem 703}. The \href{https://github.com/elder-plinius/V3R1T4S/blob/main/known-unknowns/erdos-and-proofs/erdos-703-forbidden-intersection-row9.md}{known lower bounds} are 140 and 130. The matching upper bounds and uniqueness are proved here.
+
+\section{Bounds on uniform families}
+\begin{lemma}
+A subfamily of \(\mathcal L_4\) avoiding intersection size two has at most 14 members. A subfamily avoiding intersection size one has at most 21.
+\end{lemma}
+\begin{proof}
+Index matrices by the 126 four-sets and write \(A_i(X,Y)=[|X\cap Y|=i]\). For \(0\le j\le4\) let \(U_j\) be spanned by \(e_S(X)=[S\subseteq X]\) over \(j\)-sets \(S\). Set \(U_{-1}=0\). Summing over the one-point extensions of a \((j-1)\)-set \(R\) gives \((5-j)e_R\), so the spaces are nested. The last is the entire space.
+
+For \(t=|X\cap S|\), direct counting gives
+\[
+ (A_i e_S)(X)=f_{ij}(t)=\binom{4-t}{i-t}\binom{5-j+t}{4-i-j+t},
+\]
+with inadmissible binomial coefficients zero. In the expansion in \(\binom th\), the terms with \(h<j\) lie in \(U_{j-1}\), since \(\binom th\) sums \(e_R(X)\) over the \(h\)-subsets of \(S\). The coefficient of \(\binom tj=e_S(X)\) is
+\[
+ \lambda_{ij}=\sum_{t=0}^j(-1)^{j-t}\binom jt f_{ij}(t).
+\]
+Thus \(A_i\) preserves the filtration and, by symmetry, acts as this scalar on \(U_j\cap U_{j-1}^{\perp}\).
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+\(i\backslash j\)&0&1&2&3&4\\\midrule
+0&5&$-4$&3&$-2$&1\\
+1&40&$-14$&0&5&$-4$\\
+2&60&6&$-8$&$-3$&6\\\bottomrule
+\end{tabular}
+\end{center}
+For an indicator \(v\) of weight \(m\) avoiding intersection two, split off its constant projection. Then
+\[
+ 0=v^\mathsf T A_2v\ \ge\ 60m^2/126-8(m-m^2/126),
+\]
+so \(m\le\lfloor126\cdot8/68\rfloor=14\). Write \(J\) for the all-ones matrix. The table gives \(42I-14A_0+7A_1-2J\) eigenvalues \(0,0,0,105,0\) on the successive layers. If intersection one is forbidden, its quadratic form at \(v\) lies between zero and \(42m-2m^2\). Hence \(m\le21\).
+\end{proof}
+
+\section{Forbidding two}
+\begin{proposition}
+The unique largest family consists of the empty set, the singletons and all sets of size at least six. It has 140 members.
+\end{proposition}
+\begin{proof}
+Two sets of size at least six meet in at least three points. To prove optimality, let \(m=m_2+m_3+m_4+m_5\). It suffices to show that \(m>0\) forces the loss of more than \(m\) sets of size at least six.
+
+The four summands are bounded by \(36,12,14,21\), respectively. Indeed, the triples use disjoint collections of pairs. For the last bound, complementing two five-sets reduces the intersection size by one, so the lemma applies.
+
+A fixed \(k\)-set excludes \(\binom k2\sum_{j=4}^{9-k}\binom{9-k}j\) large sets, giving \(64,66,36,10\) for \(k=2,3,4,5\). Two distinct pairs exclude at least \(128-42=86\) in total, since at most 42 large sets contain a prescribed triple. This exceeds \(36+12+14+21\). A single pair already excludes \(64>1+12+14+21\). If the least occupied level among levels two through five is three or four, the corresponding strict inequalities are \(66>12+14+21\) and \(36>14+21\).
+
+Only five-sets remain. Each excludes ten six-sets containing its complement. Two distinct complements have union of size at least five, so at most four six-sets are excluded in common. If \(d_Y\) counts the exclusions of \(Y\in\mathcal L_6\), then \(\sum d_Y=10m\) and \(\sum d_Y^2\le10m+4m(m-1)\). Cauchy--Schwarz gives
+\[
+ |\{Y:d_Y>0\}|\ge\frac{100m}{10+4(m-1)}>m\qquad(1\le m\le21).
+\]
+This proves the strict loss. With \(m=0\) equality requires the entire stated family.
+\end{proof}
+
+\section{Forbidding three}
+\begin{proposition}
+The unique largest family consists of all sets of size at most three. It has 130 members.
+\end{proposition}
+\begin{proof}
+Let \(u\) count distinct triples contained in selected sets of size at least four. Each such triple must be absent. The claimed family is admissible, so it remains to show
+\[
+ \sum_{k=4}^9 m_k<u \qquad\text{if }u>0 .
+\]
+Four-sets use disjoint triple shadows, whence \(4m_4\le u\). Complementation and the lemma give \(m_5\le14\). Complements of the six-sets form an intersecting family of triples. At most one part of a uniformly random partition into three triples belongs to it. Taking expectations gives \(3m_6/84\le1\).
+
+If a four-set \(D\) is selected, a complementary triple of a six-set cannot meet \(D\) in one point. Group the pairs of \(D\) into three complementary pairs of pairs. In each group, triples meeting \(D\) in two points have at most five choices when only one pair is used. When both pairs are used, their outside points must all coincide, giving at most two choices. If no triple is disjoint from \(D\), this gives \(m_6\le4+3\cdot5=19\). Otherwise fix one disjoint triple. There is no triple inside \(D\), and every outside point of a mixed triple must belong to the fixed triple. This gives \(m_6\le\binom53+3\cdot3=19\).
+
+The set \(D\) excludes 20 seven-sets and four eight-sets. If a five-set is selected it excludes ten seven-sets. The resulting caps \(c_k\) are
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Condition&\(c_4\)&\(c_5\)&\(c_6\)&\(c_7\)&\(c_8\)&\(c_9\)\\\midrule
+I. \(m_4>0\)&21&14&19&16&5&1\\
+II. \(m_4=0,\ m_5>0\)&0&14&28&26&9&1\\
+III. \(m_4=m_5=0\)&0&0&28&36&9&1\\\bottomrule
+\end{tabular}
+\end{center}
+
+Let \(s_k(a)\) be the number of triples in the shadow of the first \(a\) members of \(\mathcal L_k\) in colexicographic order (increasing binary masks). By the \href{https://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf}{Kruskal--Katona theorem}, every \(a\) members have at least this many triples. For each row set
+\[
+ B(u)=\min(c_4,\lfloor u/4\rfloor)+
+ \sum_{k=5}^9\max\{a:0\le a\le c_k,\ s_k(a)\le u\}.
+\]
+This nondecreasing function bounds the number of selected sets above level three. The following table lists \((v,B(v))\) starting at 84 and continuing at \(B(v)-1\). Each pair covers the entire interval \(B(v)\le u\le v\).
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+I&\((84,76),(75,61),(60,57),(56,56),(55,48)\)\\
+ &\((47,34),(33,22),(21,12),(11,3),(2,0)\)\\
+II&\((84,78),(77,59),(58,51),(50,29),(28,8),(7,0)\)\\
+III&\((84,74),(73,38),(37,8),(7,0)\)\\\bottomrule
+\end{tabular}
+\end{center}
+For the arithmetic, write \(a=\binom{b_k}k+\binom{b_{k-1}}{k-1}+\cdots\) greedily, stopping at zero remainder. Then \(s_k(a)=\sum_j\binom{b_j}{3-k+j}\), by separating the sets using the largest point in each successive segment. The table proves \(B(u)\le u\). Evaluating at the positive left endpoints, the only equality is row I at \(u=56\), with level sizes \(14,14,19,8,1,0\).
+
+The selected eight-set would already contain all 56 triples. Every selected set of size at least four would therefore lie in that eight-set. All eight of its seven-subsets would be selected. Deleting any point of a selected four-set from the eight-set would then produce a selected seven-set meeting the four-set in exactly three points. This contradiction proves strictness. If \(u=0\), only the four lowest levels are available, proving uniqueness.
+\end{proof}
+
+\section{Arithmetic verification}
+The command \file{verify.py}{\code{python3 verify.py}} checks both constructions, the eigenvalues, the exclusion counts and every value of \(B\) for \(1\le u\le84\). It computes each shadow both by enumeration and by the binomial formula.
+
+The \file{Proof.lean}{Lean file} proves the strict-loss inequality for forbidden size two from the stated level and exclusion bounds. For forbidden size three it checks all three numerical bounds at each of the 84 positive values of \(u\) using the tabulated colex shadows, and evaluates the caps at 56. The spectral reduction and the elimination of equality are given in the written argument. Run \file{verify.sh}{\code{bash verify.sh}} to reproduce the \file{verification.txt}{verification log}.
+\end{document}

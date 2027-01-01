@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Maximum Rule 30 period at width 38},pdfsubject={OEIS A334497}}
+\title{Maximum Rule 30 period at width 38}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/cellular-automata/rule-30-width-38}{OEIS A334497, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/cellular-automata/rule-30-width-38/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The maximum eventual period of Rule 30 on a ring of 38 sites is \(16{,}180{,}362\). Enumeration of \(7{,}233{,}642{,}930\) rotation classes gives 23 quotient cycles. Direct iteration of the labelled words determines their periods and gives 52 cycles before quotienting.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+For a binary word \(x\) on a ring of 38 sites, write \(L,R\) for cyclic shifts to higher and lower positions. The synchronous Rule 30 update is
+\[
+ f(x)=(Lx)\mathbin{\mathrm{xor}}\big(x\mathbin{\mathrm{or}}Rx\big).
+\]
+The eventual period is the least positive \(p\) such that \(f^{t+p}(x)=f^t(x)\) for some \(t\ge0\). Equality is tested at the fixed sites. Every orbit enters a cycle because the state space is finite.
+
+The maximum over all words is term 38 of \href{https://github.com/oeis/oeisdata/blob/0e029532e66e236af80bf39da2be2c4e81e4493a/seq/A334/A334497.seq}{OEIS A334497, N. J. A. Sloane}. The archived sequence reaches width 36 and a \href{https://github.com/elder-plinius/V3R1T4S/pull/1230}{width-37 calculation} gives \(49{,}276{,}415\). The sequence \href{https://oeis.org/A334496}{A334496} prescribes one live cell initially.
+\section{Maximum over all initial words}
+\begin{result}
+The largest eventual period at width 38 is \(16{,}180{,}362\). A word attaining it is \(\mathtt{0x63737e39f}\), padded on the left with zeros to 38 bits.
+\end{result}
+The maximizing cycle meets \(425{,}799\) rotation classes with 38 words in each. The \file{census38.txt}{cycle records} give all 23 quotient cycles. They lift to 52 labelled cycles containing \(45{,}970{,}484\) words in total.
+\newpage
+\section{Enumeration of rotation classes}
+\subsection{Representatives}
+The update commutes with cyclic shifts. Use the numerically least rotation of each word to form a quotient map. For a nonconstant word the least rotation begins at a longest cyclic zero run. The routine \code{canon} in the \file{census.cpp}{census program} tests all run starts of length at least three when possible, otherwise at least two when possible, and otherwise all run starts. These candidates always include the minimum.
+
+\subsection{Coverage}
+Generate words by recursive bit extension. A prefix of length \(t\) with recorded period \(p\) first admits the bit copied from \(t-p\), retaining \(p\). If the copied bit is zero it also admits one, resetting \(p\) to \(t+1\). At the root the copied bit is defined to be zero and the initial period is one. At length \(n\) emit only when \(p\mid n\). The binary tree cannot emit the same word twice. Every emitted word is tested for minimality under rotation. The emitted count equals the number of rotation orbits by Burnside's formula,
+\[
+ \frac1{38}\sum_{a=0}^{37}2^{\gcd(38,a)}
+ =7{,}233{,}642{,}930 .
+\]
+Thus the direct minimality and count tests prove coverage without a separate assumption about the generation recursion.
+
+\subsection{Indexing the visited classes}
+The two constant words have reserved identifiers. Any other representative ends in a one and begins with \(z\ge1\) zeros. If \(z\ge4\), deleting the final one gives an injective index below \(2^{33}\). For \(z=1,2,3\) delete the initial \(0^z1\) and the final one. Split the remainder into two fixed lengths. Neither half contains \(z+1\) consecutive zeros. Rank the halves in their separate increasing lists of admissible strings and combine the two ranks in mixed radix. Separate offsets for the three values of \(z\) and the short indices ensure injectivity. Unused ranks do not affect the census.
+
+\subsection{Cycle detection and lifting}
+From each unvisited representative iterate the quotient map until reaching a previously marked vertex. If that vertex occurs on the current path, the suffix from its first occurrence is a new quotient cycle. If it lies on an earlier path, the eventual cycle has already been recorded. Each orbit vertex is visited once, so this procedure records every quotient cycle once.
+
+For a quotient cycle of length \(q\), let \(m\) be the number of distinct rotations of one representative. The number of rotations cannot increase under the update and is therefore constant on the cycle. After \(q\) steps the representative has rotated. If the resulting shift is by \(s\) positions, equivariance gives a shift by \(ks\) after \(kq\) steps. The shift by one has order \(m\) on this orbit, so the word returns after \(qm\) steps. Any labelled return must be a quotient return. Hence the least labelled period \(p\) satisfies \(q\mid p\) and \(p\mid qm\). Simulate the original map to the first identical word to obtain \(p\). All rotations and all temporal shifts have this same period. The lift contains \(qm\) periodic words and \(qm/p\) labelled cycles.
+
+Indeed a rotation commutes with the map and is invertible, so it preserves each return time. A time shift along a periodic orbit is likewise invertible on the orbit. These two operations reach every word in all \(q\) classes of the quotient cycle. Every periodic word projects to a periodic class, which proves that the lifts exhaust the labelled cycles.
+
+\newpage
+\section{Cycle records and verification}
+Each row gives a representative in hexadecimal, the least quotient period \(q\), the number \(m\) of distinct rotations, the least labelled period \(p\) and the number of cycles in the lift. Representatives use 38 bits with implicit leading zeros.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Word&\(q\)&\(m\)&\(p\)&\(qm/p\)\\\midrule
+\texttt{0}&1&1&1&1\\
+\texttt{e7c7c61f}&491,012&38&9,329,228&2\\
+\texttt{339b86737}&195&19&3,705&1\\
+\texttt{31db719f3}&163,270&38&6,204,260&1\\
+\texttt{63737e39f}&425,799&38&16,180,362&1\\
+\texttt{ccff999ff}&13&19&247&1\\
+\texttt{38ee1d8db}&43,321&38&823,099&2\\
+\texttt{3e0330db}&75,361&38&2,863,718&1\\
+\texttt{6671b77fb}&5,053&38&192,014&1\\
+\texttt{1f3e0603}&2,839&38&107,882&1\\
+\texttt{19be777e3}&1,989&38&3,978&19\\
+\texttt{e3801c7}&7&19&133&1\\
+\texttt{f3245b}&63&38&1,197&2\\
+\texttt{fe7ad9}&592&38&11,248&2\\
+\texttt{45754cd}&208&38&3,952&2\\
+\texttt{13493045}&2&38&38&2\\
+\texttt{134a08c9}&55&38&2,090&1\\
+\texttt{275aa7f5}&60&38&1,140&2\\
+\texttt{bc7e0ebd}&12&38&228&2\\
+\texttt{cc481989}&2&19&38&1\\
+\texttt{ecfe6127}&1&38&19&2\\
+\texttt{1ca3ea165}&4&38&76&2\\
+\texttt{1555555555}&1&2&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest entry of the fourth column is \(16{,}180{,}362\). The sum of the fifth column is 52. The sum of \(qm\) over all rows gives \(45{,}970{,}484\) periodic words.
+\subsection{Direct checks}
+The \file{witness.cpp}{independent cycle checker} derives a byte update table from the eight bits of the decimal rule number 30. Each ten-bit window specifies the next eight central bits. With cyclic padding, five such windows suffice for the 38 output bits. The checker verifies each first return, quotient period and rotation count. It finds the least word over all phases and rotations of each record. These minima are distinct, so the records correspond to different quotient cycles.
+
+The \file{verify.py}{Python checker} directly enumerates labelled words at widths 6 through 14. The quotient computation agrees with the \file{previous.txt}{published maxima} at widths 6 through 28. At width 38 the visited array uses \(1{,}617{,}046{,}240\) bytes. The deepest path contains \(4{,}437{,}337\) classes.
+\subsection{Reproduction}
+The \file{verify.sh}{\code{bash verify.sh}} replay regenerates the \file{census38.txt}{complete record} and checks it byte for byte. The \file{Proof.lean}{Lean file} verifies the Burnside sum, divisibility conditions, cycle counts, periodic word count and largest listed period. Exhaustiveness and the link to the Rule 30 dynamics follow from the scan and the argument in Section 2.
+\end{document}

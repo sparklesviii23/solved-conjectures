@@ -1,0 +1,63 @@
+{
+  "slug": "hs33-kam",
+  "field": "Dynamical systems",
+  "title": "KAM stability of the figure-eight satellite HS.33",
+  "short_title": "Hristov–Hristova–Tanikawa - KAM stability of the figure-eight satellite HS.33",
+  "status": "Proved",
+  "result_type": "Computer-assisted proof",
+  "proof_mode": "Validated integration of the third-order return map with three evaluations of the Birkhoff twist",
+  "source": {
+    "authors": [
+      "Ivan Hristov",
+      "Radoslava Hristova",
+      "Kiyotaka Tanikawa"
+    ],
+    "title": "An extensive search for stable periodic orbits of the equal-mass zero angular momentum three-body problem",
+    "venue": "New Astronomy 125 (2026), 102528",
+    "location": "arXiv:2510.22802v1, Section 4, page 5 and Section 6, catalogue row 33",
+    "url": "https://arxiv.org/abs/2510.22802v1"
+  },
+  "summary": "The HS.33 return map has two simple elliptic pairs, no resonances through order four and a strictly negative twist determinant.",
+  "statement_markdown": "With three unit masses, gravitational constant one, zero total and angular momentum and energy fixed by the row 33 catalogue decimals, the reduced planar HS.33 return point is KAM stable. In every neighbourhood of the fixed point in the four-dimensional section, invariant two-tori have positive aggregate measure.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Canonical reduction, time remainder estimates, unreduced closure and application of the KAM criterion",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Validated 5,917-step integration, return jet and 102 crossings",
+      "evidence": "replay.py, build.py, compose.py and check_events.py"
+    },
+    {
+      "part": "Twist by monomial substitution and by polarized tensors",
+      "evidence": "kam/normalform_arb.py, polar.py and check.py"
+    },
+    {
+      "part": "Independent dyadic contraction, spectrum and eigenbasis twist calculation on both the generated and stored jets",
+      "evidence": "verify.py and jet33.json"
+    },
+    {
+      "part": "Order-four resonance margin and its stability under the certified angle errors",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Integer order-four resonance margin and its consequence for all rational angles within 10^-9 of the two supplied centres",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "An independent integer interval evaluation bounds the twist determinant between -30053185.09558 and -30053185.09555.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Satellite.resonanceMargin",
+    "Satellite.noResonance"
+  ]
+}

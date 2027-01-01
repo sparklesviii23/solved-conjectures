@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Optimal nine-bit random access codes with one qubit and shared randomness}}
+\newtheorem{theorem}[proposition]{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{Optimal nine-bit random access codes\\with one qubit and shared randomness}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/quantum-information/nine-bit-qubit}{Nine-bit random access codes, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/quantum-information/nine-bit-qubit/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A one-qubit code for nine bits attains its largest uniform success probability using three orthogonal measurement axes, each with multiplicity three. The same value is optimal in the worst case with shared classical randomness. Two polynomial inequalities reduce the upper bound to exact linear algebra on a 33-dimensional invariant space. The certificates consist of 42 positive definite matrices. A cubic bound treats the remaining range. The verification uses integer and rational arithmetic.
+\end{abstract}
+
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+The question in \href{https://quanllm.com/problems.en}{PrincipiaPhys PP-003} is whether any one-qubit code for nine bits improves on three repetitions of each orthogonal axis. The construction and value occur in Ambainis et al.\ \cite[Sec.~4.1.5]{amb}. The estimates in \cite[Thms.~8--9]{pp} leave a range of frame defects undecided. The proof uses the seventh-degree interpolant of that comparison and gives separate sum-of-squares identities. No numerical bounds from \cite{pp} enter the verification.
+\section{Statement}
+An encoder receives a string of nine bits and transmits one qubit. A decoder receives an index and guesses the corresponding bit. The parties may share an input-independent random seed. There is no prior entanglement. Let \(P_{\rm av}\) be the optimum for independent uniform string and index, and let \(P_{\min}\) be the optimum of the minimum success probability over all string--index pairs.
+
+\begin{theorem}\label{main}
+\[
+ P_{\min}=P_{\rm av}
+ =\frac12+\frac{30\sqrt3+27\sqrt{11}+9\sqrt{19}}{1152}
+ =0.6568927813008057\ldots .
+\]
+In almost every branch of an optimal strategy, the nine binary measurements are projective and their lines form an orthogonal triple of multiplicity three. The optimal encoding in that branch is unique for each string.
+\end{theorem}
+
+
+\section{Reduction to a frame inequality}
+Fix the seed. Private randomness can be absorbed into the transmitted states and binary effects. Write the state as \((I+h_x\cdot\sigma)/2\) in Pauli coordinates, with \(\norm{h_x}\le1\). The difference of the two effects for index \(i\) is \(\alpha_i I+v_i\cdot\sigma\), where \(\abs{\alpha_i}+\norm{v_i}\le1\). Put \(\varepsilon_i=(-1)^{x_i}\). The scalar contributions average to zero. Setting all \(\alpha_i=0\) realizes every tuple in the product of unit balls without changing the mean. Maximizing over the states gives
+\[
+ P(V)=\frac12+\frac1{18}M(V),\qquad
+ M(V)=\E_{\varepsilon}\norm{\sum_{i=1}^{9}\varepsilon_i v_i}.
+\]
+Each state must point along the signed sum whenever that sum is nonzero. Separate convexity reduces the maximum to unit vectors. In fact no maximizing vector can be interior. Some signed sum is nonzero, and a chord through the interior vector in a direction nonparallel to that sum gives a strict convexity inequality for that summand. Consequently all biases vanish at equality.
+
+Use the notation
+\[
+ X=\norm{\sum_i\varepsilon_i v_i}^2,\quad g_{ij}=v_i\cdot v_j,\quad
+ F=\sum_i v_i v_i^\mathsf T,\quad B=F-3I,\quad
+ d=\tr B^2,\quad H=\sum_{i,j}g_{ij}^2(1-g_{ij}^2).
+\]
+Here \(0\le d=\tr F^2-27\le54\) since \(F\succeq0\) has trace nine. Both \(d\) and \(H\) are nonnegative.
+
+For three copies of each coordinate vector the three coordinate magnitudes are independent and take values \(1,3\) with probabilities \(3/4,1/4\). The probabilities of \(X=3,11,19,27\) have respective numerators \(27,27,9,1\) over 64. Write
+\[
+ C=\frac{30\sqrt3+27\sqrt{11}+9\sqrt{19}}{64}.
+\]
+This frame gives \(M=C\). It suffices to prove \(M\le C\) with equality forcing \(d=H=0\). Then every pair of lines is identical or orthogonal, and \(F=3I\) forces the asserted multiplicities. Every signed sum is nonzero. Averaging over the shared seed forces equality almost surely in each optimizing branch. Conversely the uniform value is attainable on every pair by shared uniform bit flips and an independent uniform index permutation, with the corresponding changes to the query and decoded bit. This proves Theorem~\ref{main} once the bound is established.
+
+\section{Three polynomial comparisons}
+For a set \(A\) of distinct positive nodes define
+\[
+ L_a(x)=\prod_{b\in A\setminus\{a\}}\frac{x-b}{a-b},\qquad
+ p_A(x)=\sum_{a\in A}\sqrt a\,L_a(x)^2
+ \left[1+(x-a)\left(\frac1{2a}-2L'_a(a)\right)\right].
+\]
+The polynomial and its derivative interpolate \(\sqrt{x}\) and its derivative at each node. The Hermite remainder has the sign of the derivative of order \(2|A|\), which is negative on the positive half-line, times a nonnegative product of squares. Hence \(\sqrt x\le p_A(x)\) for \(x>0\), and also at zero by continuity.
+
+\begin{lemma}\label{cert}
+For nine unit vectors in \(\R^3\) the following inequalities hold.
+\begin{align*}
+ 0\le d\le4\quad &\Longrightarrow\quad
+ \E p_{\{3,11,19,27\}}(X)\le C-10^{-7}(d+H),\\
+ 4\le d\le11\quad &\Longrightarrow\quad
+ \E p_{\{4,14,30\}}(X)\le C-10^{-7}.
+\end{align*}
+\end{lemma}
+Sections~\ref{space}--\ref{replay} give the finite proof of Lemma~\ref{cert}.
+
+\begin{lemma}
+For \(11\le d\le54\), \(M<2.824<C\).
+\end{lemma}
+\begin{proof}
+Set \(Y=X-9\), \(G=(g_{ij})\), \(\tau=\tr B^3\). Only repeated edges contribute to the second moment and only triangles to the third, since each sign must occur an even number of times. Thus
+\begin{align*}
+ \E Y&=0,\qquad \E Y^2=2\tr(G-I)^2=36+2d,\\
+ \E Y^3&=8\tr(G-I)^3=144+48d+8\tau .
+\end{align*}
+Here \(G\) and \(F\) have the same nonzero spectrum. At fixed \(d>0\) the extrema of the cubic sum over the three eigenvalues of \(B\) occur with two equal eigenvalues. Indeed the trace and squared norm constraints have independent gradients, so every eigenvalue solves the same quadratic equation. Substitution of \((-u,-u,2u)\) gives \(\tau\le d\sqrt{d/6}\).
+
+Take \(A=\{(12/5)^2,(51/10)^2\}\) and write
+\(p_A(9+y)=a_0+a_1y+a_2y^2+a_3y^3\), where \(a_3>0\). Then
+\[
+ M\le a_0+a_2(36+2d)+a_3(144+48d+8d\sqrt{d/6}).
+\]
+The right hand side is convex. Replacing the square roots at \(11,54\) by the upper bounds \(34/25,3\) gives the respective endpoint bounds
+\[
+ \frac{7284851281}{2581875000},\qquad \frac{782906809}{286875000}.
+\]
+Both are smaller than \(353/125<C\). The routine \texttt{outer} verifies these rational comparisons.
+\end{proof}
+
+\section{A 33-dimensional space}\label{space}
+Consider restrictions to \((S^2)^9\) of real polynomials of total degree at most 14, invariant under independent vector sign changes, permutations, and common proper rotations. Denote this space by \(\mathcal I\).
+
+\begin{lemma}\label{dim}
+The dimension of \(\mathcal I\) is 33.
+\end{lemma}
+\begin{proof}
+Complexify and first impose only the signs and permutations. To compute the trace of rotations about the third axis, use coordinates \(u=x+\mathrm i y,\ v=x-\mathrm i y,\ z\). The relation \(uv=1-z^2\) gives a basis of monomials containing at most one of \(u,v\) with positive exponent. Independence follows by restricting to circles of fixed \(z\) and separating Fourier frequencies. The reduction never increases degree and preserves degree parity.
+
+Sign invariance retains even degrees in each slot. At degree \(2k\) in a single slot the basis has one vector of each weight \(-2k,-2k+1,\ldots,2k\), where weight \(j\) has eigenvalue \(\exp(\mathrm i j t)\) for rotation angle \(t\). Permutation invariance takes orbit sums of tensor monomials. For each partition of \(n\le7\), a part \(k\) of multiplicity \(r\) therefore contributes the multiset enumerator of \(r\) weights selected with repetition from that interval. The unused slots have weight zero. Multiplying the enumerators for distinct parts and summing over partitions gives the trace as \(\sum_j h_j\exp(\mathrm i jt)\).
+
+Averaging rotations projects onto the invariant space. To evaluate the average trace, use the action of unit quaternions on imaginary quaternions by conjugation. Uniform surface measure on \(S^3\) is invariant under left multiplication, and the map onto rotations is surjective. A quaternion with real part \(\cos(t/2)\) induces rotation through \(t\) about its imaginary axis. The spherical area element gives density \((1-\cos t)/(2\pi)\) on \(0\le t\le2\pi\). Since trace is constant on conjugacy classes, integrating the trace gives \(h_0-h_1\), using \(h_{-1}=h_1\).
+\[
+\begin{array}{c|rrrrrrrr|r}
+ n&0&1&2&3&4&5&6&7&\text{total}\\\hline
+ h_0-h_1&1&0&1&1&3&3&11&13&33
+\end{array}
+\]
+The short routine \texttt{dimension} computes these sums. The counts by \(n\) group the terms of the trace according to the basis degrees. They do not require a separate invariant decomposition at each degree.
+\end{proof}
+
+\section{Polynomial certificates}\label{construction}
+For the two rows of Lemma~\ref{cert}, define \(R\) to be
+\[
+ 1000\big(C-\E p_A(X)\big)-\frac{D}{10000},\qquad
+ D=\begin{cases}d+H&\text{first row},\\1&\text{second row}.\end{cases}
+\]
+The input values of \(X\) are quadratic and the uniform sign average makes \(R\) invariant under all signed permutations. Its degree is at most 14. The certificate expresses \(R\) identically on the entire product of spheres as
+\begin{equation}\label{eq:sos}
+ R=\sum_b f_b(d)\sum_{i,j=1}^9
+           \sum_{r,s=1}^{n_b}(Q_b)_{rs}\,
+           \langle U_{br}(i,j), U_{bs}(i,j)\rangle .
+\end{equation}
+The real symmetric matrices \(Q_b\) are positive definite. The first row uses multipliers \(1,4-d\), and the second uses \(1,d-4,11-d\). Each multiplier is nonnegative on the specified interval. Each inner sum is a sum of positive semidefinite quadratic forms, one for each coordinate of \(U\).
+
+\subsection{Rows and degrees}
+The blocks in \file{certificate.json}{\code{certificate.json}} use the following alphabet. Set
+\(T_{ij}=\sum_k g_{ik}^2 g_{jk}v_k\). The symbols in this table are local to the row encoding.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Degree bound&Symbols&Quantities in the same order\\
+\midrule
+2&\texttt{g}& \(g_{ij}\)\\
+4&\texttt{d,t,u,m}&\(d,\ v_i^\mathsf T Bv_i,\ v_j^\mathsf T Bv_j,\ v_i^\mathsf T Bv_j\)\\
+6&\texttt{e,w,z,n}&\(\tau,\ v_i^\mathsf T B^2v_i,\ v_j^\mathsf T B^2v_j,\ v_i^\mathsf T B^2v_j\)\\
+1&\texttt{I,J}&\(v_i,v_j\)\\
+3&\texttt{L,R}&\(Bv_i,Bv_j\)\\
+5&\texttt{W,Z}&\(B^2v_i,B^2v_j\)\\
+7&\texttt{D,E,F,H}&\(T_{ii},T_{ij},T_{jj},T_{ji}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A word multiplies its lowercase scalars and either zero, one or two uppercase vectors. In the last case the vector factor is the ordered cross product. The empty word represents one. A row is an integer linear combination \(u(i,j)\) of words, replaced by \(u(i,j)+s\,u(j,i)\) for the recorded \(s\in\{-1,0,1\}\).
+
+Within a block the number of uppercase factors and both sign parities are fixed. If \(s\ne0\) the two parities agree. The sign of \(T_{ij}\) under independent reversals is that of \(v_j\). Therefore the inner products are unchanged by sign reversals. Summing over ordered pairs, including the diagonal, ensures permutation invariance. Proper rotations preserve dot and cross products. The word degree limit is seven for the constant multiplier and five otherwise. Every matrix-entry coefficient on the right of \eqref{eq:sos} thus belongs to \(\mathcal I\).
+
+\subsection{Exact reconstruction}
+Use the 33 listed frames, whose integer coordinates are divided by 15. For each block take its lower triangular entries in row order, doubling the coefficient of an off-diagonal entry. Concatenating the resulting columns gives the evaluation matrix \(A_0\). Each column and the right hand side are scaled by \(15^{14}\). For example a word of degree bound \(k\) in a block of limit \(t\) acquires the factor \(15^{t-k}\) after evaluation on scaled vectors, using \(15^2B\) for the frame defect matrix. The two rows give the following sizes.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Interval&Blocks&Entries&Rank&Largest block\\\midrule
+\([0,4]\)&17&433&32&24\\
+\([4,11]\)&25&617&33&26\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full-rank minor of the second matrix proves that evaluation on these frames is injective on \(\mathcal I\) by Lemma~\ref{dim}. Both identities use the same frames. Thus exact agreement at the 33 frames proves the polynomial identities everywhere.
+
+Divide the stored integer entries by \(10^{13}\) to form a vector \(q\). Let \(J\) be the list of selected columns in \texttt{pivots}. The actual entries are defined by adding a correction on \(J\) only. Solve
+\[
+ (A_0)_{:,J}\delta = 15^{14}R_{\rm frames}-A_0q .
+\]
+For the first identity the first row is identically zero on both sides and is removed for the solve. For the second all 33 rows are retained. The routine \texttt{solve} checks every pivot by rational elimination. The six coordinates \(1,\sqrt3,\sqrt{11},\sqrt{19},\sqrt{14},\sqrt{30}\) are handled separately. Every residual is checked, including the zero row. The rounded entries serve only as a compact way to specify the exact matrices.
+
+\newpage\section{Positivity and replay}\label{replay}
+For each corrected entry \(\sum c_r\sqrt r\) the verifier checks \(\sum |c_r|<10^{10}\). It rounds \(\sqrt r\) down at scale \(10^{30}\) by integer square root, adding one unit for negative coefficients to obtain a lower bound for the entry. Multiply the result by \(10^{18}\) and round down to form a symmetric integer matrix \(K\). The difference between \(K\) and \(10^{18}Q_b\) has entries of absolute value below \(1.01\), hence operator norm below \(2n_b\). It suffices to check positive definiteness of \(K-2n_bI\). Fraction-free elimination verifies that every leading principal minor is positive, with an exact divisibility test at each division. This proves positivity of all 42 matrices, completing Lemma~\ref{cert} and Theorem~\ref{main}.
+
+Run \file{verify.py}{\code{python3 verify.py}} in the certificate directory with Python 3.10 or later. No optimizer or third-party library is required. The verifier derives the dimensions, constructs both matrices of evaluations, averages over the 512 sign strings at each frame, reconstructs the entries, verifies the identities and tests positivity. The companion program \file{audit.py}{\code{audit.py}} checks positivity again by rational Schur complements and tests the identities modulo \(2147483647\) on twelve further frames. These last tests are redundant for the proof.
+
+\subsection{Formalized counts}
+The standalone \file{Proof.lean}{Lean file} independently counts the multisets in Lemma~\ref{dim}. A mode is recorded as \((k,w)\) with degree \(2k\) and weight \(w-2k\), where \(1\le k\le 7\) and \(0\le w\le 4k\). A multiset has a unique nondecreasing list of these pairs. The recursion chooses a permissible first pair and leaves the same pair available for repetition. At remaining half-degree \(n\), the shifted target \(t\) for weight \(j\) is \(2n+j\). Choosing \((k,w)\) reduces it to \(t-w\). No list has shifted weight above \(4n\). At most seven nonzero slots are needed, so every list fits in the nine slots. The zero modes fill the rest.
+\[
+\begin{array}{c|rrrrrrrr}
+ n&0&1&2&3&4&5&6&7\\\hline
+ h_0&1&1&4&11&34&94&263&692\\
+ h_1&0&1&3&10&31&91&252&679
+\end{array}
+\]
+Kernel evaluation verifies these pairs, the sum of their differences, and the counts \(216,216,72,8\) for the four squared norms of the construction. The representation argument, polynomial comparisons and equality analysis are written proofs. The matrix identities and positivity tests are checked by execution. The \file{verify.sh}{\code{bash verify.sh}} replay runs both Python checks and Lean. The \file{verification.txt}{verification log} records the checks and file hashes.
+\begin{thebibliography}{2}
+\bibitem{amb} A. Ambainis, D. Leung, L. Mančinska and M. Ozols.
+\emph{Quantum random access codes with shared randomness}. 2009.
+\href{https://arxiv.org/abs/0810.2937v3}{arXiv 0810.2937v3}.
+\bibitem{pp} PrincipiaPhys.
+\emph{One-qubit random access codes with shared randomness. Optimality for four to seven bits and bounds for nine}. PP-003, draft 5, 20 December 2026.
+\url{https://quanllm.com/principia-qrac-v5}.
+\end{thebibliography}
+\end{document}

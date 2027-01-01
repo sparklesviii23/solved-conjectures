@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Nonattacking kings on the 40 × 40 board},pdfsubject={OEIS A063443}}
+\title{Nonattacking kings on the \(40\times40\) board}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/kings-40}{OEIS A063443, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/kings-40/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of placements of any number of pairwise nonattacking kings on a \(40\times40\) board is a 210-digit integer. It also counts tilings of a \(41\times41\) square by squares of sides one and two. A transfer on \(267{,}914{,}296\) legal rows and a separate site-by-site calculation give the same integer. Each prime product exceeds an upper bound obtained from four narrower strips.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+The board is labeled and has free boundaries. Two kings attack if their cells share a side or corner. The empty placement is included. In a tiling of a \(41\times41\) square, the upper left cells of the \(2\times2\) tiles lie on a \(40\times40\) board. Two such tiles overlap precisely when these cells coincide or are a king move apart. Conversely, each placement determines the large tiles, and unit tiles fill the remainder uniquely.
+
+This is term 41 of \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A063/A063443.seq}{OEIS A063443, Reiner Martin}. The \href{https://oeis.org/A063443/b063443.txt}{square table} reaches side 40. The \href{https://oeis.org/A245013/b245013.txt}{rectangular table A245013} reaches side sum 80. The present tiling has side sum 82.
+\section{Number of placements}
+\begin{result}
+The number of subsets of a \(40\times40\) board containing no two cells sharing a side or corner is
+\begin{center}\small\ttfamily
+28155144762841881166543513441608607941450629667321340\\
+18072285977005742649923804487062014194157008348091083\\
+97206693312483554790762010663540353128326208756635718\\
+751507396133055300189529623524016997022900388975382
+\end{center}
+\end{result}
+Read the lines of digits consecutively from top to bottom. A \file{count.txt}{one-line value} accompanies the residue tables.
+\newpage
+\section{Transfer without a dense matrix}
+\subsection{Legal rows}
+Let \(L_n\) consist of all binary words of length \(n\) without consecutive ones. Start with the empty word at width zero and \(0,1\) at width one. The order \(L_n=0L_{n-1}\sqcup10L_{n-2}\) gives the Fibonacci recurrence for \(f_n=|L_n|\), with \(f_{40}=267{,}914{,}296\).
+
+Write \(K_n(y,x)=1\) if \(x_i y_j=0\) whenever \(|i-j|\le1\), and zero otherwise. Membership in \(L_n\) enforces horizontal exclusions, and the matrix checks the vertical and diagonal ones. Every placement has a unique previous row sequence. Thus \(v_r=K_n^{r-1}\mathbf1\) counts placements by last row. Symmetry gives
+\[
+  \mathbf1^{\mathsf T}K_{40}^{39}\mathbf1=v_{20}^{\mathsf T}v_{21}.
+\]
+In the same way a board of side \(2m+1\) uses \(v_{m+1}^{\mathsf T}v_{m+1}\).
+
+\subsection{Recursion by the first bit}
+Let \(E\) embed vectors on \(L_{n-2}\) into the initial part of \(L_{n-1}\) and extend by zeros. Write \(P=E^{\mathsf T}\). With \(K_0\) the scalar identity and \(K_1(a,b)=(a+b,a)\), split an input according to its leading bit. For \(n\ge2\),
+\[
+  u=K_{n-1}a,\qquad v=K_{n-2}b,\qquad K_n(a,b)=(u+Ev,K_{n-2}Pa).
+\]
+Two initial zeros reduce the problem by one column. An initial one forces a zero in the next position of its own row and zeros in both initial positions of the other row. For an old leading one this yields \(Ev\). For a new leading one the allowable old inputs are precisely those selected by \(P\). The first recursive call computing \(u\) has already computed \(K_{n-2}Pa\) before merging its two children. The program \file{kings.cpp}{\code{kings.cpp}} saves this vector. At width two the saved input is the first scalar of \(a\).
+
+\subsection{Independent sweep}
+The second program \file{scan.cpp}{\code{scan.cpp}} prepends a dummy bit \(x_{-1}=0\) to the old row. Before inserting site \(i\), the stored word is
+\[
+  y_0\cdots y_{i-1}\ x_{i-1}\ x_i\cdots x_{n-1}.
+\]
+Each consecutive pair is subject to exclusion. Replace \(x_{i-1}\) by \(y_i\). If either immediate neighbor is occupied, both bits are forced to zero. Otherwise the two counts \((a,b)\) for old bits zero and one become \((a+b,a)\) if \(x_{i+1}=0\), and \((a+b,0)\) if \(x_{i+1}=1\). Missing neighbors count as zero. This checks all three old neighbors and the preceding new site. No later site is adjacent to the discarded bit. A final summation removes \(x_{n-1}\).
+
+In the Fibonacci order the update pairs equal suffixes following \(00\) and \(10\). The initial subblock has the next bit zero. Recursion on the blocks beginning with \(0\) and \(10\) skips the position forced to zero after an occupied site.
+\newpage
+\section{Residues and verification}
+The pairs below are the primary primes \(p\) and their residues, read down each pair of columns. They are reproduced in \file{kings40.txt}{\code{kings40.txt}}.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+\(p\) & Residue & \(p\) & Residue & \(p\) & Residue\\
+\midrule
+2147483647 & 741315332 & 2147483489 & 1164424449 & 2147483237 & 1861268208\\
+2147483629 & 212639023 & 2147483477 & 133553190 & 2147483179 & 574899092\\
+2147483587 & 1672214580 & 2147483423 & 1467811998 & 2147483171 & 1134566817\\
+2147483579 & 1599492986 & 2147483399 & 921675198 & 2147483137 & 2125175589\\
+2147483563 & 1378525862 & 2147483353 & 1324892360 & 2147483123 & 984386016\\
+2147483549 & 152829791 & 2147483323 & 2086989439 & 2147483077 & 639992194\\
+2147483543 & 497404524 & 2147483269 & 1612268998 & 2147483069 & 1399701765\\
+2147483497 & 1416769685 & 2147483249 & 1541606229 & 2147483059 & 969600718\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Integer reconstruction}
+Removing the three seams between strips of width ten relaxes the exclusions. Direct compatibility tests on the 144 legal rows of a \(10\times40\) strip give
+\begin{center}\small\ttfamily
+1343803011887706480603960283931607413550444520264567966
+\end{center}
+placements. The fourth power of this count is a 720-bit upper bound. The primary prime product has 744 bits. Starting from \(z=0\), \(M=1\), the \file{verify.py}{checker} updates the canonical residue and product for each pair \((p,a)\) by
+\[
+  z\longleftarrow z+M\big((a-z)M^{-1}\bmod p\big),\qquad M\longleftarrow Mp .
+\]
+This imposes the new residue and preserves the earlier ones. The \file{second40.txt}{second calculation} uses 25 disjoint primes and the sum of \(a_p(D/p)((D/p)^{-1}\bmod p)\) modulo their 750-bit product \(D\). Only the matching summand contributes at each prime. Each product exceeds the bound, so the two reconstructions uniquely determine the integer in Result 1.1.
+
+The checker verifies primality by trial division. Residues below \(2^{31}\) permit unsigned 32-bit pairwise addition. Products fit in 64 bits and a sum of fewer than \(2^{30}\) products fits in 128 bits. The \file{scan40.txt}{full sweep} uses all 39 transfers and yields \(1899663662421725974\) modulo \(2^{64}\).
+
+\subsection{Reference controls and formal scope}
+For tiling side \(d\), the diagonal of A245013 has index \(2d(d+1)\). The \file{verify.sh}{\code{bash verify.sh}} replay checks all sides through 40 against this table. It also checks A063443, where the entry at 39 differs from A245013 at 3120. Modulo \(2147483647\) the former gives \(952836178\), the latter \(598615054\). The \file{kings38.txt}{22-prime calculation} gives the latter value. A \file{scan38.txt}{separate sweep} agrees with the reconstruction modulo \(2^{64}\).
+
+The \file{Proof.lean}{Lean file} proves uniqueness at side 41 from the primary residues and strip bound. Its additional checks at side 39 are reference controls. The transfers are justified in Section 2 and checked by execution.
+\end{document}

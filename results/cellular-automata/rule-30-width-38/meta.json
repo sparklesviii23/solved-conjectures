@@ -1,0 +1,58 @@
+{
+  "slug": "rule-30-width-38",
+  "field": "Cellular automata",
+  "title": "Maximum Rule 30 period at width 38",
+  "short_title": "OEIS A334497 - Maximum Rule 30 period at width 38",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Exhaustion of rotation classes and independent checks of all lifted cycles",
+  "source": {
+    "authors": [
+      "N. J. A. Sloane"
+    ],
+    "title": "Maximum value of eventual period for any starting configuration for a rule 30 cellular automaton in a cyclic universe of width n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A334497, term 38",
+    "url": "https://oeis.org/A334497"
+  },
+  "summary": "The largest eventual period is 16,180,362. The 23 quotient cycles lift to 52 labelled cycles.",
+  "statement_markdown": "Among all binary words on a ring of 38 fixed sites, the maximum eventual period under synchronous Rule 30 updates is 16,180,362.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Rotation quotient, coverage and lifting",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Exhaustive scan of 7,233,642,930 rotation classes",
+      "evidence": "census.cpp and census38.txt"
+    },
+    {
+      "part": "Independent first returns and rotation counts",
+      "evidence": "witness.cpp"
+    },
+    {
+      "part": "Evaluation of the Burnside sum, the cycle totals and the maximum of the recorded periods",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Evaluation of the Burnside sum, the cycle totals and the maximum of the recorded periods",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The cycle checker verifies 23 distinct quotient cycles. The lifted cycles contain 45,970,484 labelled words.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "RuleThirty.cycleTotals",
+    "RuleThirty.periodMaximum",
+    "RuleThirty.necklaceCount"
+  ]
+}

@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Hard hexagons on a triangle of side 41},pdfsubject={OEIS A027740}}
+\title{Hard hexagons on a triangle of side 41}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/hard-hexagons-41}{OEIS A027740, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/hard-hexagons-41/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The triangular grid with 41 sites on each side has a 128-digit independent-set count. A recursive transfer processes the 41 rows in increasing order of length. An independent calculation updates one site at a time. Two disjoint sets of 15 prime moduli, with different upper bounds, determine the same integer.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Number the rows from 1 to 41 and the sites of row \(r\) from 0 to \(r-1\). Adjacent sites within a row are joined. Site \(i\) of each nonfinal row is also joined to sites \(i,i+1\) of the row below. These are all the edges. At activity one the hard-hexagon partition function counts independent sets, including the empty set. All sites are labeled, and the boundaries are free.
+
+This is term 41 of \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A027/A027740.seq}{OEIS A027740, R. H. Hardin}. The \href{https://oeis.org/A027740/b027740.txt}{table of Liang Kai} and \href{https://arxiv.org/pdf/2507.04007v2#page=3}{Kai Liang, arXiv:2507.04007v2, Table 1}, reach side 40.
+\section{Number of independent sets}
+\begin{result}
+The number of independent sets of the \(1+2+\cdots+41=861\) sites is
+\begin{center}\small\ttfamily
+4378823408842332081594088640116846054886038\\
+0938324018372723506751259743332525060555645\\
+232617970560367137680787554968969822797554
+\end{center}
+\end{result}
+Read the lines of digits consecutively from top to bottom. A \file{count.txt}{one-line value} accompanies the residue tables.
+\newpage
+\section{Two transfers}
+\subsection{Rows in Fibonacci order}
+Let \(L_r\) be the length-\(r\) binary words without consecutive ones. Start with the empty word at width zero and \(0,1\) at width one. The decomposition \(L_r=0L_{r-1}\sqcup10L_{r-2}\) in this order gives \(f_r=|L_r|=f_{r-1}+f_{r-2}\), so \(f_{41}=433{,}494{,}437\).
+
+Let \(R_r\) send counts indexed by an old row of length \(r-1\) to counts indexed by the next row of length \(r\). An old word \(x\) contributes once to \(y\) precisely when \(x_i y_i=x_i y_{i+1}=0\) for all \(i\). These comparisons check both downward edges from each old site. Legal rows already enforce the horizontal edges. From one empty configuration, successive multiplication by \(R_1,\ldots,R_r\) counts all placements by their last row, since each placement has a unique restriction to its previous rows. Write \(H_r\) for the sum of the entries.
+
+\subsection{Recursion by the first bit}
+Let \(E\) embed vectors on \(L_{r-2}\) in the initial part of \(L_{r-1}\) and extend by zeros. Write \(P=E^{\mathsf T}\). With \(R_0\) the scalar identity and \(R_1(z)=(z,z)\), split the old vector by its leading bit into \((a,b)\). For \(r\ge2\),
+\[
+  u=R_{r-1}a,\qquad v=R_{r-2}b,\qquad R_r(a,b)=(u+Ev,Pu).
+\]
+Two initial zeros reduce the problem by one column. An initial one in \(x\) forces the first two bits of \(y\) to zero and also forces \(x_1=0\) when present. This yields \(Ev\). An initial one in \(y\) forces \(x_0=y_1=0\), giving exactly \(Pu\). At \(r=2\), the two input parts are scalars. The program \file{triangle.cpp}{\code{triangle.cpp}} evaluates the two smaller transfers on disjoint blocks before combining them.
+
+\subsection{One site at a time}
+The independent \file{scan.cpp}{frontier sweep} prepends a zero \(x_{-1}\) to the old row. Just before site \(i\) is inserted, the frontier word is
+\[
+  y_0\cdots y_{i-1}\ x_{i-1}\ x_i\cdots x_{r-2}.
+\]
+It is legal because every consecutive pair is subject to exclusion. Replace \(x_{i-1}\) by \(y_i\). If an immediate neighbor is occupied, both the old and new bits must be zero. Otherwise the two counts \((a,b)\) for old bits zero and one become \((a+b,a)\), since the new and old bits cannot both be one. Missing neighbors count as zero. No later site is adjacent to the discarded bit. At the end only the new row remains.
+
+In the Fibonacci ordering, words starting with \(00\) and \(10\) form matched blocks. Updating these pairs and recursing on \(0\) and \(10\) prefixes skips the zero forced by an occupied site. At width one the last pair is updated directly.
+\newpage
+\section{Residues and verification}
+The pairs below are the 15 primary primes \(p\) and the residues of \(H_{41}\), read down each pair of columns. The \file{triangle41.txt}{complete computation} includes every earlier side.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+\(p\) & Residue & \(p\) & Residue & \(p\) & Residue\\
+\midrule
+2147483647 & 1356474129 & 2147483549 & 869811902 & 2147483423 & 456483317\\
+2147483629 & 1406177420 & 2147483543 & 1739128213 & 2147483399 & 1249340329\\
+2147483587 & 703198652 & 2147483497 & 1205144882 & 2147483353 & 457071903\\
+2147483579 & 961604002 & 2147483489 & 1039138973 & 2147483323 & 1003683867\\
+2147483563 & 678981566 & 2147483477 & 1212143553 & 2147483269 & 1690892834\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Bounds and integer reconstruction}
+Starting from \(H_0=1\), every legal placement on \(r-1\) rows has at most \(f_r\) extensions. Thus \(H_r\le H_{r-1}f_r\). Reconstruct in increasing order of \(r\). For each prime \(p\) with residue \(a\), update the canonical residue \(z\) and product \(M\), initially \(0,1\), by
+\[
+   z\longleftarrow z+M\big((a-z)M^{-1}\bmod p\big),\qquad
+   M\longleftarrow Mp .
+\]
+The right sides use the old product. This preserves the earlier residues, imposes the new one and gives \(0\le z<M\) for the new product. The \file{verify.py}{checker} tests primality by trial division and verifies the product exceeds each successive bound. At side 41 the bound has 433 bits and the product 465 bits.
+
+For a separate bound delete edges between vertical strips of width ten, with a final strip of width one. For a strip starting at column \(c\in\{0,10,20,30,40\}\), its nonempty rows have lengths \(\min(i,10)\) for \(1\le i\le41-c\). Direct pair testing gives a 436-bit product of the five strip counts. It bounds the original count since deleting edges only relaxes restrictions.
+
+The \file{second41.txt}{frontier calculation} uses 15 different primes with a 450-bit product \(D\). It gives the canonical residue
+\[
+  \sum_{p} a_p (D/p)\big((D/p)^{-1}\bmod p\big) \pmod D.
+\]
+At each prime only the matching summand contributes. Each product exceeds its bound, so the two reconstructions uniquely determine the integer in Result 1.1.
+
+\subsection{Checks}
+Prime residues are below \(2^{31}\), so pairwise sums fit in unsigned 32-bit words. Sums of fewer than \(2^{30}\) residues fit in 64 bits. A \file{scan41.txt}{separate sweep} in unsigned arithmetic modulo \(2^{64}\) yields \(2982193933977845490\).
+
+The \file{verify.sh}{\code{bash verify.sh}} replay compares both transfers with direct row tests at sides 10 through 13, reproduces the earlier table through 40 and recomputes all residues. The \file{Proof.lean}{Lean file} proves uniqueness from the primary residues and the final bound. The transfers are justified in Section 2 and checked by execution.
+\end{document}

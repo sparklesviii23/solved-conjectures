@@ -1,0 +1,506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={KAM stability of the figure-eight satellite HS.33},pdfsubject={Planar Newtonian three-body problem}}
+\title{KAM stability of the figure-eight satellite HS.33}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/dynamical-systems/hs33-kam}{HS.33, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/dynamical-systems/hs33-kam/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A validated integration of the equal-mass planar three-body problem proves KAM stability of catalogue orbit 33 of Hristov, Hristova and Tanikawa at zero angular momentum. The calculation encloses the third-order return map through 102 syzygies. Three evaluations of the Birkhoff twist give a strictly negative determinant, including one using only dyadic interval arithmetic. The elliptic fixed-point theorem then yields invariant two-tori of positive aggregate measure arbitrarily close to the reduced periodic orbit.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Hristov, Hristova and Tanikawa list 971 initial conditions for linearly stable periodic orbits in the planar equal-mass problem. Their \href{https://arxiv.org/pdf/2510.22802v1\#page=5}{Section 4} leaves verification of the twist condition for future work. The calculation here addresses the initial condition in catalogue row 33.
+\section{The periodic orbit}\begin{result}
+
+Consider the planar Newtonian problem with three unit masses,
+gravitational constant one, zero total momentum and zero angular
+momentum. Use the energy determined by the decimal data in
+\href{https://db2.fmi.uni-sofia.bg/3bodystab971/ics_971_100_num.txt}{row
+33 of the Hristov--Hristova--Tanikawa catalogue}. After reduction by
+translations and rotations, the periodic orbit identified below has a
+KAM-stable fixed point on its four-dimensional energy section. Every
+neighbourhood of that point contains invariant two-tori whose union has
+positive four-dimensional measure. The labelled orbit closes in the
+unreduced centre-of-mass frame.
+
+\end{result}
+The conclusion concerns one fixed energy, equal masses and zero angular momentum. Lyapunov stability is a separate question.
+
+\section{Certificate}
+
+The input \file{rows.json}{\code{rows.json}} contains the four decimals
+\(v_x,v_y,T,T^*\) from the catalogue. Rounded values are
+\(v_x\simeq0.489030381118\), \(v_y\simeq0.516341079380\),
+\(T\simeq161.1912973763\) and \(T^*\simeq157.0321662553\). The full
+decimal strings specify the reference data.
+
+\href{https://github.com/cosmooslee/three-body-hht6-kam/blob/b967d7f939f7688c15105b6f77873e26a5f787dc/batch_results/HHT_row033.json\#L112-L157}{Lee's
+computation for row 33} verified existence, simple ellipticity and
+order-four nonresonance. The reported determinant enclosure spanned
+\(-251253775\) to \(191146912\) after outward rounding. The calculation
+here tightens the local error bounds, recomputes the entire third-order
+jet, and evaluates the twist by three methods.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Certified value or bound\\
+\midrule
+Fixed time steps & $5917$\\
+Syzygies & $(213)^{34}$\\
+Minimum pair distance during the fixed steps & $>0.52$\\
+Contraction bound $\|E\|_\infty$ & $<10^{-28}$\\
+Displacement relative to the box radius & $<10^{-4}$\\
+Maximum absolute error in $v_x,v_y,T,T^*$ & $<10^{-45}$\\
+Larger trace root $s_1$ & $[1.999843111122, 1.999843111126]$\\
+Smaller trace root $s_2$ & $[-1.674017867458, -1.674017867454]$\\
+Minimum angle gap through order four & $>0.00199$\\
+$\det D$ by all three methods & $[-30053185.09560, -30053185.09554]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All inequalities in the table are checked by the code.
+\file{jet33.json}{\code{jet33.json}} contains endpoint pairs of exact rationals for the
+section box, fixed-point test, crossing brackets and 136 Taylor
+coefficients. A full replay regenerates the jet from the catalogue row
+without using the supplied jet.
+
+\section{Reduction and return}\label{reduction-and-return}
+
+Write \(A,B,C\) for the right, middle and left masses at the initial
+alignment. In a frame of angle \(\theta\), let \(r_A-r_C=(a,0)\) and
+\(r_B-r_C=(b,c)\). Their conjugate momenta before polar reduction are
+the velocities of \(A\) and \(B\) in this frame, since \(p_C=-p_A-p_B\)
+in the centre-of-mass system. Write \(p_B=(m,n)\) and \(J=bn-cm\). Zero
+angular momentum implies \(p_A=(l,-J/a)\). The canonical one-form
+reduces to \(l\,da+m\,db+n\,dc\) because the coefficient of \(d\theta\)
+vanishes. With \(s=b^2+c^2\) and \(u=(a-b)^2+c^2\) the Hamiltonian is
+
+\[\fitmath{H=l^2+m^2+lm+n^2+(J/a)^2-nJ/a-1/a-s^{-1/2}-u^{-1/2}.}\]
+
+Fix \(H_0=3(v_x^2+v_y^2)-5/2\). In the chart \(a>b>0\), \(c=0\),
+\(n>0\), solve the energy equation with the positive root
+
+\[\fitmath{n=\sqrt{\frac{H_0-l^2-m^2-lm+1/a+1/b+1/(a-b)}
+                 {1-b/a+(b/a)^2}}.}\]
+
+Here \(\dot c=2n(1-b/a+(b/a)^2)>0\). The section coordinates
+\(z=(a,b,l,m)\) carry the form \(da\wedge dl+db\wedge dm\). The map
+\(P\) follows the flow to the 102nd subsequent zero of \(c\) and retains
+these four coordinates. Its transversality and regularity are checked
+below. The Hamiltonian flow preserves the canonical form. Terms
+contributed by differentiating a variable return time pair the field
+with an energy-level tangent vector, hence vanish. Thus \(P\) is
+symplectic.
+
+\section{Validated time steps}\label{validated-time-steps}
+
+The arithmetic uses Arb and Acb balls. Floating point estimates in
+\file{plan.py}{\code{plan.py}} propose dyadic steps only. \file{build.py}{\code{build.py}} validates
+each step separately. Its starting neighbourhood has radius \(10^{-44}\)
+rounded up about the proposed centre. For every real base in that
+neighbourhood, a complex polydisc of radius \(\rho=0.0002\) rounded up
+is used for derivative bounds. The state series retains \(N=42\) terms
+in time. A second evaluation at each exact centre retains 52 terms to
+control the residual between successive proposed centres.
+
+The following estimate is implemented in \file{kam/tm_cauchy.py}{\code{kam/tm\_cauchy.py}}.
+Write \(i=1/a\), \(U=s^{-3/2}\), \(V=u^{-3/2}\), \(W=ni-2Ji^2\). The
+polynomial expression for the field, with these auxiliary inputs, is
+
+\[\fitmath{f=(2l+m,\,2m+l+cW,\,2n-Ji-bW,\,
+-JiW-i^2-(a-b)V,\,nW-bU+(a-b)V,\,-mW-c(U+V)).}\]
+
+Set \(t=hz\) on a step of length \(h>0\) and \(M=N+4\). For each initial
+point form the exact formal prefix \(Y\) of the state through degree
+\(M-1\) in \(z\) and the prefixes \(I,U,V\) of the auxiliary functions
+through degree \(M-2\). These follow recursively from the differential
+equation. Use the coefficient norm \(\|F\|=\sum_j|F_j|\) and its
+restriction \(\|F\|_{\ge m}\) to indices at least \(m\). In what follows
+\(a,b,c\) are the corresponding components of \(Y\), and \(s,u\) are
+computed as full polynomial products. Define
+
+\[\fitmath{d_i=\|aI\|_{\ge M-1},\quad
+d_s=\|s^3 U^2\|_{\ge M-1},\quad
+d_u=\|u^3 V^2\|_{\ge M-1},\quad
+H_k=\|f_k(Y,I,U,V)\|_{\ge M-1}.}\]
+
+The first three products equal one through degree \(M-2\) by the formal
+recurrences. For a proposed vector \(E\) of tail bounds set
+\(Q(x,y)=2xy+y^2\) and
+
+\[\fitmath{\delta_s=Q(\|b\|,E_b)+Q(\|c\|,E_c),\qquad
+\delta_u=Q(\|a-b\|,E_a+E_b)+Q(\|c\|,E_c).}\]
+
+For each of \(a,s,u\) the real part of its constant coefficient must
+exceed the positive-degree norm plus the respective error
+\(E_a,\delta_s,\delta_u\). This keeps the solution in the analytic
+chart. The three inverse defects
+
+\[\fitmath{e_i=d_i+E_a\|I\|,\qquad
+e_w=d_w+\|Z\|^2\delta_w(3\|w\|^2+3\|w\|\delta_w+\delta_w^2),
+\qquad (w,Z)=(s,U),(u,V)}\]
+
+must be below one. The bounds on the corrections to \(I\) and \(Z\) are
+\(\|I\|e_i/(1-e_i)\) and \(\|Z\|((1-e_w)^{-1/2}-1)\), respectively, by
+the geometric and binomial expansions. Propagate each nominal norm and
+correction as a pair \((A,B)\) through \(f\). Addition and subtraction
+add both bounds. Multiplication sends \((A,B),(C,D)\) to
+\((AC,AD+BC+BD)\). Denote the correction bound in component \(k\) by
+\(L_k(E)\). Require
+
+\[\fitmath{\frac{h}{M}(H_k+L_k(E))\le E_k.}\]
+
+These inequalities imply the tail bound by induction on the formal
+truncation order. At degree \(M-1\) the state tail is zero. Given the
+bounds through degree \(j\), the submultiplicative norm modulo
+\(z^{j+1}\) gives the stated inverse corrections and field estimate.
+Integration from degree \(M-1\) onwards multiplies each coefficient by
+at most \(h/M\), proving the bound through \(j+1\). The formal solution
+therefore converges absolutely on \(|z|\le1\) and solves the initial
+value problem. The branch margins allow analytic continuation in the
+initial data along each step. Adding the norms of the omitted
+coefficients with indices \(N,\ldots,M-1\) to \(E_k\) gives a time
+remainder \(B_k\). Cauchy's estimate on the initial polydisc bounds the
+remainder in an ordinary spatial Taylor coefficient with multi-index
+\(\beta\) by \(B_k/\rho^{|\beta|}\). This controls derivatives through
+order three without differentiating a real interval enclosure.
+
+\section{Composition, events and fixed
+point}\label{composition-events-and-fixed-point}
+
+\file{kam/local.py}{\code{kam/local.py}} solves for the degree-\(d\) spatial layer \(Y_d\)
+by collecting powers in the ODE. Its linear term is \(Df(Y_0)Y_d\) and
+its forcing uses the preceding layers. The first layer starts at the
+identity, the higher layers at zero. Each power \(v=x^k\) is computed by
+\(x\mathcal E v=k v\mathcal E x\) with \(\mathcal E\) the spatial Euler
+operator. The time polynomials receive the coefficient errors just
+proved.
+
+Suppose a step has homogeneous parts \(A,B,C\) of degrees one to three
+and the incoming jet has layers \(V_1,V_2,V_3\). Composition at the
+actual base gives the three outgoing layers
+
+\[\fitmath{AV_1,\qquad AV_2+B(V_1),\qquad
+AV_3+DB(V_1)V_2+C(V_1).}\]
+
+For the offset from a proposed centre the mean-value formula has the
+same linear part enclosed by \(A\), with forcing given by the enclosed
+centre image minus the next proposed centre. \file{compose.py}{\code{compose.py}}
+propagates the offsets of the section box and its centre separately. It
+checks both fit the step domain before applying the local enclosure. To
+limit interval overestimation, each column is represented as \(m+Ue\).
+For forcing \(g\), choose point matrices \(W=\operatorname{mid}(AU)\),
+\(p=\operatorname{mid}(Am+g)\) and use the exact identity
+
+\[\fitmath{A(m+Ue)+g=p+W\big(e+W^{-1}(AU-W)e+W^{-1}(Am+g-p)\big).}\]
+
+Every inverse and residual is enclosed. As consistency tests
+\file{invariants.py}{\code{invariants.py}} checks commutation with the field and the
+symplectic identity through degree two of each local derivative.
+
+The full step tubes exclude every collision. Each endpoint has a
+certified nonzero sign of \(c\). On any step where the tube permits
+zero, \(\dot c\) has constant strict sign. This counts all alignments,
+starting after departure. For the last crossing a time interval of
+length \(2\cdot10^{-12}\), rounded up, has opposite endpoint signs and
+positive derivative. Interval Newton intersections enclose its unique
+crossing. This short step uses \(N=10\), \(M=13\) and \(\rho=10^{-4}\)
+with the same time estimate. The flow is analytic, so the implicit
+return is analytic.
+
+First evaluate the fixed-time jet at the enclosed final time with its
+uncertainty retained. At that event re-expand the autonomous ODE in an
+extra time increment \(\tau\) with zero constant term. At each
+successive spatial degree \(d=1,2,3\) set
+
+\[\fitmath{\tau_d=-[c(\tau_{<d})]_d/\dot c_{\rm hit}.}\]
+
+The only contribution from \(\tau_d\) to degree \(d\) is
+\(\dot c_{\rm hit}\tau_d\). This solves the implicit equation through
+degree three, including mixed spatial and time derivatives. Projection
+to \((a,b,l,m)\) yields the enclosed jet of \(P\) at every input in the
+box. In the jet file each four-digit key records the exponents in
+section order, with ordinary Taylor normalization.
+
+Let \(X\) be the recorded section box of nominal radius \(10^{-49}\)
+about the dyadic \(z_0\) near \((2,1,v_x,-2v_x)\). Let
+\(F=P-\mathrm{id}\), and \(C\) be the recorded point preconditioner. The
+tests, repeated in exact rational endpoint arithmetic in
+\file{check.py}{\code{check.py}}, give
+
+\[\fitmath{E=I-CDF(X),\qquad \|E\|_\infty<1,\qquad
+K=z_0-CF(z_0)+E(X-z_0)\subset\operatorname{int}X .}\]
+
+Thus \(z\mapsto z-CF(z)\) contracts \(X\) into itself. The norm
+inequality also implies invertibility of \(C\). There is a unique fixed
+point of \(P\) in \(X\) and it belongs to \(K\).
+
+\section{Identification and unreduced
+closure}\label{identification-and-unreduced-closure}
+
+The time reversal that inverts positions and exchanges the outer labels,
+while exchanging their velocities, induces
+
+\[\fitmath{R(a,b,c,l,m,n)=(a,a-b,-c,-l-m,m,n).}\]
+
+It preserves the outer angle \(\theta\). Its action on the section sends
+\(K\) into \(X\). Reversal of the periodic reduced trajectory preserves
+its crossing count, so uniqueness fixes the initial point under \(R\).
+At half the reduced period its state is again fixed under \(R\), since
+the states at opposite half-periods coincide. Both lifted states are
+fixed under the full reversal, which leaves \(\theta\) unchanged.
+Reversibility at these two times gives exact closure of the lifted
+labelled orbit.
+
+\file{check_events.py}{\code{check\_events.py}} re-encloses all 101 interior crossings. The
+\href{https://db2.fmi.uni-sofia.bg/3bodystab971/syzygies971.txt}{catalogue
+word} including the starting alignment is \((213)^{34}\), where the
+initial left, middle and right bodies have labels \(1,2,3\). Each
+interior crossing is either decreasing or disjoint from \(X\) in a
+section coordinate. This excludes every shorter labelled period.
+
+At the initial point \(b=a/2\) and \(m=-2l\). To compare with the
+catalogue apply length scaling \(r=2/a\) and reflect the vertical axis.
+This gives the two outer velocities \((l,n/2)/\sqrt r\), central
+velocity equal to minus twice that vector, period \(r^{3/2}T_{\rm hit}\)
+and \(T^*=|H_0|^{3/2}T_{\rm hit}\). The comparison bounds in the table
+identify the exact solution by proximity to the specified data.
+
+\section{Ellipticity, nonresonance and
+twist}\label{ellipticity-nonresonance-and-twist}
+
+Let \(L=DP\) at the fixed point. Its real symplectic characteristic
+polynomial is reciprocal. The two values of \(\lambda+\lambda^{-1}\) are
+the roots of
+
+\[\fitmath{s^2-\operatorname{tr}(L)s+
+\frac{(\operatorname{tr}L)^2-\operatorname{tr}(L^2)}{2}-2=0.}\]
+
+They are distinct and in \((-2,2)\), proving two simple
+complex-conjugate unit pairs. For \(s_1>s_2\) put
+\(\alpha_j=\arccos(s_j/2)/(2\pi)\) and
+\(\lambda_j=\exp(2\pi i\alpha_j)\). All 40 integer pairs with
+\(1\le |k_1|+|k_2|\le4\) are checked against all potentially nearest
+integers from \(-2\) to \(2\). The positive lower bound on distance
+excludes every resonance through order four.
+
+Translate the map to its fixed point and write
+\(P(x)=Lx+Q(x,x)+C(x,x,x)+O(\|x\|^4)\) for symmetric polarized forms
+\(Q,C\). Extend the section form \(\omega\) complex bilinearly. Choose
+eigenvectors \(v_1,v_2\) for the positive-imaginary multipliers,
+normalized by \(\omega(v_j,\bar v_j)=i\sigma_j\),
+\(\sigma_j\in\{-1,1\}\). Here both signs are positive. Set
+\(v_{j+2}=\bar v_j\) and \(\lambda_{j+2}=\bar\lambda_j\).
+
+The quadratic part \(h\) of a tangent-to-identity conjugacy satisfies
+
+\[\fitmath{(\lambda_p\lambda_q I-L)h(v_p,v_q)=Q(v_p,v_q).}\]
+
+All these systems are invertible by nonresonance. Expanding
+\(P\circ(\mathrm{id}+h)=(\mathrm{id}+h)\circ(L+G_3)\) through degree
+three gives \(G_3(x)=C(x,x,x)+2Q(x,h(x,x))\). A cubic change contributes
+a homological difference that vanishes on each resonant coefficient. For
+completeness, the degree-one part of the symplectic-form defect of
+\(\mathrm{id}+h\) is invariant under \(L\), because the conjugated map
+has no quadratic terms. A linear two-form coefficient has a product of
+three multipliers under pullback, never one by nonresonance. Hence the
+defect vanishes in degree one. The quadratic vector field is
+infinitesimally symplectic and its local Hamiltonian flow supplies a
+canonical completion with the same resonant coefficients.
+
+In the resulting symplectic coordinates, factoring out \(L\) leaves a
+map tangent to the identity with leading nonlinear degree three. Its
+cubic part is again infinitesimally symplectic, hence generated by a
+homogeneous quartic Hamiltonian. For each quartic monomial the change
+induced by a generating Hamiltonian is multiplication by a difference of
+one and the corresponding multiplier product. Nonresonance leaves
+exactly the monomials balanced in \(z_j,\bar z_j\) for each \(j\). Their
+Hamiltonian is quadratic in the actions, giving a real symmetric
+frequency derivative matrix in signed angle coordinates.
+
+For \(i,j\in\{1,2\}\) let \(g_{ij}\) be the coefficient of
+\(z_i z_j\bar z_j\) in \(G_3(\sum_p v_p z_p)\), with
+\(z_{j+2}=\bar z_j\). Only these resonances remain. In cycles per return
+the signed frequency derivatives are
+
+\[\fitmath{c_{ij}=\frac{\omega(g_{ij},\bar v_i)}{i\sigma_i},
+\qquad D_{ij}=\frac{\sigma_i c_{ij}}{2\pi i\lambda_i}.}\]
+
+The formula follows by expanding the phase exponential in \(|z_j|^2\).
+Reality and signed symmetry are checked for consistency. The determinant
+uses both off-diagonal entries independently.
+
+\file{kam/normalform_arb.py}{\code{kam/normalform\_arb.py}} computes the twist by substituting normalized eigenvectors into the Taylor polynomials. \file{polar.py}{\code{polar.py}} uses no eigensolver or imported
+normal-form code. It forms \(S=L+L^{-1}\) and recovers the trace roots
+from the first two power sums of \(S\). A nonzero column of
+
+\[\fitmath{\frac{(S-s_{3-j}I)(L-\bar\lambda_j I)}
+     {(s_j-s_{3-j})(\lambda_j-\bar\lambda_j)}}\]
+
+is an eigenvector for \(\lambda_j\) by spectral projection. The second
+calculation solves the displayed four-dimensional systems and sums
+\(C(v_p,v_q,v_r)+2Q(v_p,h(v_q,v_r))\) over distinct permutations of
+\((i,j,j+2)\) to recover \(g_{ij}\). Both Arb determinant enclosures exclude zero.
+
+\section{Application of the KAM
+theorem}\label{application-of-the-kam-theorem}
+
+The elliptic criterion used by
+\href{https://arxiv.org/pdf/1105.3235\#page=13}{Kapela and Simó, §5.2}
+also follows here from
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/375/1/preprint_1996_116.pdf}{Shang's
+Theorem 1.1}. The following specialization uses two actions in the
+scaling argument of
+\href{https://arxiv.org/pdf/2612.37210\#page=40}{Chen et al., supplement
+S3}.
+
+Write \(|z_j|^2=\epsilon^2 p_j\) and \(q_j=\arg z_j\) on \(1<p_j<2\).
+The form is \(\epsilon^2\sum dp_j\wedge dq_j\). The primitive extends
+smoothly across the origin, so local symplecticity on a ball implies
+exactness on this annulus. The normal form gives \(p'=p+O(\epsilon^3)\)
+and \(q'=q+2\pi(\alpha+\epsilon^2 Dp)+O(\epsilon^3)\) in every fixed
+differentiability norm. Solving for \(p\) in terms of \((p',q)\) gives a
+mixed generating function with integrable part
+\(2\pi\alpha\cdot p'+\pi\epsilon^2(p')^TDp'\) and perturbation
+\(O(\epsilon^3)\) after choosing its constant.
+
+The lower and upper Lipschitz bounds \(b,B\) of the frequency map are
+both of order \(\epsilon^2\). Choose \(\gamma=c\epsilon^2\) with fixed
+small \(c>0\). Shang's action dilation \(\gamma/B\) is constant, and the
+smallness threshold proportional to \(\gamma^2 b/B^2\) exceeds the
+perturbation for small \(\epsilon\). One may take Diophantine exponent
+\(5\), regularity parameter \(7\), and Whitney indices
+\(\sqrt2,\sqrt3\). In an interior frequency disk of radius comparable to
+\(\epsilon^2\), the relative area lost to resonances is bounded by
+
+\[\fitmath{O\left(c\sum_{0\ne k\in\mathbb Z^2}
+ (1+\epsilon^2\|k\|_1)\|k\|_1^{-6}\right)=O(c),}\]
+
+by counting parallel strips for each \(k\). The frequency set has
+positive area. Shang's estimate (1.10) gives a Whitney parametrization
+\(O(\epsilon)\) from the identity in first derivatives, with a Lipschitz
+frequency map onto this set. Its parameter set therefore has positive
+area, and the injected family of tori has positive measure by the area
+formula. Letting \(\epsilon\) decrease proves the assertion.
+
+\section{Dyadic verification and formal scope}
+The independent \file{verify.py}{standard-library verifier} starts from the return jet and centre residual. Every interval endpoint is an integer times \(2^{-320}\). Integer division rounds products and reciprocals outwards. Integer square root supplies the endpoints for square roots. The verifier recomputes the contraction test, the reversor inclusion and the trace roots. It bounds \(\pi\) by the alternating series for \(16\arctan(1/5)-4\arctan(1/239)\) and compares each trace root with twice the cosine at the proposed angle endpoints. The cosine series through degree 48 has error bounded by the first omitted term on the tested interval \((0,3)\). This gives
+\[
+ |10^9\alpha_1-1993513|<1,\qquad |10^9\alpha_2-407848903|<1.
+\]
+For any integers \(k,l,m\) with \(1\le |k|+|l|\le4\), the \file{Proof.lean}{Lean file} verifies
+\[
+ |1993513k+407848903l-10^9m|>1990004.
+\]
+The angle errors cost at most four units. The resulting separation exceeds \(0.00199\) cycles. Lean verifies the implication for arbitrary rational values after clearing a positive denominator. The displayed integer separation and the triangle inequality also apply to real angles.
+
+The dyadic calculation constructs eigenvectors by cofactors of \(L-\lambda_i I\). A strictly positive imaginary part of \(\omega(v_i,\bar v_i)\) certifies a nonzero column and determines its normalization. In the complex eigenbasis write \(f_{i,a}\) for the degree-two and degree-three Taylor coefficients, and set \(h_{i,a}=f_{i,a}/(\lambda^a-\lambda_i)\) for \(|a|=2\). The coefficient at \(b=e_i+e_j+e_{j+2}\) is
+\[
+ g_{i,b}=f_{i,b}+\sum_{|a|=2}\sum_{r=1}^4 a_r f_{i,a}h_{r,b-a+e_r},
+\]
+with negative indices interpreted as zero. This is the degree-three contribution from differentiating the quadratic polynomial against the quadratic change. Since both signs are positive, division by \(2\pi i\lambda_i\) gives the twist entry. The resulting enclosure satisfies
+\[
+ -30053185.09558 < \det D < -30053185.09555.
+\]
+The flow estimates, the canonical reduction and the application of the KAM theorem are written arguments. The integration and the three twist tests are checked by execution.
+
+\section{Reproduction}\label{reproduction}
+
+The tested environment used CPython 3.14.7 on arm64 macOS, python-flint
+0.9.0, FLINT 3.6.0 and Lean 4.37.0-rc1. With Elan installed, run the \file{verify.sh}{verification script} from this directory.
+
+\begin{verbatim}
+envdir=$(mktemp -d)
+python3.14 -m venv "$envdir"
+"$envdir/bin/python" -m pip install -r requirements.txt
+PYTHON="$envdir/bin/python" THREADS=4 bash verify.sh
+\end{verbatim}
+
+The full run creates a clean temporary directory, plans the trajectory,
+builds the interval jets, composes them, verifies the fixed point and
+crossings, and checks three evaluations of the twist. The \file{verification.txt}{log} records the verification and hashes. Allow roughly 0.5 GB temporary
+disk space. The worker count controls parallelism only. A shorter
+conditional check is available via
+
+\begin{verbatim}
+python3 -I verify.py jet33.json
+"$envdir/bin/python" replay.py --quick
+\end{verbatim}
+
+This option assumes the supplied ODE jet and checks the rational
+contraction, the catalogue comparison, spectrum and twist. Both modes also run \file{test_polar.py}{\code{test\_polar.py}} on two exact
+twisting rotations under nonlinear canonical shears. One has determinant
+\(-4\), the other has rank one and must be rejected.
+
+\section{Sources and scope}\label{sources-and-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  I. Hristov, R. Hristova and K. Tanikawa,
+  \href{https://arxiv.org/abs/2510.22802v1}{An extensive search for stable
+  periodic orbits of the equal-mass zero angular momentum three-body
+  problem}, \emph{New Astronomy} \textbf{125} (2026), 102528,
+  \href{https://db2.fmi.uni-sofia.bg/3bodystab971/}{catalogue}, row 33.
+\item
+  T. Kapela and C. Simó,
+  \href{https://doi.org/10.1088/1361-6544/aa4ff3}{Rigorous KAM results
+  around arbitrary periodic orbits for Hamiltonian systems},
+  \emph{Nonlinearity} \textbf{30} (2017), 965--986, §§3--5.
+\item
+  Z. Shang, \href{https://doi.org/10.1023/A:1009068425415}{A note on the
+  KAM theorem for symplectic mappings}, \emph{Journal of Dynamics and
+  Differential Equations} \textbf{12} (2000), 357--383.
+\item
+  Y. Chen et al., \href{https://arxiv.org/abs/2612.37210v1}{Linear and KAM
+  stability of spatial three-body orbits, and their continuation to
+  unequal masses}, supplement S3, equations (S4)--(S6).
+\item
+  D. Lee, \href{https://doi.org/10.5281/zenodo.25646172}{Four-stage KAM
+  certificates for 110 orbits of the HHT three-body catalogue},
+  \href{https://github.com/cosmooslee/three-body-hht6-kam/tree/b967d7f939f7688c15105b6f77873e26a5f787dc}{source
+  revision}. The files under \texttt{kam}, \file{plan.py}{\code{plan.py}},
+  \file{build.py}{\code{build.py}}, \file{compose.py}{\code{compose.py}} and \file{check_events.py}{\code{check\_events.py}}
+  use Lee's MIT-licensed code. The local tolerance, step selection,
+  precision, section box, crossing count parsing and consistency checks
+  are adapted for HS.33. The validated time bound, transport argument
+  and reduction follow
+  \href{https://github.com/cosmooslee/three-body-hht6-kam/blob/b967d7f939f7688c15105b6f77873e26a5f787dc/AUDIT.md}{Lee's
+  audit}, distributed under
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. See
+  \file{LICENSE.lee}{\code{LICENSE.lee}}.
+\end{itemize}
+
+All three twist evaluations use the same validated ODE jet. Two use Arb. The dyadic verification uses separate code and integer arithmetic. The computation has no external peer review or claim
+of priority.
+
+\end{document}

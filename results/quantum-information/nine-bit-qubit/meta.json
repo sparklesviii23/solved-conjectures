@@ -1,0 +1,54 @@
+{
+  "slug": "nine-bit-qubit",
+  "field": "Quantum information",
+  "title": "Optimal nine-bit random access codes with one qubit and shared randomness",
+  "short_title": "PrincipiaPhys PP-003 - Optimal nine-bit random access codes with one qubit",
+  "status": "Proved",
+  "result_type": "Sharp bound and equality classification",
+  "proof_mode": "Two exact sum-of-squares identities on the product of nine spheres and a cubic moment bound",
+  "source": {
+    "authors": [
+      "PrincipiaPhys"
+    ],
+    "title": "One-qubit random access codes with shared randomness. Optimality for four to seven bits and bounds for nine",
+    "venue": "PrincipiaPhys, draft v5, 20 December 2026",
+    "location": "PP-003, Sections 9–10, Theorems 8–9 and the open nine-bit global optimum",
+    "url": "https://quanllm.com/principia-qrac-v5"
+  },
+  "summary": "For a nine-bit word and one transmitted qubit the optimal shared-randomness success probability is 0.6568927813008057… in both the mean and worst case. Every optimal measurement frame uses three orthogonal axes three times each.",
+  "statement_markdown": "With input-independent shared randomness and no prior entanglement, the optimal mean over independent uniform nine-bit words and queried indices and the optimal minimum over all such pairs both equal $1/2+(30\\sqrt{3}+27\\sqrt{11}+9\\sqrt{19})/1152$. In almost every optimal branch the measurements are projective, with three mutually orthogonal axes of multiplicity three.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Frame reduction, polynomial majorants, character average and equality cases",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Exact identity reconstruction, injective evaluation and positivity of 42 matrices",
+      "evidence": "verify.py and certificate.json"
+    },
+    {
+      "part": "Rational Schur complements and twelve additional test frames modulo 2147483647",
+      "evidence": "audit.py"
+    },
+    {
+      "part": "Weight counts giving the dimension 33 and the 512-word squared-norm distribution",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Multiset counts for weights zero and one through degree 14, the sum of their differences, and all 512 sign words for the triple construction",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Rank 33 on the common evaluation frames. The two certificates have 17 and 25 positive definite blocks, with 433 and 617 entries before correction.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Qubit.traceCounts",
+    "Qubit.fixedDimension",
+    "Qubit.tripleDistribution"
+  ]
+}

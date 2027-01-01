@@ -1,0 +1,57 @@
+{
+  "slug": "miura-25",
+  "field": "Combinatorics",
+  "title": "Miura-ori on a 25 × 25 face grid",
+  "short_title": "OEIS A068253 - Miura-ori on a 25 × 25 face grid",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "A folded transfer on horizontal differences and a full transfer on two vertical channels",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "title": "1/3 of the number of colorings of an n X n square array with 3 colors.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A068253, term 25",
+    "url": "https://oeis.org/A068253"
+  },
+  "summary": "The 122-digit integer is the number of proper three-colorings of the face grid with one corner fixed.",
+  "statement_markdown": "The number of locally flat-foldable mountain–valley assignments of the Miura-ori crease pattern with 25 × 25 faces in fixed positions is 14652458200758939228055239744737982156944258184223353430620768390307883806150651143561258668136526396204767241575041907380.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Transfer identities and counting bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary modular computation",
+      "evidence": "fold.cpp and fold.txt"
+    },
+    {
+      "part": "Independent calculation",
+      "evidence": "direct.cpp and direct.txt"
+    },
+    {
+      "part": "Uniqueness of the 122-digit count from either of the two systems of residues and the spanning-tree bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 122-digit count from either of the two systems of residues and the spanning-tree bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The folded and full transfers give the same integer from 21 and 10 disjoint coprime moduli respectively.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Miura.foldUnique",
+    "Miura.directUnique"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "cylindrical-fers-21",
+  "field": "Combinatorics",
+  "title": "Nonattacking fers on the 21 × 21 cylinder",
+  "short_title": "OEIS A212271 - Nonattacking fers on the 21 × 21 cylinder",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "A subset transform sums the counts on all submasks of each allowable predecessor mask. The full-height calculation enumerates those submasks directly.",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "title": "Number of ways to place k non-attacking ferses on an n x n cylindrical chessboard, summed over all k >= 0.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A212271, term 21",
+    "url": "https://oeis.org/A212271"
+  },
+  "summary": "The 80-digit count is determined by a subset transform and an independent 20-step submask enumeration.",
+  "statement_markdown": "The number of subsets of a 21 × 21 cylinder with no two occupied sites one diagonal step apart is\n\n    85822903755968656625316551669096537942984302359943673991405853052840024151216800\n\nColumns are periodic and the rows have free ends. Sites are labelled and the empty subset is included.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Compatibility of rows",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Half-height transform",
+      "evidence": "transfer.cpp and transfer.txt"
+    },
+    {
+      "part": "Full-height evaluation",
+      "evidence": "scan.cpp and scan.txt"
+    },
+    {
+      "part": "Uniqueness of the 80-digit count given each set of residues and the bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 80-digit count given each set of residues and the bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculations agree over the integers and reproduce the earlier cylinder counts modulo their respective first moduli.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "CylindricalFers.fers21mod31_unique",
+    "CylindricalFers.fers21mod63_unique"
+  ]
+}

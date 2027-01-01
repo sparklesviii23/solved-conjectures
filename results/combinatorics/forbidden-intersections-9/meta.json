@@ -1,0 +1,54 @@
+{
+  "slug": "forbidden-intersections-9",
+  "field": "Combinatorics",
+  "title": "Two forbidden intersections on nine points",
+  "short_title": "OEIS A390645 - Two forbidden intersections on nine points",
+  "status": "Proved",
+  "result_type": "Finite extremal theorem",
+  "proof_mode": "Intersection spectra, level counts and the Kruskal–Katona theorem",
+  "source": {
+    "authors": [
+      "Elijah Beregovsky"
+    ],
+    "title": "Triangle read by rows for families avoiding one intersection size",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A390645, row 9, columns 2 and 3",
+    "url": "https://oeis.org/A390645"
+  },
+  "summary": "The maxima are 140 for forbidden intersection two and 130 for forbidden intersection three. Both extremal families are unique.",
+  "statement_markdown": "The unique extremal families of subsets of a nine-set avoiding intersections of size two and three consist respectively of levels 0, 1, 6, 7, 8, 9 and levels 0, 1, 2, 3.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Uniform bounds and uniqueness",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Exclusion counts and colex shadow arithmetic",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The strict loss from levels two through five under the exclusion estimates and all 84 positive shadow bounds under the colex thresholds",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The strict loss from levels two through five under the exclusion estimates and all 84 positive shadow bounds under the colex thresholds",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The checker computes all triple shadows directly and by binomial expansion. Only one positive shadow size allows numerical equality, eliminated combinatorially.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "ForbiddenIntersections.strictLossTwo",
+    "ForbiddenIntersections.shadowBounds",
+    "ForbiddenIntersections.equalityCaps"
+  ]
+}

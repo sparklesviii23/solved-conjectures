@@ -1,0 +1,58 @@
+{
+  "slug": "quoridor-4x7-seven",
+  "field": "Game theory",
+  "title": "A winning strategy for four-by-seven Quoridor with seven walls per player",
+  "short_title": "Rectangular Quoridor - The 4 × 7 board with seven walls per player",
+  "status": "Proved",
+  "result_type": "Exact game outcome",
+  "proof_mode": "Retrograde evaluation and independent verification of a ranked strategy",
+  "source": {
+    "authors": [
+      "Grant Slatton"
+    ],
+    "title": "Solving the board game Quoridor",
+    "venue": "GitHub, grantslatton/quoridor-solving",
+    "location": "README, rectangular outcome table, width 4, height 7, stock 7, revision fe2a222f474c55e811c946594bbf7c62d90daa81",
+    "url": "https://github.com/grantslatton/quoridor-solving/blob/fe2a222f474c55e811c946594bbf7c62d90daa81/README.md#L48"
+  },
+  "summary": "The first player wins. The opening wall H(4,1) forces a win within 59 individual turns under the certified strategy. All 14,608,252 opponent replies were checked.",
+  "statement_markdown": "On the four-column, seven-row board, both players start in zero-based column two with seven walls each. Player 1 can force a win within 59 turns, including the opening wall H(4,1).",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Move rules and strategy induction",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Winning graph and independent validation",
+      "evidence": "strategy.zip and check.cpp"
+    },
+    {
+      "part": "Independent outcome controls",
+      "evidence": "calibrate.cpp and calibration.txt"
+    },
+    {
+      "part": "Soundness of a ranked strategy with terminal wins and legal continuations, and rank descent on both move types",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Soundness of a ranked strategy with terminal wins and legal continuations, and rank descent on both move types",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The checker validates 9,210,686 nonterminal entries and 20,700,074 transitions. Both implementations match seven published controls.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Quoridor.rankedStrategy",
+    "Quoridor.wallStep",
+    "Quoridor.pawnStep"
+  ]
+}

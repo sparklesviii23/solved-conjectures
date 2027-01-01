@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Miura-ori on a 25 × 25 face grid},pdfsubject={OEIS A068253}}
+\title{Miura-ori on a \(25\times25\) face grid}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/miura-25}{OEIS A068253, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/miura-25/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of locally flat-foldable mountain--valley assignments on a Miura-ori pattern with \(25\times25\) faces is a 122-digit integer. The proof uses a transfer on the \(2^{24}\) horizontal difference strings of a row. A calculation with 12 transfers and an independent calculation with all 24 transfers give the same integer by Chinese remaindering.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Each face has a fixed position. Local flat-foldability requires a flat folding at every vertex. The count imposes no global layer ordering. By \href{https://cs.uwaterloo.ca/journals/JIS/VOL17/Hull/hull.pdf#page=11}{Ginepro and Hull, \emph{Counting Miura-ori Foldings}, Journal of Integer Sequences 17 (2014), Article 14.10.8, Theorem 4}, the count equals the number of proper three-colorings of the face grid with one corner prescribed.
+
+This is term 25 of \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A068/A068253.seq}{OEIS A068253, R. H. Hardin}. The \href{https://oeis.org/A068253/b068253.txt}{square table} reaches side 24. The \href{https://oeis.org/A078099/b078099.txt}{rectangular table A078099} contains the first 1,128 entries in antidiagonal order. The \(25\times25\) entry has index \(1+2\cdot25\cdot24=1201\).
+\section{Number of assignments}
+\begin{result}
+The number of locally flat-foldable assignments on the \(25\times25\) face grid is
+\begin{center}\small\ttfamily
+1465245820075893922805523974473798215694425818422335343062076\\
+8390307883806150651143561258668136526396204767241575041907380
+\end{center}
+\end{result}
+Read the lines of digits consecutively from top to bottom. A \file{count.txt}{one-line value} accompanies the residue tables.
+\newpage
+\section{Transfer on signed differences}
+\subsection{Local equations}
+Use colors in \(\mathbb Z/3\mathbb Z\), with the upper left color set to zero. Differences along directed edges have unique representatives in \(\{-1,1\}\). For two consecutive rows, let \(x_i,y_i\) be the respective differences from column \(i\) to \(i+1\), and let \(h_i\) be the difference down column \(i\). At each of the 24 elementary squares between the rows,
+\[
+ x_i+h_{i+1}=h_i+y_i,\qquad 0\le i<24.
+\]
+Both sides take values in \(\{-2,0,2\}\), which are distinct modulo three. Thus the equations hold in the integers. Conversely, given the upper row and the signs, \(h_0\) determines the first color of the next row. Integration along that row gives its remaining colors. The equations imply all required vertical differences successively, so this construction is a bijection.
+
+\subsection{Full transfer}
+Let \(T_{y,x}\) count vertical strings \(h\) satisfying the equations. Every first row is specified by its 24 horizontal signs. Consequently the required integer is \(\mathbf1^{\mathsf T}T^{24}\mathbf1\).
+
+Write the signs as bits. In processing one position, the input pair \((h_i,x_i)\) and output pair \((h_{i+1},y_i)\) must give the same difference \(x_i-h_i=y_i-h_{i+1}\) in signs. For unequal bits the output equals the input. For equal bits, either equal-bit output is possible. In vector form the update on \(00,01,10,11\) is
+\[
+  (a,b,c,d)\longmapsto(a+d,b,c,a+d).
+\]
+Initialize both vertical channels with the input row vector to allow either value of \(h_0\). At each step the stored word consists of the processed output prefix followed by the unprocessed input suffix. Adding the two final channels sums over the last vertical bit. The program \file{direct.cpp}{\code{direct.cpp}} performs this transfer 24 times.
+
+\subsection{Reduction by reflection and sign reversal}
+Interchanging the rows and negating \(h\) leaves the equations unchanged, giving \(T=T^{\mathsf T}\). With \(v=T^{12}\mathbf1\), the count therefore equals \(\sum_x v_x^2\).
+
+Simultaneous complementation of all signs preserves the initial weights and the local update. Hence the channel with vertical bit one is the reversal of the channel with vertical bit zero in binary word order. It suffices to retain the latter. At position \(i\), a retained entry with bit \(i\) zero pairs with the entry obtained by complementing all bits except \(i\). Give both entries their sum. Entries with bit \(i\) one are unchanged. Adding the reversed vector after the last position supplies the full output. This is the update in \file{fold.cpp}{\code{fold.cpp}}.
+\newpage
+\section{Residues and verification}
+The primary calculation uses the following pairs of modulus \(p\) and residue, read down each pair of columns. They are reproduced in \file{fold.txt}{\code{fold.txt}}.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+\(p\) & Residue & \(p\) & Residue & \(p\) & Residue\\
+\midrule
+2147483647 & 1614435724 & 2147483627 & 1852234967 & 2147483593 & 2016978439\\
+2147483645 & 25624130 & 2147483623 & 945444425 & 2147483591 & 1781907736\\
+2147483643 & 590198462 & 2147483621 & 606323474 & 2147483587 & 455945699\\
+2147483641 & 1827190996 & 2147483617 & 1566487271 & 2147483581 & 156352188\\
+2147483639 & 257291454 & 2147483609 & 1707222566 & 2147483579 & 542690024\\
+2147483633 & 723323712 & 2147483603 & 605149187 & 2147483573 & 1995619626\\
+2147483629 & 998917261 & 2147483599 & 1158792187 & 2147483567 & 1196382357\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Integer reconstruction}
+Root a spanning tree of the grid at the prescribed corner. Each of the remaining 624 vertices has at most two color choices after its parent, so the count is at most \(2^{624}\). Additional edges can only reduce the count.
+
+For residues \(a_j\) modulo pairwise coprime integers \(p_j\), put \(M=\prod_j p_j\), \(M_j=M/p_j\). The canonical residue is
+\[
+  r=\left(\sum_j a_j M_j (M_j^{-1}\bmod p_j)\right)\bmod M.
+\]
+For each \(j\), every other summand is divisible by \(p_j\). Thus \(r\) has all the required residues, and any other solution differs by a multiple of \(M\).
+
+The product of the 21 primary moduli has 651 bits. The ten moduli in \file{direct.txt}{\code{direct.txt}} have a 630-bit product. The \file{verify.py}{Python checker} tests coprimality across both lists and reconstructs each result separately. Each product exceeds \(2^{624}\), and both give the integer in Result 1.1.
+
+\subsection{Checks}
+The primary moduli are below \(2^{31}\), so each pairwise addition fits in 32 unsigned bits before reduction. The sum of \(2^{24}\) squares is below \(2^{86}\) and is accumulated in 128 bits. The full transfer uses moduli below \(2^{63}\) and unsigned 64-bit additions with immediate reduction.
+
+The \file{verify.sh}{\code{bash verify.sh}} replay includes direct enumeration through side four. Both transfers reproduce \file{previous.txt}{sides 1 through 24} modulo their respective first moduli and recompute every residue for side 25. The \file{Proof.lean}{Lean file} proves uniqueness of the integer from each residue list and the bound. The coloring correspondence and transfer identities are mathematical arguments, and the residue calculations are checked by execution.
+\end{document}

@@ -1,0 +1,57 @@
+{
+  "slug": "cylindrical-hard-squares-33",
+  "field": "Combinatorics",
+  "title": "Hard squares on the 33 × 33 cylinder",
+  "short_title": "OEIS A212270 - Hard squares on the 33 × 33 cylinder",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "A signed subset transform on the independent sets of a path implements disjointness. A separate column scan replaces one old bit at a time, checking horizontal and vertical exclusion locally.",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "title": "Number of ways to place k non-attacking wazirs on an n X n cylindrical chessboard, summed over all k >= 0.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A212270, term 33",
+    "url": "https://oeis.org/A212270"
+  },
+  "summary": "The 194-digit partition function at activity one is determined by two independent modular transfers on circular rows.",
+  "statement_markdown": "The number of subsets of a 33 × 33 cylinder with no two occupied sites one orthogonal step apart is\n\n    48358889522372924631508400853704060798082968693932241307550123381899817040883674138722400485884904946881027389070201181545587550847379629633079510004973445253764704947691104225402705874963007937\n\nColumns are periodic and the rows have free ends. Sites are labelled and the empty subset is included.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Compatibility of rows",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Half-height transform",
+      "evidence": "transfer.cpp and transfer.txt"
+    },
+    {
+      "part": "Full-height evaluation",
+      "evidence": "scan.cpp and scan.txt"
+    },
+    {
+      "part": "Uniqueness of the 194-digit count given each set of residues and the bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 194-digit count given each set of residues and the bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculations agree over the integers and reproduce the earlier cylinder counts modulo their respective first moduli.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "CylindricalHardSquares.wazir31_unique",
+    "CylindricalHardSquares.wazir63_unique"
+  ]
+}

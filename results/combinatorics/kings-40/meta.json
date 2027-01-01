@@ -1,0 +1,58 @@
+{
+  "slug": "kings-40",
+  "field": "Combinatorics",
+  "title": "Nonattacking kings on the 40 × 40 board",
+  "short_title": "OEIS A063443 - Nonattacking kings on the 40 × 40 board",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Symmetric row transfer and an independent moving-frontier sweep with Chinese remaindering",
+  "source": {
+    "authors": [
+      "Reiner Martin"
+    ],
+    "title": "Number of ways to tile an n X n square with 1 X 1 and 2 X 2 tiles.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A063443, term 41",
+    "url": "https://oeis.org/A063443"
+  },
+  "summary": "The 210-digit count also enumerates tilings of a 41 × 41 square by 1 × 1 and 2 × 2 squares.",
+  "statement_markdown": "The number of subsets of the labeled 40 × 40 board with no two cells sharing a side or corner, including the empty set, is 281551447628418811665435134416086079414506296673213401807228597700574264992380448706201419415700834809108397206693312483554790762010663540353128326208756635718751507396133055300189529623524016997022900388975382.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Transfer identities and counting bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary modular computation",
+      "evidence": "kings.cpp and kings40.txt"
+    },
+    {
+      "part": "Independent calculation",
+      "evidence": "scan.cpp, second40.txt and scan40.txt"
+    },
+    {
+      "part": "Uniqueness of the 210-digit count from the strip bound and 24 primary residues, with side 39 as a reference control",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 210-digit count from the strip bound and 24 primary residues, with side 39 as a reference control",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "An independent sweep uses 25 fresh primes. The full 39-step sweep gives 1899663662421725974 modulo 2^64.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Kings.kingsUnique",
+    "Kings.earlierUnique",
+    "Kings.conflictingEntryFails"
+  ]
+}

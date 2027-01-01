@@ -4,7 +4,7 @@
 
 Open problems from mathematics, computer science, physics and engineering, each with a written proof, a counterexample or an exact computation. Some are also checked in Lean.
 
-There are **561 entries**: 438 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
+There are **573 entries**: 450 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
 
 <h3 id="math"><img src="assets/pixel/head-math.webp" width="100%" alt="Mathematics"></h3>
 
@@ -100,7 +100,7 @@ This runs every `results/*/*/verify.sh`. It does not cover the whole ledger, and
 All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources, evidence and files.
 
 <!-- LEDGER-START -->
-**561 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 314 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
+**573 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 326 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
 
 | # | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Problem | Area | Answer |
 |---:|:---:|---|---|---|
@@ -665,6 +665,18 @@ All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources,
 | 559 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Square ice on the 18 × 18 torus](results/mathematical-physics/square-ice-18/README.md)<br><sub>OEIS A054759</sub> | Physics | The exact count has 62 digits. Transfers using one vertex and two vertices at a time agree in all ten weight sectors. |
 | 560 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Monomer–dimer tilings of a 29 × 29 board](results/combinatorics/monomer-dimer-29/README.md)<br><sub>OEIS A028420</sub> | Combinatorics | The exact count has 238 digits. Splitting at the diagonal reduces the count to one triangular matching calculation and a sum over subsets of the diagonal. |
 | 561 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Hard squares on the 40 × 40 grid](results/combinatorics/hard-squares-40/README.md)<br><sub>OEIS A006506</sub> | Combinatorics | The exact count has 286 digits. A recursive transfer on 267,914,296 legal rows determines it from 31 prime residues. |
+| 562 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Miura-ori on a 25 × 25 face grid](results/combinatorics/miura-25/README.md)<br><sub>OEIS A068253</sub> | Combinatorics | The number of locally flat-foldable mountain–valley assignments has 122 digits. Two transfers agree on the exact integer. |
+| 563 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Hard hexagons on a triangle of side 41](results/combinatorics/hard-hexagons-41/README.md)<br><sub>OEIS A027740</sub> | Combinatorics | The 128-digit count is the hard-hexagon partition function at activity one with free boundaries. |
+| 564 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Nonattacking kings on the 40 × 40 board](results/combinatorics/kings-40/README.md)<br><sub>OEIS A063443</sub> | Combinatorics | The 210-digit count also enumerates tilings of a 41 × 41 square by 1 × 1 and 2 × 2 squares. |
+| 565 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Connected partitions of the 13 × 13 grid](results/combinatorics/connected-partitions-13/README.md)<br><sub>OEIS A145835</sub> | Combinatorics | The number of grid compositions has 79 digits. A signed transfer counts edge sets in which every absent edge has disconnected endpoints. |
+| 566 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Maximum Rule 30 period at width 38](results/cellular-automata/rule-30-width-38/README.md)<br><sub>OEIS A334497</sub> | Cellular automata | The largest eventual period is 16,180,362. The 23 quotient cycles lift to 52 labelled cycles. |
+| 567 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [KAM stability of the figure-eight satellite HS.33](results/dynamical-systems/hs33-kam/README.md)<br><sub>Hristov–Hristova–Tanikawa</sub> | Dynamical systems | The fixed point is KAM stable on the reduced energy section at zero angular momentum. The certified twist determinant is negative. |
+| 568 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Optimal nine-bit random access codes with one qubit](results/quantum-information/nine-bit-qubit/README.md)<br><sub>PrincipiaPhys PP-003</sub> | Quantum information | With shared randomness, three mutually orthogonal axes, each used three times, attain the optimal success probability of approximately 0.6568927813. |
+| 569 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Nonattacking fers on the 21 × 21 cylinder](results/combinatorics/cylindrical-fers-21/README.md)<br><sub>OEIS A212271</sub> | Combinatorics | The 80-digit count is determined by a subset transform and an independent 20-step submask enumeration. |
+| 570 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Hard squares on the 33 × 33 cylinder](results/combinatorics/cylindrical-hard-squares-33/README.md)<br><sub>OEIS A212270</sub> | Combinatorics | The 194-digit partition function at activity one is determined by two independent modular transfers on circular rows. |
+| 571 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Two forbidden intersections on nine points](results/combinatorics/forbidden-intersections-9/README.md)<br><sub>OEIS A390645</sub> | Combinatorics | The maxima are 140 for forbidden intersection two and 130 for forbidden intersection three. Both extremal families are unique. |
+| 572 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Length eleven and radius three](results/coding-theory/binary-covering-11-3/README.md)<br><sub>Binary covering codes</sub> | Coding theory | The minimum is 16. Exhaustive column extension excludes every cover by 15 binary words, with no linearity assumption. |
+| 573 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [The 4 × 7 board with seven walls per player](results/game-theory/quoridor-4x7-seven/README.md)<br><sub>Rectangular Quoridor</sub> | Game theory | The first player wins within 59 individual turns using the opening wall H(4,1). The checker verifies every one of the 14,608,252 opponent replies. |
 <!-- LEDGER-END -->
 
 <h3 id="credit-and-reuse"><img src="assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>

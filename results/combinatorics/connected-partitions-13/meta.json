@@ -1,0 +1,57 @@
+{
+  "slug": "connected-partitions-13",
+  "field": "Combinatorics",
+  "title": "Connected partitions of the 13 × 13 grid",
+  "short_title": "OEIS A145835 - Connected partitions of the 13 × 13 grid",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Signed connectivity transfer with two scan orders and two exact residue reconstructions",
+  "source": {
+    "authors": [
+      "Brian Kell"
+    ],
+    "title": "Number of compositions of the n X n grid graph.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A145835, term 13",
+    "url": "https://oeis.org/A145835"
+  },
+  "summary": "The number of grid compositions has 79 digits. A signed transfer counts edge sets in which every absent edge has disconnected endpoints.",
+  "statement_markdown": "The number of partitions of the 169 fixed sites of a 13 × 13 grid into nonempty, unlabelled, orthogonally connected blocks is 4369608833708093108806919582081093164331017658881782038990345887750961523349816.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Connectivity conditions, signed recurrence and reconstruction bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Fixed scan modulo 2^320",
+      "evidence": "transfer.cpp and 13.txt"
+    },
+    {
+      "part": "Alternating scan with six coprime moduli",
+      "evidence": "reflect.cpp and reflect13.txt"
+    },
+    {
+      "part": "Uniqueness of the 79-digit count from either residue table and the bound of 2^312",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Uniqueness of the 79-digit count from either residue table and the bound of 2^312",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "Both scans agree at all thirteen heights. Direct enumeration checks stored rectangles through 16 cells.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "ConnectedPartitions.forwardUnique",
+    "ConnectedPartitions.reflectedUnique"
+  ]
+}
