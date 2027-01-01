@@ -1,0 +1,70 @@
+{
+  "slug": "poly-cauchy-antidiagonals",
+  "field": "Combinatorics",
+  "title": "Antidiagonal sums of poly-Cauchy permutations",
+  "short_title": "Kotesovec’s poly-Cauchy antidiagonal conjecture",
+  "status": "Proved",
+  "result_type": "Asymptotic formula",
+  "proof_mode": "Written expansion and a Lean proof of an explicit relative error bound",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "title": "Antidiagonal sums of A344639",
+    "venue": "The On-Line Encyclopedia of Integer Sequences, A344640",
+    "location": "Formula, 26 May 2021",
+    "url": "https://oeis.org/A344640"
+  },
+  "summary": "The antidiagonal sum is asymptotic to n!. Its first relative correction is (1 + H_{n−1})/n.",
+  "statement_markdown": "For $n\\ge0$, let $a_n=\\sum_{k=0}^n P(n-k,k)$, where $P(m,k)$ counts $(m,k)$-poly-Cauchy permutations. Then $a_n\\sim n!$ as $n\\to\\infty$.",
+  "secondary_results": [
+    "The relative error after subtracting the first correction is O((1 + log n)²/n²).",
+    "For every positive integer s and n ≥ 32(s²+s), n! ≤ a(n) and s a(n) ≤ (s+1)n!."
+  ],
+  "proof_parts": [
+    {
+      "part": "Permutation interpretation and fixed-order tail estimates",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Explicit bound from the unsigned Stirling functional",
+      "evidence": "Proof.lean"
+    },
+    {
+      "part": "Direct enumeration, coefficient products and array recurrence",
+      "evidence": "verify.py"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Quantified asymptotic bound for every index and relative precision, using the cycle-insertion definition. The paper identifies it with the permutation count.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "409,113 direct word tests, 8,385 array entries and 16,632 integer bounds.",
+  "review_status": "Not yet independently refereed",
+  "lean_theorems": [
+    "PolyCauchy.mono",
+    "PolyCauchy.linear",
+    "PolyCauchy.scale",
+    "PolyCauchy.total",
+    "PolyCauchy.firstColumn",
+    "PolyCauchy.doubled",
+    "PolyCauchy.cube",
+    "PolyCauchy.third",
+    "PolyCauchy.second",
+    "PolyCauchy.first",
+    "PolyCauchy.cap",
+    "PolyCauchy.tailBound",
+    "PolyCauchy.remainder",
+    "PolyCauchy.finiteBound",
+    "PolyCauchy.quantitative"
+  ],
+  "lean_signature": "theorem quantitative (n s : Nat) (hs : 0 < s) (hn : 32*(s^2+s) ≤ n) :\n    fact n ≤ diagonal n ∧ s*diagonal n ≤ (s+1)*fact n"
+}

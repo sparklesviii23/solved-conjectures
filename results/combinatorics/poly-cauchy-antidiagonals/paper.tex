@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Antidiagonal sums of poly-Cauchy permutations},pdfsubject={Kotesovec's conjecture for OEIS A344640}}
+\title{Antidiagonal sums of poly-Cauchy permutations}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/poly-cauchy-antidiagonals}{Source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/poly-cauchy-antidiagonals/#1}{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\stir}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sum of the poly-Cauchy permutation counts along the antidiagonal of total size $n$ is asymptotic to $n!$, as conjectured by Vaclav Kotesovec. The first relative correction is $(1+H_{n-1})/n$. A uniform bound on the remaining terms follows from the moments of the cycle count of a random permutation. A second proof supplies an explicit integer threshold for each prescribed relative error.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+
+\section{The conjecture}
+Let $P(m,k)$ count the $(m,k)$-poly-Cauchy permutations in \href{https://oeis.org/A344639}{OEIS A344639}. Stefano Spezia introduced their antidiagonal sums in \href{https://oeis.org/A344640}{A344640} on 25 May 2021. The formula section of that entry records a conjecture of Vaclav Kotesovec dated 26 May 2021.
+\begin{proposition}\label{main}
+For $n\ge0$, let $a_n=\sum_{k=0}^nP(n-k,k)$. Then $a_n\sim n!$ as $n\to\infty$. More precisely, with $H_m=\sum_{i=1}^m1/i$ and $H_0=0$,
+\[
+  \frac{a_n}{n!}=1+\frac{1+H_{n-1}}n+
+        O\!\left(\frac{(1+\log n)^2}{n^2}\right).
+\]
+\end{proposition}
+The counts start with $1,2,5,16,63,297,1649$. The term $P(n,0)=n!$ accounts for the leading term. The main estimate must control all the remaining entries, since the antidiagonal itself grows in length.
+
+\clearpage
+\section{A uniform bound on the antidiagonal}
+In a permutation of $[m+k]$, color the first $m$ labels red and the last $k$ blue. Every maximal blue block must be increasing. Record the left-to-right maxima within each maximal red block, restarting the scan at each block. The concatenated list of red records must be increasing. These are the conditions of B.~Bényi and J.~L.~Ramírez, \href{https://arxiv.org/abs/2105.04791v1}{\emph{Poly-Cauchy numbers --- the combinatorics behind}}, Definition~1.
+
+Write $\stir{m}{j}$ for the unsigned Stirling number of the first kind. Theorem~5 of that paper gives
+\begin{equation}\label{moment}
+ P(m,k)=\sum_{j=0}^m\stir{m}{j}(j+1)^k=m!\,\E(1+C_m)^k,
+\end{equation}
+where $C_m$ counts cycles in a uniform permutation of $[m]$, with $C_0=0$. Indeed, write each red cycle with its maximum first and order the cycles by increasing maxima. Each blue label independently chooses one of the $j+1$ gaps around these cycles, in increasing order within a gap. The red records recover all cycle starts, so every permitted word is obtained exactly once.
+
+For $0\le k\le n$, let $(n)_{\underline{k}}=n!/(n-k)!$. The cycle polynomial $\prod_{i=0}^{m-1}(z+i)$, divided by $m!$, gives
+\[
+  \E(1+u)^{C_m}=\prod_{i=1}^{m}(1+u/i).
+\]
+Thus $\E C_m=H_m$. For fixed $r\ge1$, expansion of the product bounds $\E(C_m)_{\underline j}$ by $H_m^j$ for $1\le j\le r$. Indeed $j!$ times the elementary symmetric polynomial in $1,1/2,\ldots,1/m$ sums the terms in $H_m^j$ with distinct indices. Expressing ordinary powers in falling factorials now gives
+\[
+  \E(1+C_m)^r\le B_r(1+H_m)^r
+\]
+for a constant $B_r$ depending only on $r$.
+\begin{lemma}
+For every fixed integer $d\ge1$,
+\[
+ \sum_{k=d}^{n}\frac{P(n-k,k)}{n!}
+   =O_d\!\left(\frac{(1+\log n)^d}{n^d}\right).
+\]
+\end{lemma}
+\begin{proof}
+For $1\le r\le k$ put $m=n-k$. Since $1+C_m\le m+1$ and the final $k-r$ factors in $(n)_{\underline k}$ are each at least $m+1$, equation~\eqref{moment} gives
+\[
+  0\le\frac{P(m,k)}{n!}\le\frac{\E(1+C_m)^r}{(n)_{\underline r}}
+  \le\frac{B_r(1+H_n)^r}{(n)_{\underline r}}.
+\]
+Use $r=k$ for $k=d,d+1$ and $r=d+2$ for the at most $n$ other terms. Their combined bound is $O_d((1+\log n)^{d+2}/n^{d+1})$, which is smaller than the asserted order. This proves the lemma.
+\end{proof}
+Taking $d=2$ and using $P(n-1,1)=(n-1)!(1+H_{n-1})$ proves Proposition~\ref{main}.
+
+\clearpage
+\section{A quantitative certificate}
+The following bound proves the asymptotic directly by integer inequalities.
+\begin{proposition}\label{integer}
+For integers $s\ge1$ and $n\ge32(s^2+s)$,
+\[
+     n!\le a_n,\qquad s a_n\le (s+1)n!.
+\]
+\end{proposition}
+\begin{proof}
+Write $W_m(f)=\sum_j\stir{m}{j}f(j)$. A new label starts a cycle or is inserted after one of the existing labels, hence
+\[
+  W_0(f)=f(0),\qquad
+  W_{m+1}(f)=mW_m(f)+W_m(j\mapsto f(j+1)).
+\]
+In particular $W_m(1)=m!$ and $W_m(j\mapsto2^j)=(m+1)!$. The inequality $(j+1)^3\le8\cdot2^j$ holds by inspection up to $j=3$ and induction thereafter, since $((j+2)/(j+1))^3\le(5/4)^3<2$ for $j\ge3$. Consequently
+\[
+ P(m,2)\le P(m,3)\le8(m+1)!.
+\]
+For $k\ge3$, the support condition $j\le m$ gives
+\[
+ P(m,k)\le8(m+1)!(m+1)^{k-3}\le8(m+k-2)!.
+\]
+There are $n-2$ indices $3\le k\le n$. For $n\ge3$ their sum is at most $8(n-1)!$. The entry with $k=2$ contributes at most another $8(n-1)!$.
+
+For an integer $t\ge0$, the inequality $t(j+1)\le t^2+(j+1)^2$ gives $tP(n-1,1)\le t^2(n-1)!+8n!$. Adding the terms yields
+\[
+  t a_n\le(t+8)n!+(t^2+16t)(n-1)!.
+\]
+Take $t=16s$. The size assumption gives $t^2+16t=256(s^2+s)\le8n$, proving the upper bound. The lower bound is the $k=0$ term.
+\end{proof}
+For any $\varepsilon>0$, choosing an integer $s>1/\varepsilon$ gives $0\le a_n/n!-1<\varepsilon$ beyond the threshold in Proposition~\ref{integer}.
+
+\section{Verification}
+\file{Proof.lean}{\texttt{Proof.lean}} defines the cycle functional by insertion and proves Proposition~\ref{integer} for all parameters in Lean~4 with the standard library. The combinatorial identification in~\eqref{moment} and the sharper expansion are written proofs. \file{verify.py}{\texttt{verify.py}} checks 409,113 permutations with choices of color cutoff through size eight. It also compares the coefficients of the cycle polynomials against the array recurrence of Bényi and Ramírez, Theorem~15, for every $m+k\le128$. These finite tests are independent of the two proofs.
+\end{document}
