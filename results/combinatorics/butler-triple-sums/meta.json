@@ -1,0 +1,61 @@
+{
+  "slug": "butler-triple-sums",
+  "field": "Combinatorics",
+  "title": "Butler’s 3-sum-rich circular permutations",
+  "short_title": "OEIS A206477 - Butler’s 3-sum-rich circular permutations",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Joining two complementary paths and enumerating normalized circular words",
+  "source": {
+    "authors": [
+      "Steve Butler"
+    ],
+    "title": "(Number of permutations of {1,2,...,n} for which sums of three consecutive numbers (with wraparound) are all distinct)/2n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A206477, terms 14 and 15",
+    "url": "https://oeis.org/A206477"
+  },
+  "summary": "Butler’s 3-sum-rich permutations admit a count by splitting the circle at one vertex seven edges from the label 1. Joining two complementary paths gives 107,052,558 unoriented circles of size 14 and 1,088,260,443 of size 15. A separate prefix search agrees in every neighbor class.",
+  "statement_markdown": "Place $1,\\ldots,n$ once each around a circle. Require all $n$ sums of three consecutive entries, including those crossing the origin, to be distinct. Up to rotation and reflection there are exactly $107\\,052\\,558$ such placements at $n=14$ and $1\\,088\\,260\\,443$ at $n=15$.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "A canonical representative",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Complementary path joins",
+      "evidence": "join.cpp"
+    },
+    {
+      "part": "Independent normalized prefix search",
+      "evidence": "count.cpp and breakdown.txt"
+    },
+    {
+      "part": "Class and table comparisons",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Freeness of the dihedral action using the images of two positions, the sums of both neighbor profiles and the corresponding labeled counts",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Freeness of the dihedral action using the images of two positions, the sums of both neighbor profiles and the corresponding labeled counts",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "All 25 neighbor classes at orders 14 and 15 agree between path joins and prefix enumeration.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Butler.freeAction",
+    "Butler.orbitCounts"
+  ]
+}

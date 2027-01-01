@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Double total domination on the 14 × 14 grid},pdfsubject={OEIS A398748}}
+\title{Double total domination on the \(14\times14\) grid}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/double-total-domination-14}{OEIS A398748, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/double-total-domination-14/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The \(14\times14\) grid has \(41900514150525727361^2\) double total dominating sets. The open-neighborhood conditions separate into two systems by checkerboard color. One computation builds each admissible next row from a set of forced columns. A second computation tests all triples of masks by intersections.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Join cells sharing a side on a labeled board with free boundaries. The open neighborhood \(N(v)\) does not contain \(v\). A set \(S\) is counted precisely when \(|N(v)\cap S|\ge2\) at every vertex, including each member of \(S\). There is no restriction on the size or minimality of \(S\).
+
+This is term 14 of \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A398/A398748.seq}{OEIS A398748, Christopher Smolen}. The \href{https://oeis.org/A398748/b398748.txt}{square table} reaches side 13. At side one the isolated vertex makes the condition impossible. At side two every vertex has degree two and the only solution is the full grid.
+\section{Number of double total dominating sets}
+\begin{result}
+The number of subsets \(S\) of the \(14\times14\) grid with \(|N(v)\cap S|\ge2\) for every vertex \(v\) is
+\begin{center}\small\ttfamily
+1755653086078406715957521705558104024321
+\end{center}
+\end{result}
+The \file{count.txt}{one-line value} accompanies the residue tables.
+\newpage
+\section{Counting by checkerboard color}
+\subsection{Factorization}
+Let \(V_b\) contain all cells \((i,j)\) with \(i+j\equiv b\pmod2\). Every neighbor of a vertex in \(V_{1-b}\) lies in \(V_b\). Call a subset of \(V_b\) admissible if it gives every vertex in \(V_{1-b}\) at least two selected neighbors. Sending a solution \(S\) to \((S\cap V_0,S\cap V_1)\) is a bijection onto the Cartesian product of the two families. The inverse takes the union. This uses the open-neighborhood definition also at vertices in \(S\).
+
+On an even board a vertical reflection interchanges the colors, so the two factors are equal. Both calculations evaluate both factors separately and also apply to odd sides.
+
+\subsection{Forced masks}
+Fix \(b\). Let \(U_i\) be the available columns of \(V_b\) in row \(i\). Choices in missing rows are empty. In the \file{transfer.cpp}{first program}, a pair \((A,B)\) records the choices in rows \(i-1,i\). The weight counts prefixes through row \(i\) satisfying all tests in earlier rows. Initialize \((\varnothing,B)\) at weight one for each \(B\subseteq U_0\).
+
+For every column \(j\) of the opposite color in row \(i\), compute
+\[
+ s_j=\mathbf1_{j\in A}+\mathbf1_{j-1\in B}+\mathbf1_{j+1\in B}.
+\]
+Only the neighbor directly below remains undecided. If \(s_j=0\) the state cannot be extended. If \(s_j=1\) the column must be occupied below. Larger values impose no constraint. Thus with \(F=\{j:s_j=1\}\) the admissible next rows are precisely
+\[
+ C=F\cup X,\qquad X\subseteq U_{i+1}\setminus F,
+\]
+provided \(F\subseteq U_{i+1}\). At the lower boundary this means \(F=\varnothing\). Add the weight to \((B,C)\). Each row is tested once and each extension has a unique prefix. Summing terminal weights counts the required family. Each state uses at most 14 bits.
+
+\subsection{Intersection test}
+The \file{independent.cpp}{second calculation} enumerates all triples of choices for three successive rows, padding by empty rows at the boundaries. For target positions let \(A,B,C,D\) be the masks reached from above, from the left, from the right and from below. The positions reached at least twice form the mask
+\[
+ (A\cap B)\cup(C\cap D)\cup\bigl((A\cup B)\cap(C\cup D)\bigr).
+\]
+Two hits must occur within one of the pairs or meet both pairs. This proves the formula. Keep a triple precisely when this mask contains every target. Summing over the outgoing first mask enforces all row tests in order.
+\newpage
+\section{Residues and verification}
+The \file{residues.txt}{primary calculation} and the \file{independent.txt}{independent calculation} use disjoint systems of moduli. Each pair of columns gives a modulus and a residue.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{}}
+\toprule
+\multicolumn{2}{c}{Primary} & \multicolumn{2}{c}{Independent}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+Modulus & Residue & Modulus & Residue\\
+\midrule
+2305843009213693951 & 895471253820164047 & 1152921504606846973 & 914443156189224071\\
+2305843009213693949 & 1825397218453263655 & 1152921504606846971 & 468452076241745189\\
+2305843009213693947 & 449480173872671956 & 1152921504606846967 & 729391420953666096\\
+2305843009213693945 & 1379406138505776846 & 1152921504606846961 & 544339685718203221\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Integer reconstruction}
+The board has 196 vertices, so \(2^{196}\) bounds the count. The equal color factors give the square \(41900514150525727361^2\). The bound has 197 bits. The two modulus products have 244 and 240 bits respectively.
+
+The \file{verify.py}{Python checker} verifies pairwise coprimality across both lists. For either list of pairs \((p_j,a_j)\), let \(D=\prod_j p_j\) and \(D_j=D/p_j\). The canonical residue is
+\[
+  \left(\sum_j a_j D_j (D_j^{-1}\bmod p_j)\right)\bmod D .
+\]
+At each modulus only the matching summand contributes. Two solutions differ by a multiple of \(D\). Each product exceeds the bound, so the two reconstructions independently determine the integer in Result 1.1.
+\subsection{Arithmetic and checks}
+Every modulus is below \(2^{62}\), so the sum of two reduced residues fits in unsigned 64-bit arithmetic. Each color contributes a residue below its modulus. Their product is below \(2^{124}\) and is reduced using an unsigned 128-bit intermediate. A \file{check.txt}{separate run} of the independent program with unsigned wraparound gives \(9653880308358391041\) modulo \(2^{64}\).
+
+The \file{verify.sh}{replay} checks direct enumeration through side four. On \file{previous.txt}{earlier sides} 1 through 13, the primary program checks the first modulus and the independent program checks modulo \(2^{64}\). Both recompute their complete tables for side 14.
+
+The \file{Proof.lean}{Lean file} proves the checkerboard separation and the forced-neighbor rule. It also proves uniqueness from each residue list and the stated bound. The least common multiple of the moduli divides both truncated differences of any two solutions. Since it exceeds the bound, both differences vanish. The counting argument is given in Section 2 and the transfers are checked by execution.
+\end{document}

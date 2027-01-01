@@ -1,0 +1,58 @@
+{
+  "slug": "domino-tromino-square-17",
+  "field": "Combinatorics",
+  "title": "Dominoes, right trominoes and squares on a 17 × 17 board",
+  "short_title": "OEIS A354119 - Dominoes, right trominoes and squares on a 17 × 17 board",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Forward occupancy transfer and independently generated placements with backward completion counts",
+  "source": {
+    "authors": [
+      "Alois P. Heinz"
+    ],
+    "title": "Number of tilings of an n X n square using right trominoes, dominoes, and 2 X 2 tiles.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A354119, term 17",
+    "url": "https://oeis.org/A354119"
+  },
+  "summary": "The 68-digit value at side 17 is reconstructed twice from disjoint sets of coprime moduli.",
+  "statement_markdown": "The number of tilings of a 17 × 17 square by dominoes, right trominoes and 2 × 2 squares is 33577340650414416275610102035360931411175096849334225918733977693960.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Counting argument and upper bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary computation",
+      "evidence": "transfer.cpp and residues.txt"
+    },
+    {
+      "part": "Independent computation",
+      "evidence": "independent.cpp, independent.txt and check.txt"
+    },
+    {
+      "part": "The upper bound from the area recurrence, and uniqueness of the integer from each residue system and the counting bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The upper bound from the area recurrence, and uniqueness of the integer from each residue system and the counting bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculation gives 2593638741854695176 modulo 2^64. Both programs agree with the reference data for all supported smaller sides.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "DominoTromino.areaBound",
+    "DominoTromino.primaryUnique",
+    "DominoTromino.independentUnique"
+  ]
+}

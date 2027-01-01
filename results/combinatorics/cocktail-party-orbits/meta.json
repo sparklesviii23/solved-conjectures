@@ -1,0 +1,56 @@
+{
+  "slug": "cocktail-party-orbits",
+  "field": "Combinatorics",
+  "title": "Orientation classes of the cocktail party graph",
+  "short_title": "OEIS A350912 - Orientation classes of the cocktail party graph",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "A signed-cycle formula counts isomorphism classes of orientations of the cocktail party graph for every order. A second calculation using vertex permutations evaluates the same counts for twelve and thirteen missing pairs.",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Orientation classes of the cocktail party graph",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A350912, cells (24,22) and (26,24)",
+    "url": "https://oeis.org/A350912"
+  },
+  "summary": "There are 68 digits in the count for twelve pairs and 81 for thirteen. Two group actions give the same counts.",
+  "statement_markdown": "Count orientations of the cocktail party graph up to isomorphism. The missing perfect matching has $m$ pairs. Each edge has one direction, and there is no degree balance condition. Twelve pairs  15108563901832284842147108928729243450254045632961188600303725713152  Thirteen pairs  163564376945329857726464758211673983005002977878849228114040360687343285219825408",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "The missing matching is intrinsic. A permutation of its pairs has signed cycles according to the exchange of endpoints around each cycle. A positive cycle of even length reverses an edge and contributes zero. The remaining types give two choices for every orbit of present edges. A second computation uses all vertex permutations and prescribes the total degree at each vertex.",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "The signed-cycle calculation agrees for every order from one to thirteen pairs. Eleven published cells serve as controls.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the permutation masses and the two orbit counts from the grouped fixed-point sums.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the permutation masses and the two orbit counts from the grouped fixed-point sums.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "The signed-cycle calculation agrees for every order from one to thirteen pairs. Eleven published cells serve as controls.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "CocktailOrbits.divide",
+    "CocktailOrbits.partitionN24",
+    "CocktailOrbits.orbitN24",
+    "CocktailOrbits.partitionN26",
+    "CocktailOrbits.orbitN26"
+  ]
+}

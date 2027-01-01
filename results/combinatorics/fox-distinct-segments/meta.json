@@ -1,0 +1,57 @@
+{
+  "slug": "fox-distinct-segments",
+  "field": "Combinatorics",
+  "title": "Self-avoiding paths with distinct run lengths",
+  "short_title": "OEIS A401316 - Self-avoiding paths with distinct run lengths",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Exhaustion by maximal straight segments",
+  "source": {
+    "authors": [
+      "Eric Fox"
+    ],
+    "title": "Number of self-avoiding lattice paths from (0,0) to (n,n) in an n X n square grid such that no two maximal straight segments have equal length.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A401316, term 16",
+    "url": "https://oeis.org/A401316"
+  },
+  "summary": "In the square with vertices from (0,0) to (16,16), 96,532,352 self-avoiding lattice paths join the opposite corners with all maximal straight segments of distinct lengths. Searching by runs gives a depth bound of sixteen.",
+  "statement_markdown": "There are 96,532,352 self-avoiding paths from (0,0) to (16,16) on the integer lattice inside the closed square with these opposite corners, using unit horizontal and vertical steps and having pairwise distinct lengths of maximal straight segments.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Exhaustive search by runs",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "East-first enumeration and complete matrix",
+      "evidence": "search.cpp and table.txt"
+    },
+    {
+      "part": "Endpoint involution and full-board cross-check",
+      "evidence": "endpoint.cpp"
+    },
+    {
+      "part": "Independent unit steps on small grids",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Matrix dimensions, doubled sum and 64-bit counter bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Matrix dimensions, doubled sum and 64-bit counter bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Unit-step checks agree through side 8. Two independent searches give matching distributions by run count at side 16.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "FoxPaths.pathCount",
+    "FoxPaths.counterBound"
+  ]
+}

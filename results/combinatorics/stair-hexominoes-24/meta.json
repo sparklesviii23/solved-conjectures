@@ -1,0 +1,57 @@
+{
+  "slug": "stair-hexominoes-24",
+  "field": "Combinatorics",
+  "title": "Staircase hexominoes on a 24 × 24 square",
+  "short_title": "OEIS A394479 - Staircase hexominoes on a 24 × 24 square",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Two-row occupancy transfer with checked 192-bit integer sums",
+  "source": {
+    "authors": [
+      "Alois P. Heinz"
+    ],
+    "title": "Number of tilings of an n X n square using 1 X 1 squares (monominoes) and stairs hexominoes.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A394479, term 24",
+    "url": "https://oeis.org/A394479"
+  },
+  "summary": "The number of tilings of a 24 × 24 square with monominoes and the fixed staircase hexomino has 44 digits. A transfer on 367,411 boundary states evaluates the count and separates it by the number of placements in the last possible row.",
+  "statement_markdown": "The number of tilings of a fixed 24 × 24 square by monominoes and translations of the staircase hexomino in its given orientation is 28592607555320950560020781182019447473589162.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Boundary transfer for the staircase",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Two-row transfer",
+      "evidence": "stairs.cpp"
+    },
+    {
+      "part": "Subdivision by final anchors",
+      "evidence": "table.txt"
+    },
+    {
+      "part": "Independent exact cover",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Exact sum of the nine hexadecimal counts by final anchor number",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Exact sum of the nine hexadecimal counts by final anchor number",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Small exact covers and published counts through side 23 agree with the transfer.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Staircase.reconstruct",
+    "Staircase.totalFromParts"
+  ]
+}

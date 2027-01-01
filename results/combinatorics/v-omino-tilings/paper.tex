@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Fixed V-ominoes on the 12 × 12 square},pdfsubject={OEIS A322495}}
+\title{Fixed V-ominoes on the 12\(\times\)12 square}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/v-omino-tilings}{OEIS A322495, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/v-omino-tilings/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The 12\(\times\)12 square has a 22-digit number of tilings by odd V-ominoes in standard orientation. Tracking the remaining length of each vertical leg gives a row transfer with at most 4,139,644 distinct boundary vectors in a layer.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+For \(m\ge0\), the tile has a horizontal arm and a vertical arm of \(m+1\) cells meeting at a common end, for a total of \(2m+1\) cells. In the standard orientation both arms extend from the lower left, one rightwards and one upwards. The case \(m=0\) is a unit square. Positions are fixed and each tile must use this orientation.
+
+\href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A322/A322495.seq}{Alois P. Heinz's OEIS A322495} gives the definition. The \href{https://oeis.org/A322495/b322495.txt}{square table} ends at 11. The \href{https://oeis.org/A322494/b322494.txt}{rectangular array A322494} covers side sums through 23. The square treated here has side sum 24.
+\section{Result}
+\begin{result}
+The number of tilings of the \(12\times12\) square by the stated fixed V-ominoes is
+\begin{center}\small\ttfamily 3042688701839256277256\end{center}
+\end{result}
+\newpage
+\section{Row transfer by occupied heights}
+\subsection{Fixing an orientation}
+
+Reflect the entire board from left to right. This is a bijection to tilings in which each vertical arm rises from the right end of its horizontal arm. The reflection is applied to every tile at once. In particular it introduces no new orientation choices.
+
+Every tile begins in its bottom row. At the start of row \(r\), record in each column \(j\) the number \(h_j\) of consecutive cells, starting with this row, already occupied by vertical arms. An earlier tile has only one vertical column above its first row. If several earlier tiles use the same column at different heights, at most one can extend into the current row. Thus the vector records all constraints on future rows.
+
+\subsection{A complete row}
+
+Let \(s\) be the number of rows remaining including the present row. Scan columns in increasing order. When \(h_j>0\), pass over the occupied cell and write \(h_j-1\) in the new vector. Otherwise column \(j\) is the first uncovered cell. Any tile covering it has its bottom row here. Its horizontal arm must start at \(j\), because all cells further left in this row have already been assigned.
+
+Try each \(m\) with \(0\le m<s\), \(j+m<n\) and
+
+\[h_j=h_{j+1}=\cdots=h_{j+m}=0.\]
+
+The new vector has zeros at \(j\) through \(j+m-1\) and the value \(m\) at \(j+m\). Resume at column \(j+m+1\). The conditions suffice because the only new cells in higher rows lie in a column with a zero height and the arm ends within the board.
+
+\subsection{Counting histories}
+
+Give the all-zero vector weight one initially. After processing a row, sum the incoming weights at each output vector. A tiling determines all choices by the tile occupying its first free cell at each step. Conversely each choice satisfies all previously recorded constraints. The resulting disjoint placements cover the board after the last row. This proves by induction that the weight of the final zero vector is the tiling count.
+
+At the start of the final row every height is zero or one and only \(m=0\) fits. Each vector therefore has a unique completion. Grouping by the number of occupied cells in this row gives a disjoint subdivision before the final transfer.
+
+\subsection{Exact storage}
+
+The \file{frontier.cpp}{transfer} stores each of twelve heights in four bits. The largest possible height is eleven. One 64-bit word therefore identifies each vector without truncation. Separate maps hold the current and next layers, with equality checked on the full key. Nonnegative weights use unsigned 128-bit integers. Every addition is checked for wraparound before the result is stored.
+\newpage
+\section{Boundary counts and verification}
+Immediately before the last row, 2,048 vectors have positive weight. The \file{table.txt}{transfer record} groups them by the number of cells occupied from below. The sum is the \file{count.txt}{one-line count}.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Occupied cells in the last row & Tilings\\
+\midrule
+0 & 37876651976198622789\\
+1 & 259494999210196335380\\
+2 & 705761312327405220373\\
+3 & 973373810694692184820\\
+4 & 722704234998699942162\\
+5 & 284142358921894563727\\
+6 & 54777117381510577536\\
+7 & 4444278286348676392\\
+8 & 113484874493584006\\
+9 & 453143246256945\\
+10 & 24570313125\\
+11 & 1\\
+12 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Checks}
+The first column is necessarily below twelve for positive weight. In the reflected orientation the first column of the board cannot contain the vertical extension of a nontrivial tile. For eleven occupied cells there is exactly one tiling. The table counts the tilings with full multiplicity.
+
+The \file{verify.py}{independent checker} generates all translated tile masks. At each recursive call it tries every tile that covers the least uncovered cell and is disjoint from previously chosen tiles. This recurrence agrees on 45 rectangles through side eight with the \file{rectangles.txt}{rectangular data}. The full transfer reproduces the \file{previous.txt}{earlier squares} through side eleven.
+
+The largest layer occurs after row six with 4,139,644 vectors. The following layer has 4,101,888. At the last step only the all-zero vector remains, and its weight equals the sum of all the preceding weights.
+
+\subsection{Reproduction}
+The \file{verify.sh}{\code{bash verify.sh}} replay runs the computation and compiles the Lean file. The compiler must support unsigned 128-bit integers. The computation retains only two adjacent layers.
+
+The \file{Proof.lean}{Lean proof} verifies that the thirteen hexadecimal subtotals add to the stated decimal integer. This uses the subtotals supplied by the transfer.
+\end{document}

@@ -1,0 +1,54 @@
+{
+  "slug": "symmetric-sign-22",
+  "field": "Combinatorics",
+  "title": "Symmetric balanced sign matrices of order 22",
+  "short_title": "OEIS A333166 - Symmetric balanced sign matrices of order 22",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "The number of balanced symmetric sign matrices of order 22 is computed up to simultaneous relabeling. The calculation uses cycle orbits of unordered pairs with a separate diagonal factor.",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Symmetric balanced sign matrices of order 22",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A333166, index 11",
+    "url": "https://oeis.org/A333166"
+  },
+  "summary": "The 39-digit count uses simultaneous relabeling of both matrix indices. The diagonal contributes once per positive entry.",
+  "statement_markdown": "Count symmetric 22 × 22 matrices of signs with every row sum zero, up to simultaneous permutation of rows and columns. Diagonal positions are included. 108494491698771750330064183946238365124",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Replace each positive entry by one and each negative entry by zero. The result is a symmetric binary matrix with row sums 11. Burnside’s lemma reduces the enumeration to 1,002 cycle types. An ordinary edge contributes to two degrees and a diagonal entry contributes to one.",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "A second calculation follows the individual cell orbits and multiplies their factors for every cycle type through order four and every type with at most two cycles. All eleven earlier central values are reproduced.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the total permutation mass and the orbit count from the 22 grouped fixed-point sums.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the total permutation mass and the orbit count from the 22 grouped fixed-point sums.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "A second calculation follows the individual cell orbits and multiplies their factors for every cycle type through order four and every type with at most two cycles. All eleven earlier central values are reproduced.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "BalancedSigns.divide",
+    "BalancedSigns.partitionN22",
+    "BalancedSigns.orbitN22"
+  ]
+}

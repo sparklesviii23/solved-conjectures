@@ -1,0 +1,57 @@
+{
+  "slug": "lovelock-26",
+  "field": "Mathematical physics",
+  "title": "Lovelock contraction graphs on 26 vertices",
+  "short_title": "OEIS A006372 - Lovelock contraction graphs on 26 vertices",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Four counts are obtained for 2-in, 2-out digraphs on 26 unlabelled vertices. In the Lovelock graph convention, loops and repeated arcs are both allowed. Restrictions on the two kinds of arcs change the cycle factors separately.",
+  "source": {
+    "authors": [
+      "C. C. Briggs"
+    ],
+    "title": "Lovelock contraction graphs on 26 vertices",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A006372, index 26",
+    "url": "https://oeis.org/A006372"
+  },
+  "summary": "There are 74275036194670052548343553 unlabelled directed multigraphs on 26 vertices with all in- and outdegrees equal to two, including loops.",
+  "statement_markdown": "The Lovelock contraction count uses directed multigraphs with two incoming and two outgoing arcs at each of 26 unlabelled vertices. A loop uses one incoming and one outgoing incidence. Disconnected graphs are included. The four conventions give the following counts. | Loops | Parallel arcs | Classes | |---|---|---:| | No | No | 3472710027192976696870571 | | Yes | No | 26748438594266800826870496 | | No | Yes | 10035988692534434773940524 | | Yes | Yes | 74275036194670052548343553 |",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Use the directed-graph interpretation of [Mathar, p. 11](https://arxiv.org/pdf/1903.12477#page=11). Simultaneous permutations act on both indices of the adjacency matrix. Forbidding loops removes the diagonal orbit of each cycle. Forbidding parallel arcs replaces an arbitrary multiplicity on each orbit by a binary choice. The statement concerns the graph count in A006372.",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "The four calculations reproduce 92 earlier values. A second calculation forms actual orbits of ordered pairs for small orders and every permutation with at most two cycles.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the total permutation mass and all four quotients from the grouped fixed-point sums.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the total permutation mass and all four quotients from the grouped fixed-point sums.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "The four calculations reproduce 92 earlier values. A second calculation forms actual orbits of ordered pairs for small orders and every permutation with at most two cycles.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Lovelock.divide",
+    "Lovelock.partitionDirected",
+    "Lovelock.orbitDirected",
+    "Lovelock.orbitBinary",
+    "Lovelock.orbitParallel",
+    "Lovelock.orbitBoth"
+  ]
+}

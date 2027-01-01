@@ -1,0 +1,54 @@
+{
+  "slug": "self-dual-levi-22",
+  "field": "Combinatorics",
+  "title": "Self-dual Levi graphs with 22 vertices of each color",
+  "short_title": "OEIS A333159 - Self-dual Levi graphs with 22 vertices of each color",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "The central self-dual incidence count at order 22 is evaluated by averaging fixed points of a transposition followed by a relabeling. A duality of arbitrary order is permitted.",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Self-dual Levi graphs with 22 vertices of each color",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A333159, row 22, degree 11",
+    "url": "https://oeis.org/A333159"
+  },
+  "summary": "There are 39 digits in the count of self-dual 11-regular incidence structures with 22 points and 22 blocks.",
+  "statement_markdown": "Take simple bipartite incidence graphs with 22 points and 22 blocks, each of degree 11. Isomorphisms preserve the two colors. Count the classes admitting an automorphism that exchanges the colors. 108480598785194695727206101993720820957",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Average the number of fixed binary incidence matrices under the action of transpose followed by a pair of permutations. A change of column coordinates reduces the two permutations to their product. The cycle factors then give a single sum over the 1,002 partitions of 22.",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "A second calculation follows the individual cell orbits and multiplies their factors for every cycle type through order four and every type with at most two cycles. All eleven earlier central values are reproduced.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the total permutation mass and the orbit count from the 22 grouped fixed-point sums.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the total permutation mass and the orbit count from the 22 grouped fixed-point sums.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "A second calculation follows the individual cell orbits and multiplies their factors for every cycle type through order four and every type with at most two cycles. All eleven earlier central values are reproduced.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "DualIncidence.divide",
+    "DualIncidence.partitionN22",
+    "DualIncidence.orbitN22"
+  ]
+}

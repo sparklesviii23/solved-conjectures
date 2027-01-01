@@ -1,0 +1,58 @@
+{
+  "slug": "klein-bottle-17",
+  "field": "Combinatorics",
+  "title": "Klein bottle hard squares on a 17 × 17 grid",
+  "short_title": "OEIS A399102 - Klein bottle hard squares on a 17 × 17 grid",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Paired rows with a periodic seam and a separate twisted trace on cyclic words",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Number of independent vertex sets in the n X n Klein bottle grid graph.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A399102, term 17",
+    "url": "https://oeis.org/A399102"
+  },
+  "summary": "The 52-digit value at side 17 is reconstructed twice from disjoint sets of coprime moduli.",
+  "statement_markdown": "The number of independent vertex sets on the labeled 17 × 17 Klein bottle grid, including the empty set, is 1396877059750378934795234899387255758480845662866657.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Counting argument and upper bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary computation",
+      "evidence": "fold.cpp and residues.txt"
+    },
+    {
+      "part": "Independent computation",
+      "evidence": "independent.cpp, independent.txt and check.txt"
+    },
+    {
+      "part": "The paired-row cycle equivalence, and uniqueness of the integer from each residue system and the counting bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The paired-row cycle equivalence, and uniqueness of the integer from each residue system and the counting bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculation gives 15525079015590743265 modulo 2^64. Both programs agree with the reference data for all supported smaller sides.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "KleinBottle.pairCycle",
+    "KleinBottle.primaryUnique",
+    "KleinBottle.independentUnique"
+  ]
+}

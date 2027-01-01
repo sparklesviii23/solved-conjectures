@@ -1,0 +1,58 @@
+{
+  "slug": "magic-borders-14",
+  "field": "Combinatorics",
+  "title": "Reduced magic borders of order fourteen",
+  "short_title": "OEIS A091990 - Reduced magic borders of order fourteen",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Signed edge-sum transfer with a reflected half-polynomial check",
+  "source": {
+    "authors": [
+      "Andreas W. Reinhart"
+    ],
+    "title": "Number of reduced magic borders of order n (these extend magic squares of order n-2 to order n).",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A091990, term 14",
+    "url": "https://oeis.org/A091990"
+  },
+  "summary": "Reinhart’s reduction gives 122,505,829,164 magic borders of order 14. Each edge must contain seven low entries and seven high entries. This reduces both remaining sum constraints to equality of two index sums. A transfer on six roles counts the borders. Splitting the labels into reflected halves gives a second calculation.",
+  "statement_markdown": "There are exactly $122\\,505\\,829\\,164$ reduced magic borders of order 14 on the 26 complementary pairs $(i,195-i)$, $0\\le i<26$. All four edge sums are 1365.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Seven high entries per edge",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Bounded difference transfer",
+      "evidence": "count.cpp and breakdown.txt"
+    },
+    {
+      "part": "Independent reflected coefficient calculation",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The extremal index inequalities, their implication for the seven high entries and the numerical corner reduction",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The extremal index inequalities, their implication for the seven high entries and the numerical corner reduction",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "Reflected halves reproduce all 245,011,658,328 ordered assignments. The transfer also recovers the five preceding even orders.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "MagicBorder.obstruction",
+    "MagicBorder.balance",
+    "MagicBorder.reduceCorners"
+  ]
+}

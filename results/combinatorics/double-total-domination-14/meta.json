@@ -1,0 +1,59 @@
+{
+  "slug": "double-total-domination-14",
+  "field": "Combinatorics",
+  "title": "Double total domination on the 14 × 14 grid",
+  "short_title": "OEIS A398748 - Double total domination on the 14 × 14 grid",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Checkerboard factorization with forced next-row masks and a separate three-row test",
+  "source": {
+    "authors": [
+      "Christopher Smolen"
+    ],
+    "title": "Number of double total dominating sets in the n X n grid graph: vertex subsets S such that every vertex of the grid, whether in S or not, has at least two neighbors in S.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A398748, term 14",
+    "url": "https://oeis.org/A398748"
+  },
+  "summary": "The 40-digit value at side 14 is reconstructed twice from disjoint sets of coprime moduli.",
+  "statement_markdown": "The number of subsets of a 14 × 14 grid giving every vertex at least two selected side-neighbors, including selected vertices themselves among those tested, is 1755653086078406715957521705558104024321.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Counting argument and upper bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary computation",
+      "evidence": "transfer.cpp and residues.txt"
+    },
+    {
+      "part": "Independent computation",
+      "evidence": "independent.cpp, independent.txt and check.txt"
+    },
+    {
+      "part": "The color split and the forced-neighbor rule, and uniqueness of the integer from each residue system and the counting bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The color split and the forced-neighbor rule, and uniqueness of the integer from each residue system and the counting bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculation gives 9653880308358391041 modulo 2^64. Both programs agree with the reference data for all supported smaller sides.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "DoubleTotal.colorSplit",
+    "DoubleTotal.forcedBelow",
+    "DoubleTotal.primaryUnique",
+    "DoubleTotal.independentUnique"
+  ]
+}

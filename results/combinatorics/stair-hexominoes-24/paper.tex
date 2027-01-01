@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Staircase hexominoes on a 24 × 24 square},pdfsubject={OEIS A394479}}
+\title{Staircase hexominoes on a 24\(\times\)24 square}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/stair-hexominoes-24}{OEIS A394479, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/stair-hexominoes-24/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of tilings of a 24\(\times\)24 square with monominoes and the fixed staircase hexomino has 44 digits. A transfer on 367,411 boundary states evaluates the count and separates it by the number of placements in the last possible row.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Place the origin at the lower left. The staircase consists of the six cells with lower-left coordinates \((x,y)\) satisfying \(x,y\ge0\) and \(x+y\le2\). Thus its rows have lengths three, two and one from bottom to top. Each copy is a translate of this same set. All remaining cells are filled with unit squares. Different placement sets count separately.
+
+\href{https://github.com/oeis/oeisdata/blob/09211eb3df212684d905542ce0a35386fb751dd1/seq/A394/A394479.seq}{Alois P. Heinz's OEIS A394479} gives the definition. The \href{https://oeis.org/A394479/b394479.txt}{earlier table} ends at 23. The staircase is the Ferrers tile \((3,2,1)\). The related \href{https://oeis.org/A396311}{width-five table} uses a strip with the same tile.
+\section{Result}
+\begin{result}
+The number of tilings of the fixed \(24\times24\) square with the stated tile set is
+\begin{center}\small\ttfamily 28592607555320950560020781182019447473589162\end{center}
+\end{result}
+\newpage
+\section{Boundary transfer for the staircase}
+\subsection{Placement sets}
+
+Write \(n\) for the side of the square and index the rows from zero. Specify a staircase by the lower-left cell of its bounding box, called its anchor. An anchor at \((x,y)\) uses the intervals \([x,x+2]\), \([x,x+1]\) and \(\{x\}\) in the three rows starting at \(y\). Both coordinates lie between zero and \(n-3\). Every set of pairwise disjoint staircase placements determines one tiling because the remaining monominoes are forced.
+
+\subsection{Two rows suffice}
+
+Before choosing anchors in row \(y\), let \(A\) be the set of occupied columns in row \(y\) and \(B\) those in row \(y+1\), due to previous anchors. Nothing in later rows can be occupied. The horizontal intervals of each earlier placement are nested, so \(B\subseteq A\).
+
+An anchor column \(x\) is individually feasible precisely when \(x,x+1,x+2\) lie outside \(A\). Indeed the second interval then avoids \(B\) and the third row has no earlier placements. A set \(C\) of feasible columns is simultaneously possible exactly when distinct elements have distance at least three. This separates their first intervals, and hence all their intervals.
+
+\subsection{Recurrence}
+
+Write \(C+1=\{x+1:x\in C\}\). With the current row complete, the next state is
+
+\[(A',B')=\big(B\cup C\cup(C+1),C\big).\]
+
+Begin with weight one at \((\varnothing,\varnothing)\). For every possible \(C\), including the empty set, add the current weight to its successor. At the end sum the weights of all states. There are exactly \(n-2\) rows of legal anchor positions, and arbitrary occupancy in the two remaining rows is allowed because a monomino covers each unoccupied cell.
+
+Induction on the row gives a bijection between transition histories and placement sets. In one direction the successive sets \(C\) specify the placement set uniquely. Conversely the anchors of any tiling satisfy the feasibility test when their row is processed, and force a unique transition at that step.
+
+\subsection{Enumeration of the transitions}
+
+The \file{stairs.cpp}{program} stores each column set as a bit mask. The available mask deletes \(A\) and its right shifts by one and two. The recursion emits the current selection, then tries each possible least additional column in increasing order. For a chosen column it removes that column and the next two positions, retaining only higher candidates. Every legal set has one increasing order, so this enumerates it exactly once.
+
+Starting from the empty pair, the program constructs the closure under these transitions. The column bound depends only on the width. The same transition list therefore applies at each admissible height.
+\newpage
+\section{Counts and verification}
+There are 22 possible starting columns at side 24. Separation by three permits at most eight anchors in the last admissible row. The \file{table.txt}{computed table} separates the \file{count.txt}{total} by this number.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Anchors in the last possible row & Tilings\\
+\midrule
+0 & 355374989223558494091136213093697683916350\\
+1 & 2501687222208368390665768246416257200076752\\
+2 & 6895214085405143356311496176639108506618254\\
+3 & 9429331774348097299692648916037899987900080\\
+4 & 6691589659912942659266662315050731761752675\\
+5 & 2351050532142188501867304959448198726902377\\
+6 & 352558669195871967683718401110023203844366\\
+7 & 15745728169588493382026396640840686032778\\
+8 & 54894715191397060019557582689716545530\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Checks}
+The state closure has 367,411 pairs and 11,014,368 transitions. After 22 applications of this map the entries in the second column sum to the integer in Result 1.1. The row with no final anchors agrees with the count at height 23 because deleting the last row then removes only monominoes.
+
+The transfer stores a nonnegative integer as three 64-bit limbs. Each limb sum, including the incoming carry, fits in 65 bits and is formed in an unsigned 128-bit register. A check after every addition rejects any outgoing carry beyond the third limb. Thus a completed run has performed exact integer additions.
+
+The \file{verify.py}{independent Python enumeration} generates translated tile masks, selects the first uncovered square and tries each tile covering that square and disjoint from all earlier tiles. Every completed tiling has one tile covering that chosen square. The recursion checks rectangles of widths three through eight and heights between three and the width. The full transfer agrees with the \file{previous.txt}{earlier squares} through side 23.
+
+\subsection{Reproduction}
+The \file{verify.sh}{\code{bash verify.sh}} replay runs the computation and compiles the Lean file. The compiler must support unsigned 128-bit integers. Assertions remain enabled.
+
+The \file{Proof.lean}{Lean proof} adds the nine hexadecimal counts and verifies the decimal result, conditional on the computed subdivision. Completeness of the subdivision follows from the transfer argument.
+\end{document}

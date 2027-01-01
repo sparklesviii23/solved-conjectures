@@ -1,0 +1,63 @@
+{
+  "slug": "quartic-feynman-25",
+  "field": "Mathematical physics",
+  "title": "Quartic Feynman graphs with two external legs",
+  "short_title": "OEIS A352174 - Quartic Feynman graphs with two external legs",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "The connected two-point count at order 25 in quartic scalar theory is obtained by averaging over the permutations of internal vertices and removing vacuum components. Each graph has weight one.",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "title": "Quartic Feynman graphs with two external legs",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A352174, index 25",
+    "url": "https://oeis.org/A352174"
+  },
+  "summary": "There are 17691050893685216982327 connected quartic diagrams with 25 internal vertices and two distinguishable external legs.",
+  "statement_markdown": "The number of connected graphs with 25 unlabelled vertices of degree four and two separately labelled vertices of degree one, allowing loops and parallel edges, is 17691050893685216982327",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "The all-diagram count is 19203828210828730796075. The two legs must lie in the same component by parity. Removing the components with neither leg gives the connected coefficient by ordinary power-series division. The vacuum terms are calculated afresh and agree with [A129429](https://oeis.org/A129429).",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "Independent count of orbits of perfect matchings of vertex slots",
+      "evidence": "pairing.py"
+    },
+    {
+      "part": "The two-point totals and connected counts agree with the 25 earlier terms in each sequence. The vacuum counts agree through order 25. Direct edge-orbit multiplication checks the small cases and every type with at most two internal cycles.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the class mass and the total from grouped fixed counts, followed by subtraction of the 25 detached contributions.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the class mass and the total from grouped fixed counts, followed by subtraction of the 25 detached contributions.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The two-point totals and connected counts agree with the 25 earlier terms in each sequence. The vacuum counts agree through order 25. Direct edge-orbit multiplication checks the small cases and every type with at most two internal cycles.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "QuarticGraphs.divide",
+    "QuarticGraphs.partitionN25",
+    "QuarticGraphs.orbitN25",
+    "QuarticGraphs.connected"
+  ]
+}

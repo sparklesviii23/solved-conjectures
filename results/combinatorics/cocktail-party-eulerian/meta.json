@@ -1,0 +1,53 @@
+{
+  "slug": "cocktail-party-eulerian",
+  "field": "Combinatorics",
+  "title": "Eulerian orientations of the cocktail party graph",
+  "short_title": "OEIS A334554 - Eulerian orientations of the cocktail party graph",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Two recurrences count the Eulerian orientations of the cocktail party graphs on 16 and 18 labelled vertices. One retains the missing pairs. The other sums over all perfect matchings and retains only a multiset of residual scores.",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Eulerian orientations of the cocktail party graph",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A334554, indices 8 and 9",
+    "url": "https://oeis.org/A334554"
+  },
+  "summary": "There are 664008529599233636662656 balanced orientations on 16 labelled vertices and 44154789926557161417812838922624 on 18.",
+  "statement_markdown": "Delete a fixed perfect matching from the complete graph on $2n$ labelled vertices. Orient each remaining edge so that every vertex has outdegree $n-1$. The counts include both directions under global reversal. | Missing pairs | Eulerian orientations | |---:|---:| | 8 | 664008529599233636662656 | | 9 | 44154789926557161417812838922624 |",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Delete one vertex at a time. Its residual score determines the required number of outward edges. In the first recurrence the partner is deleted next, and the remaining pairs are sorted together with their two scores. In the second recurrence the partner itself is a choice. The latter count includes every perfect matching and is divided by their number.",
+      "evidence": "fixed.py and average.py"
+    },
+    {
+      "part": "Both recurrences use arbitrary-precision integers and agree through nine pairs. All seven earlier values are recovered.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the matching factors and the two fixed-matching counts from the all-matchings sums.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the matching factors and the two fixed-matching counts from the all-matchings sums.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Both recurrences use arbitrary-precision integers and agree through nine pairs. All seven earlier values are recovered.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "BalancedParty.fixed8",
+    "BalancedParty.fixed9"
+  ]
+}

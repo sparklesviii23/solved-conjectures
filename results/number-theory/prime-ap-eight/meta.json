@@ -1,0 +1,54 @@
+{
+  "slug": "prime-ap-eight",
+  "field": "Number theory",
+  "title": "Eight-term prime progressions below 100 million",
+  "short_title": "OEIS A115613 - Eight-term prime progressions below 100 million",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Wheel decomposition and exact intersections of shifted prime indicators",
+  "source": {
+    "authors": [
+      "T. D. Noe"
+    ],
+    "title": "Number of 8-tuples of primes in arithmetic progression less than 10^n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A115613, term 8",
+    "url": "https://oeis.org/A115613"
+  },
+  "summary": "There are 4,513,153 increasing arithmetic progressions of eight primes below $10^8$. The common difference must be a multiple of 210. Counting intersections of eight translated prime sets in each of 48 residue classes gives the total. A separate computation doubles the length of a prime block at each step.",
+  "statement_markdown": "There are exactly $4\\,513\\,153$ pairs of positive integers $(a,d)$ such that $a+7d<10^8$ and $a+jd$ is prime for every $j$ from 0 to 7. A longer prime progression contributes every qualifying eight-term subprogression.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Restrictions on the difference",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Shifted intersections for each residue",
+      "evidence": "count.cpp and breakdown.txt"
+    },
+    {
+      "part": "Independent half-block products",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The finite step-residue obstruction for each of the four primes, the 48 unit residues and the sum of the 48 supplied counts",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The finite step-residue obstruction for each of the four primes, the 48 unit residues and the sum of the 48 supplied counts",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Independent odd-only sieving and block doubling agree on all 48 residue classes and reproduce the four preceding nonzero terms.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "PrimeAP.localObstructions",
+    "PrimeAP.wheel",
+    "PrimeAP.total"
+  ]
+}

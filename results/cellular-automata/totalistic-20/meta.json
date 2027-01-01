@@ -1,0 +1,54 @@
+{
+  "slug": "totalistic-20",
+  "field": "Cellular automata",
+  "title": "Maximum periods of totalistic code 20",
+  "short_title": "OEIS A205599 - Maximum periods of totalistic code 20",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Exhaustion of rotation classes with direct verification of labelled periods",
+  "source": {
+    "authors": [
+      "Ben Branman"
+    ],
+    "title": "Maximum period of the totalistic 2-color radius 2 cellular automaton in a cyclic universe of width n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A205599, terms 24 to 32",
+    "url": "https://oeis.org/A205599"
+  },
+  "summary": "For the radius-two binary rule with totalistic code 20, the maximum period equals nine times the width from 24 to 28. It rises to 290 and 330 at widths 29 and 30, then returns to nine times the width at 31 and 32.",
+  "statement_markdown": "The maximum eventual periods of totalistic code 20 over all starting words on binary rings of widths 24 through 32, in increasing width order, are 216, 225, 234, 243, 252, 290, 330, 279 and 288.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Enumeration up to rotation",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Exhaustive rotation census",
+      "evidence": "census.cpp and width32.txt"
+    },
+    {
+      "part": "Direct orbit verification",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Burnside arithmetic, distinct period counts, maxima and cycle totals from the frequency tables",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Burnside arithmetic, distinct period counts, maxima and cycle totals from the frequency tables",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Every period was checked by a separate local truth table derived from the decimal code 20.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Totalistic20.necklaceCounts",
+    "Totalistic20.cycleData",
+    "Totalistic20.periodMaxima"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "perry-circular-alternation",
+  "field": "Combinatorics",
+  "title": "Perry’s circular parity-alternating permutations",
+  "short_title": "OEIS A090931 - Perry’s circular parity-alternating permutations",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Inclusion-exclusion on runs of forbidden edges, with a separate rooted-path count",
+  "source": {
+    "authors": [
+      "Jon Perry",
+      "Alois P. Heinz"
+    ],
+    "title": "Number of permutations of 1,...,2n with alternate odd/even entries that have no adjacent members when placed in a circle.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A090931, terms 9 through 20",
+    "url": "https://oeis.org/A090931"
+  },
+  "summary": "An inclusion-exclusion formula counts Jon Perry’s permutations by contracting selected adjacencies into paths. An orientation constraint leaves only three statistics of the path lengths. The formula gives 1,823,469,948 at $n=9$ and is evaluated through $n=20$.",
+  "statement_markdown": "Let $A_n$ count permutations of $1,\\ldots,2n$ that start with an odd entry, alternate parity, and have $|x_i-x_{i+1}|\\ne1$ for every $i$ with $x_{2n+1}=x_1$. Then $A_9=1\\,823\\,469\\,948$ and $A_{10}=188\\,617\\,746\\,780$. The block formula below determines $A_n$ for every positive $n$.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Contracting forbidden adjacencies",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Composition recurrence",
+      "evidence": "count.py and breakdown.txt"
+    },
+    {
+      "part": "Independent subset recursion and grouped formula",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The grouped inclusion-exclusion formula at orders 9 and 10 by kernel evaluation",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The grouped inclusion-exclusion formula at orders 9 and 10 by kernel evaluation",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Closed-form composition weights reproduce all twenty counts. A path recursion on the allowed graph agrees through order 10.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Perry.circularNine",
+    "Perry.circularTen"
+  ]
+}

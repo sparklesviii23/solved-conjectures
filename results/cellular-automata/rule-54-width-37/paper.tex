@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Maximum Rule 54 period at width 37},pdfsubject={OEIS A204714}}
+\title{Maximum Rule 54 period at width 37}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/cellular-automata/rule-54-width-37}{OEIS A204714, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/cellular-automata/rule-54-width-37/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rule 54 on a ring of 37 sites has 75,739 labelled cycles. Their least periods take fourteen distinct values. Two cycles attain the maximum of 7,363 steps.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Rule 54 updates the middle bit of a triple by \(b\mathbin{\mathrm{xor}}(a\mathbin{\mathrm{or}} c)\). The truth table has output one at the four indices \(4a+2b+c=1,2,4,5\). It is invariant under reflection, but reflected words are counted separately whenever they differ.
+
+All sites update simultaneously. The eventual period of a word \(x\) under the map \(f\) is the least positive \(p\) such that \(f^{t+p}(x)=f^t(x)\) for some \(t\ge0\). Equality is tested at fixed sites. Every trajectory in this finite state space eventually enters a cycle.
+
+\href{https://github.com/oeis/oeisdata/blob/dd7c14a1e21389ed337666e390d3288dfe58134a/seq/A204/A204714.seq}{Ben Branman's OEIS A204714} gives the definition. The \href{https://oeis.org/A204714/b204714.txt}{earlier table} reaches width 36. Lars Blomberg supplied terms 15 through 36. The \href{https://mathworld.wolfram.com/Rule54.html}{local rule} is applied with wraparound at both ends.
+\section{Result}
+\begin{result}
+The maximum eventual period of synchronous Rule 54 over all binary words on a ring of 37 fixed sites is 7,363. The hexadecimal word 0x17ee22311, padded on the left to 37 bits, attains this period.
+\end{result}
+\newpage
+\section{Enumeration up to rotation}
+\subsection{Canonical words}
+
+The local rule commutes with cyclic shifts. Replace each word by its numerically least rotation and apply the update followed by this replacement to obtain the quotient map. For a nonconstant word the least rotation begins with a longest cyclic run of zeros. The \file{census.cpp}{census} tests every run start with at least three zeros if any exist, otherwise every run start with at least two zeros if any exist, and otherwise every run start. The minimum occurs among these candidates. Constant words are handled directly.
+
+\subsection{Completeness}
+
+The generator builds binary prefixes. At length \(t>0\) with parameter \(d\), first append the bit at zero-based index \(t-d\) and retain \(d\). When that bit is zero, a second branch appends one and sets \(d=t+1\). The root uses zero as the copied bit and starts with \(d=1\). At length \(n\) emit only if \(d\) divides \(n\).
+
+The distinct next bits preclude duplicate leaves. Every emitted word is tested for minimality under rotation. A shift by \(j\) fixes \(2^{\gcd(n,j)}\) words because it partitions the sites into \(\gcd(n,j)\) cycles. Burnside's lemma gives the class count
+
+\[B_n=\frac1n\sum_{j=0}^{n-1}2^{\gcd(n,j)}.\]
+
+The program checks that the number of emitted words equals \(B_n\). Together with minimality and distinctness, this equality proves coverage independently of any completeness theorem for the generator.
+
+\subsection{Class indices}
+
+Reserve two indices for the constant words. Every other representative starts with \(z\ge1\) zeros and ends with a one. If \(z\ge4\), removing the last bit gives an injective index below \(2^{n-5}\). For \(z=1,2,3\) remove the prefix \(0^z1\) and the final one. Split the remainder into two fixed lengths differing by at most one. Neither part contains \(z+1\) consecutive zeros. Rank both in increasing order among the strings satisfying this restriction, and combine the ranks in mixed radix. Separate offsets for the ranges ensure injectivity.
+
+\subsection{From classes to cycles}
+
+Follow the quotient map from each unvisited class until a marked class appears. If it lies on the current path, the suffix from its first occurrence is a new cycle. Otherwise the trajectory reaches a previously classified component. Every class is visited exactly once.
+
+For a quotient cycle of length \(q\), let \(m\) count the distinct rotations of a representative. Equivariance makes \(m\) nonincreasing under each step and hence constant around the cycle. After \(q\) steps the word is shifted by some \(s\), so after \(kq\) steps it is shifted by \(ks\). The shift by one has order \(m\) on this class. Thus the first labelled return \(p\) satisfies \(q\mid p\) and \(p\mid qm\). Direct iteration finds \(p\). All rotations and temporal shifts have this same period and together account for \(qm\) words. The lift therefore has \(qm/p\) labelled cycles. Every periodic word projects to a periodic class, so these lifts are exhaustive.
+\newpage
+\section{Cycle records and verification}
+The \file{width37.txt}{cycle records} give 2,299 quotient cycles on 3,714,566,312 rotation classes. Grouping by labelled period gives the following counts.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Period & Quotient cycles & Labelled cycles & Periodic words\\
+\midrule
+1 & 1 & 1 & 1\\
+4 & 2,039 & 75,443 & 301,772\\
+14 & 1 & 37 & 518\\
+111 & 132 & 132 & 14,652\\
+259 & 2 & 2 & 518\\
+333 & 2 & 2 & 666\\
+1147 & 2 & 2 & 2,294\\
+1221 & 10 & 10 & 12,210\\
+1517 & 56 & 56 & 84,952\\
+1591 & 28 & 28 & 44,548\\
+2072 & 8 & 8 & 16,576\\
+2146 & 14 & 14 & 30,044\\
+2590 & 2 & 2 & 5,180\\
+7363 & 2 & 2 & 14,726\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Checks}
+The two maximizing records each have quotient length 199 and 37 distinct rotations. Each lift is one labelled cycle, since \(199\cdot37=7363\).
+
+The \file{verify.py}{Python checker} reconstructs the local truth table from the integer rule code and uses it to update eight adjacent outputs at a time. For every supplied cycle it checks the first labelled return, the first return up to rotation and the rotation count. It also checks that no rotation class occurs twice among the listed cycles. The complete replay compares the regenerated records byte for byte.
+
+Direct enumeration without rotation reduction checks the labelled cycle frequencies at widths 6 through 14. The full replay also compares the \file{previous.txt}{earlier sequence terms} at widths 6 through 23.
+
+\subsection{Reproduction}
+The \file{verify.sh}{\code{bash verify.sh}} replay runs the computation and compiles the Lean file. The width-37 mark array occupies 823,091,696 bytes.
+
+The \file{Proof.lean}{Lean proof} evaluates the Burnside sums and checks the ordered lists of periods, their maxima, the numbers of quotient and labelled cycles, and the periodic word counts. These statements use the recorded frequencies. The scan establishes completeness and the direct checker verifies the dynamics.
+\end{document}

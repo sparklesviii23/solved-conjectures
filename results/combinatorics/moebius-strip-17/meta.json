@@ -1,0 +1,58 @@
+{
+  "slug": "moebius-strip-17",
+  "field": "Combinatorics",
+  "title": "Hard squares on the 17 × 17 Möbius strip",
+  "short_title": "OEIS A399104 - Hard squares on the 17 × 17 Möbius strip",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Paired rows with a free transverse boundary and a separate twisted trace on path words",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Number of independent vertex sets in the n X n Moebius strip graph.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A399104, term 17",
+    "url": "https://oeis.org/A399104"
+  },
+  "summary": "The 52-digit value at side 17 is reconstructed twice from disjoint sets of coprime moduli.",
+  "statement_markdown": "The number of independent vertex sets on the labeled 17 × 17 Möbius strip grid, including the empty set, is 4367460036619018957594052895404651590378804909727363.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Counting argument and upper bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary computation",
+      "evidence": "fold.cpp and residues.txt"
+    },
+    {
+      "part": "Independent computation",
+      "evidence": "independent.cpp, independent.txt and check.txt"
+    },
+    {
+      "part": "The paired-row cycle equivalence, and uniqueness of the integer from each residue system and the counting bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The paired-row cycle equivalence, and uniqueness of the integer from each residue system and the counting bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculation gives 11629997598887927427 modulo 2^64. Both programs agree with the reference data for all supported smaller sides.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "MoebiusStrip.pairCycle",
+    "MoebiusStrip.primaryUnique",
+    "MoebiusStrip.independentUnique"
+  ]
+}

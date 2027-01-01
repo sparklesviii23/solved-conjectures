@@ -1,0 +1,53 @@
+{
+  "slug": "v-omino-tilings",
+  "field": "Combinatorics",
+  "title": "Fixed V-ominoes on the 12 × 12 square",
+  "short_title": "OEIS A322495 - Fixed V-ominoes on the 12 × 12 square",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Row transfer with a vector of occupied heights",
+  "source": {
+    "authors": [
+      "Alois P. Heinz"
+    ],
+    "title": "Number of tilings of an n X n square using V (2m+1)-ominoes (m >= 0) in standard orientation.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A322495, term 12",
+    "url": "https://oeis.org/A322495"
+  },
+  "summary": "The 12 × 12 square has a 22-digit number of tilings by odd V-ominoes in standard orientation. Tracking the remaining length of each vertical leg gives a row transfer with at most 4,139,644 distinct boundary vectors in a layer.",
+  "statement_markdown": "The number of tilings of the 12 × 12 square by translations of the standard V-ominoes of areas 1, 3, 5 and all larger odd sizes that fit is 3042688701839256277256.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Row transfer by occupied heights",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Row transition and occupancy counts",
+      "evidence": "frontier.cpp and table.txt"
+    },
+    {
+      "part": "Separate exact-cover recurrence",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Exact sum of thirteen counts by occupancy of the last row",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Exact sum of thirteen counts by occupancy of the last row",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "Direct enumeration agrees on 45 rectangles. The transfer reproduces all square counts through 11.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "VOminoes.reconstruct",
+    "VOminoes.totalFromParts"
+  ]
+}

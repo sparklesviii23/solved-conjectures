@@ -1,0 +1,61 @@
+{
+  "slug": "chomp-15",
+  "field": "Game theory",
+  "title": "The Grundy value of 15 × 15 Chomp",
+  "short_title": "OEIS A225366 - The Grundy value of 15 × 15 Chomp",
+  "status": "Proved",
+  "result_type": "Exact game evaluation",
+  "proof_mode": "Two exhaustive recurrences on Ferrers diagrams",
+  "source": {
+    "authors": [
+      "Patrick Devlin"
+    ],
+    "title": "Grundy value of an n X n rectangle in the game of Chomp.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A225366, term 15",
+    "url": "https://oeis.org/A225366"
+  },
+  "summary": "The Grundy value of square Chomp at side 15 is 18. Two enumerations of 155,117,520 diagrams, including the empty diagram, agree on all 224 legal first moves. The option table also reproduces the classical winning opening.",
+  "statement_markdown": "The Sprague–Grundy value of the 15 × 15 square in Chomp is 18. The first-move table recovers the classical unique winning opening at (2,2), with rows and columns numbered from the poisoned corner.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Two recurrences on diagrams",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Increasing order of boundary words",
+      "evidence": "chomp.cpp"
+    },
+    {
+      "part": "Independent lexicographic rank recurrence",
+      "evidence": "rows.cpp"
+    },
+    {
+      "part": "Full first-move values",
+      "evidence": "table.txt"
+    },
+    {
+      "part": "Minimum excluded value of the 224 entries and its uniqueness",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Minimum excluded value of the 224 entries and its uniqueness",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The two recurrences agree on every legal first move and every square through side 15.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Chomp.firstMoveMex",
+    "Chomp.squareValue"
+  ]
+}

@@ -1,0 +1,116 @@
+# Direct cell-orbit calculation. No use of the gcd formulas from the solver.
+from collections import Counter
+from itertools import combinations_with_replacement, product
+from math import factorial, prod, gcd
+from pathlib import Path
+import hashlib, os, shlex, subprocess, tempfile
+
+def partitions(n,lo=1):
+    if n==0:
+        yield ()
+    for k in range(lo,n+1):
+        for p in partitions(n-k,k):
+            yield (k,)+p
+
+def z(p):
+    return prod(k**m*factorial(m) for k,m in Counter(p).items())
+
+def wreath(m):
+    # Signed cycle types of permutations of the missing pairs.
+    result=0
+    base=(1<<m)*factorial(m)
+    for i in range(m+1):
+        for pos in partitions(i):
+            if any(a%2==0 for a in pos): continue
+            for neg in partitions(m-i):
+                cycles=pos+pos+tuple(2*b for b in neg)
+                t=sum((c-1)//2 for c in cycles)-len(pos)
+                t+=sum(gcd(c,d) for j,c in enumerate(cycles) for d in cycles[:j])
+                size,r=divmod(base,(1<<(len(pos)+len(neg)))*z(pos)*z(neg))
+                assert r==0 and t>=0
+                result+=size<<t
+    assert result%base==0
+    return result//base
+
+def compile_counter(tmp):
+    exe=Path(tmp)/'counter'
+    cmd=shlex.split(os.environ.get('CXX','c++'))+['-std=c++17','-O3']
+    prefix=os.environ.get('GMP_PREFIX','/opt/homebrew')
+    if Path(prefix,'include','gmpxx.h').exists():
+        cmd+=['-isystem',str(Path(prefix,'include')),'-L'+str(Path(prefix,'lib'))]
+    subprocess.run(cmd+['count.cpp','-lgmpxx','-lgmp','-o',str(exe)],check=True)
+    return str(exe)
+
+def replay(mode,cases,exe):
+    request=''.join('%s %s %s\n'%t for t in cases)
+    data=subprocess.check_output([exe,mode],input=request,text=True)
+    lines=iter(data.splitlines())
+    for n,k,legs in cases:
+        assert next(lines)==f'Case {n} {k} {legs}'
+        expected=set(partitions(n))
+        rows=Counter()
+        mass=Counter()
+        digest=hashlib.sha256()
+        controls=0
+        while True:
+            line=next(lines)
+            if line.startswith('Total '): break
+            digest.update((line+'\n').encode())
+            name,y=line.split()
+            p=tuple(reversed(list(map(int,name.split(','))))) if name!='-' else ()
+            expected.remove(p)
+            a=int(y)
+            assert a>=0
+            w,r=divmod(factorial(n),z(p))
+            assert r==0
+            mass[len(p)]+=w
+            rows[len(p)]+=a*w
+        assert not expected and sum(mass.values())==factorial(n)
+        value,rem=divmod(sum(rows.values()),factorial(n))
+        assert not rem and line==f'Total {value}'
+        yield (mode,n,k,legs),value,mass,rows,controls,digest.hexdigest()
+    assert next(lines,None) is None
+
+CASES={'orient': [(2, 0, 0), (4, 2, 0), (6, 4, 0), (8, 6, 0), (10, 8, 0), (12, 10, 0), (14, 12, 0), (16, 14, 0), (18, 16, 0), (20, 18, 0), (22, 20, 0), (24, 22, 0), (26, 24, 0)]}
+TARGETS=[('orient', 24, 22, 0), ('orient', 26, 24, 0)]
+
+def controls(d):
+    def check(seq,values):
+        total=0
+        for line in Path('previous.txt').read_text().splitlines():
+            key,n,x=line.split()
+            if key==f'A{seq:06}':
+                assert values[int(n)]==int(x),(key,n)
+                total+=1
+        assert total
+        print(f'A{seq:06}',total,'reference values agree')
+    for m in range(1,14):
+        assert d['orient',2*m,2*m-2,0]==wreath(m)
+    print('Signed-cycle sums agree for all 13 graphs.')
+    check(350912,{m*(2*m-1)+2*m-1:d['orient',2*m,2*m-2,0] for m in range(1,12)})
+
+
+def main():
+    if not __debug__: raise RuntimeError('Enable assertions')
+    checked=0
+    table=['model n degree legs orbits sha256_of_fixed_point_rows']
+    classes=['model n degree legs cycles permutations weighted_fixed_points']
+    result={}
+    with tempfile.TemporaryDirectory() as tmp:
+        exe=compile_counter(tmp)
+        for model,cases in CASES.items():
+            for case,value,mass,rows,tests,digest in replay(model,cases,exe):
+                result[case]=value
+                checked+=tests
+                line=' '.join(map(str,case))
+                table.append(f'{line} {value} {digest}')
+                if case in TARGETS:
+                    for m in sorted(mass):
+                        classes.append(f'{line} {m} {mass[m]} {rows[m]}')
+                    print(line,value)
+    assert Path('table.txt').read_text().splitlines()==table
+    assert Path('classes.txt').read_text().splitlines()==classes
+    controls(result)
+    print('Burnside sums',len(table)-1,'direct cell-orbit checks',checked)
+
+if __name__=='__main__': main()

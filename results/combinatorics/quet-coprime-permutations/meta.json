@@ -1,0 +1,62 @@
+{
+  "slug": "quet-coprime-permutations",
+  "field": "Combinatorics",
+  "title": "Quet’s coprime permutations and their inverses",
+  "short_title": "OEIS A117541 - Quet’s coprime permutations and their inverses",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Prefix recursion and an independent parity decomposition of the permutation matrix",
+  "source": {
+    "authors": [
+      "Giovanni Resta"
+    ],
+    "title": "Number of permutations P of 1..n such that in P and in the inverse of P, every pair of adjacent numbers are relatively prime.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A117541, term 16",
+    "url": "https://oeis.org/A117541"
+  },
+  "summary": "A permutation and its inverse both have coprime neighbors in exactly 15,034,842 cases on sixteen letters. A direct prefix recursion tests each constraint when its second entry is placed. An independent count exploits the nine possible sets of images of the eight even positions.",
+  "statement_markdown": "There are exactly $15\\,034\\,842$ permutations $p$ of $\\{1,\\ldots,16\\}$ such that, for every $1\\le i<16$,\n\n$$\n\\gcd(p(i),p(i+1))=\\gcd(p^{-1}(i),p^{-1}(i+1))=1.\n$$\n\nThere is no adjacency between the two ends. A permutation and its inverse are counted separately when distinct.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Placing a new letter",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Forward and inverse constraints on prefixes",
+      "evidence": "count.cpp and breakdown.txt"
+    },
+    {
+      "part": "Independent even-position enumeration",
+      "evidence": "parity.cpp"
+    },
+    {
+      "part": "All 16 profile comparisons",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The nine-gap identity, distinctness and validity of the nine patterns, and the sum of the 16 first-letter counts",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The nine-gap identity, distinctness and validity of the nine patterns, and the sum of the 16 first-letter counts",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "Assigning the even positions first reproduces the complete profile by first letter.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Quet.slack",
+    "Quet.ninePatterns",
+    "Quet.orderSixteen"
+  ]
+}

@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Butler’s 3-sum-rich circular permutations},pdfsubject={OEIS A206477}}
+\title{Butler’s 3-sum-rich circular permutations}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/butler-triple-sums}{OEIS A206477, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/butler-triple-sums/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Butler’s 3-sum-rich permutations admit a count by splitting the circle at one vertex seven edges from the label 1. Joining two complementary paths gives 107,052,558 unoriented circles of size 14 and 1,088,260,443 of size 15. A separate prefix search agrees in every neighbor class.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+The \href{https://oeis.org/A206477/b206477.txt}{OEIS A206477 table} ends at \(n=13\). The \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A206/A206477.seq}{archived entry} gives the definition and the terms submitted to the On-Line Encyclopedia of Integer Sequences. Steve Butler’s \href{https://www.gathering4gardner.org/g4g10gift/math/Butler_Steve-Backwards_Addition.pdf}{Backwards addition} defines sum-rich circular permutations and tabulates the width-three case through order 11 on page 1. Gregory Morse’s \href{https://github.com/archmageirvine/joeis/blob/032bf2d3376e3f9db11cfb3799781acc36f4a76e/src/irvine/oeis/CircularDistinctWindowSumPermutations.java}{general search} implements several window widths in jOEIS. The values below count individual circles with the stated dihedral convention.
+\section{Exact count}
+\begin{result}
+Place \(1,\ldots,n\) once each around a circle. Require all \(n\) sums of three consecutive entries, including those crossing the origin, to be distinct. Up to rotation and reflection there are exactly \(107\,052\,558\) such placements at \(n=14\) and \(1\,088\,260\,443\) at \(n=15\).
+\end{result}
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+\(n\) & Dihedral classes & Labeled words\\
+\midrule
+11 & 147,472 & 3,244,384\\
+12 & 1,284,653 & 30,831,672\\
+13 & 11,006,509 & 286,169,234\\
+14 & 107,052,558 & 2,997,471,624\\
+15 & 1,088,260,443 & 32,647,813,290\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{A canonical representative}
+Every orbit has a unique word starting at 1 with second entry smaller than last entry. Indeed, the starting label occurs once and its two neighbors are distinct. All \(2n\) choices of starting position and direction produce different words. Reading a circle backwards permutes the triple sums, so this normalization preserves the condition. Partition the representatives by the smaller neighbor of 1, which ranges from 2 through \(n-1\).
+\section{Joining paths}
+In the \file{join.cpp}{path calculation}, choose a label \(v\ne1\) as a second endpoint. The first path goes from 1 to \(v\) with six interior labels. The other path has the same endpoints and uses all remaining labels. For each allocation, enumerate every linear order of each interior set. A path \(a_0,\ldots,a_m\) supplies its first neighbor, its last neighbor and the set
+
+\[
+S(a)=\{a_{j-1}+a_j+a_{j+1}:1\le j<m\}.
+\]
+
+Discard a path if this set has fewer than \(m-1\) elements. For a pair of surviving paths \(a,b\) with lengths \(m,\ell\), require disjoint sets. The only triple centers still untested are 1 and \(v\). Their sums
+
+\[
+1+a_1+b_1,\qquad v+a_{m-1}+b_{\ell-1}
+\]
+
+must differ and avoid both sets. These tests are necessary and sufficient since every label is now the center of exactly one tested triple.
+
+At order 14 the vertex opposite 1 is unique. Both paths have length seven. Comparing the two interior-set masks keeps one of their two orders. At order 15 the first path has length seven and the second has length eight. Requiring \(a_1<b_1\) chooses the direction to follow for seven steps from 1, fixing \(v\) uniquely. In both cases each accepted pair determines one orbit and the construction from that orbit is unique.
+\section{Separate prefix count}
+The \file{count.cpp}{word enumeration} appends each unused label and records the sum of the newly completed triple. A repeated sum remains repeated under every extension. At a full word the two wraparound sums are checked against each other and all earlier sums, and the neighbor order is enforced. The \file{verify.py}{checker} recovers Butler’s table from 4 through 13 as extended in OEIS and compares all twelve and thirteen neighbor counts of the last two rows. All triple sums are at most \(15+14+13=42\), so a single 64-bit mask suffices. The count of rooted words is bounded by \(14!<2^{63}\).
+
+The \file{Proof.lean}{Lean file} checks freeness of the dihedral action using the images of two positions, the sums of both neighbor profiles and the corresponding labeled counts. The enumeration programs are checked by execution. Run \file{verify.sh}{bash verify.sh} with Python 3.10 or later, a C++17 compiler such as Clang or GCC and the pinned Lean toolchain. The replay compares the computed \file{breakdown.txt}{counts}, runs the independent checks and compiles the formal proofs.
+\end{document}

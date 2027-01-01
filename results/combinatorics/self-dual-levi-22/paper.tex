@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Self-dual Levi graphs with 22 vertices of each color},pdfsubject={OEIS A333159}}
+\title{Self-dual Levi graphs with 22 vertices of each color}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/self-dual-levi-22}{OEIS A333159, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/self-dual-levi-22/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The central self-dual incidence count at order 22 is evaluated by averaging fixed points of a transposition followed by a relabeling. A duality of arbitrary order is permitted.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Andrew Howroyd's \href{https://oeis.org/A333159}{A333159} gives the counting convention. The \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A333/A333159.seq}{archived entry} and \href{https://oeis.org/A333165}{A333165} give the context. The self-dual incidence table A333159 ends at row 20. The central sequence A333165 reaches index 10. Only invariance of the equivalence class under transposition is required.
+
+Take simple bipartite incidence graphs with 22 points and 22 blocks, each of degree 11. Isomorphisms preserve the two colors. Count the classes admitting an automorphism that exchanges the colors.
+\begin{proposition}The number of classes is
+\[108480598785194695727206101993720820957.\]
+\end{proposition}
+
+\section{Fixed classes under duality}
+Write \(G=S_n\times S_n\), acting independently on rows and columns, and let \(T\) transpose the matrix. The required classes are the \(G\)-orbits preserved by \(T\). No condition on the square of a color-exchanging automorphism is imposed. No condition on intersections of blocks is imposed.
+
+Count pairs \((g,A)\) satisfying \(gTA=A\). A class that is moved by transposition contributes zero pairs. For each matrix in a preserved orbit the number of choices of \(g\) is its stabilizer size. Thus a preserved orbit contributes \(|G|\) pairs.
+
+For \(g=(u,v)\) the cell action is \((i,j)\mapsto(u(j),v(i))\). Relabel the second index by \(v^{-1}\). The action becomes
+\[
+ D(i,j)=(\sigma(j),i),\qquad \sigma=uv .
+\]
+Each product occurs \(n!\) times. Since \(D^2\) applies \(\sigma\) to both indices, row demands are constant on the cycles of \(\sigma\). Under \(D\) row \(i\) maps to column \(i\), so the row conditions imply all column conditions. The answer is
+\[
+ \sum_{\lambda\vdash n} F_\lambda/z_\lambda,\qquad
+ z_\lambda=\prod_j j^{m_j}m_j!,
+\]
+where \(F_\lambda\) counts fixed matrices and \(m_j\) is the multiplicity of \(j\) in the cycle type. The denominator counts rotations and permutations of equal cycles.
+
+\section{Cell orbits}
+Between distinct cycles of lengths \(a,b\), the map \(D^2\) has \(g=\gcd(a,b)\) orbits in one rectangle. Each is paired by \(D\) with an orbit of the reverse rectangle. The factor for the two rectangles is
+\[
+ (1+x^{b/g}y^{a/g})^g.
+\]
+Inside a cycle of length \(a\), simultaneous shifts classify cells by \(i-j\) modulo \(a\). The action of \(D\) sends this difference to \(1-(i-j)\). There is one fixed difference if \(a\) is odd and none otherwise. Each pair of differences contributes two cells in every row. The internal factor is
+\[
+ (1+x)^{a\bmod 2}(1+x^2)^{\lfloor a/2\rfloor}.
+\]
+The coefficient giving degree 11 at each cycle is \(F_\lambda\).
+
+\section{Coefficient extraction}
+Use a state consisting of the multiset of pairs \((a,r)\) of cycle length and remaining degree. Remove zero demands. They permit only empty choices on all remaining incident orbits. An empty state gives one.
+
+Choose a cycle of length \(a\) with demand \(r\). For each remaining cycle \(j\) of length \(b_j\), let \(g_j=\gcd(a,b_j)\) and choose an index \(t_j\) in its cross factor. This uses \(t_j b_j/g_j\) units of the pivot degree and \(t_j a/g_j\) of the other demand. The remainder is
+\[
+ h=r-\sum_j t_j b_j/g_j .
+\]
+Multiply the cross coefficients by the internal coefficient at \(h\) and the recursively computed count on the remaining cycles with their demands reduced. Negative demands have coefficient zero. Summing these terms is exact because each orbit touches the pivot at precisely one elimination step or survives to the next state.
+
+Cycles with equal length and demand may be grouped. If \(u_t\) of the \(m\) cycles of one group receive index \(t\), the multiplier is \(m!/\prod_t u_t!\). The program forms it by successive binomial choices. Sorting the child state for reuse therefore loses no multiplicities.
+
+\section{Verification}
+Run \file{verify.sh}{\code{bash verify.sh}} with Python, a C++17 compiler, GMP and Elan. The \file{verify.py}{checker} verifies the partition list, class sizes and exact division from the \file{count.cpp}{counter}. The \file{table.txt}{table} gives a digest of the fixed counts for each run. The \file{classes.txt}{certificate} records the class masses and weighted counts grouped by the number of cycles.
+
+Direct cell orbits check every type through order four and every type with at most two cycles. The eleven preceding values agree.
+
+The \file{Proof.lean}{Lean file} verifies the total permutation mass and the orbit count from the 22 grouped fixed-point sums. The enumeration runs separately. See the \file{verification.txt}{log}.
+
+\end{document}

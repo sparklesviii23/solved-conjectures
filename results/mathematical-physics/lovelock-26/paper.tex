@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Lovelock contraction graphs on 26 vertices},pdfsubject={OEIS A006372}}
+\title{Lovelock contraction graphs on 26 vertices}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/mathematical-physics/lovelock-26}{OEIS A006372, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/mathematical-physics/lovelock-26/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Four counts are obtained for 2-in, 2-out digraphs on 26 unlabelled vertices. In the Lovelock graph convention, loops and repeated arcs are both allowed. Restrictions on the two kinds of arcs change the cycle factors separately.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+C. C. Briggs's \href{https://oeis.org/A006372}{A006372} gives the counting convention. The \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A006/A006372.seq}{archived entry} and \href{https://oeis.org/A219889}{A219889} give the context. The Lovelock sequence A006372 and the loopless tables A219889 and A307180 reach 25 vertices. A005641 gives the binary case with loops through 18. The general coefficient formula for the unrestricted case is due to Vladeta Jovovic.
+
+
+The \href{https://arxiv.org/pdf/1903.12477\#page=11}{digraph model of Mathar} associates the Lovelock enumeration with two incoming and two outgoing incidences at each vertex. The statement concerns these graph classes. Vertices are unlabelled and components need not be connected. A loop uses one incidence of each kind.
+\begin{proposition}
+On 26 vertices the counts are as follows.
+\begin{center}
+\begin{tabular}{ccrl}
+\toprule Loops & Repetition & Classes & Sequence\\\midrule
+no & no & 3472710027192976696870571 & \href{https://oeis.org/A219889}{A219889}\\
+yes & no & 26748438594266800826870496 & \href{https://oeis.org/A005641}{A005641}\\
+no & yes & 10035988692534434773940524 & \href{https://oeis.org/A307180}{A307180}\\
+yes & yes & 74275036194670052548343553 & \href{https://oeis.org/A006372}{A006372}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\section{The orbit sum}
+For a partition \(\lambda\) of \(n\), let \(m_j\) be the multiplicity of \(j\) and put
+\[
+ z_\lambda=\prod_{j\ge1}j^{m_j}m_j!,\qquad
+ N=\sum_{\lambda\vdash n}\frac{F_\lambda}{z_\lambda}.
+\]
+Here \(F_\lambda\) counts the objects fixed by a representative permutation. Indeed \(n!/z_\lambda\) permutations have this cycle type, by listing their cycles and dividing out cyclic shifts and exchanges of equal lengths. Each orbit contributes \(n!\) fixed pairs by the orbit--stabilizer identity, proving the formula.
+
+\section{Cycle rectangles}
+Let \(A_{uv}\) count arcs from \(u\) to \(v\). Invariance means
+\(A_{uv}=A_{\sigma u,\sigma v}\).
+Between row cycle \(i\) of length \(a\) and column cycle \(j\) of length \(b\), the \(ab\) cells have orbit size \(\operatorname{lcm}(a,b)\). Thus there are \(g=\gcd(a,b)\) orbits. For \(i=j\) remove one orbit if loops are forbidden. Call the remaining number \(h\).
+
+Each unit on one orbit contributes \(b/g\) to every row in the rectangle and \(a/g\) to every column. Put \(u=x_i^{b/g}y_j^{a/g}\). The factor is
+
+\[
+ P_{ij}=\begin{cases}(1+u)^h&\text{binary entries},\\
+ (1-u)^{-h}&\text{arbitrary nonnegative entries}.\end{cases}
+\]
+These are the generating functions for choosing a subset of the orbits or a nonnegative multiplicity on each. A rectangle with \(h=0\) contributes one. The unrestricted product is the formula in A006372.
+
+The coefficient of \(\prod_i x_i^k y_i^k\) in \(\prod_{i,j}P_{ij}\) is \(F_\lambda\). A row variable represents the degree of one vertex in its cycle, since the orbit action forces all these degrees to agree.
+
+\section{Row elimination}
+Keep a record \((b,r,e)\) for each column cycle, consisting of length, remaining indegree and a bit indicating that the corresponding row cycle is pending. Initially each record has \(r=k\) and \(e=1\). Choose a pending row of length \(a\). First treat its own rectangle, using the diagonal rule above. Change its bit to zero. A zero residual with bit one must still retain its row.
+
+For every other column choose a power \(t_j\) from its factor. In total, including the paired rectangle, the choices must satisfy
+\[
+ \sum_j t_j b_j/g_j=k,\qquad
+ r_j'=r_j-t_j a/g_j\ge0 .
+\]
+Multiply the coefficients and recurse on the resulting records. With no pending rows the value is one if all residuals vanish, zero otherwise. Each fixed matrix supplies exactly one succession of rectangle choices. Conversely these choices assign all entries and enforce both margins.
+
+The diagonal pairing is the only distinction within a class of equal records. Permuting pending records together with their rows preserves the remaining problem. If \(m\) identical records outside the paired rectangle are divided among powers with frequencies \(m_t\), the factor \(m!/\prod_t m_t!\) retains all labelled choices. The counter uses successive binomial coefficients and caches the sorted records.
+
+\newpage
+\section{Checks on the enumeration}
+For a permutation with no cycles longer than one the only symmetry is the identity. More generally, a direct check can avoid the length and gcd formulas entirely. List each permitted ordered pair of vertices and repeatedly apply the permutation to both coordinates until the pair returns. For each orbit record the increment vector \(v\) of the row and column sums at one representative per cycle. The increments are constant within a cycle.
+
+Begin with weight one at the zero vector. For an orbit with increment \(v\) replace each state \(u\) by all allowed \(u+tv\), carrying the old weight to every such state and adding coincident weights. Here \(t\) is the common entry on the orbit. Discard any coordinate exceeding the required margin. Nonnegative increments make this truncation exact. After the last orbit read the weight at the constant target vector. This check is applied through order four and at every calculated order for all types with at most two cycles.
+\section{Verification}
+Run \file{verify.sh}{\code{bash verify.sh}} with Python, a C++17 compiler, GMP and Elan. The \file{count.cpp}{counter} evaluates the recurrence in exact integers. The \file{verify.py}{checker} independently generates the integer partitions, reconstructs the class sizes, checks their sum against the factorial and requires exact division. The \file{table.txt}{table} gives a digest of the fixed counts for each run. The \file{classes.txt}{certificate} records the class masses and weighted counts grouped by the number of cycles.
+
+The four calculations reproduce 92 earlier values. A second calculation forms actual orbits of ordered pairs for small orders and every permutation with at most two cycles.
+
+The \file{Proof.lean}{Lean file} verifies the total permutation mass and all four quotients from the grouped fixed-point sums. The finite enumeration is executed separately. The \file{verification.txt}{log} records the results and file hashes.
+
+\end{document}

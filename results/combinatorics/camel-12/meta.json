@@ -1,0 +1,59 @@
+{
+  "slug": "camel-12",
+  "field": "Combinatorics",
+  "title": "Nonattacking camels on a 12 × 12 board",
+  "short_title": "OEIS A366513 - Nonattacking camels on a 12 × 12 board",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Three-row transfer by checkerboard color and a separate even-row enumeration of attack unions",
+  "source": {
+    "authors": [
+      "Eric W. Weisstein"
+    ],
+    "title": "Number of independent vertex sets in the n X n camel graph.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A366513, term 12",
+    "url": "https://oeis.org/A366513"
+  },
+  "summary": "The 25-digit value at side 12 is reconstructed twice from disjoint sets of coprime moduli.",
+  "statement_markdown": "The number of subsets of a 12 × 12 board with no two cells at a camel move, including the empty set, is 2478664042604968600786756.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Counting argument and upper bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary computation",
+      "evidence": "transfer.cpp and residues.txt"
+    },
+    {
+      "part": "Independent computation",
+      "evidence": "independent.cpp, independent.txt and check.txt"
+    },
+    {
+      "part": "Camel move parity and the color split, and uniqueness of the integer from each residue system and the counting bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Camel move parity and the color split, and uniqueness of the integer from each residue system and the counting bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculation gives 11934908763569248068 modulo 2^64. Both programs agree with the reference data for all supported smaller sides.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "CamelGraph.camelParity",
+    "CamelGraph.colorSplit",
+    "CamelGraph.primaryUnique",
+    "CamelGraph.independentUnique"
+  ]
+}

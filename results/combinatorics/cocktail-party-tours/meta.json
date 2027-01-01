@@ -1,0 +1,60 @@
+{
+  "slug": "cocktail-party-tours",
+  "field": "Combinatorics",
+  "title": "Euler tours of the cocktail party graph on 14 vertices",
+  "short_title": "OEIS A297383 - Euler tours of the cocktail party graph on 14 vertices",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "The Euler tours of the cocktail party graph with seven missing pairs are counted using the BEST theorem and the directed matrix-tree theorem. A roots-of-unity filter reduces the calculation to 768,520 determinant evaluations per prime.",
+  "source": {
+    "authors": [
+      "Eric W. Weisstein"
+    ],
+    "title": "Euler tours of the cocktail party graph on 14 vertices",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A297383, index 7",
+    "url": "https://oeis.org/A297383"
+  },
+  "summary": "The 56-digit count identifies rotations and reversal of the tour. Vertex labels remain fixed.",
+  "statement_markdown": "The graph is the complete graph on 14 labelled vertices with one fixed perfect matching removed. An Euler tour uses each edge exactly once. Cyclic shifts and reversal are identified. The number of tours is 33713775414669118108173802845884179808256000000000000000",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "The outdegree of each vertex must be six. For each orientation, a last-exit tree toward the starting vertex determines the last outgoing edges. The remaining choices are local orderings. A weighted Laplacian determinant sums these tree counts, and a seventh-root filter selects the balanced orientations. The sum over all roots preserves the symmetry of the missing pairs.",
+      "evidence": "tours.cpp"
+    },
+    {
+      "part": "Two disjoint lists of four primes give the same integer. The verifier checks primality, orders of roots, orbit masses, the reconstruction bound and all five preceding values.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "uniqueness of the bounded tree sum under each of two residue lists and the conversion to tours.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "uniqueness of the bounded tree sum under each of two residue lists and the conversion to tours.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "Two disjoint lists of four primes give the same integer. The verifier checks primality, orders of roots, orbit masses, the reconstruction bound and all five preceding values.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "PartyTours.span_divides",
+    "PartyTours.unique",
+    "PartyTours.reconstruct0",
+    "PartyTours.reconstruct1",
+    "PartyTours.tourCount"
+  ]
+}

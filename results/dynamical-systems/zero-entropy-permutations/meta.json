@@ -1,0 +1,61 @@
+{
+  "slug": "zero-entropy-permutations",
+  "field": "Dynamical systems",
+  "title": "Zero-entropy permutations of lengths fifteen and sixteen",
+  "short_title": "OEIS A006948 - Zero-entropy permutations of lengths fifteen and sixteen",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Incremental interval-graph closure and exact deduplication of monotone block expansions",
+  "source": {
+    "authors": [
+      "Ethan Coven",
+      "Sean A. Irvine"
+    ],
+    "title": "Number of zero-entropy permutations of length n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A006948, terms 15 and 16",
+    "url": "https://oeis.org/A006948"
+  },
+  "summary": "A path criterion for the interval graph yields 1,898,940 zero-entropy permutations at length 15 and 6,043,968 at length 16. Expanding permutation cycles into monotone blocks independently reproduces the count in each initial-letter class.",
+  "statement_markdown": "Let $\\pi$ permute $0,\\ldots,n-1$. Interpolate $(i,\\pi(i))$ linearly between consecutive integers. The number of permutations whose interpolant has zero topological entropy is $1\\,898\\,940$ at $n=15$ and $6\\,043\\,968$ at $n=16$. All labeled permutations count separately.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Interval graph criterion",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Transitive closure along a prefix",
+      "evidence": "count.cpp and breakdown.txt"
+    },
+    {
+      "part": "Independent expansion and deduplication",
+      "evidence": "expand.cpp"
+    },
+    {
+      "part": "All initial-letter class comparisons",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Walk concatenation, the equal-length branching witness, and the sum and initial class of the supplied length-16 profile",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Walk concatenation, the equal-length branching witness, and the sum and initial class of the supplied length-16 profile",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "Expansion and interval-graph enumeration agree on every first-image count through size 16.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "ZeroEntropy.join",
+    "ZeroEntropy.branch",
+    "ZeroEntropy.orderSixteen"
+  ]
+}

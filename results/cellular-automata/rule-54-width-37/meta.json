@@ -1,0 +1,54 @@
+{
+  "slug": "rule-54-width-37",
+  "field": "Cellular automata",
+  "title": "Maximum Rule 54 period at width 37",
+  "short_title": "OEIS A204714 - Maximum Rule 54 period at width 37",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Exhaustion of rotation classes with direct verification of labelled periods",
+  "source": {
+    "authors": [
+      "Ben Branman"
+    ],
+    "title": "Maximum period of cellular automaton rule 54 in a cyclic universe of width n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A204714, term 37",
+    "url": "https://oeis.org/A204714"
+  },
+  "summary": "Rule 54 on a ring of 37 sites has 75,739 labelled cycles. Their least periods take fourteen distinct values. Two cycles attain the maximum of 7,363 steps.",
+  "statement_markdown": "The maximum eventual period of synchronous Rule 54 over all binary words on a ring of 37 fixed sites is 7,363. The hexadecimal word 0x17ee22311, padded on the left to 37 bits, attains this period.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Enumeration up to rotation",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Exhaustive rotation census",
+      "evidence": "census.cpp and width37.txt"
+    },
+    {
+      "part": "Direct orbit verification",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "Burnside arithmetic, distinct period counts, maxima and cycle totals from the frequency tables",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "Burnside arithmetic, distinct period counts, maxima and cycle totals from the frequency tables",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "The 2,299 quotient cycles lift to 75,739 cycles on 528,657 periodic words.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "Rule54.necklaceCounts",
+    "Rule54.cycleData",
+    "Rule54.periodMaxima"
+  ]
+}

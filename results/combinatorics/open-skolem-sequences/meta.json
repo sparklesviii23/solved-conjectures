@@ -1,0 +1,57 @@
+{
+  "slug": "open-skolem-sequences",
+  "field": "Combinatorics",
+  "title": "Open Skolem sequences through order nineteen",
+  "short_title": "OEIS A222320 - Open Skolem sequences through order nineteen",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Matchings with distinct differences, enumerated by endpoint and by length",
+  "source": {
+    "authors": [
+      "N. J. A. Sloane"
+    ],
+    "title": "Number of open Skolem sequences of order n.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A222320, terms 16 through 19 and correction at 15",
+    "url": "https://oeis.org/A222320"
+  },
+  "summary": "An open Skolem sequence corresponds to a partial matching of a linearly ordered set with distinct arc lengths. Enumeration gives 616,946,648 sequences at order 19. Two computations agree for each possible number of arcs. They also correct the published count at order 15.",
+  "statement_markdown": "Under Definition 2 of Burrill and Yen the numbers of open Skolem sequences of orders 16, 17, 18 and 19 are $9\\,087\\,024$, $36\\,212\\,612$, $147\\,697\\,928$ and $616\\,946\\,648$, respectively. At order 15 the count is $2\\,342\\,256$.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "The matching model",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Endpoint recursion by number of pairs",
+      "evidence": "count.cpp and breakdown.txt"
+    },
+    {
+      "part": "Independent occupied-set transfer by length",
+      "evidence": "verify.py"
+    },
+    {
+      "part": "The generating tree through order 9, the two-arc formula at orders 15 through 19 and the supplied order-19 profile sum",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The generating tree through order 9, the two-arc formula at orders 15 through 19 and the supplied order-19 profile sum",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "Independent decreasing-length enumeration agrees on every coefficient of all 19 matching polynomials.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "OpenSkolem.twoArcProfile",
+    "OpenSkolem.smallOrders",
+    "OpenSkolem.orderNineteen"
+  ]
+}

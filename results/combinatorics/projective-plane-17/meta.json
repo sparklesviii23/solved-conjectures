@@ -1,0 +1,58 @@
+{
+  "slug": "projective-plane-17",
+  "field": "Combinatorics",
+  "title": "Hard squares on a 17 × 17 projective plane grid",
+  "short_title": "OEIS A399351 - Hard squares on a 17 × 17 projective plane grid",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "Inward transfer with two reversed seams and an independent outward sweep from the central row",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Number of independent vertex sets in the n X n projective plane graph.",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A399351, term 17",
+    "url": "https://oeis.org/A399351"
+  },
+  "summary": "The 52-digit value at side 17 is reconstructed twice from disjoint sets of coprime moduli.",
+  "statement_markdown": "The number of independent vertex sets on the labeled 17 × 17 projective plane grid, including the empty set, is 1633133830484380222855853258283891533865681907019179.",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Counting argument and upper bound",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Primary computation",
+      "evidence": "fold.cpp and residues.txt"
+    },
+    {
+      "part": "Independent computation",
+      "evidence": "independent.cpp, independent.txt and check.txt"
+    },
+    {
+      "part": "The paired-row cycle equivalence, and uniqueness of the integer from each residue system and the counting bound",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "The paired-row cycle equivalence, and uniqueness of the integer from each residue system and the counting bound",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2026-12-31",
+  "check_summary": "The independent calculation gives 2141467378435943851 modulo 2^64. Both programs agree with the reference data for all supported smaller sides.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "ProjectivePlane.pairCycle",
+    "ProjectivePlane.primaryUnique",
+    "ProjectivePlane.independentUnique"
+  ]
+}

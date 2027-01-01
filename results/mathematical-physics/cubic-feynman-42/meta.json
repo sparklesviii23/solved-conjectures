@@ -1,0 +1,58 @@
+{
+  "slug": "cubic-feynman-42",
+  "field": "Mathematical physics",
+  "title": "Cubic Feynman graphs with two external legs",
+  "short_title": "OEIS A352175 - Cubic Feynman graphs with two external legs",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "At order 21 the cubic two-point enumeration involves 42 internal vertices. A cycle-index calculation counts all diagrams with ordered external legs, allowing both loops and repeated edges.",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "title": "Cubic Feynman graphs with two external legs",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A352175, index 21",
+    "url": "https://oeis.org/A352175"
+  },
+  "summary": "The number of cubic two-point diagrams with 42 internal vertices and distinguishable external legs is 1979214790015767772029249.",
+  "statement_markdown": "The number of multigraphs on 42 unlabelled cubic vertices and two distinct labelled vertices of degree one is 1979214790015767772029249",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "A permutation of the 42 internal vertices gives two additional fixed cycles for the external vertices. The internal degrees are three and the two external degrees are one. Multiplying the edge-orbit factors counts each fixed multigraph once. Burnside’s lemma then removes the internal labels.",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "Independent count of orbits of perfect matchings of vertex slots",
+      "evidence": "pairing.py"
+    },
+    {
+      "part": "All 21 preceding terms agree. A second calculation multiplies factors for actual edge orbits through four internal vertices and for every permutation type with at most two internal cycles.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the permutation mass and the quotient by 42 factorial from the 42 grouped fixed-point sums.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the permutation mass and the quotient by 42 factorial from the 42 grouped fixed-point sums.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "All 21 preceding terms agree. A second calculation multiplies factors for actual edge orbits through four internal vertices and for every permutation type with at most two internal cycles.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "CubicGraphs.divide",
+    "CubicGraphs.partitionN42",
+    "CubicGraphs.orbitN42"
+  ]
+}

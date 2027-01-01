@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Euler tours of the cocktail party graph on 14 vertices},pdfsubject={OEIS A297383}}
+\title{Euler tours of the cocktail party graph on 14 vertices}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/cocktail-party-tours}{OEIS A297383, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/cocktail-party-tours/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Euler tours of the cocktail party graph with seven missing pairs are counted using the BEST theorem and the directed matrix-tree theorem. A roots-of-unity filter reduces the calculation to 768,520 determinant evaluations per prime.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Eric W. Weisstein's \href{https://oeis.org/A297383}{A297383} gives the counting convention. The \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A297/A297383.seq}{archived entry} and \href{https://oeis.org/A350028}{A350028} give the context. The A297383 table reaches six pairs. Günter Rote’s A350028 counts both directions and reaches 13 vertices. For 14 vertices its value is twice the count below.
+
+
+Fix a perfect matching of the complete graph on 14 labelled vertices and delete its seven edges. Tours that differ by rotation or reversal are identified. Relabeling vertices is excluded.
+\begin{proposition}
+The number of tours is
+\[
+ 33713775414669118108173802845884179808256000000000000000 .
+\]
+\end{proposition}
+\section{Last exits}
+Write \(v=2n,\ d=n-1\). There are \(vd\) edges and every vertex has degree \(2d\). Orienting a tour gives outdegree \(d\) at each vertex. Conversely a balanced orientation is strongly connected. Every cut has equal numbers of arcs in each direction and the graph is connected for \(n\ge2\).
+
+Let \(t_r\) count the directed spanning trees toward vertex \(r\). Fix the starting arc out of \(r\). In the BEST theorem, the last exits from the other vertices form such a tree, since following them strictly increases the time of last departure until the root is reached. Given a tree, order the outgoing arcs at each vertex with its tree arc last, and the prescribed initial arc first at the root. Following these orders cannot stop away from \(r\) by balance. If it stops early, the unused arcs are balanced. A vertex with an unused exit still has its tree exit, so following these exits forces an unused exit at \(r\), a contradiction.
+
+Thus \(t_r((d-1)!)^v\) counts the directed tours modulo rotation. The prescribed arc fixes exactly one starting point on each. Reversing a tour changes the orientation, so the required number is
+\[
+ \frac{((d-1)!)^v}{2v}S,\qquad
+ S=\sum_{\text{balanced orientations}}\ \sum_r t_r.
+\]
+
+\section{Tree polynomial}
+Set \(P=\prod_{\{i,j\}\in E}(x_i+x_j)\). Give arc \(i\to j\) weight \(w_{ij}=x_i/(x_i+x_j)\) on each edge. Form the row Laplacian \(L\) with off-diagonal entries \(-w_{ij}\), zero off the graph, and zero row sums.
+The cofactor at \(r\) sums the tree weights by the directed matrix-tree theorem. Indeed, expand the rows of the minor as weighted differences of coordinate vectors. A directed cycle gives a dependent set of rows. An acyclic choice reaches \(r\) everywhere and has determinant one after ordering vertices by distance to \(r\).
+
+Since \(L\mathbf1=0\), its adjugate has constant columns when its rank is \(v-1\), and vanishes at smaller rank. A rank-one update therefore gives
+\[
+ Q=P\det(L+\mathbf1 e_1^{\mathsf T})
+   =P\sum_r\operatorname{cof}_{rr}L .
+\]
+Each tree uses distinct undirected edges. Its denominators cancel against \(P\), leaving the source variable on each tree arc and a free choice of orientation on every other edge. Hence \(Q\) is a polynomial with degree in each variable at most \(2d\), and
+\[
+ S=[x_1^d\cdots x_v^d]Q.
+\]
+
+\section{Finite filter}
+Use a prime \(p\) and a primitive root \(z\) of order \(m\), with \(m\) the least odd integer at least \(n\). For \(2\le n\le7\) this gives \(m=3,5,7\). No two powers are negatives. Averaging over \(x_i\in\langle z\rangle\) gives
+\[
+ S\equiv m^{-v}\sum_x Q(x)\prod_i x_i^{-d}\pmod p.
+\]
+Indeed the only exponent in \([0,2d]\) congruent to \(d\) modulo \(m\) is \(d\).
+
+The integrand is invariant under exchanges of the missing pairs, swaps within a pair, and simultaneous multiplication by \(z\). The last assertion uses homogeneity of degree \(vd\). List multisets of \(n\) unordered pairs of exponents. For multiplicities \(f_{ij}\), the number of ordered assignments is
+\[
+ n!\,2^{\sum_{i<j}f_{ij}}\bigg/\prod_{i\le j} f_{ij}!.
+\]
+Take one lexicographic representative under addition of a common exponent. Multiply its mass by \(m\) divided by the stabilizer size. At \(n=7\) the \file{tours.cpp}{enumeration} has 768,520 representatives, with total mass \(7^{14}=678223072849\).
+
+\newpage\section{Reconstruction}
+For each root and orientation, at most \(d^{v-1}\) choices of exits contribute. Thus \(0\le S\le14\cdot2^{84}\cdot6^{13}\) at seven pairs. Each column pair in the following table supplies a modulus product larger than the bound. The residues are for \(S\).
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Prime & Residue & Prime & Residue\\\midrule
+2147482681 & 1985980529 & 2147478481 & 229317053\\
+2147480791 & 1976953532 & 2147477851 & 127946510\\
+2147480161 & 646739373 & 2147476381 & 862450333\\
+2147479531 & 509280634 & 2147475541 & 1832845515\\
+\bottomrule\end{tabular}
+\end{center}
+Both reconstructions yield \(S=7352380526301003554304357120\). Multiplication by \(120^{14}\) and division by 28 give the stated count.
+
+\section{Verification}
+Run \file{verify.sh}{\code{bash verify.sh}} to reproduce the \file{table.txt}{table} and the calculations in \file{verify.py}{the verifier}. Two disjoint lists of four primes give the same integer. The verifier checks primality, orders of roots, orbit masses, the reconstruction bound and all five preceding values.
+
+The \file{Proof.lean}{Lean file} verifies uniqueness of the bounded tree sum under each of two residue lists and the conversion to tours. The finite enumeration is executed separately. The \file{verification.txt}{log} records the results and file hashes.
+
+\end{document}

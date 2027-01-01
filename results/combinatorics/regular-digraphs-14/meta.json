@@ -1,0 +1,61 @@
+{
+  "slug": "regular-digraphs-14",
+  "field": "Combinatorics",
+  "title": "Regular digraphs on fourteen vertices",
+  "short_title": "OEIS A350910 - Regular digraphs on fourteen vertices",
+  "status": "Proved",
+  "result_type": "Exact enumeration",
+  "proof_mode": "The degree distributions of unlabelled regular digraphs are evaluated at orders 12, 13 and 14. The enumeration prescribes both margins of a binary adjacency matrix and removes the forbidden diagonal by cycle orbits.",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "title": "Regular digraphs on fourteen vertices",
+    "venue": "The On-Line Encyclopedia of Integer Sequences",
+    "location": "A350910, rows 12 through 14",
+    "url": "https://oeis.org/A350910"
+  },
+  "summary": "The complete degree rows for orders 12, 13 and 14 have sums 110177071739855888, 2928930333073447176035 and 256770577471590386572759668.",
+  "statement_markdown": "Count unlabelled loopless directed graphs with no repeated arcs. Opposite arcs may occur together. Each indegree and each outdegree is $k$. Complementation of off-diagonal entries gives $T(n,k)=T(n,n-1-k)$. | Degree | Order 12 | Order 13 | Order 14 | |---:|---:|---:|---:| | 0 | 1 | 1 | 1 | | 1 | 21 | 24 | 34 | | 2 | 5719769 | 71971687 | 977829889 | | 3 | 720814138673 | 87579097910309 | 12341893648175607 | | 4 | 1349509467853512 | 1289784706508375397 | 1528438574386082061979 | | 5 | 53738305582215968 | 351310739178973600267 | 3012536530733378566197632 | | 6 | — | 2223729110144143460665 | 125371223754145534012114692 |",
+  "secondary_results": [],
+  "proof_parts": [
+    {
+      "part": "Definitions, counting formula and completeness argument",
+      "evidence": "paper.pdf"
+    },
+    {
+      "part": "Burnside’s lemma reduces the enumeration to cycle types of a single vertex permutation. The row transfer records the residual indegree in each column cycle and whether its paired row cycle has been processed. The paired rectangle has one fewer available orbit because loops are excluded.",
+      "evidence": "count.cpp"
+    },
+    {
+      "part": "The checker verifies the first ten rows, earlier row sums and the published degree columns through the orders used. It also multiplies the actual cell-orbit factors for small orders and types with at most two cycles.",
+      "evidence": "verify.py and table.txt"
+    },
+    {
+      "part": "the permutation mass, the seven quotients at order 14 and the row total after complementation.",
+      "evidence": "Proof.lean"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Std",
+  "lean_scope": "the permutation mass, the seven quotients at order 14 and the row total after complementation.",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [],
+  "verified_date": "2026-12-31",
+  "check_summary": "The checker verifies the first ten rows, earlier row sums and the published degree columns through the orders used. It also multiplies the actual cell-orbit factors for small orders and types with at most two cycles.",
+  "review_status": "No external review",
+  "lean_theorems": [
+    "RegularDigraphs.divide",
+    "RegularDigraphs.partitionK0",
+    "RegularDigraphs.orbitK0",
+    "RegularDigraphs.orbitK1",
+    "RegularDigraphs.orbitK2",
+    "RegularDigraphs.orbitK3",
+    "RegularDigraphs.orbitK4",
+    "RegularDigraphs.orbitK5",
+    "RegularDigraphs.orbitK6",
+    "RegularDigraphs.rowTotal"
+  ]
+}

@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{array,booktabs,longtable,tabularx,graphicx,calc,fancyvrb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{4em}
+\setcounter{tocdepth}{2}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\newtheorem{result}[proposition]{Result}
+\newtheorem{criterion}[proposition]{Criterion}
+\newtheorem{example}[proposition]{Counterexample}
+\newtheorem{estimate}[proposition]{Estimate}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\newsavebox{\displaybox}
+\newcommand{\fitmath}[1]{\sbox{\displaybox}{$\displaystyle #1$}\ifdim\wd\displaybox>\dimexpr\linewidth-2em\relax\resizebox{\dimexpr\linewidth-2em\relax}{!}{\usebox{\displaybox}}\else\usebox{\displaybox}\fi}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{pdfauthor={Pomirleanu Vlad-Andrei},pdftitle={Orientation classes of the cocktail party graph},pdfsubject={OEIS A350912}}
+\title{Orientation classes of the cocktail party graph}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \texttt{sparklesviii23}. \href{https://github.com/sparklesviii23/solved-conjectures/tree/main/results/combinatorics/cocktail-party-orbits}{OEIS A350912, source files and supporting material}.}}
+\date{}
+\newcommand{\file}[2]{\href{https://github.com/sparklesviii23/solved-conjectures/blob/main/results/combinatorics/cocktail-party-orbits/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A signed-cycle formula counts isomorphism classes of orientations of the cocktail party graph for every order. A second calculation using vertex permutations evaluates the same counts for twelve and thirteen missing pairs.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Andrew Howroyd's \href{https://oeis.org/A350912}{A350912} gives the counting convention. The \href{https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A350/A350912.seq}{archived entry} and \href{https://oeis.org/A350913}{A350913} give the context. The A350912 table reaches 22 vertices. Pontus von Brömssen identified the column two below the vertex count with orientations of cocktail party graphs. A350913 records row sums.
+
+
+Let \(G_m=K_{2m}-mK_2\), the complement of a perfect matching. Every simple graph on \(2m\) vertices with degree \(2m-2\) has this form. Orient each edge in one direction. Two orientations are equivalent under a vertex permutation carrying one to the other.
+\begin{proposition}
+The numbers of classes for \(m=12,13\), respectively, are
+\[
+\fitmath{15108563901832284842147108928729243450254045632961188600303725713152}
+\]
+\[
+\fitmath{163564376945329857726464758211673983005002977878849228114040360687343285219825408}.
+\]
+\end{proposition}
+\section{Signed cycles}
+An automorphism permutes the missing pairs and can swap the ends within any pair. A cycle of pairs of length \(b\) is positive if the product of its swaps is the identity, negative otherwise. Write \(\alpha,\beta\) for the corresponding partitions of total size \(m\). A positive cycle induces two vertex cycles of length \(b\), a negative cycle one of length \(2b\). Let \(C\) be the list of all these vertex cycle lengths.
+
+The group has size \(2^m m!\). For fixed \(\alpha,\beta\) the permutation of pairs can be chosen in \(m!/(z_\alpha z_\beta)\) ways, where \(z_\lambda=\prod_j j^{m_j}m_j!\) and \(m_j\) is the multiplicity of \(j\). There are \(2^{b-1}\) assignments of swaps to a length-\(b\) cycle of given sign. Thus the mass of this type divided by the group order is \(1/(2^{\ell(\alpha)+\ell(\beta)}z_\alpha z_\beta)\).
+
+An unordered vertex pair can return with its two ends reversed only when it is antipodal inside an even vertex cycle. For a negative cycle the antipodal edges are precisely missing edges. An even positive cycle has present antipodal edges, so no orientation is fixed in that case.
+
+Otherwise each orbit of present edges has two orientations. Within a vertex cycle of length \(c\) there are \(\lfloor(c-1)/2\rfloor\) ordinary distances. Between distinct cycles \(c_i,c_j\) there are \(\gcd(c_i,c_j)\) orbits. The missing edges from each positive cycle account for one of the latter orbits. Consequently the required count is
+\[
+ \sum_{\substack{|\alpha|+|\beta|=m\\\alpha\ \mathrm{odd\ parts}}}
+ \frac{2^{h(C)-\ell(\alpha)}}{2^{\ell(\alpha)+\ell(\beta)}z_\alpha z_\beta},\qquad
+ h(C)=\sum_i\left\lfloor\frac{c_i-1}2\right\rfloor+
+ \sum_{i<j}\gcd(c_i,c_j).
+\]
+
+\section{Independent degree calculation}
+Alternatively use all permutations of the \(2m\) vertices. Prescribe total degree \(2m-2\) everywhere and leave the missing matching unspecified. This gives the same isomorphism classes because the absent pairs recover the matching. For a vertex cycle of length \(a\), the internal polynomial is \((1+2x^2)^{\lfloor(a-1)/2\rfloor}\). The antipodal edges cannot be used. Between cycles of lengths \(a,b\), the polynomial is \((1+2x^{b/g}y^{a/g})^g\) with \(g=\gcd(a,b)\). Each selected orbit permits two directions. Extract the prescribed exponent for every cycle and average over vertex permutations. The counter eliminates cycles one at a time, retaining the multiset of lengths and residual demands. Equal demands on cycles of equal size are grouped using the binomial choices of the affected cycles.
+
+\section{Verification}
+Run \file{verify.sh}{\code{bash verify.sh}} with Python, a C++17 compiler, GMP and Elan. The \file{count.cpp}{counter} evaluates the recurrence in exact integers. The \file{verify.py}{checker} independently generates the integer partitions, reconstructs the class sizes, checks their sum against the factorial and requires exact division. The \file{table.txt}{table} gives a digest of the fixed counts for each run. The \file{classes.txt}{certificate} records the class masses and weighted counts grouped by the number of cycles.
+
+The signed-cycle calculation agrees for every order from one to thirteen pairs. Eleven published cells serve as controls.
+
+The \file{Proof.lean}{Lean file} verifies the permutation masses and the two orbit counts from the grouped fixed-point sums. The finite enumeration is executed separately. The \file{verification.txt}{log} records the results and file hashes.
+
+\end{document}
