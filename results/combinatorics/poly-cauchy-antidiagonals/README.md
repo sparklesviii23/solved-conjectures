@@ -45,3 +45,12 @@ Use $r=k$ for $k=2,3$ and $r=4$ for the remaining $k\ge4$. The combined contribu
 Run `bash verify.sh` with Python 3.10 or later and Elan. The Lean proof uses the cycle-insertion recurrence and proves the explicit integer bound for every $n,s$ in its domain. The paper derives the recurrence from the counting formula and proves the sharper expansion.
 
 The independent checker applies the defining conditions to 409,113 permutations with choices of color cutoff through size eight. It compares cycle polynomials against the array recurrence of Bényi and Ramírez, Theorem 15, for all 8,385 entries with $m+k\le128$, and checks all 24 listed terms of A344640.
+
+A separate calculation reconstructs the [extended table](https://oeis.org/A344640/b344640.txt) through $n=448$. Let $c(n,j)$ denote the unsigned Stirling number of the first kind. Grouping by the number $j$ of cycles gives
+
+$$
+D(n,j)=\sum_{m=j}^{n} c(m,j)(j+1)^{n-m}
+      =c(n,j)+(j+1)D(n-1,j),\qquad a_n=\sum_{j=0}^n D(n,j),
+$$
+
+with $D(-1,j)=0$. The checker compares the SHA-256 digest of the 449 reconstructed lines with the digest of the OEIS file retrieved on 31 December 2026. Verification requires no network access.

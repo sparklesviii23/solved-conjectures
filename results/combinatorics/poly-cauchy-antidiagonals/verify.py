@@ -8,6 +8,7 @@ then compares its moments to a recurrence on the array entries alone.
 
 from argparse import ArgumentParser
 from fractions import Fraction
+from hashlib import sha256
 from itertools import permutations
 from math import comb, factorial
 
@@ -85,7 +86,28 @@ def array(end):
     return rows
 
 
+def extended_table():
+    """Reconstruct https://oeis.org/A344640/b344640.txt through index 448."""
+    expected = "4adf37ebda97545f6ebd97f04ac834edba039d1d8d105084bfd80a1e48875837"
+    digest = sha256()
+    cycles, columns = [1], [1]
+    for n in range(449):
+        if n:
+            cycles = [(n-1)*x + y for x, y in zip(cycles+[0], [0]+cycles)]
+            # With j cycles fixed, the older terms gain one blue label.
+            # The new term has n red labels and no blue labels.
+            columns = [x+(j+1)*v for j, (x, v) in enumerate(zip(cycles, columns+[0]))]
+        total = sum(columns)
+        if n < len(PUBLISHED):
+            require(total == PUBLISHED[n], "column sum", n)
+        digest.update(f"{n} {total}\n".encode("ascii"))
+    require(digest.hexdigest() == expected, "A344640 extended table")
+    print("A344640 extended table matched: n=0..448, SHA256", digest.hexdigest())
+
+
 def verify(full):
+    if full:
+        extended_table()
     limit, small = (128, 8) if full else (32, 6)
     rows = array(limit)
     for m, row in enumerate(rows):
