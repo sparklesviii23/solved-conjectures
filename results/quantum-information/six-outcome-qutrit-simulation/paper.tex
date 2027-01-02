@@ -1,0 +1,2959 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{fancyhdr,titlesec,booktabs}
+\definecolor{blueink}{HTML}{103B55}
+\definecolor{teal}{HTML}{006862}
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Six-outcome qutrit simulation at the Hesse visibility}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}QUANTUM INFORMATION}
+\fancyhead[R]{\small\sffamily\color{blueink}2 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{blueink}Partial results for review}
+\fancyfoot[R]{\sffamily\thepage}
+\titleformat{\section}{\color{blueink}\sffamily\bfseries\LARGE\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\color{teal}\sffamily\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\color{blueink}\sffamily\bfseries\normalsize}{}{0pt}{}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Six-outcome qutrit simulation at the Hesse
+visibility}\label{chapter-0}
+
+\textbf{Status.} Partial results. The general six-outcome conjecture
+remains unresolved here. The proofs below give direct simulations for
+several families and restrict how a counterexample could arise.
+
+\subsection{Question}\label{question}
+
+For a qutrit measurement \(E_i\succeq0\) with \(\sum_i E_i=I_3\) and at
+most six outcomes, can the noisy effects \[
+v_H E_i+\frac{1-v_H}{3}\operatorname{tr}(E_i)I_3,
+\qquad
+v_H=\frac{1+4\cos(\pi/9)}6=0.793128413857\ldots
+\] always be simulated by a random orthonormal basis with outcome labels
+assigned to its columns? Repeated labels are allowed.
+
+\subsection{What the results
+establish}\label{what-the-results-establish}
+
+The \hyperref[chapter-1]{contact test} describes the obstruction
+obtained by separation. In the six-ray case the optimizing effects are
+\(a_i u_i u_i^*\) for unit vectors \(u_i\) and positive weights \(a_i\).
+A strict separator requires costs \(A_i\succeq0\) with \(A_i u_i=0\)
+such that \textbf{every} basis \(e_b\) with labels \(j_b\) incurs
+strictly positive loss \[
+\sum_b\left(e_b^* A_{j_b}e_b-\frac{1-v_H}{3}\operatorname{tr}A_{j_b}\right).
+\]
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Constraint on a putative six-ray separator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proof
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Every weight lies strictly between \(0.133248\) and \(0.984\), and each
+pair sums to more than \(0.468\). & \hyperref[chapter-1]{Deletion} and
+\hyperref[chapter-2]{heavy contacts} \\
+The largest squared triple determinant exceeds \(0.445\) and is below
+\(0.69605358739517\ldots\), the exact single-triple threshold at
+\(v_H\). & \hyperref[chapter-9]{Stability} and
+\hyperref[chapter-13]{arbitrary costs on a triple} \\
+At least one cost has
+\(\lambda_{\max}(A_i)>0.51075\operatorname{tr}A_i\). In particular
+isotropic costs with arbitrary prices are excluded. &
+\hyperref[chapter-14]{Simultaneous angular bound} \\
+\end{longtable}
+
+The weight bounds use the \hyperref[chapter-18]{four-ray input} included
+here and the external
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/ea53375655aadf8d3ab74740504389733705e152/research/hesse-n22/workspace/try/qutrit-five-outcome-796/Result.md}{five-outcome
+visibility bound of 0.796}. The external certificate is assumed in these
+bounds and is outside this replay.
+
+The \hyperref[chapter-5]{sharp determinant theorem} shows that the
+largest squared determinant is always at least \(4/9\). Equality singles
+out two intersecting trines. Their \hyperref[chapter-7]{exact
+visibility} is \(0.82861900907045\ldots\). Direct simulations also cover
+\hyperref[chapter-8]{two circles with arbitrary phase distributions} and
+\hyperref[chapter-15]{specified tilted tetrahedral families}.
+
+\subsection{Further proof guide}\label{further-proof-guide}
+
+\begin{itemize}
+\tightlist
+\item
+  \hyperref[chapter-3]{Moment estimates}, \hyperref[chapter-4]{balanced
+  frames} and the \hyperref[chapter-6]{five-ray deletion estimate} give
+  additional geometric constraints.
+\item
+  \hyperref[chapter-10]{Balanced} and \hyperref[chapter-11]{weighted
+  polar bounds} control equal-price isotropic costs. The
+  \hyperref[chapter-12]{three-angle test} accommodates different angular
+  budgets.
+\item
+  The \hyperref[chapter-16]{four-label obstruction} explains why
+  choosing four labels before learning the costs can fail. The example
+  itself passes the six-label test.
+\item
+  The \hyperref[chapter-17]{auxiliary lemmas} and
+  \hyperref[chapter-18]{direct four-ray proof} support the filtering
+  estimates.
+\end{itemize}
+
+The main remaining case permits arbitrary anisotropic costs. Excluding a
+particular class of separating costs does not by itself construct a
+simulation for every measurement.
+
+\subsection{Replay}\label{replay}
+
+Use Bash, Python 3.10 or later and a C++17 compiler available as
+\texttt{g++} with 128-bit integer support. From this directory run
+
+\begin{verbatim}
+./verify.sh
+\end{verbatim}
+
+The script replays the included arithmetic certificates and builds the
+overlap-graph checker in a temporary directory. The mathematical
+arguments in the chapters and the external input identified above remain
+separate from these checks. No proof assistant is required.
+
+\subsection{Context}\label{context}
+
+See the \href{https://openquantumproblems.com/p/N22}{Open Quantum
+Problems N22 catalogue}, the
+\href{https://doi.org/10.1103/slt1-gfv6}{original article} and the
+\href{https://github.com/sparklesviii23/solved-conjectures/issues/43}{research
+discussion}.
+
+\clearpage\section*{Contents}
+\begingroup\setlength{\parskip}{3pt}
+\noindent{\small\hyperref[chapter-1]{Stronger deletion bounds for six qutrit contacts}\enspace\dotfill\enspace\pageref{chapter-1}}\par
+\noindent{\small\hyperref[chapter-2]{A larger exclusion for heavy contacts}\enspace\dotfill\enspace\pageref{chapter-2}}\par
+\noindent{\small\hyperref[chapter-3]{Six-ray determinant bound}\enspace\dotfill\enspace\pageref{chapter-3}}\par
+\noindent{\small\hyperref[chapter-4]{A sharp maximum determinant for balanced six-ray frames}\enspace\dotfill\enspace\pageref{chapter-4}}\par
+\noindent{\small\hyperref[chapter-5]{The sharp maximum determinant of six weighted qutrit rays}\enspace\dotfill\enspace\pageref{chapter-5}}\par
+\noindent{\small\hyperref[chapter-6]{The sharp five-ray determinant and a six-ray deletion bound}\enspace\dotfill\enspace\pageref{chapter-6}}\par
+\noindent{\small\hyperref[chapter-7]{Exact visibility for two intersecting trines and an optional axis}\enspace\dotfill\enspace\pageref{chapter-7}}\par
+\noindent{\small\hyperref[chapter-8]{Two circles with arbitrary phase distributions}\enspace\dotfill\enspace\pageref{chapter-8}}\par
+\noindent{\small\hyperref[chapter-9]{A quantitative exclusion above the minimum determinant}\enspace\dotfill\enspace\pageref{chapter-9}}\par
+\noindent{\small\hyperref[chapter-10]{A sharp polar score for balanced six-contact frames}\enspace\dotfill\enspace\pageref{chapter-10}}\par
+\noindent{\small\hyperref[chapter-11]{A uniform polar estimate for arbitrary weights on six rays}\enspace\dotfill\enspace\pageref{chapter-11}}\par
+\noindent{\small\hyperref[chapter-12]{A sharp determinant test with three different angular budgets}\enspace\dotfill\enspace\pageref{chapter-12}}\par
+\noindent{\small\hyperref[chapter-13]{The sharp determinant threshold for arbitrary costs on a qutrit triple}\enspace\dotfill\enspace\pageref{chapter-13}}\par
+\noindent{\small\hyperref[chapter-14]{A simultaneous angular bound for six rays}\enspace\dotfill\enspace\pageref{chapter-14}}\par
+\noindent{\small\hyperref[chapter-15]{A coherent extension of the tetrahedron and flag}\enspace\dotfill\enspace\pageref{chapter-15}}\par
+\noindent{\small\hyperref[chapter-16]{Four selected labels can be insufficient for six qutrit contacts}\enspace\dotfill\enspace\pageref{chapter-16}}\par
+\noindent{\small\hyperref[chapter-17]{Two lemmas used in the four-ray simulation}\enspace\dotfill\enspace\pageref{chapter-17}}\par
+\noindent{\small\hyperref[chapter-18]{Four rank-one effects by direct simulation}\enspace\dotfill\enspace\pageref{chapter-18}}\par
+\endgroup
+
+\clearpage
+
+\section{Stronger deletion bounds for six qutrit
+contacts}\label{chapter-1}
+
+The deletion argument uses the \hyperref[chapter-18]{direct four-ray
+proof} here and
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/ea53375655aadf8d3ab74740504389733705e152/research/hesse-n22/workspace/try/qutrit-five-outcome-796/Result.md}{five-outcome
+0.796 proof} as inputs. The external five-outcome certificate was not
+rerun here. We modify the existing
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/ab040699c7c07be8f4488724b4f98d29a6530dac/research/hesse-n22/workspace/try/qutrit-six-filter-cuts/Result.md}{variance
+bound} and
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/d442d7d76231c1fc85c4ea0403c3bccccafa8acc/research/hesse-n22/workspace/try/qutrit-pair-transfer/Result.md}{pair
+transfer}. Their respective cutoffs were 0.13174 and 0.401.
+
+\subsection{Claim}\label{claim}
+
+Fix \(V=0.79313\), \(\alpha=(1-V)/3\). Let \(\sum_{j=1}^6 a_j P_j=I_3\)
+be a resolution by unit ray projectors with nonnegative weights. Suppose
+\(A_j\succeq 0\), \(A_j P_j=0\), \(s_j=\operatorname{tr}A_j\), and every
+labelled orthonormal basis of column projectors \(R_b\) has \[
+\sum_b \big(\operatorname{tr}(A_{j_b}R_b)-\alpha s_{j_b}\big)>0.
+\] Labels can repeat. Then \[
+a_i>0.133248,\qquad a_i+a_j>0.468\quad (i\ne j).
+\] The same conclusion holds for strict loss at
+\(v_H=(1+4\cos(\pi/9))/6\), since it is smaller than \(V\) by the
+triple-angle identity and monotonicity of \(t(t-6)^2\) for \(t>6\), with
+\(t=3+6V\).
+
+For context, a failure of simulation at a fixed visibility gives a
+strict separating functional between some noisy POVM and the compact
+convex hull of labelled bases. Minimize the functional over all noisy
+POVMs. The usual semidefinite dual for minimizing over the unnoised
+effects gives a common Hermitian shift of the depolarized cost matrices
+making them positive semidefinite and annihilating the optimizing
+effects (strict primal feasibility holds at equal effects). Inverting
+depolarization and multiplying by visibility gives exactly the shifted
+loss above. When the optimizing effects are six rays the bounds apply.
+The earlier
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/49ea46511724b4eced9a6d866e8840045db65838/research/hesse-n22/workspace/try/qutrit-pure-anchor-polynomials/Result.md}{pure-anchor
+result} addresses higher-rank active effects. The new exclusions leave a
+substantial range of six-ray frames unresolved.
+
+\subsection{Clipping the prices}\label{clipping-the-prices}
+
+Normalize the smallest \(s_j\) to one, possible because a constant label
+tests \(V s_j>0\). Let \(m_j\) be the smaller eigenvalue on the
+complementary plane of \(P_j\). Assign both the contact ray and its
+\(m_j\) eigenvector to \(j\), the last column to a cheapest label.
+Strict loss gives \[
+m_j+1>2\alpha s_j+\alpha.
+\] Set \(R=(1-\alpha)/(2\alpha)\), \(c_j=\min(s_j,R)\) and
+\(e_j=s_j-c_j\). Then \[
+A_j\preceq [c_j+(1-2\alpha)e_j] (I-P_j).
+\] This makes it possible to cap prices at about 6.75 in the bounds
+below.
+
+For \(S=\sum_j w_jP_j\succ0\) using at most \(k\) nonzero nonnegative
+weights, \(k=4\) or \(5\), put \(Q_j=S^{-1/2}w_jP_j S^{-1/2}\). These
+form a POVM with at most \(k\) rank-one effects, so the four-ray result
+is applicable for \(k=4\). The cited simulation theorem at
+\(W_4=.8460376\) or \(W_5=.796\) gives, by averaging strict loss over
+its simulation, \[
+L=\sum_j\operatorname{tr}(A_j Q_j)>\gamma_k\sum_j s_j \operatorname{tr}Q_j,\qquad \gamma_k=(W_k-V)/(3 W_k).
+\] For any scalar \(d\), putting \(D=I-d\sqrt S\) permits replacing
+\(Q_j\) by \(D Q_j D\) on the left since \(A_j\sqrt S Q_j=0\). Let
+\(\lambda_-\le\lambda_0\le\lambda_+\) be the eigenvalues of \(S\). Use
+\(d=2/(\sqrt{\lambda_-}+\sqrt{\lambda_+})\). The eigenvalues of \(D^2\)
+are \(p,m,p\), with \(p=(1-d\sqrt{\lambda_-})^2\) and
+\(m=(1-d\sqrt{\lambda_0})^2\le p\). Necessarily \(p>\gamma_k\) by
+\(A_j\preceq s_j I\). Moreover, if \((1-2\alpha)p\le\gamma_k\), the
+\(e_j\) terms can be dropped, giving \[
+\gamma_k<\frac{\operatorname{tr}(B D^2)}{\operatorname{tr}B}
+\le (1-\alpha)p+\alpha m,\qquad B=\sum_j c_j Q_j .
+\] Indeed \(I\preceq B\preceq RI\), so the middle eigenvector carries at
+least \(1/(1+2R)=\alpha\) of the trace. To check a scalar bound on
+\(p\), use
+\(((\lambda_+-\lambda_-)/(\lambda_++\lambda_-))^2=4p/(1+p)^2\),
+increasing on \([0,1)\).
+
+\subsection{A supporting line for the filtered
+errors}\label{a-supporting-line-for-the-filtered-errors}
+
+Write \(Q_j=l_j[v_j]\) with unit columns, so the original directions are
+\(\sqrt S v_j\) before normalization. Let \(E(v)\) denote the squared
+distance of a unit \(v\) to the line of \(\sqrt S v\). Since \(A_j\)
+kills that line, \[
+L\le \sum_j l_j [c_j+(1-2\alpha)e_j] E(v_j).
+\] Suppose \((1-2\alpha)p\le\gamma_k\), so the excess-price terms
+\(e_j\) can again be discarded because \(E(v)\le p\). For any fixed unit
+axis, put \(x(v)\) equal to the squared projection onto that axis. Then
+\(\sum l_j x(v_j)=1\) and \(\sum l_j=3\). Hence a contradiction follows
+from a single supporting line \[
+c(E(v)-\gamma_k)\le A(x(v)-1/3)\qquad (1\le c\le R)
+\] valid on all unit columns. Only the two endpoints of the price
+interval have to be checked.
+
+For an eigenvalue \(1-r\) on the axis and one elsewhere, the error is \[
+f_r(x)=\frac{(1-\sqrt{1-r})^2 x(1-x)}{1-rx}.
+\] It is increasing in \(r\). To verify the supporting line with
+\(E\le f_r(x)+g\), write \(C=(1-\sqrt{1-r})^2\) and clear \(1-rx\). The
+required quadratic is \[
+(-c C+rA)x^2+[c(C+r(\gamma_k-g))-A(1+r/3)]x-c(\gamma_k-g)+A/3\le0 .
+\] Replacing \(C\) by an upper bound is safe since its coefficient is
+\(cx(1-x)\). The checker uses negative leading coefficient and negative
+discriminant on the whole line, or strict increase and negativity at the
+right endpoint on a short interval.
+
+\subsection{Deleting one contact}\label{deleting-one-contact}
+
+For a deleted weight \(a\le.133248\) with projector \(X\) take
+\(S=I-aX\). Use the five-outcome theorem. The supporting line passes for
+\(r=.133248\), \(A=.00313942\), \(g=0\) and \(0\le x\le1\), and
+\((1-2\alpha)p\le\gamma_5\) holds at the upper endpoint. Thus every
+weight exceeds \(.133248\).
+
+\subsection{Deleting two contacts and transferring one
+weight}\label{deleting-two-contacts-and-transferring-one-weight}
+
+Suppose the weights are \(a\le b\) with \(a+b\le s=.468\), projectors
+\(X,Y\), \(u=1-\operatorname{tr}(XY)\). Write \(r\ge\mu\) for the two
+eigenvalues on a plane containing both rays of \(aX+bY\). Thus
+\(r+\mu=a+b\), \(r\mu=ab u\).
+
+First use \(S=I-aX-bY\). The simple condition \(p>\gamma_4\) forces
+\(r>.44098\). We claim that \(r>r_0=.45605\). Otherwise let
+\(h=1-\sqrt{1-r}\), \(k=1-\sqrt{1-\mu}\) and let \(x,y,z\) be the
+squared projections of \(v\) onto the eigenvectors with eigenvalues
+\(1-r,1-\mu,1\). Use \(x\) for the supporting line. The error is the
+variance of the three square roots with probabilities \(x,y,z\), divided
+by their second moment. Subtracting \(f_r\) gives \[
+E(v)-f_r(x)=
+\frac{y[k^2 z-(2hk-k^2)x+\mu f_r(x)]}{1-rx-\mu y}
+\le\frac{ky[k(1-y)-2(h-h^2)x]}{1-rx-\mu y}
+\] using \(f_r(x)\le h^2x\) and \(\mu\le2k\). Here
+\(k\le k_0=1-\sqrt{1-s+.44098}\). The checker verifies
+\(k_0<2(h-h^2)\cdot.04\). Thus \(E\le f_{r_0}\) for \(x\ge.04\) and
+\(E\le f_{r_0}+g\) for \(0\le x\le.04\) with \(g=k_0^2/(4(1-r_0))\).
+Both supporting lines pass with \(A=.06147\) and
+\((1-2\alpha)p\le\gamma_4\) holds at \(r_0\). This proves the claim.
+Consequently \[
+\mu<M_0=s-r_0,\qquad ab u=r\mu\le M_0r_0.
+\]
+
+Next use \(S=I-aX+k aY\) with \(k=.855\), retaining five labels. The
+extreme eigenvalues have sum \(2-(1-k)a\) and squared difference
+\((1-k)^2 a^2+4ka^2u\), and the middle eigenvalue is one. Hence \[
+\left(\frac{\lambda_+-\lambda_-}{\lambda_++\lambda_-}\right)^2
+\le\frac{(1-k)^2s^2/4+4kM_0r_0}{(2-(1-k)s/2)^2}.
+\] This yields \(p<P=.0012835\). Also \(1\le d^2=(1+p)/(1-(1-k)a/2)\)
+gives \(m=(1-d)^2<M=.000086\). Now \((1-2\alpha)P<\gamma_5\) and
+\((1-\alpha)P+\alpha M<\gamma_5\), contradicting the clipped bound.
+
+Run \texttt{python3\ -IS\ check\_six.py} from this folder to check the
+scalar comparisons with exact fractions and integer square roots.
+
+\clearpage
+
+\section{A larger exclusion for heavy contacts}\label{chapter-2}
+
+\textbf{Theorem.} In the \hyperref[chapter-1]{strict loss test} at
+\(V=.79313\), every physical weight is \textbf{strictly below
+\(0.984\)}. There is no bound on the number of ray labels. The same
+holds at the smaller Hesse visibility.
+
+This improves the previous
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/1a41d3d53bcf09448f0e79e02170a8f548ca6534/research/hesse-n22/workspace/try/qutrit-horizontal-sparsification/Result.md}{horizontal
+projection cutoff} of \(0.99518105\ldots\). The new ingredient is to
+correct just the unbalanced part of the projected directions, rotate
+back partway, and combine a five-label test with a planar qubit test. As
+in \hyperref[chapter-1]{the deletion result}, the inputs are the
+\hyperref[chapter-18]{four-ray theorem} and the external
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/ea53375655aadf8d3ab74740504389733705e152/research/hesse-n22/workspace/try/qutrit-five-outcome-796/Result.md}{five-outcome
+theorem} at \(.796\), the latter taken as an input without replaying its
+certificate here.
+
+Let \([x]=xx^*\) without normalization and \(\alpha=(1-V)/3\). Suppose a
+strictly separating contact system contains the unit ray \(f\) of
+physical weight at least \(.984\). Write \(F=[f]\). Use coordinates
+\(f^\perp\oplus\mathbb C f\). Each other ray outside the flag line has
+the form \[
+v_j=u_j+\overline{z_j} f,
+\] after rescaling to unit planar part \(u_j\). Its cost \(A_j\) kills
+\(v_j\). The flag cost \(A_f\) kills \(f\).
+
+\subsection{Four projected labels and no small planar
+weight}\label{four-projected-labels-and-no-small-planar-weight}
+
+Minimize \(\epsilon=\sum b_j |z_j|^2\) over nonnegative weights
+satisfying \(\sum b_j [u_j]=I_2\). The original resolution, projected
+and rescaled, gives feasibility with \(\epsilon\le E=.016\) by its flag
+entry. Take an extreme minimizer, with at most four nonzero weights by
+the dimension of planar Hermitian matrices. Keep just these labels and
+\(f\) in subsequent tests.
+
+There are exactly four retained ordinary labels, all of weight
+\(b_j>b_*=.395\). To prove this, if there are at most three use them
+directly and put \(b=0\). Otherwise suppose \(b\le b_*\) is a retained
+weight and delete its label. Multiply the remaining ordinary weights by
+\(2/(2-b)\) and sum their full outer products \([v_j]\). Write the
+result as \[
+G_0=\begin{pmatrix} S&y\\y^*&c\end{pmatrix}.
+\] The spectrum of \(S\) is \(1\pm p\) with \(p=b/(2-b)\), and
+\(y^*S^{-1}y\le c\le 2E/(2-b)\) by positivity.
+
+For clarity we give the scalar flag adjustment from the earlier
+projection proof. Set \(D=.08\), \(r=\sqrt{(1-p^2)/(1-D)}\),
+\(l=r(1-\sqrt D)\), \(h=r(1+\sqrt D)\). The checker proves \(r>1\) and
+\(c<2(r-1)\), \(c<.1<l\). By the quadratic identity for \(S\), \[
+(S-lI)(hI-S)=2(r-1)S.
+\] Thus the spectrum lies strictly in \((l,h)\). We can increase \(c\)
+with the flag so that \(lI\preceq G\preceq hI\). Indeed the allowed
+interval for the new entry from the two Schur complements is \[
+[l+y^*(S-lI)^{-1}y,\ h-y^*(hI-S)^{-1}y].
+\] It is nonempty by \(y^*S^{-1}y<2(r-1)\) and the displayed identity.
+Now whiten by \(G^{-1/2}\) and use the four-ray visibility
+\(W_4=.8460376\). The elementary filter test in \hyperref[chapter-1]{the
+deletion argument} requires \[
+D>4g/(1+g)^2,\qquad g=(W_4-V)/(3W_4),
+\] since the relative half-width of the spectrum is at most \(\sqrt D\).
+This contradicts the checked reverse inequality.
+
+\subsection{Separating the unbalanced
+part}\label{separating-the-unbalanced-part}
+
+Put \[
+y=\sum b_j z_j u_j=\rho u,\qquad
+r_j=z_j-u_j^* y,\qquad e=\sum b_j |r_j|^2,
+\] where \(u\) is unit and \(\rho\ge0\), with \(u\) arbitrary if
+\(y=0\). Then \(\sum b_j r_j u_j=0\), \(e+\rho^2=\epsilon\). In fact,
+the matrix with columns \(\sqrt{b_j}u_j\) is a coisometry and this is
+the orthogonal decomposition into its row and kernel spaces, applied to
+the vector with entries \(\sqrt{b_j}z_j\). Project the coordinate vector
+of index \(j\) onto that kernel to get \[
+|r_j|\le \sqrt{(1-b_j)e/b_j}\le R=\sqrt{(1-b_*)(E-\rho^2)/b_*}.
+\] So \(b_j[w_j]\) with \(w_j=u_j+\overline{r_j} f\) and \((1-e)F\) form
+a five-outcome POVM.
+
+Let \(s=\min(\rho,.067)\), \(c=\sqrt{1-s^2}\) and \(U\) rotate
+\(u\mapsto cu+s f\), \(f\mapsto -s u+c f\), acting trivially on the
+remaining line. The five-outcome theorem applies to the rotated POVM.
+Put \(s_j=\operatorname{tr}A_j\), \(s_f=\operatorname{tr}A_f\),
+\(W_5=.796\) and \(G=(W_5-V)/(3W_5)\). Strict loss tested on a
+simulation of these rotated effects gives \[
+0<\sum b_j\left(\|A_j^{1/2}Uw_j\|^2-G s_j\right)
++\big(s^2-G(1-e)\big)s_f . \tag{1}
+\] This uses \(\|w_j\|^2\ge1\) and
+\(\langle Uf,A_f Uf\rangle\le s^2 s_f\).
+
+\subsection{A planar test}\label{a-planar-test}
+
+The planar POVM \(b_j[u_j]\) is simulable by qubit bases at visibility
+\(Q=.81649<\sqrt{2/3}\). Here is the short weighted Jung argument. In
+Bloch coordinates the target consists of traces \(b_j\) and vectors
+\(Q b_j n_j\) with unit \(n_j\) and \(\sum b_j n_j=0\). The cone of
+simulable data is generated by two occurrences with opposite unit
+vectors, allowing a repeated label. This cone is closed by compactness
+at trace sum two. Its dual inequalities for scalars \(t_j\) and vectors
+\(X_j\) are \(t_i+t_j\ge|X_i-X_j|\), so \(t_j\ge0\). The balls centered
+at \(X_j\) of radii \(t_j/Q\) intersect. Otherwise minimize the maximum
+of \(Q|X_j-x|-t_j\) over \(x\). At the minimizer the positive maximum
+forces the active unit directions from \(x\) to contain zero in their
+convex hull, since otherwise a small move decreases the maximum. At most
+four such directions suffice. Some pair has dot product at most \(-1/3\)
+by squaring the zero mean and using that the squared barycentric weights
+sum to at least \(1/4\). For their two radii \(r_i,r_j\) from \(x\), the
+separation is at least \(\sqrt{2/3}(r_i+r_j)>t_i+t_j\), a contradiction.
+Subtracting a common intersection point from the \(X_j\) gives
+\(Q\sum b_j n_j\cdot X_j\le\sum b_j t_j\), which proves the desired cone
+membership.
+
+Append the fixed flag column to each qubit basis. Write
+\(h_j=\langle f,A_j f\rangle\), \(d=(1-Q)/2\). Since
+\(A_j u_j=-\overline{z_j} A_j f\), strict loss on this experiment says
+\[
+0<\sum b_j\big((d-\alpha)s_j-(d-Q|z_j|^2)h_j\big)-\alpha s_f . \tag{2}
+\]
+
+\subsection{Combination}\label{combination}
+
+Add \(.048\) times (2) to (1). Write \(\beta=.048\),
+\(K=G-\beta(d-\alpha)>0\). The flag coefficient is nonpositive because
+\(s^2\le G(1-E)+\beta\alpha\). For an ordinary label set \(a=|u^*u_j|\),
+\(Z=\rho a+R\ge|z_j|\), and \(k=.002248\ge1-c\). The displacement
+\(Uw_j-v_j\) has components along \(u,f\) of absolute value at most \[
+L=k a+sR,\qquad (\rho-s)a+kR,
+\] respectively. Decompose \(u\) along \(u_j\) and its planar
+perpendicular. The latter has cost at most \(s_j-h_j\) on a unit vector,
+and \(\|A_j^{1/2}u_j\|=|z_j|\sqrt{h_j}\). Thus \[
+\|A_j^{1/2}Uw_j\|\le M\sqrt{h_j}+L\sqrt{1-a^2}\sqrt{s_j-h_j},
+\qquad M=(\rho-s)a+kR+LaZ.
+\] The checker verifies \[
+H=K+\beta(d-QZ^2)>0,\qquad
+M^2/H+L^2(1-a^2)/K<1
+\] throughout \(0\le\rho\le\sqrt E\), \(0\le a\le1\). By Cauchy--Schwarz
+the squared norm is at most \(H h_j+K(s_j-h_j)\), giving a nonpositive
+ordinary contribution too. This contradicts the strictly positive sum,
+proving the theorem.
+
+Run \texttt{python3\ -IS\ check\_heavy.py} from this folder. The checker
+uses rational arithmetic and upper bounds on square roots by integer
+square roots rounded up on the \(10^{-10}\) grid. In each of 32 retained
+boxes it uses upper endpoints for \(a,s,\rho-s\) where increasing and
+the lower endpoint of \(\rho\) to bound \(R\) above. The factor
+\(1-a^2\) is bounded above at the lower endpoint. This gives a lower
+bound for \(H\) and upper bounds for the two fractions.
+
+\clearpage
+
+\section{Six-ray determinant bound}\label{chapter-3}
+
+\textbf{Theorem.} Suppose a qutrit resolution has at most six ray
+labels. Write \(\sum p_iP_i=I/3\) for probabilities \(p_i\) and unit
+projectors \(P_i\). Draw three indices independently with this law. With
+\(D\) the determinant of the three-column Gram matrix, \[
+\frac{\mathbb E D^2}{\mathbb E D}>\frac{41}{96}.
+\] In particular at least one triple of distinct labels has squared
+volume greater than \(41/96\). The geometric constraint leaves the
+simulation test for arbitrary costs open.
+
+This uses the two moment tensors in the earlier
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/dfafffdea12dacf4b93e39e7454694f1a9dc71b6/research/hesse-n22/workspace/try/qutrit-symmetric-cubic/Result.md}{cubic
+moment argument}, in particular two combinations of its quartic
+identities. The changes here are to exploit a kernel of dimension at
+least three, optimize the linear combination of the tensors in two
+ranges, and use an upper fourth moment bound on a five-dimensional
+space. The accompanying checker independently verifies the two
+polynomial identities and the scalar inequalities.
+
+\subsection{Moments}\label{moments}
+
+Write \(P\) for the projector on the symmetric square of
+\(\mathbb C^3\), \(\Gamma\) for partial transpose on the second factor
+and \(r\) for partial trace on that factor. Use the Hermitian
+Hilbert--Schmidt inner product. Define \[
+M=\sum p_iP_i\otimes P_i,\qquad N=M^\Gamma,\qquad
+X=12M-2P,\qquad Y=X^\Gamma,\qquad
+m=\operatorname{tr} X^2=\operatorname{tr} Y^2 .
+\] Here \(PXP=X\) and \(rX=0\). On vectorized matrices \(N\) acts by
+\(H\mapsto\sum p_iP_i\operatorname{tr}(P_i H)\), with eigenvalue \(1/3\)
+on \(I\) and rank at most six. Since \(2P^\Gamma\) acts by four on \(I\)
+and one on traceless matrices, \(Y\) kills \(I\) and has at least three
+eigenvalues \(-1\) on the eight-dimensional traceless space.
+
+Write \(x,y,z\) for the cyclic squared overlaps of the rays, and
+\(B_0=\operatorname{tr}(P_iP_jP_k)\). Thus \(D=1-x-y-z+2\Re B_0\). Each
+overlap has mean \(1/3\), mean square \(\operatorname{tr}M^2=1/6+m/144\)
+and mean product \(1/9\) with each other overlap. Also
+\(\mathbb E[B_0\mid i,j]=x/3\) when \(x=\operatorname{tr}(P_iP_j)\),
+while \(\mathbb E B_0^2=\operatorname{tr}M^3\) and
+\(\mathbb E |B_0|^2=\operatorname{tr}N^3\) by multiplication. Therefore
+\[
+\mathbb E D=2/9,\qquad
+\mathbb E D^2=2(\operatorname{tr}M^3+\operatorname{tr}N^3)-1/18-m/144.
+\] Expanding the cubes gives \[
+\frac{\mathbb E D^2}{\mathbb E D}
+=\frac38+\frac{3m+\operatorname{tr} X^3+\operatorname{tr} Y^3}{192}.
+\] For \(m\ge 7\) use \(\operatorname{tr}M^3\ge(1/6+m/144)^2\) and
+\(\operatorname{tr}N^3\ge1/27+\tfrac32(1/18+m/144)^2\) from
+Cauchy--Schwarz on the eigenvalues, separating the identity direction of
+\(N\). The numerator of the correction term after \(3/8\) is then at
+least \(5m^2/24>10\), which suffices.
+
+\subsection{Coupling}\label{coupling}
+
+Let \(\Pi\) project orthogonally to the space of operators supported on
+the symmetric square with partial trace zero. Write \[
+A=\Pi(X^2),\quad B=\Pi((Y^2)^\Gamma),\quad
+w=\|r(X^2)-m I/3\|^2 .
+\] The following identities are proved by coefficient comparison below,
+where \(J\) is a squared norm. \[
+\|A\|^2+4\|B\|^2=\tfrac23 m^2+\tfrac{12}5 w-J/16,
+\qquad
+\|A\|^2+4\langle A,B\rangle=-\tfrac{12}5 w .
+\] For \(1\le b\le 2\), the coefficient of \(w\) in \(\|A+bB\|^2\) after
+elimination is \(12(1-b)/5\le0\). The coefficient of \(J\) is also
+nonpositive. Suppose \(b^2+2b-4\ge0\). Since partial transpose preserves
+the norm, and takes the target space of \(\Pi\) into traceless operators
+annihilating the identity direction,
+\(\|B\|^2\le\operatorname{tr}Y^4-m^2/8\). Thus \[
+\|A+bB\|^2
+\le\frac{2-b}{3}m^2+(b^2+2b-4)(\operatorname{tr}Y^4-m^2/8).
+\] We have
+\(\langle X,A+bB\rangle=\operatorname{tr}X^3+b\operatorname{tr}Y^3\).
+
+\subsection{Dimension five}\label{dimension-five}
+
+After removing the identity direction and three eigenvalues \(-1\), the
+remaining five eigenvalues of \(Y\) have mean \(3/5\). In particular
+\(m\ge24/5\). Put \(m=24/5+20t^2\), \(t\ge0\). Both the third and fourth
+powers have sums at most those obtained with remaining eigenvalues \[
+x=3/5+4t,\qquad y=3/5-t\quad\text{(four times)} .
+\] Indeed subtract the mean. For five real numbers of sum zero and
+squared sum \(20t^2\), maximizing the cubic by Lagrange multipliers
+gives at most two values. For the fourth power there are at most three
+values. When there are three, the stationarity cubic has positive
+derivative at its two outer roots. Neither can occur twice, since
+opposite variations on two equal coordinates are tangent to both
+constraints and would give positive second variation for the Lagrangian.
+The middle root is repeated three times. It must be zero since the
+unweighted sum of the three roots and the sum over all coordinates are
+both zero. The fourth moment is then \(200t^4\), smaller than
+\(260t^4\). With two values the multiplicities up to exchange are
+\((1,4)\) or \((2,3)\). Direct substitution gives maximum cubic
+\(60t^3\) and fourth moment \(260t^4\), both attained by
+\((4t,-t,-t,-t,-t)\). Restoring the positive mean preserves the
+maximizer of the fourth moment. The case \(t=0\) is immediate.
+
+Let \(p=x^3+4y^3-3\), \(q=x^4+4y^4+3\) and \[
+L=3m-10-(b-1)p,\qquad U=(2-b)m^2/3+(b^2+2b-4)(q-m^2/8).
+\] On \([0,.176]\) use \(b=1.38\) and on \([.176,1/3]\) use
+\(b=1.2361\). The checker proves \(L>0\) and \(L^2-mU>0\) throughout, by
+positive degree-six Bernstein coefficients. It evaluates each polynomial
+of degree at most six at the seven equidistant points and uses Newton
+differences to recover the power coefficients exactly. These intervals
+include every \(m\le7\). Cauchy--Schwarz now gives \[
+3m+\operatorname{tr} X^3+\operatorname{tr} Y^3
+\ge 3m-(b-1)p-\sqrt{mU}>10.
+\]
+
+\subsection{Quartic replay}\label{quartic-replay}
+
+In tensor indices set \[
+T(s,t)=\sum_{ijklb cde}\epsilon_{ijk}X_{lb,jc}X_{de,kl}\,s_i s_b s_d s_e t_c,\qquad
+Z=\sum s_i t_i,\quad \Delta=\sum\partial_{s_i}\partial_{t_i} .
+\] Here \(s,t\) are triples of formal variables unrelated to the scalar
+parameter above. Define \(J=64\|(1-Z\Delta/6)T\|^2\) where the bidegree
+\((4,1)\) monomials \(s^a t_c\) are orthogonal with squared norm
+\(\prod a_i!/24\). All that is needed about this expression is its
+nonnegativity and the coefficient identities.
+
+Use indices \(0,1,2\) and symmetry within each pair of tensor indices.
+Among the 36 entries with sorted pairs eliminate every \(X_{i2,k2}\) by
+\(-X_{i0,k0}-X_{i1,k1}\), leaving 27 scalar variables. On a Hermitian
+tensor conjugation exchanges the two sorted pairs. For \(U,V\) supported
+on the symmetric square, the projection pairing is \[
+\langle\Pi U,\Pi V\rangle=\operatorname{tr}(UV)-\tfrac45\operatorname{tr}((rU)(rV))+\tfrac1{10}\operatorname{tr}(U)\operatorname{tr}(V).
+\] Indeed \(r(P(H\otimes I)P)=(5H+\operatorname{tr}(H)I)/4\).
+Subtracting \(P(H\otimes I)P\) for \(H=(4rU-\operatorname{tr}(U)I/2)/5\)
+removes the component orthogonal to the target space. Before this
+formula the checker compresses both inputs with \(2P\) on each side. Its
+three inner products are consequently scaled by \(160\). It stores the
+norm terms for \((6-Z\Delta)T\) with the factorial weights, so dividing
+their sum by \(216\) gives \(J/16\). These integer polynomial expansions
+check both identities on all \(\binom{30}{4}=27405\) monomials. Run
+\texttt{python3\ -IS\ check\_volume.py}.
+
+\clearpage
+
+\section{A sharp maximum determinant for balanced six-ray
+frames}\label{chapter-4}
+
+\textbf{Theorem.} Suppose six unit qutrit vectors satisfy
+\(\sum_{i=1}^6[u_i]=2I_3\), where \([u]=uu^*\). At least one
+three-element subfamily has Gram determinant at least \(4/9\). This
+constant is best possible.
+
+This geometric bound alone does not ensure a basis meeting the Hesse
+cost target. The \hyperref[chapter-3]{weighted moment bound} applies
+without the equal-weight hypothesis.
+
+\subsection{Proof}\label{proof}
+
+Write \(x_{ij}=|u_i^*u_j|^2\) and \[
+B_{ijk}=(u_i^*u_j)(u_j^*u_k)(u_k^*u_i)=R_{ijk}+iT_{ijk}.
+\] For an unordered triple let \(S_{ijk}=x_{ij}+x_{jk}+x_{ki}\). Its
+Gram determinant is \(1-S_{ijk}+2R_{ijk}\). For a fixed pair \(i,j\),
+the resolution gives \[
+\sum_{k\ne i}x_{ik}=1,\qquad \sum_{k\notin\{i,j\}} B_{ijk}=0 .
+\] Let \(G\) be the full Gram matrix. Since \(G/2\) is a rank-three
+projection, every triple \(J\) and its complement \(K\) obey
+\(\det G_J=\det(2I-G_K)\). Indeed complete the three rows of the
+rescaled frame to a unitary of size six and use equality of absolute
+complementary minors. Also \(S_J=S_K\) by summing the row identities on
+each side and cancelling the cross terms. Thus \(R_J=-R_K\).
+
+Suppose all determinants are below \(4/9\). Then \[
+S_J>5/9+2|R_J| .
+\] For a fixed pair \(i,j\) sum this inequality over its four
+completions, using \(\sum_k S_{ijk}=2+2x_{ij}\) with \(k\) restricted to
+the completions. It follows that \[
+x_{ij}>1/9+\sum_{k\notin\{i,j\}}|R_{ijk}|.
+\] The sum on the right is at least twice each term by the zero-sum
+identity. We also have \(x_{ij}<1/3\). In fact, the ten complementary
+pairs of triples have common-side sums \(S_J\) totaling \(6\), since
+each edge occurs in four triples and the edges total three. The four
+triples containing the fixed pair belong to four different complementary
+pairs. The other six pairs contribute more than \(6\cdot5/9\) to that
+total, so \(2+2x_{ij}<6-6\cdot5/9\).
+
+For any triangle let its edge values be \(x,y,z\), and let
+\(m=\min(x,y,z)\). Then \[
+\frac{|R|}{|B|}<\frac{m-1/9}{2 m^{3/2}}\le\frac1{\sqrt3}
+\] by monotonicity on \([1/9,1/3]\). In particular \(T\ne0\) and the
+argument of \(B\) differs from \((\pi/2)\operatorname{sign} T\) by less
+than \(\pi/4\). Moreover \[
+\frac{\sqrt x}{9}<|T|<\frac{\sqrt x}3.
+\] The upper bound follows from \(y,z<1/3\). For the lower bound write
+\(h=m-1/9>0\). We have \[
+x(yz-1/81)\ge (1/9+h)h(2/9+h)>h^2/4>R^2.
+\] Since \(\sum_{k\notin\{i,j\}}T_{ijk}=0\), the displayed strict bounds
+force exactly two positive and two negative terms for each ordered pair.
+
+Write \(t_{ijk}=\operatorname{sign}T_{ijk}\). For four distinct indices
+the complex number \[
+B_{ijk} B_{ikl}\overline{B_{ijl} B_{jkl}}
+\] is positive real by cancellation around the four faces. The four
+argument errors have total absolute value less than \(\pi\), so the
+signed sum of the four approximations \((\pi/2)t\) must be a multiple of
+\(2\pi\). Therefore the four signs have product \(+1\).
+
+Construct a real skew-symmetric matrix \(C\) with zero diagonal by
+putting \(C_{1j}=1\) for \(j>1\) and \(C_{ij}=-t_{1ij}\) for \(i,j>1\),
+\(i\ne j\). The signs are alternating under permutations, so this is
+skew-symmetric. The four-face relation gives \[
+C_{ij}C_{jk}C_{ki}=t_{ijk}
+\] for all distinct indices, including those containing index one.
+Summing this identity over \(k\) shows that all distinct rows are
+orthogonal. Hence \(CC^T=5 I_6\) and \(\det C=5^3\), impossible because
+the determinant of an integral skew-symmetric matrix of even size is its
+integral Pfaffian squared. This proves the theorem.
+
+\subsection{Attainment}\label{attainment}
+
+Let \(\omega=e^{2\pi i/3}\). For \(j=0,1,2\) take \[
+(1,\sqrt2\,\omega^j,0)^T/\sqrt3,\qquad
+(1,0,\sqrt2\,\omega^j)^T/\sqrt3 .
+\] Their projectors sum to \(2 I_3\). A triple within one group is
+dependent. A triple using both groups has two members from one group and
+one from the other. The squared determinant is
+\((4/27)|1-\omega|^2=4/9\).
+
+\clearpage
+
+\section{The sharp maximum determinant of six weighted qutrit
+rays}\label{chapter-5}
+
+\textbf{Theorem.} Let \(u_1,\ldots,u_n\) be unit vectors in
+\(\mathbb C^3\), with \(n\le6\). Write \([u]=uu^*\), and assume
+\(\sum_i a_i[u_i]=I_3\) for positive weights \(a_i\). Put
+\(h=\max_i a_i\) and \(D_{ijk}=|\det(u_i,u_j,u_k)|^2\). For \textbf{any}
+heaviest label \(i\), \[
+\max_{j,k\ne i} D_{ijk}\ \ge\begin{cases}
+1/(9h(1-h)) & 1/2\le h\le3/5,\\
+8/(3(3-h)^2) & 3/5\le h\le1.
+\end{cases}
+\] In particular the maximum over all triples is at least \(4/9\).
+Equality for this last bound holds precisely for the two trines below,
+up to unitary transformations, vector phases and permutations.
+
+This geometric theorem is independent of the \hyperref[chapter-3]{moment
+argument} and \hyperref[chapter-4]{balanced sign argument}. A large
+determinant alone does not impose the full cost inequalities for a
+projective simulation.
+
+\subsection{Project and merge}\label{project-and-merge}
+
+Fix a heaviest label \(i\) and use its orthogonal plane. Write \(v_j\)
+for the orthogonal projection of \(u_j\) into this plane. Discard zero
+projected vectors. The remaining vectors admit the resolution \[
+\sum_{j\ne i}a_j[v_j]=I_2 .
+\] For any nonnegative solution \(b\) of the same equation,
+Cauchy--Binet gives \[
+1=\sum_{j<k}b_jb_k |\det(v_j,v_k)|^2
+=\sum_{j<k}b_jb_k D_{ijk}\le M e_2(b),
+\qquad M=\max_{j,k\ne i}D_{ijk},
+\] where \(e_2(b)=\sum_{j<k}b_j b_k\). On \(m\) positive coordinates of
+sum \(s\), \[
+e_2(b)\le\frac{m-1}{2m}s^2.
+\] Write \(s_0=3-h\). There is an extreme solution \(b\) minimizing the
+sum with mass at most \(s_0\). Indeed the solution polytope is bounded
+since every remaining \(v_j\) is nonzero. Its real constraint rank is at
+most four, the dimension of Hermitian matrices of size two. Every
+extreme solution therefore has at most four positive coordinates, by a
+two-sided null perturbation. This proves \(M\ge8/(3s_0^2)\) and settles
+the range \(h\ge3/5\).
+
+For the rest assume \(1/2\le h<3/5\). All six labels must be present
+since the weights total three. If the constraint rank is at most three,
+the previous minimum-sum endpoint gives \(M\ge3/s_0^2>1/(9h(1-h))\),
+since \(27h(1-h)>(3-h)^2\) in this interval. If there are at most four
+nonzero projected vectors, apply Cauchy--Binet directly to their
+physical weights. They are at most \(h\) each, so
+\(e_2\le6h^2\le9h(1-h)\), strictly for \(h<3/5\).
+
+We may now take exactly five nonzero projected vectors and constraint
+rank four. The polytope is a line segment and the strictly positive
+physical vector is an interior point. One endpoint has a zero at some
+index \(j\) and the other has a zero at a different index \(k\). Apply
+the linear map that \textbf{adds coordinates \(j,k\) into one
+coordinate} to both endpoints and the physical vector. Each endpoint
+keeps the same \(e_2\) because \(b_j b_k=0\) there. The merged physical
+vector \(c\) therefore satisfies \[
+e_2(c)\ge1/M .
+\] Indeed the superlevel set \(e_2(x)\ge1/M\) in the nonnegative orthant
+is convex, equivalently \[
+\sum x_j\ge \sqrt{\|x\|^2+2/M}.
+\] The right side is strictly convex, by the strict triangle inequality
+for nonparallel vectors \((x,\sqrt{2/M})\). In particular two distinct
+merged endpoints would give strict inequality at \(c\).
+
+Now \(c\) has sum \(3-h\) and three of its four coordinates are at most
+\(h\). The remaining coordinate is at least \(3-4h\ge h\). The largest
+possible \(e_2\) is attained with the three capped coordinates at \(h\)
+and the remaining one at \(3-4h\). Transferring mass from the larger to
+a smaller coordinate until it reaches its cap decreases the squared
+norm. Hence \[
+1/M\le e_2(c)\le3h^2+3h(3-4h)=9h(1-h).
+\] This proves the claim. The lower bound is strictly above \(4/9\)
+unless \(h=1/2\).
+
+\subsection{Equality}\label{equality}
+
+Suppose every determinant is at most \(4/9\). Necessarily all six
+weights are \(1/2\). Apply the argument at \textbf{each} label \(i\).
+The rank is four and the merged endpoints must coincide with the merged
+physical weights \(1,1/2,1/2,1/2\). Consequently the original endpoints
+only differ in exchanging weights \(1,0\) between \(j\) and \(k\).
+Subtracting their planar resolution equations shows \([v_j]=[v_k]\), so
+\(D_{ijk}=0\). Equality in the two Cauchy--Binet bounds forces every
+other triple containing \(i\) to have determinant \(4/9\). Thus the zero
+triples partition the six labels into two sets \(A,B\) of size three.
+
+The pair identity \[
+1-|u_i^*u_j|^2=\tfrac12\sum_{k\ne i,j}D_{ijk}
+\] follows by projecting the resolution onto the line perpendicular to
+the pair. For a dependent pair both sides vanish. It gives squared
+overlaps \(1/3\) within each group and \(1/9\) across groups. The group
+sums \(S_A=\sum_{i\in A}[u_i]\) and \(S_B=2I-S_A\) each have rank two
+and trace three. Hence \(S_A\) has eigenvalues \(1,2,0\) in a suitable
+orthonormal basis. In these coordinates the two groups are supported in
+the first two and the first and third coordinates, respectively. Their
+common-axis squared amplitudes must be constant within each group by the
+nonzero constant cross-overlaps. They sum to one in each group, so each
+is \(1/3\). Rephasing the first amplitudes to be positive, the three
+remaining phases in each group sum to zero. Three unit complex numbers
+summing to zero form a rotated set of cube roots of unity.
+
+We obtain exactly the following family with \(\omega=e^{2\pi i/3}\) and
+\(j=0,1,2\). \[
+(1,\sqrt2\,\omega^j,0)^T/\sqrt3,\qquad
+(1,0,\sqrt2\,\omega^j)^T/\sqrt3.
+\] Conversely their projectors sum to \(2I_3\). A triple within one
+group is dependent and any other triple has squared determinant
+\((4/27)|1-\omega|^2=4/9\).
+
+\clearpage
+
+\section{The sharp five-ray determinant and a six-ray deletion
+bound}\label{chapter-6}
+
+Let \([u]=uu^*\), \(D_J=|\det(u_j:j\in J)|^2\) on triples, and put \[
+h=\frac{5-\sqrt{13}}2,\qquad l=\frac{3-2h}{3},\qquad
+M_5=\frac1{h(3-2h)(2-h/3)}=0.50538374432735\ldots .
+\]
+
+\textbf{Theorem.} For any resolution \(\sum_{j=1}^n a_j[u_j]=I_3\) by
+unit columns with positive weights and \(n\le5\), the maximum \(D_J\) is
+at least \(M_5\). Equality holds only on a two-ray group and a three-ray
+group in intersecting planes, specified below. In particular these
+extremizers are covered by the \hyperref[chapter-8]{two-circle
+simulation}.
+
+For \(n=6\), after excluding \textbf{any} one label \(i\), we have \[
+\max_{J\not\ni i} D_J\ \ge\ M_5\,(1-a_i)\left(\frac3{3-a_i}\right)^3. \tag{1}
+\] This strengthens the \hyperref[chapter-5]{six-ray estimate} in one
+direction. For example, if any weight is at most \(.4\), there is a
+triple avoiding it with \(D_J>.4658\). If all determinants are at most
+\(.445\), each weight is greater than \(.475\). These comparisons follow
+by squaring or using \(3.60555127<\sqrt{13}<3.60555128\) and
+monotonicity of the right side in \(a_i\). The determinant condition
+alone does not settle the general simulation test.
+
+\subsection{Five labels}\label{five-labels}
+
+Split a weight into identical copies if necessary to get exactly five
+positive weights. Write \(a_J=\prod_{j\in J}a_j\) and \(A=\prod_j a_j\).
+The \(3\times5\) matrix with columns \(\sqrt{a_j}u_j\) has orthonormal
+rows. Complete it to a unitary, writing \(y_j\in\mathbb C^2\) for the
+last two entries in column \(j\). For any pair \(j,k\) with
+complementary triple \(J\), \[
+|\det(y_j,y_k)|^2=a_J D_J.
+\] This is the complementary minor identity for a unitary matrix,
+obtained for instance from Jacobi's identity applied to the inverse.
+
+Choose nonzero real \(d_j\) satisfying \(\sum d_j=0\) and \[
+\sum_j a_jd_j[y_j]=\mu I_2.
+\] The second condition uses only the three traceless components, for a
+total of at most four homogeneous constraints on five unknowns. Write
+\(t_j=a_jd_j\) and rescale \(d\) so the maximum and minimum of the
+\(t_j\) have product \(-1\). Thus \(1+t_jt_k\ge0\). Taking determinants
+of \(\sum[y_j]=I_2\) and \(\sum t_j[y_j]=\mu I_2\) and adding yields \[
+1+\mu^2=\sum_{j<k}(1+t_jt_k)a_{\overline{jk}}D_{\overline{jk}}.
+\] The sum of the coefficients is \[
+e_3(a)+A\sum_{j<k}d_jd_k
+=e_3(a)-\frac A2\sum d_j^2
+\le e_3(a)-\frac{A}{a_r a_s},
+\] where \(e_3\) is the third elementary symmetric polynomial and
+\(r,s\) attain the extreme \(t_j\). Indeed
+\((d_r^2+d_s^2)/2\ge-d_rd_s=1/(a_ra_s)\).
+
+Order the weights decreasingly. The last upper bound is at most
+\(e_3(a)-a_3a_4a_5\). For fixed \(a_1+a_2=2b\) and \(a_3+a_4+a_5=3-2b\),
+this expression equals \[
+a_1a_2(3-2b)+2b(a_3a_4+a_4a_5+a_5a_3)
+\le b(3-2b)(2-b/3).
+\] Equality forces equal weights within each group. The derivative of
+the last cubic is \(2(b^2-5b+3)\), so on \(3/5\le b\le1\) its unique
+maximum occurs at \(h\). This proves the claimed lower bound.
+
+\subsection{Equality}\label{equality-1}
+
+Suppose the maximum determinant is \(M_5\). Then the weights are
+\(h,h,l,l,l\). The extreme \(t_j\) occur on the two heavy labels since
+the product of their weights must be maximal. Also \(d\) vanishes on the
+other three labels. Every triple other than the three light labels thus
+has positive coefficient in the determinant sum and must have
+determinant \(M_5\). These nine triples already contribute one in the
+original Cauchy--Binet sum, so the three light directions form a
+dependent triple. In particular no copies could have been split off to
+reach five labels, since a duplicated pair would force three dependent
+triples.
+
+The two heavy directions span a plane, and the light directions span
+another plane. The weighted sums \(S_H,S_L\) on these groups add to
+identity and have rank two. In a common eigenbasis their diagonals are
+\((2h-1,1,0)\) and \((2-2h,0,1)\), respectively. All cross-overlaps have
+the same nonzero squared magnitude by the identity \[
+1-|u_j^*u_k|^2=\sum_{m\notin\{j,k\}} a_m D_{\{j,k,m\}},
+\] obtained by projecting onto the perpendicular line to \(u_j,u_k\).
+Nonvanishing follows also from \(\operatorname{tr}(S_H S_L)>0\). Since
+the groups use only the first two and the first and third coordinates,
+respectively, the central amplitudes have constant modulus in each
+group. The other phases sum to zero after making the first coordinate
+positive. Up to phases, a common unitary and permutations, the two
+groups are therefore \[
+\frac1{\sqrt{2h}}(\sqrt{2h-1},\ \pm1,\ 0)^T,\qquad
+\frac1{\sqrt{3l}}(\sqrt{2-2h},\ 0,\ \omega^j)^T,\quad
+\omega=e^{2\pi i/3},\quad j=0,1,2.
+\] Conversely these vectors give the required resolution. The two
+classes of mixed triples, with two heavy labels or one heavy label, have
+respective squared determinants \((2h-1)/(3h^2l)\) and
+\((1-h)/(3hl^2)\). They coincide by \(h^2-5h+3=0\), so the common value
+is \(M_5\) by Cauchy--Binet.
+
+\subsection{Six labels}\label{six-labels}
+
+In fact for any set of at most five unit vectors, even without a
+resolution, the largest squared determinant is at least \[
+M_5 \max_{b\ge0,\ \sum b_j=3} \det\left(\sum_j b_j[u_j]\right).
+\] If the maximum is positive, take a maximizer and call the matrix
+\(S\). On the positive support the directional derivatives of
+\(\log\det S\) give equal numbers \(u_j^*S^{-1}u_j\). Their weighted sum
+is three, so each equals one. Hence \(S^{-1/2}u_j\) on this support are
+unit vectors resolving the identity with weights \(b_j\). Their squared
+determinants are divided by \(\det S\), proving the estimate. A zero
+maximum is immediate.
+
+Delete label \(i\) and use the feasible weights \(3a_j/(3-a_i)\) on the
+remaining five. Their matrix is \(3(I-a_i[u_i])/(3-a_i)\), so the
+estimate gives (1).
+
+\clearpage
+
+\section{Exact visibility for two intersecting trines and an optional
+axis}\label{chapter-7}
+
+Use basis vectors \(e_0,e_1,e_2\), put \(\omega=\exp(2\pi i/3)\) and
+write \([u]=uu^*\) even for unnormalized columns. For \(0\le s\le1\) let
+the effects be \[
+E_0=(1-s)[e_0],\qquad E_{jk}=\tfrac13[\sqrt{s/2}\,e_0+\omega^k e_j],
+\quad j=1,2,\quad k=0,1,2.
+\] Write \(p=(1-s)/s\) for \(s>0\). The noisy effects at visibility
+\(v\) are \(vE+(1-v)(\operatorname{tr}E)I/3\). We ask when they are
+mixtures of labelled orthonormal bases, with repeated labels allowed.
+Here are three exact results, with the algebraic numbers specified
+below.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4286}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5714}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measurement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Critical visibility
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(s=1\), the complete \hyperref[chapter-5]{six-ray determinant equality
+class} & \(0.82861900907045136077\ldots\) \\
+\(s=25/28\), the
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/c30e8299d1a18b728d2977c32ea58681af36a98a/research/hesse-n22/workspace/try/qutrit-cap-game/Result.md}{seven-ray
+common-cap obstruction} & \(0.82540277419794925393\ldots\) \\
+Minimum over the entire family & \(0.82371444350782132018\ldots\) \\
+\end{longtable}
+
+The minimizing ratio is \(p=0.32951407101190166086\ldots\). The family
+therefore stays above the Hesse visibility even at its worst member.
+Other six-ray frames remain outside this calculation.
+
+\subsection{Two types of bases}\label{two-types-of-bases}
+
+Average any experiment over independent third-root phase changes on
+\(e_1,e_2\), interchange of the two coordinates and complex conjugation,
+transporting the labels accordingly. Call labels \(jk\) the wing labels,
+with wing \(j\). For any one of the six resulting effects, multiply the
+matrix by three and remove its label phase. It then has real coherence
+only between \(e_0\) and its own wing. We record the three diagonal
+entries in the order center, own wing, other wing and the coherence in
+this scaled matrix.
+
+\textbf{No axis label.} Take positive \(x,t,z\) with \(x^2+t^2+z^2=1\).
+Give \(u=(x,-t,z)\) a label on wing two of phase one. On wing one use
+two labels whose phases in a rotated coordinate are
+\(\exp(\pm i\pi/3)\). For these two labels use the two eigenvectors of
+the compression to \(u^\perp\) of \[
+Y=i(e_1e_0^*-e_0e_1^*),
+\] with the positive eigenvalue assigned to the positive phase. Rotate
+back so the phases are allowed roots. The compressed eigenvalues are
+\(\pm z\), since the compression has trace zero and determinant
+\(-z^2\). The total real coherence, aligned with the labels, is
+\(xz+xt/2+\sqrt3\,z/2\). Indeed the first pair uses the two wing-one
+coherence observables \(X/2\pm\sqrt3 Y/2\), with
+\(X=e_1e_0^*+e_0e_1^*\), and these observables measure twice the real
+coherence. The sum of own-wing diagonals is \(1-t^2+z^2\). The averaging
+therefore gives \[
+\left(\tfrac12,\tfrac{1+w}2,\tfrac{1-w}2\right),\quad
+g=\tfrac14(xt+\sqrt3 z+2xz),\qquad w=z^2-t^2.
+\] The factor \(1/2\) in passing from total statistics to the scaled
+matrix comes from six labels and the factor of three.
+
+\textbf{One axis label.} Put \[
+a=\sqrt{(1-v)/3},\quad L=\sqrt{1-2a^2},\quad J=(1+L)/2,\quad
+h=aJ,\quad d=J^2-L^2.
+\] Use the real orthonormal columns \[
+u_0=(L,-a,-a),\quad u_1=(a,J,J-1),\quad u_2=(a,J-1,J)
+\] labelled by the axis and the two wings of phase one respectively. The
+axis averages to \(\operatorname{diag}(L^2,a^2,a^2)\). The scaled wing
+statistics are \[
+(a^2,J^2,(J-1)^2),\quad h.
+\]
+
+Mix these two experiments with probabilities \(s,1-s\). The target
+statistics are the same mixture of \[
+(1/2,(1+v)/2,(1-v)/2)\quad\text{and}\quad(a^2,L^2,a^2)
+\] for the diagonal, with target coherence \(v\sqrt{s/2}\). Consequently
+simulation holds if \[
+w=v-2dp,\qquad g+ph\ge v\sqrt{(1+p)/2}.                       \tag{1}
+\] Any excess coherence can be removed by random conjugation by
+\(\operatorname{diag}(-1,1,1)\), without changing the classical labels.
+
+\subsection{Specifying the three
+numbers}\label{specifying-the-three-numbers}
+
+Introduce \(b,r>0\), \(N=\sqrt{1+p}\) and solve \[
+\begin{aligned}
+x^2+t^2+z^2&=1, &t+2z&=2rx,\\
+x&=2(r+b)t,&\sqrt3+2x&=2(r-b)z,\\
+z^2-t^2&=v-2dp,&g+ph&=vN/\sqrt2.
+\end{aligned}                                                    \tag{2}
+\] In the first two rows of the table set \(p=0,3/25\) respectively. In
+the last row use \[
+N(bd/2+h)=v/(2\sqrt2).                                         \tag{3}
+\] Take the roots in the following neighborhoods, using the isolating
+boxes in check\_double.py to specify them exactly.
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+\(p\) & \(x\) & \(t\) & \(z\) & \(b\) & \(r\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\) & .404630 & .061871 & .912385 & .938646 & 2.331319 \\
+\(.12\) & .422541 & .070029 & .903634 & .795457 & 2.221439 \\
+.329514 & .447789 & .083340 & .890247 & .605364 & 2.081151 \\
+\end{longtable}
+
+Equation (1) now gives the lower bound in each case.
+
+\subsection{The matching obstruction for all label
+assignments}\label{the-matching-obstruction-for-all-label-assignments}
+
+For wing \(j\) and phase \(\zeta\) define the score matrix \[
+W_{j,\zeta}=b[e_j]+\zeta e_je_0^*+\bar\zeta e_0e_j^* .
+\] For the axis use \(W_0=\sigma I+y[e_0]\), where \[
+M=b(1+w)+4g,\qquad y=J/a-(bJ+a)/L,\qquad
+\sigma=M-2bJ^2-4h-yL^2.
+\] The score is the sum of traces of score matrices against
+corresponding effects. Both experiments above have score \(M\). The
+noisy target's score increases strictly in \(v\) with these matrices
+held fixed, by the displayed target statistics and \(b,y>0\). It
+suffices to show that no labelled basis scores more than \(M\).
+
+First consider a basis with no axis label. If all labels use the same
+wing its score is at most \(b+2\) by Cauchy--Schwarz. Otherwise there is
+a pair on wing one and a single label on wing two after a possible swap.
+Let the third column's coordinate magnitudes be \(X,T,Z\) and choose its
+center real nonnegative. If both pair labels are identical, the score is
+at most \(2b+2X(T+Z)\le 2b+\sqrt2\).
+
+For a pair of different labels again center their phases at
+\(\pm\pi/3\). Write the second coordinate of the single column as
+\(u+iv'\) where \(u^2+(v')^2=T^2\). The trace of the compressed \(Y\)
+has absolute value \(2X|v'|\) and the determinant is \(-Z^2\) by
+complementary minors. The difference of its two diagonal entries in any
+orthonormal basis is at most its eigenvalue gap. The score is therefore
+at most \[
+b(1-T^2+Z^2)+2XZ-Xu+\sqrt3\sqrt{Z^2+X^2(v')^2}.
+\] If \(Z<\sqrt3 XT\), then \(Z\le1/\sqrt3\), by \(2XT\le1-Z^2\). The
+last two terms are at most \(2\sqrt{Z^2+X^2T^2}\le1+Z^2\) by
+Cauchy--Schwarz. This gives a total at most \((4b+7)/3\). Otherwise the
+last two terms are at most \(XT+\sqrt3 Z\). Indeed maximize
+\(l+\sqrt{3}\sqrt{Z^2+X^2T^2-l^2}\) over \(0\le l\le XT\), which is
+increasing under this condition.
+
+It remains to maximize the quadratic \[
+b(1-T^2+Z^2)+2XZ+XT+\sqrt3 Z
+\] on the unit sphere. Its gradient at \((x,t,z)\) is \(2r(x,t,z)\) by
+(2). Subtracting \(r(X^2+T^2+Z^2-1)\) makes it strictly concave since
+\(r>b\) and \[
+r-\frac1{4(r+b)}-\frac1{r-b}>0 .
+\] This gives maximum \(M\).
+
+With three or two axis labels the bounds are \(3\sigma+y\) and
+\(2\sigma+y+b+1\), respectively. With one axis label and two labels in
+the same wing the score is at most \[
+b+\sigma+yF+2\sqrt{1-F}\le b+\sigma+y+1/y,
+\] where \(F\) is the squared center magnitude of the axis column. The
+coherence bound follows by Cauchy--Schwarz on the other two columns. All
+scalar bounds used here are strictly below \(M\) as verified in the
+checker.
+
+With one axis label and both wings, choose phases one by a diagonal
+unitary and abbreviate the scores by \(W_0,W_1,W_2\). Set \[
+D=\sum_{k=0}^2 W_k[u_k].
+\] This is real symmetric. Symmetry under wing interchange reduces the
+check to \(D_{01}=D_{10}\), precisely the equation defining \(y\). Also
+\((D-W_k)u_k=0\). Each complementary principal two-by-two submatrix
+obtained by dropping coordinate \(k\) is positive definite by the
+checked inequalities. As the \(k\)th coordinate of \(u_k\) is nonzero
+this proves \(D\succeq W_k\). Taking traces on an arbitrary basis yields
+the upper bound \(\operatorname{tr}D=M\). This proves all three matching
+upper bounds.
+
+\subsection{Minimization over the whole
+family}\label{minimization-over-the-whole-family}
+
+Fix the last solution of (2)--(3), with parameter \(p_*\) and keep its
+\(v,t\) fixed. For \(0\le p\le1\) use \[
+Z=\sqrt{v+t^2-2dp},\quad X=\sqrt{1-v-2t^2+2dp}.
+\] They are positive. Take the no-axis experiment at \(X,t,Z\). The
+excess in (1), \[
+f(p)=\tfrac14(Xt+\sqrt3 Z+2XZ)+ph-v\sqrt{(1+p)/2},
+\] vanishes at \(p_*\). Its derivative also vanishes there. By
+stationarity on the sphere the derivative of \(4g\) at this point is
+\(-b\) times the derivative of \(w\), or \(2bd\). Now use (3). Finally
+\[
+4 f''(p)=\frac{v}{\sqrt2(1+p)^{3/2}}
+-d^2\left(\frac{t+2Z}{X^3}+\frac{\sqrt3+2X}{Z^3}+\frac4{XZ}\right)>0
+\] by bounding the positive term below by \(v/4\) and evaluating the
+other terms on the full interval. This proves (1).
+
+For \(p>1\) keep the no-axis experiment at \(p=1\). Use one unit of the
+original axis experiment per unit of the no-axis experiment and \(p-1\)
+units of the following variant. Its two wing columns are \((a,L,R)\) and
+\((a,R,L)\) with \(|R|=a\) and \(\Re R=-a^2/(2L)\). Then
+\(a^2+2L\Re R=0\). Complete these two orthonormal columns by a third
+column, assigned the axis label. The axis statistics are unchanged by
+row normalization. The scaled wing statistics of this variant are
+\((a^2,L^2,a^2)\) and \(aL\). Thus the diagonal condition still holds,
+and the achieved left side of the coherence inequality grows with slope
+\(aL>v/4\), while the right side has derivative at most \(v/4\). The
+case \(s=0\) is projective after splitting outcomes. This proves the
+claimed minimum.
+
+\subsection{Consequence for six-ray contact
+costs}\label{consequence-for-six-ray-contact-costs}
+
+For the six-label case \(p=0\) the simulation at
+\(V=0.82861900907045\ldots\) excludes a neighborhood of the entire
+determinant equality class. Suppose the actual contact rays \(P_i\) can
+be matched after a unitary to its rays \(P_i^0\) with \[
+1-\operatorname{tr}(P_iP_i^0)\le .01427
+\] for each \(i\). For costs \(A_i\succeq0\) annihilating the actual
+rays we have
+\(\operatorname{tr}(A_i P_i^0)\le .01427\operatorname{tr}A_i\). In the
+simulated basis distribution the expected contact loss at \(.79313\) is
+at most \[
+\tfrac12\sum_i\operatorname{tr} A_i
+\left(.01427V+\tfrac{1-V}3-\tfrac{1-.79313}3\right)<0
+\] unless all costs vanish. Here \(V\) denotes the exact first root.
+This is a contact exclusion, independent of the actual weights. In
+particular compactness and the determinant classification imply that any
+separating six-ray frame must have maximum triple determinant at least
+\(4/9+\epsilon\) for some absolute \(\epsilon>0\). Indeed a convergent
+subsequence approaching \(4/9\) would have a resolving limit in the
+equality class, with all weights positive, hence eventually lie in the
+excluded neighborhood.
+
+\subsection{Verification}\label{verification}
+
+Run \texttt{python3\ -IS\ check\_double.py}. The checker uses rational
+intervals and integer square roots. The variables in order are
+\(x,t,z,b,r,v,p,a,L,N\). Along with (2) and the equation for \(p\) it
+enforces \(3a^2=1-v\), \(L^2+2a^2=1\) and \(N^2=1+p\). Three rounded
+Newton steps select rational centers. In each closed box of radius
+\(10^{-30}\) the map \(u\mapsto u-BF(u)\) has derivative of maximum
+row-sum norm below \(1/2\) and moves the center by less than half the
+radius. Here \(F\) denotes the equation residuals and \(B\) is the exact
+inverse of the midpoint Jacobian of the box. The contraction theorem
+gives existence and uniqueness inside each box. All interval evaluations
+use the isolated roots. The algebra of the constructions and the
+reduction to these inequalities are mathematical arguments.
+
+\clearpage
+
+\section{Two circles with arbitrary phase
+distributions}\label{chapter-8}
+
+\textbf{Theorem.} Take any finite distributions \(p_{ji}\) on complex
+phases \(\xi_{ji}\), one distribution for each \(j=1,2\), such that
+\(\sum_i p_{ji}\xi_{ji}=0\) in each group. Let \(k_1,k_2\ge0\) sum to
+one. The qutrit measurement \[
+E_{ji}=p_{ji}[\sqrt{k_j}\,e_0+\xi_{ji}e_j],\qquad [u]=uu^*,
+\] is projectively simulable at visibility \[
+v=\frac{1+\sqrt5}{4}=0.80901699\ldots .
+\] Each group lies on a circle in a different projective line, with a
+shared coordinate. The group sizes, weights, phases and the two radii
+are unrestricted subject to the given equations. The statement also
+allows \(|\xi_{ji}|\le1\) if each block of \(E_{ji}/p_{ji}\) keeps
+diagonals \(k_j,1\) and uses \(\sqrt{k_j}\,\xi_{ji}\) as its lower-left
+entry. Indeed split a point of the disk into a mixture of phases and
+merge their classical labels afterwards.
+
+This gives a direct simulation for an unbounded family of measurements,
+including arbitrary three-plus-three phase triples. The
+\hyperref[chapter-7]{exact two-trine result} is sharper at equal radii
+and uniform trines.
+
+\subsection{A planar ingredient}\label{a-planar-ingredient}
+
+For one of the distributions suppress the group index. In the plane the
+effects \[
+p_i\begin{pmatrix}1&\bar\xi_i\\ \xi_i&1\end{pmatrix}
+\] are projectively simulable after multiplying the off-diagonal by
+\(W=\sqrt3/2\). Here is a proof to include the nonuniform case. Test
+arbitrary Hermitian scores \(S_i=\alpha_i I+u_i\cdot\sigma\) in Pauli
+coordinates. Subtract a common scalar from every score so the best
+labelled projective measurement scores zero. Testing a pair \(i,j\)
+along the direction of \(u_i-u_j\) gives \[
+\alpha_i+\alpha_j+|u_i-u_j|\le0
+\] also for repeated labels. Thus \(R_i=-\alpha_i\ge0\). The planar
+projections \(w_i\) of \(u_i\) have pair distances at most \(R_i+R_j\).
+There is a common point of the closed disks centered at \(w_i\) with
+radii \(2R_i/\sqrt3\). This is immediate if a radius vanishes. Otherwise
+minimize the maximum of distance divided by radius. At a positive
+minimum the directions to active centers surround the origin, since an
+open semicircle would allow a simultaneous decrease. By planar convexity
+at most three active directions suffice. Two make an angle of at least
+\(120\) degrees. If the minimized factor is \(l\), their squared
+distance is at least \(l^2(R_i^2+R_j^2+R_iR_j)\), so \(l\le2/\sqrt3\).
+
+Subtract the common point from each \(w_i\). This leaves the total score
+invariant by mean zero of the phases. Each individual weighted score is
+then nonpositive by \(W\,2R_i/\sqrt3=R_i\). Separation from the compact
+convex hull of labelled projective measurements proves the ingredient.
+
+\subsection{Constructing the three-dimensional
+bases}\label{constructing-the-three-dimensional-bases}
+
+Exchange groups so \(k=k_1\ge1/2\) and let \(r=k_2=1-k\). Use \[
+a=(1-v)/3,\quad X=\min(a(1+r),r/2),\quad Z=k-a(1+k).
+\]
+
+With probability \(k\), take a \textbf{single} group-two column,
+sampling its index \(i\) with probability \(p_{2i}\). With
+\(\xi=\xi_{2i}\) use \[
+u=(x,y\eta,z\xi),\qquad
+x^2=\frac{X+a(2k-1)}k,\quad
+y^2=\frac{a(1+r)-X}k,\quad z^2=\frac Zk,
+\] using nonnegative square roots. The phase \(\eta\) is independent and
+uniform on the three cube roots of unity. These squared entries sum to
+one. In the complementary plane run the planar simulation with the
+group-one phases, transporting its two columns by the isometry \[
+V=\begin{pmatrix} I_2-ww^*/(1+z)\\ -\xi w^*\end{pmatrix},
+\qquad w=(x,y\eta)^T .
+\] Indeed \(V^*V=I_2\) and \(V^*u=0\). The basis columns in this plane
+take group-one labels.
+
+With probability \(r\) interchange the groups, in the coordinate order
+center, group two, group one. Now use \(x'^2=X/r\), \(y'=0\) and
+\(z'^2=1-X/r\). Omit this event if \(r=0\).
+
+For clarity, in a single event before weighting by its probability, the
+single label's averaged matrix divided by its probability within the
+group has diagonal \((x^2,y^2,z^2)\) and center-to-own coherence of
+magnitude \(xz\) with phase as prescribed. The pair group's averaged
+matrix per label, again dividing by its within-group probability, has
+diagonal \((1-x^2,1-y^2,1-z^2)\). These terms come from \(VV^*=I-[u]\).
+To see the coherence, let \(B=I_2-ww^*/(1+z)\). The off-diagonal planar
+matrix transported by \(V\) contributes only the prescribed
+center-to-own coherence, with coefficient \[
+W B_{00}B_{11}
+=W\left(z+\frac{x^2y^2}{(1+z)^2}\right)\ge W z .
+\] The diagonal terms linear in \(\eta\) vanish, as does the conjugate
+coherence term involving \(\eta^2\). The terms coupling to the last row
+vanish by mean zero of \(\xi\). In the last diagonal the off-diagonal
+contribution also averages to zero. This proves the claimed averaging
+without requiring a second-moment condition on the input phases.
+
+\subsection{Matching probabilities and
+coherences}\label{matching-probabilities-and-coherences}
+
+For the first group the resulting diagonal, in the order center, own,
+other, is \[
+\left(k(1-x^2)+X,\ k(1-y^2)+r-X,\ k(1-z^2)\right)
+=(vk+a(1+k),\ v+a(1+k),\ a(1+k)).
+\] The second group's diagonal follows by subtracting from identity, or
+by the same calculation with roles exchanged. Thus all diagonals match
+the noisy effects \(vE_{ji}+a\operatorname{tr}(E_{ji})I\).
+
+It remains to check the two coherence bounds \[
+\begin{aligned}
+W\sqrt{k Z}+\sqrt{X(r-X)}&\ge v\sqrt{k},\\
+W\sqrt{r(r-X)}+\sqrt{(X+a(2k-1)) Z}&\ge v\sqrt r .
+\end{aligned}
+\] They hold on \(0\le r\le1/2\). Run
+\texttt{python3\ -IS\ check\_circles.py} for direct rational interval
+checks with integer square roots on 2,048 equal subintervals. The only
+possible endpoint equality is handled as follows. Where \(X=r/2\), the
+first inequality follows from \[
+\tfrac32(1-a)\sqrt{k}\le v+\sqrt{3Z/4}.
+\] Indeed \(v^2=3(1-2a)/4\) and \(1-2a-Z=(1-a)r\), so rationalizing and
+cancelling \(r\) gives this sufficient test. At \(r=0\) the original
+first inequality is equality. For interval evaluation \(X\) and
+\(r-X=\max(r/2,r-a(1+r))\) are both nondecreasing. All checks use the
+displayed lower bounds on the coherences.
+
+Finally we can reduce the two coherences independently by conjugating
+the entire randomly labelled basis by
+\(\operatorname{diag}(1,\epsilon_1,\epsilon_2)\) with independent random
+signs of suitable means. This keeps the diagonal statistics unchanged,
+and completes the simulation. \(\square\)
+
+\clearpage
+
+\section{A quantitative exclusion above the minimum
+determinant}\label{chapter-9}
+
+\textbf{Theorem.} Let \(\sum_{i=1}^6 a_i[u_i]=I_3\) be a resolution by
+unit rays of positive weights. If \[
+D_{ijk}=|\det(u_i,u_j,u_k)|^2\le M=89/200=.445
+\] for all triples, then after a common unitary transformation and a
+relabelling one can match the six rays with the \hyperref[chapter-5]{two
+trines at equality} so that each matched squared overlap exceeds
+\(1-.0093\). Thus any strict separating six-ray contact system at
+\(.79313\) or the Hesse visibility must have a triple with
+\(D_{ijk}>.445\). This last assertion follows by the
+\hyperref[chapter-7]{simulation near equality}, which permits a loss of
+\(.01427\) in each overlap.
+
+The argument first locates the two almost dependent triples, then
+tightens the weight estimates using their partition. All decimal
+constants in the proof stand for rationals. Run
+\texttt{python3\ -IS\ check\_stability.py} for the numerical
+comparisons.
+
+\subsection{Endpoint estimates}\label{endpoint-estimates}
+
+We use the projection and merging argument of \hyperref[chapter-5]{the
+maximum determinant proof}, now at several anchors. Write
+\(h=\max a_i\). There we proved \(h<.518\) under the present determinant
+cap, since the lower bounds increase with \(h\) and already exceed \(M\)
+at \(.518\). Every weight is therefore above \(3-5\cdot.518=.410\).
+
+Fix an anchor \(i\). There are five nonzero projections \(v_j\) in
+\(u_i^\perp\) for \(j\ne i\). Indeed four or fewer would give
+\(1\le6Mh^2\), impossible. The planar resolution polytope must have
+constraint rank four, or the minimum-mass endpoint would give a
+determinant at least \(3/(3-a_i)^2>M\). Thus the polytope is a segment.
+Randomly select its endpoints with probabilities giving the physical
+vector on average. Denote the endpoint by \(b\) with mass
+\(S_b=\sum b_j\), and put \(S=3-a_i\). Merge two coordinates \(j,k\)
+vanishing at opposite endpoints and let \(c\) be the merged physical
+vector. Define \[
+E=e_2(c)-1/M,\qquad e_2(c)=\sum_{l<m}c_lc_m.
+\]
+
+Change the endpoint law by multiplying probabilities by \(S_b/S\). Under
+this law put \(q=b/S_b\) and let \(Q\) be its merged version. Their
+expectations are the physical vectors divided by \(S\), before and after
+merging respectively. Also \(\mathbb E(1/S_b)=1/S\). Cauchy--Binet at
+the endpoint gives \(\sum_{l<m}q_lq_mD_{ilm}=1/S_b^2\) and merging
+preserves \(e_2(q)\). Since \(2e_2(Q)=1-\|Q\|^2\), we obtain \[
+\frac{2E}{S^2}
+=\mathbb E\|Q-c/S\|^2
++\frac{2}M\operatorname{Var}(1/S_b)
++\frac{2}M\sum_{l<m}\mathbb E(q_lq_m)(M-D_{ilm}).            \tag{1}
+\] In particular \(E\ge0\).
+
+Suppose all weights are between \(B\) and \(H\) and \(E\le E_*\). Set \[
+p_0=\frac{B-\sqrt{2E_*}/2}{2H},\qquad
+\rho=\max\left(\frac{2E_*}{B^2},
+\frac{\sqrt{2E_*}}{B}\sqrt{\frac{1-p_0}{p_0}}\right).
+\] We will use positive \(p_0\) and \(\rho<1\). Every pair \(l,m\) other
+than the merged pair satisfies \[
+S^2\mathbb E(q_lq_m)\ge (1-\rho)a_la_m.
+\] For two unmerged coordinates this follows by bounding the absolute
+covariance by \(2E_*/S^2\). If \(l\) belongs to the merged pair, it is
+positive at exactly one endpoint, of new probability \(P\). On that
+endpoint it equals the merged coordinate. By Cauchy--Schwarz applied to
+that coordinate and the endpoint indicator, \[
+a_l\le 2HP+\sqrt{2E_*P(1-P)}\le2HP+\sqrt{2E_*}/2.
+\] Thus \(P\ge p_0\). On that same endpoint
+\(Sq_m\ge a_m-\sqrt{2E_*(1-P)/P}\) by the two-point variance formula.
+Multiplying by \(a_l\) proves the assertion.
+
+On the other hand Cauchy--Binet at the physical vector gives exactly \[
+\sum_{\{l,m\}\ne\{j,k\}}a_la_m(M-D_{ilm})=ME+a_ja_kD_{ijk}.
+\] The sum runs over unordered pairs excluding the anchor. By (1) its
+left side is at most \(ME/(1-\rho)\). Consequently, with
+\(\eta=ME_*/(B^2(1-\rho))\), \[
+D_{ijk}\le\eta\rho,\qquad D_{ilm}\ge M-\eta\quad(\{l,m\}\ne\{j,k\}).       \tag{2}
+\]
+
+\subsection{The missing triples partition the
+labels}\label{the-missing-triples-partition-the-labels}
+
+Put \(E_0=9/4-1/M<.00281\). At a heaviest anchor the merged vector has
+three coordinates bounded by \(h\) and sum \(3-h\). Thus
+\(E\le9h(1-h)-1/M\le E_0\). In fact each of the three unmerged
+coordinates is at least \(h-E_0/(3-5h)\). Moving mass from the merged
+coordinate to fill the three up to \(h\) increases \(e_2\) by at least
+\(3-5h\) per unit, since the donor remains at least \(3-4h\) throughout.
+
+Take each of these three labels as another anchor. The same maximization
+gives \[
+E\le 9h(1-h)-1/M+3h(h-a_i)\le E_0(1+3h/(3-5h))<.0135 .
+\] Apply (2) to all four anchors with \(B=.410,H=.518,E_*=.0135\). We
+have \(\rho<.591\), \(\eta<.088\), \(\eta\rho<.053\). Each anchor
+belongs to one triple of determinant below \(.053\) and every other
+incident triple has determinant above \(M-.088\). Two distinct small
+triples cannot meet at any label. Otherwise Cauchy--Binet at that label
+gives \(1\le h^2(8M+2\cdot.053)<1\). Since the four anchors require at
+least two triples, these form a partition into triples \(A,B'\) with a
+heaviest label in \(A\). All three labels of \(B'\) are among the four
+anchors.
+
+\subsection{Improving the bounds}\label{improving-the-bounds}
+
+For a set of labels \(G\) abbreviate \(s_G=\sum_{i\in G}a_i\) and write
+\(e_2(G)\) for the second elementary sum of their weights. At each
+anchor in \(B'\) the merged pair consists of the other two labels of
+\(B'\). Therefore averaging \(E\) over those three anchors gives \[
+0\le e_2(A)+\tfrac23s_A s_{B'}-1/M
+\le E_0-u-u^2/3,\qquad u=s_{B'}-3/2.
+\] At the heaviest anchor, with \(v=h-1/2\), the corresponding estimate
+is \[
+0\le e_2(B')+(s_A-h)s_{B'}-1/M
+\le E_0+u/2-2u^2/3-(3/2+u)v.
+\] The first bound gives \(u\le E_0\). For \(u<0\) use \(v\ge-u/3\) in
+the second to get \(u\ge-E_0\). The second bound also gives
+\(v\le E_0\), using \(u/2-2u^2/3\le (1/2+u)E_0\) on this range. With
+\(q_*=.00282\) both triple masses are in \([1.5-q_*,1.5+q_*]\) and all
+individual weights in \([b_*,h_*]=[.5-3q_*,.5+q_*]\), by subtracting the
+two other weights in the same triple.
+
+Use (2) again with \(B=.485,H=.503\). At the heaviest anchor
+\(E<.00282\). At some anchor of \(B'\) the average estimate gives
+\(E<.00564\). These bounds give \[
+D_A<.0012,\qquad D_{B'}<.0037 .
+\] Write \(a_J=\prod_{i\in J}a_i\). The total weighted shortfall over
+triples meeting both groups is bounded by \[
+\begin{aligned}
+\sum_{J\ \mathrm{mixed}}a_J(M-D_J)
+&=M(e_2(A)s_{B'}+e_2(B')s_A)-1+a_A D_A+a_{B'}D_{B'}\\
+&\le ME_0+h_*^3(.0012+.0037)<.00188 .
+\end{aligned}
+\] Here we used Cauchy--Binet for all six vectors and
+\(e_2(G)\le s_G^2/3\), giving an upper bound \(s_A s_{B'}\le9/4\) on the
+mixed mass.
+
+\subsection{Recovering the
+coordinates}\label{recovering-the-coordinates}
+
+Let \(S_G=\sum_{i\in G} a_i[u_i]\) for the two groups. Their sum is
+identity. The smallest eigenvalue of each is below \(l=.00097\). Indeed
+the determinant is at most \(h_*^3\cdot.0037\) and the largest and
+second eigenvalues are at least \(.49,.24\), respectively, by the trace
+and the upper bound one. This first bounds the smallest by
+\(l_0=h_*^3\cdot.0037/(.49\cdot.24)\). The complementary operator then
+shows that the largest is at least \(1-l_0\) and the second is at least
+\(.5-q_*-l_0\). Dividing the determinant by these improved bounds gives
+the claim.
+
+Use the common eigenbasis with coordinate zero the middle eigenvalue,
+coordinate one the largest eigenvalue of \(S_A\), coordinate two that of
+\(S_{B'}\). For \(u_i\) in either group write \(c_i,d_i,f_i\) for its
+squared magnitudes on the middle, its own large coordinate, and the
+other large coordinate respectively. Thus \(f_i\le l/b_*<.002\).
+
+Let \(G\) be the opposite group. By the pair projection identity from
+the determinant proof, \[
+u_i^*S_Gu_i=s_G(1-M(3-a_i))+M\sum_{j\in G}a_j^2
++\sum_{j\in G}\sum_{k\notin\{i,j\}}a_ja_k(M-D_{ijk}).
+\] The final term lies between zero and twice the mixed shortfall
+divided by \(b_*\). The middle sum of squares is between \(s_G^2/3\) and
+\(s_G^2/3+3(h_*-b_*)^2/4\) by the interval variance bound. The resulting
+expectation is between \(.1577\) and \(.1762\). The middle eigenvalue of
+\(S_G\) lies within \(q_*+l\) of \(1/2\). Consequently \[
+.307<c_i<.356,\qquad .642<d_i<.693.
+\] Indeed for the lower bound on \(c_i\) subtract at most \(l+.002\)
+from \(.1577\) before dividing by \(.5+q_*+l\). For the upper bound
+divide \(.1762\) by \(.5-q_*-l\).
+
+Rephase each column so its central coordinate is positive. Within each
+triple the own-coordinate phases \(\zeta_i\) satisfy
+\(\sum a_i\sqrt{c_i d_i}\zeta_i=0\) by diagonality. The three
+coefficients are between \(.226\) and \(.241\), using \(d_i=1-c_i-f_i\).
+The cosine of each pairwise phase difference is therefore between
+\(-.561\) and \(-.431\) by the law of cosines. In detail the cosine
+\((z^2-x^2-y^2)/(2xy)\) is increasing in \(z\) and decreasing in \(x,y\)
+on this range of lengths. Align one phase in each group to one. The
+other two have opposite imaginary signs, each of magnitude between
+\(.827\) and \(.903\). Hence their squared distances to the
+corresponding cube roots are at most \(.069^2+.040^2<.0064\).
+
+The two main magnitudes differ from \(1/\sqrt3,\sqrt{2/3}\) by less than
+\(.024,.017\) respectively. By separating radial and angular errors, the
+squared vector distance to the matched trine column is less than \[
+.024^2+.017^2+.0064+.002<.0093.
+\] The squared distance to its complex line can only be smaller. This
+proves the theorem.
+
+\clearpage
+
+\section{A sharp polar score for balanced six-contact
+frames}\label{chapter-10}
+
+For unit qutrit vectors \(u_i\) with \(\sum_{i=1}^6[u_i]=2I\), some
+triple with Gram matrix \(G\) satisfies \[
+(\operatorname{tr}\sqrt G)^2\ge T=7.98481705003444075637\ldots .
+\] Here \(T\) is the unique root in \((7.9848,7.9849)\) of \[
+\left((T-3)^2/4-3+5/9\right)^2=16T/9 .
+\] Existence and uniqueness follow by endpoint substitution and positive
+derivative of the difference. The bound is best possible, and only the
+two trines of \hyperref[chapter-5]{max-volume.md} attain it, up to
+unitary transformations, vector phases and permutations.
+
+For context, assigning the polar basis of the selected triple to its
+matched contacts gives a sum of squared amplitudes at least \(T/3\), by
+Cauchy--Schwarz on the diagonal of \(\sqrt G\). Thus a basis suffices
+for the Hesse cost test when \(A_i=I-[u_i]\), even with visibility
+\((T-3)/6=0.83080284167\ldots\). The sharpness claim concerns the stated
+trace of the square root, without optimizing over basis assignments.
+General complementary costs remain outside this result.
+
+\subsection{From the polar score to angle
+bounds}\label{from-the-polar-score-to-angle-bounds}
+
+Use \(x_{ij},S,R,T_{ijk},B_{ijk}\) from the
+\hyperref[chapter-4]{balanced sign argument}, writing \(T\) without
+indices for the root. Put \(D=\det G\),
+\(w=(\operatorname{tr}\sqrt G)^2\), \(B=(T-3)^2/4-3\). The eigenvalues
+of \(G\) sum to three and their pairwise products sum to \(3-S\).
+Squaring the sum of their pairwise geometric means gives \[
+(w-3)^2/4=3-S+2\sqrt{w D}.
+\] Suppose every triple has \(w\le T\). For each triple it follows that
+\[
+D\le (B+S)^2/(4T).
+\] Indeed, the difference \((v-3)^2/4-3+S-2\sqrt{vD}\) is convex on
+\([3,\infty)\), nonpositive at 3 and vanishes at \(w\). When \(w=3\),
+\(D=0\) directly.
+
+As before complementary triples have identical \(S\) and opposite \(R\).
+Therefore \[
+1-S+2|R|\le (B+S)^2/(4T).
+\] Since the right side is increasing and equals \(4/9\) at \(5/9\), we
+have \(S\ge5/9\). The ten complementary pairs have total \(S\) equal to
+six, hence each \(S\le1\). On this range \[
+\frac{(B+S)^2}{4T}=\frac49+(S-5/9)\frac{2B+S+5/9}{4T}
+\le \frac49+\frac14(S-5/9).
+\] The final coefficient bound is immediate from the isolating interval.
+Thus \[
+2|R|\le\tfrac54(S-5/9).
+\] Summing on a fixed edge as in
+\hyperref[chapter-4]{balanced-volume.md} and using the other six
+complementary pairs gives \[
+\tfrac19\le x_{ij}\le\tfrac13,\qquad
+|R|\le\tfrac58(m-1/9)
+\] where \(m\) is the least edge value of the triangle.
+
+\subsection{The four-face test}\label{the-four-face-test}
+
+For \(x,y,z\) the three edge values of a triangle, \[
+\frac{|R|}{|B_{ijk}|}\le
+\frac{5(m-1/9)}{8m^{3/2}}\le\frac{5}{4\sqrt3}<1 .
+\] The function in the middle increases on \([1/9,1/3]\). Also \[
+\frac{\sqrt x}{9}\le |T_{ijk}|\le\frac{\sqrt x}{3}.
+\] For the lower bound write \(h=m-1/9\). The estimate \[
+x(yz-1/81)\ge (1/9+h)h(2/9+h)\ge 25h^2/64\ge R^2
+\] uses a quadratic with negative discriminant after factoring \(h\) in
+the second inequality. That inequality is strict for \(h>0\). Thus
+equality in the lower bound forces \(y=z=1/9\) and \(R=0\). Equality in
+the upper bound forces \(y=z=1/3\) and \(R=0\).
+
+Each argument of \(B_{ijk}\) differs from
+\((\pi/2)\operatorname{sign} T_{ijk}\) by at most
+\(\phi=\arcsin(5/(4\sqrt3))\). On any four vertices the sum of the six
+edge values is one plus the edge value on the remaining two vertices, by
+counting row sums. It is at most \(4/3\), so some edge has value at most
+\(2/9\). Both triangles containing that edge within the four vertices
+have argument errors at most \(\psi=\arcsin(15/(16\sqrt2))\), by
+substitution of \(m=2/9\) in the increasing bound. Since
+\(\sin^2\phi+\sin^2\psi<1\), their four total absolute errors are at
+most \(2\phi+2\psi<\pi\).
+
+The four-face sign identity and Pfaffian contradiction of
+\hyperref[chapter-4]{balanced-volume.md} now show that some edge has
+unequal sign counts among its four triangles. Their signed imaginary
+parts sum to zero. The two magnitude bounds force one term at the upper
+endpoint and three terms at the lower endpoint. Hence for that edge
+\(ij\) and its exceptional third vertex \(k\), we have
+\(x_{ik}=x_{jk}=1/3\) and \(x_{il}=x_{jl}=1/9\) for all other \(l\). The
+row sum forces \(x_{ij}=1/3\). Thus \(S_{ijk}=1\) with \(R_{ijk}=0\),
+and the other nine complementary pairs have \(S=5/9\), forcing \(R=0\)
+there too. All determinants are at most \(4/9\).
+
+By the \hyperref[chapter-5]{maximum determinant equality proof}, this
+forces the two trines. They attain \(w=T\) on each mixed triple by the
+eigenvalue formula, since \(S=5/9\) and \(D=4/9\) and the convex
+equation is negative at 3. The two remaining triples are dependent and
+have \(w\le6\) by Cauchy--Schwarz. This proves both the bound and the
+characterization.
+
+\clearpage
+
+\section{A uniform polar estimate for arbitrary weights on six
+rays}\label{chapter-11}
+
+\textbf{Theorem.} Suppose \(\sum_{i=1}^n a_i [u_i]=I_3\) for unit qutrit
+columns, \(a_i>0\), \(n\le6\). There is a triple whose Gram matrix \(G\)
+satisfies \[
+(\operatorname{tr}\sqrt G)^2>1989/250=7.956 .
+\] Thus the matched polar basis of some such triple has sum of squared
+amplitudes greater than \(2.652\), by Cauchy--Schwarz on the diagonal of
+\(\sqrt G\). This suffices for the contact test with costs
+\(A_i=I-[u_i]\) at visibility \(.826\). The \hyperref[chapter-10]{sharp
+balanced estimate} is slightly stronger for equal weights.
+
+This bound applies to equal-strength isotropic scores. It does not
+settle the test for general complementary costs.
+
+\subsection{A secant using the real triple
+product}\label{a-secant-using-the-real-triple-product}
+
+Suppose every triple has score at most \(T=1989/250\). Write
+\(x_{jk}=|u_j^*u_k|^2\), \(B_{ijk}=(u_i^*u_j)(u_j^*u_k)(u_k^*u_i)\),
+\(R_{ijk}=\Re B_{ijk}\), \(S=x_{ij}+x_{jk}+x_{ki}\) and
+\(D=1-S+2R_{ijk}=\det G\). The \hyperref[chapter-10]{polar identity}
+gives \[
+D\le g(S)=\frac{(b+S)^2}{4T},\qquad b=(T-3)^2/4-3 .
+\] We will use \[
+D\le C+\lambda R_{ijk},\qquad
+C=200651473/463750000,\qquad \lambda=142/371 .                         \tag{1}
+\] To verify this let \(m=1-T/9\), \(p=m(1-T)/4\) and let \(z_-<0<z_+\)
+solve \(z^2-mz+p=0\). They satisfy \(-1/2<z_-<0<z_+<1\) and
+\(0<3z_-^2<3z_+^2<3\). Substitution gives \[
+g(3z_\pm^2)=1-3z_\pm^2+2z_\pm^3=C+\lambda z_\pm^3.
+\] For example the two eigenvalues \(1+2z\) and \(1-z\) (the latter
+twice) give \(\sqrt{1+2z}+2\sqrt{1-z}=\sqrt T\) at both roots. The
+second equality follows by reducing the cubic modulo \(z^2-mz+p\).
+
+Indeed \((1-\lambda/2)D\le C+\lambda(S-1)/2\) is the secant bound on the
+convex function \(g\) between these two arguments. Smaller \(S\) is
+impossible since \(D\ge1-S-2(S/3)^{3/2}\) by the arithmetic-geometric
+mean inequality. This strictly decreasing lower bound meets the
+increasing \(g\) at \(3z_-^2\). For larger \(S\) the upper bound
+\(D\le1-S+2(S/3)^{3/2}\) is nonincreasing up to \(S=3\) and it meets the
+secant at \(3z_+^2\). This proves (1).
+
+\subsection{Pair consequences}\label{pair-consequences}
+
+Merge any coincident directions, then pad with zero weights to six
+labels if needed, using duplicates of the remaining rays. The polar
+hypothesis persists since dependent triples have score at most six. Put
+\[
+L=1-2C,\quad U=C+\lambda L,\quad
+K(a)=1-3L-U(3a-3/2).
+\] For distinct labels \(j,k\) multiply (1) by \(a_l\) and sum on
+\(l\notin\{j,k\}\). The determinant sum is \(1-x_{jk}\) by projecting
+onto the perpendicular line, also valid for parallel rays. The sum of
+real triple products is \((1-a_j-a_k)x_{jk}\) by the resolution.
+Rearrangement gives \[
+x_{jk}\ge\frac{1-C(3-a_j-a_k)}{1+\lambda(1-a_j-a_k)}
+\ge L+U(a_j+a_k-1).                                        \tag{2}
+\] The second bound is the tangent at \(a_j+a_k=1\) of a convex function
+of that sum, whose denominator stays positive on \([0,2]\).
+
+Keep the nonnegative slack \[
+r_{ijk}=C+\lambda R_{ijk}-D_{ijk}.
+\] Indeed, the first inequality in (2) loses exactly
+\(\sum_{l\ne j,k} a_l r_{jkl}/(1+\lambda(1-a_j-a_k))\).
+
+\subsection{Counting triples away from the lightest
+label}\label{counting-triples-away-from-the-lightest-label}
+
+Fix a heaviest label \(i\) and a different lightest label \(o\). Set
+\(h=a_i\), \(\ell=a_o\), \(c=1-h\), \(z=(3-h-\ell)/4\). Write \(e_k\)
+for the elementary symmetric polynomial of degree \(k\). The five
+weights \(b\) excluding \(o\) satisfy \[
+\begin{aligned}
+0&\le\sum_{\{j,k,l\}\not\ni o}a_ja_ka_l r_{jkl}\\
+&= C e_3(b)-1+\ell+
+\frac{\lambda}{6}\left(3-3\sum a_j^2+2\sum a_j^3
+-3\ell\left((1-\ell)^2-\sum_{j\ne o}a_j^2 x_{oj}\right)\right).
+\end{aligned}
+\] In the last line the unrestricted sums include all six labels. The
+determinant terms sum to \(1-\ell\) by Cauchy--Binet at \(I-\ell[u_o]\).
+For the product terms, expand the trace of the cube of the resolution
+and remove repeated slots, using \(\sum_k a_k x_{jk}=1\). Finally, the
+triples incident to \(o\) use the identity \[
+2\sum_{j<k,\ j,k\ne o} a_j a_k R_{ojk}
+=(1-\ell)^2-\sum_{j\ne o}a_j^2 x_{oj}.
+\] This follows by taking the squared norm of
+\(\sum_{j\ne o}a_j[u_j]u_o=(1-\ell)u_o\).
+
+Replace \(\sum_{j\ne o}a_j^2 x_{oj}\) by its upper bound \(h(1-\ell)\).
+For the remaining terms, replacing the four weights other than
+\(h,\ell\) by their mean \(z\) increases the bound. Indeed averaging two
+of these four, say \(p,q\) with sum \(s\), adds \[
+\tfrac14(p-q)^2\left(C(3-\ell-s)+\lambda(1-s)\right)\ge0 .
+\] Here \(h\ge s/2\) and the remaining two are at least \(\ell\), so
+\(s\le2(1-\ell)\). Thus \(3-\ell-s\ge1\) and \(C>\lambda\). This proves
+the claimed maximization, e.g.~by taking a maximizer on the compact set
+of four weights in \([\ell,h]\) of fixed sum. We have proved \[
+0\le J=C(4z^3+6hz^2)-1+\ell
++\frac{\lambda}{6}\left(3-3(\ell^2+h^2+4z^2)
++2(\ell^3+h^3+4z^3)-3\ell(1-\ell)(1-\ell-h)\right).            \tag{3}
+\]
+
+Now exclude the heaviest label instead, calling the five weights \(a'\)
+and the five slots ordinary. On these slots define the quadratic forms
+\[
+\mathcal Q(v)=\sum_{j<k} v_j v_k (C+\lambda R_{ijk}),
+\qquad \mathcal R(v)=\sum_{j<k} v_j v_k r_{ijk}.
+\] Projection off the anchor \(u_i\) gives a planar resolution, so
+Cauchy--Binet and the same squared-norm calculation give \[
+0\le\mathcal R(a')=\mathcal Q(a')-1=
+C e_2(a')-1+\frac{\lambda}{2}\left(c^2-\sum_{j\ne i}a_j^2 x_{ij}\right).
+\] We have \(e_2(a')\le6z^2+4z\ell\) and \[
+\sum_{j\ne i}a_j^2 x_{ij}\ge \ell c+4z(z-\ell)(L+U(h+z-1)).
+\] The latter follows by writing \(a_j^2=\ell a_j+a_j(a_j-\ell)\) and
+applying Jensen at \(z\) to the convex function
+\(a(a-\ell)\max(0,L+U(h+a-1))\) on \(a\ge\ell\). It is a product of
+nonnegative nondecreasing convex functions. Therefore \[
+\mathcal R(a')\le E=C(6z^2+4z\ell)-1+
+\frac{\lambda}{2}\left(c(c-\ell)-4z(z-\ell)(L+U(h+z-1))\right).          \tag{4}
+\]
+
+\subsection{The scalar comparison}\label{the-scalar-comparison}
+
+For \(0\le\ell\le1/2\le h\le1\) with \(5\ell+h\le3\le\ell+5h\), the
+condition \(J\ge0\) implies \(\ell\ge3/8\). Thus all weights are
+positive and no coincidences or padding were needed. Put \[
+y=\max(\ell,3-4h-\ell),\qquad
+F(a)=C+\lambda(1-\ell/a)(L+U(a+h-1))
+-\frac{\lambda(1-\ell)}{2a}K(a).
+\] Here \(y\) bounds the second smallest weight from below. Under the
+same conditions, \[
+F(\ell)>0,\qquad
+(1-3\lambda/8)E<\ell y \sqrt{F(\ell)F(y)}.                  \tag{5}
+\] These scalar assertions are verified by running
+\texttt{python3\ -IS\ check\_polar.py} in this directory. The checker
+bisects rational rectangles in \((\ell,h)\), verifying 2,508 leaves at
+depth at most 20. It bounds \(J,E\) above by ordinary interval
+endpoints, also using convexity of \(c(c-\ell)\) in \(c\) and
+monotonicity of \(\ell(1-\ell)\). Once \(\ell\ge3/8\) the factor
+\(L+U(h+z-1)\) is positive.
+
+For clarity, the lower bounds for the right side of (5) use the
+following monotonicities. First \(F(\ell)\) increases in \(\ell\), since
+\(K(\ell)/\ell\) is positive decreasing up to \(1/2\). For \(a\ge\ell\),
+the expression \(F(a)\) is nondecreasing in \(h\). After replacing \(h\)
+by its lower endpoint, \(F(a)\) is still increasing in \(a\ge3/8\), even
+below \(\ell\). Indeed its derivative divided by \(\lambda\) is \[
+U+\frac{\ell(L+U(h-1))+(1-\ell)(1-3L+3U/2)/2}{a^2}>0
+\] since \(L-U/2>-1/8\) and \(1-3L+3U/2>1\). Thus for \(F(y)\) one can
+lower \(h\), then lower \(y\), then take the lesser endpoint in \(\ell\)
+by affinity. The checker compares squares with \(\max(0,E)\).
+
+\subsection{A fluctuation in the projected
+resolution}\label{a-fluctuation-in-the-projected-resolution}
+
+Choose nonzero real \(d\) on the ordinary slots, extended by \(d_i=0\),
+with \(\sum d_j=0\) and the compression of \(Y=\sum d_j[u_j]\) to
+\(u_i^\perp\) equal to \(\mu I_2\). These impose at most four real
+homogeneous equations on five unknowns. Scale \(d\) so the maximum and
+minimum of \(d_j/a_j\) have product \(-1\). Thus \(-d_jd_k\le a_j a_k\),
+and \[
+-\mathcal R(d)\le\mathcal R(a').
+\] Since \(\operatorname{tr}Y=0\), its flag entry is \(-2\mu\). Using
+\(X=(x_{jk})\) including the unit diagonal gives \[
+\|Yu_i\|^2=\tfrac12\operatorname{tr}Y^2+\mu^2
+=\tfrac12 d^\top Xd+\mu^2.
+\] Another bound is \(\|Yu_i\|^2\le\sum_j d_j^2 x_{ij}/a_j\) since the
+matrix with columns \(\sqrt{a_j}u_j\) is a coisometry.
+
+Write \(\Theta=1+\lambda(1-2\ell)\). We claim \[
+d^\top Xd\le\sum_j\frac{K(a_j)}{a_j}d_j^2+
+\frac{6h}{\Theta}\mathcal R(d).                               \tag{6}
+\] Indeed, using \(\sum_k a_k x_{jk}=1\), \[
+\sum_j d_j^2/a_j-d^\top Xd
+=\sum_{j<k}a_ja_k x_{jk}(d_j/a_j-d_k/a_k)^2.
+\] Insert the tangent in (2). Its contribution is \[
+\sum_j \frac{d_j^2}{a_j}
+\left(3L+U(3a_j+\sum_k a_k^2-3)\right)
+\ge\sum_j(1-K(a_j)) d_j^2/a_j
+\] by \(\sum d_j=0\) and \(\sum a_k^2\ge3/2\). The remaining nonnegative
+excess in each \(x_{jk}\) is at least
+\(\sum_{l\ne j,k}a_l r_{jkl}/\Theta\). Keep only terms from triples
+containing \(i\). For each ordinary pair \(j,k\), the three edges of
+this triple contribute at least \[
+\frac{h r_{ijk}}{\Theta}\left(
+a_ja_k(d_j/a_j-d_k/a_k)^2+
+\frac{a_k}{a_j}d_j^2+\frac{a_j}{a_k}d_k^2\right)
+\ge-\frac{6h r_{ijk}}{\Theta}d_jd_k .
+\] This proves (6).
+
+The determinant of the planar compression of \(Y\) gives
+\(\mathcal Q(d)-\mathcal R(d)=\mu^2\) by Cauchy--Binet with signed
+weights. Combining the coisometry bound with weight \(\ell\) and the
+trace formula with weight \(1-\ell\), then using (6) and (2), yields \[
+\begin{aligned}
+2\mathcal R(d)+2\mu^2
+&=-C\|d\|^2+\lambda\left(\|Yu_i\|^2-\sum_j d_j^2 x_{ij}\right)\\
+&\le\lambda(1-\ell)\mu^2-\sum_j F(a_j)d_j^2+
+\frac{3\lambda(1-\ell)h}{\Theta}\mathcal R(d).
+\end{aligned}
+\] The coefficient \(A=1-3\lambda(1-\ell)h/(2\Theta)\) satisfies
+\(0<A\le1-3\lambda/8\), since \(h\ge1/2\) and \((1-\ell)/\Theta\ge1/2\).
+Therefore \[
+2(1-3\lambda/8)E\ge-2 A\mathcal R(d)\ge\sum_j F(a_j)d_j^2.
+\] Take the two indices attaining the extreme ratios
+\(d_j/a_j,d_k/a_k\). They satisfy \(-d_jd_k=a_j a_k\). Since \(F\)
+increases on \(a\ge\ell\), their terms alone are at least
+\(2\ell y\sqrt{F(\ell)F(y)}\) by the arithmetic-geometric mean
+inequality. This contradicts (5), proving the theorem.
+
+\clearpage
+
+\section{A sharp determinant test with three different angular
+budgets}\label{chapter-12}
+
+Let \(u_1,u_2,u_3\) be unit qutrit columns and \[
+0<d_1\le d_2\le d_3\le 1/3,\qquad
+\theta_i=\arcsin\sqrt{d_i},\qquad D=|\det(u_1,u_2,u_3)|^2.
+\] We seek an orthonormal basis \(e_i\) with \(|e_i^*u_i|^2\ge1-d_i\)
+for each \(i\). Use the pair conditions \[
+|u_i^*u_j|^2\le\sin^2(\theta_i+\theta_j)\quad(i\ne j).        \tag{1}
+\]
+
+\textbf{Theorem.} Conditions (1) are necessary. Given (1), the sharp
+sufficient lower bound on \(D\) alone is \[
+D\ge (1-d_3)\cos^2(\theta_1+\theta_2).                       \tag{2}
+\] With no pair conditions supplied, the sharp sufficient lower bound on
+\(D\) alone is \(\cos^2(\theta_1+\theta_2)\).
+
+In the \hyperref[chapter-1]{six-contact test} use the budgets
+\(d_i=\alpha\operatorname{tr}(A_i)/\lambda_{\max}(A_i)\), after sorting.
+Zero costs win by constant assignment. These budgets lie in
+\([\alpha,2\alpha]\). Since \(A_i u_i=0\), a basis as above gives
+\(e_i^* A_i e_i\le\alpha\operatorname{tr}(A_i)\) separately. The same
+test applies to any triple among arbitrarily many contacts. In
+particular at \(V=.79313\) the uniform budget \(d=\alpha\) yields
+thresholds \[
+\begin{aligned}
+\sin^2(2\theta)&=4d(1-d)=.25680657\ldots,\\
+(1-d)\cos^2(2\theta)&=(1-d)(1-2d)^2=.69194527\ldots,\\
+\cos^2(2\theta)&=(1-2d)^2=.74319342\ldots .
+\end{aligned}
+\] Thus in a strictly separating frame every triple with determinant at
+least the middle threshold has exactly one squared overlap above the
+first threshold. The two other overlaps are strictly below \(d\),
+because \(D\le (1-|u_i^*u_j|^2)(1-|u_i^*u_k|^2)\) by projection off
+\(u_i\). This is an exclusion, not a proof of the six-outcome
+conjecture.
+
+\subsection{Pairs}\label{pairs}
+
+If a basis satisfies the three budgets, then
+\(|e_j^*u_i|\le\sin\theta_i\) for \(i\ne j\), while
+\(|e_j^*u_j|\ge\cos\theta_j\). By projecting both columns on the line
+\(e_j\) and its orthogonal complement, Cauchy--Schwarz gives \[
+|u_i^*u_j|\le ab+\sqrt{(1-a^2)(1-b^2)},\qquad
+a=|e_j^*u_i|,\quad b=|e_j^*u_j|.
+\] The right side increases strictly in \(a\) and decreases strictly in
+\(b\) for \(0\le a<b\le1\). This proves (1). Conversely for a pair
+satisfying (1), rephase to make the inner product nonnegative and rotate
+the two vectors apart in their real plane until orthogonal. The required
+rotations have sum \(\arcsin |u_i^*u_j|\le\theta_i+\theta_j\), so each
+can be kept within its own budget. For strict (1) both can be made
+strict.
+
+\subsection{The first contact of the weighted polar
+problem}\label{the-first-contact-of-the-weighted-polar-problem}
+
+Write \(t_i=\sqrt{1-d_i}\). Let \(G\) be the Gram matrix of the three
+columns, \(G_s=(1-s)I+sG\) for \(0\le s\le1\) and let
+\(X_s=\sqrt{G_s}\), with columns \(v_i\). We may take \(G\) positive
+definite by (2). For \(s<1\) all pair conditions are strict. Also \[
+\det G_s>D\quad (s<1)
+\] unless \(G=I\), an immediate case. This follows by concavity of log
+determinant and Hadamard's inequality.
+
+For \(p_i\ge0\) summing to one, put \[
+f_s(p)=\|X_s\operatorname{diag}(p)\|_*-\sum_i p_i t_i,
+\] where the trace norm equals the maximum over unitary columns \(e_i\)
+of \(\sum_i p_i\Re(e_i^*v_i)\) before subtracting the last term. Thus
+\(f_0>0\), and \(f_s\) is strictly positive on the boundary of the
+simplex for \(s<1\) by the pair argument. At an interior \(p\), the
+unique maximizing unitary \(U\) is the polar factor. The derivatives of
+\(f_s\) are \(\Re(U^* X_s)_{ii}-t_i\), by differentiating the maximum
+with a unique maximizer.
+
+If any \(f_s\) is negative somewhere, continuity gives \(s_0<1\) with
+minimum zero, attained at an interior \(p\). At this minimizer the
+derivatives agree and their weighted sum is zero, so they vanish.
+Consequently \[
+B=U^*X_{s_0},\quad B_{ii}=t_i,\quad B\operatorname{diag}(p)\succ0 .
+\] Here the positive definite polar product makes the diagonal real. We
+will contradict the strict inequality \(\det G_{s_0}>D\).
+
+For completeness, if \(f_1\ge0\) everywhere, a desired basis exists even
+when its minimum is attained on the boundary. Minimize
+\(f_1(p)-\epsilon\sum_i\log p_i\) in the simplex interior for
+\(\epsilon>0\). The polar factor at the minimizer satisfies \[
+\Re(U^*X_1)_{ii}-t_i=f_1(p)-3\epsilon+\epsilon/p_i\ge-3\epsilon.
+\] Take a convergent subsequence of unitaries as
+\(\epsilon\downarrow0\), and transfer back to the original columns by a
+unitary since their Gram matrices agree.
+
+\subsection{A reversible three-state
+matrix}\label{a-reversible-three-state-matrix}
+
+At the hypothetical interior minimizer define \[
+q_{ii}=0,\qquad q_{ij}=|B_{ji}|^2/d_i\quad(i\ne j),\qquad
+z_{ij}=\sqrt{q_{ij}q_{ji}} .
+\] Then \(q\) is row stochastic since \(B\) has unit columns.
+Hermiticity of \(B\operatorname{diag}(p)\) gives detailed balance with
+positive weights \(p_i^2d_i\). Thus the symmetric matrix \(Z=(z_{ij})\)
+is diagonally similar to \(q\). Write \(x,y,z\) for its three upper
+off-diagonal entries and \(r=xyz\).
+
+Its eigenvalue one gives \(x^2+y^2+z^2+2r=1\) by expansion of
+\(\det(I-Z)\). For every pair, Cauchy--Schwarz gives \[
+1-z_{ij}\ge \sqrt{(1-q_{ij})(1-q_{ji})}.
+\] Multiplying the three inequalities gives \((1-x)(1-y)(1-z)\ge r\),
+since each row of \(q\) has just two off-diagonal entries summing to
+one. Hence \[
+(x+y+z-1)^2\ge2r.
+\] Indeed the difference is \(2((1-x)(1-y)(1-z)-r)\). Also
+\(x+y+z\ge1\), since it bounds the largest row sum of \(Z\). We conclude
+that \[
+x+y+z\ge1+\sqrt{2r}.                                         \tag{3}
+\]
+
+Put \(w_i=\sqrt{d_i}/t_i\), so \(0<w_1\le w_2\le w_3\le1/\sqrt2\).
+Expand the positive determinant of \(B\). Each transposition uses
+\(B_{ij}B_{ji}=\sqrt{d_i d_j}z_{ij}\) by Hermiticity of the polar
+product. The cycle products each have modulus \(\sqrt{d_1d_2d_3 r}\) by
+detailed balance. Thus \[
+\begin{aligned}
+\frac{\det B}{t_1t_2t_3}
+&\le1-\sum_{i<j} w_i w_j z_{ij}+2w_1w_2w_3\sqrt r\\
+&\le1-w_1w_2(x+y+z-\sqrt{2r})
+\le1-w_1w_2 .
+\end{aligned}
+\] The last step is (3). Therefore
+\(\det G_{s_0}=(\det B)^2\le (1-d_3)\cos^2(\theta_1+\theta_2)\), the
+required contradiction.
+
+\subsection{Sharpness}\label{sharpness}
+
+In the standard basis \(f_1,f_2,f_3\), take \[
+u_1=t_1 f_1+\sqrt{d_1} f_2,\qquad
+u_2=\sqrt{d_2} f_1+t_2 f_2,\qquad
+u_3=\sqrt{d_3+\delta} f_1+\sqrt{1-d_3-\delta} f_3
+\] for arbitrarily small \(\delta>0\). The first pair saturates (1), and
+the other two satisfy it strictly for small \(\delta\). Any feasible
+orthonormal pair must span the first two coordinates. Indeed equality in
+the pair proof gives \(|e_2^*u_1|=\sin\theta_1\),
+\(|e_2^*u_2|=\cos\theta_2\), and the two projections to \(e_2^\perp\)
+are parallel. Thus \(e_2\) is in the plane of \(u_1,u_2\) and \(e_1\)
+lies along the projection of \(u_1\) perpendicular to \(e_2\). The
+remaining column then violates its budget. The determinant tends to (2)
+from below.
+
+Finally \(D\le1-|u_i^*u_j|^2\) for every pair, so
+\(D\ge\cos^2(\theta_1+\theta_2)\) forces (1) and (2) together. Sharpness
+with no pair data follows by taking a pair just violating its condition
+and a perpendicular third column.
+
+\clearpage
+
+\section{The sharp determinant threshold for arbitrary costs on a qutrit
+triple}\label{chapter-13}
+
+Let \(u_1,u_2,u_3\) be unit qutrit vectors, \(A_i\succeq0\) with
+\(A_i u_i=0\), and \(D=|\det(u_1,u_2,u_3)|^2\). No resolution, common
+price or spectral condition is required. Write \([x]=xx^*\).
+
+Fix \(.06895\le\alpha\le.06896\) and \(V=1-3\alpha\). This includes the
+Hesse visibility and \(.79313\). Put \(Q=\alpha/2\) and
+\(P=\sqrt{1-\alpha}\). Define \(r_*\) as the unique root in
+\((.551,.552)\) of \[
+(3+r_*)Q+\left(P+\frac{\alpha}{V}\right)\sqrt{1-r_*^2}=1.
+\] The endpoint signs follow by substitution and squaring, and the left
+side is strictly decreasing there. The exact threshold is \[
+D_*=1-r_*^2 .
+\]
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Visibility & \(D_*\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((1+4\cos(\pi/9))/6\) & \(0.69605358739517\ldots\) \\
+\(0.79313\) & \(0.69605594332778\ldots\) \\
+\end{longtable}
+
+\textbf{Theorem.} If \(D\ge D_*\), some orthonormal basis \(e_j\) and
+labels \(i(j)\in\{1,2,3\}\), allowing repeats, satisfy \[
+\sum_{j=1}^3 \left(e_j^* A_{i(j)} e_j-\alpha\operatorname{tr}A_{i(j)}\right)\le0.       \tag{1}
+\] This determinant threshold is sharp for a single triple, even
+allowing repeats. Thus every triple of a strictly separating frame at
+the Hesse visibility must have \(D<D_*\). The sharp examples for the
+local test do not by themselves resolve the identity.
+
+\subsection{Reducing to one pair}\label{reducing-to-one-pair}
+
+Write \(r=\max_{i<j}|u_i^*u_j|\), \(d=\sqrt{1-r^2}\). If
+\(r^2\le4\alpha(1-\alpha)\) then the \hyperref[chapter-12]{three-angle
+test} with budgets \(\alpha\) applies because
+\(D_* > .695 > (1-\alpha)(1-2\alpha)^2\). Thus we can assume \[
+4\alpha(1-\alpha)<r^2\le1-D_* .
+\] Choose coordinates and phases so that \(u_1,u_2\) attain the largest
+overlap, with \[
+u_1=\sqrt{(1+r)/2}\,x+\sqrt{(1-r)/2}\,y,\qquad
+u_2=\sqrt{(1+r)/2}\,x-\sqrt{(1-r)/2}\,y
+\] for orthonormal \(x,y\). Let \(f\) be the perpendicular unit vector.
+Set \[
+t=1-|f^*u_3|^2=1-D/d^2,\qquad q=\frac{\alpha-t}{2-4t}.
+\] Then \(0\le t\le\alpha\), since \(D\ge D_*>(1-\alpha)(1-2\alpha)^2\)
+and \(d^2<(1-2\alpha)^2\). We have \(0\le q\le Q\).
+
+\subsection{The basis mixture}\label{the-basis-mixture}
+
+Take \(p=\sqrt{1-2q}\). With probability \(1-u\), where \[
+u=\frac{2(\alpha-q)}{1-\alpha-2q}\in[0,1],
+\] use the following basis labelled \(1,2,3\), with a uniform random
+sign \(\eta\). \[
+(x+py)/\sqrt2+\eta\sqrt q\, f,\qquad
+(x-py)/\sqrt2-\eta\sqrt q\, f,\qquad
+\sqrt{2q}\,y-\eta p f .
+\] With probability \(u\) use the same basis formula at \(q=0\), giving
+the last column to label 1 or 2 with equal probabilities. This second
+experiment permits a larger squared error inside the plane when the
+complementary cost is concentrated in that plane.
+
+For label 3, conditional on its occurrence, the mean projector is
+\(2q[y]+(1-2q)[f]\). Its compression to \(u_3^\perp\) is bounded above
+by \((2q+(1-4q)t)I=\alpha I\), using \([y]\preceq I-[f]\). Hence this
+label has nonpositive expected shifted loss.
+
+For each of labels 1 and 2, the expected number of occurrences is
+\(1+u/2\). Compress the sum of its projectors to its contact complement
+and take expectation. In the planar perpendicular and flag coordinates
+the matrix is diagonal by sign averaging. Its flag entry is \[
+(1-u)q+u/2=\alpha(1+u/2).
+\] Its planar entry is \[
+(1-u)\frac{1-q-qr-pd}{2}+u\frac{1-d}{2}
+\] by projection onto the planar perpendicular. To bound this by
+\(\alpha(1+u/2)\), substitution and clearing the positive denominator of
+\(u\) give the equivalent condition \[
+F(q,r)=V((3+r)q-1)+W(q)\sqrt{1-r^2}\ge0,
+\qquad W(q)=V\sqrt{1-2q}+2(\alpha-q).                        \tag{2}
+\]
+
+\subsection{The scalar inequality}\label{the-scalar-inequality}
+
+Since \(t=(\alpha-2q)/(1-4q)\), define \[
+d_0(q)=\sqrt{\frac{D_*(1-4q)}{1-\alpha-2q}},\qquad
+r_0(q)=\sqrt{1-d_0(q)^2}.
+\] Then \(d\ge d_0\), so \(r\le r_0\). Here \(d_0\) decreases and
+\(r_0\) increases, with \(r_0(Q)=r_*\). At the other endpoint
+\(d_0(0)^2=D_* /(1-\alpha)<.75\). Thus throughout the interval \[
+.5<r_0<.552,\qquad .83<d_0<.87,\qquad W>.832 .
+\] Also \(r>.5\). On this range \(F\) decreases in its second argument
+since \(Vq-Wr/\sqrt{1-r^2}<0\). We have \[
+-d_0'=\frac{d_0(1-2\alpha)}{(1-4q)(1-\alpha-2q)}>.765,\quad
+r_0'=-d_0d_0'/r_0<1.79 .
+\] For the second comparison use \(.87^2\cdot.87/(.5\cdot.86^2)<1.79\).
+Therefore \[
+\frac{d}{dq}F(q,r_0(q))
+=V(3+r_0+q r_0')-(V/p+2)d_0+W d_0'
+<.794(3.552+.035\cdot1.79)-2.793\cdot.83-.832\cdot.765<0 .
+\] It follows that \(F(q,r)\ge F(Q,r_*)=0\). This proves (2). All three
+mean shifted losses are nonpositive, proving (1).
+
+\subsection{Sharpness}\label{sharpness-1}
+
+Keep the first two rays as above, put \(u_3=f\), and let \(r>r_*\)
+approach \(r_*\). The determinant is \(1-r^2\). Write \(\Pi=[x]+[y]\)
+and take \[
+A_i=\Pi-[u_i]+b[f]\quad(i=1,2),\qquad A_3=c[y],
+\qquad b=d/V-1+\delta,\quad c=(1+r-d/P)/2-b .
+\] Take \(\delta>0\) sufficiently small depending on \(r\). We may
+assume \(.05<b<.054\), \(.28<c<.30\), \(.551<r<.552\), by the defining
+bounds on \(r_*,\alpha\) and continuity. These are valid complementary
+costs.
+
+First consider an assignment with all three labels. Let \(X,Y\) be the
+sums of squared amplitudes on \(x,y\) of the two columns labelled 1 and
+2. Each lies in \([0,1]\). By Cauchy--Schwarz their total cost including
+the third column is at least \[
+2b+c+((1-r)/2-b)X+((1+r)/2-b-c)Y-d\sqrt{XY}.
+\] This convex expression has derivative zero in \(Y\) and negative
+derivative in \(X\) at \((1,P^2)\). It is therefore minimized there on
+the square. After subtracting \(\alpha(2+2b+c)\) the minimum is \[
+1-(5+r)Q-Pd-\alpha b=-F(Q,r)/V-\alpha\delta .
+\] This is positive for sufficiently small \(\delta\) by strict decrease
+of \(F(Q,r)\) at and above \(r_*\).
+
+With only labels 1 and 2 and both present, the minimum unshifted cost is
+\(\operatorname{tr}A_1+\lambda_{\min}(A_2-A_1)=1+b-d\), interchanging
+the labels if necessary. The shifted loss is \(V\delta>0\).
+
+For a pair of labels \(i,3\) with \(i\in\{1,2\}\), the spectrum of
+\(A_i-A_3\) lies in \((-.12,.85)\). The flag eigenvalue is \(b\), and
+the planar polynomial \[
+z^2-(1-c)z-c(1-r)/2
+\] is positive at both endpoints and negative at zero. Thus with one
+copy of \(i\) and two of 3 the unshifted cost exceeds
+\(c-.12>\alpha(1+b+2c)\). With two copies of \(i\) and one of 3 the cost
+exceeds \(1+b-.85>\alpha(2+2b+c)\). Finally a constant label has shifted
+loss \(V\operatorname{tr} A_i>0\). These cases exhaust the assignments
+and prove sharpness.
+
+\clearpage
+
+\section{A simultaneous angular bound for six rays}\label{chapter-14}
+
+\textbf{Theorem.} Suppose \(u_i\) are unit qutrit columns and
+\(\sum_{i=1}^n a_i[u_i]=I_3\) for positive \(a_i\), \(n\le6\). Write
+\([u]=uu^*\). There are three distinct labels \(i_1,i_2,i_3\) and an
+orthonormal basis \(e_1,e_2,e_3\) such that \[
+|e_j^*u_{i_j}|^2\ge .865\quad(1\le j\le3).
+\]
+
+\textbf{Consequences for the six-outcome test.} Consider positive
+semidefinite costs \(A_i\) with \(A_i u_i=0\). In the
+\hyperref[chapter-1]{contact test} at the Hesse visibility, a strict
+separator must have at least one label satisfying \[
+\lambda_{\max}(A_i)>.51075\operatorname{tr}A_i .
+\] Otherwise the displayed basis pays at most
+\(.135\cdot.51075\operatorname{tr}A_{i_j}\) at each of its labels, less
+than or equal to the allowed noise term even at visibility \(.79313\).
+For isotropic costs \(A_i=c_i(I-[u_i])\) this proves the test at
+visibility \(.7975\) for \textbf{arbitrary nonnegative prices} \(c_i\).
+The \hyperref[chapter-11]{polar estimate} gives a higher visibility for
+equal prices. These results leave arbitrary spectra unresolved.
+
+All decimals used as bounds in the proof stand for rationals.
+
+\subsection{A local estimate}\label{a-local-estimate}
+
+Call a triple successful if it admits the three simultaneous overlaps in
+the theorem. Let \(D\) be its squared determinant, and \(X\) the largest
+of the three squared pairwise overlaps. For an unsuccessful triple, \[
+\begin{aligned}
+X\le .42&\ \Longrightarrow\ D<.434,\\
+X\le .45&\ \Longrightarrow\ D<4/9 .
+\end{aligned}\tag{1}
+\]
+
+To prove this put \(d=.135\), \(w=\sqrt{d/(1-d)}\). We only need the
+case \(D>0\), \(X\le.45<4d(1-d)\). Use the
+\hyperref[chapter-12]{three-angle argument} with all three budgets
+\(d\). For precision, its first-contact argument up to the introduction
+of the reversible matrix uses only positive definiteness and the strict
+pair inequalities. Since the desired basis does not exist, at a
+contracted Gram matrix \((1-s)I+sG\) for \(0<s<1\) we obtain unit
+columns forming a matrix \(B\) such that \(B^*B=(1-s)I+sG\),
+\(B_{ii}=\sqrt{1-d}\), and \(B\) times a positive diagonal matrix is
+positive definite Hermitian.
+
+Use \(q_{ij}=|B_{ji}|^2/d\) off the diagonal, with zero diagonal. This
+is row stochastic. The symmetric matrix \(Z\) with entries
+\(z_{ij}=\sqrt{q_{ij}q_{ji}}\) is similar to \(q\). Write its three
+upper off-diagonal entries \(x,y,z\) with \(x\) largest. Its spectral
+radius one and the row-sum bound give \(x\ge1/2\). As in the three-angle
+proof, \[
+x^2+y^2+z^2+2xyz=1,\quad
+\sqrt D <\det B\le (1-d)^{3/2}(1-w^2 H),
+\quad H=x+y+z-2w\sqrt{xyz}.
+\] For the pair \(i,j\) realizing \(x\) the two terms in \((B^*B)_{ij}\)
+involving the diagonal entries are aligned, by the Hermitian condition.
+The remaining term has absolute value
+\(d\sqrt{(1-q_{ij})(1-q_{ji})}\le d(1-x)\). Thus \[
+\sqrt X\ge 2\sqrt{d(1-d)x}-d(1-x).
+\] The right side increases in \(x\), so \(X\le.42\) implies \(x<.927\)
+and \(X\le.45\) implies \(x<.98\).
+
+Set \(t=\sqrt{yz}\). The determinant relation gives \[
+H=x+\sqrt{1-x^2+2(1-x)t^2}-2w\sqrt{x}\,t,\qquad
+t^2\le(1-x)/2 .
+\] For \(1/2\le x\le.62\) the unrestricted minimum on \(t\ge0\) is \[
+x+\sqrt{(1+x)(1-x-2w^2 x)}.
+\] This follows by differentiation, and the concave function displayed
+is greater than \(1.169\) at both endpoints. For \(.62\le x<1\) the
+minimum over the stated range of \(t\) is at its upper endpoint. Indeed
+the derivative there is nonpositive by \(1-x\le 4w^2x\), and the
+expression is convex in \(t\). Hence \[
+H\ge x+\sqrt{2(1-x)}(1-w\sqrt x).
+\] This function is concave on \([.62,1)\), with second derivative
+\(-(1-w/x^{3/2})/(2(1-x))^{3/2}\). Its values at \(.62,.927,.98\) exceed
+\(1.22,1.163,1.101\) respectively. All endpoint comparisons follow by
+squaring positive quantities. Using \(H\ge1.163\) or \(H\ge1.101\) in
+the determinant bound gives (1).
+
+\subsection{The overlap graph}\label{the-overlap-graph}
+
+Suppose no triple succeeds. Pad to six unit columns with zero weights if
+necessary. To do so repeat existing columns, so no successful triple is
+introduced. Indeed two copies of a unit column cannot each have squared
+overlap above \(1/2\) with different basis columns. Index the columns so
+\(a_1\ge\cdots\ge a_6\), hence \(\sum a_i=3\). Write \[
+x_{ij}=|u_i^* u_j|^2,\qquad D_{ijk}=|\det(u_i,u_j,u_k)|^2,
+\qquad B=.58,\quad G=.434.
+\] Put an edge between \(i,j\) exactly when \(x_{ij}>.42\). By the
+\hyperref[chapter-5]{maximum determinant theorem} and (1), there is even
+an edge with \(x_{ij}>.45\). Every triple without an edge has
+\(D_{ijk}<G\) by (1). Every triple containing an edge has
+\(D_{ijk}\le B\) by projection off one endpoint.
+
+For an index \(i\) let \(N_i\) be its neighbors and \(R_i\) all indices
+other than \(i\) and its neighbors. The following three inequalities are
+necessary, with \(c_{jk}=B\) on edges, \(G\) otherwise. All subset sums
+are unordered. \[
+\begin{aligned}
+a_i+(1-B)\sum_{j\in N_i}a_j &\le1,\\
+B\sum_{j\in N_i} a_j+\sum_{\{j,k\}\subseteq R_i}c_{jk}a_ja_k &\ge1,\\
+B\sum_{\{i,j\}\text{ edge}} a_i a_j+
+G\sum_{\{i,j,k\}\text{ without edges}}a_i a_j a_k&\ge1 .
+\end{aligned}                                                    \tag{2}
+\] The first follows from \(\sum_j a_j x_{ij}=1\). For the others use \[
+\sum_k a_k D_{ijk}=1-x_{ij},\quad
+\sum_{j<k}a_j a_k D_{ijk}=1,\quad
+\sum_{i<j<k}a_i a_j a_k D_{ijk}=1 .
+\] These are projection onto the line perpendicular to the pair and
+Cauchy--Binet in dimensions two and three. The first is also true for
+parallel rays. In the middle identity, cover all triples with a neighbor
+of \(i\) by the pair sums for its incident edges, allowing overcounting.
+In the last identity cover all triples containing any edge by the
+corresponding pair sums. This gives (2).
+
+\subsection{At most one edge by exact
+subdivision}\label{at-most-one-edge-by-exact-subdivision}
+
+The supplied integer checker proves (2) inconsistent for every labelled
+graph with at least two edges. Here is the full verification procedure.
+The nonnegative sorted weight vectors summing to three form the simplex
+with six vertices \[
+(3/j,\ldots,3/j,0,\ldots,0)\qquad(1\le j\le6)
+\] having \(j\) nonzero coordinates. Indeed the barycentric coefficients
+are \(j(a_j-a_{j+1})/3\) with \(a_7=0\).
+
+For each of the \(2^{15}-16\) graphs use this initial simplex. Discard a
+simplex when some inequality in (2) is strictly violated throughout,
+using the following sufficient tests.
+
+\begin{itemize}
+\tightlist
+\item
+  For a linear inequality test each vertex.
+\item
+  For a quadratic one test every pair of vertices with repetition,
+  replacing each monomial by the average over the two assignments of
+  vertices to its factors. A linear term is averaged at the two points.
+\item
+  For the last inequality test every triple of vertices with repetition.
+  Use all six permutations of the three arguments for cubic monomials,
+  and average quadratic terms over the six ordered pairs of argument
+  positions.
+\end{itemize}
+
+In each case taking the average over independent vertex draws with the
+barycentric probabilities yields the value at the specified point. Thus
+strict violation at all tested tuples implies strict violation at every
+point. If no test discards the simplex, bisect a longest edge and
+recurse on both halves. Every midpoint is checked for exact
+divisibility.
+
+Run the following in this directory.
+
+\begin{verbatim}
+g++ -std=c++17 -O3 -ftrapv check_angles6.cpp -o check_angles6
+./check_angles6
+\end{verbatim}
+
+There are 66,530 terminal simplices and maximum depth 20. The common
+coordinate denominator is \(M=20\cdot 2^{16}\), and the coefficient
+denominator is \(N=1000\). Quadratic expressions scaled by \(2NM^2\) fit
+signed 64-bit arithmetic, since normalized coordinates sum to three and
+all coefficients are at most one. Even a bound of \(60NM^2\) suffices.
+Cubic expressions scaled by \(6NM^3\) use signed 128-bit arithmetic,
+with products of two coordinates computed in 64 bits. All terms together
+are below \(300NM^3\).
+
+\subsection{The single edge}\label{the-single-edge}
+
+Call its endpoints \(i,j\) and put \(s=a_i+a_j\). Here \(1-x_{ij}<.55\).
+Projecting away each endpoint in turn, as in the middle line of (2), and
+averaging gives \[
+1\le .55\,s/2+G\,\tfrac38(3-s)^2.
+\] This uses the elementary symmetric sum bound on the four remaining
+weights. Each weight is at most one. The right side is convex and less
+than one at \(.818\) and \(2\), so \(s<.818\).
+
+Consider one of the four other anchors \(k\) of weight \(a\). Project
+every other column to \(u_k^\perp\). The projected outer products have a
+nonnegative combination equal to \(I_2\), of total coefficient mass
+\(3-a\). A mass-minimizing combination at an extreme point has at most
+four positive terms by the dimension of Hermitian matrices of size two.
+Such a minimizer exists by intersecting with the given finite mass
+bound, and zero projections may be discarded. Write
+\(T=\max(G,D_{ijk})\le .55\). In the Cauchy--Binet expansion at these
+new weights every pair determinant is at most \(G\) except possibly the
+single pair \(i,j\).
+
+Pad to four coefficients with zeros and let \(z\) be the sum of the two
+coefficients in the exceptional pair, or any two if that pair is absent.
+If the total mass is \(S\), the determinant identity gives \[
+1\le T z^2/4+G z(S-z)+G(S-z)^2/4
+\le \frac{G(3-a)^2}{4}\left(1+\frac1{3-T/G}\right).
+\] The second step maximizes a concave quadratic. The final bound
+decreases in \(a\) and increases in \(T\). Direct substitution makes it
+strictly less than one at the four pairs \[
+(a,T)=(.522,.434),\ (.583,.55),\ (.569,.526),\ (.554,.499).
+\]
+
+Thus every outside weight is below \(.583\). At most two are at least
+\(.522\), since three such anchors would give
+\(\sum_k a_k D_{ijk}\ge3\cdot.522\cdot.434>.55\). The two largest
+outside weights then sum to more than \(3-.818-2\cdot.522=1.138\). The
+larger exceeds \(.569\) and the other exceeds \(.554\). Their
+contribution to the pair sum is more than \[
+.569\cdot.526+.554\cdot.499>.55,
+\] the final contradiction. This proves the theorem.
+
+\clearpage
+
+\section{A coherent extension of the tetrahedron and
+flag}\label{chapter-15}
+
+This construction extends an extremal example from the
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/6201338c990395a531565d8432e5dacf987e242b/research/hesse-n22/workspace/try/qutrit-flagged-jung/Result.md}{reducible
+theorem}, using its tilted pairs with new correlated complex phases. No
+interval atlas is required. Write \([x]=xx^*\), with no normalization.
+
+\subsection{Statement}\label{statement}
+
+Let \(u_i\) (\(1\le i\le4\)) be unit qubit vectors with
+\(|u_i^*u_j|=r=1/\sqrt3\) on distinct indices, so \(\sum_i [u_i]=2I_2\).
+The last identity follows by computing the trace and squared trace norm
+of the sum. Let \(f\) be the perpendicular qutrit flag, \(F=[f]\). Use
+coordinates \(\mathbb C^2\oplus\mathbb C f\).
+
+Within each group \(i\) there may be several labels \(a\), with
+probabilities \(p_{ia}>0\), \(\sum_a p_{ia}=1\), and complex numbers
+\(z_{ia}\). Write \(z_i=\sum_a p_{ia}z_{ia}\). Assume \[
+\sum_i z_i u_i=0,\qquad
+\epsilon=\tfrac12\sum_{ia}p_{ia}|z_{ia}|^2\le1.
+\] This gives a qutrit POVM \[
+E_{ia}=\tfrac{p_{ia}}2[u_i+\overline{z_{ia}}f],\qquad
+E_f=(1-\epsilon)F.
+\] The last label may be split arbitrarily. Splitting a label uses
+classical randomness after a measurement.
+
+Use the constants \[
+d=\sqrt{1-r^2},\quad k=3+r,\quad L=2k-4/3,\quad
+q=\frac{L-\sqrt{L^2-4k^2/3}}{2k^2},\quad
+p=\sqrt{1-2q},\quad W=1-3q.
+\] Then \(W=pd+qr=0.79845220447136\ldots\). Define \[
+s=\frac{3W}{2\sqrt q\,p(3+\sqrt3)},\qquad t=s(3+\sqrt3)/3.
+\] The following results hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  With exactly one label in each group, all these POVMs are
+  projective-simulable at \(W\) when \(\epsilon\le .0719\). This
+  universal bound on the family is sharp. The case \(\epsilon=0\)
+  attains it.
+\item
+  With one label in each group the \textbf{complementary cost test} at
+  \(W\) holds through \(\epsilon\le .2877\). This is an exclusion of
+  separating contact systems, a weaker conclusion for an individual
+  POVM. Precisely, for arbitrary costs \(A_j\succeq0\) with
+  \(A_j E_j=0\) on nonzero effects, some labelled basis \(R_b\) has \[
+  \sum_b \big(\operatorname{tr}(A_{j_b}R_b)-q\operatorname{tr} A_{j_b}\big)\le0 .
+  \]
+\item
+  More generally, set \[
+  C=\max_{i\ne j,\,a,b}
+  \left(s^2(1+r)+t^2\left(\frac1{p_{ia}}+\frac1{p_{jb}}-2\right)\right).
+  \] Simulation holds if \(8\epsilon C\le1\), and the cost test holds if
+  \(2\epsilon C\le1\). In particular, if one group splits equally into
+  two labels and the rest remain single, the respective sufficient
+  deficits are \(.0279\) and \(.1116\). This gives a six-ray family.
+  When only the flag splits the unsplit thresholds in 1 and 2 apply.
+\end{enumerate}
+
+Merging labels preserves the simulation. For the cost conclusion
+concerning splits of the flag, use any one positive flag label. Whenever
+\(\epsilon>0\) is in the above ranges the POVM with separate flag has no
+nontrivial common invariant subspace. Indeed the four nonorthogonal
+tetrahedral directions span the plane, and the graph joining pairs of
+nonorthogonal full rays is connected. To see the latter, rays with
+nonzero \(z_{ia}\) join the flag and all remaining rays have nonzero
+overlap with these. A common reducing subspace for rank-one projectors
+must contain each ray or be perpendicular to it.
+
+\subsection{Tilted pair experiment}\label{tilted-pair-experiment}
+
+For \(i\ne j\) set \(D_{ij}=u_j^*u_i/r\) and \(v=D_{ij}u_j\). Then
+\(u_i^*v=r\) and \[
+x=(u_i+v)/\sqrt{2+2r},\qquad y=(u_i-v)/\sqrt{2-2r}
+\] are orthonormal. Choose one unordered pair uniformly, in either fixed
+order. Choose \(a,b\) independently within those groups. For a random
+phase \(\eta\) use the orthonormal basis \[
+(x+py)/\sqrt2+\sqrt q\,\overline\eta f,\qquad
+(x-py)/\sqrt2-\sqrt q\,\overline\eta f,\qquad
+\sqrt{2q}\,y-p\overline\eta f,
+\] assigning labels \(ia,jb,f\) respectively. Let
+\(o_{ij}=(x+py)/\sqrt2\). For the reverse order the second planar column
+equals \(D_{ij}o_{ji}\), so the effective cross-block multiplier at the
+second label is \(-D_{ij}\eta\).
+
+By squaring and \(1-kq=pd>0\) we obtain \[
+o_{ij}=A u_i+B D_{ij}u_j,\qquad
+A=\tfrac12((1+r)^{-1/2}+p(1-r)^{-1/2}),\quad
+B=\tfrac12((1+r)^{-1/2}-p(1-r)^{-1/2}),\qquad
+A+rB=p .
+\] Indeed \((A+rB)^2=(1-q+qr+pd)/2=p^2\). The tetrahedral relation gives
+\(\sum_{j\ne i} D_{ij}u_j=\sqrt3 u_i\). Thus \[
+\sum_{j\ne i}o_{ij}=3p u_i,\qquad
+\tfrac13\sum_{j\ne i}[o_{ij}]=W[u_i]+q I_2.
+\] For the second identity the averaged projector has \(u_i\) as
+eigenvector of eigenvalue \(p^2\), and trace \(1-q\).
+
+Use parameter \(\lambda=2\) for simulation and \(\lambda=1\) for the
+cost test. Prescribe \[
+\mathbb E[\eta\mid ia,jb]=
+\lambda\left[
+s(z_i-\overline{D_{ij}}z_j)
++t\big(z_{ia}-z_i-\overline{D_{ij}}(z_{jb}-z_j)\big)
+\right].
+\] The reverse-order prescription agrees with the effective multiplier
+above. Any prescribed mean in the closed unit disk is realized by a
+mixture of two opposite phases. In fact the conclusions hold whenever
+all the displayed means have modulus at most one.
+
+Using \(\sum_i z_i u_i=0\) and
+\(\sum_{j\ne i}\overline{D_{ij}}z_j=-\sqrt3 z_i\) gives \[
+\sum_{j\ne i}o_{ij}(z_i-\overline{D_{ij}}z_j)
+=[(3+\sqrt3)A+(1+\sqrt3)B]z_i u_i
+=(3+\sqrt3)p z_i u_i .
+\] The \(z_{jb}-z_j\) terms average to zero independently. Consequently,
+conditional on occurrence of \(ia\), the expected column projector is \[
+T_{ia}=qI_3+W[u_i]+\tfrac{\lambda W}{2}
+\big(z_{ia}u_i f^*+\overline{z_{ia}} f u_i^*\big).
+\] The unconditional probability of occurrence is \(p_{ia}/2\). Summing
+gives the flag effect \(T_f=q I_3+W F\) by completeness, since the total
+cross block vanishes.
+
+For \(\lambda=2\), relabel the flag as \(ia\) with probability
+\(p_{ia}|z_{ia}|^2/2\), retaining it with probability \(1-\epsilon\).
+This adds precisely the missing \(|z_{ia}|^2\) term and gives
+\(W E_j+q\operatorname{tr}(E_j)I_3\) on every label. For \(\lambda=1\),
+keep the flag. On the orthogonal complement of
+\(u_i+\overline{z_{ia}}f\), the compression of \(T_{ia}-q I_3\) vanishes
+because its quadratic form there is
+\(W(|u_i^*h|^2+\Re(z_{ia}h^*u_i f^*h))=0\). The flag compression also
+vanishes. The mean shifted loss is zero, proving the test.
+
+\subsection{Bounds for the phases}\label{bounds-for-the-phases}
+
+On arrays of complex numbers use the norm
+\(\|z\|^2=\sum_{ia}p_{ia}|z_{ia}|^2=2\epsilon\). The subspace constant
+in each group and the four subspaces of within-group deviations are
+mutually orthogonal. On the first subspace the balance condition
+restricts the four means to \(\ker U\), \(U=(u_1,\ldots,u_4)\). Its
+orthogonal projector is \(I-U^*U/2\). Therefore the squared norm of the
+functional \(z_i-\overline{D_{ij}}z_j\) there is
+\(2-\|u_i-D_{ij}u_j\|^2/2=1+r\). The squared norm of an individual
+deviation functional is \(1/p_{ia}-1\), by projecting the evaluation
+vector off the constants. Thus the squared modulus of every prescribed
+phase mean is at most \(\lambda^2 C\,2\epsilon\). For the numerical
+cutoffs one may use \[
+.06718259<q<.06718260,\quad
+.57735026<r<.57735027,\quad
+s<1.04954,\quad t<1.65549,
+\] by rational squaring.
+
+\subsection{Sharpness at zero deficit}\label{sharpness-at-zero-deficit}
+
+For completeness the following is the upper-bound argument of the cited
+reducible theorem. Let the four ordinary scores be \([u_i]+bI_3+gF\),
+with \(b=-4/5\), \(2g=1-r+d/p\), and let the flag score vanish. Write
+\(T=2(1-2q)+2qg\). The score of any assigned basis is at most \(T+2b\).
+
+With zero or one ordinary label occurrence the bound follows from
+\(\max(0,1+b)<T+2b\). With two occurrences of the same ordinary label
+use \(1+g<T\). For two distinct ordinary labels use the coordinates
+\(x,y\) of their pair and let \(a,c\) denote half the total squared
+projections of the assigned columns onto \(x,y\) respectively. They are
+at most \(1/2\). By Cauchy--Schwarz their total score before adding
+\(2b\) is at most \[
+(1+r)a+(1-r)c+2d\sqrt{ac}+2g(1-a-c).
+\] The concave expression equals \(T\) at \((1/2,1/2-q)\), with positive
+derivative in \(a\) and zero derivative in \(c\) there. For three
+ordinary occurrences extend their labels to a set of three distinct
+ordinary labels. The mean \(m\) of their three unit Bloch vectors has
+distance \(2\sqrt2/3\) from each. Thus
+\(((1+2\sqrt2/3)I_2+m\cdot\sigma)/2\) majorizes each of their planar
+projectors. Summing the score gives at most \(1+2\sqrt2/3+g+3b<T+2b\).
+The strict scalar inequalities follow already from \(.649<g<.651\) and
+\(1.817<T<1.819\).
+
+The noisy tetrahedron and flag at visibility \(w\) have score
+\(2(w+(1-w)/3)+2g(1-w)/3+2b\), strictly increasing and equal to the
+support bound at \(w=W\). This proves sharpness.
+
+\clearpage
+
+\section{Four selected labels can be insufficient for six qutrit
+contacts}\label{chapter-16}
+
+\textbf{Proposition.} There is an irreducible extreme six-ray qutrit
+POVM, all weights in \([.49,.51]\), with the following property at
+\(v_H\). For \textbf{each} set of at most four labels, there exist
+complementary costs for which \textbf{every} basis using just those
+labels has strictly positive shifted loss, even with repetitions
+allowed.
+
+A proof of the six-outcome conjecture cannot rely on choosing four
+labels before learning the costs. The costs depend on the chosen subset.
+In fact the measurement below passes the six-label test, as shown at the
+end. Write \(a=(1-v_H)/3<.069\). The bound follows from the triple-angle
+identity, since \(t=3+6(.793)\) has \(t(t-6)^2<24\) and \(t>6\).
+
+\subsection{An obstruction with a split
+flag}\label{an-obstruction-with-a-split-flag}
+
+Start with four tetrahedral rays in a complex plane, and the
+perpendicular flag ray twice. Use weights \(1/2\) throughout. A
+tetrahedral system consists of one pole and the three vectors \[
+\sqrt{2/3}\,e_1+\sqrt{1/3}\,\omega^j e_2,\qquad j=0,1,2,
+\] where the omitted pole is \(e_2\) and \(\omega=\exp(2\pi i/3)\). Any
+three tetrahedral rays admit these coordinates. Indeed their squared
+overlaps with the fourth ray are all \(1/3\) and their projectors
+together with the fourth sum to twice the planar identity. The three
+off-diagonal phases therefore sum to zero. Write \(F\) for the flag
+projector and \(Z,H\) for the other coordinate projectors.
+
+If no flag label is selected, assign cost \(F\) to all selected labels,
+giving loss \(1-3a\). Otherwise at most three distinct ordinary labels
+occur. Extend them to a triple and use the above coordinates. Set
+\(h=.191\), \(g=.2325\). For a planar ray let its cost be \(W_j+hF\)
+where \(W_j\) is its planar orthogonal projector of rank one. Both flag
+labels have cost \(gH\). Each cost annihilates its contact. Every
+possible assignment has loss greater than \(.0014\), as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  All flags cost \(g(1-3a)\) after shifting.
+\item
+  With two flags the unshifted cost is at least \(g-.091\) since
+  \(W_j+hF-gH\succeq-.091 I\). Its shifted planar determinant after
+  adding \(.091I\) is \(1247/2000000\). Subtract at most
+  \(.069(1+h+2g)\).
+\item
+  With no flag the sum is at least \(1-2\sqrt2/3+h\), by Cauchy--Schwarz
+  on the first two rows of the basis. Using \(2\sqrt2/3<.943\),
+  subtracting \(.069\cdot3(1+h)\) leaves more than \(.00146\).
+\item
+  With one flag and one repeated ordinary label the two ordinary columns
+  already cost at least \(h\). Subtract at most \(.069(2+2h+g)\).
+\item
+  With one flag and two distinct ordinary labels, compress the flag
+  column projector to a planar matrix \(N\) of trace \(t\) and rank at
+  most one. Set \(S=I_2-N\) and \(W=(W_i+W_j)/2\). The compressed
+  ordinary columns are \(Y,S-Y\) with \(0\preceq Y\preceq S\). Rotate
+  the phases to \(\pm\pi/3\) and average the compressions with their
+  conjugates after swapping the ordinary labels. The cost and \(t\) are
+  unchanged and \(N\) is now real, possibly of rank two. The unshifted
+  loss is bounded below by \[
+  1+\operatorname{tr}[(hI_2+gH-W)N]-\sqrt{2/3}\sqrt{\det S}.
+  \] Indeed the correction from \(Y-S/2\) is at least minus half the
+  trace norm of \(S^{1/2}(W_i-W_j)S^{1/2}\). This matrix is traceless
+  and has determinant \(-(2/3)\det S\). The flag-direction contribution
+  at the two ordinary labels is \(ht\).
+\end{itemize}
+
+Put \(t'=\lambda_{\max}(N)\) for the averaged matrix. Then
+\(\det S\le1-t'\) and \(hI_2+gH-W\) has smallest eigenvalue greater than
+\(-.434\) and a positive largest eigenvalue. Its off-diagonal modulus is
+\(\sqrt2/6\), its determinant after adding \(.434I_2\) is \(1/9600\),
+and its second diagonal \(h+g-2/3\) is negative. In fact its larger
+eigenvalue is positive since \((h-1/3)(h+g-2/3)<1/18\). Hence the
+unshifted loss is at least \[
+1-.434t'-\sqrt{2/3}\sqrt{1-t'}
+\ge1-.434-1/(6\cdot.434).
+\] Subtracting \(.069(2+2h+g)\) leaves more than \(.00157\).
+
+\subsection{Irreducible perturbation}\label{irreducible-perturbation}
+
+Fix a unit planar vector \(u\), a unit flag vector \(f\), and
+\(\delta=10^{-4}\). Replace the ordinary unit vectors \(v\) by
+\((I-\delta^2 P(u))^{1/2}v\) and the flag vectors by \(f\pm\delta u\),
+retaining the outer-product coefficient \(1/2\). Here \(P(u)=uu^*\).
+Their outer products still resolve the identity. Upon normalizing the
+vectors their weights lie in the claimed interval.
+
+The four ordinary projectors are linearly independent on the plane, by
+the original tetrahedral Gram matrix and invertibility of the filter
+there. The two flag projectors add independent directions modulo planar
+matrices, as seen from the flag diagonal and the cross term. This gives
+extremality, since any two-sided perturbation is supported in each
+individual ray. All ordinary rays remain mutually nonorthogonal, and
+each modified flag has nonzero overlap with at least one of them. They
+span the space, so there is no nontrivial common invariant subspace.
+
+For the ordinary costs rotate the planar complementary projector with
+its filtered contact. The projector change in operator norm is at most
+\(2\delta^2\) by normalizing the column, since the initial displacement
+is at most \(\delta^2\). For the two flag costs replace \(e_2\) in
+\(gH\) by its normalized projection onto the respective new contact
+complements. The projector changes by at most \(\delta\), since the
+removed component has length at most \(\delta\). All traces are
+preserved. Thus every selected basis loses at most \(3\delta\) of the
+margin, proving the proposition.
+
+\subsection{Why the actual six-label test still
+passes}\label{why-the-actual-six-label-test-still-passes}
+
+Here is a direct simultaneous certificate for the unperturbed example.
+Keep the four ordinary labels and one of the identical flags. Choose
+uniformly one of the six unordered ordinary pairs. Rephase its two rays
+to have positive overlap \(1/\sqrt3\), and write them in planar
+orthonormal coordinates as \(c x\pm s y\), with \(c^2=(1+1/\sqrt3)/2\)
+and \(s^2=1-c^2\). With \(t=.135\) use the orthonormal basis \[
+\frac{x\pm(\sqrt{1-t}\,y+\sqrt t\,f)}{\sqrt2},\qquad
+\sqrt t\,y-\sqrt{1-t}\,f
+\] at the respective two labels and the flag. Randomly reverse the sign
+of the spare coordinate throughout. Conditional on an ordinary label
+occurring, the two complementary diagonal errors are \(t/2\) and
+\((s-c\sqrt{1-t})^2/2<.0675\). The cross term vanishes by the sign
+choice. The inequality follows from \(.888<c<.8881\), \(.4597<s<.460\),
+\(.930<\sqrt{.865}<.9301\) and direct squaring.
+
+At the flag label the complementary error is \(t\) times the average
+projector onto \(y\). This average is \(I_2/2\), because for each pair
+of planar projectors \(P_i,P_j\) one has \[
+P(y)=\frac{(1+1/\sqrt3)I_2-P_i-P_j}{2/\sqrt3}
+\] and each projector occurs in three pairs. This proves the required
+inequalities for arbitrary complementary costs at noise coefficient
+\(.0675\).
+
+For the perturbed example rotate the contact rays back to the original
+configuration by rotations through the principal angles. Each cost
+changes by at most \(4\delta\) times its trace in operator norm, since
+the rotation differs from identity by at most \(2\delta\). Using the
+same experiment for the perturbed costs therefore gives an upper bound
+\(.0675+4\delta<a\) per unit of trace in the average loss test. Hence
+some labelled basis passes at \(v_H\). The obstacle concerns the order
+of the quantifiers only.
+
+\clearpage
+
+\section{Two lemmas used in the four-ray simulation}\label{chapter-17}
+
+\subsection{Four-ray coordinates}\label{four-ray-coordinates}
+
+Three active rays already give a projective measurement. For four, let
+\(X\) be the three-by-four matrix of weighted column factors, so
+\(XX^*=I\). The Gram matrix \(X^*X=I-hh^*\) has a unit kernel vector
+\(h\) which can be made real nonnegative by rephasing the columns.
+Relabel in decreasing order of its entries. Write
+\[h=(1,x,y,z)^T/\sqrt{1+x^2+y^2+z^2},\qquad 1\ge x\ge y\ge z\ge0.\] Up
+to a common unitary the contact directions are the columns \[
+v_1=(-x,-y,-z)^T,\quad v_2=(1,-z,y)^T,\quad
+v_3=(z,1,-x)^T,\quad v_4=(-y,x,1)^T.
+\] Indeed their Gram matrix divided by \(1+x^2+y^2+z^2\) equals
+\(I-hh^*\). Put \(Q_i\) for the orthogonal projector onto \(v_i^\perp\).
+
+\subsection{Balanced triples}\label{balanced-triples}
+
+A triple of positive semidefinite qutrit matrices of trace one summing
+to identity lies in the convex hull of ordered orthonormal bases of
+projectors. For if all ranks are at least two, the direct sum of the
+spaces of traceless Hermitian perturbations supported on the three
+respective ranges has real dimension at least nine. Their sum lies in an
+eight-dimensional space, so some nonzero perturbation preserves every
+trace and the total. Both signs work for sufficiently small steps,
+ruling out extremality. If one effect has rank one, the other two are
+complementary trace-one matrices on its two-dimensional orthogonal
+complement. Diagonalizing them gives a mixture of two bases. This proves
+the assertion by finite-dimensional convexity.
+
+\clearpage
+
+\section{Four rank-one effects by direct simulation}\label{chapter-18}
+
+\textbf{Theorem.} Every qutrit POVM with at most four rank-one nonzero
+effects is projective-simulable at visibility \[
+V_0=\frac{16+18\sqrt2}{49}=0.84603763515746\ldots .
+\] Up to simultaneous unitary conjugation and relabelling, the only
+minimizer in this class is the planar trine with a separate flag. This
+theorem is used in the \hyperref[chapter-1]{six-contact deletion bound}.
+It concerns the simulation of the actual effects, hence it can be
+applied after a nonunitary normalization changes the rays.
+
+\subsection{Direct lower bound}\label{direct-lower-bound}
+
+Use the \hyperref[chapter-17]{four-ray coordinates} and label the
+columns \(0,1,2,3\) in their listed order. Thus on the tetrahedron
+\(1\ge x\ge y\ge z\ge0\) put \[
+v_0=(-x,-y,-z)^T,\quad v_1=(1,-z,y)^T,\quad
+v_2=(z,1,-x)^T,\quad v_3=(-y,x,1)^T.
+\] The four target effects before depolarization are
+\(v_i v_i^T/(1+x^2+y^2+z^2)\). Three nonzero columns already form a
+basis, also covered at the origin.
+
+For two vertices \(p,q\) and \(V=V_0\) put \[
+H=1+p\cdot q,\qquad
+B_i=\tfrac V2\big(v_i(p)v_i(q)^T+v_i(q)v_i(p)^T\big)
+   +\tfrac{1-V}3 (v_i(p)^Tv_i(q)) I .
+\] They sum to \(HI\). We check that \(B_i/H\) is a simulation at every
+pair of vertices of each retained tetrahedron, including coincident
+vertices. For barycentric weights \(l_p\), the sum of
+\(l_p l_q B_i(p,q)\) over all ordered pairs is precisely the
+unnormalized depolarized input since the columns are affine functions.
+Dividing by the corresponding sum of \(l_p l_q H(p,q)\) proves
+simulability throughout.
+
+Here are the experiments checked for each vertex pair.
+
+\begin{itemize}
+\tightlist
+\item
+  For \((i,j)=(0,3),(1,3),(2,3),(3,2)\) the binary experiment specifies
+  a positive matrix \(C\) of trace \(t\). Label \(i\) receives \(C\),
+  and \(j\) receives \(tI-C\). A spectral decomposition of \(C\)
+  realizes this as bases with one copy of \(i\) and two of \(j\).
+  Subtract these contributions from the \(B_i\) and subtract the masses
+  \(t\) from \(H\) before the next step.
+\item
+  For each omitted label \(j\) the total weight is
+  \(w_j=H-\operatorname{tr} B_j\) with the updated values. For
+  \(i\ne j\) let \(M_{ij}\) be positive semidefinite of trace \(w_j\).
+  The column sums must be \(w_jI\) and the row sums \(B_i\). Each column
+  thus gives a ternary experiment by the \hyperref[chapter-17]{balanced
+  triple lemma}. If \(p\) is the origin only one ternary experiment is
+  needed, on labels \(1,2,3\).
+\end{itemize}
+
+The table \texttt{direct\_rays.txt} stores the two vertex triples in
+lexicographic order, scaled by \(65536\), then 49 integers scaled by
+\(10^{14}\). The first 24 encode the four binary matrices in order, as
+diagonals then upper off-diagonals in lexicographic order. Of the twelve
+matrices \(M_{ij}\), seven are fixed by the row and column sums. The
+five stored matrices have indices \((0,2),(0,3),(1,0),(2,3),(3,1)\),
+each omitting the third diagonal entry which is determined by the trace.
+The remaining seven are recovered successively by subtraction. All
+traces, sums and positivity tests are checked with integers. Numerical
+semidefinite optimization supplied the records, and plays no role in the
+verification.
+
+Run \texttt{python3\ -IS\ check\_direct\_rays.py} from this folder. The
+checker uses bisection on a longest edge, avoiding the edges through the
+origin when all coordinates are at most \(1/4\). It covers 278
+tetrahedra, including those handled in the critical patch below. All
+field operations are exact in \(\mathbb Q(\sqrt2)\), with signs decided
+by rational squaring after checking signs of the coefficients. The
+choice of edges affects efficiency only.
+
+\subsection{Sharp patch at the trine}\label{sharp-patch-at-the-trine}
+
+Here \(1-y+z\le 1/16\), so write \[
+u=1-x,\quad v=x-y,\quad w=z,\qquad u,v,w\ge0,\qquad u+v+w\le1/16.
+\] Write \(h=(1,x,y,z)\) and \(P(a)=aa^T\). Put
+\(B_i=V_0 P(v_i)+(1-V_0)\|v_i\|^2 I/3\), using a single argument for the
+columns. Use only ternary experiments, with weights \(h_k^2\) omitting
+label \(k\). We construct their matrices as quadratic polynomials with
+the correct row and column sums. The following prescription gives every
+coefficient from the short file \texttt{direct\_patch.txt}.
+
+Let \(n_i\) be the four columns at \((x,y,z)=(1,1,0)\). Thus
+\(n_0,n_1,n_2\) are a planar trine of norm \(\sqrt2\) and \(n_3\) is
+orthogonal to them with norm \(\sqrt3\). Set \(F=P(n_3)/3\),
+\(g=(1+2\sqrt2)/7\) and \(t=2(1-V_0)/3\). For \(i=0,1,2\) let \(k=i+1\),
+\(l=i+2\) modulo three. Take \[
+M_{i3}=z^2(P(n_i)+F)/3,\qquad
+M_{ik}^{(0)}=P(-3g n_k+n_i-n_l)/12+tF/2 .
+\] For each such \(i\) add a symmetric correction to \(M_{ik}^{(0)}\)
+with entries \(11,22,12,13,23\) specified by the table. The remaining
+entry \(33\) makes its \textbf{corrected} trace \(h_k^2\). The table
+holds 135 pairs of rationals \((a,b)\) representing \(a+b\sqrt2\), first
+ordered by monomial in \[
+X, Y, z, X^2, XY, Xz, Y^2, Yz,z^2,\qquad X=x-1,\quad Y=y-1,
+\] then by \(i\), then entry in the order above. Set
+\(M_{il}=B_i-M_{i3}-M_{ik}\). In columns \(k=0,1,2\) obtain \(M_{3k}\)
+by subtraction from \(h_k^2 I\). The checker compares all polynomial
+traces and sums.
+
+Each \(M_{i3}\) is manifestly positive semidefinite. For every other
+matrix the trace is strictly positive. Write \(e_2\) for the sum of its
+three principal minors of order two. It suffices to have \(e_2>0\) and
+determinant nonnegative. Indeed the characteristic polynomial evaluated
+on negative real numbers is then negative. The checker verifies
+\(e_2>0\) and that the determinant is strictly positive off the center,
+with no terms below degree two.
+
+Specifically, put \((u,v,w)=r(a,b,c)\) with \((a,b,c)\) in the
+probability simplex. After factoring \(r^o\) with \(o=0\) for \(e_2\)
+and \(o=2\) for the determinant, use Bernstein degree eight on the
+simplex and degree \(\deg p-o\) in \(16r\in[0,1]\) for the remaining
+polynomial \(p/r^o\). A monomial of exponent triple \(e\), total degree
+\(k\), contributes in the direction with Bernstein multi-index \(j\) the
+factor \[
+\frac{\prod_i (j_i)_{e_i}}{(8)_k},
+\] where \((x)_s\) denotes the falling factorial. This follows by
+multiplying the directional monomial by \((a+b+c)^{8-k}\). In the radial
+variable it multiplies \((16r)^{k-o}\) by \(16^{o-k}\). The checker
+converts the resulting powers to Bernstein coefficients by the usual
+binomial ratios. Every tested coefficient is strictly positive. For
+discovery, the starting matrices were taken from the optimal trine
+basis. The linear corrections make every determinant stationary, and
+quadratic corrections were selected to give positive curvature. These
+discovery choices require only the exact checks just described.
+
+\subsection{Strictness}\label{strictness}
+
+In the patch away from the trine, the nine matrices in columns \(0,1,2\)
+are positive definite. The target \(B_i\) depends continuously on
+visibility with constant trace. Keep the matrices in column three and
+the specified corrected \(M_{ik}\) fixed and repeat the two subtractions
+for slightly higher visibility. All sums and traces persist, and strict
+positivity is open. In the rest of the atlas all twelve ternary matrices
+and the binary matrices are positive definite at every used pair of
+nonzero vertices. Again the traces are independent of visibility, so the
+same free entries and subtractions work at slightly larger visibility.
+Pairs with one vertex the origin have positive definite matrices on
+their three present labels throughout a neighborhood in visibility.
+Finitely many such strict improvements suffice for any one tetrahedron.
+Thus only the trine can attain equality.
+
+\subsection{The trine with separate
+flag}\label{the-trine-with-separate-flag}
+
+Take the three planar unit directions at angles \(0,2\pi/3,4\pi/3\) with
+effects \(2P_i/3\) and the orthogonal line with effect \(F\), labelled
+\(f\). Write \(W_i=I-F-P_i\). Put \[
+t=\frac{22-12\sqrt2}{49},\qquad
+d=\frac34-\frac{\sqrt3}{4\sqrt{1-t}},\qquad c=d/2.
+\] Then \(V_0=1-3t/2\) and \(1-7t/4=\sqrt{3(1-t)}/2\). For ordinary
+labels use costs \(W_i+cF\) and for the flag use \(c(I-F)\). The cost of
+the depolarized measurement at visibility \(v\) is \(2(1-v)(1+d)/3\). We
+show the minimum cost of a labelled basis equals \((1+d)t\). The
+elementary bounds \(.102<t<.103\) and \(.29<d<.30\) imply \(c>(1+d)t\).
+
+With no flag labels the line already costs \(c\). With at least two flag
+labels those columns charge at least \(c\). With one flag and two
+identical ordinary labels, the two ordinary columns have cost at least
+\(c\) by the two least eigenvalues of their cost. It remains to consider
+two distinct ordinary labels and one flag.
+
+Let \(N\) be the planar compression of the flag column, of rank at most
+one with trace \(u\in[0,1]\). Write \(S=I_2-N\) for the remaining planar
+sum. The flag cost and ordinary line cost total \(du\). For
+\(0\le u\le 1/2\), the planar cost of the two remaining columns is at
+least \[
+\operatorname{tr}((W_i+W_j)S/2)-
+\tfrac12\|S^{1/2}(W_i-W_j)S^{1/2}\|_1
+\ \ge\ 1-3u/4-\tfrac{\sqrt3}{2}\sqrt{1-u}
+\] where all operators in this display are planar. The first inequality
+minimizes over planar effects summing to \(S\), using the negative
+eigenvalue of the compressed difference. For the second, put
+\(b=\langle n,(W_i+W_j)n/2\rangle\) and
+\(a=\langle n,(W_i-W_j)n\rangle\), where \(N=u[n]\). In a basis
+diagonalizing the average, its eigenvalues are \(3/4,1/4\) and the
+difference is off-diagonal of modulus \(\sqrt3/2\). Consequently
+\(a^2\le 12(3/4-b)(b-1/4)\) and the trace norm in the first expression
+is \(\sqrt{3(1-u)+u^2a^2}\). The displayed lower bound follows for
+\(0\le u\le1/2\), since \(3u(b-1/4)\le\sqrt{3(1-u)}\) in that range and
+one can square the proposed inequality. For larger \(u\) the flag and
+line costs alone exceed \((1+d)t\) as \(d/2=c\).
+
+The resulting scalar function \(1+(d-3/4)u-\sqrt{3(1-u)}/2\) is convex
+and stationary at \(t\), where its value is \((1+d)t\). This proves the
+claimed obstruction above \(V_0\). Equality is achieved by taking
+\(u=t\), choosing \(n\) on the larger eigenvalue of the average and
+choosing the two remaining planar effects by the minimizing spectral
+split. Each of the three planar matrices has rank one, so completing the
+two orthonormal rows gives a basis. Average this experiment over the
+planar symmetries permuting the trine and a sign change on the line. The
+flag then has planar trace \(t\) and line weight \(1-t\). Each ordinary
+label has trace \(2/3\), line weight \(t/3\), and planar complementary
+weight \(t/3\) since their summed complementary cost is \(t\).
+Reflection symmetry removes the planar cross term. These are precisely
+the depolarized effects at \(V_0\).
+
+\end{document}
