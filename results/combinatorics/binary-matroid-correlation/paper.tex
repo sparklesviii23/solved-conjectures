@@ -1,0 +1,3307 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{fancyhdr,titlesec,booktabs}
+\definecolor{blueink}{HTML}{103B55}
+\definecolor{teal}{HTML}{006862}
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The weighted binary matroid correlation constant}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}COMBINATORICS}
+\fancyhead[R]{\small\sffamily\color{blueink}2 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{blueink}Partial results for review}
+\fancyfoot[R]{\sffamily\thepage}
+\titleformat{\section}{\color{blueink}\sffamily\bfseries\LARGE\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\color{teal}\sffamily\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\color{blueink}\sffamily\bfseries\normalsize}{}{0pt}{}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{The weighted binary matroid correlation
+constant}\label{chapter-0}
+
+\textbf{Partial result.} Let \(N_{ij}\) be the total product weight of
+bases of a binary matroid in which the inclusion indicators of two
+distinguished elements are \(i,j\). Is the supremum of
+\(N_{11}N_{00}/(N_{10}N_{01})\) equal to \(8/7\) over positive weights
+and pairs with positive denominator? The
+\href{https://arxiv.org/abs/1806.02675}{conjecture of Huh, Schröter and
+Wang} remains open in unrestricted rank in this work.
+
+\subsection{Bounds}\label{bounds}
+
+\begin{itemize}
+\tightlist
+\item
+  The \hyperref[chapter-1]{small-rank certificates} establish the sharp
+  maxima \(9/8\) through rank four and \(8/7\) through rank five, also
+  by corank. They cover the designated spike pair in every rank.
+\item
+  The \hyperref[chapter-17]{rank-six calculation} and
+  \hyperref[chapter-18]{additional certificate} give a strict bound
+  below \(59/50\). The \hyperref[chapter-19]{rank-seven argument} gives
+  a strict bound below \(597/500\).
+\item
+  Under the additional hypothesis of equality in
+  \href{https://hexagonmath.org/pdf/2612.01434v1}{McBee's scalar
+  inequality}, the \hyperref[chapter-15]{support enumeration} proves the
+  target through rank or corank nine.
+\end{itemize}
+
+\subsection{Structural results}\label{structural-results}
+
+The unrestricted-rank cases include \hyperref[chapter-2]{short
+circuits}, \hyperref[chapter-3]{balanced lifts},
+\hyperref[chapter-7]{dense blocks} and \hyperref[chapter-8]{three-group
+compositions} under their stated hypotheses. The
+\hyperref[chapter-11]{exchange identity} bounds the discrepancy from
+scalar equality. At equality the \hyperref[chapter-13]{constant transfer
+argument} and \hyperref[chapter-14]{matrix constraints} restrict a
+smallest possible violation. The last part of the matrix argument
+explicitly requires positivity of the transfers.
+
+\subsection{Reproduction}\label{reproduction}
+
+Run \texttt{bash\ verify.sh} in this directory with Python 3.10 or later
+and GCC with C++17 support. The computations include integer polynomial
+expansions, finite support searches and checks of the structural
+formulas. The written reductions require independent review. No Lean
+formalization is included.
+
+\clearpage\section*{Contents}
+\begingroup\setlength{\parskip}{3pt}
+\noindent{\small\hyperref[chapter-1]{Sharp weighted binary correlation bounds in ranks four and five}\enspace\dotfill\enspace\pageref{chapter-1}}\par
+\noindent{\small\hyperref[chapter-2]{Binary correlation for short ordinary circuits}\enspace\dotfill\enspace\pageref{chapter-2}}\par
+\noindent{\small\hyperref[chapter-3]{Signed cycles and a balanced binary lift}\enspace\dotfill\enspace\pageref{chapter-3}}\par
+\noindent{\small\hyperref[chapter-4]{A random flag representation for the three binary classes}\enspace\dotfill\enspace\pageref{chapter-4}}\par
+\noindent{\small\hyperref[chapter-5]{Spanning counts and uniform lifts over finite fields}\enspace\dotfill\enspace\pageref{chapter-5}}\par
+\noindent{\small\hyperref[chapter-6]{Log-concavity with a local parallel-class count}\enspace\dotfill\enspace\pageref{chapter-6}}\par
+\noindent{\small\hyperref[chapter-7]{A three-dimensional interface for binary correlation}\enspace\dotfill\enspace\pageref{chapter-7}}\par
+\noindent{\small\hyperref[chapter-8]{A three-group composition theorem for binary correlation}\enspace\dotfill\enspace\pageref{chapter-8}}\par
+\noindent{\small\hyperref[chapter-9]{A connectivity reduction in three binary directions}\enspace\dotfill\enspace\pageref{chapter-9}}\par
+\noindent{\small\hyperref[chapter-10]{A necessary incidence condition for a binary violation}\enspace\dotfill\enspace\pageref{chapter-10}}\par
+\noindent{\small\hyperref[chapter-11]{A refinement of the binary exchange bound by spans and representations}\enspace\dotfill\enspace\pageref{chapter-11}}\par
+\noindent{\small\hyperref[chapter-12]{Stationarity and second derivatives at equality in McBee's scalar inequality}\enspace\dotfill\enspace\pageref{chapter-12}}\par
+\noindent{\small\hyperref[chapter-13]{Constant transfers in a minimal scalar equality violation}\enspace\dotfill\enspace\pageref{chapter-13}}\par
+\noindent{\small\hyperref[chapter-14]{A matrix condition at every intermediate set}\enspace\dotfill\enspace\pageref{chapter-14}}\par
+\noindent{\small\hyperref[chapter-15]{The sharp bound at scalar equality through rank and corank nine}\enspace\dotfill\enspace\pageref{chapter-15}}\par
+\noindent{\small\hyperref[chapter-16]{A distance matrix at a smallest binary violation}\enspace\dotfill\enspace\pageref{chapter-16}}\par
+\noindent{\small\hyperref[chapter-17]{A stationary-point bound in rank six}\enspace\dotfill\enspace\pageref{chapter-17}}\par
+\noindent{\small\hyperref[chapter-18]{A stronger rank-six bound from unequal cell masses}\enspace\dotfill\enspace\pageref{chapter-18}}\par
+\noindent{\small\hyperref[chapter-19]{A quadratic inequality across ranks and a rank-seven bound}\enspace\dotfill\enspace\pageref{chapter-19}}\par
+\endgroup
+
+\clearpage
+
+\section{Sharp weighted binary correlation bounds in ranks four and
+five}\label{chapter-1}
+
+For a binary matroid of rank at most four, the weighted odds ratio is at
+most \textbf{9/8}. For rank at most five it is at most \textbf{8/7}.
+Both bounds are attained. The same statements hold with corank in place
+of rank by duality (take complements and invert all weights). We give
+exact finite certificates and characterize equality below. We also prove
+8/7 in all ranks for the designated pair of the binary spike
+construction.
+
+The general conjecture of \href{https://arxiv.org/abs/1806.02675}{Huh,
+Schröter and Wang} remains unresolved here. See also
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee}. We make no
+priority claim.
+
+\subsection{Reductions}\label{reductions}
+
+Write \(N_{ij}\) for the weight of the bases containing the first and
+second marks according to bits \(i,j\), respectively. Each basis has
+weight the product of its element weights. The ratio is
+\(N_{11}N_{00}/(N_{10}N_{01})\), for positive denominator. We can assume
+positive numerator. Loops can be removed. Parallel marks force zero
+numerator. For unmarked parallel classes replace all members by one with
+their total weight. Unmarked copies of a mark can also be dropped for an
+upper bound. Indeed give the marks unit weight, which has no effect on
+the ratio, and write \(I,S,P,Q\) for \(N_{11},N_{00},N_{10},N_{01}\)
+before adding a copy of the first mark of weight \(w\). The numerator
+and denominator increase by the same \(wIP\), so this cannot produce
+equality above one unless the copy is absent. The other mark is
+symmetric.
+
+Choose coordinates over the binary field taking the marks to 1 and 2,
+using ordinary binary expansion for vectors. For smaller rank we can
+append independent coloops of weight one to reach the desired rank
+without changing the ratio. An absent vector has weight zero. Thus one
+homogeneous polynomial inequality on a full set of possible vectors
+suffices.
+
+In rank five also omit point 3, the sum of the two marks. If it is added
+with weight \(w\), then \(I\) stays fixed, \(P,Q\) increase by \(wI\)
+each and \(S\) increases by at most \(w(P+Q)\). Indeed whenever 3
+completes an independent four-set to a basis, at least one mark
+completes it. Consequently \(8PQ-7IS\) increases strictly if \(w>0\) and
+\(I>0\).
+
+\subsection{The finite polynomial
+certificates}\label{the-finite-polynomial-certificates}
+
+Let \(A=PQ\) and \(B=IS\). For rank four take \((p,q)=(9,8)\), for rank
+five take \((8,7)\). The group \(G\) of invertible binary linear
+transformations preserving the unordered pair of marks preserves both
+products. Write \([f]\) for the group average of \(f\). Both checkers
+establish an identity \[pA-qB=\sum_j c_j [x^{D_j} f_j(x)^2]+R(x)\] with
+\(c_j>0\), monomial multipliers and coefficientwise nonnegative
+remainder \(R\). All terms are nonnegative on the closed orthant. The
+checkers need no optimizer, external data or floating-point
+approximations.
+
+Run in this directory with assertions enabled.
+
+\begin{verbatim}
+python3 -IS check.py
+g++ -std=c++17 -O3 rank5.cpp -o /tmp/check5
+/tmp/check5
+\end{verbatim}
+
+\textbf{Rank four.} The Python checker computes both products by
+explicit basis enumeration. Each of the 22 records in squares.json
+supplies numerator, denominator, the variable list for \(D\), and a list
+of terms (variable indices followed by signed coefficient) for \(f\).
+The checker multiplies by 192 and subtracts every transformed square.
+There are 6,452 strictly positive remainder coefficients.
+
+\textbf{Rank five.} The 28 variables are indexed by 4 through 31. Every
+degree-eight monomial of interest has exponents at most two and is
+encoded by two bit masks, support and repeated variables. The first line
+of rank5.txt gives 1,303 orbit representatives, 488 squares and common
+denominator \(420000000000000\). The representatives come first as mask
+pairs. Each square line gives its positive numerator, the two masks of
+\(D\), the term count, then pairs of a squarefree mask and signed
+coefficient. Its terms avoid the multiplier support.
+
+The checker generates all 21,504 maps by choosing the ordered images of
+the marks and completing them to a basis. For each representative it
+checks orbit disjointness and computes the two product coefficients by
+placing the repeated indices on both sides and splitting the single
+indices in every way. Independence is checked by explicit binary span.
+The total coefficients over the listed orbits are 97,140,736 for \(A\)
+and 86,704,128 for \(B\). Each total is independently compared with the
+relevant product of basis counts at unit weights. Since each product has
+nonnegative coefficients, no monomial of either product can be missing.
+The index used for lookup is the combinatorial number system on a sorted
+eight-element multiset, adding the zero-based position to each
+successive index after subtracting four.
+
+The check accumulates \textbf{sums of coefficients per orbit}. Group
+averaging does not change these sums. For an invariant polynomial the
+sum divided by orbit size is the common coefficient. The checker
+subtracts the unaveraged square contributions from the scaled orbit sums
+and checks every remainder, including the nine zeros. This avoids
+expanding 21,504 copies of each square. Integer column sums are bounded
+by \(10^{14}\), and the scaled budget computations fit signed 128-bit
+arithmetic by the explicit input checks.
+
+\textbf{Discovery.} We started with binomial squares, solved the linear
+program on orbit sums, and used its dual functional \(L\) to obtain more
+squares. For fixed multiplier \(D\) and compatible squarefree monomials
+\(u,v\), a negative eigenvalue of the matrix \(L(x^Duv)\) gives a
+polynomial with negative evaluated square. Rounding the eigenvector and
+adding that column iteratively sufficed. In rank five the large
+degree-four block was split using the characters of the 64 maps that add
+arbitrary mark combinations to the other three basis vectors. At the
+sharp value we allowed slack off the spike orbits, then solved the tight
+linear equations exactly. The distributed certificates contain the
+resulting integers.
+
+\subsection{Equality in the
+certificates}\label{equality-in-the-certificates}
+
+Rank four is checked directly by check.py. For each support with
+\(IS>0\), discard any support containing a positive remainder monomial
+or making a square with positive multiplier have terms of just one sign.
+Exactly eight supports remain. These are the orbit of
+\(\{4,5,8,9,14,15\}\). Linear binomials with nonzero multipliers force
+all six weights equal by connectivity. The basis counts then give
+equality.
+
+In rank five every tight orbit has a representative supported in
+\[U=\{4,5,8,9,16,17,30,31\},\] as checked in rank5.cpp. Thus at
+equality, the union of \textbf{any} unmarked basis \(T\) and
+\textbf{any} three-set completing the two marks must lie in an image of
+\(U\). Otherwise their product in \(B\) has positive remainder
+coefficient. Fix \(T\). In an image of \(U\) there are four pairs
+differing by the same mark \(e\), projecting to four distinct nonzero
+points modulo the marks. A basis of size five inside it must double at
+least one pair, and cannot double two since two doubled pairs are
+dependent. Hence \(T\) determines \(e\) by the unique pair projecting to
+the same point. The whole image is \(T\cup(T+e)\). Every unmarked vector
+in the support has nonzero projection and extends to a basis of the
+projected configuration, so all lie in this one image. Omitting a point
+would give corank at most four and ratio at most \(9/8\). The next
+calculation forces equal weights and checks attainment.
+
+\subsection{A proof for the designated spike pair in every
+rank}\label{a-proof-for-the-designated-spike-pair-in-every-rank}
+
+Use the binary family of Section 5 of Huh, Schröter and Wang. Take a
+basis \(e,u_1,\ldots,u_k\) and marks \(e,f=\sum u_i\), with unmarked
+legs \(u_i,u_i+e\) of weights \(a_i,b_i>0\) for \(k\ge2\). The support
+\(U\) is this family with \(e=1\) and \(u_i=4,8,16,30\) so their sum is
+2. Put \[
+s_i=a_i+b_i,\quad h_i=a_ib_i/s_i^2,\quad
+H=\sum 1/s_i,\quad T=\sum s_i h_i,\quad
+O=(1-\prod_i ((a_i-b_i)/s_i))/2,
+\] where the product means \(\prod_i((a_i-b_i)/s_i)\). Divide every
+basis count by \(\prod s_i\). Then
+\[P=1,\qquad I=H,\qquad S=T,\qquad Q=O+HT-\sum h_i.\] Indeed with \(e\)
+only one takes a transversal, with both marks one omits one leg, and
+with neither one doubles a leg. With \(f\) only one either takes a
+transversal of odd parity or doubles one leg and omits another. These
+descriptions follow by projection modulo \(e\), where any \(k-1\) legs
+and \(f\) form a basis, and a doubled leg supplies \(e\).
+
+We need \(HT+8O-8\sum h_i\ge0\). Let \(x_i=2\sqrt{h_i}\) and
+\(D=\prod\sqrt{1-x_i^2}\). By Cauchy--Schwarz, four times the left side
+is at least \[F=(\sum x_i)^2+16(1-D)-8\sum x_i^2.\] Write
+\(L=\sum x_i\), \(S_2=\sum x_i^2\). If some \(x_i=1\), then
+\(F\ge(S_2-4)^2\) since \(L\ge S_2\). For \(k\le4\), pad by zeros and
+use AM--GM to get \(16D\le(4-S_2)^2\), hence \(F\ge L^2-S_2^2\). This
+gives equality for positive coordinates only at four ones.
+
+For \(k\ge5\), induct on \(k\) on the closed cube. Zero coordinates
+reduce the dimension. At an interior minimum take a smallest coordinate
+\(x\) and put \(r=1-x^2\). The first and second partial derivatives in
+that coordinate imply \[D=r(1-L/(8x))\le3r/8,\qquad D\ge 7r^2/8.\] Thus
+\(r\le3/7\), but \(D\le r^{k/2}\le r^2\sqrt{3/7}<7r^2/8\), impossible.
+This proves nonnegativity in every dimension. With positive weights
+equality requires four balanced legs and equality in Cauchy--Schwarz,
+forcing all \(s_i\) equal. Conversely these weights give \(8/7\). Mark
+weights are arbitrary throughout.
+
+This last argument concerns the specified pair. It does not reduce
+arbitrary high-rank binary matroids to spikes.
+
+\subsection{Extending the rank and corank results by
+decomposition}\label{extending-the-rank-and-corank-results-by-decomposition}
+
+For any \(C\ge1\), the property that all weighted pair ratios are at
+most \(C\) is closed under direct sums and matroid 2-sums. Direct sums
+give independent factors. For a 2-sum identify a nonloop noncoloop port
+in each factor and delete it. Its bases are obtained by taking a basis
+on each side, with exactly one containing the port, and stripping the
+port. Give the ports weight one. The number of elements on each side
+identifies which side used its port, so every resulting basis is counted
+once.
+
+Two marks on the same side therefore reduce to that factor with
+effective port weight equal to the ratio of the opposite side's basis
+totals excluding versus including the port. For marks on different
+sides, let \(X,Y\) be the two local two-by-two tables, with rows
+recording the mark and columns the port, in order zero, one. The new
+table is \(XJY^T\) where \(J\) swaps zero and one. A positive
+determinant requires opposite nonzero determinant signs for \(X,Y\).
+Assume \(X\) has positive determinant. Its four entries are positive by
+the local bound and the determinant sign. Each column of the product is
+a nonnegative linear combination of the two columns of \(X\). Hence the
+ratio of its bottom entry to its top entry lies between the two
+corresponding ratios for \(X\). Dividing the larger endpoint by the
+smaller gives exactly the local odds ratio for \(X\). The case with
+\(Y\) positive follows by transposition.
+
+Consequently any iterated direct sum or 2-sum of binary pieces each of
+rank or corank at most five satisfies the conjectured bound, even with
+no global rank or corank limit.
+
+\clearpage
+
+\section{Binary correlation for short ordinary
+circuits}\label{chapter-2}
+
+\textbf{Theorem.} Let \(e,f\) be any two marked elements of a weighted
+binary matroid. If every circuit after deleting \(e,f\) has size at most
+four, then \(7IS\le8PQ\). Here \(I,P,Q,S\) are the basis weights for
+both marks, just \(e\), just \(f\), and neither, with unit mark weights.
+The choice of mark weights does not affect the inequality. The bound is
+sharp by the four-leg example in \hyperref[chapter-1]{the certificate
+notes}.
+
+The statement also holds if every cocircuit after contracting the marks
+has size at most four, by duality. There is no restriction on the rank
+or corank. The proof uses the designated spike inequality and the
+rank-four bound from the certificate notes. It does not use a general
+correlation bound from a preprint.
+
+A second sufficient test involves active coordinates. Suppose \(S>0\)
+and every member of every ordinary basis occurs in at least one of the
+two binary representations of \(e,f\) in that basis. The circuit
+condition follows. Indeed if a circuit had length at least five, omit
+one element and extend the rest to a basis. Two of those remaining
+circuit elements have identical nonzero two-bit coefficients in the
+marks. Exchange one of these two for the omitted element. The
+coefficients at the other are now zero, a contradiction.
+
+\subsection{1. Reduction to leg pairs}\label{reduction-to-leg-pairs}
+
+Assume \(I,S>0\). Delete ordinary loops and coalesce ordinary parallel
+copies by adding weights. If the ordinary configuration splits into
+direct summands, project both marks onto each summand. It suffices to
+prove the inequality there for the projected marks. To see this, write
+\(I_j,P_j,Q_j,S_j\) for the local masses. The masses for neither and for
+just one mark satisfy \[
+S=\prod_j S_j,\qquad P/S=\sum_j P_j/S_j,\qquad Q/S=\sum_j Q_j/S_j.
+\] With two marks either one summand has a rank deficit of two, or two
+have a deficit of one each. In the latter case the two marks must have
+nonzero determinant on the two quotient lines, so at least one of the
+two assignments of marks to summands completes both. Therefore \[
+I/S\le\sum_j I_j/S_j+\sum_{j\ne k} P_jQ_k/(S_j S_k).
+\] The local inequalities imply the result. Projected marks that are
+loops or parallel cause no difficulty since \(I_j=0\) then.
+
+A simple connected ordinary binary matroid of rank at least five whose
+circuits have length at most four has the following form. In a basis
+\(z,u_1,\ldots,u_k\) it consists of all the pairs \(u_i,u_i+z\) and
+possibly the central point \(z\). Here and below a displayed vector
+basis may contain a vector absent from the ground set.
+
+For a proof take any ordinary basis. Regard its members as coordinate
+vectors. Each nonbasis column has support of size two or three. For
+distinct intersecting supports \(A,B\), their two columns and the
+coordinates of \(A\mathbin{\triangle} B\) form a circuit, since neither
+column alone is spanned by the symmetric difference. Thus
+\(|A\mathbin{\triangle} B|\le2\). The support hypergraph on the basis is
+connected, since separation would give a direct sum.
+
+If triples occur, intersecting triples share two coordinates.
+Intersection on the triples is transitive, since two disjoint triples
+cannot both meet a third in two points. Any pair meeting a triple must
+lie inside it. Consequently pairs cannot link two disjoint triple
+families or introduce a new coordinate outside the family. All triples
+meet pairwise and together cover the basis. A family of such triples
+covering at least five points has a common pair. Indeed take two triples
+\(abc,abd\). A third missing the common pair would contain \(cd\) and
+one of \(a,b\), ruling out any triple using a new point. The only
+possible support of size two is then the common pair \(ab\). Use
+\(z=a+b\), one leg \(a,b\), and the other legs \(u,u+z\) for the
+remaining basis vectors \(u\).
+
+If there are no triples, the support graph has no simple path of three
+edges. Otherwise the three corresponding columns and the two endpoint
+coordinates form a circuit of size five. A connected graph on at least
+five vertices with no such path is a star. Its center gives \(z\) and
+its outer coordinates give the remaining legs. This proves the claimed
+structure. For rank at most four we use the sharp \(9/8\) certificate.
+
+\subsection{2. Arbitrary marks against the leg
+pairs}\label{arbitrary-marks-against-the-leg-pairs}
+
+Write the marks in coordinates \(z,u_1,\ldots,u_k\). Group the legs
+according to the two coefficients of \(u_i\), using \(A=(1,0)\),
+\(B=(0,1)\), \(C=(1,1)\) and an inactive group \((0,0)\). Write
+\(\epsilon_e,\epsilon_f\) for the two central bits.
+
+For a leg with weights \(a_i,b_i\) on \(u_i,u_i+z\), put \[
+s_i=a_i+b_i,\qquad h_i=a_i b_i/s_i^2,\qquad p_i=(a_i-b_i)/s_i.
+\] Divide all masses by \(\prod_i s_i\). With \(w\) the weight of the
+optional central point, zero if absent, define \[
+W=w+\sum_i s_i h_i,\qquad
+X_J=\sum_{i\in J}1/s_i,\quad F_J=\sum_{i\in J}h_i,\quad d_J=W X_J-F_J
+\] for \(J=A,B,C\). The sum in \(W\) includes the inactive legs. Define
+the signed biases \[
+a=(-1)^{\epsilon_e}\prod_{i\in A}p_i,\qquad
+b=(-1)^{\epsilon_f}\prod_{i\in B}p_i,\qquad c=\prod_{i\in C}p_i.
+\] Empty products equal one. Put \[
+O_A=(1-bc)/2,\qquad O_B=(1-ac)/2,\qquad O_C=(1-ab)/2.
+\] After independent choices from the legs with probabilities
+proportional to their weights, these are the probabilities that
+\(f,e,e+f\), respectively, have a nonzero central residue on eliminating
+the leg coordinates.
+
+The normalized masses are \[
+\begin{aligned}
+S&=W,\\
+P&=d_A+d_C+O_B,\qquad Q=d_B+d_C+O_A,\\
+I&=\sum_{J<K}(WX_J X_K-F_J X_K-F_K X_J)
+       +\sum_J X_J O_J .
+\end{aligned}
+\] Here \(J,K\) range over \(A,B,C\). Without marks, one takes every leg
+and supplies the central direction by doubling one leg or taking \(z\).
+With only \(e\), one either takes a transversal with nonzero residue, or
+omits a leg in \(A\) or \(C\) and supplies the central direction
+elsewhere. For both marks, two missing legs must have distinct nonzero
+labels if the central direction is supplied separately. Excluding those
+two legs as sources of the central direction gives the two subtractions.
+If one leg in \(J\) is missing, the combination of marks cancelling its
+coefficient must give a nonzero central residue. It involves only legs
+outside \(J\), which accounts for \(O_J\). These cases also explain why
+the same formulas apply to empty groups.
+
+\subsection{3. A binary parity identity}\label{a-binary-parity-identity}
+
+Write \(p_A^*=a,p_B^*=b,p_C^*=c\) and set \[
+H_J=\frac{1-(p_J^*)^2}{4},\quad L_J=\frac{1-|p_J^*|}{2},
+\quad \delta_J=F_J-H_J.
+\] Define \(r_A=(b-c)/2\), \(r_B=(a-c)/2\), \(r_C=(a-b)/2\) and
+\(k_0=(1+ab-ac-bc)/4\). Direct expansion gives \[
+PQ-IS=(d_C+k_0)^2+\sum_{J<K}\delta_J\delta_K
+       -\sum_J\delta_J r_J^2. \tag{1}
+\] For example \(O_A-H_B-H_C=r_A^2\) and likewise cyclically, while
+\(O_A+O_B-O_C=2k_0\). These give the linear terms in the expansion about
+\(F_J=H_J\). The constant term follows by multiplying out the three
+biases.
+
+For every group, \[
+0\le \delta_J\le d_J^2,
+\qquad
+\delta_J\le L_J^2+\frac{d_J+L_J}{7}. \tag{2}
+\] Indeed \(4H_J=1-\prod_{i\in J}(1-4h_i)\). The first two union bounds
+give \[
+0\le\delta_J\le4\sum_{i<j\in J} h_i h_j
+\le\left(2\sum_{i<j\in J}\sqrt{h_i h_j}\right)^2\le d_J^2,
+\] where \(d_J\ge2\sum_{i<j\in J}\sqrt{h_i h_j}\) by Cauchy--Schwarz.
+For the other bound the designated spike inequality applied only to
+these legs gives \[X_J\sum_{i\in J}s_i h_i+8L_J\ge8F_J.\] Choose the
+sign of the central bit giving the smaller residue probability. For zero
+or one leg the inequality follows directly from \(H_J=L_J(1-L_J)\).
+Since \(W\) is at least the sum restricted to \(J\), this yields
+\(d_J+8L_J\ge7F_J\) and hence (2).
+
+\subsection{4. Paying for the negative
+terms}\label{paying-for-the-negative-terms}
+
+The \(C\) term in (1) is covered by \(d_C^2\), since \(|r_C|\le1\). For
+the other two put \(v_J=\min(\delta_J,L_J^2)\). We will use two
+elementary bounds. \[
+\begin{aligned}
+v_A r_A^2+v_B r_B^2&\le k_0^2+v_Av_B,\\
+L_A r_A^2+L_B r_B^2&\le O_AO_B.
+\end{aligned} \tag{3}
+\]
+
+To see the first bound, take independent random signs of means
+\(a,b,c\). Then \(k_0\) is the probability that the first two signs both
+differ from the third. Given the third sign, the conditional mismatch
+probabilities of the first and second are respectively at least
+\(L_A,L_B\), with means \(O_B,O_A\). Thus
+\[k_0\ge L_A O_A+L_B O_B-L_A L_B\ge0\] by expanding the product of their
+excesses over these lower bounds. Squaring gives
+\[k_0^2\ge L_A^2 O_A^2+L_B^2 O_B^2-L_A^2 L_B^2,\] since the excess is
+\(2L_A L_B(O_A-L_B)(O_B-L_A)\ge0\). Also \(k_0\ge L_A O_A,L_B O_B\). As
+\(|r_A|\le O_A\) and \(|r_B|\le O_B\) by \(|b-c|\le1-bc\) and its
+counterpart, this verifies the first inequality of (3) at the four
+corners of the rectangle \(0\le v_J\le L_J^2\). The slack is affine in
+each variable separately, so the bound holds throughout.
+
+For the second inequality it suffices to show
+\(L_A O_A^2+L_B O_B^2\le O_AO_B\). For positive \(L_A,L_B\) put
+\(y=O_A/O_B\). The bounds on each mismatch probability give
+\[\frac{L_B}{1-L_A}\le y\le\frac{1-L_B}{L_A}.\] At both endpoints
+\(L_Ay+L_B/y\le1\) because \(L_A+L_B\le1\). Convexity gives the same
+inside, and continuity handles zero values.
+
+Finally, by (2) and (3), \[
+\begin{aligned}
+7\big((\delta_A-v_A)r_A^2+(\delta_B-v_B)r_B^2\big)
+&\le d_A O_A+d_B O_B+O_AO_B\\
+&\le PQ.
+\end{aligned}
+\] Using the first inequality of (3) and \(v_Av_B\le\delta_A\delta_B\)
+in (1) now gives \(PQ-IS\ge-PQ/7\), proving the theorem.
+
+Run \texttt{python3\ -IS\ short\_check.py} for an exact finite check.
+The program compares the normalized formulas to direct binary span
+counts and tests the parity identity for 42,192 choices of marks and
+weights on one through six legs, with and without the central column.
+
+\clearpage
+
+\section{Signed cycles and a balanced binary lift}\label{chapter-3}
+
+Let \(e,f\) be independent marks and \(U=\langle e,f\rangle\). Give
+ordinary vectors nonnegative weights, merging parallel copies. Missing
+vectors have weight zero. This note proves the following unbounded-rank
+case, with a stronger conclusion for a specific choice of the marked
+pair.
+
+\textbf{Theorem.} Suppose the ordinary weights are unchanged by
+translation through \(e+f\) outside \(U\). Then the weighted odds ratio
+for \(e,f\) is \textbf{at most one} whenever it is defined. More
+generally, if the weights outside \(U\) are unchanged by translation
+through any one nonzero direction of \(U\), all three pairs on \(U\)
+satisfy the \(8/7\) bound.
+
+The second assertion uses \hyperref[chapter-11]{McBee's scalar
+inequality} for the other two pairs. For those pairs \(8/7\) can be
+attained, for example on the binary spike of rank five with its usual
+marks. The first assertion is a directional log-concavity inequality for
+binary spanning counts.
+
+\subsection{Signed cycles in spanning
+lists}\label{signed-cycles-in-spanning-lists}
+
+Fix a binary vector space \(L\) of dimension \(k\). Give its nonzero
+points weights \(w_x\ge0\). Define \[
+V_j=\frac1{(k+j)!}\sum_{(x_1,\ldots,x_{k+j})\,\mathrm{spanning}}\prod_a w_{x_a},
+\] where lists can have repetitions. Thus \(B=V_0\) is the usual
+weighted basis count. For each point fix a bias \(\rho_x\in[-1,1]\).
+Conditional on a list, draw independent signs of means \(\rho_{x_a}\),
+including on repeated occurrences. A cycle is a subset of positions with
+vector sum zero. Put \[
+T_j=\frac1{(k+j)!}\sum_{(x_a)\,\mathrm{spanning}}\prod_a w_{x_a}
+\sum_{\varnothing\ne C\,\mathrm{cycle}}\prod_{a\in C}\rho_{x_a}.
+\]
+
+\textbf{Lemma.} \(T_1,T_2\ge0\) for every choice of weights and biases.
+
+Use induction on \(k\) for both statements. At dimension zero there are
+no positive-weight lists of positive length. For \(k>0\) fix the first
+entry \(x\) and its sign \(\sigma\). Project the other entries modulo
+\(x\). To project their signs, choose a linear form \(\ell\) taking
+\(x\) to one and multiply each other sign at \(y\) by
+\(\sigma^{\ell(y)}\). Each cycle on the projected list lifts uniquely to
+one on the original list, by inserting the first position exactly if the
+sum of the \(\ell(y)\) on the cycle is odd. Its sign product is
+preserved. The projected list must span the quotient. Projected nonzero
+points which coincide can be merged, giving the sum of their weights and
+the weighted mean of their adjusted biases. This works independently at
+every list position because we conditioned on \(\sigma\).
+
+If there is no further \(x\), the result follows from induction. A
+further \(x\) gives a loop after projection, so there are at most \(j\)
+of them. With exactly one further \(x\), its adjusted sign has mean
+\(\sigma\rho_x\). The sum of sign products over nonempty cycles,
+averaged over this sign, is \[
+\sigma\rho_x+(1+\sigma\rho_x)\sum_{\varnothing\ne C\,\mathrm{cycle\ on\ remaining\ positions}}\prod_{a\in C}\text{adjusted sign}_a .
+\] The second term is nonnegative after summation over the other entries
+by induction with excess \(j-1\) (zero for a basis). The first term
+averages to \(\rho_x^2\) since the total weight of the projected
+remaining spanning lists is independent of \(\sigma\). With two further
+copies the remaining quotient list is a basis, and the only three
+nonempty cycles upstairs are pairs of copies of \(x\). Their expected
+sum is \(3\rho_x^2\). Choices of the positions of the further copies and
+factorial normalizations contribute only positive factors. This proves
+the lemma.
+
+\subsection{Two inequalities for spanning
+lists}\label{two-inequalities-for-spanning-lists}
+
+Lift each point of \(L\) to the two points in \(L\oplus\mathbb F_2\)
+with its two signs as last coordinate, with respective weights
+\(w_x(1\pm\rho_x)/2\). Here the signs \(+,-\) correspond to bits
+\(0,1\). Denote the one-excess spanning count of this lift by \(V_1^+\).
+A spanning list of length \(k+2\) downstairs spans upstairs exactly when
+the induced sign character on its two-dimensional cycle space is
+nontrivial. The sum over its three nonempty cycles is \(-1\) for a
+nontrivial character and \(3\) for a trivial one. Therefore \[
+V_1^+=\frac{3V_2-T_2}{4}\le\frac34 V_2. \tag{1}
+\] The analogous identity for bases of the lift gives
+\(B^+=(V_1-T_1)/2\le V_1/2\).
+
+Next lift the original points uniformly to all four points over them in
+\(L\oplus U\), each with weight \(w_x/4\). Count intersections with
+\(U\) as in \hyperref[chapter-11]{the exchange note}. A projected basis
+gives a lower set, hence \(I=B\). On a projected spanning list of excess
+one, the value of the lift on the unique nonempty cycle is uniform in
+\(U\). Thus the three middle masses are \(A_i=V_1/4\). On a projected
+spanning list of excess two the two independent cycles have independent
+uniform values, which span \(U\) with probability \(6/16\). Thus
+\(S=3V_2/8\). The list normalizations give exactly the usual set counts
+here, since successful lifts are independent and hence distinct.
+Applying McBee's scalar inequality \(\sum_i A_i/(A_i+\sqrt{IS})\ge1\)
+yields \[
+B V_2\le \frac23 V_1^2. \tag{2}
+\] Zero factors on the left are harmless.
+
+\subsection{The marked bound}\label{the-marked-bound}
+
+First assume no ordinary points on \(U\). Project by \(U\) to obtain
+\(L\) and the weights \(w_x\). Write \(z=e+f\). Projecting instead by
+\(z\) gives a one-bit lift of \(L\), of the form above with some biases.
+Reconstruct the original vectors by lifting once more, with uniform
+independent last bit by the translation hypothesis. Write \(I,P,Q,S\)
+for the masses of bases with both marks, just \(e\), just \(f\), and
+neither. We have \[
+I=B,\qquad P=Q=V_1/2,\qquad S=V_1^+/2.
+\] Indeed projection by either \(e\) or \(f\) retains a uniform bit, and
+one nonempty cycle must get a nonzero bit to give a basis. For the last
+formula apply this same argument above the one-bit lift obtained by
+projecting by \(z\). Consequently (1) and (2) give \[
+IS= B V_1^+/2\le3B V_2/8\le V_1^2/4=PQ.
+\]
+
+Equivalently, let \(q\) denote the common image of \(e,f\) modulo \(z\),
+and \(V(t)\) the one-excess spanning count of that one-bit lift after
+adding \(q\) with weight \(t\). Then \(V(0)=V_1^+\), \(V'(0)=V_1\) and
+\(V''(0)=B\), by projecting the remaining entries modulo \(q\). Thus
+\(V'(0)^2\ge2V(0)V''(0)\).
+
+For the other two choices of marks, \(A_e=A_f\) because \(P=Q\). Also
+\(A_e+A_f=B^+\le V_1/2=A_e+A_z\) by the signed-cycle lemma. Thus the two
+smaller middle masses agree, which suffices by \hyperref[chapter-11]{the
+two equal smaller classes argument}.
+
+Finally, arbitrary ordinary weights on \(U\) may be inserted. Adding a
+copy of the first mark of weight \(w\) leaves \(I,P\) fixed and adds
+\(wI,wP\) to \(Q,S\) respectively. Hence it preserves \(C P Q\ge I S\)
+for \(C\ge1\), and the second mark works symmetrically. Adding the sum
+point increases both \(P,Q\) by \(wI\) and \(S\) by at most \(w(P+Q)\),
+also preserving the inequality. The same calculation works separately
+for each pair.
+
+This theorem applies even when the ordinary points modulo \(U\) have
+arbitrary binary dependencies. It leaves arbitrary imbalances within the
+lift pairs unresolved.
+
+\clearpage
+
+\section{A random flag representation for the three binary
+classes}\label{chapter-4}
+
+The original matroid has marked plane \(U\) and no ordinary points of
+\(U\). Write \(L=V/U\) of dimension \(k\), assume its projected ordinary
+columns span, and write \(\bar x\) for the image of \(x\). Merge
+coincident projected columns for the unmarked counts \(B,V_1,V_2\) of
+\hyperref[chapter-3]{the signed cycle note}. Thus \(B=I>0\). Keep their
+original labels and weights \(w_x\) for the random experiment below.
+
+\subsection{Two moments}\label{two-moments}
+
+Choose an ordered list \(F=(x_1,\ldots,x_k)\) of ordinary columns
+forming a basis in projection, with probability
+\(\prod_t w_{x_t}/(k!B)\). Independently choose \(k\) uniform points on
+\([0,1]\) and sort them as \(0<u_1<\cdots<u_k<1\). Put \(u_{k+1}=1\).
+Let \(H_t\) be the span of the first \(t\) projected columns. For every
+ordinary \(y\) put \[
+t(y)=\min\{t:\bar y\in H_t\},\qquad
+b(y)=y+\sum_{j:\,\bar x_j\text{ used to represent }\bar y}\! x_j\ \in U.
+\] Define random variables \[
+D_i=\sum_{y:\, b(y)=i} w_y(1-u_{t(y)})\quad(i\in U),\qquad M=\sum_{i\in U}D_i .
+\]
+
+Then the masses of the original middle classes and upper bases obey \[
+A_i/B=\mathbb E D_i\quad(i\ne0),\qquad
+S/B=\mathbb E\sum_{\{i,j\}\subset U\setminus\{0\},\ i\ne j} D_i D_j. \tag{1}
+\] The pair sum is unordered. In particular with \(z=e+f\) the ordinary
+marked odds ratio is \[
+\frac{\mathbb E[(D_e+D_z)(D_f+D_z)-D_z^2]}
+{\mathbb E[D_e+D_z]\,\mathbb E[D_f+D_z]}.
+\] The unmarked counts obey
+\[V_1/B=\mathbb E M,\qquad V_2/B=\tfrac12\mathbb E M^2.\]
+
+To verify these formulas, consider weighted lists of length \(k+j\)
+spanning in projection, with \(j=1,2\). Assign independent uniform times
+and scan in increasing order, retaining the columns which increase
+projected rank. The retained columns are a basis. For a prescribed
+ordered retained basis and its times, each other column \(y\) must be
+assigned a time after \(u_{t(y)}\), a set of length \(1-u_{t(y)}\). This
+is necessary and sufficient for exactly the prescribed basis to be
+retained. There are \((k+j)!/j!\) assignments of the ordered retained
+basis to original list positions. After dividing by \((k+j)!\) and
+integrating its ordered times we obtain \(B/j!\) times the indicated
+expectation. The residuals of the remaining entries span precisely the
+intersection of the list span with \(U\). Independence upstairs requires
+a nonzero residual for one remaining entry or distinct nonzero residuals
+for two. This yields (1) with the two possible orders of each pair. The
+successful list counts equal set counts because independent lists have
+no repetitions.
+
+\subsection{A sign inequality for each
+direction}\label{a-sign-inequality-for-each-direction}
+
+Fix one nontrivial character \(\chi:U\to\{1,-1\}\) with kernel
+\(\{0,i\}\). Put \(G=\sum_j\chi(j)D_j\). Then \[
+\mathbb E G\ge0,\qquad
+0\le \mathbb E G^2\le \mathbb E[MG]. \tag{2}
+\] Here the middle term is the expectation of the square. In fact (2)
+holds conditionally on the entire projected flag \((H_t)\) and all the
+times.
+
+Indeed, conditional on this flag and the times, the retained \(x_t\) are
+independent draws with weights proportional to \(w_x\) in layers
+\(H_t\setminus H_{t-1}\) of projected points. All choices of one column
+per layer give that flag. Write \(W_t\) for the weight in layer \(t\)
+and \(c_t=(1-u_t)W_t\), so \(M=\sum_t c_t\) is fixed. Before revealing
+\(x_t\) choose any representative \(y_t\) of that layer. For each \(y\)
+in the layer define a sign \(a_y\) by applying \(\chi\) to the residual
+of \(y+y_t\) after eliminating its projection with
+\(x_1,\ldots,x_{t-1}\). These signs need only the past. Since the field
+is binary, \(\chi(b(y))=a_y a_{x_t}\). Write
+\(q_t=\sum_{y\,\mathrm{in\ layer}\ t} w_y a_y/W_t\). Thus \[
+G=\sum_t c_t Z_t,\qquad Z_t=q_t a_{x_t},\qquad
+\mathbb E[Z_t\mid\mathrm{past}]=q_t^2=Z_t^2.
+\] Linearity proves the first inequality and the identity \[
+\mathbb E[MG-G^2\mid\mathrm{flag,times}]
+=\sum_{s<t} c_s c_t\,\mathbb E[(Z_s-Z_t)^2\mid\mathrm{flag,times}].
+\] In particular this proves the second inequality without a sign
+assumption on the individual \(Z_t\).
+
+For the lift modulo \(i\) the signed cycle counts of the previous note
+satisfy \[
+T_1=B\,\mathbb E G,\qquad T_2=B\,\mathbb E[2MG+G^2]/2 .
+\] Indeed, the one or two rejected entries generate the cycle space by
+their fundamental cycles against \(F\). For two rejected entries the
+sign on the third nonempty cycle is the product of those on the first
+two. Thus (2) supplies a second proof of both signed cycle inequalities.
+
+\subsection{Detecting exact lift
+symmetry}\label{detecting-exact-lift-symmetry}
+
+Equality \(\mathbb E G=0\) holds precisely if the total signed imbalance
+is zero over \textbf{each} nonzero projected point in \(L\), meaning
+that the two values of the lift bit modulo \(i\) have equal weights
+there. In fact, for the first layer the possible flags begin with every
+positive-weight projected point, and \(c_1 q_1^2\) has mean zero only if
+the corresponding bit imbalance vanishes. Conversely all the layer means
+\(q_t\) then vanish by grouping columns according to their projections.
+
+If \(P_i\) denotes the mass of ordinary sets completed to a basis by
+\(i\) alone, then \[
+V_1-2P_i=B\,\mathbb E G\ge0.
+\] Saturation for two different directions \(i,j\) is equivalent to
+invariance of all the ordinary weights under translation by \(i+j\).
+Indeed, at each projected point this says that two of the three
+nonconstant Fourier coefficients of its four lift weights vanish. In
+coordinates \(0,i,j,i+j\), the two conditions say the first and fourth
+weights agree and the second and third agree. The balanced lift theorem
+therefore applies, giving odds at most one for the pair \(i,j\) and
+\(8/7\) for all pairs.
+
+The remaining question is quantitative when the inequalities in (2) have
+slack. The individual character inequalities do not by themselves
+establish the joint bound in (1).
+
+Run \texttt{python3\ -IS\ lifts\_check.py} for direct integer checks of
+the list counts, the random moment formulas and the sign inequalities on
+942 weighted examples with spanning projections. The checker integrates
+the times exactly using the first two moments of the uniform spacings.
+
+\subsection{One balanced projection suffices for the sharp upper
+bound}\label{one-balanced-projection-suffices-for-the-sharp-upper-bound}
+
+\textbf{Theorem.} Suppose that after projecting the ordinary points
+modulo one mark \(j\), the two possible lifts of each nonzero point of
+\(L\) have equal total weights. Then the \(8/7\) conjecture holds for
+the pair of \(j\) and either other direction \(i\) of the marked plane.
+If the odds equal \(8/7\), the rank is five and the weighted example is
+the extremal spike of \hyperref[chapter-1]{the small-rank theorem}, up
+to loops and splitting parallel weights.
+
+In the notation above the hypothesis is precisely \(P_j=V_1/2\). Average
+the ordinary weights over translation by \(i\). This preserves the
+projection modulo \(i\) and hence \(P_i\), as well as \(B\). It also
+preserves \(P_j\) because the new weights again give a uniform bit
+modulo \(j\). For \(S\), view the original ordinary points as a one-bit
+lift of the points modulo \(i\). Its basis count is at most half the
+one-excess spanning count of the latter points by the first signed cycle
+inequality. The averaging attains this upper bound. Thus the original
+odds do not exceed those of the averaged example. By the
+\hyperref[chapter-3]{balanced binary lift theorem}, these are at most
+\(8/7\).
+
+At equality the averaged weights were already the original weights.
+Indeed the signed one-cycle cost for the lift from the points modulo
+\(i\) has to vanish, and the zero-cost characterization above applies to
+any one-bit lift, using the same flag proof with signs. Thus every
+ordinary point occurs in a pair of equal weights differing by \(i\).
+
+The two smaller middle classes have equal weights, so the sharp
+calculation in \hyperref[chapter-11]{the exchange note} forces equality
+in the scalar inequality and \(r_i=3/5\) with the other two parameters
+\(1/5\). To see why scalar equality is necessary, strictly reducing all
+three positive normalized masses by the same factor strictly increases
+the odds. If one class is absent then the scalar inequality already
+gives odds at most one. Normalize \(I=S\) by rescaling all ordinary
+weights. For each ordinary point \(x\), the formulas in the
+paired-column argument of that note give \[
+a_x=\frac{w_x r_i}{1+r_i}=3w_x/8,\qquad
+s_x=\frac{w_x(1-r_i)}{2(1+r_i)}=w_x/8.
+\] Here \(a_x\) is lower-set inclusion probability and \(s_x\) is half
+the difference between upper and lower inclusion probabilities. Their
+sums are respectively \(k\) and \(1\), so \(k=3\). The original rank is
+five, and the exact rank-five equality characterization applies.
+
+As in the balanced binary lift theorem, arbitrary ordinary weights on
+the plane can be reinserted. For a strict ratio above one, addition of a
+positive-weight nonzero plane point strictly increases the slack
+\(8P_iP_j-7IS\) whenever \(I,P_i,P_j>0\), so no such point occurs at
+equality.
+
+\clearpage
+
+\section{Spanning counts and uniform lifts over finite
+fields}\label{chapter-5}
+
+The cycle inequalities in \hyperref[chapter-3]{lifts.md} admit a direct
+counting argument over every finite field. It works for all excesses and
+yields a separate consequence of
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee's equation (4)}
+about log-concavity.
+
+In a \(k\)-dimensional vector space \(L\) over \(\mathbb F_q\), take
+weighted nonzero points spanning \(L\), with \(k\ge1\). The count
+\(V_j(L)\) is the product-weighted sum of ordered spanning lists of
+length \(k+j\) divided by \((k+j)!\). Repeated points are allowed. Let
+\(B=V_0\). Multiplying a point by a nonzero scalar does not affect
+whether a list spans, so parallel points can be normalized and their
+weights combined. All weights are nonnegative.
+
+A lift to \(L\oplus\mathbb F_q^d\) splits the weight of each point among
+the possible values of its \(d\) additional coordinates. First normalize
+points on the same line in \(L\), scaling their entire lifted vectors
+accordingly. Call a lift uniform when the resulting weights above each
+point are equal for all \(q^d\) choices.
+
+\subsection{A sharp extremum for spanning
+lists}\label{a-sharp-extremum-for-spanning-lists}
+
+For every lift \(N\) and \(h\ge0\), \[
+V_h(N)\le c_{d,h} V_{d+h}(L),\qquad
+c_{d,h}=\prod_{a=h+1}^{h+d}(1-q^{-a}). \tag{1}
+\] The count on the left uses the full dimension \(k+d\), even when the
+lift fails to span. Equality holds precisely for the uniform lift.
+
+\textbf{One additional coordinate.} For a spanning list in \(L\) of
+length \(k+j\), draw each additional label independently from the
+distribution of lifted weights above its point. Average the failure
+probability over the product-weighted spanning lists. We show it is at
+least \(q^{-j}\). For \(j=0\) it is one. For \(j\ge1\), use induction on
+dimension.
+
+Condition on the first projected point \(x\), the positions of all its
+\(m\) further occurrences, and no other occurrences of that point. The
+remaining entries must span \(L/\langle x\rangle\) in projection. Their
+length is \(k-1+j-m\), so \(m\le j\). All \(m+1\) labels at \(x\) must
+agree for failure, since two different labels above \(x\) would give the
+new direction. If their distribution is \(p\), the agreement probability
+is \[
+\sum_{a\in\mathbb F_q} p_a^{m+1}\ge q^{-m}.
+\] Condition also on their common label \(a\). Choose any linear form
+\(\ell\) taking \(x\) to one. Contracting the lifted \(x\) amounts to
+projecting the other points modulo \(x\) and replacing each additional
+label \(b\) above \(y\) by \(b-a\ell(y)\). The remaining entries still
+have the product weights conditioned on spanning the projected quotient.
+After normalizing and merging parallel projected points these entries
+are another lift of nonzero points with excess \(j-m\). Thus their
+averaged failure probability is at least \(q^{-(j-m)}\) by induction. At
+dimension one there are no other points and \(m=j\), which supplies the
+base case.
+
+Multiplying proves the lower bound on failure. Uniform labels attain it
+since a spanning list has a \(j\)-dimensional relation space and a
+uniform row vanishes on that space with probability \(q^{-j}\). For any
+positive-weight point there are positive-weight lists beginning with
+\(j+1\) copies of that point followed by a basis of the quotient. The
+agreement inequality in this case is strict for a nonuniform
+distribution when \(j\ge1\). This proves (1) with its equality case for
+\(d=1\).
+
+\textbf{Several coordinates.} Apply the one-coordinate bound
+successively, omitting the last coordinate at each step. This gives the
+product in (1). If an intermediate lift does not span its space,
+equality is impossible since the right side is positive. Equality at
+each step requires the next label to be uniform conditional on the
+previous labels, giving precisely the stated uniform lift.
+
+\subsection{A log-concave sequence}\label{a-log-concave-sequence}
+
+Define \(C_0=1\), \(C_j=\prod_{a=1}^j(1-q^{-a})\). Then \[
+(C_{j+1} V_{j+1})^2\ge (C_j V_j)(C_{j+2} V_{j+2})\qquad(j\ge0). \tag{2}
+\]
+
+To prove the initial case, form the uniform two-coordinate lift and mark
+two coordinate directions in its added plane, giving the marks unit
+weights. In the notation of the binary notes, \(I=B\) and
+\(S=(1-1/q)(1-1/q^2)V_2\) by (1). Each of the \(q+1\) lines of the
+marked plane has middle weight \[A=(q-1)V_1/q^2.\] Indeed a spanning
+list with one excess below has a single relation up to scalar. Its
+additional coordinates evaluate uniformly on that relation. A nonzero
+value gives an independent list upstairs, and taking its line gives the
+type. The factorial normalizations therefore agree with the independent
+set counts.
+
+Apply McBee's scalar inequality (4) with his class parameter \(q-1\),
+weights \(u=v=A\), \(w=(q-1)A\), and \(t=\sqrt{IS}\). It gives
+\((q+1)A/(t+A)\ge1\). Hence \(t\le qA\), or
+\[B V_2\le \frac{q}{q+1} V_1^2.\] Now apply this initial inequality to
+the uniform \(j\)-coordinate lift of \(L\), whose three counts are
+\(c_{j,0}V_j\), \(c_{j,1}V_{j+1}\) and \(c_{j,2}V_{j+2}\) by (1).
+Substituting \(c_{j,h}=C_{j+h}/C_h\) gives (2).
+
+The lift extremum and log-concavity apply to arbitrary weights and
+ranks. They do not determine the odds for a prescribed pair in an
+arbitrary nonuniform binary lift.
+
+\clearpage
+
+\section{Log-concavity with a local parallel-class
+count}\label{chapter-6}
+
+This strengthens the spanning-list inequality in
+\hyperref[chapter-5]{finite-lifts.md}. Its finite form applies to
+arbitrary matroids. We vary the total signed transfer prescribed at each
+clique, using the balancing method of
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee, Sections 1--3}.
+
+\subsection{Independent sets}\label{independent-sets}
+
+Give the elements of a matroid positive weights. For a set \(X\) write
+\(w_X\) for their product and let \(J_s\) sum \(w_X\) over independent
+\(s\)-sets. For each independent \((s-1)\)-set \(X\) let \(d_X\) count
+the nonloop parallel classes of the contraction by \(X\). If
+\(1\le s<\operatorname{rank}(M)\), then \(d_X\ge2\) and \[
+J_s^2\ \ge\ \frac{s+1}{s}\,J_{s+1}\sum_{X:\,|X|=s-1\,\mathrm{independent}}
+w_X\frac{d_X}{d_X-1}. \tag{1}
+\] In particular one retains the individual counts even when only some
+of the contractions have few parallel classes.
+
+Write \(L=J_{s+1}\) and \(H=\sum_X w_X d_X/(d_X-1)\). Use the three
+consecutive levels of independent sets \(X,B,E\) of sizes \(s-1,s,s+1\).
+Prescribe \[
+\sum_{x:\,X+x\,\mathrm{independent}}w_x\alpha_{Xx}=a_X=\frac L H\frac{d_X}{d_X-1},
+\qquad
+\sum_{y\in E}\beta_{Ey}=1.
+\] The weighted totals agree, \(\sum_X w_X a_X=L=\sum_E w_E\). For any
+\(\lambda>0\) we can take signed transfers with \[
+\alpha_{Xx}=h_X-h_{X+x},\qquad
+\beta_{Ey}=\lambda(h_{E-y}-h_E),\qquad
+W_B:=\sum_{x\in B}\alpha_{B-x,x}=\sum_{y:\,B+y\,\mathrm{independent}}w_y\beta_{B+y,y}. \tag{2}
+\]
+
+To see this, treat only the \(h_B\) as unknowns. The prescribed totals
+determine \(h_X,h_E\) by a weighted mean plus \(a_X/\sum_x w_x\) and an
+ordinary mean minus \(1/(\lambda(s+1))\), respectively. Substitute them
+in the balance equations and multiply the equation for \(B\) by \(w_B\).
+The operator, up to overall sign, is the sum of the matrices of the
+within-clique variance forms \[
+\sum_X w_X\sum_x w_x(h_{X+x}-\bar h_X)^2
++\lambda\sum_E w_E\sum_{y\in E}(h_{E-y}-\bar h_E)^2,
+\] where bars denote the corresponding means alone. Its kernel is the
+constant vectors, since the independent \(s\)-sets are the bases of the
+rank-\(s\) truncation and adjacent bases lie in a common \(X\)-clique.
+The constant term sums to zero by the equality of weighted totals. This
+proves solvability by symmetry.
+
+Since \(\sum_B w_B W_B=L\), Cauchy--Schwarz gives
+\[L^2/J_s\le\sum_B w_B W_B^2.\] Expand each square as the product of the
+two expressions in (2). For \(E=X+x+y\) the two terms, divided by
+\(w_E\), are \[
+\alpha_{Xx}\beta_{Ey}+\alpha_{Xy}\beta_{Ex}
+=\lambda\alpha_{Xx}\alpha_{Xy}
+ +\lambda^{-1}\beta_{Ex}\beta_{Ey}
+ -\lambda^{-1}(\lambda\alpha_{Xx}-\beta_{Ex})^2.
+\] Indeed
+\(\lambda\alpha_{Xx}-\beta_{Ex}=\lambda\alpha_{Xy}-\beta_{Ey}\) by (2).
+At \(X\) the allowed pairs are exactly those in different nonloop
+parallel classes of \(M/X\). At \(E\) every deletion pair is allowed.
+Grouping by the respective classes and applying Cauchy--Schwarz to their
+signed totals gives \[
+\sum_B w_B W_B^2
+\le\frac\lambda2\sum_X w_X a_X^2(1-1/d_X)
+ +\frac1{2\lambda}\sum_E w_E\frac{s}{s+1}
+=\frac\lambda2\frac{L^2}{H}+\frac1{2\lambda}\frac{s L}{s+1}.
+\] Minimizing over \(\lambda>0\) proves (1).
+
+\subsection{Spanning lists}\label{spanning-lists}
+
+Take a matroid of rank \(k\ge1\). Let \(V_j\) be the sum of product
+weights over ordered spanning lists of length \(k+j\) divided by
+\((k+j)!\). In a list \(E\) treat different occurrences as distinct
+parallel copies. Let \(d(E)\) count the nonloop parallel classes of the
+dual of the matroid restricted to these occurrences. In a vector
+representation this is the number of distinct nonzero lines determined
+by the coordinate functionals on the relation space. Indeed a matrix
+with rows a basis of that space represents the dual. For \(j\ge1\), \[
+V_j^2\ \ge\ V_{j-1}
+\frac1{(k+j+1)!}\sum_{E:\,\mathrm{spanning},\, |E|=k+j+1}
+w_E\frac{d(E)}{d(E)-1}. \tag{3}
+\]
+
+First take spanning sets without repetition in an \(n\)-element matroid
+and set \(s=n-k-j\ge1\). Apply (1) to the dual with reciprocal weights.
+Complements of its independent sets are spanning sets of the original
+matroid. The local contraction in the dual is precisely the dual of a
+restriction to a spanning \((k+j+1)\)-set. Multiplication by the square
+of the product of all weights gives the set version of (3) with the
+extra factor \((s+1)/s\) on the right.
+
+Now replace each element by \(N\) parallel copies with weight divided by
+\(N\) and take \(N\to\infty\). A fixed multiplicity \(m\) across copies
+contributes a factor \(\binom Nm N^{-m}\to 1/m!\). The count \(d(E)\)
+depends only on the list of original elements up to reordering. The
+extra factor tends to one, proving (3).
+
+For a representation over \(\mathbb F_q\) the relation space has
+dimension \(j+1\), so \(d(E)\le(q^{j+1}-1)/(q-1)\). Substitution
+recovers (2) of \hyperref[chapter-5]{finite-lifts.md}. At \(j=1\) over
+the binary field, write \(D\) for the portion of \(V_2\) carried by
+lists with two disjoint nonempty cycles. Such lists have \(d(E)=2\), and
+the other lists have \(d(E)=3\). Indeed two disjoint cycles give a basis
+of the relation space with no coordinate of type \(11\), and conversely
+two functional directions can be taken to be the coordinate axes. Thus
+\[
+V_1^2\ge B\left(\tfrac32 V_2+\tfrac12 D\right).
+\] Here \(B=V_0\). The extra term can be sharp even when positive. For
+\(k\) independent points of weights \(w_1,\ldots,w_k\), put
+\(W=\sum w_i\). Then \(V_1/B=W/2\), \(D/B=\sum_{i<j} w_i w_j/4\) and
+\((V_2-D)/B=\sum_i w_i^2/6\), giving equality.
+
+This is a statement on spanning counts. An upper bound for the marked
+odds ratio on arbitrary biased lifts still requires control of the
+simultaneous values of the two lift bits.
+
+\clearpage
+
+\section{A three-dimensional interface for binary
+correlation}\label{chapter-7}
+
+Here is another unbounded-rank class for the weighted \(8/7\)
+conjecture. The construction permits arbitrarily many dense binary
+blocks with overlaps in a common three-dimensional space. It includes
+McBee's binary two-block construction by embedding its three
+distinguished directions in that space. The proof uses a degree-four
+certificate, regardless of block size.
+
+\subsection{Theorem}\label{theorem}
+
+Let \(U\) be three-dimensional over the binary field with independent
+marks \(e,f\) in \(U\). Allow arbitrary weighted ordinary columns in
+\(U\). For each of finitely many indices \(j\), choose a subspace
+\(H_j\subseteq U\), a private space \(D_j\) of any finite dimension and
+a common positive weight \(w_j\). Include every nonzero vector of
+\(D_j\oplus H_j\) once with that weight. All private spaces and \(U\)
+are in direct sum. Repeated columns in distinct blocks are distinct
+elements. The marks are additional columns.
+
+If these columns span the ambient space then the odds ratio for the two
+marks, whenever defined, is at most \(8/7\). Nonnegative limits of the
+weights with fixed basis sizes are also allowed when the denominator
+stays positive. The theorem concerns the marked pair in \(U\).
+
+\subsection{Eliminating private
+coordinates}\label{eliminating-private-coordinates}
+
+In a basis the columns chosen in each block must project onto that
+block's private space and be independent. Their span meets \(U\) in a
+subspace \(W\subseteq H_j\). Once those conditions hold, completing the
+basis is exactly the condition that all the \(W\) and the remaining
+chosen columns in \(U\) together form a direct sum equal to \(U\). This
+follows by eliminating each private projection separately. Thus each
+block contributes a weight for every possible \(W\), and multiplication
+of these tables retains only direct sums. Divide each table by the
+positive weight for \(W=0\). All four basis counts acquire the same
+factor.
+
+For one block let \(d=\dim D\), \(h=\dim H\), \(k=\dim W\). Before
+normalization the weight for a fixed \(W\) is \[
+2^{d(h-k)}\,|\mathrm{GL}_{d+k}(2)|\,w^{d+k}/(d+k)! .
+\] Indeed the span modulo \(W\) is the graph of any map \(D\to H/W\).
+Its inverse image has dimension \(d+k\), and every unordered basis of
+this image contributes. The ratio from \(k\) to \(k+1\) is
+\(2^k(2^{d+k+1}-1)w/(d+k+1)\). Write \(u\) for the ratio from zero to
+one. The normalized table has entries \(1,u,bu^2,cu^3\) up to the
+available dimension, where \[
+z=1/(2^{d+1}-1),\quad b=2(d+1)(2+z)/(d+2),\quad
+c=4b(d+1)(4+3z)/(d+3).
+\]
+
+We use \(3\le b\le4\) and \(c-28(b-2)\le8(b-3)^2\). For \(d=0,1,2,3\)
+these are checked directly. For \(d\ge4\) the first bounds follow from
+\((d+1)z\le1\) and \(4(d+1)\ge3(d+2)\). The second follows since
+multiplying its slack by \((d+2)^2(d+3)/8\) gives \[
+(d^3+8d^2+13d+6)z^2+(d^3+10d^2+7d-2)z+2d^2-6d-4\ge0 .
+\]
+
+\subsection{Effective weights}\label{effective-weights}
+
+A table supported on a subspace \(H\) can be expanded as a product, with
+nondirect sums dropped, of the following formal factors. These
+identities are in the commutative algebra with basis indexed by
+subspaces, identity the zero space, and product zero when the two
+subspaces meet nontrivially.
+
+\begin{itemize}
+\tightlist
+\item
+  For each nonzero point in \(H\), include a choice of that point with
+  weight \(u\), or the empty choice with weight one.
+\item
+  For each plane in \(H\), include a choice of the whole plane with
+  weight \((b-3)u^2\), or the empty choice.
+\item
+  When \(H=U\) include a choice of \(U\) with weight \((c-28(b-2))u^3\),
+  or the empty choice.
+\end{itemize}
+
+The point choices alone give three bases per plane and 28 per
+three-space. There are seven planes in \(U\) and four outside points for
+each one. This proves the expansion including the last coefficient.
+Repeated factors for one subspace simply add their nonempty weights.
+Increasing the final weight of \(U\) only increases the count with
+neither mark and has no effect on the other three counts.
+
+For all blocks with \(H=U\) set \(w^2=\sum (b-3)u^2\). Their total
+weight for \(U\) in the expansion is at most \(8w^3\), since
+\(0\le b-3\le1\) and \(\sum y_j^3\le(\sum y_j^2)^{3/2}\) for
+\(y_j\ge0\). For each plane \(H\) let \(p_H^2\) be the corresponding sum
+over blocks with that exact interface. Take nonnegative roots. Each such
+root is at most the sum of the corresponding \(u\) values. Thus the
+effective point weights take the form
+\[a_i=x_i+w+\sum_{H\ni i}p_H,\qquad x_i\ge0.\] The effective additional
+plane weights are \(p_H^2+w^2\). It suffices to set the effective
+additional full-space weight to \(8w^3\).
+
+\subsection{The certificate}\label{the-certificate}
+
+Identify \(U\) with the three-bit vectors and the marks with 1 and 2.
+Index the planes by nonzero normals \(h\), so \(H_h=\{i:i\cdot h=0\}\).
+Put \(O_h=\sum_{i\notin H_h}a_i\) and \[
+B_h=p_{H_h}^2+w^2+\sum_{i<j,\ i,j\in H_h\setminus\{0\}} a_i a_j .
+\] Then the counts for both, just the first, just the second and neither
+are \[
+I=O_4,\qquad P=\sum_{e\notin H_h}B_h,\qquad Q=\sum_{f\notin H_h}B_h,
+\] \[
+S=\sum_{i<j<k,\ i+j+k\ne0}a_i a_j a_k+
+\sum_h(p_{H_h}^2+w^2)O_h+8w^3 .
+\] All indices here are nonzero and the point sum in the independence
+test is binary. Run \texttt{python3\ -IS\ boundary.py}. The checker
+expands \(8PQ-7IS\) and subtracts the monomial-weighted squares in
+boundary.json. Each row gives the numerator and denominator of a
+positive factor, a list of multiplier indices, and pairs of monomial
+indices and signed coefficients in the squared polynomial. Variables 1
+through 7 are \(x_i\), 8 through 14 are the \(p_{H_h}\) in normal order,
+and 15 is \(w\). All remaining coefficients are nonnegative. This
+completes the proof.
+
+\clearpage
+
+\section{A three-group composition theorem for binary
+correlation}\label{chapter-8}
+
+This extends the parity identity of \hyperref[chapter-2]{short.md} from
+groups of leg pairs to groups with arbitrary internal structure. Only
+the three local \(8/7\) bounds are assumed. The proof uses McBee's
+weighted binary exchange inequality as in
+\hyperref[chapter-9]{split.md}.
+
+\subsection{Statement}\label{statement}
+
+Let the ambient binary space be the direct sum of a line
+\(\langle z\rangle\) and three spaces \(V_A,V_B,V_C\). In each group
+\(j\) take arbitrary ordinary columns in \(\langle z\rangle\oplus V_j\)
+spanning \(V_j\) in projection. Give them positive weights. Choose
+\(u_j\in\langle z\rangle\oplus V_j\) with nonzero projection. Take
+global marks \[e=u_A+u_C,\qquad f=u_B+u_C.\] For each group take the
+local tables \(J_0,J_z,J_u,J_{z+u},J_2\) of
+\hyperref[chapter-9]{split.md} with \(u=u_j\).
+
+\textbf{Theorem.} Suppose each of the three local pairs in every group
+satisfies the weighted \(8/7\) inequality. Then so does the global pair.
+In particular all groups may have arbitrary internal weights if each
+group with its local marks has rank or corank at most five.
+
+\subsection{Proof}\label{proof}
+
+Use the variables of the two-group argument. In each group put \[
+P_j=J_u+J_{z+u},\quad X_j=J_0/P_j,\quad Y_j=J_2/P_j,\quad
+t_j^2=X_jY_j,\quad a_j=J_z/P_j,
+\] \[
+p_j^*=(J_u-J_{z+u})/P_j,\quad H_j=(1-(p_j^*)^2)/4,\quad
+L_j=(1-|p_j^*|)/2,\quad F_j=t_j^2-a_j,\quad \delta_j=F_j-H_j .
+\] Write \(W=\sum Y_j\), \(x_j=X_jW\), \(d_j=x_j-F_j\ge a_j\). As in the
+short-circuit proof put \((a,b,c)=(p_A^*,p_B^*,p_C^*)\),
+\(O_A=(1-bc)/2\), \(O_B=(1-ac)/2\), \(O_C=(1-ab)/2\), \(r_A=(b-c)/2\),
+\(r_B=(a-c)/2\), \(r_C=(a-b)/2\) and \(k_0=(1+ab-ac-bc)/4\).
+
+\textbf{The local inequalities.} We will vary real parameters while
+requiring only \[
+7t_j^2\le8a_j+8L_j,\qquad
+7t_j^2\le8(a_j^2+a_j+H_j),\qquad
+t_j^3\le t_j(a_j+H_j)+2a_j H_j. \tag{1}
+\] Initially these hold by the local upper bounds and McBee's inequality
+(4) with one common class. The last inequality also holds when
+\(t_j=0\). No matroid realizing any changed parameters is needed. For
+\(\{i,j,k\}=\{A,B,C\}\) set \(D_i=F_j+F_k-O_i\). The two-group scalar
+inequality (5) of \hyperref[chapter-9]{split.md} applies as long as (1)
+holds and \(a_j\ge0\), since it uses just these numerical conditions.
+Thus throughout the changes below, \[8 D_i\le(t_j+t_k)^2\le x_j+x_k.\]
+
+Dividing by \(P_AP_BP_C\) gives exactly the normalized table from
+Section 2 of the short-circuit proof. Indeed, eliminating the private
+coordinates outside \(\langle z,u_j\rangle\) leaves the following five
+states in each group. The zero space has weight \(X_j\), the pivot line
+has weight \(a_j\), the other two lines have total weight one and signed
+bias \(p_j^*\), and the plane has weight \(Y_j\). Choose one state per
+group and retain direct sums that the specified marks complete. For
+neither mark, use a plane and two nonpivot lines. For \(e\) alone one
+can use three nonpivot lines with the required parity, or leave axis
+\(j=A,C\) uncovered, contributing \(a_j+X_j(W-Y_j)=d_j\). The same count
+gives the \(f\) cell. For both, leaving one axis uncovered gives
+\(X_j O_j\). Leaving two axes \(j,k\) uncovered gives
+\(a_jX_k+a_k X_j+X_j X_k(W-Y_j-Y_k)\). In particular \[
+\begin{aligned}
+P&=d_A+d_C+O_B,\qquad Q=d_B+d_C+O_A,\\
+IS&=\sum_{j<k}(x_jx_k-x_k F_j-x_jF_k)+\sum_j x_j O_j,\\
+PQ-IS&=(d_C+k_0)^2+\sum_{j<k}\delta_j\delta_k-\sum_j\delta_j r_j^2.
+\end{aligned} \tag{2}
+\]
+
+\textbf{Adjusting the biases.} If \(t_j^2<H_j\), vary the signed bias
+\(p_j^*\) in the closed interval \[[-\sqrt{1-4t_j^2},\sqrt{1-4t_j^2}].\]
+Throughout this interval \(L_j\ge H_j\ge t_j^2\), so all three
+inequalities in (1) remain valid. Keep \(F_j,t_j,X_j,Y_j\) fixed. The
+desired slack \(8PQ-7IS\) is affine in \(a\) and in \(b\) separately, so
+when adjusting either choose an endpoint that does not increase it. In
+\(c\) the slack has quadratic coefficient \(2ab\). If \(ab\le0\) choose
+an endpoint by concavity. If \(ab>0\) we may simultaneously reverse the
+signs of \(a,b,c\) to assume \(a,b>0\). The derivative in \(c\) is \[
+-4(aQ+bP)+\tfrac72(x_A b+x_B a)\le-\tfrac72(a+b)x_C\le0
+\] because \(Q=x_B+x_C-D_A\ge7(x_B+x_C)/8\) and \(P\ge7(x_A+x_C)/8\).
+Thus we can take the upper endpoint. We may now suppose \(t_j^2\ge H_j\)
+for every group.
+
+\textbf{Removing negative excess.} In the algebraic formulas, increase
+each \(F_j<H_j\) to \(H_j\), keeping \(t_j,X_j,Y_j\) and the adjusted
+biases fixed. The resulting \(a_j=t_j^2-H_j\) remains nonnegative. At
+this endpoint all three inequalities in (1) hold. For example
+\(7t_j^2\le8(t_j^2-H_j)+8L_j\) since \(H_j\le L_j\). All these
+conditions hold throughout the change, since increasing \(F_j\)
+decreases \(a_j\) and the right sides in (1) are nondecreasing in
+\(a_j\ge0\).
+
+The partial derivatives of \(8PQ-7IS\) with respect to \(F_A,F_B,F_C\),
+respectively, are \[
+8D_A-x_B-x_C,\qquad
+8D_B-x_A-x_C,\qquad
+8(D_A+D_B)-x_A-x_B-16x_C.
+\] They are all nonpositive. It suffices to prove the result after this
+change. This comparison uses inequalities on real variables and requires
+no matroid realizing the changed table.
+
+\textbf{The remaining terms.} We now have \(\delta_j\ge0\). The local
+\(8/7\) inequalities give \[7\delta_j\le d_j+L_j+7L_j^2,\qquad
+7\delta_j\le8d_j^2+d_j+H_j.\] The second follows by substituting
+\(t_j^2=\delta_j+H_j+a_j\) in \(7t_j^2\le8(a_j^2+a_j+H_j)\) and using
+\(a_j\le d_j\).
+
+For \(j=A,B\) put \(v_j=\min(\delta_j,L_j^2)\). Section 4 of the
+short-circuit proof gives \[v_A r_A^2+v_B r_B^2\le k_0^2+v_Av_B.\] We
+need a slight strengthening of its second sign inequality,
+\[L_A r_A^2+L_B r_B^2+H_C r_C^2\le O_A O_B. \tag{3}\] To prove it,
+consider 16 times the slack as a quadratic in \(c\). The quadratic and
+linear coefficients are \((a+b)^2-4(L_A+L_B)\) and \(-4(|a|b+|b|a)\),
+respectively. If \(ab\le0\), the linear term vanishes and the quadratic
+coefficient is nonpositive since \((|a|-|b|)^2\le 2(2-|a|-|b|)\). If
+\(ab>0\), reverse all three signs if needed so \(a,b>0\). The derivative
+at \(c=1\) is nonpositive by \((a-b)^2\le 2(2-a-b)\). Thus in either
+case the minimum on \([-1,1]\) is at an endpoint. There \(H_C=0\), so
+(3) follows from the second sign inequality already proved.
+
+Use \(r_j^2\le O_j\le1\), \(O_C\le O_A+O_B\) and (3). They give \[
+\begin{aligned}
+7\big((\delta_A-v_A)r_A^2+(\delta_B-v_B)r_B^2+\delta_C r_C^2\big)
+&\le d_A O_A+d_B O_B+O_A O_B\\
+&\quad+8d_C^2+d_C(O_A+O_B)\\
+&\le PQ+7d_C^2.
+\end{aligned}
+\] With \(v_Av_B\le\delta_A\delta_B\) and \(k_0,d_C\ge0\), (2) now
+proves \(8PQ-7IS\ge0\).
+
+\subsection{Negative excess really
+occurs}\label{negative-excess-really-occurs}
+
+Take binary rank six with local plane generated by \(z=1,u=2\), using
+binary column notation. Give unit weights to the ordinary columns
+\[20,21,36,39,41,43,44,46,54,55.\] The five counts are
+\((80,72,72,40,136)\). Hence the unnormalized excess
+\(J_0 J_2-(J_zJ_u+J_zJ_{z+u}+J_uJ_{z+u})\) is \(-64\). Yet all three
+local upper bounds hold. This example rules out imposing nonnegative
+excess on arbitrary binary tables. The proof above explicitly handles
+it.
+
+Run \texttt{python3\ glue\_check.py} for direct four-coordinate
+elimination tests. They cover 1,006 triples of tables, including the
+displayed negative-excess table, the rank-five spike, degenerate tables
+and weighted examples. The script imports \texttt{split\_check.py}.
+
+\subsection{Necessary condition on every other
+projection}\label{necessary-condition-on-every-other-projection}
+
+Let a weighted violation have the smallest possible number of elements.
+As in \hyperref[chapter-9]{split.md} its ordinary columns span the
+ambient space and its marks \(e,f\) are independent. For \textbf{every}
+direction \(z\) outside their plane, project the ordinary columns modulo
+\(z\) and take the direct sum of the spans of the connected components
+of the resulting matroid. In at least one summand the two coordinates of
+\(e,f\) must be linearly independent. This holds in the dual too.
+
+To see this, suppose each summand sees dimension at most one. Since the
+field is binary, the two projected coordinates in each summand have the
+form \((v,0),(0,v),(v,v)\) or \((0,0)\) with \(v\) nonzero in the first
+three cases. Merge each nonzero pattern into one group, respectively
+\(A,B,C\), distributing all zero patterns arbitrarily among those
+groups. Since \(z\) is outside the plane, at least two groups occur.
+Choose lifts \(u_j\) of their vectors so that the two sums in the
+theorem equal the marks, taking a missing \(u_j\) as zero. These lifts
+exist because any two of the three patterns are independent over the
+binary field, so the two required \(z\)-bits can be set arbitrarily.
+Each group with two local marks is smaller than the original instance
+and satisfies the three local inequalities. If it does not span the
+local ambient space without its marks, then \(J_2=0\) and all
+inequalities hold trivially.
+
+With three groups the theorem applies directly. For a missing group
+adjoin a new private dimension with one ordinary vector \(w\) in that
+dimension of weight \(R\), and replace the missing \(u_j\) by \(w\) in
+the two sums. The new group satisfies the local inequalities since
+\(J_2=0\). Divide each global basis count by \(R\) and take \(R\) to
+infinity. Only bases containing the new ordinary vector survive, giving
+exactly the original four counts after contracting \(w\). Thus the bound
+holds in the two-group case as well. This contradicts the presumed
+violation. Duality preserves minimality by taking complementary bases
+and reciprocal weights.
+
+\clearpage
+
+\section{A connectivity reduction in three binary
+directions}\label{chapter-9}
+
+\textbf{Proposition.} Suppose a weighted binary matroid violates the
+\(8/7\) conjecture and has as few elements as possible among all such
+examples. Represent its two marked elements by \(e,f\). Delete the
+marks, then project the ordinary columns modulo any one of
+\[e,\quad f,\quad e+f.\] Each of the three resulting binary matroids is
+connected. The same condition holds in a binary representation of the
+dual.
+
+The argument uses the weighted binary case of
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee, equation (4),
+pp.~4--5}. The third projection is meaningful even if \(e+f\) is not a
+column. For the first two, the minors in question are
+\((M/e)\setminus f\) and \((M/f)\setminus e\). This is a restriction on
+a possible counterexample, leaving configurations with all the stated
+connectivities unresolved.
+
+\subsection{The split and its local
+tables}\label{the-split-and-its-local-tables}
+
+Take both marks to have unit weight. A smallest violation has a positive
+numerator and denominator, so its ordinary columns span the ambient
+space and the marks are independent. There are no loops or ordinary
+points on the marked plane. Indeed, removing a parallel copy of a mark
+can only increase a ratio above one. For the sum point, write
+\(I,P,Q,S\) for the masses of bases containing both, only the first,
+only the second and neither before adding the point. Inserting a sum
+point of weight \(w\) leaves \(I\) fixed, increases \(P,Q\) by \(wI\)
+each and increases \(S\) by at most \(w(P+Q)\), since a set completed by
+the sum can be completed by at least one mark. Thus adding the point
+preserves \(8PQ\ge7IS\). This reasoning also applies if a table has a
+zero denominator, since symmetric exchange rules out a positive
+numerator in that case.
+
+Fix a pivot \(z\) in the list of three directions. If the projected
+matroid is disconnected, partition the ordinary columns into nonempty
+groups whose projected spans form a direct sum. Choosing lifts gives an
+ambient decomposition \[V=\langle z\rangle\oplus X_1\oplus X_2,\] with
+the columns in group \(j\) lying in \(\langle z\rangle\oplus X_j\).
+Choose another direction \(u\) on the marked plane, so the pair under
+consideration is either \((z,u)\) or \((u,z+u)\). If \(u\) projects
+entirely into one group, eliminate the other group by summing over
+independent choices spanning its projection. Such a choice contributes
+either nothing to the marked side or the direction \(z\) alone. The
+result is a common factor times the table on the marked side with an
+effective ordinary copy of \(z\). Its addition preserves the inequality
+by the preceding paragraph. The table before that addition has fewer
+elements. If those remaining columns and marks do not span the marked
+side, all four masses before the addition are zero, so the same
+polynomial argument applies.
+
+Otherwise write \(u=u_1+u_2\) with \(u_j\in \langle z\rangle\oplus X_j\)
+and both projections nonzero. Put \(U_j=\langle z,u_j\rangle\). In group
+\(j\) count independent ordinary subsets spanning the quotient by
+\(U_j\). Sort their product weights according to how their span meets
+\(U_j\). Temporarily suppress the group index. Denote the weights for
+the zero subspace, the three individual directions \(z,u_j,z+u_j\) and
+the whole plane by \[J_0,\quad J_z,\quad J_u,\quad J_{z+u},\quad J_2.\]
+Thus, for marks \(z,u_j\), the masses for both, just \(z\), just \(u_j\)
+and neither are respectively \(J_0,P,J_z+J_{z+u},J_2\), with
+\(P=J_u+J_{z+u}\). We have \(J_0,P>0\) because the group spans \(X_j\)
+after projection along \(z\).
+
+Define \[
+a=\frac{J_z}{P},\quad t=\frac{\sqrt{J_0J_2}}{P},\quad
+\rho=\frac{J_u-J_{z+u}}{P},\quad p=|\rho|,\quad h=\frac{1-p^2}{4}.
+\] Each group with any two of the three local directions as marks is
+smaller than the original instance. Its table satisfies the conjecture.
+Applying it with pivot \(z\) against each of the other directions, and
+then to the two nonpivot directions, gives \[
+7t^2\le8a+4(1-p),\qquad
+\frac78 t^2\le a^2+a+h. \tag{1}
+\]
+
+McBee's inequality (4) with \(k=1\) says that the sum of \(w/(t+w)\)
+over \(w=a,J_u/P,J_{z+u}/P\) is at least one when \(t>0\). These three
+classes correspond to the three nonzero lines on the plane. Clearing
+denominators yields \[t^3\le t(a+h)+2ah. \tag{2}\] If \(J_2=0\), (2)
+holds trivially. Introduce \(F=t^2-a\) and \(D=t-2F\). Nonnegativity of
+\(a\), (2) and the first inequality of (1) imply \[
+D\ge t-2t^2,\qquad
+D\ge\frac{2t^2p^2}{1+2t-p^2},\qquad
+D\ge p-(1-t/2)^2. \tag{3}
+\] In the second bound take the value zero for \(t=0\). In particular
+\(D\ge0\).
+
+\subsection{Recombining the groups}\label{recombining-the-groups}
+
+Let the analogous normalized quantities for the combined table be
+\(A,T,\rho_*,H,F_*\). Each choice of ordinary columns spanning the
+quotient by the global marked plane must span the private coordinates
+complementary to \(U_j\) on both sides. After these coordinates are
+eliminated, the only spaces involved are the local intersections in
+\(\langle z,u_1,u_2\rangle\). For the global mass of bases with only
+\(z\), take one nonpivot line from each side. For the mass with both
+\(z,u\), take one nonpivot line on one side and zero on the other. For
+neither, take the full plane on one side and a nonpivot line on the
+other. Consequently \[
+P_*=P_1P_2,\qquad
+T^2=\left(\frac{J_{0,1}}{P_1}+\frac{J_{0,2}}{P_2}\right)
+\left(\frac{J_{2,1}}{P_1}+\frac{J_{2,2}}{P_2}\right)
+\ge(t_1+t_2)^2.
+\] Write \(\Delta=T^2-t_1^2-t_2^2\ge2t_1t_2\). A nonpivot global line
+results from choosing two nonpivot local lines, with their \(z\)-bits
+added modulo two. The pivot line results from choosing one pivot and one
+nonpivot, or one full plane and one zero. Thus \[
+\rho_*=\rho_1\rho_2,\quad H=h_1+h_2-4h_1h_2,\quad
+A=a_1+a_2+\Delta,\quad F_*=F_1+F_2. \tag{4}
+\]
+
+\textbf{Nonpivot pair.} Its desired slack is \[
+A^2+A+H-\tfrac78 T^2
+=E_1+E_2+2a_1a_2+(2a_1+2a_2+\tfrac18)\Delta+\Delta^2-4h_1h_2,
+\] where \(E_j=a_j^2+a_j+h_j-7t_j^2/8\ge0\). Put
+\(h'_j=\min(h_j,t_j^2)\). Then \(E_j\ge h_j-h'_j\). Since
+\(0\le h_j\le1/4\),
+\[4h_1h_2\le4h'_1h'_2+(h_1-h'_1)+(h_2-h'_2)\le\Delta^2+E_1+E_2.\] This
+proves the claim for pivot \(z=e+f\) without (2).
+
+\textbf{Pair containing the pivot.} For either nonpivot partner the
+required inequality follows from \[
+T^2-8(F_1+F_2)+4(1-p_1p_2)\ge0.
+\] Replacing \(T\) by \(t_1+t_2\) lowers the left side. Dividing by
+four, it suffices to prove \[
+\left(1-\frac{t_1+t_2}{2}\right)^2+D_1+D_2\ge p_1p_2. \tag{5}
+\]
+
+\subsection{Proof of the scalar
+inequality}\label{proof-of-the-scalar-inequality}
+
+Write \((t,p)=(t_1,p_1)\) and \((v,q)=(t_2,p_2)\) with \(t\le v\).
+
+\textbf{Comparable sizes, \(v\le17t/5\).} Write
+\(B(t,p)=2t^2p^2/(1+2t-p^2)\) with \(B(0,p)=0\). This is increasing in
+\(t\), so for a proof using only the second bound of (3) we can suppose
+\(s=t+v\le2\) by scaling both down proportionally if needed. Let
+\(d=v-t\), \(m=1-s/2\). For any \(k>0\), \[
+kp^2-B(t,p)\le\left(\sqrt{k(1+2t)}-\sqrt 2\,t\right)_+^2,
+\] where the positive part is \(\max(0,\cdot)\). Indeed if
+\(k\le2t^2/(1+2t)\) the left side is nonpositive. Otherwise expand the
+difference and use AM--GM on \(k(1+2t-p^2)\) and
+\(2t^2(1+2t)/(1+2t-p^2)\). The case \(t=0\) follows directly.
+
+Choose \(\beta>0\) such that \[\sqrt{\beta(1+2t)}\le2t+m,\qquad
+\sqrt{(1+2v)/\beta}\le2v+m.\] This is possible because
+\(d^2\le36s^2/121\le3s^2/10\), and \[
+\sqrt{(1+s)^2-d^2}
+\le1+s-d^2/6
+\le(1+s/2)^2-d^2=(2t+m)(2v+m).
+\] Apply the bound with \(k=\beta/2\) and \(k=1/(2\beta)\) to the two
+pairs. The sum of the right sides is at most \(m^2\), and
+\(pq\le(\beta p^2+q^2/\beta)/2\). This proves (5).
+
+\textbf{Separated sizes, \(v\ge7t/2\).} Using the third bound of (3) for
+\(D_2\), the left side of (5) minus the right side is at least
+\[q(1-p)+tv/2-7t^2/4+D_1-(t-2t^2). \tag{6}\] All summands, grouping the
+two middle quadratic terms together, are nonnegative.
+
+\textbf{Remaining range, \(17t/5\le v\le7t/2\).} Here
+\(tv/2-7t^2/4\ge-t^2/20\). From (3),
+\[D_1-(t-2t^2)\ge\frac14(p^2+4t^2-1)_+.\] Indeed when the bracket is
+positive and \(t>0\), subtracting \(t-2t^2\) from \(B(t,p)\) gives
+\(t(p^2+4t^2-1)/(1+2t-p^2)\), with denominator at most \(4t\). For
+\(q\ge1/40\) we also have \(q(1-p)\ge(1-p^2)/80\). Together these supply
+at least \(t^2/20\) in (6).
+
+Finally suppose \(q<1/40\). For \(t\le1/4\), \(1-(t+v)/2\ge7/16\) so its
+square exceeds \(pq\). For \(1/4\le t\le15/32\) we have
+\(D_1\ge t-2t^2\ge15/512>pq\). For \(t\ge15/32\) the size ratio gives
+\((t+v)/2-1\ge1/32\), while \(D_1\ge p^2/5\). Then
+\[pq\le p^2/5+5q^2/4\le D_1+1/1024.\] This finishes (5) and proves the
+proposition on the original matroid. Taking complementary bases and
+reciprocal weights preserves the odds ratio and the total number of
+elements. The dual is therefore also a smallest violation, giving the
+three further connectivity conditions.
+
+\subsection{Consequence for arbitrarily many
+groups}\label{consequence-for-arbitrarily-many-groups}
+
+The proof also gives a direct sufficient condition in unbounded rank.
+Let the ambient space be a direct sum of the pivot line and any finite
+number of nonzero spaces \(X_j\). Let each group span its \(X_j\) after
+projection along \(z\), with otherwise arbitrary ordinary vectors and
+positive weights in \(\langle z\rangle\oplus X_j\). Choose \(u_j\) in
+this space with nonzero projection and let \(u=\sum_j u_j\). Suppose
+each group separately satisfies the bound for all three pairs on its
+local plane. Then the combined system satisfies the bound for every pair
+on \(\langle z,u\rangle\). Indeed, (1) suffices as the local hypothesis
+in the two-group argument. McBee's inequality (2) applies afresh to
+every actual combined binary table, so one can repeat the argument. For
+a single group with \(J_2=0\), (1) and (2) are automatic.
+
+For example, the hypothesis holds if every group with two local marks
+adjoined has rank or corank at most five, using the
+\hyperref[chapter-1]{small-rank certificates}. Both the final rank and
+corank can be arbitrarily large. This allows different ordinary weights
+within each group.
+
+\subsection{Finite consistency checks}\label{finite-consistency-checks}
+
+Run \texttt{python3\ -IS\ split\_check.py} in this directory. With two
+private dimensions on each side the script tests all 16,384 products of
+ordinary subsets from two full three-spaces, including separate copies
+of the shared pivot. It computes the global intersection class from the
+binary span and compares it to the combination rule used in (4). It also
+forms all 659 different local tables from ordinary weights in
+\(\{0,1,2\}\) with spanning projection and tests all 217,470 unordered
+pairs of tables. These checks cover only small examples. The scalar
+argument is what gives the general reduction.
+
+\clearpage
+
+\section{A necessary incidence condition for a binary
+violation}\label{chapter-10}
+
+For a fixed pair of marks \(e,f\) in a binary matroid, let \(U\) be
+their two-dimensional span. Assume positive weight totals \(I,S\) for
+bases with both and with neither mark, respectively, and take both mark
+weights to be one. On stripping the marks, the three types of
+intermediate independent sets of size \(r-1\) that span the quotient by
+\(U\) are indexed by the nonzero point of \(U\) in their span. Call
+their total product weights \(A_i\), \(i=1,2,3\), indexing the
+directions \(e,f,e+f\) respectively. Set
+\[t=\sqrt{IS},\qquad a_i=A_i/t,\qquad r_i=\frac{a_i}{1+a_i}.\]
+
+Sample a stripped lower basis (both marks present) according to its
+conditional product weight. Write \(p_i\) for the probability that it
+can be extended by one ordinary element to a type-\(i\) intermediate.
+Similarly, sample an upper basis (neither mark present), and let \(q_i\)
+be the probability that one ordinary element can be removed to reach a
+type-\(i\) intermediate. Define \(m_i=(p_i+q_i)/2\).
+
+\textbf{Proposition.} If the odds ratio exceeds \(8/7\), the type with
+largest \(A_i\) has \(m_i>7/8\). Moreover, among the two types with
+largest \(A_i\) at least one has \(m_i>15/16\). Ties may be decided
+arbitrarily. In particular either failed test certifies the conjectured
+bound for that weighted pair in any rank.
+
+\subsection{Retaining the support costs in the exchange
+inequality}\label{retaining-the-support-costs-in-the-exchange-inequality}
+
+Use the exchange identity and notation of
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee, equation (2),
+pp.~3--4}. Choose any two classes \(i,j\), with \(k\) the remaining one.
+McBee's retained middle family can be made the union of exactly \(i,j\)
+by taking the excluded direction as one of the marks. Changing the two
+distinct marked directions within \(U\) leaves \(I,S\) and the three
+intermediate classes unchanged. The retained classes in lower and upper
+cliques are the same two global classes. For an upper basis \(B\), the
+two coordinates of the marks at a removed element in the basis \(B\)
+give a functional on \(U\) whose kernel is exactly the line of the
+intermediate set. This also sees the class correspondence in the dual
+formulation of the upper cliques.
+
+Write \(L_i,L_j\) for the sums of McBee's balancing variables \(W_B\)
+over each retained class, so \(L_i+L_j=t\). For unweighted inputs the
+lower class-\(i\) totals have sum \(L_i/\sigma\), with at most \(p_i I\)
+nonzero terms, where \(\sigma^2=t/I\). Thus their sum of squares is at
+least \(L_i^2/(p_i t)\). Similarly the upper totals give
+\(L_i^2/(q_i t)\). Keeping these factors in the passage from (2) to (3)
+gives \[
+\sum_{h\in\{i,j\}} L_h^2\left(\frac1{A_h}+\frac{c_h}{t}\right)\le t+A_k,
+\qquad c_h=\tfrac12(p_h^{-1}+q_h^{-1})\ge1/m_h.
+\] Absent classes are omitted. Every present intermediate lies between
+some lower and upper bases by exchange, so both incidences are positive.
+Rational weights follow by parallel replication and common rescaling,
+just as on p.~5 of that preprint. The fractions of lower and upper bases
+admitting a class then become exactly the corresponding conditional
+product-weight probabilities. Continuity on a fixed support handles
+positive real weights.
+
+Cauchy--Schwarz now gives \[
+\frac{a_i}{1+c_i a_i}+\frac{a_j}{1+c_j a_j}+r_k\ge1.
+\] In particular, writing \(s=\sum r_i\), for any two retained classes
+\[
+s-1\ge\sum_{h\in\{i,j\}}
+\frac{(1-m_h)r_h^2}{m_h+(1-m_h)r_h}. \tag{1}
+\] The summand for an absent class is zero.
+
+\subsection{The available slack is
+small}\label{the-available-slack-is-small}
+
+Write \(a=a_1,b=a_2,c=a_3\), \(X=a+c\), \(Y=b+c\). A violation gives
+\(XY<7/8\). Put \(h=1-c>0\). If \(h^2\ge XY\), the function
+\[\frac1{1+a}+\frac1{1+b}=\frac{2h+X+Y}{h^2+h(X+Y)+XY}\] is
+nonincreasing in \(X+Y\) at fixed \(XY\) and \(c\). For \(c>0\) the
+maximal sum occurs at one of \(X,Y\) equal to \(c\). There \(s\le1\)
+because the two remaining nonnegative parameters have product
+\(XY-c^2<1\). For \(c=0\) the same conclusion follows from \(ab<1\).
+This case is impossible for a violation because (1) gives \(s\ge1\), and
+the product inequality is strict.
+
+Thus \(h^2<XY\). The displayed reciprocal sum now increases with
+\(X+Y\), so its minimum occurs at \(X=Y=d=\sqrt{XY}\). A further
+Cauchy--Schwarz bound yields \[
+s-1\le 2-\frac2{1+d-c}-\frac1{1+c}
+\le2-\frac{(1+\sqrt2)^2}{2+d}
+<2-\frac{(1+\sqrt2)^2}{2+\sqrt{7/8}}<\frac1{69}.
+\] The final numerical comparison is exact. After clearing and squaring
+positive sides twice it reduces to
+\(274818^2-14\cdot73432^2=33312388>0\).
+
+The largest \(r_i\) is at least \(1/3\). If its \(m_i\le7/8\), its
+contribution to (1) is at least \(r_i^2/(7+r_i)\ge1/66\), impossible. If
+both largest classes have \(m_i\le15/16\), their average \(r_i\) is at
+least \(1/3\). By convexity and monotonicity of \(x^2/(15+x)\) on
+\(x\ge0\), their combined contribution is at least
+\(2(1/3)^2/(15+1/3)=1/69\), again impossible.
+
+These incidence conditions do not force a contradiction for all
+matroids. In a sufficiently rich configuration a direction can be
+available in every lower clique and in nearly all upper cliques.
+
+\clearpage
+
+\section{A refinement of the binary exchange bound by spans and
+representations}\label{chapter-11}
+
+This strengthens the support estimate in
+\hyperref[chapter-10]{incidence.md}. It retains information about the
+signed balancing variables in
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee, equation (2)}.
+The result yields a necessary condition in every rank, including a
+rigidity statement at equality in McBee's scalar inequality. It does not
+show that the scalar inequality is tight at an arbitrary maximizer of
+the odds ratio.
+
+\subsection{Tables of probabilities}\label{tables-of-probabilities}
+
+Use the notation of the incidence note. The marks are independent with
+plane \(U\), and \(I,S>0\) denote the total product weights of lower and
+upper sets. The three nonzero directions of \(U\) are indexed by \(i\).
+For each intermediate set \(B\) of type \(i\), record two objects.
+
+\begin{itemize}
+\tightlist
+\item
+  \(H(B)\) is the hyperplane spanned by \(B\).
+\item
+  \(C(B)\) is the unique subset of \(B\) summing to the direction \(i\)
+  over the binary field.
+\end{itemize}
+
+For \(A_i>0\) let \(\pi_i(H,C)\) be their joint distribution under
+product weights restricted to that type. Use superscripts \(H,C\) for
+the two marginals. Define two further distributions \(q_i^H,q_i^C\). The
+first is the law of the span of a lower set together with direction
+\(i\). The second is the law of the unique subset representing \(i\)
+inside an upper basis. In each case sample the indicated level by its
+own product weights.
+
+A lower set contained in \(B\) gives exactly \(H(B)\) under the first
+map. An upper set containing \(B\) gives exactly \(C(B)\) under the
+second. Every \(B\) extends to some upper basis and deleting any member
+of \(C(B)\) yields a lower set. Thus the relevant denominators below are
+positive on the required supports.
+
+Write \(t=\sqrt{IS}\), \(a_i=A_i/t\) and \(r_i=a_i/(1+a_i)\). For
+\(A_i>0\) define \[
+\frac{1}{h_i}=\min_{\sum v_{HC}=1}
+\left(
+\sum_{H,C}\frac{v_{HC}^2}{a_i\pi_i(H,C)}
++\frac12\sum_H\frac{v_H^2}{q_i^H(H)}
++\frac12\sum_C\frac{v_C^2}{q_i^C(C)}
+\right).
+\] Here \(v\) is a real signed array on the support of \(\pi_i\), with
+row and column sums \(v_H,v_C\). Terms with zero numerator and
+denominator are omitted. For an absent class set \(h_i=0\). The
+objective is a positive definite quadratic form, so the minimum exists
+and is positive.
+
+\textbf{Bound.} For the three nonzero directions,
+\[h_1+h_2+h_3\ge1. \tag{1}\]
+
+\subsection{Using all three classes at
+once}\label{using-all-three-classes-at-once}
+
+Here is a version of McBee's exchange identity that keeps all three
+directions. Work first with unit weights. Form lower and upper cliques
+on the union of \textbf{all} three intermediate classes. For real
+potentials \(h_B\) let \[
+\alpha_{Dx}=\sigma/|Q_D|+\bar h_D-h_{D+x},\qquad
+\beta_{Ey}=\tau/|Q_E|+h_{E-y}-\bar h_E
+\] at lower and upper incidences, where \(\sigma^2=t/I\),
+\(\tau^2=t/S\), \(\sigma\tau=1\) and bars denote the clique means. Here
+\(D\) is a lower set, \(E\) is an upper basis, and \(Q_D,Q_E\) are the
+respective cliques of intermediate sets adjacent by one insertion or
+deletion.
+
+The balance equations \[
+W_B=\sigma\sum_{D+x=B}\alpha_{Dx}
+=\tau\sum_{E-y=B}\beta_{Ey}
+\] have a solution. Indeed the graph on the middle sets connects any two
+in a common clique. The matrix acting on the potentials is, up to sign,
+a positive combination of the orthogonal projections that subtract the
+clique means. Its kernel is precisely the vectors constant on each graph
+component. To see consistency against this kernel, start with McBee's
+system on just two retained classes, which has a solution by
+\href{https://hexagonmath.org/pdf/2612.01434v1}{his Lemma 2 and Section
+2}. Each lower and upper clique still has a retained member, by
+exchange. Extend those transfers by zero at the remaining incidences.
+These extended transfers have the same clique totals \(\sigma,\tau\) as
+the desired transfers and satisfy balance everywhere. Thus in any full
+graph component, \(\sigma^2\) times the number of lower cliques equals
+\(\tau^2\) times the number of upper cliques. The inhomogeneous term has
+sum zero on every component. Symmetry gives solvability. The transfers
+extended by zero serve only to check consistency.
+
+Write \(m_{Di}\) and \(n_{Ei}\) for the sums of the resulting \(\alpha\)
+and \(\beta\) in the respective class \(i\) at each clique. For
+\(D\subset E\) with \(E=D+x+y\) both intermediates belong to the full
+family, in distinct classes. Indeed \(D\) projects onto the quotient by
+\(U\), and modulo its span the images of \(x,y\) are independent. The
+potential equations give a common difference \[
+\Delta_{DE}=\alpha_{Dx}-\beta_{Ex}=\alpha_{Dy}-\beta_{Ey}.
+\] In the product expansion of \(\sum_B W_B^2\) the two terms indexed by
+this interval add up to \[
+\alpha_{Dx}\beta_{Ey}+\alpha_{Dy}\beta_{Ex}
+=\alpha_{Dx}\alpha_{Dy}+\beta_{Ex}\beta_{Ey}-\Delta_{DE}^2.
+\] In a lower clique the pairs from distinct classes are exactly these
+intervals, by the rank-two quotient. In an upper clique the same holds
+because removing \(x,y\) leaves a lower set exactly when their two
+coordinate functionals on \(U\) are independent, equivalently nonzero
+with distinct kernels. Summing yields \[
+t=\sum_B W_B^2+\tfrac12\sum_{D,i}m_{Di}^2
++\tfrac12\sum_{E,i}n_{Ei}^2+\sum_{D\subset E}\Delta_{DE}^2. \tag{2}
+\] There is no missing-intermediate term. In particular with \(i(B)\)
+the type of \(B\), the exact completion of squares is \[
+\begin{aligned}
+t\left(\sum_i r_i-1\right)
+&=\sum_B(W_B-1+r_{i(B)})^2+\sum_{D\subset E}\Delta_{DE}^2\\
+&\quad+\tfrac12\sum_{D,i}(m_{Di}-\sigma r_i)^2
++\tfrac12\sum_{E,i}(n_{Ei}-\tau r_i)^2.
+\end{aligned} \tag{3}
+\] To check the linear terms, use
+\(\sigma\sum_D m_{Di}=\tau\sum_E n_{Ei}=\sum_{B:\,i(B)=i}W_B\) and
+\(\sum_B W_B=t\).
+
+\subsection{Proof of the bound}\label{proof-of-the-bound}
+
+Let \(L_i\) denote the sum of \(W_B\) in type \(i\), so
+\(\sum_i L_i=t\). Group these signed variables by \((H,C)\) and write
+the resulting sums as \(u_{HC}\). For a lower set \(D\), let \(m_D\) be
+the sum of its signed lower transfers over class \(i\). For an upper
+basis \(E\), let \(n_E\) be the corresponding class total of the upper
+transfers. McBee's balance equations give \[
+\sum_{D:\,\langle D,i\rangle=H} m_D=u_H/\sigma,\qquad
+\sum_{E:\,C_i(E)=C} n_E=u_C/\tau,
+\] where \(\sigma^2=t/I\), \(\tau^2=t/S\) and \(C_i(E)\) represents
+\(i\) inside \(E\). This uses the two incidence properties above.
+Cauchy--Schwarz within each group yields \[
+\sum_{B\text{ of type }i} W_B^2+
+\frac12\sum_D m_D^2+\frac12\sum_E n_E^2
+\ge \frac{L_i^2}{t h_i}.
+\] For \(L_i\ne0\) this follows by using \(v=u/L_i\) in the minimum. For
+\(L_i=0\) the lower bound is zero, including for an absent class.
+Summing over all three directions and dropping only the swap costs in
+(2) gives \[
+t\ge\sum_i\frac{L_i^2}{t h_i}
+\ge\frac{t}{h_1+h_2+h_3}.
+\] This is (1). For rational weights replicate the columns after common
+rescaling, and group representations by the underlying original subsets.
+Any independent subset uses at most one copy of each original element.
+Thus the maps and probability laws above descend exactly to the
+product-weighted ones. For positive real weights use continuity on the
+same support. In particular the minimum is continuous there by inversion
+of a positive definite matrix.
+
+\subsection{Cost of a mismatch}\label{cost-of-a-mismatch}
+
+Separate Cauchy--Schwarz in the three terms gives \(h_i\le r_i\) with
+equality for a present class precisely when both marginals of \(\pi_i\)
+equal their \(q_i\) counterparts. The first term forces \(v=\pi_i\), and
+the other two force the marginals. Restricting only by the support of
+\(q_i\) giving available intermediate sets also recovers the support
+bound of the incidence note.
+
+For a quantitative version, use \[
+D_i^H=\sum_H
+\frac{(\pi_i^H(H)-q_i^H(H))^2}{r_i\pi_i^H(H)+(1-r_i)q_i^H(H)}
+\] and similarly \(D_i^C\). Splitting the first term of the minimum in
+half and applying Cauchy--Schwarz first within rows, then across rows,
+gives a lower bound for the row half of \(1/(2b_H)\), where \[
+b_H=\sum_H\frac{a_i\pi_i^H(H)q_i^H(H)}{a_i\pi_i^H(H)+q_i^H(H)}
+=r_i-r_i^2(1-r_i)D_i^H.
+\] The last equality follows by expanding the numerator using the two
+probability totals. Use columns for the other half. The harmonic mean is
+at most the arithmetic mean, hence \[
+r_i-h_i\ge\tfrac12 r_i^2(1-r_i)(D_i^H+D_i^C).
+\] For a violation of \(8/7\), the incidence note bounds \(\sum r_i-1\)
+strictly below \(1/69\). By (1), the sum of these discrepancy bounds
+over all present classes must then be less than \(1/69\).
+
+\subsection{Rigidity at scalar
+equality}\label{rigidity-at-scalar-equality}
+
+Suppose all three classes are present and \(\sum_i r_i=1\). Then (1)
+forces \(h_i=r_i\) for every \(i\), so the marginals agree. Fix an
+ordinary column \(x\) of weight \(w_x\). Write \(p_i\) for the
+probability that adding \(x\) to a random lower set gives type \(i\),
+with insertion of an existing element disallowed. Write \(b_i\) for the
+probability that deleting \(x\) from a random upper basis gives type
+\(i\). Put \(P_i=w_x\sqrt{I/S}\,p_i\).
+
+Deletion of \(x\) from \(B\) gives a lower set precisely when
+\(x\in C(B)\), while addition to \(B\) gives an upper basis precisely
+when \(x\notin H(B)\). Consequently \[
+\frac{w_x I}{A_i}p_i=\pi_i^C(x\in C)
+=q_i^C(x\in C)=\sum_{j\ne i} b_j,
+\] \[
+\frac{S}{w_x A_i}b_i=\pi_i^H(x\notin H)
+=q_i^H(x\notin H)=\sum_{j\ne i}p_j.
+\] The final sums follow because in a binary plane a nonzero coordinate
+functional vanishes on exactly one nonzero direction, and a nonzero
+vector lies in exactly one line.
+
+Define the three-by-three matrix \(M\) by \(M_{ij}=a_i\) for \(j\ne i\)
+and \(M_{ii}=0\). The equations are \(P=M b\) and \(b=M P\). Since
+\(M r=r\) and every entry of \(M^2\) is positive, \(P\) is a scalar
+multiple of \(r\). Indeed, each \(P_i/r_i\) is a strictly positive
+weighted average of all the ratios, so their maximum equals their
+minimum. It follows that \(b=P\). In particular, conditional on
+successful insertion of \(x\), the three direction probabilities are
+always \(r_i\), independent of \(x\).
+
+Now suppose two ordinary vectors differ by direction \(i\). For each
+lower set their residual vectors in \(U\) after elimination of the lower
+set differ by \(i\). The probability of residual direction \(j\) for the
+first therefore equals that of the other direction \(k\ne i,j\) for the
+second, and conversely. Neither column can have insertion probability
+zero, since otherwise the other would have deterministic nonzero
+residual. Thus \(r_j=r_k\). If two distinct differences on the marked
+plane occur among ordinary vectors, all three \(r_i\) are \(1/3\), all
+\(a_i\) are \(1/2\), and the odds ratio is exactly one.
+
+This final rigidity conclusion assumes scalar equality. General weighted
+inputs have a positive mismatch budget, and its control is the
+unresolved part of this approach.
+
+\subsection{A consequence for two equal smaller
+classes}\label{a-consequence-for-two-equal-smaller-classes}
+
+The scalar condition already suffices when the two smaller \(A_i\) are
+equal. More generally, suppose \(a_1,a_2,a_3\) are nonnegative,
+\(\sum r_i\ge1\), and the two smallest \(a_i\) are equal. Then every
+pair of marks on the plane has odds ratio at most \(8/7\). Reduce all
+three \(a_i\) by a common scale to get \(\sum r_i=1\). This can only
+increase the odds ratio. Write \(r\) for the largest \(r_i\), so the
+three \(a_i\) in decreasing order are \[
+a=\frac r{1-r},\qquad b=b'=\frac{1-r}{1+r}.
+\] The normalized denominators of the possible odds ratios are
+\((a+b)^2\) and \(2b(a+b)\). The first is at least the second, and \[
+2b(a+b)-7/8=\frac{(5r-3)^2}{8(1+r)^2}.
+\]
+
+In particular, at scalar equality a pair of ordinary vectors differing
+by a direction with largest \(A_i\) proves the target bound. The same
+applies in the dual representation, since the two extreme levels
+exchange roles and the three intermediate classes are permuted under
+complementation of bases with reciprocal weights. The requirement
+involving the largest class matters. For example \(r_1=1/5\),
+\(r_2=r_3=2/5\) gives \((a_1+a_2)(a_1+a_3)=121/144<7/8\) at the purely
+scalar level.
+
+\subsection{Activity of a paired column at scalar
+equality}\label{activity-of-a-paired-column-at-scalar-equality}
+
+Assume all three classes are present and \(\sum r_i=1\). Fix a column
+\(x\), put \(u_x=w_x\sqrt{I/S}\), and write \(p(x),b(x)\) for the total
+successful insertion and deletion probabilities from the rigidity
+argument. That argument gives \(p_i=p(x)r_i\) and \(b_i=b(x)r_i\) with
+\(b(x)=u_x p(x)\). In the intermediate distribution of any type \(j\),
+the events \(x\in C(B)\) and \(x\notin H(B)\) are disjoint, so \[
+(1-r_j)(p(x)+b(x))\le1. \tag{4}
+\] This uses the two marginal identities above.
+
+Suppose \(x+y=i\) for a second ordinary column \(y\) and direction \(i\)
+in the marked plane. Write \(r=r_i\). The other two \(r_j\) are equal.
+Translating the residual of \(x\) by \(i\) gives that of \(y\), so
+\(p(x)=p(y)\) by comparing the other two labels. The probability of
+residual zero for \(y\) equals that of residual \(i\) for \(x\). Hence
+\(p(x)=1/(1+r)\), and (4) gives \[
+u_x\le \frac{r+\min_j r_j}{1-\min_j r_j}.
+\]
+
+There is also an exact inclusion formula. In any upper basis containing
+\(x,y\) the representative of \(i\) is \(\{x,y\}\). Each class occurs
+among the possible deletions by equality of the marginals, since
+\(q_j^C\) is supported on the intermediate representatives. More
+explicitly, for any upper basis \(E\) and direction \(j\), \(C_j(E)\)
+must be contained in some intermediate set of type \(j\), so its span
+intersects \(U\) in exactly \(j\). If a deletion class were absent, two
+of the three coordinate supports representing the directions on \(E\)
+would be disjoint, and the remaining support would contain both of
+those. This is impossible. In particular \(x,y\) have distinct nonzero
+coordinate functionals on \(U\) in the upper basis, because these two
+elements are the entire support representing \(i\).
+
+Thus deleting \(x,y\) leaves a lower set. Conversely, exactly the lower
+sets giving \(x\) one of the two residuals other than zero and \(i\)
+extend by \(x,y\) to an upper basis. The probability of an upper basis
+containing both is therefore \(u_x u_y(1-r)/(1+r)\). In a type-\(i\)
+intermediate set the probability of representative \(\{x,y\}\) is
+\(w_x I\Pr_D(y\in D)/A_i\), since such a set is obtained uniquely by
+adding \(x\) to a lower set containing \(y\). Equating these two
+probabilities via the representation marginal and interchanging \(x,y\)
+gives \[
+\Pr_D(x\in D)=\frac{u_x r}{1+r},\qquad
+\Pr_D(x\notin D,\ x\in\langle D\rangle)=\frac{(1-u_x)r}{1+r}.
+\]
+
+It follows that a scalar-equality violation with a paired column \(x\)
+requires \(r<1/3\) by the two-equal-smaller-classes bound. Consequently
+\(u_x\le 2r/(1-r)<1\). In particular \textbf{every such paired column
+must lie in an ordinary circuit whose span is disjoint from the marked
+plane}. Indeed the last probability is strictly positive and the
+fundamental circuit of \(x\) inside \(D+x\) works. These restrictions
+apply dually as well.
+
+\subsection{The full transfer argument eliminates that last paired
+case}\label{the-full-transfer-argument-eliminates-that-last-paired-case}
+
+\textbf{Theorem.} Suppose \(I,S>0\) and McBee's scalar inequality is an
+equality, \(\sum_i r_i=1\). If there are two ordinary columns whose sum
+is a nonzero direction of \(U\), then the marked odds ratio is at most
+\(8/7\). The same conclusion holds if there is such a pair in the dual
+representation.
+
+If one class is absent then the other two normalized weights have
+product one by scalar equality, and each odds ratio is at most one.
+Assume all classes occur. The argument below proves that the paired
+direction in the preceding section must actually have \(r\ge 1/3\).
+
+\subsubsection{Real weights and the exact transfer
+totals}\label{real-weights-and-the-exact-transfer-totals}
+
+Scale the ordinary weights by a common factor so \(I=S=t\), possible
+since the two degrees differ by two. This leaves all normalized
+quantities and conditional distributions unchanged. Write \(w_T\) for
+the product of the rescaled weights of a set \(T\). In particular the
+individual \(w_x\) now equal the \(u_x\) above.
+
+We need weighted versions of (2) and (3), including their equality
+cases, so we detail the construction. In the lower formulas use the
+means with weights \(w_x\) on incidences \(D+x\) and replace
+\(\sigma/|Q_D|\) by \(1/\sum_{x:\,D+x\in Q_D} w_x\). In the upper
+formulas keep ordinary means and use \(1/|Q_E|\). Thus \[
+\sum_x w_x\alpha_{Dx}=1,\qquad \sum_y\beta_{Ey}=1.
+\] Impose \[
+W_B=\sum_{D+x=B}\alpha_{Dx}=\sum_{E-y=B} w_y\beta_{Ey}.
+\] After multiplying the equations by \(w_B\), the potential matrix is
+symmetric, up to sign a sum of the matrices of the weighted
+within-clique variance forms with factors \(w_D\) or \(w_E\)
+respectively. Its kernel is as before. In each component, the lower and
+upper total weights are equal. Indeed before normalization their
+respective fractions of the two totals are identical. For rational
+weights this follows by parallel replication and the unit-weight
+consistency argument, grouping all components over each original
+component. Every clique in the replicated system projects into a single
+original clique, and each lower or upper set is counted with its product
+multiplicity. Common rescaling to integers does not affect the
+fractions. Continuity proves the identity of fractions for real weights.
+This proves solvability.
+
+In (2) and (3) multiply the terms indexed by \(B,D,E,(D,E)\) by
+\(w_B,w_D,w_E,w_E\) respectively and set \(\sigma=\tau=1\). The lower
+totals \(m_{Di}\) now use \(w_x\alpha_{Dx}\), and the upper totals still
+use \(\beta_{Ey}\). The same proof works because \(w_E=w_Dw_xw_y\) on an
+interval. Consequently at scalar equality \[
+W_B=1-r_{i(B)},\qquad m_{Di}=n_{Ei}=r_i,\qquad \alpha_{Dx}=\beta_{Ex}\quad(E=D+x+y).
+\]
+
+For a fixed ordinary \(x\) put \[
+L_i(x)=\frac1t\sum_{D:\ i(D+x)=i} w_D w_x\alpha_{Dx},\qquad
+T_i(x)=\frac1t\sum_{E:\ i(E-x)=i}w_E\beta_{Ex}.
+\] Only valid incidences are included. For any distinct \(i,j\), \[
+L_i(x)r_j=T_j(x)r_i. \tag{5}
+\] Indeed expand the left side using the lower total in class \(j\). For
+each resulting \(E=D+x+y\) the factor
+\(w_Dw_xw_y\alpha_{Dx}\alpha_{Dy}\) is \(w_E\beta_{Ex}\beta_{Ey}\).
+Removing \(x\) from \(E\) gives class \(j\) and removing \(y\) gives
+class \(i\). The upper sum is therefore the right side. Since all three
+classes are present, all six ratios \(L_i(x)/r_i\), \(T_i(x)/r_i\)
+agree. Write their common value as \(s_x\).
+
+Let \(a_x,d_x\) be the conditional probabilities that a lower set or an
+upper basis respectively contains \(x\), and \(B_{xi}\) the probability
+for an intermediate set of type \(i\). Summing \(w_B W_B/t\) over sets
+containing \(x\) and using each balance equation in turn gives \[
+\sum_i r_i B_{xi}=a_x+s_x=d_x-s_x.
+\tag{6}
+\] In the lower expression, sets already containing \(x\) contribute
+\(a_x\) and insertions of \(x\) contribute \(\sum L_i(x)\). In the upper
+expression, deletions of \(x\) remove \(\sum T_i(x)\) from \(d_x\). In
+particular \(s_x=(d_x-a_x)/2\). None of this requires the transfers to
+have a sign.
+
+\subsubsection{A paired column forces the large
+direction}\label{a-paired-column-forces-the-large-direction}
+
+Suppose \(x+y=i\) as before, and denote the other two classes by
+\(j,k\). Put \(r=r_i\) and \(b=r_j=r_k=(1-r)/2\). For any lower set
+\(D\) with \(D+x\) of type \(j\), the partner \(y\) has residual \(k\).
+The set \(E=D+x+y\) is an upper basis. In \(E\) the support representing
+\(i\) is exactly \(\{x,y\}\), so these two elements are the only ones
+whose coordinate functionals on \(U\) are nonzero on \(i\). Thus \(x\)
+is the only deletion of class \(k\) and \(y\) the only deletion of class
+\(j\). It follows that \(\alpha_{Dx}=\beta_{Ex}=b\). Hence \[
+s_x b=L_j(x)=w_x p(x)b^2,\qquad s_x=\frac{w_x b}{1+r}.
+\] Using the inclusion formula \(a_x=w_x r/(1+r)\), (6) yields \[
+\sum_h r_h B_{xh}=a_x+s_x=w_x/2.
+\] But \(B_{xh}\) is at least the probability of \(x\in C(B)\) in class
+\(h\), namely \((1-r_h)b(x)=(1-r_h)w_x/(1+r)\). Therefore \[
+\frac12\ge\frac{\sum_h r_h(1-r_h)}{1+r}
+=\frac{(1-r)(1+3r)}{2(1+r)}.
+\] This gives \(r(1-3r)\le0\), as desired. The two other classes have
+equal smaller weights, so the sharp bound above applies. Duality
+finishes the theorem.
+
+The restriction to scalar equality is material. A violation with a
+paired column would have to spend a \textbf{strictly positive} amount of
+the discrepancy in (3). This does not yet rule out a discrepancy smaller
+than \(1/69\).
+
+\subsection{A row test using the binary exchange
+parity}\label{a-row-test-using-the-binary-exchange-parity}
+
+Still suppose \(\sum_i r_i=1\) with all three classes present. For a
+lower set \(D\), every ordinary vector \(x\) has a unique expression as
+a sum of a subset of \(D\) and a residual in \(U\). For \(y\in D\) look
+at those \(x\) whose expressions use \(y\), and take the set of
+\textbf{nonzero} residual directions among them. Call this the direction
+set of row \((D,y)\).
+
+\textbf{Row test.} If no row has a singleton direction set, the \(8/7\)
+bound holds. The same test applies to the dual.
+
+For a fixed row put \[
+F_i(D,y)=\sum_{x:\ i(D+x)=i,\ y\in C(D+x)} w_x\alpha_{Dx}.
+\] If the row has direction \(i\), choose such a column \(x\).
+Exchanging \(y\) for \(x\) gives another lower set \(D'\). In all
+expressions that use \(y\) the residuals are translated by \(i\), while
+the others are unchanged. In particular the other two nonzero directions
+\(j,k\) are interchanged exactly at the entries using \(y\). For any
+column \(z\) with old residual \(j\) or \(k\), the set \(E=D+x+z\) is an
+upper basis. The swap equalities give \[
+\alpha_{Dz}=\beta_{Ez}=\alpha_{D'z}.
+\] No column with old residual zero or \(i\) has new residual \(j\) or
+\(k\). Comparing the total \(r_j\) in class \(j\) at the two lower sets
+now gives \(F_j(D,y)=F_k(D,y)\). Thus every row with at least two
+directions has all three sums equal. They also agree on a row with no
+directions.
+
+Let \(B_*=\sum_x b(x)\) be the mean number of possible deletions at a
+random upper basis. Every class is available at each upper basis, so
+\(B_*\ge3\). Then \[
+\begin{aligned}
+\sum_D\frac{w_D}{t}\sum_{y\in D}F_i(D,y)
+&=\sum_{B:\,i(B)=i}\frac{w_B}{t} W_B(|C(B)|-1)\\
+&=r_i\big((1-r_i) B_*-1\big).
+\end{aligned}
+\] In the first equality group by \(B=D+x\) and use the lower balance.
+In the second use the representation marginal, since the mean size of
+the representative of \(i\) in an upper basis is \((1-r_i)B_*\).
+
+Under the stated hypothesis this value is the same in all three classes.
+Taking differences yields \((r_i-r_j)(r_kB_*-1)=0\) for every ordering.
+Three distinct values are impossible. If there are exactly two equal
+values they are \(1/B_*\le1/3\), so the smaller classes agree. This
+proves the test.
+
+More generally, without the row hypothesis the identity \[
+(r_i-r_j)(r_k B_*-1)
+=\sum_D\frac{w_D}{t}\sum_{y\,\mathrm{singleton}}(F_i(D,y)-F_j(D,y))
+\] isolates the entire difference on singleton rows. The transfers here
+can be signed. An argument that drops negative row contributions without
+control would not establish the general case.
+
+\clearpage
+
+\section{Stationarity and second derivatives at equality in McBee's
+scalar inequality}\label{chapter-12}
+
+Use the notation of \hyperref[chapter-11]{the full exchange identity},
+with all three directions present, \(I,S>0\) and positive weights on a
+fixed support. Suppose \(\sum_i r_i=1\). The results here do not assume
+any local maximum of the odds ratio.
+
+\subsection{All three class marginals
+coincide}\label{all-three-class-marginals-coincide}
+
+Use \(a_x,d_x\) for the probabilities that a lower set or upper basis
+contains ordinary column \(x\), respectively. Write \(m_x=(a_x+d_x)/2\)
+and \(s_x=(d_x-a_x)/2\). For the intermediate type \(i\), denote the
+corresponding probability by \(B_{xi}\).
+
+\textbf{Proposition.} At scalar equality, \[
+B_{xi}=m_x\quad\text{for every }x\text{ and every }i.
+\] In particular all three normalized class weights \(A_i/\sqrt{IS}\)
+are stationary in all log weights, and so are the odds ratios for every
+choice of two distinct marked directions on the same plane.
+
+To see this, rescale to \(I=S=t\) as in the paired-column theorem of the
+full exchange note. Use the same signed lower transfer total \(L_i(x)\).
+Restrict the sum in equation (6) of that note to type \(i\) alone. The
+class total at every lower clique is \(r_i\), so \[
+r_i B_{xi}=r_i a_x+L_i(x)=r_i(a_x+s_x).
+\] All \(r_i\) are positive. This proves the proposition by division,
+since the partial derivative of a log mass in a log column weight equals
+the corresponding inclusion probability. Every choice of the marked pair
+has a reciprocal odds ratio that is a product of two sums of the
+normalized class weights.
+
+For example, multiply \(w_x\) alone by \(1+u\), \(u>-1\). The three
+class masses are all scaled by \(1+u m_x\), while \(I,S\) are scaled by
+\(1+u a_x\) and \(1+u d_x\). Thus the new odds ratio divided by its
+original value, for \textbf{every} marked pair on this plane, is \[
+1-\frac{u^2s_x^2}{(1+u m_x)^2}.
+\] If \(s_x=0\), deletion or contraction preserves all the normalized
+masses whenever the retained event has positive common probability. In
+the contraction case a nonloop \(x\) is outside the plane by
+\hyperref[chapter-11]{the insertion rigidity result}. A scalar-equality
+violation of least size must therefore have \(s_x\ne0\) for every
+ordinary element.
+
+\subsection{A matrix identity for two distinct
+directions}\label{a-matrix-identity-for-two-distinct-directions}
+
+For each random lower set \(D\) define vectors \(X_i\) indexed by the
+ordinary columns and for each random upper basis \(E\) define \(Y_i\),
+with entries \[
+X_{i,x}=\frac{w_x\alpha_{Dx}}{r_i}\mathbf1_{i(D+x)=i},\qquad
+Y_{i,x}=\frac{\beta_{Ex}}{r_i}\mathbf1_{i(E-x)=i}.
+\] Use entry zero when the incidence does not exist. Sample each level
+with its conditional product weights. Both vectors have sum one, and
+their expectations equal \(s=(s_x)_x\) by (5) and (6) of the full
+exchange note. The entries may be signed. Let \(A,B_i,D_+\) denote the
+\textbf{second moment matrices} of the ordinary inclusion indicator
+vectors in a lower set, intermediate of type \(i\), and upper basis
+respectively. In this section \(A\) without an index is a matrix, while
+\(A_i\) is still a scalar class weight.
+
+For distinct \(i,j\), \[
+K_{ij}:=\mathbb E[X_i X_j^\top]=\mathbb E[Y_j Y_i^\top],
+\qquad B_i+B_j=A+D_+-K_{ij}-K_{ij}^\top.\tag{1}
+\] The first equality is termwise on intervals \(E=D+x+y\) where the two
+lower insertions have the indicated distinct types. They use
+\(w_D w_xw_y=w_E\) and the zero swap differences
+\(\alpha_{Dx}=\beta_{Ex}\), \(\alpha_{Dy}=\beta_{Ey}\).
+
+For the second equality, take distinct ordinary coordinates \(x,y\). The
+lower balance gives \[
+(B_i-A)_{xy}
+=\mathbb E[X_{i,x}\mathbf1_{y\in D}+X_{i,y}\mathbf1_{x\in D}],
+\] and the upper balance gives \[
+(D_+-B_j)_{xy}
+=\mathbb E[Y_{j,x}\mathbf1_{y\in E}+Y_{j,y}\mathbf1_{x\in E}].
+\] In the first term of the upper expectation insert the factor
+\(\sum_zY_{i,z}=1\). Match each interval with its lower description. The
+indicator of \(y\in E\) is the sum of those of \(y\in D\) and \(y=z\)
+because \(x\ne y\). Summing the former gives the first term of the lower
+expectation, using \(\sum_z X_{j,z}=1\) there. The latter gives
+\((K_{ij})_{xy}\). Interchange \(x,y\) for the second terms. The
+diagonal of (1) follows from the proposition since the two types never
+use the same insertion at a fixed lower set.
+
+\subsection{Curvature and a quantitative
+test}\label{curvature-and-a-quantitative-test}
+
+Let \(H_i\) denote the Hessian of \(\log(A_i/\sqrt{IS})\) with respect
+to the ordinary log weights. The Hessian of a log mass is its inclusion
+covariance. Consequently (1) gives \[
+H_i+H_j=2ss^\top-K_{ij}-K_{ij}^\top.
+\] Every first derivative of the normalized class weights vanishes. Thus
+with \(H\) the Hessian of \(\sum_i r_i-1\), \[
+H=\sum_i r_i(1-r_i) H_i
+=\sum_i r_i^2\operatorname{Cov}(X_i)-
+\operatorname{Cov}\!\left(\sum_i r_i X_i\right)\succeq0.\tag{2}
+\] Here \(r_i(1-r_i)=\sum_{j\ne i}r_i r_j\), and positive
+semidefiniteness follows from scalar nonnegativity at all weights. The
+same formula holds with \(Y\) instead of \(X\).
+
+One can also retain the span and representation costs of
+\hyperref[chapter-11]{the discrepancy bound}. For direction \(i\) let
+\(V_i^H(x)\) denote the variance, under the common hyperplane marginal,
+of the conditional difference \[
+\Pr(x\in B\mid H(B)=H',\ i(B)=i)
+-\Pr(x\in D\mid\langle D,i\rangle=H').
+\] Let \(V_i^C(x)\) be the analogous variance under the common
+representation marginal, comparing the intermediate and upper sets. Then
+\[
+\sum_i r_i^2(1-r_i)\big(V_i^H(x)+V_i^C(x)\big)
+\le s_x^2\sum_i r_i(1-r_i).\tag{3}
+\] Indeed, for the one-coordinate perturbation the normalized class
+weights are all multiplied by \((1-u^2 s_x^2/(1+um_x)^2)^{-1/2}\). The
+scalar slack divided by \(u^2\) tends to
+\(\tfrac12s_x^2\sum_i r_i(1-r_i)\). For a fixed hyperplane event, the
+derivative of its probability under a level distribution is the
+probability times the centered conditional inclusion probability of
+\(x\). At scalar equality the two hyperplane marginals agree. Thus the
+divergence \(D_i^H\) of the exchange note divided by \(u^2\) tends to
+\(V_i^H(x)\), since the denominator tends to that common probability and
+the conditional difference has mean \(m_x-a_x\). Zero-probability events
+stay absent on the fixed support. The representation divergence works
+identically with mean \(m_x-d_x\). Applying the all-three-class
+discrepancy inequality proves (3).
+
+These identities describe the scalar equality case and its
+perturbations. They do not prove that a general maximizer must have
+scalar equality.
+
+\clearpage
+
+\section{Constant transfers in a minimal scalar equality
+violation}\label{chapter-13}
+
+Consider the extra hypothesis of \hyperref[chapter-11]{the scalar
+equality analysis}, namely \(\sum_i r_i=1\) for the three marked
+directions. We show that in a smallest violation satisfying this
+hypothesis \textbf{each ordinary element has just one transfer value},
+independent of the lower set or upper basis. We also obtain a criterion
+requiring every two ordinary elements to participate in a common
+exchange interval.
+
+In this note choose a counterexample with as few elements as possible
+among \textbf{scalar equality} counterexamples. We do not assume that
+this would be a smallest possible violation without the equality
+hypothesis. Use the normalization \(I=S=t\) with ordinary weights
+\(w_x\). By the prior results we have all three classes present, no
+ordinary elements on the marked plane and \(s_x\ne0\) for every ordinary
+element, with notation as in \hyperref[chapter-12]{the curvature
+calculation}.
+
+\subsection{Every pair occurs}\label{every-pair-occurs}
+
+For distinct ordinary elements \(x,y\) there exists a lower set \(D\)
+such that \(D+x+y\) is an upper basis.
+
+Indeed suppose there were no such \(D\). Every entry \((x,y)\) of every
+cross moment \(K_{ij}\) for \(i\ne j\) in equation (1) of the curvature
+note vanishes, and likewise at \((y,x)\). Thus each of the three middle
+conditional probabilities of including both \(x,y\) equals the mean of
+the corresponding lower and upper probabilities. The same holds for
+inclusion of a single element by the first proposition there.
+
+Multiply the weights of \(x,y\) by \(1+u,1+v\) respectively. Write
+\(a,d\) for the lower and upper inclusion probabilities and use two
+subscripts for joint inclusion. The factors multiplying the lower and
+upper masses are \[
+L=1+a_x u+a_y v+a_{xy}uv,\qquad
+H=1+d_x u+d_y v+d_{xy}uv.
+\] Every middle mass is multiplied by exactly \((L+H)/2\). Hence moving
+with \(L=H\) preserves all three normalized class weights and the
+violation. This equation is \[
+2s_x u+2s_y v+(d_{xy}-a_{xy})uv=0 .
+\] With \(s_x s_y\ne0\), one can move to a boundary of the positive
+region. For example increase \(u\) from zero, solving for \(v\) as a
+rational function until \(v=-1\), \(v\) diverges to positive infinity or
+\(u\) diverges.
+
+At this boundary delete the vanishing-weight elements and contract those
+of diverging weight, keeping the finite positive weights. To check the
+normalization, divide all cell totals by the product of the diverging
+weights. At least one limiting cell is positive. Both \(x,y\) are
+nonloops and noncoloops since their two inclusion probabilities differ.
+For a single contraction or deletion this suffices. For simultaneous
+contraction of \(x\) and deletion of \(y\), some basis contains \(x\)
+and avoids \(y\) since deleting a noncoloop leaves full rank and \(x\)
+remains a nonloop. Two simultaneous contractions cannot occur since
+\(v\) remains bounded as \(u\to\infty\) unless \(d_{xy}=a_{xy}\). In
+that exceptional case \(x,y\) may be contracted together because they
+are not parallel. Parallel copies could have been merged, preserving all
+five masses.
+
+All surviving cell totals are multiplied in the limit by the same
+positive factor. The corresponding minor therefore still has both marks
+independent, all five masses positive and unchanged normalized class
+weights. In detail the lower, upper and three intermediate classes can
+be read from which subsets are completed by either or both marks, and
+are preserved when contracted ordinary elements are fixed in the
+subsets. This contradicts minimality and proves the assertion.
+
+\subsection{A reconfiguration lemma}\label{a-reconfiguration-lemma}
+
+Let \(N_1,N_2\) be two representable matroids on one ground set \(G\),
+with ranks summing to \(|G|-1\). A state consists of disjoint bases
+\(B_1,B_2\), leaving a single unused element called the hole. A move
+inserts the hole into one of the bases, exchanging out one element of
+that basis to be the new hole.
+
+\textbf{Lemma.} If every element can be the hole in some state, all
+states are connected by moves.
+
+Fix a state and draw arrows \(a\to b\) when \(b\in B_i\),
+\(a\notin B_i\) and \(B_i-b+a\) is a basis. For each matroid use
+coordinates in its current basis, so an arrow is exactly a nonzero
+coordinate. The set \(R\) reachable along arrows from the current hole
+has \[
+\operatorname{rk}_{N_1}(R)+\operatorname{rk}_{N_2}(R)
+=|R\cap B_1|+|R\cap B_2|=|R|-1.
+\] Indeed every element of \(R\) is spanned in each matroid by the
+current basis elements of \(R\). Consequently no state can have its hole
+outside \(R\), so \(R=G\).
+
+Fix target bases. When the hole is in a target basis, move it there
+while removing an element not in that target basis. This is possible
+since its fundamental circuit cannot be contained in the target basis.
+Each step strictly increases the number of correct placements. Thus we
+only need to treat the case where the hole is correct but some elements
+have the wrong color, meaning they are in the opposite basis to their
+target.
+
+Each wrong element has an arrow to a wrong element in the color it
+wants, by the same circuit argument. Choose a shortest directed cycle on
+wrong elements, called \(C\). Its colors alternate. Between two cycle
+vertices there are no arrows other than the cycle arrows, since any
+other such arrow shortens the cycle. Choose a shortest directed path
+from the hole to any vertex \(y\) of \(C\), and denote the predecessor
+of \(y\) by \(p\). This may be the hole itself.
+
+Move the hole along the path up to \(y\). Then continue around \(C\) up
+to the last vertex \(z\) preceding \(y\). In place of the edge
+\(z\to y\), insert \(z\) into the basis that originally contained \(y\),
+removing \(p\) which was placed there on the last path step. Finally
+undo the path up to \(p\), in reverse. This reverses the colors on \(C\)
+without changing anything else.
+
+Here is a determinant check that these moves are legal. For either basis
+the state at any intermediate step is a basis exactly if the submatrix
+of entering columns on removed rows in its \textbf{original} coordinates
+is invertible. This follows by expanding the unchanged identity columns.
+
+\begin{itemize}
+\tightlist
+\item
+  Along any initial segment of the path, the submatrix is triangular
+  with nonzero diagonal, since no arrow skips forward along a shortest
+  path.
+\item
+  Before the closing step, separate the path exchanges strictly before
+  \(p\to y\), the cycle exchanges so far, and finally \(p\to y\) itself.
+  Earlier path columns have zero entries on all cycle rows including
+  \(y\), by shortestness to the cycle. Cycle columns in use have nonzero
+  entries on their own successor rows and zero entries on every other
+  cycle row including \(y\), by shortestness of the cycle. The column of
+  \(p\) has nonzero entry on \(y\). In this ordering the submatrix is
+  block triangular with invertible diagonal blocks.
+\item
+  At the closing step and throughout the return, the net change consists
+  of a path prefix ending no later than \(p\) and the entire cycle. The
+  path columns still vanish on the cycle rows. The cycle block is a
+  permuted diagonal matrix with nonzero diagonal after ordering rows by
+  successors. This verifies invertibility throughout.
+\end{itemize}
+
+Each such operation strictly increases the number of correct placements.
+Recomputing the arrows at each new state proves the lemma.
+
+\subsection{Applying the lemma}\label{applying-the-lemma}
+
+Let \(O\) be the set of ordinary columns and fix \(x\in O\). On
+\(G=O-\{x\}\) take the two matroids
+
+\begin{itemize}
+\tightlist
+\item
+  the projection onto the quotient by the marked plane,
+\item
+  the dual of the projection of \(G\) modulo \(x\).
+\end{itemize}
+
+They have ranks \(r-2\) and \(|O|-r\) respectively for original rank
+\(r\). The pair assertion shows that each \(y\in G\) is a possible hole.
+Indeed the bases in a state with hole \(y\) are exactly \(D\) and
+\(O-E\) where \(E=D+x+y\) is an upper basis. In particular these bases
+witness the indicated ranks.
+
+By the zero discrepancy identity \hyperref[chapter-11]{in the exchange
+calculation}, on such a state the lower transfer \(\alpha_{Dx}\) and
+upper transfer \(\beta_{Ex}\) coincide. A move keeps one of \(D,E\)
+fixed. The value is therefore constant across all states by the lemma.
+Every admissible lower incidence extends to a state by extending \(D+x\)
+to an upper basis. Every admissible upper incidence similarly extends by
+choosing a lower set in \(E-x\).
+
+Thus there are real constants \(c_x\) such that all admissible transfers
+at \(x\) equal \(c_x\). With \(p(x)\) the probability of a successful
+insertion of \(x\) into a random lower set, the identity for \(L_i(x)\)
+in the exchange calculation gives \[
+c_x=\frac{s_x}{w_x p(x)}\ne0 .
+\] No positivity of these constants is assumed.
+
+\subsection{Two exact length
+conditions}\label{two-exact-length-conditions}
+
+Write \(d_x=w_x c_x\). In any upper basis, partition its elements by the
+restriction of their coordinate functionals to the marked plane. The sum
+of \(c_x\) in each nonzero class of kernel \(i\) is \(r_i\). In any
+lower set, partition the ordinary columns by their residuals in the
+marked plane. The sum of \(d_x\) in each nonzero class of direction
+\(i\) is \(r_i\).
+
+In particular, for any inclusion-minimal set \(C\) representing the
+nonzero marked direction \(i\) and any inclusion-minimal support \(H\)
+of an ordinary linear form restricting to a given nonzero functional of
+kernel \(i\) on the marked plane, \[
+\sum_{x\in C}c_x=1-r_i,\qquad
+\sum_{x\in H}d_x=1-r_i .
+\] Here a linear form is evaluated on all ordinary columns. Indeed \(C\)
+is independent so it extends to an upper basis, where the representation
+uses just the two classes whose functionals do not vanish on \(i\). For
+\(H\), its zero columns must span the quotient by the marked plane.
+Otherwise add a nonzero form vanishing on them and on the plane. Since
+ordinary columns span the ambient space this would strictly shrink
+\(H\). Choose a lower set from those zero columns. The support of the
+form now consists of the two residual classes other than \(i\). This
+proves both formulas.
+
+These are restrictions under the extra scalar equality hypothesis. In
+the general weighted problem the exchange identities have nonzero error
+terms.
+
+\clearpage
+
+\section{A matrix condition at every intermediate set}\label{chapter-14}
+
+Assume a \hyperref[chapter-13]{minimal scalar equality violation}, using
+\(c_x\) for the common transfer of an ordinary element, \(d_x=w_x c_x\),
+and \(c(S),d(S)\) for sums on sets. The marked plane has three nonzero
+directions, with \(r_i>0\) and \(\sum_i r_i=1\). The first two sections
+below allow signed transfers. The further conclusions use positivity
+explicitly.
+
+\subsection{Two useful uniqueness
+properties}\label{two-useful-uniqueness-properties}
+
+The linear system on \(c\) requiring the three class totals \(r_i\) in
+every upper basis has a unique solution. Likewise the system on \(d\)
+requiring the three class totals in every lower set has a unique
+solution.
+
+For the second assertion, suppose we can move \(d\) along a line of
+solutions. Fix \(c\), varying \(w_x=d_x/c_x\). All \(c_x\) are nonzero.
+Move in a direction that reaches a zero weight, stopping at the first
+one. Throughout the open segment, count weighted incidences between
+lower sets and intermediate sets of type \(i\), multiplying the
+insertion of \(x\) by \(c_x\) and taking the product weight of the
+larger set. Similarly count incidences between that type and upper
+bases. The class totals and length formulas of the constant-transfer
+note give \[
+r_i I=(1-r_i)A_i=r_i S.
+\] After division by \(S\) these relations determine all normalized
+masses.
+
+To handle possible loss of rank, let \(Z\) be the set of vanishing
+weights. All of them tend to zero in fixed proportions. Let \(q\) be the
+least number of elements of \(Z\) in a basis, including the marks among
+the available elements. The surviving elements, marks included, span a
+flat of rank \(r-q\). Every basis using \(q\) vanishing elements
+consists of a basis on those surviving elements and a basis on \(Z\)
+modulo their span. Its weight factors accordingly. Divide the four basis
+masses by the common parameter to power \(q\) and pass to the limit. The
+nonzero leading terms are exactly the weights on the surviving
+restriction times a common positive factor from the quotient. The same
+holds for the three middle masses since whether an intermediate set is
+completed by each mark depends only on the surviving part once the
+quotient basis is fixed. The displayed identities show the smaller
+restriction is still a violation at scalar equality, a contradiction.
+Duality gives the first assertion.
+
+In particular all \(r_i,c_x,d_x\) are rational in the case where the
+joint linear system for these quantities, including \(\sum_i r_i=1\),
+has full column rank.
+
+\subsection{An incidence matrix and its Gram
+matrix}\label{an-incidence-matrix-and-its-gram-matrix}
+
+Take any intermediate set \(B\) of type \(i\). Let \(C\subseteq B\) be
+its unique subset representing \(i\) and \(T\) the ordinary elements
+outside the span of \(B\). For \(x\in T\), use \(E_x=B+x\) as an upper
+basis. Its active coordinates of labels \(j,k\) partition \(C\), where
+\(i,j,k\) are distinct. Denote the label-\(j\) subset by \(L_x\) and the
+label-\(i\) group by \(P_x\). Thus \(P_x\subseteq (B-C)\cup\{x\}\)
+contains \(x\). Define the zero-one matrix \(A\) on \(T\times C\) by
+\(A_{xy}=\mathbf1_{y\in L_x}\). Then \[
+A c_C=r_j\mathbf1,\qquad A^\top d_T=r_j\mathbf1,
+\qquad c(C)=d(T)=1-r_i.
+\] The first equality uses the upper classes. For the second, \(B-y\) is
+a lower set, and adding \(x\) gives class \(j\) exactly when \(E_x-y\)
+has that class. All insertions of classes \(j,k\) are in \(T\). In the
+dual, the middle set is the complement of \(B\) in the ordinary
+elements, exchanging \(C,T\) and transposing \(A\) after relabeling.
+
+\textbf{Gram identity.} Select one representative from each distinct row
+of \(A\), forming a matrix \(A_0\). Let \(P\) have the same row indices
+and record membership in \(P_x\) on all ordinary coordinates. Then \[
+A_0\operatorname{diag}(c_C) A_0^\top
+=(r_j-r_i)\mathbf1\mathbf1^\top+P\operatorname{diag}(c)P^\top. \tag{1}
+\] In particular this identity holds also on the diagonal, where
+\(c(P_x)=r_i\).
+
+For two distinct rows \(x,x'\), consider the fundamental circuit \(F\)
+of \(x'\) against \(E_x\). It contains both \(x,x'\). Exchanging them
+toggles the two labels \(j,k\) precisely on \(F\cap C\), so
+\(F\cap C=L_x\triangle L_{x'}\). The old active coordinates of label
+\(i\) touched by \(F\) are exactly \(P_x-P_{x'}\). The \(c\)-sums on the
+three touched active labels are equal. Indeed if a circuit touches a row
+of one active label, pivot there and the touched portions of the other
+two labels interchange, hence have the same sum by constancy of the
+label totals. Here at least two active labels are touched. This proves
+\[
+r_i-c(P_x\cap P_{x'})=c(L_x-L_{x'})=r_j-c(L_x\cap L_{x'}),
+\] as needed. The same calculation applies to distinct columns in the
+dual with \(d\).
+
+\subsection{Consequences when all transfers are
+positive}\label{consequences-when-all-transfers-are-positive}
+
+Now assume \(c_x>0\) throughout, equivalently \(d_x>0\). Choose \(i\) to
+be the smallest direction. In a violation this smallest direction is
+unique by the \hyperref[chapter-11]{two equal smaller classes bound}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  On merging identical rows and identical columns, \(A\) becomes a
+  \textbf{square invertible matrix}. Indeed (1) is positive definite
+  because \(P_x\) has the private coordinate \(x\) with positive weight.
+  Thus all distinct rows are linearly independent. The transpose
+  argument shows the same for the columns.
+\item
+  Any two distinct rows have a common one and a common zero. This
+  follows from (1) and the analogous identity interchanging \(j,k\),
+  since both \(r_j,r_k>r_i\). The same holds for columns. Each row or
+  column has both symbols by its two positive class totals. Consequently
+  the merged matrix has order at least six. A row with at most two ones
+  would give one or two columns which some row misses simultaneously,
+  contradicting pairwise row intersection. The same proof applies to
+  zeros, and to columns.
+\item
+  For each ordinary element \(x\), \[
+  0<c_x,d_x\le 1-r_i-\frac{r_jr_k}{r_i}<r_i.
+  \] Indeed for a row \(x\) the weighted sum
+  \(\sum_{x'\in T} d_{x'}c(L_x-L_{x'})\) is \(r_jr_k\) by the column
+  totals. Equal rows contribute zero and distinct rows have
+  \(c(L_x-L_{x'})\le r_i\) by (1). Thus even the total \(d\)-weight of
+  all copies of that row satisfies the first upper bound. Each ordinary
+  element can occur in \(T\) because it admits an upper deletion of
+  class \(i\) by \hyperref[chapter-11]{insertion and deletion rigidity}
+  and \(s_x\ne0\). Use the dual for \(c\). The strict final inequality
+  is equivalent to \((r_j-r_i)(r_k-r_i)>0\).
+\item
+  If the merged matrix has order six, then \(r_j=r_k\) and
+  \(r_i\ge1/4\). Each merged row and column has exactly three ones.
+  Summing the row total equations on the merged matrix, with weights
+  aggregated on duplicate columns, gives \(6r_j=3(1-r_i)\).
+  Invertibility forces each merged column weight to be \((1-r_i)/6\).
+  Fix any row. Its intersections with the other five rows have total
+  size six, so one intersection has size one. Applying (1) to that pair
+  gives \(2(1-r_i)/6\le r_i\).
+\end{enumerate}
+
+These conditions rule out, under positivity, the scalar candidates with
+\(r_i(1-r_i)\le r_j r_k\). In particular they exclude \((1/5,2/5,2/5)\).
+Positivity of the transfers in a general smallest violation has not been
+established here.
+
+\clearpage
+
+\section{The sharp bound at scalar equality through rank and corank
+nine}\label{chapter-15}
+
+\textbf{Theorem.} A weighted binary matroid of rank at most nine or
+corank at most nine satisfies the \(8/7\) conjecture if the scalar
+inequality of McBee is an equality, namely \(\sum_{i=1}^3 r_i=1\) in the
+notation of \hyperref[chapter-11]{fibers.md}. Here the three classes are
+on the plane of the marked pair, with \(I,S>0\). This is an extra
+hypothesis beyond the unconditional rank-five theorem.
+
+The proof below enumerates supports using necessary conditions valid at
+arbitrary positive weights. To check the finite part run in this
+directory
+
+\begin{verbatim}
+for m in 6 7 8 9
+do
+  g++ -std=c++17 -DRR=$m -O3 -march=native -ftrapv scalar.cpp -o /tmp/scalar-check
+  /tmp/scalar-check || exit 1
+done
+\end{verbatim}
+
+The output is
+
+\begin{verbatim}
+R=6 roots=2 nodes=26
+R=7 roots=6 nodes=594
+R=8 roots=13 nodes=15339
+R=9 roots=23 nodes=362454
+\end{verbatim}
+
+The checker exits unsuccessfully and prints a support if its tests leave
+a possibility. It uses no numerical optimization. Integer elimination
+uses signed long long arithmetic with overflow trapping. The binary
+coordinates and set indices never exceed 511. Every input to elimination
+has entries \(0,1,-1\). Each row operation multiplies and subtracts
+signed integers then divides by their gcd if nonzero.
+
+\subsection{Reductions}\label{reductions-1}
+
+Take a violation with smallest minimum of rank and corank, breaking ties
+by the number of columns. Take the dual with reciprocal weights if
+necessary to make the rank \(R\) this minimum. This preserves the scalar
+equality. Indeed the four cells on complementing bases are interchanged
+in opposite pairs up to a common factor. Among the intermediate sets,
+being completable by both marks separately is preserved and the two
+exclusive classes exchange. Thus the three normalized class weights are
+permuted. By \hyperref[chapter-1]{the unconditional theorem},
+\(6\le R\le9\). There are at least \(2R-2\) ordinary columns.
+
+There is no absent class, by the first paragraph of the paired-column
+theorem in \hyperref[chapter-11]{fibers.md}. No ordinary vector lies on
+the marked plane \(U\) except possibly a loop. A nonzero such column
+would have deterministic nonzero residual on every lower set, contrary
+to the rigidity of the insertion probabilities. Loops can be removed,
+and parallel ordinary vectors combined by adding weights, since neither
+operation changes any of the five counts. No two ordinary columns have a
+difference in \(U\) by the paired-column theorem. These conditions also
+hold for the dual. In particular any binary functional nonzero on \(U\)
+must be nonzero on \textbf{at least three ordinary columns}. Otherwise
+the primal row it defines, a dependency in the dual representation,
+would express a nonzero marked direction there by at most two ordinary
+vectors. The dual marks are independent since \(S>0\).
+
+Every upper basis admits deletions in all three classes and every lower
+set admits insertions in all three classes by the full transfer totals
+at equality. Recall that for an upper basis the class of a possible
+deletion is the kernel on \(U\) of its nonzero coordinate functional.
+Coordinate functionals vanishing on \(U\) correspond to unavailable
+deletions.
+
+\subsection{The roots of the search}\label{the-roots-of-the-search}
+
+The row test in \hyperref[chapter-11]{fibers.md} forces a lower set
+\(D\) and an element \(y\in D\) with a singleton direction set. Name its
+direction \(e+f\), labeling the other two directions of \(U\) by
+\(e,f\). These labels are used only for the enumeration. Take two
+ordinary columns of residuals \(e,f\) at \(D\), and use them with \(D\)
+as the initial upper basis. In their expressions using \(D\) and the
+residuals, neither column uses \(y\). Thus \(y\) has zero coordinate in
+both \(e,f\) in this basis.
+
+Partition the basis coordinates according to the ordered pair of bits
+they see on \(e,f\). Use blocks \(A,B,C\) for \(10,01,11\) respectively,
+with the remaining block for \(00\). The first two chosen columns may be
+put first in \(A,B\), and \(y\) last in the remaining block. We can
+assume \(|A|\le |B|\) by exchanging the two labels. The active blocks
+are nonempty, and the sum of any two of their sizes is at least three
+since the corresponding marked vector is a sum of that many basis
+vectors. These are exactly the roots enumerated by the main loop.
+
+For any column, its residual at \(D\) has the two bits in the first
+coordinates of \(A,B\) when written in the basis \(e,f\) of \(U\). Its
+coefficient on \(y\) in the expression using \(D\) and this residual is
+the last coordinate. Therefore every ordinary vector whose last
+coordinate is one must have the two first bits equal, and at least one
+must have both bits one as well. This gives the initial exclusions and
+the mask called mandatory in the checker.
+
+\subsection{Linear tests in upper
+bases}\label{linear-tests-in-upper-bases}
+
+Fix any upper basis \(E\) drawn from the selected columns. Put a
+variable \(g_h=\beta_{Eh}\) on each coordinate with nonzero functional
+on \(U\), and zero on the others. The sums on the three active blocks of
+\(E\) must be the three \(r_i\) in some order. They are positive and
+cannot all be equal, since equality of all three gives odds one.
+
+For a selected column \(z\) outside \(E\), take its binary support in
+this basis. If it meets block \(A\), then the sums of \(g_h\) on its
+intersections with \(B,C\) must agree. To prove this, exchange a touched
+coordinate in \(A\) for \(z\). The touched coordinates of \(B,C\) switch
+blocks, with no affected coordinate of another block entering either.
+The values of the deletion transfers on \(B,C\) stay unchanged. Indeed
+removing any such coordinate and the exchanged one gives a lower set
+common to the old and new bases, so the two transfers coincide with the
+same lower transfer by the zero swap difference. The fixed class totals
+prove the claimed equation. The permutations of the three blocks work
+identically.
+
+The procedure rootspan forms all these homogeneous equations for one
+basis. If their row space contains an active block indicator, the
+corresponding total is zero. If it contains two independent pairwise
+differences of block indicators, all three totals agree. Either event
+excludes every completion of the partial support. The procedure nearby
+also checks bases reached by single exchanges, and at surviving leaves
+goes up to three exchanges. No assumption that these are all possible
+bases is needed, since each tested basis gives necessary conditions.
+
+\subsection{The remaining support tests and
+branching}\label{the-remaining-support-tests-and-branching}
+
+An independent selected \((R-1)\)-set whose span meets \(U\) only in
+direction \(i\) has a unique subset \(C_i\) representing \(i\). Neither
+other direction, translated by any sum of the set outside \(C_i\), can
+be another ordinary column. Such an extension to a basis would represent
+two distinct directions by disjoint subsets, forcing an absent deletion
+class. The procedure forbid removes precisely these forbidden candidates
+for the selected sets it examines. It also checks that no selected
+column is forbidden. When a column is added it suffices to examine sets
+containing the new one.
+
+For every lower set already selected, lower computes the residual
+classes by binary elimination and requires all three classes to occur.
+The search also imposes the three-column minimum for each functional
+nonzero on \(U\), the mandatory mask, and the lower bound on the overall
+number of columns.
+
+If a requirement still needs \(t\) hits among \(m\) eligible columns it
+is impossible for \(m<t\). Otherwise its first chosen hit must lie among
+the first \(m-t+1\) eligible columns in increasing order. The search
+branches on those possibilities, omitting earlier hits and the entire
+coset modulo \(U\) of the chosen vector. It prefers a requirement with
+the fewest such branches. All exclusions and rejected linear tests hold
+in every larger support. The search therefore cannot discard a violating
+support satisfying scalar equality. No support survives.
+
+\clearpage
+
+\section{A distance matrix at a smallest binary
+violation}\label{chapter-16}
+
+Suppose there is a weighted binary violation of \(C=8/7\) and choose one
+with the least number of elements. Maximize its odds ratio at fixed
+matroid and marks. The face argument in \hyperref[chapter-17]{rank6.md}
+gives attainment at positive weights, since every proper minor satisfies
+the bound. Denote the attained ratio by \(R\), the number of ordinary
+elements by \(n\) and the rank by \(k\). We have \(k,n+2-k\ge6\) by the
+sharp small-rank bounds. The arguments below use only the assumptions of
+minimality and maximality just stated.
+
+Let \(a_x,b_x,c_x,d_x\) be the inclusion probabilities for an ordinary
+column \(x\), conditionally on mark states \(11,10,01,00\) respectively.
+Define \[
+u_x=b_x-a_x,\quad v_x=c_x-a_x,\quad
+s_x=(u_x+v_x)/2,\quad h_x=(u_x-v_x)/2,\quad
+m_x=(a_x+d_x)/2.
+\] Logarithmic differentiation at the maximum gives \(a_x+d_x=b_x+c_x\).
+Thus \(s_x=(d_x-a_x)/2\) and \(h_x=(b_x-c_x)/2\), with \(\sum s_x=1\),
+\(\sum h_x=0\) and \(\sum m_x=k-1\).
+
+\subsection{Both one-element minors}\label{both-one-element-minors}
+
+Put \(\epsilon=1-C/R>0\). Contracting and deleting \(x\) gives \[
+u_xv_x=b_xc_x-a_xd_x
+\ge\epsilon\max\{b_xc_x,(1-b_x)(1-c_x)\}.
+\] The inequality holds when a minor has a zero cell as well, by
+symmetric exchange. Equivalently \[
+s_x^2\ge\epsilon\max(m_x,1-m_x)^2+(1-\epsilon)h_x^2. \tag{1}
+\] In fact \(u_xv_x>0\). Otherwise \(b_x,c_x\) are zero and one in some
+order. Then the contraction by the mark that is present in the cell with
+conditional probability zero forces \(a_x=0\), since the odds bound in
+that contraction gives \(a_x(1-b_x)\le C b_x(1-a_x)\) or the version
+with \(c_x\). Likewise deletion of a mark gives
+\(b_x(1-d_x)\le C d_x(1-b_x)\) or its counterpart, forcing \(d_x=1\).
+The case \(a_x=b_x=0\), \(c_x=d_x=1\) makes \(x\) the complement of the
+first mark on every basis. The other case is symmetric. Such a pair is a
+two-element direct summand, forcing mark ratio one. Indeed choose a
+basis containing the mark. The fundamental circuit of \(x\) has to be
+just this pair, since otherwise one could exchange out a different
+member to include both. The two parallel columns can therefore be
+interchanged in every basis, proving independence of the marks. This
+contradiction proves strictness.
+
+If \(s_x<0\), the same conditional odds inequalities with the smaller
+and larger of \(b_x,c_x\) give \[
+a_x\le\frac{8m_x}{7+m_x},\qquad d_x\ge\frac{7m_x}{8-m_x}.
+\] Consequently with \(M_x=\max(m_x,1-m_x)\), \[
+\sqrt\epsilon M_x\le |s_x|\le\frac{M_x(1-M_x)}{7+M_x}.
+\] This forces \(\epsilon\le1/225\). If all \(s_x>0\), summing (1)
+instead gives \[
+1\ge\sqrt\epsilon\sum M_x\ge\sqrt\epsilon\max(k-1,n-k+1).
+\] Hence a smallest violation with \(R>225/196\) would have both rank
+and corank at most 15 and \(n\le28\). Equivalently, if either rank or
+corank of the smallest violation is at least 16, its maximum ratio is at
+most \(225/196\). This statement is specific to a \textbf{smallest
+violation}. Larger examples with violating proper minors do not have the
+same induction hypothesis.
+
+\subsection{Second-order geometry}\label{second-order-geometry}
+
+Let \(T_{xy}\) be the sum of inclusion probabilities of \(\{x,y\}\)
+conditional on \(11\) and \(00\), minus the corresponding sum
+conditional on \(10\) and \(01\). Use single-element inclusion for the
+diagonal, so \(T_{xx}=0\). Differentiating a second time in the
+logarithms of the ordinary weights gives the Hessian \[
+T-aa^\top-dd^\top+bb^\top+cc^\top
+=T-2ss^\top+2hh^\top\preceq0.
+\] Also \(T\mathbf1=2s\) by the four fixed set sizes. Hence
+\(G=ss^\top-T/2\succeq hh^\top\), with \(G\mathbf1=0\) and
+\(G_{xx}=s_x^2\). Factor \(G-hh^\top\) as a Gram matrix and adjoin
+\(h_x\) as the first coordinate in each row. Dividing row \(x\) by the
+signed number \(s_x\) gives unit vectors \(z_x\) with \[
+\sum_x s_x z_x=0,\qquad (z_x)_1=h_x/s_x,\qquad
+T_{xy}=s_xs_y\|z_x-z_y\|^2. \tag{2}
+\] In particular \(T_{xy}\) has the weak sign of \(s_xs_y\). If
+\(T_{xy}=0\), the two vectors coincide and the rows
+\(T_{x\bullet}/s_x,T_{y\bullet}/s_y\) agree. A two-by-two principal
+minor of the negative Hessian also gives \[
+\big(\sqrt{|u_xv_y|}-\sqrt{|v_xu_y|}\big)^2\le |T_{xy}|
+\le\big(\sqrt{|u_xv_y|}+\sqrt{|v_xu_y|}\big)^2.
+\]
+
+These necessary conditions are independent of scalar equality in
+\hyperref[chapter-11]{fibers.md}. They leave positive slack and both
+possible signs of \(s_x\) in a sufficiently narrow violation.
+
+\clearpage
+
+\section{A stationary-point bound in rank six}\label{chapter-17}
+
+\textbf{Proposition.} The supremum of the weighted odds ratio for binary
+matroids of rank at most six is strictly less than \(25/21\). The same
+holds by corank. This is weaker than the proposed \(8/7\). The proof
+uses the sharp rank-five theorem and its equality statement in
+\hyperref[chapter-1]{the certificate notes}.
+
+\subsection{Existence of a maximizer}\label{existence-of-a-maximizer}
+
+There are finitely many simple binary matroids of bounded rank up to
+isomorphism. As in the certificate notes one may simplify, since
+parallel copies of the marks only move the ratio towards one. The
+supremum is finite. For example, take any basis containing both marks
+and a second containing neither. Exchange the second mark symmetrically
+with an element of the second basis, giving a pair with one mark each
+and the same product weight. Such an exchange exists since the
+fundamental circuit of the mark in the second basis must contain an
+element outside the hyperplane spanned by the first basis minus that
+mark. There are at most six choices to undo the exchange, giving an
+upper bound of six.
+
+Suppose the supremum \(R\) is at least \(25/21\). Choose a smallest
+simple matroid and marked pair with that supremum. Take a sequence
+tending to it. Rescale the mark weights so the two diagonal cells of the
+membership table have equal mass, and similarly the two off-diagonal
+cells. Indeed multiplying rows and columns by positive factors allows
+these two equalizations simultaneously. As the ratio tends to a finite
+positive value, all four normalized masses stay bounded away from zero.
+Pass to a subsequence on which the distribution on bases converges.
+
+Let \(F\) be the surviving bases. The limiting distribution is an
+ordinary positive weighting on a face. To see this, project the
+log-weight vectors onto the span of differences of incidence vectors of
+members of \(F\). These projections converge because their inner
+products with a spanning set are convergent log probability ratios. The
+perpendicular parts give equal scores on \(F\), and every other basis
+eventually has strictly smaller score. One such perpendicular part thus
+exposes \(F\), and the limiting projection realizes the weights there.
+
+If the face is proper, maximizing an additive score on bases produces
+the direct sum of the minors obtained by restricting successively to
+each prefix of score levels in decreasing order and contracting the
+preceding prefix. Indeed the score is a constant plus the sum of
+positive level gaps times prefix counts, and each prefix rank can be
+attained simultaneously by extending bases. A proper face forces at
+least two nonempty level sets. If the marks lie in different summands
+the limiting ratio is one. Otherwise the summand containing both gives
+the limiting ratio on a smaller binary matroid, contradicting minimality
+after simplification. Thus the maximum is attained at positive weights.
+Its rank is six by the rank-five bound.
+
+\subsection{Derivatives and
+contractions}\label{derivatives-and-contractions}
+
+For an unmarked element \(h\) let \(a,b,c,d\) denote its conditional
+inclusion probabilities given mark states \(11,10,01,00\) respectively.
+Differentiating the log ratio in \(\log w_h\) gives \[a+d=b+c.\]
+Conditioning on \(h\) being present contracts it. The rank-five bound on
+the resulting table gives
+\[R ad\le(8/7)bc,\qquad (b-a)(c-a)=bc-ad\ge bc/25.\] This inequality
+holds also for degenerate tables, as symmetric exchange rules out a
+positive numerator with zero denominator.
+
+If \(a>0\), both \(b,c\) are positive. Indeed, conditioning on one mark
+being present gives a rank-five pair bound for the other mark and \(h\),
+namely \[a(1-b)\le(8/7)b(1-a),\qquad a(1-c)\le(8/7)c(1-a).\] In
+particular \(a/b,a/c\le8/7\). Both cannot exceed one since their excess
+product would be at most \(1/49<1/25\). Hence both are below one, and
+AM--GM gives \[
+2-a/b-a/c\ge2/5,\qquad
+a\le(4/5)\frac{2bc}{b+c}\le(4/5)\frac{b+c}{2}.
+\] The last inequality comparing \(a\) with \(2(b+c)/5\) also holds if
+\(a=0\). Sum over \(h\). The left sum is four and the right sum is four,
+by the fixed basis size. Thus every inequality in this comparison is
+tight. No \(a\) vanishes since this would force \(b=c=d=0\) for a
+nonloop. It follows that \(b=c\), \(a=4b/5\), \(d=6b/5\) for every
+\(h\), and every contraction by an unmarked element attains exactly
+\(8/7\).
+
+\subsection{Incompatible equality
+configurations}\label{incompatible-equality-configurations}
+
+Represent the simple matroid by distinct binary vectors. In each
+contraction there are no unmarked vectors parallel to either mark, by
+the rank-five equality statement. In particular no two distinct unmarked
+vectors differ by a mark. After coalescing unmarked parallel classes the
+contraction has eight ordinary vectors in four pairs differing by one of
+the two marks, called its tip. The tip is determined by the ratio of the
+two single-mark cell weights with mark weights stripped off. For the tip
+alone versus the other mark alone this ratio is \(16/56=2/7\), since the
+eight ordinary class weights are equal. Both cells use four ordinary
+elements. The stripped ratio is independent of which \(h\) was
+contracted, since \(b=c\) for every \(h\). Thus the same mark \(e\) is
+the tip throughout.
+
+Let \(T\) be the set of unmarked vectors. Given distinct \(u,h\in T\),
+after contracting \(h\) the partner of the image of \(u\) must be
+represented by \(u+e\) or \(u+e+h\). The first is forbidden, so
+\(u+e+h\in T\). Hence \(W=\{0\}\cup(T+e)\) is a binary subspace. It does
+not contain \(e\) because \(0\notin T\). As \(T\subseteq e+W\), no sum
+of two members of \(T\) lies in \(T\). Contracting one member therefore
+merges no two others. This forces \(|T|=9\), whereas \(|W|=10\) is not a
+power of two. This contradiction proves the proposition.
+
+\clearpage
+
+\section{A stronger rank-six bound from unequal cell
+masses}\label{chapter-18}
+
+\textbf{Result.} In rank or corank at most six, the supremum of the
+weighted binary odds ratio is strictly below \(59/50\). This improves
+\hyperref[chapter-17]{the stationary-point bound}, while leaving a gap
+to \(8/7\). The proof uses a further rank-five certificate and a scalar
+inequality of McBee.
+
+\subsection{A refinement depending on the cell ratio in rank
+five}\label{a-refinement-depending-on-the-cell-ratio-in-rank-five}
+
+Set the two mark weights to one. Use \(I,P,Q,S\) for the masses of bases
+with both marks, only the first, only the second and neither
+respectively. Put \[
+\beta=7.68091,\qquad \eta=0.08432.
+\] In rank at most five, \[
+7IS\le\beta P Q+\eta(P^2+Q^2).\tag{1}
+\] This strengthens \(8PQ\ge7IS\) for sufficiently comparable \(P,Q\).
+The inequality is symmetric in the two marks, and its strength depends
+on their imbalance. Both marks must have unit weight when interpreting
+(1).
+
+It suffices to check independent marks in rank five, since parallel
+marks give \(I=0\) and unit-weight coloops pad the rank. As before,
+simplify the ordinary columns and omit the marked plane. In detail,
+adding an ordinary copy of the first mark of weight \(w\) leaves \(I,P\)
+unchanged and adds \(wI,wP\) to \(Q,S\). The slack in (1) increases by
+\(wI((\beta-7)P+2\eta Q+\eta wI)\ge0\). The other mark is symmetric.
+Adding the sum point increases both single-mark masses by \(wI\) and
+\(S\) by at most \(w(P+Q)\) while leaving \(I\) unchanged, so the slack
+cannot decrease. These arguments use counts at the fixed ambient rank
+and handle zero cells too.
+
+With marks 1 and 2, the remaining vectors are indexed 4 through 31. Run
+in this directory with assertions enabled
+
+\begin{verbatim}
+g++ -std=c++17 -O3 imbalance.cpp -o checkimbalance
+./checkimbalance
+\end{verbatim}
+
+The checker verifies an orbit-averaged sum of squares plus a nonnegative
+remainder exactly as in \hyperref[chapter-1]{the rank-five notes}, with
+one more positive polynomial \(P^2+Q^2\). The 1,470 disjoint orbits have
+total coefficients \(97\,140\,736\), \(86\,704\,128\) and
+\(194\,281\,472\) respectively for \(PQ,IS,P^2+Q^2\). Each total is
+independently checked by counting bases. The format of imbalance.txt
+extends that of rank5.txt with two final header integers \(10^5\beta\)
+and \(10^5\eta\). The checker accumulates orbit sums after multiplying
+by the common denominator. For each of 702 square records it subtracts
+the orbit sums of the specified monomial times the squared polynomial at
+the indicated positive multiplier. Every remaining coefficient is
+strictly positive on the enumerated orbits. All arithmetic in the check
+is integral.
+
+For a record whose first mask is 1, use a Fourier square. In such a
+record the second mask \(c\) is a six-bit character and the polynomial
+\(f\) given by the list has degree four. For each six-bit
+\(h=(h_1,h_2)\) with three bits in each component, let \(L_h\) denote
+the binary linear permutation of the columns that adds bits
+\(h_1\cdot v,h_2\cdot v\) to the first two bits of a column, where \(v\)
+is its remaining three-bit vector. All operations on these bits are
+binary. These 64 permutations are in the averaging group, and
+\(L_hL_k=L_{h+k}\). Write \(\chi_c(h)=(-1)^{c\cdot h}\). The checker
+accumulates the orbit sums of \[
+\sum_h\chi_c(h) f (L_h f).
+\] They equal the orbit sums of the nonnegative expression
+\(\big(\sum_h\chi_c(h)L_h f\big)^2/64\). Indeed, expand the square and
+average a pair of shifts by first applying the inverse of the first
+shift. Each relative shift occurs 64 times. This reduces the cost of
+checking large squares.
+
+To find the certificate, the rank-five linear program was enlarged to
+include the new orbits, with \(\beta,\eta\) variables and a linear
+objective weighting \(\eta\) so as to target comparable cell masses. As
+in the original rank-five search, negative eigenvectors for the dual
+functional supplied additional squares, and the final rounded integers
+were checked independently of the optimizer.
+
+\subsection{Applying the new bound to all contractions
+simultaneously}\label{applying-the-new-bound-to-all-contractions-simultaneously}
+
+Suppose the supremum in rank at most six is \(R\ge 59/50\). By the
+\hyperref[chapter-17]{positive maximizer argument} we may take a
+rank-six maximizer at positive weights. Set \[
+\rho=P/Q,\qquad T=\rho+\rho^{-1}.
+\] We first show \(T<2.91\) by the binary scalar inequality
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee, equation (4)},
+also obtained in \hyperref[chapter-11]{the exchange note}. Write
+\(p=P/\sqrt{IS}\), \(q=Q/\sqrt{IS}\) and \(c\) for the similarly
+normalized mass of the intermediate sets completable separately by
+either mark. Thus the three class masses after normalization are
+\(p-c,q-c,c\). Clearing denominators in the scalar inequality gives \[
+1\le pq-c^2+2c(p-c)(q-c).
+\] Here \(pq=1/R\le w=50/59\), with \(0\le c\le\min(p,q)<1\). Increase
+\(p,q\) by a common factor until their product is \(w\). This preserves
+\(T\) and cannot decrease the right side. If \(T\ge2.91\), the new sum
+is \(\sqrt{w(T+2)}>2.039\). We would then have \[
+H(c)=1-w(1+2c)+(1+2\cdot2.039)c^2-2c^3\le0.
+\] This is impossible. At \(d=3/16\), \(H(d)=1293/15104000\) and
+\(H'(d)=-1513/944000\). The exact expansion \[
+H(c)=H(d)+H'(d)(c-d)+(1+2\cdot2.039-4d-2c)(c-d)^2
+\] has quadratic coefficient at least two for \(c\in[0,1]\). Thus
+\(H(c)\ge H(d)-H'(d)^2/8>0\).
+
+For each ordinary element write \(a,b,c,d\) for its conditional
+inclusion probabilities in states \(11,10,01,00\) respectively. At the
+maximum \(a+d=b+c\). Write \[
+m=(a+d)/2,\qquad s=(d-a)/2,\qquad h=(b-c)/2.
+\] Then \(s\ge0\). To see this if \(a>0\), the rank-five theorem with
+either mark contracted gives \(a/b,a/c\le8/7\) and \(b,c>0\).
+Contracting the ordinary element gives \[
+(b-a)(c-a)=bc-ad\ge(1-8/(7R))bc>bc/49
+\] since \(R>7/6\). Both \(b,c\) are therefore above \(a\), as having
+both below \(a\) would give at most \(bc/49\). The case \(a=0\) is
+immediate.
+
+In the contraction by the ordinary element, the four masses are
+\(Ia,Pb,Qc,Sd\) up to a common factor. Apply (1), divide by \(PQ\), and
+substitute \(a=m-s\), \(d=m+s\), \(b=m+h\), \(c=m-h\). This gives \[
+7R s^2 \ge (7R-\beta-\eta T)m^2
+-2\eta(\rho-\rho^{-1})mh+(\beta-\eta T)h^2.\tag{2}
+\] The right side is a single positive definite quadratic form in
+\((m,h)\), the same for every contraction. Its two diagonal entries
+exceed \(1/4\) and \(7\), while the square of the off-diagonal entry is
+less than \(1/10\) by the bounds on \(R,T\).
+
+Take the square root of (2) and sum over all ordinary elements. The
+fixed sizes of the four sets give \(\sum s=1\), \(\sum m=5\) and
+\(\sum h=0\). The triangle inequality for the norm defined by the form
+gives \[
+\sqrt{7R}\ge5\sqrt{7R-\beta-\eta T}.
+\] Thus \(R\le25(\beta+\eta T)/168<25(\beta+2.91\eta)/168<59/50\), a
+contradiction. Duality gives the same conclusion for corank at most six.
+
+\clearpage
+
+\section{A quadratic inequality across ranks and a rank-seven
+bound}\label{chapter-19}
+
+\textbf{Theorem.} For binary matroids of rank or corank at most seven
+the supremum of the weighted odds ratio is strictly below
+\(597/500=1.194\). We prove this using a quadratic inequality that can
+be transferred from rank five through two successive increases of rank.
+The unrestricted \(8/7\) conjecture remains open here.
+
+Use \(I,P,Q,S\) for the four basis masses in states \(11,10,01,00\) with
+both marks given unit weight. Consider \[
+G(P,Q)=\beta P Q+\eta(P^2+Q^2),\qquad
+\beta=7.11952,\qquad \eta=0.31807.
+\] We will show \[
+IS\le C_j G(P,Q)
+\quad\text{in rank at most }j,\qquad
+C_5=1/7,\quad C_6=25/168,\quad C_7=15/98.\tag{1}
+\] In particular for \(P=Q\) this gives rank-seven ratio at most
+\(15(\beta+2\eta)/98<1.188\).
+
+\subsection{The base certificate}\label{the-base-certificate}
+
+For \(j=5\), run the checker from \hyperref[chapter-18]{the rank-six
+refinement} in this directory.
+
+\begin{verbatim}
+g++ -std=c++17 -O3 imbalance.cpp -o checkimbalance
+./checkimbalance
+\end{verbatim}
+
+It checks both imbalance.txt and balanced.txt. The second certificate is
+the one for (1), with the same 1,470 monomial orbits and the same format
+including Fourier squares. All remainders after subtracting the 610
+square records are strictly positive. The treatment of ordinary columns
+on the marked plane in the rank-six refinement applies unchanged since
+\(\beta>7\) and \(\eta>0\). This yields the base inequality with
+arbitrary positive weights.
+
+\subsection{Transferring a quadratic
+inequality}\label{transferring-a-quadratic-inequality}
+
+The following argument works with any \(\beta>2\eta>0\) for which the
+rank-five inequality holds and \(C_5(\beta+2\eta)\ge1\). For the two
+steps \(j=6,7\) set \[
+C_j=C_{j-1}\frac{(j-1)^2}{(j-1)^2-1}.
+\] Assume there is a violation of the rank-\(j\) inequality. For fixed
+matroid and marked pair maximize \(F=IS/G(P,Q)\) over positive weights.
+We may choose a maximizer of rank \(j\) at positive weights as follows.
+
+Start with a smallest violating matroid of rank at most \(j\) and take a
+sequence tending to its supremum. This is finite since
+\(F\le R/(\beta+2\eta)\) and the ordinary odds ratio \(R=IS/(PQ)\) is
+less than \(6/5\) by
+\href{https://hexagonmath.org/pdf/2612.01434v1}{McBee's binary upper
+bound}. As usual positive numerator forces positive denominator by basis
+exchange. The identity \[
+F=\frac{R}{\beta+\eta(P/Q+Q/P)}
+\] shows that \(P/Q\) stays bounded above and away from zero. The two
+mark weights can temporarily be multiplied by the same factor to
+equalize the diagonal masses without changing \(F\) or \(P/Q\). Then all
+four normalized masses stay bounded away from zero.
+
+Pass to a limiting distribution on a face as in
+\hyperref[chapter-17]{the positive maximizer argument}. For a proper
+face, condition the original sequence on the surviving bases. These
+conditional distributions still tend to the same limit and are
+product-weight measures on a direct sum of smaller minors. If the two
+marks lie in different summands then \(R=1\), precluding a violation. If
+they lie together, all other summands cancel in \(F\), and resetting the
+two equal mark weights to one leaves \(F\) unchanged. Thus a smaller
+minor would violate (1). For the full face the limiting log-weight
+projection from that argument gives positive weights. It preserves
+equality of the mark weights. Indeed the marks must be in the same
+connected component since otherwise \(R=1\). They belong to a common
+circuit, and extending the circuit minus one of them to a basis allows
+exchange of those two marks. Thus their coordinate difference lies in
+the span onto which log weights are projected. Again reset their common
+weight to one. The rank must be \(j\) by induction.
+
+For each ordinary element let \(a,b,c,d\) be its inclusion probabilities
+conditional on the four states \(11,10,01,00\). Differentiation of
+\(\log F\) at the maximum in its log weight gives \[
+a+d=2m,\qquad
+m=\frac{(\beta PQ+2\eta P^2)b+(\beta PQ+2\eta Q^2)c}{2G(P,Q)}.
+\] In particular \(m\) is a convex combination of \(b,c\). Writing
+\(s=(d-a)/2\) gives \(ad=m^2-s^2\). Direct expansion shows \[
+G(Pb,Qc)=G(P,Q)m^2-
+\frac{(\beta^2-4\eta^2)P^2Q^2}{4G(P,Q)}(b-c)^2
+\le G(P,Q)m^2.
+\] Apply the lower-rank bound in the contraction by this ordinary
+element, whose four masses are \(Ia,Pb,Qc,Sd\) up to a common factor. It
+follows that \[
+F(m^2-s^2)\le C_{j-1}m^2.
+\] Since \(F>C_j\), if \(m>0\) this gives \(|s|>m/(j-1)\).
+
+Here the sign matters. If \(s<0\), then \(d=m+s<(1-1/(j-1))m\le5m/6\).
+But deleting the second mark and comparing the first with the ordinary
+element gives \[
+b(1-d)\le(6/5)d(1-b),\qquad b\le(6/5)d.
+\] This is again McBee's binary bound, with zero-cell cases following by
+exchange. Similarly \(c\le(6/5)d\), so \(m\le(6/5)d\), impossible. If
+\(m=0\) then \(s=0\). Consequently \(s\ge m/(j-1)\) for every element,
+strictly whenever \(m>0\). Summing gives a contradiction since
+\(\sum s=1\) and \(\sum m=j-1\) by the fixed sizes. This proves (1).
+
+\subsection{The rank-seven odds ratio}\label{the-rank-seven-odds-ratio}
+
+Put \(T=P/Q+Q/P\). For \(T<17/8\), (1) gives \[
+R\le\frac{15}{98}(\beta+\eta T)<\frac{15}{98}(\beta+17\eta/8)<597/500.
+\] Suppose \(T\ge17/8\) and \(R\ge597/500\). Use the scalar calculation
+in \hyperref[chapter-18]{the rank-six refinement}, now with
+\(w=500/597\) and \(\sqrt{w(T+2)}>1.858\). It would imply \[
+H(c)=1-w(1+2c)+(1+2\cdot1.858)c^2-2c^3\le0
+\] for some \(0\le c<1\). At \(d=0.204\) we have
+\(H(d)=487369/9328125000\) and \(H'(d)=-5689/9328125\). The coefficient
+of \((c-d)^2\) in the exact expansion through the linear term is
+\(1+2\cdot1.858-4d-2c>1\). Thus \(H(c)\ge H(d)-H'(d)^2/4>0\).
+
+This excludes all such ratios. Strictness for the supremum follows by
+the fixed-rank positive maximizer argument of
+\hyperref[chapter-17]{rank6.md}, and complementary bases with reciprocal
+weights give the result by corank.
+
+\end{document}
