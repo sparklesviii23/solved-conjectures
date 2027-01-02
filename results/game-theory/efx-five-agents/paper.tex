@@ -1,0 +1,2722 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{fancyhdr,titlesec,booktabs}
+\definecolor{blueink}{HTML}{103B55}
+\definecolor{teal}{HTML}{006862}
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={EFX allocations for five agents}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}GAME THEORY}
+\fancyhead[R]{\small\sffamily\color{blueink}2 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{blueink}Partial results for review}
+\fancyfoot[R]{\sffamily\thepage}
+\titleformat{\section}{\color{blueink}\sffamily\bfseries\LARGE\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\color{teal}\sffamily\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\color{blueink}\sffamily\bfseries\normalsize}{}{0pt}{}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{EFX allocations for five agents}\label{chapter-0}
+
+\subsection{Problem}\label{problem}
+
+For five agents with nonnegative additive valuations, does every finite
+collection of indivisible goods admit a complete EFX allocation? Goods
+may be distinct and each agent can have a different ranking. EFX
+requires \(v_i(X_i)\ge v_i(X_j\setminus\{g\})\) for every observer
+\(i\), recipient \(j\) and good \(g\in X_j\), including goods worth zero
+to the observer.
+
+\subsection{Results and scope}\label{results-and-scope}
+
+\textbf{The unrestricted five-agent question remains open here.} The
+following results give existence under partial ranking information and
+for several classes with unbounded numbers of goods.
+
+\begin{itemize}
+\tightlist
+\item
+  With four agents' valuations known, a partition of up to
+  \hyperref[chapter-2]{seven goods} can leave any bundle for the fifth
+  agent. Given also the fifth agent's ordering of individual goods, one
+  can partition up to \hyperref[chapter-3]{eight goods} before seeing
+  that agent's other preferences. At most one comparison then determines
+  the assignment. Both bounds are sharp for these information
+  requirements. \hyperref[chapter-4]{Two possible valuations} show why
+  the second guarantee can fail at nine goods.
+\item
+  The \hyperref[chapter-1]{ranking constructions} and
+  \hyperref[chapter-3]{public ranking proof} extend the partition
+  guarantees through arbitrarily many ordered blocks of one or two lower
+  goods. The same methods give EFX when the agents split into groups
+  with opposite rankings.
+\item
+  Starting from an EFX allocation, \hyperref[chapter-5]{insertion} and
+  \hyperref[chapter-6]{pair insertion} permit a different exceptional
+  agent at successive steps. With unanimous comparisons between blocks,
+  each block can contain up to three goods in arbitrary internal order.
+  \hyperref[chapter-7]{Upper assignments} handle up to five upper goods
+  above a repeated lower good and one more lower good.
+\item
+  Further cases use \hyperref[chapter-9]{picking orders},
+  \hyperref[chapter-10]{private pools} and \hyperref[chapter-11]{nested
+  groups}. For fixed types and valuations,
+  \hyperref[chapter-12]{abundant goods} and \hyperref[chapter-13]{zero
+  values} give EFX and fractional Pareto optimality once all stocks are
+  sufficiently large.
+\item
+  For at most ten goods of \textbf{at most four types}, the
+  \hyperref[chapter-14]{exhaustive Hall test} covers all nonnegative
+  real valuations.
+\end{itemize}
+
+The \hyperref[chapter-15]{reservation example} and the
+\hyperref[chapter-8]{two-dissenter obstruction} concern extra
+requirements on the partition or on preserving previous utilities.
+Neither gives a counterexample to ordinary EFX.
+
+\subsection{Reproduction}\label{reproduction}
+
+Use Bash, Python 3 with its standard library, GCC with C++20 support and
+\texttt{diff}. Leave assertions enabled. From this directory run either
+command.
+
+\begin{verbatim}
+./verify.sh
+./verify.sh --full
+\end{verbatim}
+
+Both modes check the small reservation examples, the public ranking and
+assignment constructions, and the two-profile obstruction. The default
+runs one Hall calculation. Full mode reruns the exhaustive four-type
+computation and compares the output with five.log. See the
+\hyperref[chapter-14]{coverage proof} for the real-valued domains. The
+construction tests illustrate specific proof steps and the exhaustive
+calculation has the stated type and stock limits.
+
+\subsection{Background}\label{background}
+
+The four-agent theorem motivates the five-agent question. See
+\href{https://arxiv.org/abs/2612.45371v1}{EFX Allocations Exist for Four
+Agents with Additive Goods}. The arguments here await independent
+review. There is no Lean formalization.
+
+\clearpage\section*{Contents}
+\begingroup\setlength{\parskip}{3pt}
+\noindent{\small\hyperref[chapter-1]{EFX with one agent who can choose last}\enspace\dotfill\enspace\pageref{chapter-1}}\par
+\noindent{\small\hyperref[chapter-2]{The exact small-goods threshold for a reserved slot}\enspace\dotfill\enspace\pageref{chapter-2}}\par
+\noindent{\small\hyperref[chapter-3]{The sharp bound with a public item ranking}\enspace\dotfill\enspace\pageref{chapter-3}}\par
+\noindent{\small\hyperref[chapter-4]{Even two possible values of the last agent can need different partitions}\enspace\dotfill\enspace\pageref{chapter-4}}\par
+\noindent{\small\hyperref[chapter-5]{Completing EFX when one observer can disagree at each step}\enspace\dotfill\enspace\pageref{chapter-5}}\par
+\noindent{\small\hyperref[chapter-6]{Adding a pair with one unrestricted observer}\enspace\dotfill\enspace\pageref{chapter-6}}\par
+\noindent{\small\hyperref[chapter-7]{EFX with arbitrary upper goods and a singleton in the lower tier}\enspace\dotfill\enspace\pageref{chapter-7}}\par
+\noindent{\small\hyperref[chapter-8]{A sharp obstruction with two dissenting agents}\enspace\dotfill\enspace\pageref{chapter-8}}\par
+\noindent{\small\hyperref[chapter-9]{EFX by comparing positions in a picking sequence}\enspace\dotfill\enspace\pageref{chapter-9}}\par
+\noindent{\small\hyperref[chapter-10]{EFX for several groups with private pools and a shared good type}\enspace\dotfill\enspace\pageref{chapter-10}}\par
+\noindent{\small\hyperref[chapter-11]{EFX for groups with private goods and no inventory restrictions}\enspace\dotfill\enspace\pageref{chapter-11}}\par
+\noindent{\small\hyperref[chapter-12]{EFX and fractional Pareto optimality when all supplies grow}\enspace\dotfill\enspace\pageref{chapter-12}}\par
+\noindent{\small\hyperref[chapter-13]{Zero values, an effective threshold and sharpness for fractional efficiency}\enspace\dotfill\enspace\pageref{chapter-13}}\par
+\noindent{\small\hyperref[chapter-14]{EFX for five agents with at most four types and ten goods}\enspace\dotfill\enspace\pageref{chapter-14}}\par
+\noindent{\small\hyperref[chapter-15]{Why a fixed partition cannot always serve a last chooser}\enspace\dotfill\enspace\pageref{chapter-15}}\par
+\endgroup
+
+\clearpage
+
+\section{EFX with one agent who can choose last}\label{chapter-1}
+
+For five agents this gives an EFX partition in which the fifth agent can
+choose last. The argument works with any number of agents and goods
+under the stated ranking conditions.
+
+\subsection{Theorem}\label{theorem}
+
+Let \(n-1\) agents have nonnegative additive valuations. Suppose the
+goods can be split into a set \(H\) of at most \(n+2\) goods and an
+ordered list of blocks \(G_1,\ldots,G_s\), each containing one or two
+goods. Put \(G_0=H\). Assume the following inequality for each of the
+given agents whenever \(0\le j<k\le s\) and \(h\in G_j\), \(g\in G_k\).
+
+\[
+v_i(h)\ge v_i(g).
+\]
+
+Agents may disagree on the order within \(H\) and within every two-good
+block. Then there is a partition into \(n\) bundles such that
+\textbf{any one} can be reserved, with the other \(n-1\) bundles still
+assignable to the given agents without strong envy of any bundle,
+including the reserved one.
+
+A final agent with any monotone valuation can therefore choose a
+favorite bundle. This gives a complete EFX allocation, including the
+comparisons obtained by deleting a good worth zero.
+
+\subsection{Proof}\label{proof}
+
+Use \(n\) labeled bundle slots. For a partition of the goods processed
+so far, let \(d_i\) be the maximum, over all one-good deletions from all
+nonempty slots, of the value of the remainder to agent \(i\). Use zero
+when all slots are empty. Agent \(i\) accepts the slots valued at least
+\(d_i\). Testing one's own bundle as a possible deletion target is
+harmless by monotonicity.
+
+For every nonempty subset \(S\) of the given agents, maintain
+
+\[
+|N(S)|\ge |S|+1,
+\]
+
+where \(N(S)\) is the union of their acceptable slots. This is
+equivalent by Hall's theorem to being able to reserve any one slot. For
+\(|H|\le n\), initialize with the goods in \(H\) in distinct slots,
+leaving the rest empty. All deletion values are zero, so the condition
+holds.
+
+For \(|H|=n+1\), let the \(n-1\) agents each pick a favorite remaining
+good from \(H\) in any fixed agent order. Put those goods in distinct
+slots and the two unpicked goods together in the last slot. Each agent
+weakly prefers their pick to either leftover item, so accepts their
+singleton. All agents also accept the pair, which is the only slot with
+potentially positive deletion value. Thus every coalition has its own
+slots plus the pair.
+
+For \(|H|=n+2\), initialize using \hyperref[chapter-2]{the sharp bound
+for reserving a slot}. Its proof uses only monotonicity on the initial
+goods.
+
+Take a matching of all \(n-1\) agents to acceptable slots with maximum
+total assigned value. Let \(x\) be its unmatched slot. No agent prefers
+\(x\) to their match, since such an agent could switch to \(x\) while
+preserving acceptability and increasing the total. We will also use the
+maximality of the total to process pairs.
+
+\textbf{One-good step.} Add a good \(g\) to slot \(x\), assuming each
+given agent \(i\) values every old good there at least \(v_i(g)\).
+Consequently the largest new deletion value there equals the
+\textbf{old} value \(v_i(x)\), including the case of an empty slot. The
+updated threshold is exactly
+
+\[
+d'_i=\max\{d_i,v_i(x)\}.
+\]
+
+Every matched edge survives since its value exceeds or equals both
+operands. Now fix nonempty \(S\). If a member of \(S\) accepts the
+enlarged \(x\), the matched slots for \(S\) together with \(x\) give at
+least \(|S|+1\) neighbors. Otherwise each member has unchanged
+threshold, because \(v_i(x+g)\ge v_i(x)\) and rejection implies
+\(d_i>v_i(x+g)\). No old edge for \(S\) disappears. In either case the
+invariant follows.
+
+This handles a one-good block. More generally, the same Hall argument
+works for enlarging \(x\) by a set of goods whenever the matched agents
+all cover all deletions of the enlarged slot. In fact, a member who
+rejects the enlarged slot has a threshold determined by a different
+slot, so loses no acceptances.
+
+\textbf{Two-good step.} At the start of the block \(\{g,h\}\), let \(M\)
+be the maximum-total-value accepting matching and \(x\) its free slot.
+
+\begin{itemize}
+\tightlist
+\item
+  If nobody would strictly prefer either \(x+g\) or \(x+h\) to their
+  match, put both goods in \(x\). Every deletion of the resulting bundle
+  is bounded in value by one of \(x+g,x+h\), since any old good is worth
+  at least each of the additions. The preceding Hall argument applies.
+\item
+  Otherwise, suppose without loss that someone would prefer \(x+g\). Put
+  \(g\) into \(x\) by the one-good step. Every match in \(M\) survives
+  and the envious agent can switch to \(x+g\). Hence the new maximum
+  total over accepting matchings strictly exceeds the old one. A new
+  maximizing matching cannot leave slot \(x\) empty. If it did, it would
+  use only unchanged slots and it would have been acceptable before
+  adding \(g\), since thresholds never decreased. Its higher value would
+  contradict maximality of \(M\). The newly unmatched slot \(y\)
+  therefore differs from \(x\). All goods in \(y\) are from earlier
+  blocks. Put \(h\) there by the one-good step.
+\end{itemize}
+
+After all goods are processed, reserve the final agent's favorite slot
+and apply Hall's theorem to the rest. The last agent has no envy, and
+all others are assigned acceptable slots. \(\square\)
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  With five agents, four can disagree arbitrarily on the values and
+  ranking of up to seven leading goods, provided those goods are above
+  an ordered sequence of two-good blocks for each of the four, with
+  arbitrary disagreements inside the pairs. The fifth agent is
+  unrestricted. The tail length is unbounded.
+\item
+  Any initial partition with the Hall condition can replace the
+  singleton initialization if all its goods weakly dominate the
+  remaining blocks to every given agent. This permits combining a
+  separate finite check on the initial goods with an arbitrarily long
+  tail.
+\end{itemize}
+
+\section{Two groups with opposite
+rankings}\label{two-groups-with-opposite-rankings}
+
+\textbf{Theorem.} Suppose the agents are divided into two nonempty
+groups \(A,B\), and the goods are indexed \(1,\ldots,m\). All agents in
+\(A\) weakly prefer earlier items. All agents in \(B\) weakly prefer
+later items. The nonnegative additive valuations may otherwise vary
+independently. Then a complete EFX allocation exists.
+
+In particular, for five agents this includes the split into three agents
+with one ranking and two agents with the reverse ranking, without any
+restriction on the magnitudes of their values.
+
+\subsection{Proof}\label{proof-1}
+
+Independently run the following procedure for \(A\) in increasing index
+order and \(B\) in decreasing index order. Keep an EFX allocation of the
+goods processed so far within the group. In the graph where an agent
+points to every agent whose bundle they strictly prefer, remove directed
+cycles by giving each participant the next bundle on the cycle. This
+strictly increases participants' own values without changing the
+collection of bundles, so preserves EFX and terminates. Choose a vertex
+with indegree zero. Its bundle is unenvied by the whole group. Give the
+next good to that vertex. As every current good is at least as valuable
+as the new good to each group member, the highest value of any deletion
+from the enlarged bundle is its previous value. Consequently EFX is
+preserved. Start with empty bundles.
+
+For each cut \(j\), let \(L(j)\) be the largest number of goods in a
+bundle for \(A\) after processing \(1,\ldots,j\). Let \(R(j)\) be the
+largest number in a bundle for \(B\) after processing \(m,\ldots,j+1\).
+Use one fixed run for each group so that \(L\) rises and \(R\) falls by
+at most one per step. The difference \(L-R\) starts nonpositive and ends
+nonnegative.
+
+If \(L(j)=R(j)=d\) for some cut, use that cut. When \(d>0\), any agent
+values their own share at least as much as some \(d-1\) goods on their
+side, by internal EFX against a largest bundle. This holds even if they
+hold that bundle. Every good on their side is worth at least every good
+on the opposite side to them. Hence they also cover all deletions from
+opposite bundles. The case \(d=0\) is immediate.
+
+Otherwise the difference jumps from \(-1\) to \(1\) between \(j\) and
+\(j+1\). Write \(g=j+1\). Excluding \(g\), the two partial allocations
+on \(1,\ldots,j\) and \(m,\ldots,j+2\) have equal largest bundle size
+\(d\). In each run the next step adds \(g\) to a bundle of size \(d\),
+because both maxima would increase. After the cycle eliminations just
+before that step, each such bundle is unenvied. Every agent \(i\)
+therefore has own value at least \(d\,v_i(g)\) in their respective run.
+
+Give \(g\) to the chosen recipient in \(A\) only. Internal EFX persists.
+Every agent in \(B\) values each remaining good of an opposite bundle at
+most \(v_i(g)\), and after one removal there are at most \(d\) such
+goods. Every agent in \(A\) has the analogous bound for bundles in
+\(B\), and their own value did not fall. This proves EFX also in the
+skipped case. \(\square\)
+
+\subsection{A version with disagreement on both
+ends}\label{a-version-with-disagreement-on-both-ends}
+
+Let \(U,V\) be disjoint sets of goods. Between them place a list
+\(g_1,\ldots,g_s\). Agents in \(A\) rank these blocks as \(U\) first,
+the list in forward order, then \(V\) last. Agents in \(B\) rank \(V\)
+first, the list in reverse order, then \(U\) last. There need be no
+consensus at all within \(U\) or \(V\). Start with any internal EFX
+allocations of \(U\) to \(A\) and \(V\) to \(B\) and perform the same
+two runs on the list. The argument works unchanged when the initial and
+final differences bracket zero.
+
+One explicit sufficient test for bracketing is
+
+\[
+\max_{i\in A}|X_i^U|\le \left\lceil\frac{|V|+s}{|B|}\right\rceil,
+\qquad
+\max_{i\in B}|X_i^V|\le \left\lceil\frac{|U|+s}{|A|}\right\rceil .
+\]
+
+Indeed each right side is a lower bound for the largest bundle when the
+opposite group has processed the whole list. In particular, if
+\(|U|\le |A|\) and \(|V|\le |B|\), injective starting allocations work
+whenever \(s\ge1\). With no middle goods and both starting allocations
+injective, EFX is automatic. This covers two arbitrary rankings on a
+leading block of up to two goods for the two-agent group in a
+three-plus-two split, and likewise for up to three goods in the other
+group.
+
+\clearpage
+
+\section{The exact small-goods threshold for a reserved
+slot}\label{chapter-2}
+
+Suppose \(n-1\) agents are known, and we seek a partition into \(n\)
+slots such that \textbf{any} one slot can be reserved. The known agents
+must be assignable to the rest while covering every deletion from every
+slot, including the reserved one. This is the strengthening used in
+\hyperref[chapter-1]{the ranking arguments}. For \(n\ge3\) the largest
+universal bound on the number of goods is exactly \(n+2\).
+
+\subsection{\texorpdfstring{Positive result through
+\(n+2\)}{Positive result through n+2}}\label{positive-result-through-n2}
+
+The known agents can have any monotone valuations. The desired property
+is equivalent by Hall's theorem to \(|N(S)|\ge |S|+1\) for every
+nonempty group \(S\) of known agents, where an agent accepts a slot if
+it covers all one-good deletions.
+
+With at most \(n\) goods use singleton or empty slots. Otherwise let the
+\(n-1\) agents in any order pick a favorite remaining singleton. Among
+permutations of just these picked goods that keep every agent at least
+as well off as with their own pick, take one maximizing the sum of own
+utilities. Each agent still weakly prefers their assigned good to every
+leftover singleton. If two goods are left, use them as a pair in the
+last slot. Every agent accepts their matched singleton and the pair,
+which gives the required surplus.
+
+Suppose three goods remain. If nobody prefers any pair of them to their
+matched singleton, keep the three together. The same surplus argument
+applies. Otherwise put a desired pair into the spare slot, temporarily
+withholding the third good \(z\). All the matched singletons and the
+pair are still acceptable to their respective agents. This partition of
+the goods other than \(z\) has the required Hall surplus.
+
+Among matchings of the \(n-1\) agents to these \(n\) slots giving each
+at least their matched-singleton utility, maximize the sum of utilities.
+It strictly increases, since someone wanted the pair and could move to
+it. Hence the pair must be matched, by the earlier maximality over
+permutations of singletons alone. The free slot is now a singleton
+\(x\). Nobody strictly prefers \(x\) to their match, by maximality, and
+everyone also covers \(z\) by the original picking rule. Add \(z\) to
+\(x\).
+
+Every matched agent still covers all deletions from the new pair. For
+any nonempty group \(S\), if one member accepts \(\{x,z\}\), then their
+matched slots plus that pair supply \(|S|+1\) slots. Otherwise each
+member rejects \(\{x,z\}\) because of a deletion from a different slot,
+by monotonicity. Their thresholds have not increased and no old
+acceptance disappears. This proves Hall surplus and finishes the
+argument.
+
+\subsection{\texorpdfstring{Failure at \(n+3\), even with a common
+ranking between
+tiers}{Failure at n+3, even with a common ranking between tiers}}\label{failure-at-n3-even-with-a-common-ranking-between-tiers}
+
+For every \(n\ge3\) use the following positive additive valuations.
+There are three upper goods \(A,B,C\), an additional \(n-3\) upper goods
+of type \(T\), and three lower goods \(D,E,E\). The first two rows occur
+once each and the last row \(n-3\) times. \[
+\begin{array}{c|rrrr|rr}
+ & A&B&C&T&D&E\\\hline
+1&8&5&10&5&1&4\\
+2&7&10&5&5&4&2\\
+3&2&2&2&10&1&1
+\end{array}
+\] Every agent strictly prefers every upper good to every lower good. In
+any feasible partition the \(T\) goods must be singletons. Otherwise a
+deletion could leave a \(T\), making the last group require value at
+least ten. All the non-\(T\) items together are worth nine to that
+group, so at most \(n-3\) slots could be acceptable to it.
+
+It remains to distribute \(A,B,C,D,E,E\) into three slots. Label the
+\(E\) copies separately and put \(A\) in the first slot by symmetry. For
+a row \(i\) and slot \(j\), let \(s_{ij}\) be its value and \(d_i\) the
+largest \(s_{ij}\) minus a cheapest member of that same slot, maximizing
+over nonempty slots. Let \(N_i\) consist of slots with
+\(s_{ij}\ge d_i\). Over the \(3^5=243\) choices the minimum thresholds
+are respectively eight and seven, so neither of these agents accepts a
+\(T\) singleton. The counts by \(|N_1|\) (rows) and \(|N_2|\) (columns)
+are \[
+\begin{pmatrix}
+117&50&10\\
+50&8&0\\
+8&0&0
+\end{pmatrix}.
+\] In the eight cases with both counts two, the accepted sets coincide.
+Thus either a singleton agent or the two together violate the required
+surplus. See reserve-boundary.py for all calculations.
+
+This separates a last chooser from ordinary EFX. Indeed the three lower
+goods in this example form one block to which the
+\hyperref[chapter-5]{three-good insertion theorem} applies if the final
+agent also respects that tier order. The counterexample does not rule
+out an ordinary EFX allocation.
+
+\subsection{Knowing a fixed number of the last agent's favorite
+goods}\label{knowing-a-fixed-number-of-the-last-agents-favorite-goods}
+
+The obstruction persists if a prescribed finite number \(r\ge1\) of the
+last agent's highest-ranked goods and their order are public. The agent
+need not make a free choice. Even if one may adapt the matching and
+their assigned slot \textbf{after} seeing their full valuation, no
+single fixed partition need work for every additive valuation consistent
+with this prefix.
+
+Start with the \(n+3\)-good obstruction above and add \(nL\) padding
+goods, where \(L=r+2\). Each known agent values every padding good at
+the same amount \(M\), greater than the total value of all original
+goods to any known agent. Designate any \(r\) padding goods as the
+public prefix. For a fixed finite partition, existence of an EFX
+assignment for given valuations is a closed property, by the finite
+union over matchings. Thus it suffices to test weak rankings and zero
+values obtained as limits of positive valuations satisfying the strict
+prefix.
+
+First let the last agent also value every padding good at \(M\) and all
+originals at zero. In any EFX allocation each slot must contain exactly
+\(L\) padding goods. If the largest count is at least \(L+1\), then some
+slot has at most \(L-1\) and its owner objects to deleting a padding
+good in the largest slot.
+
+Fix such a balanced partition. Some slot \(X\) cannot be reserved for
+the last agent even when only the known agents' deletion comparisons are
+tested. Otherwise deleting the \(L\) padding goods from each slot would
+give a universally reservable partition of the original goods, since all
+old deletion inequalities persist after subtracting the common \(LM\).
+
+Now the last agent assigns value one to the padding goods in \(X\) and
+to the public prefix and zero to all other goods. Any other slot is
+worth at most \(r\). A deletion in \(X\) can leave \(L-1=r+1\) padding
+goods worth one each. Thus the last agent must receive \(X\), a
+contradiction.
+
+This result concerns advance commitment to a partition. For an entire
+public ordinal ranking, see \hyperref[chapter-4]{the stronger
+two-profile obstruction}. Neither obstruction addresses allocations
+chosen after all valuations are known.
+
+\clearpage
+
+\section{The sharp bound with a public item ranking}\label{chapter-3}
+
+\textbf{Theorem.} For \(n-1\) known agents and a last agent with a known
+ordering of the individual goods, one can partition any \(m\le n+3\)
+goods into \(n\) slots before seeing the last agent's other preferences.
+For every choice of preferences consistent with that ordering, the slots
+can be assigned to give EFX, including deletions of goods of zero value.
+All agents may have arbitrary monotone valuations. The ordering may
+refine ties.
+
+In fact the partition comes with either a fixed assignment or
+\textbf{two} assignments differing in the slot given to the last agent.
+A single comparison by that agent suffices to select the assignment.
+When \(n\ge3\) the bound is sharp, even among strictly positive additive
+valuations, by \hyperref[chapter-4]{the two-profile construction}. That
+note also gives the sharp bound \(n+2\) when the assignment must be
+fixed.
+
+For five agents the threshold with a public ranking is therefore eight
+goods. The statement concerns the information needed to choose a
+partition and leaves ordinary EFX for arbitrary numbers of goods open.
+
+\subsection{Proof}\label{proof-2}
+
+The case \(n=1\) is immediate. Through \(n+2\) goods, use the
+\hyperref[chapter-2]{reserved-slot construction}. With a triple and all
+other slots singletons give the triple to the last agent. With only
+singles and pairs give a slot containing a highest-ranked good among the
+pairs. With no pairs, give any slot. These choices use just the ranking.
+
+Suppose \(m=n+3\). Below, ``highest'' refers to the last agent's given
+order. A \textbf{covered} good or set is one worth at most the
+observer's own bundle. A set is \textbf{desired} if some known agent
+strictly prefers it to their own bundle. Unqualified comparisons of this
+kind concern the known agents. We can ignore comparisons by the last
+agent against singleton slots because their deletions leave only the
+empty set.
+
+For a partial assignment to the known agents, draw an edge from each to
+the owner of any strictly preferred bundle. In an acyclic such graph
+each vertex can be reached from a root, a vertex with no incoming edge.
+Every observer covers the bundle at any root. To shift a path beginning
+at a root and ending at an agent desiring a new bundle, give every
+earlier vertex its successor's original bundle, and give the endpoint
+the new bundle. This frees the original root bundle and strictly
+improves everyone on the path. Length zero is allowed.
+
+\subsubsection{Obtaining five goods and an initial
+pair}\label{obtaining-five-goods-and-an-initial-pair}
+
+Give each known agent in sequence a favorite remaining singleton. They
+all cover every singleton among the four leftovers \(F\). Every strict
+envy edge goes toward an earlier picker, so the singleton graph is
+acyclic.
+
+If no pair from \(F\) is desired, first test the triples from \(F\). If
+none is desired, put all of \(F\) into the last agent's slot. Otherwise
+choose a desired triple, and a root with singleton \(x\) reaching an
+agent desiring it. Make slots from the triple and the pair consisting of
+\(x\) and the remaining good of \(F\). Keep the other singletons. The
+last agent may have either of these two nonsingleton slots. To give them
+the triple, keep the old assignment with \(x\) enlarged. To give them
+the pair, shift the path and give its endpoint the triple. All known
+agents in either assignment cover every deletion, by the old coverage of
+\(x\), the leftover singletons and all leftover pairs. The last agent
+chooses a favorite of the two, which suffices by monotonicity.
+
+Otherwise choose a desired pair from \(F\) and a root with singleton
+\(x\) reaching an agent desiring that pair. Let \[
+T=F\cup\{x\},\qquad h=\text{highest good in }T.
+\] We claim there is an assignment to the known agents using every good
+outside \(T\) as a singleton and using one pair
+\(P\subseteq T\setminus\{h\}\), in which every known agent covers every
+singleton in \(T\). When \(x=h\), shift the path to the desired pair.
+When \(x\ne h\), simply enlarge the original \(x\) by a member of \(F\)
+other than \(h\). In both cases the old coverage proves the claim.
+
+\subsubsection{Maximizing over the initial
+pairs}\label{maximizing-over-the-initial-pairs}
+
+Keep this \(T\) fixed. Among all assignments as in the claim maximize
+the sum of known agents' own utilities. Denote the maximizing assignment
+by \(X\), its pair by \(P\), and the owner of that pair by \(k\). The
+strict envy graph is acyclic since a cycle rotation would improve the
+sum and preserve all requirements. Write \(R=T\setminus P\), a triple
+containing \(h\).
+
+If no pair in \(R\) is desired, give \(R\) to the last agent. Their
+bundle contains \(h\) and hence covers both deletions from \(P\). The
+known agents cover all deletions by construction.
+
+Suppose a pair in \(R\) is desired. We record three facts, stopping if a
+fixed assignment is found.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every singleton root \(y\) ranks higher than \(h\). Otherwise give the
+  last agent \(h\) together with one other good of \(R\), and enlarge
+  \(y\) with the remaining good of \(R\). Every known agent covers \(y\)
+  and every singleton in \(T\). The last agent has the highest good
+  among the three pairs, so also covers all deletions.
+\item
+  No singleton root \(y\) reaches an agent desiring a pair
+  \(Q\subset R\). Otherwise shift that path, giving \(Q\) to the
+  endpoint, and reserve \(y\) together with the remaining good of \(R\)
+  for the last agent. Again all known agents cover every deletion and
+  the last agent has the highest good among the pairs.
+\item
+  No agent reachable from \(k\) desires any pair
+  \(P'\subseteq T\setminus\{h\}\). Otherwise shift a path from \(k\) to
+  that agent and give the endpoint \(P'\). This frees \(P\), so overlap
+  between \(P\) and \(P'\) is allowed. The new assignment still has
+  every singleton outside \(T\), one pair avoiding \(h\), and all the
+  original singleton coverage. The strict improvement contradicts
+  maximality. This argument works whether or not \(k\) is a root.
+\end{enumerate}
+
+By reachability from roots and facts 2 and 3, some agent \(j\) reachable
+from \(k\) desires a pair of the form \(Q=\{h,z\}\) in \(R\). Fix that
+path. Write \(w\) for the third member of \(R\), and set
+\(B=P\cup\{w\}\).
+
+\subsubsection{Two disjoint paths or two possible
+assignments}\label{two-disjoint-paths-or-two-possible-assignments}
+
+Suppose an agent \(i\) desires a pair \(P'\subset B\). By fact 3, \(i\)
+is unreachable from \(k\), so a singleton root \(y\) reaches \(i\). The
+path from \(y\) to \(i\) and the fixed path from \(k\) to \(j\) are
+disjoint, since an intersection would allow \(k\) to reach \(i\). Shift
+both paths, giving \(P'\) to \(i\) and \(Q\) to \(j\). This frees \(P\)
+and \(y\). Give the last agent \(y\) together with the one good of
+\(B\setminus P'\). All known agents cover all deletions and, by fact 1,
+the last agent has the highest good among the pairs.
+
+Finally suppose nobody desires any pair in \(B\). Use \(B,Q\) and all
+the original singletons outside \(T\). The known agents already cover
+every deletion in these slots in \(X\). To reserve \(Q\), use \(X\) with
+the pair \(P\) enlarged to \(B\). To reserve \(B\), shift the fixed path
+from \(k\) to \(j\), giving \(Q\) to \(j\). Neither assignment reduces
+any known agent's utility. Thus the last agent can choose the preferred
+of \(B,Q\), completing the proof. \(\square\)
+
+The maximization involves only six possible initial pairs. For each,
+allow an edge from an agent to a slot if its value covers every
+singleton in \(T\). A maximum-weight perfect matching on these edges
+finds the best assignment for that pair. Thus the construction uses
+polynomially many operations and value queries.
+
+\subsection{Implementation check}\label{implementation-check}
+
+Run \texttt{python3\ -IS\ ordinal-boundary.py} from this directory. The
+script constructs the partition and all promised assignments for 4,000
+deterministic test profiles with two to five agents, including monotone
+nonadditive rows. All seven branches occur. It checks every known
+agent's deletion comparisons directly and verifies the ranking or
+two-slot guarantee for the last agent. These tests use exhaustive
+assignment search in place of weighted matching.
+
+\subsection{Extending the same partition guarantee through lower
+tiers}\label{extending-the-same-partition-guarantee-through-lower-tiers}
+
+\textbf{Theorem.} Suppose the first \(n-1\) agents are known, with
+nonnegative additive utilities. Suppose a head of at most \(n+3\) goods
+is followed by arbitrarily many ordered blocks, each containing one or
+two goods. Every known agent values each good from an earlier block at
+least as highly as each good in every later block, counting the head as
+the first block. The only information needed from the last agent to
+choose a partition is their item ranking \textbf{within the head}. Every
+monotone valuation consistent with this ranking admits an EFX assignment
+of that partition, with no ranking assumption on the remaining goods for
+this agent.
+
+There is a more general extension principle. For any partial partition,
+call a slot \emph{reservable} if the known agents can be matched to the
+other slots while covering all one-good deletions, including those from
+the reserved slot. Suppose at least one slot is reservable. One can add
+the lower blocks so that all formerly reservable slots stay reservable
+and every enlarged slot is reservable.
+
+\textbf{Proof.} Write \(d_i\) for the maximum deletion value to agent
+\(i\) and call a slot acceptable to \(i\) if its value is at least
+\(d_i\). Choose a maximum-total-utility acceptable matching of all known
+agents, leaving slot \(x\) free. No known agent strictly prefers \(x\)
+to their match. We first show that whenever we enlarge \(x\) in such a
+way that all matched agents cover all deletions of the enlarged slot, no
+reservable slot is lost.
+
+Indeed the matching survives, so \(x\) remains reservable. For any set
+\(S\) of known agents, if some member accepts the enlarged slot, then
+\(S\) has its own matched slots and that extra neighbor. Otherwise no
+member loses any acceptable slot. Their new thresholds are determined by
+deletions elsewhere, because the whole enlarged slot lies below those
+thresholds. Thus after withholding any previously reservable slot each
+set \(S\) still has at least \(|S|\) neighbors. Apply Hall's theorem.
+
+A one-good block can be added to \(x\) directly, since every deletion is
+worth at most the unenvied old slot. For a pair \(g,h\), if neither
+\(x+g\) nor \(x+h\) is strictly preferred by any agent to their match,
+add both to \(x\). Every deletion is covered. Otherwise choose a desired
+enlargement, say \(x+g\), and add \(g\) there. Some agent can switch to
+\(x+g\) to improve the matching strictly. A new maximum-total-utility
+acceptable matching must therefore use this slot. If it did not, its
+unchanged slots would have been acceptable before adding \(g\), since
+thresholds cannot decrease. This contradicts the old maximum. Hence the
+new unmatched slot \(y\) differs from \(x\), so all its goods belong to
+earlier blocks. Give it \(h\) by the one-good rule. Iterating proves the
+extension principle.
+
+Now initialize with the head partition from the first theorem. For each
+possible valuation of the last agent, some originally reservable slot
+covered every head deletion for that agent. Its value has not fallen.
+All new deletions in enlarged slots are covered by those slots
+themselves. It therefore suffices for the last agent to take a favorite
+among the final reservable slots. There are at most \(n\) such choices,
+and the known agents can be matched to the remaining slots by
+definition. \(\square\)
+
+More generally, any initial partition admitting a common set of possible
+last-agent valuations can use the same extension. The proof only needs
+each of these valuations to have at least one reservable slot covering
+all initial deletions. This recovers the \hyperref[chapter-1]{full
+reservation argument} when every initial slot is reservable.
+
+\clearpage
+
+\section{Even two possible values of the last agent can need different
+partitions}\label{chapter-4}
+
+\textbf{Proposition.} For every \(n\ge3\) there is an instance on
+\(n+4\) goods where \(n-1\) agents are fully specified and only two
+possible positive additive valuations remain for the last agent. These
+two valuations have the \textbf{same strict order of all individual
+goods}. There is no single partition into \(n\) bundles for which each
+of the two profiles admits an EFX assignment, even allowing the entire
+matching to change. Each profile separately admits EFX.
+
+This rules out one possible route to the five-agent problem with nine
+goods. It does not give a counterexample to ordinary EFX.
+
+\subsection{Construction}\label{construction}
+
+There are seven core goods numbered \(1\) to \(7\), and \(n-3\)
+additional goods called \(T\). Initially use the following unperturbed
+rows, with \(p\) and \(q\) the two possibilities for the last agent. \[
+\begin{array}{c|c|rrrrrrr}
+ & \text{each }T & 1&2&3&4&5&6&7\\\hline
+ a&1&12&10&1&1&3&1&4\\
+ b&1&1&19&11&11&1&4&2\\
+ \text{each of }n-3\text{ copies of }p&4&2&1&0&0&0&0&0\\\hline
+ p&4&2&1&0&0&0&0&0\\
+ q&2&2&2&2&2&1&0&0
+\end{array}
+\] List the \(T\) items in any fixed order first, then the seven core
+goods in order. Add \(2^{-j-1}\) to the value of the item in position
+\(j\), starting from \(j=1\), in each row. This gives strictly positive
+valuations and exactly the same strict item ranking for \(p,q\). Since
+the sum of all perturbations in a row is less than \(1/2\), every strict
+violation of an EFX inequality with the integer data remains strict. It
+is enough to rule out a common partition before perturbation.
+
+\subsection{Reduction to three slots}\label{reduction-to-three-slots}
+
+In the profile with final row \(p\), there are \(n-2\) agents of that
+row. If any \(T\) is not a singleton, some deletion leaves a \(T\).
+Every \(p\) agent then needs at least four, which is impossible since
+the core is worth only three to that row and there are only \(n-3\)
+extra goods. Thus the \(T\) goods are singletons.
+
+Every bundle in a feasible partition after perturbation is nonempty,
+since an empty recipient would strongly envy a bundle of size at least
+two. Three nonempty slots remain for the seven goods. For any core
+partition let \(d_i\) be the maximum value left by any one deletion in
+any of its three slots for row \(i\). Write \(N_i\) for the slots worth
+at least \(d_i\) to that row. Write \(F\) for the set of slots that can
+be left free while assigning \(a,b\) distinct acceptable slots, in
+either order. The minimum \(d_a,d_b\) over the core partitions are nine
+and eleven, respectively. Neither row can take a \(T\) singleton.
+
+The profile with final row \(p\) requires \(F\cap N_p\ne\varnothing\),
+since one of its \(p\) agents must take the remaining core slot. If
+\(d_q>2\), the profile with final row \(q\) requires
+\(F\cap N_q\ne\varnothing\) as well, since \(q\) cannot then take a
+\(T\) singleton.
+
+The following counts are over all partitions of the seven goods into
+three nonempty unlabeled slots. They can be reproduced by
+two-choices.py, using integer arithmetic only.
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+First applicable reason & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(F\) is empty & 123 \\
+\(F\cap N_p\) is empty & 166 \\
+\(d_q>2\) and \(F\cap N_q\) is empty & 12 \\
+Remaining & 0 \\
+\end{longtable}
+
+These \(301\) partitions exhaust the possibilities. The final row cannot
+be left unspecified even up to the two choices above.
+
+The accompanying script also exhibits EFX assignments for the perturbed
+core profiles separately. For the construction at arbitrary \(n\),
+assign each known copy of \(p\) a \(T\) singleton. The script checks the
+core assignments with the largest perturbations arising at \(n=3\).
+Their core comparisons also hold at larger \(n\) since all core
+perturbations then scale down together while preserving integer
+comparisons. Comparisons against singleton targets are automatic, and no
+known copy of \(p\) can prefer the entire core to its \(T\). \(\square\)
+
+\subsection{When the assignment itself is
+fixed}\label{when-the-assignment-itself-is-fixed}
+
+For \(n\ge3\), the largest universal bound for committing to both the
+partition and its assignment knowing the last agent's full ordinal
+ranking is exactly \(n+2\) goods.
+
+\textbf{Positive direction.} Use the \hyperref[chapter-2]{reserved-slot
+construction} through \(n+2\) goods. In the case of one triple and all
+other slots singletons, give the last agent the triple. If all slots
+have size at most two, give that agent a slot containing a
+highest-ranked good among goods in pairs, using any slot if no pair
+exists. Every possible deletion is covered for the last agent regardless
+of magnitudes, and the known agents can be matched to the rest.
+
+\textbf{Negative direction.} Use six core goods, with two known rows \[
+a=(4,1,1,1,1,1),\qquad b=(1,6,3,3,1,1).
+\] The final agent ranks the core in this order. Test the four step
+valuations giving value one to the first \(1,2,4,6\) goods respectively
+and zero to the rest. As above, add tiny descending binary fractions if
+strict positive data are wanted. An assignment serving all four
+perturbed rows must serve all four step valuations before perturbation.
+
+For three agents, item 1 must be a singleton. If it has a companion, the
+first step valuation forces it into the final agent's slot. Agent \(a\)
+would need four other goods, leaving no item for \(b\). With item 1
+alone, its recipient cannot be the final agent, since the uniform step
+valuation would object to a deletion from a slot of size at least three.
+Nor can it be \(b\), since one of the other slots contains at least two
+goods, including one valued at least three by \(b\) (there are three
+such goods outside item 1). Thus \(a\) must hold item 1.
+
+Of the remaining slots, the final agent cannot hold a singleton, by the
+uniform test. If \(b\) holds item 2 alone, deleting a low item from the
+final slot leaves value seven to \(b\), exceeding six. Thus item 2 has a
+companion and must go to the final agent by the second step valuation.
+Agent \(b\) must have both items 3 and 4 to reach at least six. If \(b\)
+has just these, the final slot has items 2, 5 and 6, again leaving seven
+after a deletion. If \(b\) has a third good, the first-four step
+valuation objects to deleting that good, since items 3 and 4 remain
+while the final agent has just one of the first four core goods. This
+rules out every assignment.
+
+For larger \(n\) add \(n-3\) goods \(T\) ranked first, worth zero to
+\(a,b\). Add \(n-3\) known agents valuing each \(T\) at two, item 1 at
+one, and all other core items at zero. In the final agent's four tests
+give every \(T\) value one, and also test the prefix containing exactly
+the \(T\) goods. These are all compatible with the same strict ranking
+after the stated perturbation. If a \(T\) shares a slot, each extra
+agent and the final agent need a \(T\) by the last test, which is
+impossible. The \(T\) singletons are unacceptable to \(a,b\) because
+there are six positive core goods and only three core slots. If the
+final agent holds a \(T\), the uniform test forces the core into three
+pairs. Then both \(a\) and the extra agent holding a core pair would
+need the pair containing item 1, which is impossible. Thus all \(T\)
+singletons go to extra agents and the three-agent contradiction applies.
+
+The stronger requirement here fixes the slot of the last agent. The
+preceding \(n+4\) construction rules out even fixing the partition
+alone. The \hyperref[chapter-3]{ordinal construction} establishes the
+sharp threshold \(n+3\) for that more permissive problem.
+
+\subsection{A single uncertain item for three
+agents}\label{a-single-uncertain-item-for-three-agents}
+
+For the three-agent core keep \(a,b\) and replace the two final rows by
+\[
+p'=(10,6,4,4,1,0,0),\qquad q'=(6,6,4,4,1,0,0).
+\] Apply the same perturbation. The value of only the first item is
+unknown, and it is strictly favorite under either choice. Among the 301
+partitions, 12 permit the first final row before perturbation and 10
+permit the second, with no overlap. Each profile separately remains
+solvable after perturbation. The script checks this variant too.
+
+\clearpage
+
+\section{Completing EFX when one observer can disagree at each
+step}\label{chapter-5}
+
+All valuations here are nonnegative and additive. Deletions include even
+goods of zero value.
+
+\subsection{Insertion lemma}\label{insertion-lemma}
+
+Let \(X\) be any partial EFX allocation. Let \(g\) be unassigned.
+Suppose that for all agents except possibly one designated agent \(p\),
+every previously assigned good is worth at least \(g\). Then one can
+allocate \(g\), retaining EFX and weakly improving every agent's
+utility. The designated agent's ranking is unrestricted.
+
+Draw an arrow from an agent to each agent whose bundle they strictly
+prefer. Rotate bundles along directed cycles until no such cycle
+remains. This terminates by finite strict improvements, and preserves
+EFX because only the owners of the bundles change, with no loss to any
+agent. Choose an indegree-zero vertex \(s\) with a directed path to
+\(p\), which exists by tracing incoming arrows backwards in this finite
+acyclic graph. The path may have length zero.
+
+Enlarge the bundle of \(s\) by \(g\). For each other observer than
+\(p\), every deletion from that enlarged bundle is worth at most the old
+value of the bundle of \(s\), which was unenvied. If \(p\) accepts the
+resulting allocation we are done. Otherwise \(p\) strictly prefers the
+enlarged bundle to their current bundle. In particular \(s\ne p\). Give
+the enlarged bundle to \(p\) and each earlier agent on the path the old
+bundle of their successor. Everyone on the path strictly gains. The only
+possible objection to a deletion from the enlarged bundle came from
+\(p\), who now holds it. All old deletion inequalities still hold. This
+proves the lemma.
+
+\subsection{Applications}\label{applications}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Five agents, unbounded number of goods.} Remove a good ranked
+  weakly last by at least four of the agents among the currently present
+  goods. Repeat whenever possible. The four agents can be different at
+  each step. If the remainder has any known EFX solution, one can
+  restore all the removed goods in reverse order. For example, the
+  remainder can have at most three types or satisfy one of the
+  conditions in \hyperref[chapter-1]{the ranking note}.
+\item
+  \textbf{A necessary condition on minimal counterexamples.} In any
+  counterexample with the fewest goods for the given number of agents
+  and type bound, every good must be valued strictly above some other
+  good by at least two agents.
+\end{enumerate}
+
+\subsection{Inserting a block with many
+disagreements}\label{inserting-a-block-with-many-disagreements}
+
+\textbf{Theorem.} Let \(K\) be a nonempty finite set of goods. For each
+agent \(i\) write \(M_i=\max_{g\in K}v_i(g)\). Suppose every good
+outside \(K\) is worth at least \(M_i\) to each \(i\). Draw the
+bipartite graph on agents and individual goods of \(K\), drawing \(ig\)
+when \(v_i(g)<M_i\). Suppose each nontrivial connected component is a
+star, with its center on either side of the graph. Every EFX allocation
+of the goods outside \(K\) extends to a complete EFX allocation without
+loss of utility to anyone. Bundles may change.
+
+For example, each agent may have a personal low good in the block and
+tie all others, with no bound on how many agents share a personal low
+good. Alternatively, each agent can have arbitrarily many low goods at
+arbitrary values, provided these sets of low goods are disjoint between
+agents. The theorem permits mixtures in separate components. Different
+blocks satisfying the theorem can be processed in descending order.
+
+\textbf{Proof.} Among all EFX allocations of every outside good and any
+subset of \(K\) that give each agent at least their initial utility,
+choose an allocation \(X\) maximizing total utility and, subject to
+that, the number of goods used. Suppose some \(g\in K\) is unused. Form
+the directed envy graph as above. It is acyclic by maximality. For each
+vertex with an incoming arrow choose just one such arrow. This gives a
+forest directed from roots to descendants. Write \(r(i)\) for the root
+of the tree of \(i\). Every root bundle \(X_s\) is unenvied by every
+agent, even in the original graph.
+
+At every root \(s\), adding \(g\) to \(X_s\) would violate EFX by
+maximality. Consequently some agent strictly prefers a proper subset of
+\(X_s+g\) to their own bundle. This subset must contain \(g\). Consider
+also a fictitious item \(*\) worth \(M_i\) to agent \(i\). Replacing
+\(g\) with \(*\) preserves that strict preference. For either choice
+\(z=g\) or \(z=*\), take an inclusion-minimal \(Y_s\subsetneq X_s\) for
+which some agent \(p_s\) strictly prefers \(Y_s+z\) to their current
+bundle. This comparison uses each agent's own values. We have two useful
+properties.
+
+\begin{itemize}
+\tightlist
+\item
+  Every one-good deletion from \(Y_s+z\) is covered by every agent's old
+  utility. For deletion of \(z\), use that \(X_s\) was unenvied. For
+  deletion of any other good, use minimality.
+\item
+  Every good \(h\) in \(X_s\setminus Y_s\) satisfies
+  \(v_{p_s}(h)<v_{p_s}(z)\le M_{p_s}\). Otherwise the agent could not
+  strictly prefer \(Y_s+z\) when they did not envy \(X_s\). In
+  particular, all omitted goods are in \(K\), and each is a graph
+  neighbor of \(p_s\).
+\end{itemize}
+
+We now fix which \(z\) to use at each root. At most one agent \(a\) is
+adjacent to \(g\) and also to another good. Indeed, if \(g\) has two or
+more neighbors, all its neighbors have degree one by the star
+assumption. If \(a\) exists, use \(z=g\) at the root \(r(a)\). Use
+\(z=*\) at every other root. At each root fix the resulting \(Y_s,p_s\)
+and one omitted good \(h_s\).
+
+Make a directed graph on roots, sending \(s\) to \(r(p_s)\). Choose a
+directed cycle, allowing a loop. The agents \(p_s\) for the roots on the
+cycle are distinct, since their destination roots are distinct. Their
+respective paths from \(r(p_s)\) to \(p_s\) in the forest are disjoint.
+We will give each \(p_s\) a modified bundle \(Y_s+b_s\). On each forest
+path, each agent before its endpoint takes their successor's old bundle.
+Thus the old bundles freed up for modification are exactly the cycle
+roots' bundles. This also describes a path of length zero.
+
+The new goods \(b_s\) can be chosen as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  At a root using \(z=g\), use \(b_s=g\).
+\item
+  For a loop using \(z=*\), also use \(b_s=g\). In this case \(p_s\) is
+  adjacent to \(h_s\) and cannot be adjacent to \(g\). Otherwise it
+  would be the special agent \(a\), and the loop would be at \(r(a)\),
+  which uses \(z=g\). Thus \(v_{p_s}(g)=M_{p_s}\).
+\item
+  For a cycle of length at least two, at every root using \(z=*\) choose
+  \(b_s=h_t\), where \(t=r(p_s)\) is the next root on the cycle. This
+  good has value \(M_{p_s}\) to \(p_s\). In fact, if \(p_s\) were
+  adjacent to \(h_t\), the four distinct vertices \(h_s,p_s,h_t,p_t\)
+  would give a path of length three in a star, which is impossible.
+\end{itemize}
+
+In each case distinct physical goods are used. The assigned \(b_s\) is
+as valuable to \(p_s\) as the designated \(z\), and is worth at most
+\(z\) to every agent. Thus all path participants strictly gain and all
+new deletion comparisons are covered by old utilities. Old comparisons
+remain valid. All outside goods are still allocated, since omissions
+belong to \(K\). Unused omitted goods can be returned to the unassigned
+pool. This contradicts maximality of total utility and proves the
+theorem. \(\square\)
+
+For five agents, the block theorem also allows five distinct equally
+ranked low-tier goods with each of the five agents strictly devaluing a
+different one. No good in that block would be eligible for the
+one-dissenter insertion.
+
+\subsection{A second dissenter}\label{a-second-dissenter}
+
+\textbf{Theorem.} Consider any EFX allocation \(X\) of all goods except
+one good \(g\). Among the old goods let \(H\) consist of copies of one
+type \(h\), all weakly least valuable among the old goods to every
+agent. Suppose every agent ranks \(g\) weakly below every old good
+outside \(H\). At most two agents may rank \(g\) strictly above \(h\).
+If two do so, suppose at least one of them values \(g\) at most twice as
+highly as \(h\). Then one can complete the allocation with no utility
+loss.
+
+\textbf{Proof.} By the one-dissenter lemma we may assume that there are
+two dissenters \(p,q\), with \(v_q(g)\le2v_q(h)\). Among EFX allocations
+retaining all goods outside \(H\cup\{g\}\) and losing no utility from
+the starting allocation, maximize total utility and then the number of
+goods used. Write \(X\) for this maximizer and use the envy forest of
+the preceding proof.
+
+Suppose \(h\) is unassigned. If any root lacks \(g\), one can add \(h\)
+there since all old goods of that root have value at least \(h\) to all
+agents. Otherwise there is exactly one root \(r\), holding \(g\). Either
+adding \(h\) there is safe, or some agent strictly prefers \(X_r-g+h\)
+to their own bundle. Every deletion from \(X_r-g+h\) is covered by
+\(X_r\) since every remaining old good is worth at least \(h\). Shift
+the path from \(r\) to that agent and give the modified bundle to the
+agent. This strictly improves total utility while leaving only goods
+from \(H\cup\{g\}\) unassigned, a contradiction.
+
+Thus all copies of \(h\) are allocated. Suppose \(g\) is unassigned.
+Adding \(g\) at any root must violate EFX by maximality, so every root
+contains a copy of \(h\) and for each root \(s\) at least one dissenter
+strictly prefers \[
+Z_s=X_s-h+g
+\] to their current bundle. In fact deletion of \(g\) or of any other
+old type is covered by the old unenvied bundle.
+
+If \(p\) strictly prefers \(Z_s\), choose \(p\) as the recipient for
+\(s\) and remove as many copies of \(h\) as possible while retaining
+that strict preference. Otherwise choose \(q\) and remove exactly one
+copy. Every resulting bundle is safe under all one-good deletions.
+Indeed, the non-dissenters cover \(Z_s\) itself, \(q\) cannot strictly
+prefer a bundle missing two copies of \(h\) to their own, and \(p\)
+either does not prefer \(Z_s\) or is covered by maximal removal.
+Deleting any good other than \(h\) is covered by \(X_s\).
+
+If the chosen recipient is in the tree of \(s\), shift the path as in
+the block proof and assign the resulting bundle to the recipient. This
+leaves only copies of \(h\) unassigned and strictly improves utility,
+contradicting maximality. If no such choice occurred, the roots of \(p\)
+and \(q\) are distinct. At \(s=r(q)\) the recipient must be \(p\), and
+at \(t=r(p)\) it must be \(q\).
+
+Give \(p\) the indicated reduced bundle from \(s\) with \(g\), and give
+\(q\) the bundle \(X_t+h\), using one of the removed copies. The latter
+is worth at least \(Z_t\) to \(q\) by the factor-two hypothesis, and all
+its deletions are covered by \(X_t\) to all agents. Shift each of the
+disjoint paths from \(s\) to \(q\) and from \(t\) to \(p\) as before.
+Both recipients gain strictly. Any remaining copies of \(h\) may be left
+unassigned, so this again contradicts maximality. \(\square\)
+
+\subsection{Arbitrary three-good
+blocks}\label{arbitrary-three-good-blocks}
+
+\textbf{Theorem.} Let \(K\) consist of three goods. Every agent weakly
+prefers every outside good to every member of \(K\). Then any EFX
+allocation of the outside goods extends to a complete EFX allocation
+with no utility loss. There is no restriction on the population, the
+rankings within \(K\), or any value ratios.
+
+\textbf{Proof.} Keep the bundles of outside goods as fixed, labeled
+slots. Slots can change owners, and can receive goods from \(K\). Call a
+slot occupied if it has at least one member of \(K\). A root is the
+owner of an unenvied slot in the strict envy graph. Paths may have
+length zero. All cycle eliminations in this proof use only strict envy.
+
+Two elementary facts will be useful.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An unassigned member of \(K\) can be put in an unoccupied root slot.
+  This preserves EFX because the old slot covers all one-good deletions.
+\item
+  Suppose a slot has outside contents \(U\) and just one member \(g\) of
+  \(K\). Replacing \(g\) by any \(k\in K\) gives a bundle whose
+  deletions are covered by all old utilities, even if the slot was
+  envied. This follows since \(U\) is covered by EFX and dominates every
+  deletion from \(U+k\). If the old owner can reach someone strictly
+  preferring \(U+k\) to their own bundle, the owner can initiate a path
+  shift giving the endpoint \(U+k\). The shift strictly improves total
+  utility and loses no individual utility.
+\end{enumerate}
+
+\textbf{A protected slot.} Suppose two distinct slots are occupied, each
+with a single member of \(K\), and \(k\) remains to be allocated. If a
+root with contents \(U+g\) can reach an agent strictly preferring
+\(U+k\), use fact 2. Now \(g\) is unused, but everyone still covers
+\(U+g\) because this slot was unenvied. Thus after eliminating any
+strict envy cycles one can insert \(g\) if this same slot is a root.
+Indeed, the deletions from \(U+k+g\) are bounded by \(U+k\) or \(U+g\).
+An unoccupied root also finishes the job. Otherwise the other occupied
+slot is the unique root, so it reaches everyone. Either add \(g\) there,
+or use fact 2 at that slot to replace its member of \(K\) by \(g\) and
+release a different good. Again the newly released good is covered
+together with the outside contents of the slot releasing it. Repeat.
+Every replacement strictly improves total utility, so this process
+terminates.
+
+\textbf{Choose an optimal one-good start.} Among all EFX allocations
+respecting the fixed slots, retaining every agent's initial utility or
+more, and using exactly one member of \(K\), choose \(X\) maximizing
+total utility. Such a start exists by eliminating envy cycles initially
+and using fact 1. Its strict envy graph is acyclic. Write \(U+g\) for
+the occupied slot, \(s\) for its owner, and \(h,k\) for the remaining
+goods.
+
+If two unoccupied roots exist, add \(h,k\) to them separately. If no
+unoccupied root exists, the occupied slot is the unique root, so it
+reaches everyone. Adding \(h\) there must be safe, since otherwise
+someone would strictly prefer \(U+h\) and fact 2 would contradict
+optimality of \(X\).
+
+For this last case, among EFX allocations respecting the slots, using
+exactly two members of \(K\) together in one slot, and giving every
+agent at least their utility in \(X\), maximize total utility. There are
+no envy cycles. An unoccupied root allows completion. Otherwise only the
+occupied slot is a root, and it reaches everyone. If adding the last
+good there were unsafe, the minimal-subset argument of the block proof
+would allow a path shift giving a strictly preferred reduced bundle
+containing the new good. Only members of \(K\) could be dropped, and at
+least one would be dropped. The resulting allocation would have strictly
+higher total utility, contradicting either maximality for two goods in
+one slot or optimality of \(X\) for one good. Thus this case is
+finished.
+
+\textbf{Exactly one unoccupied root.} Denote this slot by \(V\) and its
+owner by \(t\). From the same \(X\) form \(Y_h\) by adding \(h\) to
+\(V\) and eliminating strict envy cycles. Form \(Y_k\) independently in
+the same way using \(k\). We prove that at least one of the two branches
+can be completed without loss.
+
+For either branch \(Y_b\), \(b\in\{h,k\}\), let \(e_b\) be the final
+owner of \(V+b\). The change of owners from \(X\) to \(Y_b\) consists of
+a single directed path \(P_b\) in the strict envy graph of \(X\) from
+\(t\) to \(e_b\). Each earlier vertex gets its successor's original
+slot. To see this, decompose the permutation of slots into cycles. Each
+agent receiving a different old slot other than \(V+b\) strictly
+improved from \(X\) by the cycle eliminations. Consequently a nontrivial
+permutation cycle avoiding \(V\) would have been a strict envy cycle in
+\(X\), which is impossible. The cycle involving \(V\), with its closing
+edge removed, gives exactly the claimed path. If \(V+b\) stays at \(t\),
+use the length-zero path.
+
+We record two reachability observations.
+
+\begin{itemize}
+\tightlist
+\item
+  Every agent reachable from \(e_b\) in \(Y_b\) is reachable from
+  \(e_b\) in \(X\). Indeed a path starting there cannot enter \(P_b\)
+  again. Up to such a first entry, its edges into unchanged slots also
+  hold in \(X\), by nondecreasing own utilities. An entry to an earlier
+  vertex of \(P_b\) would give an edge in \(X\) to that vertex's
+  successor on \(P_b\), creating a cycle back to \(e_b\). Use a simple
+  path so there is no return to the start.
+\item
+  If \(V+b\) is unenvied in \(Y_b\) and \(s\) cannot reach \(e_b\) in
+  \(X\), then \(s\) is outside \(P_b\), still holds \(U+g\) in \(Y_b\),
+  and every agent reachable from \(s\) in \(Y_b\) is reachable from
+  \(s\) in \(X\). Again a first entry to an earlier vertex of \(P_b\)
+  would give reachability of \(e_b\) in \(X\) via its successor. An
+  entry to \(e_b\) itself is ruled out since \(V+b\) is unenvied.
+\end{itemize}
+
+Suppose neither branch finishes by fact 1, adding its last good at a
+root, or using the protected-slot argument. Then in each branch both
+occupied slots must be roots. Otherwise the unique root would reach
+everyone and either admit the last good or allow a replacement as in
+fact 2. Moreover in \(Y_h\) someone strictly prefers \(U+k\) to their
+own bundle. Otherwise \(k\) could be added at \(U+g\). Such an agent
+cannot be reachable from the owner of \(U+g\), by the protected-slot
+argument, so must be reachable from \(e_h\). By the first reachability
+observation this agent is reachable from \(e_h\) also in \(X\). The
+agent strictly prefers \(U+k\) to their bundle in \(X\) since their
+utility did not decrease. Hence \(s\) cannot reach \(e_h\) in \(X\), or
+fact 2 in \(X\) would strictly improve the optimal one-good start.
+Symmetrically \(s\) cannot reach \(e_k\) in \(X\).
+
+Finally in \(Y_h\), some agent \(j\) strictly prefers \(V+k\) to their
+own bundle, since otherwise \(k\) can be added at \(V+h\). By the
+protected-slot argument \(j\) is not reachable from \(e_h\), so is
+reachable from \(s\) in \(Y_h\), and hence in \(X\) by the second
+reachability observation. But \(V+k\) is unenvied in \(Y_k\). Agent
+\(j\) therefore strictly improved from \(X\) to \(Y_k\) and must belong
+to \(P_k\). Thus \(s\) reaches \(j\) and then \(e_k\) in \(X\), a
+contradiction. \(\square\)
+
+\textbf{Consequences.} For five agents one can peel off ordered blocks
+of up to three goods at a time, with arbitrary disagreements within each
+block. A pair works by the star theorem. Any EFX result can be used on
+the remaining head, for example the three-type theorem of
+\href{https://arxiv.org/abs/2612.43424}{Song} or
+\href{https://arxiv.org/abs/2612.48045}{Zgonnik, Davidiuk and Ignatiev}.
+
+\clearpage
+
+\section{Adding a pair with one unrestricted observer}\label{chapter-6}
+
+\textbf{Theorem.} Let \(X\) be any EFX allocation of some goods to \(n\)
+agents with nonnegative additive valuations. Suppose all agents except
+possibly \(p\) value every allocated good at least as highly as each of
+two new goods. Then there is a complete EFX allocation including the two
+new goods and giving each agent at least their old utility. There is no
+common ranking requirement within the pair. The exceptional agent may
+rank either or both new goods above arbitrary old goods.
+
+This is an extension theorem for ordinary EFX. It requires no Hall
+surplus for the starting partition. In particular it works from any
+initial EFX allocation, including one where no bundle could have been
+freely reserved for another chooser.
+
+\textbf{Proof.} Call the new goods \(g,h\) so that \(v_p(g)\ge v_p(h)\).
+Insert \(g\) by the \hyperref[chapter-5]{one-good lemma} and eliminate
+strict envy cycles. Write \(U+g\) for the only slot containing a new
+item. Every agent covers every deletion from \(U+h\) because all
+observers except \(p\) already cover \(U\), and to \(p\) the replacement
+of \(g\) by \(h\) cannot raise any deletion value.
+
+As usual, an envy arrow points to the owner of a strictly preferred
+bundle. Each agent is reachable along arrows from an indegree-zero root.
+A path shift gives each earlier vertex the old bundle of its successor,
+leaving the old root bundle available for modification and assignment to
+the endpoint. Paths of length zero are permitted.
+
+If \(p\) can be reached from a root other than the owner \(s\) of
+\(U+g\), insert \(h\) there by the one-good argument. At this root all
+previously assigned goods dominate \(h\) for every ordinary observer. If
+\(p\) is the only objector, use the path to give the enlarged bundle to
+\(p\).
+
+So assume \(s\) is a root and \(p\) is reachable only from \(s\). If no
+ordinary observer objects to adding \(h\) at \(s\), use the same path
+argument. Otherwise some ordinary observer \(q\) strictly prefers
+\(U+h\) to their own bundle. Indeed, deleting \(h\) or any good of \(U\)
+is covered by the unenvied \(U+g\).
+
+If \(s\) reaches \(q\), assign \(U+h\) to \(q\) by the path shift,
+temporarily releasing \(g\). This strictly improves total utility and
+preserves EFX by the initial deletion observation. Everyone still covers
+\(U+g\) in full since that bundle was unenvied just before the shift.
+Eliminate strict envy cycles. Choose a root reaching \(p\) and insert
+\(g\) there. If this root holds \(U+h\), ordinary observers cover all
+the deletions because \(U+g\) is still covered and \(U+h\) is unenvied.
+At any other such root, all old goods dominate \(g\) for ordinary
+observers. In both cases only \(p\) can object and the path resolves its
+objection.
+
+Finally suppose \(s\) cannot reach \(q\). Choose another root \(t\)
+reaching \(q\), with bundle \(V\). If nobody objects to adding \(h\)
+there, do so. Otherwise \(p\) is the only possible objector and strictly
+prefers \(V+h\) to their own bundle. Thus \(p\) also strictly prefers
+\(V+g\). Give \(V+g\) to \(p\) and \(U+h\) to \(q\), shifting along
+paths \(s\leadsto p\) and \(t\leadsto q\). The paths are disjoint, since
+an intersection would allow \(s\) to reach \(q\). All participants gain
+strictly. The initial observation covers deletions from \(U+h\), and the
+unenvied \(V\) covers ordinary observers' deletions from \(V+g\). Agent
+\(p\) now owns the latter. This completes the proof. \(\square\)
+
+\textbf{Use with several blocks.} Delete successive one- or two-item
+blocks that all but at most one agent rank weakly below the remaining
+goods. Whenever the head admits EFX, restore blocks in reverse order.
+The exceptional agent can be different at each step. For five agents one
+may therefore start from any initial EFX allocation and append
+indefinitely many pairs, with four agents agreeing only on the
+comparison against earlier blocks at each step.
+
+\subsection{Different exceptional agents for the two
+goods}\label{different-exceptional-agents-for-the-two-goods}
+
+Suppose now that every old good is worth at least \(g\) to everyone
+except possibly \(p\), and at least \(h\) to everyone except possibly a
+\textbf{different} agent \(q\). Eliminate strict envy cycles in the old
+allocation. One can complete without loss under either of the following
+tests.
+
+\begin{itemize}
+\tightlist
+\item
+  In the old strict envy graph there are vertex-disjoint paths from
+  distinct roots to \(p,q\) respectively.
+\item
+  There is a root \(s\) reaching \(p\) whose bundle \(U\) is worth to
+  \(q\) at least as much as every one-good deletion from every old
+  bundle. Exchanging \((g,p)\) and \((h,q)\) is allowed.
+\end{itemize}
+
+For the first test use the two separate one-good path insertions. The
+paths are disjoint, and the previous utilities of all agents other than
+the respective exceptional agent cover every deletion from each modified
+slot.
+
+For the second test, the preceding theorem covers the case when either
+exception is unnecessary. Hence we may assume that \(p\) prefers \(g\)
+to \(h\), and \(q\) prefers \(h\) to \(g\). Insert \(g\) at \(U\) by the
+path to \(p\) and eliminate strict envy cycles. Write \(a\) for the
+current owner of \(U+g\).
+
+If a root other than \(a\) reaches \(q\), use it for the one-good
+insertion of \(h\). Otherwise \(a\) is a root and reaches \(q\). Suppose
+\(q\) strictly prefers \(U+h\) to their current bundle. Give \(U+h\) to
+\(q\) by the path from \(a\), releasing \(g\). Every other agent covers
+its deletions since \(U\) originally was unenvied and every old good was
+at least as valuable as \(h\) to that agent. Everyone still covers
+\(U+g\) since that bundle was unenvied just before the shift. Eliminate
+strict envy cycles and insert \(g\) at a root reaching \(p\). If that
+root holds \(U+h\), all observers other than \(p\) cover deletions from
+\(U+h+g\) by coverage of \(U+g\) and the unenvied \(U+h\). Here deleting
+an old item is bounded by \(U+h\) since \(g\) ranks below old goods for
+all observers except \(p\). At every other root only \(p\) can object as
+well, so insertion works.
+
+It remains that \(q\) covers \(U+h\). At any other root with bundle
+\(V\), adding \(h\) is safe. For \(q\), deleting an old item leaves at
+most the value of \(U+h\) by the test. Deleting \(h\) is safe because
+\(V\) is unenvied. Every other agent covers all deletions by the same
+comparison with \(V\).
+
+If there is no other root, \(a\) reaches everyone. If adding \(h\) to
+\(U+g\) is safe, we are done. Otherwise some agent other than \(q\)
+strictly prefers \(U+h\) or \(q\) objects to a deletion of an old item.
+In fact the latter cannot occur. For \(q\) deleting any old item leaves
+at most \(U+h\), since every old item ranks at least as highly as \(g\).
+The same bound holds for all agents other than \(p\), and for \(p\)
+deleting an old item leaves at most \(U+g\). Hence some agent \(j\ne q\)
+strictly prefers \(U+h\). Give that slot to \(j\) by a path from \(a\),
+releasing \(g\). Everyone covers its deletions by the old bound on \(U\)
+for ordinary observers and the assumed coverage of \(U+h\) for \(q\). As
+before everyone still covers \(U+g\) and the released good can now be
+inserted at a root reaching \(p\). \(\square\)
+
+For example the second test holds for every graph when every observer
+values each old bundle at least as much as every deletion from any old
+bundle. This permits \(n\) arbitrary old slots of the same size \(d\) if
+each agent values their least old good at least \((d-1)/d\) times as
+highly as their best old good. The exception for each of the two new
+goods permits its value to be arbitrarily high for the corresponding
+agent.
+
+\clearpage
+
+\section{EFX with arbitrary upper goods and a singleton in the lower
+tier}\label{chapter-7}
+
+\textbf{Theorem.} There are at most \(n\) upper goods, \(m\) copies of a
+good \(h\), and one more good \(g\). Every agent weakly prefers every
+upper good to both \(h\) and \(g\). With nonnegative additive valuations
+there is a complete EFX allocation. The agents can have unrelated
+rankings of the upper goods and can disagree on the order of \(h,g\).
+The number of agents and \(m\) are arbitrary.
+
+For five agents there may be five different upper goods. The proof uses
+the price interpretation of
+\href{https://arxiv.org/abs/2612.48045}{Zgonnik, Davidiuk and Ignatiev}
+and an assignment with prices determined by longest paths. The choice of
+the exceptional recipient uses the fractional part of a price.
+
+\subsection{Prices for the upper
+assignment}\label{prices-for-the-upper-assignment}
+
+We may assume positive valuations by adding a common positive number to
+every item value and taking a limit, since there are finitely many
+allocations and the EFX inequalities are closed. Normalize separately so
+every agent values \(h\) at one. Make one slot per upper good and add
+empty slots to obtain \(n\) slots. Choose a slot assignment maximizing
+total normalized value. Index slots so agent \(i\) has slot \(i\). Write
+\(H_{ij}\) for the value of the upper contents of slot \(j\) to agent
+\(i\), and \(r_i\) for their value of \(g\).
+
+Give the directed edge from \(i\) to \(j\) length \(H_{ij}-H_{ii}\).
+Every cycle has nonpositive total length by maximality of the
+assignment. Thus the price vectors satisfying \[
+p_j\ge p_i+H_{ij}-H_{ii}
+\] form a nonempty convex set. Indeed for any start \(j\), let \(p^j_k\)
+be the greatest length of a walk from \(j\) to \(k\). Such a maximum
+exists by removing cycles, \(p^j_j=0\), and these are feasible prices.
+Every slot is reachable from \(j\) by a simple path on which all the
+inequalities at \(p^j\) are tight. Moreover \(p^j_k\le p_k-p_j\) at any
+feasible prices, by summing along a path.
+
+At any feasible prices put \(S_i=H_{ii}-p_i\). Then
+\(H_{ik}\le S_i+p_k\) for every \(i,k\). Add the \(m\) copies of \(h\)
+one by one to slots of minimum current price, increasing the chosen
+price by one each time. Write \(T(p)\) for the final minimum. It is the
+\((m+1)\)st smallest entry, counting multiplicity, of the union over
+slots of the lists \[p_k,p_k+1,\ldots,p_k+m.\] Thus \(T\) is continuous,
+nondecreasing in each starting price, and increases by exactly \(c\) if
+all starting prices increase by \(c\). In particular \(T(p^j)\) is the
+minimum possible value of \(T(p)-p_j\). When \(T(p)-p_j\) is a
+nonnegative integer \(d\), we can give exactly \(d\) copies to slot
+\(j\), leaving it at the final minimum. Indeed all its entries strictly
+below \(T\) are selected, and we can skip its entry at \(T\) since at
+least \(m+1\) entries are at most \(T\).
+
+Before adding \(g\), everyone has value at least \(S_i+T(p)\). Any slot
+with some \(h\) has price at most \(T(p)+1\), so every deletion leaves a
+value at most \(S_i+T(p)\) to agent \(i\), since each upper good is
+worth at least one. Slots with no \(h\) have at most one good.
+
+If \(p_j=T(p)\) at some feasible prices, leave slot \(j\) free of \(h\)
+by the tie rule. Assign \(g\) there. Every deletion from the new bundle
+has value at most \(H_{ij}\le S_i+T(p)\) because \(g\) is no better than
+any upper good. This works also for an empty slot.
+
+We may therefore suppose no such equality occurs. By continuity and
+convexity, the set of slots with \(p_j<T(p)\) is the same at every
+feasible price vector. Call these slots active. They form a nonempty set
+because the final minimum is at least the initial minimum.
+
+\subsection{Giving the exceptional item through a
+path}\label{giving-the-exceptional-item-through-a-path}
+
+For each active \(j\), use \(p=p^j\), put \(t=T(p)>0\),
+\(d=\lceil t\rceil\), and set \[
+\beta_j=\max_i\big(H_{ij}+r_i-S_i\big).
+\] Here \(p_j=0\). We first solve the problem whenever some active \(j\)
+has \[\beta_j\ge t-(d-1).\]
+
+Choose a maximizing agent \(i\) and a tight simple path from \(j\) to
+\(i\). Give each agent before the endpoint the next slot, ending with
+the original slot of \(i\), and give the freed slot at \(j\) to \(i\)
+with \(g\) added. A path of length zero simply adds \(g\) at \(i\).
+Raise the starting price of slot \(j\) to \(\beta_j\). Every agent now
+attains exactly their old surplus \(S\) over the price of their assigned
+slot. This follows by tightness along the path and the choice of \(i\)
+at its end. Also every observer \(l\) values each slot at most at
+\(S_l\) plus its new price, by the definition of \(\beta_j\).
+
+\textbf{Case \(\beta_j\ge1\).} Allocate the \(h\) goods by the same
+minimum-price rule with the changed starting prices, and denote the
+final minimum by \(T'\). We have \(T'\ge t>0\). All final utilities are
+at least \(S_l+T'\). Each slot containing \(h\) again has price at most
+\(T'+1\). For the exceptional slot with \(y>0\) copies of \(h\),
+deleting \(g\) leaves value at most \(S_l+y\), covered since
+\(\beta_j\ge1\). All other deletions subtract at least one. If \(y=0\),
+every deletion from that slot is worth at most \(H_{lj}\le S_l<S_l+T'\)
+to each observer.
+
+\textbf{Case \(t-(d-1)\le\beta_j<1\).} Here \(t\) is nonintegral. Use
+the counts of \(h\) in the original minimum-price procedure at \(p^j\),
+in which \(j\) necessarily gets \(d\) copies. Move one of them to any
+slot finishing at \(t\), necessarily distinct from \(j\). With the new
+starting prices all slots now finish at or above \(t\), and all slots
+with \(h\) finish at most at \(t+1\). Indeed the exceptional slot has
+price \(d-1+\beta_j\in[t,t+1]\). Thus deletion of any item worth at
+least one is covered. Deleting \(g\) leaves value at most
+\(S_l+d-1<S_l+t\). This proves EFX.
+
+\subsection{The remaining case}\label{the-remaining-case}
+
+We now have \(\beta_j<t-(d-1)\le1\) at every active start, with \(t,d\)
+taken at that start. In particular every agent \(j\) in an active slot
+has \(r_j<1\), since their own term in the defining maximum is \(r_j\).
+
+Pick any feasible \(p^*\) and a slot \(j\) attaining the final minimum
+after adding the \(m\) copies. This slot is active. Set \(t=T(p^j)\) and
+\(d=\lceil t\rceil\). The number \(T(p^*)-p^*_j\) is an integer at least
+\(t\), hence at least \(d\). By continuity on the segment from \(p^j\)
+to \(p^*\), choose feasible \(p'\) with \(T(p')-p'_j=d\). At \(p'\) keep
+the original assignment, allocate the \(h\) goods with exactly \(d\) of
+them in slot \(j\) by the tie rule, and append \(g\) there.
+
+For every agent deletion of \(g\) from this slot is covered because it
+leaves a slot of minimum price. For an agent originally in an active
+slot, all other deletions are covered as well since \(r_i<1\). For an
+agent \(i\) in an inactive slot, use the inequalities at the
+\textbf{earlier} vector \(p^j\). There \(p^j_i>t\), so \[
+H_{ij}+r_i+d-1
+\le H_{ii}-p^j_i+\beta_j+d-1
+< H_{ii}-p^j_i+t
+< H_{ii}.
+\] Every deletion other than \(g\) leaves at most the left side, while
+\(i\) still has at least \(H_{ii}\). All other slots already satisfy the
+deletion inequalities. This completes the proof.
+
+\subsection{Larger upper bundles}\label{larger-upper-bundles}
+
+The argument permits an arbitrary partition of the upper goods into
+\(n\) initial slots, with positive value for \(h\) and the same ordering
+between tiers, subject to the following sufficient test. Take a
+maximizing initial assignment, form the prices as above, and check for
+every \(i\) that \[
+\max_{b,\ x\in b} v_i(b-\{x\})\le H_{ii}+T(p^i).
+\] Here \(b\) runs over initial upper bundles and the maximum is zero if
+all are empty. Indeed \(S_i+T(p)\ge H_{ii}+T(p^i)\) for every feasible
+\(p\). This lower bound on utilities holds in every final construction,
+including after the path reassignment. It takes care of every deletion
+from slots without \(h\) or \(g\). All other comparisons are unchanged.
+
+For example, the test holds if every observer values every upper-slot
+remainder at most as highly as every upper slot. To see this choose a
+slot of minimum starting price and use \(H_{ik}\le S_i+p_k\). This
+includes partitions into slots of size \(k\ge1\) when each agent values
+each upper good at least \((k-1)/k\) times their own maximum upper-good
+value.
+
+\textbf{A condition allowing unequal upper bundles.} Take \(k\) copies
+of \(A\) with \(0<k<n\) and \((n-k)q+s\) copies of \(B\), where
+\(q\ge1\) and \(0\le s<n-k\). Suppose at least \(k+s+1\) agents value
+\(A\) at least as highly as \(q\) copies of \(B\). The upper goods may
+exceed the lower goods by arbitrary factors. The theorem applies,
+without any further ranking restrictions. Indeed make \(k\) slots of one
+\(A\), \(s\) slots of \((q+1)B\), and the remaining slots \(qB\). Under
+any maximizing assignment some recipient of \(qB\) values \(A\) at least
+as highly as \(qB\). Thus every feasible price vector puts an \(A\) slot
+at least as high as a \(qB\) slot. Identical slots have equal prices and
+the longer \(B\) slots have higher prices. A minimum-price slot
+therefore provides at least the value of every upper deletion to each
+observer. The sufficient test follows. Zero values of \(h\) in this
+application follow by a limit, lifting tied upper values if necessary.
+More explicitly add \(\epsilon\) to both lower items and to \(B\), and
+\(q\epsilon\) to \(A\).
+
+\subsection{Exact algorithm}\label{exact-algorithm}
+
+For rational data with positive \(h\), activation.py implements the
+singleton-slot construction. The price vector with largest possible
+\(T-p_j\) can be taken to be \(p_k=-p^k_j\), since this is feasible by
+the longest path inequalities, and dominates every price vector
+normalized at \(j\). For any target integer \(d\) between the minimum
+and maximum of \(T-p_j\), the price crossing on a line segment is found
+by testing its endpoints and all points at which some entry of a slot
+list minus \(p_j\) equals \(d\). These suffice because the list entries
+vary affinely. If an entry stays at \(d\) along the entire segment, an
+endpoint of any subinterval on which it is the requested order statistic
+also attains \(d\).
+
+The implementation uses an assignment algorithm, longest paths, and
+rational comparisons. It checks every deletion of the resulting
+allocation separately. Run \texttt{python3\ -IS\ activation.py} to
+exercise all four branches on 10,598 profiles. The checks are a test of
+the implementation. Existence for arbitrary real inputs follows from the
+proof.
+
+\clearpage
+
+\section{A sharp obstruction with two dissenting
+agents}\label{chapter-8}
+
+The \hyperref[chapter-5]{one-good insertion argument} allows two agents
+to prefer the new item \(g\) to a common bottom type \(h\) if at least
+one of them values \(g\) at most twice as much as \(h\). For \(n\ge4\)
+this factor is sharp for preserving utilities. The negative direction
+holds with exactly two copies of \(h\) and the same ratio for both
+dissenters. Even the two agents who rank \(h\) above \(g\) suffice to
+cause the obstruction.
+
+\textbf{Theorem.} For every real \(c>2\) and \(n\ge4\) there are
+positive additive valuations with \(n\) upper goods, two copies of \(h\)
+and one \(g\). Every agent strictly prefers every upper item to each
+lower item. Exactly two agents have \(v_i(g)=c\,v_i(h)\) and everyone
+else prefers \(h\) to \(g\). There is an EFX allocation before \(g\)
+arrives such that every complete EFX allocation after its arrival makes
+at least one agent worse off.
+
+First take four agents. Choose \(0<e<\min(1,c-2)\) and let
+\(H=10(c+2)\). Use \[
+\begin{array}{c|rrrr|rr}
+ & A&B&X&Y&h&g\\\hline
+ a&H&H/2&H+2&H/2&1&1/2\\
+ b&H/2&H&H/2&H+2&1&1/2\\
+ p&H-c-e&H-c+e&H&H/2&1&c\\
+ q&H-c+e&H-c-e&H/2&H&1&c
+\end{array}
+\] In row order allocate \((A+h,B+h,X,Y)\). The utilities are
+\((H+1,H+1,H,H)\), which cover every one-item remainder.
+
+Suppose a final EFX allocation attains at least these utilities. Each
+agent needs an upper item and hence receives exactly one. Even with all
+lower goods, no recipient can use an upper item valued at \(H/2\). By
+symmetry suppose \(p\) loses \(X\) if either of \(p,q\) changes upper
+item. Both require \(g\) to change upper items since \(c-e>2\). Thus
+\(q\) keeps \(Y\), forcing \(b\) to hold \(B\), and \(p\) to hold \(A\).
+Agent \(p\) needs \(g\) and at least one \(h\). Now \(q\) sees \(A+g\)
+after a deletion, worth \(H+e\), so needs at least one \(h\) as well.
+This leaves \(b\) short.
+
+If \(p,q\) keep \(X,Y\), agents \(a,b\) keep \(A,B\) and need an \(h\)
+each. Giving \(g\) to \(a\) makes \(q\) see \(A+g\) after deletion of
+\(h\) and giving it to \(b\) similarly harms \(p\). Giving it to \(p\)
+makes \(a\) see \(X\) after deletion, worth \(H+2\). Giving it to \(q\)
+similarly harms \(b\).
+
+For larger \(n\) add \(n-4\) copies of an upper good \(T\) worth \(H/2\)
+to the four agents. Add \(n-4\) agents valuing \(T\) at \(100H\), the
+four core upper goods at \(H\), \(h\) at one and \(g\) at \(1/2\).
+Assign each of them a \(T\). To preserve utility they all need a \(T\),
+and no core agent can use one. The proof already permits some lower
+items to be missing from the core, so giving any to these extra agents
+cannot help.
+
+This does not disprove ordinary EFX. The \hyperref[chapter-7]{assignment
+theorem} guarantees a complete EFX allocation for these instances. The
+obstruction concerns only the requirement that everyone retain their old
+utility.
+
+\clearpage
+
+\section{EFX by comparing positions in a picking
+sequence}\label{chapter-9}
+
+All valuations are additive and nonnegative. This gives sufficient
+conditions for arbitrary numbers of agents and goods. No agreement on
+rankings is required.
+
+\subsection{The picking rule}\label{the-picking-rule}
+
+Write \(m=nq+r\), \(0\le r<n\), and suppose \(m\ge n\) (otherwise use
+singletons). Choose an order of the agents. Call the first \(n-r\)
+agents short and the other \(r\) long. Make \(q\) rounds in that order.
+Then let just the long agents have one more round in their relative
+order. Every pick is a favorite remaining good. Write \(q_i\) for agent
+\(i\)'s number of picks and \(x_{i,t}\) for their \(t\)th pick.
+
+\textbf{Lemma.} An earlier agent never strongly envies a later one. For
+a later agent \(i\) comparing to an earlier one \(j\) with \(q_j\ge2\),
+it suffices that \[
+v_i(x_{j,1})\le \sum_{t=q_j-1}^{q_i}v_i(x_{i,t}).
+\]
+
+\textbf{Proof.} Earlier agent \(i\)'s \(t\)th pick precedes both \(j\)'s
+\(t\)th and \((t+1)\)st picks whenever they exist. After any deletion,
+match the remaining picks of \(j\) in order to the initial picks of
+\(i\). There are at most \(q_i\) of them. Each matched pick was still
+available at the corresponding turn of \(i\).
+
+Now let \(i\) be later. Its \(t\)th pick precedes \(j\)'s \((t+1)\)st
+pick. If \(j\)'s first pick is deleted, all remaining picks are covered
+this way. Otherwise match the \(q_j-2\) remaining picks other than the
+first, in order, to the first \(q_j-2\) picks of \(i\). These picks
+cover their matches. The inequality pays for the first pick using the
+remaining picks of \(i\). \(\square\)
+
+\subsection{A test before any goods are
+assigned}\label{a-test-before-any-goods-are-assigned}
+
+Let \(w_{i,1}\le\cdots\le w_{i,m}\) list observer \(i\)'s item values in
+increasing order and \(M_i=w_{i,m}\). At global pick number \(u\)
+(starting at one), the picking agent \(i\) gets value at least
+\(w_{i,m-u+1}\) since that many goods remain.
+
+For each position \(p\) in the order define a bound \(B_i(p)\) by the
+following rule. If no earlier position gets two or more picks, put
+\(B_i(p)=+\infty\). Otherwise let \(a\) be the largest number of picks
+received by an earlier position. Let \(u_t(p)\) be the global pick
+number for the \(t\)th turn at this position, namely \[
+u_t(p)=(t-1)n+p\quad(1\le t\le q),\qquad
+u_{q+1}(p)=qn+p-(n-r)\quad(p>n-r).
+\] Here \(u_t(p)\) denotes the same pick number in both formulas. With
+\(q(p)\) the number of picks at that position, put \[
+B_i(p)=\sum_{t=a-1}^{q(p)} w_{i,m-u_t(p)+1}.
+\] If the agent-position graph with edges \(M_i\le B_i(p)\) has a
+perfect matching, its order produces an EFX allocation. This follows
+immediately from the lemma. For instance, when \(n\mid m\) and
+\(q\ge2\), position one has no constraint and each subsequent position
+requires only \[
+M_i\le w_{i,n-p+1}+w_{i,2n-p+1}.
+\] For five agents the last position here can have four arbitrarily
+small items provided its largest value is at most the sum of its
+smallest and sixth-smallest values. Earlier positions permit weaker
+conditions.
+
+Some simpler consequences are useful without a matching calculation.
+
+\begin{itemize}
+\tightlist
+\item
+  If one agent is arbitrary and each other agent values their best item
+  at most as highly as their two least valuable distinct items together,
+  put the arbitrary agent first. When \(r>0\) the first long agent may
+  instead use the sum of the three smallest values, since all earlier
+  agents take fewer goods.
+\item
+  Instead of using \(M_i\) in the test, one may try a specific order and
+  use the largest value to \(i\) of any earlier first pick whose owner
+  receives at least two picks. Thus a few exceptionally valuable goods
+  need not satisfy the range bound. For five agents there are only 120
+  orders.
+\item
+  The lemma itself is sharper still. The last two or three actual picks
+  of the observer may be better than the lower bounds from their
+  positions. All these conditions include deletions of goods of zero
+  value.
+\end{itemize}
+
+\subsection{An unrestricted remainder after a favorable initial
+assignment}\label{an-unrestricted-remainder-after-a-favorable-initial-assignment}
+
+Let \(X_i\) be a starting allocation and \(R\) any nonempty remaining
+set of goods. For observer \(i\) let \(M_i=\max_{x\in R}v_i(x)\), and
+for each different agent \(j\) set \[
+d_{ij}=\min_{x\in X_j\cup R} v_i(x),\qquad
+s_{ij}=v_i(X_i)-v_i(X_j).
+\] Suppose \(s_{ij}\ge-d_{ij}\) for all pairs. Draw an arrow \(i\to j\)
+if \(s_{ij}< M_i-d_{ij}\). If this graph is acyclic, use any topological
+order for the agents, making ordinary cyclic greedy picks from \(R\)
+(including the first few agents in a partial final round).
+
+For an observer earlier than the target, its own picks cover the
+target's picks by matching turns. For a later observer, its own picks
+cover all except possibly the first target pick, which is worth at most
+\(M_i\). The ordering condition gives \(s_{ij}\ge M_i-d_{ij}\) in the
+latter case. Thus any deletion, always worth at least \(d_{ij}\) when
+available, suffices.
+
+One example has one private good per agent, worth at least every
+remaining item to its intended owner, but worth at most every remaining
+item to every other observer. Give these goods to their owners. Then
+\(s_{ij}\ge M_i-d_{ij}\) for every pair. No restriction is needed on the
+rankings or ratios among the remaining goods. The same test applies to
+bundles instead of private singletons.
+
+\subsection{Removing dominant
+singletons}\label{removing-dominant-singletons}
+
+The preceding conditions can also be applied after setting aside \(k<n\)
+agents with one designated good each. For any reserved observer let the
+value of their assigned item cover the sum of their largest
+\(\lceil(m-k)/(n-k)\rceil-1\) values among the remaining goods, treating
+negative counts as zero. If the picking rule on the remainder succeeds,
+the reserved observers cover all its deletions by cardinality, and the
+remaining agents cover every deletion from a reserved singleton. This
+conclusion uses the balanced sizes of the picking rule without initial
+assignments.
+
+\clearpage
+
+\section{EFX for several groups with private pools and a shared good
+type}\label{chapter-10}
+
+\textbf{Theorem.} Split the agents into nonempty groups \(G_j\) of sizes
+\(n_j\). Split the goods into disjoint pools \(P_j\) and \(H\) copies of
+a common type \(h\). For each agent \(i\in G_j\), write \(c_i=v_i(h)\)
+and suppose \[
+v_i(x)\ge c_i\ge v_i(y)
+\qquad(x\in P_j,\ y\in P_k,\ k\ne j).
+\] The two inequalities are separate requirements, including for groups
+with an empty private pool. Valuations are nonnegative and additive.
+Assume each group has an internal EFX allocation of its private pool.
+Put \(D\) equal to the largest size of any bundle in these starting
+allocations.
+
+A complete EFX allocation exists whenever \[
+H\ \ge\ \sum_j\max\{0,(D-1)n_j-|P_j|\}.
+\] Only shared goods move between groups. Inside each group the
+allocation can change without decreasing anyone's starting utility. The
+agents need not agree on the order within their own private pool, or on
+the order of outsiders' goods.
+
+\subsection{Proof by growing each group
+separately}\label{proof-by-growing-each-group-separately}
+
+For each group, fix an infinite sequence of internal EFX allocations
+starting with its private pool. At each step eliminate strict envy
+cycles in the group and give another copy of \(h\) to the owner of an
+unenvied bundle. Cycle rotations preserve EFX and strictly improve
+participants' utilities. Every member regards \(h\) as a least valuable
+good in every bundle of this group. Thus every deletion from the
+enlarged bundle is covered by its old unenvied value. Each step
+preserves EFX and all utilities weakly increase.
+
+Consider sending one group enough copies to ensure that every member
+\(i\) has utility at least \((d-1)c_i\), where \(d\ge D\) is a positive
+integer. Stop the first time this happens. Call the number sent
+\(a_j(d)\).
+
+\begin{itemize}
+\tightlist
+\item
+  If the group has a bundle with \(d\) goods, every member is already
+  covered by internal EFX against that bundle. This holds for its own
+  owner as well by monotonicity.
+\item
+  While someone is below the target, an unenvied bundle has at most
+  \(d-2\) goods. Indeed, any unenvied bundle of size at least \(d-1\)
+  would itself guarantee the target to everyone. Consequently a step
+  toward the target only enlarges a bundle to size at most \(d-1\).
+\item
+  Therefore the target is reached in finitely many steps and \[
+  a_j(d)\le \max\{0,(d-1)n_j-|P_j|\}.
+  \] If the target fails initially every starting bundle has size at
+  most \(d-1\), and once there are \((d-1)n_j\) goods all bundles must
+  have that size.
+\end{itemize}
+
+From the time \(a_j(d)\) up to and including \(a_j(d+1)\), all members
+still meet the first target and every bundle has size at most \(d\), by
+the second observation applied with \(d+1\). If all \(c_i\) in some
+group are zero, both these times are zero, which causes no problem.
+
+When at least one \(c_i\) is positive, the sum \(A(d)=\sum_j a_j(d)\) is
+nondecreasing and unbounded. For \(D=0\) start at \(d=1\). By hypothesis
+\(H\ge A(\max(1,D))\), so choose \(d\ge\max(1,D)\) such that
+\(A(d)\le H\le A(d+1)\). Choose integer counts
+\(z_j\in[a_j(d),a_j(d+1)]\) summing to \(H\), by distributing the slack
+above the lower endpoints. Use the corresponding internal allocations. A
+deletion from another group's bundle leaves at most \(d-1\) items, each
+worth at most \(c_i\) to observer \(i\). Their own value covers
+\((d-1)c_i\), so all cross-group comparisons hold. If every \(c_i\) is
+zero, all outside bundles are worthless to each observer and any
+distribution along the internal sequences works. \(\square\)
+
+The exact sufficient lower bound from this proof is \(A(\max(1,D))\),
+which can be smaller than the stated count bound when private goods are
+highly valued.
+
+\subsection{Applications}\label{applications-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Five agents.} For any nontrivial split, every group has at
+  most four members, so the
+  \href{https://arxiv.org/abs/2612.45371}{four-agent result} and the
+  results for smaller populations give the required internal
+  allocations. One explicit sufficient stock condition uses
+  \(D=\max_j |P_j|\) in the theorem. A tighter condition uses the actual
+  internal maximum. With \(|P_j|\le n_j\) throughout, take singleton
+  allocations and there is no condition on \(H\). This permits
+  arbitrarily many private types and a middle good that different groups
+  rank above different sets of goods.
+\end{itemize}
+
+\subsection{Heterogeneous shared
+items}\label{heterogeneous-shared-items}
+
+There need not be a single shared type. For each observer choose a
+comparison value \(c_i\ge0\). Keep the private-pool inequalities and
+assume that every shared item is worth at most \(c_i\) to each observer.
+A shared item is eligible for group \(G_j\) if its value is exactly
+\(c_i\) for every \(i\in G_j\). Thus two shared items can differ for
+agents outside the groups receiving them.
+
+Compute the same internal trajectories with a fictitious good of value
+\(c_i\) to \(i\). For a chosen \(d\ge\max(1,D)\) let \(b_j(d)\) be the
+last step at which the group has largest bundle size at most \(d\). It
+exists since the size is nondecreasing and the total size eventually
+exceeds \(dn_j\). We have \(b_j(d)\ge a_j(d+1)\).
+
+It suffices to assign each shared item to an eligible group, with the
+count for group \(j\) in \([a_j(d),b_j(d)]\). This is an integral flow
+test. Send one unit from the source through each item to an eligible
+group, and give the edge from each group to the sink those lower and
+upper capacities. For a feasible flow use the trajectories at the
+selected counts and substitute the actual goods in each group. All
+utilities and deletion comparisons inside the receiving group are
+unchanged. Outside its group each shared good satisfies the same upper
+bound as before. Thus cross-group EFX follows exactly as in the theorem.
+
+\clearpage
+
+\section{EFX for groups with private goods and no inventory
+restrictions}\label{chapter-11}
+
+\textbf{Theorem.} Split the agents into nonempty groups. Each group has
+a private pool of goods, possibly empty. There may be any number of
+additional goods. An agent \(i\) values all goods outside their group's
+pool equally at \(c_i\), and values every good of the pool at least at
+\(c_i\). Utilities are nonnegative and additive. Suppose that in each
+private pool one of the following holds.
+
+\begin{itemize}
+\tightlist
+\item
+  There is a listing of its goods such that each agent of the group
+  weakly prefers earlier goods or weakly prefers later goods. The
+  direction is individual.
+\item
+  With at most one exception in the group, every agent values their
+  largest pool item at most as highly as their two smallest distinct
+  pool items together. This condition need only be tested on pools of at
+  least two items.
+\item
+  The group has \(r\) agents and no more than \(r+3\) private goods.
+  Their rankings and value ratios are unrestricted.
+\end{itemize}
+
+Then there is a complete EFX allocation. In particular there is no
+supply condition. Agents can receive items from other groups' pools.
+
+For \textbf{five agents} one can use, for example, two groups of sizes
+three and two with arbitrarily many private goods in each. The order can
+reverse within each group. Alternatively in each group one member can
+have unrestricted values on the private pool while the others disagree
+freely on rankings under the stated range bound. In particular the
+outside value can be arbitrarily small compared to every private value.
+
+The result also permits multiple nested levels of private pools, as
+explained below. The argument combines the \hyperref[chapter-1]{opposite
+order construction} with the \hyperref[chapter-10]{group argument}. The
+key point is that a group can stop before it has consumed all of its own
+goods.
+
+\subsection{A local statement}\label{a-local-statement}
+
+Consider a group of \(r\) agents, \(k\) real goods and a fictitious
+filler worth \(c_i\) to each agent \(i\). Each real good is worth at
+least \(c_i\). We first assume all \(c_i>0\). We will prove the
+following property for several possible kinds of groups.
+
+There is an unbounded nondecreasing sequence of integers
+\(a(0)=0,a(1),a(2),\ldots\). For every integer \(d\ge0\) and every
+integer \[
+a(d)\le t\le a(d+1)
+\] there is an internal EFX allocation of exactly \(t\) goods. These
+include \(\min(t,k)\) of the real goods and \(\max(0,t-k)\) fillers.
+Each slot contains at most \(d+1\) goods. Each agent \(i\) receives
+utility at least \[
+d\max\big(\{c_i\}\cup\{v_i(g):g\text{ is a real good left unused}\}\big). \tag{1}
+\] This property only asks for existence at each count. The allocations
+need not be successive steps of a single run.
+
+Here is a rule for finishing such a construction. Suppose we have
+obtained all required intervals before level \(D\), and at level \(D\)
+we can satisfy the requirements for every \(a(D)\le t\le k\). Use the
+allocation at \(k\) and start appending fillers only. At each step
+eliminate strict envy cycles and give a filler to an unenvied slot. The
+old slot bounds every deletion from the new one. Thus internal EFX
+persists and no utility falls.
+
+Let \(a(D+1)\) be the first count from \(k\) onward at which every
+member \(i\) has utility at least \((D+1)c_i\). Until this happens every
+unenvied slot has at most \(D\) items. A larger unenvied slot would
+already imply the target for everyone. Thus the slot sizes stay at most
+\(D+1\) through the stopping count. The stopping count is finite since
+the total size cannot increase forever with that bound. Continue for all
+subsequent levels, using the analogous first count. Positivity of
+\(c_i\) ensures that these counts tend to infinity. This proves the
+rule.
+
+\subsection{Constructions}\label{constructions}
+
+\textbf{One order.} List the real goods in weakly decreasing common
+order followed by infinitely many fillers. Starting from empty slots,
+process this list by eliminating strict envy cycles and giving the next
+good to an unenvied slot. Every good in this slot is worth at least the
+new one to every observer, which preserves EFX. Set \(a(d)\) to the
+first count at which every agent covers \(d\) times the value of the
+next good. The condition persists because utilities weakly increase and
+next-item values weakly decrease. Before reaching the threshold for
+\(d+1\), every unenvied slot has size at most \(d\), so all slots have
+size at most \(d+1\) through that count. As above, this proves
+finiteness and unboundedness and gives (1).
+
+\textbf{Opposite orders.} Suppose some agents want the list in forward
+order and the rest in reverse. With only one nonempty side use the first
+construction. Otherwise let the two sides each run the first
+construction on the full list, from their respective ends, obtaining
+thresholds \(a_1,a_2\). Put \(A(d)=a_1(d)+a_2(d)\) and take the largest
+\(D\) with \(A(D)\le k\). Set \(a(d)=A(d)\) through \(D\).
+
+For \(d\le D\) and \(A(d)\le t\le\min(A(d+1),k)\), write \(t=t_1+t_2\)
+with \(a_j(d)\le t_j\le a_j(d+1)\). Choose the prefixes of lengths
+\(t_j\) from opposite ends. They are disjoint, and the two allocations
+together satisfy the size bound and (1). For each member of either side,
+all opposite goods are no better than their side's next item. Any
+deletion leaves at most \(d\) such goods and is covered. This gives
+internal EFX. At \(t=k\) and \(d=D\), continue by the filler rule. The
+procedure also covers the case \(k=0\).
+
+\textbf{An unrestricted observer and bounded ranges for the rest.} Take
+\(D=\lfloor k/r\rfloor\) and \(a(d)=rd\) through \(D\). For \(d\le D\)
+and \(rd\le t\le\min((d+1)r,k)\), apply the
+\hyperref[chapter-9]{balanced picking order} for \(t\) turns to the
+entire real pool, so unpicked goods remain available at every turn. Put
+the unrestricted agent first. Agents getting \(d\) picks precede agents
+getting \(d+1\), with the convention that all get \(d+1\) when
+\(t=(d+1)r\). Every agent gets at least \(d\) picks, each worth at least
+any remaining real good and at least \(c_i\).
+
+For internal EFX an earlier observer covers the remaining picks of a
+later agent after any deletion, by comparing the picks in order. A later
+observer can cover the earlier agent's remaining picks other than the
+first pick using the same number of initial picks. When the first pick
+survives, this leaves at least two picks of the observer, together
+covering the first pick by the range hypothesis. This proves (1) and
+EFX. Finish at \(t=k,d=D\) by the filler rule.
+
+\textbf{Up to three more private items than agents.} For this
+construction replace (1) with the weaker requirement \[
+v_i(X_i)\ge v_i(Z)
+\quad\text{for every set } Z\text{ of at most }d
+\text{ unused real goods and fillers in total}. \tag{2}
+\] Arbitrarily many filler copies are available. Each real good can
+occur only once. This suffices in the combination below because an
+outside deletion contains actual distinct goods. Condition (1) implies
+(2). The filler rule works unchanged since once all real items are
+allocated, the tests coincide.
+
+For \(k\le r\) use singletons through \(t=k\) and finish at \(D=0\).
+Otherwise set \(a(1)=r\) and use singleton allocations for \(t\le r\),
+with sequential favorite picks at \(t=r\). Each agent then covers every
+remaining singleton. We may assume positive item values as above.
+
+Call an assignment with all agents holding one or two real goods
+\emph{admissible} if each agent covers every singleton among the pairs
+and the unused real goods. It satisfies EFX and (2) for \(d=1\). At
+least one admissible assignment has a pair. In the sequential singleton
+assignment, give a leftover good to an unenvied agent, who exists
+because envy goes toward earlier pickers.
+
+If an admissible assignment has \(s>0\) pairs, one also exists with
+\(s-1\). Each pair owner points to their favorite individual item among
+all the pairs and unassigned goods. If someone points to an unassigned
+good, give them that good alone and free their pair. Otherwise there is
+a directed cycle of pair owners pointing to items in their successors'
+pairs, possibly a loop. Give each cycle participant the item they
+pointed to and return the same number of other items to the pool.
+Reattach one of these to each participant except one. Every affected
+agent now covers all of the original candidate items. All other agents
+retain their coverage. This proves the reduction.
+
+Let \(T\) be the greatest number of real goods used by an admissible
+assignment. We now have the required interval \(r\le t\le T\) at level
+one. If \(T=k\), finish at \(D=1\). Suppose \(T<k\). At count \(T\)
+maximize total utility over admissible assignments. The envy graph is
+acyclic by cycle rotation and every root holds a pair. Indeed an
+unenvied singleton could receive one more real good while preserving
+admissibility.
+
+At this maximum every agent covers all pairs of unused goods. Otherwise
+an agent desiring two such goods could receive them via an envy path
+from a root. On the path each earlier vertex takes its successor's
+original slot, freeing a pair and strictly improving total utility while
+preserving admissibility. If just one good \(z\) remains, every agent
+also covers \(z\) together with one filler. Otherwise use the same path
+and give its endpoint \(z\) plus an item from the freed pair, which is
+at least as valuable as the filler. Consequently (2) holds at level two,
+by using two leftover goods or one leftover plus a filler as applicable.
+
+By the \hyperref[chapter-3]{ordinal construction} a full EFX allocation
+exists. All agents have nonempty slots since values are positive and
+\(k>r\). It has a slot of size at least three, since \(T<k\).
+
+\begin{itemize}
+\tightlist
+\item
+  If the largest size is three, set \(a(2)=T\). At \(t=k\) use this full
+  allocation, which guarantees everyone at least \(2c_i\). The only
+  possible intermediate count is \(r+2\) when \(T=r+1\) and \(k=r+3\).
+  Here the maximum at \(T\) has a unique pair. All agents are reachable
+  from its owner. Every agent covers every pair drawn from this pair and
+  the two unassigned goods together. Otherwise the same path replacement
+  would improve the maximum. Add one unassigned good to the pair. Every
+  resulting deletion is covered, as is the remaining good plus a filler.
+  This supplies the missing count. Finish at \(D=2\).
+\item
+  A slot of size four requires \(k=r+3\) and all other slots singletons.
+  In this case disregard \(T\) and use \(a(2)=r+1\), \(a(3)=r+2\). Keep
+  all singleton slots and truncate the quadruple to its owner's two,
+  three or four highest-valued members at counts \(r+1,r+2,r+3\)
+  respectively. The other agents cover every triple from the quadruple
+  by full EFX. Its owner still covers every outside deletion and the
+  tests (2) at the indicated levels, since omitted items and fillers are
+  no better than any retained member. The truncations give the required
+  intervals. Finish at \(D=3\).
+\end{itemize}
+
+\subsection{Combining different
+groups}\label{combining-different-groups}
+
+For the theorem let \(M\) be the total number of goods and write \(a_j\)
+for the sequence for group \(j\). Choose a common \(d\ge0\) with \[
+\sum_j a_j(d)\le M\le\sum_j a_j(d+1).
+\] Choose integer counts \(t_j\) in the respective intervals summing to
+\(M\), by starting at the lower endpoints and distributing the slack.
+Make all local allocations at these counts. There are exactly as many
+filler positions as unused private and additional goods together. Put
+these goods in the filler positions arbitrarily.
+
+A group using fillers has exhausted its own real pool. Hence its members
+see all replacements at exactly their filler values. Internal
+comparisons are unchanged. For any observer outside a slot's group, each
+item in that slot is either outside the observer's private pool or a
+real good their group left unused. Such a deletion contains at most
+\(d\) goods, so (2) covers it by treating all goods outside the private
+pool as fillers. This proves the theorem when \(c_i>0\).
+
+\subsection{Nested groups}\label{nested-groups}
+
+The combination itself has the local property. Give the combined group
+an external filler whose value to each \(i\) is at most that agent's
+current \(c_i\). Let \(k\) now count all real goods in the combined
+group, including additional goods. Write \(A(d)=\sum_j a_j(d)\) and
+choose the largest \(D\) with \(A(D)\le k\). As in the opposite-orders
+construction take \(a(d)=A(d)\) through \(D\).
+
+For \(d\le D\) and \(A(d)\le t\le\min(A(d+1),k)\) choose a split with
+total \(t\). Fill every child group's filler positions from the unused
+real goods and additional goods, leaving \(k-t\) goods outside. This is
+possible since \(t\le k\). The previous comparison proves internal EFX
+and the size bound. Any set in (2) for the combined group is covered by
+the same reasoning because the external filler is weakly cheaper than
+each child's filler. Thus at \(t=k,d=D\) we can use the finishing rule.
+
+Consequently any group can itself be built by this combination on
+subgroups. For an agent at a terminal group, each step outward in the
+hierarchy has one common value for all goods introduced outside the
+previous group at that step. These values weakly decrease outward and
+can differ between agents. Within their terminal private pool any one of
+the conditions suffices. One may use arbitrarily many levels.
+
+Finally all zero values are allowed by a limit. At every level add the
+same \(\epsilon>0\) to every real and filler item value. This preserves
+orders, outside equalities and the range condition. Among allocations
+for \(\epsilon\) tending to zero, some fixed complete allocation occurs
+infinitely often. All its original deletion inequalities follow by
+continuity. \(\square\)
+
+\clearpage
+
+\section{EFX and fractional Pareto optimality when all supplies
+grow}\label{chapter-12}
+
+\textbf{Theorem.} Fix any strictly positive real additive valuation
+matrix on finitely many agents and types. There exists \(K\) such that
+if every type has at least \(K\) copies, there is a complete EFX
+allocation that is Pareto optimal even against fractional reallocations.
+The stocks can grow at unrelated rates.
+
+In fact, one additional good of a separate fixed type may be present. No
+genericity or rationality is assumed. The proof gives existence of a
+profile-dependent threshold, without a numerical bound.
+
+The distinction from EFX alone is important. For context on abundant
+goods, see \href{https://hexagonmath.org/pdf/2612.00534v1}{Peng},
+including the analysis of sequences of inventories in Section 4. We need
+an allocation on which positive welfare weights support every assigned
+good. We first construct such weights which work along an entire
+subsequence and then separate the comparisons that could obstruct
+rounding.
+
+\subsection{A fixed set of prices}\label{a-fixed-set-of-prices}
+
+Suppose there were counterexamples with every ordinary stock tending to
+infinity. Pass to a subsequence so that the additional good is either
+always present or always absent. In the fractional problem with each
+inventory \(m\) choose a maximizer of the sum of logarithms of
+utilities. It exists with positive utilities \(u_i^m\) since the equal
+split is feasible, the feasible set is compact and a zero utility sends
+the objective to minus infinity.
+
+Every type \(g\) assigned positively to \(i\) maximizes \(v_i(g)/u_i^m\)
+over agents. Otherwise transferring a small fraction would increase the
+objective by the directional derivative. Thus at prices
+\(p_g^m=\max_i v_i(g)/u_i^m\) the assigned bundles all cost one, and
+each agent is envy-free. These prices and utility weights may be
+rescaled by a common factor. Scale to make the largest price one.
+
+Write \(\beta_i^m\) for the rescaled weights on utilities. With
+\(v_{\min},v_{\max}\) the extreme positive entries, we have \[
+v_{\min}/v_{\max}^2\le\beta_i^m\le1/v_{\min}.
+\] Indeed some weight is at least \(1/v_{\max}\), so every rescaled
+price is at least \(v_{\min}/v_{\max}\). Each agent holds goods
+positively, giving the lower bound. The upper bound follows directly
+from the maximum price.
+
+Pass to a subsequence so that the weights converge and the set of
+positive assignment entries is constant. Write \[
+w_i=\lim_m\beta_i^m v_i,\qquad p_g=\max_i w_i(g),\qquad T_i=\{g:w_i(g)=p_g\}.
+\] These are now fixed. Each \(w_i\) is a \textbf{positive} multiple of
+the corresponding valuation. Each original positive entry uses a type in
+\(T_i\).
+
+Pass to a further subsequence so that each fractional entry is bounded
+or tends to infinity. Every agent has a divergent entry by envy-freeness
+and positivity, and every ordinary type has one by the stock assumption.
+Set all bounded entries to zero and move their contents, for each
+ordinary type, to one of its divergent entries. Omit the optional
+additional good until the end. Write \(X_i^m\) for the resulting
+ordinary bundles and \(S_i\) for their supports. Each \(S_i\) is
+nonempty and contained in \(T_i\). Define \[
+E_{ij}^m=w_i(X_i^m)-w_i(X_j^m).
+\] All \(E_{ij}^m\) are bounded below since before the moves there was
+exact envy-freeness and we moved bounded amounts. Moreover \[
+S_j\not\subseteq T_i\quad\Longrightarrow\quad E_{ij}^m\longrightarrow+\infty . \tag{1}
+\] Before the moves the gap measured with \(\beta_i^m v_i\) was a sum
+over \(j\)'s goods of the nonnegative slacks \(p_g^m-\beta_i^m v_i(g)\)
+times quantities, by equal spending. A divergent entry with strictly
+positive limiting slack forces divergence. Changing to \(w_i\)
+multiplies the comparison by a factor tending to one. The bounded moves
+preserve divergence.
+
+\subsection{Making the remaining comparisons
+symmetric}\label{making-the-remaining-comparisons-symmetric}
+
+Consider all subsequences and all ordinary fractional allocations on
+them at the fixed weights satisfying the properties just established.
+Namely, they clear the ordinary markets, have constant nonempty supports
+\(S_i\subseteq T_i\) with every positive entry divergent, the gaps are
+bounded below and (1) holds. Pass to subsequences so every gap is either
+bounded or tends to positive infinity. Maximize the number of divergent
+ordered gaps and then the number of positive entries. Such a choice
+exists because both numbers are integers in fixed finite ranges and we
+exhibited a starting sequence.
+
+Draw an arc \(i\to j\) for every bounded gap between distinct agents. On
+each arc \(S_j\subseteq T_i\). We claim that no arc joins distinct
+strongly connected components.
+
+Suppose there is such an arc. For each arc take the vector \(e_i-e_j\)
+in agent space. Let \(d\) be the vector of least Euclidean norm in the
+convex hull of these vectors for \textbf{intercomponent} arcs after
+orthogonal projection onto the subspace constant on each component. It
+is nonzero. A vector constant on components and strictly decreasing
+along the acyclic component graph has positive inner product with all
+these projected vectors. By the first variation toward each such vector,
+\[
+d_i-d_j\ge\|d\|^2>0\quad\text{on intercomponent arcs}.
+\] We can express \(d\) as a nonnegative linear combination of the
+original arc vectors. Indeed use the convex coefficients before
+projection. The correction has sum zero on every component. Within a
+strongly connected component every difference \(e_a-e_b\) is a sum of
+arc vectors along a directed path, so every zero-sum correction is
+available.
+
+Choose \(R_m\to\infty\) so slowly that it is little-oh of every
+divergent entry and every divergent gap, for example the square root of
+the least of these quantities. For each coefficient \(f_{ij}\) transfer
+goods of price \(R_m f_{ij}\) from \(j\) to \(i\), using any fixed type
+in \(S_j\). This fractionally transfers an amount \(R_m f_{ij}/p_g\) of
+that type. All transfers are feasible simultaneously for large \(m\),
+and all transferred goods are maximizers for the new owners. Old
+positive entries and old divergent gaps remain divergent. Each new
+nonzero entry is divergent as well.
+
+Agent \(i\)'s own price changes by \(R_m d_i\). On every old arc
+\(i\to j\), the old value \(w_i(X_j^m)\) was exactly its price. Its new
+value is at most the new price. Thus the gap increases by at least
+\(R_m(d_i-d_j)\), nonnegative on every arc and divergent on
+intercomponent arcs. If any new support at \(j\) lies outside \(T_i\),
+the new price minus \(w_i\) on that bundle diverges too, proving (1) for
+the new sequence. This contradicts maximality of the divergent gap
+count.
+
+Every remaining arc therefore lies on a directed cycle. If
+\(g\in S_j\setminus S_i\) on such an arc, make the same transfers with
+coefficient one on that cycle and zero elsewhere, using \(g\) on this
+arc. Net price changes are zero. The same argument preserves all
+divergent gaps and (1), and the number of positive entries increases, a
+contradiction. Hence supports are nested on each arc and identical
+throughout each component. Within a component, prices of all bundles
+differ by bounded amounts, because the two-way gaps are differences of
+prices and are bounded below. Between components every ordered
+comparison has a divergent positive gap.
+
+\subsection{Rounding and the additional
+item}\label{rounding-and-the-additional-item}
+
+For each ordinary type round the positive entries to floors and
+distribute the remaining units among those entries, at most one each.
+The stock is integral and all changes are bounded. Pool the resulting
+items within each component. Every member values every item of that pool
+at its price in the \(w_i\) units. If the optional additional item
+exists, choose any agent attaining its price and put it in that agent's
+component pool.
+
+Within each component sort all items by nonincreasing price, breaking
+ties by type, and place each in a currently least expensive bundle. For
+the common price this is EFX. Removing the last good added to any bundle
+restores a previous minimum, and every other deletion leaves at most
+that much. If the additional good is present, give the bundle containing
+it to the chosen agent by permuting the final bundles. All agents attain
+their own prices and value every other bundle at most at its price. Thus
+internal EFX and the welfare support survive.
+
+For clarity, this procedure preserves divergent cross-component gaps. At
+all times the spread of bundle prices in the greedy procedure is at most
+the highest item price \(P\). During the consecutive block of type
+\(g\), the price spread before and after the block is at most \(P\).
+Hence the number of copies of \(g\) given to any two members differs by
+at most \(2P/p_g\). Each bundle therefore differs by only a bounded
+amount in each coordinate from the old component average, including the
+bounded rounding changes and optional item. For an observer \(i\), their
+old own value differs only boundedly from the value of their own
+component average. The average of the old bundles of another component
+was worse by a divergent amount. Thus all cross-component comparisons
+are envy-free for large \(m\).
+
+Finally each item goes to a maximizer of the positively rescaled values
+\(w_i(g)\). Hence the allocation maximizes a strictly positively
+weighted sum of utilities even over fractional allocations. This proves
+fractional Pareto optimality, contradicting the counterexample sequence.
+\(\square\)
+
+\clearpage
+
+\section{Zero values, an effective threshold and sharpness for
+fractional efficiency}\label{chapter-13}
+
+The \hyperref[chapter-12]{abundant goods proof} extends to \textbf{all
+nonnegative additive valuations}. For any fixed valuation matrix, the
+proof allows one additional item when all ordinary stocks are
+sufficiently large. It gives fractional Pareto optimality together with
+EFX including zero-value deletions. The threshold is computable for real
+algebraic data. This note also gives a finite linear test for individual
+inventories.
+
+\subsection{Separating different utility
+scales}\label{separating-different-utility-scales}
+
+First set aside globally worthless goods. They can all be added at the
+end to one unenvied bundle. Such a bundle exists because the strict envy
+graph of a Pareto optimal allocation is acyclic. Removing a worthless
+item there leaves the previous unenvied value, and all other comparisons
+are unchanged. If all goods are worthless the conclusion is immediate.
+
+An agent who values none of the present goods receives nothing. If some
+remaining agent values only the optional item, give it to one such agent
+and give the others of this kind nothing. Apply the theorem without the
+optional item to the remaining agents and ordinary goods. No observer
+can object to a deletion from a singleton, and the removed agents see
+all ordinary goods as worthless. The singleton owner needs the whole
+singleton to maintain utility even under fractional improvements. The
+allocation also admits a positive welfare certificate by choosing the
+recipient's weight sufficiently large. Thus it suffices to handle the
+case where every remaining agent values some growing ordinary type
+positively.
+
+Take fractional logarithmic optima as before, with utilities \(u_i^m\).
+They are feasible with positive utilities by equal splitting, and
+\(u_i^m\to\infty\) for every \(i\) by envy-freeness. Pass to a
+subsequence so that the positive assignment entries are fixed and every
+ratio \(u_i^m/u_j^m\) has a limit in \([0,\infty]\). Group agents with
+ratios converging to finite positive numbers into classes, ordered from
+smaller utilities to larger. Every type goes to just one class, since
+positive recipients for that type have a utility ratio equal to the
+fixed ratio of their positive valuations. Furthermore a smaller class
+values all goods assigned to a larger one at zero. Otherwise the smaller
+agent's marginal value divided by utility would eventually exceed that
+of the assigned recipient.
+
+In each class restrict to the agents and goods of that class. There are
+fixed positive limiting weights after multiplying \(1/u_i^m\) by the
+utility of any reference member of the class. Every price in the class
+has a positive limit because every type has a positive recipient. Thus
+all the properties used after the normalization step in the abundant
+goods proof hold. Each agent has some divergent entry after passing to a
+subsequence, by divergent utility. All assigned goods have positive
+value to their recipients. The two gap arguments and greedy rounding
+only use positivity of prices and weights, together with nonnegativity
+of the other values. Apply them within each class, using the optional
+item in the one class where it was assigned if present.
+
+To make this restriction precise, the sequences of modified bundles used
+in the gap argument may be required to differ from the original bundles
+in every coordinate by little-oh of the reference utility of their
+class. Erasing bounded entries satisfies this. Every divergent original
+entry is at most a constant times that utility because its owner values
+it positively. The slowly growing transfers preserve the requirement.
+Pooling preserves it for \textbf{own utility}, since the members of a
+pool value its items at their common prices after scaling and the old
+price differences are bounded. The number of items at any member stays
+at most a constant times that class's reference utility.
+
+Consequently larger classes strictly prefer their own bundles to those
+in smaller classes for large \(m\). In the reverse direction, all
+outside values in question are zero. Finally the class weights can be
+rescaled to make one global supporting system. Start with the largest
+class, then give each successive smaller class a multiplier large enough
+to beat all existing weighted valuations on its goods. This does not
+affect the earlier supports because smaller classes value those goods at
+zero. This proves the nonnegative extension.
+
+\subsection{A finite linear test}\label{a-finite-linear-test}
+
+Apply the preliminary removals above. Let \(t\) be the number of
+ordinary types, \(V\) the largest value and \(v\) the \textbf{smallest
+positive} value among the remaining entries. Use \[
+B=2V\left(t(1+2V/v)+1\right)+1 .
+\] Enumerate partitions into groups \(G\) with nonempty ordinary support
+sets \(S_G\) and a recipient \(r\) for the optional item if present. For
+each pattern perform the following two linear tests.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find positive weights \(\beta_i\) and positive prices \(p_g\) with
+  \(p_g\ge\beta_i v_i(g)\) everywhere. Require equality on every pair
+  \(i\in G,g\in S_G\) and at the optional item for its designated
+  recipient. Positivity can be imposed by lower bounds one, by common
+  scaling.
+\item
+  Find nonnegative ordinary quantities \(y_{Gg}\) per member of each
+  group, zero off \(S_G\), with \(\sum_G |G|y_{Gg}=k_g\) for each stock
+  \(k_g\). For \(i\in G\) and every different group \(H\) require \[
+  v_i(y_G)-v_i(y_H)\ge B .
+  \]
+\end{enumerate}
+
+Any successful pair of tests suffices. Round the \textbf{group totals}
+down and distribute the remaining units of each type to groups with
+positive fractional remainders, at most one unit per such group. Pool
+and assign by the descending price rule, putting the optional bundle
+with its designated recipient. Within each group, the largest ordinary
+price divided by the smallest is at most \(V/v\). For the group
+receiving the extra item, the same ratio bound includes its price by
+considering the designated recipient. Thus each person's ordinary
+quantities differ from the tested vector by at most \(1+2V/v\) per
+coordinate by the greedy block estimate. The two errors and the extra
+item are covered by \(B\). Between groups there is no envy. Internal EFX
+and fractional Pareto optimality follow as before.
+
+These tests cover every sufficiently large \textbf{real} ordinary stock
+vector before rounding. Otherwise run the fractional sequence argument
+on uncovered real vectors, with minimum coordinate tending to infinity.
+Within each scale class use the components at the end of the gap
+argument as the groups, and take their fractional averages before
+rounding. These pass all the required comparisons eventually within the
+scale class. The supports admit global prices as shown above. Across
+scale classes, the comparisons from a larger to a smaller class diverge,
+and the reverse comparisons also diverge because the observer's own
+value diverges while the target value is zero. This contradicts
+noncoverage.
+
+Consequently a threshold can be computed using linear inequalities only.
+For each supporting pattern passing test 1, project the inequalities in
+test 2 onto the stock coordinates, for example by Fourier--Motzkin
+elimination. Form the complement of the union and test whether it
+contains a point with all coordinates at least \(K\), using strict
+inequalities for the negations where needed. Increase the positive
+integer \(K\) until it does not. This terminates by real coverage and
+uses only exact comparisons and arithmetic for real algebraic inputs. It
+computes a sufficient threshold. It need not be the least threshold for
+actual allocation existence.
+
+\subsection{Two extra copies can preclude fractional
+efficiency}\label{two-extra-copies-can-preclude-fractional-efficiency}
+
+The additional-item clause is sharp for this stronger notion of
+efficiency, even with two agents. Take \(2m\) ordinary items each worth
+one to both agents and two additional copies worth \(2/5\) each to the
+first agent and \(3/10\) each to the second. For \(m\ge2\) EFX forces
+each agent to have an ordinary item. Fractional Pareto optimality then
+forces both extra copies to the first agent, since the first can pay
+\(7/20\) of an ordinary item for one copy at the second, strictly
+benefiting both.
+
+If the first agent receives at least \(m\) ordinary items the second
+objects after deleting one extra copy. If the first gets at most
+\(m-1\), their utility is below \(m\) while a deletion from the second
+leaves at least \(m\). The ordinary stock may be split into two named
+types with identical values and arbitrarily many copies of each. This
+argument concerns fractional efficiency only. In the discrete problem,
+giving each agent \(m\) ordinary items and one extra copy is EFX and
+Pareto optimal. No agent can lose even one ordinary item in a weak
+improvement, and the extra copies must then stay split.
+
+\clearpage
+
+\section{EFX for five agents with at most four types and ten
+goods}\label{chapter-14}
+
+The checks cover complete allocations of indivisible goods. Goods of one
+type have the same value to each particular agent. Different agents can
+assign different values. EFX here tests removal of \textbf{every} item,
+including one worth zero to the observer.
+
+\begin{center}\small
+\begin{tabular}{rrrlrr}
+\toprule Agents & Types & Goods & Guarantee & Stocks & Leaves\\\midrule
+5 & 4 & 10 & EFX, nonnegative & 26 & 684,354\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The calculation covers all nonnegative real valuations in the stated
+range, including ties.
+
+\subsection{Reproduction}\label{reproduction-1}
+
+Run in this directory using GCC and Python 3, with assertions enabled.
+Logs report the number of recursion nodes and successful leaves. The
+unit of coverage is a product of valuation cones up to permutations of
+agents. Timings on stderr are incidental. Allow several minutes for full
+replay.
+
+\begin{verbatim}
+g++ -std=c++20 -O3 -march=native cones.cpp -o /tmp/cones
+python3 batch.py 5 0 10 /tmp/cones > /tmp/five.log
+diff five.log /tmp/five.log
+\end{verbatim}
+
+For one case, use e.g.~\texttt{/tmp/cones\ 5\ 0\ 2\ 2\ 3\ 3}. The inputs
+are number of agents, Pareto flag and supply counts. The five-agent case
+uses hall.inc.
+
+\subsection{Coverage proof}\label{coverage-proof}
+
+When there are at most five goods, put them in distinct bundles. All
+deletions leave empty bundles. Otherwise there are enough items to split
+identical types into labeled subtypes to reach four types if needed.
+Sorting stocks loses nothing by type symmetry.
+
+A valuation row is a point in the nonnegative orthant of dimension
+\(t\). The recursive calls maintain finitely generated cones. Use closed
+cones. The rays determine whether a comparison is guaranteed throughout
+the cone. If a form takes both signs, split along its zero hyperplane,
+retaining both closed sides. For a contiguous group of identical cones,
+enumerate the numbers of agents in each child, since their labels can be
+permuted. Every possible profile is covered.
+
+Here is why Cell::child obtains all rays. Keep old rays on the
+appropriate side, including those on the cut. For each crossing pair
+\(x,y\) with \(a=d\cdot x>0>b=d\cdot y\), use \(ay-bx\) and remove the
+common integral factor. Only crossings on two-dimensional faces are
+needed. Indeed an extreme ray newly formed by the cut lies in the
+relative interior of a face whose dimension drops by one under
+intersection with the hyperplane. That face must have dimension two, and
+its two extreme rays share at least \(t-2\) independent active normals,
+counting equalities. These are among the recorded constraints. In the
+dimensions used, at most two normals are required. No added primitive
+normal is parallel to an earlier one since it takes both signs. The
+initial normals are also pairwise nonparallel. Extra rays would still
+lie in the cone. The origin is implicit. The sum of generating rays lies
+in the relative interior.
+
+The arithmetic uses signed 64-bit integers. For the reported runs all
+constraint entries are bounded by 11, and primitive extreme ray entries
+by \(3!\,11^3\) from minors. The ray test keeps only two-face crossings,
+so this bound continues to apply. Even counting all \(23^4\) possible
+normals, a normalized section of dimension at most three has at most
+\(2(23^4+4)\) vertices by Euler's formula or the lower-dimensional
+bounds. Dot products, sums of rays and the two products forming a new
+ray fit the stated type.
+
+\subsection{Five-agent Hall test}\label{five-agent-hall-test}
+
+First choose a favorite type for each agent. The closed cone for
+favorite \(j\) is generated by zero-one vectors with coordinate \(j\)
+equal to one, since normalizing a nonzero vector by its largest
+coordinate gives a cube. All multisets of five favorites are covered.
+
+For a fixed partition into five bundles let \(Y\) be all one-item
+remainders. Discard coordinatewise dominated remainders. For agent \(i\)
+and \(y\in Y\), let \(M_i(y)\) consist of the bundle indices guaranteed
+at least as valuable as \(y\) on the whole cone. For any actual row
+choose a most valuable remainder \(y_i\). Then the acceptable set of
+bundle indices contains \(M_i(y_i)\). An assignment of acceptable
+bundles is exactly EFX, since comparisons with one's own remainder
+always hold.
+
+For every set \(S\) of fewer than five bundle indices count agents for
+whom \textbf{some} \(M_i(y)\) is contained in \(S\). If this count is at
+most \(|S|\) for each \(S\), the partition works on the whole product. A
+Hall violation would give more than \(|S|\) agents whose actual
+acceptable sets are contained in \(S\), which the count rules out. The
+matching may vary with valuations. The code stores the 32 possible
+subsets as bits, and sorts the five membership indicators in parallel by
+AND and OR. If no partition passes, the representative test selects a
+mixed cut. A leaf is accepted only by the whole-cone Hall test.
+
+The recursion constructs both children explicitly and visits every split
+count. The successful log records a full traversal.
+
+\clearpage
+
+\section{Why a fixed partition cannot always serve a last
+chooser}\label{chapter-15}
+
+\textbf{Proposition.} For every \(n\ge3\), there are \(n-1\) positive
+additive agents on at most four types of goods such that no partition
+into \(n\) bundles lets \textbf{every} possible single bundle be
+reserved while assigning all remaining bundles acceptably to the agents.
+This rules out universal reservation of a slot. The existence of
+ordinary EFX remains open.
+
+Take stocks \((1,n-3,2,5)\) for types \(A,B,C,D\). Use one agent each
+with rows \[
+(10,1,1,4),\qquad (1,1,9,2)
+\] and \(n-3\) agents with row \((1,9,1,1)\). A slot is acceptable if
+its value covers the largest value left by any one-item deletion in any
+slot. An individual must have at least two acceptable slots and a group
+of \(k\) identical agents must have at least \(k+1\), since one of these
+slots can be reserved.
+
+Whenever present, each \(B\) has to be a singleton. Otherwise deleting a
+companion from its slot leaves value at least nine to the last group.
+All eight other goods together have value eight, so that group would
+accept at most \(n-3\) slots. This leaves exactly three slots for
+\(A,C,D\). Both individual agents reject all the \(B\) singletons. The
+first has six goods worth more than one, and the second has seven, among
+just three slots. Thus in each case a deletion can leave more than one.
+
+Fix \(A\) in the first of the three slots and distribute the two copies
+of \(C\) and five of \(D\) arbitrarily. The resulting 126 labeled
+choices give the following frequencies by number of acceptable slots for
+each individual agent. \[
+\begin{array}{c|rrr}
+ &1&2&3\\\hline
+1&76&22&4\\
+2&22&0&0\\
+3&2&0&0
+\end{array}
+\] In detail, for \(c_1+c_2+c_3=2\), \(d_1+d_2+d_3=5\), put
+\(a=(1,0,0)\). For each of the two rows \((x,y,z)\) restricted to
+\(A,C,D\), compute \(t_j=x a_j+y c_j+z d_j\). Count the \(j\) with
+\(t_j\ge\max_k(t_k-m_k)\), where \(m_k\) is the least value of an item
+present there, zero for an empty slot. The script secretive.py performs
+these sums. In all choices one of the two agents has only one acceptable
+slot. This contradiction proves the proposition.
+
+If the final agent has the first row, ordinary EFX works with \(A\) and
+\(3D\) for the two copies of that row, \(2C+2D\) for the second row, and
+all \(B\) as singletons for the group. For the first row the largest
+deletion value is nine, for the second it is twenty, and for the group
+it is three. Each assigned bundle covers these values.
+
+\end{document}
