@@ -1,0 +1,3665 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{fancyhdr,titlesec,booktabs}
+\definecolor{blueink}{HTML}{103B55}
+\definecolor{teal}{HTML}{006862}
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={EFX and Pareto optimality for three types of goods}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}GAME THEORY}
+\fancyhead[R]{\small\sffamily\color{blueink}2 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{blueink}Partial results for review}
+\fancyfoot[R]{\sffamily\thepage}
+\titleformat{\section}{\color{blueink}\sffamily\bfseries\LARGE\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\color{teal}\sffamily\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\color{blueink}\sffamily\bfseries\normalsize}{}{0pt}{}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{EFX and Pareto optimality for three types of
+goods}\label{chapter-0}
+
+\subsection{Problem}\label{problem}
+
+For any number \(n\) of agents and any stocks of three types of
+indivisible goods, does some complete allocation satisfy both EFX and
+Pareto optimality? Values are strictly positive, real and additive. Each
+agent assigns the same value to every copy of a type.
+
+An allocation \(X\) is EFX if \(v_i(X_i)\ge v_i(X_j\setminus\{g\})\) for
+every observer \(i\), recipient \(j\) and good \(g\in X_j\). It is
+Pareto optimal if no redistribution of the indivisible goods weakly
+improves every agent's utility and strictly improves at least one.
+
+\subsection{Results and scope}\label{results-and-scope}
+
+\textbf{The unrestricted question remains open here.} The following
+proofs give guarantees for arbitrary populations, finite ranges and
+fixed valuation matrices.
+
+\begin{itemize}
+\tightlist
+\item
+  At most \(n+3\) goods suffice for a positive answer. The
+  \hyperref[chapter-1]{first two extra goods} allow any number of types.
+  The \hyperref[chapter-2]{third extra good} uses three types and an
+  exhaustive computation on five residual goods. The
+  \hyperref[chapter-3]{favorite-type argument} covers additional
+  inventories.
+\item
+  The \hyperref[chapter-4]{valuation-cone proof} handles every positive
+  real valuation with three agents and up to eleven goods or four agents
+  and up to nine goods.
+\item
+  The \hyperref[chapter-5]{two-exception proof} establishes existence
+  for every inventory \((m,1,1)\). The \hyperref[chapter-6]{singleton
+  tests} and \hyperref[chapter-7]{price bounds} give further cases with
+  one singleton.
+\item
+  For each fixed valuation matrix, \hyperref[chapter-10]{two
+  sufficiently large stocks} suffice regardless of the third. The proof
+  uses \hyperref[chapter-8]{abundant goods} and the
+  \hyperref[chapter-9]{effective threshold}. A
+  \hyperref[chapter-11]{finite decision procedure} characterizes the
+  possible failing inventories as a finite set and finitely many
+  arithmetic rays. The description is computable for real algebraic
+  valuations. Its bounds depend on the input matrix.
+\item
+  Other sufficient conditions use \hyperref[chapter-12]{private types},
+  \hyperref[chapter-13]{common scores}, \hyperref[chapter-14]{integer
+  prices}, \hyperref[chapter-15]{a small pool} or
+  \hyperref[chapter-16]{personalized bivalued preferences}. The last
+  construction treats multiplicities encoded in binary and gives a
+  separate sufficient condition for some three-valued rows.
+\end{itemize}
+
+\hyperref[chapter-17]{Duplicating all agents and goods} can destroy the
+efficiency of every duplicated EFX allocation. The initial example
+itself admits EFX and Pareto optimality. This limits proofs that require
+efficiency to survive replication.
+
+\subsection{Reproduction}\label{reproduction}
+
+Use Bash, Python 3 with its standard library, GCC with C++20 support and
+\texttt{diff}. Leave assertions enabled. From this directory run either
+command.
+
+\begin{verbatim}
+./verify.sh
+./verify.sh --full
+\end{verbatim}
+
+Both modes check the finite reduction in five-residual.cpp, run the
+construction tests, verify the replication example and sample larger
+profiles. The default runs two small cone calculations. Full mode
+instead replays the exhaustions and compares the output with three.log
+and four.log. The \hyperref[chapter-4]{coverage proof} explains why the
+subdivisions include valuation ties. The randomized samples and
+implementation tests are separate from the exhaustive proofs.
+
+\subsection{Background}\label{background}
+
+Section 13.2 asks whether efficiency can accompany EFX for three types.
+See \href{https://arxiv.org/abs/2612.43424v1}{EFX Allocations Exist for
+Three Types of Goods}. The arguments here await independent review.
+There is no Lean formalization.
+
+\clearpage\section*{Contents}
+\begingroup\setlength{\parskip}{3pt}
+\noindent{\small\hyperref[chapter-1]{EFX and Pareto optimality with at most two extra goods}\enspace\dotfill\enspace\pageref{chapter-1}}\par
+\noindent{\small\hyperref[chapter-2]{Three extra goods and at most three types}\enspace\dotfill\enspace\pageref{chapter-2}}\par
+\noindent{\small\hyperref[chapter-3]{One fewer copy of a favorite type than agents}\enspace\dotfill\enspace\pageref{chapter-3}}\par
+\noindent{\small\hyperref[chapter-4]{EFX and Pareto optimality on finite ranges of three-type inventories}\enspace\dotfill\enspace\pageref{chapter-4}}\par
+\noindent{\small\hyperref[chapter-5]{EFX and Pareto optimality with two exceptional items}\enspace\dotfill\enspace\pageref{chapter-5}}\par
+\noindent{\small\hyperref[chapter-6]{Adding one exceptional item to a two-type instance}\enspace\dotfill\enspace\pageref{chapter-6}}\par
+\noindent{\small\hyperref[chapter-7]{A singleton and a band of values at the cutoff}\enspace\dotfill\enspace\pageref{chapter-7}}\par
+\noindent{\small\hyperref[chapter-8]{EFX and fractional Pareto optimality when all supplies grow}\enspace\dotfill\enspace\pageref{chapter-8}}\par
+\noindent{\small\hyperref[chapter-9]{Zero values, an effective threshold and sharpness for fractional efficiency}\enspace\dotfill\enspace\pageref{chapter-9}}\par
+\noindent{\small\hyperref[chapter-10]{Two growing supplies and a third of arbitrary size}\enspace\dotfill\enspace\pageref{chapter-10}}\par
+\noindent{\small\hyperref[chapter-11]{A finite decision procedure for fixed three-type valuations}\enspace\dotfill\enspace\pageref{chapter-11}}\par
+\noindent{\small\hyperref[chapter-12]{A shared type and private types with Pareto optimality}\enspace\dotfill\enspace\pageref{chapter-12}}\par
+\noindent{\small\hyperref[chapter-13]{EFX and Pareto optimality under agreement on strict scores}\enspace\dotfill\enspace\pageref{chapter-13}}\par
+\noindent{\small\hyperref[chapter-14]{Integer prices and Pareto protection for EFX}\enspace\dotfill\enspace\pageref{chapter-14}}\par
+\noindent{\small\hyperref[chapter-15]{Arbitrary ordinary goods and a small common pool}\enspace\dotfill\enspace\pageref{chapter-15}}\par
+\noindent{\small\hyperref[chapter-16]{Personalized bivalued goods with multiplicities in binary}\enspace\dotfill\enspace\pageref{chapter-16}}\par
+\noindent{\small\hyperref[chapter-17]{Duplicating an EFX allocation can destroy Pareto optimality}\enspace\dotfill\enspace\pageref{chapter-17}}\par
+\endgroup
+
+\clearpage
+
+\section{EFX and Pareto optimality with at most two extra
+goods}\label{chapter-1}
+
+\textbf{Theorem.} For \(n\) agents and at most \(n+2\) goods, strictly
+positive additive valuations admit a complete EFX and Pareto optimal
+allocation. Neither the number of types nor the pattern of ties is
+restricted.
+
+Here a weak improvement allows equality for every agent. We construct an
+allocation all of whose weak improvements are EFX, including that
+allocation itself. Maximizing welfare over these weak improvements gives
+the conclusion. With at most \(n\) goods a welfare-maximizing injection
+works since every original holder needs a nonempty bundle. Write the
+number of goods as \(n+k\), where \(k=1\) or \(2\).
+
+\subsection{Counting lemma}\label{counting-lemma}
+
+Suppose a set \(L\) of goods has the following two properties for a
+complete allocation with positive own utilities.
+
+\begin{itemize}
+\tightlist
+\item
+  Every agent values their bundle at least as much as every single good
+  in \(L\).
+\item
+  At least \(|M\setminus L|+k\) agents strictly prefer their bundles to
+  \textbf{every} single good in \(L\).
+\end{itemize}
+
+The same conditions hold in any weak improvement. Every agent must still
+hold a good. Each strict agent must receive an outside good or a bundle
+of size at least two. There are only \(|M\setminus L|\) outside goods
+and at most \(k\) nonsingleton bundles. Therefore every outside good
+must be a singleton, and the nonsingletons must be exactly \(k\) pairs
+drawn from \(L\). This proves EFX.
+
+\subsection{An initial matching}\label{an-initial-matching}
+
+Choose a maximum-total-value assignment of one distinct item \(g_i\) to
+each agent \(i\), leaving \(k\) goods unused. Put \(u_i=v_i(g_i)\). Draw
+an arrow \(i\to j\) for \(i\ne j\) if \(v_i(g_j)\ge u_i\), marking the
+arrow strict if the inequality is strict. No directed cycle contains a
+strict arrow, by rotating the items. Likewise, every agent weakly
+prefers their item to every unused item, and if an agent ties an unused
+item, no path ending at that agent contains a strict arrow. Indeed the
+path could shift forward, ending with that unused item. A walk can be
+made simple by deleting cycles without changing its number of strict
+arrows.
+
+Let \(W\) be the set of agents at which \textbf{no} path containing a
+strict arrow ends. This set is nonempty since a path with the largest
+possible number of strict arrows must begin there. No arrow into \(W\)
+is strict or comes from outside \(W\), by prepending paths. In
+particular every agent weakly prefers their item to all items of \(W\)
+and to the unused items, strictly so for every outside agent.
+
+If \(|W|\ge k\), give the unused items to \(k\) different members of
+\(W\), one apiece. The counting lemma applies with \(L\) the items of
+\(W\) together with the unused goods. This settles \(k=1\) and leaves
+only \(k=2\), \(W=\{r\}\). All agents other than \(r\) strictly prefer
+their own item to every item of the three-element set \(R\) consisting
+of \(g_r\) and the two unused goods. Also \(r\) can reach every other
+agent by a directed path. A path maximizing the number of strict arrows
+among paths ending at a given agent must start in \(W\).
+
+\subsection{Moving a pair from the three remaining
+goods}\label{moving-a-pair-from-the-three-remaining-goods}
+
+Work in the graph on the agents other than \(r\). Call an agent \(t\) a
+candidate if some pair \(P\subset R\) has \(v_t(P)\ge u_t\). For any
+such \(t\) let \(d_t\) be the maximum number of strict arrows on a path
+ending at \(t\) in this smaller graph. A path of length zero is allowed.
+
+First suppose some candidate has \(d_t>0\) or can take a pair with
+\(v_t(P)>u_t\). Fix such a candidate and choose a best pair \(P\) for
+that candidate. Let \(S\) consist of all starts of paths to \(t\) having
+\(d_t\) strict arrows. As before, every arrow into \(S\) is a tie from
+within \(S\). Also \(r\) has an arrow to some member of \(S\). Indeed
+take any path from \(r\) to \(S\) and consider its first entry. Choose
+\(i_0\in S\) maximizing \(v_r(g_{i_0})\) on \(S\), so
+\(v_r(g_{i_0})\ge u_r\).
+
+Take a simple path \(i_0,\ldots,i_l=t\) with \(d_t\) strict arrows. Give
+\(r\) the item \(g_{i_0}\) and the remaining good of \(R\setminus P\).
+Shift the path forward, giving \(g_{i_{j+1}}\) to \(i_j\) for \(j<l\),
+and give \(P\) to \(t\). All other agents keep their items.
+
+Apply the counting lemma with \(L=R\cup\{g_i:i\in S\}\). Everyone weakly
+covers all its individual items, and every agent outside \(S\cup\{r\}\)
+strictly covers them. This accounts for \(|M\setminus L|\) strict
+agents. We have two more. Agent \(r\) strictly covers them by the
+maximal choice of \(i_0\) and positivity. If \(d_t>0\), the tail of the
+first strict arrow belongs to \(S\) since its suffix still has \(d_t\)
+strict arrows. That agent strictly gains. If \(d_t=0\), then \(t\in S\)
+and the chosen pair gives \(t\) a strict gain. This proves the claim in
+this case.
+
+\subsection{The remaining ties}\label{the-remaining-ties}
+
+All candidates now have \(d_t=0\) and all their best pairs tie their
+original utility. Let \(S\) consist of all agents reaching any candidate
+in the smaller graph, including each candidate itself. Again every arrow
+into \(S\) is a tie from within \(S\). Put \(O=N\setminus(S\cup\{r\})\).
+Agents in \(O\) strictly prefer their own items to every pair of \(R\)
+and to each item of \(S\).
+
+One option is to let \(r\) take all of \(R\), leaving the original items
+to everyone else. If \(S\) is nonempty there is another option. Choose
+\(i_0\) maximizing \(v_r(g_{i_0})\) over \(S\) and use a path from
+\(i_0\) to a candidate, giving the latter a best pair and shifting as
+above. Every agent other than \(r\) receives utility exactly \(u_i\) in
+either option. Choose whichever option gives \(r\) more utility,
+breaking ties arbitrarily. Thus \(r\) strictly covers every pair of
+\(R\) by the first option and every item of \(S\) by the second when
+present.
+
+In any weak improvement no good of \(R\) can be a singleton. Indeed
+every agent strictly covers all three individual items. With two extra
+goods this leaves just two possible shapes.
+
+\begin{itemize}
+\tightlist
+\item
+  A triple equal to \(R\) and all other bundles singletons. Everyone
+  covers all its pairs since there are no strict candidates.
+\item
+  Two pairs, one equal to a pair of \(R\) and the other containing the
+  third item of \(R\) and some \(g_j\) outside \(R\). Every agent in
+  \(O\) and also \(r\) requires an item indexed by \(O\) or the second
+  pair. They cannot take the first pair or a singleton indexed by \(S\).
+  Since there are \(|O|+1\) such agents, the second pair cannot use up
+  an item indexed by \(O\). Therefore \(j\in S\). Everyone covers every
+  item in both pairs, proving EFX.
+\end{itemize}
+
+This includes \(S=\varnothing\), when the second shape is impossible.
+The proof is complete.
+
+\clearpage
+
+\section{Three extra goods and at most three types}\label{chapter-2}
+
+\textbf{Claim.} With at most three types and at most \(n+3\) goods,
+strictly positive additive valuations admit a complete EFX and Pareto
+optimal allocation. This is a proposed computer-assisted proof, with an
+exhaustive finite step below.
+
+One agent is immediate. For two, normalize both total values to one and
+maximize the minimum own utility, breaking ties by total welfare. This
+is Pareto optimal. If agent \(i\) strongly envies \(j\), the old value
+of \(i\) is strictly less than one half. Transferring the item
+witnessing strong envy to \(i\) creates two bundles both strictly above
+that old value to \(i\). Let \(j\) choose first, securing at least one
+half. This contradicts maximality of the minimum. We may thus take
+\(n\ge3\).
+
+We use the initial matching and counting lemma from
+\hyperref[chapter-1]{the two-extra proof}. All valuations are strictly
+positive and additive. The number of agents is arbitrary. With three
+extra goods and at most three types, choose the welfare-maximizing
+one-good assignment and define \(W\) there as in that proof. Give the
+three unused goods to three different members of \(W\) if \(|W|\ge3\).
+The counting lemma proves that all weak Pareto improvements are EFX, so
+maximizing welfare among them suffices.
+
+Otherwise let \(R\) be the goods of \(W\) and the three unused goods.
+Every assigned agent outside \(W\) strictly prefers their own item to
+every individual item of \(R\). Hence \(R\) contains the \textbf{entire
+stock} of each type occurring in it. The cases \(|W|=1,2\) give
+respectively four or five residual goods. This observation alone proves
+the result with any number of types whenever no subset of the stocks
+sums to four or five.
+
+\subsection{Five residual goods of one
+type}\label{five-residual-goods-of-one-type}
+
+Suppose \(|W|=2\) and \(R\) consists of five copies of \(A\). Replace
+four by two tokens, each valued as \(2A\). Initially give the two agents
+of \(W\) one token each and retain everyone else's original assigned
+good. Every agent now strictly exceeds the value of \(A\). Improve the
+matching of these \(n\) assigned goods to maximum welfare subject to
+those initial utility lower bounds. The single unused \(A\) is strictly
+less valuable to everyone than their new assignment. No weak improvement
+of the matching can strictly improve anyone. Thus the same
+initial-matching argument gives a nonempty source set with no incoming
+arrows except ties within it. Add the unused \(A\) to any member as in
+the one-extra proof. Every weak improvement in the token instance is
+EFX.
+
+Expand the tokens. Every weak improvement in the original instance has
+no singleton \(A\), since everyone strictly exceeds its value. Five
+\(A\)'s must therefore contain two disjoint pairs within bundles.
+Otherwise, among at most three nonsingletons, the only possible
+distribution would be \(3,1,1\), requiring at least four extra goods.
+Collapse two disjoint pairs back into tokens. The result is a weak
+improvement in the one-extra instance. There is only one two-item bundle
+there, and it must contain the remaining \(A\) because singletons of
+that type are impossible. If it contains a token, the corresponding
+triple \(3A\) has maximum deletion value exactly \(2A\), already
+covered. Any singleton token expands into a pair whose deletion value
+everyone covers strictly. Thus every weak improvement after expansion is
+EFX. A welfare maximum among those improvements is Pareto optimal.
+
+\subsection{Five residual goods of two
+types}\label{five-residual-goods-of-two-types}
+
+Write the stocks as \((a,b,n-2)\) on \(A,B,C\), with \((a,b)\) either
+\((4,1)\) or \((3,2)\). Every agent outside \(W\) prefers \(C\) strictly
+to both residual types. At least one member of \(W\) does too. Indeed
+any agent outside \(W\) ends a path containing a strict arrow, and all
+arrows between agents outside \(W\) are ties since they hold the same
+good. No strict arrow enters \(W\) and there is no return from outside
+to \(W\). Consequently some member of \(W\) has a strict arrow to the
+outside, and this member already weakly covers all individual residual
+goods. Call a row with \(C\) strictly highest an ordinary row. There is
+at most one other row.
+
+\subsubsection{A special case}\label{a-special-case}
+
+Suppose \(a=4\) and everyone values \(B\) at least as highly as \(3A\),
+with one exceptional row \(s\) valuing \(B\) at least as highly as
+\(C\). Give \(s\) the singleton \(B\), give one ordinary agent \(4A\),
+and give all others a singleton \(C\). The allocation is EFX. Every weak
+improvement must give someone only \(A\) since there are \(n-1\) other
+items. All ordinary agents require strictly more than \(3A\). If \(s\)
+does too, every improvement has \(4A\) together, so is EFX.
+
+Suppose \(s\) values \(B\) exactly as \(3A\). If some ordinary agent
+values \(B\) at least as highly as \(4A\), choose them as the original
+recipient of \(4A\) and then swap this bundle for \(s\)'s \(B\).
+Everyone now strictly exceeds \(3A\), so the argument above applies.
+Otherwise in a weak improvement with a pure triple of \(A\) at \(s\),
+the \(B\) cannot be a singleton. Even the ordinary agent initially
+holding \(4A\) would lose by taking \(B\). Hence the remaining bundles
+are \(A+B\) and singletons \(C\). These are EFX since everyone covers
+both \(A\) and \(B\). In each case taking a welfare maximum among the
+indicated improvements gives Pareto optimality.
+
+\subsubsection{Finite reduction with no population
+bound}\label{finite-reduction-with-no-population-bound}
+
+All other cases are checked by five-residual.cpp. The checker seeks
+allocations in which every agent strictly exceeds both residual
+singletons. Therefore no weak improvement has a residual singleton.
+Since there are three extra goods, there are only two possible patterns
+of nonsingletons.
+
+\begin{itemize}
+\tightlist
+\item
+  A pair and a triple, both consisting entirely of residual goods.
+\item
+  Three pairs, two consisting entirely of residual goods and the third
+  containing one \(C\) and one residual good.
+\end{itemize}
+
+All other bundles must be singleton \(C\). These patterns are precisely
+the shapes enumerated in the checker. For any proposed allocation the
+checker verifies EFX, then excludes Pareto improvements. There is one
+sufficient shortcut. If three agents get strictly more than \(C\), all
+agents exceed the residual singletons, and the counting lemma with
+\(L=R\cup\{\text{all copies of }C\}\) applies provided all agents cover
+\(C\). For clarity, this latter condition holds here because three such
+agents occupy all three nonsingleton roles and all other agents have
+\(C\). Every weak improvement is EFX, so a Pareto optimal choice can be
+made.
+
+All comparisons use only the order of the singletons, the residual pairs
+and triples within the stock bounds, and the pairs \(A+C,B+C\). To see
+why integer representatives suffice, subdivide the positive orthant of
+row values using every equality between these bundle values. In the
+closed cone of any resulting relatively open face, every extreme ray is
+cut out by two independent active normals, including coordinate normals
+when relevant. Entries are bounded in absolute value by three, so the
+primitive nonnegative ray has coordinates at most \(2\cdot3^2=18\) by
+the cross product formula. Select linearly independent rays spanning the
+face. The sum of these at most three rays satisfies every required
+equality and every required strict inequality. Indeed a supporting form
+vanishing on all chosen rays would vanish on the entire face. This sum
+is a positive integer representative in \([1,54]^3\). Exact ties are
+therefore covered by enumerating that box and deduplicating by the
+complete weak order. The special-case comparison \(B\) versus \(3A\) is
+included.
+
+A node has a list of explicit agents and a set of possible additional
+ordinary rows with unlimited multiplicities. At least three agents are
+made explicit, initially including the exceptional row if present. In
+the hand case above, if the exceptional row satisfies \(B\ge3A\), we
+need only consider profiles with at least one ordinary row violating
+\(B\ge3A\), so expose the first such row in a fixed order. Repetitions
+of an exposed row are always allowed.
+
+At a node, try all shapes and assign their nonsingleton roles to
+distinct explicit agents. All remaining agents, known or anonymous,
+receive \(C\). Reject explicit failures of EFX and the strict residual
+bounds. For each candidate, first remove from the possible anonymous set
+all rows that fail EFX at \(C\). Only a triple can cause this. To test a
+Pareto improvement, try every shape again and assign each new
+nonsingleton role to an explicit agent or an anonymous row. Explicit
+participants must weakly gain. An explicit agent not picked gets \(C\),
+so all explicit agents needing strictly more than \(C\) must be picked.
+Anonymous participants initially hold \(C\). Each anonymous role can be
+filled independently, since multiplicities are unrestricted. At least
+one role or one unpicked explicit agent must strictly improve.
+
+If an improvement has no anonymous participant, reject the candidate.
+Otherwise remove from the possible anonymous set the rows that could
+fill one chosen anonymous role. When only an anonymous participant
+improves strictly, designate one such role and include only rows giving
+that strict improvement if that role is chosen. Repeat the improvement
+test until no improvement is possible, or abandon the candidate.
+Removing rows cannot create a new possible improvement. The resulting
+candidate covers arbitrary multiplicities of every remaining row.
+
+Thus the only populations left to check must contain at least one of the
+removed rows. Choose a candidate minimizing the number removed and
+branch on the first removed row present, making one copy explicit and
+excluding earlier removed rows from the pool. Rows that were never
+removed are still allowed. If no rows are removed this branch is
+finished. This procedure only needs to terminate in the concrete two
+runs. Assertions flag any uncovered node or depth limit. Both runs close
+by five explicit agents.
+
+Run in this directory with assertions enabled.
+
+\begin{verbatim}
+g++ -std=c++20 -O3 -march=native five-residual.cpp -o /tmp/five-residual
+/tmp/five-residual 3
+/tmp/five-residual 4
+\end{verbatim}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Residual stocks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Row orders
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Three explicit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Four explicit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Five explicit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Uncovered
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3, 2 & 233 & 942,065 & 191,620 & 13,040 & 0 \\
+4, 1 & 121 & 110,410 & 18,299 & 2,540 & 0 \\
+\end{longtable}
+
+\subsection{Four residual goods}\label{four-residual-goods}
+
+Now \(W=\{r\}\). Agent \(r\) reaches every other agent by an arrow path,
+using the same maximal-path argument as in the two-extra proof. Agents
+other than \(r\) form the set \(O\).
+
+\subsubsection{Residual goods of two
+types}\label{residual-goods-of-two-types}
+
+The \(n-1\) outside goods must all be copies of the remaining type
+\(C\). Every agent strictly prefers \(C\) to both residual types. This
+holds for \(r\) because some strict arrow to the outside must leave
+\(r\) and the matched item of \(r\) is at least as valuable as every
+residual good to \(r\).
+
+If someone strictly prefers a residual pair to \(C\), give them that
+pair. Give each of two others a \(C\) and one of the two remaining
+residual goods. Everyone else receives a \(C\). The counting lemma with
+the entire stock as \(L\) applies.
+
+Otherwise every residual pair is valued at most as highly as \(C\). If
+someone strictly prefers a residual triple to \(C\), give them that
+triple and give someone else \(C\) with the remaining good. Everyone
+else receives \(C\). In any weak improvement all agents cover \(C\) and
+two strictly exceed it. There are no residual singletons. Three pairs
+are harmless. A quadruple would have to contain all four residual goods,
+so at most one agent could exceed \(C\). With a triple and a pair, if
+the triple contains \(C\), the pair must consist of residual goods and
+the two strict gains over \(C\) are impossible. Otherwise all deletions
+are covered. This proves EFX in every weak improvement.
+
+Finally if no residual triple beats \(C\) for anyone, every residual
+pair is strictly worse than \(C\) by positivity. Assign the four
+residual goods together to any agent valuing them at least as highly as
+\(C\) if one exists, and assign everyone else \(C\). In any weak
+improvement the absence of residual singletons persists. No pure
+residual pair is possible with every agent covering \(C\). Only the
+quadruple or a residual triple with the other residual good paired with
+\(C\) remains possible, and all deletions are covered. If nobody values
+the four goods together at least as highly as \(C\), choose an arbitrary
+recipient. No other agent can give up their \(C\) in a weak improvement.
+Keeping every \(C\) in place leaves the recipient in need of all four
+residual goods, proving efficiency directly. The initial allocation is
+EFX by the triple bound.
+
+\subsubsection{Four copies of one type}\label{four-copies-of-one-type}
+
+Call that type \(A\), normalizing it to value one for each agent
+separately. Other types are \(B,C\). Each agent in \(O\) has an original
+matched good worth strictly more than one.
+
+\textbf{Some agent \(t\in O\) has matched value below two.} Use the
+smaller graph induced by \(O\). Let \(d\) be the maximum number of
+strict arrows on a path ending at \(t\), and \(S\) the set of starts of
+such paths. Every arrow into \(S\) in this smaller graph is a tie from
+within \(S\). Since \(r\) reaches \(S\), the first entry must be an
+arrow from \(r\). Choose \(i_0\in S\) maximizing the value of its
+matched item to \(r\), and take a simple path from \(i_0\) to \(t\) with
+\(d\) strict arrows.
+
+Give \(t\) two copies of \(A\), shift the path forward, and give \(r\)
+the old good of \(i_0\) plus an \(A\). There remains one \(A\). If
+\(|S|\ge2\), add this good to any slot holding an original item of \(S\)
+other than the one given to \(r\). The counting lemma applies with \(L\)
+consisting of all four \(A\)'s and the original items of \(S\). Indeed
+everyone weakly covers \(L\), and all \(|O\setminus S|\) agents outside
+\(S\cup\{r\}\) strictly cover \(L\). Three additional agents strictly
+cover it. These are \(r\), the recipient of the last \(A\), and the tail
+of the first strict path arrow or \(t\) if \(d=0\). The tail belongs to
+\(S\) by maximality of the strict count on its suffix, and it receives
+an item from outside \(S\). If \(d=0\), then \(t\in S\) and its new pair
+is strictly better than its original item. In either case these three
+additional agents are distinct.
+
+If \(S=\{i_0\}\), let its item be \(X\). No other outside agent holds
+another copy of \(X\), since such a copy would give a tie arrow into
+\(S\). All \(n-2\) other outside items must be of the other type \(Y\).
+Their holders strictly prefer \(Y\) to \(X\) and to \(A\). If \(i_0\) or
+\(r\) does too, apply the five-residual result with four \(A\), one
+\(X\), and \(n-2\) copies of \(Y\). That result required only that at
+most one agent fail to rank \(Y\) strictly above both other types.
+
+Otherwise both \(i_0\) and \(r\) value \(X\) at least as highly as
+\(Y\). For \(r\) this follows since \(r\) reaches \(i_0\) directly and
+the arrow must be strict. A tie from \(r\) to the only member of \(S\)
+would preclude any path with a strict arrow ending there. In particular
+\(r\) values \(X\) above one. There is no strict path from \(i_0\) to
+any other outside agent because the first step to \(Y\) could at most be
+a tie and all subsequent \(Y\)-to-\(Y\) arrows are ties. If \(t\) were
+different from \(i_0\) we would have \(d=0\) and \(t\in S\), impossible.
+Thus \(i_0=t\) and its pair of \(A\)'s beats both outside types. Form
+three pairs \(2A\), \(X+A\), \(Y+A\) held respectively by \(t,r\) and
+one original \(Y\) holder. These three agents strictly cover all single
+goods, and the rest have their top item \(Y\). The counting lemma
+applies.
+
+\textbf{All agents in \(O\) have matched value at least two.} Replace
+two copies of \(A\) by one token \(D\) of value two, leaving the other
+two copies unchanged. Match the \(n\) goods other than \(A\) so that
+every agent receives value at least two. This is feasible by giving
+\(D\) to \(r\) and retaining all other original matches. Choose a
+matching maximizing welfare subject to this lower bound. Construct the
+arrow graph anew, calling the new source set \(W'\). No cycle can
+contain a strict arrow by the optimal choice. The two unused goods are
+strictly worse than every match. Hence the proof for two extra goods
+applies starting at this matching, since those are the only properties
+of its initial matching that proof uses.
+
+If \(|W'|\ge2\), use the counting-lemma branch of the two-extra proof.
+Every weak improvement in the token instance then consists of two pairs
+within the low set and other singleton goods, and both pair holders
+strictly exceed every individual item of the low set. The latter follows
+since the required strict agents exhaust all outside goods and all pair
+slots.
+
+If \(W'\) is just the holder of \(D\), all other agents have value
+strictly greater than two. In the two-extra construction the holder of
+\(D\) strictly improves too, either by receiving \(D\) with the two
+remaining \(A\)'s or by receiving another item they value at least as
+highly as \(D\) together with one \(A\). Hence every agent in every weak
+improvement there has value strictly greater than two.
+
+In both branches expand \(D\). Every weak improvement in the original
+problem has no \(A\) singleton. At most three bundles are nonsingletons,
+so some bundle holds two of the four \(A\)'s. Collapse two together back
+into \(D\), obtaining a weak improvement in the token instance. The
+two-extra proof guarantees it is EFX. If \(D\) is a singleton, its
+expansion gives a pair with deletion value one. If its slot contains any
+\(A\), removing one of these has exactly the same effect as deleting one
+of the two \(A\)'s inside \(D\). The only remaining possibility is a
+pair \(D+X\) with \(X\) an outside type, since a triple using \(D\) must
+also contain the two unpaired \(A\)'s. But \(D+X\) would force the other
+pair to be \(2A\). In the first branch both pair holders would have to
+strictly exceed the value of \(D\), and in the second branch everyone
+strictly exceeds two. Both contradict the pair \(2A\). Thus every
+original weak improvement is EFX.
+
+Finally if \(W'\) is a singleton holding an ordinary item \(X\) other
+than \(D\), all other ordinary items must be a different type \(Y\), and
+their holders strictly prefer \(Y\) to \(X\) and \(A\). The sole member
+of \(W'\) must have a strict outgoing arrow. Take a path with the
+maximum number of strict arrows in the whole graph. This number is
+positive since the source set does not include every agent. The tail of
+its first strict arrow belongs to \(W'\) by maximality. This arrow
+cannot go to \(D\), since its source has value at least two. Thus it
+goes to an item \(Y\). At most one agent, the holder of \(D\), can fail
+to prefer \(Y\) strictly to both \(X\) and \(A\). Apply the
+five-residual result again.
+
+This exhausts the cases for \(n+3\) goods of at most three types.
+Together with the two-extra proof it covers all smaller supplies as
+well.
+
+\clearpage
+
+\section{One fewer copy of a favorite type than agents}\label{chapter-3}
+
+\textbf{Theorem.} Suppose all \(n\) agents have strictly positive
+additive valuations and rank an item \(C\) strictly above each of \(k\)
+other goods. There are \(n-1\) copies of \(C\). If \(k\le n+1\), a
+complete EFX and Pareto optimal allocation exists. There is no bound on
+the number of types among the other goods, which we call ordinary goods.
+
+This includes the four-residual mixed case of \hyperref[chapter-2]{the
+three-extra argument}. It also covers larger surpluses. In fact, if
+\(b\) is the smallest size of an ordinary bundle that some agent values
+strictly above one \(C\), the proof works whenever \(k-b\le n-1\).
+
+\textbf{Proof.} If the whole ordinary stock is worth at most one \(C\)
+to everyone, give it together to an agent attaining equality if
+possible, otherwise to anybody. Give each other agent a \(C\). This is
+EFX. When equality was possible, everyone covers \(C\). Any weak
+improvement must leave at least one agent without a \(C\), and this
+agent needs every ordinary good by positivity. All other agents must
+keep exactly one \(C\), so there is no strict gain. If equality was
+impossible, none of the original \(C\) holders can give it up and the
+same conclusion follows.
+
+Otherwise take a size-\(b\) ordinary bundle preferred to one \(C\) by
+some agent, and give it to that agent. We have \(b\ge2\). Give all
+others one \(C\) each and distribute the remaining \(k-b\) ordinary
+goods one apiece to distinct \(C\) holders. Every agent now covers
+\(C\), and \(q=k-b+1\) agents strictly exceed it in their own valuation.
+
+In any weak improvement, let \(h\ge1\) count the bundles containing no
+\(C\), let \(t\) count their ordinary goods, and let \(s\) count the
+agents among these \(h\) who strictly exceed \(C\). We have \[
+t\ge h(b-1)+s.
+\] Indeed, a strict bundle requires at least \(b\) goods, and any
+ordinary bundle of size below \(b-1\) can be enlarged to one of size
+\(b-1\), which by definition is worth at most one \(C\) to everyone.
+
+Among the remaining bundles, at most \(k-t+h-1\) can strictly exceed
+\(C\). After reserving one \(C\) for each, exactly \(k-t\) ordinary
+goods and \(h-1\) surplus copies of \(C\) are available. Hence \[
+k-b+1\le s+k-t+h-1\le k-h(b-2)-1\le k-b+1.
+\] Equality throughout forces every bundle containing \(C\) to have at
+most one additional good. A bundle without \(C\) has size \(b\) or
+\(b-1\), so deleting any item yields a bundle worth at most \(C\) to
+everyone. Deletions from the other bundles also leave at most \(C\).
+Thus every weak improvement is EFX. Maximizing welfare among them gives
+the result. \(\square\)
+
+\subsection{More missing copies}\label{more-missing-copies}
+
+The count also gives a sufficient condition with \(n-d\) copies of
+\(C\), where \(1\le d\le n\). Keep the same strict preference for \(C\)
+over every ordinary good and the same finite \(b\). Suppose \(d\)
+distinct agents can each take a disjoint ordinary bundle of size \(b\)
+strictly beating \(C\) or of size \(b-1\) tying it, leaving at most
+\(n-d\) ordinary goods unused. Give each other agent one \(C\), then
+allocate the leftover goods singly to distinct such agents. The number
+strictly exceeding \(C\) is exactly \(k-d(b-1)\). Now every weak
+improvement has \(h\ge d\) and \[
+k-d(b-1)\le s+k-t+h-d\le k-h(b-2)-d\le k-d(b-1).
+\] The same equality and deletion argument proves EFX and Pareto
+optimality can be achieved together.
+
+\subsection{Heterogeneous items and individual
+thresholds}\label{heterogeneous-items-and-individual-thresholds}
+
+In fact the large items need not have equal values, agree in rank, or
+even be large in every agent's eyes. Partition the goods into \(n-d\)
+distinguished items and \(k\) ordinary goods, where \(1\le d<n\). Choose
+a subset \(P\) of the distinguished items. We call these items protected
+because the proof will force them to remain singletons. Take
+\(2\le b\le k+1\), and give each agent a positive threshold \(t_i\) that
+covers both of the following.
+
+\begin{itemize}
+\tightlist
+\item
+  Every distinguished singleton outside \(P\).
+\item
+  Every ordinary bundle of at most \(b-1\) goods.
+\end{itemize}
+
+\textbf{Threshold criterion.} Suppose some complete assignment gives
+every agent utility at least \(t_i\) and at least \[
+|P|+k-d(b-1)
+\] agents utility strictly above their own threshold. Then a complete
+EFX and Pareto optimal allocation exists.
+
+\textbf{Proof.} The same utility bounds hold in every weak improvement.
+As before let \(h\) count the bundles having no distinguished item,
+\(s\) the strictly above-threshold recipients among them, and \(t\) the
+number of ordinary goods they contain. Positivity and \(k\ge b-1\) give
+\(t\ge h(b-1)+s\). In each remaining bundle designate one distinguished
+item. Such a bundle cannot strictly exceed its recipient's threshold
+unless its designated item is protected or it contains at least one
+additional good. Thus \[
+|P|+k-d(b-1)\le s+|P|+k-t+h-d\le |P|+k-h(b-2)-d\le |P|+k-d(b-1).
+\] Equality forces all protected items to be designated, each in a
+different bundle, with no companions. Each other bundle with a
+distinguished item has at most one companion. Purely ordinary bundles
+have size at most \(b\). Thus every one-item deletion is worth at most
+\(t_i\) to every observer \(i\). Maximize welfare among the weak
+improvements to obtain Pareto optimality. \(\square\)
+
+\textbf{A matching application.} Suppose every agent values each
+distinguished item strictly above every set of \(b-1\) ordinary goods.
+Suppose \(d\) distinct agents can each take a disjoint set of \(b\)
+ordinary goods worth strictly more to them than any distinguished item.
+Put \(e=k-db\). Match the other \(n-d\) agents to the distinguished
+items maximizing the sum of their values. Draw the same weak-preference
+arrows as in \hyperref[chapter-1]{the two-extra proof}, and take the
+nonempty set \(W\) of agents not reached by any path with a strict
+arrow. If \(e\le |W|\), give each of \(e\) distinct members of \(W\) one
+leftover ordinary good. In particular \textbf{at most one leftover
+always suffices}, regardless of rankings within the distinguished items.
+
+To check the criterion, let \(P\) be the distinguished items assigned
+outside \(W\). For every observer take \(t_i\) equal to the largest
+value they give to a distinguished item assigned within \(W\). These
+thresholds cover all \(b-1\) ordinary goods by assumption. Every matched
+agent weakly covers all items in \(W\), strictly for those outside
+\(W\). The \(d\) ordinary bundle recipients and the \(e\) extra-good
+recipients are also strictly above threshold. There are exactly
+\(|P|+d+e=|P|+k-d(b-1)\) required strict recipients, as claimed.
+
+\clearpage
+
+\section{EFX and Pareto optimality on finite ranges of three-type
+inventories}\label{chapter-4}
+
+The checks cover complete allocations of indivisible goods. Goods of one
+type have the same value to each particular agent. Different agents can
+assign different values. Every valuation entry is strictly positive.
+
+\begin{center}\small
+\begin{tabular}{rrrlrr}
+\toprule Agents & Types & Goods & Guarantee & Stocks & Leaves\\\midrule
+3 & 3 & 11 & EFX and PO, positive & 41 & 3,159,567\\
+4 & 3 & 9 & EFX and PO, positive & 22 & 1,468,239\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both bounds cover every inventory with at most three copies of each
+type. The computation covers arbitrary positive real valuations in these
+ranges.
+
+\subsection{Reproduction}\label{reproduction-1}
+
+Run in this directory using GCC and Python 3, with assertions enabled.
+Logs report the number of recursion nodes and successful leaves. The
+unit of coverage is a product of valuation cones up to permutations of
+agents. Timings on stderr are incidental. Allow several minutes for full
+replay.
+
+\begin{verbatim}
+g++ -std=c++20 -O3 -march=native cones.cpp -o /tmp/cones
+python3 batch.py 3 1 11 /tmp/cones > /tmp/three.log
+python3 batch.py 4 1 9 /tmp/cones > /tmp/four.log
+diff three.log /tmp/three.log
+diff four.log /tmp/four.log
+python3 control.py
+\end{verbatim}
+
+For one case, use e.g.~\texttt{/tmp/cones\ 3\ 1\ 2\ 2\ 2}. The inputs
+are number of agents, Pareto flag and supply counts. The shared
+implementation needs \texttt{hall.inc} at compile time. The separate
+control enumerates all \(4^8\) allocations in
+\href{https://arxiv.org/abs/2610.29201}{Mahabadi, Ramakrishnan and
+Tarnawski, Theorem 1}. It finds 168 EFX allocations with 73 utility
+profiles. Each of the 24 maximal EFX profiles admits a Pareto
+improvement. This independently reproduces that obstruction with eight
+types.
+
+\subsection{Coverage proof}\label{coverage-proof}
+
+When there are at most as many goods as agents, maximize welfare among
+injective assignments to distinct agents. EFX is immediate. Under strict
+positivity every Pareto improvement must preserve nonempty bundles at
+each current recipient, so would be another injection with larger
+welfare. Otherwise there are enough items to split identical types into
+labeled subtypes to reach the listed number, if necessary. Sorting
+stocks loses nothing by type symmetry.
+
+A valuation row is a point in the nonnegative orthant of dimension
+\(t\). The recursive calls maintain finitely generated cones. The domain
+of a cone is its relative interior, starting with the strictly positive
+orthant. Testing a linear form \(v\cdot d\) on the rays gives its sign.
+If no ray is negative and some ray is positive, it is strictly positive
+on the relative interior. If both signs occur, split along its zero
+hyperplane. We take both open sides and also the relative interior of
+the section, including all relevant ties. For a contiguous group of
+identical cones, enumerate the numbers of agents in each child, since
+their labels can be permuted. Every possible profile is covered.
+
+Here is why Cell::child obtains all rays. Keep old rays on the
+appropriate side, including those on the cut. For each crossing pair
+\(x,y\) with \(a=d\cdot x>0>b=d\cdot y\), use \(ay-bx\) and remove the
+common integral factor. Only crossings on two-dimensional faces are
+needed. Indeed an extreme ray newly formed by the cut lies in the
+relative interior of a face whose dimension drops by one under
+intersection with the hyperplane. That face must have dimension two, and
+its two extreme rays share at least \(t-2\) independent active normals,
+counting equalities. These are among the recorded constraints. In the
+dimensions used, at most two normals are required. No added primitive
+normal is parallel to an earlier one since it takes both signs. The
+initial normals are also pairwise nonparallel. Extra rays would still
+lie in the cone. The origin is implicit. The sum of generating rays lies
+in the relative interior.
+
+The arithmetic uses signed 64-bit integers. For the reported runs all
+constraint entries are bounded by 11, and primitive extreme ray entries
+by \(3!\,11^3\) from minors. The ray test keeps only two-face crossings,
+so this bound continues to apply. Even counting all \(23^4\) possible
+normals, a normalized section of dimension at most three has at most
+\(2(23^4+4)\) vertices by Euler's formula or the lower-dimensional
+bounds. Dot products, sums of rays and the two products forming a new
+ray fit the stated type.
+
+\subsection{Certifying both
+requirements}\label{certifying-both-requirements}
+
+Bundles are indexed in mixed radix, with digit bounds given by supplies.
+Each next choice is a nonempty subbundle of the remaining goods. For a
+candidate \(X\), every EFX difference \(v_i(X_i-X_j+e_k)\) for \(k\)
+present in \(X_j\) must be nonnegative throughout the cone. By
+positivity, when goods outnumber agents an EFX allocation cannot have an
+empty bundle. The search can order bundles of agents with identical
+domains when looking for a single robust solution.
+
+To rule out domination, enumerate \textbf{all} reallocations \(Y\) with
+nonempty bundles, without the ordering restriction. For each row test
+\(v_i(Y_i-X_i)\). A potential improvement needs a nonnegative
+possibility in every row and a strictly positive possibility in some
+row. A mixed sign allows both possibilities, and agents choose their
+valuations independently. If no such reallocation exists then \(X\) is
+Pareto optimal everywhere in the product. Partial reallocations cannot
+improve more than some completion.
+
+If one allocation cannot yet be certified, try the interior
+representatives, choose a mixed EFX comparison or a mixed comparison
+from a potential dominator and split. Each cut resolves a comparison on
+all descendants, and only finitely many comparisons exist. A failed
+representative would stop the batch with a nonzero exit code. The
+success logs record full traversals.
+
+\subsection{A sufficient supply of a lowest-valued
+type}\label{a-sufficient-supply-of-a-lowest-valued-type}
+
+Suppose all values are strictly positive. There are \(m\) copies of type
+\(A\), which every agent weakly ranks last. Normalize each row to give
+\(A\) value one. Give every other item to any highest normalized bidder.
+Write \(b_i\) for the resulting own values and \(L=\max_i b_i\). If
+\[m\ge\sum_i\max(0,\lceil L-1-b_i\rceil),\] complete EFX and Pareto
+optimality coexist, with any numbers of agents and types.
+
+Give each agent the indicated number of copies first. Every own value
+now lies in \([L-1,L]\). Assign the rest one at a time to an agent with
+smallest current value, preserving a spread of at most one. Every
+observer values every bundle at most as much as its holder does, by the
+bidder rule. Removal of any item reduces that valuation by at least one,
+proving EFX. The allocation maximizes total normalized welfare, proving
+Pareto optimality. This sufficient condition does not hold for arbitrary
+stocks.
+
+\subsection{Larger profiles}\label{larger-profiles}
+
+The optional randomized profile driver in frontier.cpp supplements the
+all-real checks. Run the program without arguments for one explicit
+instance, giving the agent count, three supplies and three integer
+values per agent on stdin. The output shows each EFX allocation with
+either an improvement or an OK marker. With arguments
+\texttt{8843\ 100000\ n} the program draws 100,000 profiles with
+replacement for a fixed number \(n\) of agents and stops at the first
+one without an EFX and Pareto witness. Profiles share supplies within
+batches of 100 trials, and value draws include ties and near-ties. Runs
+for \(n=3,4,5\) each found witnesses throughout. These are samples only
+and need not be distinct.
+
+The Pareto check only tries inclusion-minimal bundles reaching the old
+utility for each recipient except the last. This is exhaustive because
+surplus items can be moved to the last agent, who strictly benefits if
+anything moves. The EFX pruning uses the necessary bound
+\(n u_i\ge v_i(\text{all goods})-(n-1)\max_g v_i(g)\) obtained by
+summing comparisons.
+
+\clearpage
+
+\section{EFX and Pareto optimality with two exceptional
+items}\label{chapter-5}
+
+\textbf{Theorem.} For any number of agents with strictly positive
+additive valuations and any supply \((m,1,1)\), a complete EFX and
+Pareto optimal allocation exists. Values are arbitrary real numbers.
+This special case of the three-type question allows an unlimited number
+of agents and copies of the repeated type.
+
+Call the repeated items coins, and the two exceptional items \(B,C\).
+Normalize each agent's coin value to one and write \(b_i,c_i\) for the
+other two values. An optimum of total normalized welfare is Pareto
+optimal. With one agent the result is immediate. With at most as many
+items as agents, maximize welfare among injective assignments. EFX holds
+and a Pareto improvement would have to preserve all the nonempty bundles
+and hence be another injection. Take \(n\ge2\) and \(m\ge n-1\). Put \[
+L=\lfloor m/(n-1)\rfloor,\qquad r=m-(n-1)L\le n-2.
+\] In comparisons with a pure bundle of \(a\) coins it suffices to
+attain at least \(a-1\).
+
+\subsection{1. Both item maxima are at least
+one}\label{both-item-maxima-are-at-least-one}
+
+If distinct agents attain the two maxima, give them the respective
+items, and distribute the coins one at a time to an agent of least
+current normalized utility. An agent who got a coin finishes at most one
+above the final minimum, by considering their last coin. Each observer
+values each remaining item at most as much as its holder, who values
+each item at least one. Thus removing any item from a bundle with coins
+suffices. Bundles without coins are singletons or empty. The allocation
+maximizes welfare.
+
+Otherwise one agent \(i\) maximizes both. Write \(P=\max_{k\ne i} b_k\)
+and \(Q=\max_{k\ne i} c_k\). If \(\max(P,Q)\le L\), give both items to
+\(i\) and use the same coin rule. The only new comparison is when \(i\)
+gets no coins. All others then get at least \(L\) coins, enough after
+deleting either item. Again welfare is maximum.
+
+Suppose \(\max(P,Q)>L\). Interchange the names of the items if necessary
+so that \[b_i+Q\ge c_i+P.\] Give \(B\) to \(i\) and \(C\) to an agent
+\(j\ne i\) attaining \(Q\). This maximizes welfare among all split
+assignments, including those giving neither item to \(i\). Consolidation
+at anyone other than \(i\) has welfare at most \(m+P+Q\le m+b_i+Q\). For
+consolidation at \(i\), agent \(j\) needs at least \(Q\) additional
+coins, and no agent besides \(i\) can give any up. Thus Pareto
+optimality follows if the number \(a_i\) of coins assigned to \(i\) is
+strictly less than \(Q\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(P,Q\ge1\), use initial scores \(P,Q\) at \(i,j\) and zero
+  elsewhere. Give each coin to a current minimum score, incrementing
+  that score by one. For each observer other than \(i\), the value of
+  any slot is bounded by its score and the value of that observer's own
+  slot equals its score. For \(i\), add \(b_i-P\) to every score for
+  these comparisons, using \(c_i-Q\le b_i-P\). A deletion lowers the
+  score of a slot by at least one, and any slot receiving a coin
+  finishes at most one above the least score. This proves EFX. If
+  \(a_i\ge Q\), all other scores are at least \(P+a_i-1\). When \(Q>L\)
+  this forces \(i\) and all \(n-2\) pure agents to hold at least \(L+1\)
+  coins each, impossible. When \(P>L\), all pure agents hold at least
+  \(L+1\), and \(j\) has at least \(P+a_i-1-Q>L-1\) coins. Together with
+  \(a_i\ge1\) this is again impossible.
+\item
+  If \(P<1\), then \(Q>L\). Give \(j\) no coins, \(i\) exactly \(L\),
+  and all pure agents \(L\) or \(L+1\), giving \(r\) of them the extra
+  coin. All agents have utility at least \(L\), and after any deletion
+  the other agents see at most \(L\) in any slot. Here \(a_i=L<Q\).
+\item
+  If \(Q<1\), then \(P>L\). Give \(i\) no coins, \(j\) exactly \(L\),
+  and give \(r\) of the pure agents \(L+1\) and the others \(L\). The
+  same comparisons apply except for \(i\) looking at \(j\). That agent
+  values the largest remainder at \(L+\max(0,c_i-1)\le b_i\) since
+  \(b_i\ge P>L\) and \(b_i-c_i\ge P-Q>L-1\). Again \(a_i<Q\).
+\end{itemize}
+
+\subsection{2. At least one item maximum is below
+one}\label{at-least-one-item-maximum-is-below-one}
+
+Relabel so that \(c_k<1\) for every \(k\). Set \(b=\max b_k\),
+\(t=\lfloor b\rfloor\), \(K=\lfloor(m+t)/n\rfloor\). For a bundle define
+its integer load as its coin count plus \(t\) if it contains \(B\). The
+total load is fixed at \(m+t\). For any agent, the value of any bundle
+containing at most one exceptional item is strictly below its load plus
+one, and with both items it is strictly below its load plus two.
+
+Choose \(i\) attaining \(b\). We use the following split-assignment
+rule. Begin with \(B\) at \(i\), \(C\) at another agent \(j\), and some
+specified loads. The same rule will work after a swap, so denote the
+current respective holders by \(u,v\). Require \(b_u>t\) if \(b>t\), and
+\(b_u=t\) otherwise.
+
+\textbf{Trade lemma.} Any Pareto improvement of a split assignment
+satisfying this requirement must preserve every load and either keep the
+item holders or swap \(B\) and \(C\) between them. A strictly improving
+swap leaves the new \(B\) holder with \(b_v>t\).
+
+Indeed every current utility is at least the load. In a split
+reallocation no load can decrease. Thus every load is fixed. Agent \(v\)
+must retain some exceptional item since \(c_v>0\). If \(b>t\) the same
+holds for \(u\), proving the split claim. If \(b=t\), only \(C\) offers
+a strictly positive premium, so it must remain with \(v\) and no strict
+improvement is possible.
+
+For consolidation the only load that might decrease is that of the joint
+recipient, by at most one. If \(b=t\) even that is impossible, since
+\(b_k+c_k<t+1\) for everyone. The sole positive premium from \(C\) then
+cannot be improved without hurting its old owner. If \(b>t\) and a third
+agent gets both, both old holders would require increased loads. If one
+old holder gets both, that agent would have to lose one load unit to the
+other. The extra item contributes a premium strictly below one, so this
+is impossible too. Finally, a swap needs \(b_v-t\ge c_v>0\). This proves
+the lemma.
+
+Consequently take a Pareto-improving swap at fixed loads if one exists
+and is feasible, else keep the assignment. The new allocation is Pareto
+optimal because an improving reverse swap would contradict the first
+improvement. In the following constructions we check EFX for either
+feasible permutation allowed by the lemma.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(K<t\), equivalently \(m<(n-1)t\), give \(i\) the singleton \(B\),
+  give \(j\) exactly \(L\) coins and \(C\), and balance the others at
+  \(L\) or \(L+1\) as before. Here \(L<t\), so a swap at fixed loads is
+  infeasible. All utilities are at least \(L\) and all deletion
+  remainders for other agents are at most \(L\).
+\item
+  If \(K\ge t\), distribute the loads at \(K\) or \(K+1\). If at least
+  two slots have load \(K\), let \(i,j\) have two such slots, and use
+  the split rule. Every own utility is at least \(K\). In the \(C\) slot
+  deleting any item leaves value at most \(K\). In the \(B\) slot
+  deleting a coin leaves strictly less than \(K\) since every
+  \(b_k<t+1\), and deleting \(B\) leaves \(K-t\). Pure slots are
+  immediate. These comparisons persist after an improving swap.
+\item
+  The remaining case has just one load \(K\). Give that slot both items
+  and all other agents \(K+1\) coins. Choose a holder \(h\) as follows.
+  If \(\max_k(b_k+c_k)\ge t+1\) choose a maximizer of the sum. Otherwise
+  choose \(h=i\). The holder has value at least \(K\), and every other
+  agent sees any one-deletion remainder there at most \(K+1\), using
+  \(b_k<t+1,c_k<1\). This gives EFX.
+\end{itemize}
+
+For the last case, the sum-maximizing choice is efficient by welfare. In
+the other choice, if \(b=t\) and some other sum is larger, transferring
+both items would still require an integer payment at least \(t+1\) since
+\(b_i+c_i>t\). This payment is impossible because all sums are below
+\(t+1\). The same reasoning applies for \(b>t\). In a split reallocation
+only the new \(B\) holder could give up coins since \(C\) alone is worth
+less than one. If \(i\) loses both items they require at least \(t+1\)
+coins, impossible. If \(i\) keeps \(B\) there is no payer for \(C\). If
+\(i\) keeps \(C\), another agent taking \(B\) can compensate \(i\) only
+by paying exactly \(b\) when it is integral and they tie at the maximum.
+This gives no strict improvement. The proof is complete.
+
+\clearpage
+
+\section{Adding one exceptional item to a two-type
+instance}\label{chapter-6}
+
+Take \(m\) copies of \(A\), \(k\) copies of \(B\) and one item \(C\),
+with strictly positive additive valuations. All statements here allow
+arbitrary numbers of agents and ordinary goods. They are sufficient
+conditions for joint EFX and Pareto optimality. They leave intermediate
+values of \(C\) unresolved.
+
+\subsection{1. A direct theorem with a small exceptional
+item}\label{a-direct-theorem-with-a-small-exceptional-item}
+
+For each agent \(i\), let \(d_i\) be the smallest \textbf{positive}
+difference between values of two ordinary bundles in the box
+\([0,m]\times[0,k]\) of integer counts. Suppose \[
+0<v_i(C)<d_i
+\] for every \(i\). Then a complete EFX and Pareto optimal allocation
+exists.
+
+In particular this works for all \(m,k\) when each agent separately has
+a unit \(u_i>0\) in which their \(A,B\) values are positive integers and
+\(0<v_i(C)<u_i\). There is no common upper bound on the integer entries,
+and the agents need not agree on the order of \(A,B\).
+
+\textbf{Proof.} Obtain a two-type EFX and Pareto optimal allocation of
+the ordinary goods by \href{https://arxiv.org/abs/2601.03438}{Davidiuk,
+Dementiev, Ignatiev and Sagunov}. Its strict envy graph has no directed
+cycle, since rotating bundles on such a cycle would Pareto improve.
+Choose a slot nobody envies. Add \(C\) there. Every observer regards
+\(C\) as the least valuable good in the resulting bundle, so the largest
+deletion value there equals the previous value. This proves EFX.
+
+In a Pareto improvement no agent could lose any ordinary utility. Even
+receiving \(C\) cannot offset a positive loss. By ordinary Pareto
+optimality every ordinary utility must then stay fixed. The previous
+recipient of \(C\) must keep it, making a strict improvement impossible.
+\(\square\)
+
+\subsection{2. A more flexible price
+test}\label{a-more-flexible-price-test}
+
+We spell out a useful strengthening since the minimum positive
+difference can be very small. Normalize each row to \((1,b_i,c_i)\) with
+\(b_i,c_i>0\). Write \(U_i(a,b)=a+b_i b\) and \(p(a,b)=a+\beta b\) for
+some \(\beta>0\).
+
+Suppose an ordinary EFX allocation \(X\) has the \textbf{proper}
+structure of the two-type paper. After possibly interchanging \(A,B\)
+and ordering the normalized rows, \(b_i\) are nondecreasing. There is an
+index \(t\) with \(\beta=b_t\) such that earlier agents have no \(B\)
+and later agents hold strictly fewer than \(\beta\) copies of \(A\). The
+cited paper constructs such allocations by split allocations or
+reallocations on its preprocessed domain. The test below needs only the
+indicated structure, which can also be verified directly.
+
+For each ordinary bundle \(Y\) write \(\Delta a,\Delta b\) for its
+changes in counts from \(X_i\). Then \[
+U_i(Y)\ge U_i(X_i)\implies p(Y)\ge p(X_i),
+\] with strict price increase for a strict utility increase. For early
+agents \(\Delta b\ge0\) and \(b_i\le\beta\), so the price change
+dominates the utility change. The same holds for late agents when
+\(\Delta b\le0\). For a late agent with \(\Delta b>0\) the price change
+is strictly positive by the bound on their current \(A\) count. At \(t\)
+price equals utility. Thus \(X\) is Pareto optimal.
+
+For candidate recipient \(h\), first test directly that adding \(C\) to
+\(X_h\) preserves EFX. For this it suffices that \(X_h\) be unenvied and
+every observer value \(C\) weakly below every item in \(X_h\). Now form
+the following numbers, ranging over all ordinary bundles in the supply
+box. \[
+D_h=\min_{Y:\ U_h(Y)\ge U_h(X_h)+c_h} (p(Y)-p(X_h)),
+\] \[
+R_j=\max_{Y:\ U_j(Y)+c_j\ge U_j(X_j)} (p(X_j)-p(Y)).
+\]
+
+Use \(+\infty\) for an empty minimum. If \(D_h>\max_{j\ne h} R_j\), the
+resulting allocation is Pareto optimal. Indeed if the exceptional item
+moves to \(j\), the old holder must gain price at least \(D_h\). The new
+holder can release at most \(R_j\), and everyone else must weakly
+increase in price. This contradicts conservation of total price. If
+\(C\) stays fixed, ordinary Pareto optimality suffices.
+
+At equality the same conclusion holds if every attaining choice for
+\(h\) and every possible attaining new holder gives equality in its
+respective utility constraint. In this case all other agents must keep
+their prices, hence their utilities, and strict improvement is
+impossible.
+
+\textbf{Corollary.} If the proper threshold is an integer and
+\(c_i<\min(1,b_i)\) for every agent, one can always add \(C\) to an
+unenvied slot. In fact \(D_h>0\), and \(R_j=0\) for every \(j\). A price
+decrease would be at least one, and in all cases where price can
+decrease the ordinary utility change is at most the price change. Thus
+\(C\) cannot fund any price decrease. This requires integrality only at
+the supporting threshold.
+
+For instance, take any \(q\ge1\), stocks \((2q,q,1)\), and two agents
+with normalized rows \((1,2-\varepsilon,1/2)\) and \((1,2,1/2)\), where
+\(0<\varepsilon<1/2\). Give the first agent all \(A\) and the second all
+\(B\). This is an ordinary envy-free proper allocation with threshold
+two. The corollary applies even though the first agent's positive
+difference between two \(A\) and one \(B\) is arbitrarily small.
+
+\subsection{3. A stand-alone large item}\label{a-stand-alone-large-item}
+
+Fix a prospective holder \(h\). On the other agents alone, compute an
+EFX proper allocation \(X\) of all ordinary goods. Use its notation
+\(p,\beta\) as above and let \(P=\max_{j\ne h}p(X_j)\). If \[
+c_h>\max\{U_h(a,b):0\le a\le m,\ 0\le b\le k,\ a,b\text{ integral},\ a+\beta b\le P\},
+\] then assigning the singleton \(C\) to \(h\) completes an EFX and
+Pareto optimal allocation. In particular it suffices to have
+\(c_h>P\max(1,b_h/\beta)\). No restriction is needed on how the
+\textbf{other} agents value \(C\).
+
+Indeed \(h\) does not envy any assigned bundle, and deleting the
+singleton leaves nothing. If \(C\) moves to \(j\), all other ordinary
+agents must retain at least their old prices, leaving at most
+\(p(X_j)\le P\) in ordinary price for \(h\). This cannot compensate
+\(h\). If \(C\) stays with \(h\), any nonempty transfer to \(h\)
+violates price conservation, and without such a transfer the ordinary
+allocation is already Pareto optimal.
+
+For example, with \(2s+1\) agents and stocks \((2qs,qs,1)\), take \(s\)
+ordinary agents of ratio \(b_i\le2\) and \(s\) of ratio \(b_i\ge2\), one
+high agent having ratio exactly two. Give each low agent \(2q\) copies
+of \(A\) and each high agent \(q\) of \(B\). The threshold is two, the
+ordinary allocation is envy-free, and the last agent can take \(C\)
+whenever \(c_h>q\max(2,b_h)\). This threshold can be a factor of order
+\(s\) smaller than the value of all ordinary goods to \(h\).
+
+\subsection{4. Arbitrary value of the singleton when ordinary values are
+proportional}\label{arbitrary-value-of-the-singleton-when-ordinary-values-are-proportional}
+
+Suppose all agents agree on the ratio \(b_i=b\), with unrestricted
+\(c_i>0\). Then a complete EFX and Pareto optimal allocation exists for
+every \(m,k,n\). The following proof also allows arbitrarily many
+ordinary types, provided that positive rescaling makes all ordinary
+valuations identical across agents.
+
+Use the common values as scores for ordinary goods and score \(C\) at
+\(c^*=\max_i c_i\). Sort \textbf{all} goods by nonincreasing score.
+Assign each in turn to a bundle of smallest current total score,
+starting with \(n\) empty bundles. For any nonempty finished bundle, its
+last addition was its lowest-score item. The score before that addition
+was at most every final score. Hence the score of every one-item
+remainder from any bundle is at most every final score.
+
+Now assign the bundle containing \(C\) to an agent attaining \(c^*\) and
+match all remaining bundles arbitrarily. Every agent values their own
+bundle exactly at its score, and every agent values every remainder at
+most at its score. This proves EFX. The total normalized utility is
+maximum, proving Pareto optimality.
+
+The same argument permits additional exceptional items with unrelated
+values whenever the score-sorted partition admits a matching of every
+bundle to an agent attaining the maximum normalized value on each of its
+items. In particular with one exceptional item the matching is
+automatic.
+
+\subsection{5. Replacing a block of ordinary goods by the
+singleton}\label{replacing-a-block-of-ordinary-goods-by-the-singleton}
+
+Fix nonnegative integers \(a,b\) with \(a+b>0\). Consider the two-type
+instance with supplies \((m+a,k+b)\). Suppose it has an EFX and Pareto
+optimal allocation with an agent \(h\) holding at least \(a\) items of
+type \(A\) and \(b\) of type \(B\), and suppose
+
+\[
+c_h\ge a+b b_h,\qquad c_j\le a+b b_j\quad(j\ne h).
+\]
+
+Then the original three-type problem has a complete EFX and Pareto
+optimal allocation. In particular this gives an unconditional family
+with \textbf{arbitrary} relative values for \(A,B\). If all agents value
+\(C\) exactly as \(a\ge1\) copies of \(A\), it suffices to have
+\(m+a>n(a-1)\), regardless of \(k\) or the \(b_i\). Indeed some bundle
+in every two-type solution must contain at least \(a\) copies. One can
+exchange the roles of the types as well.
+
+\textbf{Proof.} Replace the indicated subbundle at \(h\) by \(C\). The
+owner's value only increases. Other agents see no increase in deletion
+values from this bundle. Deleting any ordinary item was already a
+possible deletion. Deleting \(C\) now is equivalent to deleting the
+entire indicated subbundle before, which is dominated by deleting a
+single one of its items.
+
+If there were a Pareto improvement, expand \(C\) back into the indicated
+subbundle at its new holder. If the holder did not change, every change
+in utility stays the same as in the purported improvement. If the holder
+changed, the former holder loses a weakly less valuable item in the
+expanded comparison, and the new holder gains a weakly more valuable
+one. Every weak and strict improvement transfers to the original
+two-type allocation, which is impossible. \(\square\)
+
+\subsection{6. A whole interval of exceptional
+values}\label{a-whole-interval-of-exceptional-values}
+
+Assume \(b_i\) are positive integers and \(a<c_i<a+1\) for every \(i\),
+with \(a\) a common nonnegative integer. The following two tests use
+different expanded instances.
+
+\begin{itemize}
+\tightlist
+\item
+  Solve the ordinary instance \((m+a,k)\). If an unenvied bundle
+  contains at least \(a\) copies of \(A\), replace \(a\) of those copies
+  by \(C\).
+\item
+  Alternatively solve \((m+a+1,k)\). If a bundle held by an agent who
+  envies nobody contains at least \(a+1\) copies of \(A\), replace
+  \(a+1\) of those copies by \(C\).
+\end{itemize}
+
+Either successful test produces a complete EFX and Pareto optimal
+allocation.
+
+In the first test, the holder gains utility. Removing \(C\) from their
+new bundle leaves a subset of the old bundle. Removing any other item
+reduces the observer's value by at least one, more than the increase
+\(c_i-a\) due to replacement. The old bundle was unenvied. In the second
+test, the holder loses strictly less than one unit. They previously
+covered every deletion from every other nonempty bundle with at least
+one unit of slack by integrality and absence of envy. The other
+observers see no increase in deletion values, by the argument in Section
+5.
+
+For Pareto optimality, suppose \(C\) changes hands in a Pareto
+improvement. Its old holder must gain at least \(a+1\) ordinary units,
+and its new holder can lose at most \(a\) ordinary units. Expanding
+\(C\) again therefore gives a Pareto improvement of the ordinary
+instance. The old holder improves strictly in the first test, and the
+new holder improves strictly in the second. If \(C\) does not change
+hands, all utility changes transfer exactly.
+
+For example, the first test always succeeds when \(a=0\). For \(a\ge1\),
+it also succeeds if \[
+m+a\ge n(a+k\max_i b_i+1).
+\] Indeed the most \(A\)-rich bundle contains at least
+\(a+k\max_i b_i+1\) copies. Every agent must have ordinary value at
+least \(a+k\max_i b_i\) by EFX. Consequently every agent has at least
+\(a\) copies of \(A\), and an unenvied bundle exists by Pareto
+optimality. The conditional two tests also work with much smaller stocks
+when their stated conditions hold.
+
+\clearpage
+
+\section{A singleton and a band of values at the
+cutoff}\label{chapter-7}
+
+Consider \(n\) agents, \(k\) copies of \(A\) with \(1\le k<n\), \(m\)
+copies of \(B\) and a singleton \(C\). Normalize each strictly positive
+additive valuation to \[
+v_i(A)=b_i,\qquad v_i(B)=1,\qquad v_i(C)=c_i.
+\] Assume \(c_i\le1\) for every agent. Let \(a\ge1\) be an integer.
+Assume at least \(k\) agents have \(b_i>a\), and at most \(k\) have
+\(b_i\ge a+1\).
+
+\textbf{Theorem.} A complete EFX and Pareto optimal allocation exists
+under either of the following additional conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(m+ka<2na\).
+\item
+  Every \(b_i<a+1\).
+\end{enumerate}
+
+In the second case the stock of \(B\) is unrestricted. In particular
+this covers \(k\) agents valuing \(A\) in the same open unit interval
+above one, with everyone else valuing it below the upper end of that
+interval. The singleton may be worth more than \(A\) to some agents.
+
+Put \(p=a+1\). Charge price \(p\) for each \(A\) and one for \(B,C\).
+Let \[
+T=\left\lfloor\frac{m+ka}{n}\right\rfloor,\qquad s=m+ka-nT.
+\] Call the \(k\) agents of highest \(b_i\) the selected agents,
+breaking ties as necessary. They have \(b_i>a\). A nonselected agent has
+\(b_i<p\) unless there are more than \(k\) agents with \(b_i\ge p\),
+excluded by hypothesis.
+
+\subsection{Few copies of the repeated
+good}\label{few-copies-of-the-repeated-good}
+
+If \(T<a\), put \(d=n-k\). For \(m<d\) there are at most \(n\) goods. A
+welfare maximizing injection is EFX and Pareto optimal by positivity.
+Otherwise write \(m=dq+r\), \(0\le r<d\). We have \(1\le q<a\). Give the
+selected agents one \(A\) each and the others \(q\) copies of \(B\)
+each, distributing the remaining \(r\) copies and \(C\) singly among the
+latter agents. Everyone has utility at least \(q\), and \(k+r+1\) agents
+strictly exceed it. Apply the \hyperref[chapter-3]{threshold criterion}
+with \(A\) protected, thresholds \(q\) and ordinary bundle size
+parameter \(q+1\). Indeed any \(q\) ordinary goods have value at most
+\(q\). This gives the conclusion.
+
+\subsection{Prices and two useful
+bounds}\label{prices-and-two-useful-bounds}
+
+Now \(T\ge a\). We use an allocation with one \(A\) per selected agent
+and none elsewhere. The total price is \(nT+s+k+1\). If \(s<n-k\), give
+the selected agents price \(T+1\), give \(s+1\) other agents price
+\(T+1\) and the rest price \(T\). Put \(C\) in a nonselected slot of
+price \(T+1\), filling all remaining prices with \(B\). Each agent gets
+utility at least \(T\).
+
+In any weak Pareto improvement everyone must keep at least their price.
+For a nonselected agent this follows from \(b_i<p\), \(c_i\le1\) and own
+value strictly above own price minus one. For a selected agent, one
+\(A\) at a lower price cannot give enough utility, and without \(A\)
+they get at most \(T\). Two or more copies at a lower price are
+impossible in case 1 since \(T<2a\), and in case 2 they only decrease
+utility relative to price. Thus every price is preserved.
+
+All one-item remainders now cost at most \(T\). Nonselected agents cover
+them. Selected agents with \(b_i\le p\) cover them too. For a selected
+observer with \(b_i>p\) we are in case 1, so at most one \(A\) is in any
+remainder and the observer already had value \(T+1-p+b_i\). This covers
+the remainders as well. Hence any weak improvement is EFX. As usual
+choose one maximizing welfare among them to obtain Pareto optimality.
+
+\subsection{When more slots need an additional
+good}\label{when-more-slots-need-an-additional-good}
+
+Suppose \(s\ge n-k\). Write \(K=T+1\) and \(l=s+k+1-n\), so
+\(1\le l\le k\). Use prices \(K+1\) for \(l\) selected agents and \(K\)
+elsewhere. Fill the prices with \(B\) after placing each selected
+agent's \(A\) and the singleton \(C\). The singleton will be placed
+either in a nonselected slot, or in one of the \(l\) high-price slots.
+These placements are feasible since \(K\ge p\).
+
+For each observer put \[
+d_i=p-b_i,\qquad e_i=1-c_i.
+\] Thus the utility of a bundle of price \(P\) with \(x\) copies of
+\(A\) and \(y\) of \(C\) is \(P-d_i x-e_i y\). We have \(d_i<1\) on
+selected agents, \(d_i>0\) on nonselected agents and \(0\le e_i<1\)
+everywhere.
+
+Every selected agent gets at least \(K-d_i\). After a deletion from a
+high-price slot the remainder has value at most \(K-d_i\) if it contains
+\(A\), and at most \(K+1-p\le K-1\) otherwise. Remainders from low-price
+slots have price at most \(K-1\) and at most one \(A\). Thus all
+selected agents' comparisons hold. Nonselected agents at utility \(K\)
+also cover every deletion. A nonselected singleton recipient at
+\(K-e_i\) covers them whenever \(e_i\le d_i\). These observations prove
+EFX for the initial assignments below.
+
+\subsubsection{Case 1. The supply is
+bounded}\label{case-1.-the-supply-is-bounded}
+
+Suppose \(T<2a\). Put \(C\) on any selected high-price slot, with holder
+\(h\). In a weak improvement every agent other than \(h\) must retain at
+least their price. The argument above applies since even
+\(K+1\le2a+1<2p\). Agent \(h\) can release at most one unit of price,
+and only by giving up both \(A\) and \(C\). Indeed their utility exceeds
+\(K-1\), and losing a price unit while retaining either exceptional item
+cannot be compensated by saving a discount strictly below one.
+
+If no unit is released, nobody can hold two copies of \(A\) and no
+nonselected agent can accept even one while retaining utility \(K\).
+Each selected agent keeps one. If a unit is released, some nonselected
+agent must gain a price unit and take an \(A\), unless one selected
+agent now takes two. In the latter case the gaining agent had price
+\(K+1\) and now pays \(2p\), so both their items are \(A\). No
+nonselected agent acquires \(A\) in this case. All selected agents other
+than \(h\) retain at least one \(A\), since only one unit was released
+and nonselected acquisitions require a gain.
+
+Consequently any slot costing \(K+1\) has one \(A\), and the only
+possible still dearer slot is \(2A\). Deleting one of these two leaves a
+singleton \(A\), covered by all selected observers since \(K\ge p\), and
+by the others since \(b_i<p\). At lower prices the same deletion bounds
+as before apply. Every weak improvement is EFX, proving the result.
+
+\subsubsection{Case 2. There is no agent at or above the price of
+A}\label{case-2.-there-is-no-agent-at-or-above-the-price-of-a}
+
+Here \(d_i>0\) everywhere. First suppose some \(e_j<d_j\). We may take
+such a \(j\) outside the selected set, choosing a new set of \(k\) with
+\(d_i<1\) if necessary. Indeed if there are exactly \(k\) eligible
+agents then every noneligible agent satisfies \(e_j<d_j\). Put \(C\) at
+\(j\). Everyone has utility strictly above their price minus one, so
+prices are fixed under improvement. A pure \(B\) holder at full price
+can accept no \(A\). The singleton recipient cannot take one either,
+since \(d_j>e_j\). No selected agent can take two \(A\) at fixed price,
+so each keeps one. Moving \(C\) from \(j\) is possible only to an
+observer with \(e_i=0\). If this would strictly improve \(j\), the
+initial allocation need not be Pareto optimal, but all high-price slots
+still have one \(A\), and all the deletion bounds persist. This proves
+the claim in this subcase.
+
+If \(e_i\ge d_i\) for everyone with equality somewhere, put \(C\) at
+such a tie outside the selected set. This is possible since then every
+agent has \(d_i<1\). Prices are again fixed. The tie holder can take one
+\(A\) in exchange for \(C\) but cannot take two. No selected agent can
+take two either. A selected agent replacing \(A\) with \(C\) must be
+indifferent. A strict improvement is impossible.
+
+Finally let \(e_i>d_i\) for all \(i\). Make an agent \(h\) minimizing
+\(d_i+e_i\) the holder of a high-price slot containing \(A\) and \(C\).
+All agents have \(0<d_i<1\), so we may select any \(k\) that include
+\(h\).
+
+Every other agent must keep at least their price. At fixed prices nobody
+else can take \(C\), since \(e_i>d_i\) and other agents bear at most one
+\(A\) discount. Thus \(h\) keeps \(C\), cannot take two copies of \(A\)
+as well, and each other selected agent must keep their \(A\). No strict
+gain is possible.
+
+As in case 1 the only remaining possibility is that \(h\) releases one
+price unit and gives up both exceptional items. One other agent \(j\)
+gains that unit. The fixed-price agents cannot take \(C\) or more copies
+of \(A\) than before. Thus \(j\) must take \(C\) and at least one
+additional \(A\). Weak improvement requires \[
+1\le d_h+e_h\le d_j+e_j\le1.
+\] All inequalities are equalities. Agent \(j\) can take only one
+additional \(A\), all other counts are then forced, and no gain is
+strict. This proves the theorem.
+
+\subsection{Several copies per agent}\label{several-copies-per-agent}
+
+The price argument also allows the number of copies of \(A\) to exceed
+the population. In the following separate theorem take any \(k,m\) and
+use the same normalized values \(b_i,c_i\) with \(c_i\le1\). Choose any
+integer \(p\ge2\) and set \[
+K=\lfloor(kp+m+1)/n\rfloor,\quad l=kp+m+1-nK,\quad q=\lfloor K/p\rfloor.
+\] Assume \(K\ge p\). Make two groups \(H=\{i:b_i\ge p\}\) and
+\(L=\{i:b_i<p\}\). Assume \(c_i<1\) for \(i\in H\). Choose an integer
+\(w\) between zero and \(\min(l,|H|)\), with \(w=0\) unless \(p\)
+divides \(K+1\). Set \[
+r=k-q|H|-w.
+\]
+
+\textbf{Theorem.} A complete EFX and Pareto optimal allocation exists if
+\[
+0\le r<|L|,\qquad r\le |\{i\in L:b_i>p-1\}|.
+\]
+
+For example, take \(n=6\), \(p=3\), two agents with \(b_i\ge3\) and
+\(c_i<1\), three with \(2<b_i<3\), and one with \(0<b_i<3\). For every
+\(q\ge1\) the result applies to \(k=2q+3\), \(m=12q-8\), since \(K=3q\),
+\(l=2\), \(w=0\). Both repeated supplies can grow without bound in a
+fixed population with arbitrarily large ratios between individual
+values.
+
+\textbf{Proof.} Give \(q\) copies of \(A\) to each agent of \(H\),
+except that \(w\) of them get \(q+1\) and price \(K+1\). Give the other
+\(r\) copies singly to selected members of \(L\) with \(0<d_i=p-b_i<1\).
+There are \(l-w\) high-price slots remaining, costing \(K+1\) each. The
+rest cost \(K\). Write \(e_i=1-c_i\). As before use \(B\) to fill all
+assigned prices.
+
+Every member of \(H\) with at least \(q\) copies of \(A\), price at
+least \(K\) and no \(C\) attains at least \[
+K+q(b_i-p).
+\] This bounds the value of every possible bundle of price at most \(K\)
+to that agent. Furthermore they cannot lose price in a weak improvement.
+This follows by the same bound at price \(K-1\) for those of price
+\(K\), and by the strict excess of at least one over the displayed bound
+for those of price \(K+1\).
+
+If \(l-w>r\), give the remaining high prices first to all \(r\) selected
+agents and one nonselected member of \(L\), who gets \(C\). Assign any
+outstanding high prices arbitrarily among the remaining agents. Every
+member of \(L\) attains at least \(K\) and strictly exceeds their price
+minus one. Thus every price is fixed under improvement. Any remainder
+has price at most \(K\), proving EFX throughout.
+
+If \(l-w=0\), put \(C\) with a nonselected agent in \(L\) at price
+\(K\). Again every price is fixed. Remainders from price-\(K\) slots
+cost at most \(K-1\). The only other slots, if any, belong to the \(w\)
+agents whose price \(K+1\) is exactly \((q+1)p\). They must keep all
+\(q+1\) copies of \(A\) if \(b_i>p\). Even if \(b_i=p\), they can
+release none. Indeed nobody in \(H\) can take any additional \(A\) at
+fixed prices. No selected agent can take two and the singleton recipient
+might take several but only by giving up \(C\). To avoid that issue in
+this case, choose the nonselected singleton recipient as follows. If any
+\(e_i\le d_i\) in \(L\), choose one with strict inequality if possible,
+otherwise a tie. As in case 2 above this is compatible with selecting
+\(r\) other eligible agents. The recipient then cannot take two, and can
+take one only at a tie, when nobody else in \(L\) can accept \(C\) for a
+strict gain. If no such agent exists, nobody else can take \(C\) instead
+of their single \(A\). At fixed prices nobody in \(H\) can take \(C\),
+since each is already at the maximum possible value at their price and
+\(c_i<1\). Thus there is no capacity to absorb a released \(A\). Every
+deletion from the \(w\) slots costs at most \(K+1-p\le K-1\), as needed.
+
+Finally let \(1\le l-w\le r\). Give all these remaining high prices to
+selected agents. Use the three choices of singleton recipient in case 2
+above within \(L\), with \(r\) in place of \(k\). The deletion argument
+there applies to all slots in \(L\). The \(w\) exceptional slots in
+\(H\) cost only \(K+1-p\) after deletion and the other slots in \(H\)
+cost at most \(K-1\) after deletion. The following details ensure that
+the efficiency argument persists.
+
+\begin{itemize}
+\tightlist
+\item
+  At fixed prices every agent in \(H\) is at capacity for \(A\) and
+  already maximizes value, so cannot absorb \(C\) or more \(A\). The
+  fixed-price arguments of case 2 show that \(L\) cannot absorb any
+  additional \(A\) either. Thus all \(A\) counts in \(H\) are unchanged
+  and the same conclusions about efficiency and deletions follow.
+\item
+  A price release can occur only in the last subcase, with \(e_i>d_i\)
+  throughout \(L\). The releasing holder gives up both \(A\) and \(C\).
+  Only one agent gains a price unit, and must take \(C\) as well as an
+  extra \(A\), because nobody at a fixed price can take either extra
+  item. This is impossible in \(H\). An agent at capacity with price
+  \(P\) needs price at least \(P+1\) for the next \(A\) alone. The
+  gaining agent thus belongs to \(L\), and the equality chain from case
+  2 applies unchanged.
+\end{itemize}
+
+This proves the second theorem. \(\square\)
+
+\subsection{Finite audit}\label{finite-audit}
+
+Run \texttt{python3\ -IS\ band.py}. The checker implements the
+constructions for \(T\ge a\) in the first theorem and all branches in
+the second. It tests 11,019 constructions, enumerating 14,945 weak
+improvements including each original allocation. It checks every
+deletion on the original allocations and on every strict Pareto
+improvement. The distinction matters. In the tie subcase there can be
+other assignments with exactly the same utility vector that violate EFX,
+even though no strict Pareto improvement exists.
+
+For example, take rows \((22,4,2),(14,4,2),(13,4,1)\), stocks
+\((2,10,1)\) and \(p=4\) after normalization. The construction
+\((A+2B,A+3B,5B+C)\) gives utilities \((30,26,21)\), as does
+\((A+2B,6B+C,A+2B)\). In the second assignment the last agent sees
+\(6B\) after deleting \(C\), worth \(24>21\).
+
+\clearpage
+
+\section{EFX and fractional Pareto optimality when all supplies
+grow}\label{chapter-8}
+
+\textbf{Theorem.} Fix any strictly positive real additive valuation
+matrix on finitely many agents and types. There exists \(K\) such that
+if every type has at least \(K\) copies, there is a complete EFX
+allocation that is Pareto optimal even against fractional reallocations.
+The stocks can grow at unrelated rates.
+
+In fact, one additional good of a separate fixed type may be present. In
+particular for the three-type question this covers \((a,b,1)\) for all
+sufficiently large \(a,b\) with fixed valuations. No genericity or
+rationality is assumed. The proof gives existence of a profile-dependent
+threshold, without a numerical bound.
+
+The distinction from EFX alone is important. For context on abundant
+goods, see \href{https://hexagonmath.org/pdf/2612.00534v1}{Peng},
+including the analysis of sequences of inventories in Section 4. We need
+an allocation on which positive welfare weights support every assigned
+good. We first construct such weights which work along an entire
+subsequence and then separate the comparisons that could obstruct
+rounding.
+
+\subsection{A fixed set of prices}\label{a-fixed-set-of-prices}
+
+Suppose there were counterexamples with every ordinary stock tending to
+infinity. Pass to a subsequence so that the additional good is either
+always present or always absent. In the fractional problem with each
+inventory \(m\) choose a maximizer of the sum of logarithms of
+utilities. It exists with positive utilities \(u_i^m\) since the equal
+split is feasible, the feasible set is compact and a zero utility sends
+the objective to minus infinity.
+
+Every type \(g\) assigned positively to \(i\) maximizes \(v_i(g)/u_i^m\)
+over agents. Otherwise transferring a small fraction would increase the
+objective by the directional derivative. Thus at prices
+\(p_g^m=\max_i v_i(g)/u_i^m\) the assigned bundles all cost one, and
+each agent is envy-free. These prices and utility weights may be
+rescaled by a common factor. Scale to make the largest price one.
+
+Write \(\beta_i^m\) for the rescaled weights on utilities. With
+\(v_{\min},v_{\max}\) the extreme positive entries, we have \[
+v_{\min}/v_{\max}^2\le\beta_i^m\le1/v_{\min}.
+\] Indeed some weight is at least \(1/v_{\max}\), so every rescaled
+price is at least \(v_{\min}/v_{\max}\). Each agent holds goods
+positively, giving the lower bound. The upper bound follows directly
+from the maximum price.
+
+Pass to a subsequence so that the weights converge and the set of
+positive assignment entries is constant. Write \[
+w_i=\lim_m\beta_i^m v_i,\qquad p_g=\max_i w_i(g),\qquad T_i=\{g:w_i(g)=p_g\}.
+\] These are now fixed. Each \(w_i\) is a \textbf{positive} multiple of
+the corresponding valuation. Each original positive entry uses a type in
+\(T_i\).
+
+Pass to a further subsequence so that each fractional entry is bounded
+or tends to infinity. Every agent has a divergent entry by envy-freeness
+and positivity, and every ordinary type has one by the stock assumption.
+Set all bounded entries to zero and move their contents, for each
+ordinary type, to one of its divergent entries. Omit the optional
+additional good until the end. Write \(X_i^m\) for the resulting
+ordinary bundles and \(S_i\) for their supports. Each \(S_i\) is
+nonempty and contained in \(T_i\). Define \[
+E_{ij}^m=w_i(X_i^m)-w_i(X_j^m).
+\] All \(E_{ij}^m\) are bounded below since before the moves there was
+exact envy-freeness and we moved bounded amounts. Moreover \[
+S_j\not\subseteq T_i\quad\Longrightarrow\quad E_{ij}^m\longrightarrow+\infty . \tag{1}
+\] Before the moves the gap measured with \(\beta_i^m v_i\) was a sum
+over \(j\)'s goods of the nonnegative slacks \(p_g^m-\beta_i^m v_i(g)\)
+times quantities, by equal spending. A divergent entry with strictly
+positive limiting slack forces divergence. Changing to \(w_i\)
+multiplies the comparison by a factor tending to one. The bounded moves
+preserve divergence.
+
+\subsection{Making the remaining comparisons
+symmetric}\label{making-the-remaining-comparisons-symmetric}
+
+Consider all subsequences and all ordinary fractional allocations on
+them at the fixed weights satisfying the properties just established.
+Namely, they clear the ordinary markets, have constant nonempty supports
+\(S_i\subseteq T_i\) with every positive entry divergent, the gaps are
+bounded below and (1) holds. Pass to subsequences so every gap is either
+bounded or tends to positive infinity. Maximize the number of divergent
+ordered gaps and then the number of positive entries. Such a choice
+exists because both numbers are integers in fixed finite ranges and we
+exhibited a starting sequence.
+
+Draw an arc \(i\to j\) for every bounded gap between distinct agents. On
+each arc \(S_j\subseteq T_i\). We claim that no arc joins distinct
+strongly connected components.
+
+Suppose there is such an arc. For each arc take the vector \(e_i-e_j\)
+in agent space. Let \(d\) be the vector of least Euclidean norm in the
+convex hull of these vectors for \textbf{intercomponent} arcs after
+orthogonal projection onto the subspace constant on each component. It
+is nonzero. A vector constant on components and strictly decreasing
+along the acyclic component graph has positive inner product with all
+these projected vectors. By the first variation toward each such vector,
+\[
+d_i-d_j\ge\|d\|^2>0\quad\text{on intercomponent arcs}.
+\] We can express \(d\) as a nonnegative linear combination of the
+original arc vectors. Indeed use the convex coefficients before
+projection. The correction has sum zero on every component. Within a
+strongly connected component every difference \(e_a-e_b\) is a sum of
+arc vectors along a directed path, so every zero-sum correction is
+available.
+
+Choose \(R_m\to\infty\) so slowly that it is little-oh of every
+divergent entry and every divergent gap, for example the square root of
+the least of these quantities. For each coefficient \(f_{ij}\) transfer
+goods of price \(R_m f_{ij}\) from \(j\) to \(i\), using any fixed type
+in \(S_j\). This fractionally transfers an amount \(R_m f_{ij}/p_g\) of
+that type. All transfers are feasible simultaneously for large \(m\),
+and all transferred goods are maximizers for the new owners. Old
+positive entries and old divergent gaps remain divergent. Each new
+nonzero entry is divergent as well.
+
+Agent \(i\)'s own price changes by \(R_m d_i\). On every old arc
+\(i\to j\), the old value \(w_i(X_j^m)\) was exactly its price. Its new
+value is at most the new price. Thus the gap increases by at least
+\(R_m(d_i-d_j)\), nonnegative on every arc and divergent on
+intercomponent arcs. If any new support at \(j\) lies outside \(T_i\),
+the new price minus \(w_i\) on that bundle diverges too, proving (1) for
+the new sequence. This contradicts maximality of the divergent gap
+count.
+
+Every remaining arc therefore lies on a directed cycle. If
+\(g\in S_j\setminus S_i\) on such an arc, make the same transfers with
+coefficient one on that cycle and zero elsewhere, using \(g\) on this
+arc. Net price changes are zero. The same argument preserves all
+divergent gaps and (1), and the number of positive entries increases, a
+contradiction. Hence supports are nested on each arc and identical
+throughout each component. Within a component, prices of all bundles
+differ by bounded amounts, because the two-way gaps are differences of
+prices and are bounded below. Between components every ordered
+comparison has a divergent positive gap.
+
+\subsection{Rounding and the additional
+item}\label{rounding-and-the-additional-item}
+
+For each ordinary type round the positive entries to floors and
+distribute the remaining units among those entries, at most one each.
+The stock is integral and all changes are bounded. Pool the resulting
+items within each component. Every member values every item of that pool
+at its price in the \(w_i\) units. If the optional additional item
+exists, choose any agent attaining its price and put it in that agent's
+component pool.
+
+Within each component sort all items by nonincreasing price, breaking
+ties by type, and place each in a currently least expensive bundle. For
+the common price this is EFX. Removing the last good added to any bundle
+restores a previous minimum, and every other deletion leaves at most
+that much. If the additional good is present, give the bundle containing
+it to the chosen agent by permuting the final bundles. All agents attain
+their own prices and value every other bundle at most at its price. Thus
+internal EFX and the welfare support survive.
+
+For clarity, this procedure preserves divergent cross-component gaps. At
+all times the spread of bundle prices in the greedy procedure is at most
+the highest item price \(P\). During the consecutive block of type
+\(g\), the price spread before and after the block is at most \(P\).
+Hence the number of copies of \(g\) given to any two members differs by
+at most \(2P/p_g\). Each bundle therefore differs by only a bounded
+amount in each coordinate from the old component average, including the
+bounded rounding changes and optional item. For an observer \(i\), their
+old own value differs only boundedly from the value of their own
+component average. The average of the old bundles of another component
+was worse by a divergent amount. Thus all cross-component comparisons
+are envy-free for large \(m\).
+
+Finally each item goes to a maximizer of the positively rescaled values
+\(w_i(g)\). Hence the allocation maximizes a strictly positively
+weighted sum of utilities even over fractional allocations. This proves
+fractional Pareto optimality, contradicting the counterexample sequence.
+\(\square\)
+
+\clearpage
+
+\section{Zero values, an effective threshold and sharpness for
+fractional efficiency}\label{chapter-9}
+
+The \hyperref[chapter-8]{abundant goods proof} extends to \textbf{all
+nonnegative additive valuations}. For any fixed valuation matrix, the
+proof allows one additional item when all ordinary stocks are
+sufficiently large. It gives fractional Pareto optimality together with
+EFX including zero-value deletions. The threshold is computable for real
+algebraic data. This note also gives a finite linear test for individual
+inventories.
+
+\subsection{Separating different utility
+scales}\label{separating-different-utility-scales}
+
+First set aside globally worthless goods. They can all be added at the
+end to one unenvied bundle. Such a bundle exists because the strict envy
+graph of a Pareto optimal allocation is acyclic. Removing a worthless
+item there leaves the previous unenvied value, and all other comparisons
+are unchanged. If all goods are worthless the conclusion is immediate.
+
+An agent who values none of the present goods receives nothing. If some
+remaining agent values only the optional item, give it to one such agent
+and give the others of this kind nothing. Apply the theorem without the
+optional item to the remaining agents and ordinary goods. No observer
+can object to a deletion from a singleton, and the removed agents see
+all ordinary goods as worthless. The singleton owner needs the whole
+singleton to maintain utility even under fractional improvements. The
+allocation also admits a positive welfare certificate by choosing the
+recipient's weight sufficiently large. Thus it suffices to handle the
+case where every remaining agent values some growing ordinary type
+positively.
+
+Take fractional logarithmic optima as before, with utilities \(u_i^m\).
+They are feasible with positive utilities by equal splitting, and
+\(u_i^m\to\infty\) for every \(i\) by envy-freeness. Pass to a
+subsequence so that the positive assignment entries are fixed and every
+ratio \(u_i^m/u_j^m\) has a limit in \([0,\infty]\). Group agents with
+ratios converging to finite positive numbers into classes, ordered from
+smaller utilities to larger. Every type goes to just one class, since
+positive recipients for that type have a utility ratio equal to the
+fixed ratio of their positive valuations. Furthermore a smaller class
+values all goods assigned to a larger one at zero. Otherwise the smaller
+agent's marginal value divided by utility would eventually exceed that
+of the assigned recipient.
+
+In each class restrict to the agents and goods of that class. There are
+fixed positive limiting weights after multiplying \(1/u_i^m\) by the
+utility of any reference member of the class. Every price in the class
+has a positive limit because every type has a positive recipient. Thus
+all the properties used after the normalization step in the abundant
+goods proof hold. Each agent has some divergent entry after passing to a
+subsequence, by divergent utility. All assigned goods have positive
+value to their recipients. The two gap arguments and greedy rounding
+only use positivity of prices and weights, together with nonnegativity
+of the other values. Apply them within each class, using the optional
+item in the one class where it was assigned if present.
+
+To make this restriction precise, the sequences of modified bundles used
+in the gap argument may be required to differ from the original bundles
+in every coordinate by little-oh of the reference utility of their
+class. Erasing bounded entries satisfies this. Every divergent original
+entry is at most a constant times that utility because its owner values
+it positively. The slowly growing transfers preserve the requirement.
+Pooling preserves it for \textbf{own utility}, since the members of a
+pool value its items at their common prices after scaling and the old
+price differences are bounded. The number of items at any member stays
+at most a constant times that class's reference utility.
+
+Consequently larger classes strictly prefer their own bundles to those
+in smaller classes for large \(m\). In the reverse direction, all
+outside values in question are zero. Finally the class weights can be
+rescaled to make one global supporting system. Start with the largest
+class, then give each successive smaller class a multiplier large enough
+to beat all existing weighted valuations on its goods. This does not
+affect the earlier supports because smaller classes value those goods at
+zero. This proves the nonnegative extension.
+
+\subsection{A finite linear test}\label{a-finite-linear-test}
+
+Apply the preliminary removals above. Let \(t\) be the number of
+ordinary types, \(V\) the largest value and \(v\) the \textbf{smallest
+positive} value among the remaining entries. Use \[
+B=2V\left(t(1+2V/v)+1\right)+1 .
+\] Enumerate partitions into groups \(G\) with nonempty ordinary support
+sets \(S_G\) and a recipient \(r\) for the optional item if present. For
+each pattern perform the following two linear tests.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find positive weights \(\beta_i\) and positive prices \(p_g\) with
+  \(p_g\ge\beta_i v_i(g)\) everywhere. Require equality on every pair
+  \(i\in G,g\in S_G\) and at the optional item for its designated
+  recipient. Positivity can be imposed by lower bounds one, by common
+  scaling.
+\item
+  Find nonnegative ordinary quantities \(y_{Gg}\) per member of each
+  group, zero off \(S_G\), with \(\sum_G |G|y_{Gg}=k_g\) for each stock
+  \(k_g\). For \(i\in G\) and every different group \(H\) require \[
+  v_i(y_G)-v_i(y_H)\ge B .
+  \]
+\end{enumerate}
+
+Any successful pair of tests suffices. Round the \textbf{group totals}
+down and distribute the remaining units of each type to groups with
+positive fractional remainders, at most one unit per such group. Pool
+and assign by the descending price rule, putting the optional bundle
+with its designated recipient. Within each group, the largest ordinary
+price divided by the smallest is at most \(V/v\). For the group
+receiving the extra item, the same ratio bound includes its price by
+considering the designated recipient. Thus each person's ordinary
+quantities differ from the tested vector by at most \(1+2V/v\) per
+coordinate by the greedy block estimate. The two errors and the extra
+item are covered by \(B\). Between groups there is no envy. Internal EFX
+and fractional Pareto optimality follow as before.
+
+These tests cover every sufficiently large \textbf{real} ordinary stock
+vector before rounding. Otherwise run the fractional sequence argument
+on uncovered real vectors, with minimum coordinate tending to infinity.
+Within each scale class use the components at the end of the gap
+argument as the groups, and take their fractional averages before
+rounding. These pass all the required comparisons eventually within the
+scale class. The supports admit global prices as shown above. Across
+scale classes, the comparisons from a larger to a smaller class diverge,
+and the reverse comparisons also diverge because the observer's own
+value diverges while the target value is zero. This contradicts
+noncoverage.
+
+Consequently a threshold can be computed using linear inequalities only.
+For each supporting pattern passing test 1, project the inequalities in
+test 2 onto the stock coordinates, for example by Fourier--Motzkin
+elimination. Form the complement of the union and test whether it
+contains a point with all coordinates at least \(K\), using strict
+inequalities for the negations where needed. Increase the positive
+integer \(K\) until it does not. This terminates by real coverage and
+uses only exact comparisons and arithmetic for real algebraic inputs. It
+computes a sufficient threshold. It need not be the least threshold for
+actual allocation existence.
+
+\subsection{Two extra copies can preclude fractional
+efficiency}\label{two-extra-copies-can-preclude-fractional-efficiency}
+
+The additional-item clause is sharp for this stronger notion of
+efficiency, even with two agents. Take \(2m\) ordinary items each worth
+one to both agents and two additional copies worth \(2/5\) each to the
+first agent and \(3/10\) each to the second. For \(m\ge2\) EFX forces
+each agent to have an ordinary item. Fractional Pareto optimality then
+forces both extra copies to the first agent, since the first can pay
+\(7/20\) of an ordinary item for one copy at the second, strictly
+benefiting both.
+
+If the first agent receives at least \(m\) ordinary items the second
+objects after deleting one extra copy. If the first gets at most
+\(m-1\), their utility is below \(m\) while a deletion from the second
+leaves at least \(m\). The ordinary stock may be split into two named
+types with identical values and arbitrarily many copies of each. This
+argument concerns fractional efficiency only. In the discrete problem,
+giving each agent \(m\) ordinary items and one extra copy is EFX and
+Pareto optimal. No agent can lose even one ordinary item in a weak
+improvement, and the extra copies must then stay split.
+
+\clearpage
+
+\section{Two growing supplies and a third of arbitrary
+size}\label{chapter-10}
+
+\textbf{Theorem.} Fix any positive real additive valuation matrix on
+finitely many agents and three types \(A,B,C\). There is an integer
+\(K\) depending only on the matrix such that a complete EFX and Pareto
+optimal allocation exists whenever \textbf{at least two} of the stocks
+are at least \(K\). There is no restriction on the third stock.
+
+Equivalently, if counterexamples exist for a fixed matrix, their
+second-largest stock is bounded. Fractional Pareto optimality can fail
+in this regime, as shown by \hyperref[chapter-9]{the two-extra-copy
+example}. We give a proof with ordinary Pareto optimality. The bound is
+existential and need not be uniform in the valuations.
+
+\subsection{Reduction}\label{reduction}
+
+Suppose otherwise. There is a sequence of counterexamples on which,
+after taking a subsequence and permuting the names, the stocks \(m,k\)
+of \(A,B\) both tend to infinity. By the \hyperref[chapter-8]{abundant
+goods theorem} we may assume that the stock of \(C\) is bounded. Pass to
+a subsequence on which this stock is fixed at \(s\) and \(m/(m+k)\)
+converges to \(\theta\in[0,1]\).
+
+Write \(n\) for the population and \(b_i=v_i(B)/v_i(A)\). We first
+choose a \textbf{fixed} price ratio \(\beta\) equal to some \(b_i\),
+with prices \(1,\beta\) for \(A,B\). Write \[
+L=\{i:b_i<\beta\},\qquad T=\{i:b_i=\beta\},\qquad H=\{i:b_i>\beta\},
+\] with sizes \(l,u,h\) respectively. In particular \(u>0\). Scale each
+valuation independently so the values on \(A,B\) are \[
+(1,b_i)\text{ in }L,\qquad (1,\beta)\text{ in }T,\qquad (\beta/b_i,\beta)\text{ in }H.
+\] Write \(c_i\) for the resulting value of \(C\), and \(c=\max_i c_i\).
+The price of \(C\) will be \(c\). All values are bounded above by
+prices.
+
+Our starting point will be fractional allocations of just the ordinary
+goods \(A,B\), identical within each group. The following three
+requirements are important.
+
+\begin{itemize}
+\tightlist
+\item
+  Members of \(L\) receive only \(A\) and members of \(H\) only \(B\).
+  Each receives a divergent quantity whenever the respective group is
+  nonempty.
+\item
+  Each member of \(T\) receives divergent quantities of \textbf{both}
+  ordinary goods.
+\item
+  For every observer the difference between the value of their assigned
+  bundle and that of each bundle in a different group tends to positive
+  infinity.
+\end{itemize}
+
+Consequently any bounded change in each ordinary count per person and
+any distribution of the \(s\) additional goods preserve absence of envy
+across groups for all sufficiently late terms.
+
+\subsection{Choosing the pivot and separating the
+groups}\label{choosing-the-pivot-and-separating-the-groups}
+
+For \(p>0\) put \[
+f(p)=\frac{n\theta}{\theta+p(1-\theta)} .
+\] There are two possibilities. First there may be a bid \(\beta\) with
+\(l\le f(\beta)\le l+u\). Otherwise \(0<\theta<1\) and there are two
+consecutive distinct bids \(\beta<\gamma\) and a number \(p_0\) strictly
+between them such that \(f(p_0)=l+u\), counting all agents with bids at
+most \(\beta\). Indeed \(f\) is continuous and nonincreasing while the
+number of bids passed increases in jumps. More explicitly take the first
+bid where \(f\) is at most the cumulative count. If \(f\) there is less
+than the preceding count the intermediate value theorem applies on the
+preceding gap. For \(\theta=0,1\) the first possibility holds at the
+least or greatest bid respectively.
+
+\textbf{A bid satisfying the inequalities.} Put \[
+x=(m+\beta k)/n,\qquad a=m-lx,\qquad b=\beta k-hx .
+\] We have \(a+b=ux\), and the limits of \(a/x,b/x\) are both
+nonnegative. They describe the ordinary prices left for \(T\) after
+allocating price \(x\) to each pure agent.
+
+If both limits are positive, give each pure agent price \(x-\sqrt x\) in
+its own ordinary type, and distribute the remaining ordinary goods
+equally in \(T\). When there are pure agents their price is below that
+of a member of \(T\) by a divergent amount. Every pure observer
+discounts a positive linear quantity of the other type in any opposing
+group. This dominates the \(O(\sqrt x)\) price differences, proving the
+requirements. If all agents lie in \(T\), equal division alone suffices.
+
+Suppose \(a=o(x)\). The sign of \(a\) may change along the sequence. If
+\(l>0\), set \[
+W=\sqrt{x(1+|a|)},\qquad z=x-W,
+\] and give each member of \(L\) price \(z\) in \(A\). If \(l=0\) put
+\(z=x\). The remaining quantity of \(A\) is \(a'=m-lz\). It tends to
+infinity and is \(o(x)\), since \(W\) dominates \(|a|\) when \(l>0\),
+and \(m\) itself diverges when \(l=0\). Define \[
+y=\frac{nx-lz}{u+h},\qquad r=\sqrt{a'}.
+\] Give each member of \(H\) price \(y-r\) in \(B\) and share all
+remaining goods equally in \(T\). Each tie agent gets \(a'/u\) copies of
+\(A\) and total price \(y+hr/u\), so its quantity of \(B\) is asymptotic
+to \(x/\beta\).
+
+The tie agents now cover every pure group by a divergent price margin
+whenever that group is present. Every comparison by a pure observer
+against the other pure group, or by \(L\) against \(T\), has a positive
+linear discount and only \(o(x)\) price difference. For \(i\in H\)
+against \(T\), the discount is \((1-\beta/b_i)a'/u\), which dominates
+the price difference \((1+h/u)r\). This proves all requirements even if
+the inventories approach the limiting split from its unfavorable side.
+If \(b=o(x)\), use the same argument with the roles of the ordinary
+types interchanged, pricing in units of \(B\). Rescaling back multiplies
+price margins by a fixed positive number.
+
+\textbf{An interior crossing between bids.} Choose the lower endpoint
+\(\beta\) in the second possibility above. Put \(N=l+u\) and \(x=m/N\).
+We have \(h>0\) and \(k/h\sim x/p_0\). Take \(W=\sqrt x\) copies of
+\(B\) for \(T\) in total, distributing the rest equally in \(H\). Put \[
+y=(m+\beta W)/N,\qquad r=\sqrt W .
+\] Give every member of \(L\) exactly \(y-r\) copies of \(A\) and share
+the remaining \(A\) and reserved \(B\) equally in \(T\). The latter
+agents have price \(y+lr/u\). Their advantage over \(L\) is divergent if
+\(L\) is present, and for \(i\in L\) the discount \((\beta-b_i)W/u\)
+dominates that advantage. In \(L\) and \(T\) the ordinary counts per
+member are \(x+o(x)\) of \(A\) and \(o(x)\) of \(B\). Each member of
+\(H\) gets \(x/p_0+o(x)\) of \(B\). All comparisons between these two
+sides have positive linear margins, since their bid ratios lie strictly
+on opposite sides of \(p_0\). This completes the pivot construction.
+
+\subsection{Rounding away from the tie
+group}\label{rounding-away-from-the-tie-group}
+
+Choose an agent \(w\) with \(c_w=c\). If \(w\) belongs to a pure group,
+give them all \(s\) copies of \(C\). Otherwise reserve these copies for
+the tie group. For every pure group with no additional goods, round its
+common ordinary count to the same integer at every member. For the pure
+group containing \(w\), use a common rounded count \(K_0\) and modify
+only the count at \(w\). In units of this group's ordinary price write
+\(v\) for the price of \(C\). Give \(w\) exactly \[
+K_0-\lceil s v-\min(1,v)\rceil
+\] ordinary items if \(s>0\). If \(s=0\) leave the count unchanged. With
+\(s>0\) the price at \(w\) lies in \((K_0-1,K_0+\min(1,v)]\) in these
+units. Every deletion there leaves at most \(K_0\), and every deletion
+at a peer leaves at most \(K_0-1\). This gives internal EFX because
+every participant attains their price. The ordinary changes are bounded
+and nonnegativity follows eventually.
+
+The tie group takes all remaining ordinary items. Its two per-person
+averages still diverge and differ by bounded amounts from the fractional
+prescription. It remains to split its goods within bounded deviations
+from these averages, preserving internal EFX and the desired efficiency.
+
+\subsection{The tie group}\label{the-tie-group}
+
+Divide all prices and rescaled valuations by the lower ordinary price.
+The two ordinary prices are now \(1\) and \(\rho\ge1\). Every tie agent
+has exactly these values. Denote the two available counts in this group
+by \(M,J\) respectively, and write \(v\) for the rescaled price of
+\(C\). Use \(s'=s\) if \(w\in T\) and \(s'=0\) otherwise. In the case
+\(u=1\) the unique tie agent simply receives all goods of this group.
+
+\textbf{No additional goods here, or \(v\ge1\).} Give the \(s'\)
+additional goods to \(w\) if any, then assign the price-\(\rho\) goods
+as evenly as possible. Distribute the unit goods to minimum-price
+bundles. Before the unit goods the spread in prices is bounded, so the
+diverging unit supply eventually makes it at most one. For example,
+until all bundles reach the old maximum, at most a bounded number of
+additions is needed. Thereafter the spread stays at most one. The unit
+counts differ by bounded amounts as well. This gives internal EFX by
+price, and all owners attain their prices.
+
+In the rest of the proof \(s'>0\), \(0<v<1\) and \(u\ge2\).
+
+\textbf{Nonintegral \(\rho\).} Give all \(s'\) extra goods to \(w\). We
+can arrange integer ordinary counts so that \(w\) has minimum total
+price and all peers have prices at most one higher. This is sufficient
+since the peers hold only ordinary goods. Here are details accounting
+for the fixed totals of both types.
+
+Start by dividing each ordinary stock as evenly as possible, giving each
+member a price differing from the mean by a bounded amount. Suppose
+first that \(\rho\) is irrational. Prescribe target prices with the
+correct sum and every peer exactly \(1/2\) above \(w\). For each peer
+approximate the required change by \(a+b\rho\) with \(a,b\) integers,
+with error less than \(1/(8u)\). The coefficients can be bounded
+independently of the stocks. Indeed there are only finitely many
+required changes for these balanced starts, and
+\(\mathbb Z+\rho\mathbb Z\) is dense. For the latter fact, two of
+sufficiently many fractional parts of multiples of \(\rho\) lie
+arbitrarily close, giving a nonzero group element of arbitrarily small
+absolute value. Its multiples suffice. Apply the opposite count changes
+at \(w\). Each peer's final difference above \(w\) is strictly between
+zero and one. Counts eventually remain nonnegative.
+
+Now let \(\rho=a/b\) in lowest terms with \(b\ge2\). Measure ordinary
+prices in units of \(1/b\). Set \(D=bM+aJ\) and \(e=b s'v\). Seek
+integer ordinary totals \(q\) at \(w\) and \(q_i\) at each peer
+satisfying \[
+q+\lceil e\rceil\le q_i\le q+\lfloor e+b\rfloor,\qquad
+q+\sum_{i\ne w} q_i=D .
+\] The integer interval for each peer has width at least one. As \(q\)
+increases by one, the achievable total intervals shift by \(u\) and each
+has width at least \(u-1\). Thus every integer total is covered, with
+differences between the ordinary totals bounded. Starting from the
+balanced division, realize each peer's bounded integer price correction
+as \(bA+aB\) with bounded signed integers \(A,B\) by Bézout's identity.
+Apply the opposite count changes at \(w\) as before. This gives the
+required prices and bounded deviations.
+
+\textbf{Integral \(\rho\).} For the moment replace the ordinary goods by
+\(D=M+\rho J\) identical coins of value one. Write \(v_i'\) for each tie
+member's value of \(C\) in these units, so \(0<v_i'\le v\) and
+\(v_w'=v\). We give an explicit allocation with the following
+protection. Each agent other than \(w\) receives fewer than \(1/v\)
+copies of \(C\). All agents receive either of two consecutive coin
+counts apart from the possibly smaller count at \(w\).
+
+For \(0\le f\le\lfloor D/u\rfloor\) define \[
+q(f)=\left\lfloor\frac{D-f}{u-1}\right\rfloor,\qquad
+S(f)=\left\lceil\frac{q(f)-f}{v}\right\rceil .
+\] Take the \textbf{smallest nonnegative} \(f\le\lfloor D/u\rfloor\)
+with \(S(f)\le s'\), if such an \(f\) exists. If no such \(f\) exists,
+give \(w\) exactly \(f=\lfloor D/u\rfloor\) coins and all \(s'\) copies
+of \(C\), with \(f+1\) coins at each peer. Indeed in this case
+\(q(f)=f+1\) at the upper endpoint and \(s' v<1\). Every agent covers
+all deletions.
+
+When the smallest feasible \(f\) exists, it is positive for large \(D\).
+Give \(w\) exactly \(f\) coins and balance the others' coins, so each
+has \(q=q(f)\) or \(q+1\). Put \(S_0=S(f)\),
+\(S_1=\lceil(q-f+1)/v\rceil\). First suppose \(s'<S_1\). Give \(S_0\)
+copies of \(C\) to \(w\). Its price is in \([q,q+v)\) and all other
+prices lie in \([q,q+1]\). Insert the remaining \(s'-S_0\) copies of
+\(C\) one at a time into minimum-price bundles. There are fewer than
+\(1/v\) such insertions because \(S_1-S_0\le\lceil1/v\rceil\). In
+particular no peer with \(q+1\) coins ever gets one. At level \(q\),
+every deletion was initially covered in price, and adding to a
+minimum-price slot preserves the property that every deletion costs at
+most the minimum price.
+
+To see EFX with actual values, an agent with \(v_i'=v\) attains the
+price bound. For a tie agent with \(v_i'<v\), measure price in units of
+\(C\) at \(v\) and the observer's utility in their own units of \(C\).
+Every remainder has at most \(q\) coins, because a slot with \(q+1\)
+coins got no extras and \(f\le q\). The observer holds at least \(q\)
+coins, each with a nonnegative premium \(1/v_i'-1/v\) over its price in
+these units. Copies of \(C\) have no premium. Hence price coverage
+implies the required utility coverage.
+
+If \(s'\ge S_1\), minimality gives \(s'<S(f-1)\), so \(q(f-1)=q+1\).
+Give \(w\) just \(f-1\) coins and all \(s'\) copies of \(C\). Every peer
+now has \(q+1\) coins, as the floor increased when one coin was added to
+their total. The price of \(w\) lies in \([q,q+1)\), giving EFX.
+
+In all cases coin counts differ by bounded amounts since \(s'\) is
+fixed. Give each tie agent a nearly equal share of the \(J\) expensive
+items and subtract \(\rho\) coins for each such item from their coin
+allocation. The remaining counts are \(M/u+O(1)\) and eventually
+nonnegative. This substitution preserves ordinary utilities and only
+increases possible deletion amounts, so all physical comparisons hold.
+
+\subsection{Efficiency}\label{efficiency}
+
+Except in the integral case where some copies of \(C\) may go to agents
+valuing them below price, every agent attains the price bound on every
+assigned good. Thus fractional Pareto optimality follows in those cases.
+In the remaining case use the same prices and consider any weak
+improvement by integral goods. Every agent outside \(T\), and every
+agent in \(T\) valuing \(C\) at price, must receive weakly greater price
+and strictly greater price for a strict utility gain.
+
+For any other agent in \(T\), let \(d\) be the change in ordinary price,
+an integer since both physical ordinary prices are integers in these
+units. Let \(j\) be the original number of copies of \(C\) and \(j'\)
+its new number. If \(j'\ge j\), then the price change \(d+v(j'-j)\) is
+at least the utility change. If \(j'<j\) and utility did not fall, then
+\(d\ge1\) by strict positivity. The price change is strictly positive
+because \(j<1/v\). Summing prices excludes a Pareto improvement.
+Together with the cross-group comparison margins this contradicts the
+counterexample sequence, proving the theorem. \(\square\)
+
+\subsection{Exact rounding check}\label{exact-rounding-check}
+
+Run \texttt{python3\ -IS\ two-growing.py} from this directory. It
+exercises the nonintegral rational rounding on 4,000 deterministic tie
+groups, directly checking the two stock totals, additional allocation,
+price guarantees and deletion inequalities. It does not test the
+subsequence argument or the irrational case.
+
+\subsection{A single growing supply and arbitrary integer price
+cutoffs}\label{a-single-growing-supply-and-arbitrary-integer-price-cutoffs}
+
+\textbf{Corollary.} Fix a type of ordinary coin and normalize every
+agent's coin value to one. In addition to \(m\) coins there are \(s\)
+copies of \(C\), and any number of other types \(g\) with stocks
+\(k_g\). Assume for each \(g\) there is an integer price \(P_g\ge1\) and
+an agent \(j(g)\) satisfying \[
+v_{j(g)}(g)\ge P_g,\qquad v_i(g)\le P_g\quad(i\ne j(g)).
+\] Thus the interval from second-highest to highest value of \(g\) need
+only contain a positive integer. No such restriction applies to \(C\).
+All valuations are strictly positive. Write \[
+v=\max_i v_i(C),\qquad H_i=\sum_{g:\, j(g)=i} P_g k_g,\qquad
+D=m+\sum_i H_i .
+\] A complete EFX and Pareto optimal allocation exists if \[
+D/n\ge \max_i H_i+s v+1 .
+\] In particular, for fixed other stocks this gives a sufficient bound
+on the number of coins.
+
+\textbf{Proof.} The case \(n=1\) is immediate. First replace every item
+of type \(g\) by \(P_g\) coins, giving \(D\) coins in total. Apply the
+integral construction in the tie group proof with everyone in that
+group. We verify its finite size requirements. Put \(H=\max_i H_i\).
+
+\begin{itemize}
+\tightlist
+\item
+  When \(s=0\) or \(v\ge1\), give all \(C\) items to a maximizing agent
+  and add the coins to minimum-price slots. The supply suffices to bring
+  all slots up to the initial maximum \(sv\), since this takes at most
+  \((n-1)\lceil sv\rceil\) coins. The final spread is at most one, so
+  even the holder of \(C\) gets at least \(D/n-1-sv\ge H\) coins.
+\item
+  When \(s>0\) and \(0<v<1\), use the formula above with \(u=n\) and
+  \(s'=s\). If no feasible \(f\) exists, every coin count is at least
+  \(\lfloor D/n\rfloor\ge H\). Otherwise \(q(f)-f\le sv\) implies \[
+  f> D/n-\frac{n-1}{n}(sv+1)\ge H.
+  \] Thus \(f\) is positive, as needed, and even a count of \(f-1\) is
+  at least \(H\).
+\end{itemize}
+
+Recreate every \(g\) at \(j(g)\), taking \(P_g\) coins back per copy.
+For any observer the surplus over coin value on these restored items is
+nonnegative in their own slot and nonpositive elsewhere. A deletion of a
+restored item takes away at least one virtual coin in the comparison.
+More explicitly, any remainder in a different slot has value at most
+that of its expanded version, which is covered by the virtual deletion
+inequalities. Own utility only increases. This proves EFX.
+
+For efficiency the price change \(d\) on the ordinary part, including
+all \(g\) items, remains integral. It is at least the utility change on
+that part, since the total premium for any observer over the ordinary
+prices was already maximized in their own bundle. At \(C\) price \(v\),
+the same argument as in the efficiency proof applies. Any observer
+valuing \(C\) below price holds fewer than \(1/v\) copies, so giving up
+one or more requires an ordinary price increase of at least one for a
+weak improvement. This proves Pareto optimality. \(\square\)
+
+When every noncoin type has maximum value at least one, there is a
+separate simple test without any integer cutoff. Give each type to a
+maximizing agent at price equal to the maximum, and fill up cheapest
+slots using the coins. It suffices that the coin supply brings every
+slot to the original largest price. The final spread is then at most
+one, every deletion costs at least one, and owners attain prices. This
+even gives fractional Pareto optimality.
+
+\clearpage
+
+\section{A finite decision procedure for fixed three-type
+valuations}\label{chapter-11}
+
+\textbf{Theorem.} For any fixed strictly positive real additive matrix
+on three good types, the set of inventories with no complete EFX and
+Pareto optimal allocation is a finite set together with finitely many
+arithmetic rays. Each ray has step \(n\) in one coordinate and is
+constant in the other two, where \(n\) is the number of agents. For real
+algebraic entries the description is computable. In particular one can
+decide existence over \textbf{all} stock vectors for that input matrix
+by a finite procedure, without supplying a search cutoff.
+
+The result concerns each fixed matrix. It gives no uniform search bound
+independent of the valuations. Compare
+\href{https://hexagonmath.org/pdf/2612.00534v1}{Peng, Section 4} on
+inventories for EFX alone. The extra ingredients for efficiency are the
+\hyperref[chapter-10]{two-growing-supplies proof} and a bound on the
+ordinary coins needed in a possible Pareto improvement.
+
+\subsection{A single free stock}\label{a-single-free-stock}
+
+First fix the entire inventory \(F\) outside one distinguished type, and
+call items of that type coins. Scale each valuation independently to
+give a coin value one. Put \[
+W=\max_i v_i(F),\qquad D=\lceil W\rceil,\qquad K_1=n(nD+2).
+\] The following periodicity calculation actually allows any number of
+outside types.
+
+For any EFX allocation the largest coin count exceeds the smallest by at
+most \(D+1\). Indeed the poorest in coins must cover what remains after
+a coin deletion from the richest, and their other utility is at most
+\(W\). Therefore with at least \(K_1\) coins everyone has at least
+\((n-1)D+1\). With at least \(K_1+n\) coins the bound improves by one.
+
+Whenever all coin counts are at least \((n-1)D+1\), adding one coin to
+every agent preserves and reflects EFX and Pareto optimality. For EFX
+both compared values increase by one and every coin deletion was already
+available. For efficiency an old improvement can be translated forward.
+In the reverse direction, any weak improvement of the enlarged
+allocation allows each agent to give up at most \(D\) coins, because the
+total outside utility available to them is at most \(W\). Since the
+counts sum to a constant this also bounds each gain by \((n-1)D\). Thus
+if \(n\ge2\) every improved bundle still contains a coin, allowing
+subtraction of a common round. Strict gains survive. For one agent the
+assertion is immediate.
+
+It follows that the answer for \(M\) coins is exactly that for \(M+n\)
+for every \(M\ge K_1\). The argument in reverse uses the coin-count
+bound to subtract a common round from any EFX and Pareto optimal
+allocation with \(M+n\) coins. Thus only the counts below \(K_1+n\) need
+testing. For fixed outside stocks, each such test is finite by
+enumerating allocations and their possible improvements.
+
+\subsection{Making the two-growing threshold
+effective}\label{making-the-two-growing-threshold-effective}
+
+It remains to compute a bound \(K_2\) beyond which any \textbf{two}
+large stocks suffice for the three-type problem. Use the
+\hyperref[chapter-9]{linear test for abundant goods} to get \(K_0\) when
+all three are large. We may now consider separately each possibility for
+a bounded stock \(s<K_0\) of \(C\), including zero, and each ordering of
+the ordinary types \(A,B\).
+
+For each of the finitely many possible pivot bids \(\beta\) of the
+two-growing proof, keep its groups \(L,T,H\), the ordinary prices
+\(1,\beta\), maximal extra value \(c\) after scaling and one designated
+maximizing agent \(w\). We describe constants needed for its rounding.
+They can be found by finite searches without an explicit Diophantine
+approximation bound.
+
+For a pure group, if it receives \(C\), place all \(s\) copies at \(w\)
+with the adjustment prescribed in that proof. Otherwise divide the
+ordinary items equally. The absolute difference between any individual's
+prescribed ordinary count and rounding the original group average down
+is bounded by an explicit constant \(P\), for example one plus the
+maximum of the two nonnegative adjustments, using zero adjustment at
+\(s=0\). Empty groups are ignored.
+
+For the tie group \(T\), of size \(u\), choose whether it receives \(s\)
+or zero copies as in that proof. For every residue pair of the two
+ordinary counts modulo \(u\), find \textbf{one} pair of nonnegative
+totals \(M,J\) with those residues admitting the following certificate.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every tie agent gets positive amounts of both ordinary types, and the
+  allocation in the group is EFX.
+\item
+  Either all items are at their supporting values for their recipients,
+  or the ordinary prices in units of the smaller one are both integers
+  and every tie member valuing \(C\) below its price has strictly fewer
+  than \(1/v\) copies, where \(v\) is its price in those units.
+\end{enumerate}
+
+Such certificates exist by the tie-group construction for all
+sufficiently large \(M,J\). That construction uses only the group's two
+supplies, its fixed values and the fixed number of additional items. The
+unit-size group is immediate. Find the certificates by enumerating
+successively larger pairs in each residue class and their allocations,
+using exact comparisons. Hence the search terminates. Adding common
+rounds of either ordinary type preserves both conditions. All
+comparisons increase by equal amounts within the group since both types
+were present at every slot. The price argument in the two-growing proof
+applies globally, including after these translations.
+
+Let \(B\) be the largest ordinary total of either type over these
+finitely many certificates. Every pair of totals at least \(B\) can be
+handled by the corresponding certificate and common rounds, keeping each
+ordinary count within \(B\) of its tie-group average.
+
+\subsection{A finite cover}\label{a-finite-cover}
+
+For the selected pivot and \(s\) let \(E=B+n(P+1)+2\). Let \(V\) be the
+maximum individual item value in the rescaling for this pivot. Test the
+following linear conditions on two real ordinary supplies \(m,k\).
+
+\begin{itemize}
+\tightlist
+\item
+  Find a fractional division of the ordinary supplies, identical within
+  each group. Use only \(A\) in \(L\), only \(B\) in \(H\), both in
+  \(T\), and require every permitted per-person quantity to be at least
+  \(E\).
+\item
+  For every observer require their ordinary value advantage over every
+  other group to be at least \(V(4E+s)+1\).
+\end{itemize}
+
+For integer inventories satisfying this test, round the pure-group
+counts down and apply the specified adjustments. Each pure participant's
+count changes by at most \(P+1\). The tie group's residual totals are at
+least \(B\) of each type, since the total rounding error on either type
+is at most \(n(P+1)\). Use the appropriate translated certificate. Each
+tie participant's final ordinary counts differ from the fractional
+prescription by less than \(E\) in each coordinate. All cross-group
+comparisons are safe by the margin test. This proves EFX and Pareto
+optimality on the covered integer inventories.
+
+Every sufficiently large \textbf{real} pair \(m,k\) passes the test for
+some pivot. Otherwise a sequence of uncovered pairs with both stocks
+tending to infinity has a convergent subsequence of supply proportions.
+The fractional pivot construction in the two-growing proof applies
+unchanged to these real stocks. Its permitted quantities and all
+cross-group margins diverge, contradicting noncoverage.
+
+Project the finitely many linear tests to the two stock coordinates.
+Test successively larger integer thresholds until the union contains the
+entire real quadrant above that threshold. This terminates by real
+coverage and is effective for real algebraic valuations as in
+\hyperref[chapter-9]{the abundant case}. Take \(K_2\) to be the maximum
+of \(K_0\) and all thresholds so obtained.
+
+Finally enumerate all pairs of stocks below \(K_2\) and apply the
+single-free-stock procedure to the remaining type. Every exceptional
+inventory is on one of these slices. This proves the claimed description
+and the decision result. \(\square\)
+
+\clearpage
+
+\section{A shared type and private types with Pareto
+optimality}\label{chapter-12}
+
+\textbf{Theorem.} Split agents into groups of sizes \(n_j>0\). There are
+\(H\) identical shared items (coins) and \(k_j\ge0\) private items of
+type \(j\) per group. Assume strictly positive additive valuations,
+scaled independently so a coin is worth one. Assume for each present
+private type there is some \(P_j\ge1\) such that \[
+v_i(j)\ge P_j\text{ inside group }j,\qquad v_i(j)\le P_j\text{ outside it}.
+\] Set \(D=\max(0,\max_j P_j(\lceil k_j/n_j\rceil-1))\), using unit
+cutoff on absent types. A complete EFX and Pareto optimal allocation
+exists if \[
+H\ge\sum_j\max(0,n_j\lceil D\rceil-k_j).                     \tag{1}
+\] This works for any number of groups and unbounded supplies. All
+private items stay within their groups.
+
+For three types take two groups, possibly also one with no private
+items. With unit cutoffs, one group ranks the types \(A\ge C\ge B\) and
+the other \(B\ge C\ge A\). An optional third group ranks \(C\) first. If
+both private supplies per member lie in \([d-1,d]\) for the same integer
+\(d\ge1\) and no third group is needed, \textbf{every} supply of \(C\)
+works. Higher cutoffs allow both private items to exceed \(C\) for some
+observers.
+
+The two-type efficiency certificate is related to proper allocations in
+\href{https://arxiv.org/abs/2601.03438}{Davidiuk et al.}. Individual
+utilities can fall at transitions. The key inequality connects the
+largest deletion price \textbf{after} a step to the least utility
+\textbf{before} it.
+
+\subsection{A local sequence}\label{a-local-sequence}
+
+Fix one group with \(n\) agents, \(k\) private items, cutoff \(P\) and
+private values \(b_1\ge\cdots\ge b_n\ge P\). For each coin count
+\(m\ge0\) construct an allocation and a price \(p\ge P\) on private
+goods, charging one for coins. Write \(U(m)\) for minimum own utility
+and \(L(m)\) for maximum price after any one deletion, or zero in the
+empty allocation. Require
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  internal EFX and \(L(m)\le U(m)\),
+\item
+  \(L(m+1)\le U(m)\),
+\item
+  anyone with \(b_i<p\) owns no private item, and anyone with \(b_i>p\)
+  owns strictly fewer than \(p\) coins.
+\end{enumerate}
+
+At zero coins distribute the private items evenly, giving extras to the
+earliest agents, and choose \(p=P\). For \(k=0\) simply balance the
+coins and set \(p=b_1\) at positive counts. Absent private types may use
+fictitious values one.
+
+For \(k>0\) run stages \(s=n,n-1,\ldots,1\). On entering stage \(s\) the
+first \(s\) agents hold the \(k\) private items as evenly as possible,
+extras on earliest indices, and have no coins. All others hold only
+coins. Put \(q=\lfloor k/s\rfloor\).
+
+\textbf{Raising the price.} Increase \(p\) continuously from \(P\) at
+stage \(n\), or from \(b_{s+1}\) at a later stage, to \(b_s\). Use level
+\(t=qp\). Give each agent after \(s\) exactly \(\lceil t\rceil\) coins.
+At an integer crossing add the new coins singly, retaining the crossing
+price until all tied additions are handled. Stop at the stated ceiling
+count for the final price. Thus every bundle costs at least \(t\), and
+after deletion at most \(t\). This holds also for the first \(s\)
+bundles since they contain \(q\) or \(q+1\) private goods and no coins.
+
+\textbf{Moving the private items.} For \(s>1\), fix \(p=b_s\). Agent
+\(s\) is now the pivot. Transfer their private items one at a time to
+the first \(s-1\) agents, keeping these agents as evenly loaded in
+private items as possible, giving priority to earlier indices. Write
+\(y\) for the pivot's current private count, initially \(q\). We
+maintain rounds in which each of the first \(s-1\) agents has \(q\) or
+\(q+1\) private items, \(y\le q\), and the base state at \(t=qp\) has
+these coin counts: \[
+0\text{ for the first }s-1,\qquad
+\lceil t-yp\rceil\text{ at }s,\qquad
+\lceil t\rceil\text{ after }s.
+\] Initially this holds. Before each transfer some early agent has \(q\)
+private items. Transferring one to such an agent raises the base coin
+count by \[
+\Delta=\lceil t-(y-1)p\rceil-\lceil t-yp\rceil\in[1,\lceil p\rceil].
+\] Fill the intermediate \(\Delta-1\) counts before the transfer by
+adding coins one at a time to a current minimum-price bundle. Then at
+the next count use the new base state with \(y-1\). This last change may
+redistribute coins.
+
+During these intermediate additions the minimum price stays strictly
+below \((q+1)p\). Indeed a slot initially costing \(qp\) receives at
+most \(\Delta-1<p\) additional coins. In particular no \(q+1\) slot gets
+a coin. No early agent receives as many as \(p\) coins. At the new base
+the minimum price is at least \(qp\), and every deletion costs at most
+\(qp\).
+
+Whenever all the first \(s-1\) agents reach \(q+1\) private items, raise
+\(t\) continuously from \(qp\) to \((q+1)p\), keeping the displayed
+ceiling rules at the pivot and later agents. Insert coins singly at
+equality, as in the price increase. During this sweep all early agents
+hold \(q+1\) private items and no coins. Now increase \(q\) by one.
+Continue until \(y=0\), completing any final sweep. The first \(s-1\)
+agents then hold the balanced private assignment for stage \(s-1\). The
+pivot and the other inactive agents have the required
+\(\lceil qp\rceil\) coins. This includes the case where \(y=0\) at the
+start but all earlier agents already have one private item, requiring a
+sweep.
+
+When \(s=1\), skip the transfer procedure. Instead at \(p=b_1\) and
+starting level \(kp\) raise the level indefinitely, giving the first
+agent \(\lceil t-kp\rceil\) coins and all others \(\lceil t\rceil\),
+using the same single-insertion convention. This reaches every count.
+
+\subsection{Checking the local
+sequence}\label{checking-the-local-sequence}
+
+At all ordinary levels every slot costs at least \(t\) and every
+deletion costs at most \(t\). During the intermediate additions of a
+transfer, take \(t\) to be the current minimum price. The deletion bound
+follows from the old bound for unchanged bundles and the minimum-price
+rule for additions. Every owner attains at least their price. For an
+observer with \(b_i\le p\), every remainder is worth at most its price.
+For \(b_i>p\), the observer has at least \(q\) private items and each
+remainder contains at most \(q\). Hence the observer's surplus over
+price is at least the surplus on every remainder. During the sweep to
+\((q+1)p\) the same comparison holds because all the early agents have
+\(q+1\) and the pivot has at most \(q\). This proves internal EFX. The
+third requirement follows from the order of the values and the bound on
+intermediate additions.
+
+Each single coin insertion without a transfer has deletion prices
+bounded by the previous level at the instant of insertion. A transfer
+with redistribution resets deletion prices to at most \(qp\), covered
+even by the preceding intermediate state. If \(p\) changed between two
+insertions, the old bundles stayed fixed and their own utilities did not
+change. At the instant before the next insertion they still cover the
+new level. Changes at a fixed count involve only increasing \(p\) or a
+change of stage with identical allocation and price. Thus choose the
+\textbf{first} representative at each count, retaining the stated
+initial choice at zero. Its deletion prices are no larger than any later
+ones at that count, and its own utilities agree. This proves the second
+requirement, including ties and the count zero.
+
+\subsection{Joining the sequences}\label{joining-the-sequences}
+
+Independently construct the sequences for all groups. Among nonnegative
+integer vectors \(m\) with \(\sum_j m_j=H\), \textbf{minimize} \[
+\Phi(m)=\sum_j\sum_{a=0}^{m_j-1} U_j(a).
+\] Empty sums are zero. For any \(j\) with \(m_j>0\), moving one coin
+from \(j\) to any different group \(l\) cannot decrease the objective,
+so \[
+L_j(m_j)\le U_j(m_j-1)\le U_l(m_l).
+\] An observer outside \(j\) values each good there at most at its
+price. Consequently all deletions from positive-coin groups are covered,
+using internal EFX for observers in the same group.
+
+For a zero-coin group, every outside observer sees each deletion at most
+at \(D\) by the initial price choice. We can even replace \(D\) here by
+\(D'\le D\), the maximum actual value to an outside observer of any
+deletion in a starting allocation (use zero if none). Put \[
+T_j=\max\big(\{0\}\cup\{m+1:U_j(m)<D'\}\big).
+\] If the group has at least \(n_j\lceil D'\rceil\) items, either every
+bundle has exactly \(\lceil D'\rceil\) items or some bundle has more. In
+either case all group members cover \(\lceil D'\rceil\) by internal EFX
+and the fact that their own types are worth at least one apiece. Thus
+\(T_j\) is finite and at most \(\max(0,n_j\lceil D'\rceil-k_j)\).
+
+Suppose some group \(l\) has \(U_l(m_l)<D'\). Then \(m_l<T_l\). For
+every other group \(j\) with \(m_j>0\), potential minimality gives
+\(U_j(m_j-1)\le U_l(m_l)<D'\), so \(m_j\le T_j\). This last bound also
+holds when \(m_j=0\). Hence \(H<\sum_j T_j\), contradicting (1). This
+proves EFX and shows that the weaker condition \(H\ge\sum_j T_j\)
+suffices.
+
+\subsection{Pareto optimality}\label{pareto-optimality}
+
+Charge each type its price from the chosen local state. Fix an agent of
+group \(j\). All items other than their own private type are worth at
+most their prices, and among them they initially hold only coins, worth
+exactly their price. If \(b_i<p_j\), the agent initially holds no
+private item. If \(b_i=p_j\), that type also has value exactly its
+price. In either case a weak utility improvement requires at least the
+old bundle price, strictly more for a strict improvement.
+
+If \(b_i>p_j\), the same follows when the private count does not
+increase, since the premium over price cannot rise. Increasing its count
+by even one forces the new price strictly above the old one because the
+agent started with fewer than \(p_j\) coins. Summing prices over the
+whole allocation now excludes any Pareto improvement. \(\square\)
+
+\subsection{Finite audit}\label{finite-audit-1}
+
+The independent arithmetic tests in \texttt{private.py} check 487,256
+local states for up to five agents in a group, 1,600 combinations of two
+or three groups, and the price comparison on 948,699 weakly preferred
+bundles. They include ties, empty pools, nonintegral cutoffs, and zero
+shared supply. These tests are separate from the proof for arbitrary
+real values.
+
+\clearpage
+
+\section{EFX and Pareto optimality under agreement on strict
+scores}\label{chapter-13}
+
+This sufficient condition allows any numbers of goods, types and agents.
+Write \(p\) for a common positive additive score on goods. Say that a
+valuation refines \(p\) if \(p(X)<p(Y)\) implies \(v(X)<v(Y)\) for all
+bundles. Ties in \(p\) are completely unrestricted. A local version
+below needs comparisons only at selected levels.
+
+\textbf{Theorem.} If the agents' valuations refine \(p\), there is a
+complete EFX and Pareto optimal allocation.
+
+Choose among all complete partitions a lexicographically greatest
+nondecreasing list \(b_1,\ldots,b_n\) of bundle scores. Assign its slots
+to the agents in any order. Every partition realizing this same list
+satisfies \[p(X_j-g)\le b_1\quad\text{for every }g\in X_j.\] Indeed if
+this failed, moving \(g\) to a minimum slot would raise both affected
+scores strictly above the former minimum. The number of minimum scores
+would fall without introducing any smaller score, contradicting
+maximality.
+
+Now process the slots in order of increasing score, breaking ties
+arbitrarily. At stage \(i\), let the corresponding agent choose a
+favorite bundle \(X_i\) among those extending the previous choices to a
+complete partition realizing all prescribed scores on their respective
+slots. This set is nonempty by induction. The tie rule is specified
+below.
+
+For EFX, every deletion has score at most that of the observer. The only
+possible difficulty occurs at equality, say \(p(X_j-g)=b_i\). Then
+\(b_j>b_i\), so slot \(j\) is later. At the turn of \(i\) there was a
+feasible alternative giving \(X_j-g\) to \(i\) and \(X_i+g\) to \(j\),
+preserving all scores. Hence \(i\) weakly prefers \(X_i\) to this
+deletion. This proves EFX.
+
+To ensure Pareto optimality when utilities have ties, \textbf{break ties
+by the best possible utilities for the later agents in their order}.
+Equivalently, maximize the vector of utilities lexicographically over
+complete assignments of the prescribed scores. This still gives the
+favorite property used above. Any Pareto improvement must preserve all
+scores since a decrease hurts its recipient and their sum is fixed. It
+would improve the lexicographic vector, a contradiction.
+
+\subsection{Local version and concrete
+families}\label{local-version-and-concrete-families}
+
+It suffices to assign each agent \(i\) to a slot of score \(b_i\) for
+which \[
+\min_{p(X)=b_i} v_i(X)>\max_{p(Y)<b_i} v_i(Y).
+\] Use \(-\infty\) for an empty right side. This is the only strict
+comparison used in the proof. Thus, for a proposed \(p\), finding
+suitable agents for the slots is a bipartite matching problem. Even the
+minimum on the left can be restricted to bundles extendible to the
+chosen score list. Neither comparisons between other levels nor a
+uniform order on the individual goods are needed.
+
+For example, suppose all scores are positive integers and \(b_n=B>0\).
+Let the agents rescale independently so that
+\((1-\epsilon_i)p(g)\le v_i(g)\le(1+\epsilon_i)p(g)\) for each good,
+with \(0\le\epsilon_i<1/(2B-1)\). Then the test holds since \[
+(1-\epsilon_i)b_i>(1+\epsilon_i)(b_i-1)
+\] whenever \(b_i>0\). A fixed positive perturbation radius suffices as
+the number of agents and goods grows, provided the ratio of total score
+to agents and the largest item score remain bounded. Indeed
+\(B\le p(M)/n+\max_g p(g)\) by the deletion property for the whole stock
+\(M\).
+
+With unit scores put \(m=qn+r\), \(0\le r<n\). There are \(n-r\) slots
+of size \(q\) and \(r\) of size \(q+1\). For a slot of size \(k\ge1\) it
+suffices that the sum of an agent's \(k\) smallest item values exceeds
+the sum of their \(k-1\) largest. This permits \(n-r\) completely
+arbitrary strictly positive agents when \(q=1\). The remaining \(r\)
+need only value their two least valuable goods together above their most
+valuable good. This conclusion includes Pareto optimality.
+
+\clearpage
+
+\section{Integer prices and Pareto protection for EFX}\label{chapter-14}
+
+This sufficient condition applies to any number of agents and types,
+under strictly positive additive valuations. Each agent's values may be
+scaled by an arbitrary positive factor. In the chosen scaling set
+\(p_g=\lceil\max_i v_i(g)\rceil\) for every item. Prices are positive
+integers. Write \(p(X)\) for the sum of prices in a bundle.
+
+\textbf{Lemma.} Suppose bundles \(X_i\) form a complete allocation and
+an integer \(K\) satisfies
+\[K\le p(X_i)\le K+1,\qquad v_i(X_i)>p(X_i)-1.\] Suppose moreover that
+anyone with \(p(X_i)=K\) and \(v_i(X_i)<K\) values every one-item
+remainder of every price-\(K+1\) bundle at most \(v_i(X_i)\). Then a
+complete EFX and Pareto optimal allocation exists if the latter
+comparison remains true under all weak Pareto improvements. In
+particular no extra comparison is needed if every low-price holder
+attains \(K\), if all bundles cost \(K\), or if all goods cost at least
+two.
+
+Indeed any weak improvement must preserve every price total, as
+\(p(Y_i)\ge v_i(Y_i)\ge v_i(X_i)>p(X_i)-1\) and the totals are integers
+with fixed sum. Pick a welfare maximizer among weak improvements. Every
+deletion from a low-price bundle leaves observer value at most \(K-1\).
+Every deletion from a high-price bundle leaves at most \(K\). Own
+utility exceeds \(K-1\) and is at least \(K\) except in the stated
+exceptional case, where the additional hypothesis handles it. If all
+prices are at least two, the bound \(K-1\) applies to every deletion.
+
+\textbf{Application with arbitrarily many exceptional goods.} Normalize
+a common type to value one and call its \(m\) copies coins. For each of
+the \(s\) other items \(g\), set \(t_g=\lfloor\max_i v_i(g)\rfloor\).
+Assume each maximum is nonintegral. Write
+\[K=\lfloor(m+\sum_g t_g)/n\rfloor,\qquad r=m+\sum_g t_g-nK.\] Suppose
+\(s\le n-r\), all \(t_g\le K\), and there exists a matching assigning
+each exceptional good to a distinct agent valuing it strictly above
+\(t_g\). Then EFX and Pareto optimality coexist.
+
+Give each matched agent their item and \(K-t_g\) coins. Among the
+remaining agents give \(r\) agents \(K+1\) coins each and all others
+\(K\). Exactly \(m\) coins are used. The matched agents have price
+\(K+1\) and value strictly above \(K\). Everyone else attains their
+price. The lemma applies directly. There are finitely many weak
+improvements, so the proof is constructive by enumeration.
+
+In particular if every exceptional item is worth strictly less than a
+coin to everyone, the condition reduces to \(s+(m\bmod n)\le n\). Two
+arbitrary exceptional types with that many copies can therefore be
+handled even when agents disagree about their relative ranking.
+
+\clearpage
+
+\section{Arbitrary ordinary goods and a small common
+pool}\label{chapter-15}
+
+\textbf{Theorem.} There are \(m=nq+r\) ordinary items with \(0\le r<n\)
+and a pool of additional goods. Values are strictly positive and
+additive. Suppose the values on the pool are proportional across agents.
+In particular any number of copies of a single type works. Write \(c_i\)
+for the value of the entire pool to agent \(i\).
+
+For each observer \(i\), let \(L_i(a)\) and \(H_i(a)\) denote the sums
+of their \(a\) smallest and largest ordinary item values, respectively.
+Assume, for every agent, \[
+L_i(k)> H_i(k-1)+c_i
+\] at \(k=q\) if \(q>0\) and at \(k=q+1\) if \(r>0\). Then a complete
+EFX and Pareto optimal allocation exists. There are no restrictions on
+the number of types, orders or ties among the ordinary items beyond
+these two inequalities.
+
+The three-type case uses any two ordinary types and one additional type
+of unbounded supply subject to the value test. For instance, if all
+ordinary values in an agent's units lie in \([1,1+\eta_i]\), it suffices
+to have \(q\eta_i+c_i<1\). Assignment prices allow the distribution of a
+whole pool while preserving efficiency.
+
+\subsection{Assignment}\label{assignment}
+
+Call \(n-r\) agents short and the other \(r\) long. These sets can be
+chosen arbitrarily under the stated assumptions. Assign each short agent
+\(q\) ordinary goods and each long agent \(q+1\). The actual ordinary
+assignment is chosen as follows.
+
+Rescale the values so that all agents agree exactly on every pool item.
+With an empty pool any scaling works. Maximize the sum of values at the
+short agents, then the sum at the long agents, over assignments with the
+required counts. Let \(X_j\) be the resulting ordinary bundles. Each
+short observer \(i\) covers every set \(X_j-\{g\}\) for a long \(j\).
+Otherwise exchanging that set of \(q\) items with \(X_i\) improves the
+primary objective, leaving the extra good at \(j\).
+
+Within the short set choose real prices \(p_j\) for the \textbf{bundles}
+such that \[
+v_i(X_j)\le v_i(X_i)-p_i+p_j .
+\] They exist since a cycle with positive sum of lengths
+\(v_i(X_j)-v_i(X_i)\) would improve the primary objective by
+permutation. Take the longest path lengths from a fixed short agent,
+allowing the empty path. Removing cycles shows the lengths are finite
+and satisfy the inequalities.
+
+\subsection{Filling the short bundles}\label{filling-the-short-bundles}
+
+Sort the additional goods in order of decreasing common value. Give each
+in turn to a short slot of least current price, increasing that price by
+its common value. Let \(P_j\) be the final price at a short slot. For a
+slot that received a pool good \(g\), \(P_j-v(g)\) is at most every
+final price. Indeed deleting the last addition restores a previous
+minimum and every other pool item there is at least as valuable.
+
+Thus every short agent \(i\) covers every pool deletion in a short slot
+\(j\), using \[
+v_i(X_j)+P_j-p_j-v(g)
+\le v_i(X_i)-p_i+P_j-v(g)
+\le v_i(X_i)+P_i-p_i .
+\] Deleting an ordinary item from a short slot leaves at most \(q-1\)
+ordinary items and at most the entire pool, covered by the first value
+test. Deletions from long slots are covered by the ordinary exchange
+argument. Every long observer covers all deletions by the second value
+test. These arguments include \(q=0\), when no ordinary deletion from a
+short slot is possible.
+
+\subsection{Efficiency}\label{efficiency-1}
+
+In any weak Pareto improvement no agent may lose even one ordinary item,
+by the test at that agent's count. All counts must therefore be
+retained. The sum of utilities of short agents cannot increase, by the
+primary maximum and because the pool is already entirely at the short
+agents. Equality forces all pool items to remain there by positivity and
+the primary objective to stay maximal. Now the secondary maximum
+precludes any strict gain among long agents. This proves Pareto
+optimality.
+
+\subsection{A weaker test}\label{a-weaker-test}
+
+For the same construction, one only needs the following inequalities for
+the \textbf{constructed} bundles \(Y_i\), with \(k_i\) their ordinary
+counts, \[
+v_i(Y_i)>H_i(k_i-1)+c_i\qquad (k_i>0).
+\] They ensure the same efficiency argument and cover every deletion
+previously handled by the two value tests. Thus the original assumption
+can be replaced by a successful assignment and filling for one choice of
+short agents, permitting the choice to depend on the input. All
+comparisons are in consistent units for each observer.
+
+\clearpage
+
+\section{Personalized bivalued goods with multiplicities in
+binary}\label{chapter-16}
+
+\textbf{Proposed theorem.} Each agent has strictly positive additive
+valuations taking at most two values on individual goods. The two values
+and the set of preferred goods can be different for every agent. With
+rational input there is an algorithm polynomial in the number of agents,
+the number of columns, the bit lengths of the values and the logarithm
+of one plus the total stock, returning a complete EFX and Pareto optimal
+allocation in count form.
+
+\href{https://arxiv.org/abs/2612.48002}{Davidiuk and Ignatiev} proved
+existence and polynomial time for explicitly listed goods. They asked
+about binary multiplicities in Section 8. This note addresses that
+algorithmic question. The algorithm applies to three types whenever each
+agent assigns at most two distinct values. It uses their principle of
+controlling the number of low items received by agents whose high values
+were lowered. The search uses ordered matchings with a separate
+procedure for jumps.
+
+\subsection{An allocation certificate}\label{an-allocation-certificate}
+
+Write \(m\) for the number of items, assumed positive, and normalize the
+lower value to one. Write \(b_i>1\) for agent \(i\)'s higher value. A
+constant agent has an empty favorite set and an arbitrary unused higher
+value.
+
+Give each item a price at least one, and let \(p_i\) be the lowest price
+of an item favored by \(i\), or infinity if none. We use a nonnegative
+level \(t\). Agent \(i\) receives \(h_i\) favored items of price
+\(p_i\le b_i\) and \(x_i\) other items worth and priced at one, called
+fillers. When \(h_i=0\) there is no restriction \(p_i\le b_i\). We
+require
+
+\begin{itemize}
+\tightlist
+\item
+  each bundle price is at least \(t\), and after any single deletion is
+  at most \(t\),
+\item
+  if \(b_i>p_i\) then \(h_i\ge\lfloor t/p_i\rfloor\) and \(x_i<p_i\).
+\end{itemize}
+
+These requirements suffice. If \(b_i\le p_i\), all values to \(i\) are
+at most prices and the agent attains the price of their own bundle.
+Otherwise, each remainder contains at most \(\lfloor t/p_i\rfloor\)
+favorites of \(i\), so its premium over price is at most
+\(h_i(b_i-p_i)\), attained by \(i\) at home. This proves EFX.
+
+For Pareto optimality, a weak improvement requires weakly greater price
+and a strict improvement requires strictly greater price. This follows
+by the same premium comparison if the number of favorites does not
+increase, or if \(b_i\le p_i\). Otherwise just the new favorites cost at
+least \((h_i+1)p_i>h_i p_i+x_i\). Summing prices precludes a Pareto
+improvement.
+
+\subsection{Ordered matchings}\label{ordered-matchings}
+
+At a given \(t\) each agent has \(m+1\) tickets for favored goods. The
+bids in order are \[
+a_{i,1}=b_i,\qquad
+a_{i,h}=\min(b_i,t/(h-1))\quad (2\le h\le m+1).
+\] A ticket can be matched to any of the agent's favorites. There are
+also \(m\) dummy tickets of bid one, each matching any good. Process the
+tickets in decreasing order of bid. Accept a ticket exactly if it and
+all previously accepted tickets can be matched simultaneously. At the
+end take any such matching. All goods are covered because of the
+dummies. We always order equal bids of a given agent by increasing
+ticket number, so each agent's real tickets accepted are a prefix. A
+good assigned to a dummy is available as a filler.
+
+We use the same rule in smaller markets of selected agents and goods,
+with dummies matching the whole smaller market. Here are the needed
+properties.
+
+\textbf{Matching facts.} The sets of matchable tickets form a matroid.
+Indeed for two matchable sets of different sizes, superpose their
+matchings. Some alternating path has an edge of the larger matching at
+both ends, so augmenting the smaller matching adds one of the larger
+set's tickets. Thus greedy takes a maximum possible number from every
+initial segment. Swapping adjacent tickets in the order either preserves
+the accepted set or exchanges just these tickets. The decision at each
+position depends only on whether the rank of the processed prefix
+increases. In particular advancing a single ticket across an entire
+block either has no effect or replaces one crossed ticket with the
+advancing ticket. Indeed it can enter the selected set at most once as
+it moves left, by the matroid closure property.
+
+If we retain a subset of agents and a subset of goods such that every
+retained accepted ticket is matched to a retained good and conversely,
+the corresponding selected set is still greedy for the restricted order.
+Keep the matched dummies for the retained goods and discard the others,
+adding unused dummies at the end of the dummy block if needed. A
+rejected real ticket that became feasible along with the earlier
+retained selected tickets would have been feasible globally by keeping
+the earlier removed tickets on their original goods. The same argument
+applies to rejected dummies. After restoring enough dummies, they still
+fill exactly the remaining goods at the end of their block, since real
+bids below one are not used in that order. Selected tickets remain
+feasible by restriction.
+
+\textbf{Pricing fact.} Suppose a market has permitted price bounds
+\(1\le L\le U\le\infty\) such that
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  all goods can be filled by tickets bidding at least \(L\),
+\item
+  all tickets bidding strictly above \(U\) are simultaneously matchable.
+\end{enumerate}
+
+Then prices in \([L,U]\) can be chosen so that a matched ticket gets a
+cheapest eligible good at a price no higher than its bid and every
+unmatched ticket bids at most the price of each eligible good.
+
+Indeed every matched bid is at least \(L\) and every unmatched bid at
+most \(U\) by greedy. From each unmatched ticket, traverse its eligible
+goods, then the matched ticket at each reached good, then its eligible
+goods, and so on. Every reached good is matched to a ticket appearing
+earlier than the starting ticket. Otherwise a simple alternating path
+ending at a good with a later matched ticket would allow the starting
+ticket to be added to the earlier selected ones. Set each good's price
+to the maximum of \(L\) and the bids of all unmatched tickets reaching
+it. The price is at most the matched bid. Every good eligible for the
+matched ticket is reached whenever this good is, so it is a cheapest
+eligible good. This proves the fact. Any dummy good costs one.
+
+In a local market use \(p_i\) for the least local favorite price. We
+maintain that it is also a least global favorite price. On a greedy
+assignment, the matched and first unmatched ticket bounds show \[
+(h_i-1)p_i\le t\quad (h_i>0),
+\qquad h_i p_i\ge t\quad (b_i>p_i).
+\] The second assertion uses the next ticket, which exists even when
+\(h_i=m\). In the strict case zero matches are impossible. Choose \[
+x_i=\max(0,\lceil t-h_i b_i\rceil).
+\] When \(b_i>p_i\) this is zero. When \(h_i>0\) and \(b_i=p_i\) this is
+the least number of fillers bringing the price up to \(t\). When
+\(h_i=0\) it is just \(\lceil t\rceil\). Thus the price and
+favorite-count conditions hold. In particular with any positive number
+of fillers the pre-deletion price is at most \(t+1\).
+
+At an exact integer crossing of \(t-h_i b_i\ge0\) one may also take one
+more filler, since the price after deleting it is \(t\). This never
+applies to a strict agent with \(b_i>p_i\) in a greedy state, since
+\(h_i>0\) and \(t\le h_i p_i<h_i b_i\).
+
+\subsection{Sweeping the level}\label{sweeping-the-level}
+
+Start with the entire market and bounds \([1,\infty]\). At intermediate
+stages let \[
+F=\sum_i(h_i+x_i)
+\] count the actual favorite items plus the requested fillers. We stop
+when \(F=m\). Then every good not used as a favorite can be placed in
+any filler position. Indeed such goods cost one and no agent with a
+filler position has a price-one favorite, since \(b_i>1\) and the strict
+condition would force \(x_i<1\).
+
+At \(t=0\) we have \(F\le m\). We describe an increasing sweep of \(t\).
+On intervals without changes of order keep the greedy selection fixed.
+Whenever a ceiling increases, add the new filler positions one at a time
+at the equality level, stopping immediately at \(m\). Handle changes of
+order at an event before any such additions for the interval on its
+right.
+
+Here is the exact tie convention on open intervals. Among equal rising
+bids order by decreasing \(b_i\), breaking remaining ties by agent
+index. Among equal constant real bids order by increasing ticket number,
+then agent index. The only possible change at a level \(t_0>0\) is a
+crossing at \[
+t_0=q p,\qquad q\in\{1,\ldots,m\},
+\] where \(p\) is a cap \(b_j\) or the dummy price one. At this bid the
+following blocks meet.
+
+\begin{itemize}
+\tightlist
+\item
+  Flat bids already at \(p\) have ticket numbers at most \(q\), or are
+  dummies.
+\item
+  Rising bids with ticket number \(q+1\) and cap strictly greater than
+  \(p\) overtake the flat block.
+\item
+  Bids of number \(q+1\) with cap exactly \(p\) come last on both sides.
+  They were behind the continuing rising bids by the cap tie rule, and
+  they stay behind the earlier flat bids by the ticket-number tie rule.
+\end{itemize}
+
+Thus only the second block moves. Advance each of its tickets in order
+across the first block at the exact equality level. Treat simultaneous
+crossings in different markets or at different bid values separately.
+There is no order issue at zero, using the order immediately to its
+right.
+
+Consider one advance changing the selected tickets. The gaining agent
+\(i\) goes from \(q\) to \(q+1\) matches. Their filler count is zero on
+both sides since \(b_i>p\). If the displaced ticket is a dummy, \(F\)
+increases by one. Otherwise its agent \(j\) has cap \(p\) and goes from
+\(h\le q\) matches to \(h-1\). The increase of \(F\) is exactly \[
+\Delta=\lceil(q-h+1)p\rceil-\lceil(q-h)p\rceil\in[1,\lceil p\rceil].
+\] In particular \(F\) never decreases. Moreover \textbf{before the
+advance} \(p_i=p\) at any prices from the pricing fact. The entering
+ticket is unmatched and bids \(p\), giving \(p_i\ge p\). Superpose a
+matching before and after the exchange. There is an alternating path
+from the entering ticket to the displaced ticket in the old matching.
+Along that path prices of goods are nondecreasing by the
+cheapest-eligible-good property. The last good costs at most the
+displaced bid \(p\), proving equality.
+
+\subsection{Filling a skipped integer}\label{filling-a-skipped-integer}
+
+If an advance would take \(F\) from below \(m\) to above \(m\), do
+\textbf{not} make the advance. At this moment the deficit \[
+R=m-F
+\] satisfies \(1\le R<\Delta\) and hence \(R<p\). In particular \(p>1\).
+Take the matching and prices just before the advance in this market.
+
+Freeze every good priced exactly \(p\) in this market, together with all
+its agents of minimum favorite price \(p\). Keep their real matches
+fixed. No such good is a dummy good. The gaining agent \(i\) is among
+these agents. For a frozen agent \(j\) keep \(h_j\) fixed and use \[
+x_j=\max(0,\lceil t-h_j p\rceil).
+\] This agrees with the previous rule at \(t_0\). Their fixed number of
+matches is at most \(q+1\). If \(b_j>p\) it is at least \(q\).
+Throughout \(t_0\le t\le t_0+R\) their price and deletion conditions
+hold, and a strict agent still has at least \(\lfloor t/p\rfloor=q\)
+favorites and at most \(R<p\) fillers. At exact ceiling crossings use
+the single-insertion convention, staying within the interval. The
+gaining agent has exactly \(q\) matches and thus requests \(R\) more
+fillers by the end of this interval. If we reach its end, the deficit
+has certainly been filled.
+
+Split the remaining market at price \(p\). Goods below \(p\) and agents
+of minimum favorite price below \(p\) form the lower market, with bounds
+\([L,p]\). Goods and agents above it form the upper market, with bounds
+\([p,U]\). An agent with no favorites stays on the upper side. These are
+restrictions of the current matching, hence of the current greedy
+choice. Continue the order changes still due at this level in the
+restricted markets, then sweep as before. There is no ambiguity in
+restricting the dummy block, since the current split is above price one,
+and that block is needed only in the lowest market.
+
+Here are the invariants justifying this procedure.
+
+\begin{itemize}
+\tightlist
+\item
+  The lower market still permits filling all goods with bids at least
+  \(L\) by its present matching, and the upper market likewise with bids
+  at least \(p\). Bids can only increase.
+\item
+  All upper-market bids exceeding \(U\) up to the new stopping level
+  remain simultaneously matchable. This was required in the parent
+  market, and every upper agent has \textbf{no} eligible goods in the
+  newly lower or frozen parts because their prices at the split were
+  strictly less than that agent's minimum. Dummies do not exceed \(U\).
+\item
+  Any lower-market ticket bidding above \(p\) before level \((q+1)p\)
+  had bid at least \(p\) at the split. Indeed a rising ticket beyond
+  number \(q+1\) cannot reach that bid earlier. All such tickets were
+  matched at the split because each lower agent had a cheaper eligible
+  good, so they remain simultaneously matchable in the lower market.
+\item
+  The separated prices preserve global minima. An agent in a lower part
+  may like higher goods but never needs them because some local favorite
+  costs at most the boundary. An agent in a frozen or higher part had no
+  cheaper favorite across the split. The same reasoning applies at every
+  subsequent split, including price ties.
+\end{itemize}
+
+The first market meets both pricing requirements for all \(t\). The new
+stopping level \(t_0+R\) is strictly less than \((q+1)p\). It is also no
+later than any previous stopping level. In fact if an earlier split was
+made at \(s\) with deficit \(R'\), its gaining agent has already added
+\(\lceil t_0-s\rceil\) fillers at the new split, and all other changes
+in \(F\) apart from this frozen group were nonnegative in total.
+Therefore \(R\le R'-\lceil t_0-s\rceil\).
+
+The process terminates. Each split freezes at least one new agent
+permanently. Without splits the initial sweep must reach or exceed \(m\)
+by \(t=m(1+\max_i b_i)\) since even one agent's filler count is then at
+least \(m\). After a split we have the stated stopping level. All
+changes except advances can be taken one unit at a time. This proves
+existence with the desired certificate.
+
+\subsection{Binary multiplicities}\label{binary-multiplicities}
+
+Assume the numerical data are rational. Let \(n\) be the number of
+agents and \(k\) the number of input columns, with each column's
+multiplicity in binary. All operations below use integer counts and
+rational numbers of polynomial bit length.
+
+\textbf{Greedy by prefix ranks.} In any current market, the rank of an
+initial segment of the order is a maximum flow. Give each agent a source
+capacity equal to the number of their tickets in the segment. Connect
+them to favorite columns, and give the columns sink capacities equal to
+stocks. Include a dummy agent connected to every column. Edge capacities
+\(m\) suffice. Integral flow gives the rank and can recover a matching
+by counts. For any test ticket, the number of tickets from each other
+agent preceding it is obtained by binary search in that agent's ordered
+list, comparing bids and applying the tie convention. This works also
+after any chosen number of advances at the current crossing, because the
+order in each agent's list is unchanged. The dummy list is handled by
+the same count rule.
+
+Whether a ticket is selected is given by the two ranks immediately
+before and through it. Since selected tickets for each real agent form a
+prefix, binary search gives all \(h_i\) in polynomial time. A flow with
+the selected counts gives a matching in count form. No list is expanded.
+
+\textbf{Compressed pricing.} For the price construction all copies of a
+column have the same neighbors, hence the same price. For each agent
+only the largest unmatched bid is needed as a starting bid, and
+alternating reachability can be computed on agent and column vertices,
+going from a column to every agent with a positive matched count of it.
+This gives exactly the traversal on individual copies since reaching one
+copy from a ticket reaches every copy of that column. Within an agent,
+the outgoing eligibility list is the same at every matched ticket.
+Include dummies in this rule. Consequently each split keeps whole
+columns together.
+
+\textbf{Locating events.} Let \(D\) be the product of denominators of
+the \(b_i\) after normalization. Every order crossing has level
+\(q b_j\) or \(q\), and every filler crossing with fixed counts has
+level \(h_i b_i+z\), \(z\) an integer, or an analogous level with a
+frozen price. Every frozen price is some \(b_j\). Thus all events and
+stopping levels lie on the grid of step \(1/D\). The bit length of \(D\)
+is at most the sum of input denominator bit lengths after normalization.
+
+At each sweep stage, consider \textbf{nominal} totals without any
+further freezing. At a grid point use the order immediately to its right
+and the right limits of the filler ceilings. A midpoint to the next grid
+point gives the same data. At the final stopping level use instead the
+left order and the actual ceilings there, before further changes. This
+last total is already large enough by the gaining agent argument or the
+initial upper bound. These totals are nondecreasing. Compute them
+directly by the rank procedure and binary search for the first grid
+point reaching \(m\). At the starting point of a resumed sweep the
+remaining changes at that very point must be included in the search.
+
+Replay just that event, using the left order with the exact ceilings, or
+the saved intermediate orders if the event is at the starting point. At
+each bid value at most one rising ticket per agent advances. Thus there
+are only polynomially many advances to examine even if each crosses
+exponentially many flat tickets. An exact tie order after each advance
+is determined by the two blocks and the number already advanced. A
+chosen order of processing different bid values and markets can be saved
+on a split by simply restricting these orders. The right limiting order
+for the next open interval is always the canonical one. If the count is
+met during the filler changes, carry out exactly the required number of
+additions. If an advance would overshoot, compute prices, split and
+resume as above.
+
+The grid need never be stored. Its index range up to the initial upper
+bound has bit length \(O(\log(m+1)+\log D+\log(1+\max_i b_i))\). There
+are at most \(n\) splits. The rank, matching, pricing and event
+computations therefore have polynomial total bit complexity. Assign any
+leftover dummy goods to filler positions by counts. The resulting
+allocation and prices have polynomial size. \(\square\)
+
+\subsection{Beyond two values per row}\label{beyond-two-values-per-row}
+
+The certificate gives a sufficient condition for three types with
+genuinely three-valued rows. More generally, suppose there are
+\textbf{special} columns and ordinary items. Normalize each ordinary
+item to one for every agent. Agent \(i\) marks some special columns as
+favorites, valuing each at \(b_i>1\). Fix \(P\ge1\). Unmarked special
+columns can have arbitrary values in \((0,P]\) to this agent, varying by
+column. Put \[
+T=\lceil m/n\rceil-1,\qquad z=\lfloor T/P\rfloor.
+\] For each nonempty subset \(S\) of the special columns, write \(N(S)\)
+for the agents marking some column in \(S\) with \(b_i\ge P\). Assume \[
+z |N(S)| > \text{total number of items in }S . \tag{2}
+\] Then a complete EFX and Pareto optimal allocation exists.
+
+First replace all unmarked special values by one and run the algorithm.
+Its level is at least \(T\), since some bundle has at least
+\(\lceil m/n\rceil\) items. Let \(S\) consist of all special columns
+priced strictly below \(P\). If nonempty, every member of \(N(S)\) has
+\(p_i<P\le b_i\) and receives at least \(z\) favorites, all of columns
+in \(S\). This contradicts (2). Thus every unmarked value is at most its
+item's price on restoring the actual values.
+
+We also need all special items to have been assigned to a marking agent.
+For \(P>1\) this follows from their prices being greater than one. For
+\(P=1\), apply the same counting argument to \(S\) consisting of columns
+of price exactly one, since \(b_i>1\) for every marking agent and
+\(\lfloor t/p_i\rfloor\ge z\) there. Thus all fillers are ordinary.
+Every owner still attains the claimed bundle value, and the premium
+comparisons in the allocation certificate are unchanged as upper bounds
+for arbitrary alternatives. This proves the claim.
+
+For example, take four agents with rows
+\((6,3/2,1),(3/2,5,1),(4,4,1),(1/2,3/2,1)\), marking the entries greater
+than two. Let stocks be \((2s,2s,16s+4)\) for any positive integer
+\(s\). For \(P=2\) we have \(T=5s\), \(z=\lfloor5s/2\rfloor\), and the
+two singleton neighborhoods have size two while the union has size
+three. Thus (2) holds. This permits overlap of the two favorite sets and
+variation in the unmarked values on both sides.
+
+\subsection{Exact implementation and two
+examples}\label{exact-implementation-and-two-examples}
+
+Run \texttt{python3\ -IS\ tickets.py}. The program uses
+arbitrary-precision integers and fractions. It checks every deletion and
+the sufficient price conditions directly on the final count matrices. On
+500 deterministic random profiles, 28 require a split. The following
+separate instance exercises two splits at the same level.
+
+Take stocks \((2,3,4)\) with rows \((8,1,1),(5,1,1),(1,8,1),(1,5/2,1)\).
+At \(t=5\) the pre-advance counts are \(h=(1,1,2,1)\), \(x=(0,0,0,3)\).
+The deficit is one. Advancing at bid five would add five positions and
+advancing at bid \(5/2\) would add two. Freeze first at five and then at
+\(5/2\). Add one filler at the first agent. The certificate is \[
+(A+C, A, 2B, B+3C),\qquad (p_A,p_B,p_C)=(5,5/2,1).
+\] The second example has four columns with rows
+\((2,1,1,1),(3,3,1,1),(1,4,4,1)\) and stocks \((N+1,N+37,N+19,5N+17)\)
+for \(N=10^{24}\). The algorithm finds a certificate at level
+\(4666666666666666666666728\) without enumerating the individual items.
+
+\clearpage
+
+\section{Duplicating an EFX allocation can destroy Pareto
+optimality}\label{chapter-17}
+
+\textbf{Theorem.} There is a strictly positive three-type instance with
+a single item of the third type in which every complete EFX allocation
+becomes Pareto dominated when copied twice. The original instance admits
+EFX and Pareto optimal allocations. Thus requiring efficiency after
+duplication is a stronger demand than ordinary Pareto optimality.
+
+Here duplication means making two copies of each agent with the same
+valuations, doubling every supply, and giving each copy its original
+bundle. Duplication preserves EFX. Only the efficiency of that
+particular duplicated allocation is at issue.
+
+\subsection{Example and
+classification}\label{example-and-classification}
+
+Take eight \(A\), five \(B\), and one \(C\). Use the following additive
+values.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Agent & \(A\) & \(B\) & \(C\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(P\) & 12 & 2 & 3 \\
+\(Q\) & 12 & 5 & 54 \\
+\(R\) & 2 & 18 & 41 \\
+\(S\) & 2 & 18 & 41 \\
+\end{longtable}
+
+Up to interchanging \(R,S\), the complete EFX and Pareto optimal
+allocations are exactly \[
+X=(xA,\ (5-x)A+C,\ 3B,\ 3A+2B),\qquad x\in\{4,5\}.
+\]
+
+\textbf{Necessity.} Suppose a complete allocation is EFX and Pareto
+optimal.
+
+First, \(P\) cannot hold \(C\). Any other holder of an \(A\) would trade
+it for \(C\) to the strict benefit of both. If \(P\) held every \(A\) as
+well, \(Q\) would have at most five \(B\) and would strongly envy \(P\).
+
+Suppose neither \(R\) nor \(S\) has any \(A\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(Q\) holds \(C\) together with any ordinary good, both \(R\) and
+  \(S\) must cover value at least 41, requiring at least three \(B\)
+  each. If \(Q\) holds only \(C\), then \(P\) has all eight \(A\) and
+  \(Q\) strongly envies \(P\).
+\item
+  Otherwise let \(S\) hold \(C\). If the bundle also contains \(B\),
+  then \(R\) must hold at least three \(B\) to cover the deletion
+  leaving at least \(C\). At most one \(B\) is left for \(P,Q\)
+  together. Since \(Q\) must cover 54, it needs at least five \(A\).
+  Then \(P\) has value at most 38 but must cover at least 48.
+\item
+  If \(S\) holds only \(C\), the eight \(A\) must split four each to
+  \(P,Q\). Indeed if \(Q\) had at least five \(A\), then \(P\) would
+  have value at most 46 but need at least 48. If \(P\) had at least six
+  \(A\), then \(Q\) would have value at most 49 but need at least 60. If
+  \(P\) had five \(A\), then \(Q\) would need at least three \(B\) in
+  addition to three \(A\) and \(S\) would strongly envy \(Q\). With four
+  \(A\) each, neither \(P\) nor \(Q\) can have two \(B\), since deletion
+  of one \(A\) would leave value at least 42 to \(S\). Also \(R\) has at
+  most three \(B\), again by \(S\)'s EFX condition. Therefore the
+  bundles must be \(4A+B,4A+B,3B,C\). They are Pareto dominated by
+  \(5A,C,3B,3A+2B\).
+\end{itemize}
+
+Thus one of \(R,S\) has an \(A\). Neither \(P\) nor \(Q\) can have a
+\(B\), since trading it for such an \(A\) strictly benefits both
+parties. All five \(B\) are therefore held by \(R,S\). If either held
+\(C\) as a singleton, the other would have five \(B\), violating EFX. If
+either held \(C\) with anything else, \(Q\) would require at least five
+\(A\) and \(P\) at least four, impossible. Hence \(Q\) gets \(C\).
+
+The \(B\) counts at \(R,S\) must be three and two. Otherwise the smaller
+holder has value at most \(18+2\cdot8=34\) but must cover at least three
+\(B\). The holder of three \(B\) cannot have any \(A\), since then the
+other would need value at least 54 but could have at most 52. Write the
+resulting bundles as \(xA,yA+C,3B,tA+2B\).
+
+If \(y>0\), the fourth agent must cover 41, so \(t\ge3\). If \(y=0\),
+\(Q\) must cover \(12(x-1)\), giving \(x\le5\) and again \(t\ge3\).
+Finally \(P\) must cover \(12t+2\), so \(x\ge t+1\). As \(x+y+t=8\),
+this forces \(t=3\) and the stated two possibilities.
+
+\textbf{Sufficiency.} The maximum deletion values for \(P,Q,R,S\) are
+respectively \(38,54,41,41\) at \(x=4\) and \(48,48,40,40\) at \(x=5\).
+Direct comparison proves EFX.
+
+To verify efficiency, suppose the allocation is weakly improved. If
+neither \(R\) nor \(S\) gets \(C\), they need at least three and two
+\(B\) respectively even with all eight \(A\) available. Hence they take
+all \(B\), and the fourth agent needs at least three \(A\). Moving \(C\)
+to \(P\) could not work, since \(P\) still needs \(x\) copies of \(A\)
+and \(Q\) would need at least \(10-x\) copies. With \(C\) at \(Q\), the
+lower bounds on all \(A\) counts exhaust the stock and no strict
+improvement is possible.
+
+If \(C\) goes to \(R\) or \(S\), the other still needs at least two
+\(B\). Together \(P,Q\) would need at least \(12x+12(5-x)+54=114\) in
+utility, but even giving them all eight \(A\) and the remaining three
+\(B\) yields at most 111. This proves Pareto optimality.
+
+\subsection{The improving trade after
+duplication}\label{the-improving-trade-after-duplication}
+
+One copy of \(Q\) and both copies of the fourth agent can make the
+following trade. Leave all other copies unchanged.
+
+\begin{longtable}[]{@{}lllr@{}}
+\toprule\noalign{}
+Participating copy & Old bundle & New bundle & Utility change \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(Q\) & \((5-x)A+C\) & \((11-x)A\) & \(+18\) \\
+Fourth agent, first copy & \(3A+2B\) & \(3B\) & \(+12\) \\
+Fourth agent, second copy & \(3A+2B\) & \(B+C\) & \(+17\) \\
+\end{longtable}
+
+The totals agree. Every participating copy strictly benefits. If a
+single-instance EFX allocation was already Pareto dominated, copy any
+ordinary improvement. This covers all complete EFX allocations and
+proves the theorem.
+
+\textbf{Consequence for price arguments.} There is no EFX allocation in
+this instance with common additive prices under which a weak utility
+improvement always costs weakly more and a strict improvement always
+costs strictly more, even restricting comparisons to bundles within the
+original supply box. Such prices would forbid the trades by summation,
+since all the new bundles fit that box. The two-type proper-allocation
+argument provides exactly this kind of certificate, as detailed in
+\hyperref[chapter-6]{the singleton note}. A universal three-type proof
+must allow something more general.
+
+\subsection{Extension to any number of agents at least
+four}\label{extension-to-any-number-of-agents-at-least-four}
+
+For \(r\ge2\), take \(P,Q\) and \(r\) copies of the row \((2,18,41)\),
+called the high group. Use stocks \((8,3r-1,1)\). The same
+classification holds with \(r-1\) high agents holding \(3B\) and one
+holding \(3A+2B\). Here are the details of the changes.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(P\) holds \(C\), then \(Q\) can trade any ordinary item for it to
+  the strict benefit of both. Agent \(Q\) must hold something since
+  otherwise some multi-item bundle violates EFX.
+\item
+  Suppose no high agent has an \(A\). If \(Q\) holds \(C\) in a mixed
+  bundle, each high agent requires three \(B\), impossible. If \(Q\) has
+  only \(C\), \(P\) holds all eight \(A\), which violates EFX. If a high
+  agent has \(C\) together with any \(B\), all other high agents require
+  at least three \(B\), leaving at most one \(B\) for \(P,Q\) together.
+  The same 54 versus 38 argument above rules this out.
+\item
+  If instead a high agent holds only \(C\), every other high agent has
+  at most three \(B\). Each of \(P,Q\) also has at most three \(B\),
+  since deleting one good from a bundle containing four \(B\) can leave
+  at least three. As before, \(P,Q\) must each have four \(A\) and thus
+  at most one \(B\) each. The supply forces them both to get one and all
+  remaining high agents to get three. This is Pareto dominated by the
+  same trade as in the four-agent proof, leaving all extra \(3B\)
+  holders unchanged.
+\item
+  Hence some high agent has an \(A\), and all \(B\) must be in the high
+  group by the same exchange as before. No high agent can hold \(C\) as
+  a singleton, since some other high agent would have at least four
+  \(B\). A mixed high bundle containing \(C\) again forces a total of at
+  least nine \(A\) at \(P,Q\). Thus \(Q\) holds \(C\). The smallest high
+  \(B\) count is at most two, and that agent's utility is at most 52.
+  This rules out any high bundle with four \(B\), or three \(B\) and an
+  \(A\). The \(3r-1\) copies of \(B\) force \(r-1\) pure triples and
+  exactly one two-copy holder. The previous argument for \(x,y,t\) now
+  applies unchanged.
+\end{itemize}
+
+For sufficiency, the extra \(3B\) bundles introduce no new deletion
+bounds. If no high agent gets \(C\) in an improvement, the \(r-1\) high
+agents initially holding triples each need at least three \(B\) and the
+remaining high agent needs at least two, exhausting the stock. If a high
+agent gets \(C\), the others need at least \(3(r-2)+2\) copies of \(B\),
+leaving at most three for \(P,Q\). Both cases are now identical to the
+four-agent proof. The same three-copy trade disproves efficiency after
+duplication.
+
+The standalone integer checker independently enumerates the four-agent
+case's 36,960 labeled allocations, verifies that 13 are EFX and exactly
+four of those are Pareto optimal, and verifies the trades above. It also
+checks that each row has distinct values on all 108 count bundles. Hence
+the example persists on an open neighborhood of the displayed
+valuations, including perturbations making the last two rows distinct.
+
+\subsection{The obstruction persists on a single growing ray with cheap
+goods}\label{the-obstruction-persists-on-a-single-growing-ray-with-cheap-goods}
+
+\textbf{Proposition.} Take stocks \((4q+1,3,3)\) for \(A,B,C\), where
+\(q\ge2\). Two agents have values \((5,3,1)\) and two have values
+\((5,1,3)\). Every complete EFX allocation becomes Pareto dominated
+after duplication. Both exceptional types are cheaper than the coin
+\(A\) for everyone, even in combination.
+
+Suppose first that no slot mixes \(B\) and \(C\). Let \(H\) be the
+maximum number of coins in a slot, so \(H\ge q+1\). Every agent needs
+utility at least \(5(H-1)\). Their noncoin contents have value at most
+nine, so every coin count is among \(H,H-1,H-2\). In particular
+\(4H-(4q+1)\) is nonnegative, congruent to three modulo four, and at
+most six, since at least one slot has \(H\) coins. Thus the deficits
+from \(H\) sum to three.
+
+Every slot with \(H\) coins must be free of other goods. If it contains
+a noncoin good, deleting that good requires everyone to reach \(5H\).
+This rules out deficits of two. The other three slots must then each
+have deficit one and need at least two noncoin goods apiece, leaving
+none for the slot under consideration.
+
+Some slot contains three copies of one noncoin type. In fact there are
+at most three slots available, so one of the two types occurs in a
+single slot. Such a triple cannot be in a slot of deficit one. Of the
+two agents who value that type at three, at least one does not hold the
+triple. After one deletion they see \(5(H-1)+6>5H\). A coin-only slot is
+insufficient, and without any item of the preferred type a slot with
+fewer coins cannot reach that value either.
+
+Thus each triple requires deficit two. The deficits must be \(0,0,1,2\)
+and both types must form triples, an impossibility. This proves that
+every EFX allocation has a slot containing both \(B\) and \(C\).
+
+In the doubled allocation take both copies of this slot. Give each a
+coin in exchange for one \(B\) and one \(C\), increasing its owner's
+utility by one. Give the two released \(B\) to a different agent valuing
+\(B\) at three in exchange for one coin, and do the same for \(C\) with
+a member of its group. Both these agents gain one as well. The coins
+exist. In fact any coinless agent needs at least \(5q\ge10\) from
+noncoins alone, requiring at least four of the six noncoins. Thus there
+can be at most one coinless agent, and any such slot must be mixed since
+a pure triple is worth at most nine. If a coinless slot exists use it as
+the mixed slot. Otherwise every agent has a coin. \(\square\)
+
+For clarity, the original instance does have EFX and Pareto optimal
+allocations. Distribute \(q\) coins to everyone and in row order give
+the additional bundles \(A,2B,2C,B+C\). Utilities above the common
+baseline are \(5,6,6,4\), which cover the deletions directly. A strict
+Pareto improvement would have to assign every noncoin to its preferred
+group. Each misplaced item reduces total utility by two and the current
+allocation has exactly one such item. If the first agent of the first
+group gets \(t\) of the three \(B\), that group's required extra coin
+count above the baseline is at least \[
+\left\lceil(5-3t)/5\right\rceil+
+\left\lceil(6-3(3-t))/5\right\rceil .
+\] For \(t=0,1,2,3\) these values are \(1,1,1,2\). For the other group
+use targets \(6,4\) and the three \(C\), giving \(1,1,1,1\). Only one
+extra coin is available, so the improvement is impossible.
+
+\end{document}
