@@ -1,0 +1,690 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{fancyhdr,titlesec,booktabs}
+\definecolor{blueink}{HTML}{103B55}
+\definecolor{teal}{HTML}{006862}
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Weisfeiler–Leman dimension of graphs of twin-width one}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}GRAPH THEORY}
+\fancyhead[R]{\small\sffamily\color{blueink}2 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{blueink}Proposed proof for review}
+\fancyfoot[R]{\sffamily\thepage}
+\titleformat{\section}{\color{blueink}\sffamily\bfseries\LARGE\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\color{teal}\sffamily\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\color{blueink}\sffamily\bfseries\normalsize}{}{0pt}{}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Weisfeiler--Leman dimension of graphs of twin-width
+one}\label{chapter-0}
+
+\textbf{Proposed answer.} The dimension is exactly two. This draft
+concerns finite simple graphs with vertex colors. The comparison graph
+can be arbitrary. The claim uses the joint pair update of 2-WL in
+\href{https://arxiv.org/abs/2601.05892}{Heinrich, Lichter, Pakhomenko
+and Raßmann}.
+
+\subsection{Argument}\label{argument}
+
+The \hyperref[chapter-1]{main proof} starts with two vertices
+distinguished by exactly one other vertex. In a prime graph, the color
+of that ordered pair singles out one endpoint when the other is fixed.
+Refinement then distinguishes all vertices from a single root. Passing
+to colored quotients and matching their modules extends identification
+to the whole graph. Two regular graphs, each augmented by a four-vertex
+path, give the lower bound.
+
+The \hyperref[chapter-2]{ordering lemma} derives the interval property
+used in the proof from a width-one contraction sequence. The
+\hyperref[chapter-3]{technical audit} checks the hypotheses and the
+refinement convention. The draft awaits independent review and has no
+Lean formalization.
+
+\subsection{Finite checks}\label{finite-checks}
+
+Run \texttt{bash\ verify.sh} here with a C++17 compiler available as
+\texttt{g++}. The checker enumerates 33,856 labeled graphs and 46,224
+permutation diagrams. It compares its output to the expected counts.
+These examples test the lemmas. The general upper bound rests on the
+argument in Sections 1--4 of the proof.
+
+\clearpage
+
+\section{A proposed proof that colored graphs of twin-width at most one
+have WL dimension two}\label{chapter-1}
+
+\textbf{Status.} Research argument for independent review. This is a
+mathematical proof draft, without a proof-assistant verification or
+claim of priority.
+
+\textbf{Claim.} Ordinary two-dimensional Weisfeiler--Leman refinement
+identifies every finite simple vertex-colored graph whose underlying
+graph has twin-width at most one, even against unrestricted finite
+simple vertex-colored graphs. The dimension bound is tight.
+
+A permutation graph has two linear orders of its vertices such that two
+vertices are adjacent exactly when their relative orders disagree. In
+what follows 2-WL uses the joint multiset of pairs of colors over each
+intermediate vertex. This is the convention corresponding to
+three-variable counting logic.
+
+\subsection{1. Stable colors}\label{stable-colors}
+
+Write \(c(x,y)\) for the stable 2-WL color. Compare graphs by using a
+shared dictionary for initial atomic types and then for refinements,
+always ranging over intermediate vertices within the graph in question.
+Stop when the partition of the pooled ordered pairs no longer splits. If
+2-WL does not distinguish the two graphs, pair-color multiplicities
+agree. Equal pair colors determine equal atomic types, reverse colors,
+endpoint diagonal colors, and multisets
+
+\[
+\{\!\{ (c(x,z),c(z,y)) : z\in V \}\!\}.
+\]
+
+Indeed reversal follows by induction from the update rule. Diagonal
+types isolate \(z=x\) and \(z=y\). In particular diagonal colors
+determine degrees and counts of neighbors in each diagonal color. A
+fixed pair color defines a biregular relation between its two endpoint
+diagonal classes, since the outgoing and incoming counts are read at the
+corresponding diagonal pairs.
+
+For any root \(r\), the partition into cells of constant \(c(r,x)\) is
+equitable. For each cell it gives the number of neighbors of a member in
+each other cell and in its own cell, by the displayed multiset at
+\((r,x)\). The rooted cell sizes are determined at \((r,r)\). Thus if
+one such rooted partition is discrete, the whole graph is identified.
+Pick a root of matching diagonal color in the other graph and match
+vertices by the unique equal rooted colors. The cell counts and atomic
+types make this a color-preserving isomorphism.
+
+\subsection{2. A directed near-twin color has valency one in some
+direction}\label{a-directed-near-twin-color-has-valency-one-in-some-direction}
+
+\textbf{Lemma.} Let \(G\) be a permutation graph without twins, meaning
+that no two vertices have the same neighbors outside the pair. Suppose
+\(a,b\) differ on exactly one vertex outside the pair. Then either \(b\)
+is alone in its rooted cell at \(a\), or \(a\) is alone in its rooted
+cell at \(b\).
+
+\textbf{Proof.} Complement the graph if necessary so that \(a,b\) are
+nonadjacent. Complementation preserves the 2-WL partition up to
+relabeling, and reversing one of the two orders in a permutation
+representation gives a representation of the complement. Swap the names
+if necessary to have \(N(a)\subsetneq N(b)\) with sizes \(d,d+1\).
+
+Let \(R\) be all ordered pairs of color \(c(a,b)\). Its left and right
+diagonal classes \(L,H\) are disjoint by degree. Every \((l,h)\in R\) is
+a nonedge with
+
+\[
+N(h)=N(l)\cup\{w(l,h)\},\qquad w(l,h)\notin N(l).
+\]
+
+All these exceptional vertices belong to one diagonal class \(W\), since
+the multiset at \((l,h)\) singles out the unique vertex adjacent to
+\(h\) but not to \(l\) and gives its diagonal color.
+
+Suppose that both valencies are at least two. Consider a connected
+component \(C\) of the undirected bipartite graph of \(R\) with an edge.
+Along every edge, the neighborhoods outside \(W\) agree. Hence all
+vertices in \(C\) have identical neighborhoods outside \(W\). Every
+vertex of \(C\setminus W\) consequently has no neighbors in \(C\), by
+absence of loops.
+
+In fact \(C\) is independent in \(G\). If \(W=L\), each low vertex in
+\(C\) has its neighborhood contained in that of an incident high vertex,
+which has no neighbors in \(C\). If \(W=H\), an edge in \(G[C]\) would
+join two high vertices \(h,h'\). For every low vertex \(l\) incident to
+\(h\) in \(R\), we would then have \(N(l)=N(h)\setminus\{h'\}\) since
+\(l\) has no neighbors in \(C\). At least two such low vertices exist,
+contradicting absence of twins. For any other \(W\) the assertion
+already follows from \(C\cap W=\varnothing\).
+
+Order \(C\) by either of the two permutation orders. They agree on
+\(C\), and each vertex of \(G\) sees an interval in \(C\) since its
+neighbors there are the elements lying before it in exactly one order.
+In particular for \(p<q<s\) in \(C\),
+
+\[
+N(p)\cap N(s)\subseteq N(q).
+\]
+
+Each high vertex \(h\) with two distinct incident low vertices \(p,s\)
+satisfies \(N(p)\cup N(s)=N(h)\), since the two \(d\)-sets are distinct
+subsets of the same \((d+1)\)-set. Moreover \(h\) must lie strictly
+between \(p,s\). For example, \(p<s<h\) would give
+\(N(p)\subseteq N(s)\), impossible by equal sizes and absence of twins.
+The reversed case is identical.
+
+Thus the leftmost vertex of \(C\) is low, say \(l\). Choose two incident
+high vertices \(h_1<h_2\). Choose a second low vertex \(l'\) incident to
+\(h_1\). We have \(l<h_1<l'\). If \(l'<h_2\) then
+\(N(l)\subseteq N(l')\), impossible. If \(h_2<l'\) then \(h_1<h_2<l'\)
+implies \(N(l')\subseteq N(h_2)\). Together with
+\(N(l)\subseteq N(h_2)\) this gives \(N(h_1)\subseteq N(h_2)\), again
+impossible. This proves the lemma by biregularity. \(\square\)
+
+\subsection{3. Propagation along a contraction
+sequence}\label{propagation-along-a-contraction-sequence}
+
+A module is a nonempty vertex set seen uniformly by each vertex outside
+it. A graph is prime if its only modules are singletons and the full
+set. In a contraction sequence, the current vertices are parts of a
+partition of the original vertices. A red edge denotes a pair of parts
+between which the adjacency is mixed. A width-one sequence has red
+degree at most one everywhere.
+
+Use two structural results from Ahn, Jacob, Köhler, Paul, Reinald and
+Wiederrecht,
+\href{https://doi.org/10.4230/LIPIcs.STACS.2025.6}{\emph{Twin-width
+One}, STACS 2025, Lemma 7 and Theorem 8}. Graphs of twin-width at most
+one are permutation graphs. For a prime graph of twin-width one there is
+a contraction sequence with exactly one red edge at every stage having
+between two and \(n-1\) parts.
+
+Let \(G\) be prime of order at least four and twin-width at most one.
+There are no twins, so its first contraction cannot be red-free. Take a
+sequence as above. The first contracted pair \(a,b\) has exactly one
+distinguishing vertex \(w\). By Section 2 we can root at one of \(a,b\)
+so that both are singleton cells of the rooted partition. Then \(w\) is
+a singleton too, by equitability.
+
+At every intermediate stage, write \(A,B\) for the ends of the sole red
+edge. All other parts are singletons, since any part not incident with
+red is a module. We prove that every element of \(A\cup B\) is a
+singleton cell of the original rooted partition. The first stage was
+proved above.
+
+\begin{itemize}
+\tightlist
+\item
+  When \(A\) merges with \(B\), either this is the end or there is
+  exactly one new vertex \(w'\) outside their union that distinguishes
+  \(A\) from \(B\). Every outside vertex sees each part uniformly.
+  Equitability with respect to the singleton cells already obtained
+  singles out \(w'\).
+\item
+  When an outside vertex \(x\) is absorbed into \(A\), the old mixed
+  adjacency to \(B\) persists. Thus \(x\) agrees with \(A\) on every
+  vertex outside \(A\cup B\cup\{x\}\). Let \(D\) be its rooted cell. It
+  misses \(A\cup B\). Every vertex of \(A\cup B\) sees \(D\) uniformly
+  by equitability. For each other cell \(F\) outside \(A\cup B\) with
+  \(F\ne D\), a fixed element of \(A\) sees \(F\) uniformly. Hence \(x\)
+  sees all or none of \(F\). Equitability gives the same extreme count
+  to every element of \(D\). This makes \(D\) a proper module, so
+  \(D=\{x\}\). Interchange \(A,B\) for absorption into \(B\).
+\item
+  Two outside vertices cannot merge with each other. The old red edge
+  would remain and the new pair would have to be a proper module.
+\end{itemize}
+
+At the two-part stage the rooted partition is therefore discrete.
+Section 1 proves identification against arbitrary opponents. Graphs on
+at most three vertices are handled directly, for instance the degree
+sequence fixes the graph and each degree class admits all permutations
+of its vertices as automorphisms, so vertex colors are handled by
+counting within degree classes.
+
+\subsection{4. Lifting to all graphs}\label{lifting-to-all-graphs}
+
+The modular lifting needed here is also the subject of Section 4.2 of
+Heinrich, Lichter, Pakhomenko and Raßmann,
+\href{https://arxiv.org/abs/2601.05892}{\emph{Weisfeiler-Leman on graphs
+of small twin-width}}. We give a separate argument to make the treatment
+of arbitrary opponents explicit.
+
+\subsubsection{Detecting the blocks}\label{detecting-the-blocks}
+
+Connectedness of a pair is determined by its stable color. Starting from
+equality and adjacency, the multiset in Section 1 permits successive
+doubling of the path length bound. The same works for the complement.
+Thus if \(G\) or its complement is disconnected, both indistinguishable
+graphs have this property on the same side, and the respective component
+partition is recognizable on pairs.
+
+Suppose now that both \(G\) and its complement are connected and
+\(|G|>1\). The maximal proper modules partition the vertices. Indeed,
+intersecting modules have a module as their union. If two distinct
+maximal ones intersect, their union must cover the graph. The three
+nonempty regions consisting of their intersection and their two
+differences have either all cross edges present or all absent by the
+module property, contradicting connectedness on both sides. Since a
+union of blocks forming a module in the quotient is itself a module,
+this partition has prime quotient.
+
+Here is how to recover membership in the same maximal module from pair
+colors. Fix \(r\) and form a digraph on \(V\setminus\{r\}\) with an arc
+\(y\to z\) for distinct \(y,z\) exactly when \(z\) distinguishes \(r\)
+and \(y\), that is, when \(rz\) and \(yz\) differ in adjacency. A set
+\(U\) containing \(r\) is a module precisely when \(U\setminus\{r\}\) is
+closed under outgoing arcs. Indeed the smallest module containing
+\(r,y\) consists of \(r\) together with the vertices reached from \(y\).
+Consequently \(r,y\) lie in different maximal modules exactly when \(y\)
+reaches the entire digraph, allowing paths of length zero.
+
+This digraph has a unique source strongly connected component \(S\). To
+see this, split the vertices into neighbors and nonneighbors of \(r\).
+Between two vertices on opposite sides, exactly one directed arc is
+present. Every source component must meet both sides. A source component
+wholly on the neighbor side would have every possible edge in \(G\) to
+the rest of \(G\), since a missing edge into that component from a
+vertex other than \(r\) gives an incoming arc. This contradicts
+connectedness of the complement. One wholly on the nonneighbor side
+similarly contradicts connectedness of \(G\). Two source components are
+now impossible because of the arcs across sides. By the acyclic
+condensation into strongly connected components, \(S\) consists
+precisely of the vertices reaching the whole digraph.
+
+The cells of \(c(r,\cdot)\) excluding \(r\) are equitable for this
+digraph, both for incoming and outgoing arcs. Indeed each cell is on a
+single side, and arc counts follow from ordinary neighbor counts, cell
+sizes, and the exclusion of loops. Form the directed graph of cells by
+placing an arc whenever the corresponding arc count is positive. The
+cells meeting \(S\) are strongly connected and reach all cells by
+projection. Hence they lie in the unique source component \(T\) of the
+cell graph. For every cell arc \(D\to F\), put \(p_D=|S\cap D|/|D|\) and
+define \(p_F\) similarly. Among all arcs from \(D\) to \(F\), a fraction
+\(p_D\) start in \(S\), and a fraction \(p_F\) end in \(S\), by the two
+equitability properties. No arc enters \(S\) from outside, so
+\(p_F\le p_D\). Along arcs inside \(T\) equality holds by strong
+connectivity, whence no arc inside \(T\) leaves \(S\) either. From \(S\)
+every vertex of every cell in \(T\) is reachable, and such a path cannot
+leave \(T\) and return. Therefore \(S\) is exactly the union of the
+cells in \(T\).
+
+The cell graph is determined by the rooted color data of Section 1. This
+proves that a stable pair color decides whether the pair belongs to the
+same block, consistently between indistinguishable graphs.
+
+\subsubsection{Passing to subgraphs and the
+quotient}\label{passing-to-subgraphs-and-the-quotient}
+
+Write \(E\) for the equivalence relation of being in the same block in
+any of these cases. Blocks are modules. Their sizes can be read from any
+member's diagonal color, by counting the incident pair colors in \(E\).
+
+Let \(G,H\) be indistinguishable by 2-WL and assume \(G\) has twin-width
+at most one. Induct on \(|G|\). Width at most one passes to induced
+subgraphs by intersecting the parts of a contraction sequence with the
+chosen vertices, deleting empty parts and repeated stages. A quotient by
+modules is an induced subgraph up to isomorphism by taking a
+representative in each block.
+
+For a pair in \(E\), its global color determines every round of 2-WL
+restricted to its block. In the update, keep exactly the intermediate
+vertices with the first pair in \(E\), then apply induction on the
+round. Moreover the diagonal color of one member determines the whole
+histogram of global pair colors in its block. First count the diagonal
+types inside the block by the row at that member. Then sum the outgoing
+pair-color counts in \(E\) for each diagonal type, weighted by its
+multiplicity in the block. Hence equal diagonal colors across the two
+graphs yield indistinguishable colored blocks. Induction on graph size
+identifies them up to isomorphism. The same conclusion holds for
+repeated diagonal colors within \(H\) by comparison to an occurrence in
+\(G\). Counting vertices by block type and dividing by the block size
+gives equal block multiplicities.
+
+For component or complement-component partitions, arbitrary matching of
+isomorphic blocks gives the desired isomorphism. In the connected and
+coconnected case, color each quotient vertex by the colored isomorphism
+type of its block. For every round of 2-WL on the quotients, the color
+of a pair of blocks is determined by the global stable color of any
+representatives. Initially this follows by \(E\), uniform cross
+adjacency, and the block types just recovered. For the update, use the
+global multiset at the representative pair. Replace its two colors by
+their corresponding quotient colors in the previous round and weight
+each entry by the reciprocal of the intermediate vertex's block size.
+This counts every intermediate block exactly once. Likewise the
+histogram on quotient pairs follows by weighting representative pairs
+inversely by the product of their two block sizes. The quotients are
+therefore 2-WL indistinguishable. Section 3 applies directly to the
+prime quotient of \(G\) with these colors. Matching corresponding blocks
+by colored isomorphisms lifts the resulting quotient isomorphism to
+\(G\cong H\).
+
+\subsection{5. Tightness}\label{tightness}
+
+The equally colored graphs \(2K_3\) and \(C_6\) are indistinguishable by
+1-WL, as both are 2-regular of order six. The former has twin-width zero
+and they are nonisomorphic. For a witness of twin-width exactly one on
+the side to be identified, add an isolated component \(P_4\) to each
+graph. This preserves 1-WL equivalence. The path has no twins and admits
+a width-one sequence by successively contracting from one end. The first
+graph with the path added has twin-width one by contracting components
+independently. This gives the lower bound under the identification
+convention in the question. \(\square\)
+
+\subsection{6. Reproducible finite
+checks}\label{reproducible-finite-checks}
+
+From the directory containing this file, run
+
+\begin{verbatim}
+g++ -O3 -std=c++17 check.cpp -o /tmp/wl-check
+/tmp/wl-check
+\end{verbatim}
+
+The checker uses uncolored inputs and exact pair signatures. It
+enumerates all 33,856 labeled simple graphs on four to six vertices and
+all 46,224 permutation diagrams on four to eight vertices with the first
+order fixed. Distinct diagrams can describe isomorphic graphs, and the
+two input sets overlap.
+
+For connected and coconnected inputs, it compares the module found using
+reachability on rooted cells to the union of proper modules containing
+the root, enumerated directly. It also checks for a discrete row on
+prime graphs that admit a width-one sequence, using exhaustive partition
+search with red degree at most one. For permutation inputs without
+twins, it additionally tests the near-twin lemma on every qualifying
+pair. All checks passed, including 25,496 such pairs. The counts in
+results.txt concern the finite tests only. These computations serve as
+consistency checks and play no role in the general argument.
+
+\clearpage
+
+\section{A direct interval-order argument for the WL
+proof}\label{chapter-2}
+
+The near-twin argument in Section 2 of the main proof uses just one
+consequence of a permutation representation. Here is a derivation
+directly from a contraction sequence, to remove the need for the
+external permutation-graph theorem. It suffices to do this in the prime
+case. Taking complements preserves width and primeness, so the argument
+applies also after the complementation in Section 2.
+
+\textbf{Lemma.} In a prime graph of twin-width one on at least four
+vertices, any independent set \(C\) admits a linear ordering in which
+the neighborhood of each vertex meets \(C\) in an interval, possibly
+empty.
+
+A part with no red incident edge is a module and therefore a singleton
+at any stage with at least two parts. Between the first contraction and
+the stage with two parts, the number of red edges cannot decrease.
+Merging endpoints of distinct red edges would give two red neighbors. A
+mixed pair remains mixed when just one end is enlarged by a singleton.
+On merging the two ends of a red edge, the new proper nonsingleton part
+must acquire a red neighbor. The first merge has one red edge by
+primeness and width, and the two-part stage has at most one. Hence there
+is exactly one throughout.
+
+Write \(A,B\) for the current red pair. Maintain lists of \(C\cap A\)
+and \(C\cap B\), with the first list followed by the second. Require
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  every vertex of \(A\cup B\) sees an interval in the concatenation,
+\item
+  each vertex of \(A\) sees a prefix in the second list, and each vertex
+  of \(B\) a suffix in the first.
+\end{enumerate}
+
+Empty lists and empty prefixes or suffixes are allowed. Interchanging
+the parts and reversing the concatenation preserves the invariant.
+Initially \(A\) is a merged pair and \(B\) its unique distinguishing
+vertex. If both members of \(A\) are in \(C\), put the one adjacent to
+\(B\) last. Then \(B\) cannot belong to \(C\). Otherwise each list has
+length at most one. The invariant follows.
+
+\textbf{Absorption.} Suppose a singleton \(x\) is merged into \(A\). It
+sees each of \(A,B\) uniformly. If \(x\notin C\), no list changes, and
+its own neighbors consist of zero, one or both whole lists. Suppose
+\(x\in C\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(x\) misses \(B\), put it at the far left of the first list.
+  Vertices of \(B\) still see suffixes of this list. If the first list
+  was nonempty, independence forces \(x\) to miss \(A\) as well. If the
+  first list was empty, the vertices of \(A\) previously saw prefixes of
+  the second, so adding a new neighbor at the far left preserves
+  intervals.
+\item
+  If \(x\) sees \(B\), the second list is empty by independence. Append
+  \(x\) to the first list. All vertices of \(B\) extend their suffixes
+  by one. Vertices of \(A\) miss \(x\) if the first list was nonempty,
+  and otherwise only a single position is present.
+\end{itemize}
+
+In both cases \(x\) itself sees no member of \(C\). The other absorption
+direction follows by reversal.
+
+\textbf{Merging the red pair.} Unless the sequence ends, the new red
+neighbor is a singleton \(z\) that sees exactly one old part in full. By
+reversal let that part be \(B\). Take the old concatenation as the first
+list for \(A\cup B\), and the list for \(z\) as the second. If
+\(z\notin C\), it sees exactly the suffix contributed by \(B\). If
+\(z\in C\), the old \(B\) list was empty, and each vertex in \(B\) saw a
+suffix of the old \(A\) list. These suffixes extend to \(z\). Vertices
+in \(A\) do not see \(z\). This proves both requirements.
+
+Two outside singletons cannot merge because the existing red edge would
+remain and the new proper part would have no red neighbor. This exhausts
+the transitions. At the two-part stage the lists cover \(C\), which
+proves the lemma.
+
+Consequently, in the main proof one may specialize Section 2 to prime
+width-one graphs, derive independence of the component of the near-twin
+relation as there, and order that component by this lemma. The remainder
+of the proof uses only the interval property.
+
+\clearpage
+
+\section{Technical audit of the proposed 2-WL argument}\label{chapter-3}
+
+\textbf{Scope.} This internal check found no gap in the argument in
+\hyperref[chapter-1]{PROOF.md} under its stated conventions. In
+particular, it does not need to assume any bound on the twin-width of
+the comparison graph. This is a technical review of the draft, with no
+claim of formal verification or priority.
+
+\subsection{Sources and conventions}\label{sources-and-conventions}
+
+I checked \href{https://doi.org/10.4230/LIPIcs.STACS.2025.6}{Ahn et al.,
+\emph{Twin-Width One}, STACS 2025, pp.~6:5--6:7}. The notions of twins,
+primeness, contraction and mixed adjacency between parts agree with the
+draft. Theorem 8 on p.~6:7 applies to \textbf{every} graph of twin-width
+at most one. Lemma 7 on the same page, credited there to Bonnet, Kim,
+Reinald, Thomassé and Watrigant, applies to a prime graph of twin-width
+one and every width-one sequence, with precisely the index range
+\(2\le i\le n-1\). The draft uses only existence of such a sequence. A
+prime graph of order at least four has no twins, so its first merge
+cannot have width zero. This supplies the exact-width hypothesis.
+
+The single-red-edge assertion also has a short independent check. At any
+intermediate stage, a part with no red neighbor is a module of the
+original graph and must be a singleton. As long as at least two parts
+remain after a merge, the red-edge count cannot decrease. Merging one
+endpoint with a part other than its mate preserves the mixed relation to
+its mate. Merging endpoints of distinct red edges is impossible because
+the new part would have two red neighbors. Merging the two ends of the
+same red edge produces a nonsingleton proper part, which must acquire a
+red neighbor by primeness. The first merge has one red edge and the
+two-part stage permits at most one, as required.
+
+In \href{https://arxiv.org/abs/2601.05892v1}{Heinrich et al.,
+arXiv:2601.05892v1, pp.~5--7 and Theorem 4.14}, vertex colors are unary
+data, and twin-width is measured on the underlying graph. The 2-WL
+update there additionally records the atomic type of the extended tuple
+\((x,y,z)\). This is already determined by the retained old color of
+\((x,y)\) and the two jointly sampled colors of \((x,z)\) and \((z,y)\)
+for simple vertex-colored graphs. The order of the two sampled colors
+can be swapped uniformly. Thus the proof uses the intended update. It
+would be a different question if the two intermediate-color multisets
+were sampled separately.
+
+Pooling the color dictionary, while allowing only within-graph
+intermediates, is legitimate. In particular, if separately stabilized
+nested color histograms at the first no-split update agree, then the
+projection to the previous round also agrees. Each previous color has
+exactly one successor, common to the two graphs, so there is no further
+pooled split. This explains why the shared stable-color argument handles
+the cited convention.
+
+\subsection{Prime case}\label{prime-case}
+
+The near-twin argument needs control of an entire relation rather than a
+single exceptional pair. The stable pair color supplies this control.
+The degrees and the common-neighbor count force the same one-sided
+neighborhood inclusion throughout the relation. The unique exceptional
+intermediate vertex determines one common diagonal class \(W\). Reversal
+of colors is a bijection, so assuming both rooted cells are
+nonsingletons gives both relation valencies at least two throughout
+their classes.
+
+The potentially problematic cases are \(W=L\) and \(W=H\), since common
+neighborhoods off \(W\) do not by themselves prove independence of the
+whole component. In the first case each low neighborhood is contained in
+that of an incident high, and each high sees no component vertex. In the
+second, an internal high-high edge would force all low vertices incident
+with its first endpoint to have the very same neighborhood,
+contradicting twin-freeness. This disposes of both cases. Permutation
+orders agree on the resulting independent set. An external vertex's
+neighbors there form the symmetric difference of two prefixes, hence an
+interval. This gives exactly the inclusion property used in the
+leftmost-low argument.
+
+In propagating singleton cells, the absorption case uses the undirected
+nature of adjacency. For any already singleton vertex, equitability
+forces members of the newly absorbed vertex's cell \(D\) to agree on
+adjacency to that vertex. For each other outside cell, agreement of the
+absorbed vertex with an old red endpoint makes the neighbor count zero
+or the whole cell size. Equitability propagates that extreme count to
+every member of \(D\). No condition on edges inside \(D\) is needed for
+it to be a module. It is proper because it avoids the old endpoints. The
+other merge cases follow from the sole-red-edge property. The rooted row
+is therefore discrete, and its adjacency counts identify the graph
+against an arbitrary opponent.
+
+\subsection{Modular lifting}\label{modular-lifting}
+
+I checked the following two possible failure points.
+
+\textbf{Recovering maximal modules.} Fix \(r\) in a connected,
+coconnected graph of order greater than one. The closure under arcs
+\(y\to z\) exactly generates the least module containing \(r,y\). In the
+digraph on vertices other than \(r\), a source strongly connected
+component contained entirely in the neighbors of \(r\) would be joined
+in the original graph to every vertex outside it, including \(r\). That
+contradicts coconnectedness. The analogous nonneighbor case contradicts
+connectedness. Since there is exactly one directed arc between any
+opposite-side pair, two source components cannot coexist.
+
+Projection to the rooted cell graph must not be assumed to preserve
+arbitrary reachability. Here it works because the cell partition has
+uniform incoming and outgoing arc counts. Indeed on a target cell \(F\)
+of neighbors of \(r\), the outgoing count from \(D\) equals
+\(|F|-\mathbf 1_{D=F}\) minus the ordinary neighbor count into \(F\).
+For a target cell of nonneighbors it is the ordinary neighbor count. The
+incoming counts follow from the same formulas with the source size and
+the reverse ordinary counts, keeping the side of \(F\) fixed.
+
+Let \(S\) be the vertex source component. On each cell arc \(D\to F\),
+absence of arcs into \(S\) gives \(|S\cap F|/|F|\le |S\cap D|/|D|\) by
+double counting. The cells meeting \(S\) project into a strongly
+connected component reaching the whole cell graph. Along its internal
+arcs equality must hold. Thus no arc within this component goes from
+\(S\) to its outside. Every vertex of those cells is reachable from
+\(S\), and such a path cannot exit the cell component and return. This
+proves that \(S\) is a union of whole cells. Both membership in the
+maximal module of \(r\) and the component or complement-component
+alternatives are consequently determined by shared pair data.
+
+\textbf{Induction and quotient colors.} The within-block relation is now
+a common union of stable pair colors. For an internal pair, restricting
+the intermediate multiset by this relation recovers every round on the
+induced block. A single diagonal color determines the multiplicity of
+each diagonal type in its block, and each of those types determines the
+internal outgoing pair counts. This recovers the block histogram. The
+induction hypothesis applies because the first graph's blocks are proper
+induced subgraphs. For two equal diagonal colors in the opponent,
+comparison to an occurrence in the first graph yields the same colored
+block type, avoiding any induction assumption on the opponent's
+twin-width.
+
+The quotient step weights each intermediate representative by the
+inverse size of its block. Its contribution in each previous quotient
+round is identical for all choices within the block, including for
+blocks equal to either endpoint. Histograms use the inverse product of
+endpoint block sizes, also on the diagonal, where a block of size \(m\)
+has \(m^2\) ordered pairs of representatives. This yields equal quotient
+histograms. When the prime quotient has the original order, all blocks
+are singletons and the proof still invokes the prime case directly.
+There is no circular induction on the original order.
+
+\subsection{Tightness and finite
+check}\label{tightness-and-finite-check}
+
+The lower-bound opponent may have larger twin-width because the
+definition asks for identification against all graphs. Adding the same
+path component to both graphs preserves 1-WL equivalence. Contracting
+along that path shows the first graph has width at most one and the
+induced twin-free path rules out width zero. I recompiled
+\texttt{check.cpp} with C++17 and compared its output to
+\texttt{results.txt}. The output matched exactly. These finite checks
+concern uncolored inputs and are not a substitute for the lifting
+argument.
+
+\end{document}
