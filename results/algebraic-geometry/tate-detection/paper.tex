@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=3em
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\large\color{teal} Algebraic geometry / Entry 605 / Partial result}
+\section*{Detecting rational Tate classes on fourfolds}
+This study treats primitive classes on two families of sextics, specializations with additional planes, and the degree of detecting surfaces on products of elliptic curves. The general conjecture remains open. The arguments in geometry await independent review. The accompanying code verifies selected lemmas and finite computations.
+\subsection{What can be reused}\label{what-can-be-reused}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/adamtopaz/tate-conjecture}{Adam Topaz, Tate for divisors} treats finitely generated fields of characteristic zero and uses \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean\#L1427-L1432}{an inclusion for Mumford--Tate groups}. Its final algebraicity input is Lefschetz (1,1). Substituting higher degree would need another algebraicity theorem.
+\item
+  \href{https://github.com/openai/math/tree/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026}{Positive characteristic divisor manuscript}. The \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/386.md}{formal scope} covers dimension at most two over finite fields. \href{https://emiliano-ambrosi.perso.math.cnrs.fr/pdf/paper/Tate.pdf}{Ambrosi, Corollary 1.2.3} explains the classical passage to all dimensions and finitely generated fields of positive characteristic.
+\item
+  \href{https://github.com/robertkohahimn/higher-dim-tate-charp/blob/main/main.tex}{Pham, Theorem 1.4} treats the part already supported in codimension at least \(r-1\) over finite fields. The theorem below tests one dimension at a time, via pullback on the dual group. \href{https://arxiv.org/abs/math/0212216}{R. P. Thomas} gives an important complex analogue involving nodal divisors.
+\item
+  \href{https://jmilne.org/math/xnotes/HTS.pdf}{Milne, Theorem 3.1} discusses all abelian varieties over finite fields conditional on the CM Hodge input. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/032.md}{The CM formal scope} distinguishes that input from its consequences. \href{https://github.com/BenFrohman/TateConjecture}{Frohman's Lean interface} leaves the mathematical assertion as an axiom. Neither is a general solution.
+\item
+  \href{https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity}{The anonymous index}, \href{https://github.com/constantterm/gln/blob/main/Challenge.lean\#L37634-L37649}{its Lean challenge} and \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md}{the separate arithmetic tensor curve formal scope} motivate the rank test below. \href{https://math.mit.edu/~drew/gln/}{Independent verification} concerns the precise formal statements. The Lean file here does not import these repositories.
+\end{itemize}
+
+\subsection{The single missing geometric assertion}\label{the-single-missing-geometric-assertion}
+
+Let \(X/k\) be smooth projective of pure dimension \(d\) over a finitely generated field, \(G=G_k\), \(\ell\) invertible in \(k\). Use geometric étale cohomology with \(\mathbf Q_\ell\) coefficients. Let \(L\) be cup product with a very ample class over \(k\). For \(2\le r\le d/2\), set
+
+\[V=H^{2r}(X_{\bar k},\mathbf Q_\ell(r)),\quad T=V^G,\quad P=T\cap\ker L^{d-2r+1}.\]
+
+\textbf{Detection hypothesis.} For each nonzero \(t\in P\), there is a proper map \(f:Y\to X\) from a smooth projective variety of pure dimension \(d-1\) for which
+
+\[f^*(L^{d-2r}t)\ne 0\quad\text{in }H^{2d-2r}(Y_{\bar k},\mathbf Q_\ell(d-r)).\]
+
+One can allow a finite separable extension by viewing its source as a \(k\)-scheme. Geometrically it becomes a disjoint union of conjugates. Require the hypothesis for all indicated \(X,k,r,\ell\). It is a serious geometric requirement. A map constructed using a cycle already pairing nontrivially with \(t\) would presuppose the hard part.
+
+\subsection{Why this would suffice}\label{why-this-would-suffice}
+
+Assume the divisor results above with rational coefficients. Induct on dimension, proving both algebraicity of all invariants and the decomposition \(V=A\oplus D\), where \(A\) is the image of the cycle map over \(k\) and \(D\) is the span of \(gv-v\). In degree zero this is the permutation representation on components. For divisors, the intersection pairing with \(L^{d-2}\) is nondegenerate on the geometric Néron--Severi space by the divisor index theorem. Its finite Galois action allows averaging, so it remains nondegenerate on its invariant part. Divisor Tate identifies this part with \(T\), giving the decomposition. Curves use the degree-zero case and hard Lefschetz. For \(r>d/2\), hard Lefschetz transports the result for \(d-r\) by a power of \(L\), preserving algebraicity. Thus the first case to tackle is \(d=4,r=2\).
+
+For \(2\le r\le d/2\), hard Lefschetz and Poincaré duality give a perfect \(G\)-invariant pairing
+
+\[b(t,v)=\int_X L^{d-2r}t\smile v.\]
+
+It identifies \(T\) with the annihilator of \(D\) in \(V^\vee\), so \(\dim T+\dim D=\dim V\). This does \textbf{not} assume \(b\) restricts nondegenerately to \(T\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each \(f\), put \(W_f=H^{2r-2}(Y_{\bar k},\mathbf Q_\ell(r-1))\) and \(c_f=f_*\). Induction writes \(W_f=B_f+R_f\) as cycle classes over \(k\) plus Galois differences. Proper pushforward and equivariance give \(c_f(W_f)\subset A+D\).
+\item
+  If \(b(t,-)\) annihilates every \(c_f(W_f)\), the projection formula and duality on \(Y\) imply \(f^*(L^{d-2r}t)=0\) for every \(f\). In particular use a smooth member \(i:Y\hookrightarrow X\) of \(|mL|\) after finite separable extension. The identity \(i_*i^*=mL\) implies \(t\in P\). Detection would then force \(t=0\).
+\item
+  Hence the annihilator of \(A+D\) is zero and \(A+D=V\). Since \(A\subseteq T\) and \(\dim T+\dim D=\dim V\), necessarily \(A=T\) and \(T\cap D=0\). This closes the induction \textbf{conditional on detection}.
+\end{enumerate}
+
+\subsection{A concrete restriction on where to search}\label{a-concrete-restriction-on-where-to-search}
+
+For a smooth member of \(|mL|\), weak Lefschetz gives \(H^{2r-2}(X)\simeq H^{2r-2}(Y)\) because \(2r-2<d-1\). Thus every pushforward is divisible by \(L\) and every primitive functional above annihilates it. This excludes every smooth member of these linear systems, even at arbitrarily high degree.
+
+There is a stronger filter for \textbf{ordinary double points}. Work in characteristic different from two. Take a member \(Z\) of \(|mL|\) with only isolated geometric nodes, with finite étale node scheme. Let \(Y\) be its blow-up at the nodes, \(f:Y\to X\) the composite. Assume the usual nodal local model, so \(Y\) is smooth and each exceptional divisor \(E_j\) is a smooth quadric of dimension \(d-2\) with normal bundle \(\mathcal O(-1)\). Write \(a=2r-2>0\) and use the twist \(r-1\).
+
+\begin{itemize}
+\tightlist
+\item
+  The proper excision sequence for the blow-up shows that the kernel of \(H^a(Y)\to\bigoplus_j H^a(E_j)\) comes from \(H^a(Z)\), since the finite node scheme has no positive-degree geometric cohomology. The restriction \(H^a(X)\to H^a(Z)\) is an isomorphism by affine vanishing on \(X\setminus Z\) and duality, using \(a<d-1\).
+\item
+  The power \([E_j]^{r-1}\) restricts to the corresponding signed hyperplane power on \(E_j\) and to zero on all other exceptional components. Its pushforward to \(X\) vanishes because its positive-dimensional cycle is contracted to a point. Classes pulled back from \(X\) push forward to \(mL\) times the original class.
+\item
+  Consequently the functional \(b(t,f_*(-))\) for primitive \(t\) factors through a subspace of the sum of the exceptional quadric cohomologies modulo their hyperplane powers. When \(2r<d\) this quotient is \textbf{zero} by the cohomology of quadrics. At \(2r=d\) each node contributes at most one dimension, from the difference of the two rulings.
+\item
+  In the middle degree, Galois permutes those lines, possibly changing signs. This action factors through a finite group, so any invariant functional on a subrepresentation extends by averaging. A node orbit contributes at most one dimension if its stabilizer preserves the two ruling families, and zero if it swaps them. See \href{https://krab.fr/chenevert/PDF/thesisA4.pdf\#page=56}{Chênevert on the primitive character of a quadric}.
+\end{itemize}
+
+For a fourfold, if the primitive fixed space has dimension \(e\), a collection of such sections needs at least \(e\) ruling-preserving node orbits in total to detect it. This count is only necessary. Local ruling differences may fail to extend to cohomology of the resolved threefold, and their images may be dependent. The next computation is the rank of the restriction maps on the primitive fixed space, not the number of nodes. For \(2r<d\) one must enlarge this search beyond ordinary nodal members of \(|mL|\).
+
+\subsection{How Langlands could shorten an individual calculation}\label{how-langlands-could-shorten-an-individual-calculation}
+
+Over a number field, assume the needed comparison of the normalized incomplete \(L\)-function with the automorphic factors of \(V^{ss}\), including the pole formula at \(s=1\) and nonvanishing of the other factors there. Then the pole order \(m\) counts trivial composition factors. In particular \(\dim T\le m\). Applying the statement requires checking the comparison and the normalization for this \(V\). Meromorphic continuation or a zero-location theorem on its own does not provide that comparison.
+
+Let \(c\) be the sum of the selected pushforwards, \(R=\dim(\operatorname{im}c+D)-\dim D\). Then \(R\le\dim A\) by step 1, so
+
+\[\dim(T/A)\le m-R.\]
+
+Thus a matching rank is sufficient. A pole bound need not be sharp without semisimplicity. Over a finite field \(D=\operatorname{im}(F-1)\) for twisted Frobenius \(F\). For matrices in compatible bases the exact test is full row rank of \([F-1\mid c_1\mid\cdots\mid c_s]\). A polynomial for Frobenius alone cannot supply the \(c_i\). The weight \(-1\) Bloch--Kato statement is about a Selmer group. Here \(V\) has weight zero and the required map starts with cycles.
+
+\clearpage
+\section{Primitive detection on two families of sextic fourfolds}\label{primitive-detection-on-two-families-of-sextic-fourfolds}
+
+\textbf{Result.} In the two families below, the entire primitive fixed space at the generic point has a basis of respectively one and two explicit classes. These classes are detected by explicit smooth projective threefolds. The same holds for a Hilbert set of rational parameters for each fixed coefficient prime. An explicit smooth specialization defeats every detector through the original fixed section. It does not defeat detection itself.
+
+The universal fourfold case remains open. This is a mathematical argument with selected algebraic steps checked in Lean, with no claim of priority. The arithmetic pole comparison in §6 is conditional. Sections 1--5 do not use that comparison or a conjectural cycle-class theorem.
+
+\subsection{1. The two families}\label{the-two-families}
+
+Let \(k\) be a number field or a finite field of characteristic \(p>5\). Fix \(\ell\) invertible in \(k\). Use geometric étale cohomology over an algebraic closure, with \(\mathbf Q_\ell\) coefficients. Write \(a,b,c,u,v,s\) for homogeneous coordinates on \(\mathbf P^5\) and put
+
+\[F=u(a^5-c^5)+v(b^5-c^5)+u^6+v^6,\qquad X_G=V(F+sG),\]
+
+where \(G\) is homogeneous of degree five. Put
+
+\[D=V(s,F),\quad P=V(u,v,s),\quad Q=V(a+u,b+v,c).\]
+
+Here \(P,Q\) are disjoint planes. The threefold \(D\) contains \(P\) and meets \(Q\) along the line \(s=0\) on \(Q\).
+
+\begin{itemize}
+\tightlist
+\item
+  Family 1 allows every quintic \(G\).
+\item
+  Family 2 uses the vector subspace of quintics vanishing on \(Q\).
+\end{itemize}
+
+For each family let \(B\) be the nonempty smooth-member open in the corresponding affine parameter space. Nonemptiness follows also from the construction below. Write \(r=1,2\) for the family number and \(P_1=P\), \(P_2=Q\). Let \(h\) denote the hyperplane class and \(w_i=6[P_i]-h^2\). The planes in these formulas are those imposed by the family.
+
+\textbf{Theorem.} For the generic member over \(k(B)\),
+
+\[H^4(X_{\overline{k(B)}},\mathbf Q_\ell(2))^{G_{k(B)}}=
+\mathbf Q_\ell h^2\ \oplus\ \bigoplus_{i=1}^{r}\mathbf Q_\ell w_i.\]
+
+The primitive fixed space is the second summand. In particular every nonzero primitive fixed class pulls back nontrivially along at least one of the maps \(P_i\times\mathbf P^1\to P_i\hookrightarrow X\). The result holds for every \(\ell\) as above. Over a number field, for a fixed \(\ell\), it holds outside a thin set of \(B(k)\) as well.
+
+\subsection{2. A small resolution and an upper bound on support}\label{a-small-resolution-and-an-upper-bound-on-support}
+
+The partial derivatives of \(F\) force \(u=v=0\) at any singular point of \(D\). Indeed, if only \(u\) is nonzero among \(u,v\), the derivatives in \(a,c\) force \(a=c=0\), contradicting the derivative in \(u\). Exchanging the two pairs treats the other case. If both are nonzero then \(a=b=0\) and \(6u^5=6v^5=c^5\ne0\), while \(u+v=0\), a contradiction. On the plane \(P\) there are precisely 25 singular points with \(c=1\) and \(a^5=b^5=1\). At each, \(u,v,A=a^5-c^5+u^5,B'=b^5-c^5+v^5\) form local étale coordinates and the equation is \(uA+vB'=0\).
+
+Resolve \(D\) by the incidence threefold \(Y\subset\mathbf P^4\times\mathbf P^1\) with coordinates \([\lambda:\mu]\) on the second factor and equations
+
+\[u\mu=v\lambda,\qquad \lambda A+\mu B'=0.\]
+
+Projection is an isomorphism where \((u,v)\ne0\) or \((A,B')\ne0\) and the exceptional fibres are lines. In the first affine chart at a node the equations solve for \(v,A\) as \(v=u\mu,\ A=-\mu B'\), and similarly on the other chart. Thus \(Y\) is smooth. The first equation defines a smooth ample divisor of bidegree \((1,1)\), the second cuts a smooth ample divisor of bidegree \((5,1)\) on it. Twice applying weak Lefschetz gives \(b_2(Y)=2\), and Poincaré duality gives \(b_4(Y)=2\). Proper excision gives \(H^4(D)\simeq H^4(Y)\) since both \(H^3\) and \(H^4\) of the exceptional union of lines vanish.
+
+Set \(Z_1=D\) and \(Z_2=D\cup Q\). The intersection \(D\cap Q\) is a line, so Mayer--Vietoris gives \(b_4(Z_r)=1+r\). Duality for supports on a smooth fourfold gives
+
+\[H^4_{Z_r}(X,\mathbf Q_\ell(2))\simeq H^4(Z_r,\mathbf Q_\ell(2))^\vee.\]
+
+In particular the kernel of restriction to \(X\setminus Z_r\) has dimension at most \(1+r\). This holds on \textbf{every} smooth fibre.
+
+\subsection{3. The lower bound, intersection numbers, and actual detectors}\label{the-lower-bound-intersection-numbers-and-actual-detectors}
+
+The normal sequence of a plane on a smooth degree-\(d\) hypersurface in \(\mathbf P^5\) gives \(c(N_{P_i/X})=(1+H)^3/(1+dH)\) on the plane. Thus its self-intersection is \(d^2-3d+3\). For sextics the values are
+
+\[h^4=6,\quad h^2[P_i]=1,\quad [P_i]^2=21,\quad [P_1][P_2]=0.\]
+
+Weak Lefschetz and duality give \(b_2(X)=b_6(X)=1\). Hence testing primitivity in degree four amounts to pairing with \(h^2\). Each \(w_i\) is primitive. Its integrals on the available planes form the matrix
+
+\[M_{ij}=\int_{P_i} w_j=126\,\delta_{ij}-1.\]
+
+For \(r=1\) this gives 125. For \(r=2\) the determinant is \(125^2-1=15624\). Both are nonzero in every \(\mathbf Q_\ell\). The classes \(h^2,[P_1],\ldots,[P_r]\) are independent, and all are supported on \(Z_r\) since \(h^2\) can be represented by intersecting \(D\) with a hyperplane. This attains the upper bound in §2. Their span \(C_r\) is nondegenerate because \(h^2\) is orthogonal to the primitive part and the primitive Gram matrix is \(6M\).
+
+Every nonzero member of the primitive part of \(C_r\) has a nonzero integral on some \(P_i\). The corresponding map from \(P_i\times\mathbf P^1\) detects it, since the projection has a section. In family 1 the single map \(Y\to D\hookrightarrow X\) also works, because restriction to \(D\) followed by restriction to \(P\) is nonzero and \(H^4(D)\to H^4(Y)\) is injective.
+
+\subsection{4. Why these are all the generic fixed classes}\label{why-these-are-all-the-generic-fixed-classes}
+
+Let \(\pi:\mathcal X_B\to B\) be the universal smooth family. The space \(W\) of geometric monodromy invariants in \(R^4\pi_*\mathbf Q_\ell(2)\) contains \(C_r\), via the constant algebraic cycles. We show \(W\subset C_r\). Consider the full incidence variety \(\mathcal X\) before discarding singular parameters. On \(s=1\), outside the imposed planes, its projection to the point coordinates is an affine bundle over
+
+\[U_1=\mathbf A^5,\qquad U_2=\mathbf A^5\setminus\mathbf A^2.\]
+
+Indeed the single equation is a surjective linear evaluation in the coefficients of \(G\) with specified right-hand side. In family 2 at least one of \(a+u,b+v,c\) is nonzero and it can be multiplied by \(s^4\). Call this affine bundle \(E\). Homotopy invariance and purity for the codimension-three linear subspace give \(H^4(E)=0\).
+
+\textbf{Characteristic zero.} Embed the base number field into \(\mathbb C\). Take a projective compactification of the incidence variety and resolve it without modifying the smooth open \(\mathcal X_B\cup E\). Both opens are irreducible and meet. One may take the closure of their union. By the \href{https://webusers.imj-prg.fr/~fouad.elzein/Hodge.pdf\#page=275}{global invariant cycle theorem, Theorem 5.2.9}, every geometric invariant extends to that compactification. By comparison the statement applies with \(\mathbf Q_\ell\) coefficients. Restriction to \(E\) vanishes, hence so does restriction to the complement of \(Z_r\) in each smooth fibre. Section 3 now gives \(W=C_r\).
+
+\textbf{Finite base field.} In this paragraph omit the Tate twist. Smooth projective Leray degeneration by relative hard Lefschetz gives a surjection from \(H^4(\mathcal X_{\bar B})\) onto \(H^0(\bar B,R^4\pi_*\mathbf Q_\ell)=W\) in untwisted notation, where \(\bar B=B_{\bar k}\). The target has weight 4 by evaluation at a closed point (one may first extend the finite field). Each invariant thus has a lift in the weight-4 generalized Frobenius eigenspaces, after extending coefficients if needed. Let \(O=E\cap\mathcal X_B\) and \(n=\dim E\). The compact-support group \(H_c^{2n-4}(E)\) vanishes by duality. Localization gives a surjection \(H_c^{2n-5}(E\setminus O)\to H_c^{2n-4}(O)\). The \href{https://math.stanford.edu/~conrad/Weil2seminar/Notes/L24.pdf\#page=1}{compact-support weight bound} and duality imply \(H^4(O)\) has weights at least 5. The lift restricts to zero on \(O\), and then on each fibre complement. Again \(W=C_r\).
+
+The arithmetic fixed space at the generic point is contained in \(W\) because the absolute Galois group of the function field surjects onto the étale fundamental group of the normal parameter open. The generators of \(C_r\) are defined over the ground field. This proves equality.
+
+\textbf{Nonempty parameter open.} Away from \(Z_r\), evaluation with first derivatives is surjective in the affine chart: in family 2 multiply a nonvanishing linear generator by a varying quartic. In family 1 unrestricted quintics suffice. Singularity imposes six independent conditions while the point varies in dimension five. Along the smooth locus of \(D\) the fixed derivatives already suffice. At the 25 nodes it suffices to make \(G\) nonzero, possible even in family 2 since \(c=1\) there. Along \(Q\setminus D\) three independent normal derivatives can be varied and the point varies in dimension two. These incidence dimension bounds show smoothness for general coefficients.
+
+\textbf{Rational parameters.} Fix \(\ell\). In a stable lattice take finitely many matrices in the arithmetic monodromy image spanning its \(\mathbf Q_\ell\)-linear span. A nonzero minor remains nonzero after any sufficiently close perturbation. Apply \href{https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf\#page=38}{Hilbert irreducibility for finite quotients, §3.3} to the representation modulo \(\ell^n\) for sufficiently large \(n\). Outside a thin set the specialized image surjects onto that finite quotient. Thus the specialized matrices have the same linear span as the original matrices. To see directly that fixed spaces agree, include the trivial representation as an extra summand before taking the span, so combinations preserve the sum of coefficients. This gives the claimed equality of fixed spaces for these specializations. No assertion about all rational points follows.
+
+\subsection{5. A smooth specialization where the original detector fails}\label{a-smooth-specialization-where-the-original-detector-fails}
+
+Take the explicit member \(G_*=cs^4+c^5\). Its equation is
+
+\[u(a^5-c^5)+v(b^5-c^5)+u^6+v^6+cs^5+sc^5=0.\]
+
+This member contains both planes. It is smooth over \(\mathbf F_{31}\) and \(\mathbf Q\). Here is an exact check over the algebraic closure of \(\mathbf F_{31}\). If \(c=0\), vanishing of the six derivatives successively forces \(u=v=a=b=s=0\). Otherwise scale \(c=1\). Vanishing of the \(a,u\) and \(b,v\) derivatives forces \(u,v\) individually to be roots of \(z(6z^5-1)\). These are exactly \(0,3,6,12,17,24\) in characteristic 31. The other derivatives imply \(5s^4+1=0\) and \(25(u+v)=24s\). None of the 36 pairs satisfies \(5(25(u+v))^4+24^4=0\). The proof in Sextic.lean works over every field of that characteristic. Properness of the projective singular locus over \(\mathbf Z_{(31)}\) then rules out a singularity in characteristic zero.
+
+On this member put \(t=w_1+125w_2\). It is a primitive arithmetic invariant with
+
+\[\int_P t=0,\qquad\int_Q t=15624\ne0.\]
+
+In fact \(t|_D=0\). It is orthogonal to \(C_1\), which by §§2--3 is the full image of cohomology with supports in \(D\). Under support duality, restriction is the transpose of that map. Thus \textbf{every} map factoring through \(D\) misses \(t\), whereas \(Q\times\mathbf P^1\) detects it. The same calculation works on every smooth member of the second family. The generic result for family 2 does not determine the entire fixed space of this particular explicit member.
+
+\subsection{6. What the Langlands result would add}\label{what-the-langlands-result-would-add}
+
+Fix a number-field member. Write \(V_\ell=H^4(X_{\bar k},\mathbf Q_\ell(2))\) and use the incomplete \(L\)-function with Euler factors at the bad places and primes above the coefficient primes removed. The relevant comparison to check against \href{https://github.com/constantterm/gln/blob/main/Challenge.lean\#L37634-L37649}{the anonymous Langlands challenge} and the \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md}{separate arithmetic tensor curve scope} is
+
+\[\operatorname{pole}_{s=1} L^S(V_\ell,s)
+= [V_\ell^{ss}:\mathbf1].\]
+
+This is at \(s=3\) in the untwisted convention. One needs the comparison with the actual geometric factors, identification of trivial constituents, and nonvanishing of the nontrivial factors at that point. A zero-location statement by itself is insufficient. Here this equality is a \textbf{hypothesis}, not a verified import.
+
+Under that hypothesis the argument in §4 for \textbf{one} coefficient prime \(\ell_0\) gives the result simultaneously for \textbf{all} coefficient primes on the same Hilbert set. Indeed geometric monodromy is semisimple on this smooth projective family's cohomology in characteristic zero (Deligne). Its fixed part is \(C_r\). The orthogonal complement has no trivial geometric subquotient and hence no trivial arithmetic subquotient. The augmented matrix-span argument in §4 preserves invariant subspaces and trivial action on subquotients, so the specialized trivial multiplicity at \(\ell_0\) is exactly \(1+r\). At good places the characteristic polynomials of Frobenius are independent of \(\ell\). Compare any two primes by deleting the same finite set. The pole formula therefore bounds \(\dim V_\ell^{G_k}\) by \(1+r\) for every \(\ell\), and §3 gives the opposite inequality.
+
+For an arbitrary member the same formula gives the explicit upper bound \[\dim(V_\ell^{G_k}/C_r)\le \operatorname{pole}_{s=1} L^S(V_\ell,s)-(1+r).\] The pole of the residual part is not computed here. A positive residual multiplicity does not construct an additional surface. The weight \(-1\) Selmer statement has a different input from this weight-zero representation.
+
+\subsection{7. Exact difficulty for an unrestricted fourfold}\label{exact-difficulty-for-an-unrestricted-fourfold}
+
+Here assume a perfect ground field and rational divisor Tate for all needed varieties, as in the prior work summary. For \(t\in T=H^4(X)(2)^{G_k}\), the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Some map \(f:Y^3\to X\) from a smooth projective threefold has \(f^*t\ne0\).
+\item
+  Some algebraic surface on \(X\) has nonzero pairing with \(t\).
+\end{enumerate}
+
+For 1 \(\Rightarrow\) 2, hard Lefschetz writes \(f^*t=hu\) with \(u\) an invariant class of degree two on \(Y\) and \(h\) an ample class. By divisor Tate and the divisor index theorem there is a divisor class \(e\) over the ground field with \(\int_Y hue\ne0\). Nondegeneracy on invariant divisor classes follows by averaging the finite Galois action on the geometric Néron--Severi space. The projection formula gives a nonzero pairing with \(f_*e\). For 2 \(\Rightarrow\) 1, use a smooth projective alteration of the surface times \(\mathbf P^1\). The degree formula keeps the pairing nonzero. A finite separable extension can be handled by viewing its source as a ground-field scheme.
+
+Nonprimitive fixed vectors are already detected by smooth ample sections. Thus universal primitive detection for this \(X\) means exactly that the intersection map \(T\to A^\vee\) is injective, where \(A\subseteq T\) is the algebraic image. This is equivalent to \textbf{both} \(A=T\) and nondegeneracy of the pairing on \(T\). The latter condition is semisimplicity at eigenvalue one in the finite-field case. This identifies the circularity in trying to choose a detecting surface solely from the predicted pole count. It also explains why the family proof needs the geometric argument in §4.
+
+\subsection{Verification boundary}\label{verification-boundary}
+
+\begin{itemize}
+\tightlist
+\item
+  Fourfold.lean checks the linear equivalence in §7, the rank and detection argument given the geometric matrix and dimension bound, and the two evaluations in §5.
+\item
+  Sextic.lean checks the polynomial derivative system stated in §5. Identification of the derivatives, the geometric Jacobian criterion and the characteristic-zero transfer are in prose.
+\item
+  The remaining geometry, monodromy and analytic discussion is not formalized. See check.log for all 12 local axiom audits, including the seven earlier lemmas. Run \textbf{sh check.sh} from this directory.
+\end{itemize}
+
+Related work includes \href{https://arxiv.org/abs/math/0404469}{Otwinowska and Saito on monodromy with imposed subvarieties}, \href{https://arxiv.org/abs/math/0212216}{Thomas on nodal detection}, and \href{https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support}{Jiang's geometric support series}. The argument here uses invariant cycles and the cohomology of this particular fixed section. It does not claim that generic monodromy or the method of nodal sections is new.
+
+\clearpage
+\section{How to construct new detectors in the sextic example}\label{how-to-construct-new-detectors-in-the-sextic-example}
+
+\textbf{Scope.} This note gives a third explicit detector missed by both earlier plane tests, and an exact calculation of the fixed classes supported on a chosen boundary. It proves detection at the generic point of a more restricted family. It does not show that the full fixed space of an arbitrary special member is supported on that boundary. No priority claim is intended.
+
+\subsection{1. One new surface, with a witness}\label{one-new-surface-with-a-witness}
+
+Use the coordinates and planar classes of the fourfold calculation. In particular \(w_L=6[L]-h^2\) for a plane \(L\). Let
+
+\[F=u(a^5-c^5)+v(b^5-c^5)+u^6+v^6,\qquad
+ X_{A,B}:F+cs(s^4+c^4+uA+vB)=0,\]
+
+where \(A,B\) are arbitrary cubic forms. This is a subfamily of the earlier family containing \(P=V(u,v,s)\) and \(Q=V(a+u,b+v,c)\). The special member \(X_*\) has \(A=B=0\). The gradient check implies smoothness of that member over \(\mathbf F_{31}\) and \(\mathbf Q\), so the smooth parameter open is nonempty in both cases.
+
+Setting \(c=u=v=0\) kills every term. Thus \(R=V(c,u,v)\) is a plane on every member of this subfamily. It meets \(P\) along a line and \(Q\) in one point. Two distinct planes in a smooth sextic fourfold have intersection \(0\) if disjoint, \(1\) at a point by transversality, and \(-4\) along a line. In the last case the excess line bundle has degree \((3-6)-1=-4\) by the normal sequences. A plane has self-intersection 21.
+
+Consequently, on every smooth member the primitive fixed class \[t=651w_R+130w_P-25w_Q\] satisfies \[\int_P t=0,\qquad \int_Q t=0,\qquad \int_R t=78000.\] The last number is nonzero even for coefficients \(\mathbf Q_\ell\) at primes dividing 78000. The map \(R\times\mathbf P^1\to R\hookrightarrow X\) is a smooth projective threefold source detecting \(t\). The pullback is nonzero since the projection has a section. In fact \(t\) restricts to zero on the whole earlier boundary \(D\cup Q\), by support duality and the rank-three calculation. Thus this example is a genuine jump beyond the two-plane family.
+
+\subsection{2. Constructing the other planes}\label{constructing-the-other-planes}
+
+Put \(D=X\cap\{s=0\}\), \(C=X\cap\{c=0\}\), and \(f(a,u)=u(a^5+u^5)\). The cone \(C\) has base \[S:\ f(a,u)+f(b,v)=0\ \subset\mathbf P^3.\] It is a smooth base in characteristics zero, 31 and 151, by the four partial derivatives. Write \(\zeta_m\) for compatible primitive roots of unity of order \(m\). Label the six factors of \(f\) by \(-1\) for \(u\) and \(i=0,\ldots,4\) for \(a+\zeta_5^i u\). Use the same convention in \(b,v\).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{36 planes} \(R_{ij}\) have \(c=0\) and one factor from each binary form zero. In particular \(R_{-1,-1}=R\) and \(R_{00}=Q\).
+\item
+  \textbf{30 planes} \(G_{ej}\) have \(c=0\), \(v=\lambda u\), \(b=\lambda\zeta_5^j a\), with \(\lambda=\zeta_{12}^e\), \(e\) odd. Then \(f(b,v)=-f(a,u)\).
+\item
+  \textbf{5 planes} \(T_e\) have \(u=v=0\). One is \(T_0=P\) and the others have \(s=\zeta_8^e c\) for \(e=1,3,5,7\). Together with \(R\) they form the reduced complete intersection with \(u=v=0\), so \([R]+\sum_e[T_e]=h^2\).
+\end{itemize}
+
+Let \(Z\) be the union of \(D,C\) and the four \(T_e\) with odd \(e\). Let \(M\) be the image of \(H^4_Z(X,\mathbf Q_\ell(2))\) in \(H^4(X,\mathbf Q_\ell(2))\), with all cohomology taken geometrically. By duality it is the image of \(H^4(Z,\mathbf Q_\ell(2))^\vee\). These 71 planes belong to \(M\). A sum over a Galois orbit defines a cycle over the base field. A nonzero pairing with an orbit sum gives a detecting plane after finite extension, and the same threefold source can be viewed over the base field.
+
+\textbf{Intersection calculation.} Distinct grid planes meet along a line for equal row or equal column, and otherwise at the vertex. Distinct graph planes meet along a line exactly for equal \(e\). A graph meets a grid plane along a line exactly when its slope change sends the row label to the column label (add \(j\) modulo 5 and fix \(-1\)). The other graph-grid intersections are points. Distinct \(T\)'s meet along a line. A \(T\) meets a graph at a point, and meets a grid plane in a line, point or empty set according as two, one or zero of its labels equal \(-1\). These rules and §1 specify the entire matrix.
+
+planes.py uses rational elimination to compute the ranks of the orbit-sum intersection matrices. It checks nonsingular principal minors of the indicated ranks and the primitive ranks after removing \(h^2\). The group on the labels is trivial for the first row, generated by exponent 31 modulo 120 for the second, and all units modulo 120 for the third. The same second row applies to 151.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gram matrix
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cone planes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cone planes and P
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+All 71
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Primitive part of all 71
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Individual geometric planes & 46 & 47 & 50 & 49 \\
+Frobenius orbit sums at 31 or 151 & 34 & 35 & 36 & 35 \\
+Rational orbit sums & 9 & 10 & 10 & 9 \\
+\end{longtable}
+}
+
+The geometric rank alone is not an upper bound on the total space of classes.
+
+\subsection{3. An independent upper bound for supported classes}\label{an-independent-upper-bound-for-supported-classes}
+
+For \(p=31,151\) the eigenvalue 1 of Frobenius on \(H^2(S)(1)\) has algebraic multiplicity 34. Here is the calculation. For \(q=p^n\) use a fifth-order character \(\psi\) and a sixth-order character \(\chi\) lifted by norm from \(\mathbf F_p\), extended by zero as usual. Write \(N_t\) for the number of affine pairs with \(f(a,u)=t\). We have \(N_0=6q-5\). For \(t\ne0\), substituting \(a=ux\) and counting sixth roots gives
+
+\[N_t=q-5+\sum_{j=1}^5\chi^{-j}(t)\sum_{i=1}^4 J_q(\psi^i,\chi^j).\]
+
+Indeed the coefficient is the sum of \(\chi^j(1+x^5)\) over \(x\), and the fifth-power count gives this Jacobi expansion since \(\psi(-1)=1\). Compute \(\#S(\mathbf F_q)=(\sum_t N_tN_{-t}-1)/(q-1)\). Orthogonality and \href{https://jackgiffin.com/main/pdfs/Handbook-of-Finite-Fields-Gary-L-Mullen.pdf\#page=182}{Hasse--Davenport lifting, §§6.1.45--47} give
+
+\[\#S(\mathbf F_{p^n})=1+26p^n+p^{2n}+\sum_{j=1}^5\sum_{i,k=1}^4
+  \left((-1)^{j(p-1)/6}J_p(\psi^i,\chi^j)J_p(\psi^{-k},\chi^{-j})\right)^n.\]
+
+The two lifting signs cancel. The trace formula and weak Lefschetz identify the middle eigenvalues from these power sums. Of the 80 terms, exactly those with \(j=2,4\) and \(i=k\) equal \(p\) before taking the \(n\)th power. The script tests equality in \(\mathbf Z[z]/(\Phi_{30})\) using primitive generators 3 and 6 respectively. Independent first point counts give 1752 and 27372. Hence the multiplicity is \(26+8=34\).
+
+Removing the vertex from \(C\) leaves a line bundle over \(S\). Compact-support localization therefore identifies \(H^4(C)(2)\) with \(H^2(S)(1)\). Also \(H^4(D)(2)\) has dimension two with trivial Galois action by the small resolution from §2 of the earlier calculation. The intersection \(D\cap C=S\) has \(H^3=0\), and restriction from \(C\) onto \(H^4(S)(2)\) is surjective by the square of the hyperplane class. Mayer--Vietoris gives multiplicity \(2+34-1=35\) on \(H^4(D\cup C)(2)\). The four extra planes attach along the same line, which has zero cohomology in degrees three and four. They add two Frobenius orbits since \(p\equiv-1\bmod8\). This gives multiplicity 37 before mapping the dual to \(M\).
+
+The relation \([R]+\sum_e[T_e]=h^2\) kills at least one fixed direction in the source of the support map. Concretely, integration on \(R\) and \(P\) and a representative of \(h^2\) inside \(D\) gives functionals from \(D\cup C\), while the sum on the other four planes is nonzero on their separate summands. Thus the relation is nonzero before pushforward. The multiplicity on \(M\) is at most 36. This argument only needs Frobenius on the fixed support data. Over \(\mathbf Q\) one uses a lift of Frobenius at 31, or at 151 for \(\ell=31\), by good reduction of \(S\) and the explicit descriptions of the other terms. It does not require good reduction of the entire fourfold at that prime.
+
+To justify the descent precisely, take the formal permutation space on the 71 planes with its Gram form. Choose a Galois-stable complement of the radical by averaging over the finite group acting on labels. The complement injects into \(M\) since every relation between classes lies in the radical. Its fixed dimension for any subgroup equals the Gram rank on that subgroup's orbit sums, since taking invariants is exact for a finite group in characteristic zero and the nondegenerate pairing stays nondegenerate on invariants. Its Frobenius-fixed dimension is 36, exhausting the upper bound. All arithmetic invariants of \(M\) therefore lie in this complement, and the rational row gives dimension 10 over \(\mathbf Q\). The same argument applies over the rational function fields of the parameters, since the finite action is constant and lifts of Frobenius exist there too.
+
+\textbf{Conclusion for every smooth member over \(\mathbf Q\) or \(\mathbf F_{31}\).} All arithmetic fixed classes in \(M\) are detected by the plane orbits. Their primitive dimensions are exactly 9 and 35 respectively. In particular these are lower bounds on the full primitive fixed space of \(X_*\). The contribution of a single boundary can be computed completely even when the full fixed space is unknown.
+
+\subsection{4. A specialization where the new list is complete}\label{a-specialization-where-the-new-list-is-complete}
+
+Let the coefficients of \(A,B\) vary freely in their affine space over \(k=\mathbf Q\) or \(\mathbf F_{31}\) and let \(K\) be its function field. We claim every arithmetic invariant of the generic fibre over \(K\) is supported on \(Z\). In particular the primitive fixed ranks \textbf{exactly} equal 9 and 35. This is a specialization of the two-plane family to a smaller parameter space and proves detection for all the new directions at its generic point.
+
+Outside \(Z\) work in the chart \(s=1\). The point coordinates range over \[U=\{c\ne0,\ (u,v)\ne(0,0)\}\subset\mathbf A^5.\] The equation is a surjective linear evaluation in the cubic coefficients with a prescribed right-hand side. Hence the full incidence over \(U\) is an affine bundle \(E\). By Künneth and localization, \[H^4(E)=H^4(U)=H^1(\mathbf G_m)\otimes H^3(\mathbf A^2\setminus0)=\mathbf Q_\ell(-3)\] in untwisted notation. This has weight 6. The open part \(O\) over the smooth parameter locus also has weights at least 5 in degree four. Indeed the complement in the smooth \(E\) contributes in that degree via \(H_c^{2\dim E-5}(E\setminus O)^\vee(-\dim E)\), of weights at least 5, by the compact-support exact sequence and duality.
+
+Use the argument in §4 of the earlier proof. In characteristic zero the global invariant cycle theorem supplies lifts to a smooth projective compactification, whose weight-4 classes restrict trivially to \(E\) by strictness of Hodge weights. In finite characteristic use the weight-4 lifts from Leray degeneration over the smooth parameter locus, which restrict trivially to \(O\). In either case all geometric monodromy invariants restrict to zero off \(Z\), as required. The orbit sums realize the upper bound. For fixed \(\ell\), the same fixed-space conclusion holds on a Hilbert set of rational parameters by the augmented matrix-span argument of the earlier proof.
+
+\subsection{\texorpdfstring{5. An additional detector test for the particular member \(X_*\)}{5. An additional detector test for the particular member X\_*}}\label{an-additional-detector-test-for-the-particular-member-x_}
+
+The full fixed space at \(A=B=0\) could still be larger. Here is a separate way to narrow the remaining search. In characteristic different from 5 let \(e_a\) denote the averaging operator for scaling \(a\) by the fifth roots of unity, and define \(e_b\) similarly. They commute, are self-adjoint for the Poincaré pairing, and commute with Galois as averages. These symmetries require the special equation and are not assumed for arbitrary \(A,B\).
+
+For \(X_*\) over \(\mathbf Q\) or \(\mathbf F_{31}\), the boundary \(u=0\) is a projective cone over the smooth surface in \(b,c,v,s\) given by \[v(b^5-c^5)+v^6+cs^5+sc^5=0.\] A singular point on that surface would give a singular point of \(X_*\) by choosing \(a^5=c^5\). Blow up the cone vertex to get a smooth projective threefold \(Y_a\) that is a projective line bundle over the surface. Let \(f_a:Y_a\to X_*\) be the resulting map. Then \[f_a^*t=0\quad\Longleftrightarrow\quad e_at=0.\]
+
+Indeed on \(u=1\) the quotient by scaling \(a\) is affine four-space since the equation determines \(a^5\). Invariants of rational étale cohomology under this finite group compute cohomology of the quotient, by finite pushforward and averaging. Consequently every averaged class in degree four is supported on \(u=0\). Pullback in degree four from the cone to \(Y_a\) is injective by proper excision, since the exceptional surface has zero third cohomology by weak Lefschetz. If the pullback of \(t\) vanishes, support duality therefore makes \(t\) orthogonal to the image of \(e_a\), forcing \(e_at=0\). Conversely scaling \(a\) acts trivially on the cohomology of the projective line bundle by the projective bundle formula, giving \(f_a^*t=f_a^*e_at\).
+
+Exchanging \(a,u\) with \(b,v\) gives the other detector. Thus a class invisible to all tests here must be in both averaging kernels and orthogonal to the 71 plane classes. We have no proof that this remaining subspace has zero arithmetic invariants.
+
+\subsection{6. What would close the general case}\label{what-would-close-the-general-case}
+
+A practical construction needs a way to choose surfaces from the specialized equations and to \textbf{prove completeness}. For a known nondegenerate subspace \(C\) of algebraic invariants, one can project candidate surface classes off \(C\) by solving its intersection matrix. If a valid upper bound on the entire fixed space is \(m\), finding a nonsingular residual intersection matrix of size \(m-\dim C\) suffices. A bound on the trivial constituents of the semisimplification may overestimate this target. See the conditional pole comparison.
+
+Even knowing the exact rank does not produce a single surface. The unrestricted specialization assertion includes the full smooth family of degree-six hypersurfaces in projective five-space. Its generic primitive fixed space vanishes by invariant cycles applied to the full incidence projective bundle over projective space. Thus every primitive arithmetic invariant on every smooth sextic over the base field counts as an additional one. By §7, assuming divisor Tate, a proof for all those specializations would already yield codimension-two Tate and nondegeneracy on every such sextic.
+
+\subsection{Checks and boundaries}\label{checks-and-boundaries}
+
+\begin{itemize}
+\tightlist
+\item
+  planes.py and planes.log give the exact cyclotomic computations, independent point counts, rational ranks and rational basis. Run \textbf{python3 planes.py} without optimization.
+\item
+  Specialization.lean proves the new witness calculation from the intersection numbers. Run \textbf{sh check.sh} for all 13 local axiom checks.
+\item
+  The geometric arguments and use of standard theorems are in prose. The point counts and matrices use exact Python arithmetic, not a formal verifier. The pole formula is not needed for the rank results here. No claim is made that every special member has the generic rank.
+\end{itemize}
+
+\clearpage
+\section{The cost of detecting a primitive class need not be uniform}\label{the-cost-of-detecting-a-primitive-class-need-not-be-uniform}
+
+\textbf{Scope.} This is a proposed mathematical proof with an audit of selected numerical steps, not a fully formalized theorem or a claim of priority. It gives a negative answer to the degree bound suggested in our earlier discussion if the bound is to depend on the field, embedded Hilbert polynomial and rational Galois representations. A bound that also uses the particular equations or their arithmetic complexity is a different question.
+
+\subsection{1. Statement}\label{statement}
+
+Fix \(k=\mathbf F_5(t)\), an auxiliary prime \(\ell\ne5\), and write
+
+\[E_i:\quad y^2=x(x-1)(x-t^{5^i}).\]
+
+Take the smooth projective models with origin at infinity. For \(n\ge1\) put \(q=5^n\), \((e_1,e_2,e_3,e_4)=(0,4n,6n,8n)\), and
+
+\[X_n=\prod_{j=1}^4 E_{e_j},\qquad H=3\sum_{j=1}^4 L_j,\]
+
+where \(L_j\) is the pullback of the origin on factor \(j\). This is the Segre embedding of four plane cubics in \(\mathbf P^{80}\). Every \(X_n\) has Hilbert polynomial \((3m)^4\) and degree \(4!\,3^4=1944\). Relative Frobenius isogenies identify their rational étale cohomology as Galois modules. Even the polarization can be matched on rational degree-one cohomology by rescaling the pullbacks by \(5^{-e_j/2}\).
+
+For \(t_0\in H^4(X_{\bar k},\mathbf Q_\ell(2))\) let the cost be the least \(H^2\cdot Z\) of an integral geometric surface with \(\int_Z t_0\ne0\). Allowing an extension of the base field only makes finding a detector easier. This measures the degree of the support, with no bound on coefficients. The cost of detecting a space is the smallest ceiling on the individual degrees of a collection separating all its vectors.
+
+\textbf{Claims.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There is an explicit algebraic primitive invariant \(A\) on \(X_n\) of cost exactly \(72q^3\).
+\item
+  The cost of the whole primitive fixed space lies between \(36q^5\) and \(72q^5\). Its dimension is always ten. Thus even a sharp count of fixed classes gives no degree ceiling uniform in this sequence.
+\item
+  For each fixed \(m\), eventually even arbitrary singular divisors in \(|mH|\) miss the entire fourfold tensor component. This is a separate argument, since a high-degree surface could lie on a low-degree divisor.
+\end{enumerate}
+
+These are results about a sequence of varieties. No individual \(X_n\) is a counterexample to rational Tate.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fourfold degree
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact minimum for \(A\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower bound for joint detection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Constructive upper bound
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1,944 & 9,000 & 112,500 & 225,000 \\
+2 & 1,944 & 1,125,000 & 351,562,500 & 703,125,000 \\
+3 & 1,944 & 140,625,000 & 1,098,632,812,500 & 2,197,265,625,000 \\
+\end{longtable}
+}
+
+\subsection{2. Two mixed classes}\label{two-mixed-classes}
+
+In what follows, subscripts on pairs refer to positions in \(X_n\). For \(i<j\) let \(f_{ij}:E_{e_i}\to E_{e_j}\) be the relative Frobenius of exponent \(d=e_j-e_i\). On the pair of curves write
+
+\[\gamma_{ij}=[\Gamma_{f_{ij}}]-[E_{e_i}\times 0]-5^d[0\times E_{e_j}],\qquad D_{ij}=5^{-d/2}\gamma_{ij}.\]
+
+This removes the degree-zero and degree-two Künneth components on the individual factors, leaving the mixed \(H^1\otimes H^1\) component. Use the same symbols for their pullbacks. Set
+
+\[A=D_{12}D_{34},\qquad B=D_{13}D_{24},\qquad W=\left(\bigotimes_{i=1}^{4} H^1(E_{e_i,\bar k},\mathbf Q_\ell)\right)(2),\]
+
+where the twist \((2)\) applies once to the whole tensor product. Cup product by \(H\) kills \(W\) since the cohomological degree on a single curve would become three.
+
+Here are the facts about \(W\) needed below.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://web.math.princeton.edu/~nmk/mellin186.pdf\#page=52}{Katz, §15} gives geometric monodromy \(\mathrm{SL}_2\) for the Legendre family in odd characteristic. This connected Zariski closure is unchanged by finite extensions, including purely inseparable extensions which do not affect étale cohomology.
+\item
+  Via the normalized pullbacks in §1 all four degree-one spaces have the same symplectic basis. The normalized mixed graph \(D_{ij}\) becomes the alternating tensor on the two slots, up to a common sign. Indeed pulling the graph back on both factors from the twists to \(E_0^2\) gives \(5^{e_j}\) times the diagonal, and on the two degree-one slots the normalization multiplies by \(5^{-(e_i+e_j)/2}\).
+\item
+  For the standard two-dimensional representation \(V\), the invariants of \(V^{\otimes4}\) have dimension two by \(V^{\otimes2}=\operatorname{Sym}^2 V\oplus\wedge^2 V\) and self-duality. In a symplectic basis \(x,y\), \(A\) has coefficient \(1\) at \(xyxy\) and \(0\) at \(xxyy\). For \(B\) these coefficients are \(0,-1\), with the sign from interleaving slots 2 and 3. Their intersection Gram matrix is \[\begin{pmatrix}4&-2\\-2&4\end{pmatrix}.\]
+\end{itemize}
+
+Consequently the \(W\)-component of the class of \textbf{every} geometric integral surface \(Z\) is \(aA+bB\). Indeed it is defined over some finite extension. Pairing with \(A,B\) gives
+
+\[r=A\cdot Z=4a-2b,\qquad s=B\cdot Z=4b-2a.\]
+
+In particular \(a,b\) are rational numbers independent of the auxiliary prime since \(r,s\) are rational intersection numbers and the matrix is invertible. They are integral away from 5. For each \(\ell\ne5\) the integral Künneth decomposition is torsion-free here, the normalized isogenies are integral isomorphisms on \(\mathbf Z_\ell\)-cohomology, and the two displayed tensor coordinates literally read off \(a,-b\).
+
+\subsection{3. The divisibility that forces high degree}\label{the-divisibility-that-forces-high-degree}
+
+We claim \[a\in q^3\mathbf Z,\qquad b\in q^5\mathbf Z.\]
+
+Specialize at \(t=2\), at a place above it in a finite extension defining \(Z\). The family has good reduction. Specialization of a cycle via the closure over a DVR and the smooth proper base change isomorphism respect cycle classes, cup products and the Künneth factors (see \href{https://math.colostate.edu/~achter/math/diagonal.pdf\#page=64}{Fulton, Example 20.3.5 as used in this comparison}). In particular the mixed component of the specialized class is the specialization of \(aA+bB\), with the \textbf{same coefficients}. The fibre of each curve is now \(E:y^2=x(x-1)(x-2)\) over \(\mathbf F_5\). Every \(f_{ij}\) specializes to \(\pi^d\) for the 5-power Frobenius morphism \(\pi\).
+
+There are eight points on \(E(\mathbf F_5)\) including infinity. The two eigenvalues on \(H^1\) are the roots of \(z^2+2z+5\), namely \(-1\pm2\sqrt{-1}\). In \(\mathbf Q(\sqrt{-1})\) choose a place above 5 and label them \(\alpha,\beta\) with \(\alpha\) a unit and \(\beta\) of valuation one there. Their difference is a unit. The following calculation uses rational étale cohomology with algebraic coefficients, not an identification of an étale lattice with a crystalline lattice.
+
+For an endomorphism \(g\) of \(E\) let \(\gamma_g\) denote the mixed part of its graph as above. Form the divisor with Gaussian rational coefficients \[J=\frac{\gamma_\pi-\alpha\,\gamma_{\mathrm{id}}}{\beta-\alpha}.\] Its coefficients are integral at the chosen place above 5. Therefore the intersection of the specialized integral cycle with either \(J_{12}J_{34}\) or \(J_{13}J_{24}\) is integral there.
+
+To evaluate these two numbers, choose eigenvectors \(x,y\) with eigenvalues \(\alpha,\beta\) and pairing one. Since \(\gamma_{\pi^d}=(\pi^d\times 1)^*\gamma_{\mathrm{id}}\), its two terms are, up to a common sign, \[\alpha^d x\otimes y-\beta^d y\otimes x.\] Thus \(J\) selects just the second term with unit coefficient up to sign. Pairing the four slots with \(J_{12}J_{34}\) selects the \(xyxy\) coefficient and kills the crossing tensor \(B\). The other pairing selects \(xxyy\) and kills \(A\). All other Künneth summands pair to zero. The two intersection numbers are, up to signs, \[a\frac{\alpha^{6n}}{5^{3n}},\qquad b\frac{\alpha^{10n}}{5^{5n}}.\] These identities hold in the Gaussian number field since both sides are algebraic intersection numbers there and the calculation may be done after an embedding into an algebraic closure of \(\mathbf Q_\ell\). Taking valuations gives the claim, using integrality away from 5 from §2. No assumption on Tate for the special fibre is needed.
+
+\subsection{4. Effective witnesses and a matching lower bound}\label{effective-witnesses-and-a-matching-lower-bound}
+
+Let \(m_{ij}=5^{d/2}\). The curve at the halfway exponent \(e_i+d/2\) maps to the two factors by Verschiebung back to the first and Frobenius forward to the second. Use either sign on the latter map, and denote the two images by \(C_{ij}^\pm\). These are embedded elliptic curves. The common kernel is trivial because the first kernel is étale and the second connected on this ordinary generic curve. Both projections have degree \(m_{ij}\).
+
+Their mixed graph components are \(\pm\gamma_{ij}\). Indeed the correspondence from the first curve to the second is the second map composed with the dual of the first, which is exactly \(\pm f_{ij}\). Equivalently a correspondence from a parametrized curve acts by pullback along the first map followed by pushforward along the second. Thus \[[C_{ij}^\pm]=m_{ij}(L_i+L_j)\pm\gamma_{ij}.\] The two classes are nef since they are effective divisors on an abelian surface, pulled back to the product. Put \(U_{ij}^\pm=[C_{ij}^\pm]/m_{ij}\). Then \(D_{ij}=(U_{ij}^+-U_{ij}^-)/2\) and \(L_i+L_j=(U_{ij}^++U_{ij}^-)/2\).
+
+For an effective surface \(Z\), nonnegativity of the four intersections with products of nef classes implies \[|D_{ij}D_{kl}\cdot Z|\le (L_i+L_j)(L_k+L_l)\cdot Z
+ \le H^2\cdot Z/18\] for disjoint pairs, since \(H^2=18\sum_{i<j} L_iL_j\). Write \(d_Z=H^2\cdot Z\). In particular \(18|r|,18|s|\le d_Z\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(b\ne0\), then \(6b=r+2s\) implies \(d_Z\ge36|b|\ge36q^5\).
+\item
+  If \(b=0\) and \(r\ne0\), then \(d_Z\ge72|a|\ge72q^3\).
+\end{itemize}
+
+Since \(q\ge5\), every detector of \(A\) costs at least \(72q^3\). Equality is attained by \(C_{12}^+\times C_{34}^+\), whose mixed component is \(q^3 A\) and whose degree is \(18(2q^2)(2q)=72q^3\). This proves the exact minimum.
+
+The primitive class \(A+2B\) pairs by \(6b\), giving the joint lower bound \(36q^5\). For the joint upper bound use both midpoint products for matchings \(12|34\) and \(13|24\). The latter costs \(72q^5\). Complete the list by coordinate surfaces and products of one midpoint curve, one point and one full curve. These additional degrees are \(18\) or at most \(36q^4\).
+
+Indeed the Künneth types in degree four are permutations of \((2,2,0,0)\), \((2,1,1,0)\) and \((1,1,1,1)\). Their invariant dimensions are respectively \(6,12,2\) by the same \(\mathrm{SL}_2\) calculation. The indicated surfaces span them by successively subtracting components of the preceding types. The pairing on the invariant space is nondegenerate by semisimplicity of the geometric \(\mathrm{SL}_2\) action and equality of its invariants with the arithmetic invariants here. Hence they detect all invariant classes. Degree two has invariant dimension \(4+6=10\), so hard Lefschetz gives primitive fixed dimension \(20-10=10\).
+
+For comparison, in the four-parameter family of independent Legendre curves the geometric group is \(\mathrm{SL}_2^4\) and the fourfold tensor has no invariants. The classes above are among the new arithmetic classes in the specialization problem. They are algebraic from the outset. The obstacle is the cost of representing or detecting them.
+
+\subsection{5. Even the degrees of detecting divisors cannot stay bounded}\label{even-the-degrees-of-detecting-divisors-cannot-stay-bounded}
+
+A divisor is a threefold. Detecting by restriction to a divisor is different from exhibiting a surface pairing nontrivially with the class. The preceding degree calculation alone does not exclude small divisors. We give a second argument.
+
+Let \(U=(\mathbf A^1-\{0,1\})^4\) over \(\mathbf F_5\) and consider the product family of four independent Legendre curves, with the same polarization. Omit twists in this section. The local system \(W\) of tensor products of four first cohomologies has rank 16. Its geometric monodromy is dense in \(\mathrm{SL}_2^4\) by varying each parameter separately, using \href{https://web.math.princeton.edu/~nmk/mellin186.pdf\#page=52}{Katz, §15}. It remains geometrically irreducible on every generically finite dominant cover after restriction to suitable opens. Indeed the separable part has finite-index image and the purely inseparable part does not change étale covers.
+
+Fix \(m\ge1\). The locus of tuples admitting any geometric divisor \(D\in |mH|\) for which \(W\to H^4(D)\) is nonzero is constructible. The relative linear system is a projective bundle by constant cohomology dimensions. Apply \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf\#page=127}{proper base change and constructibility} to its universal divisor, stratify so the restriction map is between lisse sheaves, and project the nonzero-rank locus by Chevalley. No smoothness of \(D\) is imposed.
+
+If the locus were dense it would contain the generic point. Choose such a divisor over a finite extension of the parameter function field, spread out over the corresponding generically finite cover, and shrink so all the maps are lisse of constant rank. By irreducibility the nonzero restriction would be injective. Take a closed point of this open with the four curves ordinary. Such points exist because the ordinary locus is a nonempty open. Let \(Q\) denote the size of its residue field.
+
+On this fibre \(W\) is pure of weight four and has a Frobenius eigenvalue that is a 5-adic unit, the product of the four ordinary unit roots. To check a singular target, take a proper surjection from a disjoint union \(Y\) of smooth projective alterations of its reduced components, after finite residue extension if needed. The kernel of \(H^4(D)\to H^4(Y)\) has weights at most three. Indeed by \href{https://math.stanford.edu/~conrad/papers/hypercover.pdf}{proper cohomological descent} its filtration pieces come from \(H^{4-a}\) of proper iterated fibre products for \(a\ge1\), so apply the \href{https://math.stanford.edu/~conrad/Weil2seminar/Notes/L24.pdf\#page=1}{compact-support weight bound}. The pure weight-four image therefore still injects into \(H^4(Y)\). But hard Lefschetz identifies fourth cohomology of a smooth projective threefold with its second cohomology twisted by \((-1)\). Frobenius eigenvalues are divisible by the residue-field size as algebraic integers. None is a 5-adic unit. Passing to a finite residue extension raises eigenvalues to powers and preserves the contradiction.
+
+Thus for each fixed \(M\), some dense open avoids every such divisor of degree parameter \(1\le m\le M\). Our explicit tuple of parameters lies in this open for all sufficiently large \(n\). In fact the substitution \[(t_1,t_2,t_3,t_4)=(t,t^{q^4},t^{q^6},t^{q^8})\] takes a monomial of multidegree \((a,b,c,d)\) to an exponent \(a+bQ_0^2+cQ_0^3+dQ_0^4\) with \(Q_0=q^2\). Distinct monomials of any fixed polynomial give distinct exponents as soon as \(Q_0\) exceeds its partial degrees. Take a nonzero polynomial vanishing on the excluded proper closed subset. This proves eventual avoidance over the \textbf{same} field \(\mathbf F_5(t)\).
+
+The result also rules out detectors with bounded projective degree of their images. A closed integral subset of dimension \(s\le3\) and degree \(\delta\) in projective space lies in a hypersurface of degree at most \(\delta\) missing a chosen point of \(X\) outside the subset. Project generically to \(\mathbf P^{s+1}\) with the fibre of that point disjoint from the subset. The projection on the subset is finite, so its hypersurface image has degree at most \(\delta\). Pull the equation back. A class that restricts to zero on the resulting divisor restricts to zero on the subset, hence along any morphism factoring through it. This argument gives divergence of divisor costs, without an explicit rate.
+
+\subsection{6. Which uniformity question remains?}\label{which-uniformity-question-remains}
+
+\begin{itemize}
+\tightlist
+\item
+  The theorem rules out a bound in terms of dimensions, field, polarization type here, embedded Hilbert polynomial, and rational cohomological representations, even taken together. In particular analytic counts of constituents cannot give such a bound. See also \href{https://hexagonmath.org/pdf/2612.12993v1\#page=4}{Long on counting versus certifying cycles} and \href{https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support}{Jiang on costs of geometric detection}. The number-field Langlands results are not hypotheses in this positive-characteristic example.
+\item
+  The coefficients of the equations do grow. The largest pole order of the Legendre parameters at infinity is \(q^8\). On this particular sequence the exact cost in §4 is \(72(q^8)^{3/8}\) and the joint cost is between \(36(q^8)^{5/8}\) and \(72(q^8)^{5/8}\). This is a measure of the displayed parameter complexity, not a claim about a minimal height over all models.
+\item
+  For \textbf{one fixed} fourfold, if every primitive invariant is detectable by a surface, finite dimensionality already gives a finite bound by selecting a basis of the resulting separating functionals. Just asserting existence of such a bound for each input individually would assume the central missing conclusion. Finding an independent, effective input-dependent bound and proving that it works is still open here.
+\item
+  For a fixed number-field model there is a useful conditional test. Fix a finite list of Hilbert polynomials for surfaces. Outside finitely many places the corresponding relative Hilbert schemes are flat by \href{https://stacks.math.columbia.edu/tag/0529}{generic flatness}. At such a good place a tuple of geometric surface points lifts in the sense of specialization from characteristic zero, by \href{https://stacks.math.columbia.edu/tag/03HV}{lifting generalizations}, or by a trait through each point. A full-rank pairing against the specialized \textbf{global} fixed vectors then gives the same rank generically by specialization compatibility. One can choose algebraic points on the same components after extension and descend invariant combinations by trace. This supplies a test once witnesses are found. It gives no existence theorem for them.
+\end{itemize}
+
+\subsection{7. Verification boundary}\label{verification-boundary}
+
+Uniform.lean checks six numerical statements including the degree inequalities given the geometric inputs, unboundedness and the base-expansion calculation. check\_uniform.py checks the finite point count, tensor signs, Gram matrix and sample degrees, with results in uniform.log. The geometry, specialization, divisibility proof and monodromy arguments are in prose and should be independently reviewed. Run \textbf{sh check.sh} and \textbf{python3 check\_uniform.py} from this directory.
+\end{document}

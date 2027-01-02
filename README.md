@@ -4,7 +4,7 @@
 
 Open problems from mathematics, computer science, physics and engineering, each with a written proof, a counterexample or an exact computation. Some are also checked in Lean.
 
-There are **604 entries**: 481 solved, 49 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
+There are **605 entries**: 481 solved, 50 partial, and 74 proposed answers that wait for review. The newer proofs have not been checked by outside referees, and no priority is claimed. Every entry says exactly what it covers.
 
 <h3 id="math"><img src="assets/pixel/head-math.webp" width="100%" alt="Mathematics"></h3>
 
@@ -100,7 +100,7 @@ This runs every `results/*/*/verify.sh`. It does not cover the whole ledger, and
 All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources, evidence and files.
 
 <!-- LEDGER-START -->
-**604 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 357 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 49 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
+**605 entries**: <img src="assets/pixel/proved.png" width="18" alt=""> 357 proved or answered &nbsp;·&nbsp; <img src="assets/pixel/disproved.png" width="18" alt=""> 124 disproved &nbsp;·&nbsp; <img src="assets/pixel/partial.png" width="18" alt=""> 50 partial &nbsp;·&nbsp; <img src="assets/pixel/proposed.png" width="18" alt=""> 74 proposed, waiting for review
 
 | # | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Problem | Area | Answer |
 |---:|:---:|---|---|---|
@@ -708,6 +708,7 @@ All entries in short. [LEDGER.md](LEDGER.md) has the full version, with sources,
 | 602 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Eulerian orientations of the cocktail party graph](results/combinatorics/cocktail-party-eulerian/README.md)<br><sub>OEIS A334554</sub> | Combinatorics | Two recurrences give the exact counts on 16 and 18 labelled vertices, with both directions counted separately. |
 | 603 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Euler tours of the cocktail party graph on 14 vertices](results/combinatorics/cocktail-party-tours/README.md)<br><sub>OEIS A297383</sub> | Combinatorics | The 56-digit count identifies rotations and reversal of each tour. A finite filter uses 768,520 determinants per prime. |
 | 604 | <img src="assets/pixel/proved.png" width="18" alt="Proved or answered"> | [Kotesovec’s poly-Cauchy antidiagonal conjecture](results/combinatorics/poly-cauchy-antidiagonals/README.md) | Combinatorics | The antidiagonal sum is asymptotic to $n!$. Its first relative correction is $(1+H_{n-1})/n$. |
+| 605 | <img src="assets/pixel/partial.png" width="18" alt="Partial"> | [Tate classes on fourfolds](results/algebraic-geometry/tate-detection/README.md) | Algebraic geometry | Three planes separate more primitive classes than the first two in a sextic family. |
 <!-- LEDGER-END -->
 
 <h3 id="credit-and-reuse"><img src="assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>

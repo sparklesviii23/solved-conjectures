@@ -1,0 +1,71 @@
+{
+  "slug": "tate-detection",
+  "field": "Algebraic geometry",
+  "title": "Detecting rational Tate classes on fourfolds",
+  "short_title": "Tate classes on fourfolds",
+  "status": "Partial",
+  "result_type": "Partial result",
+  "proof_mode": "Written arguments, exact computation and Lean lemmas",
+  "source": {
+    "authors": [
+      "Ben Moonen"
+    ],
+    "title": "A remark on the Tate conjecture",
+    "venue": "arXiv (2017)",
+    "location": "p. 1, Conjecture (T), background question",
+    "arxiv": "1709.04489v1",
+    "doi": null
+  },
+  "summary": "Three planes separate more primitive classes than the first two in a sextic family. A proposed obstruction to uniform degree bounds on products of elliptic curves leaves the Tate conjecture open.",
+  "statement_markdown": "For every smooth projective fourfold over a finitely generated field and every prime ℓ invertible in the field, are all Galois-fixed classes in H⁴ of its geometric base change with ℚℓ(2) coefficients spanned over ℚℓ by classes of codimension-two cycles over the field? This entry studies primitive classes in specific families.",
+  "secondary_results": [
+    "A primitive class pairs to 0, 0 and 78000 on P, Q and R.",
+    "The proposed unbounded cost concerns algebraic classes."
+  ],
+  "proof_parts": [
+    {
+      "part": "Detection criteria and numerical inequalities",
+      "evidence": "Selected Lean lemmas"
+    },
+    {
+      "part": "Specialization and degree bounds",
+      "evidence": "Written geometry with exact arithmetic checks"
+    }
+  ],
+  "lean_version": "4.37.0-rc1",
+  "lean_dependencies": "Mathlib pinned in lakefile.toml",
+  "lean_scope": "Supporting algebra and arithmetic only",
+  "lean_modules": [
+    "Proof.lean"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_date": "2027-01-02",
+  "check_summary": "Independent projective point counts and witness evaluation, replay of both computations and comparison of Lean axiom reports.",
+  "review_status": "Not yet independently refereed",
+  "lean_theorems": [
+    "TateBridge.primitive_step",
+    "TateBridge.step",
+    "TateBridge.transfer",
+    "TateBridge.detect_iff",
+    "TateBridge.defect_bound",
+    "TateBridge.saturation",
+    "TateBridge.cyclic",
+    "TateBridge.Fourfold.separates_iff",
+    "TateBridge.Fourfold.gram_kernel",
+    "TateBridge.Fourfold.plane_detection",
+    "TateBridge.Fourfold.sextic_jump",
+    "TateBridge.Sextic.gradient_zero",
+    "TateBridge.Specialization.third_plane",
+    "TateBridge.Uniform.cost_second",
+    "TateBridge.Uniform.cost_first",
+    "TateBridge.Uniform.midpoint_degree",
+    "TateBridge.Uniform.slow_direction",
+    "TateBridge.Uniform.escapes",
+    "TateBridge.Uniform.separated"
+  ],
+  "lean_signature": "theorem transfer (c : W →ₗ[K] V) (B R : Submodule K W) (A D : Submodule K V)\n    (split : B ⊔ R = ⊤)\n    (cycles : ∀ w ∈ B, c w ∈ A)\n    (equiv : ∀ w ∈ R, c w ∈ D) :\n    c.range ⊔ D ≤ A ⊔ D"
+}
